@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "families": 74,
+  "player_abilities": 336,
+  "player_native_qualification_denied": 5,
+  "npc_only_capabilities": 2,
+  "mode": "without_optional_society"
+}

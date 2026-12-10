@@ -41,12 +41,14 @@ public final class PowerCommands {
                 .then(PowerControlCommands.tree())
                 .then(Commands.literal("cast").then(Commands.argument("ability", StringArgumentType.word())
                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(PowerAbilities.all().stream()
+                                .filter(a->!com.huntersandgates.families.sans.SansSummonRetirement.retired(a.id()))
                                 .map(PowerAbilities.Definition::id), builder))
                         .executes(context -> cast(context.getSource(), StringArgumentType.getString(context, "ability")))))
                 .then(Commands.literal("equip")
                         .then(Commands.argument("slot", IntegerArgumentType.integer(1, NativeHunterAccess.SKILL_SLOTS))
                                 .then(Commands.argument("ability", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(PowerAbilities.all().stream()
+                                                .filter(a->!com.huntersandgates.families.sans.SansSummonRetirement.retired(a.id()))
                                                 .map(PowerAbilities.Definition::id), builder))
                                         .executes(context -> {
                                             ServerPlayer player = context.getSource().getPlayerOrException();
@@ -121,6 +123,7 @@ public final class PowerCommands {
                 + " | Kinetic energy: " + Math.round(PowerCombat.kineticEnergy(player)));
         if (family.isPresent()) {
             for (var ability : PowerAbilities.forFamily(family.get())) {
+                if(com.huntersandgates.families.sans.SansSummonRetirement.retired(ability.id()))continue;
                 String slots = IntStream.rangeClosed(1, NativeHunterAccess.SKILL_SLOTS)
                         .filter(slot -> ability.name().equals(NativeHunterAccess.equipped(player, slot)))
                         .mapToObj(String::valueOf).collect(Collectors.joining(", "));
@@ -141,7 +144,8 @@ public final class PowerCommands {
         else if (!NativeHunterAccess.isCombatMode(player)) {
             success(source, "For native hotbar controls, enable Toggle Combat Mode under Solo Leveling Keybinds. The diagnostic cast command does not require that mode.");
         }
-        if (family.isPresent() && PowerAbilities.forFamily(family.get()).stream().anyMatch(ability ->
+        if (family.isPresent() && PowerAbilities.forFamily(family.get()).stream()
+                .filter(a->!com.huntersandgates.families.sans.SansSummonRetirement.retired(a.id())).anyMatch(ability ->
                 IntStream.rangeClosed(1, NativeHunterAccess.SKILL_SLOTS).noneMatch(slot -> ability.name().equals(NativeHunterAccess.equipped(player, slot))))) {
             success(source, "An ability has no slot. Use /hunterpowers equip <1-16> <ability> to select a slot; existing choices are never replaced automatically.");
         }
@@ -171,6 +175,8 @@ public final class PowerCommands {
 
     private static String ownershipBlocker(ServerPlayer player, PowerAbilities.Definition ability) {
         if (ability == null) return "Unknown hunter ability. Use command suggestions or /hunterpowers status for ability ids.";
+        if(com.huntersandgates.families.sans.SansSummonRetirement.retired(ability.id()))
+            return "The player Colossus summon is retired. Use personal Sans combat techniques.";
         String blocker = hunterBlocker(player);
         if (blocker != null) return blocker;
         if (!PowerCombat.eligible(player, ability.family())) {

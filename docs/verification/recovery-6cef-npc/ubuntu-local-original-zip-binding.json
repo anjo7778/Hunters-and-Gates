@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "kind": "independent_local_original_6cef_archive_binding",
+  "original_source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+  "original_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "run": 47374094694,
+  "job": 145184463411,
+  "artifact": {
+    "id": 15864044726,
+    "bytes": 664636,
+    "sha256": "9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9"
+  },
+  "archive_members": 18,
+  "expanded_bytes": 2767112,
+  "all_extracted_regular_files_match_zip": true,
+  "entries": {
+    "companion-restoration-validation.json": {
+      "bytes": 397,
+      "sha256": "a256bcc0ae0986866fc2e5d43d8d5eedf0e3e5680b7af66b0657b5240cde95b3"
+    },
+    "damage-observation-validation.json": {
+      "bytes": 950,
+      "sha256": "0b6c84a1d6f0e8e1e115d55c039b375c34d8f15ef5e1dcf1e4ad66338a3ddc91"
+    },
+    "diagnostic-source-manifest.json": {
+      "bytes": 1174780,
+      "sha256": "9cae26a4ca859106fc4808f4c190cc59241e3864e0b9a64eecc3eff5e0b81262"
+    },
+    "diagnostics.json": {
+      "bytes": 2346,
+      "sha256": "fd140fe579424960de70f2e2d77a5d58e83faa6b54c188ed58f2de92fa86cfdb"
+    },
+    "entrant-combat-validation.json": {
+      "bytes": 633,
+      "sha256": "20f45629cec21ad9b23334e69780f725af9ebfd25f7e381c38451857b9228980"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "f42559023ae341feec34c9b060c751b3d5f16de866e0681b11fdf5baad175eec"
+    },
+    "latest.scrubbed.log": {
+      "bytes": 304041,
+      "sha256": "08df92787917a4b5729240690603a36c1b404b73094e633d9ba4c1ea16cff161"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 242,
+      "sha256": "9ebc6d732de5602b6495797fd2c16f1bc635ed4612358bf199297a41da4250b5"
+    },
+    "native.xml": {
+      "bytes": 833,
+      "sha256": "ecdd29b480c930bd622b0100586c98f612aa3f29f668e11fce0ea1f0a801a626"
+    },
+    "npc-altar-ground-route-observation.json": {
+      "bytes": 31514,
+      "sha256": "22a641ad8e582a2a47a761f5a28a487b78582a4c5da094c6392c42a2ba1cd197"
+    },
+    "npc-companion-restoration.json": {
+      "bytes": 4411,
+      "sha256": "6cba217763244e63924155173f0a57e2b0917abc701e3e3ede3311dbc316e931"
+    },
+    "npc-core-collection-observation.json": {
+      "bytes": 63534,
+      "sha256": "8accbc2b0484a4ed2fc1bac5a40e2baddfd181aab2a1f0f86332302859f1fa0f"
+    },
+    "npc-entrant-approach-observation.json": {
+      "bytes": 1180,
+      "sha256": "a83e7505165eb35afbfd5f48e83aec2405bff1b2f9a87a7f5edd5e7e61d64d66"
+    },
+    "npc-entrant-combat-observation.json": {
+      "bytes": 30519,
+      "sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a"
+    },
+    "npc-entrant-detour-observation.json": {
+      "bytes": 1310,
+      "sha256": "27f732c2575a21556679d447f4e40f8998600b7b9ea618bd230b9e9d3dd849ca"
+    },
+    "npc-native-spawn-provenance-observation.json": {
+      "bytes": 24388,
+      "sha256": "5f5b9fd7b1ece8fdea2343c07811e45a8b8098b9687efea888a93e2311f142a0"
+    },
+    "source-manifest.json": {
+      "bytes": 1125500,
+      "sha256": "059341c79fa03683301710931b207df4fdb1fb0b3adbed38077e5d5290ed6557"
+    },
+    "spawn-provenance-validation.json": {
+      "bytes": 497,
+      "sha256": "9a3f6b94323478efbe88d513556f348043282a57f4cc2bc16cc911b9f3273a45"
+    }
+  },
+  "fresh_world_run": "2ed756cb-dc0a-42a8-b32d-63b02b4d0dae",
+  "native_case": {
+    "classname": "huntersgates:empty",
+    "name": "huntersgates:npc_aegis_native_acquisition",
+    "time": "44.216"
+  },
+  "native_issues": [
+    [
+      "failure",
+      {
+        "message": "(5381962, -60, -13919612) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=68338de8-1dcc-4357-8801-f9fa44259843 boss=0.0/5672.8 attacks=119 hits=95 damage=5389.159698486328 attackEvents=0 canceledAttacks=0 incomingEvents=107 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=188 altarGeometryRecoveries=18 raidBody=4fda7e12-7568-407f-9436-7b7b053bbc78 health=616.1176 removed=null nativeBodyLoaded=true"
+      },
+      null
+    ]
+  ],
+  "source_manifests": {
+    "diagnostic_source_count": 3674,
+    "native_source_count": 3054,
+    "diagnostic_sha256": "9cae26a4ca859106fc4808f4c190cc59241e3864e0b9a64eecc3eff5e0b81262",
+    "native_sha256": "059341c79fa03683301710931b207df4fdb1fb0b3adbed38077e5d5290ed6557",
+    "profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "native_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "native_source_commit": null,
+    "compiled_record_counts": [
+      3397,
+      3397
+    ],
+    "scope": "File inventories counted and source identity bound; full source-byte replay is pending exact checkout."
+  },
+  "entrant_facts": {
+    "attempts": 182,
+    "native_player_attack_post_events": 98,
+    "native_player_attack_damage": 18127.386626839638,
+    "wait_counts": {
+      "original_one_step_per_tick": 1,
+      "native_attack_not_fully_charged": 723
+    },
+    "ineligible_current_target_observations": 3092,
+    "first_attack_game_time": 4412,
+    "last_attack_game_time": 5317,
+    "first_ineligible_current_target": {
+      "eligible": false,
+      "reason": "original_marker_outside_lair",
+      "target": "32574121-44f4-44d4-9123-c6860ee33932",
+      "type": "entity.slrdungeons.first_draft",
+      "position": [
+        4117.587939143181,
+        97.375,
+        4281.709234960673
+      ],
+      "tier": "NORMAL",
+      "native_instance": "68338de8-1dcc-4357-8801-f9fa44259843",
+      "native_encounter": "r8:hall_pack:hall_pack_wave",
+      "native_marker": "hall_0_0",
+      "native_runtime_spawn": true,
+      "native_ability_add": false,
+      "origin_kind": "native_runtime_spawn",
+      "origin_instance": "68338de8-1dcc-4357-8801-f9fa44259843",
+      "origin_encounter": "r8:hall_pack:hall_pack_wave",
+      "origin_marker": "hall_0_0",
+      "instance_matches": true,
+      "origin_encounter_present": true,
+      "origin_marker_unique": true,
+      "origin_marker_in_original_lair": false,
+      "instance_completed": true,
+      "origin_encounter_completed": true,
+      "native_keep_floor_after_boss": true,
+      "native_spawn_witness": {
+        "observed": false,
+        "reason": "no_successful_insertion_observed_for_exact_child",
+        "scope_healthy": true,
+        "overflowed": false,
+        "observer_errors": 0,
+        "first_scope_failure": "",
+        "successful_original_insertion_observed": false,
+        "original_insertion_outcome": "unobserved_for_exact_child",
+        "exact_child_reference": false,
+        "attempt": 0,
+        "chain_depth": 0,
+        "observed_parent_chain": [],
+        "raw_origin_details_omitted_from_summary": true,
+        "full_observer_receipt": "npc-native-spawn-provenance-observation.json"
+      },
+      "encounter_present": true,
+      "tracked_membership_evaluated": true,
+      "tracked_original_uuid": false,
+      "tracking_is_post_boss_origin_requirement": false,
+      "post_boss": true,
+      "nonboss": true,
+      "current_finder_target": true,
+      "alive": true,
+      "exact_loaded": true,
+      "entity_ticking": true,
+      "same_lair": true,
+      "native_hostile": true,
+      "game_time": 5318
+    },
+    "last_ineligible_current_target": {
+      "eligible": false,
+      "reason": "original_marker_outside_lair",
+      "target": "32574121-44f4-44d4-9123-c6860ee33932",
+      "type": "entity.slrdungeons.first_draft",
+      "position": [
+        4117.352790355558,
+        97.375,
+        4281.412060856819
+      ],
+      "tier": "NORMAL",
+      "native_instance": "68338de8-1dcc-4357-8801-f9fa44259843",
+      "native_encounter": "r8:hall_pack:hall_pack_wave",
+      "native_marker": "hall_0_0",
+      "native_runtime_spawn": true,
+      "native_ability_add": false,
+      "origin_kind": "native_runtime_spawn",
+      "origin_instance": "68338de8-1dcc-4357-8801-f9fa44259843",
+      "origin_encounter": "r8:hall_pack:hall_pack_wave",
+      "origin_marker": "hall_0_0",
+      "instance_matches": true,
+      "origin_encounter_present": true,
+      "origin_marker_unique": true,
+      "origin_marker_in_original_lair": false,
+      "instance_completed": true,
+      "origin_encounter_completed": true,
+      "native_keep_floor_after_boss": true,
+      "native_spawn_witness": {
+        "observed": false,
+        "reason": "no_successful_insertion_observed_for_exact_child",
+        "scope_healthy": true,
+        "overflowed": false,
+        "observer_errors": 0,
+        "first_scope_failure": "",
+        "successful_original_insertion_observed": false,
+        "original_insertion_outcome": "unobserved_for_exact_child",
+        "exact_child_reference": false,
+        "attempt": 0,
+        "chain_depth": 0,
+        "observed_parent_chain": [],
+        "raw_origin_details_omitted_from_summary": true,
+        "full_observer_receipt": "npc-native-spawn-provenance-observation.json"
+      },
+      "encounter_present": true,
+      "tracked_membership_evaluated": true,
+      "tracked_original_uuid": false,
+      "tracking_is_post_boss_origin_requirement": false,
+      "post_boss": true,
+      "nonboss": true,
+      "current_finder_target": true,
+      "alive": true,
+      "exact_loaded": true,
+      "entity_ticking": true,
+      "same_lair": true,
+      "native_hostile": true,
+      "game_time": 8409
+    },
+    "final_player": {
+      "position": [
+        4113.837980646266,
+        98.5,
+        4284.10696626158
+      ],
+      "health": 25.499998,
+      "maximum_health": 1580.8,
+      "invulnerable_ability": true,
+      "creative": false,
+      "spectator": false,
+      "attack_damage": 232.78,
+      "attack_speed": 4,
+      "interaction_range": 3,
+      "attack_strength": 1,
+      "main_hand": {
+        "damage": 0,
+        "count": 1,
+        "maximum_damage": 8,
+        "item": "huntersgates:guardian_pendant"
+      },
+      "off_hand": {
+        "damage": 0,
+        "count": 1,
+        "maximum_damage": 0,
+        "item": "huntersgates:aegis_frame"
+      }
+    },
+    "observation_errors": 0,
+    "rows_omitted_by_cap": 174,
+    "file_rows_dropped": 8
+  },
+  "spawn_facts": {
+    "scope_healthy": true,
+    "observer_errors": 0,
+    "overflowed": false,
+    "captured_attempts": 20,
+    "retained_events": 20,
+    "omitted_events": 0,
+    "rows_removed_for_byte_limit": 0
+  },
+  "native_execution_performed": false,
+  "acceptance": "Original native and strict custody failure preserved; this is authenticated retained evidence only.",
+  "original_raw_receipt_blobs": {
+    "entrant": {
+      "name": "npc-entrant-combat-observation.json",
+      "git_blob": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+      "bytes": 30519,
+      "sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a"
+    },
+    "spawn": {
+      "name": "npc-native-spawn-provenance-observation.json",
+      "git_blob": "c465bcbfb0b91fe0dc296417f933cc2d3f146f7b",
+      "bytes": 24388,
+      "sha256": "5f5b9fd7b1ece8fdea2343c07811e45a8b8098b9687efea888a93e2311f142a0"
+    }
+  },
+  "scope_note": "The two receipt blobs contain the exact original UTF-8 bytes, including original whitespace/newline, read from authenticated ZIP-equal files; neither is reconstructed JSON serialization."
+}

@@ -28,6 +28,7 @@ public final class JudgmentProgressCommands {
                         .then(Commands.literal("transcendent").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE))))
                 .then(Commands.literal("leave").executes(c->leave(c.getSource(),false)))
                 .then(Commands.literal("abandon").executes(c->leave(c.getSource(),true)))
+                .then(Commands.literal("selection").executes(c->selection(c.getSource())))
                 .then(Commands.literal("claim").executes(c->claim(c.getSource()))));
     }
     private static int enter(CommandSourceStack source)throws CommandSyntaxException{
@@ -49,8 +50,21 @@ public final class JudgmentProgressCommands {
         }
         // Open the already-authorized native selection UI. No free job command,
         // no forced choice and no operator-only selection reset.
+        JudgmentVesselClaim.releasePreparation(owner);
         net.solocraft.util.JobChangeQuestManager.requestSelectionScreen(owner);
         tell(source,"Select Soul Warden in the native Vessel screen. Native claim limits apply.");return 1;
+    }
+    private static int selection(CommandSourceStack source)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();
+        if(JudgmentHall.ownsLiveSession(owner)){
+            source.sendFailure(Component.literal("Leave the current Judgment Hall before returning to vessel selection."));return 0;
+        }
+        JudgmentVesselClaim.releasePreparation(owner);
+        if(!net.solocraft.util.JobChangeQuestManager.isSelectionPending(owner)){
+            source.sendFailure(Component.literal("Native vessel selection is not currently pending."));return 0;
+        }
+        net.solocraft.util.JobChangeQuestManager.requestSelectionScreen(owner);
+        tell(source,"Requested the native Vessel screen. Its original eligibility and claim limits still apply.");return 1;
     }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
@@ -72,7 +86,7 @@ public final class JudgmentProgressCommands {
             if(required.isEmpty()){tell(source,branch.label()+": locked pending native weapon integration.");continue;}
             tell(source,branch.label()+": "+((mask&branch.bit())!=0?"certified":"not certified"));
             for(var goal:required){
-                if(value.completed().contains(goal.id())){tell(source,"  "+goal.id()+": completed");continue;}
+                if(SansBranchMastery.certificateCompleted(value.completed(),goal.id())){tell(source,"  "+goal.id()+": completed");continue;}
                 var evidence=value.evidence().getOrDefault(goal.id(),ChallengeProgress.EMPTY);
                 tell(source,"  "+goal.id()+": outcomes "+evidence.outcomes()+"/"+goal.outcomes()
                         +", targets "+evidence.targets().size()+"/"+goal.distinctTargets()
@@ -87,7 +101,7 @@ public final class JudgmentProgressCommands {
         for(var kind:JudgmentTrialProgress.Trial.values())tell(source,kind+": "+(save.certified(kind)?"certified":save.activeTrial()==kind?"active, "+save.chambers()+"/"+JudgmentTrialRules.chamberCount(kind)+" rooms completed":SansQualification.lockReason(owner,kind).isEmpty()?"ready":SansQualification.lockReason(owner,kind)));
         tell(source,JudgmentHall.status(owner));
         tell(source,"Soul Warden: "+(job.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
-        tell(source,"/hunterjudgment enter job|transcendent | practice job|transcendent | leave | abandon | claim. Authority and Ascension report the actual missing native prerequisite.");
+        tell(source,"/hunterjudgment enter job|transcendent | practice job|transcendent | leave | abandon | selection | claim. Authority and Ascension report the actual missing native prerequisite.");
         return 1;
     }
     private static void tell(CommandSourceStack source,String text){source.sendSuccess(()->Component.literal(text),false);}

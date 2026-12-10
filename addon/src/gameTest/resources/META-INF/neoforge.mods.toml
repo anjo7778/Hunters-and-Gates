@@ -31,3 +31,7 @@ requiredMods=["hunter_society", "slrforge"]
 
 [[mixins]]
 config="huntersgates.judgment-tests.mixins.json"
+
+[[mixins]]
+config="huntersgates.game_test.npc_collection.mixins.json"
+requiredMods=["hunter_society"]

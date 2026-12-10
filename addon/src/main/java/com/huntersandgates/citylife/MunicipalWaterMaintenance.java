@@ -24,7 +24,7 @@ public final class MunicipalWaterMaintenance {
     private MunicipalWaterMaintenance() {}
 
     static boolean required(InfrastructurePlan.Facility facility, BlockPos pos) {
-        return facility != null && facility.municipalStructuralRepairPilot()
+        return facility != null && (facility.municipalStructuralRepairPilot()||facility.municipalOperatingUtilities())
                 && facility.kind() == FacilityKind.GOVERNMENT
                 && MunicipalWaterFixtures.cells(facility).stream()
                     .anyMatch(c -> c.block() == Blocks.WATER_CAULDRON && c.position().equals(pos));
@@ -48,7 +48,7 @@ public final class MunicipalWaterMaintenance {
     private static boolean admitted(ServerLevel level, CityLifeState state,
                                     InfrastructurePlan.Facility facility) {
         var property = facility == null ? null : state.property(facility.id());
-        return facility != null && facility.municipalStructuralRepairPilot()
+        return facility != null && (facility.municipalStructuralRepairPilot()||facility.municipalOperatingUtilities())
                 && facility.kind() == FacilityKind.GOVERNMENT
                 && property != null && property.owner.equals(Owner.publicOwner(facility.countryId()))
                 && property.country == facility.countryId() && property.city == facility.cityId()
@@ -56,13 +56,20 @@ public final class MunicipalWaterMaintenance {
                 && InfrastructureServer.isReady(level, facility.id());
     }
 
-    /** At most the two original cisterns can enter this bounded queue. Earlier
-     * template policies remain unchanged. No chunk is loaded to find demand. */
+    /** Only authored clean cisterns in an admitted repair or operating cohort enter this
+     * bounded queue. Earlier templates keep their two cells; operating sites
+     * have five. No chunk is loaded to find demand. */
     static void observe(ServerLevel level, CityLifeState state, InfrastructurePlan plan, long cycle) {
         if (!level.getServer().isSameThread() || !MunicipalPowerService.bound(state, plan)
                 || state.repairs.size() >= 256 || cycle < 0) return;
         boolean changed = false;
-        for (var facility : plan.waterFacilities()) {
+        var sources=plan.allWaterFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).toList();
+        if(sources.isEmpty())return;
+        int first=(int)Math.floorMod(Math.floorDiv(level.getGameTime(),20)*8,sources.size());
+        // Up to forty authored cisterns per ordinary pass; unloaded or late
+        // cities cannot trigger a whole-map scan or starve behind the first.
+        for(int offset=0;offset<Math.min(8,sources.size());offset++){
+            var facility=sources.get((first+offset)%sources.size());
             if (!admitted(level, state, facility)) continue;
             for (var cell : MunicipalWaterFixtures.cells(facility)) {
                 var pos = cell.position();

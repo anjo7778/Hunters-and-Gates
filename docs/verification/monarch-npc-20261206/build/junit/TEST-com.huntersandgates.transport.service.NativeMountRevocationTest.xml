@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.transport.service.NativeMountRevocationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:57.378Z" hostname="652b197e67a4" time="0.001">
+  <properties/>
+  <testcase name="disconnectAndWorldReplacementRetireTheOldDenial()" classname="com.huntersandgates.transport.service.NativeMountRevocationTest" time="0.0"/>
+  <testcase name="invalidZeroCannotEraseAnActualRejection()" classname="com.huntersandgates.transport.service.NativeMountRevocationTest" time="0.0"/>
+  <testcase name="monotonicCounterWrapKeepsItsFiniteDuration()" classname="com.huntersandgates.transport.service.NativeMountRevocationTest" time="0.0"/>
+  <testcase name="rejectionDeniesOnlyTheExactBodyAndExpires()" classname="com.huntersandgates.transport.service.NativeMountRevocationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "expected_count": 3,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858",
+  "excluded_stale_files": [],
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "512",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "1"
+  },
+  "source_digest": "b229f1926931d145bce3fba7031b2020418ab4f9463507ab5f4397a6f371671b",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "count": 3,
+  "missing": [],
+  "unexpected": [],
+  "failures": [],
+  "passed": true
+}

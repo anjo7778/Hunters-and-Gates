@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 /** Local municipal intake purchases actual voluntarily offered plain items.
  * This is not an upstream NPC mine, automatic freight or a synthetic restock.
  * The existing public account, native player wallet and supplier barrel own
- * all settlement. Only existing repair or funded development demand can
+ * all settlement. Only existing repair, funded development or plant demand can
  * authorize a bounded purchase. */
 public final class MunicipalSupplyIntake {
     private MunicipalSupplyIntake(){}
@@ -29,7 +29,8 @@ public final class MunicipalSupplyIntake {
     private static Quote unavailable(String reason){return new Quote(false,"",0,0,reason);}
 
     static boolean enabled(InfrastructurePlan plan){
-        return plan!=null&&plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot);
+        return plan!=null&&(plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot)
+                ||plan.allPowerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalOperatingUtilities));
     }
     /** On newly versioned public stock, do not allow a seller to immediately
      * take the paid item back through the ordinary native container menu.
@@ -37,7 +38,7 @@ public final class MunicipalSupplyIntake {
     static boolean managedLocker(ServerLevel level,CityLifeState state,InfrastructurePlan plan,BlockPos pos){
         if(!enabled(plan))return false;
         var f=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);
-        if(f==null||!(f.municipalStructuralRepairPilot()||f.municipalRepairSupplier())
+        if(f==null||!(f.municipalStructuralRepairPilot()||f.municipalOperatingUtilities()||f.municipalRepairSupplier())
                 ||!MunicipalRepairSupply.locker(f).equals(pos))return false;
         // Preserve the reservation even before Society registration completes.
         var p=state==null?null:state.property(f.id());
@@ -54,8 +55,8 @@ public final class MunicipalSupplyIntake {
             if(++inspected>256)break;
             if(job.complete()||job.repairCargo!=null)continue;
             var d=CityRepairProcurement.destination(level,state,job);
-            if(d==null||!d.facility().municipalStructuralRepairPilot()||!source.site().equals(d.facility().site())
-                    ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null
+            if(d==null||!CityRepairProcurement.supplied(d.facility())||!source.site().equals(d.facility().site())
+                    ||!CityRepairProcurement.needsWork(level,d)||!CityRepairProcurement.canReceive(level,state,d)
                     ||CityRepairProcurement.alreadySupplied(level,state,d))continue;
             int desired=RepairMaterialPolicy.intakeTarget(d.item(),item);
             desired=Math.max(desired,MunicipalRawSupply.smeltingInputDemand(level,state,source,d.item(),item));
@@ -75,14 +76,15 @@ public final class MunicipalSupplyIntake {
         int development=Math.max(CityDevelopment.intakeDemand(level,state,source,item),
                 Math.max(MunicipalRepairProduction.developmentInputDemand(level,state,source,item),
                     MunicipalRawSupply.developmentInputDemand(level,state,source,item)));
-        int target=Math.max(Math.max(Math.min(16,finished),inputTarget),development);
+        int operating=MunicipalPlantOperations.requestedSupply(level,state,source,item);
+        int target=Math.max(Math.max(Math.max(Math.min(16,finished),inputTarget),development),operating);
         return Math.max(0,target-MunicipalRawSupply.count(stock,held.getItem()));
     }
     private static boolean repairNeedsIntake(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,
                                              CityRepairProcurement.Destination d){
-        return d!=null&&d.job().repairCargo==null&&d.facility().municipalStructuralRepairPilot()
+        return d!=null&&d.job().repairCargo==null&&CityRepairProcurement.supplied(d.facility())
                 &&source.site().equals(d.facility().site())&&d.equals(CityRepairProcurement.destination(level,state,d.job()))
-                &&CityRepairProcurement.needsWork(level,d)&&MunicipalRepairSupply.storage(level,state,d.facility())!=null
+                &&CityRepairProcurement.needsWork(level,d)&&CityRepairProcurement.canReceive(level,state,d)
                 &&!CityRepairProcurement.alreadySupplied(level,state,d);
     }
     private static int replacementToolDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
@@ -94,7 +96,8 @@ public final class MunicipalSupplyIntake {
                     &&MunicipalRawSupply.replacementToolDemand(level,state,source,d.item(),item)>0
                     &&repairNeedsIntake(level,state,source,d))return 1;
         }
-        return MunicipalRawSupply.developmentInputDemand(level,state,source,item);
+        return Math.max(MunicipalRawSupply.developmentInputDemand(level,state,source,item),
+                MunicipalRawSupply.plantToolDemand(level,state,source,item));
     }
     private static boolean sellerPresent(ServerPlayer player,ServerLevel level,InfrastructurePlan.Facility source){
         var terminal=source.terminal();
@@ -108,8 +111,8 @@ public final class MunicipalSupplyIntake {
                 ||player.isCreative()||player.isSpectator()||TrainingService.active(player))return null;
         var state=CityLifeService.state(player.server);var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan)||!enabled(plan)||state.reconstructionCommit)return null;
-        var source=plan.repairSupplier().orElse(null);
-        if(source==null||!source.id().equals(facility))return null;
+        var source=plan.facility(facility).orElse(null);
+        if(source==null||plan.repairSupplierAt(source.site()).filter(source::equals).isEmpty())return null;
         if(!sellerPresent(player,level,source))return null;
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(barrel==null)return null;

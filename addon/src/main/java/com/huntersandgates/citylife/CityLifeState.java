@@ -413,17 +413,22 @@ public final class CityLifeState {
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
-    // One source and at most three distinct retail kinds per bounded country/city.
-    static final int MAX_POWER_OBSERVATIONS=32*9*4;
+    // One source, twelve consumer kinds, and the second reserved house per city.
+    static final int MAX_POWER_OBSERVATIONS=32*9*14;
+    static final int MAX_WATER_OBSERVATIONS=32*9*14;
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
     String municipalOreSource="";
     long municipalOreMask;
+    final Map<String,Long> municipalOperatingOre=new LinkedHashMap<>();
+    final Map<String,MunicipalPlantCustody.Job> plantOperations=new LinkedHashMap<>();
     DevelopmentProject development;
     // The existing reconstruction entrypoints share treasury/provider ledgers.
     // Native callbacks cannot start another repair pass or sponsor commit
     // before the current bounded pass/commit finishes. No saved clock/owner.
     transient boolean reconstructionCommit;
+    transient boolean municipalWaterCommit;
+    transient long municipalWaterLastTick=Long.MIN_VALUE;
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -453,7 +458,8 @@ public final class CityLifeState {
     public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
     static boolean validPowerObservation(Property p,int mask){
         return p!=null&&mask>=0&&(p.kind.equals("GOVERNMENT")?mask<=7:
-                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&mask<=1);
+                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOSPITAL","CLINIC","POLICE","FIRE_STATION","APARTMENT",
+                        "HOUSE","HOTEL","PENTHOUSE","MANSION").contains(p.kind)&&mask<=1);
     }
     boolean recordPowerObservation(String facility,int mask){
         if(!validPowerObservation(properties.get(facility),mask))throw new IllegalArgumentException("Invalid municipal power observation");
@@ -461,7 +467,8 @@ public final class CityLifeState {
             if(powerObservations.size()>=MAX_POWER_OBSERVATIONS)throw new IllegalStateException("Municipal grid observation bound exceeded");
             var p=properties.get(facility);
             if(powerObservations.keySet().stream().map(properties::get)
-                    .anyMatch(existing->existing.country==p.country&&existing.city==p.city&&existing.kind.equals(p.kind)))
+                    .filter(existing->existing.country==p.country&&existing.city==p.city&&existing.kind.equals(p.kind)).count()
+                    >=(p.kind.equals("HOUSE")?2:1))
                 throw new IllegalArgumentException("Duplicate municipal grid endpoint kind in city");
         }
         Integer old=powerObservations.put(facility,mask);
@@ -475,12 +482,20 @@ public final class CityLifeState {
     /** -1 is unknown; a source retains observed cistern capacity, a consumer its valve integrity. */
     public int municipalWaterObservation(String facility){return waterObservations.getOrDefault(facility,-1);}
     static boolean validWaterObservation(Property p,int value){
-        return p!=null&&value>=0&&(p.kind.equals("GOVERNMENT")?value<=6:
-                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&value<=1);
+        return p!=null&&value>=0&&(p.kind.equals("GOVERNMENT")?value<=15:
+                Set.of("SHOP","SUPERMARKET","RESTAURANT","HOSPITAL","CLINIC","POLICE","FIRE_STATION","APARTMENT",
+                        "HOUSE","HOTEL","PENTHOUSE","MANSION").contains(p.kind)&&value<=1);
     }
     boolean recordWaterObservation(String facility,int value){
         if(!validWaterObservation(properties.get(facility),value))throw new IllegalArgumentException("Invalid municipal water observation");
-        if(!waterObservations.containsKey(facility)&&waterObservations.size()>=4)throw new IllegalStateException("Municipal water observation bound exceeded");
+        if(!waterObservations.containsKey(facility)){
+            if(waterObservations.size()>=MAX_WATER_OBSERVATIONS)throw new IllegalStateException("Municipal water observation bound exceeded");
+            var p=properties.get(facility);
+            if(waterObservations.keySet().stream().map(properties::get)
+                    .filter(existing->existing.country==p.country&&existing.city==p.city&&existing.kind.equals(p.kind)).count()
+                    >=(p.kind.equals("HOUSE")?2:1))
+                throw new IllegalArgumentException("Duplicate municipal water endpoint kind in city");
+        }
         Integer old=waterObservations.put(facility,value);
         if(old!=null&&old==value)return false;
         changed();return true;
@@ -495,8 +510,26 @@ public final class CityLifeState {
     }
     boolean recordMunicipalOre(String facility,int index){
         var p=properties.get(facility);long mask=municipalOreMask(facility);
-        if(p==null||!p.kind.equals("WORKSHOP")||!MunicipalOrePolicy.canExtract(mask,index))return false;
+        if(p==null||!p.kind.equals("WORKSHOP")||!MunicipalOrePolicy.canExtract(mask,index)
+                ||municipalOperatingOre.keySet().stream().map(properties::get)
+                    .anyMatch(q->q!=null&&q.country==p.country&&q.city==p.city))return false;
         municipalOreSource=facility;municipalOreMask=MunicipalOrePolicy.extract(mask,index);changed();return true;
+    }
+    /** Separate explicit supplier reservations retain their own finite native
+     * ore depletion; the original single-source encoding remains unchanged. */
+    public long municipalOperatingOreMask(String facility){return municipalOperatingOre.getOrDefault(facility,0L);}
+    boolean recordOperatingMunicipalOre(String facility,int index){
+        var p=properties.get(facility);long mask=municipalOperatingOreMask(facility);
+        if(p==null||!p.kind.equals("WORKSHOP")||facility.equals(municipalOreSource)
+                ||!MunicipalOrePolicy.canExtractOperating(mask,index))return false;
+        if(!municipalOperatingOre.containsKey(facility)){
+            if(municipalOperatingOre.size()>=32*9)return false;
+            var original=properties.get(municipalOreSource);
+            if(original!=null&&original.country==p.country&&original.city==p.city)return false;
+            if(municipalOperatingOre.keySet().stream().map(properties::get)
+                    .anyMatch(q->q!=null&&q.country==p.country&&q.city==p.city))return false;
+        }
+        municipalOperatingOre.put(facility,MunicipalOrePolicy.extractOperating(mask,index));changed();return true;
     }
     /** Ordinary public retail is held while its existing original-block repair
      * records await inspection or restoration. A threatened block is not proof
@@ -662,6 +695,7 @@ public final class CityLifeState {
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
                 ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility))
+                ||MunicipalPlantCustody.holdsProperty(this,facility)
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

@@ -44,8 +44,12 @@ public final class NativeAirArrivalPreview {
      * Read the original native route, including its real connector into service,
      * rather than steering toward an aircraft which is about to enter its depot. */
     public static boolean servesNextStop(Vehicle vehicle,long platform,Route route,Depot depot) {
-        if(vehicle==null||depot==null||route==null||platform==0||!vehicle.isValid()||!vehicle.isMoving()
-                ||vehicle.getTransportMode()!=TransportMode.AIRPLANE||route.getRoutePlatforms().isEmpty()
+        return servesNextStop(vehicle, platform, route, depot, TransportMode.AIRPLANE);
+    }
+    private static boolean servesNextStop(Vehicle vehicle,long platform,Route route,Depot depot,TransportMode mode) {
+        if(vehicle==null||depot==null||route==null||platform==0||!vehicle.isValid()
+                ||mode==TransportMode.AIRPLANE&&!vehicle.isMoving()
+                ||vehicle.getTransportMode()!=mode||route.getRoutePlatforms().isEmpty()
                 ||vehicle.vehicleExtraData.getDepotId()!=depot.getId())return false;
         double progress=Utilities.getJsonObjectFromData(vehicle).get("railProgress").getAsDouble();
         if(!Double.isFinite(progress))return false;
@@ -72,11 +76,41 @@ public final class NativeAirArrivalPreview {
         }catch(Throwable changed){throw new IllegalStateException("Cannot read pinned native stop/departure identity",changed);}
     }
     public static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target) {
-        if (vehicle.getTransportMode() != TransportMode.AIRPLANE || !vehicle.isValid() || !vehicle.isMoving()) return null;
+        return read(vehicle, target, TransportMode.AIRPLANE, "a320", null);
+    }
+    /** Initial platform guidance for the exact future native departure. The
+     * booked pickup may follow intermediate stops while the consist is still
+     * parked in its original depot. Never advance a stop cursor to find it. */
+    public static Reading readTrain(Vehicle vehicle, Platform target, Route route, Depot depot, long destination) {
+        if(vehicle==null||target==null||route==null||depot==null||!vehicle.isValid()
+                ||vehicle.getTransportMode()!=TransportMode.TRAIN||target.getTransportMode()!=TransportMode.TRAIN
+                ||vehicle.vehicleExtraData.getDepotId()!=depot.getId())return null;
+        double progress=Utilities.getJsonObjectFromData(vehicle).get("railProgress").getAsDouble();
+        if(!Double.isFinite(progress))return null;
+        PathData pickup=null;
+        for(var entry:vehicle.vehicleExtraData.immutablePath){
+            if(entry.getDwellTime()<=0||entry.getSavedRailBaseId()!=target.getId()||entry.getStopIndex()<0
+                    ||!Double.isFinite(entry.getEndDistance())||entry.getEndDistance()<=progress+.01)continue;
+            var info=depot.getVehiclePlatformRouteInfo(entry.getStopIndex());
+            try{
+                var at=(Platform)STOP_PLATFORM.invokeExact(info);
+                var after=(Platform)NEXT_PLATFORM.invokeExact(info);
+                var outgoing=(Route)OUTGOING_ROUTE.invokeExact(info);
+                if(at!=null&&at.getId()==target.getId()&&after!=null&&after.getId()==destination
+                        &&outgoing!=null&&outgoing.getId()==route.getId()
+                        &&at.containsPos(entry.getOrderedPosition1())&&at.containsPos(entry.getOrderedPosition2())
+                        &&(pickup==null||entry.getEndDistance()<pickup.getEndDistance()))pickup=entry;
+            }catch(Throwable changed){throw new IllegalStateException("Cannot read pinned native train departure identity",changed);}
+        }
+        return pickup==null?null:read(vehicle,target,TransportMode.TRAIN,"light_rail_3r_rht",pickup);
+    }
+    private static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target, TransportMode mode, String model, PathData pickup) {
+        if (vehicle.getTransportMode() != mode || !vehicle.isValid()
+                ||mode==TransportMode.AIRPLANE&&!vehicle.isMoving()) return null;
         var extra = vehicle.vehicleExtraData;
-        if (extra.immutableVehicleCars.size() != 1 || !extra.immutableVehicleCars.getFirst().getVehicleId().equals("a320")) return null;
+        if (extra.immutableVehicleCars.size() != 1 || !extra.immutableVehicleCars.getFirst().getVehicleId().equals(model)) return null;
         double progress = Utilities.getJsonObjectFromData(vehicle).get("railProgress").getAsDouble();
-        if(target==null||target.getId()==0||target.getTransportMode()!=TransportMode.AIRPLANE)return null;
+        if(target==null||target.getId()==0||target.getTransportMode()!=mode)return null;
         // MTR's private getPathStoppingPoint can advance its stop cursor and,
         // on a depot connector, names the later operating stop rather than the
         // first pickup. Never call it for observation. Locate the requested
@@ -85,6 +119,7 @@ public final class NativeAirArrivalPreview {
         int stopIndex = -1;
         for(int index=0;index<extra.immutablePath.size();index++){
             var entry=extra.immutablePath.get(index);
+            if(pickup!=null&&entry!=pickup)continue;
             if(entry.getEndDistance()<=progress+.01||!Double.isFinite(entry.getEndDistance()))continue;
             if(entry.getSavedRailBaseId()!=0&&entry.getSavedRailBaseId()!=target.getId())continue;
             if(target.containsPos(entry.getOrderedPosition1())&&target.containsPos(entry.getOrderedPosition2())

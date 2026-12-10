@@ -1,0 +1,11 @@
+Hunters & Gates original food resources
+
+The first-party food item models, coffee crop blockstate and growth models, and
+English food names/tooltips were authored for Hunters & Gates Phase 4.19. These
+JSON definitions reference textures already provided by Minecraft at runtime; no
+Minecraft texture files are redistributed. The crop and staple recipes are
+original Hunters & Gates content, independent of optional donor food mods.
+Optional food mods supply their own registered models and cooking equipment.
+No reference-map builds, donor artwork, third-party JARs or mod textures are bundled.
+
+These original definitions may be distributed with the Hunters & Gates project.

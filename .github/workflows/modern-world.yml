@@ -23,9 +23,9 @@ jobs:
   native-modern:
     if: ${{ !inputs.journeys_only }}
     runs-on: ubuntu-latest
-    # Both original native suites and both profile-isolation checks run in
-    # sequence. Leave host time for restoration; native test budgets stay fixed.
-    timeout-minutes: 45
+    # Both complete native suites and profile-isolation checks retain the
+    # original municipal 35-minute host bound and individual native budgets.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -41,16 +41,23 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Test physical roads, native engines, aircraft, ownership and civilian integration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
+        run: |
+          python ../tools/verify_modern_native.py prepare --profile full --source "$GITHUB_SHA"
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
       - name: Reject stale transport test holders when switching to the city-only runtime
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
       - name: Verify optional Society absence with city and transport engines installed
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
+        run: |
+          python ../tools/verify_modern_native.py prepare --profile without-society --source "$GITHUB_SHA"
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Restore the full test profile without inheriting absence-run outputs
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Require complete fresh native reports for both transport profiles
+        if: always()
+        run: python tools/verify_modern_native.py verify --source "$GITHUB_SHA"
       - name: Preserve exact-source native acceptance records
         if: always()
         run: |
@@ -62,6 +69,12 @@ jobs:
           if test -f addon/build/gametest-without-society/gametest-results.xml; then
             cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml
           fi
+          for world in gametest-world gametest-without-society; do
+            evidence="addon/build/${world}/native-airplane-failure.json"
+            if test -f "$evidence" && test ! -L "$evidence" && test "$(wc -c < "$evidence")" -le 65536; then
+              cp "$evidence" "addon/build/modern-native-evidence/${world}-airplane-failure.json"
+            fi
+          done
           python - <<'PY'
           from pathlib import Path
           import shutil
@@ -156,6 +169,14 @@ jobs:
               'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
               'profiles': funds_retention}, indent=2) + '\n')
           PY
+          python tools/retain_native_observations.py --source addon/build/gametest-world/logs/latest.log --output addon/build/modern-native-evidence --profile full
+          python tools/retain_native_observations.py --source addon/build/gametest-without-society/logs/latest.log --output addon/build/modern-native-evidence --profile without-society
+      - name: Inventory pinned native wallet writers and rail movement symbols
+        # Diagnostic only; no native test result, assertion or deadline is replaced.
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python tools/audit_phase419_native_symbols.py --source "$GITHUB_SHA" --output addon/build/modern-native-evidence/native-blocker-symbols.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
@@ -165,7 +186,7 @@ jobs:
           retention-days: 14
 
   rendered-journeys:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
@@ -190,13 +211,60 @@ jobs:
         timeout-minutes: 8
         run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
+        # On the four-vCPU software-rendered runner, the server and render
+        # threads share CPU with raster and chunk workers. Test one raster worker
+        # after the two-worker activation retry hit the unchanged total limit.
+        # Keep actual rendering, resolution, FPS cap, view/simulation distances,
+        # native clock, routes, physics and every deadline unchanged.
+        env:
+          LP_NUM_THREADS: '1'
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
+        run: |
+          # Bound and retain host pressure and native thread CPU counters. No
+          # command lines, environment, world data, or additional test inputs.
+          observation="$RUNNER_TEMP/modern-journey-runner.txt"
+          (
+            printf 'schema=1 interval_seconds=10 max_samples=468 available_processors=%s\n' "$(nproc)"
+            for ((sample=0; sample<468; sample++)); do
+              printf '\nsample=%s utc=%s\n' "$sample" "$(date -u +%FT%TZ)"
+              head -n 1 /proc/stat
+              cat /proc/loadavg
+              grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo
+              for resource in cpu memory io; do
+                if [[ -r /proc/pressure/$resource ]]; then
+                  printf 'pressure_%s\n' "$resource"
+                  cat "/proc/pressure/$resource"
+                fi
+              done
+              if [[ -r /sys/fs/cgroup/cpu.stat ]]; then
+                printf 'cgroup_cpu\n'
+                cat /sys/fs/cgroup/cpu.stat
+              fi
+              printf 'native_thread pid tid state cumulative_cpu_time name\n'
+              ps -eLo pid,tid,stat,time,comm --no-headers | awk '($5=="Render" || $5=="Server") && $6=="thread" && NF==6'
+              sleep 10
+            done
+          ) > "$observation" &
+          sampler=$!
+          finish_observation() {
+            status=$?
+            trap - EXIT
+            kill "$sampler" 2>/dev/null || true
+            wait "$sampler" 2>/dev/null || true
+            if [[ -s "$observation" ]]; then
+              mkdir -p build/modern-test-world/modern-evidence && cp "$observation" build/modern-test-world/modern-evidence/diagnostic-runner-pressure.txt || true
+            fi
+            exit "$status"
+          }
+          trap finish_observation EXIT
+          timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
       - name: Independently verify original frames, every paid leg and native reload evidence
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics
         if: always()
-        run: python tools/verify_modern_smoke.py --collect-only
+        run: |
+          python tools/verify_modern_smoke.py --collect-only
+          python tools/retain_native_observations.py --source addon/build/modern-test-world/logs/latest.log --output addon/build/modern-test-world/modern-evidence --profile rendered-journeys
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
@@ -207,7 +275,7 @@ jobs:
 
   rendered-coastal-ferry:
     if: ${{ !inputs.journeys_only }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
@@ -247,7 +315,7 @@ jobs:
 
   independent-modern-orders:
     if: ${{ !inputs.journeys_only }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false

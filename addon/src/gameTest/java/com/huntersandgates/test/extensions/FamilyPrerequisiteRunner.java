@@ -71,8 +71,11 @@ public final class FamilyPrerequisiteRunner {
         try{
             context.helper().assertTrue(context.actor().isAlive()&&!context.actor().isRemoved(),"Prerequisite owner remains present");
             if(index==plan.size()){
-                if(!nativeReady(context,context.ability())||!tacticalReady.test(context.ability())){
-                    context.helper().assertTrue(retries<20,"Dependent native action window did not become ready within 120 ticks: "+diagnostic(context.ability()));
+                boolean nativeWindow=nativeReady(context,context.ability());
+                boolean tacticalWindow=nativeWindow&&tacticalReady.test(context.ability());
+                if(!nativeWindow||!tacticalWindow){
+                    context.helper().assertTrue(retries<20,"Dependent native action window did not become ready within 120 ticks: "+diagnostic(context.ability())
+                            +(retries>=20?exhaustedObservation(retries,nativeWindow,tacticalWindow):""));
                     context.helper().runAfterDelay(6,()->step(index,retries+1));return;
                 }
                 complete.run();return;
@@ -90,6 +93,35 @@ public final class FamilyPrerequisiteRunner {
             if(error instanceof Error failure)throw failure;
             throw new IllegalStateException(error);
         }
+    }
+    /** One bounded failure-only observation; never repeat an admission or tactical callback. */
+    private String exhaustedObservation(int retries,boolean nativeWindow,boolean tacticalWindow){
+        try{
+            var actor=context.actor();var originalTarget=context.target();
+            var currentTarget=actor instanceof net.minecraft.world.entity.Mob mob?mob.getTarget():null;
+            long overworldClock=context.helper().getLevel().getServer().overworld().getGameTime();
+            long actorClock=actor.level().getGameTime();
+            String detail=" readiness_observation={scope=OBSERVATION_ONLY_NO_ACCEPTANCE retries="+retries
+                    +" native_ready="+nativeWindow+" tactical_invoked="+nativeWindow
+                    +" tactical_ready="+(nativeWindow?Boolean.toString(tacticalWindow):"not_invoked")
+                    +" sample_phase=after_predicates overworld_clock="+overworldClock+" actor_level_clock="+actorClock
+                    +" same_server_thread="+context.helper().getLevel().getServer().isSameThread()
+                    +" actor="+observedEntity(actor)+" original_target="+observedEntity(originalTarget)
+                    +" current_target="+observedEntity(currentTarget)
+                    +" current_is_original="+(originalTarget!=null&&currentTarget==originalTarget)+"}";
+            return detail.length()<=2048?detail:" readiness_observation_error=bounded_capture_overflow";
+        }catch(RuntimeException failure){
+            String name=failure.getClass().getName();
+            return " readiness_observation_error="+name.substring(0,Math.min(160,name.length()));
+        }
+    }
+    private String observedEntity(net.minecraft.world.entity.LivingEntity entity){
+        if(entity==null)return "none";
+        return "{uuid="+entity.getUUID()+" ticks="+entity.tickCount+" alive="+entity.isAlive()
+                +" removed="+entity.isRemoved()+" health="+entity.getHealth()
+                +" same_level="+(entity.level()==context.helper().getLevel())
+                +" no_ai="+(entity instanceof net.minecraft.world.entity.Mob mob?Boolean.toString(mob.isNoAi()):"not_mob")
+                +" position="+entity.position()+"}";
     }
     private String diagnostic(PowerCatalog.Ability ability){
         var actor=context.actor();

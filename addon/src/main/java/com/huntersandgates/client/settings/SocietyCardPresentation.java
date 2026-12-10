@@ -1,5 +1,7 @@
 package com.huntersandgates.client.settings;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
+
 import com.huntersandgates.society.network.SocietyView.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +18,7 @@ final class SocietyCardPresentation {
         if(card instanceof ItemPreview item)
             result.add("Item type: "+itemLine(item));
         else if(card instanceof QuotePreview quote){
-            result.add(String.format(java.util.Locale.ROOT,"Quoted cost: %,d gold · %d society days",quote.gold(),quote.days()));
+            result.add(String.format(java.util.Locale.ROOT,CurrencyClientLabels.text("Quoted cost: %,d Credits · %d society days"),quote.gold(),quote.days()));
             if(quote.subject()!=null)result.add((quote.recipeOutput()?"Recipe result preview: ":"Held input at quote: ")+itemLine(quote.subject()));
             if(quote.offhand()!=null)result.add("Off-hand at quote: "+itemLine(quote.offhand()));
             if(quote.subject()!=null||quote.offhand()!=null)

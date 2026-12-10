@@ -1,0 +1,273 @@
+name: Credits and Phase 4 payments
+
+on:
+  workflow_call:
+    inputs:
+      legacy_only:
+        description: 'Diagnostic selection of the complete original wallet/all-food job; default retains every currency job.'
+        type: boolean
+        required: false
+        default: false
+  workflow_dispatch:
+    inputs:
+      legacy_only:
+        description: 'Run only the entire unfiltered original-wallet/all-food native inventory; not complete currency acceptance.'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: currency-economy-${{ github.ref }}
+  cancel-in-progress: true
+
+# Only disposable development worlds load the optional external currency JAR.
+# This job cannot publish, activate a pack, update its delivery pins, or merge.
+jobs:
+  native-credits:
+    if: ${{ !inputs.legacy_only }}
+    name: native-credits (${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: lightman-with-society
+            args: ''
+            evidence_args: ''
+          - profile: lightman-without-society
+            args: '-PwithoutSociety=true'
+            evidence_args: ''
+          - profile: lightman-phase4-services
+            args: '-PcityRuntime=true -PtransportRuntime=true'
+            evidence_args: '--phase4'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify currency fixture and strict evidence tooling
+        run: python -m unittest discover -s tests -p 'test_currency*.py' -v
+      - name: Prepare verified external development dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_food_test.py
+      - name: Compile and test Credits accounting
+        working-directory: addon
+        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyTestsOnly=true -PcurrencyBackend=lightmanscurrency ${{ matrix.args }} build --max-workers=2
+      - name: Exercise the real bank, public commerce and private Gold separation
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx768m -PfullPackRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyTestsOnly=true -PcurrencyBackend=lightmanscurrency ${{ matrix.args }} runGameTestServer --max-workers=2
+      - name: Require every Credits test and exact native bank evidence
+        run: python tools/verify_currency_results.py --root . --xml addon/build/gametest-currency-world/gametest-results.xml --runtime addon/build/gametest-currency-world/currency-runtime.json ${{ matrix.evidence_args }} --source-sha "$GITHUB_SHA" --output 'test-results/currency/${{ matrix.profile }}.json'
+      - name: Require food transactions with the currency profile
+        run: python tools/verify_food_results.py native --root . --xml addon/build/gametest-currency-world/gametest-results.xml --source-sha "$GITHUB_SHA" --output 'test-results/currency/food-${{ matrix.profile }}.json'
+      - name: Summarize bounded native evidence
+        if: always()
+        run: python tools/food_ci_diagnostics.py --xml addon/build/gametest-currency-world/gametest-results.xml
+      - name: Upload currency compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: currency-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            test-results/currency/
+            addon/build/test-results/test/
+            addon/build/gametest-currency-world/gametest-results.xml
+            addon/build/gametest-currency-world/currency-runtime.json
+            addon/build/gametest-currency-world/food-runtime.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  rendered-credits:
+    if: ${{ !inputs.legacy_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install software rendering
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare exact client dependencies and isolated bank configuration
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_food_test.py
+      - name: Select Credits in the new-world screen, buy food, save, and rejoin
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx768m -PfullPackRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runFoodClientSmoke --max-workers=2
+      - name: Require bank debit, unchanged System Gold and rendered persistence
+        run: python tools/verify_food_results.py client --root . --evidence addon/build/food-client-test-world/food-evidence --currency-backend lightmanscurrency --source-sha "$GITHUB_SHA" --output test-results/currency/client.json
+      - name: Expose original captures for visual review
+        if: always()
+        run: python tools/food_ci_diagnostics.py --client addon/build/food-client-test-world/food-evidence
+      - name: Upload rendered Credits evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: currency-rendered-client-${{ github.sha }}
+          path: |
+            test-results/currency/client.json
+            addon/build/food-client-test-world/food-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  legacy-wallet-with-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          # Dependency/wrapper caches only; build outputs and native worlds
+          # remain fresh. The original complete command and all resource and
+          # execution bounds below remain unchanged.
+          cache: gradle
+          cache-dependency-path: |
+            addon/**/*.gradle
+            addon/gradle.properties
+            addon/gradle/wrapper/gradle-wrapper.properties
+            addon/*dependencies.lock.json
+            wukong-port-compile/**/*.gradle
+            pack.lock.json
+      - name: Prepare the actual bank, all nine food mods and original Phase 4 dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run unchanged Phase 4 native payments with the bank and all nine food mods installed
+        working-directory: addon
+        # This executes the full native inventory, not currencyTestsOnly.
+        # Match the existing complete-present gate's bounded native JVM policy.
+        # Keep every case and the original twenty-minute host deadline.
+        env:
+          JAVA_TOOL_OPTIONS: -Xmx4096m -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -XX:+ExitOnOutOfMemoryError
+        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2
+      - name: Require the original wallet, fractions and independent bank with the exact food stack
+        run: python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-food-world/gametest-results.xml --runtime addon/build/gametest-food-world/legacy-currency-runtime.json --source-sha "$GITHUB_SHA" --output test-results/currency/preserved-legacy.json
+      - name: Retain bounded original weapon-funds observations
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import os
+          def retain_weapon_funds(source, destination):
+              limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                        "retained_bytes": 256 * 1024, "retained_lines": 64}
+              report = {"source": str(source), "source_present": source.is_file(),
+                        "limits": limits, "source_bytes": 0, "scanned_bytes": 0,
+                        "matched_lines": 0, "retained_lines": 0, "retained_bytes": 0,
+                        "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,
+                        "partial_line_dropped": False, "scan_limit_reached": False}
+              if not source.is_file():
+                  return report
+              report["source_bytes"] = source.stat().st_size
+              retained = []
+              with source.open("rb") as stream:
+                  while report["scanned_bytes"] < min(report["source_bytes"], limits["scan_bytes"]):
+                      size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                      line = stream.readline(size)
+                      if not line:
+                          break
+                      report["scanned_bytes"] += len(line)
+                      matched = b"HG_NATIVE_WEAPON_FUNDS " in line or b"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE " in line
+                      oversized = len(line) > limits["line_bytes"]
+                      complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      while not complete and report["scanned_bytes"] < limits["scan_bytes"]:
+                          size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                          rest = stream.readline(size)
+                          if not rest:
+                              complete = True
+                              break
+                          oversized = True
+                          report["scanned_bytes"] += len(rest)
+                          complete = rest.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      if not complete:
+                          report["partial_line_dropped"] = True
+                          break
+                      if not matched:
+                          continue
+                      report["matched_lines"] += 1
+                      if oversized:
+                          report["oversized_matches_dropped"] += 1
+                      elif (report["retained_lines"] >= limits["retained_lines"]
+                            or report["retained_bytes"] + len(line) > limits["retained_bytes"]):
+                          report["capacity_matches_dropped"] += 1
+                      else:
+                          retained.append(line)
+                          report["retained_lines"] += 1
+                          report["retained_bytes"] += len(line)
+              report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"]
+              if retained:
+                  destination.write_bytes(b"".join(retained))
+              return report
+
+          destination = Path('test-results/currency/legacy-weapon-funds')
+          destination.mkdir(parents=True, exist_ok=True)
+          retention = retain_weapon_funds(
+              Path('addon/build/gametest-food-world/logs/latest.log'),
+              destination / 'weapon-funds-observations.log')
+          (destination / 'weapon-funds-retention.json').write_text(json.dumps({
+              'kind': 'bounded_native_weapon_funds_log_retention_v1',
+              'source_commit': os.environ['GITHUB_SHA'],
+              'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
+              'profiles': {'preserved-legacy': retention}}, indent=2) + '\n')
+          PY
+      - name: Retain bounded original native observations
+        if: always()
+        run: >-
+          python tools/retain_native_observations.py
+          --source addon/build/gametest-food-world/logs/latest.log
+          --output test-results/currency/legacy-native-observations
+          --profile preserved-legacy
+      - name: Upload original-wallet compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: currency-preserved-legacy-${{ github.sha }}
+          path: |
+            test-results/currency/preserved-legacy.json
+            test-results/currency/legacy-weapon-funds/
+            test-results/currency/legacy-native-observations/
+            addon/build/gametest-food-world/gametest-results.xml
+            addon/build/gametest-food-world/legacy-currency-runtime.json
+            addon/build/modern-native-evidence/full-treasury-npc-failure.json
+            addon/build/modern-native-evidence/full-treasury-player-failure.json
+            addon/build/modern-native-evidence/without-society-treasury-npc-failure.json
+            addon/build/modern-native-evidence/without-society-treasury-player-failure.json
+            addon/build/modern-native-evidence/other-treasury-npc-failure.json
+            addon/build/modern-native-evidence/other-treasury-player-failure.json
+            addon/build/modern-native-evidence/full-treasury-npc-damage-trace.json
+            addon/build/modern-native-evidence/without-society-treasury-npc-damage-trace.json
+            addon/build/modern-native-evidence/other-treasury-npc-damage-trace.json
+            addon/build/modern-native-evidence/*-arsenal-cast-observation.json
+            addon/build/modern-native-evidence/*-treasury-npc-rain-observation.json
+            addon/build/modern-native-evidence/*-osteoforge-mastery-observation.json
+            addon/build/modern-native-evidence/*-first-trial-arsenal-observation.json
+            addon/build/modern-native-evidence/gametest-food-world-airplane-route-observation.json
+          if-no-files-found: warn
+          retention-days: 14

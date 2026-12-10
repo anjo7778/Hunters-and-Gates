@@ -38,7 +38,7 @@ final class MunicipalWaterSupply {
     private static BarrelBlockEntity storage(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
         if(source==null||!source.municipalWaterSupplier()||!level.getServer().isSameThread())return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);
-        return MunicipalPowerService.bound(state,plan)&&plan.repairSupplier().filter(source::equals).isPresent()
+        return MunicipalPowerService.bound(state,plan)&&plan.repairSupplierAt(source.site()).filter(source::equals).isPresent()
                 ?MunicipalRepairSupply.storage(level,state,source):null;
     }
     /** Prefer the actual full rain collector. Frozen two-cauldron suppliers

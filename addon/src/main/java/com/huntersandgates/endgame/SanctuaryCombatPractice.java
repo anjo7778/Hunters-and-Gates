@@ -74,6 +74,12 @@ public final class SanctuaryCombatPractice {
 
     public static boolean active(ServerPlayer player){return ACTIVE.containsKey(player);}
     public static boolean admitting(Entity entity){return entity!=null&&entity==ADMITTING.get();}
+    /** Exact transient ownership, including join admission and deferred retirement.
+     * This does not grant melee permission; valid(session) remains authoritative. */
+    public static boolean ownsPracticeBody(Entity entity){
+        if(entity==null||!(entity.level() instanceof ServerLevel level)||level.getServer()==null||!level.getServer().isSameThread())return false;
+        return admitting(entity)||TARGETS.containsKey(entity)||RETIRING.containsKey(entity);
+    }
     private static boolean marked(Entity entity){return entity!=null&&entity.getPersistentData().getBoolean(TARGET_TAG);}
     private static Session session(Entity entity){
         return entity instanceof ServerPlayer player?ACTIVE.get(player):TARGETS.get(entity);

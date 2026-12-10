@@ -1,0 +1,87 @@
+{
+  "source_head": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+  "source_tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+  "original_native_case": {
+    "name": "huntersgates:npc_aegis_native_acquisition",
+    "seconds": 31.168,
+    "issues": [
+      {
+        "tag": "failure",
+        "message": "(8872685, -60, -2554675) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=aefbb186-a30a-4969-9ebe-90fd8f33d787 boss=966.181/5683.44 attacks=92 hits=83 damage=4717.255214691162 attackEvents=0 canceledAttacks=0 incomingEvents=83 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=3842 altarGeometryRecoveries=0 raidBody=566cdc95-45e9-408c-83b4-9187aee1482d health=616.30817 removed=null nativeBodyLoaded=true",
+        "text": ""
+      }
+    ]
+  },
+  "native_source_files": 3052,
+  "diagnostic_source_files": 3661,
+  "compiled_manifest_entries": 3378,
+  "source_hashes_all_match": true,
+  "compiled_manifests_equal": true,
+  "compiled_bytes_replayed_locally": false,
+  "upstream": {
+    "present": true,
+    "head": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+    "tree": "68af5a5c8242a70b8ba4bd7381f39143b4d7b47a",
+    "clean": true
+  },
+  "runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+  "original_verifier": {
+    "status": "rejected",
+    "type": "ValueError",
+    "message": "Native NPC acquisition did not pass"
+  },
+  "exact_observation_validations": [
+    {
+      "name": "Require bounded original target health and native damage observations",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/dev/shm/hg-diag-02934-ci-evidence/linux-15836447676/validator-replay/original-step-7.py\", line 8, in <module>\n    assert path.is_file() and not path.is_symlink(), 'Original NPC collection observation is missing or linked'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Original NPC collection observation is missing or linked\n",
+      "script_sha256": "502c93eea286617855e769d7333f2f9334c0644eb571a4b382446dc1b90ee434"
+    },
+    {
+      "name": "Require and retain exact original companion restoration observations",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Missing original companion restoration observation.\n",
+      "script_sha256": "ff362fd26c14166726d169670a190c50dd35b4ff60cba9a460ac833cf120406a"
+    },
+    {
+      "name": "Require and retain bounded original entrant combat observations",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/dev/shm/hg-diag-02934-ci-evidence/linux-15836447676/validator-replay/original-step-9.py\", line 5, in <module>\n    assert path.is_file() and not path.is_symlink(), 'Original entrant observation is missing or linked'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Original entrant observation is missing or linked\n",
+      "script_sha256": "69ef13d361f0ae5773d98b7c427112e5de53c07862a094626615e06e4fec2c12"
+    }
+  ],
+  "companion_receipt": {},
+  "entrant_observation": {},
+  "trace_summary": {},
+  "target_aggregates": null,
+  "full_acceptance": false,
+  "original_files": {
+    "source-manifest.json": {
+      "bytes": 1119759,
+      "sha256": "939028578fa0360092273855ec22cbe8c5b7489d165c6ec73590a0a3b15cd001"
+    },
+    "native.xml": {
+      "bytes": 802,
+      "sha256": "cbd79f16e5f3570bc15a572007eb71fd01548bf7ddaa878da27a1789c44f8d04"
+    },
+    "latest.scrubbed.log": {
+      "bytes": 191198,
+      "sha256": "058868ed18949422e17218128e5c25c997fcc3371b3ef4c81ea4ba1e883ae047"
+    },
+    "diagnostics.json": {
+      "bytes": 1213,
+      "sha256": "d6a4636dfda8371230b27b65974b8aba66ed1c45161be02f6704e1860199958d"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "4cd5964b0481a712a98ec4ec438d07599664e5213bc9f6c9c21229e1a13159bb"
+    },
+    "diagnostic-source-manifest.json": {
+      "bytes": 1167888,
+      "sha256": "7a6d120acca452f6eb5b8fabadbfd754d0469c49151a43ab4ddb478f64b64b5f"
+    }
+  }
+}

@@ -82,6 +82,57 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_frost_domain",
+      "family": "ice",
+      "name": "Hunter Winter Sovereignty",
+      "summary": "Frost Monarch: shatter hostile formations and deploy earned ice fortifications.",
+      "detail": "Requires authenticated Frost ownership and earned Master Ice. A seven-block field slows up to eight visible hostiles; three confirmed pulses shatter. Heat or escape resets exposure. Earn Guardians from nine domain outcomes across three opponents and three encounters, then Bastion from six guardian outcomes across three opponents and three encounters. Earned Bastion adds up to three attackable ice pillars: crossing hits spend pillar health, capped at eight damage and 75% per hit. Native costs and cooldowns apply. Fire, destruction, lost ownership or expiry ends protection; terrain stays intact.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "monarch_winter",
+          "radius": 7,
+          "damage": 1.5,
+          "amount": 8,
+          "duration_ticks": 180,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:slowness",
+          "amplifier": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_frost_manifestation",
+      "family": "ice",
+      "name": "Hunter Frost Monarch Manifestation",
+      "summary": "Frost Monarch: assume a winter mantle with an earned, attackable ice guardian.",
+      "detail": "Requires authenticated Frost ownership and earned Master Ice. A paid, finite mantle adds armor, movement, melee, knockback resistance and light resistance. After earning Guardians through real Winter combat, it also deploys one attackable 32-health ice guardian. Its bounded native hostile hits develop Bastion in the saved Ice portfolio. Fire interrupts its attacks and deals double native fire damage. Only loaded, supported, unoccupied ground can host the body. Death, lost eligibility or original cast expiry removes this source and its construct.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_frost",
+          "duration_ticks": 200,
+          "movement_speed": 0.2,
+          "attack_damage": 0.15,
+          "armor": 6,
+          "knockback_resistance": 0.35,
+          "resistance": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.integration.mca.mixin",
+  "plugin": "com.huntersandgates.integration.mca.mixin.McaPopulationMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["McaOwnedPopulationMixin"],
+  "injectors": {"defaultRequire": 1}
+}

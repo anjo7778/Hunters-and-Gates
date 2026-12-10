@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "review_only_original_entrant_native_charge_cadence",
+  "status": "frozen_component_pending_combined_review_and_hosted_qualification",
+  "original_source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "original_tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "approved_detour_base_tree": "0a5f2b89b0f06d68553cca825cea90431b42dea5",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_blob": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff",
+      "git_blob": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "bytes": 215830,
+      "sha256": "fc2a6bf92308fae9108969835536f4a9dada971583140d9de9ba67bc37c98368"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "base_blob": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+      "git_blob": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "bytes": 11646,
+      "sha256": "7f846fbacb84a64f74e284399eee55a1f0ff256e3a7694f4eb61f7a38d83136e"
+    },
+    {
+      "path": "tools/verify_npc_entrant_cadence.py",
+      "base_blob": null,
+      "git_blob": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37",
+      "bytes": 5827,
+      "sha256": "36971772cc8e93883dc9f5d7ace310cffc7301c2318760b85a8676dbe7db54d1"
+    },
+    {
+      "path": "tests/test_npc_entrant_cadence.py",
+      "base_blob": null,
+      "git_blob": "1cea68908a9ed4ee28e972185e4a9150feaff66a",
+      "bytes": 5042,
+      "sha256": "bba2210c9bd358b8ee4d8d69b07485ad48ef5e49b6364b86027b41de12c82162"
+    },
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "base_blob": "46501b2dc067d3c82a77a2d23e6249e11edaaceb",
+      "git_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "bytes": 35822,
+      "sha256": "b089f24042b613b7f80c36fa8ff80df5ca4108daaf2b71e999b690169ad45bf2"
+    }
+  ],
+  "semantic_operations": {
+    "java": "cb22a827e96f2692be8f2a7157d0bc0351086d1e",
+    "workflow": "5242b5df54f3476d6c3a9020dd148e2ea3d718a3"
+  },
+  "cadence_only_fixture_on_aa2": {
+    "before": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+    "after": "ffedbc2474ea15d0180b103463a74f639bfb7027"
+  },
+  "source_policy_change": {
+    "former": "Actual native full charge AND a fixture-imposed minimum20game-tick interval.",
+    "proposed": "Actual finite full getAttackStrengthScale(.5F)>=1 AND strictly later actual player-level native game tick; one unchanged Player.attack on the exact current eligible target.",
+    "old_cadence_preserved": false,
+    "explanation": "The20-tick throttle was introduced by this fixture; no donor gameplay admission requirement for it was established. Actual native charge remains authoritative without a hardcoded5-tick claim or cooldown reset.",
+    "admission_read": "The existing native charge read occurs once at the admission point, and its captured value is passed to the passive observer.",
+    "damage_boundary": "Charged attempts may legitimately cause no damage through ordinary native refusal/invulnerability. No hit=attempt assertion or native damage override is added."
+  },
+  "unchanged": [
+    "Original4000-tick custody bound, all native task/CLI/process/job budgets and two providers.",
+    "Exact existing player/current pendant+prerequisite frame/statistics; no equipment, stats, health, damage, effects or skill grants.",
+    "Sole-NPC original boss damage/kill; player support remains strictly after original death and original drop.",
+    "Current original finder target, native provenance and public-party authority; reach/LOS/core-clear and zero-player-core predicates.",
+    "All movement and detour code; no target priority, NPC target/AI, entity population, pickup or collector guard changes.",
+    "Actual same Player.attack invocation and native incoming/Post observation callbacks.",
+    "32KiB receipt,16row cap, existing listener lifecycle and final original custody authority."
+  ],
+  "all_attempt_observation": [
+    "Counts actual fully charged admitted calls before row truncation.",
+    "Compares captured admission tick with original player-level game time and checks strictly increasing observed native ticks.",
+    "Compares since-previous metadata with independently observed native interval.",
+    "Records finite charge extrema and actual first/last native game time, including omitted rows via aggregates.",
+    "Preserves separate actual native damage/hit counts; all may be zero for valid attempted actions."
+  ],
+  "independent_controls": {
+    "module": "tests/test_npc_entrant_cadence.py",
+    "methods": 8,
+    "purposes": [
+      "Native full-charge intervals below20 are permitted without requiring damage.",
+      "Zero attempts permit absent/null Gson charge extrema.",
+      "Partial charge cannot hide in omitted rows.",
+      "Repeated/regressed/foreign native ticks and impossible spans reject.",
+      "Retained partial/nonfinite charge and custody-bound violations reject.",
+      "More than one attempt per custody tick rejects.",
+      "Former20-tick policy cannot certify the new native cadence.",
+      "Missing final attempt or inconsistent consecutive interval rejects."
+    ]
+  },
+  "workflow": {
+    "base_blob": "46501b2dc067d3c82a77a2d23e6249e11edaaceb",
+    "candidate_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+    "exact_reverse": true,
+    "branch": "diagnostic/food-credits-npc-detour-native-cadence-20261204",
+    "explicit_changes": [
+      "Truthful combined name/branch.",
+      "Separate8cadence controls after unchanged detour controls.",
+      "Only source-specific20/200cadence policy expectations replaced; all target/equipment/native damage/4000 schema checks remain.",
+      "Two new verifier/test inputs included in source manifest."
+    ],
+    "observation_program_blob": "8b6d3e7264ae90c2294f873b09b86e6f2c2f4397",
+    "native_commands_unchanged": true,
+    "strict_custody_cli_unchanged": true,
+    "original_controls_unchanged": true,
+    "job_minutes": 30,
+    "read_only_permissions_unchanged": true
+  },
+  "evidence": {
+    "prior_windows_failure_record": "1f144a2ce12423192e5a316a0bfa791e193dee57",
+    "actual_spawn_receipt": "0ad0befe1c389c83d79e5b28b7c96cdf68060a37",
+    "actual_entrant_receipt": "3e96fd3c94cf54fb77d77f3eac26c4eb3ab789db",
+    "audit_binding": "7166cf4b038e46cdc993921486e03b2d5d19d98f",
+    "counterfactual_success_claim": false,
+    "missing191_attack_allocations_reconstructed": false
+  },
+  "validation": {
+    "exact_replacements_and_reverse_hashes": true,
+    "combined_fixture_independently_matches_original_agent": true,
+    "java_and_validator_static_review": "Original independently approved; final workflow/component review pending.",
+    "local_python_tests": false,
+    "java_compilation": false,
+    "native_execution": false,
+    "reason": "Executor unavailable. Root will publish one reviewed combined detour+cadence qualification; no standalone native run.",
+    "source_or_ref_mutation": false
+  },
+  "truthful_doc_paragraph": "The Windows custody trace showed ongoing native first_draft self-summoning after the original boss died. The same receipt recorded200charged entrant attacks under an extra20-tick throttle introduced by the fixture. This candidate removes that additional fixture throttle and uses the existing actual full native charge plus a strictly later native server game tick for the same current-hand Player.attack. It preserves the4000-tick custody bound, native damage/refusal behavior, actor and item authority, target provenance, spawned population and sole-NPC boss kill. It is a deliberate fixture-policy correction, not unchanged historical cadence or proof that the failed run would have passed. Source-specific diagnostic controls now distinguish admitted charged attempts from successful damage."
+}

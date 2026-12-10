@@ -1,0 +1,18 @@
+{
+  "original_filename": "latest.log",
+  "original_sha256": "e5ab60fc5e379df3baa41c6090db98ff565e0a7e2d7c58d336d5b381398a5629",
+  "excerpts": [
+    {
+      "kind": "bounded_causal_trace",
+      "start_line": 383,
+      "end_line": 383
+    },
+    {
+      "kind": "native_failure",
+      "test": "ruinlocksitsconeandcreditsonlyrealpostidentitycombat",
+      "start_line": 386,
+      "end_line": 408
+    }
+  ],
+  "excerpt_sha256": "5048f54e970d9ae6b92031b400464f4eefd989b7cdac0ccb8cb8e459b4e0b486"
+}

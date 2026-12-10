@@ -1,239 +1,176 @@
-"""Synthetic contract tests; these never claim that Minecraft ran or rendered."""
+"""Synthetic retirement reader controls; these never claim Minecraft execution."""
 from copy import deepcopy
 from pathlib import Path
 import json
-import hashlib
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from sans_menu_evidence import FLAGS, PAGES, PREFIX, RESTORED_CHECK, verify_colossus_menu
+from sans_menu_evidence import (CAPTURES, CHECKS, FLAGS, ID, PAGES, PREFIX, PREPARATION_CAPTURES,
+                                PREPARATION_CHECKS, PREPARATION_FLAGS, ZEROS, verify_retired_ability_denials)
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class SansMenuEvidenceTests(unittest.TestCase):
     def setUp(self):
-        self.good = json.loads((Path(__file__).parent / "fixtures/sans_colossus_menu.json").read_text(encoding="utf-8"))
-        for name, frame in self.good["screenshots"].items():
-            frame["sha256"] = hashlib.sha256(name.encode()).hexdigest()
+        self.good = json.loads((ROOT / "tests/fixtures/sans_colossus_menu.json").read_text())
+        self.catalog = json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_text())
 
     @staticmethod
-    def frame(result, suffix="roster"):
+    def row(result):
+        return result["family_retired_ability_denied"][ID]
+
+    @staticmethod
+    def frame(result, suffix="loadout"):
         return result["screenshots"][PREFIX + suffix]
 
     @classmethod
-    def view(cls, result, suffix="roster"):
-        return cls.frame(result, suffix)["family_screen"]
-
-    @classmethod
-    def acceptance(cls, result):
-        return cls.view(result, "reopened")["acceptance"]
+    def route(cls, result):
+        return cls.row(result)["hostile_boss"]["preparation_path"]
 
     def reject(self, mutate):
-        result = deepcopy(self.good)
-        mutate(result)
-        with self.assertRaisesRegex(ValueError, "Colossus menu"):
-            verify_colossus_menu(result)
+        changed = deepcopy(self.good); mutate(changed)
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            verify_retired_ability_denials(self.catalog, changed)
 
-    def test_complete_contract_passes_without_claiming_runtime_execution(self):
-        verify_colossus_menu(self.good)
+    def test_retired_root_has_only_its_strict_negative_evidence_contract(self):
+        import verify_client_smoke as client
+        self.assertNotIn(ID, client.GALLERY)
+        self.assertTrue(set(CAPTURES).issubset(client.REQUIRED))
+
+    def test_complete_negative_contract_passes_without_claiming_runtime_execution(self):
+        self.assertEqual(verify_retired_ability_denials(self.catalog, self.good), {ID})
         self.assertIn("Unit-test data only", self.good["synthetic_fixture"])
 
-    def test_all_four_tabs_and_dormant_and_reopened_frames_are_required(self):
-        for name in PAGES:
-            with self.subTest(name=name):
-                self.reject(lambda result: result["screenshots"].pop(name))
+    def test_exact_retirement_set_is_required(self):
+        self.reject(lambda r: r.pop("family_retired_ability_denied"))
+        self.reject(lambda r: r["family_retired_ability_denied"].update(gaster_blaster=self.row(r)))
+        self.reject(lambda r: self.row(r).update(reason="not tested"))
+        self.reject(lambda r: self.row(r).update(source_commit="stale"))
+        self.assertEqual(verify_retired_ability_denials({"abilities": []}, {}), set())
 
-    def test_only_the_production_screen_and_correct_tab_count(self):
-        for suffix in ("roster", "orders", "attacks", "recovery", "dormant", "reopened"):
-            with self.subTest(suffix=suffix):
-                self.reject(lambda result: self.frame(result, suffix).update(screen_class="test.FakeMenu"))
-                self.reject(lambda result: self.view(result, suffix).update(page="DEBUG"))
-                self.reject(lambda result: self.frame(result, suffix).pop("family_screen"))
-
-    def test_frame_source_and_gui_capture_context_are_required(self):
-        for field, value in (("construct_kind", -1), ("construct_kind", False),
-                             ("source_ability", "gaster_blaster"), ("viewpoint", "normal third-person")):
+    def test_retirement_never_substitutes_positive_cast_or_qualification_denial(self):
+        for field in ("family_native_casts", "family_gameplay", "family_render_audit", "family_native_qualification_denied"):
             with self.subTest(field=field):
-                self.reject(lambda result: self.frame(result).update({field: value}))
+                self.reject(lambda r: r.setdefault(field, {}).update({ID: {}}))
 
-    def test_different_pages_cannot_reuse_a_framebuffer(self):
-        self.reject(lambda result: self.frame(result, "orders").update(sha256=self.frame(result)["sha256"]))
-        self.reject(lambda result: self.frame(result, "orders").update(sha256="unverified"))
-
-    def test_frames_must_be_distinct_positive_and_in_capture_order(self):
-        for value in (0, -1, True, float("nan"), 110, 2**31):
-            with self.subTest(value=value):
-                self.reject(lambda result: self.frame(result, "attacks").update(render_frame=value))
-        self.reject(lambda result: self.frame(result, "reopened").update(render_frame=101))
-        self.reject(lambda result: result.update(rendered_frames=149))
-        self.reject(lambda result: result.pop("rendered_frames"))
-
-    def test_packet_sequence_must_be_actual_bounded_integer(self):
-        for value in (None, True, -1, 1.5, 2**31):
-            with self.subTest(value=value):
-                self.reject(lambda result: self.view(result).update(packet_sequence=value))
-        for value in (None, True, 0, -1, 1.5, 33):
-            with self.subTest(session=value):
-                self.reject(lambda result: self.view(result).update(packet_session=value))
-
-    def test_capacity_selection_and_count_cannot_be_invented(self):
-        for field, value in (("capacity", 3), ("capacity", True), ("active", 2),
-                             ("active", True), ("selected", 1), ("selected", False)):
-            with self.subTest(field=field, value=value):
-                self.reject(lambda result: self.view(result).update({field: value}))
-        for suffix in ("dormant", "reopened"):
-            with self.subTest(suffix=suffix):
-                self.reject(lambda result: self.view(result, suffix).update(selected=0))
-
-    def test_slot_order_health_and_readiness_are_validated(self):
-        for index, field, value in ((0, "slot", 2), (1, "slot", True),
-                                   (0, "health_bps", 10001), (0, "health_bps", -1), (0, "health_bps", 0),
-                                   (1, "health_bps", True), (1, "health_bps", -2),
-                                   (0, "active", False), (0, "orders", False),
-                                   (1, "active", True), (1, "orders", True),
-                                   (0, "phase", ""), (0, "phase", "x" * 65)):
-            with self.subTest(index=index, field=field, value=value):
-                self.reject(lambda result: self.view(result)["slots"][index].update({field: value}))
-        self.reject(lambda result: self.view(result)["slots"].pop())
-
-    def test_locked_slot_cannot_disclose_health_or_become_actionable(self):
-        for field, value in (("health_bps", 10000), ("active", True),
-                             ("orders", True), ("phase", "Dormant")):
-            with self.subTest(field=field):
-                self.reject(lambda result: self.view(result)["slots"][2].update({field: value}))
-
-    def test_usable_screen_dimensions_are_required(self):
-        for field, value in (("gui_width", 267), ("gui_height", 177),
-                             ("gui_width", True), ("gui_height", float("inf"))):
-            with self.subTest(field=field, value=value):
-                self.reject(lambda result: self.view(result).update({field: value}))
-
-    def test_visible_widget_geometry_must_fit_without_overlap(self):
-        for field, value in (("x", -1), ("y", -1), ("width", 500),
-                             ("height", 0), ("x", float("nan")), ("width", True)):
-            with self.subTest(field=field, value=value):
-                self.reject(lambda result: self.view(result)["widgets"][0].update({field: value}))
-        self.reject(lambda result: self.view(result)["widgets"][1].update(x=14))
-
-    def test_hidden_missing_or_unbounded_controls_do_not_pass(self):
-        self.reject(lambda result: self.view(result)["widgets"][0].update(visible=False))
-        self.reject(lambda result: self.view(result)["widgets"].pop())
-        self.reject(lambda result: self.view(result).update(widgets=self.view(result)["widgets"] * 3))
-        self.reject(lambda result: self.view(result)["widgets"][0].update(label="x" * 161))
-        self.reject(lambda result: self.view(result)["widgets"][0].update(active="false"))
-        self.reject(lambda result: self.view(result)["widgets"][0].update(visible=1))
-
-    def test_selected_tabs_and_locked_or_selected_roster_buttons_are_disabled(self):
-        for suffix, label in (("roster", "Roster"), ("orders", "Orders"),
-                              ("attacks", "Attacks"), ("recovery", "Recovery"),
-                              ("roster", "Colossus 3: Locked"),
-                              ("dormant", "Selected 2: Dormant / 55% HP")):
-            with self.subTest(suffix=suffix, label=label):
-                def mutate(result):
-                    next(widget for widget in self.view(result, suffix)["widgets"] if widget["label"] == label)["active"] = True
-                self.reject(mutate)
-
-    def test_roster_text_must_match_its_actual_slot_health_and_state(self):
-        self.reject(lambda result: self.view(result)["widgets"][4].update(label="Selected 1: follow / 100% HP"))
-        self.reject(lambda result: self.view(result, "dormant")["widgets"][5].update(label="Selected 2: follow / 55% HP"))
-
-    def test_live_orders_and_physical_attacks_must_be_ready_with_beam_disabled(self):
-        for suffix, label, active in (("orders", "Hold", False), ("orders", "Dismiss Colossus", False),
-                                      ("attacks", "Claw", False), ("attacks", "Gaster beam (4% mana)", True)):
-            with self.subTest(suffix=suffix, label=label):
-                def mutate(result):
-                    next(widget for widget in self.view(result, suffix)["widgets"] if widget["label"] == label)["active"] = active
-                self.reject(mutate)
-
-    def test_settings_are_canonical_bounded_and_acknowledged(self):
-        for value in (None, "", "future:1", "1:0:1:91:NORMAL:DISABLED", "1:0:1:025:NORMAL:DISABLED", "x" * 81):
-            with self.subTest(value=value):
-                self.reject(lambda result: self.view(result).update(baseline=value, draft=value))
-        self.reject(lambda result: self.view(result).update(draft="1:1:1:25:NORMAL:DISABLED"))
-
-    def test_reopened_settings_match_the_saved_change(self):
-        self.reject(lambda result: self.acceptance(result).update(saved_settings="1:0:1:25:NORMAL:DISABLED"))
-        self.reject(lambda result: self.acceptance(result).update(initial_settings=self.acceptance(result)["saved_settings"]))
-        self.reject(lambda result: self.acceptance(result).update(initial_settings="1:1:1:25:NORMAL:DISABLED"))
-
-    def test_each_real_interaction_and_rejection_is_mandatory(self):
-        for flag in FLAGS:
-            for value in (False, "true", 1, None):
-                with self.subTest(flag=flag, value=value):
-                    self.reject(lambda result: self.acceptance(result).update({flag: value}))
-            with self.subTest(flag=flag, missing=True):
-                self.reject(lambda result: self.acceptance(result).pop(flag))
-
-    def test_real_responses_require_matching_request_and_session_identities(self):
-        for field, value in (("request_sequence", 0), ("response_sequence", 9),
-                             ("request_session", 0), ("response_session", 2),
-                             ("success", "true"), ("message", "x" * 161),
-                             ("selected", True), ("active", False)):
-            with self.subTest(field=field):
-                self.reject(lambda result: self.acceptance(result)["responses"][0].update({field: value}))
-
-    def test_each_required_action_and_its_actual_outcome_are_observed(self):
-        for index in range(12):
-            with self.subTest(index=index):
-                self.reject(lambda result: self.acceptance(result)["responses"].pop(index))
-                self.reject(lambda result: self.acceptance(result)["responses"][index].update(action="REFRESH_WRONG"))
-                self.reject(lambda result: self.acceptance(result)["responses"][index].update(success=not self.acceptance(result)["responses"][index]["success"]))
-        self.reject(lambda result: self.acceptance(result)["responses"].append(deepcopy(self.acceptance(result)["responses"][0])))
-        self.reject(lambda result: self.acceptance(result)["responses"][1].update(message="Order refused"))
-        self.reject(lambda result: self.acceptance(result)["responses"][7].update(active=1))
-
-    def test_replay_must_reference_a_real_prior_accepted_request(self):
-        self.reject(lambda result: self.acceptance(result)["responses"][9].update(request_sequence=99, response_sequence=99))
-        self.reject(lambda result: self.acceptance(result)["responses"][9].update(request_session=3, response_session=3))
-
-    def test_packets_cannot_be_assembled_from_out_of_order_cases(self):
-        def reorder(result):
-            rows = self.acceptance(result)["responses"]
-            rows[6], rows[7] = rows[7], rows[6]
-            for index in (6, 7):
-                rows[index]["request_sequence"] = rows[index]["response_sequence"] = index - 5
-        self.reject(reorder)
-
-    def test_foreign_token_silence_and_three_command_opens_are_required(self):
-        for field, value in (("foreign_reply_count", 1), ("foreign_reply_count", False),
-                             ("command_opens", 2), ("command_opens", True), ("command_opens", 33)):
-            with self.subTest(field=field, value=value):
-                self.reject(lambda result: self.acceptance(result).update({field: value}))
-
-    def test_frames_and_action_receipts_must_bind_to_passive_received_packets(self):
-        self.reject(lambda result: self.acceptance(result).pop("received_states"))
-        self.reject(lambda result: self.view(result, "dormant").update(packet_sequence=999))
-        self.reject(lambda result: self.view(result, "reopened").update(packet_session=1))
-        self.reject(lambda result: self.acceptance(result)["received_states"][0].update(open=False))
-        self.reject(lambda result: self.acceptance(result)["received_states"].append(deepcopy(self.acceptance(result)["received_states"][0])))
-        def drop_apply(result):
-            states = self.acceptance(result)["received_states"]
-            states[:] = [row for row in states if row["message"] != "Recovery preferences saved."]
-        self.reject(drop_apply)
-
-    def test_two_distinct_source_and_payment_identities_are_required(self):
-        for field in ("source_uuids", "receipt_ids"):
-            for value in ([], ["not-an-id", "also-invalid"], [None, None],
-                          ["11111111-1111-4111-8111-111111111111"] * 2,
-                          ["00000000-0000-0000-0000-000000000000", "22222222-2222-4222-8222-222222222222"]):
+    def test_all_actual_refusal_preservation_and_lifecycle_flags_are_required(self):
+        for field in FLAGS:
+            for value in (False, 1, None):
                 with self.subTest(field=field, value=value):
-                    self.reject(lambda result: self.acceptance(result).update({field: value}))
-        self.reject(lambda result: self.acceptance(result).update(receipt_ids=self.acceptance(result)["source_uuids"]))
+                    self.reject(lambda r: self.row(r).update({field: value}))
+        self.reject(lambda r: self.row(r).update(cooldown_started=True))
 
-    def test_each_source_requires_the_exact_rounded_native_payment(self):
-        for value in ([180], [0, 180], [179, 180], [180, 181], [180.0, 180], [True, 180]):
-            with self.subTest(value=value):
-                self.reject(lambda result: self.acceptance(result).update(paid_amounts=value))
-        for value in (0, -1, True, "1000", float("nan"), float("inf"), 10**400):
-            with self.subTest(value=value):
-                self.reject(lambda result: self.acceptance(result).update(native_max_mana=value))
-        result = deepcopy(self.good)
-        self.acceptance(result).update(native_max_mana=1001, paid_amounts=[181, 181])
-        verify_colossus_menu(result)
+    def test_no_payment_source_effect_or_reopened_activity_is_accepted(self):
+        for field in ZEROS:
+            for value in (1, False, None):
+                with self.subTest(field=field, value=value):
+                    self.reject(lambda r: self.row(r).update({field: value}))
+        for field, value in (("mana_before", 0), ("mana_after", 999), ("mana_after", float("nan")), ("mana_before", True)):
+            with self.subTest(field=field):
+                self.reject(lambda r: self.row(r).update({field: value}))
 
-    def test_fixture_cleanup_is_required(self):
-        self.reject(lambda result: result["checks"].remove(RESTORED_CHECK))
+    def test_real_stale_packet_and_no_screen_interval_are_required(self):
+        for field, value in (("request_count", 0), ("request_count", 2), ("request_count", True), ("request_tick", -1),
+                             ("observed_tick", 119), ("no_screen_frames", 2), ("request_token", "fake")):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r: self.row(r).update({field: value}))
+        self.reject(lambda r: self.frame(r, "world")["family_phase"].update(native_request_observed=False))
+        self.reject(lambda r: self.frame(r, "world")["family_phase"].update(active_player_summons=1))
+        self.reject(lambda r: self.frame(r, "world").update(screen_class="test.Menu"))
 
+    def test_legacy_data_and_native_state_hashes_must_survive_exactly(self):
+        for field in ("reopened_roster_sha256", "reopened_settings_sha256", "progression_after_sha256", "inventory_after_sha256"):
+            with self.subTest(field=field):
+                self.reject(lambda r: self.row(r).update({field: "0" * 64}))
+        self.reject(lambda r: self.row(r).update(saved_owner_uuid="44444444-4444-4444-8444-444444444444"))
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_every_other_root_is_preserved_and_the_removed_root_is_hidden(self):
+        self.reject(lambda r: self.row(r)["visible_root_ids"].pop())
+        self.reject(lambda r: self.row(r)["visible_root_ids"].append(ID))
+        self.reject(lambda r: self.frame(r)["family_screen"]["registered_root_ids"].pop())
+        self.reject(lambda r: self.frame(r)["family_screen"]["widget_labels"].append("Colossus management"))
+        self.reject(lambda r: self.frame(r, "refinements")["family_screen"]["widget_labels"].remove("Armor: OFF"))
+        self.reject(lambda r: self.frame(r, "refinements")["family_screen"]["widget_labels"].remove("Release refinements"))
+
+    def test_real_production_pages_and_ordered_owner_barrier_are_required(self):
+        for suffix in ("loadout", "refinements"):
+            with self.subTest(suffix=suffix):
+                self.reject(lambda r: self.frame(r, suffix).update(screen_class="test.FakeMenu"))
+                self.reject(lambda r: self.frame(r, suffix).update(construct_kind=-1))
+                self.reject(lambda r: self.frame(r, suffix)["family_screen"].update(ordered_owner_menu_received=False))
+                self.reject(lambda r: self.frame(r, suffix)["family_screen"].update(retired_menu_opened=True))
+
+    def test_all_original_and_preparation_frames_are_mandatory(self):
+        for name in CAPTURES:
+            with self.subTest(name=name):
+                self.reject(lambda r: r["screenshots"].pop(name))
+                self.reject(lambda r: r["screenshots"][name].update(sha256="unverified"))
+        self.reject(lambda r: self.frame(r, "refinements").update(sha256=self.frame(r)["sha256"]))
+        self.reject(lambda r: self.frame(r, "refinements").update(render_frame=200))
+        self.reject(lambda r: r.update(rendered_frames=209))
+        self.reject(lambda r: r.update(world_frames=179))
+
+    def test_hostile_shared_rig_still_requires_live_production_session(self):
+        for field, value in (("native_session_live", False), ("boss_survived", False), ("certificate_earned", True),
+                             ("trial_abandoned", False), ("fixture_restored", False), ("source", ID)):
+            with self.subTest(field=field):
+                self.reject(lambda r: self.row(r)["hostile_boss"].update({field: value}))
+        self.reject(lambda r: r["family_render_audit"].pop("sans_judgment_trial"))
+        self.reject(lambda r: self.frame(r, "hostile_boss")["family_phase"].update(render_source=ID))
+        self.reject(lambda r: self.frame(r, "hostile_boss")["family_phase"].update(boss_uuid=self.row(r)["owner_uuid"]))
+        self.reject(lambda r: self.frame(r, "hostile_boss")["family_phase"].update(seeded_checkpoint=0))
+
+    def test_native_selection_preparation_requires_real_input_and_original_owner(self):
+        self.reject(lambda r: self.row(r)["hostile_boss"].pop("preparation_path"))
+        for field in PREPARATION_FLAGS:
+            for value in (False, 1, None):
+                with self.subTest(field=field, value=value):
+                    self.reject(lambda r: self.route(r).update({field: value}))
+        for field, value in (("owner_uuid", "44444444-4444-4444-8444-444444444444"),
+                             ("native_finished", True), ("certificate_earned", True),
+                             ("choice_input", "direct native packet"), ("hall_entry_input", "server Hall invocation"),
+                             ("native_choice_count", 1), ("native_choice_count", True)):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r: self.route(r).update({field: value}))
+
+    def test_preparation_cannot_award_or_rewrite_native_progression(self):
+        for field, value in (("native_points_before", 0), ("native_points_after", 999), ("native_points_after", float("nan")),
+                             ("native_job_before", False), ("native_job_after", 1), ("native_claims_after", 1),
+                             ("progression_after_sha256", "0" * 64), ("trial_after_sha256", "0" * 64)):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r: self.route(r).update({field: value}))
+
+    def test_ordinary_preparation_must_span_native_reopen_cadence_and_real_frames(self):
+        for field, value in (("native_reopen_interval_ticks", 20), ("ordinary_player_tick_end", 440),
+                             ("ordinary_player_tick_start", -1), ("ordinary_world_frames", 2),
+                             ("ordinary_first_audit_frame", 110), ("ordinary_last_audit_frame", 119),
+                             ("native_choice_audit_frames", [110, 110]), ("native_choice_audit_frames", [110, 280])):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r: self.route(r).update({field: value}))
+
+    def test_preparation_cannot_substitute_or_reorder_native_screens(self):
+        for name in PREPARATION_CAPTURES:
+            with self.subTest(name=name):
+                self.reject(lambda r: r["screenshots"][name].update(screen_class="test.ProxySelection"))
+                self.reject(lambda r: r["screenshots"][name]["family_screen"].update(certificate_earned=True))
+                self.reject(lambda r: r["screenshots"][name]["family_screen"].update(native_choice_count=2))
+        self.reject(lambda r: self.frame(r, "native_selection")["family_screen"].update(choice_identity="other:vessel"))
+        self.reject(lambda r: self.frame(r, "native_selection_return")["family_screen"].update(choice_active=False))
+        self.reject(lambda r: self.frame(r, "trial_preparation")["family_screen"]["widget_labels"].remove("Vessel selection"))
+        self.reject(lambda r: self.frame(r, "native_selection_return").update(render_frame=225))
+        self.reject(lambda r: self.frame(r, "native_selection").update(sha256=self.frame(r)["sha256"]))
+        self.reject(lambda r: self.frame(r, "trial_preparation").update(sha256=self.frame(r, "native_selection")["sha256"]))
+        self.reject(lambda r: self.frame(r, "trial_preparation").update(family_screen=None))
+        self.reject(lambda r: r["checks"].insert(r["checks"].index(PREPARATION_CHECKS[0]), r["checks"].pop(r["checks"].index(PREPARATION_CHECKS[-1]))))
+
+    def test_returned_native_selection_may_retain_its_original_unchanged_image(self):
+        self.frame(self.good, "native_selection_return")["sha256"] = self.frame(self.good, "native_selection")["sha256"]
+        self.assertEqual(verify_retired_ability_denials(self.catalog, self.good), {ID})
+
+    def test_save_rejoin_cannot_be_skipped_or_reordered(self):
+        for check in CHECKS:
+            with self.subTest(check=check):
+                self.reject(lambda r: r["checks"].remove(check))
+        self.reject(lambda r: r["checks"].reverse())

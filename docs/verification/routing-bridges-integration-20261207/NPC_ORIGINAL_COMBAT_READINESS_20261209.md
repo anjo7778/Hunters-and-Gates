@@ -1,0 +1,13 @@
+# Original post-boss combat readiness
+
+The required d804 Linux workshop preflight failed the unchanged 4,000-tick post-discovery bound. Original native ledger bytes prove that its authentic ward was used only 183 ticks before the deadline, while the original completion observation requires more than 220 ticks. Its actual boss defeat, core discovery, original NPC ownership, native use and ledger restoration remain observed successes inside that failed run; they do not qualify the whole acquisition.
+
+The fixture now directs its existing boss target only while the original native altar window is open. Outside that window, the native helper can select and fight its own defensive target. Native AI, statistics, attack cadence, hurt immunity and the original combat bounds are unchanged.
+
+Six fresh local acquisitions passed this change, but the seventh exposed a second concrete stall. The helper chased the same original hallway hostile for 2,260 observations while that exact loaded body was outside entity-ticking chunks. The original player guard correctly refused attacks outside the original lair. That failed world and all original observations are preserved.
+
+Post-boss fixture readiness now retains only the current original helper chunk and, when existing identity observations prove its original hostile provenance, the current native target chunk. It uses the existing ticket owner, eviction and sixteen-ticket limit, and still waits for actual native entity-ticking observations. It does not widen player attack scope, clear a native target, change body state, scan additional enemies or alter the original deadline. Passive bounded custody snapshots also retain actual home-body ward and native ledger timing for future failures.
+
+The exact implementation at 715d54f4318154028844a05b0348219c0e27cb26 passes eight fresh local original acquisitions, the original clean-source CLI reader and independent module reader on every original world. All 97 original offline NPC controls pass, including eight native JDK ground-helper probes. The new explicit chunk-addition log was not exercised in those eight local worlds; these results alone do not establish coverage of the uncommon hallway readiness case. The original Linux/Windows baseline/modern hosted cohort and complete combined-source acceptance remain pending.
+
+Discarded jump and movement-observer experiments are fully reverted. The shipped change contains no extra movement tick, jump input or movement mixin. Original source-gate unloading, native motion, entity identity, three-metre player reach, lair boundary, provenance, NoAI/statistics, core custody, real ward use/resale, 10,000 combat ticks, 400 helper attacks and 4,000 post-discovery ticks remain required.

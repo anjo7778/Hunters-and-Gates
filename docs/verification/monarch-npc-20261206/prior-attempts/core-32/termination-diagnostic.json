@@ -1,0 +1,25 @@
+{
+  "native_process_exit": 137,
+  "fresh_xml_present": false,
+  "source_stable": true,
+  "last_observed_progress": {
+    "+": 875,
+    "X": 0,
+    "unfinished": 174
+  },
+  "full_native_acceptance": false,
+  "cause": "Process killed; reason not yet proven from available host evidence.",
+  "original_gradle_log_sha256": "b44a6a09ed22e61267b813d86c6bbb2ec7f31b2364700611d4613d7a3ed546e9",
+  "partial_native_log_sha256": "36cafd7420a68644f7e4ae7440c2d53ebc7626bcfc313032995ecfc40b3060ee",
+  "host_observations": {
+    "cgroup_memory_events_available": false,
+    "cgroup_path": "0::/",
+    "cross_session_process_visibility": false,
+    "cleanup_performed": false,
+    "native_ergonomic_max_heap_bytes": 2613051392,
+    "visible_processors": 9,
+    "native_parallel_gc_threads": 8,
+    "gradle_project_max_heap": "2G",
+    "available_memory_after_termination_mib": 3023
+  }
+}

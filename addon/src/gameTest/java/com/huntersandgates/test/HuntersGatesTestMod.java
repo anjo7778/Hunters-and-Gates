@@ -42,6 +42,7 @@ public final class HuntersGatesTestMod {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> SlrAddonRuntimeProof.verify("native-server"));
         event.enqueueWork(() -> HunterAbilityRegistry.register(
                 HunterAbility.instant(ResourceLocation.fromNamespaceAndPath(MOD_ID, CONTRACT_PATH),
                         CONTRACT_NAME, "Checks the native skill contract", "Test-only executor",

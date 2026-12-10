@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "base_source": "144d9335d152a938d8c1fbe82a306f029887f500",
+  "base_tree": "ef20120389de58ae6bf19773878c7c7fa59004c5",
+  "review_tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/FirstTrialArsenalObservation.java",
+      "blob": "c650ee39073bd600ce5bb90e9c3e2a0ab870681c",
+      "sha256": "32b19a40d354292951a30318667d8a1e80af210f31557cbf86643464e54df605",
+      "bytes": 14686,
+      "base_blob": null,
+      "base_sha256": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/JudgmentRoomReachabilityGameTests.java",
+      "blob": "ac378432cb3f2e4deee59e66e0da682fc675e247",
+      "sha256": "2ec7161292c89ca539d2d4a2eb6665781b7c32af3bd284bb6b253d494ed74e4e",
+      "bytes": 42452,
+      "base_blob": "79b361402d854d25f85cee4dcc82c0db08a21841",
+      "base_sha256": "0081cccbacc186e7d423f22875a3323c2607673f966e7a6ca22521728156f058"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java",
+      "blob": "5eec87324e8dcf12b38d7c91c2e8e9415c853e66",
+      "sha256": "c0fcdcf0c86be3cb8a000cc45fc863547524f9d18008b58dae8d5be31d7371a8",
+      "bytes": 26501,
+      "base_blob": "dae36f73f7a05004d1cc20477768d9a88b018806",
+      "base_sha256": "413b6b58c50781883369b4e2b0b87936330fb671bfd44d0d3c309541ec5c8902"
+    },
+    {
+      "path": ".github/workflows/food-credits-legacy-qualification.yml",
+      "blob": "bf26d2b92e72a74190862f1549ca7d95d5fe2daf",
+      "sha256": "7efd264d47b24cafcea64cff3642b1fb110774243455651b8b7599143f070b83",
+      "bytes": 24693,
+      "base_blob": null,
+      "base_sha256": null
+    }
+  ],
+  "patch": {
+    "bytes": 47083,
+    "sha256": "cf679fba1038403e9fde601f35c4f9d8ff35f5ee006608ed539389f5440c5e00"
+  },
+  "native_execution_performed": false,
+  "refs_mutated": false,
+  "commit_created": false,
+  "final_small_observer_delta_compiled": false
+}

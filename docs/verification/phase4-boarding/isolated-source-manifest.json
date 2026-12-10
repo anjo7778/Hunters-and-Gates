@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "kind": "review_only_isolated_native_boarding_protocol_union",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_working_tree": "7e01ec3bae412670fc0a725f9fea491aeb8ab607",
+  "review_tree": "f093bb454912dd7f53a7887e6584472a31531f15",
+  "donor_production_commit": "65d923ce7fd6adbd67a650cd611aa0bcd96c400c",
+  "donor_parent": "3961cecabd230b45432d58e2836b16fb8a6d1f77",
+  "donor_tree": "72f5111a25ed62df60c7a827cce2dbb95898a807",
+  "source_scope": "Eight isolated production/resource deltas, four-case JVM regression, and a semantic union of original native train assertions only.",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "mode": "100644",
+      "base_blob": "6526b368a431263c70acfcdd81408414da867c90",
+      "donor_parent_blob": "dc9b774ab2232faff0b0d792ce96946b839a46f6",
+      "donor_candidate_blob": "c78365de21774ea465de8c541019fcf2f63ece35",
+      "proposed_blob": "578d00dda19b496efa219b1871071d6ed1d84173",
+      "bytes": 30398,
+      "sha256": "7670ae583756c7a43a4076451230456adb22eefe7c03b2f4f110fbdcec63669a",
+      "scope": "semantic union of original native train assertions plus root-reviewed test-order correction; preserve all current AIR observation bytes"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+      "mode": "100644",
+      "base_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "donor_parent_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "donor_candidate_blob": "99600a01cc8d13634f51f2ed4f43ae3cec23ca44",
+      "proposed_blob": "99600a01cc8d13634f51f2ed4f43ae3cec23ca44",
+      "bytes": 9992,
+      "sha256": "3aadda3e6ff0133c61d966891fdc69bd5fc7abb7465cbc1d56b5ad53cac734e6",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeMountRevocation.java",
+      "mode": "100644",
+      "base_blob": null,
+      "donor_parent_blob": null,
+      "donor_candidate_blob": "38462756d9786c1fe2e73556e6f1768232d18051",
+      "proposed_blob": "38462756d9786c1fe2e73556e6f1768232d18051",
+      "bytes": 649,
+      "sha256": "a40e7def21ddecb1398af73a2e39fe12664ec98b9113df469b4046ca1a6ce079",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClientClock.java",
+      "mode": "100644",
+      "base_blob": "2c5396eae171aa866233415af5baae5d4ffc34b1",
+      "donor_parent_blob": "2c5396eae171aa866233415af5baae5d4ffc34b1",
+      "donor_candidate_blob": "248ee2de1f991618088d98da6075adc36267a6c6",
+      "proposed_blob": "248ee2de1f991618088d98da6075adc36267a6c6",
+      "bytes": 1968,
+      "sha256": "5a251eb3e96b5b3f04a4e88635f45e37b970c30ea0ea8e903c659b6521984718",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java",
+      "mode": "100644",
+      "base_blob": "15587756fc00671e14f5510018c749f076b7b2f5",
+      "donor_parent_blob": "15587756fc00671e14f5510018c749f076b7b2f5",
+      "donor_candidate_blob": "b9be6ffae6c5997824d01e643d895f432abbd769",
+      "proposed_blob": "b9be6ffae6c5997824d01e643d895f432abbd769",
+      "bytes": 2307,
+      "sha256": "40f84509d2b7568ac999394f904c2aecfc23f60ff83c12ebbcb8e21f714de4cf",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java",
+      "mode": "100644",
+      "base_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202",
+      "donor_parent_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202",
+      "donor_candidate_blob": "76e8abb7fc1bc643b2422647623acca755c2dcce",
+      "proposed_blob": "76e8abb7fc1bc643b2422647623acca755c2dcce",
+      "bytes": 3496,
+      "sha256": "e797f3bad08d23dc974c305e76dac5e1ef10a7f152cd9bec137b52d3482d3896",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientBoardingMixin.java",
+      "mode": "100644",
+      "base_blob": null,
+      "donor_parent_blob": null,
+      "donor_candidate_blob": "3010fad8e001083c9c93fe3e4393979ba2c46c61",
+      "proposed_blob": "3010fad8e001083c9c93fe3e4393979ba2c46c61",
+      "bytes": 2087,
+      "sha256": "5a4daca208bbbe1ecd6d84735aad24368f8670489616d9a5866fc5ec8eac427e",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java",
+      "mode": "100644",
+      "base_blob": "1eecc9c5427dac0259201e81a7f231ae286212b2",
+      "donor_parent_blob": "1eecc9c5427dac0259201e81a7f231ae286212b2",
+      "donor_candidate_blob": "ad7f1a4496c4ce218a542e6827afdef73b295d74",
+      "proposed_blob": "ad7f1a4496c4ce218a542e6827afdef73b295d74",
+      "bytes": 571,
+      "sha256": "c3f56a1cefb0896b3f76761343c5a082c3db5c4943b5afd6508226856ce05de2",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/main/resources/huntersgates.transport.mixins.json",
+      "mode": "100644",
+      "base_blob": "fd20b5a9708895a95b427c21355733dbeeba240b",
+      "donor_parent_blob": "fd20b5a9708895a95b427c21355733dbeeba240b",
+      "donor_candidate_blob": "75cce2afba8540d1aa5c2862f015f15ddb9cd7bd",
+      "proposed_blob": "75cce2afba8540d1aa5c2862f015f15ddb9cd7bd",
+      "bytes": 621,
+      "sha256": "8a802bd2d96d8fdd1434b0a7c633d621086caafe58e514af1391dc05f74719c4",
+      "scope": "exact isolated 65d file delta on identical original base"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/transport/service/NativeMountRevocationTest.java",
+      "mode": "100644",
+      "base_blob": null,
+      "donor_parent_blob": null,
+      "donor_candidate_blob": "347249e4a76f8cc1421f95873d0e28f7c6c84276",
+      "proposed_blob": "347249e4a76f8cc1421f95873d0e28f7c6c84276",
+      "bytes": 1234,
+      "sha256": "d2f4bb3a297430473a0e0016ebf80af260bf1e1a2d5ee43a5469745948dad28d",
+      "scope": "exact isolated 65d file delta on identical original base"
+    }
+  ],
+  "native_method_merge": {
+    "parent_method_matches_current": true,
+    "added_lines": 28,
+    "removed_lines": 0,
+    "unchanged_prefix_sha256": "b744f90dd420baa71bc9380d504de1b33ba00224af4ee03ec7a6ba2489efe699",
+    "unchanged_suffix_sha256": "80ac004de887708876587cf89d657ca7b050a9d18ee8c601112c065ccbf559f5",
+    "original_method_sha256": "631bf599ea970c20e844b603e63f361a49c352e6536ba86842945493805908dd",
+    "candidate_method_sha256": "ba804a4df333ba5c6c61818bd0497d7d3b1def8d6dd69323f4d5921b51bed075",
+    "all_air_observation_before_method_unchanged": true,
+    "original_packet_assertion_preserved_verbatim": true,
+    "original_packet_assertion_before_new_registration_and_cleanup": true,
+    "correction_from_65d": "Move the exact original received[0]==1 && !RIDING_PLAYERS.containsKey(...) assertion immediately after actual native packet execution/ridersField acquisition, before the new manual-registration control; its finally cleanup cannot erase evidence of unauthorized original registration.",
+    "ordering_offsets": {
+      "actual_native_packet": 5141,
+      "original_unpaid_assertion": 5387,
+      "new_control_registration": 5778,
+      "new_control_cleanup": 6997
+    }
+  },
+  "exact_method_preservation": {
+    "allowPacket_identical": true,
+    "exit_identical": true
+  },
+  "patch": {
+    "blob": "882c8069c1abed0b7efda179106f758f6aa9e923",
+    "bytes": 24847,
+    "sha256": "5a48d6a74b673d7c2f7563e2e7d8f7f191c05b31f508d29ec6cf17f39e2ef9c0"
+  },
+  "patch_verification": {
+    "files": 10,
+    "all_forward_and_reverse_exact": true,
+    "original_production_parent_equality": true,
+    "original_native_assertions_retained": true,
+    "native_call_assertion_before_control_cleanup": true,
+    "prelaunch_patch_separate_forward_and_reverse_exact": true
+  },
+  "whole_tree_verification": {
+    "base_tree": "7e01ec3bae412670fc0a725f9fea491aeb8ab607",
+    "review_tree": "f093bb454912dd7f53a7887e6584472a31531f15",
+    "base_non_tree_entries": 5836,
+    "proposed_non_tree_entries": 5839,
+    "whole_tree_expected_differences": 0,
+    "exact_changed_paths": [
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+      "addon/src/main/java/com/huntersandgates/transport/service/NativeMountRevocation.java",
+      "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClientClock.java",
+      "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java",
+      "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java",
+      "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientBoardingMixin.java",
+      "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java",
+      "addon/src/main/resources/huntersgates.transport.mixins.json",
+      "addon/src/test/java/com/huntersandgates/transport/service/NativeMountRevocationTest.java"
+    ],
+    "preserved_critical_files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "base_blob": "9643faa6118ea19c90781f4d4ae31dfdd8fd5137",
+        "proposed_blob": "9643faa6118ea19c90781f4d4ae31dfdd8fd5137",
+        "identical": true
+      },
+      {
+        "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/NativeAirCarPose.java",
+        "base_blob": "a648eacff362fb94457ae5123a28f23fda85aaeb",
+        "proposed_blob": "a648eacff362fb94457ae5123a28f23fda85aaeb",
+        "identical": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+        "base_blob": "916fbed409e8d89e74af2db89e389038b270e690",
+        "proposed_blob": "916fbed409e8d89e74af2db89e389038b270e690",
+        "identical": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+        "base_blob": "3711055e6420f446f0ab44942b4ac198a17b74f1",
+        "proposed_blob": "3711055e6420f446f0ab44942b4ac198a17b74f1",
+        "identical": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+        "base_blob": "6fba1afc5ec996032ec4180172c7efd8f470fd6e",
+        "proposed_blob": "6fba1afc5ec996032ec4180172c7efd8f470fd6e",
+        "identical": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/VehicleOwnershipService.java",
+        "base_blob": "1016f5750d83f3550967ef4cb7a1fd4a6d73ef16",
+        "proposed_blob": "1016f5750d83f3550967ef4cb7a1fd4a6d73ef16",
+        "identical": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPaymentSettlement.java",
+        "base_blob": "9447081aa574ece6a6831cc7103b228e2445f4e3",
+        "proposed_blob": "9447081aa574ece6a6831cc7103b228e2445f4e3",
+        "identical": true
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "base_blob": "6f201f4a54380b3236f2f28db0d32a3973381221",
+        "proposed_blob": "6f201f4a54380b3236f2f28db0d32a3973381221",
+        "identical": true
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "base_blob": "7db33dcb6d7efea169f1886a57e32d07f575895b",
+        "proposed_blob": "7db33dcb6d7efea169f1886a57e32d07f575895b",
+        "identical": true
+      },
+      {
+        "path": ".github/workflows/currency-economy.yml",
+        "base_blob": "0a31f9cde5be7162ff9874a028a12833db5da987",
+        "proposed_blob": "0a31f9cde5be7162ff9874a028a12833db5da987",
+        "identical": true
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "base_blob": "8ff572d44be3204adf87457bb39453c6491b7ed0",
+        "proposed_blob": "8ff572d44be3204adf87457bb39453c6491b7ed0",
+        "identical": true
+      },
+      {
+        "path": "docs/PHASE419_PHASE4_INTEGRATION.md",
+        "base_blob": "5714184263ea6276ad28a5e29a1106e01c684ae0",
+        "proposed_blob": "5714184263ea6276ad28a5e29a1106e01c684ae0",
+        "identical": true
+      },
+      {
+        "path": "docs/PHASE419_NATIVE_QUALIFICATION_FOLLOWUP.md",
+        "base_blob": "8ceac6f1255d3da53002689724792692d47e1150",
+        "proposed_blob": "8ceac6f1255d3da53002689724792692d47e1150",
+        "identical": true
+      },
+      {
+        "path": "manifest.json",
+        "base_blob": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+        "proposed_blob": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+        "identical": true
+      },
+      {
+        "path": "pack.lock.json",
+        "base_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+        "proposed_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+        "identical": true
+      }
+    ]
+  },
+  "unapplied_prelaunch": {
+    "donor_commit": "99ecb067c0a97b97a584f575ce05d7f7e49fd158",
+    "path": ".github/workflows/modern-world.yml",
+    "base_blob": "6f201f4a54380b3236f2f28db0d32a3973381221",
+    "optional_blob": "f0305bcb2ff29bc0d58231bc2a04ec1b9a397f96",
+    "patch_blob": "921a290521103aab4a5a025e5c5457602e510861",
+    "patch_bytes": 1406,
+    "patch_sha256": "8b069db3c68024544f6a76930a6a21369e07df9c6a32b13071f5583de49e89a5",
+    "applied": false
+  },
+  "qualification_limits": {
+    "compile_or_tests_executed": false,
+    "native_or_client_run_launched": false,
+    "code_review": "Exact-source composition and in-memory patch forward/reverse checks only.",
+    "original_65d_claims": "Four source sets, 957 JVM tests, and the original native train regression are attributed to PR52; local result bytes were not independently replayed.",
+    "correction": "The native train assertion order intentionally differs from 65d: original actual packet denial is asserted before the added control's registration/cleanup can mask it.",
+    "final_required": "Root review followed by actual qualification of the selected assembled source; new client mixin application and end-to-end boarding cannot be inferred from server-only/JVM checks.",
+    "prior_positive_journey": "178011 remains source-specific positive journey evidence and does not certify the newly added rejection path.",
+    "full_phase4_or_pack_acceptance": false,
+    "release_or_activation_performed": false
+  },
+  "operations": {
+    "commits_created": false,
+    "refs_mutated": false,
+    "workflows_launched": false,
+    "active_pins_changed": false
+  }
+}

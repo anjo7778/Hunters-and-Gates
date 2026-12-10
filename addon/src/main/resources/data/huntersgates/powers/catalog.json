@@ -8055,6 +8055,249 @@
       ]
     },
     {
+      "id": "monarch_evolution_manifestation",
+      "family": "adaptation",
+      "name": "Hunter Evolving Sovereign Form",
+      "summary": "Evolution Monarch: develop the form through earned traits.",
+      "detail": "Requires the authentic Evolution Monarch and Master Adaptation. The finite paid base form retains native movement and weapon combat. Real manifested combat earns the predator trait; useful Adaptive Carapace defenses earn an armored lineage. Learned traits add their reviewed native attribute bonuses on the next manifestation; neither the player level nor nearby opponents determine this character's growth.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_evolution",
+          "duration_ticks": 200,
+          "movement_speed": 0.15,
+          "attack_damage": 0.3,
+          "armor": 4,
+          "knockback_resistance": 0.25,
+          "scale": 1.1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_evolution_pack",
+      "family": "adaptation",
+      "name": "Hunter Sovereign Beast Lineage",
+      "summary": "Evolution Monarch: deploy only the beast lineages actually learned.",
+      "detail": "Requires the authentic Evolution Monarch, Master Adaptation and at least one learned lineage. Confirmed manifested combat, useful carapace defense and paid summon assistance unlock predator wolves, an ironhide bear and a pack alpha in the existing family portfolio. At most three actual bodies deploy from those records; deployments are finite, protected by native targeting, and yield no loot or XP.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "mode": "monarch_evolution_pack",
+          "entity": "minecraft:wolf",
+          "count": 3,
+          "duration_ticks": 200,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_creation_construct",
+      "family": "creation",
+      "name": "Hunter Forged Guardian",
+      "summary": "Forged Guardian \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Consumes two owned iron ingots to build one attackable guardian. Its temporary body and damage use the existing summon owner; no material or loot is returned.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 380,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "mode": "monarch_creation_guardian",
+          "entity": "minecraft:iron_golem",
+          "count": 1,
+          "health": 48,
+          "damage": 6,
+          "duration_ticks": 240
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_creation_manifestation",
+      "family": "creation",
+      "name": "Hunter Creation Monarch Manifestation",
+      "summary": "Creation Monarch Manifestation \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. A temporary articulated shell reinforces native armor and melee. It creates no equipment copy and preserves the original weapon moveset.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_creation",
+          "duration_ticks": 200,
+          "movement_speed": 0.1,
+          "attack_damage": 0.3,
+          "armor": 10,
+          "knockback_resistance": 0.5,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_creation_workshop",
+      "family": "creation",
+      "name": "Hunter Sovereign Workshop",
+      "summary": "Sovereign Workshop \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Consumes one owned iron ingot for a finite field repair reserve. Repairs worn equipment without manufacturing items or changing profession payments.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "aura",
+          "mode": "monarch_workshop",
+          "duration_ticks": 200,
+          "pulse_ticks": 20,
+          "radius": 6,
+          "amount": 24
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_destruction_breath",
+      "family": "destruction",
+      "name": "Hunter Sovereign Ruin Breath",
+      "summary": "Destruction Monarch: commit to a charged cone of destructive breath.",
+      "detail": "Requires the authenticated Destruction Monarch and earned/effective Master Destruction. One paid source locks its direction, charges for 24 ticks, then releases three visible volleys 20 ticks apart against at most eight visible hostiles. Moving outside its cone or behind loaded terrain avoids it. No terrain is destroyed. Confirmed paid breath outcomes can earn the first dragon cohort.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "destruction:monarch_breath",
+          "mode": "monarch_ruin",
+          "damage": 10,
+          "range": 24,
+          "duration_ticks": 80,
+          "charge_ticks": 24,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "fire_ticks": 40
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_destruction_manifestation",
+      "family": "destruction",
+      "name": "Hunter Dragon Heart Manifestation",
+      "summary": "Destruction Monarch: manifest a dragon mantle and deploy earned cohorts.",
+      "detail": "Requires the authentic Destruction Monarch and Master Destruction. A finite paid form adds native armor, attack and knockback resistance. It deploys at most three actual young dragons, each unlocked by a durable earned breath, manifested-combat or summon-assistance certificate. No cohort is granted by selecting the identity. Learned cohorts persist; deployed bodies expire with their paid source and grant no loot or XP.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_destruction",
+          "duration_ticks": 200,
+          "movement_speed": 0.1,
+          "attack_damage": 0.45,
+          "armor": 8,
+          "knockback_resistance": 0.5,
+          "scale": 1.15
+        },
+        {
+          "type": "summon",
+          "mode": "monarch_dragon_legion",
+          "entity": "huntersgates:young_dragon",
+          "count": 3,
+          "duration_ticks": 200,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_void_domain",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Folded Horizon",
+      "summary": "Folded Horizon \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Marks bounded visible hostile positions and punishes continued movement through the finite field. Leaving or occlusion breaks its history; no terrain or dimension is created.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "monarch_void",
+          "duration_ticks": 200,
+          "pulse_ticks": 20,
+          "radius": 8,
+          "damage": 2,
+          "amount": 6,
+          "target_limit": 8
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_void_manifestation",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Void Monarch Manifestation",
+      "summary": "Void Monarch Manifestation \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. A temporary spatial mantle improves native movement and melee with bounded armor. It never changes game mode, disables collision or grants an invulnerability flag.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_void",
+          "duration_ticks": 180,
+          "movement_speed": 0.35,
+          "attack_speed": 0.15,
+          "attack_damage": 0.25,
+          "armor": 5,
+          "knockback_resistance": 0.3,
+          "slow_falling": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_void_route",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Sovereign Route",
+      "summary": "Sovereign Route \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Place an owned endpoint while sneaking, or travel to the selected saved endpoint. Destination space must already be loaded, safe and permitted. NPC movement retains native intent.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "anchor",
+          "mode": "monarch_void_route",
+          "duration_ticks": 20,
+          "range": 48
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
       "id": "earth_fault_line",
       "family": "earth",
       "name": "Hunter Fault Line",
@@ -8393,6 +8636,241 @@
       ]
     },
     {
+      "id": "monarch_frost_domain",
+      "family": "ice",
+      "name": "Hunter Winter Sovereignty",
+      "summary": "Frost Monarch: shatter hostile formations and deploy earned ice fortifications.",
+      "detail": "Requires authenticated Frost ownership and earned Master Ice. A seven-block field slows up to eight visible hostiles; three confirmed pulses shatter. Heat or escape resets exposure. Earn Guardians from nine domain outcomes across three opponents and three encounters, then Bastion from six guardian outcomes across three opponents and three encounters. Earned Bastion adds up to three attackable ice pillars: crossing hits spend pillar health, capped at eight damage and 75% per hit. Native costs and cooldowns apply. Fire, destruction, lost ownership or expiry ends protection; terrain stays intact.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "monarch_winter",
+          "radius": 7,
+          "damage": 1.5,
+          "amount": 8,
+          "duration_ticks": 180,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:slowness",
+          "amplifier": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_frost_manifestation",
+      "family": "ice",
+      "name": "Hunter Frost Monarch Manifestation",
+      "summary": "Frost Monarch: assume a winter mantle with an earned, attackable ice guardian.",
+      "detail": "Requires authenticated Frost ownership and earned Master Ice. A paid, finite mantle adds armor, movement, melee, knockback resistance and light resistance. After earning Guardians through real Winter combat, it also deploys one attackable 32-health ice guardian. Its bounded native hostile hits develop Bastion in the saved Ice portfolio. Fire interrupts its attacks and deals double native fire damage. Only loaded, supported, unoccupied ground can host the body. Death, lost eligibility or original cast expiry removes this source and its construct.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_frost",
+          "duration_ticks": 200,
+          "movement_speed": 0.2,
+          "attack_damage": 0.15,
+          "armor": 6,
+          "knockback_resistance": 0.35,
+          "resistance": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_shadow_manifestation",
+      "family": "necromancy",
+      "name": "Hunter Shadow Monarch Mantle",
+      "summary": "NPC Shadow Monarch: take a finite sovereign mantle while commanding the earned retinue.",
+      "detail": "Requires the exact saved Society Shadow identity, its native world claim and earned Master Necromancy. A temporary mantle adds armor, movement, measured attack strength and resistance through the existing paid native combat path. Losing eligibility or ending the source removes its owned benefits. This NPC adapter grants no System and does not replace a player's upstream Shadow manifestation.",
+      "color": "DARK_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 420,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_shadow",
+          "duration_ticks": 220,
+          "movement_speed": 0.2,
+          "attack_damage": 0.15,
+          "armor": 4,
+          "knockback_resistance": 0.2,
+          "resistance": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_shadow_retinue",
+      "family": "necromancy",
+      "name": "Hunter Shadow Monarch Retinue",
+      "summary": "NPC Shadow Monarch: deploy retainers earned from confirmed hostile defeats.",
+      "detail": "Requires an authenticated Society Shadow Monarch and earned Master Necromancy. Up to three individually recorded retainers deploy from a durable roster of six eligible hostile defeats. Reviewed guard, archer, specter and beast bodies share the existing command controller, have finite health and duration, and yield no loot or experience. Native Society fatigue and cooldown must commit before deployment. Native player Ashborn storage remains separate.",
+      "color": "DARK_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "mode": "monarch_shadow",
+          "entity": "minecraft:skeleton",
+          "count": 3,
+          "duration_ticks": 240,
+          "health": 36,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_plague_brood",
+      "family": "poison",
+      "name": "Hunter Plague Brood",
+      "summary": "Plague Brood \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Two attackable organisms use a shared finite lifetime. Earned organism research lets confirmed attacks support the sovereign; servants drop no loot or XP.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 380,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "mode": "monarch_brood",
+          "entity": "minecraft:cave_spider",
+          "count": 2,
+          "health": 16,
+          "damage": 2.5,
+          "duration_ticks": 220,
+          "effect": "minecraft:poison",
+          "amplifier": 0
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_plague_domain",
+      "family": "poison",
+      "name": "Hunter Living Plague Dominion",
+      "summary": "Living Plague Dominion \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Seeds a finite colony in visible hostiles. Infection spreads only between nearby confirmed carriers; fire, cleansing, leaving or broken sight interrupts it.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "monarch_plague",
+          "radius": 7,
+          "damage": 1.5,
+          "duration_ticks": 220,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:poison",
+          "amplifier": 0
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_plague_manifestation",
+      "family": "poison",
+      "name": "Hunter Plague Monarch Manifestation",
+      "summary": "Plague Monarch Manifestation \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. A temporary living carapace aids movement and native melee, with finite regeneration. Native weapon animations remain in use.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_plague",
+          "duration_ticks": 180,
+          "pulse_ticks": 20,
+          "movement_speed": 0.15,
+          "attack_damage": 0.25,
+          "armor": 4,
+          "knockback_resistance": 0.25,
+          "heal": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_judgment_domain",
+      "family": "sans",
+      "name": "Hunter Sovereign Judgment Field",
+      "summary": "Judgment Monarch: answer actual harm with bounded verdicts.",
+      "detail": "Requires the authenticated Judgment Monarch and earned/effective Master Sans. A seven-block paid field records actual positive damage by at most eight visible hostiles against the owner or native allies. It returns half of that confirmed harm through finite source-owned discharges, with a total base return limit of 24, or 32 after the verdict certificate. Leaving the field or breaking visibility clears the pending debt. Confirmed discharges may apply resisted blue-soul control. Proximity alone creates no guilt or damage; player trials and true Authority remain separate.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:monarch_judgment",
+          "mode": "monarch_judgment",
+          "damage": 6,
+          "range": 7,
+          "duration_ticks": 180,
+          "pulse_ticks": 20,
+          "target_limit": 8
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_judgment_manifestation",
+      "family": "sans",
+      "name": "Hunter Judgment Monarch Manifestation",
+      "summary": "Judgment Monarch: manifest a sovereign mantle and finite bone guard.",
+      "detail": "Requires the authentic Judgment Monarch and Master Sans. Native attributes carry the finite manifestation while eight source-owned bone pieces use the existing formation owner to intercept a finite number of supported hostile attacks. Earned verdict, guard and discipline certificates refine later manifestations. This grants no Osteoforge, Colossus, six-chamber completion or player-only Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_judgment",
+          "duration_ticks": 180,
+          "movement_speed": 0.1,
+          "attack_damage": 0.2,
+          "armor": 4,
+          "knockback_resistance": 0.25,
+          "scale": 1
+        },
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "armor",
+          "mode": "none",
+          "behavior": "shield",
+          "range": 16,
+          "charge_ticks": 10,
+          "duration_ticks": 180,
+          "damage": 0,
+          "capacity": 8
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
       "id": "sans_absolute_dominion",
       "family": "sans",
       "name": "Absolute Dominion",
@@ -8666,8 +9144,8 @@
       "id": "sans_gaster_colossus",
       "family": "sans",
       "name": "Hunter Gaster Colossus",
-      "summary": "Gaster Colossus \u2014 Sans",
-      "detail": "Level 50 and Advanced mastery. Summon a sustained skeletal dragon for 18% of maximum mana, plus 1%/second upkeep. Physical attacks are mana-free; beam costs 4%. Paid repair and reconstruction respect owner controls. /huntercolossus status and commands control the construct.",
+      "summary": "Retired Gaster Colossus - save compatibility",
+      "detail": "The player-owned Gaster Colossus summon is retired. This stable identity remains readable for existing saves, but cannot cast, spend mana, resume upkeep or open summon controls. New branch certificates and dependent trials use paid personal-combat evidence. The hostile Judgment Colossus is a separate encounter.",
       "color": "AQUA",
       "cost": "NOMINAL",
       "cooldown_ticks": 600,
@@ -9095,6 +9573,51 @@
           "duration_ticks": 20
         }
       ]
+    },
+    {
+      "id": "monarch_iron_manifestation",
+      "family": "super_strength",
+      "name": "Hunter Iron Body Manifestation",
+      "summary": "Iron Body Monarch: commit to an armored frontline form.",
+      "detail": "Requires the authenticated Iron Body Monarch identity and earned Master Super Strength. A temporary body manifestation strengthens native melee, armor and knockback resistance. Useful native weapon hits against distinct opponents across real encounters develop Living Rampart, which later enables positioned ally protection during a paid Rebuke. It uses the existing native weapon moveset and finite resource/cooldown rules. It cannot bypass damage, protected targets or effect cleanup.",
+      "color": "GRAY",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_iron",
+          "duration_ticks": 180,
+          "attack_damage": 0.65,
+          "armor": 12,
+          "knockback_resistance": 0.8,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_iron_rebuke",
+      "family": "super_strength",
+      "name": "Hunter Iron Monarch Rebuke",
+      "summary": "Iron Body Monarch: absorb pressure and punish nearby attackers.",
+      "detail": "Requires Iron Body Monarch identity and earned Master Super Strength. Block up to 65% from a nonrenewing 36-point reserve; half retaliates within five visible blocks. Earned Tempered Counter banks impact for a native melee hit on that aggressor within three seconds. Living Rampart spends the same reserve when you stand between a direct attacker and a nearby ally; flanks, indirect shots, fire and explosions bypass it. Breach Counter splits up to six impact across two other visible hostiles. Expiry, escape or exhaustion loses stored impact. Native weapon movesets remain unchanged.",
+      "color": "GRAY",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "mode": "monarch_iron",
+          "capacity": 36,
+          "reflection": 0.5,
+          "range": 5,
+          "duration_ticks": 180
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

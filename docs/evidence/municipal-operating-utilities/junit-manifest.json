@@ -1,0 +1,2307 @@
+{
+  "source": "3d481e7585b541a8a96847a1025f4657e10f4a7a",
+  "tree": "bed21b0358d406306fc1caa341767f849f880fe0",
+  "totals": {
+    "tests": 1058,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.AnimatedEffectTest.xml",
+      "sha256": "d8c029fdcbe28ca65c8fbfcce98b5836cfc01d2cd3d63c13a1add0da69d884b5",
+      "name": "com.huntersandgates.appearance.AnimatedEffectTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.AppearanceProjectTest.xml",
+      "sha256": "b4bad0a58f5674589bdae3c5ffacfb7502e17d07ea5a3340e15660e29e1c1a0d",
+      "name": "com.huntersandgates.appearance.AppearanceProjectTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.CreatureMeshTest.xml",
+      "sha256": "4337a857f90b49a186ed48b126b7256efaeb0b0ea0116e74162d6f24dddb3bde",
+      "name": "com.huntersandgates.appearance.CreatureMeshTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.EffectMeshTest.xml",
+      "sha256": "69bd5029763769fe30f7ec31ac2d52d024f77ec295af094c7eba484d61a6e6f4",
+      "name": "com.huntersandgates.appearance.EffectMeshTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.EquipmentAppearanceTest.xml",
+      "sha256": "d5866e9a056042154856de90fcd68068c092f6f18be19102b56b4040f32dd7ee",
+      "name": "com.huntersandgates.appearance.EquipmentAppearanceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.EquipmentLayersTest.xml",
+      "sha256": "303a8b24e5785c89f3cf278f85f58dee1497fe4db6e127c63a169ac8d52c6cd0",
+      "name": "com.huntersandgates.appearance.EquipmentLayersTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.FaceAnimationTest.xml",
+      "sha256": "e7728ed09343ac64b2e722881756ce427c454576df49bfd1fcad450c8624616a",
+      "name": "com.huntersandgates.appearance.FaceAnimationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.GateAppearanceTest.xml",
+      "sha256": "555094f0631aa543f3234b4824f4778afe9c332e31060a14b30a7254d992f333",
+      "name": "com.huntersandgates.appearance.GateAppearanceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.GateInspectionTest.xml",
+      "sha256": "97d5739d80b5d6e004f880c7a2bbc6a7abc1e0f5c1661f0596933473d3f4aea7",
+      "name": "com.huntersandgates.appearance.GateInspectionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.MeshPreparationCacheTest.xml",
+      "sha256": "5da3627cc224d3072cc95e26bd7b121b85aa46bc49618c7b41ffef0842fb52c1",
+      "name": "com.huntersandgates.appearance.MeshPreparationCacheTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.PaintedJudgmentMaskTest.xml",
+      "sha256": "bf6ecef37370f2d7e5201f830b1275590feb4b2e1052139b24cd6e166e8831df",
+      "name": "com.huntersandgates.appearance.PaintedJudgmentMaskTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.PowerIconCatalogTest.xml",
+      "sha256": "24e72a31d933d05e90ed2065aa5d65d04443b3d4b9c0297dbdd67398240b3292",
+      "name": "com.huntersandgates.appearance.PowerIconCatalogTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.SansAppearanceTest.xml",
+      "sha256": "80bbabc3a59db46d8393882cfa379e7b6b8c009575ad37c7cba7045c25e461ba",
+      "name": "com.huntersandgates.appearance.SansAppearanceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.SansEyePulseTest.xml",
+      "sha256": "a41a6db19705d1eccd615a584324a33705e59ce916d73505a990294b59e3a378",
+      "name": "com.huntersandgates.appearance.SansEyePulseTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.SansEyeSettingsTest.xml",
+      "sha256": "b643a9bede503f686e9247055ce043d70461acd20da78d07ca7fe6166408c313",
+      "name": "com.huntersandgates.appearance.SansEyeSettingsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.SkinPngRulesTest.xml",
+      "sha256": "c516e47910ced5d9fd295495f8fe450b0b8433f15a0c6eeeda7c7d2cae2775eb",
+      "name": "com.huntersandgates.appearance.SkinPngRulesTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.SkinShellEdgesTest.xml",
+      "sha256": "444699e2fb6eeec1a60d9db76e5304ca34820b6e215f5612dce3c684da6f0192",
+      "name": "com.huntersandgates.appearance.SkinShellEdgesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.appearance.SlsIconPinTest.xml",
+      "sha256": "d601602e0dee083b49634d578787ca620d2258780a9476a9b655ba1503e80c0e",
+      "name": "com.huntersandgates.appearance.SlsIconPinTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.bestiary.LargeMonsterRigTest.xml",
+      "sha256": "7c5bff7439bf8b6b53cc7d62b1c0fe87495b968b202e2ff52eb08d1f8370f2e6",
+      "name": "com.huntersandgates.bestiary.LargeMonsterRigTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.bestiary.MonsterAttackCycleTest.xml",
+      "sha256": "f2e040ae92dde5935d66288cc7e4edc47e48d91f4be40a6e9982b1e4fadfc409",
+      "name": "com.huntersandgates.bestiary.MonsterAttackCycleTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.bestiary.SlimeRigTest.xml",
+      "sha256": "64af65b4395d7cb818f84b651805af4aee6043de10ed6c64d4659f455f5e0e4b",
+      "name": "com.huntersandgates.bestiary.SlimeRigTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.city.infrastructure.CoastalSurveyTest.xml",
+      "sha256": "9500174b4df6cb5c26ec9d591a53c436444b783983473c5b79bc9a74c00d4481",
+      "name": "com.huntersandgates.city.infrastructure.CoastalSurveyTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.city.infrastructure.ModernFeatureOrderTest.xml",
+      "sha256": "88b68bfd36c84bb973d9f41df11a3f3f267741a8313564b8b3b5c44fda74ac7e",
+      "name": "com.huntersandgates.city.infrastructure.ModernFeatureOrderTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.city.ui.CityServiceDirectoryTest.xml",
+      "sha256": "a4a5d31fe45c49eb7acf017a41dfd2776bf028200f55b748618f0f2e2aedad11",
+      "name": "com.huntersandgates.city.ui.CityServiceDirectoryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.CityDevelopmentStateTest.xml",
+      "sha256": "328363a765a08ca30aa24942607c3876c0cbcddddd047553799a0b7714dfa68c",
+      "name": "com.huntersandgates.citylife.CityDevelopmentStateTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.CityLifeStateTest.xml",
+      "sha256": "6a2815f6a4ad2cedd2377412d5d7361c0f2e411396d5dafbe28f76944383902d",
+      "name": "com.huntersandgates.citylife.CityLifeStateTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.MunicipalBucketReturnStateTest.xml",
+      "sha256": "3f248ab1b70278e3248a65e5228d841fc84f8f691e9f2f354b1445fea28b73ef",
+      "name": "com.huntersandgates.citylife.MunicipalBucketReturnStateTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.MunicipalDistrictPowerStateTest.xml",
+      "sha256": "8b5831ac1ba19476a47287e9b1f1d2066a3afb2b4ea7733e361bf63a2650cc90",
+      "name": "com.huntersandgates.citylife.MunicipalDistrictPowerStateTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.MunicipalEssentialPowerTest.xml",
+      "sha256": "6187dda24d56634cdbad5fcc72315b9dfaf5ae45511291d4da6bcd3430b427d4",
+      "name": "com.huntersandgates.citylife.MunicipalEssentialPowerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.MunicipalOperatingUtilitiesTest.xml",
+      "sha256": "06c9603fb0029270085960fc60e28bd8f1b6d86140e07aeded14820acd15c929",
+      "name": "com.huntersandgates.citylife.MunicipalOperatingUtilitiesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.MunicipalOrePolicyTest.xml",
+      "sha256": "d99105618858e73763f5151143d4ffa9f5dc0af0ca01b42d993025a8f26cbfcb",
+      "name": "com.huntersandgates.citylife.MunicipalOrePolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.MunicipalUtilityAllocationTest.xml",
+      "sha256": "78587b87c596b181df9c3a5027fc99f15617723c9e40f08fda4962698b96052c",
+      "name": "com.huntersandgates.citylife.MunicipalUtilityAllocationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.RepairCodecProcessTest.xml",
+      "sha256": "f61174e1a5a7c24ffc752d3b2979cc5b9f8f831d5ed8eb69ffa3ee4a504c9367",
+      "name": "com.huntersandgates.citylife.RepairCodecProcessTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.RepairMaterialConservationTest.xml",
+      "sha256": "71f00ba0679d223396f1b604ed68ababc120cc41b07ee7287d6d94c5371fb2d4",
+      "name": "com.huntersandgates.citylife.RepairMaterialConservationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.RepairMaterialPolicyTest.xml",
+      "sha256": "e4463f9194291fd62080e7a47fe9ece98b90f6eb47ffabe410384a7a19396586",
+      "name": "com.huntersandgates.citylife.RepairMaterialPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.RepairProductionPlanTest.xml",
+      "sha256": "6d80ceefa91d46da68ff35c88cd3a19abd2098bf452cafd2beba40128deffc22",
+      "name": "com.huntersandgates.citylife.RepairProductionPlanTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.citylife.RepairSupportStateTest.xml",
+      "sha256": "77f2af5066c65555ab75312e05ffc0e3e7a48c089202d0684aa89b0d7bb42980",
+      "name": "com.huntersandgates.citylife.RepairSupportStateTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.PhoneCivicLayoutTest.xml",
+      "sha256": "e9902bfd3c88cfd753802c659c33be313e5ae5a996083cb4359cf724a5a204b9",
+      "name": "com.huntersandgates.client.PhoneCivicLayoutTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.controls.ControlPlanTest.xml",
+      "sha256": "41fb0ff1a8134fc935eea40bc861ad5cae37a1ba88413ba5f1898f0fdc40a0fd",
+      "name": "com.huntersandgates.client.controls.ControlPlanTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.controls.NativeOptionsFileTest.xml",
+      "sha256": "6f4acb366ebd1ebec7de5bcf993eba6bec6863dd5d6e58d1e327e8ebcfd5f30b",
+      "name": "com.huntersandgates.client.controls.NativeOptionsFileTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.AcademyArchiveTest.xml",
+      "sha256": "6948257547109d90a86ad1c287e9c605130b169174264c16037d252c1dd9422a",
+      "name": "com.huntersandgates.client.settings.AcademyArchiveTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.AvailabilityPresentationTest.xml",
+      "sha256": "f9d837eae0633c2c583b7562e28a7423e8bf5051ff82d0bc0c7a5e70ba984bbd",
+      "name": "com.huntersandgates.client.settings.AvailabilityPresentationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.AwakeningPresentationTest.xml",
+      "sha256": "4c71e71482682cf6c6a1fe987757fed6c09b55aa42f9aeba8c3f5417eddf0cd3",
+      "name": "com.huntersandgates.client.settings.AwakeningPresentationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.ChoiceLayoutTest.xml",
+      "sha256": "f1cb6bd5e7fe70eaf63e406b640b65e1446347bea847ca048459172054391ea4",
+      "name": "com.huntersandgates.client.settings.ChoiceLayoutTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.CityTerminalRequestStateTest.xml",
+      "sha256": "fd672f27fa7b1d821a702fc4421d5a7e9c2e591dd5edc61c8c9bfc0886f9590d",
+      "name": "com.huntersandgates.client.settings.CityTerminalRequestStateTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.CivicInputStyleTest.xml",
+      "sha256": "33391ed9e16b68173d97ebb2eda9b4b21aec3d8472d7bd0f19af3d9824c7f7c5",
+      "name": "com.huntersandgates.client.settings.CivicInputStyleTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.CivicLayoutTest.xml",
+      "sha256": "b714ff80d3c6429d4b53b5a7087b3075f28d7e53d53c85bbc8be56a208b8ad21",
+      "name": "com.huntersandgates.client.settings.CivicLayoutTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.CivicStyleTest.xml",
+      "sha256": "43b5b6b3103ea99ebf386a66d62443410f51e9267682a9e744d6af574579174e",
+      "name": "com.huntersandgates.client.settings.CivicStyleTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.CivicTabsTest.xml",
+      "sha256": "004d9aa1640a036f094e3a0d11d449b19bb4ecf18b2114acd94a2ce0449cb3be",
+      "name": "com.huntersandgates.client.settings.CivicTabsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.CountryPresentationTest.xml",
+      "sha256": "bebbc5c47edb47afff96c616c2803b2dea9213debb319a3ea67d46c74a290a59",
+      "name": "com.huntersandgates.client.settings.CountryPresentationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.IncidentCommandFeedbackTest.xml",
+      "sha256": "a9e57fa0890a3d8f91b72a7330a0462e2deebd869e575399558824112b53c41e",
+      "name": "com.huntersandgates.client.settings.IncidentCommandFeedbackTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.IncidentCommandTest.xml",
+      "sha256": "3eda9b88720d6438cf65ba1ab4c531287c1de5c8b630ee77f504554a12edc590",
+      "name": "com.huntersandgates.client.settings.IncidentCommandTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.IncidentPickerLayoutTest.xml",
+      "sha256": "bb82e8ed1704bac2258e4a86240ee40772fb3e0154f126d89776924a51f4bd0d",
+      "name": "com.huntersandgates.client.settings.IncidentPickerLayoutTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.ItemMetadataTest.xml",
+      "sha256": "91319384c59ff495cc20e4f8a980aee65a382244fa3c222e1eb50f62b2490ef9",
+      "name": "com.huntersandgates.client.settings.ItemMetadataTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.MarketInspectionTest.xml",
+      "sha256": "aedaa385d62b56e9adc3d3d50fb26a33ac13b4261703fde7090eb90290d9198e",
+      "name": "com.huntersandgates.client.settings.MarketInspectionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.MasteryPresentationTest.xml",
+      "sha256": "536a3bd8463aa37ab1c6ac0c0feaefeec45f2c9028522b33702c6c56a01962d2",
+      "name": "com.huntersandgates.client.settings.MasteryPresentationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.NativeCombatLayoutTest.xml",
+      "sha256": "1b6dc5040d0490eb305bd7b4c882ed92e8119272a5fd13821b967d325ac4bb0a",
+      "name": "com.huntersandgates.client.settings.NativeCombatLayoutTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.NativeHubPaletteTest.xml",
+      "sha256": "a132f08c5df36cce71d5fb0e11d1f710e0d82b4d5e8f57bd308a5351df129e5c",
+      "name": "com.huntersandgates.client.settings.NativeHubPaletteTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.NativeHubViewportTest.xml",
+      "sha256": "a326f024d55ea221890c54ea3d79ebe52327333cb591dfdaf1526cf70c59567d",
+      "name": "com.huntersandgates.client.settings.NativeHubViewportTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.ServiceRecordDataTest.xml",
+      "sha256": "7ebff91879e70dc4fbe6a80a917909e425fcc14bfbc5b51de8f879e45ffb63fb",
+      "name": "com.huntersandgates.client.settings.ServiceRecordDataTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SettingsGlyphsTest.xml",
+      "sha256": "f82733184cc56b03fb1baa07ef2a6ebff477b5078863e2fae19f013ea77c299a",
+      "name": "com.huntersandgates.client.settings.SettingsGlyphsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SettingsLayoutTest.xml",
+      "sha256": "9cbdea365ef26afb3a678975138d5b332fadfc13f8a680eb9ac8b1517a072b4c",
+      "name": "com.huntersandgates.client.settings.SettingsLayoutTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SocietyCardStyleTest.xml",
+      "sha256": "3a3ca77c43b42f88d117658f232997b0d044b1d634336ef49589096443b34c2e",
+      "name": "com.huntersandgates.client.settings.SocietyCardStyleTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SocietyDashboardTest.xml",
+      "sha256": "799b66fbb028a334808db6330d14983bb5206c343f1b048645f836c0527170cf",
+      "name": "com.huntersandgates.client.settings.SocietyDashboardTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SocietyDetailTest.xml",
+      "sha256": "6ae43bee2d582bf6ef01acbe319462c3c80f74575942646505fbc35b2cbe61a6",
+      "name": "com.huntersandgates.client.settings.SocietyDetailTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SocietyNetworkUxTest.xml",
+      "sha256": "d55b773004b92b2341efd9002121ed35eeab08c286c9fed5a35231f50bd61044",
+      "name": "com.huntersandgates.client.settings.SocietyNetworkUxTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SocietyOverviewTest.xml",
+      "sha256": "b75f2c6da402f10514360eaa2620dac33b03e24432f7a8446982b0c9acb2c8ee",
+      "name": "com.huntersandgates.client.settings.SocietyOverviewTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SocietyPageLayoutTest.xml",
+      "sha256": "77f62ca4fa59a31a7e593f97191473d27e2ec87c9dba3886d47340e4350ed89c",
+      "name": "com.huntersandgates.client.settings.SocietyPageLayoutTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.SocietyTournamentGuildTest.xml",
+      "sha256": "b114f303e6fa5e70856f6180a07c10639fe8fac312b428073c7c2e15a450b499",
+      "name": "com.huntersandgates.client.settings.SocietyTournamentGuildTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.TabletHomeDataTest.xml",
+      "sha256": "f37feaa4e072607c30b5e6469e9783725a0ddff1321b5019943057648405e996",
+      "name": "com.huntersandgates.client.settings.TabletHomeDataTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.client.settings.TabletResponsiveGridTest.xml",
+      "sha256": "62dfc14aaabff67e1cbc46378a8376be0ede322e05687c47e8fa95700830ad0c",
+      "name": "com.huntersandgates.client.settings.TabletResponsiveGridTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.country.CountryInitialCitySitesTest.xml",
+      "sha256": "509914b1aa72b8464230eb29b4ea4aacaadbc9975a36ffee8f7df051aee77bb4",
+      "name": "com.huntersandgates.country.CountryInitialCitySitesTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.country.CountryOriginTest.xml",
+      "sha256": "d2f86e1dd53e0d3b9124a3a29911e1c78bbcadcea40fc235f36db12167e7b75b",
+      "name": "com.huntersandgates.country.CountryOriginTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.country.CountrySettlementLayoutTest.xml",
+      "sha256": "8e2b0ad5fc749e479d2829e0a13da0e03c1350df7621990a4a78f011faa714a2",
+      "name": "com.huntersandgates.country.CountrySettlementLayoutTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.country.CountryStateTest.xml",
+      "sha256": "a184271fbc53bcfd12203ae6ca41d9d9fee73758286c3f02f892520a91baebc5",
+      "name": "com.huntersandgates.country.CountryStateTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.country.NewWorldCountryHandoffTest.xml",
+      "sha256": "e885bcdb1cbb91c5ca406393646292a25dd73a9a1d78871d671b46d56e396936",
+      "name": "com.huntersandgates.country.NewWorldCountryHandoffTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.endgame.SanctuaryPracticeTest.xml",
+      "sha256": "d9aa8ea901b16bcad37f2d4e14a06383d6e4f5bd38c355520ad7fa4ad578d1c6",
+      "name": "com.huntersandgates.endgame.SanctuaryPracticeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.EquipmentPriceRulesTest.xml",
+      "sha256": "5692c5e9e9af33b093ece60fa5870ab70bce22bb73ed11c012f671959054ab76",
+      "name": "com.huntersandgates.equipment.EquipmentPriceRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.EvolutionRulesTest.xml",
+      "sha256": "9247720df38c105b5618bb5f5f8b2d6cd091364cdbd5da53b3212281a70c9da8",
+      "name": "com.huntersandgates.equipment.EvolutionRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.ExceptionalCrystalRulesTest.xml",
+      "sha256": "deda05bd76aac1b7a6efff6598a3aa2e66df9e3a97a69bcf5f01299745e100a3",
+      "name": "com.huntersandgates.equipment.ExceptionalCrystalRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.ExceptionalTreasureRulesTest.xml",
+      "sha256": "cee0ef7334d339e2a3f90d4ed151b38ca4b88b18bc8d11d79eaa5c4e2634ba63",
+      "name": "com.huntersandgates.equipment.ExceptionalTreasureRulesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.GateDepositPlanTest.xml",
+      "sha256": "8530cfaefdc28e11ed2a4192ad8678259f1594c8b09ecd716397bcbe7d1b3500",
+      "name": "com.huntersandgates.equipment.GateDepositPlanTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.MaterialAssayTest.xml",
+      "sha256": "ee28913954389f6542c08efa07eed2671b8cab7ce50ad541c9431acf4c25ed57",
+      "name": "com.huntersandgates.equipment.MaterialAssayTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.ReinforcementRulesTest.xml",
+      "sha256": "7efd1af74ce3b13582d6f91d41d9f285cf58b743e94c03a4137c5ff26cf12e3f",
+      "name": "com.huntersandgates.equipment.ReinforcementRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.UpperOreFaceSurveyTest.xml",
+      "sha256": "128a0721b3a818b28cab868b570ccbf29b251758df7be7877c3f51d1ff381e18",
+      "name": "com.huntersandgates.equipment.UpperOreFaceSurveyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.equipment.UpperOreOutcropPlanTest.xml",
+      "sha256": "9d35a9839648f3dbade7317506a4bf854dac49e1744fc248a95a460379cd4b8a",
+      "name": "com.huntersandgates.equipment.UpperOreOutcropPlanTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.fire.FireMasteryJourneyTest.xml",
+      "sha256": "5843a62ebaee1ee6c7baac08a9b17fb53f8f9bd647e29cd315a47fef2d8e5970",
+      "name": "com.huntersandgates.families.fire.FireMasteryJourneyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest.xml",
+      "sha256": "e73b3cec358639a34b0451bb629abd7e713db0b3193ce758d20d91db50573d79",
+      "name": "com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.BlasterminationTest.xml",
+      "sha256": "b7d886a5d251ec265fca5367a811dfb966cfbead0091dbad695fe2bc93dddf15",
+      "name": "com.huntersandgates.families.sans.BlasterminationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusBeamGeometryTest.xml",
+      "sha256": "dfaf950b24d32fd9d82c8d74f5cb243edd1958a8977a71276a2ae06803935215",
+      "name": "com.huntersandgates.families.sans.ColossusBeamGeometryTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusCombatControllerTest.xml",
+      "sha256": "1a0e818adaad951bbc95fc5e8fc9540df41954110682e39c50572244a75a556d",
+      "name": "com.huntersandgates.families.sans.ColossusCombatControllerTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusLifecycleChecksTest.xml",
+      "sha256": "85ac98cde3f757cdd92f5b4d117420eafb82fb26709f037c412bec8a4bf0e8c9",
+      "name": "com.huntersandgates.families.sans.ColossusLifecycleChecksTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusMenuProtocolTest.xml",
+      "sha256": "e1c58bd98a12093f8b34ac4733700efce8dc2c0cbed0e98251c46014c9b86968",
+      "name": "com.huntersandgates.families.sans.ColossusMenuProtocolTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusMotionTest.xml",
+      "sha256": "5d167fd8a8b677e502729387ceca7dae6b90e6f692e7de1f60110323e46a49fc",
+      "name": "com.huntersandgates.families.sans.ColossusMotionTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusRigTest.xml",
+      "sha256": "fa669f9ea0b2fabc24e6ded00a3c50564df5611ba596369c948c2d40e0fc55c2",
+      "name": "com.huntersandgates.families.sans.ColossusRigTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusRosterTest.xml",
+      "sha256": "799dd171dd71778f1f040cdea4972ed0cb22d7b1084dac8b363b21e21e92aba1",
+      "name": "com.huntersandgates.families.sans.ColossusRosterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.ColossusSkillRulesTest.xml",
+      "sha256": "2e02f06978778576ed74c22a88de3f81dcc59f3c0ba36d7c43be501559ec594f",
+      "name": "com.huntersandgates.families.sans.ColossusSkillRulesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.JudgmentArenaLayoutTest.xml",
+      "sha256": "5adcdc261a298a4b30e1e4f22ae5e500eff61dbf7b4e1a932b18cb6a018d2400",
+      "name": "com.huntersandgates.families.sans.JudgmentArenaLayoutTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.JudgmentTrialProgressTest.xml",
+      "sha256": "9744d0aae04e91e3e6bb087a3a9bdddacab95b37fdbbc54584e37e6940a8665b",
+      "name": "com.huntersandgates.families.sans.JudgmentTrialProgressTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.JudgmentTrialRulesTest.xml",
+      "sha256": "d5376db65e59d609d9b1a33792d0ddfe6dc8b206c7baf4fd75f45db6cbcb00ec",
+      "name": "com.huntersandgates.families.sans.JudgmentTrialRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.OsteoforgeDormantRulesTest.xml",
+      "sha256": "82d80f533c097c65f449b8dd36cbc34003746f49bcdffa0a59051a78778d3f53",
+      "name": "com.huntersandgates.families.sans.OsteoforgeDormantRulesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.OsteoforgeEscrowRulesTest.xml",
+      "sha256": "83ee32066b373edb5be1a78a183c7da2a86e29872eeb759e7bdc30ed0ca3c32b",
+      "name": "com.huntersandgates.families.sans.OsteoforgeEscrowRulesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.OsteoforgeSkillRulesTest.xml",
+      "sha256": "dd2776470a409dc6ca122c5e1f59948e4a8aeca9f329ffd8220d24a08949c839",
+      "name": "com.huntersandgates.families.sans.OsteoforgeSkillRulesTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.OsteoforgeStateCodecTest.xml",
+      "sha256": "18108105274108f36a7ba1d146620c71ae7e813e98112e843f80fd2319af06cd",
+      "name": "com.huntersandgates.families.sans.OsteoforgeStateCodecTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.OsteoforgeSwitchLedgerTest.xml",
+      "sha256": "44ba5e3a28b8046e23f6c81b46585179e1985a7fe4b43e358fe461017f3bf659",
+      "name": "com.huntersandgates.families.sans.OsteoforgeSwitchLedgerTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SansAdvancedTechniqueTest.xml",
+      "sha256": "ab833a0b034ff13509d689a5f9b2972932cc22fb5255b1b6b995ac9cd80a019f",
+      "name": "com.huntersandgates.families.sans.SansAdvancedTechniqueTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SansAimTest.xml",
+      "sha256": "318a1f864ba614d641fd52f1a39944fa6bc1fec029fa999492a5cfe3288c3d02",
+      "name": "com.huntersandgates.families.sans.SansAimTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SansBoneStructureLayoutTest.xml",
+      "sha256": "399698dd5a3de8107c7a1255dacfb2beb4dacc5f0d6ef2883423dc5b20e65f41",
+      "name": "com.huntersandgates.families.sans.SansBoneStructureLayoutTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SansBranchMasteryTest.xml",
+      "sha256": "d2c659063b0e516b9f319ea2aedca1e2cc47154110e17fd5a667ff4a65601bb6",
+      "name": "com.huntersandgates.families.sans.SansBranchMasteryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SansCastGestureTest.xml",
+      "sha256": "3b4b05188f68ab65bf2139fccfb48d752f37bc1f8595226f006f69fa20431a6e",
+      "name": "com.huntersandgates.families.sans.SansCastGestureTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SansSlowRulesTest.xml",
+      "sha256": "5e6e569bc4bc159a6a6499df36de1d8804122c94d43f7826d0b963884410cf71",
+      "name": "com.huntersandgates.families.sans.SansSlowRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SansTechniqueRulesTest.xml",
+      "sha256": "53fdb3d93e7d56074590c629a49e920a182f7c0ae9f7f5f0b07cba02ead70420",
+      "name": "com.huntersandgates.families.sans.SansTechniqueRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.families.sans.SkeletalCataclysmRulesTest.xml",
+      "sha256": "6a259383c67ead0281eaa9f8e9150f5667d478fdefdbcb0b9abea5e29d84335d",
+      "name": "com.huntersandgates.families.sans.SkeletalCataclysmRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.formation.BoneLayoutTest.xml",
+      "sha256": "b6f1de822bb4a23ca105a28eb05adaa08efa45a5d79557105d19421757c63e9c",
+      "name": "com.huntersandgates.formation.BoneLayoutTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.formation.FieldLayoutTest.xml",
+      "sha256": "f0d91fc51c454e8fd50ba3fc85e1af455256429b1fe94087138b5fcc6b9e764a",
+      "name": "com.huntersandgates.formation.FieldLayoutTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.formation.FormationLayoutTest.xml",
+      "sha256": "5945d404d2f35f4a9c09218432f49a4ac434b20e8ee161f946f54d84e1124e0a",
+      "name": "com.huntersandgates.formation.FormationLayoutTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.formation.JudgmentAllocationTest.xml",
+      "sha256": "c7849c4923215efdcd048963cc77e347d8ee4eb07733925cd58f2f295ed05e88",
+      "name": "com.huntersandgates.formation.JudgmentAllocationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.ChronicleInboxTest.xml",
+      "sha256": "335233a89b2577a6f7e76a5b1f8bd0aeb2854e610a41d400d514f84f3f5c3ad6",
+      "name": "com.huntersandgates.history.ChronicleInboxTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.CivicHistoryFactsTest.xml",
+      "sha256": "09d3dfdd7fb931390b02470fab3450b689ed776dafa6780d23d11324c4e4c7c1",
+      "name": "com.huntersandgates.history.CivicHistoryFactsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.DiplomaticChronicleSourceTest.xml",
+      "sha256": "900b67646ef2653e0e2bcedcab47626b9602be04cabdfaa17e65966a01e18567",
+      "name": "com.huntersandgates.history.DiplomaticChronicleSourceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.HistoricalLegacyTest.xml",
+      "sha256": "55a9c219f04fc57291ec1e8f19dd7c118013a675067df568b149b245e28cd9b4",
+      "name": "com.huntersandgates.history.HistoricalLegacyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.HistoricalStoryTest.xml",
+      "sha256": "7627b44a503cbef9122d1038b1f922982fffd28520a48964c4a25c0681573532",
+      "name": "com.huntersandgates.history.HistoricalStoryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.HistoryArchiveProjectionTest.xml",
+      "sha256": "d6aac1b24df49f13f47f3148bd277d846b2a335d387fd398cf415c90c4becf21",
+      "name": "com.huntersandgates.history.HistoryArchiveProjectionTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.MonsterChronicleSourceTest.xml",
+      "sha256": "8ebc4941befdc929f3acabd1a93f8094acf4cf7e73527e096d616ae5bd6c746c",
+      "name": "com.huntersandgates.history.MonsterChronicleSourceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.history.WorldChronicleTest.xml",
+      "sha256": "3720dd74cf915ffd1fe612634307b01ae035f0f03cb8e82523fc1b4be002736a",
+      "name": "com.huntersandgates.history.WorldChronicleTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.CollectorMarketPolicyTest.xml",
+      "sha256": "2cc69fc47e64e96fc285d84937c6f2190d5a0028012574f9d336250db8f2ac45",
+      "name": "com.huntersandgates.immersion.CollectorMarketPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.DungeonMaterialPolicyTest.xml",
+      "sha256": "1a14f3e91998f1901d2f3ef05d0919842cb1e29471aa97cb87b2a7268bee53da",
+      "name": "com.huntersandgates.immersion.DungeonMaterialPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.DutyKitTest.xml",
+      "sha256": "13659d4ab8318692867092980cd7b49894897c75a3cf3c3f7d77cb2133172e29",
+      "name": "com.huntersandgates.immersion.DutyKitTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.EmergencyStagingPolicyTest.xml",
+      "sha256": "59b90c06d97dc127d8975e52a10d23a1331efb650924a7d416faf1f0d6cbae74",
+      "name": "com.huntersandgates.immersion.EmergencyStagingPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.FirstAidPolicyTest.xml",
+      "sha256": "31725e201e7e46934cd5c6985b0a7893a9d7a9959707bdacfa0d2c738d077a21",
+      "name": "com.huntersandgates.immersion.FirstAidPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.GateScannerReadingTest.xml",
+      "sha256": "7f4543097784d54b8d68340c00e4b5568f5d21f1b097fc5bbaa7a05e5b40e7a8",
+      "name": "com.huntersandgates.immersion.GateScannerReadingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.GuildCrestTest.xml",
+      "sha256": "8e712c45ca60bbff5d7516610d9a06170f4cfe4992de2b325b8c88e88a7cd1b8",
+      "name": "com.huntersandgates.immersion.GuildCrestTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.GuildNoticeArtTest.xml",
+      "sha256": "ebef2898cb8e7ccf2ddc39146b20151e418808973df3365f9075b0b2232ebe0e",
+      "name": "com.huntersandgates.immersion.GuildNoticeArtTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.HumanAssessmentReadingTest.xml",
+      "sha256": "13d452871c45f80d13212d11696220e7ebe9464b79a4bfb9f3ca2459e980a2e8",
+      "name": "com.huntersandgates.immersion.HumanAssessmentReadingTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.ImmersionCareersTest.xml",
+      "sha256": "abb85763e8a5ee1c303dffe452c58fe13efca8f412a60a77c7d1f51d817301b4",
+      "name": "com.huntersandgates.immersion.ImmersionCareersTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.IndustrialMaterialPolicyTest.xml",
+      "sha256": "64b9b4e8b756b69444650454ba4ccc7e38ce08098611d493b209a3ff4c28cc69",
+      "name": "com.huntersandgates.immersion.IndustrialMaterialPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.LocalPatrolPolicyTest.xml",
+      "sha256": "64ac3ef7838aae808b38ccfb5a284f14addba68ddcd0e1e64507bc0b0a48677d",
+      "name": "com.huntersandgates.immersion.LocalPatrolPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.ManaPerceptionPolicyTest.xml",
+      "sha256": "0135edf81476157d4270bb2e3af41aa36eff0c01ce4ad472a5eaac2fc5bb6700",
+      "name": "com.huntersandgates.immersion.ManaPerceptionPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.MiningWorkPolicyTest.xml",
+      "sha256": "9ac17b6c579c1bb7fbd559dae286ae64a420ae1f26919bab8e3f46e4fe3ec07c",
+      "name": "com.huntersandgates.immersion.MiningWorkPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.PublicityOrderTest.xml",
+      "sha256": "d7e59636cd0fec5eedf165b4e4cc98b2988ba5170a53236dd1081e204bf5ea6e",
+      "name": "com.huntersandgates.immersion.PublicityOrderTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.PublicityRulesTest.xml",
+      "sha256": "12639e13fb95805a5033ee2f434a9193a2e03f974f57094c73ee0eb60b8c64f7",
+      "name": "com.huntersandgates.immersion.PublicityRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.SlumberPolicyTest.xml",
+      "sha256": "96ed3ce067c848599fddae1217ad2da743be1b3a6876748704901bb5bd2b6703",
+      "name": "com.huntersandgates.immersion.SlumberPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.SpotlightPosterArtTest.xml",
+      "sha256": "d611eb7d4974b91b222a71a0f18a647da03b65f0b594012fd6ecc2cd5991a0a9",
+      "name": "com.huntersandgates.immersion.SpotlightPosterArtTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.immersion.WardrobeLookTest.xml",
+      "sha256": "8f1e24d09cb524f28b679c39ee840e122f3b06b652048cc5069c24bd25160e0a",
+      "name": "com.huntersandgates.immersion.WardrobeLookTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.integration.TraversalCastPolicyTest.xml",
+      "sha256": "2300d0cf4f03c2d7e702f2262b399f7cbdea4421526f33c101b8f8bf06ef8d85",
+      "name": "com.huntersandgates.integration.TraversalCastPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.mesh.FamilyMeshDataTest.xml",
+      "sha256": "9641bd94eafc48c38056b60d0dcf7d52fd43875c94e5bdd55213a3f08a4dabde",
+      "name": "com.huntersandgates.mesh.FamilyMeshDataTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.EliteObjectivesTest.xml",
+      "sha256": "488b45c6f7b6955f9ef6eaea67e446f80916576d8dd2bc6694ce56fc68d78e67",
+      "name": "com.huntersandgates.monster.EliteObjectivesTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.EmergencyOperationsTest.xml",
+      "sha256": "5045becdea4c3afb5774558aa9df6674f2c6ace007444db4bd66993e0a334081",
+      "name": "com.huntersandgates.monster.EmergencyOperationsTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.GateEmergencyAdvisoryTest.xml",
+      "sha256": "3b2bf997ef1d4332ca07883025197053de2a3dd97a56725afd1de170769e099c",
+      "name": "com.huntersandgates.monster.GateEmergencyAdvisoryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.GateWarningAudioTest.xml",
+      "sha256": "d97da2430432d1ef2fa78d3a4a2dea27244ca48bf353ce7bbe5b689c6d15a0da",
+      "name": "com.huntersandgates.monster.GateWarningAudioTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.MonsterCampaignStateTest.xml",
+      "sha256": "81274aed24034de5ab5f2977a5019c5e555f20bc9668621f98354ac87780baab",
+      "name": "com.huntersandgates.monster.MonsterCampaignStateTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.MonsterCapacityStateTest.xml",
+      "sha256": "942dfaa524c21ff5917c5f4788a69e31430dbd03fcd2bb9c065789fd70d7438d",
+      "name": "com.huntersandgates.monster.MonsterCapacityStateTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.MonsterCivilRelayTest.xml",
+      "sha256": "03ff5684a8635a05455105c7e295fd781ac47be6af232aad46bb2937fd081cc1",
+      "name": "com.huntersandgates.monster.MonsterCivilRelayTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.MonsterDisastersTest.xml",
+      "sha256": "b16f5011b675ab37f38be19f250c3c53deca810e582e532e80011ef938e7776f",
+      "name": "com.huntersandgates.monster.MonsterDisastersTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.MonsterSocietyStateTest.xml",
+      "sha256": "45efdf5ceee8b2f38fb0332dcd8a582138c4be0deb19cf2536910448463c2df7",
+      "name": "com.huntersandgates.monster.MonsterSocietyStateTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.monster.WorldClassThreatsTest.xml",
+      "sha256": "3a421e7e5d23919e37fdaf82207c96d2c18db3401cb60faf59089b1df51badaf",
+      "name": "com.huntersandgates.monster.WorldClassThreatsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.DeviceReadingsTest.xml",
+      "sha256": "f487aef7194ee243ce87d82927dcf5bb0d821a33c8cfbc7daa12c8ecdc2e72bf",
+      "name": "com.huntersandgates.phone.DeviceReadingsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneBankTest.xml",
+      "sha256": "12ad71201c7e31f884b82cb1a14ae0c1415e9d9e8792b6cb9c37cf38ccefe2df",
+      "name": "com.huntersandgates.phone.PhoneBankTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneChatTest.xml",
+      "sha256": "9fe3de8ad82ad82b65424fe4d1ae1edf884c5a147b525b9f15501ff37943922b",
+      "name": "com.huntersandgates.phone.PhoneChatTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneCivicSourcesTest.xml",
+      "sha256": "4a7a32cd6cfbba4de8241d66c07253feaf5216b791a9c361e355c6f15e3bea8d",
+      "name": "com.huntersandgates.phone.PhoneCivicSourcesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneConversationTest.xml",
+      "sha256": "4016277f2667bf046c0a90406910b7f30755149600eb2e465df6ee198555cd38",
+      "name": "com.huntersandgates.phone.PhoneConversationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneCredentialsTest.xml",
+      "sha256": "535a0259dc59fb9cf7b7e16858ed61cb694a75928b99a6af409c468baf985c21",
+      "name": "com.huntersandgates.phone.PhoneCredentialsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneEstateTest.xml",
+      "sha256": "1d41e2c061e1f0b7d7dff1fb36dbcc259c07fb06ed9b1f5b00e22ac3a7a57060",
+      "name": "com.huntersandgates.phone.PhoneEstateTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneFeedTest.xml",
+      "sha256": "cb68b2a7105ef18e7cc43cc47f9d00a19cfa1faa92e0a5ec857d051e3f940c93",
+      "name": "com.huntersandgates.phone.PhoneFeedTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneFinanceTest.xml",
+      "sha256": "b945058ed4108775574b2e3e334a31b28327cc46a847927433a609abfd380739",
+      "name": "com.huntersandgates.phone.PhoneFinanceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneInboxTest.xml",
+      "sha256": "4944349cae1811670444cccc3c2575579a7336bdb6abc2089c5fd1e525b47a5c",
+      "name": "com.huntersandgates.phone.PhoneInboxTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneMapTest.xml",
+      "sha256": "d239b00603c2570b6174e9379ceffb5f31aca26369fa2453f3b2daf47dbea457",
+      "name": "com.huntersandgates.phone.PhoneMapTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneMarketTest.xml",
+      "sha256": "890c668b032bdb55b48ba4ec2d328ca9f5bc5d19aab4152867eab8ca3ab97ab3",
+      "name": "com.huntersandgates.phone.PhoneMarketTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhonePreferencesTest.xml",
+      "sha256": "7739084f51f6472d12cd12679510cc0645dbb47fcd33983c41976bc435d3b8aa",
+      "name": "com.huntersandgates.phone.PhonePreferencesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhonePublicTest.xml",
+      "sha256": "467f44261563c91c940bd7854a0aed91ef50c9711d1c3822814b4ea7216ff526",
+      "name": "com.huntersandgates.phone.PhonePublicTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneSafetyTest.xml",
+      "sha256": "75eb737742943ee77671fce9206a3379c65b9074b17d11330faadc29c9d9207e",
+      "name": "com.huntersandgates.phone.PhoneSafetyTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.phone.PhoneTravelTest.xml",
+      "sha256": "0f816b7e3fd348c67bc69e6e10afe94844fe035191c7dcffa10d826ca3c042dc",
+      "name": "com.huntersandgates.phone.PhoneTravelTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.platform.PowerCatalogTest.xml",
+      "sha256": "93e3da419a5e904d71610735c7a0129efaa8dc5c8dde77d523eeaf6e80d60f07",
+      "name": "com.huntersandgates.platform.PowerCatalogTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.platform.extensions.ControlWindowTest.xml",
+      "sha256": "ce5963d675717941a12682e1aee81c3d193c7fa5ad7f6d26a60e2f0cf0e015ec",
+      "name": "com.huntersandgates.platform.extensions.ControlWindowTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.platform.extensions.FamilyModuleRegistryTest.xml",
+      "sha256": "14e1f63d8826a3ed7245b6f4db17ddbeaf94bc49e17f997d089e2cd4fe3274a6",
+      "name": "com.huntersandgates.platform.extensions.FamilyModuleRegistryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.platform.extensions.NativePercentRulesTest.xml",
+      "sha256": "697b799b7a800822d535adfacb1238b6517b085431178ca3f603fa03e8c29f83",
+      "name": "com.huntersandgates.platform.extensions.NativePercentRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.platform.extensions.StatusRuleTest.xml",
+      "sha256": "44aef0665973390487c79efdf31e91d0ec1c34fb470f09412d7a964083d5a6f3",
+      "name": "com.huntersandgates.platform.extensions.StatusRuleTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.policy.NewWorldPolicyHandoffTest.xml",
+      "sha256": "ae807f71ee8a571d9f83d7001b00a38ad841208fc42d2bfee5e0ad4c86282051",
+      "name": "com.huntersandgates.policy.NewWorldPolicyHandoffTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.policy.PowerOwnershipTest.xml",
+      "sha256": "7f3f015c6d394b828c83e92679e4168d5736cf43a8aa433cfc17d81cd142c13a",
+      "name": "com.huntersandgates.policy.PowerOwnershipTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.policy.PowerPolicyCodecTest.xml",
+      "sha256": "dcf2bbc96e1d84880047b356cd526e6c116f0541f122266a5b3fe3abe314c0b5",
+      "name": "com.huntersandgates.policy.PowerPolicyCodecTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.policy.PowerSelectionTest.xml",
+      "sha256": "58821a39df3eef24a09ef8c9ecd3d80d8bfc832db0dd05f7c342550030d45079",
+      "name": "com.huntersandgates.policy.PowerSelectionTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.power.AwakeningRulesTest.xml",
+      "sha256": "c8aec107234bc8c07b1f56e8d9da9d1f1e7914c3f8ed17e970ced088ef3f0d4f",
+      "name": "com.huntersandgates.power.AwakeningRulesTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.power.KineticChargeTest.xml",
+      "sha256": "e427006dec6d31a9a5fed7b1a1439d69f95ac0bf74d82632ec91a88effe51e1d",
+      "name": "com.huntersandgates.power.KineticChargeTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.progression.AutomationControlsTest.xml",
+      "sha256": "60c069a1d2f05619ae931a428acaf627b2588b33e7638951de7c0181af53b6a5",
+      "name": "com.huntersandgates.progression.AutomationControlsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.progression.FamilyProgressTest.xml",
+      "sha256": "693fdfcac4fc30bb4f497b66dc0952026ba90cc166d73dd95fffed3006530a5d",
+      "name": "com.huntersandgates.progression.FamilyProgressTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.progression.PowerMasteryCatalogTest.xml",
+      "sha256": "f13e64ae9cc08fe4154782eabfb22d1030f2a625c42d3e2db0c36acdd3e1c8a8",
+      "name": "com.huntersandgates.progression.PowerMasteryCatalogTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "sha256": "e3fce1e70374424c6d53fa61c7c823dd124d372f7049f0fad75980da4213a8b4",
+      "name": "com.huntersandgates.society.AtomicSocietySaveProviderTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "sha256": "db5d12ad816aa715b3f1a48b0f774cf14c652662866454e8f8ed08dabdbd9e2b",
+      "name": "com.huntersandgates.society.AtomicSocietySaveTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.NativeGrowthStateTest.xml",
+      "sha256": "65711504d4a73fcfe10f614dfbfe94ce2eff7e61713246ae2bba59525b138f88",
+      "name": "com.huntersandgates.society.NativeGrowthStateTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.NativePowerMigrationTest.xml",
+      "sha256": "87ef2335753c556c0ac596b8f9dc58f4634d79222414c11d4ff709a5a228550e",
+      "name": "com.huntersandgates.society.NativePowerMigrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.NativePowerStateTest.xml",
+      "sha256": "1be44a7aa62c526ce3f629eb84afa1d37fc5fc81e1d9d1a5d8c372607db4e166",
+      "name": "com.huntersandgates.society.NativePowerStateTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.NpcGrowthLedgerTest.xml",
+      "sha256": "21bcc4f79db52393836668ab78f451098d65c2a9e8d5a5b6a71283678bc58b22",
+      "name": "com.huntersandgates.society.NpcGrowthLedgerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.NpcGrowthProfileTest.xml",
+      "sha256": "124cef42bbdd8adddf8bc0218760e56f9a1991729fef6b37b1ace045fd3aa99d",
+      "name": "com.huntersandgates.society.NpcGrowthProfileTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.SocietyDirectoryTest.xml",
+      "sha256": "2032de26db686bb081f46b709c4443cce6966e9d38f198be91feebb2f808f785",
+      "name": "com.huntersandgates.society.SocietyDirectoryTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.civic.CivicStateTest.xml",
+      "sha256": "8d950f4f403dc4ce31eaff549b0845046629080a8a28dd104223881e7a6c74d7",
+      "name": "com.huntersandgates.society.civic.CivicStateTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.civic.GateRightsStateTest.xml",
+      "sha256": "7254de4192c48eacd263e1b24e3666cdd0b731df465577134e2f00828118f2e5",
+      "name": "com.huntersandgates.society.civic.GateRightsStateTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.civic.NationalRecognitionRulesTest.xml",
+      "sha256": "353947dcb7ae2072869581a4b41645c9a86948f22711c82fb1dc81c5840e2879",
+      "name": "com.huntersandgates.society.civic.NationalRecognitionRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.civic.RecognitionSummitRulesTest.xml",
+      "sha256": "9e09c5faf22b97aa4e0c486ca778b76777a9bf4a83a7f71813d04bca9e387764",
+      "name": "com.huntersandgates.society.civic.RecognitionSummitRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.AgentRecruitmentTermsTest.xml",
+      "sha256": "1090451fc33342c7b6de1da75dfc16efebcfbf67c519f9d52299475a4bebe278",
+      "name": "com.huntersandgates.society.commerce.AgentRecruitmentTermsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.CommerceRulesTest.xml",
+      "sha256": "e6a85f447274514198d2e96893d4a0835860ec9e9cd5c5f9043f1756d0c1cd45",
+      "name": "com.huntersandgates.society.commerce.CommerceRulesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.DungeonMaterialEscrowTest.xml",
+      "sha256": "463ee13e93c672a82a0c863b33cc76cba5744b4fbe955bac5ac14c455bea4cba",
+      "name": "com.huntersandgates.society.commerce.DungeonMaterialEscrowTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.DutyArmamentPolicyTest.xml",
+      "sha256": "5b01c7891998a181a8eb8bb82e7fefd2356b46c71c266784da2d56635e0c281c",
+      "name": "com.huntersandgates.society.commerce.DutyArmamentPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.GuildFiscalRecoveryTest.xml",
+      "sha256": "b56ab0448764807ef45a8f1362c1fd6ef4efb85c165e8f5f847ae9d648f4584d",
+      "name": "com.huntersandgates.society.commerce.GuildFiscalRecoveryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.IndustrialKnowledgeTest.xml",
+      "sha256": "7e909a85e8fe8c41b3f334bf2aae64b707aa64a8a0f072cd95c7bba0405a4ee3",
+      "name": "com.huntersandgates.society.commerce.IndustrialKnowledgeTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.MarketListingDetailsTest.xml",
+      "sha256": "2e1e1fc82f7723c08c642b2a31375de241b53ed8f5f9765ceaf4fa0756f89974",
+      "name": "com.huntersandgates.society.commerce.MarketListingDetailsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.RegionalFreightRoutingTest.xml",
+      "sha256": "3fd69c2d73b413a9cef23c81fa22b7700d6ef91c9d6817b3edc0a073f11a29b2",
+      "name": "com.huntersandgates.society.commerce.RegionalFreightRoutingTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.RegionalPricePressureTest.xml",
+      "sha256": "4f95be9a785cbc516519b66b967ed0eaad2c2dd92510484e110116788eb0ea48",
+      "name": "com.huntersandgates.society.commerce.RegionalPricePressureTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.WorkshopAutonomyTest.xml",
+      "sha256": "80ac97cb4284303fe620f9634f3c7d4e8876830696aaaf0603217edc5af8bcfa",
+      "name": "com.huntersandgates.society.commerce.WorkshopAutonomyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.WorkshopFuelTest.xml",
+      "sha256": "620383a0b331f42d1d58d63786cf0001f085eb0c8326c7337837060bc5ccacce",
+      "name": "com.huntersandgates.society.commerce.WorkshopFuelTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.WorkshopMotionPlanTest.xml",
+      "sha256": "336caf30f5b26d44361648d6afd037ab0df92b28f58af256d4e02cbbc2e46a84",
+      "name": "com.huntersandgates.society.commerce.WorkshopMotionPlanTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.WorkshopProbeCursorTest.xml",
+      "sha256": "d8c09fd20b179832cc9810b10571bf00cb50edf2f51b33da4669f91be333a13c",
+      "name": "com.huntersandgates.society.commerce.WorkshopProbeCursorTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.WorkshopReservationsTest.xml",
+      "sha256": "a29d0c4d574121deb2c38718f1044f080080f24c1ff50e75e6dbf118a4432565",
+      "name": "com.huntersandgates.society.commerce.WorkshopReservationsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "sha256": "14743ce18a82c26f16752d5fbec3f7cc4b5ff4c2086f30540b2f46bc43de861e",
+      "name": "com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.commerce.WorkshopSupplySelectionTest.xml",
+      "sha256": "a187c93289ec2abc31f7d0c19c5c32bc7eba9b9b7f9deda3711677a00c381093",
+      "name": "com.huntersandgates.society.commerce.WorkshopSupplySelectionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingEliteIdentityTest.xml",
+      "sha256": "b23c6e6e1e0480fc5cd537c79b13c169c209a8ff824aa50ed37378a331bc5652",
+      "name": "com.huntersandgates.society.generation.FoundingEliteIdentityTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingGuildManifestTest.xml",
+      "sha256": "921da26bd2bb2193ef3f07a5ec578e65d92052659bf830b6cf05b7b2bd66481a",
+      "name": "com.huntersandgates.society.generation.FoundingGuildManifestTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingGuildMemberIdentityTest.xml",
+      "sha256": "f9844a91570704bfe247485c5c8e290d6f3bc0590a66e79408f8c1ebcd96738a",
+      "name": "com.huntersandgates.society.generation.FoundingGuildMemberIdentityTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingGuildMemberRosterTest.xml",
+      "sha256": "ac9d078d111ad9c02be77b7931eba8807a165e77972c359c5372a8359575867e",
+      "name": "com.huntersandgates.society.generation.FoundingGuildMemberRosterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingGuildNamesTest.xml",
+      "sha256": "f86524c412577fd40731fcca49a7dda0d38c68e5b229277ade31a92c2302e174",
+      "name": "com.huntersandgates.society.generation.FoundingGuildNamesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingIndependentRosterTest.xml",
+      "sha256": "bb8a09e97940e2d5b06120eaa5f6519b45d7589ce292f2f34cc9e0f7e8de51c2",
+      "name": "com.huntersandgates.society.generation.FoundingIndependentRosterTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingPopulationBudgetTest.xml",
+      "sha256": "2966893d6905c4aa33d168f73750b8348d5324627a938a2cf1d6b899d4add8f8",
+      "name": "com.huntersandgates.society.generation.FoundingPopulationBudgetTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.FoundingQuotaAllocationTest.xml",
+      "sha256": "b8706a9a7763d7a415966cfb220e5f9258feea7a7c749640f8e2466f81485453",
+      "name": "com.huntersandgates.society.generation.FoundingQuotaAllocationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.NewWorldSocietyHandoffTest.xml",
+      "sha256": "e3b5d1f65becaab41b3fd8a49a885acec856a763ca170404715a2aedc74431ad",
+      "name": "com.huntersandgates.society.generation.NewWorldSocietyHandoffTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.OriginalEliteCandidatesTest.xml",
+      "sha256": "25d9f3a76c50aab5a4d0ab2670052a17e515af922196a8e84c6c8f032d54a7b1",
+      "name": "com.huntersandgates.society.generation.OriginalEliteCandidatesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.OriginalSocietyCandidatesTest.xml",
+      "sha256": "12a716b57cab590a4680ff4cc8859c12800bd7aa8e456b201a17d111d82135cf",
+      "name": "com.huntersandgates.society.generation.OriginalSocietyCandidatesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.SocietyGenerationPlanTest.xml",
+      "sha256": "fd9586d828a6697aa0ef7493884768e29dd5feaf6a5281a6a6cd58fe26174987",
+      "name": "com.huntersandgates.society.generation.SocietyGenerationPlanTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.generation.SocietyGenerationSettingsTest.xml",
+      "sha256": "efd9b0b7a0f25397c7b755ca29dbecdc382a992bc3a4de42b85f25e98d3febac",
+      "name": "com.huntersandgates.society.generation.SocietyGenerationSettingsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.life.AcademyQualificationsTest.xml",
+      "sha256": "9c3ffeeec56aa1a174c8a6b637607b8a648d366bbd7d414dde92edf19307600e",
+      "name": "com.huntersandgates.society.life.AcademyQualificationsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.life.FamilyStateTest.xml",
+      "sha256": "0e933fd247cc5adcf8ea5b74d25c43a87dc7af6aa6eb5fd361817e850c475e02",
+      "name": "com.huntersandgates.society.life.FamilyStateTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.life.LifeStateTest.xml",
+      "sha256": "98cc533f54caa2d80b56eeaf8dcd062e0f16a284c3c7294a0c7889a934975b9b",
+      "name": "com.huntersandgates.society.life.LifeStateTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.life.PlayerAcademyProgressTest.xml",
+      "sha256": "af202da430a7cea4fcec110aad105bd6732615ff480ae9b79f4f20dde1f08820",
+      "name": "com.huntersandgates.society.life.PlayerAcademyProgressTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.raid.EmergencyResponderPolicyTest.xml",
+      "sha256": "7bd0e0259ad2161393cab447566587c887d378a853fbc8d88d9514fa71eb6c37",
+      "name": "com.huntersandgates.society.raid.EmergencyResponderPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.raid.RaidDebriefLedgerTest.xml",
+      "sha256": "3d2e0a101a8657279d4c75bc2945310b30090bf56d68af07a28838e606a6c68f",
+      "name": "com.huntersandgates.society.raid.RaidDebriefLedgerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.raid.TacticalDecisionRulesTest.xml",
+      "sha256": "5168af9ff4987489fbd81cf7f28b650334b86b9b6fc946a551947e391d0f11ec",
+      "name": "com.huntersandgates.society.raid.TacticalDecisionRulesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.society.raid.TacticalRaidAssessmentTest.xml",
+      "sha256": "3e215ca5aa1d34e276583888a792ad347318b6cb4d75767f4aaf9b8af6ca3ab3",
+      "name": "com.huntersandgates.society.raid.TacticalRaidAssessmentTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.test.NativePassengerObservationTest.xml",
+      "sha256": "1c62182b7a97416736fcb6aa6ab275d00c52d7aad17a386aa5e9c710181ed47e",
+      "name": "com.huntersandgates.test.NativePassengerObservationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.test.NativeTimetableBoundTest.xml",
+      "sha256": "752850a1801ef89a0a5a6741c6d7833f3b6d2e0b01670027e3195210bbfb2b86",
+      "name": "com.huntersandgates.test.NativeTimetableBoundTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.tournament.TournamentStateTest.xml",
+      "sha256": "e77c1a4469b0e22b202d77adad07571edf6653ab15714ace61c3f7b376a4c75d",
+      "name": "com.huntersandgates.tournament.TournamentStateTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.RoadNetworkPlanTest.xml",
+      "sha256": "a534297a897909f1700e2d5c78a8b94c2850ac67495f89115c545625b1f05606",
+      "name": "com.huntersandgates.transport.RoadNetworkPlanTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.roads.ProviderStreetLayoutTest.xml",
+      "sha256": "2ee3cae2de04d3dd8c98d0c7bb7f6394d8723efdeca4d85eda18f8c28116e1a9",
+      "name": "com.huntersandgates.transport.roads.ProviderStreetLayoutTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.roads.RoadConstructionPlanTest.xml",
+      "sha256": "acf5d3c2c845cce3b8c72d7a460d8626aad46a15e9ca9a363ca86276b47e3a46",
+      "name": "com.huntersandgates.transport.roads.RoadConstructionPlanTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.service.NativeMountRevocationTest.xml",
+      "sha256": "8f13b07fd061f792aeedd1023b52cf7d14c844a8463c19ac1adab7192ed2c55e",
+      "name": "com.huntersandgates.transport.service.NativeMountRevocationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.service.NativeTransportClockTest.xml",
+      "sha256": "098e1285b8a34e721f32cb8f5019ebcf7179b0b92e4690702feb9022b8a91f36",
+      "name": "com.huntersandgates.transport.service.NativeTransportClockTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.service.RoadVehicleRouteTest.xml",
+      "sha256": "7bbd38d39bfb4937e717131c52a53e06acf6084b62bef8285b1ed17a89a40967",
+      "name": "com.huntersandgates.transport.service.RoadVehicleRouteTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.service.SingleTrackDispatchTest.xml",
+      "sha256": "ac17996e1323cbb2ce5d2588bc51b4313834c268f7d7f55b5fa2a14d2ed1eff7",
+      "name": "com.huntersandgates.transport.service.SingleTrackDispatchTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.transport.service.TransportStateTest.xml",
+      "sha256": "27361c62aa4ebd6d455228ddbaa74bf8b9ea2fc2ea460d29658caeaeca488a52",
+      "name": "com.huntersandgates.transport.service.TransportStateTest",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.CityGenerationDomainsTest.xml",
+      "sha256": "8a26149045d606dcfd6c2aed0f4fcf69c9da1b8ae05f5441ffc4b02ab0e9754b",
+      "name": "com.huntersandgates.worldgen.CityGenerationDomainsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.CityProviderShutdownPolicyTest.xml",
+      "sha256": "f83396f43cdef5c5daa0bb4acc86ff1b7422008cc9e78a15bc2d50e6dbdcba1c",
+      "name": "com.huntersandgates.worldgen.CityProviderShutdownPolicyTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.CitySitePlanTest.xml",
+      "sha256": "007ba4d72211c103ad2d80c46b800cde5e9a52a5ee733eb13b5aa7e5ad50d213",
+      "name": "com.huntersandgates.worldgen.CitySitePlanTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.CityStructureReferenceFactsTest.xml",
+      "sha256": "a689664b164a7dd55a920029895a74d141eca4c24f3256f686742a0ac6a4e4e5",
+      "name": "com.huntersandgates.worldgen.CityStructureReferenceFactsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.CityTerrainSurveyTest.xml",
+      "sha256": "0736b0f66e2c5616ead0195f6ebb946c2bf5d9028a657e27c41f00db2975d9a0",
+      "name": "com.huntersandgates.worldgen.CityTerrainSurveyTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.NewWorldCityHandoffTest.xml",
+      "sha256": "bb69cc0ba10aed6612a0372d9f57d78098c0c8d901ce99794c510f5698de38fc",
+      "name": "com.huntersandgates.worldgen.NewWorldCityHandoffTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.provider.CityArchitecturePolicyTest.xml",
+      "sha256": "039f731e047ee334cd4b3e26afdc9ca275c894a917b7927f538a43c6d5f1ff7c",
+      "name": "com.huntersandgates.worldgen.provider.CityArchitecturePolicyTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.provider.CityFacilityReservationTest.xml",
+      "sha256": "c063b9e568fdb2ee9c7680f70ceb67fca807c8c3f578ca17c429fd27159fc3f5",
+      "name": "com.huntersandgates.worldgen.provider.CityFacilityReservationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "/workspace/scratch/ef5d17ad81c7/municipal-validation-evidence/final-3d481e-junit/TEST-com.huntersandgates.worldgen.provider.CityProviderBindingTest.xml",
+      "sha256": "23d58db5ba2f3e74d5c778e89eebc439521558ce76626489c2d9f66e63a82bb4",
+      "name": "com.huntersandgates.worldgen.provider.CityProviderBindingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

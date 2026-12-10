@@ -62,6 +62,13 @@ public final class JudgmentHall {
     private static Session session(Entity entity){
         return entity!=null&&entity.level() instanceof ServerLevel level?ACTIVE.get(level.getServer()):null;
     }
+    /** Native selection remains pending during a real trial. Only its current
+     * living participant defers that screen; eligibility and claims stay native. */
+    public static boolean ownsLiveSession(ServerPlayer player){
+        if(player==null||player.getServer()==null||!player.getServer().isSameThread())return false;
+        var current=session(player);
+        return current!=null&&current.owner==player&&current.live();
+    }
     private static boolean eligible(ServerPlayer p){
         return p!=null&&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()
                 &&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&!HunterMana.isFree(p)&&PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS);
@@ -102,6 +109,10 @@ public final class JudgmentHall {
         var s=new Session(p,level,proof,practice);ACTIVE.put(server,s);
         try{
             if(!s.start())throw new IllegalStateException("Arena could not admit its real entities");
+            // Use the original native presentation request after actual entry.
+            // Its live-session guard closes any previously opened selection
+            // without changing the pending quest or choosing a native Vessel.
+            net.solocraft.util.JobChangeQuestManager.requestSelectionScreen(p);
             return practice?"Practice entered. Native costs and ordinary death apply; no unique certificate or reward can be earned.":"Trial of Judgment entered. Complete the marked objectives. /hunterjudgment leave keeps completed rooms.";
         }catch(RuntimeException failure){LOG.log(System.Logger.Level.ERROR,"Judgment arena admission failed",failure);finish(s,true);return "Arena admission failed; return recovery retained.";}
     }
@@ -173,6 +184,7 @@ public final class JudgmentHall {
         int checkpoint,boneEvasions,formationOutcomes,weaponSwitches,heals,addWaves;
         long nextBoneWave,boneStrike=-1,nextDuelist=-1,duelistStrike=-1,nextChannel=-1,channelStrike=-1;
         long lastColossusHit=-1,lastColossusSecond=-1;
+        long lastPersonalOutcome=-100,lastPersonalSecond=-100;
         double boneLane,wounded;Vec3 duelistAim;UUID channelTarget,colossusSource;
         int melee,guards,wave,clearedWaves,evasions,phase=1,bossActions,attackCount,elapsed;
         long cageUntil=-1,sweepStart=-1,eruptionAt=-1;
@@ -187,7 +199,7 @@ public final class JudgmentHall {
         Session(ServerPlayer p,ServerLevel level,JudgmentTrialRules.Attempt proof,boolean practice){owner=p;this.level=level;this.proof=proof;this.practice=practice;}
         boolean live(){
             return ACTIVE.get(level.getServer())==this&&eligible(owner)&&(practice?JudgmentTrialStore.read(owner).filter(s->s.certified(proof.trial())).isPresent():JudgmentTrialStore.ready(owner,proof.trial()))&&owner.level()==level&&!transitioning
-                    &&(!owner.isPassenger()||advanced()&&owner.getVehicle() instanceof ColossusBody body&&body.trialOwnedBy(owner))
+                    &&!owner.isPassenger()
                     &&inside(chamber.ordinal(),owner.getX(),owner.getY(),owner.getZ())
                     &&level.players().stream().allMatch(p->p==owner);
         }
@@ -199,7 +211,7 @@ public final class JudgmentHall {
             case ENDURANCE -> "Endurance: "+Math.min(90,proof.combatTicks()/20)+"/90 combat seconds; "+clearedWaves+"/3 waves.";
             case SPACE -> "Space: "+visitedSeals.size()+"/4 seals; "+evasions+"/4 paid evasions"+(advanced()?"; "+guards+"/2 real defenses.":".");
             case SOUL -> "Soul: "+killed.size()+"/3 guardians; "+soulTargets.size()+"/3 paid outcomes"+(advanced()?"; "+proof.count(Kind.CHANNEL_INTERRUPT)+"/1 interrupted channel.":".");
-            case BLASTERS -> "Blasters: "+formationOutcomes+"/3 formation outcomes; single Colossus "+proof.colossusSeconds()+"/20 combat seconds and "+proof.count(Kind.COLOSSUS_OUTCOME)+"/3 hits; clear room.";
+            case BLASTERS -> "Blasters: "+formationOutcomes+"/3 formation outcomes; personal combat "+proof.personalSeconds()+"/20 seconds and "+proof.count(Kind.PERSONAL_OUTCOME)+"/6 outcomes across 3 targets; clear room.";
             case OSTEOFORGE -> "Osteoforge: spear "+proof.formHits("spear")+"/2, staff "+proof.formHits("staff")+"/2, eclipse "+proof.formHits("eclipse")+"/2; "+guards+"/2 defenses; "+weaponSwitches+"/2 safe transitions.";
             case VITALITY -> "Vitality: "+proof.combatTicks()/20+"/60 combat seconds; "+clearedWaves+"/2 waves; "+heals+"/2 paid hostile-wound heals (5% max HP each).";
             case COLOSSUS -> "Judgment Colossus: phase "+phase+"/3"+(advanced()?"; "+proof.combatTicks()/20+"/120 combat seconds; useful paid roots "+proof.rootCount()+"/4; branches "+proof.branchCount()+"/3.":".");
@@ -228,6 +240,7 @@ public final class JudgmentHall {
             boneEvasions=formationOutcomes=weaponSwitches=heals=addWaves=0;wounded=0;
             nextBoneWave=start+40;boneStrike=-1;nextDuelist=start+40;duelistStrike=-1;
             nextChannel=start+40;channelStrike=-1;channelTarget=colossusSource=null;lastColossusHit=lastColossusSecond=-1;
+            lastPersonalOutcome=lastPersonalSecond=-100;
             lastPosition=owner.position();transitioning=false;
             boolean spawned=switch(chamber){
                 case BONES -> spawnGroup(advanced()?3:8,"Bone Guardian",advanced()?3.0:1.2);
@@ -306,6 +319,7 @@ public final class JudgmentHall {
             if(!live()||proof.chamber()!=chamber)return;
             String ability=value.ability();UUID target=value.target();
             boolean useful=value.kind()==JudgmentTrialEvidence.Kind.DAMAGE||value.kind()==JudgmentTrialEvidence.Kind.CONTROL;
+            if(useful)personal(value.event(),ability,target);
             if(chamber==Chamber.BONES&&useful&&BONES.contains(ability)
                     &&witness(Kind.PAID_TECHNIQUE,value.event(),ability,target))paidBones.add(ability);
             if(chamber==Chamber.SOUL&&useful&&SOUL.contains(ability)){
@@ -332,6 +346,13 @@ public final class JudgmentHall {
                 String branch=branch(ability);
                 if(branch!=null&&witness(Kind.ROOT_OUTCOME,value.event(),ability+":"+branch,target)){}
             }
+        }
+        void personal(UUID event,String ability,UUID target){
+            if(!(chamber==Chamber.BLASTERS||chamber==Chamber.COORDINATION||chamber==Chamber.COMMAND)
+                    ||target==null||!enemies.containsKey(target))return;
+            String kind=branch(ability);
+            if(kind!=null&&Set.of("bone","soul","spatial","osteoforge").contains(kind)
+                    &&witness(Kind.PERSONAL_OUTCOME,event,kind,target))lastPersonalOutcome=level.getGameTime();
         }
         void stopChannel(){
             var target=channelTarget==null?null:enemies.get(channelTarget);if(target!=null)target.setNoAi(false);
@@ -371,6 +392,9 @@ public final class JudgmentHall {
             if(!level.isPositionEntityTicking(owner.blockPosition())||enemies.values().stream()
                     .filter(mob->!killed.contains(mob.getUUID())).anyMatch(mob->!level.isPositionEntityTicking(mob.blockPosition())))return;
             if(elapsed<Integer.MAX_VALUE)elapsed++;
+            if((chamber==Chamber.BLASTERS||chamber==Chamber.COORDINATION)&&lastPersonalOutcome>=start
+                    &&now-lastPersonalOutcome<=40&&now-lastPersonalSecond>=20&&enemies.values().stream().anyMatch(Mob::isAlive)
+                    &&witness(Kind.PERSONAL_SECOND,owner.getUUID(),"recent_personal_outcome"))lastPersonalSecond=now;
             switch(chamber){
                 case BONES -> {boneWave(now);if(allDead()){tell("Complete the useful bone objectives before clearing this room.");finish(this,true);return;}}
                 case ARSENAL,OSTEOFORGE -> {duelist(now);if(allDead()){tell("Complete the native weapon and defense objectives before the duel ends.");finish(this,true);return;}}
@@ -610,6 +634,7 @@ public final class JudgmentHall {
             if(kind==MasteryEvidence.Kind.HIT)s.witness(Kind.WEAPON_HIT,UUID.randomUUID(),named,target.getUUID());
             else if(kind==MasteryEvidence.Kind.TRANSFORMATION&&s.witness(Kind.SAFE_SWITCH,UUID.randomUUID(),named,target.getUUID()))s.weaponSwitches++;
         }
+        if(kind==MasteryEvidence.Kind.HIT)s.personal(UUID.randomUUID(),"sans_osteoforge",target.getUUID());
         if(s.chamber==Chamber.COLOSSUS&&s.advanced())s.witness(Kind.ROOT_OUTCOME,UUID.randomUUID(),"sans_osteoforge:osteoforge",target.getUUID());
     }
     static void colossusOutcome(ServerPlayer owner,ColossusLeaseAnchor anchor,ColossusBody body,LivingEntity target,double actual){
@@ -634,8 +659,7 @@ public final class JudgmentHall {
     private static boolean ownerDamage(Session s,net.minecraft.world.damagesource.DamageSource source){
         if(source.getEntity()!=s.owner)return false;
         var direct=source.getDirectEntity();
-        return direct==null||!direct.getPersistentData().contains("huntersgates_summoner")
-                ||s.advanced()&&direct instanceof ColossusBody body&&body.trialOwnedBy(s.owner);
+        return direct==null||!direct.getPersistentData().contains("huntersgates_summoner");
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void incoming(LivingIncomingDamageEvent e){
         var victim=e.getEntity();if(!hall(victim.level()))return;var s=session(victim);

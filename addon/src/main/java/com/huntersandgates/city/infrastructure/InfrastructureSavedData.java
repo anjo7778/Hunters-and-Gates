@@ -17,14 +17,26 @@ public final class InfrastructureSavedData extends SavedData {
     private final Set<String> developments=new HashSet<>();
     private final CompoundTag preserved;
     private final boolean unreadable;
-    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable){this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;}
-    public static InfrastructureSavedData create(InfrastructurePlan plan){var value=new InfrastructureSavedData(Objects.requireNonNull(plan),Set.of(),null,false);value.setDirty();return value;}
+    private final UUID nativeCommissioner;
+    private boolean nativeCommitted;
+    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable){this(plan,completed,preserved,unreadable,null,false);}
+    private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,UUID commissioner,boolean committed){
+        this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;this.nativeCommissioner=commissioner;this.nativeCommitted=committed;
+    }
+    public static InfrastructureSavedData prepareNative(InfrastructurePlan plan,UUID commissioner){
+        if(plan==null||!plan.nativePlan()||commissioner==null)throw new IllegalArgumentException("Native commissioning requires its exact authorized manifest");
+        var value=new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,false);value.setDirty();return value;
+    }
+    public Optional<UUID> nativeCommissioner(){return Optional.ofNullable(nativeCommissioner);}
+    public boolean nativeCommitted(){return healthy()&&plan.nativePlan()&&nativeCommitted;}
+    public void commitNative(){if(!healthy()||!plan.nativePlan()||nativeCommissioner==null)throw new IllegalStateException("No authorized native manifest");if(!nativeCommitted){nativeCommitted=true;setDirty();}}
+    public static InfrastructureSavedData create(InfrastructurePlan plan){if(plan!=null&&plan.nativePlan())throw new IllegalArgumentException("Native plans require explicit commissioning");var value=new InfrastructureSavedData(Objects.requireNonNull(plan),Set.of(),null,false);value.setDirty();return value;}
     public static InfrastructureSavedData unreadableFile(){return new InfrastructureSavedData(null,Set.of(),null,true);}
     public boolean healthy(){return plan!=null&&preserved==null&&!unreadable;}
     public InfrastructurePlan plan(){if(!healthy())throw new IllegalStateException("Infrastructure is preserved but unavailable");return plan;}
     public boolean complete(int x,int z){return healthy()&&completed.contains(InfrastructurePlan.chunkKey(x,z));}
     public int completedChunks(){return completed.size();}
-    public void markComplete(int x,int z){if(!healthy()||!plan.reservesChunk(x,z))throw new IllegalArgumentException("Completion outside saved reservations");if(completed.add(InfrastructurePlan.chunkKey(x,z)))setDirty();}
+    public void markComplete(int x,int z){if(!healthy()||plan.nativePlan()||!plan.reservesChunk(x,z))throw new IllegalArgumentException("Completion outside saved reservations");if(completed.add(InfrastructurePlan.chunkKey(x,z)))setDirty();}
     public boolean ready(String id){
         if(!landReady(id))return false;
         var facility=plan.facility(id).orElseThrow();
@@ -32,7 +44,7 @@ public final class InfrastructureSavedData extends SavedData {
     }
     /** Ground/forecourt completion is construction access, never retail readiness. */
     public boolean landReady(String id){
-        if(!healthy())return false;var f=plan.facility(id).orElse(null);if(f==null)return false;var b=f.footprint();
+        if(!healthy())return false;var f=plan.facility(id).orElse(null);if(f==null)return false;if(plan.nativePlan())return nativeCommitted;var b=f.footprint();
         for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)if(!complete(x,z))return false;return true;
     }
     public void markDevelopmentComplete(String id){
@@ -43,6 +55,7 @@ public final class InfrastructureSavedData extends SavedData {
     public static InfrastructureSavedData load(CompoundTag tag,HolderLookup.Provider provider){
         try{
             int schema=integer(tag,"schema");
+            if(schema==3)return loadNative(tag);
             if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
             else if(schema==2){
                 var keys=new HashSet<>(tag.getAllKeys());keys.remove("developments");
@@ -100,6 +113,7 @@ public final class InfrastructureSavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){
         if(unreadable)throw new IllegalStateException("Unreadable infrastructure file cannot be overwritten");
         if(preserved!=null)return preserved.copy();
+        if(plan.nativePlan())return saveNative(tag);
         tag.putInt("schema",2);tag.putLong("seed",plan.seed());tag.putString("geometry",plan.geometryFingerprint());tag.putString("roads",plan.roadFingerprint());tag.putString("fingerprint",plan.fingerprint());
         ListTag facilities=new ListTag();for(var f:plan.facilities()){
             CompoundTag value=new CompoundTag();value.putString("id",f.id());value.putInt("country",f.countryId());value.putInt("city",f.cityId());value.putString("kind",f.kind().name());
@@ -120,6 +134,44 @@ public final class InfrastructureSavedData extends SavedData {
         tag.putLongArray("completed",completed.stream().mapToLong(Long::longValue).sorted().toArray());
         if(!developments.isEmpty()){ListTag rows=new ListTag();for(String id:developments){var row=new CompoundTag();row.putString("facility",id);rows.add(row);}tag.put("developments",rows);}
         return tag;
+    }
+    private static InfrastructureSavedData loadNative(CompoundTag tag){
+        exact(tag,"schema","source","seed","geometry","fingerprint","binding","commissioner","committed","endpoints");
+        if(!NativeParkingEndpoint.POLICY.equals(string(tag,"source",48))||!tag.contains("binding",Tag.TAG_COMPOUND)
+                ||!tag.contains("committed",Tag.TAG_BYTE)||(tag.getByte("committed")!=0&&tag.getByte("committed")!=1))
+            throw new IllegalArgumentException("Invalid native commissioning envelope");
+        String actor=string(tag,"commissioner",36);UUID commissioner=UUID.fromString(actor);
+        if(!commissioner.toString().equals(actor))throw new IllegalArgumentException("Invalid native commissioner");
+        var endpoints=new ArrayList<NativeParkingEndpoint>();
+        for(var value:list(tag,"endpoints",NativeParkingEndpoint.MAX_ENDPOINTS)){
+            var e=(CompoundTag)value;exact(e,"provider","lot","district","chunk_x","chunk_z","hint","country","city","connector","berth");
+            endpoints.add(new NativeParkingEndpoint(string(e,"provider",64),string(e,"lot",256),string(e,"district",128),
+                    integer(e,"chunk_x"),integer(e,"chunk_z"),integer(e,"hint"),new SiteKey(integer(e,"country"),integer(e,"city")),
+                    columns(e,"connector",NativeParkingEndpoint.MAX_CONNECTOR),columns(e,"berth",49)));
+        }
+        var plan=InfrastructurePlan.restoreNative(longValue(tag,"seed"),string(tag,"geometry",64),
+                com.huntersandgates.worldgen.provider.CityProviderBinding.load(tag.getCompound("binding")),endpoints,string(tag,"fingerprint",64));
+        return new InfrastructureSavedData(plan,Set.of(),null,false,commissioner,tag.getBoolean("committed"));
+    }
+    private static List<NativeParkingEndpoint.Column> columns(CompoundTag tag,String key,int maximum){
+        var result=new ArrayList<NativeParkingEndpoint.Column>();
+        for(var value:list(tag,key,maximum)){
+            var c=(CompoundTag)value;exact(c,"x","z","surface16","physical");
+            result.add(new NativeParkingEndpoint.Column(integer(c,"x"),integer(c,"z"),integer(c,"surface16"),string(c,"physical",64)));
+        }return List.copyOf(result);
+    }
+    private CompoundTag saveNative(CompoundTag tag){
+        tag.putInt("schema",3);tag.putString("source",NativeParkingEndpoint.POLICY);tag.putLong("seed",plan.seed());
+        tag.putString("geometry",plan.geometryFingerprint());tag.putString("fingerprint",plan.fingerprint());
+        tag.put("binding",plan.nativeBinding().orElseThrow().save());tag.putString("commissioner",nativeCommissioner.toString());tag.putBoolean("committed",nativeCommitted);
+        var endpoints=new ListTag();for(var facility:plan.facilities()){
+            var e=facility.nativeEndpoint();var v=new CompoundTag();v.putString("provider",e.providerFingerprint());v.putString("lot",e.lotId());v.putString("district",e.district());
+            v.putInt("chunk_x",e.chunkX());v.putInt("chunk_z",e.chunkZ());v.putInt("hint",e.streetHint());v.putInt("country",e.site().countryId());v.putInt("city",e.site().cityId());
+            v.put("connector",columns(e.connector()));v.put("berth",columns(e.berthFootprint()));endpoints.add(v);
+        }tag.put("endpoints",endpoints);return tag;
+    }
+    private static ListTag columns(List<NativeParkingEndpoint.Column> columns){
+        var result=new ListTag();for(var c:columns){var v=new CompoundTag();v.putInt("x",c.x());v.putInt("z",c.z());v.putInt("surface16",c.surface16());v.putString("physical",c.physicalFingerprint());result.add(v);}return result;
     }
     static void exact(CompoundTag tag,String...keys){if(!tag.getAllKeys().equals(Set.of(keys)))throw new IllegalArgumentException("Unknown infrastructure fields");}
     static int integer(CompoundTag t,String k){if(!t.contains(k,Tag.TAG_INT))throw new IllegalArgumentException("Invalid "+k);return t.getInt(k);}

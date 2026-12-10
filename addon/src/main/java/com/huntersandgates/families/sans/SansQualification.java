@@ -70,7 +70,7 @@ public final class SansQualification {
         var catalog=PowerCatalog.get().abilities();
         for(var certificate:SansBranchMastery.certificates()){
             var challenge=certificate.challenge();
-            if(completed.contains(challenge.id()))continue;
+            if(SansBranchMastery.certificateCompleted(completed,challenge.id()))continue;
             var lowest=challenge.abilities().stream().map(catalog::get).filter(a->a!=null&&a.family().equals("sans"))
                     .min(Comparator.comparingInt((PowerCatalog.Ability a)->admissionLevel(player,a)).thenComparing(PowerCatalog.Ability::id));
             if(lowest.isEmpty()||admissionLevel(player,lowest.get())<=reachable)continue;

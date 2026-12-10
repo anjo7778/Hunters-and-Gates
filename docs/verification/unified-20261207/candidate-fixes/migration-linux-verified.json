@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source": "daa2064424bbd1b092ad58b7f04ebe76bc5a18a4",
+  "run": "3721f3d6-74cb-471b-9dd9-bfe6d505310c",
+  "provider": "sun.nio.fs.LinuxFileSystemProvider",
+  "file_store": "ext4",
+  "os": "Linux",
+  "native_processes": 3,
+  "legacy_layouts": [
+    "schema10-objectives",
+    "schema10-intelligence",
+    "schema11-both"
+  ],
+  "quarantine_controls": [
+    "future-inner-schema",
+    "truncated-inner-state"
+  ],
+  "scope": "native fixture-only SavedData aliases; genuine old-code payloads, verified stopped-world copy, separate-process schema12 reopen",
+  "original_inventory_sha256": "b9dce1788dc9e6b3474f96c9389d33325595f1c07d91217808c98f2af9f52550",
+  "prepared_manifest_sha256": "6b2c9cdce3cf8aa7f2cc7d15d9a9cff3f3fa7a943338fb5caf19161885e4f3b4"
+}

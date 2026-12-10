@@ -75,6 +75,12 @@ public final class PowerOperations {
                 (state.spec.type()==PowerCatalog.Operator.DASH||state.spec.type()==PowerCatalog.Operator.PHASE)
                         &&!expired(target,state));
     }
+    /** Read-only movement ownership for native AI; intelligence cannot override an active control lease. */
+    public static boolean movementControlled(LivingEntity actor){
+        if(externalMotionBlocked(actor))return true;
+        var control=CONTROLS.get(actor);
+        return control!=null&&valid(actor,control)&&Set.of("root","stasis","tether","suppress","pull","metal_pull","lift","confuse","interrupt").contains(control.mode);
+    }
     private static boolean add(LivingEntity actor,String id,PowerCatalog.Step spec){
         var lease=PowerEngine.lease(actor,id,spec);if(lease==null||STATES.size()>=256)return false;
         if((spec.type()==PowerCatalog.Operator.DASH||spec.type()==PowerCatalog.Operator.PORTAL)&&!mayAdvance(actor))return false;
@@ -247,6 +253,8 @@ public final class PowerOperations {
         show(actor,PowerEffectEntity.SIGIL,actor.position(),actor.getEyePosition(),1.5f,25);return changed;
     }
     private static boolean anchor(LivingEntity actor,String id,PowerCatalog.Step spec){
+        if(com.huntersandgates.monarch.MonarchTechniques.VOID_ROUTE.equals(PowerEngine.authorizationId(actor,id,spec)))
+            return com.huntersandgates.monarch.VoidRoutes.activate(actor,PowerEngine.lease(actor,id,spec));
         var states=STATES.getOrDefault(actor,List.of());var existing=states.stream().filter(s->s.id.equals(id)).findFirst().orElse(null);
         if(existing!=null){if(expired(actor,existing)||existing.level!=actor.level()||!PowerTargets.safeTeleport(actor,existing.origin,existing.lease))return false;existing.used=true;return true;}
         return add(actor,id,spec);

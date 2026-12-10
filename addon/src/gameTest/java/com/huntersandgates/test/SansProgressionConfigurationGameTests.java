@@ -28,9 +28,9 @@ public final class SansProgressionConfigurationGameTests {
             for(int configured:new int[]{1,25,38,40,49,50,100,200,0}){
                 cap.set(configured,h.getLevel().getServer());f.state().Level=configured==0?100:configured;f.state().prevLevel=f.state().Level;
                 var warnings=SansQualification.transcendentConfigurationWarnings(p);
-                int expected=configured>0&&configured<38?2:configured>=38&&configured<50?1:0;
+                int expected=configured>0&&configured<38?1:0;
                 h.assertTrue(warnings.size()==expected,"Exact preserved certificate prerequisites at native cap "+configured+": "+warnings);
-                if(configured>0&&configured<50)h.assertTrue(warnings.stream().anyMatch(s->s.contains("Gaster Colossus")&&s.contains("native level 50")),"Colossus retains its reviewed native level 50 requirement");
+                h.assertTrue(warnings.stream().noneMatch(s->s.contains("Colossus")),"Retired summon prerequisites cannot block personal progression");
                 if(configured>0&&configured<38)h.assertTrue(warnings.stream().anyMatch(s->s.contains("Soul Restoration")&&s.contains("native level 38")),"Vitality retains its actual Restoration requirement");
                 h.assertTrue(warnings.stream().noneMatch(s->s.contains("Osteoforge")),"The actual earlier roadmap gate already compresses Osteoforge");
                 h.assertTrue(SansQualification.configurationWarnings(p).stream().anyMatch(s->s.contains("Job Change"))==(configured>0&&configured<40),"Native Job Change is a distinct configuration warning");
@@ -38,7 +38,7 @@ public final class SansProgressionConfigurationGameTests {
             }
             cap.set(25,h.getLevel().getServer());f.state().Level=25;f.state().prevLevel=25;
             h.assertTrue(!PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("sans_gaster_colossus"))
-                    &&!PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("sans_soul_restoration")),"Warnings never rewrite the two original admission gates");
+                    &&!PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("sans_soul_restoration")),"Retirement remains unconditional and the retained Restoration level gate is unchanged");
             var portfolio=PowerProgression.get(p).orElseThrow();var old=portfolio.families().get("sans");
             var completed=new HashSet<>(old.completed());completed.add("sans_cert_blaster_colossus");
             var next=portfolio.progress("sans",new FamilyProgress(old.earned(),completed,old.evidence(),old.legacyAbilities(),old.lastOutcomeTick()));

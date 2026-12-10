@@ -97,9 +97,13 @@ public final class NpcAegisEscrow {
             if(NativeAegisDiscovery.npcParty(hunter,discovery.instance())==null)return;
             var drops=level.getEntitiesOfClass(ItemEntity.class,hunter.getBoundingBox().inflate(12),
                 drop->owner.id().equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)));
-            if(drops.size()!=1||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;
+            if(drops.size()!=1)return;
             var drop=drops.getFirst();
             if(hunter.distanceToSqr(drop)>4){
+                // Keep native combat navigation in control. The already-earned
+                // original may be picked up locally while defending the party,
+                // but it must not redirect a live combat chase.
+                if(hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;
                 if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);
                 return;
             }
@@ -146,8 +150,7 @@ public final class NpcAegisEscrow {
     /** Move the sole real delayed drop into the existing saved native escrow. */
     public static boolean collectCore(HunterEntity hunter,ItemEntity drop){
         if(hunter==null||drop==null||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
-                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop)
-                ||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return false;
+                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop))return false;
         var ownerId=NativeAegisDiscovery.npcCoreOwner(hunter,drop);if(ownerId==null)return false;
         var server=level.getServer();var services=SocietyServices.state(server);if(services==null)return false;
         var data=HunterSocietySavedData.get(server.overworld());var state=services.commerce();var owner=Owner.hunter(ownerId);

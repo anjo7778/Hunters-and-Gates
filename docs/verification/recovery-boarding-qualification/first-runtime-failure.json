@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "kind": "original_full_journey_failed_before_unpaid_reentry_arm",
+  "source_commit": "45577f024d52feb2871c95f86ac47dce8ab17114",
+  "source_tree": "a14538cf93ae9960f059bee474c068c71775076a",
+  "run_id": 47355613157,
+  "attempt": 1,
+  "job_id": 145119185772,
+  "branch": "diagnostic/food-credits-boarding-wire-20261204",
+  "job_conclusion": "failure",
+  "native_process_step": "completed; not acceptance",
+  "strict_verifier_step": "failure",
+  "failed_step": "arm unpaid re-entry after the original train arrival",
+  "original_error": "The original arrival doorway closed before the unpaid re-entry control",
+  "predicate": "vehicle!=null && vehicle.vehicleExtraData.getThisPlatformId()==platform && vehicle.vehicleExtraData.getDoorMultiplier()>0 && !vehicle.isMoving()",
+  "exact_false_conjunct": "not retained; error message alone cannot distinguish missing body, changed platform, door phase or movement",
+  "scope_armed": false,
+  "unpaid_wire_result": "not reached",
+  "original_arrived_snapshot": {
+    "log_at": "2026-12-04T14:56:03.6530485Z [",
+    "recorded_at": "2026-12-04T14:56:03.534536558Z",
+    "server_tick": 15030,
+    "native_millis": 1796395965812,
+    "native_vehicle": "7948754089524112227",
+    "ticket_status": "ARRIVED",
+    "ticket_materialized": false,
+    "native_riding": true,
+    "selected_native_state": {
+      "next_route": "-6559616033806009160",
+      "next_platform": "2418422425507330758",
+      "moving": false,
+      "manual": false,
+      "door_multiplier": 1,
+      "departure_index": 1,
+      "path_sections": 108,
+      "native_serialized_state": {
+        "elapsedDwellTime": 1350,
+        "sidingDepartureTime": 600000,
+        "nextStoppingIndexAto": 25,
+        "nextStoppingIndexManual": 25,
+        "speed": 0,
+        "railProgress": 3572.6719040140015
+      },
+      "on_route": true,
+      "stopping_point": 3572.6719040140015,
+      "head": [
+        423.5,
+        84,
+        -140.5
+      ],
+      "current_route": "1752635760023450680",
+      "siding": "6799399608983035352",
+      "current_platform": "-7660305119465573011",
+      "speed_target": 0,
+      "stop_index": 2,
+      "reversed": false,
+      "vehicle": "7948754089524112227"
+    },
+    "server_position": [
+      426.5,
+      85,
+      -126.5
+    ],
+    "arrived_observed": true
+  },
+  "original_alighting": {
+    "log_at": "2026-12-04T14:56:06.3477460Z [",
+    "row": {
+      "journey": "international_train",
+      "leg": 1,
+      "native_vehicle": "7948754089524112227",
+      "destination_platform": "-7660305119465573011",
+      "expected_platform_position": [
+        426.5,
+        85,
+        -126.5
+      ],
+      "server_position": [
+        426.5,
+        85,
+        -126.5
+      ],
+      "server_tick": 15085,
+      "distance_squared": 0,
+      "client_position_after_exit": [
+        426.5,
+        85,
+        -126.5
+      ],
+      "client_tick_after_exit": 15084,
+      "server_on_ground": true,
+      "server_vertical_velocity": -0.0784000015258789,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]"
+    }
+  },
+  "preceding_actual_checks": [
+    "2026-12-04T14:56:05.5510213Z [14:56:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6912m",
+    "2026-12-04T14:56:05.6565066Z [14:56:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7168m",
+    "2026-12-04T14:56:05.7483904Z [14:56:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7424m",
+    "2026-12-04T14:56:05.8475516Z [14:56:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7680m",
+    "2026-12-04T14:56:05.9531372Z [14:56:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7936m",
+    "2026-12-04T14:56:06.0476143Z [14:56:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 8192m",
+    "2026-12-04T14:56:06.1544130Z [14:56:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for international_train leg 1",
+    "2026-12-04T14:56:06.2494301Z [14:56:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native client disembarked",
+    "2026-12-04T14:56:06.2529725Z [14:56:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for international_train leg 1",
+    "2026-12-04T14:56:06.3480118Z [14:56:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_leg1_arrival screenshot",
+    "2026-12-04T14:56:06.4543861Z [14:56:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_arrival screenshot captured",
+    "2026-12-04T14:56:07.3528429Z [14:56:07] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: arm unpaid re-entry after the original train arrival"
+  ],
+  "original_source": {
+    "helper_blob": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+    "fixture_blob": "d1accebc6285489b419e07f9eb1afdbe7b684942"
+  },
+  "log": {
+    "bytes": 1083921,
+    "sha256": "dfcfaba906d26ef1ca71800667c40bd79112b3c7bedb84fe542be41727e7f77f"
+  },
+  "artifact": {
+    "id": 15851899851,
+    "name": "huntersgates-modern-journeys-45577f024d52feb2871c95f86ac47dce8ab17114",
+    "size_in_bytes": 11047056,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15851899851",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15851899851/zip",
+    "expired": false,
+    "created_at": "2026-12-04T14:56:11Z",
+    "expires_at": "2026-12-18T14:56:10Z",
+    "updated_at": "2026-12-04T14:56:11Z",
+    "digest": "sha256:40613625375664caca40f0a49f90eb2f829fe256a3fe0e64b962287bffadfddf",
+    "workflow_run": {
+      "id": 47355613157,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-boarding-wire-20261204",
+      "head_sha": "45577f024d52feb2871c95f86ac47dce8ab17114"
+    }
+  },
+  "observed_injection_errors": [],
+  "limits": {
+    "no_observed_injection_error_is_not_positive_application_proof": true,
+    "local_zip_replay": false,
+    "full_journey_acceptance": false,
+    "rerun": false,
+    "source_modified": false
+  },
+  "next_scope": "Read-only contract/timing assessment; preserve native10s dwell, original actors/body/ticket/position, captures/predicates and all75/78/90m/240s limits."
+}

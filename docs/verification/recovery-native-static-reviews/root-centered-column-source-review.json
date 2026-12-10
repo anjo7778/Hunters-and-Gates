@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "root_centered_ground_column_static_review",
+  "base_fixture": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+  "fixture": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+  "helper": "06caf975259cb992afe90432df4f5c830b2e01c6",
+  "operations": "70aaf1272bdb52ceb767b0da7d377b0b590bb122",
+  "exact_reversible_call_site_changes": 2,
+  "lower_horizontal_bound": 0.001001,
+  "upper_horizontal_bound": 1.414214562373095,
+  "coordinate_policy": "finite representable block centers; bounded initial alignment proposed through unchanged native support and full-sweep guards",
+  "native_queries_or_movement_in_helper": false,
+  "counter_sites_unchanged": true,
+  "actor_damage_pickup_time_bounds_unchanged": true,
+  "historical_actual_missing_route_claim": false,
+  "java_compile_or_tests_executed": false,
+  "decision": "approved_source_component_pending_actual_helper_controls_and_workflow_review"
+}

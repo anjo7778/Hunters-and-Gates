@@ -1,5 +1,20 @@
 # Hunters & Gates development scope
 
+## Accepted Monarch and NPC redesign — 2026-12-06
+
+The user has authorized the [nine-Monarch and NPC progression overhaul](MONARCH_NPC_OVERHAUL.md).
+This supersedes further expansion of the 74-family roster: preserve stable IDs,
+existing earned powers and saves, but focus new development on nine deep Monarch
+powers and a small reusable ordinary-Hunter technique catalogue. Ordinary NPCs
+develop native mastery, professions, equipment and teamwork within earned power;
+authenticated Monarchs can develop beyond ordinary limits. Existing native
+progression, ownership, payments, combat and world-simulation owners remain in
+charge. The branch implements all nine core kits and earned NPC ascension, with
+earned Frost guardians/fortifications and Iron Body counter/protection refinements
+in the continuation. The linked acceptance record separates that work from later Authorities, larger armies,
+world integration and measured endgame parity. Other historical
+phase records below retain their original evidence and future exclusions.
+
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 The repository manifest/lock currently pin `0.6.0-alpha.1`; the
@@ -23,12 +38,24 @@ Later infrastructure retains the subphases below. This optional city foundation
 does not add Lost Cities to the managed pack.
 A published addon tag does not itself change the installed pack pin.
 
+Municipal operating services remain in draft PR #327. The December 9 Windows
+continuation verifies complete 1,292-case Society-present and 702-case absent
+native gates, an authored three-process restart and real generated delivery/
+furnace burning on gameplay source `379544b2`.
+The full generated journey fails to native observer death before refill;
+complete generated operation, transportation journeys, autonomous recurring cycles,
+the remaining rendered/hosted gates and a qualified combined baseline
+remain required. See the source-specific [municipal acceptance record](modern-city-overhaul/MUNICIPAL_COMPLETION_STATUS.md).
+
 ## Project boundaries
 
 - Minecraft 1.21.1 / NeoForge; singleplayer first.
 - Keep SLR's System/status window and one authoritative progression model.
 - Use Epic Fight and native Weapons of Miracles combat; add compatible ParCool /
   Epic ParCool traversal after testing the exact versions together.
+- Human NPCs should use natural idle, walking and running animations. Standard
+  vanilla humanoid walking is not the intended final presentation; preserve
+  creature-specific rigs and authenticate each supported NPC integration.
 - Reuse existing/native-compatible animations, including visible active-cast
   movement. No custom player combat animation pipeline.
 - This is independent from the SAO gameplay project. No SAO wheel, floor system,
@@ -129,6 +156,12 @@ Remaining acceptance: full integrated source verification, chained native
 attacks and innates, live defense and interruption, camera/obstacle coverage,
 control/visual review with the private profile, published dependency pins and
 Windows delivery. The active managed release remains 0.5.0-alpha.5.
+
+The [NPC locomotion candidate](NPC_LOCOMOTION.md) adds native Epic Fight
+presentation for exact SLR Hunters and the stationary Association secretary,
+preserving existing AI, skins, equipment and action ownership. It has separate
+native and rendered acceptance gates. It does not claim a universal civilian or
+boss conversion, or completed NPC Epic Fight weapon combos.
 
 ## 2.5. Complete families, individual mastery and awakening policy — in progress
 
@@ -1541,6 +1574,20 @@ protected player property or silently erase possessions. Emergency response
 and recovery need to work without player intervention. Avoid puzzle-dependent
 dungeons and arbitrary unavoidable disasters in the player's property.
 
+**Phase 4.17 development update — dynamic destruction core.** The development
+branch adds opt-in supported attack damage, saved per-block ownership and edit
+conflicts, bounded registered-section collapse, actual gate-clearance checks
+and native-wallet repair sponsorship. The bridge uses existing city public
+funds and workshops when the world's city services are enabled and eligible.
+The feature branch integrates the accepted Phase 6 main source.
+See [the destruction guide](DYNAMIC_DESTRUCTION.md).
+Infrastructure downtime, civilian evacuation, physical rebuilding workers,
+property insurance/liability and distant city recovery remain follow-on
+integration; this does not mark Phase 4.17 complete. The initial core passed
+native tests with and without Hunter Society and independent rendered gameplay.
+Current source-specific integration results are tracked in
+[PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202).
+
 Add functional traffic lights/signals, road signs, street names and addresses,
 destination navigation, delivery services, freight trucks/trains/ships/air
 cargo where supported, towing, road closures and detours. Optional passports
@@ -1727,7 +1774,351 @@ or source of unbounded resources. Validate dimension creation, containment,
 terrain templates, ownership, travel, exit on death/disconnect, save/reload
 and cleanup. Preserve existing world saves and normal solo gameplay.
 
-## 7. Smartphones, communications and modern services â€” planned
+### Phase 6.9 — Universal Monster Intelligence and Adaptive Behavior (implementation in review)
+
+The native implementation is under acceptance in
+[PR #191](https://github.com/anjo7778/Hunters-and-Gates/pull/191).
+[MONSTER_INTELLIGENCE.md](MONSTER_INTELLIGENCE.md) records the implemented
+adapters, executed evidence and remaining owner dependencies. The requirements
+below remain the acceptance contract; a passing focused test run does not by
+itself complete the full native, rendered, persistence and compatibility gates.
+
+Add the complete monster-intelligence expansion across individual creatures,
+packs, commanders, dungeon populations, bosses and compatible monster summons.
+Intelligent enemies challenge both players and NPC Hunters. This is accepted
+future work; existing tactics, colony behavior or exceptional-individual logic
+are foundations, not evidence that the full expansion is implemented.
+
+Use common capability, perception, knowledge and decision contracts around
+the existing native combat and society owners. "Universal" means a shared
+integration approach with species-specific behavior, not identical minds or
+an unconditional replacement of every mob's AI. Audit native SLR monsters,
+first-party creatures and compatible vanilla/modded hostile entities; enable
+only reviewed adapters and retain native behavior for unsupported mechanics.
+Do not introduce a second combat loop, progression system, population ledger,
+resource pool or reward authority. The existing Monster Society baseline and
+its limits remain documented in [MONSTER_SOCIETY_ENGINE.md](MONSTER_SOCIETY_ENGINE.md).
+
+| Lane | Accepted scope |
+|---|---|
+| 6.9.1 | Individual cognition, personality, species tendencies, descriptive intelligence profiles and lifetime development |
+| 6.9.2 | Senses, attention, uncertain perception, information provenance and threat recognition |
+| 6.9.3 | Physical tactical combat, attack avoidance, counters, terrain, resources and capability limits |
+| 6.9.4 | Adaptive learning, individual/group memory, retention and persistent opponent knowledge |
+| 6.9.5 | Communication, pack roles, leadership, morale, cooperation and disrupted coordination |
+| 6.9.6 | NPC Hunter opposition, preparation, expertise, learned responses and academy/debrief integration |
+| 6.9.7 | Intelligent dungeon inhabitants, scouting, alarms, prepared defenses, relocation and survival |
+| 6.9.8 | Adaptive bosses, exceptional individuals and capability-based responses to advanced powers |
+| 6.9.9 | Existing Monster Society integration, hierarchy, diplomacy, culture, knowledge transmission and supported evolution |
+| 6.9.10 | Compatible summons and autonomous power coordination, including the Sans encounter contract |
+| 6.9.11 | Authoritative physical/offscreen continuity, identity, persistence and information disclosure |
+| 6.9.12 | Configurable sophistication/memory, bounded performance, incremental delivery and acceptance |
+
+#### 6.9.1 — Individual cognition and development
+
+- Represent intelligence, perception, reaction, memory, adaptability,
+  creativity, discipline, courage, self-preservation, leadership, combat
+  experience and cooperation, alongside personality. Reuse existing traits
+  where available; these are behavioral inputs, not a new player stat sheet.
+  Species establishes tendencies and supported capabilities; individuals can
+  differ in training, experience, temperament and learned habits.
+- Keep behavioral intelligence distinct from native magical Intelligence,
+  rank, raw power, speed and mastery. A cunning low-rank creature can plan a
+  good ambush while a powerful instinctive creature remains predictable.
+  Understanding an attack does not supply the speed, strength or ability to
+  counter it. No rank automatically grants perfect tactics.
+- Support configurable descriptive profiles such as Mindless, Instinctive,
+  Animal, Cunning, Humanlike, Exceptional, Genius and Transcendent. These
+  describe decision complexity; they are not Hunter ranks, native mastery
+  stages, guaranteed powers or permanent universal ceilings. Mindless or
+  instinctive behavior can remain appropriate throughout an entity's life.
+- Allow supported learning and behavioral development over an individual's
+  lifetime through actual experience, training, leadership and social contact.
+  Evolution or new combat abilities require the existing species/progression
+  prerequisites. Learning alone does not mint XP, mana, ranks, resistance or
+  equipment. Keep rank/profile registries extensible for later stronger NPCs
+  and additional ranks without changing current human potential rules here.
+  Do not promise that God-class Sans permanently outclasses every future NPC
+  or scale ordinary enemies to the player's strength.
+
+#### 6.9.2 — Perception and knowledge
+
+- Use actual sight, field of attention, line of sight, lighting, range and
+  sound; add scent, vibration or magical sensing only for species/abilities
+  that support them. Visibility, obstacles, distance, distraction and the
+  creature's state influence detection and reaction. Hearing an attack may
+  reveal a direction or approximate source without identifying an exact target.
+- Separate world truth from what each creature believes. Record the source,
+  time, location uncertainty and confidence of observations or received
+  reports. Losing contact leads to remembered locations, search, caution or
+  abandonment, not continuous knowledge of the target behind walls.
+- Recognize observable charge cues, projectile paths, beam lanes, equipment
+  use and demonstrated roles. Do not read hidden player inputs, queued casts,
+  private cooldowns, undisclosed powers or undiscovered dungeon state as AI
+  knowledge. Predictions may fail; deception, decoys and changed tactics can
+  mislead an opponent when compatible with its senses.
+- Give species- and experience-appropriate reaction delays, attention limits
+  and mistakes. Superior senses require an actual capability and its costs;
+  higher difficulty cannot grant universal vision or instant reactions.
+
+#### 6.9.3 — Tactical combat within real capabilities
+
+- Choose attacks, spacing, repositioning, dodges, cover, flanks, ambushes,
+  pursuit, kiting, interruptions, feints, focus fire and disengagement from
+  perceived threats, objectives and available actions. Recognize repeated
+  patterns, reassess dangerous enemies, pressure exposed support units after
+  identifying their role, break formations, protect allies and coordinate
+  combinations of existing attacks. Creativity selects viable combinations;
+  it does not generate unrestricted spells or new native movesets.
+- Account for hazards, choke points, height, escape routes, attack reach,
+  projectile travel and actual cover interaction. A creature can leave a beam
+  lane or try to bait a committed shot; collision, movement speed and the
+  attack's real tracking limits determine whether that succeeds. Terrain
+  manipulation requires a supported ability and existing world protections.
+- Respect anatomy, locomotion, equipment, training, animation commitments,
+  attack recovery, cooldowns, native stamina/mana/fatigue, ammunition and
+  condition. Distinguish passive armor, active blocking/parrying, evasion,
+  resistance and regeneration. A humanoid trained with a suitable weapon may
+  guard; an armored beast does not acquire a sword block from its armor stat.
+- Conserve resources, exploit observed openings, select worthwhile targets,
+  interrupt only within a valid window, and retreat or seek aid when the
+  creature's temperament and situation permit. Fear, confidence, injuries,
+  exhaustion and morale influence decisions without a universal mandatory
+  flee threshold. Intelligence never guarantees an escape or a successful
+  counter against a physically overwhelming attack.
+
+#### 6.9.4 — Learning and persistent memory
+
+- Learn from actual observations and outcomes: dangerous charge cues,
+  repeated sequences, opponent movement habits, successful/failed defenses,
+  unsafe locations, escape routes and effective team combinations. First
+  exposure can surprise a creature; repeated evidence may improve recognition
+  and preparation. Distinguish a hypothesis from a demonstrated counter and
+  revise stale or contradicted beliefs.
+- Support encounter, short-term, long-term and lifetime memory policies.
+  Individual memory follows a stable creature identity; pack/faction knowledge
+  is shared only through eligible communication, teaching or species-specific
+  mechanisms. An unrelated newly spawned monster does not automatically know
+  the player's private attack history. Death does not broadcast memory unless
+  an actual supported witness or transmission mechanism provides it.
+- Preserve salient experiences, opponent signatures, confidence, known risks
+  and learned preferences in bounded records. Lifetime retention means durable
+  selected knowledge, not an unlimited log of every movement and damage event.
+  Define decay, consolidation, replacement and deliberate forgetting without
+  discarding ownership or required outcome receipts.
+- Learned avoidance is separate from biological resistance or evolution.
+  Exposure cannot silently grant immunity, a cleanse, a new skill or permanent
+  stat growth. Supported resistance/evolution must use its own explicit
+  prerequisites, costs and limits, with actual acquired capabilities reflected
+  consistently in physical and offscreen combat.
+
+#### 6.9.5 — Groups, communication and command
+
+- Coordinate scouts, defenders, attackers, ranged units, support and leaders
+  where the species and available members permit. Use warnings, calls,
+  gestures, orders or actual species communication for threat reports,
+  formations, synchronized attacks, retreats and reinforcement requests.
+- Respect communication range, occlusion where relevant, comprehension,
+  travel/delivery time, attention and faction trust. A local warning can help
+  an ally notice a blind-spot threat; it does not instantly inform every member
+  of the species worldwide. Hive awareness requires an explicit supported
+  connection, scope and interruption rule.
+- Let courage, discipline, loyalty, rivalry, leadership, self-preservation and
+  recent casualties affect cohesion and cooperation. A lost commander may
+  produce deputy succession, competing orders or disorganization. Interrupted
+  communication can delay responses; aid requires real available members,
+  resources and travel rather than spawning free reinforcements.
+
+#### 6.9.6 — Consequences for NPC Hunters
+
+Apply the same monster perception, learning, costs and counterplay against
+native NPC Hunters and players. Phase 3.16.10 remains responsible for Hunter
+plans, recruitment, operations, combat decisions, recovery and settlement.
+Smarter monsters can cause failed ambush avoidance, disrupted formations,
+injuries, retreats or failed raids; a higher Hunter rank is not an automatic
+victory, and a clever lower-rank side is not guaranteed an upset.
+
+Connect actual scouting and survivor debriefs to uncertain risk estimates,
+preparation, compatible equipment, counters, leadership, teamwork, withdrawal,
+rescue and reinforcements. Use existing expertise/personality owners for the
+discussed Duelist, Tactician, Commander, Monster Specialist, Genius, Veteran,
+Prodigy and Survivalist concepts; these are behavioral specializations, not
+new mandatory classes or ranks. Academies and mentors can transmit verified
+knowledge and teach compatible techniques through existing training rules.
+Learning about a monster never grants an incompatible power or a second System.
+
+#### 6.9.7 — Intelligent dungeon populations
+
+Allow supported inhabitants to patrol, scout, raise alarms, choose ambush
+positions, guard routes, protect leaders/resources, stage reinforcements and
+prepare fallback positions using their actual population, time and supplies.
+Survivors can change tactics after an encounter and persist warranted defensive
+preparations across returns to the same enduring dungeon/territory. Relocation,
+retreat or evacuation of vulnerable members follows existing population,
+path/access and gate rules; no duplicated defenders or free reconstructed army.
+
+Preparations must fit the actual dungeon lifetime, physical layout and native
+objective contract. Traps or changed terrain require a supported mechanic,
+finite resources and placement permissions. Reuse navigation and compatible
+animations; no puzzle-dependent progression, arbitrary edits to player builds,
+guaranteed ambush triggers or invasion manufactured merely because the player
+entered an area. City evacuation and human emergency response remain owned by
+the existing Phase 4/CityLife services.
+
+#### 6.9.8 — Adaptive bosses and exceptional individuals
+
+Give bosses and exceptional monsters distinct personalities, priorities,
+resource use, supporting-unit coordination and supported phase behavior.
+They can recognize repeated openings, defend objectives, alter attack order,
+change positioning or withdraw when their encounter contract permits. Phase
+transitions, vulnerabilities, resistances and special counters must come from
+the actual encounter definition; being a boss or having high intelligence
+does not grant universal immunity, input reading or a perfect counter kit.
+
+Advanced-power scenarios must include the discussed Sans interactions:
+
+| Observed threat | Eligible response and limitation |
+|---|---|
+| Charging blaster or Gaster Constellation lanes | Leave predicted firing lanes, seek cover that actually blocks the attack, or pressure an accessible caster; detection, reaction time, geometry and movement determine success |
+| Blind-spot, overhead or remote summon | React after a valid visual/audio/special-sense cue or ally warning; no automatic rear vision or knowledge of an unobserved summon |
+| Soul Marionette or Final Judgment sequence | Contest control through actual resistance or interrupt an accessible caster in a valid window; a held creature cannot freely dodge when its movement is controlled |
+| Gaster Colossus | Recognize and prioritize the summon, evade its attacks or attack its caster when a viable route/ability exists; no free damage or compulsory aggro |
+| Soul Shatter or Condemn | Use a genuine compatible defense, cleanse, prevention or avoidance opportunity defined by the power; cognition alone supplies no soul immunity |
+| Causality Lock or Infinite Corridor | Use an available spatial/control counter or a valid escape/interruption opportunity; attack an anchor only if that power actually defines an attackable anchor |
+| Gaster Armageddon | Attempt an available escape, interruption or sufficient defense within the real warning window; some creatures remain unable to survive or evade it |
+
+These are encounter requirements, not new abilities granted to every monster
+or changes to the separate Sans design. Ordinary monsters may be overwhelmed;
+future stronger or better-prepared opponents remain possible under their own
+progression and content policy.
+
+#### 6.9.9 — Monster Society, culture and evolution
+
+Extend the existing species, identity, colony, population, faction, territory,
+resource, diplomacy and development owners. Individual observations and valid
+reports can influence hierarchy, relationships, alliances, hostility, scouting,
+resource defense, strategy, withdrawal and supported relocation/migration.
+Preserve finite populations, existing exceptional individuals, lineage,
+successors and conserved supplies rather than creating a second civilization.
+The current engine's physical representation and migration limits remain in
+force until a separately verified expansion replaces them.
+
+Support species-appropriate traditions, culture and knowledge transmission
+through survivors, instruction, records or explicitly supported inherited/hive
+mechanisms. Kinship alone does not supply detailed memories of an unwitnessed
+fight. Better leadership or learned tactics may improve a faction's decisions;
+promotion, variants and evolution still require existing development rules.
+Monster and human societies develop from their own circumstances, with no
+forced war, scripted human victory or automatic evolution to match the player.
+Phase 3.17 records eligible committed consequences; public reports reveal only
+observed/disclosed information. Optional society integration must remain safe.
+
+#### 6.9.10 — Summons and autonomous power coordination
+
+Compatible monster summons use supported senses, target eligibility, orders,
+roles, threat selection and coordinated actions through their existing owner
+and lifetime rules. Persist only the knowledge their actual identity/ownership
+contract permits; dismissing and resummoning must not duplicate learned state,
+reset paid resources or create an extra independent population.
+
+Integrate enemy decisions with the reviewed autonomous-power metadata. Preserve
+the separate Sans design's planned automatic Tracking, Predictive and Execution
+selection, coordinated bones/blasters/soul control and eligible Colossus commands
+through its designated coordinator. Runtime delivery and verification remain
+owned by the separate Sans work. Predicted aiming uses observable motion and
+the caster's own committed throw; it does not read an enemy's uncommitted future
+input. Preserve rotation/firing limits, ranges, native costs, cooldowns, summon
+budgets and targeting rules. Monster adaptation responds to actual cues and outcomes;
+neither side receives guaranteed hits or guaranteed evasion. This interface
+does not grant NPC access to player-exclusive Sans or other restricted powers.
+
+#### 6.9.11 — Physical/offscreen continuity and disclosure
+
+Share reviewed capability, knowledge and decision metadata between loaded
+combat and Phase 3.16.10's bounded encounter simulation. Loaded native combat
+owns physical movement, collision, damage and observed outcomes; an offscreen
+model cannot run a second fight or overwrite those results. Use stable creature,
+group and operation identities and verified transitions that preserve health,
+resources, cooldowns, morale, learned knowledge and outstanding commitments.
+Keep unsupported encounters in their existing authoritative mode.
+
+Save/reload, unload, despawn, death, ownership changes and materialization must
+preserve legitimate state without resetting danger, resurrecting enemies,
+duplicating populations, rerolling learning or paying items/XP twice. Persist
+bounded pending work and observation/event identifiers so a repeated callback
+does not count as a second learning exposure. Preserve old worlds through
+versioned migration; unknown/corrupt state follows existing quarantine rules.
+
+Expose understandable observed behavior and legitimate scout/debrief reports
+through existing interfaces. Separate private beliefs, uncertain reports and
+world truth; normal UI cannot reveal hidden AI plans, undiscovered abilities or
+private System information. Owner diagnostics may explain decisions and
+unsupported adapters without becoming a new gameplay authority.
+
+#### 6.9.12 — Settings, performance and acceptance
+
+Provide the discussed sophistication presets Basic, Advanced, Realistic and
+Extreme, with documented behavior capabilities and finite budgets. Provide
+Encounter, Short-term, Long-term and Lifetime memory policies, plus per-species
+or capability controls where useful. Select defaults and retention/budget values
+through implementation testing; these names do not promise an installed setting
+or measured performance. Higher sophistication changes decision depth and
+coordination, not hidden damage multipliers, omniscience or perfect reactions.
+Settings changes must preserve required identities/outcome receipts and safely
+consolidate retained memories under the configured bounds.
+
+Use bounded utility/behavior-tree or equivalent native-compatible decisions,
+not a per-NPC LLM requirement. Near active combat uses full physical AI; nearby
+background activity can update less often; active offscreen raids use bounded
+tactical resolution; distant populations use strategic records; inactive
+creatures retain only warranted state. Integrate with the Phase 8 scheduler,
+finite per-tick work, fair cursors, memory/queue limits, pathfinding budgets and
+existing entity caps. Do not force chunks, generate terrain for thinking,
+simulate a closed singleplayer world or discard committed outcomes under load.
+Defer expensive decisions explicitly when budgets are exhausted.
+
+Deliver incrementally: audit and capability adapters; traits/perception and
+physical actions; learning/memory; pack coordination; Hunter/dungeon/boss
+integration; Monster Society and summon interfaces; then verified offscreen
+handoffs, configuration and broad performance coverage. Reuse tested existing
+behavior throughout; no unfinished lane is promoted merely because the roadmap
+or an abstract decision prototype exists.
+
+Acceptance must demonstrate:
+
+- Cunning low-rank and instinctive high-rank opponents behave differently
+  without receiving fabricated stats, abilities or rank-based perfect play.
+- The same creature policies challenge players and NPC Hunters; different
+  outcomes follow actual perception, tactics, capabilities and resources.
+- Occlusion, lost contact, sounds, deception, blind spots and communication
+  limits prevent unearned knowledge; predictions and dodges can fail.
+- Repeated observed tactics can produce appropriate learning; novel opponents,
+  unshared private information, changed tactics and stale beliefs remain
+  distinguishable. Save/reload or repeated events do not create extra learning.
+- Active guard, passive armor, evasion, regeneration and resistance remain
+  separate; anatomy, equipment, action commitments, costs and counter windows
+  are enforced in native gameplay, including the Sans scenarios above.
+- Packs coordinate and can lose communication or leadership; reinforcements,
+  dungeon preparations, retreat and evacuation conserve actual participants,
+  resources and elapsed time. No mandatory puzzle is added to progression.
+- Compatible bosses, summons and modded creatures use reviewed adapters;
+  unsupported content, missing optional dependencies and old saves retain
+  safe native behavior without creating a duplicate AI or population owner.
+- Physical/offscreen transitions, death, despawn, ownership changes,
+  save/rejoin, replay and migration preserve outcomes, private knowledge,
+  resources and identity without duplicate loot, XP, bodies or healing.
+- Each sophistication and memory preset has bounded state/work, fair backlog
+  handling and measured server tick, client frame, memory and save-size costs
+  across active fights and large stored populations. Stored population is not
+  a claim of that many simultaneous physical combatants.
+
+Use deterministic scenario/regression checks plus actual native combat,
+rendered behavior, ordinary play, persistence and compatibility evidence before
+marking a lane implemented. Physical and abstract models must conserve the
+same rules and outcomes at handoff; do not claim identical fight choreography
+or exact live/offscreen results from a scripted example alone.
+
+## 7. Smartphones, communications and modern services — planned
 
 Add a functional modern smartphone as a public-world interface distinct
 from the private SLR System. Provide contact lists, messages, guild and
@@ -1755,7 +2146,13 @@ not hidden potential or omniscient private data. Vehicle location or recall
 is limited to supported safe behavior, never arbitrary teleportation of
 other owners' vehicles.
 
-## 8. Large-scale simulation, optimization and integration â€” planned
+## 8. Large-scale simulation, optimization and integration — initial baseline in development
+
+The isolated [Phase 8 baseline](PHASE8_SIMULATION_BASELINE.md) begins with
+regional scheduling measurements, reproducible population evidence and native
+Hunter continuity checks. It preserves the existing simulation owners and
+processing limits. Large-population scaling, integrated Phase 6/7 acceptance,
+long-running world tests and release promotion remain pending.
 
 Performance and lifecycle correctness are cross-cutting acceptance
 requirements from the first implementation, not deferred until Phase 8.

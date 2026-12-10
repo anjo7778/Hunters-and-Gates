@@ -10,8 +10,10 @@ import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.monster.HunterRescueRequests;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.WorldCurrencyLabels;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.service.VehicleRecoveryService;
@@ -257,7 +259,7 @@ final class PhoneSafetyService {
         if(!allowNew)return null;
         var quote=CityMedicalResponse.quote(player);
         return quote==null?null:evidence(quote.facility(),quote.medic()+":"+quote.propertyVersion()+":"+quote.fare(),
-                PhoneSafety.Kind.MEDICAL,"Request local medic","At "+quote.address()+" · "+quote.fare()+" gold only on treatment. Stay near clinic; medic must reach you.",
+                PhoneSafety.Kind.MEDICAL,"Request local medic","At "+quote.address()+" · "+quote.fare()+WorldCurrencyLabels.forCurrency(" Credits only on treatment. Stay near clinic; medic must reach you.",WorldCredits.displaysCredits(player)),
                 PhoneSafety.Action.REQUEST_MEDIC);
     }
     private static PhoneSafety.Evidence ambulanceEvidence(ServerPlayer player){
@@ -267,14 +269,14 @@ final class PhoneSafetyService {
         return evidence(route.id(),route.verification()+":"+route.fare()+":"+route.duration()+":"+quote.originVersion()+":"
                         +quote.hospitalVersion()+":"+quote.clinician(),PhoneSafety.Kind.AMBULANCE,
                 "Medical ambulance · "+quote.hospitalAddress(),
-                "From "+quote.originAddress()+" to "+quote.hospitalAddress()+" · "+route.fare()+" gold fare, "+CityMedicalResponse.FARE
-                        +" gold treatment separately. "+route.distance()+" blocks; board in Travel. No guaranteed care or arrival.",
+                "From "+quote.originAddress()+" to "+quote.hospitalAddress()+" · "+route.fare()+WorldCurrencyLabels.forCurrency(" Credits fare, ",WorldCredits.displaysCredits(player))+CityMedicalResponse.FARE
+                        +WorldCurrencyLabels.forCurrency(" Credits treatment separately. ",WorldCredits.displaysCredits(player))+route.distance()+" blocks; board in Travel. No guaranteed care or arrival.",
                 PhoneSafety.Action.REQUEST_AMBULANCE);
     }
     private static PhoneSafety.Evidence sceneEvidence(ServerPlayer player){
         var q=CityMedicalResponse.sceneQuote(player);
         return q==null?null:evidence(q.ticket().toString(),q.clinician()+":"+q.hospital()+":"+q.propertyVersion()+":"+q.societyCycle()+":"+q.fare(),
-                PhoneSafety.Kind.AMBULANCE,"Receive on-scene care","40 native gold · restores up to eight health. Shares the hospital's once-per-society-day treatment limit. Your existing ride remains paid.",
+                PhoneSafety.Kind.AMBULANCE,"Receive on-scene care",WorldCurrencyLabels.forCurrency("40 native Credits · restores up to eight health. Shares the hospital's once-per-society-day treatment limit. Your existing ride remains paid.",WorldCredits.displaysCredits(player)),
                 PhoneSafety.Action.TREAT_ON_SCENE);
     }
     private static PhoneSafety.Evidence stretcherEvidence(ServerPlayer player){
@@ -292,7 +294,7 @@ final class PhoneSafetyService {
                         +":"+ride.originVersion()+":"+ride.hospitalVersion()+":"+ride.clinician(),PhoneSafety.Kind.AMBULANCE,
                 "Dispatch ambulance to your pickup",
                 "Wait at "+ride.originAddress()+". Actual clinician comes from "+ride.hospitalAddress()+". "+q.fare()
-                        +" gold round-trip; unused fare refundable. Physical assessment required; 40 gold treatment separate.",
+                        +WorldCurrencyLabels.forCurrency(" Credits round-trip; unused fare refundable. Physical assessment required; 40 Credits treatment separate.",WorldCredits.displaysCredits(player)),
                 PhoneSafety.Action.DISPATCH_AMBULANCE);
     }
     private static boolean nearTerminal(ServerPlayer player,SocietyServicesState services,String id){
@@ -326,7 +328,7 @@ final class PhoneSafetyService {
         String identity=vehicle.owner()+":"+vehicle.renter()+":"+vehicle.rentalUntil()+":"+vehicle.entityId()
                 +":"+vehicle.status()+":"+q.generation()+":"+q.routeFingerprint()+":"+q.fare()+":"+q.seconds();
         return evidence(vehicle.id()+"|"+destination,identity,PhoneSafety.Kind.RECOVERY,"Recover · "+vehicle.model(),
-                "To "+facility.address()+" · "+q.fare()+" gold · "+q.seconds()+" game seconds estimate. Vehicle and cargo stay together; collect at garage.",
+                "To "+facility.address()+" · "+q.fare()+WorldCurrencyLabels.forCurrency(" Credits · ",WorldCredits.displaysCredits(player))+q.seconds()+" game seconds estimate. Vehicle and cargo stay together; collect at garage.",
                 PhoneSafety.Action.RECOVER);
     }
     static PhoneNetwork.SafetyReply act(ServerPlayer player,PhoneNetwork.SafetyRequest request){

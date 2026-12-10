@@ -22,7 +22,10 @@ pack's lock schema.
    natural coastal ferry return, and both full-height modern generation-order
    comparisons. Retain the current tournament and monster-society evidence gates
    when integrating a new source; a Phase 4 release cannot omit concurrent main
-   features.
+   features. Food and currency are also required reusable gates: native food
+   present/absent profiles, bank with/without Society, bank with real Phase 4
+   transport/city services, the complete legacy wallet profile with Lightman
+   installed, and rendered native currency selection/purchase/rejoin.
 4. The publication job checks that its source tree matches current `main`, verifies
    the exact build artifact, and creates a draft prerelease on its source commit.
    It uploads only the addon JAR and `SHA256SUMS`, checks GitHub's uploaded asset
@@ -55,7 +58,15 @@ After the release download is available, update the pack definition:
   synchronized with their actual bytes.
 - Run the dedicated-server compatibility workflow. It installs both the pinned
   third-party dependencies and the released addon, so it checks the distributable
-  JAR rather than only the source development environment.
+  JAR. Its first JVM writes and queries a unique vanilla command-storage witness,
+  ticks for fifteen seconds, saves and stops cleanly. A second JVM opens the same
+  installed directory and world, queries the saved witness without rewriting it,
+  then ticks, saves and stops again. Both passes retain the original per-process
+  timeout (240 seconds by default). The gate requires matching saved `level.dat`
+  and command-storage hashes immediately before reopening, actual native query
+  and save-success replies, and zero exit codes. Its receipt retains both console
+  log hashes, exact public pins, definition and tool hashes, installer, Java binary
+  and launcher-argument hashes. These disposable files never use a player's world.
 - Require the Windows delivery smoke to pass installation, update, rollback,
   resynchronization and repair while preserving saves and personal settings.
 - Merge the passing pack definition to `main`. Studio captures that commit once
@@ -73,6 +84,11 @@ is published from commit `597ce243ebad10f3e7d4a1bfc654cb1532f4e937`. Its
 passed the Windows regressions, Tk smoke, and packaged application's self-test,
 including helper availability. Studio 0.5.1 supports schemas 1 and 2; updating
 this repository alone does not update an installed executable's bundled library.
+
+The combined alpha.4 food/Credits pack requires **Studio 0.5.3 or newer** for its
+reviewed food identities and native currency configuration handling. Its prepared
+26-artifact definition remains inactive until public addon bytes are authenticated
+and the server reopen and Windows delivery gates pass on that complete definition.
 
 Studio installs `MTS-Hunters-and-Gates` under the
 approved shared Prism instances folder, such as `E:\Minecraft`. Its project
@@ -141,7 +157,8 @@ published addon and the pack pin.
 
 The powers workflow tests rules, native Minecraft behavior and a disposable
 rendered singleplayer client. The compatibility
-workflow tests the actual distributed pack's server boot, tick, save and shutdown.
+workflow tests the actual distributed pack's two server boots, ticking, saving,
+clean shutdown and native persistence in the same installed world.
 Studio's Windows workflow tests its controls and builds/health-checks the packaged
 application. Captured frames and synthetic native keybinding checks establish
 specific rendering and networking behavior. Camera quality, physical combat input

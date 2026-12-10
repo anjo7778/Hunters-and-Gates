@@ -20,6 +20,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
  * observation is separately required by SansRemoteCueClientProbe. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansRemoteCueGameTests {
+    private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
     @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=90)
     public static void remoteCuesCarryActualPaidGeometryToNativeAudienceAndExpire(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var viewer=TestHunters.opposing(h);var target=FormationGameTests.enemy(h);
@@ -45,30 +46,46 @@ public final class SansRemoteCueGameTests {
             h.assertTrue(viewer.player.connection.hasChannel(SansRemoteCues.Snapshot.TYPE.id()),"Actual native mock transport negotiated the registered optional cue payload");
             h.assertTrue(SansBlasterProfiles.preferred(f.player,SansBlasterProfiles.Profile.TITAN)&&SansBlasterProfiles.extended(f.player,true),"Earned native Titan extended profile is available");
             double before=HunterMana.current(f.player);
+            long castTick=h.getLevel().getGameTime();
+            var firstReceived=new SansRemoteCues.Snapshot[1];
             HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get("gaster_blaster").name());
             var source=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),e->e.ownedBy(f.player)&&e.kind()==PowerConstructEntity.BLASTER).getFirst();
             viewer.player.setPos(source.muzzlePosition().add(0,-1,110));
             h.assertTrue(HunterMana.current(f.player)<before&&source.renderAdmitted(),"The exact source is actually paid before any cue is emitted");
+            var trace=new CueTrace(h,viewer,source);
+            trace.capture("paid source",List.of());
             h.runAfterDelay(2,()->{try{
                 var packets=receive(h,viewer,source.getUUID());
+                trace.capture("+2 received",packets);
                 h.assertTrue(!packets.isEmpty(),"A remote native listener receives real server-authored warning packets; source="+source.renderAdmitted()+"/"+source.visualAge()
                         +", nativeAudience="+h.getLevel().players().contains(viewer.player)+", clippedPreview="+SansRemoteCues.blaster(source,source.muzzlePosition(),source.visualDirection(),0,256,source.visualAge(),source.chargeTicks(),2,1.5).previewLength());
-                var frame=packets.getLast();var node=frame.nodes().getFirst();
+                var frame=packets.getLast();var node=frame.nodes().getFirst();firstReceived[0]=frame;
                 h.assertTrue(frame.world().equals(h.getLevel().dimension().location())&&frame.owner().equals(f.player.getUUID())
                         &&node.origin().distanceToSqr(source.muzzlePosition())<.0001&&node.length()==0&&node.previewLength()>110
                         &&node.profile()==SansBlasterProfiles.Profile.TITAN.ordinal(),"Registered codec preserves actual source/world/owner, paid profile and clipped charging geometry");
                 h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"A newly arriving remote warning cannot authorize an immediate unseen hit");
-            }catch(RuntimeException|Error error){close.run();throw error;}});
+            }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});
             h.runAfterDelay(7,()->{try{
-                h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source has a fresh warning older than four ticks");
-                viewer.player.setPos(f.player.position().add(0,0,-240));receive(h,viewer,source.getUUID());
-            }catch(RuntimeException|Error error){close.run();throw error;}});
+                trace.capture("+7 before admission",receive(h,viewer,source.getUUID()));
+                boolean admitted=SansRemoteCues.canAffect(source,viewer.player,0);
+                if(!admitted)new NativeFailureObservation("sans_remote_cue",line->
+                        org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line))
+                    .capture(()->NativeRemoteCueObservation.facts(source,viewer.player,castTick,firstReceived[0],
+                            source.renderAdmitted(),source.visualAge(),source.chargeTicks(),source.muzzlePosition(),source.visualDirection()));
+                h.assertTrue(admitted,"The still-live native paid source has a fresh warning older than four ticks"+trace.brief());
+                viewer.player.setPos(f.player.position().add(0,0,-240));
+                trace.capture("+7 after departure",receive(h,viewer,source.getUUID()));
+            }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});
             h.runAfterDelay(18,()->{try{
-                h.assertTrue(receive(h,viewer,source.getUUID()).isEmpty(),"A distant viewer outside the actual clipped ray receives no fresh snapshots");
+                var packets=receive(h,viewer,source.getUUID());
+                trace.capture("+18 before expiry",packets);
+                h.assertTrue(packets.isEmpty(),"A distant viewer outside the actual clipped ray receives no fresh snapshots");
                 h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"Remote eligibility expires after eight ticks without an actual audience refresh");
                 PowerCombat.clear(f.player);h.assertTrue(source.isRemoved()&&!SansRemoteCues.canAffect(source,viewer.player,0),"Native cleanup retires the source and all future cue eligibility");
+                trace.capture("+18 after cleanup",List.of());
+                LOGGER.info("HG_REMOTE_CUE_TRACE completed observations={}",trace.observations);
                 close.run();h.succeed();
-            }catch(RuntimeException|Error error){close.run();throw error;}});
+            }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
     }
     @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=60)
@@ -89,6 +106,53 @@ public final class SansRemoteCueGameTests {
             PowerCombat.clear(f.player);
         }
         h.succeed();
+    }
+
+    /** Observes only decoded native deliveries and public geometry; never advances a source or grants audience eligibility. */
+    private static final class CueTrace {
+        final GameTestHelper helper;
+        final TestHunters viewer;
+        final PowerConstructEntity source;
+        final long began;
+        final Deque<SansRemoteCues.Snapshot> delivered=new ArrayDeque<>();
+        final Deque<String> observations=new ArrayDeque<>();
+        CueTrace(GameTestHelper helper,TestHunters viewer,PowerConstructEntity source){
+            this.helper=helper;this.viewer=viewer;this.source=source;began=helper.getLevel().getGameTime();
+        }
+        void capture(String stage,List<SansRemoteCues.Snapshot> packets){
+            for(var packet:packets){if(delivered.size()>=8)delivered.removeFirst();delivered.addLast(packet);}
+            if(observations.size()>=8)observations.removeFirst();
+            long now=helper.getLevel().getGameTime();
+            var frames=delivered.stream().map(frame->"tick="+frame.tick()+" elapsed="+(now-frame.tick())
+                    +" world="+frame.world()+" owner="+frame.owner()+" source="+frame.source()
+                    +" near="+SansRemoteCues.near(viewer.player.getEyePosition(),frame.nodes())
+                    +" nodes="+frame.nodes().stream().map(node->{
+                        var body=viewer.player.getBoundingBox().inflate(.7*node.width());
+                        boolean intersects=body.contains(node.origin())||body.clip(node.origin(),node.previewEnd()).isPresent()
+                                ||node.continuations().stream().anyMatch(ray->body.contains(ray.start())||body.clip(ray.start(),ray.end()).isPresent());
+                        return "slot="+node.slot()+" began="+(frame.tick()-node.age())+" age="+node.age()+" charge="+node.charge()
+                                +" origin="+node.origin()+" direction="+node.direction()+" length="+node.length()+" preview="+node.previewLength()
+                                +" width="+node.width()+" bodyIntersects="+intersects;
+                    }).toList()).toList();
+            observations.addLast(stage+" now="+now+" elapsed="+(now-began)+" received="+packets.size()
+                    +" sourceAge="+source.visualAge()+" nativeTicks="+source.tickCount+" admitted="+source.renderAdmitted()
+                    +" removed="+source.isRemoved()+" sourceTicking="+helper.getLevel().isPositionEntityTicking(source.blockPosition())
+                    +" sourcePosition="+source.position()+" muzzle="+source.muzzlePosition()+" direction="+source.visualDirection()
+                    +" viewerAlive="+viewer.player.isAlive()+" viewerRemoved="+viewer.player.isRemoved()+" viewerWorld="+viewer.player.level().dimension().location()
+                    +" viewerPosition="+viewer.player.position()+" viewerEye="+viewer.player.getEyePosition()+" viewerBody="+viewer.player.getBoundingBox()
+                    +" channel="+(viewer.player.connection!=null&&viewer.player.connection.hasChannel(SansRemoteCues.Snapshot.TYPE.id()))
+                    +" nativeAudience="+helper.getLevel().players().contains(viewer.player)
+                    +" ordinaryVisible="+SansRemoteCues.ordinaryDistanceVisible(source,viewer.player.getEyePosition())
+                    +" canAffect="+SansRemoteCues.canAffect(source,viewer.player,0)+" delivered="+frames);
+        }
+        String brief(){
+            return " [tick="+helper.getLevel().getGameTime()+", age="+source.visualAge()+", admitted="+source.renderAdmitted()
+                    +", removed="+source.isRemoved()+", decodedFrames="+delivered.size()+"; see HG_REMOTE_CUE_TRACE]";
+        }
+        void failure(Throwable failure){
+            capture("failure",List.of());
+            LOGGER.error("HG_REMOTE_CUE_TRACE failure={} observations={}",failure.getMessage(),observations);
+        }
     }
     private static List<SansRemoteCues.Snapshot> receive(GameTestHelper h,TestHunters viewer,UUID source){
         var result=new ArrayList<SansRemoteCues.Snapshot>();

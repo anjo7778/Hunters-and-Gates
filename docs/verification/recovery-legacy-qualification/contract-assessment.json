@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "source_commit": "144d9335d152a938d8c1fbe82a306f029887f500",
+  "source_tree": "ef20120389de58ae6bf19773878c7c7fa59004c5",
+  "review_tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+  "first_trial": {
+    "actual_failure": {
+      "run": 47321564925,
+      "job": 145002084344,
+      "artifact": 15836331969,
+      "artifact_sha256": "a9c5a8a78d6e4c95c0f22674a7f84eb015996302bbf95c0dcaed213065c4ae65",
+      "case": "firsttrialarsenalacceptstwelvenativemeleehitsandthreeactualguards",
+      "classname": "huntersgates:formation_arena",
+      "seconds": 1.382,
+      "observed_objectives": "12/12 native melee;3/3 real guards; duelist defeat still pending",
+      "last_player_health": 15.283204,
+      "last_guardian_tick_count": 377,
+      "missing_historical_fields": [
+        "First-ready time",
+        "Original duelist remaining health",
+        "Actual switch-window refusal",
+        "Actual combo request return"
+      ]
+    },
+    "precondition": {
+      "player_position": [
+        40.5,
+        80,
+        -1.5
+      ],
+      "duelist_position": [
+        40.5,
+        80,
+        0.30000000000000004
+      ],
+      "player_chunk": [
+        2,
+        -1
+      ],
+      "duelist_chunk": [
+        2,
+        0
+      ],
+      "existing_hall_ticket_center": [
+        2,
+        0
+      ],
+      "existing_ticket_radius": 3,
+      "native_class": "net.minecraft.server.level.ChunkMap",
+      "native_method": "prepareEntityTickingChunk",
+      "native_class_sha256": "3fe2bcc86035b0f34273d5d1f16663cfb08d5a674bfae40e658b0203c1d98084",
+      "native_full_dependency_radius": 2,
+      "existing_helper": "Room.completeRoomChunkDependencies",
+      "existing_helper_rooms": [
+        3,
+        5
+      ],
+      "new_selector_room": 1,
+      "full_chunks": 42,
+      "chunk_x": [
+        -1,
+        5
+      ],
+      "chunk_z": [
+        -3,
+        2
+      ],
+      "native_call": "level.getChunk(x,z,ChunkStatus.FULL,true)",
+      "timing": "After staging exact original opponents; before original teleport acknowledgement, start marker, per-tick callback and scheduled failure.",
+      "tickets_changed": false,
+      "explicit_ticks_added": false,
+      "helper_geometry_and_native_call_unchanged": true
+    },
+    "observations": {
+      "original_readiness_short_circuit_preserved": true,
+      "original_switch_gate_called_once": true,
+      "original_requestCasting_called_once": true,
+      "no_updateEntityState_call_added": true,
+      "only_exact_original_duelist_damage_listened": true,
+      "listeners_unregistered_before_original_cleanup": true,
+      "original_status_string_reused": true,
+      "byte_limit_including_newline": 65536,
+      "run_directory_and_source_bound": true
+    },
+    "limit": "Supported native prerequisite qualification; historical missing-ready-time or combo-conjunct cause remains unproven. Guardian tick377 versus990 callbacks does not establish613 missing native ticks."
+  },
+  "rain": {
+    "original_source_blob": "dae36f73f7a05004d1cc20477768d9a88b018806",
+    "candidate_blob": "5eec87324e8dcf12b38d7c91c2e8e9415c853e66",
+    "changed_lines": 1,
+    "change": "Add NPC treasury_rain to the already reviewed authority target-isolation beforeCast selector.",
+    "target_offset_y": 6,
+    "original_target_identity_retained": true,
+    "original_no_gravity_required": true,
+    "original_full_body_room_collision_loaded_ticking_eligibility_and_line_of_sight_guards_unchanged": true,
+    "original_authored_3d_range": 24,
+    "original_observation_ticks": 85,
+    "no_ai_health_iframes_stats_or_clock_changes": true,
+    "player_rain_ground_geometry_unchanged": true,
+    "evidence_scope": "The prior controlled ordinary melee counterexample supports projectile-isolation setup. Exact144d ground-level Rain passed with an original accepted Mage hit; prior2dffc zero-hit Rain cause remains unknown.",
+    "qualification_limit": "Initial airborne target separation only, not a guarantee against all later melee. Rain's target-centered3D trajectories can point slightly upward to the elevated target; this does not certify a downward-only ground visual."
+  },
+  "cached_getter_evidence": [
+    {
+      "class": "yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch",
+      "method": "getEntityState",
+      "bytecode": "0:aload_0;1:getfield#13 state;4:areturn"
+    },
+    {
+      "class": "yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch",
+      "method": "isStunned",
+      "bytecode": "0:aload_0;1:invokevirtual#270 getEntityState;4:invokevirtual#1226 EntityState.hurt;7:ireturn"
+    },
+    {
+      "class": "yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch",
+      "method": "isHoldingAny",
+      "bytecode": "0:aload_0;1:getfield#938 holdingSkill;4:ifnull11;7:iconst_1;8:goto12;11:iconst_0;12:ireturn"
+    },
+    {
+      "class": "yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch",
+      "method": "isVanillaMode",
+      "bytecode": "0:aload_0;1:getfield#33 playerMode;4:getstatic#981 PlayerMode.VANILLA;7:if_acmpne14;10:iconst_1;11:goto15;14:iconst_0;15:ireturn"
+    }
+  ],
+  "actions": "Read-only review and isolated proposal preparation only; no native rerun, production modification, active ref change or publication."
+}

@@ -16,6 +16,7 @@ from test_sans_remote_evidence import receipt as synthetic_remote_receipt
 from osteoforge_fixtures import receipt as synthetic_osteoforge_receipt
 from interface_journey_fixtures import add_interface_journeys
 from tournament_enrollment_fixtures import add_tournament_enrollment
+from monarch_evidence_fixtures import lineages,materials as monarch_material_receipts,routes as monarch_route_receipts,add_npc_gallery,add_field_outcomes,add_monarch_forms,add_monarch_development
 
 
 @lru_cache(maxsize=64)
@@ -57,16 +58,21 @@ class ClientEvidenceTests(unittest.TestCase):
                 "picker_native_candidate_count": 2},
             "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
                 "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
-                "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
+                "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75,
+                "intelligence_native_damage": True, "intelligence_same_mind_after_rejoin": True,
+                "intelligence_knowledge_after_reprojection": True, "intelligence_saved_exposures": 1},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1,"real_hostile_interceptions":1} for key in client.GALLERY},
             "family_probe_checks":{key:["Synthetic unit-test fixture for the family probe contract"]
                 for key,ability in client.GALLERY.items() if any(step['type']=='extension' for step in ability['operators'])},
-            "family_qualification_fixtures":{key:{"setup":"synthetic_earned_state","progression_playthrough":False,
+            "family_qualification_fixtures":{**{key:{"setup":"synthetic_earned_state","progression_playthrough":False,
                 "new_transcendent_qualified":True,"master_certificates":6,"transcendence_trial_certified":True,
                 "true_authority_qualified":False,"god_qualified":False,"native_state_preserved":True}
                 for key in client.NEW_TRANSCENDENT_FIXTURE_ROOTS & client.GALLERY.keys()},
+                **{key:{"setup":"synthetic_earned_state","progression_playthrough":False,"monarch_id":monarch,
+                    "native_selection_committed":True,"native_unique_claim":True,"restores_original_native_state":True}
+                    for key,monarch in client.MONARCH_QUALIFICATION_ROOTS.items() if key in client.GALLERY}},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
             "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing",a['family']+':mechanical_soul_state'] for key,a in client.GALLERY.items()},
             "society_visible_textures":{"society_art_original":6,"society_art_active":6},
@@ -462,8 +468,8 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
         for name in client.REQUIRED:
             frame = png_fixture_variant() if name in {"fx_animation_late","fx_color_reference","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
-            if name in client.COLOSSUS_MENU_PAGES:
-                frame = png_fixture(list(client.COLOSSUS_MENU_PAGES).index(name) + 1)
+            if name in client.RETIRED_ABILITY_CAPTURES:
+                frame = png_fixture(list(client.RETIRED_ABILITY_CAPTURES).index(name) + 1)
             if name in client.SANS_EYE_CAPTURES:
                 frame = png_fixture(client.SANS_EYE_CAPTURES.index(name) + 17)
             (self.evidence / (name + ".png")).write_bytes(frame)
@@ -473,11 +479,20 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        self.result['family_lineage_fixtures']=lineages(client.CATALOG,advanced=True)
+        self.result['family_material_fixtures']=monarch_material_receipts(client.CATALOG)
+        self.result['family_route_fixtures']=monarch_route_receipts(client.CATALOG)
+        add_npc_gallery(client.CATALOG,self.result)
+        add_field_outcomes(self.result)
+        add_monarch_forms(client.CATALOG,self.result)
+        add_monarch_development(client.CATALOG,self.result)
         for key,ability in client.GALLERY.items():
             licensed=[s['model']for s in ability['operators']if s.get('model')]
             self.result['screenshots']['family_'+key]['licensed_creatures']=licensed
             self.result['family_render_audit'][key].extend(ability['family']+':licensed_creature_'+model for model in licensed)
             for step in ability['operators']:
+                if step['type']=='transformation' and 'scale' in step:
+                    self.result['screenshots']['family_'+key]['client_actor_scale']=step['scale']
                 if step['type']=='formation'and step.get('behavior')=='armament':
                     expected=min(8,step['node_count'])if step.get('mode')=='dominion'else step['node_count']
                     self.result['family_gameplay'][key]['expected_armament_blades']=expected
@@ -510,6 +525,65 @@ class ClientEvidenceTests(unittest.TestCase):
             'heap_max_bytes':4000000,'heap_before_bytes':1000000,'heap_after_bytes':1100000}for key,capacity in client.PERFORMANCE_CAPACITIES.items()}
         for key,(capacity,mode)in client.ARMAMENT_PERFORMANCE.items():
             self.result['formation_performance'][key].update({'max_active':capacity,'active_frame_ms':dict(metric),'presentation':'licensed_projected_weapons','activity_mode':mode})
+        # Synthetic validator input; this is never supplied as executed game evidence.
+        intelligence = {"ability": "gaster_blaster", "observer_type": "minecraft:cave_spider",
+            "caster_uuid": "11111111-1111-4111-8111-111111111111",
+            "observer_uuid": "22222222-2222-4222-8222-222222222222",
+            "construct_uuid": "33333333-3333-4333-8333-333333333333",
+            "cue_opponent_uuid": "11111111-1111-4111-8111-111111111111",
+            "caster_identified_from_cue": True,
+            "outcome_opponent_uuids": ["11111111-1111-4111-8111-111111111111"],
+            "fixture_max_health": 100, "mana_before": 400, "mana_after": 350, "mana_cost": 50,
+            "fixture_mana_before": 275, "fixture_mana_after": 275,
+            "movement_speed_before": .3, "movement_speed_after": .3,
+            "attack_damage_before": 2, "attack_damage_after": 2,
+            "max_health_before": 100, "max_health_after": 100, "health_before": 100, "health_after": 100,
+            "maximum_lateral_displacement": 1.2, "maximum_client_lateral_displacement": 1.1,
+            "cast_game_tick": 100, "observed_game_tick": 104, "reaction_pending_tick": 104,
+            "dodge_game_tick": 114, "reaction_ticks": 8, "measured_reaction_ticks": 10,
+            "observation_ticks": 45, "cue_exposures": 2, "dodges": 1, "failed_counters": 0,
+            "observed_hits": 0, "body_render_frames": 20, "firing_render_frames": 2, "outcome": "evaded",
+            "decision_history": [{"game_tick": 104, "sample_game_tick": 104, "action": "CONTINUE_NATIVE", "reason": "reaction_pending",
+                                  "target_uuid": "11111111-1111-4111-8111-111111111111"},
+                                 {"game_tick": 114, "sample_game_tick": 114, "action": "DODGE", "reason": "visible_threat",
+                                  "target_uuid": "11111111-1111-4111-8111-111111111111"}],
+            "start_position": [0, 64, 10], "end_position": [1, 64, 10], "beam_direction": [0, 0, 1],
+            "screenshot": "intelligence_combat"}
+        intelligence.update({key: True for key in ("ordinary_ai", "native_tick_owner", "world_settings_unchanged",
+            "native_cooldown", "can_see_caster_at_cast", "reaction_pending", "native_attributes_unchanged",
+            "outcome_verified", "cleanup_complete", "screenshot_captured",
+            "fixture_mana_restored", "fixture_regeneration_restored")})
+        native_frame = {"observer_uuid": intelligence["observer_uuid"], "construct_uuid": intelligence["construct_uuid"],
+            "observer_renderer": "CaveSpiderRenderer", "construct_renderer": "PowerConstructRenderer",
+            "observer_position": [1, 64, 10], "lateral_displacement": 1, "beam_length": 24,
+            "construct_visual_age": 25, "native_body_drawn": True, "firing_construct_drawn": True}
+        intelligence["captured_frame"] = deepcopy(native_frame)
+        self.result["monster_intelligence"] = intelligence
+        self.result["screenshots"]["intelligence_combat"].update({"construct_kind": 2, "world_frame": 100,
+            "native_intelligence": native_frame})
+        self.result["checks"] += ["prepare native monster intelligence combat",
+            "native intelligence combat arena and ordinary creature settle",
+            "native intelligence creature synchronizes with its ordinary renderer",
+            "arm actual native intelligence firing frame", "cast one paid blaster at the ordinary native creature",
+            "ordinary native ticks complete delayed movement and actual beam outcome",
+            "native intelligence firing screenshot saved", "begin separate native intelligence frame sweep"]
+        timings = {"samples": 20, "mean_ns": 33333333, "p95_ns": 35000000, "max_ns": 40000000}
+        intelligence.update({"combat_frame_intervals_ns": deepcopy(timings), "preset_frame_intervals_ns": {},
+            "preset_native_checks": {}, "frame_sweep_settings_restored": True, "frame_sweep_game_ticks": 500,
+            "frame_timing_scope": "Synthetic verifier fixture; total render intervals in capped client"})
+        for sophistication in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME"):
+            for retention in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME"):
+                key = sophistication + "/" + retention
+                intelligence["preset_frame_intervals_ns"][key] = {**timings, "sophistication": sophistication,
+                    "retention": retention, "observer_uuid": intelligence["observer_uuid"], "native_body_drawn": True}
+                intelligence["preset_native_checks"][key] = {"ordinary_ai": True, "native_attributes_unchanged": True,
+                    "observer_alive": True, "observer_uuid": intelligence["observer_uuid"], "game_tick": 150,
+                    "active_minds": 1, "stored_minds": 20, "last_decisions": 1, "decision_budget": 16}
+                self.result["checks"] += ["apply native intelligence frame preset " + key,
+                    "twenty actual native creature frame intervals " + key,
+                    "verify native creature and budget for timed preset " + key]
+        self.result["checks"] += ["restore original intelligence settings after timed frame sweep",
+            "clean up native intelligence combat fixture"]
         for name, comparing in client.MARKET_INSPECTION_FRAMES.items():
             self.result["screenshots"][name].update({"screen": "huntersgates_market_inspection", "construct_kind": -2,
                 "comparison": comparing, "comparison_count": 1, "selected_lot": self.result["society_services"]["auction_uuid"],
@@ -662,9 +736,15 @@ class ClientEvidenceTests(unittest.TestCase):
                 "gui_width":480,"gui_height":270,"construct_kind":-2})
         menu = json.loads((Path(__file__).parent / "fixtures/sans_colossus_menu.json").read_text(encoding="utf-8"))
         for name, metadata in menu["screenshots"].items():
-            self.result["screenshots"][name].update(metadata)
-        self.result["checks"].extend(menu["checks"])
+            self.result["screenshots"][name].update({key: value for key, value in metadata.items() if key != "sha256"})
+        self.result["family_retired_ability_denied"] = menu["family_retired_ability_denied"]
+        self.result["family_render_audit"].update(menu["family_render_audit"])
+        self.result["family_probe_checks"].update(menu["family_probe_checks"])
+        self.result["checks"] = menu["checks"][:-6] + self.result["checks"]
+        self.result["checks"].insert(self.result["checks"].index("save and disconnect actual singleplayer session"), menu["checks"][-6])
+        self.result["checks"].insert(self.result["checks"].index("saved singleplayer rejoins") + 1, menu["checks"][-1])
         self.result["rendered_frames"] = menu["rendered_frames"]
+        self.result["world_frames"] = max(self.result["world_frames"], menu["world_frames"])
         eye = json.loads((Path(__file__).parent / "fixtures/sans_eye_acceptance.json").read_text(encoding="utf-8"))
         for name, metadata in eye["screenshots"].items():
             self.result["screenshots"][name].update(metadata)
@@ -1139,11 +1219,35 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
 
 
-    def test_actual_colossus_menu_acceptance_is_required(self):
-        reopened = self.result["screenshots"]["probe_sans_gaster_colossus_menu_reopened"]
-        reopened["family_screen"]["acceptance"]["selected_dismiss_packet"] = False
+    def test_actual_colossus_retirement_acceptance_is_required(self):
+        self.result["family_retired_ability_denied"]["sans_gaster_colossus"]["save_rejoin_verified"] = False
         self.save()
-        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
+    def test_retired_root_cannot_disappear_without_its_exact_negative_proof(self):
+        self.result.pop("family_retired_ability_denied")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
+    def test_retired_root_cannot_reenter_positive_cast_coverage(self):
+        self.result["family_native_casts"].append("sans_gaster_colossus")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
+    def test_hostile_retirement_rig_cannot_skip_the_actual_native_preparation_route(self):
+        self.result["family_retired_ability_denied"]["sans_gaster_colossus"]["hostile_boss"].pop("preparation_path")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
+            client.verify(self.evidence, "abc123")
+
+    def test_native_preparation_cannot_reuse_direct_server_hall_admission(self):
+        route = self.result["family_retired_ability_denied"]["sans_gaster_colossus"]["hostile_boss"]["preparation_path"]
+        route["hall_entry_input"] = "direct server Hall invocation"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
             client.verify(self.evidence, "abc123")
 
     def test_rendered_eye_continuity_contract_is_required(self):
@@ -1167,13 +1271,13 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hash|SHA|bytes|PNG|changed"):
             client.verify(self.evidence, "abc123")
 
-    def test_colossus_menu_cannot_reuse_one_frame_for_different_tabs(self):
-        source = "probe_sans_gaster_colossus_menu_roster"
-        target = "probe_sans_gaster_colossus_menu_orders"
+    def test_retired_controls_cannot_reuse_one_frame_for_different_pages(self):
+        source = "probe_sans_gaster_colossus_retired_loadout"
+        target = "probe_sans_gaster_colossus_retired_refinements"
         (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
         self.result["screenshots"][target]["sha256"] = self.result["screenshots"][source]["sha256"]
         self.save()
-        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+        with self.assertRaisesRegex(ValueError, "Colossus retirement"):
             client.verify(self.evidence, "abc123")
     def test_native_tablet_palette_is_scoped_and_main_tabs_are_distinct(self):
         good = deepcopy(self.result)
@@ -1391,7 +1495,8 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_monsters_require_actual_models_owner_commands_and_wounded_rejoin(self):
         original = deepcopy(self.result)
         for field in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command", "owner_projection_command",
-                      "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"):
+                      "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection",
+                      "intelligence_native_damage", "intelligence_same_mind_after_rejoin", "intelligence_knowledge_after_reprojection"):
             self.result = deepcopy(original)
             self.result["monster_society"][field] = False
             self.save()
@@ -1401,6 +1506,84 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["monster_society"]["rendered_species"] = ["GOBLIN"]
         self.save()
         with self.assertRaises(ValueError):
+            client.verify(self.evidence, "abc123")
+
+    def test_intelligence_rejects_claimed_dodge_without_real_movement_or_payment(self):
+        original = deepcopy(self.result)
+        for field, value in (("ordinary_ai", False), ("mana_after", 400), ("maximum_lateral_displacement", 0),
+                             ("maximum_client_lateral_displacement", float("nan")), ("movement_speed_after", .6),
+                             ("dodges", 0), ("cue_exposures", 1), ("cleanup_complete", False),
+                             ("fixture_mana_after", 350), ("fixture_mana_restored", False),
+                             ("fixture_regeneration_restored", False)):
+            with self.subTest(field=field):
+                self.result = deepcopy(original); self.result["monster_intelligence"][field] = value; self.save()
+                with self.assertRaisesRegex(ValueError, "Monster intelligence"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_intelligence_rejects_reaction_before_knowledge_and_substitute_rendered_body(self):
+        original = deepcopy(self.result)
+        for field, value in (("dodge_game_tick", 103), ("measured_reaction_ticks", 2),
+                             ("reaction_ticks", True), ("firing_render_frames", 0)):
+            with self.subTest(field=field):
+                self.result = deepcopy(original); self.result["monster_intelligence"][field] = value; self.save()
+                with self.assertRaisesRegex(ValueError, "Monster intelligence"):
+                    client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["screenshots"]["intelligence_combat"]["native_intelligence"]["observer_uuid"] = original["monster_intelligence"]["caster_uuid"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Monster intelligence"):
+            client.verify(self.evidence, "abc123")
+
+    def test_intelligence_failed_evasion_requires_native_damage(self):
+        record = self.result["monster_intelligence"]
+        record.update({"dodges": 0, "failed_counters": 1, "outcome": "failed_evasion"})
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Monster intelligence"):
+            client.verify(self.evidence, "abc123")
+        # FAILED_COUNTER is the native damage receipt category for a failed
+        # attempted defense; it is not duplicated as a second HIT exposure.
+        record.update({"observed_hits": 0, "health_after": 82})
+        self.save(); client.verify(self.evidence, "abc123")
+
+    def test_intelligence_visible_hazard_does_not_require_unseen_caster_identity(self):
+        record = self.result["monster_intelligence"]
+        record.update({"cue_opponent_uuid": record["construct_uuid"], "caster_identified_from_cue": False})
+        for step in record["decision_history"]:
+            step["target_uuid"] = record["construct_uuid"]
+        # The real impact may identify its caster later; either authenticated
+        # source can hold the single factual outcome, never another opponent.
+        self.save(); client.verify(self.evidence, "abc123")
+        record["outcome_opponent_uuids"] = [record["construct_uuid"]]
+        self.save(); client.verify(self.evidence, "abc123")
+
+    def test_intelligence_rejects_unrelated_cue_or_outcome_identity(self):
+        original = deepcopy(self.result)
+        for field, value in (("cue_opponent_uuid", original["monster_intelligence"]["observer_uuid"]),
+                             ("caster_identified_from_cue", False),
+                             ("outcome_opponent_uuids", [original["monster_intelligence"]["observer_uuid"]]),
+                             ("outcome_opponent_uuids", [original["monster_intelligence"]["caster_uuid"],
+                                                         original["monster_intelligence"]["construct_uuid"]])):
+            with self.subTest(field=field, value=value):
+                self.result = deepcopy(original); self.result["monster_intelligence"][field] = value; self.save()
+                with self.assertRaisesRegex(ValueError, "Monster intelligence"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_intelligence_frame_costs_require_every_real_preset_and_native_budget(self):
+        original = deepcopy(self.result)
+        for section, key, value in (("preset_frame_intervals_ns", "samples", 0),
+                                    ("preset_frame_intervals_ns", "mean_ns", float("nan")),
+                                    ("preset_native_checks", "last_decisions", 17),
+                                    ("preset_native_checks", "observer_alive", False)):
+            with self.subTest(section=section, key=key):
+                self.result = deepcopy(original)
+                self.result["monster_intelligence"][section]["EXTREME/LIFETIME"][key] = value
+                self.save()
+                with self.assertRaisesRegex(ValueError, "Monster intelligence"):
+                    client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        del self.result["monster_intelligence"]["preset_frame_intervals_ns"]["BASIC/ENCOUNTER"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Monster intelligence"):
             client.verify(self.evidence, "abc123")
 
     def test_gate_access_rejects_missing_owner_commands_or_substitute_persistence(self):
@@ -1992,6 +2175,27 @@ class ClientEvidenceTests(unittest.TestCase):
             client.verify_capture_diagnostics(result, screenshots)
         record["max_source_server_age"] = 5
         record["first_rejection_counts"].pop("DIRECTIONAL_POSE_NOT_READY")
+        with self.assertRaisesRegex(ValueError, "completed frame accounting"):
+            client.verify_capture_diagnostics(result, screenshots)
+
+    def test_formation_capture_diagnostics_preserve_bounded_frame_accounting(self):
+        name = "firing_sans_blaster_barrage"
+        record = {"construct_kind": 2, "source_ability": "sans_blaster_barrage",
+                  "frames_considered": 3, "frame_limit": 20_000, "saturated": False,
+                  "captured": True, "first_rejection_counts": {
+                      "FORMATION_NODE_COUNT": 1, "FORMATION_FIRING_COUNT": 1},
+                  "last_rejection": "FORMATION_FIRING_COUNT", "minimum_construct_age": 24,
+                  "max_construct_age": 38, "max_source_client_age": -1,
+                  "max_source_server_age": -1, "max_visible_source_client_age": -1,
+                  "source_draw_frames": 3, "source_visible_frames": 0}
+        result = {"capture_diagnostics": {name: record}}
+        screenshots = {name: {"construct_kind": 2}}
+        self.assertEqual(client.verify_capture_diagnostics(result, screenshots)[name], record)
+        record["first_rejection_counts"]["FORMATION_FIRING_COUNT"] = 3
+        with self.assertRaisesRegex(ValueError, "bounded frame observations"):
+            client.verify_capture_diagnostics(result, screenshots)
+        record["first_rejection_counts"]["FORMATION_FIRING_COUNT"] = 1
+        record["first_rejection_counts"].pop("FORMATION_NODE_COUNT")
         with self.assertRaisesRegex(ValueError, "completed frame accounting"):
             client.verify_capture_diagnostics(result, screenshots)
 

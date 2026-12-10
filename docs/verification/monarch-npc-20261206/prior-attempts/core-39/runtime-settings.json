@@ -1,0 +1,10 @@
+{
+  "requested_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "768",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "2"
+  },
+  "native_gc_log": "native-gc.log",
+  "scope": "Invocation-only JVM/Gradle memory and concurrency limits. No gameplay or test inputs changed."
+}

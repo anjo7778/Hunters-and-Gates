@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.SansEyeSettingsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:43.737Z" hostname="652b197e67a4" time="0.003">
+  <properties/>
+  <testcase name="steadyModesKeepTheirBaselineThroughActualCastSelection()" classname="com.huntersandgates.appearance.SansEyeSettingsTest" time="0.001"/>
+  <testcase name="allModesAndSidesRoundTrip()" classname="com.huntersandgates.appearance.SansEyeSettingsTest" time="0.001"/>
+  <testcase name="steadyGlowDoesNotFadeAtCastBoundaries()" classname="com.huntersandgates.appearance.SansEyeSettingsTest" time="0.001"/>
+  <testcase name="castOnlySelectionKeepsNativeAgeTintAndExpiry()" classname="com.huntersandgates.appearance.SansEyeSettingsTest" time="0.0"/>
+  <testcase name="modesSeparateAwakeningFromEarnedMastery()" classname="com.huntersandgates.appearance.SansEyeSettingsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

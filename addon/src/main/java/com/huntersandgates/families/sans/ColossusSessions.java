@@ -182,7 +182,7 @@ public final class ColossusSessions {
         for(var owner:List.copyOf(ACTIVE.keySet())){
             Session s=ACTIVE.get(owner);
             if(s!=null&&owner.getServer()==event.getServer()){
-                if(!valid(owner,s))close(owner,s);
+                if(SansSummonRetirement.retired(ColossusSkillRules.ID)||!valid(owner,s))close(owner,s);
                 else if(s.runtime!=null)s.runtime.finishOptionalRecovery();
             }
         }

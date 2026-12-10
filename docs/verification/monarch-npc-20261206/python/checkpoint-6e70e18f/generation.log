@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "families": 74,
+  "abilities": 343,
+  "selected_family": null,
+  "outputs": [
+    "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+    "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+    "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+    "docs/power-designs/catalogue.json",
+    "asset-library/manifest.json",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+    "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+    "asset-library/research.json"
+  ],
+  "changed": [],
+  "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+}

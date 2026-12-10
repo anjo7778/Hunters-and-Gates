@@ -3,6 +3,7 @@ package com.huntersandgates.policy.network;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicy;
 import com.huntersandgates.policy.PowerPolicy.*;
+import com.huntersandgates.monarch.MonarchRules;
 import io.netty.handler.codec.DecoderException;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -34,6 +35,9 @@ public final class PowerPolicyWire {
         // Rarity is unused in RANDOM/FAMILY mode but remains an explicit valid enum on the wire.
         buffer.writeByte(policy.playerStart().rarity().ordinal());
         buffer.writeUtf(policy.playerStart().familyId(), 80);
+        buffer.writeByte(policy.monarchs().mode().ordinal());
+        buffer.writeBoolean(policy.monarchs().exceptionalAwakenings());
+        buffer.writeVarInt(policy.monarchs().candidateChancePerMillion());
     }
 
     public static PowerPolicy read(FriendlyByteBuf buffer) {
@@ -61,7 +65,13 @@ public final class PowerPolicyWire {
         Rarity rarity = value(buffer, Rarity.values());
         String family = buffer.readUtf(80);
         if (!family.isEmpty() && !family.matches("[a-z][a-z0-9_]{0,79}")) throw new DecoderException("Invalid starting family");
-        return new PowerPolicy(families, playerPools, npcPools, mastery, new PlayerStart(mode, rarity, family));
+        var monarchMode = value(buffer, MonarchRules.Mode.values());
+        int exceptional = buffer.readUnsignedByte();
+        if (exceptional > 1) throw new DecoderException("Invalid exceptional awakening flag");
+        int chance = buffer.readVarInt();
+        if (chance < 0 || chance > 1_000_000) throw new DecoderException("Invalid Monarch candidate chance");
+        return new PowerPolicy(families, playerPools, npcPools, mastery, new PlayerStart(mode, rarity, family),
+                new MonarchRules(monarchMode, exceptional == 1, chance));
     }
 
     public static int boundedCount(FriendlyByteBuf buffer) {

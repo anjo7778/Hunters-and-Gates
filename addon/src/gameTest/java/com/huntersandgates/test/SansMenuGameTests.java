@@ -92,7 +92,7 @@ public final class SansMenuGameTests {
             int branches=SansQualification.branchMask(f.player),sources=PowerCombat.activeConstructs(f.player);
             h.assertTrue(!SansQualification.newTranscendent(f.player),"Old Transcendent mastery alone has not supplied the independent new entitlement");
             var snapshot=SansMenuNetwork.snapshot(f.player,true);
-            for(var ability:PowerCatalog.get().abilities().values())if(ability.family().equals("sans"))
+            for(var ability:PowerCatalog.get().abilities().values())if(ability.family().equals("sans")&&!SansSummonRetirement.retired(ability.id()))
                 h.assertTrue(NativeCastCommits.previewPlayerMana(f.player,ability)==row(snapshot,ability.id()).mana(),"Every displayed cost uses the same native next-cast quote");
             var bytes=new RegistryFriendlyByteBuf(Unpooled.buffer(),h.getLevel().registryAccess());
             try{
@@ -106,7 +106,7 @@ public final class SansMenuGameTests {
                     &&net.solocraft.api.vessel.VesselRegistry.of(f.player).equals(nativeJob)&&NativeHunterAccess.rank(f.player).equals(rank)
                     &&!SansQualification.newTranscendent(f.player),"Repeated preview, snapshot, and codec work changes no native resources, cooldowns, session, skills, job, rank, or qualification");
             h.assertTrue(snapshot.owner().equals(f.player.getUUID())&&snapshot.world().equals(h.getLevel().dimension().location())
-                    &&snapshot.abilities().size()==69,"The actual readout identifies its owner and all canonical Sans roots");
+                    &&snapshot.abilities().size()==70&&snapshot.abilities().stream().noneMatch(a->SansSummonRetirement.retired(a.id())),"The actual readout identifies its owner and all 68 retained Sans roots and both Judgment roots without the retired player summon");
             int titan=SansBlasterProfiles.weightedPrice(HunterMana.cost(f.player,PowerAbilities.byId("gaster_blaster").cost()),2.75);
             h.assertTrue(row(snapshot,"gaster_blaster").mana()==titan&&row(snapshot,"gaster_blaster").cooldown()>0,
                     "The Titan price and existing native recovery are displayed without restarting the clock");

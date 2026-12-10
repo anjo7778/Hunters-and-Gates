@@ -152,6 +152,45 @@ final class RoadConstructionPlanTest {
         assertThrows(IllegalArgumentException.class, () -> RoadConstructionPlan.restore(signed, f.roads, f.cities, f.terrain, List.of(), List.of()));
     }
 
+    @Test void derivedChunkReservationsPreserveEveryExistingSegmentShoulderTurnAndReloadFingerprint() {
+        var f = fixture(23, new CountryConfig(4, 1024, 2));
+        var plan = RoadConstructionPlan.create(f.roads, f.cities, f.terrain, List.of(), List.of(),
+                (x,z) -> new CityTerrainSurvey.Heights(80,80));
+        var restored = RoadConstructionPlan.restore(plan.snapshot(), f.roads, f.cities, f.terrain, List.of(), List.of());
+        var expected = new HashSet<Long>(); var axes = new int[plan.vertices().size()];
+        int padding = RoadConstructionPlan.HALF_WIDTH + RoadConstructionPlan.SHOULDER;
+        for (var span : plan.spans()) {
+            var a = plan.vertices().get(span.from()).point(); var b = plan.vertices().get(span.to()).point();
+            boolean horizontal = a.z() == b.z();
+            int minX = Math.min(a.x(),b.x()) - (horizontal ? 0 : padding);
+            int maxX = Math.max(a.x(),b.x()) + (horizontal ? 0 : padding);
+            int minZ = Math.min(a.z(),b.z()) - (horizontal ? padding : 0);
+            int maxZ = Math.max(a.z(),b.z()) + (horizontal ? padding : 0);
+            for (int z = Math.floorDiv(minZ,16); z <= Math.floorDiv(maxZ,16); z++)
+                for (int x = Math.floorDiv(minX,16); x <= Math.floorDiv(maxX,16); x++) expected.add(chunkKey(x,z));
+            axes[span.from()] |= horizontal ? 1 : 2; axes[span.to()] |= horizontal ? 1 : 2;
+        }
+        for (int i = 0; i < axes.length; i++) if (axes[i] == 3) {
+            var p = plan.vertices().get(i).point();
+            for (int z = Math.floorDiv(p.z()-padding,16); z <= Math.floorDiv(p.z()+padding,16); z++)
+                for (int x = Math.floorDiv(p.x()-padding,16); x <= Math.floorDiv(p.x()+padding,16); x++) expected.add(chunkKey(x,z));
+        }
+        var queries = new HashSet<Long>();
+        for (long key : expected) {
+            int x = (int) key, z = (int) (key >> 32);
+            for (int dz=-1;dz<=1;dz++) for (int dx=-1;dx<=1;dx++) queries.add(chunkKey(x+dx,z+dz));
+        }
+        for (long key : queries) {
+            int x = (int) key, z = (int) (key >> 32); boolean reserved = expected.contains(key);
+            assertEquals(reserved,plan.reservesChunk(x,z),x+","+z);
+            assertEquals(reserved,restored.reservesChunk(x,z),"restored "+x+","+z);
+        }
+        assertEquals(plan.snapshot(), restored.snapshot()); assertEquals(plan.fingerprint(), restored.fingerprint());
+        assertThrows(ArithmeticException.class, () -> plan.reservesChunk(Integer.MAX_VALUE,0));
+        assertThrows(ArithmeticException.class, () -> plan.reservesChunk(0,Integer.MIN_VALUE));
+    }
+    private static long chunkKey(int x,int z) { return (x & 0xffffffffL) | ((long) z << 32); }
+
     private static Fixture fixture(long seed, CountryConfig config) {
         var countries = CountryModel.generate(seed, config);
         var terrain = CityTerrainSurvey.survey(seed, countries, (x, z) -> new CityTerrainSurvey.Heights(80, 80));

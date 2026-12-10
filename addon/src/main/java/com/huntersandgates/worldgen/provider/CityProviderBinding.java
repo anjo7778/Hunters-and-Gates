@@ -1,6 +1,8 @@
 package com.huntersandgates.worldgen.provider;
 
+import java.util.Set;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 
 /** Exact persisted generation identity. A missing/changed provider must never become a random fallback. */
 public record CityProviderBinding(String provider, String version, long seed, String dimension, String configurationHash) {
@@ -15,7 +17,11 @@ public record CityProviderBinding(String provider, String version, long seed, St
         nbt.putLong("seed",seed);nbt.putString("dimension",dimension);nbt.putString("configuration",configurationHash);return nbt;
     }
     public static CityProviderBinding load(CompoundTag nbt){
-        if(nbt.getInt("schema")!=1||!nbt.contains("seed",4))throw new IllegalArgumentException("Unsupported/corrupt city provider binding");
+        if(!nbt.getAllKeys().equals(Set.of("schema","provider","version","seed","dimension","configuration"))
+                ||!nbt.contains("schema",Tag.TAG_INT)||nbt.getInt("schema")!=1||!nbt.contains("seed",Tag.TAG_LONG)
+                ||!nbt.contains("provider",Tag.TAG_STRING)||!nbt.contains("version",Tag.TAG_STRING)
+                ||!nbt.contains("dimension",Tag.TAG_STRING)||!nbt.contains("configuration",Tag.TAG_STRING))
+            throw new IllegalArgumentException("Unsupported/corrupt city provider binding");
         return new CityProviderBinding(nbt.getString("provider"),nbt.getString("version"),nbt.getLong("seed"),nbt.getString("dimension"),nbt.getString("configuration"));
     }
     public void requireSame(CityProviderBinding actual){

@@ -1,0 +1,28 @@
+{
+  "profile": "absence",
+  "passed": false,
+  "exit": 1,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-43-20261206T230012",
+  "source_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+  "source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+  "source_files": 4166,
+  "source_stable_after_recovery": true,
+  "verification_error": "Native process reported filesystem ENOSPC; wrapper then failed writing source-after.json. Original after-file is partial; recovered capture is separate. No complete native terminal/XML acceptance.",
+  "fresh_receipts": {
+    "gametest-results.xml": false,
+    "family-evidence.json": true,
+    "logs/latest.log": true
+  },
+  "last_observed_progress": {
+    "passed": 542,
+    "failed": 1,
+    "unfinished": 64
+  },
+  "known_assertion_failure": {
+    "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+    "message": "The still-live native paid source has a fresh warning older than four ticks",
+    "source": "SansRemoteCueGameTests.java:63"
+  },
+  "recovered_at_utc": "2026-12-06T23:04:32.098096+00:00",
+  "recovery_scope": "Preserved original partial file and captured unchanged source after reclaiming only redundant JDK download archive. No original native receipts replaced; no stale XML accepted."
+}

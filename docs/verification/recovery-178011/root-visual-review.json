@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "source_commit": "17801151356457721a21fdf37fe162fc7c46aca2",
+  "source_tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+  "run_id": 47315092034,
+  "job_id": 144979963526,
+  "artifact_id": 15837606738,
+  "artifact_sha256": "d1606032ff12d1546e91bb65e8673afd3bc06813c467341b69e70420da2c7dde",
+  "reviewer": "root",
+  "visual_review_completed": true,
+  "images": [
+    {
+      "file": "return_train_leg1_boarded.png",
+      "observed": "Original rendered train beside platform with open doors; player visible at the doorway."
+    },
+    {
+      "file": "return_train_leg1_moving.png",
+      "observed": "Original train rendered on rails with closed doors and player visible at the doorway/window."
+    },
+    {
+      "file": "return_train_leg1_arrival.png",
+      "observed": "Original train interior and station platform/buildings visible at the recorded arrival; player partly occluded by car structure."
+    },
+    {
+      "file": "reopened_property.png",
+      "observed": "Readable Penthouse panel, Owner: player, Access: permitted, construction complete, public legacy wallet769208 Gold."
+    },
+    {
+      "file": "vehicle_reopened_city_bus.png",
+      "observed": "Native city bus rendered on the reopened street beside the original station/property scenery."
+    }
+  ],
+  "scope": "Five authenticated original captures visually inspected by root via view_image before workspace became unavailable; all58 frame hashes and original1376-check verifier authenticated independently by currency_acceptance_watch.",
+  "limits": [
+    "Still images alone do not prove movement, tickets or identity persistence; source-bound original result and strict verifier provide those checks.",
+    "Remaining53 captures were hash verified, not personally visually reviewed by root.",
+    "This focused diagnostic does not qualify a future combined source."
+  ]
+}

@@ -1,0 +1,194 @@
+name: Packaged native city parking qualification
+
+on:
+  pull_request:
+    paths:
+      - 'addon/**'
+      - 'wukong-port-compile/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'pack.lock.json'
+      - '.github/workflows/native-city-package.yml'
+  push:
+    branches: ['release/huntersgates-city-provider-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-city-package-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  packaged-parking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    outputs:
+      artifact-id: ${{ steps.provider-bundle.outputs.artifact-id }}
+      sha256: ${{ steps.package.outputs.sha256 }}
+      size: ${{ steps.package.outputs.size }}
+      receipt-sha256: ${{ steps.package.outputs.receipt_sha256 }}
+      core-sha256: ${{ steps.package.outputs.core_sha256 }}
+      core-size: ${{ steps.package.outputs.core_size }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require the exact provider release branch
+        if: github.event_name == 'push'
+        run: python tools/publish_city_provider_release.py validate-ref
+      - name: Verify package and original parking evidence controls
+        run: |
+          python -m unittest discover -s tests -p 'test_*parking*.py'
+          python -m unittest discover -s tests -p test_city_provider_package.py
+          python -m unittest discover -s tests -p test_city_provider_release.py
+      - name: Fetch the original pinned native city and transport dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Build the exact core and separate city provider
+        working-directory: addon
+        run: >-
+          ./gradlew --no-daemon --max-workers=2
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          -PcityProviderPackaged=true :jar :verifyCityProviderJar
+      - name: Retain the first exact artifact hashes
+        run: >-
+          sha256sum addon/build/libs/huntersgates-0.6.0-alpha.5.jar
+          addon/build/libs/huntersgates-city-provider-0.1.0-parking-pilot.1.jar
+          > addon/build/city-package-repeat-checksums.txt
+      - name: Rebuild the paired artifacts from the same committed source
+        working-directory: addon
+        run: >-
+          ./gradlew --no-daemon --max-workers=2 --rerun-tasks
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          -PcityProviderPackaged=true :jar :verifyCityProviderJar
+      - name: Require identical repeated artifact bytes
+        run: sha256sum --check addon/build/city-package-repeat-checksums.txt
+      - name: Exercise the packaged runtime through both cuts, paid travel and cold reopen
+        run: >-
+          python tools/run_native_parking_transport.py --source "$GITHUB_SHA"
+          --run-label qualification
+          --runtime-profile pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz
+      - name: Independently verify original custody, clocks and actual packaged JVM identities
+        run: >-
+          python tools/verify_native_parking_transport.py
+          --directory addon/build/city-parking-packaged-native-qualification
+          --expected-source "$GITHUB_SHA"
+          --runtime-profile pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz
+          > addon/build/city-parking-packaged-native-qualification/city-parking-independent-verification.json
+      - name: Package the independently qualified provider and paired-source receipt
+        id: package
+        run: >-
+          python tools/publish_city_provider_release.py package
+          --proof-directory addon/build/city-parking-packaged-native-qualification
+      - name: Retain the exact qualified provider publication bundle
+        id: provider-bundle
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: native-city-provider-release-${{ github.sha }}-${{ github.run_attempt }}
+          path: addon/build/city-provider-release/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain exact packaged success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: native-city-packaged-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            addon/build/city-parking-packaged-native-qualification/
+            addon/build/city-parking-packaged-launch.json
+            addon/build/city-package-repeat-checksums.txt
+            addon/build/reports/city-provider-package.json
+            addon/build/libs/huntersgates-0.6.0-alpha.5.jar
+            addon/build/libs/huntersgates-city-provider-0.1.0-parking-pilot.1.jar
+            addon/build/moddev/cityParkingPackaged*RunVmArgs.txt
+            addon/build/moddev/cityParkingPackaged*RunProgramArgs.txt
+            addon/build/classes/java/main/
+            addon/build/classes/java/cityProvider-metadata/
+            addon/build/classes/java/cityParkingTest/
+            addon/build/resources/cityParkingTest/
+            addon/build/resources/main/
+          retention-days: 14
+  publish-provider:
+    needs: packaged-parking
+    if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && github.ref == 'refs/heads/release/huntersgates-city-provider-v0.1.0-parking-pilot.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Download this successful qualification's exact provider bundle
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          artifact-ids: ${{ needs.packaged-parking.outputs.artifact-id }}
+          path: addon/build/city-provider-release/
+      - name: Verify the published core and publish its qualified optional provider
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA256: ${{ needs.packaged-parking.outputs.sha256 }}
+          EXPECTED_SIZE: ${{ needs.packaged-parking.outputs.size }}
+          EXPECTED_RECEIPT_SHA256: ${{ needs.packaged-parking.outputs.receipt-sha256 }}
+          EXPECTED_CORE_SHA256: ${{ needs.packaged-parking.outputs.core-sha256 }}
+          EXPECTED_CORE_SIZE: ${{ needs.packaged-parking.outputs.core-size }}
+        run: >-
+          python tools/publish_city_provider_release.py publish
+          --expected-sha256 "$EXPECTED_SHA256" --expected-size "$EXPECTED_SIZE"
+          --expected-receipt-sha256 "$EXPECTED_RECEIPT_SHA256"
+          --expected-core-sha256 "$EXPECTED_CORE_SHA256" --expected-core-size "$EXPECTED_CORE_SIZE"
+          > paired-release-pins.json
+      - name: Retain independently verified published pair pins
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: native-city-published-pair-${{ github.sha }}
+          path: paired-release-pins.json
+          if-no-files-found: error
+          retention-days: 14
+  stage-definition:
+    needs: publish-provider
+    if: needs.publish-provider.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Stage a reviewable definition from the actual published pair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python tools/native_city_definition.py stage --source-sha "$GITHUB_SHA"
+          --output "$RUNNER_TEMP/native-city-definition-candidate"
+      - name: Retain the candidate and its original published-file evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: native-city-definition-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/native-city-definition-candidate/
+          if-no-files-found: warn
+          retention-days: 14

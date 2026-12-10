@@ -13,6 +13,12 @@ on:
       - 'tools/audit_phase6_native_resources.py'
       - 'tools/verify_god_acquisition.py'
       - 'tools/verify_npc_aegis_acquisition.py'
+      - 'tools/verify_npc_altar_defense.py'
+      - 'tools/verify_npc_core_pickup.py'
+      - 'tools/verify_npc_altar_ground_route.py'
+      - 'tools/verify_npc_entrant_approach.py'
+      - 'tools/verify_npc_entrant_detour.py'
+      - 'tools/verify_npc_entrant_cadence.py'
       - 'tools/verify_city_smoke.py'
       - 'tools/verify_city_terrain_audit.py'
       - 'tools/summarize_city_generation_failures.py'
@@ -20,11 +26,21 @@ on:
       - 'tools/city_physical_evidence.py'
       - '.github/workflows/city-client.yml'
       - '.github/workflows/modern-world.yml'
+      - '.github/workflows/modern-city-overhaul.yml'
+      - '.github/workflows/phase6-workshop-preflight.yml'
+      - '.github/workflows/phase6-workshop-restart.yml'
+      - '.github/workflows/legacy-save-migration.yml'
+      - 'tools/run_monster_save_migration.py'
+      - 'tools/verify_monster_save_migration.py'
+      - 'tools/verify_native_street_navigation.py'
+      - 'tools/verify_modern_native.py'
       - 'tools/verify_modern_smoke.py'
       - 'tools/verify_modern_journeys.py'
+      - 'tools/verify_native_boarding_rejection.py'
       - 'tools/verify_modern_ferry.py'
       - 'tools/compare_modern_generation_order.py'
       - 'tools/collect_addon_results.py'
+      - 'tools/retain_native_observations.py'
       - 'tools/publish_power_release.py'
       - 'tools/wukong_provider.py'
       - 'tools/prepare_wukong_provider.py'
@@ -34,13 +50,25 @@ on:
       - 'wukong-port-compile/**'
       - '.github/workflows/wukong-staff-port.yml'
       - 'tools/packlib.py'
+      - 'tools/integration_preflight.py'
+      - 'tools/integration_acceptance.py'
+      - 'tools/integration_receipts.py'
       - 'tools/patch_automobility.py'
       - 'tests/**'
       - 'manifest.json'
       - 'pack.lock.json'
       - 'overrides/**'
       - '.github/workflows/powers.yml'
+      - '.github/workflows/food-economy.yml'
+      - '.github/workflows/currency-economy.yml'
+      - 'tools/prepare_food_test.py'
+      - 'tools/prepare_currency_test.py'
+      - 'tools/verify_food_results.py'
+      - 'tools/verify_currency_results.py'
+      - 'tools/food_ci_diagnostics.py'
       - '.github/workflows/client.yml'
+      - '.github/workflows/npc-locomotion.yml'
+      - 'tools/verify_npc_locomotion.py'
       - 'tools/verify_client_smoke.py'
       - 'tools/verify_interface_journeys.py'
       - 'tools/verify_tournament_enrollment.py'
@@ -71,11 +99,39 @@ jobs:
   client-smoke:
     uses: ./.github/workflows/client.yml
 
+  npc-locomotion-smoke:
+    uses: ./.github/workflows/npc-locomotion.yml
+
   city-smoke:
     uses: ./.github/workflows/city-client.yml
 
   modern-smoke:
     uses: ./.github/workflows/modern-world.yml
+
+  native-city-smoke:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/modern-city-overhaul.yml
+
+  workshop-preflight:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/phase6-workshop-preflight.yml
+    with:
+      integration_candidate: true
+
+  workshop-restart:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/phase6-workshop-restart.yml
+    with:
+      integration_candidate: true
+
+  legacy-save-migration:
+    uses: ./.github/workflows/legacy-save-migration.yml
+
+  food-economy:
+    uses: ./.github/workflows/food-economy.yml
+
+  currency-economy:
+    uses: ./.github/workflows/currency-economy.yml
 
   build-and-test:
     runs-on: ubuntu-latest
@@ -121,6 +177,16 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify NPC acquisition evidence negative controls
         run: python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+      - name: Verify supported NPC ground-route evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v
+      - name: Verify original NPC entrant-approach evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v
+      - name: Verify supported NPC entrant-detour evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v
+      - name: Verify actual native entrant-cadence evidence controls
+        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v
+      - name: Verify actual centered-column helper geometry controls
+        run: python -B -m unittest discover -s tests -p test_npc_ground_columns.py -v
       - name: Prepare verified native dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Audit exact native gate and Forgeworks resource contracts
@@ -147,6 +213,63 @@ jobs:
       - name: Require exactly one genuine NPC acquisition and original custody receipts
         if: always()
         run: python tools/verify_npc_aegis_acquisition.py --source "${{ github.sha }}" --output test-results/powers/npc-aegis-acquisition
+      - name: Require complete original-world NPC ground-route evidence
+        if: always()
+        run: >-
+          python -B tools/verify_npc_altar_ground_route.py
+          addon/build/gametest-npc-aegis-acquisition/npc-altar-ground-route-observation.json
+          --source-sha "${{ github.sha }}" --require-complete
+      - name: Require original-world NPC entrant approach diagnostics
+        if: always()
+        run: >-
+          python -B tools/verify_npc_entrant_approach.py
+          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json
+          --source-sha "${{ github.sha }}"
+      - name: Require complete original-world NPC entrant detour diagnostics
+        if: always()
+        run: >-
+          python -B tools/verify_npc_entrant_detour.py
+          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json
+          --expected-source "${{ github.sha }}" --require-complete
+      - name: Require actual native charged entrant cadence
+        if: always()
+        shell: python {0}
+        run: |
+          import hashlib, json, os, re, subprocess, sys, uuid
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from verify_npc_entrant_cadence import verify_cadence
+          from verify_npc_aegis_acquisition import verify_entrant_target_scope
+
+          expected = os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA']
+          assert re.fullmatch(r'[0-9a-f]{40}', expected)
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == expected
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          path = run / 'npc-entrant-combat-observation.json'
+          assert path.is_file() and not path.is_symlink(), 'Original entrant observation is missing or linked'
+          with path.open('rb') as stream:
+              raw = stream.read(32769)
+          assert 0 < len(raw) <= 32768, 'Original entrant observation exceeds its32KiB bound'
+          marker_path = run / 'fresh-world.marker'
+          assert marker_path.is_file() and not marker_path.is_symlink(), 'Original fresh-world marker is missing or linked'
+          with marker_path.open('rb') as stream:
+              marker_raw = stream.read(129)
+          assert 0 < len(marker_raw) <= 128, 'Original fresh-world marker exceeds its bound'
+          marker = marker_raw.decode('utf-8').strip()
+          assert str(uuid.UUID(marker)) == marker
+          data = json.loads(raw)
+          assert data['schema'] == 1 and data['scope'] == 'original_native_entrant_post_boss_assistance'
+          assert data['source_commit'] == expected and data['fresh_world_run'] == marker
+          assert data['full_acceptance'] is False and data['autonomous_npc_raid_claim'] is False
+          assert data['byte_limit'] == 32768 and data['row_limit'] == 16 and data['observation_errors'] == 0
+          assert data['stage'] == 5 and data['original_deaths'] == 1 and data['original_drops'] == 1
+          result = verify_cadence(data)
+          for row in data['rows']:
+              verify_entrant_target_scope(row['native_target_guard'], instance=data['instance'], target=row['target'])
+          result.update(source_commit=expected, fresh_world_run=marker, bytes=len(raw),
+                        sha256=hashlib.sha256(raw).hexdigest(), full_acceptance=False,
+                        original_acquisition_verifier_remains_authoritative=True)
+          print(json.dumps(result, sort_keys=True))
       - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
         if: always()
         shell: python {0}
@@ -169,6 +292,14 @@ jobs:
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'npc-core-collection-observation.json': 'npc-core-collection-observation.json',
+              'npc-companion-restoration.json': 'npc-companion-restoration.json',
+              'npc-entrant-combat-observation.json': 'npc-entrant-combat-observation.json',
+              'npc-native-spawn-provenance-observation.json': 'npc-native-spawn-provenance-observation.json',
+              'npc-native-motion-observation.json': 'npc-native-motion-observation.json',
+              'npc-altar-ground-route-observation.json': 'npc-altar-ground-route-observation.json',
+              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',
+              'npc-entrant-detour-observation.json': 'npc-entrant-detour-observation.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
               'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
               'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
@@ -181,10 +312,18 @@ jobs:
               if not path.is_file() or path.is_symlink():
                   unavailable[name] = 'missing_or_linked'
                   continue
+              limit = {'npc-core-collection-observation.json': 64 * 1024,
+                       'npc-companion-restoration.json': 8 * 1024,
+                       'npc-entrant-combat-observation.json': 32 * 1024,
+                       'npc-native-spawn-provenance-observation.json': 64 * 1024,
+                       'npc-native-motion-observation.json': 16 * 1024,
+                       'npc-altar-ground-route-observation.json': 32 * 1024,
+                       'npc-entrant-approach-observation.json': 16 * 1024,
+                       'npc-entrant-detour-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)
               with path.open('rb') as stream:
-                  data = stream.read(8 * 1024 * 1024 + 1)
-              if len(data) > 8 * 1024 * 1024:
-                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  data = stream.read(limit + 1)
+              if len(data) > limit:
+                  unavailable[name] = f'exceeds_{limit}_byte_diagnostic_bound'
                   continue
               target = output / name
               target.parent.mkdir(parents=True, exist_ok=True)
@@ -221,6 +360,90 @@ jobs:
       - name: Collect scrubbed test evidence
         if: always()
         run: python tools/collect_addon_results.py
+      - name: Retain bounded native observations from completed profiles
+        if: always()
+        shell: python {0}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          source = Path('addon/build/modern-native-evidence')
+          output = Path('test-results/powers/npc-aegis-acquisition/native-observations')
+          output.mkdir(parents=True, exist_ok=True)
+          names = [
+              f'{profile}-{kind}-observation.json'
+              for profile in ('full', 'without-society', 'other')
+              for kind in ('arsenal-cast', 'osteoforge-mastery', 'treasury-npc-rain', 'first-trial-arsenal')
+          ] + [
+              f'{directory}-airplane-route-observation.json'
+              for directory in ('gametest-world', 'gametest-without-society', 'gametest-food-world')
+          ]
+          retained, unavailable = {}, {}
+          for name in names:
+              path = source / name
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              with path.open('rb') as stream:
+                  data = stream.read(64 * 1024 + 1)
+              if len(data) > 64 * 1024:
+                  unavailable[name] = 'exceeds_65536_byte_diagnostic_bound'
+                  continue
+              (output / name).write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          (output / 'retention.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
+              'retained': retained, 'unavailable': unavailable,
+          }, indent=2) + '\n', encoding='utf-8')
+
+          # Preserve the existing one-case failure file, without widening whole-log limits.
+          import re
+          from itertools import islice
+          iron_pattern = re.compile(r'full-native-iron-self-counter-failure-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.json')
+          iron_limit = 512 * 1024
+          iron = {'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
+                  'case': 'realnativemeleespendsoneaggressorsimpactonaboundedbreach',
+                  'file_limit': 1, 'file_byte_limit': iron_limit, 'retained': {}, 'unavailable': {}}
+          candidates = list(islice((p for p in source.glob('full-native-iron-self-counter-failure-*.json')
+                                    if iron_pattern.fullmatch(p.name)), 2))
+          if len(candidates) != 1:
+              iron['unavailable']['case'] = 'no_failure_file' if not candidates else 'multiple_case_files'
+          else:
+              path = candidates[0]
+              reason = None
+              if not path.is_file() or path.is_symlink():
+                  reason = 'missing_or_linked'
+              else:
+                  try:
+                      with path.open('rb') as stream:
+                          data = stream.read(iron_limit + 1)
+                      if len(data) > iron_limit:
+                          reason = 'exceeds_writer_524288_byte_bound'
+                      else:
+                          report = json.loads(data)
+                          timeline = report.get('timeline') if isinstance(report, dict) else None
+                          count = report.get('retained_events') if isinstance(report, dict) else None
+                          if (not isinstance(report, dict) or report.get('schema') != 1
+                                  or report.get('kind') != 'native_iron_self_counter_failure_v1'
+                                  or report.get('source_commit') != os.environ['GITHUB_SHA']
+                                  or report.get('profile') != 'full'
+                                  or report.get('owner') != iron_pattern.fullmatch(path.name).group(1)
+                                  or str(report.get('test', '')).lower().rsplit(':', 1)[-1].rsplit('.', 1)[-1] != iron['case']
+                                  or report.get('event_limit') != 256 or type(count) is not int or not 0 < count <= 256
+                                  or not isinstance(timeline, list) or len(timeline) != count
+                                  or not all(isinstance(row, str) for row in timeline)):
+                              reason = 'invalid_source_case_or_bounded_timeline'
+                          else:
+                              (output / path.name).write_bytes(data)
+                              iron['retained'][path.name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                                                            'source_commit': report['source_commit'], 'retained_events': count}
+                  except (OSError, ValueError, TypeError):
+                      reason = 'unreadable_or_invalid_json'
+              if reason is not None:
+                  iron['unavailable'][path.name] = reason
+          (output / 'iron-retention.json').write_text(json.dumps(iron, indent=2) + '\n', encoding='utf-8')
       - name: Package verified first-party addon and checksums
         id: release-bundle
         shell: bash
@@ -228,6 +451,54 @@ jobs:
           set -euo pipefail
           mkdir -p test-results/powers
           python tools/publish_power_release.py package 2>&1 | tee test-results/powers/package.log
+      - name: Retain bounded native Treasury receipts
+        if: always()
+        shell: python {0}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          source = Path('addon/build/modern-native-evidence')
+          output = Path('test-results/powers/npc-aegis-acquisition/native-observations')
+          output.mkdir(parents=True, exist_ok=True)
+          names = ["full-treasury-npc-failure.json","full-treasury-player-failure.json","full-treasury-npc-damage-trace.json","without-society-treasury-npc-failure.json","without-society-treasury-player-failure.json","without-society-treasury-npc-damage-trace.json","other-treasury-npc-failure.json","other-treasury-player-failure.json","other-treasury-npc-damage-trace.json"]
+          max_files, max_file_bytes, max_manifest_bytes = 9, 65_536, 16_384
+          max_total_bytes = max_files * max_file_bytes
+          if len(names) != max_files or len(set(names)) != max_files:
+              raise ValueError('The fixed native receipt inventory changed.')
+          retained, unavailable, total_bytes = {}, {}, 0
+          for name in names:
+              path = source / name
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              try:
+                  with path.open('rb') as stream:
+                      data = stream.read(max_file_bytes + 1)
+              except OSError:
+                  unavailable[name] = 'read_error'
+                  continue
+              if len(data) > max_file_bytes:
+                  unavailable[name] = 'exceeds_per_file_bound'
+                  continue
+              if len(retained) >= max_files or total_bytes + len(data) > max_total_bytes:
+                  unavailable[name] = 'exceeds_count_or_total_bound'
+                  continue
+              (output / name).write_bytes(data)
+              total_bytes += len(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          receipt = {
+              'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
+              'file_limit': max_files, 'file_byte_limit': max_file_bytes, 'total_byte_limit': max_total_bytes,
+              'manifest_byte_limit': max_manifest_bytes, 'retained_bytes': total_bytes,
+              'retained': retained, 'unavailable': unavailable,
+          }
+          encoded = (json.dumps(receipt, indent=2) + '\n').encode('utf-8')
+          if len(encoded) > max_manifest_bytes:
+              raise ValueError('Native receipt retention metadata exceeded its fixed bound.')
+          (output / 'treasury-retention.json').write_bytes(encoded)
       - name: Upload addon
         id: addon-artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -245,8 +516,41 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  integration-acceptance:
+    needs: [build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, native-city-smoke, workshop-preflight, workshop-restart, legacy-save-migration, food-economy, currency-economy]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Collect same-attempt workflow leaves and verify exact checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-integration"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-integration/jobs.json"
+          python tools/integration_acceptance.py --jobs "$RUNNER_TEMP/hg-integration/jobs.json" --output "$RUNNER_TEMP/hg-integration/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: integration-acceptance-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-integration/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff]
+    needs: [build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, legacy-save-migration, food-economy, currency-economy]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

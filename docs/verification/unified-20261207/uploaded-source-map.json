@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "scope": "Git source-tree and ordered-parent equivalence; not hosted test acceptance",
+  "reason": "Authenticated GitHub Git database upload reissues commit metadata; original local commit IDs and test identity are retained below.",
+  "validated_local_source": "109bdeb025964a9bf7576a75f5e8412eb7157218",
+  "uploaded_equivalent_source": "225d04a8b25f188b439fe94267090ef26cb7b46a",
+  "identical_validated_tree": "9dc890704d8a627457513d047f00f657280038d2",
+  "all_blob_hashes_verified": true,
+  "all_tree_hashes_verified": true,
+  "all_ordered_parents_verified": true,
+  "commits": [
+    {
+      "local_commit": "06c66e4c474bc5928ebb2fb943d01f300d977b33",
+      "uploaded_commit": "273f451004678f9068cb0680afab264ee4fc8e34",
+      "identical_tree": "30541a95b0ca3499a7b1f96bbc233668e6263c69",
+      "local_parents": [
+        "fc4884222b07427c374c5de17b09fc8fa5df14d5",
+        "8e99696b0ba32a3b17a748e523228169df73d97a"
+      ],
+      "uploaded_parents": [
+        "fc4884222b07427c374c5de17b09fc8fa5df14d5",
+        "8e99696b0ba32a3b17a748e523228169df73d97a"
+      ]
+    },
+    {
+      "local_commit": "1e03ca064249252da07c2e385fc24493d8705633",
+      "uploaded_commit": "573b6d726a549627506cc0c1b2bf5ba91179b402",
+      "identical_tree": "9872d9a07d1125f4051d9486108906951ed34e2b",
+      "local_parents": [
+        "06c66e4c474bc5928ebb2fb943d01f300d977b33"
+      ],
+      "uploaded_parents": [
+        "273f451004678f9068cb0680afab264ee4fc8e34"
+      ]
+    },
+    {
+      "local_commit": "dfd23f25e7a6e44b6ea9066af36348dc6b7cd54c",
+      "uploaded_commit": "106d1cfb0acab595b3fdb35929a4e59dd3098fc1",
+      "identical_tree": "cc7f1d1ac37e1c56a6aaed458992a19fdd6ada83",
+      "local_parents": [
+        "1e03ca064249252da07c2e385fc24493d8705633"
+      ],
+      "uploaded_parents": [
+        "573b6d726a549627506cc0c1b2bf5ba91179b402"
+      ]
+    },
+    {
+      "local_commit": "527f1ca30c1b95299bec679514dca50f9746c326",
+      "uploaded_commit": "db1de4fa6472c74bb7c2966442b11d6594981581",
+      "identical_tree": "617375645656ea668935189fab01d68627c597ae",
+      "local_parents": [
+        "06c66e4c474bc5928ebb2fb943d01f300d977b33"
+      ],
+      "uploaded_parents": [
+        "273f451004678f9068cb0680afab264ee4fc8e34"
+      ]
+    },
+    {
+      "local_commit": "5dc8d6d6c31bb3041fc6ea1d7745c8b2c6aac21a",
+      "uploaded_commit": "9f737f08478123a52b459c6cbfb83d8354ce80cd",
+      "identical_tree": "2d89eff503edb5b63bc7b0237bac3fcdf8e8bf4e",
+      "local_parents": [
+        "dfd23f25e7a6e44b6ea9066af36348dc6b7cd54c",
+        "527f1ca30c1b95299bec679514dca50f9746c326"
+      ],
+      "uploaded_parents": [
+        "106d1cfb0acab595b3fdb35929a4e59dd3098fc1",
+        "db1de4fa6472c74bb7c2966442b11d6594981581"
+      ]
+    },
+    {
+      "local_commit": "35f83666a45b0ee017cb95e21e2e9edfb0d0e443",
+      "uploaded_commit": "a5a67edb28bbcb18c9e0bc5330f56bc66034f678",
+      "identical_tree": "9fdadd695fbd5352334517cbd24eefefac682875",
+      "local_parents": [
+        "fc4884222b07427c374c5de17b09fc8fa5df14d5",
+        "b3dcdaf111b0031fc2b457a9f3165af9f42c7974"
+      ],
+      "uploaded_parents": [
+        "fc4884222b07427c374c5de17b09fc8fa5df14d5",
+        "b3dcdaf111b0031fc2b457a9f3165af9f42c7974"
+      ]
+    },
+    {
+      "local_commit": "05f2889e48a8b319fc77d410a6be73fa1e0d39a7",
+      "uploaded_commit": "b1c1dda5626717e2406b952eaad2ca72dcf1c161",
+      "identical_tree": "f515b8a0bd7cf8d3c5cb59f3b1f526d7aaf2e510",
+      "local_parents": [
+        "5dc8d6d6c31bb3041fc6ea1d7745c8b2c6aac21a",
+        "35f83666a45b0ee017cb95e21e2e9edfb0d0e443"
+      ],
+      "uploaded_parents": [
+        "9f737f08478123a52b459c6cbfb83d8354ce80cd",
+        "a5a67edb28bbcb18c9e0bc5330f56bc66034f678"
+      ]
+    },
+    {
+      "local_commit": "41bc0ad5f74b353104b92fc21ea8034e3c40dd78",
+      "uploaded_commit": "5d6a0f2a64ec5cc8f5ba2f027f2baf026c722c68",
+      "identical_tree": "1e66b85153abbb4d68c54a102cddcac1b6158ec9",
+      "local_parents": [
+        "05f2889e48a8b319fc77d410a6be73fa1e0d39a7"
+      ],
+      "uploaded_parents": [
+        "b1c1dda5626717e2406b952eaad2ca72dcf1c161"
+      ]
+    },
+    {
+      "local_commit": "cf3ba3df4c47b58141cdb7350f3bf45ae1988141",
+      "uploaded_commit": "6af137ddc13a573ce5bd9a5e0fa84c0162ecfb62",
+      "identical_tree": "597f8e5594362d5c71dbc3907827e76776ecdef0",
+      "local_parents": [
+        "41bc0ad5f74b353104b92fc21ea8034e3c40dd78"
+      ],
+      "uploaded_parents": [
+        "5d6a0f2a64ec5cc8f5ba2f027f2baf026c722c68"
+      ]
+    },
+    {
+      "local_commit": "c51b35975fe8d7e5d502603b4f4b46a9e262ba19",
+      "uploaded_commit": "fd45fd58bf756dbed34dfcf64870e0ba258d3687",
+      "identical_tree": "9b56a80bbce5e0b172bc47735a32a326266c383b",
+      "local_parents": [
+        "cf3ba3df4c47b58141cdb7350f3bf45ae1988141"
+      ],
+      "uploaded_parents": [
+        "6af137ddc13a573ce5bd9a5e0fa84c0162ecfb62"
+      ]
+    },
+    {
+      "local_commit": "06a5b12ef34d5af0dffe00e975336ddec195b8c3",
+      "uploaded_commit": "2fbc5d37e1c97f92c49c4fda14114605366665fa",
+      "identical_tree": "6874252d001fc76a734f93091df5b326d5b539eb",
+      "local_parents": [
+        "c51b35975fe8d7e5d502603b4f4b46a9e262ba19"
+      ],
+      "uploaded_parents": [
+        "fd45fd58bf756dbed34dfcf64870e0ba258d3687"
+      ]
+    },
+    {
+      "local_commit": "109bdeb025964a9bf7576a75f5e8412eb7157218",
+      "uploaded_commit": "225d04a8b25f188b439fe94267090ef26cb7b46a",
+      "identical_tree": "9dc890704d8a627457513d047f00f657280038d2",
+      "local_parents": [
+        "06a5b12ef34d5af0dffe00e975336ddec195b8c3"
+      ],
+      "uploaded_parents": [
+        "2fbc5d37e1c97f92c49c4fda14114605366665fa"
+      ]
+    },
+    {
+      "local_commit": "890ff1fd056a886585d490ea482a561119d3f089",
+      "uploaded_commit": "f7914fdceceb593910fe8fa8ba68a77bb5f1e865",
+      "identical_tree": "1ef709e267a2c2d2e1ad750ef04e273401d630c6",
+      "local_parents": [
+        "109bdeb025964a9bf7576a75f5e8412eb7157218"
+      ],
+      "uploaded_parents": [
+        "225d04a8b25f188b439fe94267090ef26cb7b46a"
+      ]
+    }
+  ]
+}

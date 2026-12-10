@@ -1,0 +1,9 @@
+test_current_body_and_original_provenance_guards_remain_mandatory (test_npc_aegis_evidence.EntrantTargetScopeTests.test_current_body_and_original_provenance_guards_remain_mandatory) ... ok
+test_marker_location_cannot_be_omitted_or_replaced_with_truthy_metadata (test_npc_aegis_evidence.EntrantTargetScopeTests.test_marker_location_cannot_be_omitted_or_replaced_with_truthy_metadata) ... ok
+test_same_instance_hall_origin_is_admitted_without_rewriting_location (test_npc_aegis_evidence.EntrantTargetScopeTests.test_same_instance_hall_origin_is_admitted_without_rewriting_location) ... ok
+test_wrong_instance_target_boss_or_fabricated_admission_is_rejected (test_npc_aegis_evidence.EntrantTargetScopeTests.test_wrong_instance_target_boss_or_fabricated_admission_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "reviewer": "original_acceptance_watch",
+  "status": "approved_for_focused_verification_not_executed",
+  "scope": "Independent static review of centered support-column coordinates, actual-helper JDK controls and additive workflow wiring. No source/ref edits, Java/Python execution or native run performed.",
+  "source": {
+    "head": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb"
+  },
+  "component": {
+    "helper": {
+      "git_blob": "06caf975259cb992afe90432df4f5c830b2e01c6",
+      "bytes": 1767,
+      "sha256": "8c9400d50357c3352b6b030d6d037bcf15953363621ac7ace7e2aeea6168540c"
+    },
+    "fixture": {
+      "git_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+      "bytes": 215748,
+      "sha256": "fcc85472e91e5aa9581c847b88fb3a9f19b764f0c02411af5fbe593f3c69f74c"
+    },
+    "tests": {
+      "git_blob": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+      "bytes": 14481,
+      "sha256": "a216dc7aef544f65ddee30fd483b16f634ef0c55f59026d6e23b0d6f01123c6c"
+    }
+  },
+  "fixture_normalization": {
+    "base": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+    "fixture": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+    "helper": "06caf975259cb992afe90432df4f5c830b2e01c6",
+    "replacements": [
+      [
+        "for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){\n                        if(dx==0&&dz==0)continue;\n                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y-1,at.y+Math.min(maxUpStep,4),search)){",
+        "for(var column:NpcGroundColumns.neighbors(at.x,at.z)){\n                        for(var next:altarGroundSupports(column.x(),column.z(),at.y-1,at.y+Math.min(maxUpStep,4),search)){"
+      ],
+      [
+        "for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){\n                        if(dx==0&&dz==0)continue;\n                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y,at.y,search)){",
+        "for(var column:NpcGroundColumns.neighbors(at.x,at.z)){\n                        for(var next:altarGroundSupports(column.x(),column.z(),at.y,at.y,search)){"
+      ]
+    ],
+    "reversal_exact": true,
+    "forward_exact": true,
+    "changed_call_sites": 2,
+    "all_other_fixture_bytes_identical": true,
+    "compiled": false,
+    "native_executed": false
+  },
+  "workflow_normalization": {
+    "focused": {
+      "base_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "proposed_blob": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+      "reversible_operations": 2,
+      "forward_and_reverse_exact": true
+    },
+    "powers": {
+      "base_blob": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+      "proposed_blob": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "reversible_operations": 1,
+      "forward_and_reverse_exact": true
+    },
+    "workshop": {
+      "base_blob": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+      "proposed_blob": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "reversible_operations": 3,
+      "forward_and_reverse_exact": true
+    }
+  },
+  "tree_proof": {
+    "base": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "proposed": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+    "base_count": 5780,
+    "proposed_count": 5782,
+    "delta": [
+      {
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "base": {
+          "path": ".github/workflows/food-credits-native-diagnostic.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5c726ad37712dddab4bac89747872b3c001822fd",
+          "size": 35822,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/5c726ad37712dddab4bac89747872b3c001822fd"
+        },
+        "proposed": {
+          "path": ".github/workflows/food-credits-native-diagnostic.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+          "size": 36018,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/aef81b50f80117e76eb564c317c7eecef780a7a1"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "base": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+          "size": 215830,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/8649392c2bfa904eaf32580fb385b7fd478b5adf"
+        },
+        "proposed": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+          "size": 215748,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+        "base": null,
+        "proposed": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06caf975259cb992afe90432df4f5c830b2e01c6",
+          "size": 1767,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/06caf975259cb992afe90432df4f5c830b2e01c6"
+        }
+      },
+      {
+        "path": "tests/test_npc_ground_columns.py",
+        "base": null,
+        "proposed": {
+          "path": "tests/test_npc_ground_columns.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "size": 14481,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/1d45a4d612b37b78ece3d80edc47c1e2084bff52"
+        }
+      }
+    ]
+  },
+  "reviewed_contracts": [
+    "Actual helper supplies immutable finite floor+0.5 columns in bounded current/adjacent3x3 columns, preserving sqrt(2)+epsilon horizontal maximum and failing closed on unrepresentable centers.",
+    "Minimum .001+epsilon excludes alignment inside the unchanged original mover's .001 dead zone; adjacent centered columns remain available.",
+    "Only the two coordinate-enumeration/support-query arguments change in the fixture. Every original counter site, query Y interval, support/body/sweep/core/target guard, native reach/pick/attack, actor state and deadline remains byte-identical.",
+    "The helper proposes coordinates only; no acceptance or movement authority is granted by a returned candidate. Conservative maximum is nine proposals per call; exact centered input yields eight.",
+    "Actual test module compiles tracked helper plus a standalone Java probe with --release21 into an isolated temporary classpath, then launches the compiled subject for each of eight controls.",
+    "Recorded coordinate fractions and actual0.6000000238418579 player width feed an explicitly synthetic unit-block floor/corridor; independent full-body and swept-AABB predicates establish old fixed-fraction rejection and actual-helper route exposure.",
+    "Clear endpoints with a blocked diagonal sweep must reject while a two-segment corner route remains available; test does not equate endpoint validity with route validity.",
+    "Other controls cover deterministic centered topology, negative floor arithmetic, movement dead zone/epsilon margin, finite center/range bounds, nonfinite/precision failure and immutability.",
+    "JDK21 setup precedes focused and all three normal job invocations. Eight controls are additive and cannot silently skip when JDK or actual helper is unavailable.",
+    "All six workflow operations independently reproduce and reverse to exact authenticated bases. New source inventory path is only the test module; helper is already covered by gameTest prefix.",
+    "Focused original59 controls, two native providers, strict custody, native commands,30-minute workflow limit, gameplay bounds, branch and concurrency remain unchanged."
+  ],
+  "limitations": [
+    "Static review is not Java compilation or Python test execution; hosted controls and original native qualification remain required.",
+    "Synthetic geometry proves coordinate-policy incompleteness and tests this correction, not existence of an actual route in the unretained6cef final world.",
+    "No budget redefinition or increase; the same candidate/probe/node/path caps can still cause a legitimate finite search failure.",
+    "Both6cef original native jobs failed; no predecessor result is carried forward.",
+    "Ubuntu's stopped-assistance guard remains unknown until its authenticated original entrant/spawn receipts are recovered. This approval does not authorize a native retry before root resolves that boundary."
+  ]
+}

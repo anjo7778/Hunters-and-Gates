@@ -24,6 +24,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -155,10 +158,11 @@ public final class NativeSocietyCommerceGameTests {
                 new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
                     com.huntersandgates.society.network.SocietyView.Page.MARKET,0,"read","",""));
             var publicListing=publicMarket.rows().stream().filter(r->r.id().equals(lot.id.toString())).findFirst().orElseThrow();
-            helper.assertTrue(publicListing.lines().contains("Fixed price · "+price+" gold total")
+            helper.assertTrue(publicListing.lines().contains("Fixed price · "+price+" "+com.huntersandgates.currency.WorldCredits.unitLabel(customer.player)+" total")
                 &&publicListing.actions().stream().anyMatch(action->action.verb().equals("fixed_price_buy"))
                 &&publicListing.actions().stream().noneMatch(action->action.verb().equals("auction_bid")),
-                "Actual native Hunter's listed original is accessible through the Society market");
+                "Actual native Hunter's listed original is accessible through the Society market; observed lines="+publicListing.lines()
+                    +"; actions="+publicListing.actions().stream().map(action->action.verb()).toList());
             helper.assertTrue(!CommerceService.buyFixedPrice(customer.player,f.data,f.state,lot.id,price+1).ok()
                     &&!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,lot.id,price).ok()
                     &&!CommerceService.cancelFixedPrice(customer.player,f.data,f.state,lot.id,price).ok(),"Altered quote, self purchase and foreign cancellation are refused");
@@ -424,6 +428,19 @@ public final class NativeSocietyCommerceGameTests {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
             customer.state().golds=10_000;var smith=f.hunter("Recipe smith",50);
             LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
+            smith.professionalReputation=0;
+            var growthOwner=(com.huntersandgates.society.NativeGrowthCarrier)(Object)smith;
+            var careerGrowth=com.huntersandgates.society.NativeGrowthState.enroll(smith.hunterId,
+                    com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,
+                    smith.awakeningPower,smith.powerCeiling,smith.potential,
+                    smith.trainingSessions,smith.raids,smith.wins,f.cycle)
+                    .adoptBounded(smith.trainingSessions,smith.raids,smith.wins);
+            growthOwner.hg$setGrowth(careerGrowth);
+            long innate=smith.awakeningPower,cap=smith.powerCeiling,training=smith.trainingSessions;
+            int mastery=smith.level;
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPresentationBridge
+                    .publicProgressionLabel(f.server,smith.hunterId).equals("Apprentice Blacksmith"),
+                    "A professional's public proficiency reads existing reputation and completed work");
             customer.player.getInventory().setItem(0,new ItemStack(Items.IRON_INGOT,2));
             customer.player.getInventory().setItem(1,new ItemStack(Items.STICK,1));
             var result=CommerceService.commissionRecipe(customer.player,f.data,f.state,smith.hunterId,ResourceLocation.withDefaultNamespace("iron_sword"));
@@ -435,7 +452,21 @@ public final class NativeSocietyCommerceGameTests {
                             &&CommerceService.claimOrder(customer.player,f.data,f.state,result.id()).ok()
                             &&customer.player.getMainHandItem().is(Items.IRON_SWORD),
                     "The registered recipe's result appears only after its materials and finite paid work are consumed");
-            helper.assertTrue(smith.xp==0,"Professional work does not mint combat XP through a second progression owner");
+            var person=SocietyServices.state(f.server).life().person(smith.hunterId);
+            helper.assertTrue(smith.xp==0 && smith.level==mastery && smith.trainingSessions==training
+                            && smith.awakeningPower==innate && smith.powerCeiling==cap
+                            && careerGrowth.equals(growthOwner.hg$getGrowth())
+                            && person.workDays()==order.requiredWork && smith.professionalReputation==1,
+                    "Paid work earns only professional practice and reputation, preserving native combat mastery and bounded raw power");
+            var body=f.materialize(smith);
+            helper.assertTrue(body.getCustomName()!=null
+                            && body.getCustomName().getString().contains("Practiced Blacksmith")
+                            && !body.getCustomName().getString().contains("Lv."),
+                    "The actual native nameplate displays earned professional proficiency without a combat level");
+            int work=person.workDays();
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+order.requiredWork,8);
+            helper.assertTrue(person.workDays()==work && smith.professionalReputation==1 && smith.xp==0,
+                    "A repeated completion cannot replay career practice, professional reputation or combat experience");
         }
         helper.succeed();
     }
@@ -1472,6 +1503,19 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    /** Bounded diagnostic only: separate inter-tick economic activity from the
+     * actual accessory call, without changing the original wallet assertion. */
+    private static void observeVisionWallet(Fixture f,SocietyHunterProfile buyer,long initial,String stage){
+        boolean foodEnabled=com.huntersandgates.food.FoodRuntime.enabled(f.server);
+        var citizen=foodEnabled?com.huntersandgates.food.FoodRuntime.data(f.server).economy().citizen(buyer.hunterId):null;
+        var canonical=f.data.getHunterProfile(buyer.hunterId);
+        com.mojang.logging.LogUtils.getLogger().info(
+                "HG_NATIVE_VISION_WALLET stage={} tick={} cycle={} actor={} initial={} actual={} canonicalSame={} canonicalGold={} commerceSame={} foodEnabled={} foodCitizen={}",
+                stage,f.server.overworld().getGameTime(),f.data.getSimulationCycle(),buyer.hunterId,initial,buyer.marketGold,
+                canonical==buyer,canonical==null?"missing":Long.toString(canonical.marketGold),
+                SocietyServices.state(f.server).commerce()==f.state,foodEnabled,citizen);
+    }
+
     @GameTest(template="empty",batch="equipment_npc_vision",timeoutTicks=160)
     public static void npcNightVisionPaysOnlyForActualDarkApproachingNativeThreat(GameTestHelper helper){
         var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
@@ -1513,22 +1557,28 @@ public final class NativeSocietyCommerceGameTests {
             foe.setTarget(hunter);
             helper.assertTrue(foe.getTarget()==hunter,"Native mob genuinely targets the original Hunter");
             var lowBefore=low.stack.copy();var highBefore=high.stack.copy();long wallet=buyer.marketGold;
+            observeVisionWallet(f,buyer,wallet,"after_paid_equipment");
             var lamp=new BlockPos(3,3,3);
             helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.GLOWSTONE);
+            completeNativeVisionLighting(helper,lamp);
             var night=net.minecraft.world.effect.MobEffects.NIGHT_VISION;
             helper.startSequence().thenIdle(25).thenExecute(()->{
                 try{
+                    observeVisionWallet(f,buyer,wallet,"after_bright_wait");
                     helper.assertTrue(level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))>7,
                         "Real native light engine establishes bright negative control");
                     hunter.setNoAi(false);hunter.setTarget(null);
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore)&&low.stack.equals(lowBefore)&&!hunter.hasEffect(night),
                         "Bright approaching threat never spends night vision");
+                    observeVisionWallet(f,buyer,wallet,"after_bright_control");
                     hunter.setNoAi(true);
                     helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.AIR);
+                    completeNativeVisionLighting(helper,lamp);
                 }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
             }).thenIdle(25).thenExecute(()->{
                 try{
+                    observeVisionWallet(f,buyer,wallet,"after_dark_wait");
                     helper.assertTrue(hunter.isAlive()&&!hunter.isRemoved()
                         &&level.getEntity(hunter.getUUID())==hunter&&hunter.getUUID().equals(buyer.presenceEntityId),
                         "The same real anchored Hunter survives native reconciliation during the light-engine wait");
@@ -1553,6 +1603,7 @@ public final class NativeSocietyCommerceGameTests {
                     helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                         &&high.stack.equals(highBefore)&&hunter.getTarget()==null,
                         "Opaque wall still denies native threat awareness");
+                    observeVisionWallet(f,buyer,wallet,"after_negative_controls");
                     helper.setBlock(new BlockPos(3,2,2),net.minecraft.world.level.block.Blocks.AIR);
                     helper.setBlock(new BlockPos(3,3,2),net.minecraft.world.level.block.Blocks.AIR);
                     // Do not assume the donor/vanilla cached perception is
@@ -1576,7 +1627,9 @@ public final class NativeSocietyCommerceGameTests {
                     boolean detects=com.nexshey.huntersociety.combat.HunterVisibilityManager.canDetect(hunter,foe);
                     boolean nativeTarget=net.solocraft.util.MageCombatHelper.isValidTarget(hunter,foe);
                     long now=f.server.overworld().getGameTime();
+                    observeVisionWallet(f,buyer,wallet,"before_actual_activation");
                     boolean activated=com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter);
+                    observeVisionWallet(f,buyer,wallet,"after_actual_activation");
                     int remaining=major.remaining(ItemStack.parseOptional(f.server.registryAccess(),high.stack));
                     String actual="attack="+attack+", hostile="+hostile+", detectable="+detects+", nativeTarget="+nativeTarget
                         +", activated="+activated+", target="+(hunter.getTarget()==foe)+", status="
@@ -1599,6 +1652,18 @@ public final class NativeSocietyCommerceGameTests {
                 }finally{cleanup.run();}
             }).thenSucceed();
         }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+    }
+
+    private static void completeNativeVisionLighting(GameTestHelper helper,BlockPos lamp){
+        // GameTest's accelerated game ticks do not await the separate native
+        // lighting mailbox. Finish its actual queued work, preserving the
+        // original bright/dark levels, observation intervals and game deadline.
+        var level=helper.getLevel();
+        var position=helper.absolutePos(lamp);
+        var lighting=level.getChunkSource().getLightEngine();
+        var ready=lighting.waitForPendingTasks(Math.floorDiv(position.getX(),16),Math.floorDiv(position.getZ(),16));
+        level.getServer().managedBlock(()->{lighting.tryScheduleUpdate();return ready.isDone();});
+        ready.join();
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
@@ -2622,11 +2687,26 @@ public final class NativeSocietyCommerceGameTests {
     public static void nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness(GameTestHelper helper)throws Exception{
         if(!net.neoforged.fml.ModList.get().isLoaded("slrforge")){helper.succeed();return;}
         var level=helper.getLevel();var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
+        String enableKey="huntersgates.experimentalNativeWorkshops";
+        String previousProperty=System.getProperty(enableKey);
         final boolean[] closed={false};
         Runnable cleanup=()->{
-            if(!closed[0]){closed[0]=true;seller.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+            if(!closed[0]){
+                closed[0]=true;
+                try{seller.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+                finally{if(previousProperty==null)System.clearProperty(enableKey);else System.setProperty(enableKey,previousProperty);}
+            }
         };
+        helper.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            @Override public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){cleanup.run();}
+        });
         try{
+            // This one-test batch owns each manual journal transition while
+            // the real Pylon absorbs its fuel through ordinary native ticks.
+            System.setProperty(enableKey,"false");
             var buyer=f.hunter("Native fuel custodian",1000);
             var player=seller.player;
             for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
@@ -2715,7 +2795,7 @@ public final class NativeSocietyCommerceGameTests {
                 }catch(Exception failure){helper.assertTrue(false,"Native fuel checkpoint: "+failure);}
                 finally{cleanup.run();}
             }).thenSucceed();
-        }catch(Exception|AssertionError failure){cleanup.run();throw failure;}
+        }catch(Exception|Error failure){cleanup.run();throw failure;}
     }
 
     /** Observe the real machine's cue without changing either serialized

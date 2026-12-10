@@ -5,8 +5,10 @@ import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.WorldCurrencyLabels;
 import com.huntersandgates.transport.service.TransportState;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -93,7 +95,7 @@ public final class PhoneCredentialService {
                                 +" · Border and transport rules still apply.",true);
             }
             case BANK_CARD -> "wallet".equals(target)?row(kind,target,"Native bank card",
-                    "Linked to your existing gold wallet. No stored balance or payment authority on the card.",true):null;
+                    WorldCurrencyLabels.forCurrency("Linked to your existing gold wallet. No stored balance or payment authority on the card.",WorldCredits.displaysCredits(viewer)),true):null;
             case PROPERTY_KEYCARD -> {
                 var city=readyCity(viewer,services);var p=city==null?null:city.property(target);
                 yield p==null?null:property(viewer,p);

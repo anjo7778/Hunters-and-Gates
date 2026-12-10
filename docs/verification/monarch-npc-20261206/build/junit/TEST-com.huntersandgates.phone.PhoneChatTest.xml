@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.phone.PhoneChatTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:51.588Z" hostname="652b197e67a4" time="0.019">
+  <properties/>
+  <testcase name="expiryAndGlobalRateLimitAreBounded()" classname="com.huntersandgates.phone.PhoneChatTest" time="0.006"/>
+  <testcase name="publicCrisisAlertsSeedQuietlyAndOnlyNotifyRealChanges()" classname="com.huntersandgates.phone.PhoneChatTest" time="0.004"/>
+  <testcase name="incomingFollowupsRequireNewNativeEncounterAndDoNotReplay()" classname="com.huntersandgates.phone.PhoneChatTest" time="0.003"/>
+  <testcase name="queuedMessageWaitsForActualAvailabilityAndNeverReplays()" classname="com.huntersandgates.phone.PhoneChatTest" time="0.001"/>
+  <testcase name="nativeGuildInterviewInvitationIsDistinctAndOwnerBound()" classname="com.huntersandgates.phone.PhoneChatTest" time="0.002"/>
+  <testcase name="localAppointmentsRequireRealNewConversationAndExpireWithoutIt()" classname="com.huntersandgates.phone.PhoneChatTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

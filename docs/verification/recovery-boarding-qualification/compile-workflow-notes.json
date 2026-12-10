@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "review_only_boarding_compile_workflow",
+  "base_tree": "fdbf24ab8f4aa8d5238aff71e0b0a199fbf88ae9",
+  "review_tree": "e77486c2c87dff204ea3e48e9ab86d5a9c629bf7",
+  "path": ".github/workflows/food-credits-boarding-compile.yml",
+  "blob": "f2c87d62235fd26ec820daafa3ba69a7a66672a5",
+  "branch": "diagnostic/food-credits-boarding-compile-20261204",
+  "actual_acceptance_source": "No source qualification claimed; the branch commit must be created by root atop the reviewed assembled tree.",
+  "tasks": [
+    ":classes",
+    ":clientTestClasses",
+    ":prepareModernClientSmokeRun",
+    ":wukongProvider:jar"
+  ],
+  "task_contract": "Exact original modern-world.yml f0305bcb prelaunch command, flags, workers, heap and8-minute timeout. Compile clientTest has all transport dependencies compileOnly regardless optional runtime; no gameTest compilation or native launch requested.",
+  "source_manifest_count": 27,
+  "python_controls": 12,
+  "retained_top_level_classes": 10,
+  "job_minutes": 15,
+  "compile_minutes": 8,
+  "output_limits": {
+    "json_files": 4,
+    "json_bytes_each": 65536,
+    "log_files": 1,
+    "log_bytes": 2097152,
+    "max_files": 5,
+    "max_bytes": 2359296
+  },
+  "readonly_permissions": {
+    "contents": "read"
+  },
+  "evidence_limitations": [
+    "No Python or Java code has executed during preparation.",
+    "A passing compile does not prove Mixin application, wrapper ordering, native client/server behavior or full journey acceptance.",
+    "Assembled source contains the still-investigated NPC fixture; this check neither executes nor qualifies it."
+  ],
+  "preparation_checks": [
+    "JSON parsed in V8",
+    "all pinned action SHAs appear in original modern-world.yml",
+    "exact existing prelaunch command byte match",
+    "all14 candidate boarding file blobs match assembled tree",
+    "all27 original manifest paths present except new self workflow, supplied as the only tree delta"
+  ]
+}

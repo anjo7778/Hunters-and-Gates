@@ -1,131 +1,125 @@
 package com.huntersandgates.families.sans.clienttest;
 
 import com.huntersandgates.families.sans.*;
+import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerAbilities;
-import com.huntersandgates.power.PowerCombat;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import com.huntersandgates.power.PowerProfiles;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.function.Supplier;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
+import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.procedures.SkillSlotHelper;
 
-/** Disposable-world fixture only. Certificates are seeded explicitly; each source still pays natively. */
+/** Explicit legacy-save setup in the disposable world. No cast, body, payment,
+ * certificate or successful migration is manufactured by an evidence flag. */
 public final class ColossusMenuClientFixture {
-    public static final ColossusRenewal.Settings INITIAL=new ColossusRenewal.Settings(false,true,25,
-            ColossusRenewal.Priority.NORMAL,ColossusRenewal.Beam.DISABLED);
-    private boolean hadRoster;
-    private String originalRoster;
-    private ColossusRenewal.Settings originalSettings;
+    private static final String ID=ColossusSkillRules.ID;
+    private final List<NativeCastCommits.Receipt> commits=new ArrayList<>();
     private NativeCastCommits.Subscription watch;
-    private final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
-    private final List<UUID> sources=new ArrayList<>();
-    private double nativeMaximum;
-    private volatile Map<String,Object> paymentEvidence=Map.of();
-    public void beforeFirstCast(ServerPlayer player){
-        require(ColossusMenuNetwork.snapshot(player).activeCount()==0,"Menu fixture must start without a live source");
-        hadRoster=player.hasData(ColossusRecoveryStore.STATE);originalRoster=player.getData(ColossusRecoveryStore.STATE);
-        originalSettings=settings(player);
-        player.setData(ColossusRecoveryStore.STATE,new ColossusRoster(2,List.of(
-                new ColossusRecovery(.85f),new ColossusRecovery(.55f),ColossusRecovery.INITIAL)).encode());
-        configure(player,INITIAL);
-        require(ColossusSessions.earnedLimit(player)==2,"Restored certificate fixture needs earned Transcendent mastery");
-        nativeMaximum=HunterMana.maximum(player);
-        watch=NativeCastCommits.observe(player,200,receipts::add).orElseThrow();
-    }
-    public boolean firstReady(ServerPlayer player){
-        var roster=ColossusMenuNetwork.snapshot(player);
-        if(roster.activeCount()!=1||!roster.slots().getFirst().orders())return false;
-        require(receipts.size()==1,"First source must originate in the actual native gallery input");
-        require(receipts.getFirst().paidAmount()==ColossusSkillRules.summonCost(nativeMaximum),"First source has wrong native price");
-        if(watch!=null){watch.close();watch=null;}
-        if(sources.isEmpty()){
-            var anchors=anchors(player);require(anchors.size()==1,"First native input must own exactly one paid anchor");
-            sources.add(anchors.getFirst().getUUID());
+    private boolean hadRoster,hadSettings;
+    private String originalRoster,originalSettings,legacyRoster,legacySettings,originalLastSlot;
+    private UUID owner;
+    private CompoundTag progression;
+    private ListTag inventory;
+    private List<String> learned;
+    private double mana;
+    private MinecraftServer savedServer;
+    private ServerPlayer savedPlayer;
+    private volatile Map<String,Object> receipt=Map.of();
+
+    public void prepare(ServerPlayer p){
+        require(owner==null,"Retirement fixture cannot replace its original owner");owner=p.getUUID();
+        require(noEffects(p)&&noSummons(p)&&HunterMana.current(p)>0&&!HunterMana.isFree(p),"Retirement needs a funded native owner without an existing summon");
+        hadRoster=p.hasData(ColossusRecoveryStore.STATE);originalRoster=hadRoster?p.getData(ColossusRecoveryStore.STATE):"";
+        hadSettings=p.hasData(settings());originalSettings=hadSettings?p.getData(settings()):"";
+        legacyRoster=new ColossusRoster(2,List.of(new ColossusRecovery(.85f),new ColossusRecovery(.55f),ColossusRecovery.INITIAL)).encode();
+        legacySettings=new ColossusRenewal.Settings(false,true,25,ColossusRenewal.Priority.NORMAL,ColossusRenewal.Beam.DISABLED).encode();
+        p.setData(ColossusRecoveryStore.STATE,legacyRoster);p.setData(settings(),legacySettings);
+        var ability=PowerAbilities.byId(ID);NativeHunterAccess.learn(p,ability.name());
+        require(NativeHunterAccess.hasLearned(p,ability.name())&&HunterAbilityRegistry.byName(ability.name()).isPresent(),"Retired native compatibility identity must remain recognized and learned");
+        var vars=vars(p);var slots=new ArrayList<String>();for(int slot=1;slot<=16;slot++)slots.add(NativeHunterAccess.equipped(p,slot));
+        originalLastSlot=slots.get(15);SkillSlotHelper.setSlot(vars,16,ability.name());
+        progression=p.getData(PowerProfiles.PROGRESSION).copy();inventory=p.getInventory().save(new ListTag());learned=List.copyOf(NativeHunterAccess.learned(p));mana=HunterMana.current(p);
+        require(SansSummonRetirement.migrate(p),"Original stale slot did not migrate");
+        require(!SansSummonRetirement.migrate(p),"Retirement migration was not idempotent");
+        for(int slot=1;slot<=16;slot++){
+            String old=slot==16?ability.name():slots.get(slot-1);
+            require(NativeHunterAccess.equipped(p,slot).equals(old.equals(ability.name())?"":old),"Retirement changed an unrelated native slot");
         }
-        return true;
+        require(p.server.getCommands().getDispatcher().getRoot().getChild("huntercolossus")==null,"Retired management command remains registered");
+        watch=NativeCastCommits.observe(p,200,()->true,commits::add).orElseThrow();
+        HunterAbilityRegistry.cast(p,ability.name());
+        verify(p);
+        var row=new LinkedHashMap<String,Object>();
+        row.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));row.put("owner_uuid",owner.toString());
+        row.put("reason","retired player Colossus compatibility identity");row.put("native_dispatch_recognized",true);
+        row.put("setup","explicit legacy learned identity, two-slot recovery record and stale native slot; not earned progression");
+        row.put("migration_changed",true);row.put("migration_idempotent",true);row.put("unrelated_slots_preserved",true);
+        row.put("server_command_absent",true);row.put("legacy_roster_sha256",hash(legacyRoster));row.put("legacy_settings_sha256",hash(legacySettings));
+        row.put("progression_before_sha256",hash(progression.toString()));row.put("inventory_before_sha256",hash(inventory.toString()));
+        receipt=Map.copyOf(row);publish(p);
     }
-    public void summonSecond(ServerPlayer player){
-        var selected=ColossusMenuNetwork.snapshot(player);
-        require(selected.selected()==1&&!selected.slots().get(1).active(),"Second source needs the selected dormant slot");
-        double before=HunterMana.current(player);float yaw=player.getYRot();
-        // Explicit fixture cooldown reset isolates another real full-price cast; no runtime payment is manufactured.
-        AbilityCooldowns.clear(player,"huntersgates",ColossusSkillRules.ID);
-        try(var second=NativeCastCommits.observe(player,100,receipts::add).orElseThrow()){
-            player.setYRot(90);
-            HunterAbilityRegistry.cast(player,PowerAbilities.byId(ColossusSkillRules.ID).name());
-        }finally{player.setYRot(yaw);}
-        int cost=ColossusSkillRules.summonCost(nativeMaximum);
-        require(receipts.size()==2&&receipts.get(1).paidAmount()==cost&&HunterMana.current(player)==before-cost,
-                "Second source must commit its own exact native debit");
-        require(receipts.stream().allMatch(r->r.actorId().equals(player.getUUID())&&r.abilityId().equals(ColossusSkillRules.ID)
-                &&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!r.borrowed()),"Menu fixture receipts must belong to this owner's native Colossus inputs");
-        var admitted=anchors(player).stream().filter(a->!sources.contains(a.getUUID())).toList();
-        require(admitted.size()==1,"Second native input must admit exactly one new paid anchor");sources.add(admitted.getFirst().getUUID());
-        require(!sources.getFirst().equals(sources.get(1)),"Paid sources must be distinct");
-        var result=new LinkedHashMap<String,Object>();
-        result.put("source_uuids",sources.stream().map(UUID::toString).toList());
-        result.put("receipt_ids",receipts.stream().map(r->r.eventId().toString()).toList());
-        result.put("paid_amounts",receipts.stream().map(NativeCastCommits.Receipt::paidAmount).toList());
-        result.put("native_max_mana",nativeMaximum);paymentEvidence=Map.copyOf(result);
+    public void verify(ServerPlayer p){
+        require(owner.equals(p.getUUID())&&commits.isEmpty()&&HunterMana.current(p)==mana&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",ID),
+                "Retired input spent native mana, committed a cast or began a cooldown");
+        require(noEffects(p)&&noSummons(p)&&ColossusMenuNetwork.snapshot(p).activeCount()==0&&ColossusSessions.earnedLimit(p)==0,"Retired player summon admitted a body, anchor or active slot");
+        require(legacyRoster.equals(p.getData(ColossusRecoveryStore.STATE))&&legacySettings.equals(p.getData(settings())),"Retirement mutated the original recognized legacy save");
+        require(progression.equals(p.getData(PowerProfiles.PROGRESSION))&&inventory.equals(p.getInventory().save(new ListTag()))
+                &&learned.equals(NativeHunterAccess.learned(p)),"Retirement or menu input changed progression, inventory or learned identities");
     }
-    public Map<String,Object> paymentEvidence(){return paymentEvidence;}
-    public void expect(ServerPlayer player,int selected,int active,String firstPhase,String secondPhase){
-        var view=ColossusMenuNetwork.snapshot(player);
-        require(view.capacity()==2&&view.selected()==selected&&view.activeCount()==active
-                &&view.slots().get(0).phase().equals(firstPhase)&&view.slots().get(1).phase().equals(secondPhase),
-                "Real server selected-source state disagrees with the menu action: "+view);
-        var ids=anchors(player).stream().map(ColossusLeaseAnchor::getUUID).toList();
-        require(ids.size()==active&&ids.contains(sources.getFirst()),"Unselected paid source changed");
-        if(active==2)require(sources.size()==2&&ids.contains(sources.get(1)),"Selected paid source was replaced");
-        else require(sources.size()<2||!ids.contains(sources.get(1)),"Dormant slot retained its paid source");
+    public void finishDenial(ServerPlayer p){verify(p);if(watch!=null){watch.close();watch=null;}publish(p);
+        if(!PowerAbilities.byId(ID).name().equals(originalLastSlot))SkillSlotHelper.setSlot(vars(p),16,originalLastSlot);vars(p).syncPlayerVariables(p);}
+    private void publish(ServerPlayer p){
+        var row=new LinkedHashMap<>(receipt);row.put("committed_casts",commits.size());row.put("mana_before",mana);row.put("mana_after",HunterMana.current(p));
+        row.put("cooldown_started",AbilityCooldowns.isOnCooldown(p,"huntersgates",ID));row.put("owned_bodies",bodyCount(p));row.put("owned_anchors",anchorCount(p));
+        row.put("active_slots",ColossusMenuNetwork.snapshot(p).activeCount());row.put("active_runtime",com.huntersandgates.platform.PowerRuntime.activeCount(p));row.put("active_operations",com.huntersandgates.platform.PowerOperations.activeCount(p));row.put("source_effects",sourceEffects(p));row.put("learned_id_preserved",NativeHunterAccess.hasLearned(p,PowerAbilities.byId(ID).name()));
+        row.put("progression_after_sha256",hash(p.getData(PowerProfiles.PROGRESSION).toString()));row.put("inventory_after_sha256",hash(p.getInventory().save(new ListTag()).toString()));
+        receipt=Map.copyOf(row);
     }
-    public void expectSettings(ServerPlayer player,ColossusRenewal.Settings settings){
-        require(settings(player).equals(settings),"Actual saved recovery settings differ from the displayed request");
+    public void beforeSave(ServerPlayer p){
+        require(owner.equals(p.getUUID())&&legacyRoster.equals(p.getData(ColossusRecoveryStore.STATE))&&legacySettings.equals(p.getData(settings())),"Legacy save changed before actual disconnect");
+        savedServer=p.server;savedPlayer=p;var row=new LinkedHashMap<>(receipt);row.put("save_prepared",true);receipt=Map.copyOf(row);
     }
-    public void concurrentReserve(ServerPlayer player){
-        command(player,"reserve 26");
+    public void afterReconnect(ServerPlayer p){
+        require(savedPlayer!=null&&p!=savedPlayer&&p.server!=savedServer&&owner.equals(p.getUUID()),"Retirement save proof needs the same UUID in a new native player and integrated server");
+        require(legacyRoster.equals(p.getData(ColossusRecoveryStore.STATE))&&legacySettings.equals(p.getData(settings()))&&noSummons(p),"Reopen lost compatibility data or resumed a retired source");
+        require(NativeHunterAccess.hasLearned(p,PowerAbilities.byId(ID).name()),"Reopen deleted the readable learned compatibility identity");
+        for(int slot=1;slot<=16;slot++)require(!PowerAbilities.byId(ID).name().equals(NativeHunterAccess.equipped(p,slot)),"Reopen retained a retired casting slot");
+        var row=new LinkedHashMap<>(receipt);row.put("saved_owner_uuid",p.getUUID().toString());row.put("server_player_changed",true);row.put("integrated_server_changed",true);
+        row.put("reopened_roster_sha256",hash(p.getData(ColossusRecoveryStore.STATE)));row.put("reopened_settings_sha256",hash(p.getData(settings())));
+        row.put("reopened_owned_bodies",bodyCount(p));row.put("reopened_owned_anchors",anchorCount(p));row.put("reopened_retired_slots",0);row.put("save_rejoin_verified",true);
+        if(hadRoster)p.setData(ColossusRecoveryStore.STATE,originalRoster);else p.removeData(ColossusRecoveryStore.STATE);
+        if(hadSettings)p.setData(settings(),originalSettings);else p.removeData(settings());
+        vars(p).syncPlayerVariables(p);row.put("fixture_restored",p.hasData(ColossusRecoveryStore.STATE)==hadRoster&&p.hasData(settings())==hadSettings
+                &&(!hadRoster||originalRoster.equals(p.getData(ColossusRecoveryStore.STATE)))&&(!hadSettings||originalSettings.equals(p.getData(settings()))));
+        require(Boolean.TRUE.equals(row.get("fixture_restored")),"Legacy-save fixture restoration failed");receipt=Map.copyOf(row);
     }
-    public void concurrentSelection(ServerPlayer player){
-        command(player,"select 2");
+    public Map<String,Object> evidence(){return receipt;}
+    static int bodyCount(ServerPlayer p){int count=0;for(var level:p.server.getAllLevels())for(var entity:level.getAllEntities())
+        if(entity instanceof ColossusBody&&entity.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString())&&!entity.isRemoved())count++;return count;}
+    static int anchorCount(ServerPlayer p){int count=0;for(var level:p.server.getAllLevels())for(var entity:level.getAllEntities())
+        if(entity instanceof ColossusLeaseAnchor anchor&&anchor.ownedBy(p)&&!anchor.isRemoved())count++;return count;}
+    private static int sourceEffects(ServerPlayer p){int count=0;for(var level:p.server.getAllLevels())for(var entity:level.getAllEntities())
+        if(!entity.isRemoved()&&(entity instanceof com.huntersandgates.entity.PowerEffectEntity effect&&ID.equals(effect.sourceAbility())
+                ||entity instanceof com.huntersandgates.entity.PowerConstructEntity construct&&ID.equals(construct.sourceAbility())))count++;return count;}
+    private static boolean noEffects(ServerPlayer p){return com.huntersandgates.platform.PowerRuntime.activeCount(p)==0&&com.huntersandgates.platform.PowerOperations.activeCount(p)==0&&sourceEffects(p)==0;}
+    static boolean noSummons(ServerPlayer p){return bodyCount(p)==0&&anchorCount(p)==0;}
+    private static SololevelingModVariables.PlayerVariables vars(ServerPlayer p){return p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();}
+    @SuppressWarnings("unchecked") private static Supplier<AttachmentType<String>> settings(){
+        try{var field=ColossusRecoveryStore.class.getDeclaredField("SETTINGS");field.setAccessible(true);return (Supplier<AttachmentType<String>>)field.get(null);}
+        catch(ReflectiveOperationException failure){throw new IllegalStateException("Cannot observe original serialized recovery settings",failure);}
     }
-    public void finish(ServerPlayer player){
-        if(watch!=null){watch.close();watch=null;}
-        require(receipts.size()==2,"Menu fixture lost its two original native payment receipts");
-        PowerCombat.clear(player);
-        require(ColossusMenuNetwork.snapshot(player).activeCount()==0,"Menu fixture leaked a paid source");
-        configure(player,originalSettings);
-        if(hadRoster)player.setData(ColossusRecoveryStore.STATE,originalRoster);else player.removeData(ColossusRecoveryStore.STATE);
-        require(settings(player).equals(originalSettings)
-                &&player.hasData(ColossusRecoveryStore.STATE)==hadRoster
-                &&(!hadRoster||player.getData(ColossusRecoveryStore.STATE).equals(originalRoster)),"Menu fixture restoration failed");
-    }
-    private static List<ColossusLeaseAnchor> anchors(ServerPlayer player){
-        return player.serverLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,player.getBoundingBox().inflate(40),
-                a->a.ownedBy(player)&&!a.isRemoved()&&a.fundedActive()&&a.leaseValid());
-    }
-    private static void configure(ServerPlayer player,ColossusRenewal.Settings options){
-        command(player,"repair "+options.repair());command(player,"reconstruct "+options.rebuild());
-        command(player,"reserve "+options.reserve());command(player,"priority "+options.priority().name().toLowerCase(java.util.Locale.ROOT));
-        command(player,"beam "+options.beam().name().toLowerCase(java.util.Locale.ROOT));
-        require(settings(player).equals(options),"Disposable settings fixture was not saved through actual commands");
-    }
-    private static void command(ServerPlayer player,String arguments){
-        try{require(player.getServer().getCommands().getDispatcher().execute("huntercolossus "+arguments,player.createCommandSourceStack())==1,
-                "Actual Colossus fixture command was refused: "+arguments);}
-        catch(com.mojang.brigadier.exceptions.CommandSyntaxException invalid){throw new IllegalStateException(invalid);}
-    }
-    /** Observation only; avoid a split production/test-mod package or a new public runtime test API. */
-    private static ColossusRenewal.Settings settings(ServerPlayer player){
-        try{
-            var method=ColossusRecoveryStore.class.getDeclaredMethod("settings",ServerPlayer.class);method.setAccessible(true);
-            var value=(java.util.Optional<?>)method.invoke(null,player);
-            return (ColossusRenewal.Settings)value.orElseThrow();
-        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Cannot observe actual saved Colossus settings",failure);}
-    }
+    private static String hash(String value){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));}
+        catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}}
     private static void require(boolean value,String reason){if(!value)throw new IllegalStateException(reason);}
 }

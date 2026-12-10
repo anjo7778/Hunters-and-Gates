@@ -1,0 +1,13 @@
+{
+  "commit": "3d481e7585b541a8a96847a1025f4657e10f4a7a",
+  "expected": 6,
+  "methods": [
+    "originalTwoHouseReservationsKeepBothConnectionsAndRejectAThird",
+    "operatingEquipmentKeepsRealRoomsAndIndependentSavedGeometry",
+    "freshDistrictPowerTemplatesRemainLocalAndPersist",
+    "freshAbsentDevelopmentOwnerKeepsFullOriginalShopAndExactReservations",
+    "dependencyChangesPreserveSavedDevelopmentAndStructuralPolicies",
+    "freshRainSupplierHasOneEmptySkyExposedCollectorAndPreservesOldSavedPolicy"
+  ],
+  "filter": "^(?:originalTwoHouseReservationsKeepBothConnectionsAndRejectAThird|operatingEquipmentKeepsRealRoomsAndIndependentSavedGeometry|freshDistrictPowerTemplatesRemainLocalAndPersist|freshAbsentDevelopmentOwnerKeepsFullOriginalShopAndExactReservations|dependencyChangesPreserveSavedDevelopmentAndStructuralPolicies|freshRainSupplierHasOneEmptySkyExposedCollectorAndPreservesOldSavedPolicy)$"
+}

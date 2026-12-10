@@ -63,7 +63,7 @@ def receipts():
         for cell_index, cell in enumerate(native):
             if stage == "cargo" or stage == "support" and cell_index < 2: cell.update(block="minecraft:air", properties={})
         row = dict(schema=1, run=RUN, stage=stage, status="passed" if stage == "complete" else stage+"_saved",
-                   pid=101+index, process_started=f"2026-12-07T01:0{index}:00Z", world="/isolated/native-world", native_seed=606,
+                   pid=101+index, process_started=f"2026-12-07T01:0{index}:00Z", world=str(Path("/isolated/native-world").resolve()), native_seed=606,
                    tick_rate=20, native_stop_returned=True, boot_time=0 if index == 0 else times[index-1], saved_time=tick,
                    state=stopped, stopped_state=deepcopy(stopped), witness_sha256=("d", "e", "f")[index]*64,
                    owner_sha256=deepcopy(owners), players=PLAYERS.copy(), source_barrel_position=[1099958,72,600036],
@@ -89,6 +89,12 @@ class EvidenceTests(unittest.TestCase):
     def rejected(self, mutate):
         rows = receipts(); mutate(rows)
         with self.assertRaises(ValueError): verify_chain(*rows)
+
+    def test_relative_world_cannot_qualify_even_when_all_receipts_agree(self):
+        rows = list(receipts())
+        for row in rows[:3]: row["world"] = "relative/native-world"
+        with self.assertRaisesRegex(ValueError, "same original native world"):
+            verify_chain(*rows)
 
     def test_complete_synthetic_chain_keeps_narrow_scope(self):
         result = verify_chain(*receipts())
@@ -234,7 +240,7 @@ def manifest():
     compiled = {"compiled/"+name:"c"*64 for name in ("NativeSocietyDevelopmentRestartGameTests.class", "NativeSocietyRepairRestartGameTests.class", "RepairRestartServer.class")}
     compiled.update({f"compiled/Other{i}.class":"d"*64 for i in range(100)})
     folders = "huntersgates%%/actual/main:huntersgates_test%%/actual/test"
-    return dict(schema=1, runtime_profile="pack-cities-transport-society-legacy-city-provider-no-tacz", source_files=sources, compiled_files=compiled,
+    return dict(schema=1, runtime_profile="pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz", source_files=sources, compiled_files=compiled,
                 runtime_mods=[dict(name=name,sha256="e"*64) for name in ("SLR1.3.3.jar","SLHS-1.0.11.jar",*(f"dependency{i}.jar" for i in range(8)))],
                 launch=dict(main_class="net.neoforged.devlaunch.Main",classpath=[f"/actual/classpath{i}" for i in range(10)],
                             jvm_provider_arguments=["-Dfml.modFolders="+folders],mod_classes=folders,

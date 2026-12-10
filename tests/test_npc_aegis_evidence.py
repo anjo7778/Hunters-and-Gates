@@ -7,7 +7,8 @@ import tempfile
 import unittest
 import uuid
 
-from tools.verify_npc_aegis_acquisition import CHECKPOINTS, CHECKPOINT_FILE_LIMIT, CHECKPOINT_NBT_BUDGET, FLAGS, TEST, WORLD, verify_evidence, verify_run, shared
+from tools.verify_npc_aegis_acquisition import verify_entrant_target_scope, CHECKPOINTS, CHECKPOINT_FILE_LIMIT, CHECKPOINT_NBT_BUDGET, FLAGS, TEST, WORLD, verify_evidence, verify_run, shared
+from tools.verify_npc_core_pickup import verify_core_pickup
 
 
 def original_evidence():
@@ -32,9 +33,11 @@ def original_evidence():
                npc_melee_geometry_policy="recheck_native_geometry_within_original_combat_budget",
                npc_melee_geometry_unavailable_observations=0, npc_melee_geometry_recoveries=0,
                first_unavailable_melee_geometry={}, first_melee_geometry_recovery_elapsed_ticks=-1,
-               npc_altar_geometry_policy="recheck_native_geometry_within_original_combat_budget",
+               npc_altar_geometry_policy="original_native_body_pick_and_bounded_ordinary_navigation",
                npc_altar_geometry_unavailable_observations=0, npc_altar_geometry_recoveries=0,
                first_unavailable_altar_geometry={}, first_altar_geometry_recovery_elapsed_ticks=-1,
+               npc_altar_stand_off_moves=0, maximum_altar_player_stand_off_step=0,
+               maximum_altar_finder_stand_off_step=0, first_altar_stand_off={}, last_altar_stand_off={},
                native_combat_tick_limit=10_000, native_npc_attack_limit=400,
                boss_initial_health=4000.0, native_npc_damage=4000.0, encounter="boss_0", marker="lair/boss",
                inventory_sha256="a" * 64, unique_ledger_sha256="b" * 64,
@@ -43,7 +46,63 @@ def original_evidence():
              "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     row.update({name: str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/" + name)) for name in names})
     row.update(discovery_finder=row["npc_profile"], final_owner=row["native_player_participant"])
+    row["native_altar_defense"] = {
+        "schema": 1, "scope": "original_native_stationary_altar_defense", "fresh_world_run": row["fresh_world_run"],
+        "full_acceptance": False, "source_commit": "a" * 40, "native_combat_tick_limit": 10_000, "native_cinematic_wait_ticks": 0,
+        "attempts": 0, "completed_invariant_checks": 0, "native_damage_hits": 0, "native_damage": 0,
+        "first_attack": {}, "last_attack": {},
+        "reward_ledger_checks": 0, "native_normal_deaths": 0,
+        "first_native_normal_death": {}, "last_native_normal_death": {},
+        "discovery_encounter_controls": {
+            "scope": "read_only_original_native_authorization", "instance": row["instance"], "boss": row["boss"],
+            "boss_encounter": "boss_0", "boss_native_role": True,
+            "boss_player_authorized": True, "boss_npc_authorized": True,
+            "normal": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/normal")),
+            "normal_encounter": "lair_adds", "normal_marker": "lair_0_0", "normal_native_role": False,
+            "normal_player_authorized": False, "normal_npc_authorized": False, "reward_ledgers_unchanged": True,
+        },
+    }
     return row
+
+
+def original_core_collection(row, *, combat=True):
+    """Synthetic reader controls, not a claimed native pickup."""
+    body, finder, drop = (row[key] for key in ("npc_raid_body", "npc_profile", "original_core_drop"))
+    target = {"present":False}
+    if combat:
+        target = {"present":True, "id":str(uuid.uuid5(uuid.NAMESPACE_URL, "native-pickup-target")),
+                  "type":"entity.slrdungeons.first_draft", "alive":True, "removed":False,
+                  "health":250.0, "maximum_health":5000.0, "position":[2.0,98.0,3.0]}
+    native = {"body":body, "position":[1.0,98.0,2.0], "motion":[.1,0.0,.1], "pose":"STANDING",
+              "yaw":20.0, "pitch":0.0, "no_ai":False, "alive":True, "removed":False,
+              "health":1000.0, "maximum_health":1000.0, "absorption":0.0, "target":target,
+              "navigation":{"done":False, "stuck":False, "has_path":True, "nodes":3, "next_node":1,
+                            "can_reach":True, "distance_to_target":0.0, "target":[2,98,3]}}
+    comparison = {"before":native, "after":copy.deepcopy(native), "same_target_object":True,
+                  "same_navigation_object":True, "same_path_object":True, "unchanged":True}
+    pickup = {"schema":1, "scope":"actual_production_original_core_transfer", "game_time":1000,
+              "body":body, "finder":finder, "original_drop":drop, "combat_target_alive":combat,
+              "collector_returned":True, "snapshot_reads_do_not_replay_authority":True, "navigation_move_calls":0,
+              "body_state":comparison,
+              "production_guards":{"pickup_delay":False, "distance_squared":1.0, "line_of_sight":True,
+                                   "identity":True, "owner_returns":[finder,finder]},
+              "drop_before":{"id":drop, "position":[2.0,98.0,2.0], "removed":False, "alive":True,
+                             "count":1, "item":"huntersgates:aegis_core", "exact_loaded_entity":True, "original_lot_present":False},
+              "drop_after":{"id":drop, "position":[2.0,98.0,2.0], "removed":True, "alive":False,
+                            "count":0, "item":"minecraft:air"}, "lots_before":3, "lots_after":4,
+              "lot":{"present":True, "id":drop, "owner_kind":"HUNTER", "owner":finder, "status":"STORED",
+                     "count":1, "exact_original_stack":True, "exact_original_encoding":True},
+              "replay":{"scope":"removed_original_refusal_check", "accepted":False, "body_unchanged":True,
+                        "drop_unchanged":True, "lots_before":4, "lots_after":4, "commerce_changes_before":30,
+                        "commerce_changes_after":30, "same_original_lot":True}}
+    wait = {"game_time":980, "distance_squared":9.0, "navigation_move_calls":0, "preserved":True,
+            "body":copy.deepcopy(comparison)} if combat else {}
+    return {"schema":1, "scope":"original-native-npc-aegis-phase0-collection", "source_commit":"a"*40,
+            "body":body, "finder":finder, "original_drop":drop, "observation_errors":0, "collected":True,
+            "byte_limit":65536, "original_escrow_tick_calls":14, "native_post_hook_calls":280,
+            "call_counts":{"collectCore:true":1}, "pickup":pickup, "combat_navigation_waits":int(combat),
+            "combat_navigation_failures":0, "first_combat_navigation_wait":wait,
+            "last_combat_navigation_wait":copy.deepcopy(wait)}
 
 
 def observed_geometry_wait():
@@ -69,14 +128,26 @@ def observed_geometry_wait():
 def observed_altar_geometry_wait():
     """Synthetic parser control; these coordinates do not claim a native run."""
     row = original_evidence()
+    scans, blocked = [], []
+    for index in range(4):
+        altar = str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/original-altar/" + str(index)))
+        scans.append({"altar":altar, "altar_index":index, "ready":True,
+                      "candidates":{"positions":49, "outside_native_reach":9, "unclear_candidate":16,
+                                    "unclear_swept_path":22, "native_pick_blocked":2, "ray_pairs":4, "selectable":0}})
+        for aim in ("nearest_inset_body_point", "body_center"):
+            blocked.append({"altar":altar, "altar_index":index, "candidate":[4099.2,97.38,4261.5],
+                            "aim_mode":aim, "eye":[4099.2,99.0,4261.5], "end":[4102.2,99.0,4261.5], "range":3.0,
+                            "block_type":"BLOCK", "block_hit":[4100.0,99.0,4261.5],
+                            "block_position":[4100,99,4261], "block_face":"WEST", "block_inside":False,
+                            "native_entity_hit":False, "selected_original_altar":False})
     row.update(npc_altar_geometry_unavailable_observations=3, npc_altar_geometry_recoveries=1,
                first_altar_geometry_recovery_elapsed_ticks=306,
                first_unavailable_altar_geometry={
                    "elapsed_ticks":300, "combat_elapsed_ticks":100,
                    "instance":row["instance"], "npc_body":row["npc_raid_body"],
                    "player":row["native_player_participant"], "boss":row["boss"],
-                   "altar":str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/original-altar")),
-                   "altar_index":1, "altar_count":4, "original_altar":True, "altar_loaded":True, "altar_removed":False,
+                   "altar":scans[1]["altar"], "altar_index":1, "altar_count":4,
+                   "original_altar":True, "altar_loaded":True, "altar_removed":False,
                    "npc_position":[4100.0,98.0,4260.0], "player_position":[4099.0,98.0,4260.0],
                    "boss_position":[4102.0,97.0,4261.0], "altar_position":[4102.5,98.0,4261.5],
                    "npc_eye":[4100.0,99.62,4260.0], "player_eye":[4099.0,99.62,4260.0],
@@ -89,9 +160,32 @@ def observed_altar_geometry_wait():
                    "lair_min":[4072,96,4246], "lair_max":[4102,109,4276],
                    "boss_alive":True, "boss_no_ai":False, "npc_body_loaded":True,
                    "altar_open":False, "native_window_ticks_left":0,
-                   "candidates":{"positions":27, "outside_room":9, "outside_eye_reach":0,
-                                 "player_collision":7, "eye_ray_blocked":11, "clear":0},
+                   "selection_policy":"original_native_body_pick_and_bounded_ordinary_navigation",
+                   "native_player_range":3.0, "original_capped_range":3.0,
+                   "live_altar_count":4, "ready_altar_count":4, "altar_scans":scans,
+                   "candidates":{"positions_per_altar_max":49, "positions":196, "unready_altars":0,
+                                 "outside_native_reach":36, "unclear_candidate":64, "unclear_swept_path":88,
+                                 "native_pick_blocked":8, "ray_pairs":16, "ray_pairs_max":392, "selectable":0},
+                   "first_blocked_native_returns":blocked,
                })
+    return row
+
+
+def observed_altar_stand_off():
+    row = observed_altar_geometry_wait()
+    step = {"game_time":1200, "move":1, "elapsed_ticks":300, "combat_elapsed_ticks":100,
+            "instance":row["instance"], "player":row["native_player_participant"],
+            "npc_body":row["npc_raid_body"], "boss":row["boss"],
+            "player_before":[4099.0,98.0,4260.0], "player_after":[4095.0,98.0,4260.0],
+            "finder_before":[4100.0,98.0,4260.0], "finder_after":[4095.0,98.0,4260.0],
+            "player_displacement":4.0, "finder_displacement":5.0, "player_step_cap":4,
+            "finder_step_claimed_to_obey_player_cap":False,
+            "altar_distance_score_before":10.0, "altar_distance_score_after":50.0,
+            "boss_position":[4102.0,97.0,4261.0], "boss_alive":True,
+            "native_window_open":False, "ticket_count":12}
+    row.update(npc_altar_stand_off_moves=1, maximum_altar_player_stand_off_step=4.0,
+               maximum_altar_finder_stand_off_step=5.0,
+               first_altar_stand_off=step, last_altar_stand_off=copy.deepcopy(step))
     return row
 
 
@@ -113,7 +207,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             raw=('original verifier-test receipt bytes '+name).encode();path.write_bytes(raw)
             row[key]=hashlib.sha256(raw).hexdigest()
             if path.name in CHECKPOINTS:row['native_checkpoint_reads'][path.name]['compressed_bytes']=len(raw)
-        profile='pack-no-cities-no-transport-society-legacy-city-provider-no-tacz'
+        profile='pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz'
         prefix='addon/src/main/java/com/huntersandgates/'
         sources=set(shared.MANIFEST_SOURCES)|{
             'addon/gradle.properties',prefix+'equipment/UniqueAegisService.java',
@@ -121,6 +215,9 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             prefix+'society/mixin/AegisNativePartyWitnessMixin.java',
             'addon/src/main/resources/huntersgates.society.mixins.json',
             'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/NpcCorePickupCheck.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcCoreEscrowObservationMixin.java',
         }
         compiled_prefix='addon/build/classes/java/gameTest-'+profile+'/com/huntersandgates/test/'
         compiled={
@@ -134,12 +231,71 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                   'source_files':{path:hashlib.sha256(path.encode()).hexdigest() for path in sources},
                   'compiled_files':{path:hashlib.sha256(path.encode()).hexdigest() for path in compiled}}
         (directory/'npc-aegis-acquisition-evidence.json').write_text(json.dumps(row))
+        (directory/'npc-core-collection-observation.json').write_text(json.dumps(original_core_collection(row)))
         (directory/'npc-aegis-acquisition-source.json').write_text(json.dumps(manifest))
         return manifest
 
     def test_complete_native_journey_accepts(self):
         row = original_evidence()
         self.assertEqual(verify_evidence(row), row)
+
+    def test_native_core_pickup_accepts_combat_and_ordinary_idle_without_fabricating_combat(self):
+        row = original_evidence()
+        combat = original_core_collection(row)
+        self.assertTrue(verify_core_pickup(combat, row, require_combat=True, source_commit="a"*40))
+        idle = original_core_collection(row, combat=False)
+        self.assertFalse(verify_core_pickup(idle, row))
+        with self.assertRaises(ValueError):
+            verify_core_pickup(idle, row, require_combat=True)
+        with self.assertRaises(ValueError):
+            verify_core_pickup(combat, row, source_commit="b"*40)
+
+    def test_native_core_pickup_refuses_widened_geometry_delay_or_ownership(self):
+        row = original_evidence()
+        for key, bad in (("pickup_delay",True), ("distance_squared",4.00001), ("distance_squared",float("nan")),
+                         ("line_of_sight",False), ("identity",False), ("owner_returns",[]),
+                         ("owner_returns",[row["npc_profile"],row["native_player_participant"]])):
+            document = original_core_collection(row);document["pickup"]["production_guards"][key] = bad
+            with self.subTest(key=key,bad=bad), self.assertRaises(ValueError):
+                verify_core_pickup(document,row)
+        document = original_core_collection(row);document["pickup"]["drop_before"]["position"][0] += .1
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+
+    def test_native_core_pickup_refuses_any_target_ai_navigation_motion_or_health_change(self):
+        row = original_evidence()
+        for key,bad in (("no_ai",True),("health",999.0),("position",[1.01,98.0,2.0]),("motion",[0.0,0.0,0.0]),
+                        ("target",{"present":False}),("navigation",{"has_path":False})):
+            document=original_core_collection(row);document["pickup"]["body_state"]["after"][key]=bad
+            with self.subTest(key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        for key in ("same_target_object","same_navigation_object","same_path_object","unchanged"):
+            document=original_core_collection(row);document["pickup"]["body_state"][key]=False
+            with self.subTest(key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["pickup"]["navigation_move_calls"]=1
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+
+    def test_native_core_pickup_refuses_duplicate_originals_wrong_lots_or_mutating_replay(self):
+        row=original_evidence()
+        changes=(("drop_before","original_lot_present",True),("drop_before","exact_loaded_entity",False),
+                 ("drop_before","id",row["boss"]),("drop_after","count",1),("drop_after","removed",False),
+                 ("lot","owner",row["native_player_participant"]),("lot","count",2),
+                 ("lot","exact_original_stack",False),("lot","exact_original_encoding",False),
+                 ("replay","accepted",True),("replay","body_unchanged",False),("replay","same_original_lot",False),
+                 ("replay","lots_after",5),("replay","commerce_changes_after",31))
+        for section,key,bad in changes:
+            document=original_core_collection(row);document["pickup"][section][key]=bad
+            with self.subTest(section=section,key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["pickup"]["lots_after"]=5
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+
+    def test_distant_combat_navigation_must_remain_native_in_every_observed_wait(self):
+        row=original_evidence()
+        for key,bad in (("distance_squared",4.0),("navigation_move_calls",1),("preserved",False)):
+            document=original_core_collection(row);document["last_combat_navigation_wait"][key]=bad
+            with self.subTest(key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["combat_navigation_failures"]=1
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["last_combat_navigation_wait"]["body"]["after"]["no_ai"]=True
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
 
     def test_bounded_geometry_waits_disclose_only_observed_native_recoveries(self):
         row = observed_geometry_wait()
@@ -200,7 +356,9 @@ class NpcAegisEvidenceTests(unittest.TestCase):
     def test_altar_receipt_fields_are_mandatory_even_without_a_wait(self):
         fields=("npc_altar_geometry_policy", "npc_altar_geometry_unavailable_observations",
                 "npc_altar_geometry_recoveries", "first_unavailable_altar_geometry",
-                "first_altar_geometry_recovery_elapsed_ticks")
+                "first_altar_geometry_recovery_elapsed_ticks", "npc_altar_stand_off_moves",
+                "maximum_altar_player_stand_off_step", "maximum_altar_finder_stand_off_step",
+                "first_altar_stand_off", "last_altar_stand_off")
         for factory in (original_evidence, observed_altar_geometry_wait):
             for key in fields:
                 with self.subTest(factory=factory.__name__, missing=key):
@@ -259,7 +417,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                 row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
                 with self.assertRaises(ValueError):verify_evidence(row)
 
-    def test_altar_candidate_geometry_is_finite_and_all_27_buckets_close(self):
+    def test_altar_candidate_geometry_is_finite_and_complete_scan_buckets_close(self):
         first=observed_altar_geometry_wait()["first_unavailable_altar_geometry"]
         for key in ("npc_position", "player_position", "boss_position", "altar_position",
                     "npc_eye", "player_eye", "boss_eye", "altar_eye", "lair_min", "lair_max",
@@ -273,14 +431,148 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             with self.subTest(snapshot=changed):
                 row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
                 with self.assertRaises(ValueError):verify_evidence(row)
-        for key,value in (("positions",28), ("outside_room",-1), ("outside_eye_reach",True),
-                          ("player_collision",8), ("eye_ray_blocked",10), ("clear",1), ("invented_bucket",0)):
+        for key,value in (("positions",197), ("outside_native_reach",-1), ("unclear_candidate",True),
+                          ("unclear_swept_path",87), ("native_pick_blocked",7), ("selectable",1),
+                          ("ray_pairs",15), ("ray_pairs",394), ("positions_per_altar_max",50),
+                          ("ray_pairs_max",393), ("invented_bucket",0)):
             with self.subTest(counter=key,value=value):
                 row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"]["candidates"][key]=value
                 with self.assertRaises(ValueError):verify_evidence(row)
-        row=observed_altar_geometry_wait()
-        row["first_unavailable_altar_geometry"]["candidates"].update(eye_ray_blocked=10, clear=1)
+
+
+    def test_altar_scan_cannot_borrow_another_altar_counts_or_forge_rays(self):
+        # Whole-scan totals still match after this swap; each original altar
+        # must nevertheless account for its own positions.
+        row=observed_altar_geometry_wait();scans=row["first_unavailable_altar_geometry"]["altar_scans"]
+        scans[0]["candidates"]["outside_native_reach"] += 1
+        scans[1]["candidates"]["outside_native_reach"] -= 1
         with self.assertRaises(ValueError):verify_evidence(row)
+        for changed in ({"ready":False}, {"ready":1}, {"altar_index":1},
+                        {"altar":original_evidence()["boss"]}):
+            with self.subTest(scan=changed):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"]["altar_scans"][0].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        row=observed_altar_geometry_wait();first=row["first_unavailable_altar_geometry"]
+        first["altar_scans"][0]["candidates"]["ray_pairs"] += 2
+        first["candidates"]["ray_pairs"] += 2
+        with self.assertRaises(ValueError):verify_evidence(row)
+        # Maximum legal search: four originals, 49 rejected positions each,
+        # both actual body aims for each position. No budget extension.
+        row=observed_altar_geometry_wait();first=row["first_unavailable_altar_geometry"]
+        for scan in first["altar_scans"]:
+            scan["candidates"].update(outside_native_reach=0, unclear_candidate=0, unclear_swept_path=0,
+                                      native_pick_blocked=49, ray_pairs=98)
+        first["candidates"].update(outside_native_reach=0, unclear_candidate=0, unclear_swept_path=0,
+                                   native_pick_blocked=196, ray_pairs=392)
+        self.assertEqual(verify_evidence(row), row)
+        for changed in ({"ray_pairs":394}, {"positions":245}, {"ray_pairs_max":490}):
+            with self.subTest(over_budget=changed):
+                invalid=copy.deepcopy(row);invalid["first_unavailable_altar_geometry"]["candidates"].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(invalid)
+
+    def test_unready_original_altar_cannot_invent_candidate_or_ray_work(self):
+        row=observed_altar_geometry_wait();first=row["first_unavailable_altar_geometry"]
+        removed=first["altar_scans"][0]["candidates"].copy()
+        first["altar_scans"][0]["ready"]=False
+        first["altar_scans"][0]["candidates"]={key:0 for key in removed}
+        first["ready_altar_count"]=3;first["candidates"]["unready_altars"]=1
+        for key,value in removed.items():first["candidates"][key]-=value
+        first["first_blocked_native_returns"]=[sample for sample in first["first_blocked_native_returns"] if sample["altar_index"] != 0]
+        self.assertEqual(verify_evidence(row), row)
+        first["altar_scans"][0]["candidates"]["ray_pairs"]=2
+        with self.assertRaises(ValueError):verify_evidence(row)
+
+    def test_altar_policy_and_native_body_reach_are_not_substitutable(self):
+        for policy in ("recheck_native_geometry_within_original_combat_budget", "eye_point", ""):
+            for target in ("row", "first"):
+                with self.subTest(policy=policy,target=target):
+                    row=observed_altar_geometry_wait()
+                    if target == "row":row["npc_altar_geometry_policy"]=policy
+                    else:row["first_unavailable_altar_geometry"]["selection_policy"]=policy
+                    with self.assertRaises(ValueError):verify_evidence(row)
+        for changed in ({"original_capped_range":3.01}, {"native_player_range":2.5},
+                        {"native_player_range":4.0, "original_capped_range":4.0},
+                        {"original_capped_range":float("inf")}, {"native_player_range":0},
+                        {"original_capped_range":True}, {"live_altar_count":5},
+                        {"ready_altar_count":3}, {"altar_scans":[]}):
+            with self.subTest(changed=changed):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        row=observed_altar_geometry_wait()
+        row["first_unavailable_altar_geometry"]["native_player_range"]=4.0
+        self.assertEqual(verify_evidence(row), row)  # Still capped at the original three metres.
+
+    def test_bounded_native_pick_returns_cannot_hide_selected_or_out_of_ray_results(self):
+        for changed in ({"selected_original_altar":True}, {"range":3.01},
+                        {"altar":original_evidence()["boss"]}, {"altar_index":4},
+                        {"aim_mode":"invented"}, {"block_type":"ENTITY"}, {"block_face":"SIDE"},
+                        {"block_inside":1}, {"block_position":[4100.0,99,4261]},
+                        {"block_hit":[4100.0,100.0,4261.5]}, {"end":[4103.2,99.0,4261.5]},
+                        {"eye":[4099.2,100.0,4261.5]}, {"native_entity_hit":1},
+                        {"hit_entity":original_evidence()["boss"]}):
+            with self.subTest(returned=changed):
+                row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"]["first_blocked_native_returns"][0].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(row)
+        for action in ("omit", "duplicate", "wrong_second_aim"):
+            with self.subTest(action=action):
+                row=observed_altar_geometry_wait();samples=row["first_unavailable_altar_geometry"]["first_blocked_native_returns"]
+                if action == "omit":samples.pop()
+                elif action == "duplicate":samples.append(copy.deepcopy(samples[0]))
+                else:samples[1]["aim_mode"]=samples[0]["aim_mode"]
+                with self.assertRaises(ValueError):verify_evidence(row)
+        # A real nearer entity can block an otherwise unobstructed block ray.
+        row=observed_altar_geometry_wait();first=row["first_unavailable_altar_geometry"]
+        sample=first["first_blocked_native_returns"][0]
+        sample.update(block_type="MISS", block_hit=sample["end"].copy(), block_position=[4102,99,4261],
+                      native_entity_hit=True, hit_entity=row["boss"], hit_entity_type="entity.slrdungeons.native_boss",
+                      entity_hit_position=[4100.0,99.0,4261.5], hit_entity_bounds=first["boss_bounds"].copy())
+        self.assertEqual(verify_evidence(row), row)
+        # The same receipt cannot label the selected original altar as blocked.
+        sample["hit_entity"]=sample["altar"]
+        with self.assertRaises(ValueError):verify_evidence(row)
+        sample["hit_entity"]=row["boss"];sample["entity_hit_position"]=[4103.0,99.0,4261.5]
+        with self.assertRaises(ValueError):verify_evidence(row)
+
+
+    def test_coincident_original_native_aim_is_blocked_without_fabricating_a_ray(self):
+        row=observed_altar_geometry_wait();first=row["first_unavailable_altar_geometry"]
+        # Current candidate eye is the original altar body centre. Both native
+        # prospective aims normalize to zero; neither can authorize an attack.
+        for sample in first["first_blocked_native_returns"][2:4]:
+            sample.update(candidate=[4102.5,97.38,4261.5], eye=[4102.5,99.0,4261.5],
+                          end=[4102.5,99.0,4261.5], block_type="MISS", block_hit=[4102.5,99.0,4261.5],
+                          block_position=[4102,99,4261], native_entity_hit=True,
+                          hit_entity=sample["altar"], hit_entity_type="entity.minecraft.interaction",
+                          entity_hit_position=[4102.5,99.0,4261.5], hit_entity_bounds=first["altar_bounds"].copy())
+        self.assertEqual(verify_evidence(row), row)
+        for changed in ({"block_hit":[4102.6,99.0,4261.5]}, {"entity_hit_position":[4102.6,99.0,4261.5]},
+                        {"block_type":"BLOCK"}, {"block_hit":[4102.5000001,99.0,4261.5]},
+                        {"selected_original_altar":True}, {"end":[4102.6,99.0,4261.5]}):
+            with self.subTest(forged_zero_return=changed):
+                invalid=copy.deepcopy(row);invalid["first_unavailable_altar_geometry"]["first_blocked_native_returns"][2].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(invalid)
+
+    def test_ordinary_stand_off_keeps_original_player_cap_and_discloses_finder_distance(self):
+        row=observed_altar_stand_off()
+        self.assertEqual(verify_evidence(row), row)
+        self.assertEqual(row["maximum_altar_finder_stand_off_step"], 5.0)
+        for changed in ({"npc_altar_stand_off_moves":501}, {"maximum_altar_player_stand_off_step":4.01},
+                        {"maximum_altar_finder_stand_off_step":4.0}, {"first_altar_stand_off":{}},
+                        {"npc_altar_stand_off_moves":0}, {"maximum_altar_player_stand_off_step":float("nan")}):
+            with self.subTest(changed=changed):
+                invalid=copy.deepcopy(row);invalid.update(changed)
+                with self.assertRaises(ValueError):verify_evidence(invalid)
+        for changed in ({"native_window_open":True}, {"boss_alive":False}, {"player_step_cap":5},
+                        {"finder_step_claimed_to_obey_player_cap":True}, {"ticket_count":17},
+                        {"player_displacement":3.0}, {"finder_displacement":4.0},
+                        {"player":row["npc_profile"]}, {"altar_distance_score_after":10.0}):
+            with self.subTest(step=changed):
+                invalid=copy.deepcopy(row)
+                invalid["first_altar_stand_off"].update(changed);invalid["last_altar_stand_off"].update(changed)
+                with self.assertRaises(ValueError):verify_evidence(invalid)
+        invalid=copy.deepcopy(row);invalid["npc_altar_stand_off_moves"]=2
+        invalid["last_altar_stand_off"].update(move=2, game_time=1202, elapsed_ticks=302, combat_elapsed_ticks=102)
+        with self.assertRaises(ValueError):verify_evidence(invalid)
 
     def test_every_native_and_negative_observation_is_required(self):
         for flag in FLAGS:
@@ -328,7 +620,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             directory=Path(temporary)/WORLD;self.complete_receipt(directory)
             result,files=verify_run(directory)
-            self.assertEqual((result['expected'],result['passed'],len(files)),(1,1,9))
+            self.assertEqual((result['expected'],result['passed'],len(files)),(1,1,10))
             for name in ('npc-aegis-funded-escrow.nbt','npc-aegis-restored-escrow.nbt','npc-aegis-restored-ledger.dat'):
                 with self.subTest(name=name):
                     path=directory/name;original=path.read_bytes();path.unlink()
@@ -391,6 +683,80 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                     with self.assertRaises(ValueError):verify_run(directory)
             target.write_text(json.dumps(manifest))
             self.assertEqual(verify_run(directory)[0]['passed'],1)
+
+    def test_exact_source_rejects_foreign_native_receipts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)/WORLD;self.complete_receipt(directory)
+            self.assertEqual(verify_run(directory,expected_source="a"*40)[0]["passed"],1)
+            with self.assertRaises(ValueError):verify_run(directory,expected_source="b"*40)
+            pickup=directory/"npc-core-collection-observation.json"
+            original=pickup.read_text();foreign=json.loads(original)
+            foreign["source_commit"]="b"*40;pickup.write_text(json.dumps(foreign))
+            with self.assertRaises(ValueError):verify_run(directory,expected_source="a"*40)
+            pickup.write_text(original)
+            self.assertEqual(verify_run(directory,expected_source="a"*40)[0]["passed"],1)
+
+
+class EntrantTargetScopeTests(unittest.TestCase):
+    INSTANCE = "68338de8-1dcc-4357-8801-f9fa44259843"
+    TARGET = "32574121-44f4-44d4-9123-c6860ee33932"
+
+    def target_guard(self):
+        # Original 6cef Ubuntu facts: the hall marker is outside, while its exact
+        # same-instance runtime-spawned body is the live hostile target in the lair.
+        return dict(eligible=True, reason="eligible", target=self.TARGET, tier="NORMAL",
+                    origin_instance=self.INSTANCE, origin_encounter="r8:hall_pack:hall_pack_wave",
+                    origin_marker="hall_0_0", origin_marker_in_original_lair=False,
+                    tracking_is_post_boss_origin_requirement=False,
+                    instance_matches=True, origin_encounter_present=True, origin_marker_unique=True,
+                    post_boss=True, nonboss=True, current_finder_target=True, alive=True,
+                    exact_loaded=True, entity_ticking=True, same_lair=True, native_hostile=True)
+
+    def verify(self, guard):
+        verify_entrant_target_scope(guard, instance=self.INSTANCE, target=self.TARGET)
+
+    def test_same_instance_hall_origin_is_admitted_without_rewriting_location(self):
+        for marker_inside in (False, True):
+            with self.subTest(marker_inside=marker_inside):
+                guard = self.target_guard()
+                guard["origin_marker_in_original_lair"] = marker_inside
+                before = copy.deepcopy(guard)
+                self.verify(guard)
+                self.assertEqual(guard, before)
+                self.assertIs(guard["origin_marker_in_original_lair"], marker_inside)
+
+    def test_current_body_and_original_provenance_guards_remain_mandatory(self):
+        for key in ("instance_matches", "origin_encounter_present", "origin_marker_unique",
+                    "post_boss", "nonboss", "current_finder_target", "alive", "exact_loaded",
+                    "entity_ticking", "same_lair", "native_hostile"):
+            for invalid in (False, None, 1):
+                with self.subTest(key=key, invalid=invalid):
+                    guard = self.target_guard()
+                    guard[key] = invalid
+                    with self.assertRaises(ValueError):
+                        self.verify(guard)
+
+    def test_wrong_instance_target_boss_or_fabricated_admission_is_rejected(self):
+        for key, value in (("origin_instance", str(uuid.uuid4())), ("target", str(uuid.uuid4())),
+                           ("tier", "BOSS"), ("tier", None), ("eligible", False),
+                           ("reason", "original_marker_outside_lair"),
+                           ("tracking_is_post_boss_origin_requirement", True)):
+            with self.subTest(key=key, value=value):
+                guard = self.target_guard()
+                guard[key] = value
+                with self.assertRaises(ValueError):
+                    self.verify(guard)
+
+    def test_marker_location_cannot_be_omitted_or_replaced_with_truthy_metadata(self):
+        for missing, value in ((True, None), (False, None), (False, 0), (False, 1), (False, "false")):
+            with self.subTest(missing=missing, value=value):
+                guard = self.target_guard()
+                if missing:
+                    del guard["origin_marker_in_original_lair"]
+                else:
+                    guard["origin_marker_in_original_lair"] = value
+                with self.assertRaises(ValueError):
+                    self.verify(guard)
 
 
 if __name__ == "__main__":

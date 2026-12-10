@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope": "Local correction validation; not full hosted acceptance, publication, or activation",
+  "source_commit": "cb01bbae76308381c53373158dd158f87d23d295",
+  "source_tree": "efac5e0c4da97d978d1fa19dba13663eb57c2f6f",
+  "source_clean_before_and_after": true,
+  "uploaded_equivalent_source_commit": "bcb95cbd02df951d2a5de9e0ace31832422b8154",
+  "source_equivalence": "source-equivalence.json",
+  "addon_version": "0.6.0-alpha.5",
+  "java_unit_tests": {
+    "status": "pass",
+    "reports": 313,
+    "tests": 1469,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reports_fresh_after_execution_start": true
+  },
+  "compilation": {
+    "status": "pass",
+    "production": true,
+    "native_tests": true,
+    "client_tests": true
+  },
+  "native_selected": {
+    "status": "pass",
+    "tests": 7,
+    "xml": "native-selected.xml",
+    "xml_sha256": "ccd15d84b5e4c0401982b66e9d3f53ca799d47243f55d7ef14e466ab3d5b2c27",
+    "execution": "native-selected-execution.json",
+    "scope": "Exact six summon/support regressions and original native plane flight; 7 of 1278 registered tests, not full acceptance"
+  },
+  "python_tests": {
+    "status": "pass",
+    "source_commit": "daa2064424bbd1b092ad58b7f04ebe76bc5a18a4",
+    "tests": 1378,
+    "command": "python -m unittest discover -s tests -v",
+    "python_source_files_unchanged_since_tested_commit": true,
+    "log_sha256": "f8fd9f3eeb9d9d209da80cae2f4a54061b8fca4861d49d1934aa681e17f0a0b9"
+  },
+  "legacy_migration": {
+    "status": "pass",
+    "source_commit": "daa2064424bbd1b092ad58b7f04ebe76bc5a18a4",
+    "os": "Linux",
+    "host": "migration-linux-host.json",
+    "independent_verifier": "migration-linux-verified.json",
+    "windows": "pending hosted execution"
+  },
+  "archive_inspection": {
+    "status": "pass",
+    "record": "jar-inspection.json"
+  },
+  "unfiltered_native_attempt": {
+    "status": "incomplete",
+    "execution": "native-full-incomplete-execution.json",
+    "native_jvm_exit_code": 137,
+    "final_xml_present": false,
+    "qualified": false
+  },
+  "other_diagnostics": {
+    "beam_absent": "beam-without-society-execution.json",
+    "beam_legacy_wallet": "beam-legacy-wallet-execution.json",
+    "iron_modern": "iron-modern-execution.json",
+    "withdrawal_provider": "withdrawal-provider-execution.json",
+    "note": "Focused Iron and withdrawal passes are non-reproductions of the original full-run failures, not evidence of a behavioral repair"
+  },
+  "hosted_original": {
+    "powers_run": 47851837140,
+    "head": "4fdc4a478edc4e9712f3552c5e179506bbaeba50",
+    "checkout": "d1a9bbb84975cefb26ed5a10b92cd8ed8e041b13",
+    "status": "failure",
+    "failed_execution_leaves": 6,
+    "acceptance_collector": "failure",
+    "qualification": false
+  },
+  "required_hosted_acceptance": {
+    "status": "pending",
+    "execution_leaves": 35,
+    "dependency_groups": 12,
+    "critical_steps": 141,
+    "same_attempt": true,
+    "independent_matching_compatibility": true
+  },
+  "main_promotion": false,
+  "published_release": false,
+  "managed_pack_activation": false
+}

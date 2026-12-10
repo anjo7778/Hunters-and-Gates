@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "recovery_status": "Only hashes and sizes explicitly retained in tool-result text are reproduced. This is not the unavailable complete prior native-class-identity.json.",
+  "classes": [
+    {
+      "jar": "SLR1.3.3.jar",
+      "name": "net.solocraft.dungeon.runtime.DungeonInstanceSavedData",
+      "bytes": 16205,
+      "sha256": "6d01818bce7e2d499039ab9bacb000b239eb9600225d7ba63449fec83d46a09d"
+    },
+    {
+      "jar": "SLR1.3.3.jar",
+      "name": "net.solocraft.dungeon.runtime.DungeonInstanceSavedData$Instance",
+      "bytes": 23255,
+      "sha256": "4518e117be96c8b38d6f8681fcd5858dfd0982aa9b272ab6ca7f78ea6663077b"
+    },
+    {
+      "jar": "SLR1.3.3.jar",
+      "name": "net.solocraft.dungeon.runtime.DungeonInstanceSavedData$EncounterState",
+      "bytes": 13233,
+      "sha256": "e6d02fa8014a8505c40334e6cb51ff0ed205609b5afc851a83b206f1a8d97ba3"
+    },
+    {
+      "jar": "SLR1.3.3.jar",
+      "name": "net.solocraft.dungeon.runtime.DungeonEncounterRuntime",
+      "bytes": 37025,
+      "sha256": "ce56ed3d9a5f16eed64c96341873da849c98bf2281ffdc044c2999e29838e0bb"
+    },
+    {
+      "jar": "slrdungeons-0.34.1-beta.jar",
+      "name": "fr.saruki.slrdungeons.config.SlrGameRules",
+      "bytes": null,
+      "sha256": "426d304562379635a3fe23d7693c5638864076638412186fbe8816542e2bb1e3"
+    },
+    {
+      "jar": "neoforge-21.1.259-merged.jar",
+      "name": "net.minecraft.world.entity.Interaction",
+      "bytes": 11527,
+      "sha256": "e38e0005f25b7d5c23fb8ee1dc2770b677f52ae4141e47f2409060dd5b5b5f99"
+    },
+    {
+      "jar": "neoforge-21.1.259-merged.jar",
+      "name": "net.minecraft.world.entity.Entity",
+      "bytes": 142667,
+      "sha256": "4f65b7d5d4628e9f10a6a23e5a0f68814520d8019f4bc001924cd752c00eed84"
+    },
+    {
+      "jar": "neoforge-21.1.259-merged.jar",
+      "name": "net.minecraft.world.entity.LivingEntity",
+      "bytes": 139061,
+      "sha256": "52130dfb8dc4b5c48ec1ef12bf19b40ff29f6e38fc25b02b94202553f75ce5f4"
+    },
+    {
+      "jar": "neoforge-21.1.259-merged.jar",
+      "name": "net.minecraft.world.entity.EntityDimensions",
+      "bytes": 4325,
+      "sha256": "a5ca6e342442b03784ad3d2558841598d980436ce54c5f103b8e05f0c273a79d"
+    },
+    {
+      "jar": "neoforge-21.1.259-merged.jar",
+      "name": "net.minecraft.client.renderer.GameRenderer",
+      "bytes": 66185,
+      "sha256": "8940d76e3858fc3be78ea20c04921c66fc74827674e92280f45cee5d8f5c2d77"
+    },
+    {
+      "jar": "neoforge-21.1.259-merged.jar",
+      "name": "net.minecraft.world.entity.projectile.ProjectileUtil",
+      "bytes": 12287,
+      "sha256": "47c5e685f77f34709e3c8bc883962d326185b6dac67578572a86c268a3801bda"
+    }
+  ],
+  "jar_hashes": {
+    "SLR1.3.3.jar": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "slrdungeons-0.34.1-beta.jar": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+  }
+}

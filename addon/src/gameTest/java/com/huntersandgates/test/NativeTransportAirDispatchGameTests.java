@@ -225,10 +225,12 @@ public final class NativeTransportAirDispatchGameTests {
             org.mtr.MTR.updateRidingEntity(player,true);player.doTick();
             helper.assertTrue(!player.noPhysics&&!player.isNoGravity(),"Original native dismissal restores ordinary movement without a private cleanup owner");
             long nativeClock=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
-            fixture.close();
+            cleanup.run();
             helper.assertTrue(nativeClock==MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis(),
-                    "Requesting exact native cleanup cannot advance the simulator clock");
-        }).thenWaitUntil(()->fixture.assertCleaned(helper)).thenSucceed();
+                    "Exact native cleanup cannot advance the simulator clock");
+        }).thenWaitUntil(()->fixture.assertCleaned(helper))
+                .thenExecute(()->fixture.assertRetired(helper)).thenIdle(2)
+                .thenExecute(()->fixture.assertRetired(helper)).thenSucceed();
     }
 
     private static final class Fixture implements AutoCloseable {
@@ -240,7 +242,7 @@ public final class NativeTransportAirDispatchGameTests {
         final String linkId;final long publicRoute;
         final Map<ServerLevel,Object> active;final Object previous,installed;
         final Map<ServerLevel,Map<Long,Vehicle>> fleetCache;final Map<Long,Vehicle> previousFleet;
-        final Map<String,TransportState.Route> routes;boolean closed,cleanupComplete;
+        final Map<String,TransportState.Route> routes;boolean closed,cleanupComplete,cleanupClockUnchanged;
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper)throws Exception {
             // Every invocation owns separate real native geometry and IDs,
             // including reruns. A previous operation may still be in MTR's
@@ -316,8 +318,24 @@ public final class NativeTransportAirDispatchGameTests {
             close();
             helper.startSequence().thenWaitUntil(()->assertCleaned(helper)).thenSucceed();
         }
+        void assertRetired(GameTestHelper helper) {
+            helper.assertTrue(closed&&active.get(level)==previous,
+                    "Cleanup restores the exact previous managed network owner");
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
+            for(var stop:plan.stops())if(stop.depot()) {
+                long id=MtrNativeAdapter.stableId("depot/"+stop.id());
+                helper.assertTrue(!simulator.depotIdMap.containsKey(id)
+                                &&simulator.depots.stream().noneMatch(depot->depot.getId()==id),
+                        "Retired fixture depots stay absent from native storage and its index");
+                helper.assertTrue(simulator.sidings.stream().noneMatch(siding->siding.containsPos(stop.inside())&&siding.containsPos(stop.entrance())),
+                        "Retired fixture sidings cannot remain in the native simulator");
+            }
+            helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute),
+                    "Retired fixture passenger route stays absent");
+        }
         void assertCleaned(GameTestHelper helper) {
             helper.assertTrue(cleanupComplete,"Original queued native registration and owned cleanup must complete");
+            helper.assertTrue(cleanupClockUnchanged,"Exact native cleanup cannot advance the simulator clock");
             helper.assertTrue(active.get(level)==previous,"Cleanup restores the exact previous managed network owner");
             var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
             helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute)
@@ -344,6 +362,7 @@ public final class NativeTransportAirDispatchGameTests {
                 // This empty original native operation is an ordering barrier,
                 // not a tick/clock advance. At its response, capture and delete
                 // only the exact objects in our previously empty owned region.
+                long nativeClock=simulator.getCurrentMillis();
                 var remove=new DeleteDataRequest();
                 for(var stop:plan.stops())if(stop.depot()) {
                     long id=MtrNativeAdapter.stableId("depot/"+stop.id());var depot=simulator.depotIdMap.get(id);
@@ -355,6 +374,7 @@ public final class NativeTransportAirDispatchGameTests {
                     simulator.platforms.stream().filter(p->p.containsPos(stop.inside())&&p.containsPos(stop.entrance())).forEach(p->remove.addPlatformId(p.getId()));
                 }
                 remove.addRouteId(publicRoute);plan.tracks().forEach(t->remove.addRailId(t.rail().getHexId()));remove.delete(simulator);
+                cleanupClockUnchanged=nativeClock==simulator.getCurrentMillis();
                 cleanupComplete=true;
             },DeleteDataResponse.class));
             if(routes!=null)for(var id:List.of(linkId+"/0",linkId+"/1")) {

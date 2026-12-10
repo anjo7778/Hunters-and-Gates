@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "kind": "review_only_complete_legacy_air_observer_workflow",
+  "prepared_at": "2026-12-04 15:47:22 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+  "proposed_tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+  "parent_for_parent_owned_publication": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+  "branch_for_review": "diagnostic/food-credits-full-legacy-air-20261204",
+  "tree_authentication": {
+    "base_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+    "proposal_tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+    "before_entries": 5901,
+    "after_entries": 5902,
+    "changes": [
+      {
+        "path": ".github/workflows/food-credits-full-legacy-air-diagnostic.yml",
+        "before": null,
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9f28aa2ff361366dfbddb48180d326089b389445",
+          "size": 30137
+        }
+      }
+    ],
+    "removed": [],
+    "all_existing_sha_mode_type_preserved": true
+  },
+  "workflow": {
+    "path": ".github/workflows/food-credits-full-legacy-air-diagnostic.yml",
+    "bytes": 30137,
+    "sha256": "9f89754f15ff32d8e52af7b5a50bacff651589f974737f6170fd76741fbd95a4",
+    "git_blob": "9f28aa2ff361366dfbddb48180d326089b389445",
+    "sha1": "974eba2d0509b7df6b9209ba4fec194b2e969fc5"
+  },
+  "new_observation_program": {
+    "blob": "d032286f8645b3914b7156185ad3d8998b9cd32c",
+    "bytes": 4863,
+    "sha256": "f10400671b114e8ff5c6355472ba02ee3ad1782b0fc9a3442fa1358e465bc06b",
+    "git_blob": "d032286f8645b3914b7156185ad3d8998b9cd32c",
+    "sha1": "71261bf450ec5761b7337d7ecdce09cf2fbbe733"
+  },
+  "reference": {
+    "commit": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+    "tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+    "path": ".github/workflows/food-credits-legacy-qualification.yml",
+    "bytes": 24693,
+    "sha256": "7efd264d47b24cafcea64cff3642b1fb110774243455651b8b7599143f070b83",
+    "git_blob": "bf26d2b92e72a74190862f1549ca7d95d5fe2daf",
+    "sha1": "5932b41278d76b42081b4d99944461cd44c2c95b",
+    "reference_delta_blob": "dbb3103a6884dbf73d99ed4786c236cfa905fb6c"
+  },
+  "unchanged_original_native_and_strict_command": {
+    "normal_currency_workflow": "0a31f9cde5be7162ff9874a028a12833db5da987",
+    "reference_diagnostic_workflow": "bf26d2b92e72a74190862f1549ca7d95d5fe2daf",
+    "native_command_exact": true,
+    "strict_command_exact": true,
+    "native_command": "timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2",
+    "strict_command": "python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-food-world/gametest-results.xml --runtime addon/build/gametest-food-world/legacy-currency-runtime.json --source-sha \"$GITHUB_SHA\" --output test-results/currency/preserved-legacy.json",
+    "whole_case_gate": 1122
+  },
+  "protected_steps_and_scoped_checks": {
+    "protected_steps": [
+      {
+        "step": "uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "exact": true
+      },
+      {
+        "step": "uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "exact": true
+      },
+      {
+        "step": "uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "exact": true
+      },
+      {
+        "step": "name: Require the exact pushed source",
+        "exact": true
+      },
+      {
+        "step": "name: Prepare the actual bank, all nine food mods and original Phase 4 dependencies",
+        "exact": true
+      },
+      {
+        "step": "name: Observe the complete original legacy profile and concurrent original cases",
+        "exact": true
+      },
+      {
+        "step": "name: Require all original 1122 native cases and exact Arsenal, Treasury and FirstTrial cases",
+        "exact": true
+      },
+      {
+        "step": "name: Require the original wallet, fractions and independent bank with the exact food stack",
+        "exact": true
+      },
+      {
+        "step": "name: Retain bounded original weapon-funds observations",
+        "exact": true
+      },
+      {
+        "step": "name: Require the actual bounded cast-admission observation",
+        "exact": true
+      },
+      {
+        "step": "name: Require bounded actual Rain damage and controller-call observation",
+        "exact": true
+      },
+      {
+        "step": "name: Require the bounded original FirstTrial readiness and native-action observation",
+        "exact": true
+      }
+    ],
+    "old_steps": 16,
+    "new_steps": 17,
+    "branch": "diagnostic/food-credits-full-legacy-air-20261204",
+    "exact_push_checkout": true,
+    "source_environment": true,
+    "native_job_minutes35": true,
+    "original_profile": true,
+    "forbidden_options_present": [],
+    "reference_normal_comparison": {
+      "normal_currency_workflow": "0a31f9cde5be7162ff9874a028a12833db5da987",
+      "reference_diagnostic_workflow": "bf26d2b92e72a74190862f1549ca7d95d5fe2daf",
+      "native_command_exact": true,
+      "strict_command_exact": true,
+      "native_command": "timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2",
+      "strict_command": "python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-food-world/gametest-results.xml --runtime addon/build/gametest-food-world/legacy-currency-runtime.json --source-sha \"$GITHUB_SHA\" --output test-results/currency/preserved-legacy.json",
+      "whole_case_gate": 1122
+    },
+    "workflow_only": true,
+    "source_code_changed": false,
+    "java_or_python_executed": false
+  },
+  "semantic_operations": [
+    {
+      "kind": "title",
+      "count": 1
+    },
+    {
+      "kind": "isolated_branch",
+      "count": 1
+    },
+    {
+      "kind": "branch_concurrency",
+      "count": 1
+    },
+    {
+      "kind": "air_prelaunch_absence",
+      "count": 1
+    },
+    {
+      "kind": "bounded_air_raw_retention",
+      "count": 1
+    },
+    {
+      "kind": "always_failure_preserving_air_metadata",
+      "count": 1
+    },
+    {
+      "kind": "source_manifest_own_workflow_and_original_strict_inputs",
+      "count": 1
+    },
+    {
+      "kind": "isolated_artifact_name",
+      "count": 1
+    },
+    {
+      "kind": "upload_output_path",
+      "count": 1
+    },
+    {
+      "kind": "isolated_output_environment",
+      "count": 1
+    }
+  ],
+  "reviewed_source_binding": {
+    "air_fixture_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+    "bytes": 30398,
+    "sha256": "7670ae583756c7a43a4076451230456adb22eefe7c03b2f4f110fbdcec63669a",
+    "git_blob": "578d00dda19b496efa219b1871071d6ed1d84173",
+    "sha1": "cd74475985a17096f7a2f375f1f79c4d113bb28f",
+    "original_air_game_test_timeout": 7000,
+    "original_air_return_failure_tick": 6900,
+    "air_observer_sample_limit": 64,
+    "first_samples": 4,
+    "tail_samples": 60,
+    "raw_receipt_byte_limit": 65536,
+    "actual_native_case": "huntersgates:empty / nativeairplanetakesofffliesbetweenrunwaysandreturnstoitsorigin"
+  },
+  "scope": [
+    "The new diagnostic differs from the parent's exact5901-entry combined source tree only by one isolated workflow. All source, production, fixtures, mixins, pins, existing normal workflows, pack and docs remain unchanged.",
+    "Run exactly the existing full preserved-legacy profile with the actual bank and all nine food mods. No case filter, aircraft-only split, retry, longer deadline, simulator change or native predicate change is introduced.",
+    "The original native command,1122-case success gate and strict legacy currency verifier remain unchanged and use default success conditions. A failed original native step remains a failed job and the later original strict step remains skipped under its original condition.",
+    "Existing always-run weapon-funds/Rain/Arsenal/FirstTrial retention and observation checks are retained. A new always-run AIR metadata step accepts either actual original_success or original_return_deadline only as an observation outcome, preserving original XML case issues. It does not turn a failed native run into acceptance.",
+    "Original AIR receipt remains unedited at a64KiB bound. The16KiB compact summary retains source/digest, actual original AIR XML attributes/issues, preparation/request-return/first-vehicle clocks, unchanged original bounds, path counts and first2/latest3 retained raw samples. Full paths and all up-to64 original samples remain in the original file.",
+    "Diagnostic prelaunch absence is explicitly not a native runtime custody marker. Available cached dependency hashes are not presented as proof of loaded runtime; original native log/profile establish loading.",
+    "Checkout is the actual pushed head via github.sha; EXACT_SOURCE is set to the same head for source assertions, not used to spoof a different GITHUB_SHA. The existing Gradle/pinned upstream mechanism is unchanged."
+  ],
+  "evidence_gap": {
+    "source_summary_blob": "8e56eedf2487726d7c5817540f231eed5db4fd6b",
+    "historical_complete_run": 47331275426,
+    "historical_complete_job": 145035231102,
+    "historical_cases": 1122,
+    "historical_failed_cases": 1,
+    "historical_failed_case": "nativeairplanetakesofffliesbetweenrunwaysandreturnstoitsorigin",
+    "historical_failure": "stage2; SUCCESSFUL30-segment depot; destination=true, returned=false, airborne=true",
+    "reason": "Earlier isolated observer-bearing success does not establish this coherent combined-source full-suite result or explain the later full3c2b failure. The new source already contains the reviewed AIR observer and timing extension; no additional Java change is proposed."
+  },
+  "validation": {
+    "exact_text_hashes_verified": true,
+    "complete_tree_comparison": true,
+    "reference_semantic_operations_reverse_exactly": true,
+    "protected_original_steps_byte_identical": 12,
+    "java_or_python_or_native_executed": false,
+    "workflow_launched": false,
+    "refs_changed": false,
+    "full_source_acceptance": false
+  },
+  "limitations": [
+    "The new metadata program was read and prepared in memory; executor unavailable, so no Python execution is claimed.",
+    "The root must independently review and authorize publication/execution. This is an unreferenced GitData tree only.",
+    "Any actual diagnostic pass will cover this exact full legacy scene, not all28 acceptance gates or a later changed source."
+  ]
+}

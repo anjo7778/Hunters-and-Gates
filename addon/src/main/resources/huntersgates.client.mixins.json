@@ -6,6 +6,8 @@
   "client": [
     "CreateWorldScreenMixin",
     "NativeHubThemeMixin",
+    "NativeSocietyCurrencyLabelsMixin",
+    "NativeSocietyNpcProgressionMixin",
     "MedicalPatientRendererMixin",
     "MedicalPatientModelMixin",
     "LocalAvatarSkinMixin",

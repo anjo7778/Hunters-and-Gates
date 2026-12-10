@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "binding": {
+    "head": "7c0a346224596cc393c461975fdf9851b160afb0",
+    "tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+    "parent": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+    "branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+    "run_id": 47362906121,
+    "attempt": 1,
+    "workflow_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+    "workflow_path": ".github/workflows/food-credits-native-diagnostic.yml",
+    "jobs": {
+      "windows": 145144907749,
+      "ubuntu": 145144908371
+    }
+  },
+  "outcome": "Both providers failed fixture Java compilation; no native recovery/approach/custody behavior was executed.",
+  "cause": "Duplicate Fixture member name lastGroundFallSearch for long timer and Map observation; second diagnostic is the resulting Map-to-long assignment.",
+  "originals": [
+    {
+      "provider": "ubuntu",
+      "job": {
+        "id": 145144908371,
+        "status": "completed",
+        "conclusion": "failure",
+        "completed_at": "2026-12-04T15:18:46Z"
+      },
+      "log": {
+        "decoded_utf8_bytes": 151604,
+        "decoded_utf8_sha256": "723ac21218259b8d514349143f3a08d317e5c37dd643fe524553d8091875ce24"
+      },
+      "actual_compile_errors": [
+        "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture",
+        "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "  /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "  /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture"
+      ],
+      "compiled_fixture": false,
+      "original_native_world_started": false,
+      "original_native_failure_marker_present": false,
+      "unit_suites": [
+        {
+          "tests": 20,
+          "seconds": 0.084
+        },
+        {
+          "tests": 17,
+          "seconds": 0.012
+        },
+        {
+          "tests": 6,
+          "seconds": 0.007
+        }
+      ],
+      "artifact": {
+        "id": 15856481443,
+        "bytes": 292416,
+        "official_sha256": "8c8bd4ea45eb7650f2b8357675ce1ddcc2672f07cd2de4aa804e28868c1e40b6",
+        "upload_digest_matches": true,
+        "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+        "run": 47362906121
+      }
+    },
+    {
+      "provider": "windows",
+      "job": {
+        "id": 145144907749,
+        "status": "completed",
+        "conclusion": "failure",
+        "completed_at": "2026-12-04T15:19:59Z"
+      },
+      "log": {
+        "decoded_utf8_bytes": 154552,
+        "decoded_utf8_sha256": "741012aee8ad2c89c99b69b8331be1dd11c11dc38df82d6cf59f534c948d9a9f"
+      },
+      "actual_compile_errors": [
+        "2026-12-04T15:19:45.6580414Z D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture",
+        "2026-12-04T15:19:47.1577843Z D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "2026-12-04T15:19:47.9797796Z   D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "2026-12-04T15:19:47.9844620Z   D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture"
+      ],
+      "compiled_fixture": false,
+      "original_native_world_started": false,
+      "original_native_failure_marker_present": false,
+      "unit_suites": [
+        {
+          "tests": 20,
+          "seconds": 0.142
+        },
+        {
+          "tests": 17,
+          "seconds": 0.016
+        },
+        {
+          "tests": 6,
+          "seconds": 0.01
+        }
+      ],
+      "artifact": {
+        "id": 15854728244,
+        "bytes": 292766,
+        "official_sha256": "ee4ccef54ff8434afec451b0c1ac5414d42ced06b5c3a727a12994ad9de198e6",
+        "upload_digest_matches": true,
+        "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+        "run": 47362906121
+      }
+    }
+  ],
+  "correction": {
+    "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+    "java": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+    "patch": "ec5d46089e05d376127eafeffd10940122349a0a",
+    "scope": "Only six timer identifier uses renamed to lastGroundFallSearchTick; map and every other byte unchanged.",
+    "tree_verification": {
+      "base_tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+      "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+      "before_entries": 5776,
+      "after_entries": 5776,
+      "changes": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "before": "6b3d28157d9fdfa2332980cd47e52e927c99d886",
+          "after": "201125a3384fbebd61a27bc3bd332b4dca0363cc"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "independent_zip_decode": false,
+    "native_retry": false,
+    "source_or_ref_mutated_by_agent": false
+  }
+}

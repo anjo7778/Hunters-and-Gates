@@ -129,7 +129,7 @@ final class CityLifeStateTest {
         state.recordPowerObservation(source,7);state.recordPowerObservation(shop,1);
         assertTrue(state.recordWaterObservation(source,6));assertFalse(state.recordWaterObservation(source,6));
         assertTrue(state.recordWaterObservation(shop,1));
-        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(source,7));
+        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(source,16));
         assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(shop,2));
         String saved=CityLifeCodec.encode(state);var restored=CityLifeCodec.decode(saved);
         assertEquals(6,restored.municipalWaterObservation(source));assertEquals(1,restored.municipalWaterObservation(shop));

@@ -13,6 +13,8 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verify_god_acquisition as shared
+from verify_npc_altar_defense import verify_altar_defense
+from verify_npc_core_pickup import verify_core_pickup
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST = "huntersgates:npc_aegis_native_acquisition"
@@ -20,6 +22,7 @@ WORLD = "gametest-npc-aegis-acquisition"
 CHECKPOINT_FILE_LIMIT = 8 * 1024 * 1024
 CHECKPOINT_NBT_BUDGET = 64 * 1024 * 1024
 CHECKPOINTS = ("npc-aegis-funded-escrow.nbt", "npc-aegis-restored-escrow.nbt")
+ALTAR_GEOMETRY_POLICY = "original_native_body_pick_and_bounded_ordinary_navigation"
 FLAGS = (
     "native_public_party_admission", "native_helper_spawn_observed", "controlled_entrant_and_helpers",
     "nonwinning_helpers_ai_paused", "boss_health_unmodified", "boss_ai_unmodified", "native_god_protection_unchanged",
@@ -35,6 +38,26 @@ FLAGS = (
     "funded_npc_escrow_reloaded", "restored_npc_escrow_reloaded", "npc_ledger_reloaded_before_use",
     "conditional_native_return_recovery", "original_frame_held_until_recovery",
 )
+
+
+def verify_entrant_target_scope(guard: dict, *, instance: str, target: str) -> None:
+    """Require the current native body in the lair, retaining its actual origin location."""
+    require = shared.require
+    require(type(guard) is dict, "Missing original entrant target scope")
+    require(guard.get("eligible") is True and guard.get("reason") == "eligible"
+            and guard.get("target") == target, "Entrant scope must bind the admitted current target")
+    require(guard.get("tier") not in (None, "BOSS") and guard.get("origin_instance") == instance,
+            "Entrant target must be an original same-instance nonboss")
+    require(guard.get("tracking_is_post_boss_origin_requirement") is False,
+            "Completed encounter tracking must remain separately observable")
+    for key in ("instance_matches", "origin_encounter_present", "origin_marker_unique",
+                "post_boss", "nonboss", "current_finder_target", "alive", "exact_loaded",
+                "entity_ticking", "same_lair", "native_hostile"):
+        require(guard.get(key) is True, "Missing original entrant target guard: " + key)
+    # A hall-origin marker may be outside the boss room even when its exact native
+    # body is currently inside. Preserve the boolean; never rewrite it to true.
+    require(type(guard.get("origin_marker_in_original_lair")) is bool,
+            "The actual original marker location must remain observable")
 
 
 def verify_melee_geometry(row: dict) -> None:
@@ -86,16 +109,221 @@ def verify_melee_geometry(row: dict) -> None:
         shared.integer(row, "first_melee_geometry_recovery_elapsed_ticks", -1, -1)
 
 
+
+def verify_altar_search(first: dict, row: dict) -> None:
+    """Validate the complete failed native-body scan, not a per-altar wait."""
+    require = shared.require
+    require(first.get("selection_policy") == ALTAR_GEOMETRY_POLICY,
+            "Native altar observations must identify the actual body-pick policy")
+    native_range = shared.positive(first, "native_player_range")
+    reach = shared.positive(first, "original_capped_range")
+    require(reach > 0.05 and reach <= 3 and reach == min(native_range, 3),
+            "Native altar selection must retain the actual player reach capped at the original three metres")
+    live = shared.integer(first, "live_altar_count", 1, first["altar_count"])
+    ready = shared.integer(first, "ready_altar_count", 0, live)
+    buckets = ("outside_native_reach", "unclear_candidate", "unclear_swept_path", "native_pick_blocked")
+    per_keys = {"positions", "ray_pairs", "selectable", *buckets}
+    counts = first.get("candidates")
+    require(type(counts) is dict and set(counts) == per_keys | {
+                "positions_per_altar_max", "unready_altars", "ray_pairs_max"},
+            "Missing exact whole-scan native altar candidate accounting")
+    shared.integer(counts, "positions_per_altar_max", 49, 49)
+    shared.integer(counts, "ray_pairs_max", 392, 392)
+    shared.integer(counts, "positions", 49 * ready, 49 * ready)
+    shared.integer(counts, "unready_altars", live - ready, live - ready)
+    shared.integer(counts, "selectable", 0, 0)
+    shared.integer(counts, "ray_pairs", 0, 392)
+    require(sum(shared.integer(counts, key, 0, 196) for key in buckets) == counts["positions"]
+            and counts["ray_pairs"] == 2 * counts["native_pick_blocked"],
+            "Every generated position needs one exclusive rejection, with exactly two original picks for a ray-rejected position")
+    scans = first.get("altar_scans")
+    require(type(scans) is list and len(scans) == live,
+            "The failed search must account for every original live altar once")
+    by_index, identities = {}, set()
+    totals = {key: 0 for key in per_keys}
+    ready_count = 0
+    for scan in scans:
+        require(type(scan) is dict and set(scan) == {"altar", "altar_index", "ready", "candidates"},
+                "Malformed original altar scan")
+        index = shared.integer(scan, "altar_index", 0, first["altar_count"] - 1)
+        identity = shared.exact_uuid(scan.get("altar"), "scanned original native altar")
+        require(index not in by_index and identity not in identities
+                and identity not in {row[key] for key in ("instance", "npc_profile", "npc_raid_body", "native_player_participant", "boss")},
+                "Original altar scans cannot duplicate an index/body or substitute a participant")
+        require(type(scan.get("ready")) is bool, "Native altar readiness must be an actual Boolean")
+        local = scan.get("candidates")
+        require(type(local) is dict and set(local) == per_keys,
+                "Missing exact per-altar native candidate accounting")
+        expected = 49 if scan["ready"] else 0
+        shared.integer(local, "positions", expected, expected)
+        shared.integer(local, "selectable", 0, 0)
+        shared.integer(local, "ray_pairs", 0, 98 if scan["ready"] else 0)
+        require(sum(shared.integer(local, key, 0, expected) for key in buckets) == expected
+                and local["ray_pairs"] == 2 * local["native_pick_blocked"],
+                "Per-altar positions must close independently without inventing or borrowing another altar's rays")
+        for key in per_keys:
+            totals[key] += local[key]
+        ready_count += int(scan["ready"])
+        by_index[index], identities = scan, identities | {identity}
+    require(ready_count == ready and all(totals[key] == counts[key] for key in per_keys),
+            "Per-altar observations disagree with the actual complete scan")
+    require(first["altar_index"] in by_index and by_index[first["altar_index"]]["altar"] == first["altar"],
+            "The retained first original altar must belong to this exact scan")
+
+    def vector(value, size=3):
+        require(type(value) is list and len(value) == size
+                and all(type(component) in (int, float) and math.isfinite(component) for component in value),
+                "Native pick return coordinates must be finite original observations")
+        return value
+
+    samples = first.get("first_blocked_native_returns")
+    require(type(samples) is list and len(samples) <= 8,
+            "Original block/entity return samples exceed two per original altar")
+    sample_keys = {"altar_index", "altar", "candidate", "aim_mode", "eye", "end", "range",
+                   "block_type", "block_hit", "block_position", "block_face", "block_inside",
+                   "native_entity_hit", "selected_original_altar"}
+    hit_keys = {"hit_entity", "hit_entity_type", "entity_hit_position", "hit_entity_bounds"}
+    observed = {index: [] for index in by_index}
+    for sample in samples:
+        require(type(sample) is dict and type(sample.get("native_entity_hit")) is bool,
+                "Missing actual native entity-pick return state")
+        require(set(sample) == sample_keys | (hit_keys if sample["native_entity_hit"] else set()),
+                "Native blocker facts cannot add invented hit fields or omit an actual result")
+        index = shared.integer(sample, "altar_index", 0, first["altar_count"] - 1)
+        require(index in by_index and sample["altar"] == by_index[index]["altar"],
+                "Native blocker return belongs to another altar or search")
+        require(sample.get("selected_original_altar") is False
+                and type(sample.get("aim_mode")) is str
+                and sample["aim_mode"] in {"nearest_inset_body_point", "body_center"},
+                "A failed complete search cannot contain a successful or invented native pick")
+        candidate, eye, end, block_hit = (vector(sample[key]) for key in ("candidate", "eye", "end", "block_hit"))
+        require(type(sample["range"]) in (int, float) and sample["range"] == reach,
+                "Retained original picks cannot widen the actual capped native range")
+        # A candidate eye already inside the selected body's inset bounds can
+        # produce a zero normalized prospective aim. That original native return
+        # is blocked, never an available approach or an authorization to attack.
+        zero_length = eye == end
+        require(all(math.isclose(actual, expected, rel_tol=0, abs_tol=1e-6) for actual, expected in
+                    zip(eye, [candidate[0], candidate[1] + first["player_eye_height"], candidate[2]]))
+                and (zero_length or math.isclose(math.dist(eye, end), reach, rel_tol=0, abs_tol=1e-6)),
+                "The returned native pick must retain its original candidate eye and actual capped or coincident endpoint")
+        delta = [finish - start for start, finish in zip(eye, end)]
+        length_squared = sum(value * value for value in delta)
+
+        def on_original_segment(point):
+            if zero_length:
+                return point == eye
+            fraction = sum((value - start) * direction for value, start, direction in zip(point, eye, delta)) / length_squared
+            projected = [start + fraction * direction for start, direction in zip(eye, delta)]
+            return -1e-6 <= fraction <= 1 + 1e-6 and math.dist(point, projected) <= 1e-6
+
+        require(type(sample["block_type"]) is str and sample["block_type"] in {"BLOCK", "MISS"}
+                and type(sample["block_inside"]) is bool and type(sample["block_face"]) is str
+                and sample["block_face"] in {"DOWN", "UP", "NORTH", "SOUTH", "WEST", "EAST"}
+                and all(type(value) is int for value in vector(sample["block_position"]))
+                and on_original_segment(block_hit),
+                "Invalid bounded facts from the original native block-pick return")
+        if zero_length:
+            require(sample["block_type"] == "MISS",
+                    "A coincident original native block ray must retain its actual miss at the eye")
+        if sample["block_type"] == "MISS":
+            require(math.dist(block_hit, end) <= 1e-6 and sample["block_inside"] is False,
+                    "A native block miss must retain its actual unobstructed endpoint")
+        if sample["native_entity_hit"]:
+            hit_identity = shared.exact_uuid(sample["hit_entity"], "original native pick hit")
+            require(type(sample["hit_entity_type"]) is str and 0 < len(sample["hit_entity_type"]) <= 200,
+                    "Missing original native pick entity type")
+            hit = vector(sample["entity_hit_position"])
+            bounds = vector(sample["hit_entity_bounds"], 6)
+            require(all(low < high for low, high in zip(bounds[:3], bounds[3:]))
+                    and on_original_segment(hit) and math.dist(eye, hit) <= math.dist(eye, block_hit) + 1e-6,
+                    "The original entity pick cannot lie beyond its original block cutoff or ray")
+            require(hit_identity != sample["altar"]
+                    or math.dist(eye, hit) >= min(math.dist(eye, block_hit), reach) - 1e-6,
+                    "A selected original altar before the block cannot be forged as an unavailable return")
+        observed[index].append(sample)
+    for index, scan in by_index.items():
+        returned = observed[index]
+        expected = min(2, scan["candidates"]["ray_pairs"])
+        require(len(returned) == expected,
+                "Each scanned altar must retain its actual first two blocked native ray returns")
+        if returned:
+            require([sample["aim_mode"] for sample in returned] == ["nearest_inset_body_point", "body_center"]
+                    and returned[0]["candidate"] == returned[1]["candidate"],
+                    "Bounded native returns must preserve the two original aims from the first ray-tested position")
+
+
+def verify_altar_navigation(row: dict) -> None:
+    """Keep ordinary stand-off observations inside the original movement/clock contract."""
+    require = shared.require
+    moves = shared.integer(row, "npc_altar_stand_off_moves", 0, 500)
+    require(moves <= row["npc_altar_geometry_unavailable_observations"],
+            "Ordinary stand-off movement requires an actual complete unavailable altar scan")
+    largest_player = row.get("maximum_altar_player_stand_off_step")
+    largest_finder = row.get("maximum_altar_finder_stand_off_step")
+    require(type(largest_player) in (int, float) and math.isfinite(largest_player) and 0 <= largest_player <= 4 + 1e-9
+            and type(largest_finder) in (int, float) and math.isfinite(largest_finder) and largest_finder >= 0,
+            "Both actual stand-off displacements must be disclosed; only the original player step has the four-metre cap")
+    first, last = row.get("first_altar_stand_off"), row.get("last_altar_stand_off")
+    require(type(first) is dict and type(last) is dict, "Missing bounded ordinary stand-off observations")
+    if moves == 0:
+        require(first == last == {} and largest_player == largest_finder == 0,
+                "Unobserved stand-off movement cannot be invented")
+        return
+    require(largest_player > 0 and (moves != 1 or first == last),
+            "Ordinary movement observations must retain their actual first/last step")
+    wait = row["first_unavailable_altar_geometry"]
+    shared.integer(wait, "elapsed_ticks", row["gate_unload_elapsed_ticks"], row["core_pickup_elapsed_ticks"] - 1)
+    shared.integer(wait, "combat_elapsed_ticks", 0, 9_999)
+    times = []
+    for sample, index in ((first, 1), (last, moves)):
+        shared.integer(sample, "move", index, index)
+        shared.integer(sample, "game_time", 0, 2**63 - 1)
+        elapsed = shared.integer(sample, "elapsed_ticks", wait["elapsed_ticks"], row["core_pickup_elapsed_ticks"] - 1)
+        combat = shared.integer(sample, "combat_elapsed_ticks", wait["combat_elapsed_ticks"], 9_999)
+        require(elapsed - wait["elapsed_ticks"] == combat - wait["combat_elapsed_ticks"]
+                and (elapsed - wait["elapsed_ticks"]) % 2 == 0,
+                "Stand-off movement must occur on an original even-tick search inside the original combat window")
+        for observed, original in (("instance", "instance"), ("player", "native_player_participant"),
+                                   ("npc_body", "npc_raid_body"), ("boss", "boss")):
+            require(sample.get(observed) == row[original], "Stand-off movement substituted an original participant")
+        for key in ("player_before", "player_after", "finder_before", "finder_after", "boss_position"):
+            value = sample.get(key)
+            require(type(value) is list and len(value) == 3
+                    and all(type(part) in (int, float) and math.isfinite(part) for part in value),
+                    "Missing actual stand-off positions")
+        for actor, maximum in (("player", largest_player), ("finder", largest_finder)):
+            actual = sample.get(actor + "_displacement")
+            require(type(actual) in (int, float) and math.isfinite(actual) and 0 <= actual <= maximum
+                    and math.isclose(actual, math.dist(sample[actor + "_before"], sample[actor + "_after"]),
+                                     rel_tol=0, abs_tol=1e-8),
+                    "Stand-off displacement disagrees with the original before/after body positions")
+        require(sample["player_displacement"] > 0 and sample.get("player_step_cap") == 4
+                and sample.get("finder_step_claimed_to_obey_player_cap") is False
+                and sample.get("native_window_open") is False and sample.get("boss_alive") is True,
+                "Stand-off navigation must preserve the original closed live encounter and explicit movement limits")
+        shared.integer(sample, "ticket_count", 1, 16)
+        before = sample.get("altar_distance_score_before")
+        after = sample.get("altar_distance_score_after")
+        require(type(before) in (int, float) and math.isfinite(before) and before >= 0
+                and type(after) in (int, float) and math.isfinite(after) and after > before,
+                "A stand-off observation must be an actual move away from the original altar bodies")
+        times.append((sample["game_time"], elapsed))
+    require(times[1][0] - times[0][0] == times[1][1] - times[0][1]
+            and times[1][1] - times[0][1] >= 20 * (moves - 1),
+            "Ordinary stand-off steps cannot exceed the original twenty-tick cadence")
+
 def verify_altar_geometry(row: dict) -> None:
     require = shared.require
-    require(row.get("npc_altar_geometry_policy") == "recheck_native_geometry_within_original_combat_budget",
-            "Unavailable native altar geometry must use ordinary rechecks inside the original combat budget")
+    require(row.get("npc_altar_geometry_policy") == ALTAR_GEOMETRY_POLICY,
+            "Native altar geometry must use original body selection and bounded ordinary navigation")
     shared.integer(row, "native_combat_tick_limit", 10_000, 10_000)
     shared.integer(row, "native_npc_attack_limit", 400, 400)
     observations = shared.integer(row, "npc_altar_geometry_unavailable_observations", 0, 5_000)
     recoveries = shared.integer(row, "npc_altar_geometry_recoveries", 0, observations)
     first = row.get("first_unavailable_altar_geometry")
     require(type(first) is dict, "Missing first unavailable native altar geometry observation")
+    verify_altar_navigation(row)
     if observations == 0:
         require(first == {} and recoveries == 0, "Unobserved native altar waits must not be invented")
         shared.integer(row, "first_altar_geometry_recovery_elapsed_ticks", -1, -1)
@@ -146,14 +374,7 @@ def verify_altar_geometry(row: dict) -> None:
             "The original player pose must be recorded separately from candidate geometry")
     for key in ("npc_eye_height", "player_eye_height"):
         shared.positive(first, key)
-    counts = first.get("candidates")
-    buckets = ("outside_room", "outside_eye_reach", "player_collision", "eye_ray_blocked", "clear")
-    require(type(counts) is dict and set(counts) == {"positions", *buckets},
-            "Missing exact mutually exclusive native altar candidate rejection counts")
-    shared.integer(counts, "positions", 27, 27)
-    require(sum(shared.integer(counts, key, 0, 27) for key in buckets) == 27,
-            "An empty native altar search must account for all unchanged 27 positions")
-    shared.integer(counts, "clear", 0, 0)
+    verify_altar_search(first, row)
     if recoveries:
         recovery_tick = shared.integer(row, "first_altar_geometry_recovery_elapsed_ticks", first_tick + 2, last_tick)
         require((recovery_tick - first_tick) % 2 == 0 and combat_tick + recovery_tick - first_tick < 10_000,
@@ -236,6 +457,8 @@ def verify_evidence(row: dict) -> dict:
     require(len(set(values)) == len(values), "Distinct native actors, originals and world identity were conflated")
     verify_melee_geometry(row)
     verify_altar_geometry(row)
+    verify_altar_defense(row.get("native_altar_defense"), instance=row["instance"],
+                        world=row["fresh_world_run"], boss=row["boss"], encounter=row.get("encounter"))
     require(row.get("discovery_finder") == row["npc_profile"]
             and row.get("final_owner") == row["native_player_participant"],
             "The original NPC discoverer and final funded owner lineage do not agree")
@@ -248,7 +471,8 @@ def verify_evidence(row: dict) -> dict:
     return row
 
 
-def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, dict[str, Path]]:
+def verify_run(directory: Path, source_root: Path | None = None, *, require_combat: bool = False,
+               expected_source: str | None = None) -> tuple[dict, dict[str, Path]]:
     require = shared.require
     require(directory.name == WORLD and directory.is_dir() and not directory.is_symlink(),
             "Use the dedicated fresh native NPC acquisition world")
@@ -266,6 +490,12 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
                 "Native NPC acquisition suite contains a rejected case")
     evidence_raw = shared.bounded_bytes(directory / "npc-aegis-acquisition-evidence.json")
     row = verify_evidence(json.loads(evidence_raw))
+    if expected_source is not None:
+        require(row["native_altar_defense"]["source_commit"] == expected_source,
+                "Stationary altar defense belongs to another source commit")
+    pickup_path = directory / "npc-core-collection-observation.json"
+    combat_pickup = verify_core_pickup(json.loads(shared.bounded_bytes(pickup_path, 65_536)), row,
+                                     require_combat=require_combat, source_commit=expected_source)
     marker = shared.bounded_bytes(directory / "fresh-world.marker", 128).decode().strip()
     require(marker == row["fresh_world_run"], "NPC evidence belongs to another fresh world")
     manifest_path = directory / "npc-aegis-acquisition-source.json"
@@ -278,6 +508,9 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
         prefix + "equipment/NativeAegisDiscovery.java", prefix + "society/mixin/AegisNativePartyWitnessMixin.java",
         "addon/src/main/resources/huntersgates.society.mixins.json",
         "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NpcCorePickupCheck.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcCoreEscrowObservationMixin.java",
     }
     require(required_sources.issubset(manifest["source_files"]), "NPC production/acceptance source hashes are absent")
     test_class = ("addon/build/classes/java/gameTest-" + source["runtime_profile"]
@@ -295,6 +528,7 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
         "native-data/npc-aegis-funded-escrow.nbt": directory / "npc-aegis-funded-escrow.nbt",
         "native-data/npc-aegis-restored-escrow.nbt": directory / "npc-aegis-restored-escrow.nbt",
         "native-data/npc-aegis-restored-ledger.dat": directory / "npc-aegis-restored-ledger.dat",
+        "npc-core-collection-observation.json": pickup_path,
     }
     hashes, sizes = {}, {}
     for name, path in files.items():
@@ -312,7 +546,7 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
                 "Native checkpoint input size disagrees with the actual original file: " + name)
     return {"schema": 1, "scope": "native_npc_first_aegis_acquisition", "status": "pass", "test": TEST,
             "expected": 1, "passed": 1, "fresh_world_run": marker, "npc_first_owner": True,
-            "original_use_and_resale": True, "artifact_sha256": hashes, **source}, files
+            "original_use_and_resale": True, "combat_core_pickup": combat_pickup, "artifact_sha256": hashes, **source}, files
 
 
 def main() -> None:
@@ -320,9 +554,11 @@ def main() -> None:
     parser.add_argument("--run-dir", type=Path, default=ROOT / "addon/build" / WORLD)
     parser.add_argument("--source", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--require-combat", action="store_true",
+                        help="Additionally require an actual live-target core pickup in this native run")
     args = parser.parse_args()
     commit = shared.assert_clean_source(ROOT, args.source)
-    result, files = verify_run(args.run_dir, ROOT)
+    result, files = verify_run(args.run_dir, ROOT, require_combat=args.require_combat, expected_source=commit)
     result.update(source_commit=commit, committed_source_clean=True)
     for name, path in files.items():
         destination = args.output / name

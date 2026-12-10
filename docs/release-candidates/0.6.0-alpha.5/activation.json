@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "INACTIVE; public alpha.5 addon size and SHA-256 pending",
+  "version": "0.6.0-alpha.5",
+  "definition_base_commit": "83018d47e24310c6add022f7ed8db5d2216584bb",
+  "template_base": "docs/release-candidates/0.6.0-alpha.4",
+  "template_source_commit": "4fdc4a478edc4e9712f3552c5e179506bbaeba50",
+  "delivery_profile": "legacy schema 3; existing country, Lost Cities, transport, food and Credits runtimes",
+  "live_definition_unchanged": true,
+  "activation_performed": false,
+  "template_first_party_pending_fields": [
+    "size",
+    "sha256"
+  ],
+  "planned_artifacts": {
+    "curseforge": 13,
+    "external_runtime": 12,
+    "first_party": 1,
+    "total": 26
+  },
+  "runtime_groups": {
+    "cities": 1,
+    "transport": 3,
+    "currency": 1,
+    "food": 9
+  },
+  "provenance": {
+    "dependency_policy": "All 25 third-party records and existing override hashes are copied unchanged from the alpha.4 template. Only the future first-party version changes.",
+    "source_lock_sha256": {
+      "addon/food-test.lock.json": "c15f4f62d659d22a061e7ddb4fdc8a8fc3ec4a5b043bd4bcd4a9e1b830a3c8c7",
+      "addon/currency-test.lock.json": "946969a5695f00844110509957a16835f23cdd85204c2eefb48e72e6f1e33101",
+      "addon/currency-config/manifest.json": "b8463762c822c74b08a5b4590fd31bcf7699f20655c8280fa6522861eb7a2cac"
+    },
+    "native_staff": "The existing reviewed native staff runtime, corresponding source and license stay bundled in the addon.",
+    "final_accepted_source": null,
+    "publication": null,
+    "installed_pack_acceptance": null
+  },
+  "currency_policy": {
+    "default_configuration": "preserve",
+    "existing_unmarked_world": "LEGACY native public Gold wallet; no automatic balance or pending-payment conversion",
+    "existing_marked_world": "Retain its persisted authority; conflicting configuration fails closed",
+    "new_world_selection": "Native Money control explicitly selects Classic Gold or Credits; with this candidate Lightman provides the Credits personal bank",
+    "config_templates_select_backend": false,
+    "lightman_automatic_issuance_disabled": true
+  },
+  "candidate_override_templates": {
+    "overrides/config/lightmanscurrency-common.txt": {
+      "source": "addon/currency-config/config/lightmanscurrency-common.txt",
+      "sha256": "6a5b41487631370c63f9d85da705f8187d14511380ae90510c173760714aa38e"
+    },
+    "overrides/config/lightmanscurrency-server.txt": {
+      "source": "addon/currency-config/config/lightmanscurrency-server.txt",
+      "sha256": "1952abb38fc4c0f4244e17bd2807cb74b567b5fc644250d3c89307a9849740de"
+    },
+    "overrides/config/lightmanscurrency/MasterCoinList.json": {
+      "source": "addon/currency-config/config/lightmanscurrency/MasterCoinList.json",
+      "sha256": "dec543d27e50012b0e3cbfd1640e22922a549b85dd178142c792203ee3a5c598"
+    }
+  },
+  "studio_minimum_version": "0.5.3",
+  "verified_public_studio": {
+    "version": "0.5.4",
+    "source": "426a6ebdccce4443546b4f11ee17c269486d9e86",
+    "release": "https://github.com/anjo7778/Minecraft-Test-Studio/releases/tag/v0.5.4"
+  },
+  "optional_native_city_profile": "Separate schema-4 profile; not selected by this ordinary schema-3 definition. Its own provider publication, Studio support and delivery acceptance remain separate.",
+  "remaining_gates": [
+    "Complete exact-source same-attempt Powers (35 original execution leaves), independent SLR gameplay (11 original leaves), and compatibility acceptance. Authenticate all three original receipts and reconcile them using integration_receipts.py with --slr. Preserve every native/rendered/workshop/food/currency and Linux/Windows legacy-save/backup gate. Separately require packaged-provider qualification and all ten raw five-Monarch/two-provider Aura cases; supplemental passes do not replace original leaves.",
+    "Verify current main and all release refs, preserve live publishers and immutable releases, and merge only the accepted final source.",
+    "Publish alpha.5 from the accepted main tree; independently authenticate the actual public tag, source, JAR size, SHA-256 and identity before filling the two pending fields.",
+    "Require installed-pack native boot/save/reopen and Windows install/update/rollback/resync/repair on the complete 26-artifact definition.",
+    "Merge the accepted activation definition and three currency overrides, retaining receipts in the activation PR; user-PC synchronization and personal-world backup remain unobserved."
+  ],
+  "live_definition_sha256": {
+    "manifest.json": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
+    "pack.lock.json": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
+  },
+  "user_pc": {
+    "status": "not-observed"
+  }
+}

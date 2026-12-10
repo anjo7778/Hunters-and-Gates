@@ -34,9 +34,17 @@ public final class MunicipalRepairSupply {
     private MunicipalRepairSupply(){}
 
     private static Block expected(InfrastructurePlan.Facility f,BlockPos pos){
-        if(!f.municipalMaterialRepairPilot())return null;
+        var equipment=MunicipalEquipmentRepair.authored(f,pos);if(equipment!=null)return equipment.getBlock();
+        if(!f.municipalMaterialRepairPilot()&&!f.municipalOperatingUtilities())return null;
         for(var cell:MunicipalPowerFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
         for(var cell:MunicipalWaterFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
+        if(f.municipalOperatingUtilities()){
+            for(var cell:MunicipalWaterFixtures.pumpCells(f))if(cell.position().equals(pos))return cell.block();
+            for(var cell:MunicipalWaterFixtures.wastewaterValves(f))if(cell.position().equals(pos))return cell.block();
+            if(f.kind()==com.huntersandgates.city.infrastructure.FacilityKind.GOVERNMENT)
+                for(int i=0;i<MunicipalWaterFixtures.OPERATING_CISTERNS;i++)
+                    if(pos.equals(MunicipalWaterFixtures.wastewater(f,i))||pos.equals(MunicipalWaterFixtures.collector(f,i)))return Blocks.WATER_CAULDRON;
+        }
         return structuralCell(f,pos);
     }
     /** Only the saved new template's simple full-block structural cells.
@@ -52,11 +60,14 @@ public final class MunicipalRepairSupply {
      * a finite material. Unsupported records must never use the legacy branch. */
     static boolean required(InfrastructurePlan.Facility f,BlockPos pos){return f.municipalStructuralRepairPilot()||expected(f,pos)!=null;}
     static Required requiredItem(InfrastructurePlan.Facility f,BlockPos pos,BlockState original){
-        if(original==null||original.isAir()||original.hasBlockEntity()||!original.getFluidState().isEmpty())return null;
+        if(original==null||original.isAir()||!original.getFluidState().isEmpty())return null;
+        var equipment=MunicipalEquipmentRepair.canonical(f,pos,original);
+        if(original.hasBlockEntity()&&equipment==null)return null;
         Block expected=expected(f,pos);
         if(expected==null&&!f.municipalStructuralRepairPilot())return null;
         if(!f.footprint().contains(pos.getX(),pos.getZ())||pos.getY()<f.minimumY()||pos.getY()>f.maximumY()
                 ||com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(f,pos)!=null)return null;
+        if(equipment!=null)return new Required(equipment.getBlock().asItem(),equipment);
         // A cauldron item does not contain water. A destroyed cistern is
         // reconstructed dry and needs an actual separate refill.
         if((expected==Blocks.WATER_CAULDRON||f.municipalStructuralRepairPilot()&&original.is(Blocks.WATER_CAULDRON))
@@ -71,13 +82,14 @@ public final class MunicipalRepairSupply {
     }
     public static BlockPos locker(InfrastructurePlan.Facility f){
         var box=f.footprint();
+        if(f.municipalOperatingUtilities())return new BlockPos(box.minX()+6,f.groundY()+1,box.maxZ()-3);
         return f.municipalRepairSupplier()?new BlockPos(box.minX()+6,f.groundY()+1,box.minZ()+12)
                 :new BlockPos(box.minX()+4,f.groundY()+1,box.maxZ()-3);
     }
     static BarrelBlockEntity storage(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var property=state.property(f.id());
-        if(!MunicipalPowerService.bound(state,plan)||!(f.municipalMaterialRepairPilot()||f.municipalRepairSupplier())
+        if(!MunicipalPowerService.bound(state,plan)||!(f.municipalMaterialRepairPilot()||f.municipalRepairSupplier()||f.municipalOperatingUtilities())
                 ||plan.facility(f.id()).filter(f::equals).isEmpty()||!InfrastructureServer.isReady(level,f.id())
                 ||property==null||!property.owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))
                 ||property.country()!=f.countryId()||property.city()!=f.cityId()||!property.kind().equals(f.kind().name())
@@ -85,7 +97,10 @@ public final class MunicipalRepairSupply {
         BlockPos pos=locker(f);
         var expected=ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
         if(expected==null||!expected.is(Blocks.BARREL)||!level.hasChunkAt(pos)||!level.getBlockState(pos).is(Blocks.BARREL))return null;
-        return level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel&&!barrel.isRemoved()?barrel:null;
+        if(!(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel)||barrel.isRemoved())return null;
+        if((f.municipalOperatingUtilities()||f.municipalOperatingSupplier())
+                &&!MunicipalPlantOperations.plainContainer(level,barrel))return null;
+        return barrel;
     }
     static boolean matches(ItemStack stack,Item item){
         return !stack.isEmpty()&&ItemStack.isSameItemSameComponents(stack,new ItemStack(item));

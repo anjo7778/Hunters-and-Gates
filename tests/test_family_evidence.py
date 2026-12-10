@@ -4,7 +4,10 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from family_evidence import catalog_at,verify_gameplay,PLAYER_ONLY_ADDITIONS,NATIVE_QUALIFICATION_DENIALS
+from family_evidence import (catalog_at,verify_gameplay,PLAYER_ONLY_ADDITIONS,NATIVE_QUALIFICATION_DENIALS,
+                             MONARCH_QUALIFICATION_ROOTS,NPC_ONLY_CAPABILITIES,npc_only_capabilities)
+from monarch_evidence_fixtures import lineages,materials,routes
+from family_evidence import RETIRED_ABILITIES, RETIRED_REASON
 
 
 class FamilyEvidenceTests(unittest.TestCase):
@@ -12,10 +15,22 @@ class FamilyEvidenceTests(unittest.TestCase):
         self.catalog=catalog_at(Path(__file__).resolve().parents[1])
         families=[f["id"] for f in self.catalog["families"] if f["enabled"]]
         eligible=[f['id'] for f in self.catalog['families'] if f['enabled'] and f.get('authority_eligible',False)]
-        self.evidence={"schema":1,"source_commit":"test","players":{},"npcs":{},"npc_authority_denied":eligible}
+        self.evidence={"schema":1,"source_commit":"test","players":{},"npcs":{},"npc_authority_denied":eligible,"player_retired_denied":{key:RETIRED_REASON for key in RETIRED_ABILITIES}}
+        self.evidence['npc_only_capabilities'] = npc_only_capabilities(self.catalog)
+        self.evidence['player_lineage_fixtures']=lineages(self.catalog)
+        self.evidence['npc_lineage_fixtures']=lineages(self.catalog)
+        self.evidence['player_material_fixtures']=materials(self.catalog)
+        self.evidence['npc_material_fixtures']=materials(self.catalog,npc=True)
+        self.evidence['player_route_fixtures']=routes(self.catalog)
+        self.evidence['npc_route_fixtures']=routes(self.catalog)
+        self.evidence['player_monarch_qualification_fixtures'] = {
+            key: {'setup': 'synthetic_earned_state', 'progression_playthrough': False, 'monarch_id': monarch,
+                  'native_selection_committed': True, 'native_unique_claim': True, 'restores_original_native_state': True}
+            for key, monarch in MONARCH_QUALIFICATION_ROOTS.items()
+            if key in {a['id'] for a in self.catalog['abilities']}}
         for family in families:
             kit=[a for a in self.catalog["abilities"] if a["family"]==family]
-            self.evidence["players"][family]=[a["id"] for a in kit]
+            self.evidence["players"][family]=[a["id"] for a in kit if a['id'] not in NPC_ONLY_CAPABILITIES and a['id'] not in RETIRED_ABILITIES]
             self.evidence["npcs"][family]=[a["id"] for a in kit if a.get("tier","awakening")!="authority" and a["id"] not in PLAYER_ONLY_ADDITIONS]
 
     def test_complete_exact_kit_matrix_is_required(self):
@@ -24,14 +39,43 @@ class FamilyEvidenceTests(unittest.TestCase):
             e=deepcopy(self.evidence);mutation(e)
             with self.assertRaises(ValueError):verify_gameplay(self.catalog,e,"test")
 
+    def test_retired_summon_requires_native_refusal_instead_of_positive_gameplay_or_silent_omission(self):
+        self.assertEqual(RETIRED_ABILITIES, {"sans_gaster_colossus"})
+        for mutate in (
+            lambda e:e.pop("player_retired_denied"),
+            lambda e:e["player_retired_denied"].pop("sans_gaster_colossus"),
+            lambda e:e["player_retired_denied"].update(sans_gaster_colossus="skip"),
+            lambda e:e["player_retired_denied"].update(sans_soul_drain=RETIRED_REASON),
+            lambda e:e["players"]["sans"].append("sans_gaster_colossus"),
+            lambda e:e["players"]["sans"].remove("sans_soul_drain"),
+            lambda e:e["players"]["sans"].remove("sans_causality_lock"),
+            lambda e:e["npcs"]["sans"].append("sans_gaster_colossus"),
+        ):
+            changed=deepcopy(self.evidence);mutate(changed)
+            with self.assertRaises(ValueError):verify_gameplay(self.catalog,changed,"test")
+        self.assertEqual(verify_gameplay(self.catalog,self.evidence,"test")["player_retired_denied"],1)
+
+    def test_monarch_casts_require_exact_native_qualification_without_claiming_a_playthrough(self):
+        key = 'monarch_frost_domain'
+        for mutate in (
+            lambda e:e.pop('player_monarch_qualification_fixtures'),
+            lambda e:e['player_monarch_qualification_fixtures'].pop(key),
+            lambda e:e['player_monarch_qualification_fixtures'][key].update(monarch_id='iron_body'),
+            lambda e:e['player_monarch_qualification_fixtures'][key].update(progression_playthrough=True),
+            lambda e:e['player_monarch_qualification_fixtures'][key].update(native_selection_committed=False),
+            lambda e:e['player_monarch_qualification_fixtures'][key].update(native_unique_claim=1),
+            lambda e:e['player_monarch_qualification_fixtures'][key].update(restores_original_native_state=False),
+        ):
+            changed = deepcopy(self.evidence);mutate(changed)
+            with self.subTest(changed=changed),self.assertRaises(ValueError):verify_gameplay(self.catalog,changed,'test')
     def test_old_commit_evidence_is_rejected(self):
         with self.assertRaisesRegex(ValueError,"current source"):verify_gameplay(self.catalog,self.evidence,"other")
         with self.assertRaisesRegex(ValueError,"different kit definitions"):verify_gameplay(self.catalog,self.evidence,"test","changed-catalog")
 
     def test_absent_society_requires_every_current_player_skill_from_its_own_fixture(self):
         evidence=deepcopy(self.evidence)
-        evidence.update(npcs={},npc_authority_denied=[])
-        self.assertEqual(verify_gameplay(self.catalog,evidence,"test",with_npcs=False)["player_abilities"],len(self.catalog['abilities']))
+        evidence.update(npcs={},npc_authority_denied=[],npc_lineage_fixtures={},npc_material_fixtures={},npc_route_fixtures={})
+        self.assertEqual(verify_gameplay(self.catalog,evidence,"test",with_npcs=False)["player_abilities"],len(self.catalog['abilities'])-len(set(evidence['npc_only_capabilities']) | RETIRED_ABILITIES))
         for mutation in (lambda e:e['players']['fire'].pop(),lambda e:e['players']['fire'].append(e['players']['fire'][0]),
                          lambda e:e['players'].pop('sans'),lambda e:e.update(npcs={'sans':[]})):
             changed=deepcopy(evidence);mutation(changed)
@@ -82,7 +126,7 @@ class FamilyEvidenceTests(unittest.TestCase):
         evidence['player_native_qualification_denied']=dict(NATIVE_QUALIFICATION_DENIALS)
         result=verify_gameplay(catalog,evidence,'test')
         self.assertEqual(result['player_native_qualification_denied'],4)
-        self.assertEqual(result['player_abilities'],len(catalog['abilities'])-4)
+        self.assertEqual(result['player_abilities'],len(catalog['abilities'])-4-len(set(evidence['npc_only_capabilities']) | RETIRED_ABILITIES))
         for mutate in (
             lambda e:e['player_native_qualification_denied'].update(bone_barrage='native true Authority qualification unavailable'),
             lambda e:e['player_native_qualification_denied'].pop('sans_final_judgment'),
@@ -100,3 +144,41 @@ class FamilyEvidenceTests(unittest.TestCase):
         self.assertEqual(verify_gameplay(catalog,evidence,'test')['player_native_qualification_denied'],1)
         evidence['player_native_qualification_denied'][key]='native true Authority qualification unavailable'
         with self.assertRaises(ValueError):verify_gameplay(catalog,evidence,'test')
+
+    def test_shadow_adapters_require_positive_npc_casts_and_no_player_substitute(self):
+        catalog=deepcopy(self.catalog);evidence=deepcopy(self.evidence)
+        present={ability['id'] for ability in catalog['abilities']}
+        for key in NPC_ONLY_CAPABILITIES:
+            if key not in present:
+                catalog['abilities'].append({'id':key,'family':'necromancy','tier':'master'})
+                evidence['npcs']['necromancy'].append(key)
+        evidence['npc_only_capabilities']=npc_only_capabilities(catalog)
+        self.assertEqual(verify_gameplay(catalog,evidence,'test')['npc_only_capabilities'],2)
+        key='monarch_shadow_retinue'
+        for mutate in (
+            lambda e:e.pop('npc_only_capabilities'),
+            lambda e:e['npc_only_capabilities'].pop(key),
+            lambda e:e['npc_only_capabilities'][key].update(actor_scope='player_and_npc'),
+            lambda e:e['npc_only_capabilities'][key].update(native_player_owner='huntersgates:shadow'),
+            lambda e:e['npc_only_capabilities'][key].update(native_selection_committed=True),
+            lambda e:e['npc_only_capabilities'].update(monarch_frost_domain=NPC_ONLY_CAPABILITIES[key]),
+            lambda e:e['npcs']['necromancy'].remove(key),
+            lambda e:e['npcs']['necromancy'].append(key),
+            lambda e:e['players']['necromancy'].append(key),
+            lambda e:e.update(player_native_qualification_denied={key:'native true Authority qualification unavailable'}),
+            lambda e:e['player_monarch_qualification_fixtures'].update({key:{'monarch_id':'shadow'}}),
+        ):
+            changed=deepcopy(evidence);mutate(changed)
+            with self.subTest(changed=changed),self.assertRaises(ValueError):verify_gameplay(catalog,changed,'test')
+
+    def test_absent_society_declares_shadow_scope_without_claiming_execution(self):
+        catalog=deepcopy(self.catalog);evidence=deepcopy(self.evidence)
+        present={ability['id'] for ability in catalog['abilities']}
+        for key in NPC_ONLY_CAPABILITIES:
+            if key not in present:catalog['abilities'].append({'id':key,'family':'necromancy','tier':'master'})
+        evidence.update(npcs={},npc_authority_denied=[],npc_lineage_fixtures={},npc_material_fixtures={},npc_route_fixtures={},npc_only_capabilities=npc_only_capabilities(catalog))
+        receipt=verify_gameplay(catalog,evidence,'test',with_npcs=False)
+        self.assertEqual(receipt['npc_only_capabilities'],2)
+        self.assertNotIn('npc_abilities',receipt)
+        evidence['players']['necromancy'].append('monarch_shadow_manifestation')
+        with self.assertRaises(ValueError):verify_gameplay(catalog,evidence,'test',with_npcs=False)

@@ -147,6 +147,16 @@ public final class NativeHunterAccess {
         return variables(entity).map(state -> SkillSlotHelper.getSlot(state, slot)).orElse("");
     }
 
+    /** Migration-only removal of an exact obsolete native slot. Learned ownership and resources are retained. */
+    public static boolean clearObsoleteSlot(ServerPlayer player,int slot,String expectedName){
+        if(!player.server.isSameThread()||slot<1||slot>SKILL_SLOTS
+                ||!equipped(player,slot).equals(expectedName))return false;
+        var state=variables(player).orElse(null);if(state==null)return false;
+        SkillSlotHelper.setSlot(state,slot,"");
+        state.syncPlayerVariables(player);
+        return true;
+    }
+
     /**
      * Equips a learned, contributed skill into SLR's existing slot. This requires
      * native awakening, not System access; callers enforce their own family rule.
@@ -182,11 +192,13 @@ public final class NativeHunterAccess {
     }
 
     private static boolean canEquip(Entity entity, String skillName) {
-        return entity instanceof ServerPlayer player && player.isAlive()
-                && !player.isRemoved() && !player.isSpectator() && isAwakened(player)
-                && HunterAbilityRegistry.isContributed(skillName)
-                && HunterSkills.hasLearned(player,
-                        HunterAbilityRegistry.byName(skillName).orElseThrow().name());
+        if(!(entity instanceof ServerPlayer player)||!player.isAlive()
+                ||player.isRemoved()||player.isSpectator()||!isAwakened(player)
+                ||!HunterAbilityRegistry.isContributed(skillName))return false;
+        var ability=HunterAbilityRegistry.byName(skillName).orElseThrow();
+        if(ability.id().getNamespace().equals(com.huntersandgates.HuntersGates.ID)
+                &&com.huntersandgates.families.sans.SansSummonRetirement.retired(ability.id().getPath()))return false;
+        return HunterSkills.hasLearned(player,ability.name());
     }
 
     /** Keeps native party, pet, shadow-ownership, team and PvP protections. */

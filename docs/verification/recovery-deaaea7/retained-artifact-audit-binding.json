@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "kind": "authenticated_original_full_legacy_air_and_wallet_evidence",
+  "observed_at": "2026-12-04 16:45:52 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "original": {
+    "source": {
+      "commit": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+      "run": 47369031619,
+      "job": 145166609257,
+      "attempt": 1,
+      "branch": "diagnostic/food-credits-full-legacy-air-20261204"
+    },
+    "workflow_blob": "9f28aa2ff361366dfbddb48180d326089b389445",
+    "job_conclusion": "failure",
+    "artifact": {
+      "id": 15857869678,
+      "name": "food-credits-native-full-legacy-air-deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "bytes": 432081,
+      "official_digest": "sha256:a8260617a85ba7c9d7cbbf899a7027c7ac35012279d6661e956f811ab45bb56a",
+      "actual_sha256": "a8260617a85ba7c9d7cbbf899a7027c7ac35012279d6661e956f811ab45bb56a"
+    },
+    "terminal_status_record": {
+      "sha": "cb25f8f7019ce7e872ab7a9fcb43fbf1e7f534a1",
+      "bytes": 11775,
+      "sha256": "404d7ac822b3a8a2d3bfef7981071dd66e9d14407660ea021e6234f4d956e3d7",
+      "git_blob": "cb25f8f7019ce7e872ab7a9fcb43fbf1e7f534a1",
+      "sha1": "193fe54bbfcf77596355e3fd4f69143c80b5a14b"
+    },
+    "result": "The complete original native and1122-case gate, strict legacy-wallet gate, AIR summary, Rain and FirstTrial gates passed. The separate Arsenal observation check failed before its assertions because the required observation was not retained."
+  },
+  "read_only_audit": {
+    "source": "d6191a7a705047e8360d999f41b66833c9b6ac95",
+    "tree": "6f3a54f0c856bebb8277f11893d25af482e2ea50",
+    "parent": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+    "run": 47375053253,
+    "attempt": 1,
+    "event": "push",
+    "job": 145187828036,
+    "job_conclusion": "success",
+    "workflow_blob": "67144a4eedd678b8f5453e43d46879f44cfdb7dd",
+    "decoded_program_blob": "feee06d4e98ec2b49b44b061d15e9df314167488",
+    "proposal_manifest_blob": "351162702f00095c26cbcf47519d456821302000",
+    "independent_review_blob": "b6631906b2fed1bd25aa0aaa86a7798e975f8a1a",
+    "actual_started_at": "2026-12-04T16:41:16Z",
+    "actual_completed_at": "2026-12-04T16:41:28Z",
+    "decoded_job_log_utf8": {
+      "bytes": 121648,
+      "sha256": "2b925fe3afd9e481875d144b81e7658b76581d7df9c3da0c736ee1ee7bd85256",
+      "git_blob": "5d3ab2df740146141cfb4bbbbba19e2a8bbb8af0",
+      "sha1": "20e9ec2f64c276184140334dd50e0e1b23a190d5"
+    },
+    "unique_summary": {
+      "sha": "c3893a1e16f63783715112d37f7848178efff247",
+      "bytes": 17769,
+      "sha256": "315bfbf03ea83f5283d5ec88ba8a1faa7b7c7a1389c88f7500af33b681b39895",
+      "git_blob": "c3893a1e16f63783715112d37f7848178efff247",
+      "sha1": "245004532c38f23560986778d5d10461f79ccc76"
+    },
+    "output_artifact_metadata": {
+      "id": 15862551598,
+      "name": "retained-full-legacy-air-audit-deaaea7-47375053253",
+      "size_in_bytes": 465595,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15862551598",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15862551598/zip",
+      "expired": false,
+      "created_at": "2026-12-04T16:41:26Z",
+      "expires_at": "2026-12-18T16:41:25Z",
+      "updated_at": "2026-12-04T16:41:26Z",
+      "digest": "sha256:32a65a5cf8015f045e99b2ed7407d83d68f85af2e5343f1e2cef36a89b05bf0b",
+      "workflow_run": {
+        "id": 47375053253,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/food-credits-full-legacy-air-artifact-audit-20261204",
+        "head_sha": "d6191a7a705047e8360d999f41b66833c9b6ac95"
+      }
+    },
+    "matching_actual_upload_lines": [
+      "2026-12-04T16:41:25.8839489Z SHA256 digest of uploaded artifact zip is 32a65a5cf8015f045e99b2ed7407d83d68f85af2e5343f1e2cef36a89b05bf0b",
+      "2026-12-04T16:41:26.3075679Z Artifact retained-full-legacy-air-audit-deaaea7-47375053253.zip successfully finalized. Artifact ID 15862551598",
+      "2026-12-04T16:41:26.3076565Z Artifact retained-full-legacy-air-audit-deaaea7-47375053253 has been successfully uploaded! Final size is 465595 bytes. Artifact ID is 15862551598",
+      "2026-12-04T16:41:26.3079293Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375053253/artifacts/15862551598"
+    ]
+  },
+  "native": {
+    "cases": 1122,
+    "issue_cases": 0,
+    "issues": [],
+    "issues_omitted": 0,
+    "xml_sha256": "f4b5046ae139c51a6ab97f2e850b59f47d60c6c4add310f8df28e4b7515eea80",
+    "selected": [
+      {
+        "classname": "huntersgates:formation_arena",
+        "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+        "time": "21.623"
+      },
+      {
+        "classname": "huntersgates:formation_arena",
+        "name": "firsttrialarsenalacceptstwelvenativemeleehitsandthreeactualguards",
+        "time": "1.198"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativeairplanetakesofffliesbetweenrunwaysandreturnstoitsorigin",
+        "time": "7.537"
+      },
+      {
+        "classname": "huntersgates:formation_arena",
+        "name": "huntersgates:family_npc_gate_of_babylon",
+        "time": "3.361"
+      }
+    ],
+    "observed_xml_bytes": 134587
+  },
+  "arsenal": {
+    "original_case": {
+      "classname": "huntersgates:formation_arena",
+      "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+      "time": "21.623"
+    },
+    "observation_present": false,
+    "original_retention_reason": "missing_or_linked",
+    "original_reader": {
+      "name": "Require the actual bounded cast-admission observation",
+      "source_code_sha256": "e5816bffd4719220b40db8a711fb6949e1781c80a2579aab6e162ff134162904",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Missing bounded original Arsenal cast observation.\n",
+      "source_code_git_blob": "f4b02a24bc6ea1e1486073d47fb4c5eed9621e0b",
+      "original_hosted_conclusion": "failure",
+      "failure_reproduced": true,
+      "original_assertion_lines": [
+        {
+          "line": 7,
+          "source": "assert r['schema']==1 and r['kind']=='native_arsenal_cast_observation'"
+        },
+        {
+          "line": 8,
+          "source": "assert r['source_commit']==os.environ['EXACT_SOURCE']"
+        },
+        {
+          "line": 9,
+          "source": "assert r['test']=='earnedWeaponRolesLeadToPaidReturningAutonomyWithoutRankOrSystemGrants'"
+        },
+        {
+          "line": 10,
+          "source": "assert r['owner'] and r['original_timeout_ticks']==25000 and r['original_quiet_ticks']==590"
+        },
+        {
+          "line": 11,
+          "source": "assert r['cast_limit']==6 and r['event_limit']==64 and r['observer_errors']==0"
+        },
+        {
+          "line": 12,
+          "source": "assert r['total_casts']>=r['completed_casts']>0 and 0<len(r['casts'])<=6"
+        },
+        {
+          "line": 13,
+          "source": "assert any(c.get('actual_call_counts',{}).get('registry_enter',0)>0 for c in r['casts'])"
+        },
+        {
+          "line": 15,
+          "source": "assert c['ability'] and c['owner_before']['uuid']==r['owner'] and c['original_witness']['uuid']"
+        },
+        {
+          "line": 16,
+          "source": "assert 0<=len(c['events'])<=64 and c['events_seen']>=len(c['events'])"
+        }
+      ]
+    },
+    "interpretation": "The original retained observation is absent. The frozen reader exits at its bounded-file precondition with 'Missing bounded original Arsenal cast observation.' No cast/source/witness assertion ran, and no observer count, source label, cast failure, or missing-file cause is inferred."
+  },
+  "air": {
+    "original_case": {
+      "classname": "huntersgates:empty",
+      "name": "nativeairplanetakesofffliesbetweenrunwaysandreturnstoitsorigin",
+      "time": "7.537"
+    },
+    "outcome": "original_success",
+    "fixture_tick": 2937,
+    "original_return_bound_ticks": 6900,
+    "departed": true,
+    "destination_seen": true,
+    "origin_return_seen": true,
+    "airborne": true,
+    "first_path_ready_callback": {
+      "fixture_tick": 3,
+      "game_tick": 174039,
+      "native_millis": 1796408564873
+    },
+    "first_instant_deploy_request_returned": {
+      "fixture_tick": 3,
+      "game_tick": 174039,
+      "native_millis": 1796408564873
+    },
+    "first_vehicle_observed": {
+      "fixture_tick": 3,
+      "game_tick": 174039,
+      "native_millis": 1796408564873
+    },
+    "deploy_timing_scope": "Existing request return only; no native deployment acknowledgement.",
+    "native_elapsed_millis": 146800,
+    "game_tick_delta": 2936,
+    "observations": 2935,
+    "retained_samples": 26,
+    "dropped_samples": 0,
+    "omitted_vehicle_paths": 0,
+    "observer_errors": 0,
+    "paths": {
+      "4000307660779294283": {
+        "omitted_segments": 0,
+        "native_path_size": 34
+      }
+    },
+    "original_file": {
+      "bytes": 36223,
+      "sha256": "4dab2bcaeee9a874b47c1e54045074b03bc2e47175ce0a6d967e10ec78e1cf2c"
+    },
+    "original_hosted_summary": {
+      "bytes": 6500,
+      "sha256": "5d4a6e3bbee9b12318e121fdbe326aca2e9454499ea4e61bf29155d1235fcd00"
+    },
+    "complete_json_log_record": {
+      "sha": "bbedf026901c171e3020178db7d9423e23ba177f",
+      "bytes": 36221,
+      "sha256": "badae6e02ef5baa5445b6449c37196f18aafaed5e30a6cf7ccd12ef8cbc0c778",
+      "git_blob": "bbedf026901c171e3020178db7d9423e23ba177f",
+      "sha1": "ec45e114545d0f79d1cf4876cf8e5ef9694e26cb"
+    },
+    "representation_note": "The complete hosted AIR log record is JSON-equivalent to the original receipt, but its36221-byte Python serialization differs from the36223-byte original file. Their SHA256 identities are kept separate.",
+    "historical_limit": "This coherent scene passed under the original6900-tick bound. It does not establish the cause of the older3c2b AIR return failure."
+  },
+  "original_strict_legacy_wallet": {
+    "scope": "Original successful hosted output copied and authenticated; strict currency acceptance was not regenerated.",
+    "bytes": 72103,
+    "sha256": "e3f76405a16a093380b9e956bf55cbae80b3695c2bf2637b382da6e2e44ecb1f",
+    "source": {
+      "source_commit": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "git_head": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "ci": true,
+      "dirty_worktree": false,
+      "source_tree_sha256": "2405754af4878194c47ed6b00acd545257d5c43049c978ba25b4cd45d34f7ad2",
+      "reported_source_commit": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "source_binding": "matching-runtime-commit"
+    },
+    "source_files_rehashed": 430,
+    "result": {
+      "schema": 1,
+      "status": "passed",
+      "mode": "native-lightmanscurrency-preserved-legacy",
+      "expected": 2,
+      "passed": 2,
+      "total_native_cases": 1122,
+      "legacy_authority_preserved": true,
+      "legacy_full_food_stack": true,
+      "scope": "Existing native wallet with exact Lightman and all nine food mods installed; rendered client and release approval are separate",
+      "coverage": {
+        "addon/src/gameTest/java/com/huntersandgates/test/LegacyCurrencyGameTests.java": {
+          "expected": 2,
+          "passed": 2,
+          "methods": [
+            "installinglightmanpreservestheexistingnativewalletanditsfractionalmoney",
+            "legacyinvestigationrefundretainsescrowuntilthenativewalletcanreceiveitexactly"
+          ]
+        }
+      },
+      "fixture": {
+        "lock_file": "addon/currency-test.lock.json",
+        "lock_sha256": "946969a5695f00844110509957a16835f23cdd85204c2eefb48e72e6f1e33101",
+        "minecraft": "1.21.1",
+        "neoforge": "21.1.259",
+        "java": 21,
+        "mod": {
+          "modId": "lightmanscurrency",
+          "modVersion": "1.21-2.3.0.6",
+          "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+          "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+          "size": 8073221
+        },
+        "integrationAllowed": false,
+        "food_lock_file": "addon/food-test.lock.json",
+        "food_lock_sha256": "c15f4f62d659d22a061e7ddb4fdc8a8fc3ec4a5b043bd4bcd4a9e1b830a3c8c7",
+        "food_mod_count": 9
+      },
+      "observations": {
+        "nativeGoldBefore": 1000.25,
+        "nativeGoldAfterDebit": 963.25,
+        "nativeGoldAfterCredit": 974.25,
+        "spent": 37,
+        "credited": 11,
+        "publicBalance": 974,
+        "nativeBankBefore": 50,
+        "nativeBankAfter": 50,
+        "builtInMirrorAccounts": 0,
+        "authorityPersisted": true,
+        "configuration": "preserve",
+        "backend": "legacy",
+        "food_mods": {
+          "architectury": {
+            "status": "READY",
+            "version": "13.0.12",
+            "filename": "architectury-13.0.12-neoforge.jar",
+            "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+            "size": 584731
+          },
+          "bakery": {
+            "status": "READY",
+            "version": "2.1.12",
+            "filename": "letsdo-bakery-neoforge-2.1.12.jar",
+            "sha256": "d7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231",
+            "size": 1087926
+          },
+          "culturaldelights": {
+            "status": "READY",
+            "version": "0.19.8",
+            "filename": "culturaldelights-1.21.1-0.19.8.jar",
+            "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc",
+            "size": 1004043
+          },
+          "farm_and_charm": {
+            "status": "READY",
+            "version": "1.1.30",
+            "filename": "letsdo-farm_and_charm-neoforge-1.1.30.jar",
+            "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd",
+            "size": 2875644
+          },
+          "farmersdelight": {
+            "status": "READY",
+            "version": "1.3.4",
+            "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+            "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
+            "size": 3160490
+          },
+          "foundation": {
+            "status": "READY",
+            "version": "1.1.0",
+            "filename": "letsdo-foundation-neoforge-1.1.0.jar",
+            "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1",
+            "size": 784047
+          },
+          "korean_food": {
+            "status": "READY",
+            "version": "2.0.0-b1",
+            "filename": "KRdelight-neoforge-2.0.0-b1.jar",
+            "sha256": "a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633",
+            "size": 601255
+          },
+          "roll_delight": {
+            "status": "READY",
+            "version": "1.3.0",
+            "filename": "[1.21.1] Roll Delight-1.3.0-neoforge.jar",
+            "sha256": "ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a",
+            "size": 143358
+          },
+          "youkaisfeasts": {
+            "status": "READY",
+            "version": "1.1.3",
+            "filename": "youkaisfeasts-1.1.3.jar",
+            "sha256": "c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747",
+            "size": 3964237
+          }
+        },
+        "food_runtime": true
+      },
+      "reports": {
+        "xml": {
+          "file": "gametest-results.xml",
+          "sha256": "f4b5046ae139c51a6ab97f2e850b59f47d60c6c4add310f8df28e4b7515eea80"
+        },
+        "runtime": {
+          "file": "legacy-currency-runtime.json",
+          "sha256": "31306c6ef6a5328eedd24451c8300aa9c43a1c656f4cf9cdf9ee838fe59bd2a6"
+        }
+      }
+    },
+    "runtime_bytes": 2849,
+    "runtime_sha256": "31306c6ef6a5328eedd24451c8300aa9c43a1c656f4cf9cdf9ee838fe59bd2a6"
+  },
+  "provenance": {
+    "source_files_rehashed": 3676,
+    "manifest_sha256": "baead5612c71e5b44790f22d2d1aa0c960fbdf2aee5bb4c6fabeafc67f7639d4",
+    "fetched_artifact_pin_records_verified": 25,
+    "upstream": {
+      "present": true,
+      "head": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+      "tree": "68af5a5c8242a70b8ba4bd7381f39143b4d7b47a",
+      "clean": true
+    },
+    "compiled_hash_records_retained": 3415,
+    "class_bytes_independently_rehashed": false,
+    "class_scope": "Original hosted manifest records; class files are not included in this artifact.",
+    "diagnostic_prelaunch_absence": {
+      "kind": "diagnostic_prelaunch_absence",
+      "marker": "c024a7a4-3ddc-4693-9868-22546ef2f0ed",
+      "receipt_sha256": "3f428c1741a0c56b693c3e224dd878cf1bcf2d4a366b33578ec52dd5eb3c6718",
+      "scope": "Original diagnostic prelaunch directory absence only; not a native custody or native fresh-world run marker."
+    }
+  },
+  "limits": [
+    "The audit success authenticates existing original evidence and faithfully reproduces the observer rejection; the original diagnostic job remains failed.",
+    "No native run, native event or cast was repeated. The original strict-wallet output and AIR summary were copied and authenticated, not regenerated.",
+    "Actual original ZIP bytes were downloaded and hashed by the reviewed hosted audit. This agent authenticated the unique decoded audit records; it did not separately replay the ZIP locally.",
+    "The audit ZIP's official metadata agrees with its actual hosted upload digest; that new ZIP was not independently downloaded locally.",
+    "3415 original compiled-hash records and25 cached-artifact pin records were checked as records. Compiled class and dependency JAR bytes are absent from the original artifact and were not independently rehashed here.",
+    "Original2abc full-source28 acceptance remains historical22success/6failure. This single diagnostic does not confer acceptance on a newer whole-source candidate."
+  ]
+}

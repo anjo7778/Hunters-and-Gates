@@ -1,0 +1,21 @@
+{
+  "kind": "unapplied_exact_99ec_prelaunch_step",
+  "source_commit": "99ecb067c0a97b97a584f575ce05d7f7e49fd158",
+  "base_workflow_blob": "6f201f4a54380b3236f2f28db0d32a3973381221",
+  "unapplied_workflow_blob": "f0305bcb2ff29bc0d58231bc2a04ec1b9a397f96",
+  "added_step": "      - name: Compile and resolve the exact journey runtime before its native process budget\n        working-directory: addon\n        timeout-minutes: 8\n        run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar\n",
+  "assertions": {
+    "four_added_lines_only": true,
+    "all_existing_workflow_bytes_recover_exactly": true,
+    "existing_native_command_unchanged": true,
+    "existing90_minute_job_unchanged": true,
+    "existing78_minute_native_process_unchanged": true,
+    "existing30_second_term_grace_unchanged": true,
+    "existing75_minute_fixture_unchanged": true,
+    "existing240_second_steps_unchanged": true,
+    "added_prelaunch_step_timeout_minutes": 8,
+    "not_applied_to_review_tree": true
+  },
+  "explanation": "Compilation and resolution use the original full-pack city/transport provider/runtime flags before the original timed native run. The added step consumes the existing 90-minute job budget; it does not extend the 78-minute process, 75-minute fixture, 240-second ordinary checks or native timetable/clock. It keeps compiler and provider preparation from spending the process wrapper's observation time. The requested Gradle tasks build/prepare the existing client runtime without invoking a second Minecraft run. Existing verification, retention, and branch/publish conditions remain byte-identical.",
+  "remaining": "Unapplied: root review/explicit selection is required before inclusion. No new local/native validation performed; current99ec hosted prelaunch passed as source-specific evidence only."
+}

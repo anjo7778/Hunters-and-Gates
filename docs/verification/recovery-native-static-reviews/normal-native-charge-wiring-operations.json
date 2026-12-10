@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "base_tree": "3c53ad5f36c37c88c4c4fe163645437b0c160ebb",
+  "operations": [
+    {
+      "file": "powers",
+      "path": ".github/workflows/powers.yml",
+      "label": "Trigger the cadence reader",
+      "before": "      - 'tools/verify_npc_entrant_detour.py'\n",
+      "after": "      - 'tools/verify_npc_entrant_detour.py'\n      - 'tools/verify_npc_entrant_cadence.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "label": "Trigger the cadence reader",
+      "before": "      - 'tools/verify_npc_entrant_detour.py'\n",
+      "after": "      - 'tools/verify_npc_entrant_detour.py'\n      - 'tools/verify_npc_entrant_cadence.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "label": "Trigger the eight cadence controls; Powers already uses tests/**",
+      "before": "      - 'tests/test_npc_entrant_detour.py'\n",
+      "after": "      - 'tests/test_npc_entrant_detour.py'\n      - 'tests/test_npc_entrant_cadence.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "path": ".github/workflows/powers.yml",
+      "label": "Separate eight controls after unchanged existing suites",
+      "before": "      - name: Verify supported NPC entrant-detour evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n",
+      "after": "      - name: Verify supported NPC entrant-detour evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n      - name: Verify actual native entrant-cadence evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "label": "Separate eight controls on Linux",
+      "before": "      - name: Verify supported NPC entrant-detour evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n",
+      "after": "      - name: Verify supported NPC entrant-detour evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n      - name: Verify actual native entrant-cadence evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "label": "Separate eight controls on Windows with original exit convention",
+      "before": "      - name: Verify supported NPC entrant-detour evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "after": "      - name: Verify supported NPC entrant-detour evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - name: Verify actual native entrant-cadence evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_cadence.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "path": ".github/workflows/powers.yml",
+      "label": "Actual source/marker-bound cadence reader for powers ${{ github.sha }}",
+      "before": "      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"${{ github.sha }}\" --require-complete\n",
+      "after": "      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"${{ github.sha }}\" --require-complete\n      - name: Require actual native charged entrant cadence\n        if: always()\n        shell: python {0}\n        run: |\n          import hashlib, json, os, re, subprocess, sys, uuid\n          from pathlib import Path\n          sys.path.insert(0, 'tools')\n          from verify_npc_entrant_cadence import verify_cadence\n          \n          expected = os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA']\n          assert re.fullmatch(r'[0-9a-f]{40}', expected)\n          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == expected\n          run = Path('addon/build/gametest-npc-aegis-acquisition')\n          path = run / 'npc-entrant-combat-observation.json'\n          assert path.is_file() and not path.is_symlink(), 'Original entrant observation is missing or linked'\n          with path.open('rb') as stream:\n              raw = stream.read(32769)\n          assert 0 < len(raw) <= 32768, 'Original entrant observation exceeds its32KiB bound'\n          marker_path = run / 'fresh-world.marker'\n          assert marker_path.is_file() and not marker_path.is_symlink(), 'Original fresh-world marker is missing or linked'\n          with marker_path.open('rb') as stream:\n              marker_raw = stream.read(129)\n          assert 0 < len(marker_raw) <= 128, 'Original fresh-world marker exceeds its bound'\n          marker = marker_raw.decode('utf-8').strip()\n          assert str(uuid.UUID(marker)) == marker\n          data = json.loads(raw)\n          assert data['schema'] == 1 and data['scope'] == 'original_native_entrant_post_boss_assistance'\n          assert data['source_commit'] == expected and data['fresh_world_run'] == marker\n          assert data['full_acceptance'] is False and data['autonomous_npc_raid_claim'] is False\n          assert data['byte_limit'] == 32768 and data['row_limit'] == 16 and data['observation_errors'] == 0\n          assert data['stage'] == 5 and data['original_deaths'] == 1 and data['original_drops'] == 1\n          result = verify_cadence(data)\n          result.update(source_commit=expected, fresh_world_run=marker, bytes=len(raw),\n                        sha256=hashlib.sha256(raw).hexdigest(), full_acceptance=False,\n                        original_acquisition_verifier_remains_authoritative=True)\n          print(json.dumps(result, sort_keys=True))\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "label": "Actual source/marker-bound cadence reader for workshop $EXACT_SOURCE",
+      "before": "      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"$EXACT_SOURCE\" --require-complete\n",
+      "after": "      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"$EXACT_SOURCE\" --require-complete\n      - name: Require actual native charged entrant cadence\n        if: always()\n        shell: python {0}\n        run: |\n          import hashlib, json, os, re, subprocess, sys, uuid\n          from pathlib import Path\n          sys.path.insert(0, 'tools')\n          from verify_npc_entrant_cadence import verify_cadence\n          \n          expected = os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA']\n          assert re.fullmatch(r'[0-9a-f]{40}', expected)\n          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == expected\n          run = Path('addon/build/gametest-npc-aegis-acquisition')\n          path = run / 'npc-entrant-combat-observation.json'\n          assert path.is_file() and not path.is_symlink(), 'Original entrant observation is missing or linked'\n          with path.open('rb') as stream:\n              raw = stream.read(32769)\n          assert 0 < len(raw) <= 32768, 'Original entrant observation exceeds its32KiB bound'\n          marker_path = run / 'fresh-world.marker'\n          assert marker_path.is_file() and not marker_path.is_symlink(), 'Original fresh-world marker is missing or linked'\n          with marker_path.open('rb') as stream:\n              marker_raw = stream.read(129)\n          assert 0 < len(marker_raw) <= 128, 'Original fresh-world marker exceeds its bound'\n          marker = marker_raw.decode('utf-8').strip()\n          assert str(uuid.UUID(marker)) == marker\n          data = json.loads(raw)\n          assert data['schema'] == 1 and data['scope'] == 'original_native_entrant_post_boss_assistance'\n          assert data['source_commit'] == expected and data['fresh_world_run'] == marker\n          assert data['full_acceptance'] is False and data['autonomous_npc_raid_claim'] is False\n          assert data['byte_limit'] == 32768 and data['row_limit'] == 16 and data['observation_errors'] == 0\n          assert data['stage'] == 5 and data['original_deaths'] == 1 and data['original_drops'] == 1\n          result = verify_cadence(data)\n          result.update(source_commit=expected, fresh_world_run=marker, bytes=len(raw),\n                        sha256=hashlib.sha256(raw).hexdigest(), full_acceptance=False,\n                        original_acquisition_verifier_remains_authoritative=True)\n          print(json.dumps(result, sort_keys=True))\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "label": "Actual source/marker-bound cadence reader for workshop $env:EXACT_SOURCE",
+      "before": "      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"$env:EXACT_SOURCE\" --require-complete\n",
+      "after": "      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"$env:EXACT_SOURCE\" --require-complete\n      - name: Require actual native charged entrant cadence\n        if: always()\n        shell: python {0}\n        run: |\n          import hashlib, json, os, re, subprocess, sys, uuid\n          from pathlib import Path\n          sys.path.insert(0, 'tools')\n          from verify_npc_entrant_cadence import verify_cadence\n          \n          expected = os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA']\n          assert re.fullmatch(r'[0-9a-f]{40}', expected)\n          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == expected\n          run = Path('addon/build/gametest-npc-aegis-acquisition')\n          path = run / 'npc-entrant-combat-observation.json'\n          assert path.is_file() and not path.is_symlink(), 'Original entrant observation is missing or linked'\n          with path.open('rb') as stream:\n              raw = stream.read(32769)\n          assert 0 < len(raw) <= 32768, 'Original entrant observation exceeds its32KiB bound'\n          marker_path = run / 'fresh-world.marker'\n          assert marker_path.is_file() and not marker_path.is_symlink(), 'Original fresh-world marker is missing or linked'\n          with marker_path.open('rb') as stream:\n              marker_raw = stream.read(129)\n          assert 0 < len(marker_raw) <= 128, 'Original fresh-world marker exceeds its bound'\n          marker = marker_raw.decode('utf-8').strip()\n          assert str(uuid.UUID(marker)) == marker\n          data = json.loads(raw)\n          assert data['schema'] == 1 and data['scope'] == 'original_native_entrant_post_boss_assistance'\n          assert data['source_commit'] == expected and data['fresh_world_run'] == marker\n          assert data['full_acceptance'] is False and data['autonomous_npc_raid_claim'] is False\n          assert data['byte_limit'] == 32768 and data['row_limit'] == 16 and data['observation_errors'] == 0\n          assert data['stage'] == 5 and data['original_deaths'] == 1 and data['original_drops'] == 1\n          result = verify_cadence(data)\n          result.update(source_commit=expected, fresh_world_run=marker, bytes=len(raw),\n                        sha256=hashlib.sha256(raw).hexdigest(), full_acceptance=False,\n                        original_acquisition_verifier_remains_authoritative=True)\n          print(json.dumps(result, sort_keys=True))\n",
+      "expected_count": 1
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   "mixins": ["HunterCombatResourceObservationMixin", "CustomPowerResourceObservationMixin"],
   "client": [
     "SlsQuadObservationMixin",
+    "SlsStatusObservationMixin",
     "EyeLayerObservationMixin"
   ],
   "injectors": {

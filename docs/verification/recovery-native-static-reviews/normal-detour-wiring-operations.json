@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "scope": "Review-only exact-count workflow insertions; no source/ref/run mutation.",
+  "base_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+  "base_files": {
+    "powers": {
+      "path": ".github/workflows/powers.yml",
+      "base": {
+        "bytes": 19854,
+        "sha256": "78a7ad020e254b5e0b3c3cd5db8cee2f6636dd630bad94cfc59fd263ff2f9a7d",
+        "git_blob": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+        "sha1": "61d43eb33dfeec8fcef4b22de4dca595021fb583"
+      },
+      "proposed": {
+        "bytes": 20543,
+        "sha256": "363a234c70d62467511e25adec49847590703f598703be574937f226a6342474",
+        "git_blob": "e40f4a38327d0dad487e3b044618f6b6759911f9",
+        "sha1": "431c2b4247feecac6700e40ff31441aa6d8243f0"
+      },
+      "added": 12,
+      "removed": 1,
+      "exact_reversal": true
+    },
+    "workshop": {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "base": {
+        "bytes": 21831,
+        "sha256": "45dbf1c2253a127f632469140df02378c68b7c10644f4d12a56aeafd8bb6e5b3",
+        "git_blob": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+        "sha1": "583c638150397003b4bfc9339786b2b0ad685688"
+      },
+      "proposed": {
+        "bytes": 23273,
+        "sha256": "b39a7c1d99bd09558c4584f199e6fe45b8770f59cba16d868204817f4b47a1c5",
+        "git_blob": "84fd8a1bfe79d323fe8639c55429dd4352488847",
+        "sha1": "9cd81594c93be19d379e6aaeff8a2df4c7850f21"
+      },
+      "added": 26,
+      "removed": 2,
+      "exact_reversal": true
+    }
+  },
+  "operations": [
+    {
+      "file": "powers",
+      "label": "Include the exact detour reader in the existing PR path filter",
+      "old": "      - 'tools/verify_npc_entrant_approach.py'\n",
+      "new": "      - 'tools/verify_npc_entrant_approach.py'\n      - 'tools/verify_npc_entrant_detour.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Include the exact detour reader in the existing PR path filter",
+      "old": "      - 'tools/verify_npc_entrant_approach.py'\n",
+      "new": "      - 'tools/verify_npc_entrant_approach.py'\n      - 'tools/verify_npc_entrant_detour.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Include the eight-control detour module in the existing PR path filter",
+      "old": "      - 'tests/test_npc_entrant_approach.py'\n",
+      "new": "      - 'tests/test_npc_entrant_approach.py'\n      - 'tests/test_npc_entrant_detour.py'\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Add the separate eight-control detour module after the unchanged approach controls",
+      "old": "      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n",
+      "new": "      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n      - name: Verify supported NPC entrant-detour evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add the separate eight-control detour module for Linux",
+      "old": "      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n",
+      "new": "      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n      - name: Verify supported NPC entrant-detour evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add the separate eight-control detour module for Windows with its original exit convention",
+      "old": "      - name: Verify original NPC entrant-approach evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "new": "      - name: Verify original NPC entrant-approach evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - name: Verify supported NPC entrant-detour evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_detour.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Add an always-run detour CLI bound to Powers actual checkout and the original sibling marker/direct-scan receipt",
+      "old": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"${{ github.sha }}\"\n",
+      "new": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"${{ github.sha }}\"\n      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"${{ github.sha }}\" --require-complete\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add an always-run detour CLI bound to Linux verified exact checkout and the original sibling marker/direct-scan receipt",
+      "old": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$EXACT_SOURCE\"\n",
+      "new": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$EXACT_SOURCE\"\n      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"$EXACT_SOURCE\" --require-complete\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Add an always-run detour CLI bound to Windows verified exact checkout and the original sibling marker/direct-scan receipt",
+      "old": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$env:EXACT_SOURCE\"\n",
+      "new": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$env:EXACT_SOURCE\"\n      - name: Require complete original-world NPC entrant detour diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_detour.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-detour-observation.json\n          --expected-source \"$env:EXACT_SOURCE\" --require-complete\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Retain one fixed detour receipt in each existing acquisition collector",
+      "old": "              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',\n",
+      "new": "              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',\n              'npc-entrant-detour-observation.json': 'npc-entrant-detour-observation.json',\n",
+      "expected_count": 1
+    },
+    {
+      "file": "powers",
+      "label": "Use the existing bounded copier with an additional 16 KiB detour limit",
+      "old": "                       'npc-entrant-approach-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "new": "                       'npc-entrant-approach-observation.json': 16 * 1024,\n                       'npc-entrant-detour-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "expected_count": 1
+    },
+    {
+      "file": "workshop",
+      "label": "Retain one fixed detour receipt in each existing acquisition collector",
+      "old": "              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',\n",
+      "new": "              'npc-entrant-approach-observation.json': 'npc-entrant-approach-observation.json',\n              'npc-entrant-detour-observation.json': 'npc-entrant-detour-observation.json',\n",
+      "expected_count": 2
+    },
+    {
+      "file": "workshop",
+      "label": "Use the existing bounded copier with an additional 16 KiB detour limit",
+      "old": "                       'npc-entrant-approach-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "new": "                       'npc-entrant-approach-observation.json': 16 * 1024,\n                       'npc-entrant-detour-observation.json': 16 * 1024}.get(name, 8 * 1024 * 1024)\n",
+      "expected_count": 2
+    }
+  ]
+}

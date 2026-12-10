@@ -1,0 +1,84 @@
+{
+  "manifestType": "minecraftModpack",
+  "manifestVersion": 1,
+  "name": "Hunters & Gates",
+  "version": "0.6.0-alpha.4",
+  "author": "Hunters and Gates",
+  "overrides": "overrides",
+  "minecraft": {
+    "version": "1.21.1",
+    "modLoaders": [
+      {
+        "id": "neoforge-21.1.259",
+        "primary": true
+      }
+    ]
+  },
+  "files": [
+    {
+      "projectID": 1003429,
+      "fileID": 8845406,
+      "required": true
+    },
+    {
+      "projectID": 1686831,
+      "fileID": 9083180,
+      "required": true
+    },
+    {
+      "projectID": 1679201,
+      "fileID": 9144852,
+      "required": true
+    },
+    {
+      "projectID": 1666256,
+      "fileID": 9085669,
+      "required": true
+    },
+    {
+      "projectID": 1673957,
+      "fileID": 9222309,
+      "required": true
+    },
+    {
+      "projectID": 388172,
+      "fileID": 9843659,
+      "required": true
+    },
+    {
+      "projectID": 405076,
+      "fileID": 8175609,
+      "required": true
+    },
+    {
+      "projectID": 918614,
+      "fileID": 8829395,
+      "required": true
+    },
+    {
+      "projectID": 482378,
+      "fileID": 7760593,
+      "required": true
+    },
+    {
+      "projectID": 1259252,
+      "fileID": 7490217,
+      "required": true
+    },
+    {
+      "projectID": 269024,
+      "fileID": 9730707,
+      "required": true
+    },
+    {
+      "projectID": 266707,
+      "fileID": 8371973,
+      "required": true
+    },
+    {
+      "projectID": 309927,
+      "fileID": 6529130,
+      "required": true
+    }
+  ]
+}

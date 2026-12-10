@@ -934,8 +934,8 @@
       "id": "sans_gaster_colossus",
       "family": "sans",
       "name": "Hunter Gaster Colossus",
-      "summary": "Gaster Colossus \u2014 Sans",
-      "detail": "Level 50 and Advanced mastery. Summon a sustained skeletal dragon for 18% of maximum mana, plus 1%/second upkeep. Physical attacks are mana-free; beam costs 4%. Paid repair and reconstruction respect owner controls. /huntercolossus status and commands control the construct.",
+      "summary": "Retired Gaster Colossus - save compatibility",
+      "detail": "The player-owned Gaster Colossus summon is retired. This stable identity remains readable for existing saves, but cannot cast, spend mana, resume upkeep or open summon controls. New branch certificates and dependent trials use paid personal-combat evidence. The hostile Judgment Colossus is a separate encounter.",
       "color": "AQUA",
       "cost": "NOMINAL",
       "cooldown_ticks": 600,
@@ -1633,6 +1633,66 @@
           "duration_ticks": 400
         }
       ]
+    },
+    {
+      "id": "monarch_judgment_domain",
+      "family": "sans",
+      "name": "Hunter Sovereign Judgment Field",
+      "summary": "Judgment Monarch: answer actual harm with bounded verdicts.",
+      "detail": "Requires the authenticated Judgment Monarch and earned/effective Master Sans. A seven-block paid field records actual positive damage by at most eight visible hostiles against the owner or native allies. It returns half of that confirmed harm through finite source-owned discharges, with a total base return limit of 24, or 32 after the verdict certificate. Leaving the field or breaking visibility clears the pending debt. Confirmed discharges may apply resisted blue-soul control. Proximity alone creates no guilt or damage; player trials and true Authority remain separate.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:monarch_judgment",
+          "mode": "monarch_judgment",
+          "damage": 6,
+          "range": 7,
+          "duration_ticks": 180,
+          "pulse_ticks": 20,
+          "target_limit": 8
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_judgment_manifestation",
+      "family": "sans",
+      "name": "Hunter Judgment Monarch Manifestation",
+      "summary": "Judgment Monarch: manifest a sovereign mantle and finite bone guard.",
+      "detail": "Requires the authentic Judgment Monarch and Master Sans. Native attributes carry the finite manifestation while eight source-owned bone pieces use the existing formation owner to intercept a finite number of supported hostile attacks. Earned verdict, guard and discipline certificates refine later manifestations. This grants no Osteoforge, Colossus, six-chamber completion or player-only Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_judgment",
+          "duration_ticks": 180,
+          "movement_speed": 0.1,
+          "attack_damage": 0.2,
+          "armor": 4,
+          "knockback_resistance": 0.25,
+          "scale": 1
+        },
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "armor",
+          "mode": "none",
+          "behavior": "shield",
+          "range": 16,
+          "charge_ticks": 10,
+          "duration_ticks": 180,
+          "damage": 0,
+          "capacity": 8
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

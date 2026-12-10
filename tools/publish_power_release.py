@@ -42,10 +42,67 @@ LOST_CITIES_MIXIN_DEFINITION = {
                "LostCitiesServerStoppingMixin", "MinecraftServerCityCleanupMixin"],
     "injectors": {"defaultRequire": 1},
 }
+KOREAN_PRESSER_CONFIG = "huntersgates.korean_presser.mixins.json"
+KOREAN_PRESSER_MIXIN = "com/huntersandgates/food/presser/mixin/KoreanPresserRecipeMixin.class"
+KOREAN_PRESSER_TABLE = "com/huntersandgates/food/compat/PresserRecipeTable.class"
+KOREAN_PRESSER_BRIDGE = "com/huntersandgates/food/compat/NativeKoreanPresser.class"
+KOREAN_PRESSER_DEFINITION = {
+    "required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.presser.mixin",
+    "compatibilityLevel": "JAVA_21", "mixins": ["KoreanPresserRecipeMixin"],
+    "injectors": {"defaultRequire": 1},
+}
+SLR_COMPAT_MIXIN_DEFINITIONS = {
+    "huntersgates.mca_revive.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.revive.mixin",
+        "plugin": "com.huntersandgates.integration.revive.mixin.McaCrimeReviveMixinPlugin",
+        "compatibilityLevel": "JAVA_21", "mixins": ["McaCrimePlayerReviveMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+    "huntersgates.mca_population.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.mca.mixin",
+        "plugin": "com.huntersandgates.integration.mca.mixin.McaPopulationMixinPlugin",
+        "compatibilityLevel": "JAVA_21", "mixins": ["McaOwnedPopulationMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+    "huntersgates.hunterlife.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.hunterlife.mixin",
+        "plugin": "com.huntersandgates.integration.hunterlife.mixin.HunterLifeMixinPlugin",
+        "compatibilityLevel": "JAVA_21",
+        "mixins": ["HunterLifePresenceMixin", "HunterLifeMemoryMixin", "HunterLifePhoneMixin",
+                   "HunterLifeActionMixin", "HunterLifeOrderGoalMixin", "HunterLifeTeleportMixin",
+                   "HunterLifeSquadMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+    "huntersgates.slr_aura.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.integration.auras.mixin",
+        "plugin": "com.huntersandgates.integration.auras.mixin.SlrAuraMixinPlugin",
+        "compatibilityLevel": "JAVA_21", "mixins": ["SlrAuraPaletteMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+}
+SLR_COMPAT_MIXIN_DECLARATIONS = {
+    "huntersgates.mca_revive.mixins.json": {
+        "config": "huntersgates.mca_revive.mixins.json", "requiredMods": ["mcacrime", "playerrevive"]},
+    "huntersgates.mca_population.mixins.json": {
+        "config": "huntersgates.mca_population.mixins.json", "requiredMods": ["mca", "hunter_society"]},
+    "huntersgates.hunterlife.mixins.json": {
+        "config": "huntersgates.hunterlife.mixins.json", "requiredMods": ["hunterbond", "hunter_society"]},
+    "huntersgates.slr_aura.mixins.json": {
+        "config": "huntersgates.slr_aura.mixins.json", "requiredMods": ["slr_aura", "sololeveling"]},
+}
 REVIEWED_MIXIN_DECLARATIONS = {
+    **SLR_COMPAT_MIXIN_DECLARATIONS,
+    KOREAN_PRESSER_CONFIG: {"config": KOREAN_PRESSER_CONFIG, "requiredMods": ["korean_food"]},
+    "huntersgates.food.mixins.json": {"config": "huntersgates.food.mixins.json"},
     "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
     "huntersgates.society.mixins.json": {
         "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
+    "huntersgates.npc-locomotion.mixins.json": {
+        "config": "huntersgates.npc-locomotion.mixins.json", "requiredMods": ["epicfight"]},
     "huntersgates.client.mixins.json": {"config": "huntersgates.client.mixins.json"},
     "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
     "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
@@ -57,16 +114,10 @@ REVIEWED_MIXIN_DECLARATIONS = {
     LOST_CITIES_MIXIN_CONFIG: {"config": LOST_CITIES_MIXIN_CONFIG},
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
-REVIEWED_MIXIN_DECLARATIONS.update({
-    "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
-    "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
-    "huntersgates.aircraft.mixins.json": {"config": "huntersgates.aircraft.mixins.json"},
-    "huntersgates.dungeons.mixins.json": {"config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
-})
 RECEIPT = "release.json"
-# Includes the audited addon, required native provider and complete source companion.
-# Expanded-size, entry-count and provider/content limits remain independent.
-MAX_JAR = 24 * 1024 * 1024
+# The Phase 6 + food production archive exceeds 20 MiB; retain a bounded 21 MiB
+# limit and the independent expanded-size/content checks below.
+MAX_JAR = 21 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
@@ -173,10 +224,13 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
+                elif name not in PROVIDER_FILES | SLR_COMPAT_MIXIN_DEFINITIONS.keys() | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json",
+                                 "huntersgates.food.mixins.json", KOREAN_PRESSER_CONFIG,
+                                 "META-INF/licenses/Food-Original.txt",
                                  "huntersgates.society.mixins.json",
                                  "huntersgates.client.mixins.json",
+                                 "huntersgates.npc-locomotion.mixins.json",
                                  "huntersgates.lostcities.mixins.json",
                                  "META-INF/licenses/FxUndertale-MIT.txt",
                                  "META-INF/licenses/Kenney-CC0.txt",
@@ -300,6 +354,38 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                 if (config != LOST_CITIES_MIXIN_DEFINITION or config.get("required") is not True
                         or type(config["injectors"]["defaultRequire"]) is not int):
                     raise ReleaseError("Unexpected Lost Cities mixin configuration.")
+            presser_paths = (KOREAN_PRESSER_CONFIG, KOREAN_PRESSER_MIXIN, KOREAN_PRESSER_TABLE, KOREAN_PRESSER_BRIDGE)
+            presser_mixins = [entry for entry in mixins if entry["config"] == KOREAN_PRESSER_CONFIG]
+            if presser_mixins or any(name.lower() in seen for name in presser_paths):
+                if (presser_mixins != [REVIEWED_MIXIN_DECLARATIONS[KOREAN_PRESSER_CONFIG]]
+                        or any(name not in archive_paths for name in presser_paths)):
+                    raise ReleaseError("Korean presser mixin, snapshot table, bridge and exact optional metadata must agree.")
+                config = mixin_configuration(jar, KOREAN_PRESSER_CONFIG)
+                if (config != KOREAN_PRESSER_DEFINITION or config.get("required") is not True
+                        or type(config["injectors"]["defaultRequire"]) is not int):
+                    raise ReleaseError("Unexpected Korean presser mixin configuration.")
+            for name, expected in SLR_COMPAT_MIXIN_DEFINITIONS.items():
+                declarations = [entry for entry in mixins if entry["config"] == name]
+                classes = [expected["plugin"]] + [expected["package"] + "." + item for item in expected["mixins"]]
+                paths = [item.replace(".", "/") + ".class" for item in classes]
+                if declarations or name in archive_paths or any(path in archive_paths for path in paths):
+                    if (declarations != [SLR_COMPAT_MIXIN_DECLARATIONS[name]]
+                            or name not in archive_paths or any(path not in archive_paths for path in paths)):
+                        raise ReleaseError("SLR compatibility configuration, provider conditions and owned classes must agree: " + name)
+                    config = mixin_configuration(jar, name)
+                    # JSON identity keeps booleans distinct from integer values.
+                    if json.dumps(config, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                        raise ReleaseError("Unexpected SLR compatibility mixin configuration: " + name)
+            if "huntersgates.food.mixins.json" in seen:
+                config = json.loads(jar.read("huntersgates.food.mixins.json"))
+                if config != {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.mixin",
+                              "compatibilityLevel": "JAVA_21", "mixins": ["FoodExhaustionMixin"],
+                              "injectors": {"defaultRequire": 1}}:
+                    raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
+                if ("com/huntersandgates/food/mixin/foodexhaustionmixin.class" not in seen
+                        or sum(item.get("config") == "huntersgates.food.mixins.json"
+                               for item in metadata.get("mixins", [])) != 1):
+                    raise ReleaseError("Food mixin class and sole metadata declaration must accompany its configuration.")
     except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])
@@ -326,13 +412,18 @@ def verified_results(path: Path, source_sha: str) -> dict:
 
 
 def verified_society_results(root: Path) -> dict | None:
-    from collect_addon_results import SOCIETY_SOURCE, society_coverage
+    from collect_addon_results import SOCIETY_SOURCE, benchmark_log_captures, society_coverage
     if not (root / SOCIETY_SOURCE).is_file():
         return None
     evidence = root / "test-results/powers"
+    recorded_result = json.loads((evidence / "result.json").read_text())
+    try:
+        captures = benchmark_log_captures(root, recorded_result.get("commit"))
+    except (OSError, ValueError, TypeError) as error:
+        raise ReleaseError("Native intelligence benchmark original-log verification failed.") from error
     actual = society_coverage(root, [evidence / "gametest-world/gametest-results.xml"],
-                              [evidence / "gametest-without-society/gametest-results.xml"])
-    recorded = json.loads((evidence / "result.json").read_text()).get("society_coverage")
+                              [evidence / "gametest-without-society/gametest-results.xml"], captures=captures)
+    recorded = recorded_result.get("society_coverage")
     if actual.get("status") != "pass" or recorded != actual:
         raise ReleaseError("Every current expanded society GameTest must pass exactly once; wire and tournament suppression tests must also pass without Hunter Society.")
     return {domain: result["passed"] for domain, result in actual["domains"].items()} | {

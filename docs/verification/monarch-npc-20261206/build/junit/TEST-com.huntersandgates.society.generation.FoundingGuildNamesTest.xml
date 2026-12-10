@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.generation.FoundingGuildNamesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:53.682Z" hostname="652b197e67a4" time="0.011">
+  <properties/>
+  <testcase name="refusesDuplicateMissingOrLegacyDefinitionRequests()" classname="com.huntersandgates.society.generation.FoundingGuildNamesTest" time="0.001"/>
+  <testcase name="skipsReservedNamesCaseInsensitivelyWithoutAffectingNativeIDs()" classname="com.huntersandgates.society.generation.FoundingGuildNamesTest" time="0.001"/>
+  <testcase name="worldwideNamespaceIsUniqueAndIndependentOfNativeEnumerationOrder()" classname="com.huntersandgates.society.generation.FoundingGuildNamesTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

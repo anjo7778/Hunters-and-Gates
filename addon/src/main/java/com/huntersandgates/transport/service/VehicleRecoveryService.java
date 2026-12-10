@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -258,7 +259,7 @@ public final class VehicleRecoveryService {
         }
         SocietyServices.changed(level.getServer());
         if (RoadTrafficServer.retireForRecovery(level, vehicle.id()) && job.incident() != null) state.clearIncidentClosures(job.incident());
-        return new TransportService.TripResult(true, "Recovery accepted for " + job.paid() + " gold. Vehicle, installed parts and cargo remain together until collection at "
+        return new TransportService.TripResult(true, "Recovery accepted for " + job.paid() + " " + WorldCredits.unitLabel(level.getServer()) + ". Vehicle, installed parts and cargo remain together until collection at "
                 + prepared.destination().address() + ".", vehicle.id());
     }
 
@@ -278,26 +279,22 @@ public final class VehicleRecoveryService {
             CompoundTag body = TagParser.parseTag(vehicle.nativeData()); Job job = decode(body.getCompound(KEY));
             if (!job.vehicle().equals(vehicle.id()) || !job.destination().equals(vehicle.garage())
                     || job.generation() != body.getCompound("NeoForgeData").getLong(GENERATION)) return;
-            // If pickup was interrupted, release cannot race the remaining
-            // original entity. Only its checked native retirement is retried.
-            if (level.getEntity(vehicle.entityId()) != null && !RoadTrafficServer.retireForRecovery(level, vehicle.id())) return;
-            if (job.incident() != null) state.clearIncidentClosures(job.incident());
-            var plan = RoadConstructionServer.planFor(level).orElse(null);
-            if (plan == null || !plan.fingerprint().equals(job.road())) return;
-            var geometry = geometry(level, plan); var cached = geometry.paths.get(vehicle.id());
-            var path = cached != null && cached.references().equals(job.references()) ? cached.path() : geometry.router.restore(job.references()).orElse(null);
-            if (path == null || path.distance() > MAX_DISTANCE || !RoadConstructionServer.isReady(level, path.points())) return;
-            if (cached == null && geometry.paths.size() >= MAX_RECOVERIES) return;
-            geometry.paths.put(vehicle.id(), new CachedPath(job.references(), path));
-            long now = TransportService.clock(level.getServer()); if (now < job.last()) return;
-            boolean open = InfrastructureServer.isReady(level, job.destination())
-                    &&job.references().stream().filter(s->s.startsWith("cell/")).noneMatch(state.closedRoadEdges()::contains);
-            long elapsed = open ? Math.min(job.duration(), job.elapsed() + Math.min(job.duration(), now - job.last())) : job.elapsed();
-            if (now == job.last()) return;
-            var next = new Job(job.vehicle(), job.road(), job.destination(), job.country(), job.paid(), job.duration(), elapsed, now, job.generation(), job.references(), job.incident());
+            long now = TransportService.clock(level.getServer());
+            if (now <= job.last() || !state.hasRevisionRoom(job.incident() == null ? 1 : 2)) return;
+            // A valid saved job still observes the clock when a prerequisite
+            // pauses movement. Otherwise its next ready sample would count
+            // the entire unavailable interval as travel.
+            boolean open = recoveryRouteOpen(level, state, vehicle, job);
+            var progress = RecoveryProgress.sample(job.elapsed(), job.duration(), job.last(), now, open);
+            var next = new Job(job.vehicle(), job.road(), job.destination(), job.country(), job.paid(), job.duration(),
+                    progress.elapsed(), progress.last(), job.generation(), job.references(), job.incident());
+            boolean complete = open && progress.elapsed() == job.duration();
             body.put(KEY, encode(next));
-            state.registerVehicle(copy(vehicle, vehicle.garage(), elapsed == job.duration() ? VehicleStatus.STORED : VehicleStatus.RECOVERING, body.toString()));
-            if (elapsed == job.duration()) geometry.paths.remove(vehicle.id());
+            state.registerVehicle(copy(vehicle, vehicle.garage(), complete ? VehicleStatus.STORED : VehicleStatus.RECOVERING, body.toString()));
+            if (complete) {
+                var geometry = GEOMETRY.get(level);
+                if (geometry != null) geometry.paths.remove(vehicle.id());
+            }
             SocietyServices.changed(level.getServer());
         } catch (RuntimeException | com.mojang.brigadier.exceptions.CommandSyntaxException malformed) {
             // Preserve an unknown or malformed recovery and its native cargo.
@@ -305,8 +302,29 @@ public final class VehicleRecoveryService {
         }
     }
 
+    private static boolean recoveryRouteOpen(ServerLevel level, TransportState state, Vehicle vehicle, Job job) {
+        // If pickup was interrupted, release cannot race the remaining
+        // original entity. Only its checked native retirement is retried.
+        if (level.getEntity(vehicle.entityId()) != null && !RoadTrafficServer.retireForRecovery(level, vehicle.id())) return false;
+        if (job.incident() != null) state.clearIncidentClosures(job.incident());
+        var plan = RoadConstructionServer.planFor(level).orElse(null);
+        if (plan == null || !plan.fingerprint().equals(job.road())) return false;
+        var geometry = geometry(level, plan); var cached = geometry.paths.get(vehicle.id());
+        var path = cached != null && cached.references().equals(job.references()) ? cached.path() : geometry.router.restore(job.references()).orElse(null);
+        if (path == null || path.distance() > MAX_DISTANCE || !RoadConstructionServer.isReady(level, path.points())) return false;
+        if (cached == null && geometry.paths.size() >= MAX_RECOVERIES) return false;
+        geometry.paths.put(vehicle.id(), new CachedPath(job.references(), path));
+        return InfrastructureServer.isReady(level, job.destination())
+                && job.references().stream().filter(ref -> ref.startsWith("cell/")).noneMatch(state.closedRoadEdges()::contains);
+    }
+
     public static Status status(ServerLevel level, UUID id) {
         CountryServer.requireThread(level.getServer()); var state = TransportService.state(level.getServer()); var vehicle = state == null ? null : state.vehicle(id);
+        return status(vehicle);
+    }
+
+    /** Decodes only this immutable original registration; no service lookup or recovery advancement. */
+    public static Status status(Vehicle vehicle) {
         if (vehicle == null) return new Status(false, "Vehicle registration is unavailable.", "", 0, 0);
         try {
             var data = TagParser.parseTag(vehicle.nativeData());

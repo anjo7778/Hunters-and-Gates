@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "npc_centered_columns_actual_helper_controls_and_workflow_independent_review",
+  "reviewer": "currency_pack_wiring",
+  "status": "approved_for_hosted_compilation_and_original_dual_provider_native_qualification",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "component": {
+    "helper_blob": "06caf975259cb992afe90432df4f5c830b2e01c6",
+    "fixture_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+    "test_blob": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+    "focused_workflow_blob": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+    "normal_powers_blob": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+    "normal_workshop_blob": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+    "operations_blob": "d33c5e42f150ce0de644bafb70d3bb85c9449ca5",
+    "author_manifest": "a677bf346bb66e7852cf1b8cddf43d70379a3faf",
+    "author_preservation_proof": "2e3ebe8b8be08a3126c8444cd9b5fd441a8269d0"
+  },
+  "controls_review": {
+    "test_path": "tests/test_npc_ground_columns.py",
+    "test_bytes": 14481,
+    "test_sha256": "a216dc7aef544f65ddee30fd483b16f634ef0c55f59026d6e23b0d6f01123c6c",
+    "actual_helper_compilation": "Explicit javac invocation compiles the actual tracked NpcGroundColumns.java with the independent Java probe, --release21, empty isolated classpath/sourcepath and bounded temporary outputs.",
+    "missing_jdk_or_source": "Fails; no skip.",
+    "compiler": {
+      "maximum_heap_mib": 128,
+      "timeout_seconds": 45
+    },
+    "each_probe": {
+      "initial_heap_mib": 16,
+      "maximum_heap_mib": 64,
+      "timeout_seconds": 15
+    },
+    "case_count": 8,
+    "cases": [
+      "test_recorded_offset_reaches_a_full_block_one_wide_corridor",
+      "test_clear_endpoints_do_not_authorize_a_blocked_full_sweep",
+      "test_centered_eight_neighbor_topology_order_and_uniqueness",
+      "test_negative_coordinates_use_floor",
+      "test_original_mover_dead_zone_and_epsilon_margin",
+      "test_finite_centers_and_unchanged_movement_bound",
+      "test_nonfinite_or_unrepresentable_centers_fail_closed",
+      "test_actual_result_is_immutable"
+    ],
+    "geometric_controls": [
+      "Independent synthetic complete full-block floor and walls with observed6cef starting fractions and body width.",
+      "Actual compiled helper exposes a clear supported corridor route; an old-fraction column fails the narrow body cross-section nonvacuously.",
+      "Clear diagonal endpoints still fail an independent complete swept-AABB wall check; a bounded two-segment corner route remains available.",
+      "Centered exact eight-neighbor topology, deterministic order, uniqueness, negative-coordinate floor behavior and immutable return.",
+      "Submillimetre alignment, original .001 mover boundary and epsilon margin are rejected; safe larger alignment and adjacent proposals remain.",
+      "Finite half-block centers, existing horizontal upper bound and fail-closed nonfinite/unrepresentable coordinates."
+    ],
+    "implementation_not_mirrored": "Python only compiles/runs the real Java helper. The Java geometric consumer calls the helper rather than copying its successor algorithm.",
+    "truthfulness": "The room is synthetic. It does not reconstruct the unavailable final historical world or establish a historical failure cause.",
+    "retained_compilation_marker": "Source and actual helper-class hashes are printed only after successful real compilation; probe cases retain their independent unittest outcomes."
+  },
+  "workflow_review": {
+    "exact_six_operation_reconstruction_and_reversal": {
+      "focused": {
+        "base": "5c726ad37712dddab4bac89747872b3c001822fd",
+        "output": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+        "operations": 2,
+        "exact_reconstruction": true,
+        "exact_reversal": true
+      },
+      "powers": {
+        "base": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+        "output": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+        "operations": 1,
+        "exact_reconstruction": true,
+        "exact_reversal": true
+      },
+      "workshop": {
+        "base": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+        "output": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+        "operations": 3,
+        "exact_reconstruction": true,
+        "exact_reversal": true
+      }
+    },
+    "focused_changes": "One separate eight-control step plus its test path in the existing source manifest. The helper is already included through addon/src/gameTest.",
+    "normal_changes": "Three separate eight-control steps and the narrow workshop test-path trigger only.",
+    "original_named_steps": "The existing normal70 named steps and focused18 unchanged named blocks remain byte-identical; the focused source inventory's only change is the explicitly added test path.",
+    "unchanged": [
+      "native commands",
+      "all original59 evidence controls",
+      "native assertions and deadlines",
+      "job identities and job deadlines",
+      "branch/concurrency settings",
+      "both late Powers collectors",
+      "existing retention limits",
+      "dependency/provider preparation",
+      "native required receipt gates"
+    ],
+    "java21_provisioning": "Independently read the focused, Powers and both workshop setup-java21 positions before the new module; also fetched unchanged compatibilityd60ee and verified Java21 precedes its broad test discovery.",
+    "no_unrelated_python_only_workflow_change": true
+  },
+  "independently_fetched_full_tree_proof": {
+    "focused_vs_source": {
+      "base_entries": 5780,
+      "candidate_entries": 5782,
+      "paths": [
+        {
+          "path": ".github/workflows/food-credits-native-diagnostic.yml",
+          "before": "5c726ad37712dddab4bac89747872b3c001822fd",
+          "after": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+          "mode": "100644"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "before": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+          "after": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+          "mode": "100644"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+          "before": null,
+          "after": "06caf975259cb992afe90432df4f5c830b2e01c6",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_npc_ground_columns.py",
+          "before": null,
+          "after": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "mode": "100644"
+        }
+      ]
+    },
+    "focused_vs_java_component": {
+      "base_entries": 5781,
+      "candidate_entries": 5782,
+      "paths": [
+        {
+          "path": ".github/workflows/food-credits-native-diagnostic.yml",
+          "before": "5c726ad37712dddab4bac89747872b3c001822fd",
+          "after": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_npc_ground_columns.py",
+          "before": null,
+          "after": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "mode": "100644"
+        }
+      ]
+    },
+    "normal_wiring_only": {
+      "base_entries": 5901,
+      "candidate_entries": 5902,
+      "paths": [
+        {
+          "path": ".github/workflows/phase6-workshop-preflight.yml",
+          "before": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+          "after": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+          "mode": "100644"
+        },
+        {
+          "path": ".github/workflows/powers.yml",
+          "before": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+          "after": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+          "mode": "100644"
+        },
+        {
+          "path": "tests/test_npc_ground_columns.py",
+          "before": null,
+          "after": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "mode": "100644"
+        }
+      ]
+    }
+  },
+  "composition_limits": [
+    "Focused tree89bc66 is the exact6cef four-file successor; it does not modify another source path.",
+    "Normal wiring treeec1d8bf9 contains only the two workflows and test module and must be composed with root's selected helper and source-label-preserving normal fixture, not adopted as an entire replacement tree.",
+    "Both predecessor6cef providers have now failed: Windows before stage5; Ubuntu in stage5. Their actual failures remain preserved, and the earlier queued-Ubuntu coordination plan is obsolete.",
+    "No Python/JDK/native test was executed during this independent review. Actual hosted compilation and the original dual-provider native outcomes remain required.",
+    "The historical incomplete final geometry and Ubuntu's missing actual wait/guard counters are not inferred from static tests."
+  ],
+  "blockers": []
+}

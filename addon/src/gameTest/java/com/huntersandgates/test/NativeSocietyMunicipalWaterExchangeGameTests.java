@@ -31,7 +31,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMunicipalWaterExchangeGameTests {
-    private static final String BATCH="huntersgates_citylife";
+    private static final String BATCH="huntersgates_municipalwaterexchange";
     private static final List<String> POLICIES=List.of(InfrastructurePlan.WATER_SUPPLIER_TEMPLATE_POLICY,
             InfrastructurePlan.RAIN_SUPPLIER_TEMPLATE_POLICY,InfrastructurePlan.RESERVE_SUPPLIER_TEMPLATE_POLICY);
     private record Source(BlockPos cell,BlockPos attended,BlockState empty){}

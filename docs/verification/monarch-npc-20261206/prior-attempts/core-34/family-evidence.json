@@ -1,0 +1,1330 @@
+{
+  "schema": 1,
+  "source_commit": "a711a8853df085803e0414ed08e9fcfa757eb742",
+  "catalog_sha256": "74b1ab4cf3e2dc8c3c89663d926b2c86b7fa532d60c5fda0ce3154c50d735656",
+  "players": {
+    "sans": [
+      "bone_barrage",
+      "shortcut",
+      "gaster_blaster",
+      "sans_authority",
+      "sans_blaster_wall",
+      "sans_twin_blasters",
+      "sans_quad_blasters",
+      "sans_crossfire",
+      "sans_blaster_barrage",
+      "sans_tracking_blasters",
+      "sans_blaster_shield",
+      "sans_counter_blaster",
+      "sans_orbital_blasters",
+      "sans_blaster_formation",
+      "sans_concentrated_judgment",
+      "sans_blaster_dome",
+      "sans_blaster_tunnel",
+      "sans_judgment_rain",
+      "sans_bone_spikes",
+      "sans_bone_wall",
+      "sans_bone_prison",
+      "sans_bone_wave",
+      "sans_bone_armor",
+      "sans_blue_bones",
+      "sans_bone_storm",
+      "sans_autonomous_bone_manipulation",
+      "sans_blue_soul",
+      "sans_soul_slam",
+      "sans_gravity_reversal",
+      "sans_soul_immobilization",
+      "sans_chain_shortcut",
+      "sans_emergency_shortcut",
+      "sans_instinctive_dodge",
+      "sans_karmic_retribution",
+      "sans_judgment_domain",
+      "sans_absolute_judgment",
+      "monarch_judgment_domain",
+      "monarch_judgment_manifestation",
+      "sans_battle_trance",
+      "sans_blastermination",
+      "sans_bone_cage",
+      "sans_bone_fortress",
+      "sans_bone_lance",
+      "sans_bone_platform",
+      "sans_bone_vortex",
+      "sans_causality_lock",
+      "sans_gaster_colossus",
+      "sans_gaster_constellation",
+      "sans_orange_bones",
+      "sans_osteoforge",
+      "sans_phantom_step",
+      "sans_shortcut_anchor",
+      "sans_skeletal_cataclysm",
+      "sans_skeletal_reconstruction",
+      "sans_soul_crush",
+      "sans_soul_dominion",
+      "sans_soul_drain",
+      "sans_soul_grip",
+      "sans_soul_impact",
+      "sans_soul_levitation",
+      "sans_soul_marionette",
+      "sans_soul_overdrive",
+      "sans_soul_restoration",
+      "sans_spatial_exchange",
+      "sans_spatial_prison",
+      "sans_spatial_pursuit"
+    ],
+    "creation": [
+      "creation_1",
+      "creation_2",
+      "creation_authority",
+      "monarch_creation_construct",
+      "monarch_creation_manifestation",
+      "monarch_creation_workshop"
+    ],
+    "dimensional_manipulation": [
+      "dimensional_manipulation_1",
+      "dimensional_manipulation_2",
+      "dimensional_manipulation_authority",
+      "monarch_void_domain",
+      "monarch_void_manifestation",
+      "monarch_void_route"
+    ],
+    "dragon": [
+      "dragon_1",
+      "dragon_2",
+      "dragon_authority"
+    ],
+    "elemental_body": [
+      "elemental_body_1",
+      "elemental_body_2",
+      "elemental_body_authority"
+    ],
+    "phoenix": [
+      "phoenix_1",
+      "phoenix_2",
+      "phoenix_authority"
+    ],
+    "devil": [
+      "devil_1",
+      "devil_2",
+      "devil_authority"
+    ],
+    "titan": [
+      "titan_1",
+      "titan_2",
+      "titan_authority"
+    ],
+    "saiyan": [
+      "saiyan_1",
+      "saiyan_2",
+      "saiyan_authority"
+    ],
+    "barriers": [
+      "barriers_1",
+      "barriers_2",
+      "barriers_authority"
+    ],
+    "healing": [
+      "healing_1",
+      "healing_2",
+      "healing_authority"
+    ],
+    "intangibility": [
+      "intangibility_1",
+      "intangibility_2",
+      "intangibility_authority"
+    ],
+    "nullification": [
+      "nullification_1",
+      "nullification_2",
+      "nullification_authority"
+    ],
+    "purification": [
+      "purification_1",
+      "purification_2",
+      "purification_authority"
+    ],
+    "reflection": [
+      "reflection_1",
+      "reflection_2",
+      "reflection_authority"
+    ],
+    "reinforcement": [
+      "reinforcement_1",
+      "reinforcement_2",
+      "reinforcement_authority"
+    ],
+    "sealing": [
+      "sealing_1",
+      "sealing_2",
+      "sealing_authority"
+    ],
+    "ice": [
+      "ice_1",
+      "ice_2",
+      "ice_authority",
+      "monarch_frost_domain",
+      "monarch_frost_manifestation"
+    ],
+    "destruction": [
+      "destruction_1",
+      "destruction_2",
+      "destruction_authority",
+      "monarch_destruction_breath",
+      "monarch_destruction_manifestation"
+    ],
+    "adaptation": [
+      "adaptation_1",
+      "adaptation_2",
+      "adaptation_authority",
+      "monarch_evolution_manifestation",
+      "monarch_evolution_pack"
+    ],
+    "poison": [
+      "poison_1",
+      "poison_2",
+      "poison_authority",
+      "monarch_plague_brood",
+      "monarch_plague_domain",
+      "monarch_plague_manifestation"
+    ],
+    "necromancy": [
+      "necromancy_1",
+      "necromancy_2",
+      "necromancy_authority"
+    ],
+    "super_strength": [
+      "super_strength_1",
+      "super_strength_2",
+      "super_strength_authority",
+      "monarch_iron_manifestation",
+      "monarch_iron_rebuke"
+    ],
+    "spirit_contract": [
+      "spirit_contract_1",
+      "spirit_contract_2",
+      "spirit_contract_authority"
+    ],
+    "ten_shadows": [
+      "ten_shadows_1",
+      "ten_shadows_2",
+      "ten_shadows_authority",
+      "ten_shadows_round_deer"
+    ],
+    "weapon_morphing": [
+      "weapon_morphing_1",
+      "weapon_morphing_2",
+      "weapon_morphing_authority"
+    ],
+    "weapon_projection": [
+      "weapon_projection_1",
+      "weapon_projection_2",
+      "weapon_projection_authority"
+    ],
+    "angel": [
+      "angel_1",
+      "angel_2",
+      "angel_authority"
+    ],
+    "beast_transformation": [
+      "beast_transformation_1",
+      "beast_transformation_2",
+      "beast_transformation_authority"
+    ],
+    "shrine": [
+      "shrine_1",
+      "shrine_2",
+      "shrine_authority"
+    ],
+    "soul_manipulation": [
+      "soul_manipulation_1",
+      "soul_manipulation_2",
+      "soul_manipulation_authority"
+    ],
+    "telepathy": [
+      "telepathy_1",
+      "telepathy_2",
+      "telepathy_authority"
+    ],
+    "beast_summoning": [
+      "beast_summoning_1",
+      "beast_summoning_2",
+      "beast_summoning_authority"
+    ],
+    "puppet_master": [
+      "puppet_master_1",
+      "puppet_master_2",
+      "puppet_master_authority"
+    ],
+    "gate_of_babylon": [
+      "gate_of_babylon_1",
+      "gate_of_babylon_2",
+      "gate_of_babylon_authority",
+      "gate_of_babylon_crossfire_treasury",
+      "gate_of_babylon_golden_shutter",
+      "gate_of_babylon_kings_procession",
+      "gate_of_babylon_returned_armament",
+      "gate_of_babylon_royal_cover",
+      "gate_of_babylon_royal_treasury_dominion",
+      "gate_of_babylon_treasury_catalogue",
+      "gate_of_babylon_treasury_rain",
+      "gate_of_babylon_vault_rampart",
+      "gate_of_babylon_weapon_gate_net"
+    ],
+    "ability_theft": [
+      "ability_theft_1",
+      "ability_theft_2",
+      "ability_theft_authority"
+    ],
+    "copy": [
+      "copy_1",
+      "copy_2",
+      "copy_authority"
+    ],
+    "cursed_energy": [
+      "cursed_energy_1",
+      "cursed_energy_2",
+      "cursed_energy_authority"
+    ],
+    "illusions": [
+      "illusions_1",
+      "illusions_2",
+      "illusions_authority"
+    ],
+    "mind_manipulation": [
+      "mind_manipulation_1",
+      "mind_manipulation_2",
+      "mind_manipulation_authority"
+    ],
+    "portals": [
+      "portals_1",
+      "portals_2",
+      "portals_authority"
+    ],
+    "probability": [
+      "probability_1",
+      "probability_2",
+      "probability_authority"
+    ],
+    "reality": [
+      "reality_1",
+      "reality_2",
+      "reality_authority"
+    ],
+    "telekinesis": [
+      "telekinesis_1",
+      "telekinesis_2",
+      "telekinesis_authority"
+    ],
+    "teleportation": [
+      "teleportation_1",
+      "teleportation_2",
+      "teleportation_authority"
+    ],
+    "time": [
+      "time_1",
+      "time_2",
+      "time_authority"
+    ],
+    "nen": [
+      "nen_1",
+      "nen_2",
+      "nen_authority"
+    ],
+    "plasma": [
+      "plasma_1",
+      "plasma_2",
+      "plasma_authority"
+    ],
+    "gravity": [
+      "gravity_1",
+      "gravity_2",
+      "gravity_authority"
+    ],
+    "limitless": [
+      "limitless_1",
+      "limitless_2",
+      "limitless_authority"
+    ],
+    "magnetism": [
+      "magnetism_1",
+      "magnetism_2",
+      "magnetism_authority"
+    ],
+    "darkness": [
+      "darkness_1",
+      "darkness_2",
+      "darkness_authority"
+    ],
+    "divine_energy": [
+      "divine_energy_1",
+      "divine_energy_2",
+      "divine_energy_authority"
+    ],
+    "ki": [
+      "ki_1",
+      "ki_2",
+      "ki_authority"
+    ],
+    "light": [
+      "light_1",
+      "light_2",
+      "light_authority"
+    ],
+    "super_speed": [
+      "super_speed_1",
+      "super_speed_2",
+      "super_speed_authority"
+    ],
+    "ultra_instinct": [
+      "ultra_instinct_1",
+      "ultra_instinct_2",
+      "ultra_instinct_authority"
+    ],
+    "vector_manipulation": [
+      "vector_manipulation_1",
+      "vector_manipulation_2",
+      "vector_manipulation_authority"
+    ],
+    "absorption": [
+      "absorption_1",
+      "absorption_2",
+      "absorption_authority"
+    ],
+    "chakra": [
+      "chakra_1",
+      "chakra_2",
+      "chakra_authority"
+    ],
+    "bloodcraft": [
+      "bloodcraft_1",
+      "bloodcraft_2",
+      "bloodcraft_authority"
+    ],
+    "wind": [
+      "wind_1",
+      "wind_2",
+      "wind_authority"
+    ],
+    "predator": [
+      "predator_1",
+      "predator_2",
+      "predator_authority"
+    ],
+    "regeneration": [
+      "regeneration_1",
+      "regeneration_2",
+      "regeneration_authority"
+    ],
+    "water": [
+      "water_1",
+      "water_2",
+      "water_authority"
+    ],
+    "weather": [
+      "weather_1",
+      "weather_2",
+      "weather_authority"
+    ],
+    "fire": [
+      "fire_1",
+      "fire_2",
+      "fire_authority",
+      "fire_firebreak",
+      "fire_flame_jet",
+      "fire_flame_pillar",
+      "fire_ash_veil",
+      "fire_kindled_mark",
+      "fire_backdraft_counter",
+      "fire_warmth_transfer",
+      "fire_crown_of_embers",
+      "fire_controlled_firestorm",
+      "fire_primordial_flame"
+    ],
+    "lava": [
+      "lava_1",
+      "lava_2",
+      "lava_authority"
+    ],
+    "nature": [
+      "nature_1",
+      "nature_2",
+      "nature_authority"
+    ],
+    "lightning": [
+      "lightning_mantle",
+      "arc_lightning",
+      "lightning_authority"
+    ],
+    "spirit_arsenal": [
+      "spirit_arsenal",
+      "arsenal_guard",
+      "spirit_arsenal_authority",
+      "arsenal_blade_guard",
+      "arsenal_recall",
+      "arsenal_guided_volley",
+      "arsenal_pinning_lances",
+      "arsenal_blade_step",
+      "arsenal_parrying_constellation",
+      "arsenal_escort_blades",
+      "arsenal_thousandfold_phalanx",
+      "arsenal_citadel",
+      "arsenal_infinite_blade_dominion",
+      "arsenal_skyfall"
+    ],
+    "crystal": [
+      "crystal_1",
+      "crystal_2",
+      "crystal_authority"
+    ],
+    "kinetic": [
+      "kinetic_release",
+      "kinetic_brace",
+      "kinetic_authority"
+    ],
+    "earth": [
+      "earth_1",
+      "earth_2",
+      "earth_authority",
+      "earth_fault_line",
+      "earth_terraced_battlefield"
+    ]
+  },
+  "npcs": {
+    "creation": [
+      "creation_1",
+      "creation_2",
+      "monarch_creation_construct",
+      "monarch_creation_manifestation",
+      "monarch_creation_workshop"
+    ],
+    "poison": [
+      "poison_1",
+      "poison_2",
+      "poison_authority",
+      "monarch_plague_brood",
+      "monarch_plague_domain",
+      "monarch_plague_manifestation"
+    ],
+    "ice": [
+      "ice_1",
+      "ice_2",
+      "ice_authority",
+      "monarch_frost_domain",
+      "monarch_frost_manifestation"
+    ],
+    "devil": [
+      "devil_1",
+      "devil_2",
+      "devil_authority"
+    ],
+    "dragon": [
+      "dragon_1",
+      "dragon_2",
+      "dragon_authority"
+    ],
+    "elemental_body": [
+      "elemental_body_1",
+      "elemental_body_2",
+      "elemental_body_authority"
+    ],
+    "phoenix": [
+      "phoenix_1",
+      "phoenix_2",
+      "phoenix_authority"
+    ],
+    "saiyan": [
+      "saiyan_1",
+      "saiyan_2",
+      "saiyan_authority"
+    ],
+    "titan": [
+      "titan_1",
+      "titan_2",
+      "titan_authority"
+    ],
+    "barriers": [
+      "barriers_1",
+      "barriers_2",
+      "barriers_authority"
+    ],
+    "healing": [
+      "healing_1",
+      "healing_2",
+      "healing_authority"
+    ],
+    "intangibility": [
+      "intangibility_1",
+      "intangibility_2",
+      "intangibility_authority"
+    ],
+    "nullification": [
+      "nullification_1",
+      "nullification_2",
+      "nullification_authority"
+    ],
+    "purification": [
+      "purification_1",
+      "purification_2",
+      "purification_authority"
+    ],
+    "reflection": [
+      "reflection_1",
+      "reflection_2",
+      "reflection_authority"
+    ],
+    "reinforcement": [
+      "reinforcement_1",
+      "reinforcement_2",
+      "reinforcement_authority"
+    ],
+    "sealing": [
+      "sealing_1",
+      "sealing_2",
+      "sealing_authority"
+    ],
+    "adaptation": [
+      "adaptation_1",
+      "adaptation_2",
+      "monarch_evolution_manifestation",
+      "monarch_evolution_pack"
+    ],
+    "sans": [
+      "bone_barrage",
+      "shortcut",
+      "gaster_blaster",
+      "sans_blaster_wall",
+      "sans_twin_blasters",
+      "sans_quad_blasters",
+      "sans_crossfire",
+      "sans_blaster_barrage",
+      "sans_tracking_blasters",
+      "sans_blaster_shield",
+      "sans_counter_blaster",
+      "sans_orbital_blasters",
+      "sans_blaster_formation",
+      "sans_concentrated_judgment",
+      "sans_blaster_dome",
+      "sans_blaster_tunnel",
+      "sans_judgment_rain",
+      "sans_bone_spikes",
+      "sans_bone_wall",
+      "sans_bone_prison",
+      "sans_bone_wave",
+      "sans_bone_armor",
+      "sans_blue_bones",
+      "sans_bone_storm",
+      "sans_autonomous_bone_manipulation",
+      "sans_blue_soul",
+      "sans_soul_slam",
+      "sans_gravity_reversal",
+      "sans_soul_immobilization",
+      "sans_chain_shortcut",
+      "sans_emergency_shortcut",
+      "sans_instinctive_dodge",
+      "sans_karmic_retribution",
+      "sans_judgment_domain",
+      "sans_absolute_judgment",
+      "monarch_judgment_domain",
+      "monarch_judgment_manifestation"
+    ],
+    "destruction": [
+      "destruction_1",
+      "destruction_2",
+      "monarch_destruction_breath",
+      "monarch_destruction_manifestation"
+    ],
+    "necromancy": [
+      "necromancy_1",
+      "necromancy_2",
+      "monarch_shadow_manifestation",
+      "monarch_shadow_retinue"
+    ],
+    "super_strength": [
+      "super_strength_1",
+      "super_strength_2",
+      "super_strength_authority",
+      "monarch_iron_manifestation",
+      "monarch_iron_rebuke"
+    ],
+    "dimensional_manipulation": [
+      "dimensional_manipulation_1",
+      "dimensional_manipulation_2",
+      "monarch_void_domain",
+      "monarch_void_manifestation",
+      "monarch_void_route"
+    ],
+    "spirit_contract": [
+      "spirit_contract_1",
+      "spirit_contract_2",
+      "spirit_contract_authority"
+    ],
+    "ten_shadows": [
+      "ten_shadows_1",
+      "ten_shadows_2",
+      "ten_shadows_authority",
+      "ten_shadows_round_deer"
+    ],
+    "weapon_morphing": [
+      "weapon_morphing_1",
+      "weapon_morphing_2",
+      "weapon_morphing_authority"
+    ],
+    "weapon_projection": [
+      "weapon_projection_1",
+      "weapon_projection_2",
+      "weapon_projection_authority"
+    ],
+    "angel": [
+      "angel_1",
+      "angel_2",
+      "angel_authority"
+    ],
+    "beast_transformation": [
+      "beast_transformation_1",
+      "beast_transformation_2",
+      "beast_transformation_authority"
+    ],
+    "shrine": [
+      "shrine_1",
+      "shrine_2",
+      "shrine_authority"
+    ],
+    "beast_summoning": [
+      "beast_summoning_1",
+      "beast_summoning_2",
+      "beast_summoning_authority"
+    ],
+    "soul_manipulation": [
+      "soul_manipulation_1",
+      "soul_manipulation_2"
+    ],
+    "telepathy": [
+      "telepathy_1",
+      "telepathy_2",
+      "telepathy_authority"
+    ],
+    "puppet_master": [
+      "puppet_master_1",
+      "puppet_master_2",
+      "puppet_master_authority"
+    ],
+    "gate_of_babylon": [
+      "gate_of_babylon_1",
+      "gate_of_babylon_2",
+      "gate_of_babylon_authority",
+      "gate_of_babylon_crossfire_treasury",
+      "gate_of_babylon_golden_shutter",
+      "gate_of_babylon_kings_procession",
+      "gate_of_babylon_returned_armament",
+      "gate_of_babylon_royal_cover",
+      "gate_of_babylon_royal_treasury_dominion",
+      "gate_of_babylon_treasury_catalogue",
+      "gate_of_babylon_treasury_rain",
+      "gate_of_babylon_vault_rampart",
+      "gate_of_babylon_weapon_gate_net"
+    ],
+    "ability_theft": [
+      "ability_theft_1",
+      "ability_theft_2"
+    ],
+    "copy": [
+      "copy_1",
+      "copy_2"
+    ],
+    "cursed_energy": [
+      "cursed_energy_1",
+      "cursed_energy_2",
+      "cursed_energy_authority"
+    ],
+    "illusions": [
+      "illusions_1",
+      "illusions_2",
+      "illusions_authority"
+    ],
+    "mind_manipulation": [
+      "mind_manipulation_1",
+      "mind_manipulation_2",
+      "mind_manipulation_authority"
+    ],
+    "portals": [
+      "portals_1",
+      "portals_2",
+      "portals_authority"
+    ],
+    "telekinesis": [
+      "telekinesis_1",
+      "telekinesis_2",
+      "telekinesis_authority"
+    ],
+    "probability": [
+      "probability_1",
+      "probability_2"
+    ],
+    "reality": [
+      "reality_1",
+      "reality_2"
+    ],
+    "time": [
+      "time_1",
+      "time_2"
+    ],
+    "teleportation": [
+      "teleportation_1",
+      "teleportation_2",
+      "teleportation_authority"
+    ],
+    "nen": [
+      "nen_1",
+      "nen_2",
+      "nen_authority"
+    ],
+    "plasma": [
+      "plasma_1",
+      "plasma_2",
+      "plasma_authority"
+    ],
+    "gravity": [
+      "gravity_1",
+      "gravity_2"
+    ],
+    "limitless": [
+      "limitless_1",
+      "limitless_2"
+    ],
+    "magnetism": [
+      "magnetism_1",
+      "magnetism_2",
+      "magnetism_authority"
+    ],
+    "darkness": [
+      "darkness_1",
+      "darkness_2",
+      "darkness_authority"
+    ],
+    "divine_energy": [
+      "divine_energy_1",
+      "divine_energy_2"
+    ],
+    "ki": [
+      "ki_1",
+      "ki_2",
+      "ki_authority"
+    ],
+    "light": [
+      "light_1",
+      "light_2",
+      "light_authority"
+    ],
+    "super_speed": [
+      "super_speed_1",
+      "super_speed_2",
+      "super_speed_authority"
+    ],
+    "ultra_instinct": [
+      "ultra_instinct_1",
+      "ultra_instinct_2",
+      "ultra_instinct_authority"
+    ],
+    "vector_manipulation": [
+      "vector_manipulation_1",
+      "vector_manipulation_2"
+    ],
+    "absorption": [
+      "absorption_1",
+      "absorption_2",
+      "absorption_authority"
+    ],
+    "chakra": [
+      "chakra_1",
+      "chakra_2",
+      "chakra_authority"
+    ],
+    "bloodcraft": [
+      "bloodcraft_1",
+      "bloodcraft_2",
+      "bloodcraft_authority"
+    ],
+    "wind": [
+      "wind_1",
+      "wind_2",
+      "wind_authority"
+    ],
+    "regeneration": [
+      "regeneration_1",
+      "regeneration_2",
+      "regeneration_authority"
+    ],
+    "predator": [
+      "predator_1",
+      "predator_2",
+      "predator_authority"
+    ],
+    "water": [
+      "water_1",
+      "water_2",
+      "water_authority"
+    ],
+    "weather": [
+      "weather_1",
+      "weather_2",
+      "weather_authority"
+    ],
+    "lava": [
+      "lava_1",
+      "lava_2",
+      "lava_authority"
+    ],
+    "nature": [
+      "nature_1",
+      "nature_2",
+      "nature_authority"
+    ],
+    "fire": [
+      "fire_1",
+      "fire_2",
+      "fire_authority",
+      "fire_firebreak",
+      "fire_flame_jet",
+      "fire_flame_pillar",
+      "fire_ash_veil",
+      "fire_kindled_mark",
+      "fire_backdraft_counter",
+      "fire_warmth_transfer",
+      "fire_crown_of_embers",
+      "fire_controlled_firestorm",
+      "fire_primordial_flame"
+    ],
+    "lightning": [
+      "lightning_mantle",
+      "arc_lightning",
+      "lightning_authority"
+    ],
+    "crystal": [
+      "crystal_1",
+      "crystal_2",
+      "crystal_authority"
+    ],
+    "kinetic": [
+      "kinetic_release",
+      "kinetic_brace",
+      "kinetic_authority"
+    ],
+    "spirit_arsenal": [
+      "spirit_arsenal",
+      "arsenal_guard",
+      "spirit_arsenal_authority",
+      "arsenal_blade_guard",
+      "arsenal_recall",
+      "arsenal_guided_volley",
+      "arsenal_pinning_lances",
+      "arsenal_blade_step",
+      "arsenal_parrying_constellation",
+      "arsenal_escort_blades",
+      "arsenal_thousandfold_phalanx",
+      "arsenal_citadel",
+      "arsenal_infinite_blade_dominion",
+      "arsenal_skyfall"
+    ],
+    "earth": [
+      "earth_1",
+      "earth_2",
+      "earth_authority",
+      "earth_fault_line",
+      "earth_terraced_battlefield"
+    ]
+  },
+  "npc_authority_denied": [
+    "creation",
+    "adaptation",
+    "sans",
+    "destruction",
+    "necromancy",
+    "dimensional_manipulation",
+    "soul_manipulation",
+    "ability_theft",
+    "copy",
+    "probability",
+    "reality",
+    "time",
+    "gravity",
+    "limitless",
+    "divine_energy",
+    "vector_manipulation"
+  ],
+  "player_native_qualification_denied": {
+    "sans_absolute_dominion": "native true Authority qualification unavailable",
+    "sans_dimensional_shortcut": "native discovered route unavailable in fixture",
+    "sans_final_judgment": "native true Authority qualification unavailable",
+    "sans_gaster_armageddon": "native God qualification unavailable",
+    "sans_infinite_corridor": "native true Authority qualification unavailable"
+  },
+  "player_monarch_qualification_fixtures": {
+    "monarch_judgment_domain": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "judgment",
+      "native_unique_claim": true
+    },
+    "monarch_judgment_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "judgment",
+      "native_unique_claim": true
+    },
+    "monarch_creation_construct": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "creation",
+      "native_unique_claim": true
+    },
+    "monarch_creation_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "creation",
+      "native_unique_claim": true
+    },
+    "monarch_creation_workshop": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "creation",
+      "native_unique_claim": true
+    },
+    "monarch_void_domain": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "void",
+      "native_unique_claim": true
+    },
+    "monarch_void_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "void",
+      "native_unique_claim": true
+    },
+    "monarch_void_route": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "void",
+      "native_unique_claim": true
+    },
+    "monarch_frost_domain": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "frost",
+      "native_unique_claim": true
+    },
+    "monarch_frost_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "frost",
+      "native_unique_claim": true
+    },
+    "monarch_destruction_breath": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "destruction",
+      "native_unique_claim": true
+    },
+    "monarch_destruction_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "destruction",
+      "native_unique_claim": true
+    },
+    "monarch_evolution_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "evolution",
+      "native_unique_claim": true
+    },
+    "monarch_evolution_pack": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "evolution",
+      "native_unique_claim": true
+    },
+    "monarch_plague_brood": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "plague",
+      "native_unique_claim": true
+    },
+    "monarch_plague_domain": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "plague",
+      "native_unique_claim": true
+    },
+    "monarch_plague_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "plague",
+      "native_unique_claim": true
+    },
+    "monarch_iron_manifestation": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "iron_body",
+      "native_unique_claim": true
+    },
+    "monarch_iron_rebuke": {
+      "setup": "synthetic_earned_state",
+      "restores_original_native_state": true,
+      "progression_playthrough": false,
+      "native_selection_committed": true,
+      "monarch_id": "iron_body",
+      "native_unique_claim": true
+    }
+  },
+  "player_lineage_fixtures": {
+    "monarch_judgment_domain": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_judgment_discipline",
+        "monarch_judgment_guard",
+        "monarch_judgment_verdict"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "judgment",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_judgment_manifestation": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_judgment_discipline",
+        "monarch_judgment_guard",
+        "monarch_judgment_verdict"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "judgment",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_destruction_breath": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_destruction_heart",
+        "monarch_destruction_legion",
+        "monarch_destruction_vanguard"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "destruction",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_destruction_manifestation": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_destruction_heart",
+        "monarch_destruction_legion",
+        "monarch_destruction_vanguard"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "destruction",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_evolution_manifestation": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_evolution_carapace",
+        "monarch_evolution_lineage",
+        "monarch_evolution_predator"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "evolution",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_evolution_pack": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_evolution_carapace",
+        "monarch_evolution_lineage",
+        "monarch_evolution_predator"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "evolution",
+      "original_portfolio_restored_on_close": true
+    }
+  },
+  "npc_lineage_fixtures": {
+    "monarch_evolution_manifestation": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_evolution_carapace",
+        "monarch_evolution_lineage",
+        "monarch_evolution_predator"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "evolution",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_evolution_pack": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_evolution_carapace",
+        "monarch_evolution_lineage",
+        "monarch_evolution_predator"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "evolution",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_judgment_domain": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_judgment_discipline",
+        "monarch_judgment_guard",
+        "monarch_judgment_verdict"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "judgment",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_judgment_manifestation": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_judgment_discipline",
+        "monarch_judgment_guard",
+        "monarch_judgment_verdict"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "judgment",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_destruction_breath": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_destruction_heart",
+        "monarch_destruction_legion",
+        "monarch_destruction_vanguard"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "destruction",
+      "original_portfolio_restored_on_close": true
+    },
+    "monarch_destruction_manifestation": {
+      "setup": "synthetic_earned_certificates",
+      "authenticated_identity": true,
+      "certificate_ids": [
+        "monarch_destruction_heart",
+        "monarch_destruction_legion",
+        "monarch_destruction_vanguard"
+      ],
+      "progression_playthrough": false,
+      "monarch_id": "destruction",
+      "original_portfolio_restored_on_close": true
+    }
+  },
+  "player_material_fixtures": {
+    "monarch_creation_construct": {
+      "native_inventory_owner": "player_inventory",
+      "setup": "controlled_initial_materials",
+      "initial_iron_ingots": 3,
+      "spent_iron_ingots": 2,
+      "remaining_iron_ingots": 1,
+      "no_refill_during_cast": true,
+      "natural_procurement_playthrough": false
+    },
+    "monarch_creation_workshop": {
+      "native_inventory_owner": "player_inventory",
+      "setup": "controlled_initial_materials",
+      "initial_iron_ingots": 3,
+      "spent_iron_ingots": 1,
+      "remaining_iron_ingots": 2,
+      "no_refill_during_cast": true,
+      "natural_procurement_playthrough": false
+    }
+  },
+  "npc_material_fixtures": {
+    "monarch_creation_construct": {
+      "native_inventory_owner": "hunter_commerce",
+      "setup": "controlled_initial_materials",
+      "initial_iron_ingots": 3,
+      "spent_iron_ingots": 2,
+      "remaining_iron_ingots": 1,
+      "no_refill_during_cast": true,
+      "natural_procurement_playthrough": false
+    },
+    "monarch_creation_workshop": {
+      "native_inventory_owner": "hunter_commerce",
+      "setup": "controlled_initial_materials",
+      "initial_iron_ingots": 3,
+      "spent_iron_ingots": 1,
+      "remaining_iron_ingots": 2,
+      "no_refill_during_cast": true,
+      "natural_procurement_playthrough": false
+    }
+  },
+  "player_route_fixtures": {
+    "monarch_void_route": {
+      "scope": "paid_owned_endpoint_placement",
+      "travel_playthrough": false,
+      "prior_owned_routes_restored_on_close": true,
+      "recorded_current_position": true,
+      "new_owned_endpoints": 1
+    }
+  },
+  "npc_route_fixtures": {
+    "monarch_void_route": {
+      "scope": "paid_owned_endpoint_placement",
+      "travel_playthrough": false,
+      "prior_owned_routes_restored_on_close": true,
+      "recorded_current_position": true,
+      "new_owned_endpoints": 1
+    }
+  },
+  "npc_only_capabilities": {
+    "monarch_shadow_manifestation": {
+      "native_player_owner": "sololeveling:ashborn",
+      "actor_scope": "npc_only"
+    },
+    "monarch_shadow_retinue": {
+      "native_player_owner": "sololeveling:ashborn",
+      "actor_scope": "npc_only"
+    }
+  }
+}

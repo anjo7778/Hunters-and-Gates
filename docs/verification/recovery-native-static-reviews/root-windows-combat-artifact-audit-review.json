@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "decision": "approved_for_read_only_existing_artifact_authentication",
+  "tree": {
+    "base": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+    "tree": "59f488db1c4945b4104307047665bba4255f7123",
+    "base_files": 5776,
+    "files": 5777,
+    "changed": [
+      {
+        "path": ".github/workflows/food-credits-npc-windows-combat-artifact-audit.yml",
+        "sha": "2c0695b36649248496ed93765b107acc7366e71b"
+      }
+    ],
+    "removed": []
+  },
+  "workflow": "2c0695b36649248496ed93765b107acc7366e71b",
+  "program": "0d86391ad40f26894ea766f5ffa969d5177cabed",
+  "checks": [
+    "Full5777-file tree has exactly one diagnostic workflow addition.",
+    "Embedded Python bound to exact reviewed bytes; original security/source parsing/verification helper prefix unchanged from authenticated eedf audit.",
+    "Exact original aa2 source/tree/run/attempt/Windows failed native and strict cases required; same original observation source hashes and byte limits.",
+    "API token only goes to authenticated api.github.com; signed redirects omit it. ZIP traversal/type/expanded-size limits retained.",
+    "Original full source inventories and pin records are rehashed; retained class hashes compared while class bytes remain explicitly absent.",
+    "Only two unchanged original observer steps replay; no native game/Gradle/strict custody CLI or replacement custody receipts.",
+    "Original source/fresh-world/instance bound raw spawn and entrant values logged within64/32KiB;32KiB summary and8minute audit job remain bounded."
+  ],
+  "native_execution_performed": false,
+  "local_program_execution_performed": false
+}

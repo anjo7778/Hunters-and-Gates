@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "kind": "read_only_phase4_boarding_impact_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "combined_source": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+  "combined_source_tree": "633c17c9c30366b26fc8133308a2b46b0cc8bcda",
+  "reviewed_working_tree": "7e01ec3bae412670fc0a725f9fea491aeb8ab607",
+  "phase4_pr_head": "8c67af3cf22750c44ac3f7c571f57cfcc20d9a42",
+  "production_candidate": "65d923ce7fd6adbd67a650cd611aa0bcd96c400c",
+  "production_parent": "3961cecabd230b45432d58e2836b16fb8a6d1f77",
+  "production_tree": "72f5111a25ed62df60c7a827cce2dbb95898a807",
+  "diagnostic_candidate": "99ecb067c0a97b97a584f575ce05d7f7e49fd158",
+  "diagnostic_tree": "0545f10e9def6b7f393fad26ac8af5dbbfdd30b8",
+  "exact_65d_change_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "production_candidate_blob": "c78365de21774ea465de8c541019fcf2f63ece35",
+      "combined_2abc_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8",
+      "current_working_blob": "6526b368a431263c70acfcdd81408414da867c90"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+      "production_candidate_blob": "99600a01cc8d13634f51f2ed4f43ae3cec23ca44",
+      "combined_2abc_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "current_working_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeMountRevocation.java",
+      "production_candidate_blob": "38462756d9786c1fe2e73556e6f1768232d18051",
+      "combined_2abc_blob": null,
+      "current_working_blob": null
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClientClock.java",
+      "production_candidate_blob": "248ee2de1f991618088d98da6075adc36267a6c6",
+      "combined_2abc_blob": "2c5396eae171aa866233415af5baae5d4ffc34b1",
+      "current_working_blob": "2c5396eae171aa866233415af5baae5d4ffc34b1"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java",
+      "production_candidate_blob": "b9be6ffae6c5997824d01e643d895f432abbd769",
+      "combined_2abc_blob": "15587756fc00671e14f5510018c749f076b7b2f5",
+      "current_working_blob": "15587756fc00671e14f5510018c749f076b7b2f5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java",
+      "production_candidate_blob": "76e8abb7fc1bc643b2422647623acca755c2dcce",
+      "combined_2abc_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202",
+      "current_working_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientBoardingMixin.java",
+      "production_candidate_blob": "3010fad8e001083c9c93fe3e4393979ba2c46c61",
+      "combined_2abc_blob": null,
+      "current_working_blob": null
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java",
+      "production_candidate_blob": "ad7f1a4496c4ce218a542e6827afdef73b295d74",
+      "combined_2abc_blob": "1eecc9c5427dac0259201e81a7f231ae286212b2",
+      "current_working_blob": "1eecc9c5427dac0259201e81a7f231ae286212b2"
+    },
+    {
+      "path": "addon/src/main/resources/huntersgates.transport.mixins.json",
+      "production_candidate_blob": "75cce2afba8540d1aa5c2862f015f15ddb9cd7bd",
+      "combined_2abc_blob": "fd20b5a9708895a95b427c21355733dbeeba240b",
+      "current_working_blob": "fd20b5a9708895a95b427c21355733dbeeba240b"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/transport/service/NativeMountRevocationTest.java",
+      "production_candidate_blob": "347249e4a76f8cc1421f95873d0e28f7c6c84276",
+      "combined_2abc_blob": null,
+      "current_working_blob": null
+    }
+  ],
+  "unchanged_native_core_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrNativeAdapter.java",
+      "base": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c",
+      "candidate": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c",
+      "working": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+      "base": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2",
+      "candidate": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2",
+      "working": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "base": "b1823388e5524b55be4f74c8c9543b0cd523e34d",
+      "candidate": "b1823388e5524b55be4f74c8c9543b0cd523e34d",
+      "working": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "base": "e181532bbf909b08ba305702571b2380f7ebc0ed",
+      "candidate": "e181532bbf909b08ba305702571b2380f7ebc0ed",
+      "working": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClock.java",
+      "base": "20ab0cb6cb42a9eb74b2361e607f112ed4cdfdf2",
+      "candidate": "20ab0cb6cb42a9eb74b2361e607f112ed4cdfdf2",
+      "working": "20ab0cb6cb42a9eb74b2361e607f112ed4cdfdf2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrPassengerPacketMixin.java",
+      "base": "1ecaab79114e9671fc0f0f407baf9e2798333c62",
+      "candidate": "1ecaab79114e9671fc0f0f407baf9e2798333c62",
+      "working": "1ecaab79114e9671fc0f0f407baf9e2798333c62"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrPlayerTickMixin.java",
+      "base": "7f9b54273cf64435e157ddf735eb360129ea6652",
+      "candidate": "7f9b54273cf64435e157ddf735eb360129ea6652",
+      "working": "7f9b54273cf64435e157ddf735eb360129ea6652"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrServerClockMixin.java",
+      "base": "97c8c68ce78bc3e0a281d693ac2dcc9eec698cda",
+      "candidate": "97c8c68ce78bc3e0a281d693ac2dcc9eec698cda",
+      "working": "97c8c68ce78bc3e0a281d693ac2dcc9eec698cda"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientVehicleClockMixin.java",
+      "base": "c5d112add9e2985b55daa30a20573bb974a4ec7a",
+      "candidate": "c5d112add9e2985b55daa30a20573bb974a4ec7a",
+      "working": "c5d112add9e2985b55daa30a20573bb974a4ec7a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrTrainDepartureMixin.java",
+      "base": "37882433184370d1d3062eaaa6af1d47201778d5",
+      "candidate": "37882433184370d1d3062eaaa6af1d47201778d5",
+      "working": "37882433184370d1d3062eaaa6af1d47201778d5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrMixinPlugin.java",
+      "base": "062416a3f4e8bbc1cd4f440a65ce8b4bda37ec4c",
+      "candidate": "062416a3f4e8bbc1cd4f440a65ce8b4bda37ec4c",
+      "working": "062416a3f4e8bbc1cd4f440a65ce8b4bda37ec4c"
+    }
+  ],
+  "conclusions": [
+    "Six existing production/resource files and two new production classes implement a separate initial-entry/rejection protocol; these changes are absent from both combined source and working tree.",
+    "MtrTicketGuard.allowPacket admission and exit implementation are unchanged; reject path now qualifies native rider ownership and proximity, separates rejection from normal disembark, preserves unrelated registered riders, and issues a current-authoritative-position protocol when no legitimate exit occurs.",
+    "The initial-entry wrapper delegates native startRiding exactly once, then invokes native sendUpdate(false) only for a newly established same nonzero vehicle while the native clock session is present; the exact client runtime path remains unqualified by JVM/headless server claims alone.",
+    "Same-vehicle monotonic 3-second remount suppression is connection/world reset and incoming rejection is bound to actual connection and current dimension.",
+    "99ec is a workflow-only prelaunch compilation step outside the existing 78-minute process command; it changes no timetable or native movement.",
+    "AIR boarding/timetable observer and NativeTimetableBound blobs are identical between candidate and combined source; earlier broader timing work is not a new prerequisite for the isolated boarding fix.",
+    "Candidate broader transport service differences would remove combined Credits labels, refund settlement and revision-exhaustion safeguards; do not replace broader Phase4 files/tree.",
+    "Current working native holder and transit/pose helpers include additional owned diagnostics and the separately qualified journey work; any later deliberate adoption requires semantic merge of the train assertions and preservation of these newer changes.",
+    "Our original successful 178011 journey does not establish first-entry or denied/foreign-rider cleanup behavior."
+  ],
+  "qualification": {
+    "directly_authenticated": {
+      "run": 47337856048,
+      "job": 145057739496,
+      "head": "99ecb067c0a97b97a584f575ce05d7f7e49fd158",
+      "event": "workflow_dispatch",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "prelaunch": "success",
+      "original_complete_journey": "in_progress"
+    },
+    "pr52_reported_not_independently_replayed": {
+      "compile": "all four source sets",
+      "jvm_tests": 957,
+      "native_train": "passed rejection packet/current-position/no-free-travel/unrelated registry preservation",
+      "local_charter": "6dbb404a running, no pass",
+      "original_reproduction": "9d10c50 paid rejection/client-only ride/void fall; intentionally stopped, not pass"
+    },
+    "limits": [
+      "Reproduction shorthand 9d10c50 did not resolve through the public commit API; no original repro artifact or exact source was independently authenticated in this review.",
+      "The new native regression tests the actual server-side rejection packet path but not the client-only startRiding/sendUpdate hook or complete charter end-to-end path.",
+      "No full combined acceptance, publication or activation follows from the focused claims or running complete-travel job."
+    ]
+  },
+  "constraints": {
+    "source_edits": false,
+    "ref_updates": false,
+    "workflow_mutation": false,
+    "test_launch": false,
+    "downloads_or_local_replay": false,
+    "publication_coordination": "separate"
+  },
+  "exact_method_checks": {
+    "allowPacket_identical": true,
+    "exit_identical": true
+  }
+}

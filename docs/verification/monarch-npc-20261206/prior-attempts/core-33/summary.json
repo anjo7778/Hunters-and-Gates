@@ -1,0 +1,30 @@
+{
+  "profile": "core",
+  "exit": 1,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429",
+  "source_commit": "a711a8853df085803e0414ed08e9fcfa757eb742",
+  "source_digest": "a567f0749221136d72f98fa733338b21b2dfc7b43aeab6fe14fcd38066de657c",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "passed": false,
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "2048",
+    "HG_GRADLE_HEAP_MIB": "768",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "2"
+  },
+  "native_gc_summary": {
+    "collections_with_heap_summary": 627,
+    "out_of_memory_logged": false,
+    "sha256": "52043ff9380703f5483f46b54b48909c5b96a56b8c6bd09ac197f694f949c0af",
+    "max_before_collection_mib": 2048.0,
+    "max_after_collection_mib": 2048.0,
+    "maximum_reported_heap_capacity_mib": 2048.0
+  },
+  "verification_error": "Missing fresh native receipt: gametest-results.xml"
+}

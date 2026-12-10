@@ -1,0 +1,1955 @@
+{
+  "schema": 1,
+  "kind": "food_credits_native_followup_index",
+  "recorded_at_utc": "2026-12-04T18:09:04Z",
+  "fidelity": "Newly assembled from retained authenticated results, tool memory and the published diagnostic source trees. This is not a byte-for-byte recovery of the unavailable earlier local history JSON.",
+  "base": {
+    "head": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+    "tree": "633c17c9c30366b26fc8133308a2b46b0cc8bcda",
+    "required_gates": 28,
+    "succeeded": 22,
+    "failed": 6,
+    "accepted": false,
+    "merged": false,
+    "published": false,
+    "activated": false
+  },
+  "principles": [
+    "Every focused result applies only to its recorded source.",
+    "Original native predicates, gameplay limits and strict verifiers remain required.",
+    "A future combined source needs all 28 original required jobs freshly successful.",
+    "No source in this index authenticates a published or installed alpha.4."
+  ],
+  "runs": [
+    {
+      "subject": "NPC bounded clearance with native combat",
+      "source": "2c403b89fae9a01723be8f43074e160f9bdfd439",
+      "run": 47308588743,
+      "outcome": "both_original_custody_cases_failed",
+      "jobs": [
+        {
+          "id": 144957820642,
+          "artifact": 15827428705,
+          "provider": "linux"
+        },
+        {
+          "id": 144957821075,
+          "artifact": 15827413939,
+          "provider": "windows"
+        }
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47308588743"
+    },
+    {
+      "subject": "NPC actual native damage observation",
+      "source": "20e7fbaaace8279bd223fb03d8eed453b2c2b592",
+      "run": 47312413035,
+      "job": 144970830239,
+      "outcome": "original_custody_case_failed",
+      "artifact": {
+        "id": 15829568173,
+        "bytes": 637710,
+        "sha256": "4f397a5a7d96085553bda8448c867f406d84d9ca5c9e186f9ea0d54ccae6aaab"
+      },
+      "facts": {
+        "actual_post_damage_events": 262,
+        "targets": 14,
+        "alive_targets": 13
+      },
+      "limits": [
+        "Digest recovered from original GitHub artifact metadata after workspace loss; prior local independent download/authentication remains recorded in retained context."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47312413035"
+    },
+    {
+      "subject": "NPC three original companions restored",
+      "source": "1a21f2cccc90a5a82257a3b309d23b3668c29396",
+      "run": 47316238600,
+      "outcome": "both_original_custody_cases_failed",
+      "jobs": [
+        {
+          "id": 144983916085,
+          "artifact": 15831229367,
+          "provider": "linux"
+        },
+        {
+          "id": 144983916202,
+          "artifact": 15831940623,
+          "provider": "windows"
+        }
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47316238600"
+    },
+    {
+      "subject": "NPC six surviving public companions restored",
+      "source": "e2c09d8334a04125ec740811ee6b1b8103ca2f7d",
+      "run": 47318877071,
+      "outcome": "both_original_custody_cases_failed",
+      "jobs": [
+        {
+          "id": 144992888679,
+          "provider": "linux",
+          "artifact": {
+            "id": 15832308986,
+            "bytes": 641139,
+            "sha256": "dd74e33b8cd6c6cacc1e202d10a631fae0451eaa593d6b0f1a68daa257e5c750"
+          }
+        },
+        {
+          "id": 144992889104,
+          "provider": "windows",
+          "artifact": {
+            "id": 15831743686,
+            "bytes": 642568,
+            "sha256": "c9574fb27a3c87da320af2e6816a19fc0dc80fd1b6b411645af17cbdf8384e6f"
+          }
+        }
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47318877071"
+    },
+    {
+      "subject": "NPC entrant provenance diagnostic",
+      "source": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+      "tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+      "run": 47325138205,
+      "outcome": "both_original_cases_failed",
+      "jobs": [
+        {
+          "id": 145014237657,
+          "provider": "linux",
+          "failure_stage": "original_altar_interaction_before_discovery",
+          "artifact": {
+            "id": 15836447676,
+            "bytes": 627092,
+            "sha256": "dc52a391d6095a011f999f3d68769af28a85fde34c14029aec38179b917597a6"
+          }
+        },
+        {
+          "id": 145014237172,
+          "provider": "windows",
+          "failure_stage": "original_4000_tick_custody_limit",
+          "artifact": {
+            "id": 15836394478,
+            "bytes": 643083,
+            "sha256": "ede9b03d509c2d988639482a286017c35da581c289ceb1a41788086fb0748662"
+          }
+        }
+      ],
+      "recovery_directory": "recovery-02934",
+      "notes": [
+        "Windows made zero assisted attacks: the added guard rejected temporary tracked-list absence and untagged native ability summons.",
+        "Native encounter completion clears tracking; the default keep-floor rule can retain living originally tagged mobs. Actual run rule value was not retained.",
+        "The original altar's dynamic AABB differs from its cached eye point. All 27 retained candidate eyes were within the boss AABB; historical 12 block-ray hit details were not retained."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47325138205"
+    },
+    {
+      "subject": "Osteoforge isolated original mastery case",
+      "source": "6a2554a9196c723b2be4be3460a7a470c261a623",
+      "run": 47309526265,
+      "job": 144960999741,
+      "outcome": "pass",
+      "artifact": {
+        "id": 15828566947,
+        "bytes": 331911,
+        "sha256": "9ee85be69f3a905f058d5c828ebd83415f17981c42399af841617d65089892e0"
+      },
+      "notes": [
+        "Two actual native damage events produced one original mastery outcome.",
+        "Historical failing conjunct remains unknown."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47309526265"
+    },
+    {
+      "subject": "Osteoforge full native-modern profile",
+      "source": "443f08fc038b819b36dd8dda64f96e53dfaac0fb",
+      "run": 47311608782,
+      "job": 144968119958,
+      "outcome": "pass",
+      "cases": 1120,
+      "artifact": {
+        "id": 15830041172,
+        "bytes": 404941,
+        "sha256": "9a81a7793cbd59c678eebb9fe4fbfbb8ea1a73ba289e9270c596de4376522e1a"
+      },
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47311608782"
+    },
+    {
+      "subject": "Original rendered ferry with actual native pose observation",
+      "source": "797725ebfa3e63d5088d7cffdac3613713dd1c7e",
+      "run": 47309607615,
+      "job": 144961271589,
+      "outcome": "pass",
+      "checks": 179,
+      "captures": 9,
+      "personally_reviewed_original_images": 3,
+      "artifact": {
+        "id": 15829002970,
+        "bytes": 3002100,
+        "sha256": "0c7e8dcaa9f3dc725861fbc9fdee6726a63b2ed74ec5dee7edb9051b9eb845c8"
+      },
+      "notes": [
+        "Two paid original journeys, original 24-second pause and same-world save/reopen passed.",
+        "All nine capture hashes verified. Historical drowning causality remains unknown."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47309607615"
+    },
+    {
+      "subject": "Original full legacy aircraft observation",
+      "source": "423730037b2be54a4918c34c89f76c3ba179fdcd",
+      "run": 47309748950,
+      "job": 144961758555,
+      "outcome": "full_suite_failed_arsenal",
+      "cases": 1122,
+      "airplane_roundtrip_tick": 3719,
+      "artifact": {
+        "id": 15829113563,
+        "bytes": 398564,
+        "sha256": "4d2fdc9cc0de6b9601081fde71bc999543fd816f7d50a27d14abb763f59ac2a1"
+      },
+      "notes": [
+        "Original aircraft round trip passed; original Arsenal cast-cost assertion failed.",
+        "Strict preserved-wallet verifier was not a whole-profile pass."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47309748950"
+    },
+    {
+      "subject": "Original full legacy Arsenal actual-call observation",
+      "source": "2dffc3c1b28e068f2f6bd15a599811d44937a262",
+      "run": 47316124750,
+      "job": 144983523124,
+      "outcome": "full_suite_failed_treasury_rain",
+      "cases": 1122,
+      "arsenal_casts_passed": 42,
+      "artifact": {
+        "id": 15831871845,
+        "bytes": 405153,
+        "sha256": "95950b8f6199e7df15ed3c0843b06bd94cb862d0a85672a60f84d4711588bb0a"
+      },
+      "notes": [
+        "Rain reported zero actual controller hits, target health loss and all channels retired. That terminal state does not identify the damage writer or retirement cause."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47316124750"
+    },
+    {
+      "subject": "Original full legacy Rain actual damage and retirement observation",
+      "source": "144d9335d152a938d8c1fbe82a306f029887f500",
+      "run": 47321564925,
+      "job": 145002084344,
+      "outcome": "full_suite_failed_first_trial_arsenal",
+      "cases": 1122,
+      "artifact": {
+        "id": 15836331969,
+        "bytes": 402740,
+        "sha256": "a9c5a8a78d6e4c95c0f22674a7f84eb015996302bbf95c0dcaed213065c4ae65"
+      },
+      "notes": [
+        "Rain passed with actual Mage hit at controller age33: incoming9, Post8.856; native controller discarded age36 after channels retired.",
+        "All42 Arsenal casts passed. Original First Trial objective failed; its 15.283204 terminal health is the player health, not duelist health.",
+        "Historical First Trial first-ready time, duelist HP and casting return sequence were not retained."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47321564925"
+    },
+    {
+      "subject": "Original complete rendered transport journeys with TRAIN coherence",
+      "source": "17801151356457721a21fdf37fe162fc7c46aca2",
+      "tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+      "run": 47315092034,
+      "job": 144979963526,
+      "outcome": "pass",
+      "checks": 1376,
+      "captures": 58,
+      "personally_reviewed_original_images": 5,
+      "artifact": {
+        "id": 15837606738,
+        "bytes": 17966282,
+        "sha256": "d1606032ff12d1546e91bb65e8673afd3bc06813c467341b69e70420da2c7dde"
+      },
+      "result_sha256": "ff3482eab1fbfb9db91974c870d79ffab92a63391ef175821643b42130d13fb9",
+      "recovery_directory": "recovery-178011",
+      "notes": [
+        "Unchanged strict verifier independently replayed before executor loss; all58capture hashes verified.",
+        "Seven passenger journeys, six train/metro/air legs, six owned road vehicles, three private aircraft and two piloted flights completed with original identity/save checks.",
+        "Five original root-reviewed PNGs are recorded in root-visual-review.json. Other53were hash verified, not personally visually reviewed."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47315092034"
+    },
+    {
+      "subject": "Reviewed full legacy room and projectile preconditions",
+      "source": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+      "tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+      "parent": "144d9335d152a938d8c1fbe82a306f029887f500",
+      "run": 47331275426,
+      "job": 145035231102,
+      "outcome": "full_suite_failed_original_airplane_return",
+      "notes": [
+        "First Trial passed in 1.242 seconds: 42 native dependencies, 491 callbacks, 490 ready callbacks and one zero-tick wait. All 29 native combo requests were accepted; 27 Post events reduced the original 520-HP duelist to zero through actual original-player native damage.",
+        "Rain passed with the elevated original target: actor Y=-58 and target Y=-52. The actual native hit occurred at controller age 30; target health was 491.144 and controller hits were one at age 35. All channels retired, with zero observer errors.",
+        "All 42 Arsenal casts passed in 25.841 seconds with zero observer errors.",
+        "The sole AIRPLANE return failure took 12.786 seconds: stage 2, depot SUCCESSFUL/30/sidings1, progress 1212001.5..1214616.4966615124, destination=true, returned=false, airborne=true. This source contains no detailed 423 aircraft observer; no failed-return conjunct cause is inferred.",
+        "The actual original ZIP was independently downloaded and hashed by a read-only hosted audit. All 3,671 retained source files and 25 pins were authenticated. The 3,386 compiled hash records were retained, but class bytes were unavailable for separate rehashing.",
+        "Root independently retrieved the original bounded audit job log and checked its SHA-256 against the saved binding. Exact summary values matched.",
+        "The original whole-suite and wallet verifiers correctly reject the AIR failure. No full-scene or future-source acceptance is claimed.",
+        "The final observer metadata compiled and the actual First Trial receipt validated in the hosted native run. No local post-outage compilation is claimed."
+      ],
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47331275426",
+      "cases": 1122,
+      "issue_cases": 1,
+      "artifact": {
+        "id": 15841600805,
+        "bytes": 406438,
+        "sha256": "d80ce9381ed679840c456635f0a3f865fe5b920114a3d281c5e4571da54d7df5"
+      },
+      "audit": {
+        "source": "d119a01af4d8029de8041b76e1893b1d90efacaa",
+        "run": 47334104418,
+        "job": 145044933440,
+        "authentication": "passed",
+        "original_whole_suite_replay": "failed",
+        "original_strict_legacy_replay": "failed",
+        "native_execution_performed": false,
+        "summary_blob": "8e56eedf2487726d7c5817540f231eed5db4fd6b"
+      }
+    },
+    {
+      "subject": "Original NPC native body selection and witnessed native add provenance",
+      "source": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+      "tree": "1947a876895d4555cd89f3130e8e175533cd9a1f",
+      "parent": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+      "workflow_blob": "62419e02a316fd550bc45e60739531ab732e244f",
+      "run": 47339196601,
+      "jobs": {
+        "windows": 145062339695,
+        "ubuntu": 145062340123
+      },
+      "outcome": "both_original_native_acquisition_cases_failed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47339196601",
+      "notes": [
+        "Both providers passed 20 evidence-schema tests and compiled/executed the original native acquisition, but failed stage 4 at the unchanged finite combat bound. Original boss health remained 5672.8/5672.8, with 0 attacks/hits/damage and 10 altar strikes; custody/entrant phase 5 was not reached.",
+        "At each first complete unavailable altar scan there were 2 live/ready altars and 98 positions: 18 outside native reach, 48 invalid candidate bodies and 32 rejected full swept volumes, with 0 native ray pairs. These are first-snapshot observations, not retained counters for every later scan.",
+        "Both terminal observations retained 4986 unavailable scans, 0 recoveries and 3 outward stand-off moves. Their maximum player movement was 4m; separate finder movement was honestly recorded.",
+        "The original first snapshot recorded boss noAI=true. Its later AI state and the specific colliding block/shape were not retained; no such cause is invented.",
+        "Actual native insertion observations were healthy: Ubuntu 11 successful adds up to depth 3, Windows 3 successful adds at depth 1, no false/throws/observer errors, and 0 eligibility lookups. This validates observation, not post-boss acquisition.",
+        "Read-only hosted audits authenticated actual original ZIPs, 3666 diagnostic and 3054 native selected source files per provider, 25 pin records and 3390 consistent compiled hash records. Compiled class bytes were absent and not independently rehashed.",
+        "Unchanged verify_run(run_dir,None) correctly rejected both failed native cases. Exact source-derived observer replay matched original hosted outcomes: spawn provenance passed; collection, companion and entrant checks rejected missing later-stage receipts.",
+        "Root independently retrieved both bounded audit logs and summaries; their original source/job/artifact and failure records are retained. No native retry or passing subcase substitution occurred."
+      ],
+      "artifacts": {
+        "ubuntu": {
+          "id": 15844065869,
+          "name": "food-credits-native-npc-ubuntu-latest-ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+          "bytes": 632082,
+          "official_digest": "sha256:47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021",
+          "actual_sha256": "47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021"
+        },
+        "windows": {
+          "id": 15844291982,
+          "name": "food-credits-native-npc-windows-latest-ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+          "bytes": 632081,
+          "official_digest": "sha256:b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff",
+          "actual_sha256": "b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff"
+        }
+      },
+      "audit": {
+        "source": "8e4f2b0eea607adbbf2909fa839a9f5e9b5ec4f3",
+        "tree": "ed84c0655557743a1863743704028f03c72468f0",
+        "run": 47341477822,
+        "jobs": {
+          "windows": 145070163314,
+          "ubuntu": 145070163912
+        },
+        "authentication": "passed_both",
+        "receipt_replay": "rejected_both",
+        "full_strict_cli_replayed": false,
+        "compiled_class_bytes_rehashed": false,
+        "native_execution_performed": false
+      }
+    },
+    {
+      "subject": "Original NPC supported-ground route",
+      "source": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+      "tree": "fb781729fca7faa456ac4d16c55ec5958831973f",
+      "parent": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+      "workflow_blob": "5b6ff3dc46042af30823efe8c81998b29efac276",
+      "run": 47347091041,
+      "jobs": {
+        "windows": 145089510603,
+        "ubuntu": 145089511105
+      },
+      "outcome": "both_original_native_acquisition_and_strict_custody_cases_failed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47347091041",
+      "artifacts": {
+        "windows": {
+          "id": 15849435780,
+          "name": "food-credits-native-npc-windows-latest-a9293fa34a5ccb7d02faf9f5911c556998288463",
+          "bytes": 634407,
+          "official_digest": "sha256:de470797435f1dbf3a02bd51bf3f7e030686b509dbf73445d458cd4b1944437e",
+          "actual_sha256": "de470797435f1dbf3a02bd51bf3f7e030686b509dbf73445d458cd4b1944437e"
+        },
+        "ubuntu": {
+          "id": 15849625152,
+          "name": "food-credits-native-npc-ubuntu-latest-a9293fa34a5ccb7d02faf9f5911c556998288463",
+          "bytes": 634233,
+          "official_digest": "sha256:b4668525e5bda070d1d5e529470fec2a23410717e2b0bdfbf0d22e2dd6fb8d75",
+          "actual_sha256": "b4668525e5bda070d1d5e529470fec2a23410717e2b0bdfbf0d22e2dd6fb8d75"
+        }
+      },
+      "notes": [
+        "Both providers passed the original 20 evidence-schema and separate 12 route controls, then failed the unchanged finite native combat bound at stage 4 with no boss damage.",
+        "Each original player completed one 0.75 m downward projection. Windows made 471 plans and Ubuntu 486; maximum search size stayed one node, zero edges and eight neighbor probes.",
+        "Source review found a concrete support-envelope error: an optional one-metre lower query at minimum 96 began 95.999999 and the room-readiness floor rejected 95 below the original room minimum 96. The reviewed successor intersects only that query envelope with original room bounds; full standing/swept-body and native selection guards remain.",
+        "Both read-only audits authenticated actual original ZIPs, 3,668 diagnostic and 3,054 native-source records, 25 pin records and 3,394 agreeing class-hash records. Original compiled class bytes are absent.",
+        "Original source/marker-bound route diagnostic parsing passed. Original route require-complete and verify_run(run_dir,None) rejected the failed stage 4 acquisition; only spawn-provenance observer replay passed. No native acceptance is inferred."
+      ],
+      "audit": {
+        "source": "bf395fa6492b309c856947c244ddf1dc47c2bf92",
+        "tree": "40bc802c885ffa4002c9f68c0ff96b4ea83f3a9a",
+        "run": 47349843430,
+        "jobs": {
+          "windows": 145099069565,
+          "ubuntu": 145099070155
+        },
+        "authentication": "passed_both",
+        "receipt_replay": "rejected_both",
+        "native_execution_performed": false,
+        "full_strict_cli_replayed": false,
+        "compiled_class_bytes_rehashed": false,
+        "summary_blobs": {
+          "windows": "ec9d8f761ff7d038e84b3a2967df50ba0cacd769",
+          "ubuntu": "840f5198c141917678b01261f9977ef14c936af3"
+        },
+        "root_independent_authentication": {
+          "both_completed_audit_job_logs_retrieved": true,
+          "unique_bounded_json_records_match_durable_summaries": true,
+          "decoded_log_bytes": {
+            "windows": 99391,
+            "ubuntu": 101737
+          },
+          "decoded_log_sha256": {
+            "windows": "d15070cfb2fbb390415c47b20d2c29e1a143c87f17a4934872ac41d31fcb0c65",
+            "ubuntu": "ee3eb61f4f561b66e25e23f4613cfc7018d6c442046fc2bec21b93c5c5b03455"
+          },
+          "reported_by": "root"
+        }
+      },
+      "static_correction_review_blob": "0d0e48697923fb02f91af0e308094e92aed97e3c"
+    },
+    {
+      "subject": "Original NPC support-envelope correction",
+      "source": "90403c939215f639acfd0e14dda4e45c757682ab",
+      "tree": "544a8141e382650fdbba1a9f823b786d05dac681",
+      "parent": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+      "workflow_blob": "d7da3f2f58aa04d7fbdeaede2cd66bfbc69a09a8",
+      "run": 47348898697,
+      "jobs": {
+        "windows": 145095804938,
+        "ubuntu": 145095805213
+      },
+      "outcome": "both_original_native_acquisition_and_strict_custody_cases_failed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47348898697",
+      "artifacts": {
+        "windows": {
+          "id": 15849307032,
+          "name": "food-credits-native-npc-windows-latest-90403c939215f639acfd0e14dda4e45c757682ab",
+          "bytes": 657583,
+          "official_digest": "sha256:5a3c74da2539da710996533c4bd383582c24dd794c96e491011b6a0429d767de",
+          "actual_sha256": "5a3c74da2539da710996533c4bd383582c24dd794c96e491011b6a0429d767de"
+        },
+        "ubuntu": {
+          "id": 15849072005,
+          "name": "food-credits-native-npc-ubuntu-latest-90403c939215f639acfd0e14dda4e45c757682ab",
+          "bytes": 637043,
+          "official_digest": "sha256:205c7666d9a759c5b12b3741a7f4d5625a783676dd728bbe9945cdf1e555995d",
+          "actual_sha256": "205c7666d9a759c5b12b3741a7f4d5625a783676dd728bbe9945cdf1e555995d"
+        }
+      },
+      "facts": {
+        "windows": {
+          "failure_stage": 5,
+          "completed_ground_transitions": 57,
+          "route_require_complete": "success",
+          "original_four_observer_steps": "success",
+          "entrant_attempts": 116,
+          "native_player_attack_post_events": 116,
+          "native_player_attack_damage": 3591.03501701355,
+          "wait_counts": {
+            "no_safe_player_approach": 1767,
+            "original_attack_cooldown": 2115
+          },
+          "ineligible_current_target_observations": 0,
+          "observation_errors": 0,
+          "final_retained_target": {
+            "uuid": "5e3adf49-34d2-4135-a30a-009094b43478",
+            "type": "entity.slrdungeons.the_four_that_were_kept",
+            "health": 2878.2678,
+            "maximum_health": 3969,
+            "alive": true,
+            "drop_age": 3991
+          }
+        },
+        "ubuntu": {
+          "failure_stage": 4,
+          "completed_ground_transitions": 26,
+          "route_waits": 9454,
+          "recovery_required": true,
+          "route_require_complete": "failure",
+          "spawn_observer": "success",
+          "post_boss_receipts_present": false
+        }
+      },
+      "notes": [
+        "Both providers passed the original 20 and separate 12 schema controls; both original native and strict custody gates failed. Windows reached original post-boss custody, whereas Ubuntu stopped earlier with the boss alive.",
+        "Windows retained actual eligible current-target attacks and healthy native spawn provenance. The no-safe-approach counter does not identify which original subpredicate refused movement; no movement/health/deadline correction is inferred.",
+        "Ubuntu retained completed transitions and no pending transition but recovery_required=true. Actual missing support/readiness/collision details were not retained; the reviewed successor adds bounded actual-return observations without changing decisions.",
+        "Both read-only audits authenticated actual original ZIPs, 3,668 diagnostic and 3,054 native-source records, 25 pin records and 3,394 agreeing class-hash records. Original compiled class bytes are absent and were not independently rehashed.",
+        "Original verify_run(run_dir,None) rejected both native failures. Source-derived route and observer replays matched the original provider-specific hosted outcomes; successful observation is not acquisition acceptance."
+      ],
+      "audit": {
+        "source": "eedf8ccf9b06ba1acccd91ec31231af541933ace",
+        "tree": "998a1b733e7a0f9bd5bf4a3be34180dbf79e6b67",
+        "run": 47352513433,
+        "jobs": {
+          "windows": 145108362729,
+          "ubuntu": 145108362086
+        },
+        "authentication": "passed_both",
+        "receipt_replay": "rejected_both",
+        "native_execution_performed": false,
+        "full_strict_cli_replayed": false,
+        "compiled_class_bytes_rehashed": false,
+        "summary_blobs": {
+          "windows": "787d685fc1d647b6204fd5691118e9ed43bed8fe",
+          "ubuntu": "0e5e35c15942e154bc59511d36634df5a9654974"
+        },
+        "binding_blob": "13f56bd503f61be7aa432177421ba55fda58b56e",
+        "recovery_tree": "cd07670c37cbf72c42d5b0715c06eec82df18734",
+        "root_independent_authentication": {
+          "both_completed_audit_job_logs_retrieved": true,
+          "unique_bounded_json_records_match_durable_summaries": true,
+          "decoded_log_sha256": {
+            "windows": "ecc768c47167910e9669df6ac9c26bc0c83f25b7874cd291be9dafd1eff94000",
+            "ubuntu": "d157e6b422f9facc44c1fcccb5e56766eefa82d94de8393c4db483fa75952480"
+          },
+          "reported_by": "root"
+        }
+      }
+    },
+    {
+      "subject": "Boarding observer compile-only qualification",
+      "source": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+      "tree": "e77486c2c87dff204ea3e48e9ab86d5a9c629bf7",
+      "workflow_blob": "f2c87d62235fd26ec820daafa3ba69a7a66672a5",
+      "run": 47354496982,
+      "job": 145115306470,
+      "outcome": "compile_and_synthetic_validator_controls_passed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47354496982",
+      "facts": {
+        "source_files_hashed": 27,
+        "synthetic_controls_passed": 12,
+        "available_pin_records": 25,
+        "compiled_top_level_classes_hashed": 10,
+        "provider_upstream": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+        "provider_upstream_clean": true,
+        "original_gradle_duration_seconds": 159,
+        "native_execution_performed": false,
+        "mixin_runtime_application_verified": false,
+        "full_source_acceptance": false
+      },
+      "artifact": {
+        "id": 15851338628,
+        "bytes": 12900,
+        "official_sha256": "854ea550643337fbf10c2ea312c7111c40b24428bda7c26a256f53be9f5c552d",
+        "zip_independently_replayed": false
+      },
+      "authentication": {
+        "reported_by": "root",
+        "actual_completed_job_log_retrieved": true,
+        "decoded_log_bytes": 143104,
+        "decoded_log_sha256": "9cca48fe71c45b16963b08c98a02b1dd5666d1f48efa094d8a3c3e0d87199eb3",
+        "unique_original_receipt_records_checked": true
+      },
+      "notes": [
+        "The exact original prelaunch targets completed inside unchanged 8-minute step / 15-minute job limits; no Minecraft task was requested.",
+        "The ten class hashes certify these compiled outputs only. Actual runtime Mixin application, real wire rejection and full rendered journey remain untested on this source.",
+        "Official artifact metadata and actual hosted receipt records were checked; the retained ZIP has not been independently replayed. No full-source 28-gate acceptance is implied."
+      ]
+    },
+    {
+      "subject": "Original NPC recovery and approach observations",
+      "source": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+      "tree": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+      "parent": "90403c939215f639acfd0e14dda4e45c757682ab",
+      "workflow_blob": "45d03cf266604ddb4143e66d8ae380fc575ea442",
+      "run": 47357833510,
+      "jobs": {
+        "windows": 145127015973,
+        "ubuntu": 145127016477
+      },
+      "outcome": "both_original_native_and_strict_custody_cases_failed_at_combat_stage4",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47357833510",
+      "artifacts": {
+        "ubuntu": {
+          "id": 15852643402,
+          "name": "food-credits-native-npc-ubuntu-latest-73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+          "bytes": 640773,
+          "official_sha256": "a9f9bc28d4d71eda52a4c9c9a4790567733ea1808de8331b81fdf247c8ef1221",
+          "official_run": {
+            "id": 47357833510,
+            "repository_id": 1478437864,
+            "head_repository_id": 1478437864,
+            "head_branch": "diagnostic/food-credits-npc-recovery-approach-20261204",
+            "head_sha": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37"
+          },
+          "upload_log_sha256_matches": true
+        },
+        "windows": {
+          "id": 15852028841,
+          "name": "food-credits-native-npc-windows-latest-73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+          "bytes": 642914,
+          "official_sha256": "7b14429477b186a44ebf7e55fa0b507d59d88b8775d14ae4a366b58e9391a513",
+          "official_run": {
+            "id": 47357833510,
+            "repository_id": 1478437864,
+            "head_repository_id": 1478437864,
+            "head_branch": "diagnostic/food-credits-npc-recovery-approach-20261204",
+            "head_sha": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37"
+          },
+          "upload_log_sha256_matches": true
+        }
+      },
+      "evidence": {
+        "ubuntu": "docs/verification/recovery-73601-npc/ubuntu-original-log-summary.json",
+        "windows": "docs/verification/recovery-73601-npc/windows-original-log-summary.json",
+        "root": "docs/verification/recovery-73601-npc/root-original-log-authentication.json"
+      },
+      "facts": {
+        "unit_suites": [
+          20,
+          12,
+          6
+        ],
+        "entrant_approach_calls": 0,
+        "ubuntu_completed_ground_transitions": 61,
+        "windows_completed_ground_transitions": 17,
+        "ubuntu_final_support_interval": [
+          97.49003563434005,
+          98.49003563434005
+        ],
+        "windows_final_support_interval": [
+          97.5,
+          98.5
+        ],
+        "both_final_support_faces": 0,
+        "both_final_support_levels": 0
+      },
+      "notes": [
+        "Both original NPC encounters reached stage4 and failed with their original boss alive; post-boss entrant approach never executed.",
+        "The actual final one-metre support query returned no faces or levels within the original room. No body collision or pickable obstruction was evaluated for a nonexistent candidate.",
+        "The source-only bounded supported-fall proposal addresses a supported landing below that original one-metre query without relaxing existing standing routes, body/sweep/core/room checks or native deadlines.",
+        "Root matched actual route and approach JSON to the retained summaries. No independent ZIP replay is claimed."
+      ]
+    },
+    {
+      "subject": "Original complete journey unpaid re-entry timing",
+      "source": "45577f024d52feb2871c95f86ac47dce8ab17114",
+      "tree": "a14538cf93ae9960f059bee474c068c71775076a",
+      "parent": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+      "run": 47355613157,
+      "job": 145119185772,
+      "outcome": "original_complete_journey_failed_before_unpaid_control_armed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47355613157",
+      "artifact": {
+        "id": 15851899851,
+        "name": "huntersgates-modern-journeys-45577f024d52feb2871c95f86ac47dce8ab17114",
+        "size_in_bytes": 11047056,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15851899851",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15851899851/zip",
+        "expired": false,
+        "created_at": "2026-12-04T14:56:11Z",
+        "expires_at": "2026-12-18T14:56:10Z",
+        "updated_at": "2026-12-04T14:56:11Z",
+        "digest": "sha256:40613625375664caca40f0a49f90eb2f829fe256a3fe0e64b962287bffadfddf",
+        "workflow_run": {
+          "id": 47355613157,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/food-credits-boarding-wire-20261204",
+          "head_sha": "45577f024d52feb2871c95f86ac47dce8ab17114"
+        }
+      },
+      "evidence": "docs/verification/recovery-boarding-qualification/first-runtime-failure.json",
+      "facts": {
+        "scope_armed": false,
+        "wire_result": "not_reached",
+        "first_arrived_native_riding": true,
+        "first_arrived_server_tick": 15030,
+        "paid_alighting_server_tick": 15085,
+        "paid_alighting_client_tick": 15084,
+        "exact_false_guard_conjunct": "not_retained"
+      },
+      "authentication": {
+        "reported_by": "root",
+        "actual_job_log_retrieved": true,
+        "log": {
+          "sha256": "dfcfaba906d26ef1ca71800667c40bd79112b3c7bedb84fe542be41727e7f77f",
+          "bytes": 1083921
+        },
+        "zip_independently_replayed": false
+      },
+      "notes": [
+        "First actual ticket ARRIVED preceded native alighting. The ordinary queued checkpoint acknowledgements and screenshot completed before the late arming call failed.",
+        "The error message came from a compound body/platform/door/movement guard; its exact false component was not retained.",
+        "No actual unpaid wire verdict or positive runtime Mixin application claim follows from this failure. The corrected proposal must preserve paid predicates, original body/authority and original time limits."
+      ]
+    },
+    {
+      "subject": "Supported-fall fixture compile failure and scalar correction",
+      "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+      "tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+      "parent": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+      "workflow_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+      "run": 47362906121,
+      "jobs": {
+        "windows": 145144907749,
+        "ubuntu": 145144908371
+      },
+      "outcome": "both_providers_failed_java_compilation_before_native_world",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47362906121",
+      "evidence": "docs/verification/recovery-native-static-reviews/supported-fall-compile-failure.json",
+      "review_correction": "docs/verification/recovery-native-static-reviews/supported-fall-compile-correction.json",
+      "root_authentication": "docs/verification/recovery-native-static-reviews/root-supported-fall-compile-authentication.json",
+      "facts": {
+        "unit_suites": [
+          20,
+          17,
+          6
+        ],
+        "compiled_fixture": false,
+        "native_execution_performed": false,
+        "cause": "Duplicate lastGroundFallSearch long/map field name"
+      },
+      "correction": {
+        "source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+        "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+        "fixture": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+        "scope": "Six scalar identifiers only; no behavioral change or pass carried forward."
+      },
+      "artifacts": {
+        "ubuntu": {
+          "id": 15856481443,
+          "bytes": 292416,
+          "official_sha256": "8c8bd4ea45eb7650f2b8357675ce1ddcc2672f07cd2de4aa804e28868c1e40b6",
+          "upload_digest_matches": true,
+          "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+          "run": 47362906121
+        },
+        "windows": {
+          "id": 15854728244,
+          "bytes": 292766,
+          "official_sha256": "ee4ccef54ff8434afec451b0c1ac5414d42ced06b5c3a727a12994ad9de198e6",
+          "upload_digest_matches": true,
+          "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+          "run": 47362906121
+        }
+      }
+    },
+    {
+      "subject": "Original supported-fall correction and post-boss custody",
+      "source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+      "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+      "parent": "7c0a346224596cc393c461975fdf9851b160afb0",
+      "workflow_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+      "run": 47365386916,
+      "jobs": {
+        "ubuntu": 145153684765,
+        "windows": 145153684426
+      },
+      "outcome": "both_original_native_and_strict_custody_cases_failed_at_unchanged_stage5_phase0_bound",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47365386916",
+      "unit_suites_passed_both": [
+        20,
+        17,
+        6
+      ],
+      "diagnostic_gates_passed_both": [
+        "supported route completion",
+        "entrant approach",
+        "core damage",
+        "original companion restoration",
+        "native spawn provenance",
+        "entrant combat"
+      ],
+      "facts": {
+        "ubuntu": {
+          "falls_started": 3,
+          "falls_completed": 3,
+          "fall_moves": 6,
+          "maximum_segment": 1,
+          "maximum_descent": 1.75,
+          "maximum_support_windows": 2,
+          "approach_calls": 402,
+          "approach_no_candidate": 397,
+          "approach_selected": 5,
+          "swept_core_exclusion_refusals": 6543,
+          "native_entrant_hits": 78,
+          "native_entrant_damage": 4536.612797737122
+        },
+        "windows": {
+          "falls_started": 1,
+          "falls_completed": 1,
+          "fall_moves": 2,
+          "maximum_segment": 1,
+          "maximum_descent": 1.5,
+          "maximum_support_windows": 2,
+          "standing_transitions_completed": 118,
+          "approach_calls": 17,
+          "approach_selected": 17,
+          "native_entrant_hits": 200,
+          "native_entrant_damage": 23198.728275299072
+        },
+        "both": {
+          "original_boss_dead": true,
+          "original_custody_bound": 4000,
+          "pending_fall": false,
+          "original_live_target_still_blocks_collection": true
+        }
+      },
+      "artifacts": {
+        "ubuntu": {
+          "id": 15855129694,
+          "name": "food-credits-native-npc-ubuntu-latest-aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+          "size_in_bytes": 665164,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15855129694",
+          "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15855129694/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:34:05Z",
+          "expires_at": "2026-12-11T15:34:04Z",
+          "updated_at": "2026-12-04T15:34:05Z",
+          "digest": "sha256:3dc83fb08c094fffcef2994b8ef01be4d13862a6132235968489d3bdb88fb3e6",
+          "workflow_run": {
+            "id": 47365386916,
+            "repository_id": 1478437864,
+            "head_repository_id": 1478437864,
+            "head_branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+            "head_sha": "aa2ecefc3029ef54132e794e324ac6ed4caa6558"
+          }
+        },
+        "windows": {
+          "id": 15857630381,
+          "name": "food-credits-native-npc-windows-latest-aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+          "size_in_bytes": 663348,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381",
+          "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381/zip",
+          "expired": false,
+          "created_at": "2026-12-04T15:35:00Z",
+          "expires_at": "2026-12-11T15:34:59Z",
+          "updated_at": "2026-12-04T15:35:00Z",
+          "digest": "sha256:db1a8b31eb7048c5138d6a9db1eb83ca7b414487b0eccf766d4b1af7019b1e88",
+          "workflow_run": {
+            "id": 47365386916,
+            "repository_id": 1478437864,
+            "head_repository_id": 1478437864,
+            "head_branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+            "head_sha": "aa2ecefc3029ef54132e794e324ac6ed4caa6558"
+          }
+        }
+      },
+      "evidence": {
+        "ubuntu": "docs/verification/recovery-aa2-npc/ubuntu-original-log-summary.json",
+        "windows": "docs/verification/recovery-aa2-npc/windows-original-log-summary.json",
+        "root": "docs/verification/recovery-aa2-npc/root-original-log-authentication.json",
+        "windows_static_assessment": "docs/verification/recovery-aa2-npc/windows-original-combat-assessment.json"
+      },
+      "notes": [
+        "Both source-corrected fixtures compiled and native supported falls completed under original guards; these successful sub-results do not turn failed whole acquisition cases into passes.",
+        "Ubuntu actual direct approach sweeps crossed the unchanged core-exclusion prism, motivating a bounded supported detour rather than relaxing that guard.",
+        "Windows selected every requested direct approach and delivered200 actual native hits; the Ubuntu detour alone does not explain this distinct remaining combat/pickup failure.",
+        "Original collector snapshots retain a live target. Target aggregates are last-observed states and capped; omitted observations are not a final or distinct-actor census.",
+        "Root independently matched all five full actual JSON records and their hashes on both logs, original scalar counts and official artifact upload digests. No independent ZIP/full strict CLI/class-byte replay is claimed here.",
+        "The corrected summary records explicitly supersede earlier locally miscomputed SHA fields; original observed values and official artifacts were unchanged. Root verified all corrected log and JSON hashes."
+      ]
+    },
+    {
+      "subject": "Complete original legacy profile with actual AIR preparation observation",
+      "source": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+      "parent": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+      "workflow_blob": "9f28aa2ff361366dfbddb48180d326089b389445",
+      "run": 47369031619,
+      "job": 145166609257,
+      "outcome": "original_native1122_and_strict_legacy_wallet_passed_but_arsenal_observer_gate_failed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47369031619",
+      "evidence": "docs/verification/recovery-legacy-qualification/full-legacy-air-terminal-status.json",
+      "facts": {
+        "original_native_cases": 1122,
+        "all_original_native_cases_passed": true,
+        "strict_preserved_wallet_fractions_independent_bank_passed": true,
+        "air_summary_gate_passed": true,
+        "rain_observer_gate_passed": true,
+        "first_trial_observer_gate_passed": true,
+        "failed_step": "Require the actual bounded cast-admission observation",
+        "raw_failure_predicate": "Original observer file precondition: Missing bounded original Arsenal cast observation.",
+        "original_air": {
+          "outcome": "original_success",
+          "fixture_tick": 2937,
+          "original_bound": 6900,
+          "first_path_ready_tick": 3,
+          "first_deploy_request_return_tick": 3,
+          "first_vehicle_tick": 3
+        }
+      },
+      "limits": [
+        "The whole diagnostic job remains failed because its additional observer file precondition failed; all original1122/native and strict-wallet gates passed.",
+        "The diagnostic collector used an outdated unprefixed filename. Exact source writes profile-prefixed names and normal collectors match them.",
+        "The retained artifact does not prove that the unselected prefixed write succeeded. No runtime cast counts or observer invocation success are invented.",
+        "The hosted read-only audit rehashed the original ZIP/source inventory and authenticated existing native/wallet/AIR outputs; it did not regenerate acceptance. Root independently matched actual original audit log records."
+      ],
+      "evidence_audit": "docs/verification/recovery-deaaea7/retained-artifact-audit-binding.json",
+      "source_trace": "docs/verification/recovery-deaaea7/arsenal-observation-source-trace.json"
+    },
+    {
+      "subject": "Original supported detour and actual native-charge correction",
+      "source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+      "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+      "parent": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+      "workflow_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "run": 47374094694,
+      "jobs": {
+        "windows": 145184462982,
+        "ubuntu": 145184463411
+      },
+      "outcome": "both_original_native_and_strict_cases_failed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47374094694",
+      "unit_suites_passed_both": [
+        20,
+        17,
+        6,
+        8,
+        8
+      ],
+      "facts": {
+        "windows": {
+          "stage": 4,
+          "original_combat_tick_bound": 10000,
+          "boss_health": 1585.6095,
+          "boss_maximum_health": 5683.44,
+          "post_boss_detour_or_charge_executed": false,
+          "last_search_edges": 8192,
+          "last_search_nodes": 629,
+          "actual_missing_route_proven": false
+        },
+        "ubuntu": {
+          "stage": 5,
+          "after_phase": 0,
+          "original_custody_tick_bound": 4000,
+          "boss_dead": true,
+          "original_core_collected": false,
+          "approach_calls": 4,
+          "approach_selected": 4,
+          "approach_no_candidate": 0,
+          "detour_plans": 0,
+          "detour_moves": 0,
+          "native_entrant_attempts": 182,
+          "actual_native_post_hits": 98,
+          "actual_damage": 18127.386626839638,
+          "original_native_spawn_insertions": 20,
+          "spawn_observer_healthy": true,
+          "stopped_assistance_guard": "original_marker_outside_lair; authenticated original first/last guard snapshots",
+          "ineligible_observations": 3092
+        }
+      },
+      "artifacts": [
+        {
+          "id": 15864044726,
+          "name": "food-credits-native-npc-ubuntu-latest-6cef8686b6941021e3a6d3f0d0c28d046678d771",
+          "bytes": 664636,
+          "digest": "sha256:9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9",
+          "source": "6cef8686b6941021e3a6d3f0d0c28d046678d771"
+        },
+        {
+          "id": 15861088910,
+          "name": "food-credits-native-npc-windows-latest-6cef8686b6941021e3a6d3f0d0c28d046678d771",
+          "bytes": 643999,
+          "digest": "sha256:e37a6ab43721b0b82247b81240fcec26b581d4bc33d9a2462f5d77536059b7d7",
+          "source": "6cef8686b6941021e3a6d3f0d0c28d046678d771"
+        }
+      ],
+      "evidence": {
+        "windows": "docs/verification/recovery-6cef-npc/windows-original-log-summary.json",
+        "ubuntu": "docs/verification/recovery-6cef-npc/ubuntu-original-log-summary.json",
+        "terminal": "docs/verification/recovery-6cef-npc/two-provider-terminal-boundary.json",
+        "windows_authentication": "docs/verification/recovery-6cef-npc/root-windows-original-log-authentication.json",
+        "ubuntu_authentication": "docs/verification/recovery-6cef-npc/root-ubuntu-original-log-authentication.json",
+        "stage4_analysis": "docs/verification/recovery-6cef-npc/stage4-search-accounting.json",
+        "centered_grid_counterexample": "docs/verification/recovery-6cef-npc/centered-grid-source-counterexample.json",
+        "original_entrant_receipt": "docs/verification/recovery-6cef-npc/ubuntu-original-entrant-receipt.json",
+        "retained_artifact_audit": "docs/verification/recovery-6cef-npc/ubuntu-artifact-audit-binding.json"
+      },
+      "limits": [
+        "Both original providers executed and failed; neither was cancelled or reclassified.",
+        "The centered-column proposal corrects demonstrated graph incompleteness in a constructed full-block corridor. It does not prove a historical unrecorded route or a native pass.",
+        "Ubuntu reached the original custody stage and all diagnostic validators passed, but its strict/native acquisition remained failed. Four selected direct approaches do not identify the stopped-assistance guard.",
+        "No native population, damage, pickup, time bound, original combat predicate or capped search-accounting location is relaxed.",
+        "The completed read-only artifact audit later recovered the actual origin-marker refusal in the first and last retained ineligible snapshots. The 3,092 count is aggregate; no intermediate history is reconstructed."
+      ]
+    },
+    {
+      "subject": "Corrected block-center graph and same-instance current-target scope",
+      "source": "2738da7d62fc8faf3896bda9e19185d1c2a7c458",
+      "tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+      "parent": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+      "workflow_blob": "ad35814cdf1fc11d7c70db28dd39678578f089f0",
+      "run": 47394004208,
+      "jobs": {
+        "ubuntu": 145254540558,
+        "windows": 145254540888
+      },
+      "outcome": "submitted_runtime_qualification_pending",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47394004208",
+      "declared_supporting_suites": [
+        24,
+        17,
+        6,
+        8,
+        8,
+        8
+      ],
+      "local_additive_controls": {
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "evidence": {
+        "source_manifest": "docs/verification/recovery-native-static-reviews/marker-scope-components-manifest.json",
+        "root_tree_review": "docs/verification/recovery-native-static-reviews/root-marker-scope-focused-tree-review.json"
+      },
+      "limits": [
+        "Runtime/native and the eight actual-Java controls remain pending; the local four Python successes are not a native pass.",
+        "Original guard location is retained as observed metadata; same-instance current-body and native provenance checks remain mandatory.",
+        "All original custody/combat/movement/core guards and bounds remain in place."
+      ]
+    }
+  ],
+  "recovery": {
+    "unavailable_local_history": {
+      "bytes": 1074008,
+      "sha256": "729ec8d7c2c84471dfdaf2c8ada03e6c06d47d230346d2b724556266235c3638",
+      "exact_bytes_recovered": false
+    },
+    "trees": {
+      "npc": "2d15733a95606cd0d747fe8b534a1e2b48807a52",
+      "train": "a7471354a702e54cd23571fdf8ef45333ad00206",
+      "legacy_proposal": "8de43d00ee52781897ac1bea2aab9dbc6869af2a"
+    },
+    "limits": [
+      "Newly serialized recovered JSON values are not claimed byte-identical to old local files.",
+      "Unavailable original result JSON/complete image-hash table remain accessible in official CI artifacts.",
+      "Recovered native-contract summaries and recomputed geometry carry explicit fidelity labels.",
+      "No original failing result is reclassified because a later source passes."
+    ]
+  },
+  "read_only_contract_audit": {
+    "run": 47336857381,
+    "job": 145054335349,
+    "source": "64a11b75ffc6696b7f3c3a1723e5e4270e6f4fbf",
+    "jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "evidence_directory": "mtr-lifecycle-contract",
+    "outcome": "static_contract_authenticated",
+    "native_execution_performed": false,
+    "historical_airplane_cause": "unknown"
+  },
+  "static_reviews": [
+    {
+      "subject": "Supported route probe correction",
+      "kind": "static_review",
+      "source_blob": "71fe59bfb9be1f3a1fa9f6d3925c3f84b6a763df",
+      "review_blob": "0d0e48697923fb02f91af0e308094e92aed97e3c",
+      "status": "approved_for_qualification",
+      "runtime_boundary": "The904 outcomes above remain failed; this review is not native acceptance."
+    },
+    {
+      "subject": "Normal NPC route workflow and actual-checkout source labels",
+      "kind": "static_composition_review",
+      "review_blob": "785510592fba90e8a1b6739845f0929a9b66f079",
+      "status": "approved",
+      "scope": "Original 28 identities/budgets and existing custody verifier remain; separate route controls / require-complete / 32 KiB retention, EXACT_SOURCE-first auxiliary labels."
+    },
+    {
+      "subject": "Actual unpaid native client/server boarding rejection",
+      "kind": "static_review",
+      "candidate_tree": "3814151415a07a1e8974de4e0cedf06e338d5f4a",
+      "review_blob": "788e5f2953e0787f033a0b1b19a7b9c3024399d0",
+      "status": "approved_for_hosted_compile_and_original_complete_journey",
+      "scope": "All 1,204 original journey lines preserved; 23 additions observe actual original request/guard/receiver/unmount/replay-clear/vanilla correction+ack/same-call remount denial."
+    },
+    {
+      "subject": "Boarding compile-only workflow",
+      "kind": "static_workflow_review",
+      "workflow_blob": "f2c87d62235fd26ec820daafa3ba69a7a66672a5",
+      "review_blob": "a829f0acc8e7c3bbe45ca904dbb35e02385c0c49",
+      "status": "approved",
+      "published_diagnostic_source": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+      "tree": "e77486c2c87dff204ea3e48e9ab86d5a9c629bf7",
+      "compile_outcome_recorded_here": true,
+      "scope": "Original prelaunch targets, 8-minute compile step / 15-minute job, 12 synthetic controls and bounded source/class/pin receipts. Actual compile-only outcome is recorded above; no native runtime or full-journey result is asserted.",
+      "qualifying_run": 47354496982
+    },
+    {
+      "subject": "Actual Linux ground-recovery predicate observations",
+      "kind": "static_review",
+      "candidate_tree": "c9c7d138ca1fce9af6ac2908dd77557522eec953",
+      "source_blob": "9bbc34ade68aac40af8208a77380f2c0468def71",
+      "review_blob": "89ab28c09fcc49d64a18aabbeff1b8f418e9c56b",
+      "status": "approved_for_focused_qualification",
+      "scope": "Thirteen protected methods and original predicate results/order preserved; first/last bounded refusals, one passive capped shape query after actual noCollision=false. No compile/runtime result asserted."
+    },
+    {
+      "subject": "Separate bounded descent to actual supported landing",
+      "review_blob": "10ef7c473d15de51b34f309b0876a51c2cbd5799",
+      "status": "historical_static_approval_followed_by_compile_failure",
+      "correction_note_blob": "77226059b63dd7ec9a22962997f983efe15b56b0",
+      "scope": "Static reviewer missed duplicate field name; no compile/runtime execution had been claimed. Original review and actual compile failure remain preserved."
+    },
+    {
+      "subject": "Actual arrival and once-only original paid alighting before unpaid re-entry",
+      "candidate_tree": "af93a10321a0d892252d4b46b8b7c29c28208306",
+      "review_blob": "7602b8e0bbf834fc4e59e8f79f28f6605bc0ccd5",
+      "status": "approved_for_final_source_qualification",
+      "scope": "Exactly five client-test/reader/test files. Original paid predicates execute earlier once; pending/active lifecycle race closed. No native execution claimed."
+    },
+    {
+      "subject": "Original supported entrant detour and actual native charge",
+      "candidate_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+      "review_blob": "81ae0b727627b67eae0fd1bf5165c9d6c32e2ca2",
+      "manifest_blob": "1f2e2a9c661b4fe9976cc96d83896a9205770686",
+      "status": "approved_for_one_focused_two_provider_qualification",
+      "scope": "Supported core-clear detour only after failed original24-position scan; deliberate fixture20-tick throttle replacement with real full native charge and strictly later actual tick; all original custody/combat guards remain. Source6cef run47374094694 is separate evidence."
+    },
+    {
+      "subject": "Normal detour and actual charged-cadence wiring",
+      "candidate_powers": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+      "candidate_workshop": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+      "review_path": "docs/verification/recovery-native-static-reviews/root-normal-native-charge-wiring-review.json",
+      "status": "approved_static_only",
+      "scope": "Separate8+8controls, original receipt byte caps, exact source/marker/cadence proof on all3normal acquisition jobs, actual-checkout source labels. Exact semantic reversal retains28jobidentities, original controls/native/strict steps and deadlines."
+    },
+    {
+      "subject": "Block-centered ground columns and actual Java regression controls",
+      "kind": "static_source_and_workflow_review",
+      "candidate_tree": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+      "helper_blob": "06caf975259cb992afe90432df4f5c830b2e01c6",
+      "focused_fixture_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+      "normal_fixture_blob": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+      "test_module_blob": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+      "candidate_powers": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "candidate_workshop": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "review_paths": [
+        "docs/verification/recovery-native-static-reviews/root-centered-column-source-review.json",
+        "docs/verification/recovery-native-static-reviews/root-centered-column-controls-review.json",
+        "docs/verification/recovery-native-static-reviews/centered-column-independent-review.json",
+        "docs/verification/recovery-native-static-reviews/centered-column-original-independent-review.json"
+      ],
+      "status": "approved_static_pending_hosted_execution_and_original_ubuntu_guard_recovery",
+      "scope": "Two coordinate-enumeration call sites share the actual pure-JDK helper. Original native support/query/collision/body/core guards, counters,59controls and28job identities are unchanged. Synthetic corridor geometry proves candidate reachability only, not a historical native-world route."
+    },
+    {
+      "subject": "Actual retained hall-origin guard and shared scope correction",
+      "kind": "static_source_review_with_four_executed_python_controls",
+      "candidate_source": "2738da7d62fc8faf3896bda9e19185d1c2a7c458",
+      "candidate_tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+      "manifest_path": "docs/verification/recovery-native-static-reviews/marker-scope-components-manifest.json",
+      "review_paths": [
+        "docs/verification/recovery-native-static-reviews/root-marker-scope-source-review.json",
+        "docs/verification/recovery-native-static-reviews/marker-scope-java-independent-review.json",
+        "docs/verification/recovery-native-static-reviews/marker-scope-python-independent-review.json"
+      ],
+      "status": "approved_source; four_additive_python_controls_pass; hosted_pair_pending",
+      "scope": "Remove only added original-marker-position eligibility. Preserve actual false location, original same-instance unique encounter-marker provenance, current live loaded ticking hostile body in lair, current finder target, native damage, custody, movement and deadlines.",
+      "local_java_boundary": "Unchanged --release21 geometry controls stopped in setup before any test because local ct.sym is absent; hosted Java21 execution is required."
+    }
+  ],
+  "pr_description_history": {
+    "path": "docs/verification/food-credits-pr200-history-20261204.md",
+    "captured_at_utc": "2026-12-04T14:41:04Z",
+    "updated_at": "2026-12-04T14:31:52Z",
+    "head_sha": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+    "base_sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "original_body_characters": 64680,
+    "original_body_bytes": 64730,
+    "original_body_sha256": "3be15129f60c62161f61534642da7bb630aa403bb080cf3b78dd8c12feeab056",
+    "original_body_git_blob": "2accd76e4421d8f44d8bdc6ca1858be32e0eb534",
+    "body_preserved_verbatim": true,
+    "limits": [
+      "Historical description only; not a current acceptance declaration.",
+      "No PR description or branch ref was changed while preparing this snapshot."
+    ]
+  },
+  "durable_evidence_files": [
+    {
+      "path": "docs/verification/recovery-a929-npc-audit/windows-original-audit-summary.json",
+      "sha": "ec9d8f761ff7d038e84b3a2967df50ba0cacd769",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-a929-npc-audit/ubuntu-original-audit-summary.json",
+      "sha": "840f5198c141917678b01261f9977ef14c936af3",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-90403c-npc-audit/windows-original-audit-summary.json",
+      "sha": "787d685fc1d647b6204fd5691118e9ed43bed8fe",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-90403c-npc-audit/ubuntu-original-audit-summary.json",
+      "sha": "0e5e35c15942e154bc59511d36634df5a9654974",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-90403c-npc-audit/bindings-and-limits.json",
+      "sha": "13f56bd503f61be7aa432177421ba55fda58b56e",
+      "kind": "authenticated_904_retained_npc_audit_bindings"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/compile-source-artifact-authentication.json",
+      "sha": "540665a42e394c844a8c610508e6447380c6f17a",
+      "kind": "authenticated_compile_only_source_bound_job_log"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-api-contract.json",
+      "sha": "09f9c1a9cc294feafe8c30162f535dd52417ef9f",
+      "kind": "pinned_mtr_boarding_contract_v1"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-api-binding.json",
+      "sha": "f829fbd10605643eb32541a7cd593a7a1ae44e87",
+      "kind": "original_pinned_api_contract_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/independent-boarding-review.json",
+      "sha": "788e5f2953e0787f033a0b1b19a7b9c3024399d0",
+      "kind": "independent_actual_native_boarding_rejection_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/independent-compile-workflow-review.json",
+      "sha": "a829f0acc8e7c3bbe45ca904dbb35e02385c0c49",
+      "kind": "independent_boarding_compile_only_workflow_review"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/compile-workflow-notes.json",
+      "sha": "366468ca3f097c03bcf23ce3213f8cca6372f960",
+      "kind": "review_only_boarding_compile_workflow"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/route-support-probe-correction.json",
+      "sha": "0d0e48697923fb02f91af0e308094e92aed97e3c",
+      "kind": 1
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-route-and-source-metadata.json",
+      "sha": "785510592fba90e8a1b6739845f0929a9b66f079",
+      "kind": 1
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/linux-recovery-observation.json",
+      "sha": "89ab28c09fcc49d64a18aabbeff1b8f418e9c56b",
+      "kind": "independent_904_ground_recovery_observer_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/entrant-approach-observation.json",
+      "sha": "1667ee622c0f10fd06dc062c18cc039747a6b80c",
+      "kind": "independent-static-review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/a929-retained-auditor-review.json",
+      "sha": "9e9e9ca94d748cad72ec4715ca9b900fa5915db9",
+      "kind": 1
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/player-movement-support-contract.json",
+      "sha": "076c6b8901b0b8fa9cc5bd349a209569d1e47b53",
+      "kind": "read_only_original_player_movement_support_contract"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-entrant-workflow-composition.json",
+      "sha": "cdfdb91d9a3df785995bdd221c157e452339efe6",
+      "kind": "review_only_normal_npc_entrant_observation_workflow_wiring"
+    },
+    {
+      "path": "docs/verification/recovery-73601-npc/ubuntu-original-log-summary.json",
+      "sha": "73b754d3bcebc03d3103c577554b60923c5de324",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-73601-npc/windows-original-log-summary.json",
+      "sha": "88cef4b1bed883f9066e4795b1f7ce97f2a16a08",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-73601-npc/root-original-log-authentication.json",
+      "sha": "9b75da4dbc7caaa3c0676714f782b7a7d65fdda4",
+      "kind": "root_original_npc_log_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-static-review.json",
+      "sha": "10ef7c473d15de51b34f309b0876a51c2cbd5799",
+      "kind": "independent_supported_fall_recovery_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-proposal-manifest.json",
+      "sha": "81469e57e1b65c6b6c1151a0212edaeb9ef9b722",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-compile-failure.json",
+      "sha": "9246beb7b3a919b063f1d5e9210d63234cfb2648",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-compile-correction.json",
+      "sha": "77226059b63dd7ec9a22962997f983efe15b56b0",
+      "kind": "static_review_followup_correction"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-supported-fall-compile-authentication.json",
+      "sha": "edaba2d1989357fad84091cd5d0e38ba615fe7b4",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-supported-fall-identifier-review.json",
+      "sha": "9c7c53b04aa0afd0a2ed9044c2c209a0e0d72b02",
+      "kind": "root_scalar_only_npc_compile_correction"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/first-runtime-failure.json",
+      "sha": "dd1aa44bd320fff59de349b73fe98f6748134cdb",
+      "kind": "original_full_journey_failed_before_unpaid_reentry_arm"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-first-audit-failure.json",
+      "sha": "c1404a1c3d8baad15c6c5e32b182b4e6847ec56b",
+      "kind": "failed_read_only_mtr_dwell_selector_record"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-selector-review.json",
+      "sha": "89328fae3816ba41b8529bca2c5527b04a8b85ac",
+      "kind": "independent_read_only_mtr_dwell_selector_review"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-contract.json",
+      "sha": "9de17cd24eb9d714a195aeafa4bd5aa38322e86d",
+      "kind": "pinned_mtr_dwell_contract_v1"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-binding.json",
+      "sha": "06afb4d5ec94bcff89169047d0904c1ace7ba85c",
+      "kind": "authenticated_read_only_mtr_dwell_contract"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/root-pinned-dwell-authentication.json",
+      "sha": "e689b87c3dc36bd90c6dc5a021b05ad942bd6470",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/event-paid-alighting-reentry-review.json",
+      "sha": "7602b8e0bbf834fc4e59e8f79f28f6605bc0ccd5",
+      "kind": "independent_event_driven_paid_alighting_and_unpaid_reentry_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/event-paid-alighting-reentry-manifest.json",
+      "sha": "cc4eca1ed307c011784b50e7004f1ebc7cb781ed",
+      "kind": "review_only_original_arrival_paid_alighting_reentry_correction"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-event-paid-alighting-review.json",
+      "sha": "1f41047986630467da8eb27bf7eb3dcbbbd4ba16",
+      "kind": "root_event_paid_alighting_review"
+    },
+    {
+      "path": "docs/verification/recovery-178011/root-visual-review.json",
+      "sha": "a33adf5bc4b72573826cd0618d39494aa91aed4d",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-02934/root-spawn-provenance-review.json",
+      "sha": "7d01b553a12cc90ef30dc15a3256a55e268b6f99",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-legacy-qualification/root-audit-authentication.json",
+      "sha": "7402c14621b754c0d9b49bf9511d0db0f588be9c",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/ubuntu-original-log-summary.json",
+      "sha": "7c2bae8afe5886c3b33bbded4d5c650de17d8394",
+      "kind": "authenticated-hosted-original-npc-log-evidence"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-log-summary.json",
+      "sha": "1f144a2ce12423192e5a316a0bfa791e193dee57",
+      "kind": "authenticated-hosted-original-npc-log-evidence"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/root-original-log-authentication.json",
+      "sha": "b45e05d4d75f22c5cedc66d7bed8f712d0822bea",
+      "kind": "root_source_bound_original_aa2_logs"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-combat-assessment.json",
+      "sha": "e0c5cc695be802050a63273e837331b391c20b9a",
+      "kind": "read_only_windows_native_npc_custody_assessment"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/full-legacy-air-workflow-manifest.json",
+      "sha": "7afa794df3fd8fe690526b38f361f7a20e58bff6",
+      "kind": "review_only_complete_legacy_air_observer_workflow"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-full-legacy-air-workflow-review.json",
+      "sha": "02e885c97471fdfd1e58409abf7a6b854ac438ae",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/windows-combat-artifact-audit-manifest.json",
+      "sha": "3e5b17328da6ede072dbdf28320bcd3a3ebdb7c1",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/windows-combat-artifact-audit-independent-review.json",
+      "sha": "c435a6eba9efbe0cfc513c003ac5ff1adff32017",
+      "kind": "independent_aa2_windows_retained_combat_artifact_audit_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-windows-combat-artifact-audit-review.json",
+      "sha": "fb8c58385ccc6776a8264497b2ff4446123c9159",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-spawn-receipt.json",
+      "sha": "0ad0befe1c389c83d79e5b28b7c96cdf68060a37",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-entrant-receipt.json",
+      "sha": "3e96fd3c94cf54fb77d77f3eac26c4eb3ab789db",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-artifact-audit.json",
+      "sha": "a900547fa693d3594f000aa355f0483705553fe6",
+      "kind": "retained_original_windows_npc_combat_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/root-windows-artifact-authentication.json",
+      "sha": "bef6929f5935d7d5ea09ac1d61055097e30a077b",
+      "kind": "root_original_retained_windows_combat_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-legacy-qualification/full-legacy-air-terminal-status.json",
+      "sha": "cb25f8f7019ce7e872ab7a9fcb43fbf1e7f534a1",
+      "kind": "exact_source_complete_legacy_diagnostic_terminal_status"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-entrant-detour-manifest.json",
+      "sha": "5e1ab34ab24e2f25b2ba12174749b8b67b57bf3a",
+      "kind": "review-only-supported-entrant-detour-proposal"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-entrant-detour-review.json",
+      "sha": "bc40ba0da12b36ed182b28d05fcaafab085dd669",
+      "kind": "independent_original_entrant_supported_detour_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-wiring-manifest.json",
+      "sha": "74e91987d5eef7b71ce58be92e06c6dea1267707",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-wiring-operations.json",
+      "sha": "18c986d1e64272b0117887fef4fceac3ff923d4d",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-wiring-review.json",
+      "sha": "4bd8cd3cbe90df51c1dae149b4ee1c0ab725bca2",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-normal-detour-wiring-review.json",
+      "sha": "20572e557894157cd1bf17aa7817e7a5055abef6",
+      "kind": "root_static_normal_detour_wiring_review"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-artifact-audit-binding.json",
+      "sha": "7166cf4b038e46cdc993921486e03b2d5d19d98f",
+      "kind": "authenticated_windows_npc_combat_retained_artifact_audit"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/native-charge-cadence-manifest.json",
+      "sha": "509a7cbff957fd7e39df5d228286511ac4ab2835",
+      "kind": "review_only_original_entrant_native_charge_cadence"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/native-charge-cadence-operations.json",
+      "sha": "cb22a827e96f2692be8f2a7157d0bc0351086d1e",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-native-charge-component-review.json",
+      "sha": "22c4d321cdc106cf6b97f2f29935d83733108dcf",
+      "kind": "root_native_charge_component_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/detour-native-charge-composition-manifest.json",
+      "sha": "1f2e2a9c661b4fe9976cc96d83896a9205770686",
+      "kind": "combined-supported-entrant-detour-native-charge-source"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/detour-native-charge-composition-review.json",
+      "sha": "81ae0b727627b67eae0fd1bf5165c9d6c32e2ca2",
+      "kind": "independent-static-review-native-charge-and-detour-composition"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-native-charge-wiring-manifest.json",
+      "sha": "4a9858606d01a9421657d5185fd1df8172fa029f",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-native-charge-wiring-operations.json",
+      "sha": "64d325e4d3e936ceb757cae7ed96ae9d396db0b2",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-normal-native-charge-wiring-review.json",
+      "sha": "b525e50a0400bb826d9b7749eb3cbac1445a2a35",
+      "kind": "root_normal_native_charge_wiring_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-detour-native-charge-composition-review.json",
+      "sha": "3defdef75a9ce4a2ce8603dbf4865945a246445b",
+      "kind": "root_native_charge_component_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-entrant-independent-review.json",
+      "sha": "0ec122caeeb5c2a1f43c04f9cc1e990226dbf932",
+      "kind": "independent_normal_npc_entrant_workflow_review"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/root-static-review.json",
+      "sha": "0123cb71182af3f3b5582c82af2745088f8d7c8b",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/air-native-timing/root-static-review.json",
+      "sha": "ec3252c3a35d35a4b9f83080912fbc3840ae5171",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/mtr-lifecycle-contract/root-log-authentication.json",
+      "sha": "0c063e6d55801e0707728d437a461184364788a4",
+      "kind": "pinned_mtr_lifecycle_evidence_binding"
+    },
+    {
+      "path": "docs/verification/mtr-lifecycle-contract/root-contract-review.json",
+      "sha": "3709c0edb316d30b90187cc892df11a1a5a67629",
+      "kind": "root_review_of_authenticated_pinned_mtr_lifecycle"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/ubuntu-authenticated-artifact-summary.json",
+      "sha": "9cbb890d6b66822c615e20d46c22879b1be21253",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/windows-authenticated-artifact-summary.json",
+      "sha": "ee86421e0387467416e39b0e025a931925d6dcdd",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/root-artifact-audit-authentication.json",
+      "sha": "a693ea675a2b473e805e81d8f20dd2668f4f1b12",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/phase4-boarding/root-integration-review.json",
+      "sha": "e13ac973084dfa4b973d1c58f8b5a22d5ed417c0",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/full-legacy-retained-artifact-audit-manifest.json",
+      "sha": "351162702f00095c26cbcf47519d456821302000",
+      "kind": "review_only_retained_full_legacy_air_artifact_audit_proposal"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/full-legacy-retained-artifact-audit-review.json",
+      "sha": "b6631906b2fed1bd25aa0aaa86a7798e975f8a1a",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-full-legacy-artifact-audit-review.json",
+      "sha": "b7d3466982b842c9df99667adc0b77d59f9dc68f",
+      "kind": "root_read_only_full_legacy_artifact_audit_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-native-charge-composition-review.json",
+      "sha": "55c8f431863e037990d229a73009c85cc8f23980",
+      "kind": "normal_native_detour_cadence_composition_independent_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/windows-original-log-summary.json",
+      "sha": "a5e046b4fe9a95335ef990f7f27385a4ab6bd391",
+      "kind": "original-focused-native-failure-authentication"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/stage4-search-accounting.json",
+      "sha": "ffac8dddc7183b203cc4471e6bb4a3699c8678a4",
+      "kind": "read-only-original-stage4-ground-search-analysis"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/centered-grid-source-counterexample.json",
+      "sha": "a8bf14c3bac19670fabe27ff9f8c49bb76b4f4f1",
+      "kind": "npc_ground_search_fractional_grid_independent_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/retained-artifact-audit-summary.json",
+      "sha": "c3893a1e16f63783715112d37f7848178efff247",
+      "kind": "retained_full_legacy_air_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/retained-artifact-audit-binding.json",
+      "sha": "3d9e6ef96776dea8db7af96136299b146a45fc77",
+      "kind": "authenticated_original_full_legacy_air_and_wallet_evidence"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/air-observation-log-record.json",
+      "sha": "bbedf026901c171e3020178db7d9423e23ba177f",
+      "kind": "original_native_airplane_route_observation"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/arsenal-observation-source-trace.json",
+      "sha": "9ce223dc2ffbda75fa3d6cc5d8d37618622fe6b2",
+      "kind": "read_only_missing_arsenal_receipt_source_trace"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/root-windows-original-log-authentication.json",
+      "sha": "860f031aff798ac77b57b20ae82b11b51817d557",
+      "kind": "root_original_6cef_windows_log_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/root-original-artifact-audit-authentication.json",
+      "sha": "d7f4cc92466b514594a407c33036d1663638eece",
+      "kind": "root_original_full_legacy_retained_audit_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-log-summary.json",
+      "sha": "674d9509b64923f85027ed47a14be990aad2810a",
+      "kind": "original-focused-native-failure-authentication"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/two-provider-terminal-boundary.json",
+      "sha": "a3864a49711d0265bd4ec428221e48462d26992a",
+      "kind": "focused-original-source-terminal-boundary"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-source-manifest.json",
+      "sha": "f745d46685152cd05a553ded2ed37d0f64df394d",
+      "kind": "npc_centered_ground_columns_review_component"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-call-site-operations.json",
+      "sha": "70aaf1272bdb52ceb767b0da7d377b0b590bb122",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/root-ubuntu-original-log-authentication.json",
+      "sha": "308b5991d5492deac563cd00d11728884ecf1b97",
+      "kind": "root_original_6cef_ubuntu_log_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-centered-column-source-review.json",
+      "sha": "0b70646995bfd5ad7cfe7e441b67a79e7a7235ce",
+      "kind": "root_centered_ground_column_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-controls-manifest.json",
+      "sha": "a677bf346bb66e7852cf1b8cddf43d70379a3faf",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-workflow-operations.json",
+      "sha": "d33c5e42f150ce0de644bafb70d3bb85c9449ca5",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-workflow-preservation.json",
+      "sha": "2e3ebe8b8be08a3126c8444cd9b5fd441a8269d0",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-full-tree-proof.json",
+      "sha": "02a98feb4e3efd2cdc30c06141e50309198b789f",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-independent-review.json",
+      "sha": "499d7b99766f75e63496f685c00bca9f58aec0bc",
+      "kind": "npc_centered_columns_actual_helper_controls_and_workflow_independent_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-original-independent-review.json",
+      "sha": "ffd136218974578c1772b8cd95a0d2aee8356dab",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/assistance-source-review.json",
+      "sha": "9407b4e8d1be07d57ef54046ddfd439ef14f0c75",
+      "kind": "npc_stage5_assistance_guard_and_charge_telemetry_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/ubuntu-retained-combat-audit-manifest.json",
+      "sha": "cc2ea7af2fda2444ed5a9c11681e286117165fd8",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/ubuntu-retained-combat-audit-independent-review.json",
+      "sha": "d0e37ce890b77cdbead74b2f46eba51edac436a2",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-centered-column-controls-review.json",
+      "sha": "6aae7fc56238d0a2a58f651c3039bf936856754a",
+      "kind": "root_actual_java_ground_columns_controls_and_workflow_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-centered-column-focused-tree-review.json",
+      "sha": "780aa8cc1cddf9922e3ad58f80cfb4765a243c08",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-ubuntu-retained-combat-audit-review.json",
+      "sha": "7d6887ae1f0580512a84c539aa292278d4fdb9c1",
+      "kind": "root_retained_6cef_ubuntu_artifact_audit_source_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-artifact-audit.json",
+      "sha": "a10d72991e8f85e8d5d70acbdaa70b6d140f6bfa",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-artifact-audit-binding.json",
+      "sha": "3f9f44e9449a250168a7219d355d1c724cdeab2a",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-spawn-receipt.json",
+      "sha": "c465bcbfb0b91fe0dc296417f933cc2d3f146f7b",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-entrant-receipt.json",
+      "sha": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-local-original-zip-binding.json",
+      "sha": "d25bed0027787aa6c3afd2c13bf538c20bbb8090",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-java-independent-review.json",
+      "sha": "354d854c31cdbd7b3ad9054705e0a3c896a0682c",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-python-independent-review.json",
+      "sha": "a35fbed17cec61c16f9f591e0b98e0859edb4d8f",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-operations.json",
+      "sha": "997b7a2497eed8ea5ac225878829dfee81279eef",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-preservation.json",
+      "sha": "d1c5ea380e24ef225d066bf3378033baec432303",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-independent-reversal.json",
+      "sha": "0af719bda98c02b17357d876c951b75007a426c7",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-independent-tree-review.json",
+      "sha": "a440fa6227792106d7ce7bbc88035dd8eb28261a",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-four-control-execution.json",
+      "sha": "def8ddf44c7c7e8eee0d9de45fc168c7a7551ac1",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-four-control-output.log",
+      "sha": "b04e08f608e5c6eab8768eec95ade65bf93e3a52",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-local-jdk-attempt.json",
+      "sha": "bc50b88a40ce6c7bb089adb49815c6efafbe15fb",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-local-jdk-environment.json",
+      "sha": "44b7dc00dee38011ffa9e096757c0f49d5be36dd",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/root-original-artifact-audit-authentication.json",
+      "sha": "28d447f4dafc77f89101660bf7ceb3d4c0b5ee37",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-marker-scope-source-review.json",
+      "sha": "70023c5db8ce1681d53fa2656246e5a386e23a46",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-marker-scope-focused-tree-review.json",
+      "sha": "c19d9e626ebbabb06c5b4fc5ecce05611cd5acd7",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-components-manifest.json",
+      "sha": "39fdc269438b1e22aa09b811548d1a6bd08af341",
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-centered-column-composition-review.json",
+      "sha": "9413d08b92b0521dbc5f1feeaf4cfa54dbcae6cd",
+      "kind": "authenticated_record_or_source_bound_review"
+    }
+  ],
+  "durable_evidence_manifest": "docs/verification/recovery-native-followups/manifest.json",
+  "contract_audits": [
+    {
+      "subject": "Pinned native dwell selector",
+      "source": "d745a30cc0ea316db0f6ebc3a0e4497ad2d6722b",
+      "run": 47362090837,
+      "job": 145142044658,
+      "outcome": "bounded_member_selection_failed_before_method_output",
+      "evidence": "docs/verification/recovery-boarding-qualification/pinned-dwell-first-audit-failure.json",
+      "native_execution_performed": false
+    },
+    {
+      "subject": "Pinned native dwell and door contract",
+      "source": "d74fa55d95c17bdd8236702d267ce19bfaf0345d",
+      "tree": "f595af1f8b39b750d39eb69f5ec2c7b166e94afb",
+      "inspected_source": "45577f024d52feb2871c95f86ac47dce8ab17114",
+      "run": 47365414911,
+      "job": 145153778578,
+      "outcome": "authenticated_read_only_contract",
+      "evidence": "docs/verification/recovery-boarding-qualification/pinned-dwell-binding.json",
+      "report": "docs/verification/recovery-boarding-qualification/pinned-dwell-contract.json",
+      "root_authentication": "docs/verification/recovery-boarding-qualification/root-pinned-dwell-authentication.json",
+      "native_execution_performed": false,
+      "full_selected_method_log": false,
+      "selected_methods": 50,
+      "mandatory_apis_logged": 4,
+      "optional_whole_methods_logged": 9,
+      "omitted_optional_methods": 37,
+      "historical_false_arming_conjunct": "unknown"
+    },
+    {
+      "subject": "Retained original Windows summon chronology and entrant combat",
+      "source": "5ffdf87f6734a476500bc1c95812f0ba360237b1",
+      "tree": "59f488db1c4945b4104307047665bba4255f7123",
+      "inspected_source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+      "run": 47370062538,
+      "job": 145170227114,
+      "outcome": "authenticated_read_only_original_artifact",
+      "evidence": "docs/verification/recovery-aa2-npc/windows-original-artifact-audit.json",
+      "binding": "docs/verification/recovery-aa2-npc/windows-artifact-audit-binding.json",
+      "spawn_receipt": "docs/verification/recovery-aa2-npc/windows-original-spawn-receipt.json",
+      "entrant_receipt": "docs/verification/recovery-aa2-npc/windows-original-entrant-receipt.json",
+      "root_authentication": "docs/verification/recovery-aa2-npc/root-windows-artifact-authentication.json",
+      "native_execution_performed": false,
+      "original_native_failure_preserved": true,
+      "facts": {
+        "complete_native_summon_events": 16,
+        "omitted_native_summon_events": 0,
+        "actual_recursive_depth_maximum": 7,
+        "insertions_after_original_custody_started": 9,
+        "actual_native_entrant_attempts": 200,
+        "retained_entrant_rows": 9,
+        "omitted_entrant_rows": 191
+      },
+      "limits": [
+        "Capped target summaries are not a final actor census.",
+        "Actual original XML failure remains unchanged.",
+        "Original class-hash records agree, but class bytes were absent."
+      ]
+    },
+    {
+      "subject": "Retained complete legacy AIR, wallet and missing Arsenal collector evidence",
+      "source": "d6191a7a705047e8360d999f41b66833c9b6ac95",
+      "tree": "6f3a54f0c856bebb8277f11893d25af482e2ea50",
+      "inspected_source": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "run": 47375053253,
+      "job": 145187828036,
+      "outcome": "authenticated_original1122_case_and_wallet_success_with_reproduced_missing_observer_rejection",
+      "evidence": "docs/verification/recovery-deaaea7/retained-artifact-audit-binding.json",
+      "source_trace": "docs/verification/recovery-deaaea7/arsenal-observation-source-trace.json",
+      "root_authentication": "docs/verification/recovery-deaaea7/root-original-artifact-audit-authentication.json",
+      "native_execution_performed": false,
+      "original_failed_job_preserved": true
+    },
+    {
+      "subject": "Retained original Ubuntu entrant eligibility and native spawn records",
+      "source": "032f8c0100b85a873e62c61365b774d0c38e7c5a",
+      "tree": "e39c716440cb982d8b296b6b9d4f225741d78845",
+      "inspected_source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+      "run": 47384911648,
+      "job": 145222610386,
+      "outcome": "authenticated_original_artifact_and_actual_retained_origin_marker_refusal",
+      "evidence": "docs/verification/recovery-6cef-npc/ubuntu-artifact-audit-binding.json",
+      "summary": "docs/verification/recovery-6cef-npc/ubuntu-original-artifact-audit.json",
+      "spawn_receipt": "docs/verification/recovery-6cef-npc/ubuntu-original-spawn-receipt.json",
+      "entrant_receipt": "docs/verification/recovery-6cef-npc/ubuntu-original-entrant-receipt.json",
+      "root_authentication": "docs/verification/recovery-6cef-npc/root-original-artifact-audit-authentication.json",
+      "local_zip_binding": "docs/verification/recovery-6cef-npc/ubuntu-local-original-zip-binding.json",
+      "native_execution_performed": false,
+      "original_native_failure_preserved": true,
+      "facts": {
+        "original_artifact_bytes": 664636,
+        "original_artifact_sha256": "9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9",
+        "all_original_members": 18,
+        "ineligible_observations": 3092,
+        "first_and_last_reason": "original_marker_outside_lair",
+        "actual_current_same_instance_target_inside_lair": true,
+        "actual_origin_marker_inside_lair": false
+      },
+      "limits": [
+        "Only first and last ineligible guard snapshots are retained; the intermediate aggregate is not reconstructed.",
+        "Original class hash records agree, but original class bytes are absent.",
+        "The audit replays two original observation readers, not the complete strict custody CLI or native game."
+      ]
+    }
+  ],
+  "pr_description_history_snapshots": [
+    {
+      "path": "docs/verification/food-credits-pr200-history-20261204-150329.md",
+      "original_updated_at": "2026-12-04T15:03:29Z",
+      "head": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+      "original_body_hash": {
+        "sha256": "c4af6bc871ef791b51e1bb7771d5c24fef671f92bc83e07976aa0a99775c6d17",
+        "bytes": 64862
+      },
+      "original_body_git_blob": "978bf09c6d76f646b21c504d1aa28779f83f6257",
+      "snapshot_blob": "b0b0a8e4dc934063748806853c68d4144a159f5d",
+      "body_preserved_verbatim": true
+    }
+  ]
+}

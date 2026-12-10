@@ -37,9 +37,14 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class JudgmentRoomReachabilityGameTests {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
+    // Arsenal alone separates asynchronous native admission from its unchanged
+    // 1,000-tick combat envelope (explicit failure at 990). Match the canonical
+    // NativeFixtureReadiness 30-second wall bound and setup tick backstop.
+    private static final int ARSENAL_SETUP_TICK_BACKSTOP=1_000_000,ARSENAL_COMBAT_TICKS=1000;
+    private static final long ARSENAL_SETUP_NANOS=java.util.concurrent.TimeUnit.SECONDS.toNanos(30);
     @GameTest(template="formation_arena",batch="judgment_reach_bones",setupTicks=4,timeoutTicks=1800)
     public static void firstTrialBonesCompletesOnlyAfterThreePaidRootsAndEightRealDefeats(GameTestHelper h){new Room(h,0).start();}
-    @GameTest(template="formation_arena",batch="judgment_reach_arsenal",setupTicks=4,timeoutTicks=1000)
+    @GameTest(template="formation_arena",batch="judgment_reach_arsenal",setupTicks=4,timeoutTicks=ARSENAL_SETUP_TICK_BACKSTOP+ARSENAL_COMBAT_TICKS)
     public static void firstTrialArsenalAcceptsTwelveNativeMeleeHitsAndThreeActualGuards(GameTestHelper h){new Room(h,1).start();}
     @GameTest(template="formation_arena",batch="judgment_reach_endurance",setupTicks=4,timeoutTicks=3000)
     public static void firstTrialEnduranceRequiresNinetyActualCombatSecondsAndThreeRealWaves(GameTestHelper h){new Room(h,2).start();}
@@ -53,7 +58,7 @@ public final class JudgmentRoomReachabilityGameTests {
     @GameTest(template="formation_arena",batch="judgment_transcendent_bones",setupTicks=4,timeoutTicks=1800)
     public static void transcendentTrialBonesNeedsSixPaidOutcomesAndThreeActualWaveEscapes(GameTestHelper h){new Room(h,0,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_blasters",setupTicks=4,timeoutTicks=1600)
-    public static void transcendentTrialBlastersUsesActualFormationsAndSinglePaidColossusUpkeep(GameTestHelper h){new Room(h,1,true).start();}
+    public static void transcendentTrialBlastersUsesActualPaidFormationsAndPersonalCombat(GameTestHelper h){new Room(h,1,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_soul",setupTicks=4,timeoutTicks=1400)
     public static void transcendentTrialSoulInterruptsTheActualAuthoredChannel(GameTestHelper h){new Room(h,2,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_space",setupTicks=4,timeoutTicks=1200)
@@ -71,7 +76,11 @@ public final class JudgmentRoomReachabilityGameTests {
         long started,castAt=-1000,attackAt=-1000;boolean closed,observed;double mana;
         int boneCast,bossRoot;boolean colossusCommanded;long woundedAt=-1000;
         String lastReport="before admission";
+        FirstTrialArsenalObservation arsenalObservation;
         String lastDamage="none",lastActionWait="none";boolean damageWatching,readinessReported;
+        long enduranceFirstReady=-1,enduranceFirstHallReady=-1;
+        int enduranceReadyTicks,enduranceWaitTicks,enduranceHallReadySamples,enduranceHallWaitSamples;
+        String lastEnduranceDiagnostic="before readiness";
         long spaceFirstReady=-1;
         int roomDependencyChunks,spaceReadyTicks,spaceWaitTicks,spaceHazards,spacePaidCasts;
         boolean spaceHazardPresent;
@@ -83,6 +92,10 @@ public final class JudgmentRoomReachabilityGameTests {
         String lastColossusDiagnostic="before readiness";
         final Map<Integer,Long> colossusPhaseAt=new LinkedHashMap<>();
         final Deque<String> colossusTrace=new ArrayDeque<>();
+        final Deque<String> soulMeleeTrace=new ArrayDeque<>();
+        final Deque<String> soulCastTrace=new ArrayDeque<>();
+        int soulIncomingObservations;
+        String lastSoulIncoming="none";
         final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> damageObserver=this::observeDamage;
         final Set<Integer> phases=new HashSet<>();
         Room(GameTestHelper h,int checkpoint){this(h,checkpoint,false);}
@@ -127,20 +140,69 @@ public final class JudgmentRoomReachabilityGameTests {
             // one room chunk can start AI while another awaits its first tick.
             // Readiness must not add an uncontrolled fight before the measured
             // native casts, guards, hostile wounds and real guardian defeats.
-            stageOpponents(session().enemies().values());
-            if(room()==3||room()==5)completeRoomChunkDependencies();
+            var originalOpponents=session().enemies().values();
+            stageOpponents(originalOpponents);
+            if(room()==1||room()==2||room()==3||room()==4||room()==5||room()==6)completeRoomChunkDependencies();
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
+            if(!advanced&&checkpoint==1){startArsenalReadiness();return;}
             started=p.level().getGameTime();
+            if(room()==1)arsenalObservation=FirstTrialArsenalObservation.start(h,p,originalOpponents,started,roomDependencyChunks);
             if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE admission: health={}, maxHealth={}, position={}, fallDistance={}, velocity={}, readiness={}",
                     p.getHealth(),p.getMaxHealth(),p.position(),p.fallDistance,p.getDeltaMovement(),readiness());
             h.onEachTick(()->{if(!closed)guard(this::tick);});
             int deadline=(advanced?new int[]{1800,1600,1400,1200,2400,2600,4000}:new int[]{1800,1000,3000,700,1000,1800})[checkpoint];
             h.runAfterDelay(deadline-10,()->{if(!closed){String report=JudgmentHallTestAccess.status(p)
-                    +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+damageForReport()+"; "+readiness();
+                    +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+damageForReport()+"; "+readiness()
+                    +(room()==4?"; original Soul melee="+soulMeleeTrace+"; original Soul casts="+soulCastTrace:"");
                 close();h.fail("Native room did not complete within its bounded fixture: "+report);}});
         });}
+        void startArsenalReadiness(){
+            var original=session();var guardians=Map.copyOf(original.enemies());
+            long preparationStarted=System.nanoTime();long[] gameplayStarted={-1};int[] preparationTicks={0};
+            h.testInfo.addListener(new GameTestListener(){
+                @Override public void testStructureLoaded(GameTestInfo test){}
+                @Override public void testPassed(GameTestInfo test,GameTestRunner runner){close();}
+                @Override public void testFailed(GameTestInfo test,GameTestRunner runner){close();}
+                @Override public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){close();}
+            });
+            // One bounded native sequence, not a million scheduled callbacks.
+            // Observe the existing Hall ticket and exact original actors only:
+            // no chunk requests, ticket changes, actor replacement or clock writes.
+            h.startSequence().thenExecuteFor(ARSENAL_SETUP_TICK_BACKSTOP+ARSENAL_COMBAT_TICKS,()->{
+                if(closed||h.testInfo.isDone())return;
+                guard(()->{
+                    if(gameplayStarted[0]<0){
+                        f.acknowledgeNativeTeleports();
+                        h.assertTrue(session()==original&&f.player.level().dimension().equals(JudgmentHall.DIMENSION)
+                                        &&original.enemies().size()==guardians.size()&&!guardians.isEmpty()
+                                        &&guardians.entrySet().stream().allMatch(e->original.enemies().get(e.getKey())==e.getValue()),
+                                "Arsenal preparation retains the original admitted session and guardians");
+                        boolean ready=arsenalActorReady(f.player)&&guardians.values().stream().allMatch(m->m.tickCount>0&&arsenalActorReady(m));
+                        long wallNanos=System.nanoTime()-preparationStarted;
+                        if(preparationTicks[0]>=ARSENAL_SETUP_TICK_BACKSTOP||wallNanos>=ARSENAL_SETUP_NANOS)
+                            h.fail("Arsenal native preparation exceeded its separate 30-second bound or setup tick backstop: setup_ticks="
+                                    +preparationTicks[0]+"/wall_ms="+wallNanos/1_000_000+"/"+readiness());
+                        if(!ready){preparationTicks[0]++;return;}
+                        gameplayStarted[0]=h.getTick();started=f.player.level().getGameTime();
+                        LOGGER.info("HG_NATIVE_FIXTURE_READY name=judgment_arsenal setup_ticks={} wall_ms={} game_tick={} combat_ticks={} explicit_failure_ticks={} {}",
+                                preparationTicks[0],wallNanos/1_000_000,started,ARSENAL_COMBAT_TICKS,ARSENAL_COMBAT_TICKS-10,readiness());
+                    }
+                    if(h.getTick()-gameplayStarted[0]>=ARSENAL_COMBAT_TICKS-10){
+                        String report=JudgmentHallTestAccess.status(f.player)+"; last action wait="+lastActionWait
+                                +"; health="+f.player.getHealth()+"; last damage="+damageForReport()+"; "+readiness();
+                        close();h.fail("Native room did not complete within its bounded fixture: "+report);
+                    }
+                    tick();
+                });
+            }).thenFail(()->new GameTestAssertException("Arsenal native preparation/combat sequence backstop exceeded"));
+        }
+        boolean arsenalActorReady(net.minecraft.world.entity.Entity actor){
+            var level=f.player.serverLevel();
+            return actor.level()==level&&actor.isAlive()&&!actor.isRemoved()
+                    &&level.areEntitiesLoaded(actor.chunkPosition().toLong())&&level.isPositionEntityTicking(actor.blockPosition());
+        }
         JudgmentSessionTestAccess session(){return (JudgmentSessionTestAccess)JudgmentHallTestAccess.sessions().get(f.player.getServer());}
         void tick(){
             var p=f.player;f.acknowledgeNativeTeleports();var saved=JudgmentTrialStore.read(p).orElseThrow();
@@ -175,10 +237,18 @@ public final class JudgmentRoomReachabilityGameTests {
                 if(s.hazard()!=null&&!spaceHazardPresent){spaceHazards++;traceSpace("hazard "+spaceHazards+" at "+s.hazard());}
                 spaceHazardPresent=s.hazard()!=null;
             }
-            if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0)){
+            boolean ownerTicking=p.serverLevel().isPositionEntityTicking(p.blockPosition());
+            Boolean anyZeroTickMob=ownerTicking?mobs.stream().anyMatch(m->m.tickCount==0):null;
+            if(arsenalObservation!=null)arsenalObservation.readiness(ownerTicking,anyZeroTickMob,lastReport);
+            if(room()==2)observeEndurance(s,ownerTicking,anyZeroTickMob);
+            if(!ownerTicking||Boolean.TRUE.equals(anyZeroTickMob)){
                 if(room()==3)spaceWaitTicks++;
                 if(room()==5){colossusWaitTicks++;observeColossus(s,mobs);}
                 return;
+            }
+            if(room()==4&&!readinessReported){
+                readinessReported=true;
+                LOGGER.info("JUDGMENT_SOUL_NATIVE actual first readiness: elapsed={}, {}",p.level().getGameTime()-started,readiness());
             }
             if(room()==3){
                 spaceReadyTicks++;
@@ -212,9 +282,12 @@ public final class JudgmentRoomReachabilityGameTests {
                             h.assertTrue(p.getHealth()==hp&&patch.getStamina()<stamina,"Original native guard blocks actual health damage and spends stamina: health="+hp+"->"+p.getHealth()+", stamina="+stamina+"->"+patch.getStamina()+", dimension pending="+p.isChangingDimension());}
                     }else{
                         patch.resetHolding();
-                        if(OsteoforgeNativeSwitchWindow.ready(p)){
+                        boolean switchReady=OsteoforgeNativeSwitchWindow.ready(p);
+                        if(arsenalObservation!=null)arsenalObservation.switchWindow(target,patch,switchReady);
+                        if(switchReady){
                             patch.setAttackTarget(target);
-                            patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());
+                            boolean requested=patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());
+                            if(arsenalObservation!=null)arsenalObservation.comboRequest(target,patch,requested);
                         }
                     }
                 }
@@ -241,8 +314,8 @@ public final class JudgmentRoomReachabilityGameTests {
         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
         void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
         void completeRoomChunkDependencies(){
-            // The accelerated Space and Colossus fixtures cross room chunk edges
-            // at seals, blink destinations and actual warning-escape movement.
+            // The Arsenal, Endurance, Space, Soul, Colossus and Blasters fixtures use
+            // the whole room during melee, waves, seals, blinks and warning escapes.
             // Complete their native radius-two FULL prerequisites before timed
             // callbacks; actual entity-ticking readiness is still required. The
             // existing Hall ticket owns this footprint; no custom ticket, entity tick,
@@ -258,7 +331,30 @@ public final class JudgmentRoomReachabilityGameTests {
                     net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
             roomDependencyChunks=required.size();
             LOGGER.info("{} completed {} native FULL dependencies for the authored room footprint",
-                    room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
+                    room()==1?"JUDGMENT_ARSENAL_NATIVE":room()==2?"JUDGMENT_ENDURANCE_NATIVE":room()==3?"JUDGMENT_SPACE_NATIVE":room()==4?"JUDGMENT_SOUL_NATIVE":room()==6?"JUDGMENT_BLASTERS_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
+        }
+        void observeEndurance(JudgmentSessionTestAccess s,boolean ownerTicking,Boolean anyZeroTickMob){
+            long now=f.player.level().getGameTime();
+            boolean fixtureReady=ownerTicking&&!Boolean.TRUE.equals(anyZeroTickMob);
+            if(fixtureReady){enduranceReadyTicks++;if(enduranceFirstReady<0)enduranceFirstReady=now;}
+            else enduranceWaitTicks++;
+            // Sample the Hall's actual position-admission predicate separately from
+            // the fixture's first-entity-tick gate. Neither observation advances it.
+            boolean hallReady=ownerTicking&&s.enemies().values().stream()
+                    .filter(m->!s.killed().contains(m.getUUID()))
+                    .allMatch(m->f.player.serverLevel().isPositionEntityTicking(m.blockPosition()));
+            if(hallReady){enduranceHallReadySamples++;if(enduranceFirstHallReady<0)enduranceFirstHallReady=now;}
+            else enduranceHallWaitSamples++;
+            lastEnduranceDiagnostic=enduranceDiagnostic(s);
+        }
+        String enduranceDiagnostic(JudgmentSessionTestAccess s){
+            return "endurance FULL="+roomDependencyChunks+", worldElapsed="+(f.player.level().getGameTime()-started)
+                    +", nativeElapsed="+s.elapsed()+", wave="+s.wave()+", clearedWaves="+s.clearedWaves()+", spawnedWave="+s.spawnedWave()
+                    +", fixtureFirstReady="+(enduranceFirstReady<0?-1:enduranceFirstReady-started)
+                    +", fixtureReady/wait="+enduranceReadyTicks+"/"+enduranceWaitTicks
+                    +", HallFirstReady="+(enduranceFirstHallReady<0?-1:enduranceFirstHallReady-started)
+                    +", HallAdmissionSamplesReady/wait="+enduranceHallReadySamples+"/"+enduranceHallWaitSamples
+                    +", living/retained="+s.enemies().values().stream().filter(Mob::isAlive).count()+"/"+s.enemies().size();
         }
         void traceSpace(String event){
             spaceTrace.addLast("+"+(f.player.level().getGameTime()-started)+": "+event);
@@ -306,12 +402,21 @@ public final class JudgmentRoomReachabilityGameTests {
             if(room()==5)return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; "+colossusDiagnostic(s);
             return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; guardians="+
                     s.enemies().values().stream().map(m->m.getId()+":ticks="+m.tickCount+",ticking="+f.player.serverLevel().isPositionEntityTicking(m.blockPosition())+",noAi="+m.isNoAi()+",pos="+m.position()).toList()
+                    +(room()==2?"; "+enduranceDiagnostic(s):"")
                     +(room()==3?"; space FULL="+roomDependencyChunks+", elapsed="+(f.player.level().getGameTime()-started)
                             +", firstReady="+(spaceFirstReady<0?-1:spaceFirstReady-started)+", readyTicks="+spaceReadyTicks+", waitTicks="+spaceWaitTicks
                             +", hazards="+spaceHazards+", paidCasts="+spacePaidCasts+", position="+f.player.position()+", hazard="+s.hazard()
                             +", cooldown="+AbilityCooldowns.remainingTicks(f.player,"huntersgates","shortcut")+", latest="+latestSpaceEvent():"");
         }
         void observeDamage(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event){
+            if(room()==4&&event.getSource().getEntity()==f.player&&event.getEntity() instanceof Mob target){
+                var s=session();
+                if(s!=null&&s.enemies().get(target.getUUID())==target){
+                    soulIncomingObservations++;
+                    lastSoulIncoming="target="+target.getUUID()+", source="+event.getSource().getMsgId()
+                        +", actualPreDamage="+event.getNewDamage()+", hp="+target.getHealth();
+                }
+            }
             if(event.getEntity()!=f.player)return;
             var p=f.player;var aggressor=event.getSource().getEntity();
             lastDamage="source="+event.getSource().getMsgId()+", aggressor="+(aggressor==null?"none":aggressor.getName().getString())
@@ -319,6 +424,15 @@ public final class JudgmentRoomReachabilityGameTests {
                     +", fallDistance="+p.fallDistance+", observed="+observed+", readiness="+readiness();
             if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE actual incoming damage: {}",lastDamage);
         }
+        Object personalProof(){try{
+            var field=Class.forName("com.huntersandgates.families.sans.JudgmentHall$Session").getDeclaredField("proof");field.setAccessible(true);return field.get(session());
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
+        @SuppressWarnings("unchecked") Set<UUID> personalTargets(){try{
+            var proof=personalProof();var field=proof.getClass().getDeclaredField("personalTargets");field.setAccessible(true);return Set.copyOf((Set<UUID>)field.get(proof));
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
+        boolean personalObjectivesReady(){try{
+            var proof=personalProof();var method=proof.getClass().getDeclaredMethod("objectivesBeforeDefeat");method.setAccessible(true);return (Boolean)method.invoke(proof);
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
         int count(String prefix,int denominator){
             var matcher=java.util.regex.Pattern.compile(java.util.regex.Pattern.quote(prefix)+"(\\d+)/"+denominator).matcher(JudgmentHallTestAccess.status(f.player));
             return matcher.find()?Integer.parseInt(matcher.group(1)):0;
@@ -334,19 +448,16 @@ public final class JudgmentRoomReachabilityGameTests {
                     }else attack(mobs,now);
                 }
                 case 6 -> {
-                    var anchors=p.serverLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,p.getBoundingBox().inflate(32),a->a.ownedBy(p));
-                    if(anchors.isEmpty()){if(now-castAt>=20)cast("sans_gaster_colossus",mobs.getFirst(),false);return;}
-                    var bodies=p.serverLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(32),b->b.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString()));
-                    if(bodies.isEmpty()||bodies.getFirst().visualFrame().getString("phase").equals("assemble"))return;
-                    if(!colossusCommanded){command("huntercolossus repair false");command("huntercolossus beam disabled");command("huntercolossus guard");colossusCommanded=true;}
-                    if(!bodies.isEmpty()){
-                        var body=bodies.getFirst();var frame=body.visualFrame();var facing=new Vec3(frame.getDouble("look_x"),0,frame.getDouble("look_z")).normalize();
-                        if(facing.lengthSqr()<.1)facing=new Vec3(0,0,1);
-                        for(int i=0;i<mobs.size();i++)mobs.get(i).setPos(body.position().add(facing.scale(3.7)).add((i%2)*1.2,0,(i/2)*1.2));
+                    var target=mobs.stream().filter(m->!personalTargets().contains(m.getUUID())).findFirst().orElse(mobs.get(boneCast%mobs.size()));
+                    if(s.formationOutcomes()<3&&now-castAt>=35&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","sans_blaster_formation")&&nativeCastReady()){
+                        line(target,5);cast("sans_blaster_formation",target,false);boneCast++;return;
                     }
-                    if(s.formationOutcomes()<3&&now-castAt>=35&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","sans_blaster_formation"))
-                        cast("sans_blaster_formation",mobs.getFirst(),false);
-                    if(s.formationOutcomes()>=3&&count("single Colossus ",20)>=20&&count("combat seconds and ",3)>=3)attack(mobs,now);
+                    if(!personalObjectivesReady()){
+                        String id=List.of("bone_barrage","sans_bone_lance","sans_bone_spikes").get(boneCast%3);
+                        if(now-castAt>=25&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",id)&&nativeCastReady()){
+                            line(target,5);cast(id,target,id.equals("sans_bone_spikes"));boneCast++;
+                        }
+                    }else attack(mobs,now);
                 }
                 case 4 -> {
                     var channel=s.channelTarget()==null?null:s.enemies().get(s.channelTarget());
@@ -471,7 +582,13 @@ public final class JudgmentRoomReachabilityGameTests {
         void cast(String id,Mob target,boolean feet){
             var p=f.player;if(target!=null){p.lookAt(EntityAnchorArgument.Anchor.EYES,feet?target.position():target.getEyePosition());p.setYHeadRot(p.getYRot());}
             double before=HunterMana.current(p);Vec3 beforePosition=p.position();String admission=castReadiness(id);
+            String soulBefore=room()==4?soulCastFacts():"";
             boolean handled=HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(id).name());
+            if(room()==4){
+                soulCastTrace.addLast("+"+(p.level().getGameTime()-started)+": target="+(target==null?"none":target.getUUID())
+                        +", mana="+before+"->"+HunterMana.current(p)+", before={"+soulBefore+"}, after={"+soulCastFacts()+"}");
+                while(soulCastTrace.size()>12)soulCastTrace.removeFirst();
+            }
             h.assertTrue(handled&&HunterMana.current(p)<before,
                     "Actual native paid room technique "+id+"; "+JudgmentHallTestAccess.status(p)
                             +"; handled="+handled+", mana="+before+"->"+HunterMana.current(p)+"; admission="+admission);castAt=p.level().getGameTime();
@@ -481,10 +598,29 @@ public final class JudgmentRoomReachabilityGameTests {
                         +", mana="+before+"->"+HunterMana.current(p)+", "+JudgmentHallTestAccess.status(p));
             }
         }
+        String soulCastFacts(){
+            var s=session();if(s==null)return "no session";
+            return "paid="+s.soulTargets()+", channel="+s.channelTarget()+", player="+f.player.position()+", bodies="
+                    +s.enemies().values().stream().sorted(Comparator.comparing(m->m.getUUID().toString()))
+                    .map(m->m.getUUID()+":hp="+m.getHealth()+",hurt="+m.invulnerableTime+",ticks="+m.tickCount
+                            +",pos="+m.position()+",nativeTarget="+NativeHunterAccess.isValidTarget(f.player,m)
+                            +",loadedSight="+PowerCombat.hasLoadedLineOfSight(f.player,m)).toList();
+        }
         void attack(List<Mob> mobs,long now){
             if(mobs.isEmpty()||now-attackAt<12)return;attackAt=now;
             var target=mobs.stream().filter(m->!(m instanceof JudgmentColossus)).findFirst().orElse(mobs.getFirst());
-            line(target,target instanceof JudgmentColossus?3.8:1.8);float before=target.getHealth();f.player.attack(target);
+            line(target,target instanceof JudgmentColossus?3.8:1.8);float before=target.getHealth();
+            float nativeCharge=f.player.getAttackStrengthScale(.5F);int incomingBefore=soulIncomingObservations;f.player.attack(target);
+            if(room()==4){
+                var p=f.player;var action=EpicFightCapabilities.getServerPlayerPatch(p).getEntityState();
+                soulMeleeTrace.addLast("+"+(now-started)+": target="+target.getUUID()+", hp="+before+"->"+target.getHealth()
+                    +", nativeHurtTicks="+target.invulnerableTime+", playerHurtTicks="+p.invulnerableTime
+                    +", targetDistance="+p.distanceTo(target)+", nativeCharge="+nativeCharge
+                    +", hand="+p.getMainHandItem()+", attacking="+action.attacking()+", inaction="+action.inaction()
+                    +", hurt="+action.hurt()+", canUseSkill="+action.canUseSkill()
+                    +", incomingPre="+incomingBefore+"->"+soulIncomingObservations+", lastIncoming="+lastSoulIncoming);
+                while(soulMeleeTrace.size()>12)soulMeleeTrace.removeFirst();
+            }
             if(room()==5){
                 colossusAttackAttempts++;double reduction=Math.max(0,before-target.getHealth());
                 if(reduction>0)colossusDamagingAttacks++;colossusHealthReduction+=reduction;
@@ -500,6 +636,11 @@ public final class JudgmentRoomReachabilityGameTests {
         }}
         @Override public void close(){
             if(closed)return;closed=true;
+            if(arsenalObservation!=null)arsenalObservation.close(lastReport);
+            if(room()==2){
+                var s=session();if(s!=null&&s.chamber()==JudgmentTrialRules.Chamber.ENDURANCE)lastEnduranceDiagnostic=enduranceDiagnostic(s);
+                LOGGER.info("JUDGMENT_ENDURANCE_NATIVE final observation: {}; status={}",lastEnduranceDiagnostic,lastReport);
+            }
             if(room()==3)LOGGER.info("JUDGMENT_SPACE_NATIVE bounded cue/cast trace: {}",spaceTrace);
             if(room()==5){
                 var s=session();if(s!=null&&f.player.level().dimension().equals(JudgmentHall.DIMENSION))lastColossusDiagnostic=colossusDiagnostic(s);

@@ -17,6 +17,7 @@ final class ManagedFamilyFixture implements AutoCloseable {
     final LivingEntity target;
     private final TestHunters observer;
     private final GameTestHelper helper;
+    private String qualifiedMonarch="";
     ManagedFamilyFixture(GameTestHelper helper,PowerFamily family){
         this.helper=helper;
         try{
@@ -34,7 +35,7 @@ final class ManagedFamilyFixture implements AutoCloseable {
             profile.getClass().getField("presenceLastSeenTick").setLong(profile,hunter.level().getGameTime());
             profile.getClass().getField("level").setInt(profile,100);
             var carrier=(NativeGrowthCarrier)profile;var g=carrier.hg$getGrowth();
-            carrier.hg$setGrowth(new NativeGrowthState(g.hunterId(),g.growth(),g.curve(),g.baseAwakeningPower(),g.basePowerCeiling(),100,g.trainingSessions(),g.raids(),g.wins(),g.lastEvaluationCycle(),g.sequence()));
+            carrier.hg$setGrowth(new NativeGrowthState(g.hunterId(),g.growth(),g.curve(),g.baseAwakeningPower(),g.basePowerCeiling(),100,g.trainingSessions(),g.raids(),g.wins(),g.lastEvaluationCycle(),g.sequence(),g.boundedProgress()));
             reset();
         }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot create real native family fixture",error);}
     }
@@ -55,6 +56,7 @@ final class ManagedFamilyFixture implements AutoCloseable {
     boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability){return prepareForAbility(ability,target);}
     boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability,LivingEntity trialTarget){
         if(!reacquireTrialTarget(trialTarget))return false;
+        qualifyMonarch(ability);
         if(ability.steps().stream().noneMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.TELEPORT
                 ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.PORTAL
                 ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike")
@@ -82,6 +84,16 @@ final class ManagedFamilyFixture implements AutoCloseable {
         return true;
     }
     boolean cooldown(String id){return !NativePowerStorage.state(hunter).orElseThrow().ready(id,hunter.getServer().overworld().getGameTime());}
+    void qualifyMonarch(com.huntersandgates.platform.PowerCatalog.Ability ability){
+        var required=com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(ability.id());
+        if(required.isEmpty()||required.get().equals(qualifiedMonarch))return;
+        try{
+            Class.forName("com.huntersandgates.test.NativeSocietyMonarchFixtures")
+                    .getMethod("qualify",GameTestHelper.class,HunterEntity.class,String.class)
+                    .invoke(null,helper,hunter,required.get());
+            qualifiedMonarch=required.get();
+        }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot qualify the real native Monarch fixture",error);}
+    }
     int fatigue(){try{return profile.getClass().getField("combatFatigue").getInt(profile);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
     String diagnostic(String id){return " eligible="+SocietyPowerAccess.eligible(hunter)+" admitted="+PowerCombat.canUseAbility(hunter,id)
             +" removed="+hunter.isRemoved()+" noAi="+hunter.isNoAi()+" fatigue="+fatigue()+" family="+SocietyPowerAccess.family(hunter)
@@ -105,5 +117,9 @@ final class ManagedFamilyFixture implements AutoCloseable {
             helper.assertTrue(PowerCombat.kineticEnergy(hunter)>0,"Real managed native block supplies earned charge");
         }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
     }
-    @Override public void close(){try{observer.close();((AutoCloseable)nativeFixture).close();}catch(Exception e){throw new IllegalStateException(e);}}
+    @Override public void close(){try{
+        if(!qualifiedMonarch.isEmpty())Class.forName("com.huntersandgates.test.NativeSocietyMonarchFixtures")
+                .getMethod("release",HunterEntity.class).invoke(null,hunter);
+        observer.close();((AutoCloseable)nativeFixture).close();
+    }catch(Exception e){throw new IllegalStateException(e);}}
 }

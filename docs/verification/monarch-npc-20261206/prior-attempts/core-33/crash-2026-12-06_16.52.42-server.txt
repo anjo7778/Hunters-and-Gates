@@ -1,0 +1,116 @@
+---- Minecraft Crash Report ----
+// But it works on my machine.
+
+Time: 2026-12-06 16:52:42
+Description: Exception ticking world
+
+java.lang.OutOfMemoryError: Java heap space
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.fillReportDetails(ServerLevel.java:1721) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.society.mixins.json:CityEntitySectionsAccessor from mod huntersgates,pl:mixin:A}
+-- Affected level --
+Details:
+	All players: 0 total; []
+	Chunk stats: 1682
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,60,0), Section: (at 0,12,0 in 0,3,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Level time: 281510 game time, 281510 day time
+	Level name: Test Level
+	Level game mode: Game mode: creative (ID 1). Hardcore: false. Commands: true
+	Level weather: Rain time: 20000000 (now: false), thunder time: 20000000 (now: false)
+	Known server brands: neoforge
+	Removed feature flags: 
+	Level was modded: true
+	Level storage version: 0x04ABD - Anvil
+	Loaded entity count: 0
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.fillReportDetails(ServerLevel.java:1721) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.society.mixins.json:CityEntitySectionsAccessor from mod huntersgates,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1040) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Linux (amd64) version 6.18.64
+	Java Version: 21.0.13.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 269190808 bytes (256 MiB) / 2147483648 bytes (2048 MiB) up to 2147483648 bytes (2048 MiB)
+	CPUs: 2
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD EPYC 9V74 80-Core Processor
+	Identifier: AuthenticAMD Family 25 Model 17 Stepping 1
+	Microarchitecture: Zen 3
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 9
+	Number of logical CPUs: 9
+	Graphics card #0 name: unknown
+	Graphics card #0 vendor: unknown
+	Graphics card #0 VRAM (MiB): 0.00
+	Graphics card #0 deviceId: unknown
+	Graphics card #0 versionInfo: unknown
+	Virtual memory max (MiB): 4983.62
+	Virtual memory used (MiB): 7700.67
+	Swap memory total (MiB): 0.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 4965.97, total: 4983.62
+	Space in storage for workdir (MiB): available: 820.78, total: 19986.58
+	JVM Flags: 5 total; -XX:ActiveProcessorCount=2 -XX:+PrintCommandLineFlags -Xlog:gc=info,gc+heap=info:file=/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-bounded-core-33-20261206T214429/native-gc.log:utctime,uptime,level,tags -Xms256m -Xmx2048m
+	Server Running: true
+	Player Count: 0 / 1; []
+	Active Data Packs: bundle, trade_rebalance, vanilla, mod_data, mod/geckolib, mod/playeranimator, mod/sololeveling, mod/slrdungeons (incompatible), mod/hunter_society, mod/epicparcool (incompatible), mod/curios (incompatible), mod/epicfight, mod/huntersgates, mod/wukong (incompatible), mod/slrforge (incompatible), mod/wom (incompatible), mod/sls, mod/neoforge, mod/parcool (incompatible), mod/huntersgates_test
+	Available Data Packs: bundle, trade_rebalance, vanilla, mod/curios (incompatible), mod/epicfight, mod/epicparcool (incompatible), mod/geckolib, mod/hunter_society, mod/huntersgates, mod/huntersgates_test, mod/neoforge, mod/parcool (incompatible), mod/playeranimator, mod/slrdungeons (incompatible), mod/slrforge (incompatible), mod/sls, mod/sololeveling, mod/wom (incompatible), mod/wukong (incompatible), mod_data
+	Enabled Feature Flags: minecraft:bundle, minecraft:vanilla, minecraft:trade_rebalance
+	World Generation: Experimental
+	World Seed: 0
+	Type: Game test server
+	ModLauncher: 11.0.5+main.901c6ea8
+	ModLauncher launch target: forgeserverdev
+	ModLauncher services: 
+		sponge-mixin-0.16.4+mixin.0.8.7.jar mixin PLUGINSERVICE 
+		loader-4.0.45.jar slf4jfixer PLUGINSERVICE 
+		loader-4.0.45.jar runtime_enum_extender PLUGINSERVICE 
+		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
+		loader-4.0.45.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-11.0.5.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		javafml@4.0
+		lowcodefml@4.0
+		minecraft@4.0
+	Mod List: 
+		curios-neoforge-9.5.1+1.21.1.jar                  |Curios API                    |curios                        |9.5.1+1.21.1        |Manifest: NOSIGNATURE
+		epic-fight-21.17.3.1-mc1.21.1-neoforge.jar        |Epic Fight                    |epicfight                     |21.17.3.1           |Manifest: NOSIGNATURE
+		epic x parcool-neoforge-21.0.0-1.21.1.jar         |Epic Parcool                  |epicparcool                   |21.0.0              |Manifest: NOSIGNATURE
+		geckolib-neoforge-1.21.1-4.9.5.jar                |GeckoLib 4                    |geckolib                      |4.9.5               |Manifest: NOSIGNATURE
+		main                                              |Hunters and Gates             |huntersgates                  |0.6.0-alpha.4       |Manifest: NOSIGNATURE
+		gameTest-pack-no-cities-no-transport-society-no-fo|Hunters and Gates Game Tests  |huntersgates_test             |0.6.0-alpha.4       |Manifest: NOSIGNATURE
+		neoforge-21.1.259.jar                             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
+		neoforge-21.1.259.jar                             |NeoForge                      |neoforge                      |21.1.259            |Manifest: NOSIGNATURE
+		ParCool-1.21.1-3.4.3.3-NF.jar                     |ParCool!                      |parcool                       |3.4.3.3             |Manifest: NOSIGNATURE
+		playeranimator-2.0.4+1.21.1-forge.jar             |Player Animator               |playeranimator                |2.0.4+1.21.1        |Manifest: NOSIGNATURE
+		sls-1.2.2.jar                                     |Solo Leveling System [ADDON]  |sls                           |1.2.0               |Manifest: NOSIGNATURE
+		SLHS-1.0.11.jar                                   |Solo Leveling: Hunter Society |hunter_society                |0.17.0.14           |Manifest: NOSIGNATURE
+		slrdungeons-0.34.1-beta.jar                       |SoloCraft: Dungeon Expansion  |slrdungeons                   |0.34.1-beta         |Manifest: NOSIGNATURE
+		slrforge-1.0.0.jar                                |SoloCraft: Forgeworks         |slrforge                      |1.0.0               |Manifest: NOSIGNATURE
+		SLR1.3.3.jar                                      |SoloCraft: Reawakening        |sololeveling                  |1.3.3               |Manifest: NOSIGNATURE
+		WeaponsOfMiracles-2.0.178.jar                     |Weapons of miracle            |wom                           |2.0.178             |Manifest: NOSIGNATURE
+		wukong-native-staff-1.0.0-neoforge-staff-port.1.ja|Wukong Compact Native Staff Po|wukong                        |1.0.0-neoforge-staff|Manifest: NOSIGNATURE
+	Crash Report UUID: f98c9d69-80bf-4038-9964-d16eb604b803
+	FML: 4.0.45
+	NeoForge: 21.1.259

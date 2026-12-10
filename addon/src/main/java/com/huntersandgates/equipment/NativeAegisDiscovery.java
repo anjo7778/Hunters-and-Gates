@@ -38,7 +38,7 @@ import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
 import net.solocraft.entity.DatapackGateEntity;
 import net.solocraft.entity.HunterEntity;
 
-/** Authenticated God-pilot boss-room discoveries: one unique core and a separately bounded rare crystal roll. */
+/** Authenticated original God-pilot boss discoveries: one unique core and separately bounded exceptional rolls. */
 public final class NativeAegisDiscovery {
     private static final ResourceLocation DUNGEON=ResourceLocation.parse("slrdungeons:the_absolute_being");
     private static final ResourceLocation BOSS_ROOM=ResourceLocation.parse("slrdungeons:the_absolute_being_lair");
@@ -97,7 +97,10 @@ public final class NativeAegisDiscovery {
         String markerId=tag.getString(DungeonMobLevelAdapter.MARKER_TAG);
         if(!encounterId.matches("[a-zA-Z0-9_.:/-]{1,160}")||!markerId.matches("[a-zA-Z0-9_.:/-]{1,160}"))return null;
         var encounter=instance.encounter(encounterId).orElse(null);
-        if(encounter==null||!encounter.activated()||encounter.completed()||!encounter.trackedMobs().contains(mob.getUUID()))return null;
+        // The authored lair also contains ordinary tracked add waves. Its room
+        // role alone cannot authorize their deaths to consume exceptional loot.
+        if(encounter==null||!encounter.boss()||!encounter.activated()||encounter.completed()
+                ||!encounter.trackedMobs().contains(mob.getUUID()))return null;
         var marker=encounter.markers().stream().filter(m->markerId.equals(m.id())).findFirst().orElse(null);
         if(marker==null)return null;
         var definition=DungeonDataManager.snapshot().room(BOSS_ROOM).orElse(null);

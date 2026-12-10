@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "component_status": "review_only_requires_frozen_cadence_source_component",
+  "base_tree": "3c53ad5f36c37c88c4c4fe163645437b0c160ebb",
+  "tree": "6b0f8498fa50e886c551a46dabfa6142fdadf455",
+  "base_non_tree_entries": 5901,
+  "candidate_non_tree_entries": 5901,
+  "diff": [
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "before": "84fd8a1bfe79d323fe8639c55429dd4352488847",
+      "after": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "before": "e40f4a38327d0dad487e3b044618f6b6759911f9",
+      "after": "084d7c8a97876e1e8312ccf5bc14220005b25033"
+    }
+  ],
+  "operations_blob": "64d325e4d3e936ceb757cae7ed96ae9d396db0b2",
+  "operations": 9,
+  "source_dependency": {
+    "combined_focused_source_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "cadence_validator": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37",
+    "eight_controls": "1cea68908a9ed4ee28e972185e4a9150feaff66a"
+  },
+  "caller": {
+    "blob": "1fd57b95578ba412937682066781a8cdd6793dc7",
+    "bytes": 1891,
+    "sha256": "0d6ab6f6628b6b790b5c3c10fba7c82cd4874404304739a761a4c44a29a1b0b8",
+    "bindings": [
+      "Actual checked-out HEAD equals verified EXACT_SOURCE if present, otherwise GITHUB_SHA.",
+      "Original regular32KiB observation and regular128B canonical sibling world marker.",
+      "Exact schema/scope/source/fresh world and no observer errors.",
+      "Original stage5,oneNPCdeath/onedrop,4000tick policy via unchanged verify_cadence."
+    ]
+  },
+  "preserved": [
+    "All28 job identities, original triggers apart from narrow reader/test inclusion, original unit/native/strict commands and budgets.",
+    "Both late Powers collectors and the existing32KiB entrant receipt retention.",
+    "All three prior acquisition/detour/approach/route gates.",
+    "Native damage may be zero; neither cadence nor any valid charged attempt certifies custody success."
+  ],
+  "source_label_requirement": "Keep root's normal NpcEntrantCombatObservation EXACT_SOURCE-first metadata operation; do not overwrite with the focused GITHUB_SHA-only base.",
+  "validation": {
+    "all_other_tree_entries_equal": true,
+    "exact_semantic_reverse": true,
+    "python_execution": false,
+    "native_execution": false,
+    "reference_changes": false
+  }
+}

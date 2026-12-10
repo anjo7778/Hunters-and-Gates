@@ -35,7 +35,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyRawSupplyCustodyGameTests {
-    private static final String BATCH="huntersgates_citylife";
+    private static final String BATCH="huntersgates_rawsupplycustody";
     private static final class DeclaredFailure extends IllegalStateException {
         DeclaredFailure(){super("Declared native furnace custody callback");}
     }

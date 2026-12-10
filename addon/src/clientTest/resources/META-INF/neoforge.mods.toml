@@ -17,6 +17,9 @@ config="huntersgates.client_test.city.mixins.json"
 [[mixins]]
 config="huntersgates.client_test.modern_cost.mixins.json"
 
+[[mixins]]
+config="huntersgates.client_test.locomotion.mixins.json"
+
 [[dependencies.huntersgates_client_test]]
 modId="huntersgates"
 type="required"
@@ -29,3 +32,13 @@ config="huntersgates.client_test.sls.mixins.json"
 
 [[mixins]]
 config="huntersgates.client_test.sans.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.isolated.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.rail_observation.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.auras.mixins.json"
+requiredMods=["slr_aura"]

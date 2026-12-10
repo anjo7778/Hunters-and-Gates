@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "scope": "original local Linux native acquisition and strict replay; final hosted matrix remains separate",
+  "source_commit": "70ca793609be242783468bfa75006196a5f5701b",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+  "fresh_world_run": "ef147130-d6b7-4325-bcd8-93e84e957393",
+  "native_case_passed": true,
+  "strict_clean_source_passed": true,
+  "require_combat_passed": true,
+  "original_ground_route_approach_detour_cadence_readers_passed": true,
+  "java_fixture_compilation_passed": true,
+  "npc_controls_passed": 87,
+  "local_resource_settings": {
+    "gradle_max_heap_mib": 1024,
+    "gradle_workers": 1,
+    "native_max_heap_mib": 1536,
+    "gameplay_time_bounds_unchanged": true
+  },
+  "actual": {
+    "native_elapsed_ticks": 5536,
+    "core_pickup_elapsed_ticks": 5241,
+    "native_npc_attacks": 86,
+    "native_npc_damage_hits": 83,
+    "combat_pickup": true,
+    "pickup_distance_squared": 1.7833181602875698,
+    "body_state_unchanged": true,
+    "removed_original_replay_denied": true
+  },
+  "archive": {
+    "path": "original-native-evidence.zip",
+    "bytes": 2286319,
+    "sha256": "eb1eb0ff1c112c63feb2cf4a8cd4af70549ab2d4e159abab1feb6ba6d2675300"
+  },
+  "members": {
+    "evidence.json": {
+      "bytes": 17161,
+      "sha256": "c848a9ac380be84563488cf959f71c220629b0ae7754611eb12a15193eace0b8"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "f1dbb1341704a9f8871b50c61abee0eec965a989a8cf5406f65eba511398f7c8"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 324,
+      "sha256": "10a39b88ff8063d85da1abdfeccfcae8781ac0976c3a8b33cac3194e2298e6c3"
+    },
+    "native-data/npc-aegis-acquired-inventory.nbt": {
+      "bytes": 339,
+      "sha256": "9278fb4296b2303f0c032183f337f32b4230dc7fdaf2e640f1d78b406d171ed5"
+    },
+    "native-data/npc-aegis-funded-escrow.nbt": {
+      "bytes": 967179,
+      "sha256": "660773f42ca280d5538f0cbeb6f48f008f08b83f020151418f9d696942a102e9"
+    },
+    "native-data/npc-aegis-restored-escrow.nbt": {
+      "bytes": 967448,
+      "sha256": "cb58ffb6244c1c2c576fc4ac917520f5fb8ac4f6d57a7da1fcd68854f501d66d"
+    },
+    "native-data/npc-aegis-restored-ledger.dat": {
+      "bytes": 303,
+      "sha256": "7fac01e274d6bc893a22b841b89c59cae2dc93e0a63e25ca45128c405d6f926c"
+    },
+    "native-latest.log": {
+      "bytes": 246372,
+      "sha256": "27ed6b4b30975be00ed40f4053c1111f64c858c7e436460b7d520353195b8537"
+    },
+    "native.xml": {
+      "bytes": 262,
+      "sha256": "cc3e30459430b2b2e71c6cfd2d1f30891d46f0f258a1747d1dbf7c63b74d775d"
+    },
+    "npc-altar-defense-observation.json": {
+      "bytes": 7047,
+      "sha256": "f86e76aadbee8f43b927cdc5e6d7380fcfa5628cda0987940841e9c6cc4a7449"
+    },
+    "npc-altar-ground-route-observation.json": {
+      "bytes": 31508,
+      "sha256": "56b071a00ff494077571012128ed393805fdbbcdfc4e1ccde614df7d078591db"
+    },
+    "npc-companion-restoration.json": {
+      "bytes": 4389,
+      "sha256": "a30e2226a55c2f017a8a2af9ee7f4698a34b010cb331257e373214fc8556fb1d"
+    },
+    "npc-core-collection-observation.json": {
+      "bytes": 9069,
+      "sha256": "894c92d4f6a2436b0c1bc5421d215c491721516a9b058f7defa96c3ccd690a31"
+    },
+    "npc-entrant-approach-observation.json": {
+      "bytes": 1173,
+      "sha256": "388f69a0c0c1e6b4313ef79252c4a1cafd47d312cc480ff46cede45f605f0f52"
+    },
+    "npc-entrant-combat-observation.json": {
+      "bytes": 8997,
+      "sha256": "af4887aa5abf628bfe96eb0e47a2ee423dce6cab83fb89f0e1faba84b483adff"
+    },
+    "npc-entrant-detour-observation.json": {
+      "bytes": 1310,
+      "sha256": "0ff4a2a1fbc5868ba4bcc20eb60481d128f10d62e44089347b508e73bb1b387d"
+    },
+    "npc-native-spawn-provenance-observation.json": {
+      "bytes": 26720,
+      "sha256": "0cd44ad9a91295dd19768975016481276aa75b71efe3da530d5abbcc01ece6e6"
+    },
+    "result.json": {
+      "bytes": 1811,
+      "sha256": "8da09f928d6455ddad9092332ab3d36b6c9b28fbf17cb437b955f7335ee66dc6"
+    },
+    "source-manifest.json": {
+      "bytes": 1106449,
+      "sha256": "e4e4a827c0c58330a67ddbe96fa96548e313f513eb861413c7c0f22110277262"
+    }
+  },
+  "not_claimed": [
+    "hosted Windows acceptance",
+    "all 28 final-source jobs",
+    "public alpha.4 release",
+    "installed-pack activation",
+    "user PC synchronization"
+  ]
+}

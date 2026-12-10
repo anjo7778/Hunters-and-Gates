@@ -4,6 +4,7 @@ import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
 import com.huntersandgates.society.generation.SocietyGenerationCarrier;
 import com.huntersandgates.society.generation.SocietyGenerationPlan;
 import com.huntersandgates.society.generation.SocietyGenerationSettings;
+import com.huntersandgates.monarch.MonarchWorldSettings;
 import com.mojang.logging.LogUtils;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -65,6 +66,7 @@ public final class NativeSocietyGrowthBridge {
     public static void preserveIdentity(SocietyHunterProfile existing, SocietyHunterProfile incoming) {
         if (!onServerThread() || existing == null || incoming == null
                 || !existing.hunterId.equals(incoming.hunterId)) return;
+        NativeSocietyMonarchAccess.preserveIdentity(existing, incoming);
         var source = carrier(existing);
         var target = carrier(incoming);
         if (source.hg$getGrowth() != null || source.hg$getQuarantinedGrowth() != null) {
@@ -176,6 +178,11 @@ public final class NativeSocietyGrowthBridge {
     private static boolean observe(SocietyHunterProfile profile, HunterSocietySavedData owner) {
         boolean boundPending = NativePowerStorage.bindPending(profile);
         boundPending |= NativeSocietyPowerBridge.observeMastery(profile);
+        var server = ServerLifecycleHooks.getCurrentServer();
+        // Existing candidacy must consume paused/deceased/retired history too.
+        // Its adapter independently gates new enrollment and earned advancement.
+        if (server != null && owner != null && owner.getHunterProfile(profile.hunterId) == profile)
+            boundPending |= NativeSocietyMonarchAccess.observeCareer(server, profile);
         var carrier = carrier(profile);
         var state = carrier.hg$getGrowth();
         if (state == null) return boundPending;
@@ -183,8 +190,31 @@ public final class NativeSocietyGrowthBridge {
             var settings = originalSettings(owner, profile);
             boolean active = mayGrow(profile) && (settings == null || settings.dynamicProgression());
             boolean mayReawaken = settings == null || settings.exceptionalAwakenings();
-            var next = state.observe(profile.trainingSessions, profile.raids, profile.wins,
-                    profile.lastGateRank, active, mayReawaken);
+            boolean adoptedWorld = server != null && owner != null
+                    && owner.getHunterProfile(profile.hunterId) == profile
+                    && MonarchWorldSettings.active(server);
+            NativeGrowthState next;
+            if (adoptedWorld) {
+                next = state.adoptBounded(profile.trainingSessions, profile.raids, profile.wins);
+                // A regressed native counter cannot trigger adoption or replay
+                // old-policy growth while the explicit new mode is requested.
+                if (!next.bounded()) return boundPending;
+                // Acquisition modes may suspend future NPC Monarch awards without revoking
+                // an already earned identity or the power projection that it authenticates.
+                String sovereign = MonarchWorldSettings.mode(server).allowsNpcs()
+                        ? NativeSocietyMonarchAccess.identity(server, profile).orElse(null) : null;
+                next = next.observeBounded(profile.trainingSessions, profile.raids, profile.wins,
+                        profile.lastGateRank, active,
+                        mayReawaken && MonarchWorldSettings.exceptionalAwakenings(server), sovereign);
+            } else if (state.bounded()) {
+                // Disabling the world policy suspends new extension rewards;
+                // it never converts a saved v2 character back to rank grinding.
+                next = state.observeBounded(profile.trainingSessions, profile.raids, profile.wins,
+                        profile.lastGateRank, false, false, null);
+            } else {
+                next = state.observe(profile.trainingSessions, profile.raids, profile.wins,
+                        profile.lastGateRank, active, mayReawaken);
+            }
             if (next.equals(state)) return boundPending;
             carrier.hg$setGrowth(next);
             return true;
@@ -199,8 +229,12 @@ public final class NativeSocietyGrowthBridge {
         if (profile == null || !onServerThread()) return;
         var state = carrier(profile).hg$getGrowth();
         if (state == null) return;
-        profile.awakeningPower = state.projectedAwakeningPower();
-        profile.powerCeiling = state.projectedPowerCeiling();
+        var server = ServerLifecycleHooks.getCurrentServer();
+        String sovereign = state.bounded() && com.huntersandgates.policy.PowerPolicyServer.healthy(server)
+                ? NativeSocietyMonarchAccess.identity(server, profile).orElse(null)
+                : null;
+        profile.awakeningPower = state.projectedAwakeningPower(sovereign);
+        profile.powerCeiling = state.projectedPowerCeiling(sovereign);
     }
 
     public static Optional<NpcGrowthProfile.PublicStatus> publicStatus(Entity entity) {
@@ -272,6 +306,15 @@ public final class NativeSocietyGrowthBridge {
                     carrier(profile).hg$setGrowth(state);
                     changed = true;
                 }
+            }
+            if (state.bounded()) {
+                // Profile decoding cannot authenticate an owner that has not yet been
+                // published. Restore its earned projection on the bounded sweep even
+                // when a paused, fully checkpointed character has no new activity.
+                String sovereign = com.huntersandgates.policy.PowerPolicyServer.healthy(server)
+                        ? NativeSocietyMonarchAccess.identity(server, profile).orElse(null) : null;
+                if (profile.awakeningPower != state.projectedAwakeningPower(sovereign)
+                        || profile.powerCeiling != state.projectedPowerCeiling(sovereign)) changed = true;
             }
             String nativeRank = state.nativeRegisteredRank();
             if (!nativeRank.equals(profile.rank)) {

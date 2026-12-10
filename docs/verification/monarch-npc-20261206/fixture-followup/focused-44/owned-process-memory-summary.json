@@ -1,0 +1,38 @@
+{
+  "launched_pid": 22,
+  "observer_pid": 21,
+  "samples": 8,
+  "gradle_pid_recorded_by_owned_init": 59,
+  "native_pid_in_owned_gc": 147,
+  "native_process_sampled": true,
+  "maximum_observed_sum_rss_kib": 2092396,
+  "per_process_observed_peaks": [
+    {
+      "pid": 21,
+      "ppid": 5,
+      "comm": "python",
+      "rss_kib": 10948
+    },
+    {
+      "pid": 22,
+      "ppid": 21,
+      "comm": "java",
+      "rss_kib": 121836
+    },
+    {
+      "pid": 59,
+      "ppid": 22,
+      "comm": "java",
+      "rss_kib": 543360
+    },
+    {
+      "pid": 147,
+      "ppid": 59,
+      "comm": "java",
+      "rss_kib": 1416252
+    }
+  ],
+  "process_exit": 0,
+  "scope": "Only this observer, launched descendants, the Gradle PID recorded by this invocation's owned init script, and the native PID from its owned GC stream when its parent matches that Gradle PID. Identities are pinned by process start time. No unrelated process enumeration, cmdline/environment read, or signals.",
+  "limitations": "Periodic samples are lower bounds on brief peaks. Summed RSS includes shared pages more than once; this is not a cgroup or OOM-cause proof."
+}

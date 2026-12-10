@@ -1,0 +1,42 @@
+{
+  "profile": "core",
+  "exit": 1,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-committed-core-30-20261206T211827",
+  "source_commit": "c9da05efe7828c2e021795b45a9d2f8d2c08b1d5",
+  "source_digest": "641a03ed6d0b3230387974edb16575314995945f8c3cfbf500eec126952addeb",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "passed": false,
+  "native_tests": 1049,
+  "discovered_tests": 1049,
+  "failures": [
+    {
+      "name": "briefheatandexitbetweenwinterpulsesresetshatterbuildup",
+      "kind": "failure",
+      "message": "(-13572298, -60, 4260442) The hostile spends several server ticks outside the actual seven-block winter radius"
+    },
+    {
+      "name": "judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn",
+      "kind": "failure",
+      "message": "(-13572322, -60, 4260574) The paid field turns the second genuine damage receipt into one real hostile discharge"
+    }
+  ],
+  "duplicate_test_names": {
+    "allsixstagesareearnedthroughauthorednativeoutcomes": 8,
+    "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows": 3
+  },
+  "family_validation": {
+    "status": "pass",
+    "families": 74,
+    "player_abilities": 336,
+    "player_native_qualification_denied": 5,
+    "npc_abilities": 294,
+    "npc_authority_denied": 16,
+    "npc_only_capabilities": 2
+  }
+}

@@ -403,8 +403,14 @@ public final class NativeSocietyDevelopmentRawSupplyGameTests {
             capture("pickup");passed=true;close();h.succeed();
         }
         private void observeMining()throws ReflectiveOperationException{
-            var field=Class.forName(RAW).getDeclaredField("WORK");field.setAccessible(true);var progress=((Map<?,?>)field.get(null)).get(level);
+            var field=Class.forName(RAW).getDeclaredField("WORK");field.setAccessible(true);
+            // Attendance belongs to this exact supplier within the level;
+            // another site's current mining record cannot witness our work.
+            var sources=(Map<?,?>)((Map<?,?>)field.get(null)).get(level);
+            var progress=sources==null?null:sources.get(source.id());
             if(progress!=null){
+                h.assertTrue(component(progress,"demand")==project&&worker.id().equals(component(progress,"worker")),
+                        "The original supplier's mining observation belongs to this exact funded project and engineer");
                 int cell=(int)component(progress,"cell");var work=component(progress,"progress");
                 long last=(long)component(work,"last");int ticks=(int)component(work,"ticks");
                 miningStarted.putIfAbsent(cell,last-ticks);

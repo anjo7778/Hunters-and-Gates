@@ -62,6 +62,16 @@ public final class PowerMasteryEvents {
         };
         outcome(actor,target,source,kind,actual,true);
     }
+    /** Only a live paid Frost guardian can witness its own real summon damage. */
+    public static void frostGuardianDamage(LivingEntity actor,LivingEntity body,LivingEntity target,
+            PowerEngine.StepLease lease,double actual){
+        if(actor==null||body==null||target==null||lease==null||!Double.isFinite(actual)||actual<=0
+                ||!com.huntersandgates.monarch.MonarchTechniques.FROST_MANIFESTATION.equals(lease.abilityId())
+                ||!PowerRuntime.ownsPaidMonarchLease(actor,lease)
+                ||!com.huntersandgates.monarch.MonarchFrostState.ownsGuardian(actor,lease,body)
+                ||!NativeHunterAccess.isValidTarget(actor,target)||temporary(target))return;
+        outcome(actor,target,lease.abilityId(),Kind.SUMMON_ASSIST,actual,true);
+    }
     public static void control(LivingEntity actor,LivingEntity target,PowerEngine.StepLease lease,boolean changed){
         if(lease==null)return;
         com.huntersandgates.families.sans.JudgmentTrialEvidence.control(actor,target,lease,changed);
@@ -110,6 +120,14 @@ public final class PowerMasteryEvents {
         var wound=WOUNDS.get(actor);if(wound==null||wound.until()<clock(actor))return;
         outcome(actor,actor,source,Kind.REPAIR,restored,false);
     }
+    /** A source-owned allied repair uses that patient's recent actual hostile wound, not an unrelated caster injury. */
+    public static void repaired(LivingEntity actor,LivingEntity patient,PowerEngine.StepLease lease,int restored){
+        if(actor==null||patient==null||lease==null||!lease.valid(actor)||restored<=0
+                ||!(actor.level() instanceof ServerLevel)||temporary(patient)||!PowerTargets.ally(actor,patient)
+                ||!PowerCombat.hasLoadedLineOfSight(actor,patient))return;
+        var wound=WOUNDS.get(patient);if(wound==null||wound.until()<clock(actor)||wound.remaining()<=0)return;
+        outcome(actor,patient,lease.abilityId(),Kind.REPAIR,restored,false);
+    }
     /** Family-scoped source validation precedes this observation; normal anti-farming and encounter ownership remain shared. */
     public static void nativeWeapon(net.minecraft.server.level.ServerPlayer actor,LivingEntity target,Kind kind,double magnitude,Tactic form){
         nativeWeapon(actor,target,kind,magnitude,form,false);
@@ -147,7 +165,17 @@ public final class PowerMasteryEvents {
                 &&PowerCombat.eligible(player,com.huntersandgates.power.PowerFamily.SANS)){
             var progress=PowerProgression.get(player).map(portfolio->portfolio.families().get("sans")).orElse(null);
             challenges=com.huntersandgates.families.sans.SansBranchMastery.withCertificates(progress,challenges);
+            // The replacement certificate requires personal combat outside native
+            // training. Keep the pre-existing ordinary mastery policy unchanged.
+            if(com.huntersandgates.citylife.TrainingService.active(actor)||com.huntersandgates.citylife.TrainingService.active(target)
+                    ||actor.getPersistentData().getBoolean(com.huntersandgates.citylife.TrainingService.SIMULATION)
+                    ||target.getPersistentData().getBoolean(com.huntersandgates.citylife.TrainingService.SIMULATION))
+                challenges=challenges.stream().filter(c->!c.id().equals("sans_cert_blaster_personal")).toList();
         }
+        challenges=com.huntersandgates.monarch.MonarchLineages.withCertificates(actor,ability.family(),challenges);
+        challenges=com.huntersandgates.monarch.MonarchResearch.withCertificates(actor,ability.family(),challenges);
+        challenges=com.huntersandgates.monarch.MonarchFrostDevelopment.withCertificates(actor,ability.family(),challenges);
+        challenges=com.huntersandgates.monarch.MonarchIronDevelopment.withCertificates(actor,ability.family(),challenges);
         PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;
     }

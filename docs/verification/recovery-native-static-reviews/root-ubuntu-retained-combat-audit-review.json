@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "root_retained_6cef_ubuntu_artifact_audit_source_review",
+  "source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+  "base_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "audit_tree": "e39c716440cb982d8b296b6b9d4f225741d78845",
+  "program": "da93444d0b4b7581124f9435204f0c976e6b86cb",
+  "workflow": "0da4f7ab297f401ec2ddc74efb93a93c10c06bbd",
+  "program_all_lines_reviewed": true,
+  "tree_comparison": {
+    "count": 5781,
+    "changes": [
+      {
+        "path": ".github/workflows/food-credits-npc-cadence-artifact-audit.yml",
+        "before": null,
+        "after": "0da4f7ab297f401ec2ddc74efb93a93c10c06bbd"
+      }
+    ]
+  },
+  "original_python_readers_extracted_and_authenticated": [
+    {
+      "name": "Require and retain original native spawn provenance",
+      "hash": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b",
+      "bytes": 5225,
+      "git_blob": "e234d48524eaf573589978b693a6fb66f4c203ce"
+    },
+    {
+      "name": "Require and retain bounded original entrant combat observations",
+      "hash": "f70727933ec14dedf4c740e6c1fb63edb2b74cd9b64cd69c315c58d8407c1c45",
+      "bytes": 9380,
+      "git_blob": "8b6d3e7264ae90c2294f873b09b86e6f2c2f4397"
+    }
+  ],
+  "read_only": true,
+  "original_failed_native_strict_required": true,
+  "archive_bound": 33554432,
+  "expanded_bound": 67108864,
+  "entry_bound": 128,
+  "entrant_receipt_bound": 32768,
+  "spawn_receipt_bound": 65536,
+  "token_only_exact_github_api": true,
+  "unchecked_redirect_forwarding": false,
+  "job_minutes": 8,
+  "native_or_gradle_execution": false,
+  "class_byte_replay": false,
+  "decision": "approved_static_pending_independent_review_and_actual_audit"
+}

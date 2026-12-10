@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "root_normal_native_charge_wiring_static_review",
+  "execution": false,
+  "source_labels": [
+    {
+      "key": "fixture",
+      "focused": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "normal": "305e3bed365e7b460554f041f7e6344a8c3f532d",
+      "changed_labels": 3,
+      "reverse_exact": true
+    },
+    {
+      "key": "entrant",
+      "focused": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "normal": "d711393bdd47dd6f0f05791d70bb68940d109f16",
+      "changed_labels": 1,
+      "reverse_exact": true
+    }
+  ],
+  "caller": "1fd57b95578ba412937682066781a8cdd6793dc7",
+  "files": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "before": "e40f4a38327d0dad487e3b044618f6b6759911f9",
+      "after": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+      "operations": 3,
+      "reader_calls": 1,
+      "reverse_exact": true
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "before": "84fd8a1bfe79d323fe8639c55429dd4352488847",
+      "after": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+      "operations": 6,
+      "reader_calls": 2,
+      "reverse_exact": true
+    }
+  ]
+}

@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-12-06T22:28:09.920466+00:00",
+  "scope": "Focused qualification follow-ups: Destruction diagnostic37 and pass38, Plague pass40, and without-Society Sans remote-cue diagnostic pass44. These are focused receipts, not full-suite acceptance.",
+  "copy_policy": "Original archive artifacts are byte-identical copies, except full source manifests stored as deterministic gzip with original and packaged hashes/sizes plus extraction commands. Derived executed-source reconstruction and post-execution formatting-only patch are explicitly labeled and independently bound to execution manifests and committed source. Original cache artifacts remain untouched. Full logs and worlds are not copied.",
+  "attempts": [
+    {
+      "attempt": 37,
+      "directory": "focused-37",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036",
+      "result": "focused_native_case_failed",
+      "full_native_acceptance": false,
+      "summary_exit": 1,
+      "summary_passed": false,
+      "source": {
+        "recorded_checkout_head": "03026255268e0fdec0b1bb9075f37929b5df1998",
+        "source_digest": "b31b022ba9aa57a7db9dc288c1f5917caa88f2750f02f93c2e1b8de3bc163a5d",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "native_xml_result": {
+        "test_case_entries": 1,
+        "passed_entries": 0,
+        "failed_entries": 1,
+        "failures": [
+          {
+            "name": "ruinlocksitsconeandcreditsonlyrealpostidentitycombat",
+            "kind": "failure",
+            "message": "(14333158, -60, -9811570) The physical breath scene stays clear and fully inside its reserved arena: escaped behind the original direction destination=(1.4333164844011758E7, -58.349978630988176, -9811563.155988242)"
+          }
+        ]
+      },
+      "files": [
+        {
+          "path": "focused-37/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/summary.json",
+          "size_bytes": 982,
+          "sha256": "cb75003596b5b135ca817961386bc3daecdb7c909d573a58db4b6af7cdedb780",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-37/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/gametest-results.xml",
+          "size_bytes": 527,
+          "sha256": "52de4fb9639902f131db6006233bb01bef4abf855afe7ea91826a47c01588277",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-37/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/source-before.json",
+          "size_bytes": 199277,
+          "sha256": "36831af91683613cd8855cd0dbf7f1d7d2f88ef7a2ff7ee51214b713470e8773",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "0220c3377ffc61bf9324c80e2d7c2973030f69ee384e491d3b116e5a60bc9653",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-37/source-before.json.gz > focused-37/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-37/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/source-after.json",
+          "size_bytes": 199277,
+          "sha256": "fa5b0f930ef6d585d8219f8cb9e0ac137d3ac6b575052463548ec5f7384a3da4",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "e51572ea83447424bbd14026741d64d919b3891ef5c1fba9d5d105abaa9b7a9c",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-37/source-after.json.gz > focused-37/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-37/selection.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/selection.json",
+          "size_bytes": 396,
+          "sha256": "5a4bf2d14ad7f7d86418afd051b964130fe284c887da975dd06354aa790f4527",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-37/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/runtime-settings.json",
+          "size_bytes": 265,
+          "sha256": "2078e698d0db1e1babbeb45f475823602260098d77de5ea725cad0c9899f7881",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-37/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/local-native-runtime.gradle",
+          "size_bytes": 771,
+          "sha256": "9591a7fe2b5613f5e259297a8c03c1b8c0f0d8b16fd3517dd6395f7cd6b7923f",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-37/failure-excerpts.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/failure-excerpts.txt",
+          "size_bytes": 7351,
+          "sha256": "5048f54e970d9ae6b92031b400464f4eefd989b7cdac0ccb8cb8e459b4e0b486",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-37/failure-excerpt-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/failure-excerpt-provenance.json",
+          "size_bytes": 497,
+          "sha256": "ad24f169dcf11c9b4a3bb6bc6a63e9012479874e156e9d7876d70605578639ad",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-37/NativeSocietyMonarchLineageGameTests.java",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/NativeSocietyMonarchLineageGameTests.java",
+          "size_bytes": 36023,
+          "sha256": "961ef7d82aa4cc14360ec20d9908d7beed6690164af413ee06af9c4e8e7f0843",
+          "byte_identical_to_original": true
+        }
+      ],
+      "failure_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-fixture-37-20261206T222036/latest.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "excerpt_matches_recorded_source_line_ranges": true
+      },
+      "executed_source_snapshot": {
+        "path": "focused-37/NativeSocietyMonarchLineageGameTests.java",
+        "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchLineageGameTests.java",
+        "sha256": "961ef7d82aa4cc14360ec20d9908d7beed6690164af413ee06af9c4e8e7f0843",
+        "sha256_matches_execution_source_manifest": true,
+        "provenance": "The verifier reconstructed the uncommitted executed source after the diagnostic run; its exact bytes match the source manifest captured for that run.",
+        "original_launch_patch_available": false
+      },
+      "notes": [
+        "This failed focused diagnostic is preserved as a failure. Its exact causal trace and physical-placement assertion appear in the readable failure excerpts. No fresh complete-suite acceptance is implied."
+      ]
+    },
+    {
+      "attempt": 38,
+      "directory": "focused-38",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509",
+      "result": "focused_native_case_passed",
+      "full_native_acceptance": false,
+      "summary_exit": 0,
+      "summary_passed": true,
+      "source": {
+        "recorded_checkout_head": "03026255268e0fdec0b1bb9075f37929b5df1998",
+        "source_digest": "e3fdebf0253a2cfca2c916e60eecf24b46f57afe19011fb997ac8e3ffcc524e8",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "native_xml_result": {
+        "test_case_entries": 1,
+        "passed_entries": 1,
+        "failed_entries": 0,
+        "failures": []
+      },
+      "files": [
+        {
+          "path": "focused-38/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/summary.json",
+          "size_bytes": 646,
+          "sha256": "06b2381392d93ea80d27850360affd2b465f46b54b5c6667f983080ecb92b0f5",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-38/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/gametest-results.xml",
+          "size_bytes": 282,
+          "sha256": "b7559defaf265f7ad48190f158643fe863e18f7f03b3f0d32ba50403f74e9621",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-38/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/source-before.json",
+          "size_bytes": 199278,
+          "sha256": "d749cfa79594d8df5642aee5832c165987ca61884d3fa228bd437269e09d9398",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "0660a0c0311a761417f2a3ddebda382880b4cfb409ef2c5706625f2bf06f84e8",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-38/source-before.json.gz > focused-38/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-38/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/source-after.json",
+          "size_bytes": 199276,
+          "sha256": "81cdb193ef1c9bf3e1f7ade16a23b24a387270fd5f01d7830d2ecc5d992800e7",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "16d497cdb3c2e777f1b42489a4cd7a970fd57619d4facdbb4746ce5c8cff60b6",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-38/source-after.json.gz > focused-38/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-38/selection.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/selection.json",
+          "size_bytes": 396,
+          "sha256": "5a4bf2d14ad7f7d86418afd051b964130fe284c887da975dd06354aa790f4527",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-38/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/runtime-settings.json",
+          "size_bytes": 265,
+          "sha256": "2078e698d0db1e1babbeb45f475823602260098d77de5ea725cad0c9899f7881",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-38/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/local-native-runtime.gradle",
+          "size_bytes": 780,
+          "sha256": "347e101ab046516854311067976adb9126b2172b408ac15cd0b50f175cba7357",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-38/working-tree.patch",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/destruction-grounded-fixture-38-20261206T222509/working-tree.patch",
+          "size_bytes": 20082,
+          "sha256": "79a1db236d00cd42527d250ae1b19e81301b2ccdf698f95be8858fd8918af4e5",
+          "byte_identical_to_original": true
+        }
+      ],
+      "executed_source_binding": {
+        "patch": "focused-38/working-tree.patch",
+        "patch_base_commit": "03026255268e0fdec0b1bb9075f37929b5df1998",
+        "subsequent_qualification_commit": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+        "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchLineageGameTests.java",
+        "executed_fixture_sha256": "46efb632935de3e09e95a4a6ec1f401d93c3ca482d47baa8e6bd011a2cce3249",
+        "fixture_matches_subsequent_commit": true,
+        "archived_patch_matches_committed_diff": true
+      },
+      "notes": [
+        "The exact selected case passed on these recorded source inputs. The archived working-tree patch is byte-identical to the later committed fixture correction from 03026255 to 6e70e18f. This focused receipt does not replace a full-suite gate."
+      ]
+    },
+    {
+      "attempt": 40,
+      "directory": "focused-40",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858",
+      "result": "focused_native_cases_passed",
+      "full_native_acceptance": false,
+      "summary_exit": 0,
+      "summary_passed": true,
+      "source": {
+        "recorded_checkout_head": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+        "executed_committed_snapshot": false,
+        "source_digest": "b229f1926931d145bce3fba7031b2020418ab4f9463507ab5f4397a6f371671b",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "native_xml_result": {
+        "test_case_entries": 3,
+        "passed_entries": 3,
+        "failed_entries": 0,
+        "failures": [],
+        "names": [
+          "paidplagueneedsaneligibleseedandspreadsthroughlatergenerations",
+          "nativecleansebreaksplaguebeforeitsnextpulse",
+          "briefheatandexitbreakbothcarriersbeforetheirnextpulse"
+        ]
+      },
+      "files": [
+        {
+          "path": "focused-40/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/summary.json",
+          "size_bytes": 632,
+          "sha256": "2215883ce712afdb3f533c03e9b8062b4b148bb4df4249ded16a39aa16c5bb72",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/gametest-results.xml",
+          "size_bytes": 534,
+          "sha256": "73c0da54bee327f39f868ecf2197110cde6a81fbad77597324e1f981c6d01d3e",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/source-before.json",
+          "size_bytes": 199278,
+          "sha256": "08e8178d90f4f043aaaaa6c08b40bfc86dafc5d39ab6e9a8d401f14be5a8dee9",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "c011a2db34229adec44f2ce1ee1c7f53dcb9acbe6fba830f60144c45c7cd555a",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-40/source-before.json.gz > focused-40/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-40/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/source-after.json",
+          "size_bytes": 199278,
+          "sha256": "383b5bf66ef306e6b18a64e6994400e3d717af3c626583c07961a23cc37e5e7e",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "8e10d1cc90830b3814e2a80a4a489c1e4b52f62ad463ee44a79917e8fb692cc4",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-40/source-after.json.gz > focused-40/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-40/working-tree.patch",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/working-tree.patch",
+          "size_bytes": 37676,
+          "sha256": "f025f89694a7fd1e0dcd360e0488604cb55c9500f58beb0fa68d01c3db847749",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/selection.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/selection.json",
+          "size_bytes": 734,
+          "sha256": "9168ae28b8cce02704af7ab08d9dbc4ad2497103b7dd8ad94df3b55e3fd98ea0",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/runtime-settings.json",
+          "size_bytes": 265,
+          "sha256": "b31ff21f66345326a7d14c05fbc6924b849253c755797a2ad372076475ab0f2f",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/local-native-runtime.gradle",
+          "size_bytes": 1054,
+          "sha256": "c5794e489695d7a1e1665861cd983c6bbd31f77b7df6270353a3293d5ab629ac",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/owned-process-memory-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/owned-process-memory-summary.json",
+          "size_bytes": 939,
+          "sha256": "d6ca6aa64d4a32b9bea40415d4c381eb2a8a0d59df951a9f6b6c25bbf9b07662",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/owned-memory-coverage.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/owned-memory-coverage.json",
+          "size_bytes": 519,
+          "sha256": "bce56ef72d29e618e8d1bf3c72e5009572963b3810b15d89a070db9cbfefe840",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/owned-gradle-process.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/plague-fixture-40-20261206T224858/owned-gradle-process.json",
+          "size_bytes": 57,
+          "sha256": "7d281ab0df65cb8f55f2be24aeec4e693bdf260abb12ae553ccbb3346397afb7",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-40/NativeSocietyPlagueMonarchGameTests.java",
+          "size_bytes": 29476,
+          "sha256": "bebe56e39564069e5d3e363269af3cf2b0ac3451c854353fbc0b2e9973762f97",
+          "derived": true,
+          "kind": "reconstructed_executed_source"
+        },
+        {
+          "path": "focused-40/assertion-formatting-only-to-5d199100.patch",
+          "size_bytes": 15193,
+          "sha256": "bae3c1a98c6d7118fd042bdb237efa7c37f5a6f251cf9b20567cac7dc2db2fd2",
+          "derived": true,
+          "kind": "post_execution_diagnostic_only_delta"
+        }
+      ],
+      "executed_source_binding": {
+        "patch": "focused-40/working-tree.patch",
+        "patch_base_commit": "6e70e18f9d0192bb505b5a0b4314c02397a81020",
+        "reconstructed_source": "focused-40/NativeSocietyPlagueMonarchGameTests.java",
+        "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPlagueMonarchGameTests.java",
+        "executed_fixture_sha256": "bebe56e39564069e5d3e363269af3cf2b0ac3451c854353fbc0b2e9973762f97",
+        "reconstruction_matches_execution_source_manifest": true,
+        "reconstruction_method": "Copy the fixture from 6e70e18f into a disposable directory and apply the unchanged archived working-tree.patch; no repository source or index is modified."
+      },
+      "post_execution_change": {
+        "subsequent_qualification_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+        "committed_fixture_sha256": "f788488d7e376f6d4fd3d7121c37f6ac75929ada1d6df869f54c4733dfc64086",
+        "patch": "focused-40/assertion-formatting-only-to-5d199100.patch",
+        "kind": "diagnostic_formatting_only",
+        "scope": "Replace 22 assertion diagnostic suffixes with brief() and add that compact formatter. The complete causal logger remains unchanged. No encounter or runtime behavior changed.",
+        "exact_mechanical_transformation_verified": true,
+        "patch_application_reproduces_committed_fixture": true,
+        "executed_in_focused_40": false
+      },
+      "memory_coverage": {
+        "native_process_memory_captured": false,
+        "sidecar": "focused-40/owned-memory-coverage.json",
+        "summary": "focused-40/owned-process-memory-summary.json",
+        "limitation": "The sampled process set contains the local launcher and Gradle JVMs only. It does not establish native RSS, combined total memory, or the cause of prior process termination."
+      },
+      "notes": [
+        "All three selected cases passed on the uncommitted source recorded by focused40. This is not execution of commit5d199100 and is not full-suite acceptance.",
+        "The exact executed fixture is reconstructed and hash-verified. The later diagnostic-formatting-only change is separately labeled and will be exercised by the required full gate."
+      ]
+    },
+    {
+      "attempt": 44,
+      "directory": "focused-44",
+      "profile": "without_optional_society",
+      "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724",
+      "result": "focused_native_cases_passed",
+      "full_native_acceptance": false,
+      "summary_exit": 0,
+      "summary_passed": true,
+      "source": {
+        "recorded_checkout_head": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+        "executed_committed_snapshot": false,
+        "source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+        "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+        "source_stable": true,
+        "before_after_source_and_validation_maps_match": true
+      },
+      "native_xml_result": {
+        "test_case_entries": 2,
+        "passed_entries": 2,
+        "failed_entries": 0,
+        "failures": [],
+        "names": [
+          "remotecuesrespectactualgasterninetysixblockrendererboundary",
+          "remotecuescarryactualpaidgeometrytonativeaudienceandexpire"
+        ]
+      },
+      "files": [
+        {
+          "path": "focused-44/summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/summary.json",
+          "size_bytes": 641,
+          "sha256": "87f4feae71080ad2ce87b01cf82972a1ef284a7400443022b073c8f1413b618a",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/gametest-results.xml",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/gametest-results.xml",
+          "size_bytes": 417,
+          "sha256": "379dae53e7c5f30928b23208962952a284ee7faa375c38bfa0ff18ff1d7373f1",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/selection.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/selection.json",
+          "size_bytes": 630,
+          "sha256": "b12e5da6462509706257378b22933d91a4624898d3f56f1655048a9bb997cf62",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/source-before.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/source-before.json",
+          "size_bytes": 199280,
+          "sha256": "4d4f45cb56cdf22fed370fbe4a8850e51512d2d527980ca39d48213fe442ac3d",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "47f28b1d0fb12780ecc3e026e0f2cf536ff65ad8a331737a80802d37732e8b89",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-44/source-before.json.gz > focused-44/source-before.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-44/source-after.json.gz",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/source-after.json",
+          "size_bytes": 199281,
+          "sha256": "2c69156064f9ac782c1f3000dae82d6892699361ed94d127cf2bab0a03ac781b",
+          "encoding": "gzip",
+          "original_encoding": "UTF-8 JSON",
+          "original_size_bytes": 660155,
+          "original_sha256": "53a6f3bfb2322b4929d87f05e759d309f422dce81e73a055a6e04c3b719b6199",
+          "decompressed_byte_identical_to_original": true,
+          "compression": {
+            "algorithm": "gzip",
+            "level": 9,
+            "mtime": 0,
+            "embedded_filename": ""
+          },
+          "extraction_command": "gzip -dc focused-44/source-after.json.gz > focused-44/source-after.json",
+          "extraction_working_directory": "docs/verification/monarch-npc-20261206/fixture-followup"
+        },
+        {
+          "path": "focused-44/working-tree.patch",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/working-tree.patch",
+          "size_bytes": 9721,
+          "sha256": "e2ab6db4c974342271b74f9242f1e423c0a12e097176db928e681f9049acb628",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/runtime-settings.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/runtime-settings.json",
+          "size_bytes": 265,
+          "sha256": "b31ff21f66345326a7d14c05fbc6924b849253c755797a2ad372076475ab0f2f",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/local-native-runtime.gradle",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/local-native-runtime.gradle",
+          "size_bytes": 1076,
+          "sha256": "efe73b02be3fa35a298322bab6c02280fdbbd9b84d4ad0d7d23d522f6ab64003",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/owned-process-memory-summary.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/owned-process-memory-summary.json",
+          "size_bytes": 1135,
+          "sha256": "ecfd581cc05e262b2626ef05b2a2edbe5072d7cb6536ed824fd155468a415d16",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/owned-gradle-process.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/owned-gradle-process.json",
+          "size_bytes": 57,
+          "sha256": "7d281ab0df65cb8f55f2be24aeec4e693bdf260abb12ae553ccbb3346397afb7",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/fresh-world-setup.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/fresh-world-setup.json",
+          "size_bytes": 849,
+          "sha256": "c853aab8eecb88532494f34f32972a4a7dd9d381c7f99388ef54e26a8b8b5146",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/filesystem-space-before.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/filesystem-space-before.json",
+          "size_bytes": 226,
+          "sha256": "dbe51332571b508d748e66f25afa4db7f08ff29ea6b70818c53bcb0006bd9e92",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/remote-cue-trace.txt",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/remote-cue-trace.txt",
+          "size_bytes": 7118,
+          "sha256": "e7f5a231952bef34e0245af6841e777896f5af7f08c42d66c3893a2fe0e04639",
+          "byte_identical_to_original": true
+        },
+        {
+          "path": "focused-44/remote-cue-trace-provenance.json",
+          "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/remote-cue-trace-provenance.json",
+          "size_bytes": 250,
+          "sha256": "46623b770770ab49571b6bbe3e87186f95eea940ae57c8bca897957b3821e046",
+          "byte_identical_to_original": true
+        }
+      ],
+      "causal_trace_provenance_validation": {
+        "original_log_path": "/workspace/scratch/91228df107c9/monarch-build-cache/sans-absence-diagnostic-44-20261206T230724/gradle.log",
+        "original_log_sha256_matches_sidecar": true,
+        "excerpt_sha256_matches_sidecar": true,
+        "all_numbered_source_lines_match_exactly": true,
+        "text_transform": "Original source lines prefixed by their one-based line number and colon."
+      },
+      "executed_source_binding": {
+        "patch": "focused-44/working-tree.patch",
+        "patch_base_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+        "subsequent_qualification_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+        "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+        "executed_fixture_sha256": "d060385e4815805d726d35a29be45aee64adb08b66d665be845cd4b3a5fab5ed",
+        "fixture_matches_subsequent_commit": true,
+        "archived_patch_matches_committed_diff": true
+      },
+      "fresh_world_setup": {
+        "receipt": "focused-44/fresh-world-setup.json",
+        "recorded_checkout_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+        "fresh_world_absent_before_native_launch": true,
+        "preserved_prior_world_path": "/workspace/scratch/91228df107c9/monarch-build-cache/native-absence-world-before-fresh-5d199100-20261206T230721",
+        "scope": "The setup receipt identifies the checkout commit; source-before/after manifests and working-tree.patch identify the actual uncommitted diagnostic source executed in this focused run."
+      },
+      "notes": [
+        "Both focused remote-cue cases passed without Society on the recorded uncommitted diagnostic source. The unchanged archived patch is byte-identical to the later committed 5d199100-to-a02f433f fixture diff; this is not a full absence-suite result.",
+        "The readable causal trace is an exact numbered excerpt from the original process log."
+      ]
+    }
+  ],
+  "packaged_file_count": 45,
+  "packaged_file_bytes": 1772952,
+  "original_file_bytes": 5415298,
+  "repository_head_unchanged": true,
+  "repository_index_unchanged": true,
+  "updated_utc": "2026-12-06T23:14:12.105373+00:00",
+  "derived_file_count": 2
+}

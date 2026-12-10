@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "scope": "Independent source review of a929 support-probe failure correction",
+  "decision": "approved for focused qualification and final composition",
+  "base_java": "bf39779f418245e9c2bd2183f419202ccd1b6da1",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "bytes": 156933,
+      "sha256": "bc0746e154cf8fdeeda117995d3acf19e2037d808cbfab2e5ce5e383fa05901d",
+      "git_blob": "71fe59bfb9be1f3a1fa9f6d3925c3f84b6a763df",
+      "sha1": "8b7091c15e84696109d65a11147c7c58e6529e36"
+    },
+    {
+      "path": "tools/verify_npc_altar_ground_route.py",
+      "bytes": 15533,
+      "sha256": "50295169b2bb4d46dae33b7ce39ab8348a12d5567d8625923a9448207091bd37",
+      "git_blob": "a870394459da9b3c8c49ddec4e5a726d8645207b",
+      "sha1": "bf2b279479ffd13e7feb67bb1c0ea875e7e457d9"
+    },
+    {
+      "path": "tests/test_npc_altar_ground_route.py",
+      "bytes": 11063,
+      "sha256": "9ac25922ee11e7877a6434c4cd2fa56b7f74174f89f0fab76d41ad6de0a71469",
+      "git_blob": "8bfe2fa1e79ef2bf025c5d0f8a6c8f0da3afd845",
+      "sha1": "55a5acb7c7358adcf69679457654cdc73b72e912"
+    }
+  ],
+  "finding": {
+    "reported_source": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+    "evidence": "Root-authenticated Ubuntu projection97.75→97, then486 plans with1node/0edges/0faces/8neighbor probes.",
+    "source_trace": "At minimum96, the old support envelope began95.999999; BlockPos.containing floors to95, below the original room minimum96, so readiness rejected before shape enumeration."
+  },
+  "review": {
+    "java": "Only altarGroundSupports changes. The requested Y envelope is intersected with [original room minimumY, maximumY+1]; empty intersection returns no support. Original requested top range and horizontal overlap remain, with an additional clipped-Y top guard. The existing loaded/ticking guard and complete standing/swept player bounds are unchanged.",
+    "bounds": "No changes to1024nodes/8192edges+neighbor probes/128waypoints, actual maxUpStep/1m drops,20tick replans,4m mover,16tickets,10000combat ticks/400attacks or wall budgets.",
+    "authority": "No native entity/action/query replay or prospective pick is introduced. Original actual scan/ray/reach/attack and NPC state-preservation checks remain byte-identical.",
+    "validator": "Same require-complete truth condition split into stage5 and no-pending/recovery checks, so error text distinguishes pre-boss failure from unfinished navigation.",
+    "tests": "Existing12 methods retained; only first control now separately rejects stage4, exercises pending rejection atstage5, and accepts completedstage5. No test executed.",
+    "normalization": "Each successor restores its exact predecessor by replacing only the inspected support helper / require-complete block / first test method."
+  },
+  "limits": {
+    "java_compile": false,
+    "python_execution": false,
+    "native_run": false,
+    "historical_failure_reinterpreted_as_success": false,
+    "actual_alternate_route_proven": false
+  },
+  "normal_composition": "Apply root-approved EXACT_SOURCE-first six auxiliary labels after this corrected Java. Leave active a929 source and its failures immutable."
+}

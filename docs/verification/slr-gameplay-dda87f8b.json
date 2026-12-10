@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-07",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "dda87f8b52c15f5410ed842a95d3b958f1af840d",
+  "source_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/dda87f8b52c15f5410ed842a95d3b958f1af840d",
+  "pull_request_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/260",
+  "workflow": {
+    "path": ".github/workflows/slr-gameplay-compatibility.yml",
+    "source_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/dda87f8b52c15f5410ed842a95d3b958f1af840d/.github/workflows/slr-gameplay-compatibility.yml",
+    "run_id": 47743921875,
+    "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875",
+    "status": "completed",
+    "conclusion": "failure",
+    "job_count": 11,
+    "successful_jobs": 5,
+    "failed_jobs": 6
+  },
+  "status": "completed-original-hosted-run-with-unresolved-acceptance-failures",
+  "fully_done": false,
+  "same_source_full_matrix_passed": false,
+  "approved_for_activation": false,
+  "evidence_scope": "Only original completed CI run 47743921875 at dda87f8b52c15f5410ed842a95d3b958f1af840d. No successful result transfers to another source commit.",
+  "jobs": [
+    {
+      "scope": "original-native-baseline-and-candidate",
+      "profile": "hunterlife",
+      "job_id": 146381265922,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265922",
+      "conclusion": "success",
+      "artifact_id": 16038387907,
+      "baseline": {
+        "records": 1029,
+        "unique_test_names": 1020,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xml_sha256": "83639f00f78acd4f6ce2319771b0e984f95b7e0848119701729ad11758e843f4",
+        "conclusion": "success"
+      },
+      "candidate": {
+        "executed": true,
+        "records": 1029,
+        "unique_test_names": 1020,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xml_sha256": "f0be3a67a1882b21efbeac97e1923e73d9d872ff9edd12b3f64cfa1b2cfa4ccb",
+        "conclusion": "success"
+      },
+      "wukong": {
+        "baseline_ci_verifier": "success",
+        "candidate_ci_verifier": "success",
+        "baseline": {
+          "records": 5,
+          "unique_test_names": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "adf3d3f063436c607a960c5906db62f0ced7dd39b6e130d308d892876e6be7ae"
+        },
+        "candidate": {
+          "records": 5,
+          "unique_test_names": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "xml_sha256": "3db7135fc4ac09d903bee901647c10dd5fb81d9d37192c44a2895558a4ca1b50"
+        }
+      },
+      "strict_native_coverage_archive_policy_verifier": "success"
+    },
+    {
+      "scope": "original-native-baseline-and-candidate",
+      "profile": "auras",
+      "job_id": 146381265949,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265949",
+      "conclusion": "failure",
+      "artifact_id": 16036084577,
+      "baseline": {
+        "records": 1029,
+        "unique_test_names": 1020,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "xml_sha256": "8da7fb00387f6fce5976e83853a19bff9b54fc17bbf0904c5619e7c9418859cc",
+        "conclusion": "failure",
+        "nonpassing": [
+          {
+            "testcase": {
+              "classname": "huntersgates:formation_arena",
+              "name": "firsttrialendurancerequiresninetyactualcombatsecondsandthreerealwaves",
+              "time": "2.458"
+            },
+            "failure": [
+              {
+                "message": "(-10278150, -60, 10314689) Native room did not complete within its bounded fixture: Endurance: 41/90 combat seconds; 2/3 waves.; last action wait=none; health=20.0; last damage=none; owner=true; guardians=[]"
+              }
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "executed": false,
+        "reason": "Same-source baseline native suite failed before candidate invocation."
+      },
+      "wukong": {
+        "baseline_ci_verifier": "skipped",
+        "candidate_ci_verifier": "skipped"
+      },
+      "strict_native_coverage_archive_policy_verifier": "skipped"
+    },
+    {
+      "scope": "original-native-baseline-and-candidate",
+      "profile": "both",
+      "job_id": 146381265957,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265957",
+      "conclusion": "failure",
+      "artifact_id": 16038296417,
+      "baseline": {
+        "records": 1029,
+        "unique_test_names": 1020,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "xml_sha256": "a52fae2680a7ad56bfbe00909229eae5d1d6c9341537aedeb6fdf96005d183d1",
+        "conclusion": "failure",
+        "nonpassing": [
+          {
+            "testcase": {
+              "classname": "huntersgates:formation_arena",
+              "name": "huntersgates:family_npc_earth",
+              "time": "0.23"
+            },
+            "failure": [
+              {
+                "message": "(-7666813, -60, 4180694) The actual grounded field strikes the native eligible target"
+              }
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "executed": false,
+        "reason": "Same-source baseline native suite failed before candidate invocation."
+      },
+      "wukong": {
+        "baseline_ci_verifier": "skipped",
+        "candidate_ci_verifier": "skipped"
+      },
+      "strict_native_coverage_archive_policy_verifier": "skipped"
+    },
+    {
+      "scope": "complete-original-rendered",
+      "profile": "baseline",
+      "job_id": 146381265652,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265652",
+      "conclusion": "success",
+      "artifact_id": 16037079698,
+      "completed_checks": 5687,
+      "screenshots": 653,
+      "full_rendered_verifier": "success",
+      "wukong_ci_verifier": "success"
+    },
+    {
+      "scope": "complete-original-rendered",
+      "profile": "auras",
+      "job_id": 146381265912,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265912",
+      "conclusion": "failure",
+      "artifact_id": 16040020976,
+      "completed_checks": 5501,
+      "screenshots": 616,
+      "full_rendered_verifier": "failure",
+      "wukong_ci_verifier": "skipped",
+      "failed_step": "fx_animation_late screenshot saved",
+      "failure": "Missing warm impact/trail pixels in animated fixture: 7",
+      "wukong_companion_review": {
+        "hosted_companion_result": "passed",
+        "completed_checks": 216,
+        "screenshots": 29,
+        "original_stances": 4,
+        "original_combos": 21,
+        "native_focus_earned": 4.0,
+        "local_original_verifier_exit_code": 0,
+        "verified_source_commit": "dda87f8b52c15f5410ed842a95d3b958f1af840d",
+        "scope": "original native staff client/server acceptance; no Sans provider admission",
+        "qualification_limit": "Read-only original verifier on untouched hosted artifact copies; the CI Wukong verifier was skipped, and the full rendered job remains failed."
+      }
+    },
+    {
+      "scope": "complete-original-rendered",
+      "profile": "hunterlife",
+      "job_id": 146381265939,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381265939",
+      "conclusion": "success",
+      "artifact_id": 16038750795,
+      "completed_checks": 5727,
+      "screenshots": 657,
+      "full_rendered_verifier": "success",
+      "wukong_ci_verifier": "success"
+    },
+    {
+      "scope": "complete-original-rendered",
+      "profile": "both",
+      "job_id": 146381266162,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266162",
+      "conclusion": "failure",
+      "artifact_id": 16038644924,
+      "completed_checks": 2729,
+      "screenshots": 281,
+      "full_rendered_verifier": "failure",
+      "wukong_ci_verifier": "skipped",
+      "failed_step": "gallery beam firing sans_blaster_barrage",
+      "failure": "Timed out: gallery beam firing sans_blaster_barrage; screen=none",
+      "wukong_companion_review": {
+        "hosted_companion_result": "passed",
+        "completed_checks": 216,
+        "screenshots": 29,
+        "original_stances": 4,
+        "original_combos": 21,
+        "native_focus_earned": 4.0,
+        "local_original_verifier_exit_code": 0,
+        "verified_source_commit": "dda87f8b52c15f5410ed842a95d3b958f1af840d",
+        "scope": "original native staff client/server acceptance; no Sans provider admission",
+        "qualification_limit": "Read-only original verifier on untouched hosted artifact copies; the CI Wukong verifier was skipped, and the full rendered job remains failed."
+      }
+    },
+    {
+      "scope": "focused-native-system-key-event-render-save-rejoin",
+      "profile": "pinned",
+      "job_id": 146381266012,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266012",
+      "conclusion": "success",
+      "artifact_id": 16036894891,
+      "completed_checks": 76,
+      "screenshots": 4,
+      "strict_routing_verifier": "success",
+      "acceptance_limits": [
+        "Native System key route and actual saved-world rejoin with prepared Architect authority.",
+        "Does not establish earned unlock progression, full rendered-suite acceptance or activation approval."
+      ]
+    },
+    {
+      "scope": "focused-native-system-key-event-render-save-rejoin",
+      "profile": "prefer-sls",
+      "job_id": 146381266023,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266023",
+      "conclusion": "success",
+      "artifact_id": 16039170049,
+      "completed_checks": 76,
+      "screenshots": 4,
+      "strict_routing_verifier": "success",
+      "acceptance_limits": [
+        "Native System key route and actual saved-world rejoin with prepared Architect authority.",
+        "Does not establish earned unlock progression, full rendered-suite acceptance or activation approval."
+      ]
+    },
+    {
+      "scope": "focused-native-monarch-aura",
+      "profile": "auras",
+      "job_id": 146381266019,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266019",
+      "conclusion": "failure",
+      "artifact_id": 16038306888,
+      "completed_checks": 58,
+      "screenshots": 3,
+      "result_sha256": "b1de66f8b1397fbdc9510cc9b38033ccfd74c8231b46b1e39c6eb3ec33ed42ce",
+      "failed_step": "actual reload preserves native Monarch claim and identity",
+      "failure": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Aura input/configuration changed native ownership, qualification, skills or claim ledger",
+      "real_saved_world_rejoin_completed": true,
+      "pre_save_evidence": {
+        "native_claim_performed": true,
+        "injection_installed": true,
+        "canonical_override_control": true,
+        "native_claim_settled_before_aura_input": true,
+        "automatic_config_change_without_explicit_resync": true,
+        "automatic_config_change_without_new_key_or_reload_event": true,
+        "automatic_effective_config_refresh_observed": true,
+        "claimed_progression_preserved": true,
+        "saved_player_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "native_server_aura_cleared_before_save": true
+      },
+      "cleanup_evidence": {
+        "original_native_config_and_camera_restored": true,
+        "complete_native_variables_restored": true,
+        "complete_native_claim_ledger_restored": true,
+        "fixture_attachments_and_persistent_data_restored": true,
+        "native_gamerules_unchanged": true,
+        "fixture_state_restored": true,
+        "original_client_state_restored": true
+      },
+      "captures": {
+        "slr_monarch_auto_before": {
+          "filename": "slr_monarch_auto_before.png",
+          "sha256": "4d13f1317be50d6a8fcf481a7f896506b382d0c9e4edbba20fd4c0c56cf8db6a",
+          "native_vessel_id": "huntersgates:soul_warden",
+          "server_palette": "BLUE",
+          "frame_wisp_draws": 17,
+          "frame_smoke_draws": 86,
+          "frame_smoke_min_alpha": 0.06436781
+        },
+        "slr_monarch_manual_red": {
+          "filename": "slr_monarch_manual_red.png",
+          "sha256": "b3601703484b07f05a56df6947461ee0da22a9ba997402c9e026adc9867e9ab5",
+          "native_vessel_id": "huntersgates:soul_warden",
+          "server_palette": "RED",
+          "frame_wisp_draws": 18,
+          "frame_smoke_draws": 385,
+          "frame_smoke_min_alpha": 0.015043387
+        },
+        "slr_monarch_auto_restored": {
+          "filename": "slr_monarch_auto_restored.png",
+          "sha256": "3172384b138e5b23f7874e3bac70de91a6b0a81fd30a1599a0437183d660fbec",
+          "native_vessel_id": "huntersgates:soul_warden",
+          "server_palette": "BLUE",
+          "frame_wisp_draws": 19,
+          "frame_smoke_draws": 389,
+          "frame_smoke_min_alpha": 0.010800381
+        }
+      },
+      "fixture_scope": "prepared native Fighter, level and Sans ownership; synthetic Job Change certificate; actual guarded native Soul Warden selection; not earned progression",
+      "original_receipt_limit": "The original failure compares progression, whole native claim ledger and registered Vessel object identity, but contains no expected/actual field snapshots. No auto_rejoined capture or passing final focused receipt exists."
+    },
+    {
+      "scope": "focused-native-monarch-aura",
+      "profile": "both",
+      "job_id": 146381266040,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47743921875/job/146381266040",
+      "conclusion": "failure",
+      "artifact_id": 16038164011,
+      "completed_checks": 58,
+      "screenshots": 3,
+      "result_sha256": "4496cfa2c18c70b412f1e4cbd1d72b1f08d5619a2ee51636b9de7082eadf201c",
+      "failed_step": "actual reload preserves native Monarch claim and identity",
+      "failure": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Aura input/configuration changed native ownership, qualification, skills or claim ledger",
+      "real_saved_world_rejoin_completed": true,
+      "pre_save_evidence": {
+        "native_claim_performed": true,
+        "injection_installed": true,
+        "canonical_override_control": true,
+        "native_claim_settled_before_aura_input": true,
+        "automatic_config_change_without_explicit_resync": true,
+        "automatic_config_change_without_new_key_or_reload_event": true,
+        "automatic_effective_config_refresh_observed": true,
+        "claimed_progression_preserved": true,
+        "saved_player_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+        "native_server_aura_cleared_before_save": true
+      },
+      "cleanup_evidence": {
+        "original_native_config_and_camera_restored": true,
+        "complete_native_variables_restored": true,
+        "complete_native_claim_ledger_restored": true,
+        "fixture_attachments_and_persistent_data_restored": true,
+        "native_gamerules_unchanged": true,
+        "fixture_state_restored": true,
+        "original_client_state_restored": true
+      },
+      "captures": {
+        "slr_monarch_auto_before": {
+          "filename": "slr_monarch_auto_before.png",
+          "sha256": "d638735fb12e6d39aa0965335817e8e098ab73a7225417cd67bfa1a72b607f22",
+          "native_vessel_id": "huntersgates:soul_warden",
+          "server_palette": "BLUE",
+          "frame_wisp_draws": 17,
+          "frame_smoke_draws": 85,
+          "frame_smoke_min_alpha": 0.060215052
+        },
+        "slr_monarch_manual_red": {
+          "filename": "slr_monarch_manual_red.png",
+          "sha256": "2e032730a9336162da99e84d23837a230e46b8bb8b64c3ee543c1888f5c1ac84",
+          "native_vessel_id": "huntersgates:soul_warden",
+          "server_palette": "RED",
+          "frame_wisp_draws": 20,
+          "frame_smoke_draws": 387,
+          "frame_smoke_min_alpha": 0.014565871
+        },
+        "slr_monarch_auto_restored": {
+          "filename": "slr_monarch_auto_restored.png",
+          "sha256": "0bab97fe94878971c673a43dd7177fe301172af47c8f949cd58aa315e8e71102",
+          "native_vessel_id": "huntersgates:soul_warden",
+          "server_palette": "BLUE",
+          "frame_wisp_draws": 20,
+          "frame_smoke_draws": 364,
+          "frame_smoke_min_alpha": 0.010457549
+        }
+      },
+      "fixture_scope": "prepared native Fighter, level and Sans ownership; synthetic Job Change certificate; actual guarded native Soul Warden selection; not earned progression",
+      "original_receipt_limit": "The original failure compares progression, whole native claim ledger and registered Vessel object identity, but contains no expected/actual field snapshots. No auto_rejoined capture or passing final focused receipt exists."
+    }
+  ],
+  "jvm": {
+    "job_id": 146381265949,
+    "step": "Complete JVM suite including optional Aura controls",
+    "conclusion": "success",
+    "profile": "auras",
+    "xml_file_count": 248,
+    "tests": 1063,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "count_scope": "A successful step within native (auras), not a separate twelfth job."
+  },
+  "artifact_integrity": [
+    {
+      "artifact_id": 16036084577,
+      "name": "slr-gameplay-native-auras-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 891097,
+      "sha256": "d1751b549af8e99235f2e53fa5b1e3fc474d07a0b54a91c3fa0b4884a431d1b4",
+      "sha256_provenance": "local SHA-256 of retained original ZIP",
+      "independently_hashed_in_review": true
+    },
+    {
+      "artifact_id": 16036894891,
+      "name": "slr-system-routing-pinned-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 1025217,
+      "sha256": "48e88a741c673b47644eb31ac5205fdafc7755a7488974e0cb89d483618df145",
+      "sha256_provenance": "local SHA-256 of retained original ZIP, matching GitHub artifact digest",
+      "independently_hashed_in_review": true,
+      "zip_crc_verified": true
+    },
+    {
+      "artifact_id": 16037079698,
+      "name": "slr-gameplay-rendered-baseline-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 120859075,
+      "sha256": "24e105ad2691c15155fab2592ab9dcd427bbbfc3fd91de85adf269385cab4ad7",
+      "sha256_provenance": "local SHA-256 of retained original ZIP, matching GitHub artifact digest",
+      "independently_hashed_in_review": true,
+      "zip_crc_verified": true
+    },
+    {
+      "artifact_id": 16038164011,
+      "name": "slr-monarch-aura-both-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 1273911,
+      "sha256": "dc607368f1b2ab2e8901361d222f0d753f416d37376a2b458838f6e6167469ee",
+      "sha256_provenance": "local SHA-256 of retained original ZIP",
+      "independently_hashed_in_review": true
+    },
+    {
+      "artifact_id": 16038296417,
+      "name": "slr-gameplay-native-both-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 276968,
+      "sha256": "ff5c9f948dbbf17de0e610c35d405edc6dba41df218f164d292d7b044e10d66e",
+      "sha256_provenance": "local SHA-256 of retained original ZIP",
+      "independently_hashed_in_review": true
+    },
+    {
+      "artifact_id": 16038306888,
+      "name": "slr-monarch-aura-auras-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 1082097,
+      "sha256": "2cece71e933433559046b2ec4184e65eaed3355a28bdd143795caf7e7bb8e922",
+      "sha256_provenance": "local SHA-256 of retained original ZIP",
+      "independently_hashed_in_review": true
+    },
+    {
+      "artifact_id": 16038387907,
+      "name": "slr-gameplay-native-hunterlife-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 557043,
+      "sha256": "7155c2988239d6efdafb006791cb5ca86415778a98f04c97129a932925836b6e",
+      "sha256_provenance": "local SHA-256 of retained original ZIP",
+      "independently_hashed_in_review": true
+    },
+    {
+      "artifact_id": 16038644924,
+      "name": "slr-gameplay-rendered-both-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 66098266,
+      "sha256": "8bd35236e87fa44d4090fe16bcbc3fde8ea1367fbb04c4ed702ee7fac8ded0c7",
+      "sha256_provenance": "local SHA-256 of retained original ZIP, matching GitHub artifact digest",
+      "independently_hashed_in_review": true,
+      "zip_crc_verified": true
+    },
+    {
+      "artifact_id": 16038750795,
+      "name": "slr-gameplay-rendered-hunterlife-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 120852538,
+      "sha256": "cdaa641e031e75e02895739f33747623149b7e6fd5346005b926b67c9c8eec59",
+      "sha256_provenance": "retained GitHub artifact metadata digest; ZIP not independently downloaded in this review",
+      "independently_hashed_in_review": false
+    },
+    {
+      "artifact_id": 16039170049,
+      "name": "slr-system-routing-prefer-sls-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 1017820,
+      "sha256": "213caca148e6e00346a9413a8a8eb1602b95c65870605434e75d22bee82d3bfb",
+      "sha256_provenance": "local SHA-256 of retained original ZIP, matching GitHub artifact digest",
+      "independently_hashed_in_review": true,
+      "zip_crc_verified": true
+    },
+    {
+      "artifact_id": 16040020976,
+      "name": "slr-gameplay-rendered-auras-dda87f8b52c15f5410ed842a95d3b958f1af840d",
+      "size_bytes": 115547871,
+      "sha256": "ffc4f4e0943aa4c95aeb1ee391d0f84719e4674ee9465345db147ac3b1f82306",
+      "sha256_provenance": "local SHA-256 of retained original ZIP, matching GitHub artifact digest",
+      "independently_hashed_in_review": true,
+      "zip_crc_verified": true
+    }
+  ],
+  "failure_analysis": {
+    "native": {
+      "auras": "Same-source baseline Endurance fixture stops at 41/90 combat seconds and 2/3 waves.",
+      "both": "Same-source baseline Earth grounded-field target-strike assertion fails.",
+      "candidate_regression_established": false,
+      "limit": "Candidate invocations were skipped after baseline failure; original receipts do not resolve the full readiness/admission mechanism."
+    },
+    "auras_rendered": {
+      "late_warm_pixels": 7,
+      "required_warm_pixels": ">8",
+      "same_source_baseline_late_warm_pixels": 17,
+      "all_17_original_fixture_quads_submitted": true,
+      "baseline_warm_sample_points_occluded_by_cyan_in_auras": 11,
+      "weather_observation": "Rain in Auras capture; dry baseline capture.",
+      "particle_owner": "Unknown. Status-effect appearance is a visual inference; the original archive does not identify a native Aura owner.",
+      "qualification_limit": "Observed occlusion supports a fixture-isolation experiment, not a proven production cause or passing full suite."
+    },
+    "combined_rendered": {
+      "ability": "sans_blaster_barrage",
+      "required_simultaneous_firing_nodes": 8,
+      "whole_lifetime_render_audit_max_firing_nodes": 7,
+      "same_source_baseline_and_auras_actual_8_of_8_capture_age": 38,
+      "native_all_8_firing_ages": [
+        38,
+        39
+      ],
+      "ordinary_20_tps_overlap_ms": 100,
+      "diagnostic_limit": "Original evidence does not distinguish a missing synchronized client snapshot from a render scheduling stall."
+    },
+    "focused_monarch": {
+      "profiles": [
+        "auras",
+        "both"
+      ],
+      "failed_after_real_saved_world_rejoin": true,
+      "original_changed_field_identified": false,
+      "static_followup": "Exact native SLR bytecode shows login reconciliation resolves only legacy definitions and releases a claim when no legacy definition exists. Registered contributed identities use JOB=1000. The original dda receipts alone do not prove which rejoin assertion field changed.",
+      "production_guard_present_in_original_source": false
+    }
+  },
+  "unqualified_followup": {
+    "qualification": "Follow-up fixture, diagnostic and guard source requires new source-bound runtime receipts. Compilation or unit-test success does not extend the original run acceptance.",
+    "rendered_fx": "Test-owned camera and physical shelter, exact prior-state restoration, and read-only particle diagnostics; historical particle owner remains unknown. Original pixel region, warm >8 predicate, geometry and materials remain required.",
+    "short_beam": "Bounded source/owner/formation-aware native-server, synchronized-client and actual-render observations plus an experimental temporary 60 FPS cap with original-cap restoration. No proven cure is claimed.",
+    "native": "Endurance chunk/readiness fixture preparation and diagnostics, plus read-only Earth target/controller diagnostics; native combat duration, clocks, physics and strike assertions remain required.",
+    "monarch": "Expected/actual rejoin state diagnostics, followed by a separately implemented guard and two native regression cases for an already owned canonical contributed claim. Guard runtime qualification remains pending and is excluded from this original-source receipt.",
+    "required_preserved_gates": [
+      "Original full native and rendered coverage",
+      "Native combat clocks, physics and lifetimes",
+      "All eight barrage nodes actually firing in the same rendered frame",
+      "Original geometry, materials, pixel regions and thresholds",
+      "Whole native claim-ledger equality, progression equality and registered-object identity after rejoin",
+      "Original strict verifiers"
+    ],
+    "other_source_receipts": "Any separately published diagnostic source and later fix require their own receipt; they do not rewrite this original run."
+  },
+  "remaining_required_gates": [
+    "Complete same-source native baseline and candidate Auras and combined profiles with their original strict verifiers.",
+    "Pass the original complete rendered Auras and combined profiles with their full verifiers and Wukong companion gates.",
+    "Pass both focused Monarch Aura profiles through actual save/rejoin and all original state-preservation checks.",
+    "Qualify any follow-up source under its own exact commit; preserve every completed original-source success under dda87f8b."
+  ],
+  "acceptance_limits": [
+    "Focused System-routing success is limited to native-key routing, prepared authority, rendered screen and actual save/rejoin.",
+    "Focused Monarch captures use an actual guarded Soul Warden selection with disclosed synthetic prerequisites; they do not establish earned progression.",
+    "Soul Warden is the only registered contributed Monarch in this source; the plague, iron_body, creation and void palette mappings remain dormant.",
+    "Pre-save RED-to-AUTO refresh evidence does not establish identity-change, death or respawn refresh behavior.",
+    "The original native glow renderer shares a scoreboard team; independent multiplayer outline colors remain a known limitation.",
+    "Historical 8e30328b results remain unchanged and source-bound."
+  ]
+}

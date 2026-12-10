@@ -1,5 +1,8 @@
 package com.huntersandgates.families.sans;
 
+import com.huntersandgates.destruction.DestructionProfile;
+import com.huntersandgates.destruction.DestructionService;
+import java.nio.charset.StandardCharsets;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.formation.FormationCombatBudget;
@@ -338,6 +341,8 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
                     }
                 }
             }
+            if(live()&&e.valid())DestructionService.beam(owner,terrainId(ticket),vec(shot.mouth()),vec(shot.end()),
+                    DestructionProfile.COLOSSUS,.9,PowerEngine.damage(owner,e.step().number("damage",0)));
             return;
         }
         var candidates=e.level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5),t->physicalReach(t,kind)).stream()
@@ -345,6 +350,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         if(!runtime.resolve(ticket,!candidates.isEmpty())){publish("idle",-1,null);return;}
         publish(kind.name().toLowerCase(Locale.ROOT)+"_impact",e.level().getGameTime()+6,null);showUntil=e.level().getGameTime()+6;
         // Native physical damage with separate direct body and owning player attribution; verify SLR compatibility in GameTests.
+        double terrainPower=0;
         for(var target:candidates){
             if(!live()||!e.valid())break;
             if(!physicalReach(target,kind)||!FormationCombatBudget.mayHit(owner,target.getUUID()))continue;
@@ -352,6 +358,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
             if(base<=0)continue;
             float damage=(float)Math.min(1024,base+Math.sqrt(Math.max(0,NativeHunterAccess.strength(owner)))*.65);
             if(!Float.isFinite(damage)||damage<=0)continue;
+            terrainPower=Math.max(terrainPower,damage);
             float before=target.getHealth()+target.getAbsorptionAmount();
             boolean witness=masteryTarget(target);
             var type=e.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK);
@@ -365,6 +372,14 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
                 }
             }
         }
+        if(terrainPower>0&&live()&&e.valid()){
+            double radius=switch(kind){case GROUND_SLAM->2.5;case TAIL_SWEEP->2;case CLAW->1.2;case BITE->.9;default->0;};
+            Vec3 contact=kind==ColossusCombatController.Attack.GROUND_SLAM?position().add(0,-.02,0):candidates.getFirst().position();
+            DestructionService.impact(owner,terrainId(ticket),contact,DestructionProfile.COLOSSUS,radius,terrainPower);
+        }
+    }
+    private UUID terrainId(ColossusCombatController.Ticket ticket){
+        return UUID.nameUUIDFromBytes((getUUID()+":"+ticket.attack+":"+ticket.strikeTick).getBytes(StandardCharsets.UTF_8));
     }
     /** Only naturally encountered actual attacking mobs contribute to the earned summon certificates. */
     private boolean masteryTarget(LivingEntity target){

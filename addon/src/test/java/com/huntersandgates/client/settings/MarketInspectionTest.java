@@ -11,9 +11,9 @@ final class MarketInspectionTest {
         return new Entry(id,id,type,count,damage,max,lines,claimable);
     }
     private static final Entry A=entry("a","minecraft:diamond_sword",1,87,1561,
-            List.of("Reserve 1000000000 gold · funded bid 0","Closes on society day 42 · your auction"),false);
+            List.of("Reserve 1000000000 Credits · funded bid 0","Closes on society day 42 · your auction"),false);
     private static final Entry B=entry("b","minecraft:diamond_sword",1,1,1561,
-            List.of("Reserve 5 gold · funded bid 10","Closes on society day 44"),false);
+            List.of("Reserve 5 Credits · funded bid 10","Closes on society day 44"),false);
     private static final Entry C=entry("c","minecraft:stick",64,0,0,
             List.of("Your item is ready to collect with its saved components."),true);
     @Test void actualTermsAndConditionRemainDistinctFromFixedPrices(){
@@ -35,8 +35,8 @@ final class MarketInspectionTest {
         assertEquals(List.of(C),MarketInspectionData.from(40,List.of(A,B,B,C),"a").alternatives());
         assertTrue(MarketInspectionData.from(40,List.of(A),"a").alternatives().isEmpty());
         assertThrows(IllegalArgumentException.class,()->MarketInspectionData.from(40,List.of(B),"a"));
-        for(var price:List.of("Reserve 0 gold · funded bid 0","Reserve 5 gold · funded bid 4",
-                "Reserve 999999999999999999999 gold · funded bid 0","not a price"))
+        for(var price:List.of("Reserve 0 Credits · funded bid 0","Reserve 5 Credits · funded bid 4",
+                "Reserve 999999999999999999999 Credits · funded bid 0","not a price"))
             assertNull(entry("x","minecraft:stick",1,0,0,List.of(price,"Closes on society day 0"),false).auction());
         assertNull(entry("x","minecraft:stick",1,0,0,A.lines(),true).auction());
     }

@@ -176,6 +176,7 @@ public final class CountryNetwork {
             writeCount(buffer, country.rankings().size(), 10);
             for (var rank : country.rankings()) {
                 buffer.writeUtf(rank.name(), 256); buffer.writeUtf(rank.rank(), 16); buffer.writeVarInt(rank.level()); buffer.writeUtf(rank.guild(), 128);
+                buffer.writeUtf(rank.progressionLabel(), 128);
             }
         }
         writeCount(buffer, state.relations().size(), 496);
@@ -223,7 +224,7 @@ public final class CountryNetwork {
             int rankCount = count(buffer, 10);
             List<RankView> rankings = new ArrayList<>(rankCount);
             for (int r = 0; r < rankCount; r++) rankings.add(new RankView(buffer.readUtf(256), buffer.readUtf(16),
-                    bounded(buffer.readVarInt(), 1, 100, "hunter level"), buffer.readUtf(128)));
+                    bounded(buffer.readVarInt(), 1, 100, "hunter level"), buffer.readUtf(128), buffer.readUtf(128)));
             countries.add(new CountryView(id, name, government, association, minX, minZ, maxX, maxZ, border,
                     migration, aid, List.copyOf(cities), citizens, residents, guilds, emergencies, sent, received, List.copyOf(rankings)));
         }

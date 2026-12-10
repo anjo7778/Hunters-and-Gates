@@ -1,0 +1,14 @@
+[
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "scope": "stage4_original_altar_ground_search",
+    "before": "                    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){\n                        if(dx==0&&dz==0)continue;\n                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y-1,at.y+Math.min(maxUpStep,4),search)){",
+    "after": "                    for(var column:NpcGroundColumns.neighbors(at.x,at.z)){\n                        for(var next:altarGroundSupports(column.x(),column.z(),at.y-1,at.y+Math.min(maxUpStep,4),search)){"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "scope": "stage5_original_entrant_supported_detour",
+    "before": "                    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){\n                        if(dx==0&&dz==0)continue;\n                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y,at.y,search)){",
+    "after": "                    for(var column:NpcGroundColumns.neighbors(at.x,at.z)){\n                        for(var next:altarGroundSupports(column.x(),column.z(),at.y,at.y,search)){"
+  }
+]

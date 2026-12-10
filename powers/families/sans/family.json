@@ -20,5 +20,6 @@
   },
   "module_provider": "com.huntersandgates.families.sans.SansModule",
   "client_test_provider": "com.huntersandgates.families.sans.clienttest.SansCastClientProbe",
-  "game_test_provider": "com.huntersandgates.families.sans.gametest.ColossusNativeProbe"
+  "game_test_provider": "com.huntersandgates.families.sans.gametest.ColossusNativeProbe",
+  "client_module_provider": "com.huntersandgates.families.sans.client.MonarchJudgmentClientModule"
 }

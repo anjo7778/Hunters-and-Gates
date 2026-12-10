@@ -1,5 +1,7 @@
 package com.huntersandgates.client.settings;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
+
 import com.huntersandgates.society.network.SocietyView.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -62,14 +64,14 @@ public final class ServiceRecordScreen extends Screen {
             if(row.card() instanceof ServiceContract contract){
                 append(content,"Contract status: "+contract.status().name());
                 append(content,"End society day: "+contract.endsCycle());
-                append(content,"Unused retainer: "+String.format(java.util.Locale.ROOT,"%,d gold",contract.unusedRetainer()));
+                append(content,"Unused retainer: "+String.format(java.util.Locale.ROOT,CurrencyClientLabels.text("%,d Credits"),contract.unusedRetainer()));
                 append(content,"Unused retainer is recorded escrow, not a guaranteed refund or new payment.");
             }
             for(Action action:row.actions()){
                 append(content,action.label());
                 if(!action.valueHint().isBlank())append(content,action.valueHint());
             }
-            append(content,"Opening or paging this record does not spend gold, consume materials, finish work or change a contract.");
+            append(content,CurrencyClientLabels.text("Opening or paging this record does not spend Credits, consume materials, finish work or change a contract."));
             if(!current())append(content,"This record is no longer current. Return and refresh before taking action.");
             lines=List.copyOf(content);
             reading=new ReadingLayout(h,64,pitch,lines.size(),page);

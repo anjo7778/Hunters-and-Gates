@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "scope": "Hosted failure plus one original focused native case after a failure-only diagnostic; not a behavioral fix or full hosted qualification",
+  "hosted": {
+    "head": "f1da3c97f5654db0fe3d074263a22a08d420732b",
+    "source": "a02ad9f2d08c226729fe9a104ad409bc385e3271",
+    "tree": "e2063fb7f05b69accbfc84d0006022ccfe236a56",
+    "powers_run": 47917725329,
+    "attempt": 1,
+    "job": 146972127594,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47917725329/job/146972127594",
+    "artifact": 16108281340,
+    "artifact_size": 51745,
+    "artifact_sha256": "a1b351026e85cdf8144d64c4e9f874ec84a00d4771b55b7a1605b3d946ed0d31",
+    "native_xml_sha256": "853a6f6f5001d5cf0162616c48f8caa5032b5f1edea0296ebbfb46443c3c04cb",
+    "native_cases": 1202,
+    "native_failures": [
+      {
+        "name": "monsterintelligencemeasureseverypresetandfairnativebacklog",
+        "class": "huntersgates:empty",
+        "time": "1.144",
+        "kind": "failure",
+        "message": "(5940892, -60, -160710) Measurement keeps ordinary native AI and native movement statistics",
+        "text": null
+      }
+    ],
+    "rendered_stage": "skipped after native test failure"
+  },
+  "diagnostic_change": {
+    "source_file": "addon/src/gameTest/java/com/huntersandgates/test/NativeBudgetIntelligenceGameTests.java",
+    "original_source_sha256": "df108b6608cf31752a0ec34b9bd5cac44f876c30f49a7809e4c4e648d86467e3",
+    "observed_source_sha256": "38c41b59862bb32e9aa7beb1f5538c939c3f8ffb58de67ffe7c65728a1cb4145",
+    "patch_sha256": "a16253e68fa4762ac779c96356f7d7de23e375ac91f02ee4d7fad59e7efa090e",
+    "type": "failure-only retained XML message",
+    "predicate": "mob.isAlive() && !mob.isNoAi() && mob.getAttributeValue(Attributes.MOVEMENT_SPEED) == speeds.get(mob.getUUID())",
+    "predicate_and_successful_workload_preserved": true,
+    "facts": "First failing UUID and current sample; alive/NoAI/removal/health; baseline, effective and base speed; bounded actual modifiers/effects; position/velocity/onGround/fallDistance; arena center and non-loading floor probe.",
+    "maximum_message_chars": 4000,
+    "modifier_row_cap": 8,
+    "effect_row_cap": 8,
+    "failure_fallback": "RuntimeException keeps original assertion prefix; export-only omission counts and explicit truncation",
+    "production_changes": false,
+    "retention_changes": false,
+    "original_bounds": {
+      "active_bodies": 16,
+      "stored_identities": 2048,
+      "decision_budget": 4,
+      "sample_ticks": 40,
+      "sample_pairs": 16,
+      "initial_idle_ticks": 10,
+      "timeout_ticks": 12000
+    },
+    "source_review": "Root and integration agent independently reviewed the exact patch."
+  },
+  "focused_execution": {
+    "source": "6578e48bcdfc09ec09ecfba1a47e09319f378334",
+    "tree": "51f2128b8155116ca6bcb5e8d521fa563b69527f",
+    "profile": "city",
+    "scope": "Selected exact native cases; not complete hosted acceptance",
+    "expected_tests": [
+      "monsterintelligencemeasureseverypresetandfairnativebacklog"
+    ],
+    "command": [
+      "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+      "-p",
+      "addon",
+      "--offline",
+      "--no-daemon",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx384m",
+      "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+      "-I",
+      "/workspace/scratch/46b6d3246026/native-selected-memory-bounded-runtime.gradle",
+      "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+      "-PfullPackRuntime=true",
+      "-PcityRuntime=true",
+      "-PgameTestFilter=(?:^|[.:])(?:monsterintelligencemeasureseverypresetandfairnativebacklog)$",
+      ":runGameTestServer"
+    ],
+    "process_timeout_seconds": 600,
+    "native_heap_mib": 1024,
+    "gradle_heap_mib": 384,
+    "init_script_sha256": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+    "started_at": "2026-12-07T22:06:58.941353+00:00",
+    "status": "pass",
+    "process_id_in_execution_namespace": 22,
+    "exit_code": 0,
+    "finished_at": "2026-12-07T22:10:17.857194+00:00",
+    "source_after": "6578e48bcdfc09ec09ecfba1a47e09319f378334",
+    "source_dirty": false,
+    "log_sha256": "4dfb6889b243f1812b9a6d20147651777d3f39ee38ae2cf8e0da6a02350b3e3b",
+    "native_tests": 1,
+    "actual": [
+      "monsterintelligencemeasureseverypresetandfairnativebacklog"
+    ],
+    "failures": [],
+    "native_xml_sha256": "14a5bc7296f8ad0e840f4da4beec28de3c3b6a4276c00e47ffc2d43417a65a4e",
+    "whole_process_seconds": 198.915841,
+    "native_framework_reported_seconds": 50.33,
+    "xml_case_seconds": 48.815,
+    "benchmark_completed_pairs": 16,
+    "benchmark_active_bodies": 16,
+    "benchmark_stored_identities": 2048,
+    "every_pair_served_bodies": 16,
+    "observed_sample_tick_counts": [
+      39,
+      40
+    ],
+    "observed_max_decisions": [
+      4
+    ],
+    "observed_max_deferred": [
+      12
+    ],
+    "observed_max_first_service_ticks": 3,
+    "failure_detail_exercised": false
+  },
+  "files": {
+    "city-ai-budget-f1-observed-execution.json": {
+      "size": 1715,
+      "sha256": "642a5caf0089095e8a8f26463ce600ce8a4ef6b1efa938c8f4834680b2566ceb"
+    },
+    "city-ai-budget-f1-observed.log": {
+      "size": 73274,
+      "sha256": "4dfb6889b243f1812b9a6d20147651777d3f39ee38ae2cf8e0da6a02350b3e3b"
+    },
+    "city-ai-budget-f1-observed-native.xml": {
+      "size": 279,
+      "sha256": "14a5bc7296f8ad0e840f4da4beec28de3c3b6a4276c00e47ffc2d43417a65a4e"
+    },
+    "native-budget-hosted-failure-audit.json": {
+      "size": 5066,
+      "sha256": "21f09c7506b286a064e728075a1785cf7a6ae868169a708e79f408503b013c88"
+    },
+    "native-budget-failure-observation.patch": {
+      "size": 6124,
+      "sha256": "a16253e68fa4762ac779c96356f7d7de23e375ac91f02ee4d7fad59e7efa090e"
+    }
+  },
+  "conclusion": "The original hosted body-invariant failure did not reproduce in the one selected case. Which hosted conjunct failed and its cause remain unknown. The diagnostic compiled and the unchanged workload passed; no failure-detail emission, performance improvement, full city acceptance, production repair, publication or activation is claimed."
+}

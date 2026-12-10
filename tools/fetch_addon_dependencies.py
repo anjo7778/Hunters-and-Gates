@@ -11,14 +11,14 @@ from pathlib import Path
 import packlib
 
 
-REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 658286, 266707, 388908, 482378})  # Native gameplay and optional city/transport/traversal compile APIs.
+REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 658286, 266707, 388908, 482378, 472521})  # Native gameplay and optional city/transport/traversal/currency compile APIs.
 
 
 def dependencies(root: Path, lock: dict) -> list[dict]:
     extra = packlib.read_json(root / "addon" / "dependencies.lock.json")
     if type(extra.get("schema")) is not int or extra["schema"] != 1 or extra.get("minecraft") != lock["minecraft"]:
         raise packlib.PackError("Unsupported addon dependency lock.")
-    combined = {m["projectID"]: m for m in lock["mods"] + lock.get("external_runtime", [])}
+    combined = {packlib.dependency_identity(m): m for m in lock["mods"] + lock.get("external_runtime", [])}
     additions = extra.get("mods")
     if not isinstance(additions, list) or len(additions) > 150:
         raise packlib.PackError("Invalid addon dependency list.")
@@ -28,14 +28,15 @@ def dependencies(root: Path, lock: dict) -> list[dict]:
             packlib._curseforge(mod)
         else:
             packlib._external_runtime(mod)
-        if mod["projectID"] in seen:
+        project = packlib.dependency_identity(mod)
+        if project in seen:
             raise packlib.PackError("Duplicate addon dependency project.")
-        seen.add(mod["projectID"])
-        existing = combined.get(mod["projectID"])
-        identity = ("filename", "url", "sha256", "size", "side", "fileID", "runtimeGroup", "sourceArtifact", "compatibilityPatch")
+        seen.add(project)
+        existing = combined.get(project)
+        identity = ("filename", "url", "sha256", "size", "side", "fileID", "runtimeGroup", "sourceArtifact", "compatibilityPatch", "modId", "modVersion", "modrinthProjectID", "modrinthVersionID")
         if existing is not None and any(existing.get(key) != mod.get(key) for key in identity):
             raise packlib.PackError("Pack and addon dependency locks disagree: " + mod["name"])
-        combined[mod["projectID"]] = mod
+        combined[project] = mod
     result = list(combined.values())
     if len({m["filename"].lower() for m in result}) != len(result):
         raise packlib.PackError("Duplicate addon dependency filename.")
@@ -79,8 +80,8 @@ def fetch_with_retries(url: str) -> bytes:
 def prepare(root: Path, full_pack: bool = False) -> list[Path]:
     root = Path(root).resolve()
     _, lock = packlib.validate(root)
-    selected = [m for m in dependencies(root, lock) if full_pack or m["projectID"] in REQUIRED_PROJECTS]
-    if not REQUIRED_PROJECTS.issubset({m["projectID"] for m in selected}):
+    selected = [m for m in dependencies(root, lock) if full_pack or m.get("projectID") in REQUIRED_PROJECTS]
+    if not REQUIRED_PROJECTS.issubset({m.get("projectID") for m in selected}):
         raise packlib.PackError("Pinned native gameplay and optional city/transport/traversal compile dependencies are required for development.")
 
     destination = packlib.inside(root, root / "addon" / ".runtime-libs")

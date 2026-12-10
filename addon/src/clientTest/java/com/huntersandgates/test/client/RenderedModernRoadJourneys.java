@@ -120,6 +120,7 @@ public final class RenderedModernRoadJourneys {
         final Set<Integer> countries=new LinkedHashSet<>();
         Vec3 previousPosition;
         long paid,goldBefore,goldAfter,startTick,lastTick,arrivalTick,lastDiagnostic;
+        boolean firstRouteUnavailableRetained;
         int explorationBefore;
         double progress,travelled,maxObservedStep;
         Ride(String name,TransportState.Mode mode){this.name=name;this.mode=mode;}
@@ -187,6 +188,14 @@ public final class RenderedModernRoadJourneys {
         if(ride==bus)appendNavigation(ride);
         h.serverAction("record the actual "+ride.name+" fare and wallet",p->{
             var quote=TransportService.quote(p.server,ride.origin.id(),ride.destination.id(),PlayerGuildFunds.balance(p),Set.of(ride.mode));
+            if(!quote.available()){
+                var state=TransportService.state(p.server);var closed=state.closedRoadEdges();
+                LOG.info("HG_ROAD_QUOTE_UNAVAILABLE name={} original_origin={} original_destination={} original_distance={} original_references={} closure_count={} original_matching_closures={} closure_sample={} registered_routes={} same_pair_routes={} message={}",
+                    ride.name,ride.origin.id(),ride.destination.id(),ride.path.distance(),ride.path.references().size(),closed.size(),
+                    ride.path.references().stream().filter(closed::contains).limit(8).toList(),closed.stream().sorted().limit(8).toList(),
+                    state.routes().size(),state.routes().stream().filter(r->r.origin().equals(ride.origin.id())&&r.destination().equals(ride.destination.id()))
+                        .limit(4).map(r->r.id()+"/"+r.mode()+"/"+r.status()+"/available="+state.available(r)).toList(),quote.message());
+            }
             require(quote.available()&&quote.legs().size()==1&&quote.legs().getFirst().mode()==ride.mode,"Chosen road service is unavailable: "+quote.message());
             ride.path=TransportService.roadPath(p.serverLevel(),quote.legs().getFirst());
             require(ride.path!=null&&ride.path.distance()<=CHECKPOINT_METRES*MAX_CHECKPOINTS,"Road route exceeds the bounded rendered journey budget");
@@ -217,7 +226,10 @@ public final class RenderedModernRoadJourneys {
             ride.vehicle=vehicle.id();ride.entity=body.getUUID();ride.startTick=ride.lastTick=p.serverLevel().getGameTime();
             ride.previousPosition=body.position();riding=ride;sample(p,ride);
         });
-        h.action("show the actual "+ride.name+" passenger vehicle",()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});
+        h.action("show the actual "+ride.name+" passenger vehicle",()->{
+            mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            if(mc.player!=null&&mc.player.getVehicle() instanceof AutomobileEntity auto)passengerLook(auto);
+        });
         h.waitFor(ride.name+" native client passenger synchronized",()->ridingScene(ride));
         h.capture(ride.name+"_boarded",false,()->ridingScene(ride));
         h.serverAwait("observe initial continuous "+ride.name+" road movement",p->observe(p,ride,Math.min(48,ride.path.distance()/4.0)));
@@ -348,7 +360,13 @@ public final class RenderedModernRoadJourneys {
             observation.put("position",point(auto.position()));observation.put("passenger_position",point(p.position()));
             observation.put("projected_progress",ride.progress);observation.put("observed_distance",ride.travelled);observation.put("road_distance",ride.path.distance());
             observation.put("fare",ride.paid);observation.put("gold_after_purchase",ride.goldAfter);observation.put("current_gold",PlayerGuildFunds.balance(p));
-            observation.put("diagnostics",diagnostics);h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
+            observation.put("diagnostics",diagnostics);var sampledObservation=Map.copyOf(observation);
+            if(!ride.firstRouteUnavailableRetained&&"false".equals(diagnostics.get("routeAvailable"))){
+                // First sampled unavailability at the original cadence, not the exact transition tick.
+                h.nativeJourneyEvidence(ride.name+"_road_first_route_unavailable",sampledObservation);
+                ride.firstRouteUnavailableRetained=true;
+            }
+            h.nativeJourneyEvidence(ride.name+"_road",sampledObservation);
             if(Boolean.getBoolean("huntersgates.modernTaxiDiagnostic")&&"false".equals(diagnostics.get("pavementAhead"))
                     &&Integer.parseInt(diagnostics.getOrDefault("stuckTicks","0"))>=200)
                 throw new IllegalStateException("TAXI_DIAGNOSTIC actual loaded road support refused: "+diagnostics.get("pavementFailureSamples"));
@@ -704,6 +722,38 @@ public final class RenderedModernRoadJourneys {
         }
     }
     private record BoundAction(CityTerminalNetwork.Action action,Button widget) {}
+    /** Page the real unavailable destination before its short native offer opens. */
+    void prepareRow(String description,Predicate<CityTerminalNetwork.Row> wanted){
+        h.waitFor(description,new BooleanSupplier(){
+            CityTerminalNetwork.Snapshot pending;boolean reset=true;int pages;
+            public boolean getAsBoolean(){
+                require(mc.screen instanceof CityTerminalScreen,"Native terminal closed during "+description);
+                var screen=(CityTerminalScreen)mc.screen;var snapshot=screen.snapshot();
+                if(pending!=null){if(snapshot==pending)return false;pending=null;}
+                if(!terminalReady()||System.nanoTime()<nextUiClick)return false;
+                if(reset&&snapshot.offset()>0){pending=snapshot;clickButton(button(screen,"Previous"));return false;}reset=false;
+                // The original screen draws this many rows from its five-row reply.
+                int visible=Math.max(1,(Math.min(600,screen.height-20)-144)/76);
+                if(snapshot.rows().stream().limit(visible).anyMatch(wanted))return true;
+                var next=button(screen,"Next");require(next.active,"No visible native destination for "+description);
+                require(++pages<=256,"Native terminal row search exceeded its page budget");
+                pending=snapshot;clickButton(next);return false;
+            }
+        });
+    }
+    void uiActionOnPreparedPage(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
+        var search=new NativeActionSearch(description,wanted,received);search.reset=false;
+        h.waitFor(description,search);
+    }
+    boolean preparedActionReady(Predicate<CityTerminalNetwork.Action> wanted){
+        if(!terminalReady())return false;
+        var screen=(CityTerminalScreen)mc.screen;
+        int actions=buttons(screen).size()-CityTerminalNetwork.Section.values().length-4;
+        return screen.snapshot().rows().stream().flatMap(row->row.actions().stream()).limit(actions).anyMatch(wanted);
+    }
+    void refreshPreparedPage(){
+        if(terminalReady()&&System.nanoTime()>=nextUiClick)clickButton(button((CityTerminalScreen)mc.screen,"Refresh"));
+    }
     /** Pages the real widgets and clicks the exact bound action, including duplicate visible labels. */
     private final class NativeActionSearch implements BooleanSupplier {
         final String description;final Predicate<CityTerminalNetwork.Action> wanted;
@@ -812,7 +862,19 @@ public final class RenderedModernRoadJourneys {
     private static Button button(CityTerminalScreen screen,String label){return buttons(screen).stream().filter(b->b.getMessage().getString().equals(label)).findFirst().orElseThrow(()->new IllegalStateException("Missing native terminal widget "+label));}
     private boolean ridingScene(Ride ride){
         if(mc.level==null||mc.player==null||mc.screen!=null||!(mc.player.getVehicle() instanceof AutomobileEntity auto)||!auto.getUUID().equals(ride.entity))return false;
-        return realModel(auto,ride.mode==TransportState.Mode.BUS?"huntersgates:city_bus":"huntersgates:city_taxi");
+        if(!realModel(auto,ride.mode==TransportState.Mode.BUS?"huntersgates:city_bus":"huntersgates:city_taxi"))return false;
+        passengerLook(auto);
+        var camera=mc.gameRenderer.getMainCamera();var at=camera.getPosition();
+        if(mc.options.getCameraType()!=CameraType.THIRD_PERSON_BACK||camera.getEntity()!=mc.player
+                ||auto.getBoundingBox().inflate(.05).contains(at))return false;
+        for(var body:auto.hitboxes)if(body.getBoundingBox().inflate(.05).contains(at))return false;
+        return true;
+    }
+    private void passengerLook(AutomobileEntity auto){
+        // A terminal-facing inherited view can put vanilla's four-metre
+        // third-person camera inside the long bus. Ordinary sideways look
+        // input gives its real native camera room to show that same body.
+        mc.player.setYRot(auto.getYRot()+90);mc.player.setXRot(12);
     }
     private boolean galleryReady(){
         if(mc.level==null||mc.player==null||mc.screen!=null||mc.player.position().distanceToSqr(viewpoint)>4)return false;

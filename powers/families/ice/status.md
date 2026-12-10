@@ -63,3 +63,31 @@ not natural resource, physical-input or human-paced combat playthroughs.
 This establishes authored mastery reachability, not completion of the expanded
 moveset, unique Transcendence, full NPC tactics, balance, crowded workload or
 fusion. Those remaining acceptance items and shared API dependencies stay open.
+
+## Frost Monarch construction development
+
+The existing `monarch_frost_domain` and `monarch_frost_manifestation` now contain
+earned construction branches; no additional ability ID, resource balance or
+progression store was introduced. Winter Guardians requires nine useful domain
+outcomes across three opponents and three encounters. Cold Bastion requires six
+actual guardian outcomes across three opponents and three encounters. Both use
+the existing individual Ice `FamilyProgress` evidence, anti-replay checks and
+world progression pause rules; ordinary Ice mastery requirements are unchanged.
+
+After the corresponding record is earned, a positive native paid manifestation
+can create one 32-health ice guardian; a paid domain can create up to three
+16-health stationary ice pillars. Each body reserves the existing owner/region
+construct budget and a loaded, supported, unoccupied physical location. The
+guardian uses native hostile damage and a finite movement/attack cadence. A
+pillar protects only against a hostile line crossing its actual visible hitbox,
+spending confirmed native health loss rather than an invisible shield pool.
+Per-hit prevention is capped at eight damage and 75 percent of the incoming hit.
+Heat interrupts special work and doubles native fire damage. Bodies disappear
+on defeat, owner loss, source expiry or invalid geometry; learned records remain
+saved, and no terrain blocks are placed or removed.
+
+The visible bodies reuse Minecraft packed-ice and blue-ice block textures through
+the existing entity renderer path. This implementation does not complete the
+separately planned normal-family Absolute Winter cells, Frost Bridge or Ice Prison.
+Native gameplay, rendering and regression acceptance for this new construction
+branch remains pending until the dedicated current-source gates are recorded.

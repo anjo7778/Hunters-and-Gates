@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "kind": "native-expectation-corrections-and-bounded-failure-diagnostics",
+  "status": "failed-source-evidence-not-successor-acceptance",
+  "source": {
+    "head": "36d760737dfd594ff69e0825c6dd092b68aac656",
+    "tested_pr_merge": "4e883e7f93b179966f6429178fbb362a14e03569",
+    "tree": "bdae21d4b72ec530b03653af06e8c878352f44db",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "pull_request": 200
+  },
+  "artifacts": [
+    {
+      "artifact_id": 15806137473,
+      "workflow_run": 47257326836,
+      "job": 144787934845,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47257326836/job/144787934845",
+      "checkout": "4e883e7f93b179966f6429178fbb362a14e03569",
+      "zip_size": 34801,
+      "zip_sha256": "6532d0642ddaff2570e66d916420047b807b461e19c664253facd1252d63d6d9",
+      "job_conclusion": "failure",
+      "reports": [
+        {
+          "path": "native-city-tests.xml",
+          "sha256": "0077675927468e232294659dac3ce6fd5867a5bcefa50b74ace1cbcddfff616a",
+          "native_cases": 1057,
+          "failures": [
+            {
+              "case": "laboratorycannotrecordordinarycastwhenactualnativepaymentfails",
+              "message": "(5191840, -60, 182802) Failed original native payment retains the external spend and grants no ability cooldown",
+              "kind": "failure"
+            },
+            {
+              "case": "npcfixedpriceresaleusesoriginallotandnativewallet",
+              "message": "(5191905, -60, 183056) Actual native Hunter's listed original is accessible through the Society market",
+              "kind": "failure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": 15807288987,
+      "workflow_run": 47257326836,
+      "job": 144787934893,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47257326836/job/144787934893",
+      "checkout": "4e883e7f93b179966f6429178fbb362a14e03569",
+      "zip_size": 31920,
+      "zip_sha256": "39a08cebf82688190261038ed4c79b49a37fbddd70206ef779a5816e0d8a6b0f",
+      "job_conclusion": "failure",
+      "reports": [
+        {
+          "path": "full-native.xml",
+          "sha256": "7030999848efe02e57cfe1320c39b9b67e46e54993da150bc2a79aad89fb1608",
+          "native_cases": 1120,
+          "failures": [
+            {
+              "case": "npcfixedpriceresaleusesoriginallotandnativewallet",
+              "message": "(-8880736, -60, -1237840) Actual native Hunter's listed original is accessible through the Society market",
+              "kind": "failure"
+            },
+            {
+              "case": "laboratorycannotrecordordinarycastwhenactualnativepaymentfails",
+              "message": "(-8880723, -60, -1235022) Failed original native payment retains the external spend and grants no ability cooldown",
+              "kind": "failure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": 15807680558,
+      "workflow_run": 47257326836,
+      "job": 144787935064,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47257326836/job/144787935064",
+      "checkout": "4e883e7f93b179966f6429178fbb362a14e03569",
+      "zip_size": 29675,
+      "zip_sha256": "05533a40efb0022bf3061d03e2f88f4d19cb0dadc986cf8196066585bb3b2e07",
+      "job_conclusion": "failure",
+      "reports": [
+        {
+          "path": "addon/build/gametest-food-world/gametest-results.xml",
+          "sha256": "356ea24bfd50de915191eb8d4c0f5fefaf8334119cf709eeae5846393731edd3",
+          "native_cases": 1122,
+          "failures": [
+            {
+              "case": "npcfixedpriceresaleusesoriginallotandnativewallet",
+              "message": "(-976995, -60, 13931927) Actual native Hunter's listed original is accessible through the Society market",
+              "kind": "failure"
+            },
+            {
+              "case": "laboratorycannotrecordordinarycastwhenactualnativepaymentfails",
+              "message": "(-976956, -60, 13934745) Failed original native payment retains the external spend and grants no ability cooldown",
+              "kind": "failure"
+            },
+            {
+              "case": "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+              "message": "(-976908, -60, 13934871) The original funded transaction conserves actual native gold",
+              "kind": "failure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": 15807662954,
+      "workflow_run": 47257326845,
+      "job": 144787811799,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47257326845/job/144787811799",
+      "checkout": "36d760737dfd594ff69e0825c6dd092b68aac656",
+      "zip_size": 313713,
+      "zip_sha256": "75710401e0ecfb27c753a70cc7fbade01acdf3ceada2d2a774fe723e53766895",
+      "job_conclusion": "failure",
+      "reports": [
+        {
+          "path": "gametest-results.xml",
+          "sha256": "99e4707a6fb5b0a4d619dcaffc5b95934a79f2f57f49015233476a26b8c487df",
+          "native_cases": 55,
+          "failures": []
+        },
+        {
+          "path": "npc-aegis-acquisition/native.xml",
+          "sha256": "7b7e4bdb6d589dfdfae71cc598975364adf133daabde11c83f43587e0af6fa30",
+          "native_cases": 1,
+          "failures": [
+            {
+              "case": "huntersgates:npc_aegis_native_acquisition",
+              "message": "(-6596540, -60, 705734) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=70846e8e-d010-4a96-b07b-d3fedf7c2cd9 boss=0.0/5683.44 attacks=110 hits=92 damage=5228.76481628418 attackEvents=0 canceledAttacks=0 incomingEvents=116 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=a4a6b6a3-08ae-41aa-a603-57ca2e7b2a1d health=615.6305 removed=null nativeBodyLoaded=true",
+              "kind": "failure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "artifact_id": 15808765129,
+      "workflow_run": 47257326836,
+      "job": 144787934362,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47257326836/job/144787934362",
+      "checkout": "4e883e7f93b179966f6429178fbb362a14e03569",
+      "zip_size": 2484596,
+      "zip_sha256": "df255bd94a6d31eebf3d8f4a2de6bb3f135d22d0340aa2ad5583ba65ff26923a",
+      "job_conclusion": "failure",
+      "reports": [
+        {
+          "path": "gametest-world/gametest-results.xml",
+          "sha256": "33d996947313b1fdf0044e8fcfb630eda8184b011b2064905a790d7be2f89aba",
+          "native_cases": 1016,
+          "failures": [
+            {
+              "case": "laboratorycannotrecordordinarycastwhenactualnativepaymentfails",
+              "message": "(615758, -60, -3278651) Failed original native payment retains the external spend and grants no ability cooldown",
+              "kind": "failure"
+            },
+            {
+              "case": "npcfixedpriceresaleusesoriginallotandnativewallet",
+              "message": "(615823, -60, -3278397) Actual native Hunter's listed original is accessible through the Society market",
+              "kind": "failure"
+            }
+          ]
+        },
+        {
+          "path": "npc-aegis-acquisition/native.xml",
+          "sha256": "a499f5759cc7552718936b8f3839fc17061f85404ee74b94d620a90fa23de728",
+          "native_cases": 1,
+          "failures": []
+        }
+      ]
+    }
+  ],
+  "ordinary_laboratory_negative": {
+    "case": "laboratorycannotrecordordinarycastwhenactualnativepaymentfails",
+    "original_expectation": "After actual construct admission drains the mana reserve, require zero mana and no native cooldown.",
+    "finding": "The no-cooldown expectation does not match the original pinned ordinary registry. It discards the actual mana-spend boolean and sets cooldown. The addon preserves ordinary native behavior while separately requiring successful native payment before training-report credit.",
+    "pin": {
+      "filename": "SLR1.3.3.jar",
+      "size": 42573194,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "registry_class_sha256": "f008e74d8f197b46db198c6b7b7eefa5f4f8106e565e9b0b087b752a7bbda49a"
+    },
+    "original_registry_bytecode_offsets": {
+      "execute": 212,
+      "calculate_cost": 282,
+      "native_mana_spend": 295,
+      "discard_spend_boolean": 298,
+      "set_cooldown": 317,
+      "return_success": 321
+    },
+    "correction": "Require a positive native price, original admission and actual reserve drain, zero remaining mana, preserved positive ordinary cooldown, no report credit and normal original-effect cleanup.",
+    "retained": "The 160-tick test limit and all production native payment/cooldown/training predicates are unchanged.",
+    "evidence_limit": "The failed XML compound assertion did not itself log the separate mana and cooldown values. The corrected expectation is supported by the exact original registry bytecode, and still requires fresh native execution."
+  },
+  "fixed_price_market": {
+    "case": "npcfixedpriceresaleusesoriginallotandnativewallet",
+    "finding": "The case-sensitive exact line required lowercase gold. SocietyPortal formats the saved-world unit as Gold or Credits, so the stale line fails for either valid authority.",
+    "observed_before_failure": "The original funded acquisition, resale ownership checks, lot save/load and exact public lot-row lookup passed.",
+    "correction": "Require the unchanged whole-lot price and WorldCredits.unitLabel(customer.player); retain buy/no-auction actions and every later quote, ownership, item, custody, payment, conservation and exactly-once assertion.",
+    "evidence_limit": "The original compound failure did not separately log action predicates, and subsequent purchase/settlement checks were not reached. The failing route is SocietyPortal, not PhoneMarketService."
+  },
+  "tanker_weapon_trade": {
+    "case": "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+    "item": "primordium_worldsplitter",
+    "role": "Tanker",
+    "status": "cause-unresolved",
+    "observed": "The legacy full profile failed the original final seller-native-gold plus Hunter-marketGold equals 1000 assertion after the funded 20-Gold trade. The same case passed in the full native-modern profile and the 55-case Windows workshop preflight.",
+    "evidence_limit": "The original failed case does not retain the final two balances. No conclusion about money creation, loss, amount or ambient native simulation is established.",
+    "follow_up": "Enable the existing bounded read-only funds observer for this exact item/role as well as its original Tanker mace target, and include actual balances/cycles in the unchanged failure predicate.",
+    "retained": "The exact 1000 conservation assertion, actual escrow claim, native ownership, combat, wear/break/redraw checks, 700-tick native combat observation limit and 800-tick GameTest timeout remain unchanged.",
+    "artifact_retention": {
+      "workflow": ".github/workflows/currency-economy.yml",
+      "source": "Existing exact bounded single-line funds extractor in modern-world.yml, reused without refactoring that gate.",
+      "scan_bytes": 134217728,
+      "line_bytes": 32768,
+      "retained_lines": 64,
+      "retained_bytes": 262144,
+      "scope": "Always-run observation retention only; native command, verifier, assertions and deadlines remain unchanged. The retained report includes source identity and explicit truncation counters."
+    }
+  },
+  "npc_aegis_custody": {
+    "case": "huntersgates:npc_aegis_native_acquisition",
+    "status": "cause-unresolved",
+    "observed": "The Windows fresh acquisition reached post-boss custody phase 0, then failed its original 4000-tick stage bound. Its original raid NPC was alive, loaded and unremoved. The original job log confirms native dungeon completion and the original core drop.",
+    "interpretation_limit": "The status field active=true is the player hs_active_gate marker, not evidence that the dungeon failed to complete. The original record does not distinguish the core-escrow, scoped-return-portal or party-navigation waits.",
+    "job_log": {
+      "size": 582808,
+      "sha256": "284c126cfc46eeb40ffd4ab6bfc44b3a26c52bca1cf4029e639ad1126a8dde34"
+    },
+    "follow_up": "Add at most six read-only snapshots, including a reserved snapshot before the original bound assertion; identify the existing wait branch and retain the original observation time for already-evaluated portal and navigation chunk facts. Record the actual stored native exit block and its current entity readiness through non-loading reads, so an empty scoped portal query can be compared with the original exit geometry and loading state.",
+    "retained": "All original assertions, source-drop and party identities, authority lookups, movement/collection calls, 4000-tick stage bound, 16-ticket cap and 4-block navigation steps remain unchanged. Diagnostics add no chunk loads or witness-revoking authority queries and never use diagnostic readiness observations to choose fixture progress.",
+    "counterpart_observation": "The separate fresh Linux acquisition in the same-source build artifact passed its single original acquisition case. Its profile excludes cities and transport, while the failed Windows preflight includes both; this is not an isolated operating-system comparison and does not explain or waive the failed profile."
+  },
+  "legacy_currency_scope": {
+    "targeted_cases": 2,
+    "targeted_cases_passed": 2,
+    "native_gold": [
+      1000.25,
+      963.25,
+      974.25
+    ],
+    "lightman_bank": [
+      50,
+      50
+    ],
+    "numeric_mirrors": 0,
+    "persisted_authority": "legacy",
+    "limit": "These targeted successes do not make the failed full-native legacy job acceptable."
+  },
+  "acceptance": "These records explain two narrow test expectation corrections and preserve two unresolved failures for bounded observation. They do not certify the successor source, change production behavior, relax financial assertions or replace complete required acceptance."
+}

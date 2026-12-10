@@ -21,7 +21,8 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
-/** Repairs only recorded non-container public blocks that an actual explosion removed to air. */
+/** Repairs recorded public blocks removed to air. Exact v5 utility containers
+ * are rebuilt empty; all other inventory-bearing blocks remain excluded. */
 public final class CityReconstruction {
     private CityReconstruction() {}
     public static void observe(ServerLevel level,List<BlockPos> threatened){
@@ -38,7 +39,10 @@ public final class CityReconstruction {
             if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null)continue;
             var property=state.property(facility.id());if(property==null||property.owner.kind()!=OwnerKind.PUBLIC
                     ||property.renter!=null||CityLifeState.RESIDENTIAL.contains(property.kind))continue;
-            BlockState previous=level.getBlockState(pos);if(previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())continue;
+            BlockState previous=level.getBlockState(pos);if(previous.isAir()||!previous.getFluidState().isEmpty())continue;
+            if(previous.hasBlockEntity()){
+                previous=MunicipalEquipmentRepair.canonical(facility,pos,previous);if(previous==null)continue;
+            }
             previous=emptyWaterVessel(facility,pos,previous);
             var structural=MunicipalRepairSupply.structuralCell(facility,pos);
             // Do not turn an unrelated replacement into a template repair order.
@@ -84,7 +88,7 @@ public final class CityReconstruction {
             int restoredBefore=job.restored;
             if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){
                 CityRepairCrew.release(level,state,job);job.abandonRemaining();state.changed();
-                CityHistoryRuntime.repair(level,property,job,cycle);
+                CityHistoryEvents.repair(level.getServer(),property,job,cycle);
                 continue;
             }
             // Match the existing sponsored path: temporarily unavailable construction
@@ -120,16 +124,19 @@ public final class CityReconstruction {
                 if(!level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(pos),entity->
                         entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).isEmpty())break;
                 if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null){job.cursor++;state.changed();continue;}
-                if(previous==null||previous.hasBlockEntity()||!previous.getFluidState().isEmpty()){
+                if(previous==null||previous.hasBlockEntity()&&MunicipalEquipmentRepair.canonical(facility,pos,previous)==null
+                        ||!previous.getFluidState().isEmpty()){
                     if(facility.municipalStructuralRepairPilot())break;
                     job.cursor++;state.changed();continue;
                 }
                 String workshop=CityLifeService.nearest(state,property.country,property.city,java.util.Set.of("WORKSHOP"),"");
                 boolean materialBacked=MunicipalRepairSupply.required(facility,pos);
                 var required=materialBacked?MunicipalRepairSupply.requiredItem(facility,pos,previous):null;
-                var unit=facility.municipalStructuralRepairPilot()&&required!=null
+                boolean nativeUnit=facility.municipalStructuralRepairPilot()||facility.municipalOperatingUtilities()
+                        ||MunicipalEquipmentRepair.canonical(facility,pos,previous)!=null;
+                var unit=nativeUnit&&required!=null
                         ?MunicipalRepairUnit.resolve(facility,pos,required.replacement()):null;
-                if(facility.municipalStructuralRepairPilot()){
+                if(facility.municipalStructuralRepairPilot()||nativeUnit&&materialBacked){
                     if(required==null||MunicipalRepairUnit.blocked(level,facility,unit)!=null)break;
                     int extra=Math.max(0,MunicipalRepairUnit.missing(level,unit)-1);
                     if(inspected+extra>budget)break;
@@ -174,7 +181,7 @@ public final class CityReconstruction {
             }
             if(job.complete())CityRepairCrew.release(level,state,job);
             if(job.restored>restoredBefore||job.complete())
-                CityHistoryRuntime.repair(level,property,job,cycle);
+                CityHistoryEvents.repair(level.getServer(),property,job,cycle);
         }
         state.repairs.entrySet().removeIf(e->e.getValue().complete()&&!e.getValue().bucketReturnPending()&&e.getValue().repairCargo==null&&cycle-e.getValue().observedCycle>30);
         return written;
@@ -201,12 +208,14 @@ public final class CityReconstruction {
                 point.y()>facility.maximumY()||!level.getWorldBorder().isWithinBounds(pos)||!level.hasChunkAt(pos)||
                 !level.getBlockState(pos).isAir()&&!inspectDoor||level.getBlockEntity(pos)!=null)return null;
         if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null)return null;
-        if(previous==null||previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())return null;
+        if(previous==null||previous.isAir()||previous.hasBlockEntity()&&MunicipalEquipmentRepair.canonical(facility,pos,previous)==null
+                ||!previous.getFluidState().isEmpty())return null;
         String workshop=CityLifeService.nearest(state,property.country,property.city,java.util.Set.of("WORKSHOP"),"");
         var company=MunicipalRepairSupply.required(facility,pos)?CityRepairCrew.provider(level,state,job,property):state.business(workshop);
         if(company==null||company.cash>=CityLifeState.MAX_MONEY||state.externalInflow>=CityLifeState.MAX_MONEY)return null;
         if(MunicipalRepairSupply.required(facility,pos)&&MunicipalRepairSupply.prepare(level,state,facility,pos,previous)==null)return null;
-        if(facility.municipalStructuralRepairPilot()){
+        if(facility.municipalStructuralRepairPilot()||(facility.municipalOperatingUtilities()
+                ||MunicipalEquipmentRepair.canonical(facility,pos,previous)!=null)&&MunicipalRepairSupply.required(facility,pos)){
             var required=MunicipalRepairSupply.requiredItem(facility,pos,previous);
             if(required==null||MunicipalRepairUnit.blocked(level,facility,MunicipalRepairUnit.resolve(facility,pos,required.replacement()))!=null)return null;
         }
@@ -227,9 +236,11 @@ public final class CityReconstruction {
         try {
             if(MunicipalRepairSupply.required(target.facility(),target.position())){
                 var input=MunicipalRepairSupply.prepare(level,state,target.facility(),target.position(),target.original());
-                var unit=input!=null&&target.facility().municipalStructuralRepairPilot()
+                boolean nativeUnit=target.facility().municipalStructuralRepairPilot()||target.facility().municipalOperatingUtilities()
+                        ||MunicipalEquipmentRepair.canonical(target.facility(),target.position(),target.original())!=null;
+                var unit=input!=null&&nativeUnit
                         ?MunicipalRepairUnit.resolve(target.facility(),target.position(),input.required().replacement()):null;
-                boolean completed=target.facility().municipalStructuralRepairPilot()?MunicipalRepairSupply.consumeForWrite(level,input,
+                boolean completed=nativeUnit?MunicipalRepairSupply.consumeForWrite(level,input,
                         MunicipalRepairUnit.attempt(level,target.facility(),unit)):
                         MunicipalRepairSupply.consumeForWrite(level,input,()->writeOriginal(level,target.position(),input.required().replacement()));
                 if(!completed)return false;
@@ -251,10 +262,91 @@ public final class CityReconstruction {
         }
     }
 
+    /** Bootstrap only the destroyed authored stock locker from its existing
+     * unpaid courier item. No destination inventory exists to receive it.
+     * The same worker must arrive and perform native work before either the
+     * supplier's delivery price or ordinary one-gold labor fee is settled. */
+    static boolean restoreCarriedUtility(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,
+                                         InfrastructurePlan.Facility source){
+        if(state==null||!level.getServer().isSameThread()||CityLifeService.state(level.getServer())!=state
+                ||state.reconstructionCommit||job==null||job.writing||job.complete()
+                ||job.work!=RepairWork.RESTORE_BLOCK||state.repairs.get(job.id)!=job||worker==null||source==null)return false;
+        var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
+        var cargo=job.repairCargo;
+        boolean depot=CityRepairProcurement.depotRecovery(level,state,job,source);
+        long cycle=CityLifeService.cycle(level.getServer());
+        if(facility==null||!MunicipalEquipmentRepair.publicSite(level,facility)||cycle<=job.observedCycle
+                ||!facility.site().equals(source.site())||cargo==null||!cargo.item().equals("minecraft:barrel")
+                ||!cargo.supplier().equals(source.id())||!cargo.carrier().equals(worker.id)
+                ||!worker.id.equals(job.repairWorker)||cargo.cursor()!=job.workIndex()
+                ||job.supportState()||job.paidAhead.contains(job.workIndex())
+                ||worker.job!=Job.ENGINEER||worker.routine!=Routine.WORKING||worker.health<16||worker.recoveryUntil>=0
+                ||!CityRepairCrew.incidentFree(state,worker)||CityDevelopment.assigned(state,worker)
+                ||!(depot?facility.id():source.id()).equals(worker.workplace)||!CityRepairProcurement.settledAt(worker,facility))return false;
+        if(InfrastructureServer.planFor(level).flatMap(p->p.repairSupplierAt(facility.site()))
+                .filter((depot?facility:source)::equals).isEmpty())return false;
+        String employer=worker.workplace;
+        var company=state.business(employer);var supplier=state.property(source.id());
+        if(company==null||company.job!=Job.ENGINEER||!company.employees.contains(worker.id)
+                ||supplier==null||!supplier.owner.equals(Owner.publicOwner(source.countryId()))
+                ||supplier.locked||supplier.renter!=null||!source.kind().name().equals(depot?"GOVERNMENT":"WORKSHOP")
+                ||!InfrastructureServer.isReady(level,source.id())
+                ||InfrastructureServer.facility(level,source.id()).filter(source::equals).isEmpty())return false;
+        int index=job.workIndex();var record=job.blocks.get(index);var p=record.position();
+        var pos=new BlockPos(p.x(),p.y(),p.z());
+        if(!MunicipalRepairSupply.locker(facility).equals(pos)
+                ||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),facility,pos))return false;
+        var required=MunicipalRepairSupply.requiredItem(facility,pos,restore(record));
+        if(required==null||required.item()!=net.minecraft.world.item.Items.BARREL||required.count()!=1)return false;
+        var unit=MunicipalRepairUnit.resolve(facility,pos,required.replacement());
+        if(MunicipalRepairUnit.blocked(level,facility,unit)!=null)return false;
+        long price=depot?0:RepairMaterialPolicy.price(cargo.item());
+        if(!carriedUtilityPayable(state,facility,company,worker,cycle,price))return false;
+        var write=MunicipalRepairUnit.attempt(level,facility,unit);
+        state.reconstructionCommit=true;job.writing=true;
+        try{
+            if(write.write()!=MunicipalRepairUnit.WriteOutcome.COMPLETED)return false;
+            // Synchronous native callbacks may alter custody or permission.
+            // Such a retained physical item cannot justify a second cargo,
+            // negative account, payment, or a completed work receipt.
+            if(state.repairs.get(job.id)!=job||job.workIndex()!=index||!cargo.equals(job.repairCargo)
+                    ||!MunicipalEquipmentRepair.publicSite(level,facility)
+                    ||state.civilian(worker.id)!=worker||!worker.workplace.equals(employer)||state.business(employer)!=company
+                    ||!company.employees.contains(worker.id)||worker.job!=Job.ENGINEER||worker.routine!=Routine.WORKING
+                    ||worker.health<16||worker.recoveryUntil>=0||!CityRepairCrew.incidentFree(state,worker)||CityDevelopment.assigned(state,worker)
+                    ||state.property(source.id())!=supplier||!supplier.owner.equals(Owner.publicOwner(source.countryId()))
+                    ||supplier.locked||supplier.renter!=null||!InfrastructureServer.isReady(level,source.id())
+                    ||InfrastructureServer.facility(level,source.id()).filter(source::equals).isEmpty()
+                    ||!worker.id.equals(job.repairWorker)||!CityRepairProcurement.settledAt(worker,facility)
+                    ||!CityRepairCrew.present(level,CityLifeService.transitBody(level,worker.id),facility,pos)
+                    ||!carriedUtilityPayable(state,facility,company,worker,cycle,price))return false;
+            state.publicFunds.put(facility.countryId(),state.publicBalance(facility.countryId())-price-1);
+            company.cash+=price+1;company.totalSales+=price;job.repairCargo=null;
+            job.completedRecord(index);state.payWork(worker.id,cycle);state.changed();
+            if(job.complete())CityRepairCrew.release(level,state,job);
+            CityHistoryRuntime.repair(level,state.property(facility.id()),job,cycle);
+            SocietyServices.changed(level.getServer());return true;
+        }finally{
+            if(write.outcome()!=MunicipalRepairUnit.WriteOutcome.ROLLED_BACK&&cargo.equals(job.repairCargo)){
+                job.repairCargo=null;state.changed();SocietyServices.changed(level.getServer());
+            }
+            job.writing=false;state.reconstructionCommit=false;
+        }
+    }
+
+    private static boolean carriedUtilityPayable(CityLifeState state,InfrastructurePlan.Facility facility,Business company,
+                                                  Civilian worker,long cycle,long price){
+        if(price<0||company.country!=facility.countryId()||state.publicBalance(facility.countryId())<price+1
+                ||company.cash>CityLifeState.MAX_MONEY-price-1||company.totalSales>Long.MAX_VALUE-price)return false;
+        long wage=cycle<=worker.lastPaidCycle?0:Math.min(CityLifeState.wage(worker.job),
+                Math.min(company.cash+price+1,CityLifeState.MAX_MONEY-worker.gold));
+        return company.totalWages<=Long.MAX_VALUE-wage;
+    }
+
     /** Bounded read-only local terminal details. The locker is a real
      * native barrel, not a button that conjures a supply or reserves labor. */
     public static List<String> supplyStatus(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility){
-        if(!facility.municipalMaterialRepairPilot())return List.of();
+        if(!facility.municipalMaterialRepairPilot()&&!facility.municipalOperatingUtilities()&&!facility.municipalOperatingSupplier())return List.of();
         var property=state.property(facility.id());
         if(property==null||!property.owner.equals(Owner.publicOwner(property.country))||property.renter!=null||property.locked)return List.of();
         var rows=new ArrayList<String>();
@@ -287,12 +379,13 @@ public final class CityReconstruction {
             if(!MunicipalRepairSupply.required(facility,pos))continue;
             var original=restore(block);
             rows.add(original==null?"Unsupported original repair material.":MunicipalRepairSupply.materialStatus(level,state,facility,pos,original));
-            if(facility.municipalStructuralRepairPilot()){
+            if(facility.municipalStructuralRepairPilot()||facility.municipalOperatingUtilities()
+                    ||MunicipalEquipmentRepair.authored(facility,pos)!=null){
                 var required=original==null?null:MunicipalRepairSupply.requiredItem(facility,pos,original);
                 String reason=MunicipalRepairUnit.blocked(level,facility,required==null?null:MunicipalRepairUnit.resolve(facility,pos,required.replacement()));
                 if(reason!=null)rows.add("Repair held: "+reason);
             }
-            rows.add(facility.municipalProcurementPilot()?CityRepairProcurement.status(level,state,job):
+            rows.add(CityRepairProcurement.supplied(facility)?CityRepairProcurement.status(level,state,job):
                     job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
             if(rows.size()>=8)break;
         }
@@ -311,7 +404,11 @@ public final class CityReconstruction {
     private static BlockState emptyWaterVessel(InfrastructurePlan.Facility facility,BlockPos pos,BlockState previous){
         if(previous==null||!previous.is(Blocks.WATER_CAULDRON))return previous;
         boolean collector=facility.municipalRainSupplier()&&MunicipalRainCollector.position(facility).equals(pos);
-        return collector||MunicipalWaterReservoir.cells(facility).contains(pos)
+        boolean operatingVessel=facility.municipalOperatingUtilities()&&(
+                com.huntersandgates.city.infrastructure.MunicipalWaterFixtures.cells(facility).stream()
+                    .anyMatch(c->c.block()==Blocks.WATER_CAULDRON&&c.position().equals(pos))
+                ||com.huntersandgates.city.infrastructure.MunicipalWaterFixtures.operatingPositions(facility).contains(pos));
+        return collector||operatingVessel||MunicipalWaterReservoir.cells(facility).contains(pos)
                 ?Blocks.CAULDRON.defaultBlockState():previous;
     }
 

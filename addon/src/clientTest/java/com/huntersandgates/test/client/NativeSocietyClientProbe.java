@@ -166,6 +166,11 @@ public final class NativeSocietyClientProbe {
         if (constructs.isEmpty()) return false;
         require(constructs.size() == 1, "Native NPC created duplicate blasters for one decision");
         observedConstructId = constructs.getFirst().getUUID();
+        var cue=com.huntersandgates.families.sans.SansCastMotions.cue(hunter);
+        castPresentationEvidence=Map.of("server_tick",player.serverLevel().getGameTime(),"actor",hunter.getUUID().toString(),
+                "entity_id",hunter.getId(),"busy",com.huntersandgates.families.sans.SansCastMotions.busy(hunter),
+                "cue",cue.<Map<String,Object>>map(c->Map.of("generation",c.generation(),"source",c.source(),
+                        "gesture",c.gesture().name(),"until",c.until(),"native_playback",c.nativePlayback())).orElse(Map.of()));
         NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
         require(!state.ready("gaster_blaster", player.serverLevel().getGameTime()),
                 "NPC's successful cast must record its persistent cooldown");
@@ -203,6 +208,8 @@ public final class NativeSocietyClientProbe {
 
     public static UUID observedConstructId() { return observedConstructId; }
     public static UUID casterEntityId(){return originalPresenceId;}
+    private static volatile Map<String,Object> castPresentationEvidence=Map.of();
+    public static Map<String,Object> castPresentationEvidence(){return castPresentationEvidence;}
     public static Map<String, Object> combatEvidence() { return combatEvidence; }
 
     /** Freeze only this fixture before the real world save/reopen. */

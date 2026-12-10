@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kind": "read_only_missing_arsenal_receipt_source_trace",
+  "observed_at": "2026-12-04 16:49:55 UTC",
+  "source": {
+    "commit": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+    "tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+    "native_run": 47369031619,
+    "native_job": 145166609257,
+    "audit_run": 47375053253,
+    "audit_job": 145187828036
+  },
+  "evidence": {
+    "audit_summary_blob": "c3893a1e16f63783715112d37f7848178efff247",
+    "audit_binding_blob": "3d9e6ef96776dea8db7af96136299b146a45fc77",
+    "native_cases": 1122,
+    "native_issue_cases": 0,
+    "arsenal_playthrough": {
+      "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+      "result": "passed",
+      "xml_seconds": "21.623"
+    },
+    "original_retention_reason": "missing_or_linked",
+    "frozen_reader_exit": 1,
+    "frozen_reader_stderr": "Missing bounded original Arsenal cast observation.\n"
+  },
+  "finding": "The isolated full-legacy diagnostic retained an older unprefixed observation source path, while the coherent source's writer always uses a profile-prefixed filename. This is a diagnostic collection-path mismatch; the original native playthrough passed.",
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/ArsenalCastObservation.java",
+      "bytes": 9604,
+      "sha256": "b3753e421308b4429824153a2fa99a2abd5f62fbc0f37d4423c56dd7d4ebd936",
+      "git_blob": "e34cc281b809ce48b0f8dd8cf10d3ef111b38b11",
+      "sha1": "3e8f28177b019b90b1de867b38b5dce9986d5ecd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "bytes": 7655,
+      "sha256": "92f44bdad74753678c9224cc85a11fa654fb011a60bb33136ad618178eb56e49",
+      "git_blob": "223729e4b95a9781b7b1aca35f161e2e5d89ecb2",
+      "sha1": "c5644e71ec2badf1efd272304a39b07e54b40f5f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/ArsenalNativeCastObservationMixin.java",
+      "bytes": 2686,
+      "sha256": "0a91ce65491214b3b21fcaca77cb5c0c099f513d8e88858c3ad7d029de383eb0",
+      "git_blob": "90748380d2c0a5362f557ebde66faf8118eecbb0",
+      "sha1": "2225096c1be6c0e6918584feb052ae215ad17c9b"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "bytes": 646,
+      "sha256": "6b183cd0534869b8799ec370681975865e25f2daa8d0e89dfb2a893eac376c31",
+      "git_blob": "046f56f9506c90dcef75e82fbaecb1e950d797ea",
+      "sha1": "bd5cadc1a5a1be6f7bc202cbc885e93866de3a12"
+    },
+    {
+      "path": ".github/workflows/food-credits-full-legacy-air-diagnostic.yml",
+      "bytes": 30137,
+      "sha256": "9f89754f15ff32d8e52af7b5a50bacff651589f974737f6170fd76741fbd95a4",
+      "git_blob": "9f28aa2ff361366dfbddb48180d326089b389445",
+      "sha1": "974eba2d0509b7df6b9209ba4fec194b2e969fc5"
+    },
+    {
+      "path": ".github/workflows/currency-economy.yml",
+      "bytes": 13236,
+      "sha256": "abfa408afd3e3ba1c55628710b1c76580a908cb52a1883328d02f2495e0d2a2b",
+      "git_blob": "0a31f9cde5be7162ff9874a028a12833db5da987",
+      "sha1": "e84c01cdbb2756771c9a8869715763dae896b51d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 19854,
+      "sha256": "78a7ad020e254b5e0b3c3cd5db8cee2f6636dd630bad94cfc59fd263ff2f9a7d",
+      "git_blob": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+      "sha1": "61d43eb33dfeec8fcef4b22de4dca595021fb583"
+    }
+  ],
+  "call_path": {
+    "fixture_creation": [
+      {
+        "line": 37,
+        "text": "            castObservation=new ArsenalCastObservation(fixture.player);"
+      }
+    ],
+    "actual_single_cast_scope": [
+      {
+        "line": 49,
+        "text": "            try(var observation=castObservation.begin(id,outcomes,before,witness)){"
+      },
+      {
+        "line": 50,
+        "text": "                boolean handled=HunterAbilityRegistry.cast(fixture.player,skill.name());observation.returned(handled);"
+      }
+    ],
+    "close_and_write": [
+      {
+        "line": 46,
+        "text": "            catch(RuntimeException failure){observation.unavailable(failure);}\n        }\n        @Override public void close(){\n            if(closed)return;closed=true;if(previous==null)ACTIVE.remove();else ACTIVE.set(previous);\n            try{"
+      },
+      {
+        "line": 54,
+        "text": "                observation.casts.addLast(row);\n                while(observation.casts.size()>MAX_CASTS)observation.dropOldestNonfocus();\n                observation.write();\n            }catch(RuntimeException failure){observation.unavailable(failure);}\n        }"
+      }
+    ],
+    "native_entry": [
+      {
+        "line": 14,
+        "text": "    private static void hg$entry(Entity actor,String name,CallbackInfoReturnable<Boolean> callback){"
+      },
+      {
+        "line": 15,
+        "text": "        if(ArsenalCastObservation.active(actor))ArsenalCastObservation.event(\"registry_enter\",\"name\",name);"
+      }
+    ],
+    "mixin_entries": [
+      "ArsenalNativeCastObservationMixin",
+      "ArsenalNativeMessageObservationMixin",
+      "ArsenalEngineObservationMixin",
+      "ArsenalArmamentObservationMixin"
+    ]
+  },
+  "writer": {
+    "profile_expression": [
+      {
+        "line": 104,
+        "text": "            String folder=Path.of(\"\").toAbsolutePath().normalize().getFileName().toString();"
+      },
+      {
+        "line": 105,
+        "text": "            String profile=switch(folder){case \"gametest-world\"->\"full\";case \"gametest-without-society\"->\"without-society\";default->\"other\";};"
+      }
+    ],
+    "output_expression": [
+      {
+        "line": 122,
+        "text": "            Path output=Path.of(\"..\",\"modern-native-evidence\",profile+\"-arsenal-cast-observation.json\");Files.createDirectories(output.getParent());Files.write(output,bytes);"
+      }
+    ],
+    "possible_outputs": [
+      {
+        "runtime_folder": "gametest-world",
+        "profile": "full",
+        "file": "full-arsenal-cast-observation.json"
+      },
+      {
+        "runtime_folder": "gametest-without-society",
+        "profile": "without-society",
+        "file": "without-society-arsenal-cast-observation.json"
+      },
+      {
+        "runtime_folder": "gametest-food-world and all other folders",
+        "profile": "other",
+        "file": "other-arsenal-cast-observation.json"
+      }
+    ],
+    "bounded_bytes": 65536,
+    "write_failure_handling": "Exceptions are recorded by the diagnostic unavailable logger; they do not replace the original native playthrough assertions."
+  },
+  "isolated_diagnostic": {
+    "declared_native_world": "addon/build/gametest-food-world",
+    "prelaunch_and_retention_source": "addon/build/modern-native-evidence/arsenal-cast-observation.json",
+    "correct_writer_source_for_that_world": "addon/build/modern-native-evidence/other-arsenal-cast-observation.json",
+    "retained_alias": "test-results/food-credits-native/full-legacy-air/arsenal-cast-observation.json",
+    "mismatch": "No branch of the current writer chooses the unprefixed source filename.",
+    "source_retention_program_sha256": "4b57b3338eb6a9f5d92e706465490f703ccdeaa4f051fae2d4ee35707834328a",
+    "author_note": "The prepared diagnostic reused the earlier unprefixed source mapping. The current helper's profile-prefixed filename was missed during that diagnostic composition review."
+  },
+  "normal_workflows": {
+    "currency_upload": [
+      {
+        "line": 228,
+        "text": "            addon/build/modern-native-evidence/*-arsenal-cast-observation.json"
+      }
+    ],
+    "powers_profile_collector": [
+      {
+        "line": 281,
+        "text": "              f'{profile}-{kind}-observation.json'\n              for profile in ('full', 'without-society', 'other')\n              for kind in ('arsenal-cast', 'osteoforge-mastery', 'treasury-npc-rain', 'first-trial-arsenal')"
+      },
+      {
+        "line": 282,
+        "text": "              for profile in ('full', 'without-society', 'other')\n              for kind in ('arsenal-cast', 'osteoforge-mastery', 'treasury-npc-rain', 'first-trial-arsenal')\n          ] + ["
+      }
+    ],
+    "scope": "These inspected normal collectors already match the current profile-prefixed writer. No normal native command, assertion, limit or production source correction is justified by the isolated diagnostic mismatch."
+  },
+  "limits": [
+    "The actual artifact establishes that the unprefixed retained observation was missing_or_linked. It does not independently prove that the prefixed write succeeded.",
+    "No actual Arsenal event counts, observer_errors value, witness details, or runtime injection trace can be recovered from the absent receipt.",
+    "Start/begin/close/writer and mixin registrations are present in exact source; their runtime observations are not invented.",
+    "No native rerun, extra audit, source edit, workflow edit or ref action was performed for this trace.",
+    "Any future reuse of this isolated diagnostic should read the correct prefixed source into the existing stable alias and keep the original64KiB limit and unchanged reader. The historical failed job remains failed."
+  ],
+  "source_binding_check": "All seven source-file Git blob identities independently match the exact deaaea7 tree."
+}

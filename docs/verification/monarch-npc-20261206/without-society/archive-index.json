@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "profile": "absence",
+  "original_archive": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203",
+  "source_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+  "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+  "execution_source_stable": true,
+  "qualification_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "qualification_source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+  "qualification_changed_files": [],
+  "qualification_delta_scope": "Identical source and validation maps.",
+  "xml_cases": 607,
+  "xml_failures_errors_skips": 0,
+  "verified_external_build_artifacts": [],
+  "scope": "Byte-preserving copies of completed gates. Only full source manifests are losslessly compressed. Full runtime/GC logs and disposable worlds remain in their original archives; selected compact receipts and original log hashes are retained.",
+  "files": [
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/command.json",
+      "original_bytes": 231,
+      "original_sha256": "e80c3632a31113ba22e5c6a2e0dd47eca42aa951dc4d816db22df19a6e82adf7",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "command.json",
+      "bytes": 231,
+      "sha256": "e80c3632a31113ba22e5c6a2e0dd47eca42aa951dc4d816db22df19a6e82adf7"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/family-evidence.json",
+      "original_bytes": 20584,
+      "original_sha256": "dc9d0c2e6bff30fde2a8443215d86d97e586f419d336cbe0c4ebf6dc5dd5eb2d",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "family-evidence.json",
+      "bytes": 20584,
+      "sha256": "dc9d0c2e6bff30fde2a8443215d86d97e586f419d336cbe0c4ebf6dc5dd5eb2d"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/family-validation.json",
+      "original_bytes": 179,
+      "original_sha256": "3fc084c6535c54a001d5793bd3afb0a9fd5a79cdfcbb3572a4608cef469be132",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "family-validation.json",
+      "bytes": 179,
+      "sha256": "3fc084c6535c54a001d5793bd3afb0a9fd5a79cdfcbb3572a4608cef469be132"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/filesystem-space-after.json",
+      "original_bytes": 214,
+      "original_sha256": "e1cb1828717324649499a534c257ff439a499b07fcea7452480d855dc51bb6ad",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "filesystem-space-after.json",
+      "bytes": 214,
+      "sha256": "e1cb1828717324649499a534c257ff439a499b07fcea7452480d855dc51bb6ad"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/filesystem-space-before.json",
+      "original_bytes": 226,
+      "original_sha256": "df2af72e0ec467787d37527116fbcbe486db84909b54d3e23e7e1f0d1ea1a176",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "filesystem-space-before.json",
+      "bytes": 226,
+      "sha256": "df2af72e0ec467787d37527116fbcbe486db84909b54d3e23e7e1f0d1ea1a176"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/fresh-world-launch-confirmation.json",
+      "original_bytes": 575,
+      "original_sha256": "25b9506c8fa712c6a7b55f16e4556417d7856fc90979d9e2c8d760fbdc0f7967",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "fresh-world-launch-confirmation.json",
+      "bytes": 575,
+      "sha256": "25b9506c8fa712c6a7b55f16e4556417d7856fc90979d9e2c8d760fbdc0f7967"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/fresh-world-setup.json",
+      "original_bytes": 696,
+      "original_sha256": "e0c4b0932927990f59d4fa35a8f6609c7c2a19d1e009585be86b9b0559f28949",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "fresh-world-setup.json",
+      "bytes": 696,
+      "sha256": "e0c4b0932927990f59d4fa35a8f6609c7c2a19d1e009585be86b9b0559f28949"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/gametest-results.xml",
+      "original_bytes": 73375,
+      "original_sha256": "9dd797462210c61643ea3c0d19e48d03d886c9d5c5852327d2460f61ac91d239",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "gametest-results.xml",
+      "bytes": 73375,
+      "sha256": "9dd797462210c61643ea3c0d19e48d03d886c9d5c5852327d2460f61ac91d239"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/gc-summary.json",
+      "original_bytes": 325,
+      "original_sha256": "68fb316b421952ddd6713cdd12be9ce2a0fdd9fd735771c50bdb6145130bc842",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "gc-summary.json",
+      "bytes": 325,
+      "sha256": "68fb316b421952ddd6713cdd12be9ce2a0fdd9fd735771c50bdb6145130bc842"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/local-native-runtime.gradle",
+      "original_bytes": 1074,
+      "original_sha256": "ff1ac0ace5a47f245a5d852010c4617112b0dbff35b3adf5ccf14c6279e21adf",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "local-native-runtime.gradle",
+      "bytes": 1074,
+      "sha256": "ff1ac0ace5a47f245a5d852010c4617112b0dbff35b3adf5ccf14c6279e21adf"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/owned-gradle-process.json",
+      "original_bytes": 57,
+      "original_sha256": "7d281ab0df65cb8f55f2be24aeec4e693bdf260abb12ae553ccbb3346397afb7",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "owned-gradle-process.json",
+      "bytes": 57,
+      "sha256": "7d281ab0df65cb8f55f2be24aeec4e693bdf260abb12ae553ccbb3346397afb7"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/owned-process-memory-summary.json",
+      "original_bytes": 1136,
+      "original_sha256": "510194746c916895f94c2a6d389b1a4ee713e7b6ddb675314b4da57bdc0b26f4",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "owned-process-memory-summary.json",
+      "bytes": 1136,
+      "sha256": "510194746c916895f94c2a6d389b1a4ee713e7b6ddb675314b4da57bdc0b26f4"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/remote-cue-trace-provenance.json",
+      "original_bytes": 251,
+      "original_sha256": "b252e258d5a61c8518f38ff646d77392cc1c25efc4b9f587c5ade60d475202ae",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "remote-cue-trace-provenance.json",
+      "bytes": 251,
+      "sha256": "b252e258d5a61c8518f38ff646d77392cc1c25efc4b9f587c5ade60d475202ae"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/remote-cue-trace.txt",
+      "original_bytes": 7056,
+      "original_sha256": "068b2360ba9825efa9d4375dcf7ef83aa49647f6cb9b15a1bd978c3b99830a86",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "remote-cue-trace.txt",
+      "bytes": 7056,
+      "sha256": "068b2360ba9825efa9d4375dcf7ef83aa49647f6cb9b15a1bd978c3b99830a86"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/runtime-settings.json",
+      "original_bytes": 305,
+      "original_sha256": "b82bd1ef3b3471dccb1ce40c530e93b9ae793ded6de05ddc0db1963d80b35de1",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "runtime-settings.json",
+      "bytes": 305,
+      "sha256": "b82bd1ef3b3471dccb1ce40c530e93b9ae793ded6de05ddc0db1963d80b35de1"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/source-after.json",
+      "original_bytes": 660155,
+      "original_sha256": "7669bb3419f295d9da36ea2fd08fbefbc3e193010fdbc32e6d845b11c8cfef99",
+      "encoding": "gzip",
+      "decompressed_byte_identical_to_original": true,
+      "extraction_command": "gzip -dc source-after.json.gz > source-after.json",
+      "path": "source-after.json.gz",
+      "bytes": 199280,
+      "sha256": "de033d2e212fb132fd3a25b6a1a1e01f64075fd5551e5196a015d4550aeb8714"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/source-before.json",
+      "original_bytes": 660155,
+      "original_sha256": "3745dc6ed45a8508fd05f01f781fe94b1e1d1127bcbd348c161512885c442d5a",
+      "encoding": "gzip",
+      "decompressed_byte_identical_to_original": true,
+      "extraction_command": "gzip -dc source-before.json.gz > source-before.json",
+      "path": "source-before.json.gz",
+      "bytes": 199280,
+      "sha256": "b2bcff0b268a8aac78046c6cd1f7a0e01113e54cae58024843f063b1b9bea1c4"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/summary.json",
+      "original_bytes": 1422,
+      "original_sha256": "f5f1902d546e74e3150b20e5fdab41a396e8405c3f38323e0a1a2338976b54f0",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "summary.json",
+      "bytes": 1422,
+      "sha256": "f5f1902d546e74e3150b20e5fdab41a396e8405c3f38323e0a1a2338976b54f0"
+    },
+    {
+      "original_path": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-absence-46-20261206T231203/working-tree.patch",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "original",
+      "byte_identical_to_original": true,
+      "path": "working-tree.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -37,6 +37,7 @@ public final class RailInfrastructurePlan {
     private final List<String> omissions;
     private final Map<String,Track> tracks;
     private final Map<Long,List<Track>> chunks;
+    private final Map<Long,List<Track>> localSamples;
     private final Map<String,Stop> byId;
     private final WaterwayPlan waterways;
     private final AirApproachPlan airspace;
@@ -51,27 +52,30 @@ public final class RailInfrastructurePlan {
         this.fingerprint=fingerprint; this.stops=List.copyOf(stops); this.links=List.copyOf(links); this.omissions=List.copyOf(omissions); this.tracks=Map.copyOf(tracks);this.waterways=waterways;this.airspace=airspace;
         this.roads=roads;
         Map<String,Stop> stopMap=new HashMap<>(); stops.forEach(s->stopMap.put(s.id(),s)); byId=Map.copyOf(stopMap);
-        Map<Long,List<Track>> index = new HashMap<>();
-        for (Track track:tracks.values()) {
-            int radius=track.rail.getTransportMode()==TransportMode.AIRPLANE?19:10;Set<Long> covered=new HashSet<>();
-            for(var p:track.samples)for(int z=Math.floorDiv((int)Math.floor(p.z())-radius,16);z<=Math.floorDiv((int)Math.ceil(p.z())+radius,16);z++)
-                for(int x=Math.floorDiv((int)Math.floor(p.x())-radius,16);x<=Math.floorDiv((int)Math.ceil(p.x())+radius,16);x++)covered.add(ChunkPos.asLong(x,z));
-            for(long key:covered)index.computeIfAbsent(key,k->new ArrayList<>()).add(track);
+        Map<Long,List<Track>> index=new HashMap<>(),local=new HashMap<>();
+        for(Track track:tracks.values()){
+            int radius=track.rail.getTransportMode()==TransportMode.AIRPLANE?19:10;
+            RailChunkSamples.index(track.samples,radius,Vector::x,Vector::z).forEach((key,samples)->{
+                index.computeIfAbsent(key,ignored->new ArrayList<>()).add(track);
+                local.computeIfAbsent(key,ignored->new ArrayList<>()).add(new Track(track.rail,samples));
+            });
         }
-        Map<Long,List<Track>> frozen=new HashMap<>();index.forEach((k,v)->frozen.put(k,List.copyOf(v)));chunks=Map.copyOf(frozen);
+        index.replaceAll((key,value)->List.copyOf(value));local.replaceAll((key,value)->List.copyOf(value));
+        chunks=Collections.unmodifiableMap(index);localSamples=Collections.unmodifiableMap(local);
     }
     public String fingerprint(){return fingerprint;} public List<Stop> stops(){return stops;} public List<Link> links(){return links;}
     public List<String> omissions(){return omissions;} public Collection<Track> tracks(){return tracks.values();}
     public List<String> waterwayExclusions(){return waterways==null?List.of():waterways.exclusions();}
     public Optional<Stop> stop(String id){return Optional.ofNullable(byId.get(id));}
     public List<Track> atChunk(int x,int z){return chunks.getOrDefault(ChunkPos.asLong(x,z),List.of());}
+    private List<Track> localAtChunk(int x,int z){return localSamples.getOrDefault(ChunkPos.asLong(x,z),List.of());}
     public boolean reservesChunk(int x,int z){return airspace.reservesChunk(x,z)||chunks.containsKey(ChunkPos.asLong(x,z)) || stops.stream().anyMatch(s->s.facility.footprint().intersectsChunk(x,z));}
     public Optional<AirApproachPlan.Range> airColumn(int x,int z){return airspace.column(x,z);}
     public List<String> nativeFlightPaths(){return airspace.nativePaths();}
     public boolean reserved(int x,int y,int z){
         var air=airspace.column(x,z);if(air.isPresent()&&y>=air.get().minY()&&y<=air.get().maxY())return true;
         boolean road=roads!=null&&roads.surface(x,z).isPresent();
-        for (Track track:atChunk(x>>4,z>>4)) for(Vector p:track.samples){
+        for (Track track:localAtChunk(x>>4,z>>4)) for(Vector p:track.samples){
             var mode=track.rail.getTransportMode();int radius=mode==TransportMode.AIRPLANE?19:10,below=mode==TransportMode.TRAIN?SUPPORT_DEPTH:4,above=mode==TransportMode.AIRPLANE?18:7;
             // A crossing retains its overhead deck/beam, while the road owns
             // its full clear column (including junction aprons and shoulders).
@@ -82,7 +86,7 @@ public final class RailInfrastructurePlan {
     }
     public Optional<Column> column(int x,int z){
         double best=Double.POSITIVE_INFINITY;Vector near=null;
-        for(Track track:atChunk(x>>4,z>>4))if(track.rail.getTransportMode()==TransportMode.TRAIN)for(Vector p:track.samples){double d=Math.hypot(p.x()-x-.5,p.z()-z-.5);if(d<best){best=d;near=p;}}
+        for(Track track:localAtChunk(x>>4,z>>4))if(track.rail.getTransportMode()==TransportMode.TRAIN)for(Vector p:track.samples){double d=Math.hypot(p.x()-x-.5,p.z()-z-.5);if(d<best){best=d;near=p;}}
         if(near==null||best>9)return Optional.empty();
         boolean crossSection=Math.floorMod(x,16)<=1||Math.floorMod(z,16)<=1;
         boolean support=best>=7.5&&best<=8.5&&crossSection;

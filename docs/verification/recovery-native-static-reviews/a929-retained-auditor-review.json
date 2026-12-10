@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only review of a929 retained-artifact auditor delta",
+  "decision": "approved",
+  "workflow": "c9a812a5e2309a5d9a94f78b74b3cb0c45de9b74",
+  "program": "37b60b34e7416419823f8c9c9d4089080ad1748a",
+  "patch": "5802d38ee859ad73304b9206049c2893368d2e90",
+  "baseline_workflow": "fb563d0bca4deab53a63fb450d585e9e3db30c46",
+  "baseline_program": "147201b8ae0a54851b92febc9959800be56453d5",
+  "source": {
+    "commit": "a9293fa34a5ccb7d02faf9f5911c556998288463",
+    "tree": "fb781729fca7faa456ac4d16c55ec5958831973f",
+    "run": 47347091041,
+    "jobs": [
+      145089510603,
+      145089511105
+    ]
+  },
+  "checks": {
+    "exact_patch_reconstructs_program": true,
+    "workflow_embedded_program_exact": true,
+    "workflow_changes_only": [
+      "display name",
+      "isolated push branch",
+      "exact original checkout",
+      "reviewed embedded program"
+    ],
+    "source_commit_tree_authenticated_via_gitdata": true,
+    "both_original_artifact_ids_names_sizes_digests_head_and_run_authenticated_via_api": true,
+    "original_route_script_sha256": "5d8ffcb9c7d8c4313736e8ef86cc68de791b9c2cc77c820ba1f4d4873fc9cc9c",
+    "original_route_script_independently_extracted_and_matched": true
+  },
+  "assessment": [
+    "Uses actual original f0b6 route validator/d06c tests, not later corrected source.",
+    "Stages the authenticated original route receipt and sibling marker via the existing bounded file mapping before calling unchanged verify_file(...,require_complete=False).",
+    "The original hosted require-complete script is independently rehashed and replayed separately; its failure stays an original failed outcome.",
+    "Original native XML/NBT verifier remains verify_run(...,None), with failures preserved and class-byte/full strict CLI limits explicit.",
+    "All original four observer source hashes and security/download/redirect/extraction/source/class-record limits remain unchanged.",
+    "New route observations stay bounded and cannot infer native/custody acceptance."
+  ],
+  "limits": {
+    "native_run": false,
+    "artifact_zip_downloaded_in_this_review": false,
+    "python_execution": false,
+    "workflow_execution": false,
+    "source_or_ref_mutation": false
+  }
+}

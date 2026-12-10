@@ -1,0 +1,454 @@
+--- /dev/null
++++ b/.github/workflows/food-credits-legacy-qualification.yml
+@@ -0,0 +1,167 @@
++name: Food and Credits full legacy projectile and Arsenal room qualification
++'on':
++  push:
++    branches:
++    - diagnostic/food-credits-legacy-qualification-20261204
++permissions:
++  contents: read
++concurrency:
++  group: food-credits-legacy-qualification-${{ github.ref }}
++  cancel-in-progress: true
++jobs:
++  original-legacy-qualification:
++    runs-on: ubuntu-latest
++    timeout-minutes: 35
++    steps:
++    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
++      with:
++        persist-credentials: false
++        ref: ${{ github.sha }}
++    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
++      with:
++        python-version: '3.12'
++    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
++      with:
++        distribution: temurin
++        java-version: '21'
++    - name: Require the exact pushed source
++      run: 'import os, subprocess
++
++        assert subprocess.check_output([''git'',''rev-parse'',''HEAD''], text=True).strip() == os.environ[''EXACT_SOURCE'']
++
++        '
++      shell: python {0}
++    - name: Prepare the actual bank, all nine food mods and original Phase 4 dependencies
++      run: python tools/fetch_addon_dependencies.py --full-pack
++    - name: Record a fresh disposable profile before native launch
++      shell: python {0}
++      run: "import json, os, subprocess, uuid\nfrom pathlib import Path\noutput=Path(os.environ['DIAGNOSTIC_OUTPUT']); output.mkdir(parents=True,exist_ok=True)\nworld=Path('addon/build/gametest-food-world')\nif world.exists(): raise SystemExit('Diagnostic requires an absent initial disposable GameTest directory.')\nrecord={'schema':1,'kind':'diagnostic_prelaunch_absence','source_commit':os.environ['EXACT_SOURCE'],\n        'run_marker':str(uuid.uuid4()),'run_directory':str(world),'directory_existed':False,\n        'note':'Diagnostic provenance only; not an original runtime custody marker.'}\n(output/'prelaunch.json').write_text(json.dumps(record,indent=2)+'\\n')\nif Path('addon/build/modern-native-evidence/arsenal-cast-observation.json').exists(): raise SystemExit('Prior Arsenal observation must be absent.')\nif Path(\"addon/build/modern-native-evidence/other-treasury-npc-rain-observation.json\").exists(): raise SystemExit(\"Prior Rain observation must be absent.\")\nif Path(\"addon/build/modern-native-evidence/other-first-trial-arsenal-observation.json\").exists(): raise SystemExit(\"Prior FirstTrial observation must be absent.\")\n"
++    - name: Observe the complete original legacy profile and concurrent original cases
++      working-directory: addon
++      run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true
++        -PcityRuntime=true -PtransportRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve
++        runGameTestServer --max-workers=2
++    - name: Require all original 1122 native cases and exact Arsenal, Treasury and FirstTrial cases
++      shell: python {0}
++      run: "import json, os, xml.etree.ElementTree as ET\nfrom pathlib import Path\np=Path('addon/build/gametest-food-world/gametest-results.xml')\nif not p.is_file() or p.is_symlink() or p.stat().st_size>8*1024*1024:\n    raise SystemExit('Missing bounded full original legacy native XML.')\nroot=ET.parse(p).getroot();cases=list(root.iter('testcase'));issues=[]\nfor node in root.iter():\n    if node.tag in {'failure','error','skipped','disabled'}: issues.append({'tag':node.tag,'attributes':node.attrib})\n    for key in ('failures','errors','skipped','disabled'):\n        if key in node.attrib and float(node.attrib[key])!=0:issues.append({'tag':node.tag,'key':key,'value':node.attrib[key]})\n    if node.attrib.get('status','').lower() in {'skipped','disabled','notrun'}:\n        issues.append({'tag':node.tag,'status':node.attrib['status']})\nwanted='earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants'\nselected=[c for c in cases if c.attrib.get('name')==wanted]\nif len(cases)!=1122 or issues or len(selected)!=1 or selected[0].attrib.get('classname')!='huntersgates:formation_arena':\n    raise SystemExit(f'Original 1122-case legacy scene or exact Arsenal case did not pass: cases={len(cases)}, issues={issues[:4]}, matches={len(selected)}')\nassert sum(c.get(\"name\")==\"huntersgates:family_npc_gate_of_babylon\" and c.get(\"classname\")==\"huntersgates:formation_arena\" for c in cases)==1, \"Original Treasury family case must execute exactly once.\"\nfirst_trial='firsttrialarsenalacceptstwelvenativemeleehitsandthreeactualguards'\nassert sum(c.get('name')==first_trial and c.get('classname')=='huntersgates:formation_arena' for c in cases)==1, 'Original FirstTrial Arsenal case must execute exactly once.'\noutput=Path(os.environ['DIAGNOSTIC_OUTPUT']);output.mkdir(parents=True,exist_ok=True)\n(output/'full-context-result.json').write_text(json.dumps({'schema':1,'source_commit':os.environ['EXACT_SOURCE'],'scope':'Original full legacy native suite; diagnostic context, not full source acceptance.','cases':len(cases),'issues':issues,'arsenal':selected[0].attrib},indent=2)+'\\n')\nprint('All 1122 original native cases passed with the exact Arsenal playthrough once.')\n"
++    - name: Require the original wallet, fractions and independent bank with the exact food stack
++      run: python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-food-world/gametest-results.xml
++        --runtime addon/build/gametest-food-world/legacy-currency-runtime.json --source-sha "$GITHUB_SHA" --output
++        test-results/currency/preserved-legacy.json
++    - name: Retain bounded original weapon-funds observations
++      if: always()
++      run: "python - <<'PY'\nfrom pathlib import Path\nimport json\nimport os\ndef retain_weapon_funds(source, destination):\n\
++        \    limits = {\"scan_bytes\": 128 * 1024 * 1024, \"line_bytes\": 32768,\n              \"retained_bytes\"\
++        : 256 * 1024, \"retained_lines\": 64}\n    report = {\"source\": str(source), \"source_present\": source.is_file(),\n\
++        \              \"limits\": limits, \"source_bytes\": 0, \"scanned_bytes\": 0,\n              \"matched_lines\"\
++        : 0, \"retained_lines\": 0, \"retained_bytes\": 0,\n              \"oversized_matches_dropped\": 0, \"capacity_matches_dropped\"\
++        : 0,\n              \"partial_line_dropped\": False, \"scan_limit_reached\": False}\n    if not source.is_file():\n\
++        \        return report\n    report[\"source_bytes\"] = source.stat().st_size\n    retained = []\n    with\
++        \ source.open(\"rb\") as stream:\n        while report[\"scanned_bytes\"] < min(report[\"source_bytes\"\
++        ], limits[\"scan_bytes\"]):\n            size = min(limits[\"line_bytes\"] + 1, limits[\"scan_bytes\"] -\
++        \ report[\"scanned_bytes\"])\n            line = stream.readline(size)\n            if not line:\n     \
++        \           break\n            report[\"scanned_bytes\"] += len(line)\n            matched = b\"HG_NATIVE_WEAPON_FUNDS\
++        \ \" in line or b\"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE \" in line\n            oversized = len(line) > limits[\"\
++        line_bytes\"]\n            complete = line.endswith(b\"\\n\") or report[\"scanned_bytes\"] >= report[\"\
++        source_bytes\"]\n            while not complete and report[\"scanned_bytes\"] < limits[\"scan_bytes\"]:\n\
++        \                size = min(limits[\"line_bytes\"] + 1, limits[\"scan_bytes\"] - report[\"scanned_bytes\"\
++        ])\n                rest = stream.readline(size)\n                if not rest:\n                    complete\
++        \ = True\n                    break\n                oversized = True\n                report[\"scanned_bytes\"\
++        ] += len(rest)\n                complete = rest.endswith(b\"\\n\") or report[\"scanned_bytes\"] >= report[\"\
++        source_bytes\"]\n            if not complete:\n                report[\"partial_line_dropped\"] = True\n\
++        \                break\n            if not matched:\n                continue\n            report[\"matched_lines\"\
++        ] += 1\n            if oversized:\n                report[\"oversized_matches_dropped\"] += 1\n        \
++        \    elif (report[\"retained_lines\"] >= limits[\"retained_lines\"]\n                  or report[\"retained_bytes\"\
++        ] + len(line) > limits[\"retained_bytes\"]):\n                report[\"capacity_matches_dropped\"] += 1\n\
++        \            else:\n                retained.append(line)\n                report[\"retained_lines\"] +=\
++        \ 1\n                report[\"retained_bytes\"] += len(line)\n    report[\"scan_limit_reached\"] = report[\"\
++        scanned_bytes\"] < report[\"source_bytes\"]\n    if retained:\n        destination.write_bytes(b\"\".join(retained))\n\
++        \    return report\n\ndestination = Path('test-results/currency/legacy-weapon-funds')\ndestination.mkdir(parents=True,\
++        \ exist_ok=True)\nretention = retain_weapon_funds(\n    Path('addon/build/gametest-food-world/logs/latest.log'),\n\
++        \    destination / 'weapon-funds-observations.log')\n(destination / 'weapon-funds-retention.json').write_text(json.dumps({\n\
++        \    'kind': 'bounded_native_weapon_funds_log_retention_v1',\n    'source_commit': os.environ['GITHUB_SHA'],\n\
++        \    'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',\n \
++        \   'profiles': {'preserved-legacy': retention}}, indent=2) + '\\n')\nPY\n"
++    - name: Retain bounded original Rain, Arsenal cast and FirstTrial observations
++      if: always()
++      shell: python {0}
++      run: "import hashlib, json, os, sys\nfrom pathlib import Path\nsys.path.insert(0,'tools')\nfrom compatibility import scrub\noutput=Path(os.environ['DIAGNOSTIC_OUTPUT']); output.mkdir(parents=True,exist_ok=True)\nrun=Path('addon/build/gametest-food-world')\npaths={'native.xml':(run/'gametest-results.xml',8*1024*1024),\n       'legacy-currency-runtime.json':(run/'legacy-currency-runtime.json',1024*1024),\n       'arsenal-cast-observation.json':(Path('addon/build/modern-native-evidence/arsenal-cast-observation.json'),64*1024),\n       'treasury-rain-observation.json':(Path('addon/build/modern-native-evidence/other-treasury-npc-rain-observation.json'),64*1024),\n       'first-trial-arsenal-observation.json':(Path('addon/build/modern-native-evidence/other-first-trial-arsenal-observation.json'),64*1024)}\nretained={}; unavailable={}\nfor name,(source,limit) in paths.items():\n    if not source.is_file() or source.is_symlink(): unavailable[name]='missing_or_linked';continue\n    with source.open('rb') as stream: raw=stream.read(limit+1)\n    if len(raw)>limit: unavailable[name]='exceeds_bound';continue\n    (output/name).write_bytes(raw);retained[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\nlog=run/'logs/latest.log'\nif log.is_file() and not log.is_symlink():\n    with log.open('rb') as stream:\n        stream.seek(max(0,log.stat().st_size-2*1024*1024));raw=stream.read(2*1024*1024)\n    lines=[]\n    for line in raw.decode('utf-8',errors='replace').splitlines():\n        lines.append(line if len(line)<=1024 else '[omitted overlong diagnostic line; structured Rain, Arsenal and FirstTrial JSON retained separately]')\n    clean=scrub('\\n'.join(lines)).encode('utf-8')[-2*1024*1024:]\n    (output/'latest.scrubbed.log').write_bytes(clean)\n(output/'retention.json').write_text(json.dumps({'schema':1,'source_commit':os.environ['EXACT_SOURCE'],\n    'scope':'Diagnostic only; original whole-suite native task and strict legacy verifier remain authoritative.',\n    'retained':retained,'unavailable':unavailable},indent=2)+'\\n')\n"
++    - name: Require the actual bounded cast-admission observation
++      if: always()
++      shell: python {0}
++      run: "import json, os\nfrom pathlib import Path\np=Path(os.environ['DIAGNOSTIC_OUTPUT'])/'arsenal-cast-observation.json'\n\
++        if not p.is_file() or p.is_symlink() or p.stat().st_size>64*1024:\n    raise SystemExit('Missing bounded\
++        \ original Arsenal cast observation.')\nr=json.loads(p.read_bytes())\nassert r['schema']==1 and r['kind']=='native_arsenal_cast_observation'\n\
++        assert r['source_commit']==os.environ['EXACT_SOURCE']\nassert r['test']=='earnedWeaponRolesLeadToPaidReturningAutonomyWithoutRankOrSystemGrants'\n\
++        assert r['owner'] and r['original_timeout_ticks']==25000 and r['original_quiet_ticks']==590\nassert r['cast_limit']==6\
++        \ and r['event_limit']==64 and r['observer_errors']==0\nassert r['total_casts']>=r['completed_casts']>0\
++        \ and 0<len(r['casts'])<=6\nassert any(c.get('actual_call_counts',{}).get('registry_enter',0)>0 for c in\
++        \ r['casts'])\nfor c in r['casts']:\n    assert c['ability'] and c['owner_before']['uuid']==r['owner'] and\
++        \ c['original_witness']['uuid']\n    assert 0<=len(c['events'])<=64 and c['events_seen']>=len(c['events'])\n\
++        print('Bounded actual Arsenal cast calls retained; original XML/native assertions remain authoritative.')\n"
++    - name: Require bounded actual Rain damage and controller-call observation
++      if: always()
++      shell: python {0}
++      run: "import json, os, uuid\nfrom pathlib import Path\np=Path(os.environ['DIAGNOSTIC_OUTPUT'])/'treasury-rain-observation.json'\n\
++        if not p.is_file() or p.is_symlink() or not 0<p.stat().st_size<=64*1024:\n    raise SystemExit('Missing\
++        \ bounded original Rain observation.')\nr=json.loads(p.read_bytes())\nassert r['schema']==1 and r['kind']=='native_treasury_rain_observation'\n\
++        assert r['source_commit']==os.environ['EXACT_SOURCE'] and r['ability']=='gate_of_babylon_treasury_rain'\n\
++        for key in ('actor','target','controller'): uuid.UUID(r[key])\nassert r['observation_limit']==85 and r['first_row_limit']==16\
++        \ and r['last_row_limit']==48\nassert r['observer_errors']==0 and r['events_seen']>=r['retained_events']>0\n\
++        assert r['retained_events']==len(r['events'])<=64\nassert r['dropped_events']==r['events_seen']-r['retained_events']\n\
++        counts=r['actual_call_counts']; allowed={'incoming_lowest','pre_lowest','post_lowest','hit_enter','hit_return','discard_all_channels_retired'}|{f'retire_site_{i}'\
++        \ for i in range(8)}\nassert set(counts)<=allowed and all(type(v) is int and v>0 for v in counts.values())\n\
++        assert sum(counts.values())==r['events_seen']\nassert counts.get('hit_enter',0)==counts.get('hit_return',0)==r['original_hit_calls']\n\
++        assert sum(counts.get(f'retire_site_{i}',0) for i in range(8))+counts.get('hit_return',0)>0\nsequences=[row['sequence']\
++        \ for row in r['events']]\nassert sequences==sorted(set(sequences)) and all(0<n<=r['events_seen'] for n\
++        \ in sequences)\nfor row in r['events']:\n    assert row['point'] in allowed\n    assert not row['controller_present']\
++        \ or row['controller']==r['controller']\n    if row['point'].startswith('retire_site_'):\n        assert\
++        \ 0<=row['retire_site']<8 and 1<=row['channel_observation_id']<=64\nprint('Bounded original Rain damage\
++        \ and actual controller calls retained; original native XML and predicate remain authoritative.')\n"
++    - name: Require the bounded original FirstTrial readiness and native-action observation
++      if: always()
++      shell: python {0}
++      run: "import json, os, uuid\nfrom pathlib import Path\np=Path(os.environ['DIAGNOSTIC_OUTPUT'])/'first-trial-arsenal-observation.json'\nif not p.is_file() or p.is_symlink() or not 0<p.stat().st_size<=64*1024:\n    raise SystemExit('Missing bounded original FirstTrial Arsenal observation.')\nr=json.loads(p.read_bytes())\nassert r['schema']==1 and r['kind']=='native_first_trial_arsenal_observation'\nassert r['source_commit']==os.environ['EXACT_SOURCE']\nassert r['test']=='firstTrialArsenalAcceptsTwelveNativeMeleeHitsAndThreeActualGuards'\nassert r['native_run_directory']=='gametest-food-world' and r['profile']=='other'\nassert r['room']==1 and r['advanced'] is False and r['full_acceptance'] is False\nassert r['original_game_test_timeout']==1000 and r['original_scheduled_failure_delay']==990\nassert r['native_full_dependency_chunks']==42 and r['observer_errors']==0\nuuid.UUID(r['player'])\noriginals=r['original_duelists']\nassert r['original_duelist_count']==len(originals)>0 and len(set(originals))==len(originals)\nfor identity in originals: uuid.UUID(identity)\nassert r['first_row_limit']==16 and r['last_row_limit']==48\nassert r['events_seen']>=r['retained_events']>0 and r['retained_events']==len(r['events'])<=64\nassert r['dropped_events']==r['events_seen']-r['retained_events']\nkeys=('readiness_callbacks','ready_callbacks','owner_wait_callbacks','zero_tick_mob_wait_callbacks',\n      'switch_window_calls','switch_window_ready','combo_requests','combo_accepted',\n      'duelist_incoming_events','duelist_cancelled_incoming','duelist_post_events')\nassert all(type(r[key]) is int and r[key]>=0 for key in keys)\nassert r['readiness_callbacks']>0\nassert r['readiness_callbacks']==r['ready_callbacks']+r['owner_wait_callbacks']+r['zero_tick_mob_wait_callbacks']\nassert r['switch_window_calls']>=r['switch_window_ready']>=r['combo_requests']>=r['combo_accepted']\nassert r['duelist_incoming_events']>=r['duelist_cancelled_incoming']\ncounts=r['event_counts']\nexpected={'original_readiness':'readiness_callbacks','original_switch_window_return':'switch_window_calls',\n          'original_combo_request_return':'combo_requests','original_duelist_incoming':'duelist_incoming_events',\n          'original_duelist_post':'duelist_post_events'}\nassert set(counts)<=set(expected) and all(type(v) is int and v>0 for v in counts.values())\nassert sum(counts.values())==r['events_seen']\nassert all(counts.get(point,0)==r[key] for point,key in expected.items())\nsequences=[row['sequence'] for row in r['events']]\nassert sequences==sorted(set(sequences)) and all(0<n<=r['events_seen'] for n in sequences)\ndef actual_row(row):\n    assert row['point'] in expected and row['player']['uuid']==r['player']\n    assert all(body['uuid'] in originals for body in row['duelists'])\n    if row['point']=='original_readiness':\n        assert type(row['actual_owner_ticking']) is bool\n        assert row['original_mob_stream_evaluated'] is row['actual_owner_ticking']\n        if row['original_mob_stream_evaluated']:\n            assert type(row['actual_any_zero_tick_mob']) is bool\n        else:\n            assert row.get('actual_any_zero_tick_mob') is None\n        assert row['original_ready'] is (row['actual_owner_ticking'] and row.get('actual_any_zero_tick_mob') is False)\n    elif row['point'] in ('original_switch_window_return','original_combo_request_return'):\n        assert type(row['actual_result']) is bool and row['passed_target_is_original'] is True\n        assert row['passed_target'] in originals\n    else:\n        assert row['damaged_original_body'] in originals\nfor row in r['events']: actual_row(row)\nfirst=r['first_readiness_callback'];actual_row(first)\nassert first['point']=='original_readiness' and first['callback']==1\nready=r.get('first_ready_callback')\nif r['ready_callbacks']:\n    actual_row(ready);assert ready['original_ready'] is True and 1<=ready['callback']<=r['readiness_callbacks']\nelse:\n    assert ready is None\nfor key in ('first_duelist_post','last_duelist_post'):\n    row=r.get(key)\n    if r['duelist_post_events']:\n        actual_row(row);assert row['point']=='original_duelist_post'\n    else:\n        assert row is None\nassert r['final_player']['uuid']==r['player']\nassert all(body['uuid'] in originals for body in r['final_original_duelists'])\nprint('Bounded original FirstTrial readiness, native combo returns and actual duelist damage retained; original XML and objectives remain authoritative.')\n"
++    - name: Retain exact source, compiled bytes, cached pins and guarded upstream identity
++      if: always()
++      shell: python {0}
++      run: "import hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\n\noutput = Path(os.environ['DIAGNOSTIC_OUTPUT'])\noutput.mkdir(parents=True, exist_ok=True)\ndef git(*args):\n    return subprocess.check_output(['git', *args], text=True).strip()\ndef digest(path):\n    value = hashlib.sha256()\n    with path.open('rb') as stream:\n        for part in iter(lambda: stream.read(1024 * 1024), b''):\n            value.update(part)\n    return value.hexdigest()\nsource = git('rev-parse', 'HEAD')\nif source != os.environ['EXACT_SOURCE'] or git('status', '--porcelain', '--untracked-files=no'):\n    raise SystemExit('Diagnostic source checkout is not the exact unmodified commit.')\ntracked = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\\0')\nsources = {name: digest(Path(name)) for name in tracked if name and (\n    name.startswith(('addon/src/main/', 'addon/src/gameTest/', 'powers/')) or name in (\n        'addon/build.gradle', 'addon/gradle.properties', 'addon/dependencies.lock.json',\n        'addon/food-test.lock.json', 'addon/currency-test.lock.json', 'pack.lock.json',\n        '.github/workflows/food-credits-arsenal-diagnostic.yml',\n        '.github/workflows/food-credits-treasury-rain-diagnostic.yml',\n        '.github/workflows/food-credits-legacy-qualification.yml',\n        'tools/prepare_wukong_provider.py'))}\ncompiled = {str(path): digest(path) for path in sorted(Path('addon/build/classes').rglob('*.class'))}\navailable = {path.name: {'bytes': path.stat().st_size, 'sha256': digest(path)}\n             for path in sorted(Path('addon/.runtime-libs').glob('*.jar'))}\nupstream = Path('.wukong-upstream')\nupstream_state = {'present': upstream.is_dir()}\nif upstream.is_dir():\n    upstream_state.update(head=git('-C', str(upstream), 'rev-parse', 'HEAD'),\n                          tree=git('-C', str(upstream), 'rev-parse', 'HEAD^{tree}'),\n                          clean=not git('-C', str(upstream), 'status', '--porcelain', '--untracked-files=all'))\nmanifest = {'schema': 1, 'kind': 'focused_native_diagnostic_source',\n            'source_commit': source, 'source_tree': git('rev-parse', 'HEAD^{tree}'),\n            'profile': os.environ['NATIVE_PROFILE'], 'full_acceptance': False,\n            'source_files': sources, 'compiled_files': compiled,\n            'available_cached_artifacts': available,\n            'artifact_scope': 'Fetched files; the original native log and profile identify the loaded runtime.',\n            'upstream': upstream_state}\nmanifest['provider_archives']={str(p):{'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(Path('wukong-port-compile/build/libs').glob('*.jar'))}\nmanifest['filter']=''\nmanifest['original_task']='runGameTestServer'\nmanifest['native_scope']='Original complete 1122-case full legacy food/bank scene; diagnostic only, not full source acceptance.'\nraw = (json.dumps(manifest, indent=2) + '\\n').encode()\nif len(raw) > 8 * 1024 * 1024:\n    raise SystemExit('Diagnostic source manifest exceeds its 8 MiB bound.')\n(output / 'diagnostic-source-manifest.json').write_bytes(raw)\n"
++    - name: Upload exact-source full legacy qualification evidence
++      if: always()
++      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
++      with:
++        name: food-credits-native-legacy-qualification-${{ github.sha }}
++        path: 'test-results/currency/preserved-legacy.json
++
++          test-results/currency/legacy-weapon-funds/
++
++          addon/build/gametest-food-world/gametest-results.xml
++
++          addon/build/gametest-food-world/legacy-currency-runtime.json
++
++          addon/build/modern-native-evidence/full-treasury-npc-failure.json
++
++          addon/build/modern-native-evidence/full-treasury-player-failure.json
++
++          addon/build/modern-native-evidence/without-society-treasury-npc-failure.json
++
++          addon/build/modern-native-evidence/without-society-treasury-player-failure.json
++
++          addon/build/modern-native-evidence/other-treasury-npc-failure.json
++
++          addon/build/modern-native-evidence/other-treasury-player-failure.json
++
++          addon/build/modern-native-evidence/full-treasury-npc-damage-trace.json
++
++          addon/build/modern-native-evidence/without-society-treasury-npc-damage-trace.json
++
++          addon/build/modern-native-evidence/other-treasury-npc-damage-trace.json
++
++
++          test-results/food-credits-native/legacy-qualification/'
++        if-no-files-found: warn
++        retention-days: 14
++    env:
++      EXACT_SOURCE: ${{ github.sha }}
++      DIAGNOSTIC_OUTPUT: test-results/food-credits-native/legacy-qualification
++      NATIVE_PROFILE: pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz
+--- a/addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java
++++ b/addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java
+@@ -49,7 +49,7 @@
+     }
+     public void beforeCast(Context context){
+         if(mode(context.ability()).equals("cover"))coverAlly(context,64).setPos(context.actor().position().add(1,0,0));
+-        if(context.npc()&&context.ability().id().equals("gate_of_babylon_authority")){
++        if(context.npc()&&Set.of("gate_of_babylon_authority","gate_of_babylon_treasury_rain").contains(context.ability().id())){
+             var actor=context.actor();var target=context.target();var helper=context.helper();var level=helper.getLevel();
+             // Keep this already suspended controlled body above ordinary native
+             // melee while the same live NPC demonstrates real projected damage.
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/FirstTrialArsenalObservation.java
+@@ -0,0 +1,188 @@
++package com.huntersandgates.families.sans.gametest;
++
++import com.google.gson.Gson;
++import com.mojang.logging.LogUtils;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.util.*;
++import java.util.function.Consumer;
++import net.minecraft.core.registries.BuiltInRegistries;
++import net.minecraft.gametest.framework.GameTestHelper;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.world.damagesource.DamageSource;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.Mob;
++import net.neoforged.bus.api.EventPriority;
++import net.neoforged.neoforge.common.NeoForge;
++import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
++import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
++import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
++
++/** Bounded observations of original room decisions; no native readiness, animation or attack operation is replayed. */
++final class FirstTrialArsenalObservation implements AutoCloseable {
++    private static final int BYTE_LIMIT=64*1024,FIRST=16,LAST=48;
++    private final GameTestHelper helper;
++    private final ServerPlayer player;
++    private final List<Mob> originals;
++    private final long started;
++    private final int dependencies;
++    private final List<Map<String,Object>> first=new ArrayList<>();
++    private final Deque<Map<String,Object>> last=new ArrayDeque<>();
++    private final Map<String,Integer> counts=new LinkedHashMap<>();
++    private final Consumer<LivingIncomingDamageEvent> incoming=this::incoming;
++    private final Consumer<LivingDamageEvent.Post> post=this::post;
++    private boolean incomingRegistered,postRegistered,closed;
++    private int events,errors,callbacks,readyCallbacks,ownerWaitCallbacks,mobWaitCallbacks;
++    private int switchCalls,switchReady,comboCalls,comboAccepted,incomingEvents,cancelledIncoming,postEvents;
++    private double acceptedDamage;
++    private Map<String,Object> firstCallback,firstReady,firstPost,lastPost;
++    private String lastStatus="before original readiness callback";
++    private ServerPlayerPatch lastPatch;
++
++    private FirstTrialArsenalObservation(GameTestHelper helper,ServerPlayer player,Collection<Mob> originals,long started,int dependencies){
++        this.helper=helper;this.player=player;this.originals=List.copyOf(originals);this.started=started;this.dependencies=dependencies;
++    }
++    static FirstTrialArsenalObservation start(GameTestHelper helper,ServerPlayer player,Collection<Mob> originals,long started,int dependencies){
++        var value=new FirstTrialArsenalObservation(helper,player,originals,started,dependencies);
++        try{
++            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,true,LivingIncomingDamageEvent.class,value.incoming);value.incomingRegistered=true;
++            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,value.post);value.postRegistered=true;
++        }catch(RuntimeException|LinkageError failure){value.errors++;}
++        return value;
++    }
++    void readiness(boolean ownerTicking,Boolean actualAnyZeroTickMob,String status){
++        if(closed)return;
++        try{
++            callbacks++;lastStatus=bounded(status);
++            boolean ready=ownerTicking&&Boolean.FALSE.equals(actualAnyZeroTickMob);
++            if(ready)readyCallbacks++;else if(!ownerTicking)ownerWaitCallbacks++;else mobWaitCallbacks++;
++            var row=row("original_readiness");row.put("callback",callbacks);row.put("actual_owner_ticking",ownerTicking);
++            row.put("original_mob_stream_evaluated",actualAnyZeroTickMob!=null);
++            row.put("actual_any_zero_tick_mob",actualAnyZeroTickMob);row.put("original_ready",ready);
++            if(firstCallback==null)firstCallback=new LinkedHashMap<>(row);
++            if(ready&&firstReady==null)firstReady=new LinkedHashMap<>(row);retain(row);
++        }catch(RuntimeException|LinkageError failure){errors++;}
++    }
++    void switchWindow(Mob target,ServerPlayerPatch patch,boolean actualResult){
++        if(closed)return;
++        try{switchCalls++;if(actualResult)switchReady++;lastPatch=patch;
++            var row=row("original_switch_window_return");row.put("actual_result",actualResult);target(row,target);
++            row.put("cached_native_state_after_original_call",nativeState(patch));retain(row);
++        }catch(RuntimeException|LinkageError failure){errors++;}
++    }
++    void comboRequest(Mob target,ServerPlayerPatch patch,boolean actualResult){
++        if(closed)return;
++        try{comboCalls++;if(actualResult)comboAccepted++;lastPatch=patch;
++            var row=row("original_combo_request_return");row.put("actual_result",actualResult);target(row,target);
++            row.put("cached_native_state_after_original_call",nativeState(patch));retain(row);
++        }catch(RuntimeException|LinkageError failure){errors++;}
++    }
++    private void incoming(LivingIncomingDamageEvent event){
++        if(closed||originals.stream().noneMatch(m->m==event.getEntity()))return;
++        try{incomingEvents++;if(event.isCanceled())cancelledIncoming++;
++            var row=damage("original_duelist_incoming",event.getEntity(),event.getSource());
++            row.put("original_amount",event.getOriginalAmount());row.put("amount",event.getAmount());row.put("cancelled",event.isCanceled());retain(row);
++        }catch(RuntimeException|LinkageError failure){errors++;}
++    }
++    private void post(LivingDamageEvent.Post event){
++        if(closed||originals.stream().noneMatch(m->m==event.getEntity()))return;
++        try{postEvents++;acceptedDamage+=event.getNewDamage();
++            var row=damage("original_duelist_post",event.getEntity(),event.getSource());
++            row.put("original_damage",event.getOriginalDamage());row.put("new_damage",event.getNewDamage());
++            if(firstPost==null)firstPost=new LinkedHashMap<>(row);lastPost=new LinkedHashMap<>(row);retain(row);
++        }catch(RuntimeException|LinkageError failure){errors++;}
++    }
++    private Map<String,Object> damage(String point,Entity target,DamageSource source){
++        var row=row(point);row.put("damaged_original_body",target.getStringUUID());
++        row.put("damage_type",source.typeHolder().unwrapKey().map(k->k.location().toString()).orElse("unregistered"));
++        row.put("source_owner",identity(source.getEntity()));row.put("source_owner_is_original_player",source.getEntity()==player);
++        row.put("direct_entity",identity(source.getDirectEntity()));row.put("direct_entity_is_original_player",source.getDirectEntity()==player);
++        return row;
++    }
++    private void target(Map<String,Object> row,Mob target){
++        row.put("passed_target",target.getStringUUID());row.put("passed_target_is_original",originals.stream().anyMatch(m->m==target));
++    }
++    private Map<String,Object> row(String point){
++        events++;counts.merge(point,1,Integer::sum);var row=new LinkedHashMap<String,Object>();
++        row.put("sequence",events);row.put("point",point);row.put("game_test_tick",helper.getTick());
++        row.put("native_game_time",player.level().getGameTime());row.put("native_elapsed_ticks",player.level().getGameTime()-started);
++        row.put("last_existing_status_read",lastStatus);row.put("original_combo_requests_so_far",comboCalls);
++        row.put("player",body(player));row.put("duelists",originals.stream().limit(4).map(FirstTrialArsenalObservation::body).toList());return row;
++    }
++    private static Map<String,Object> body(Entity entity){
++        var row=new LinkedHashMap<String,Object>();row.put("uuid",entity.getStringUUID());row.put("entity_id",entity.getId());
++        row.put("type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());row.put("ticks",entity.tickCount);
++        row.put("dimension",entity.level().dimension().location().toString());
++        row.put("position",List.of(entity.getX(),entity.getY(),entity.getZ()));row.put("removed",entity.isRemoved());
++        row.put("removal_reason",String.valueOf(entity.getRemovalReason()));
++        if(entity instanceof net.minecraft.world.entity.LivingEntity living){
++            row.put("health",living.getHealth());row.put("maximum_health",living.getMaxHealth());row.put("alive",living.isAlive());
++            row.put("iframes",living.invulnerableTime);row.put("hurt_time",living.hurtTime);row.put("death_time",living.deathTime);
++        }
++        if(entity instanceof Mob mob)row.put("no_ai",mob.isNoAi());
++        if(entity.level() instanceof ServerLevel level){
++            row.put("exact_loaded",level.getEntity(entity.getUUID())==entity);
++            row.put("entities_loaded",level.areEntitiesLoaded(entity.chunkPosition().toLong()));
++            row.put("position_entity_ticking_observation",level.isPositionEntityTicking(entity.blockPosition()));
++        }
++        return row;
++    }
++    private Map<String,Object> nativeState(ServerPlayerPatch patch){
++        if(patch==null)return Map.of("present",false);
++        var row=new LinkedHashMap<String,Object>();row.put("present",true);row.put("vanilla_mode",patch.isVanillaMode());
++        row.put("stunned",patch.isStunned());row.put("holding",patch.isHoldingAny());
++        row.put("player_swinging",player.swinging);row.put("player_using_item",player.isUsingItem());row.put("player_passenger",player.isPassenger());
++        var state=patch.getEntityState();row.put("entity_state_present",state!=null);
++        if(state!=null){row.put("can_switch_holding_item",state.canSwitchHoldingItem());row.put("attacking",state.attacking());
++            row.put("inaction",state.inaction());row.put("hurt",state.hurt());row.put("knock_down",state.knockDown());row.put("can_use_skill",state.canUseSkill());}
++        return row;
++    }
++    private static Map<String,Object> identity(Entity entity){return entity==null?Map.of("present",false):
++        Map.of("present",true,"uuid",entity.getStringUUID(),"type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());}
++    private static String bounded(String value){return value==null?"null":value.substring(0,Math.min(600,value.length()));}
++    private void retain(Map<String,Object> row){if(first.size()<FIRST)first.add(row);else{if(last.size()==LAST)last.removeFirst();last.addLast(row);}}
++    void close(String status){lastStatus=bounded(status);close();}
++    @Override public void close(){
++        if(closed)return;closed=true;
++        try{if(incomingRegistered)NeoForge.EVENT_BUS.unregister(incoming);}catch(RuntimeException|LinkageError failure){errors++;}
++        try{if(postRegistered)NeoForge.EVENT_BUS.unregister(post);}catch(RuntimeException|LinkageError failure){errors++;}
++        try{
++            String folder=Path.of("").toAbsolutePath().normalize().getFileName().toString();
++            String profile=switch(folder){case "gametest-world"->"full";case "gametest-without-society"->"without-society";default->"other";};
++            var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("kind","native_first_trial_arsenal_observation");
++            result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));
++            result.put("native_run_directory",folder);result.put("profile",profile);
++            result.put("test","firstTrialArsenalAcceptsTwelveNativeMeleeHitsAndThreeActualGuards");
++            result.put("scope","Original room1 readiness and actual native switch/combo returns; no replayed gate, animation update, attack or tick.");
++            result.put("full_acceptance",false);result.put("room",1);result.put("advanced",false);
++            result.put("original_game_test_timeout",1000);result.put("original_scheduled_failure_delay",990);
++            result.put("native_full_dependency_chunks",dependencies);result.put("player",player.getStringUUID());
++            result.put("original_duelists",originals.stream().map(Entity::getStringUUID).toList());result.put("original_duelist_count",originals.size());
++            result.put("start_native_game_time",started);result.put("end_native_game_time",player.level().getGameTime());
++            result.put("readiness_callbacks",callbacks);result.put("ready_callbacks",readyCallbacks);
++            result.put("owner_wait_callbacks",ownerWaitCallbacks);result.put("zero_tick_mob_wait_callbacks",mobWaitCallbacks);
++            result.put("first_readiness_callback",firstCallback);result.put("first_ready_callback",firstReady);
++            result.put("switch_window_calls",switchCalls);result.put("switch_window_ready",switchReady);
++            result.put("combo_requests",comboCalls);result.put("combo_accepted",comboAccepted);
++            result.put("duelist_incoming_events",incomingEvents);result.put("duelist_cancelled_incoming",cancelledIncoming);
++            result.put("duelist_post_events",postEvents);result.put("duelist_accepted_damage",acceptedDamage);
++            result.put("first_duelist_post",firstPost);result.put("last_duelist_post",lastPost);
++            result.put("last_existing_status_read",lastStatus);result.put("final_player",body(player));
++            result.put("final_original_duelists",originals.stream().limit(4).map(FirstTrialArsenalObservation::body).toList());
++            result.put("final_cached_native_state",nativeState(lastPatch));result.put("observer_errors",errors);
++            result.put("events_seen",events);result.put("event_counts",counts);result.put("first_row_limit",FIRST);result.put("last_row_limit",LAST);
++            byte[] bytes;
++            while(true){var rows=new ArrayList<>(first);rows.addAll(last);result.put("events",rows);result.put("retained_events",rows.size());
++                result.put("dropped_events",events-rows.size());bytes=(new Gson().toJson(result)+"\n").getBytes(StandardCharsets.UTF_8);
++                if(bytes.length<=BYTE_LIMIT)break;if(!last.isEmpty())last.removeFirst();else if(!first.isEmpty())first.remove(first.size()-1);
++                else throw new IllegalStateException("Bounded room observation metadata exceeds limit");}
++            Path output=Path.of("..","modern-native-evidence",profile+"-first-trial-arsenal-observation.json");
++            Files.createDirectories(output.getParent());Files.write(output,bytes);
++            LogUtils.getLogger().info("HG_FIRST_TRIAL_ARSENAL_OBSERVATION callbacks={} ready={} requests={} accepted={} post={} errors={}",
++                callbacks,readyCallbacks,comboCalls,comboAccepted,postEvents,errors);
++        }catch(java.io.IOException|RuntimeException|LinkageError failure){
++            LogUtils.getLogger().warn("HG_FIRST_TRIAL_ARSENAL_OBSERVATION_UNAVAILABLE reason={}",failure.getClass().getSimpleName());}
++    }
++}
+--- a/addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/JudgmentRoomReachabilityGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/families/sans/gametest/JudgmentRoomReachabilityGameTests.java
+@@ -71,6 +71,7 @@
+         long started,castAt=-1000,attackAt=-1000;boolean closed,observed;double mana;
+         int boneCast,bossRoot;boolean colossusCommanded;long woundedAt=-1000;
+         String lastReport="before admission";
++        FirstTrialArsenalObservation arsenalObservation;
+         String lastDamage="none",lastActionWait="none";boolean damageWatching,readinessReported;
+         long spaceFirstReady=-1;
+         int roomDependencyChunks,spaceReadyTicks,spaceWaitTicks,spaceHazards,spacePaidCasts;
+@@ -127,12 +128,14 @@
+             // one room chunk can start AI while another awaits its first tick.
+             // Readiness must not add an uncontrolled fight before the measured
+             // native casts, guards, hostile wounds and real guardian defeats.
+-            stageOpponents(session().enemies().values());
+-            if(room()==3||room()==5)completeRoomChunkDependencies();
++            var originalOpponents=session().enemies().values();
++            stageOpponents(originalOpponents);
++            if(room()==1||room()==3||room()==5)completeRoomChunkDependencies();
+             f.acknowledgeNativeTeleports();
+             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
+             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
+             started=p.level().getGameTime();
++            if(room()==1)arsenalObservation=FirstTrialArsenalObservation.start(h,p,originalOpponents,started,roomDependencyChunks);
+             if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE admission: health={}, maxHealth={}, position={}, fallDistance={}, velocity={}, readiness={}",
+                     p.getHealth(),p.getMaxHealth(),p.position(),p.fallDistance,p.getDeltaMovement(),readiness());
+             h.onEachTick(()->{if(!closed)guard(this::tick);});
+@@ -175,7 +178,10 @@
+                 if(s.hazard()!=null&&!spaceHazardPresent){spaceHazards++;traceSpace("hazard "+spaceHazards+" at "+s.hazard());}
+                 spaceHazardPresent=s.hazard()!=null;
+             }
+-            if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0)){
++            boolean ownerTicking=p.serverLevel().isPositionEntityTicking(p.blockPosition());
++            Boolean anyZeroTickMob=ownerTicking?mobs.stream().anyMatch(m->m.tickCount==0):null;
++            if(arsenalObservation!=null)arsenalObservation.readiness(ownerTicking,anyZeroTickMob,lastReport);
++            if(!ownerTicking||Boolean.TRUE.equals(anyZeroTickMob)){
+                 if(room()==3)spaceWaitTicks++;
+                 if(room()==5){colossusWaitTicks++;observeColossus(s,mobs);}
+                 return;
+@@ -212,9 +218,12 @@
+                             h.assertTrue(p.getHealth()==hp&&patch.getStamina()<stamina,"Original native guard blocks actual health damage and spends stamina: health="+hp+"->"+p.getHealth()+", stamina="+stamina+"->"+patch.getStamina()+", dimension pending="+p.isChangingDimension());}
+                     }else{
+                         patch.resetHolding();
+-                        if(OsteoforgeNativeSwitchWindow.ready(p)){
++                        boolean switchReady=OsteoforgeNativeSwitchWindow.ready(p);
++                        if(arsenalObservation!=null)arsenalObservation.switchWindow(target,patch,switchReady);
++                        if(switchReady){
+                             patch.setAttackTarget(target);
+-                            patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());
++                            boolean requested=patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());
++                            if(arsenalObservation!=null)arsenalObservation.comboRequest(target,patch,requested);
+                         }
+                     }
+                 }
+@@ -241,8 +250,8 @@
+         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
+         void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
+         void completeRoomChunkDependencies(){
+-            // The accelerated Space and Colossus fixtures cross room chunk edges
+-            // at seals, blink destinations and actual warning-escape movement.
++            // The accelerated Arsenal, Space and Colossus fixtures cross room chunk
++            // edges during the original melee line, seals, blinks and warning escapes.
+             // Complete their native radius-two FULL prerequisites before timed
+             // callbacks; actual entity-ticking readiness is still required. The
+             // existing Hall ticket owns this footprint; no custom ticket, entity tick,
+@@ -258,7 +267,7 @@
+                     net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+             roomDependencyChunks=required.size();
+             LOGGER.info("{} completed {} native FULL dependencies for the authored room footprint",
+-                    room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
++                    room()==1?"JUDGMENT_ARSENAL_NATIVE":room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
+         }
+         void traceSpace(String event){
+             spaceTrace.addLast("+"+(f.player.level().getGameTime()-started)+": "+event);
+@@ -500,6 +509,7 @@
+         }}
+         @Override public void close(){
+             if(closed)return;closed=true;
++            if(arsenalObservation!=null)arsenalObservation.close(lastReport);
+             if(room()==3)LOGGER.info("JUDGMENT_SPACE_NATIVE bounded cue/cast trace: {}",spaceTrace);
+             if(room()==5){
+                 var s=session();if(s!=null&&f.player.level().dimension().equals(JudgmentHall.DIMENSION))lastColossusDiagnostic=colossusDiagnostic(s);

@@ -1,0 +1,42 @@
+{
+  "kind": "root-full-tree-review",
+  "base_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "candidate_tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+  "base_files": 5780,
+  "candidate_files": 5782,
+  "changed_files": [
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "before": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "after": "ad35814cdf1fc11d7c70db28dd39678578f089f0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "after": "97ebe2e5784be4bee5f023b0e2b334be0e5586de"
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "before": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+      "after": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "before": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+      "after": "532161c1befca742a83ae02de5db23774f4c7c0f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+      "before": null,
+      "after": "06caf975259cb992afe90432df4f5c830b2e01c6"
+    },
+    {
+      "path": "tests/test_npc_ground_columns.py",
+      "before": null,
+      "after": "1d45a4d612b37b78ece3d80edc47c1e2084bff52"
+    }
+  ],
+  "removals": [],
+  "scope": "Six reviewed files only; all other paths, hashes and modes unchanged",
+  "runtime": "pending"
+}

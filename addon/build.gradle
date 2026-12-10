@@ -25,18 +25,184 @@ if (addonDependencies.schema != 1 || addonDependencies.minecraft != minecraft_ve
 }
 def allMods = new ArrayList(lockedPack.mods)
 allMods.addAll(lockedPack.external_runtime ?: [])
+def dependencyIdentity = { mod -> mod.projectID != null ? 'curseforge:' + mod.projectID : 'modrinth:' + mod.modrinthProjectID }
 addonDependencies.mods.each { mod ->
-    def existing = allMods.find { it.projectID == mod.projectID }
-    if (existing != null && ['filename', 'url', 'sha256', 'size', 'side', 'fileID', 'runtimeGroup', 'sourceArtifact', 'compatibilityPatch']
+    def existing = allMods.find { dependencyIdentity(it) == dependencyIdentity(mod) }
+    if (existing != null && ['filename', 'url', 'sha256', 'size', 'side', 'fileID', 'runtimeGroup', 'sourceArtifact', 'compatibilityPatch', 'modId', 'modVersion', 'modrinthProjectID', 'modrinthVersionID']
             .any { field -> existing[field] != mod[field] }) {
         throw new GradleException("Pack and addon dependency locks disagree: ${mod.name}")
     }
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+// Independent SLR addon qualification: official files selected by CurseForge file ID.
+// Local, independently reviewed SHA-256 values are required; never infer a hash
+// from a listing or add a trial binary to managed delivery.
+def slrAddonTrial = providers.gradleProperty('slrAddonTrial').getOrElse('off')
+def hunterLifeMcaPolicy = providers.gradleProperty('hunterLifeMcaPolicy').getOrElse('off')
+if (!(hunterLifeMcaPolicy in ['off', 'preserve-hg-owners', 'preserve-owned-population']))
+    throw new GradleException('Unknown isolated HunterLife MCA policy.')
+if (hunterLifeMcaPolicy != 'off' && !(slrAddonTrial in ['hunterlife', 'both', 'hunterlife-providers', 'hunterlife-mca', 'hunterlife-crime']))
+    throw new GradleException('The MCA policy requires an explicit trial containing its exact reviewed provider.')
+def hunterLifePolicySuffix = hunterLifeMcaPolicy == 'off' ? '' :
+        hunterLifeMcaPolicy == 'preserve-hg-owners' ? '-mca-policy' : '-mca-owned-population'
+def hunterLifeDiagnosticRoles = [
+        'hunterlife-providers': ['mca-crime', 'restaurants-and-taverns', 'playerrevive', 'creativecore', 'minecraft-comes-alive-reborn', 'brewin-and-chewin', 'refurbished-furniture', 'framework', 'staged-food'],
+        'hunterlife-revive': ['playerrevive', 'creativecore'],
+        'hunterlife-mca': ['minecraft-comes-alive-reborn'],
+        'hunterlife-crime': ['mca-crime', 'playerrevive', 'creativecore', 'minecraft-comes-alive-reborn']
+]
+def hunterLifeDiagnostic = hunterLifeDiagnosticRoles.containsKey(slrAddonTrial)
+def slrAddonRoles = ['off': [], 'auras': ['Auras'], 'hunterlife': ['HunterLife'], 'both': ['Auras', 'HunterLife']]
+hunterLifeDiagnosticRoles.keySet().each { slrAddonRoles[it] = [] }
+if (!slrAddonRoles.containsKey(slrAddonTrial)) throw new GradleException('Unknown SLR addon trial.')
+def slrAddonFiles = ['Auras': 'SLR Aura - 1.0.0.jar', 'HunterLife': 'SLR-HunterLife-1.3.0.jar']
+def slrAddonProjects = ['Auras': 1679372, 'HunterLife': 1755377]
+def slrAddonFileIds = ['Auras': 8794713, 'HunterLife': 10027175]
+// The archived successful CDN audit is a trial pin, not a managed pack pin.
+def slrTrialAudit = slrAddonTrial == 'off' ? null : new JsonSlurper().parse(file('slr-addon-trial.audit.json'))
+if (slrTrialAudit != null && (slrTrialAudit.schema != 1 ||
+        slrTrialAudit.scope != 'isolated-slr-addon-metadata-only' ||
+        slrTrialAudit.approvedForRuntime != false || slrTrialAudit.managedPackChanged != false ||
+        slrTrialAudit.nativeGameplayPassed != false))
+    throw new GradleException('Invalid isolated SLR audit receipt.')
+// A combined qualification loads both exact candidates plus the same recursively
+// audited HunterLife graph. It remains confined to disposable test launchers.
+def includesHunterLife = slrAddonTrial in ['hunterlife', 'both']
+def hunterLifeTrialDir = providers.gradleProperty('hunterLifeTrialDir').orNull
+if ((hunterLifeTrialDir != null) != (includesHunterLife || hunterLifeDiagnostic))
+    throw new GradleException('HunterLife requires a dedicated verified dependency trial directory.')
+def slrAddonCandidates = []
+slrAddonFiles.each { role, filename ->
+    def path = providers.gradleProperty("slr${role}TrialJar").orNull
+    def hash = providers.gradleProperty("slr${role}TrialSha256").orNull
+    // The actual mod IDs must be obtained from the reviewed archive audit.
+    // Never infer them from the CurseForge slug or display name.
+    def reviewedIds = providers.gradleProperty("slr${role}TrialModIds").orNull
+    if (role in slrAddonRoles[slrAddonTrial]) {
+        if (path == null || path.trim().isEmpty() || hash == null || !(hash ==~ /[0-9a-f]{64}/))
+            throw new GradleException("Supply the official ${role} JAR and independently reviewed SHA-256.")
+        if (reviewedIds == null || !(reviewedIds ==~ /[a-z][a-z0-9_]{1,63}(,[a-z][a-z0-9_]{1,63})*/))
+            throw new GradleException("Supply audited native mod IDs for ${role}.")
+        def ids = reviewedIds.split(',') as List
+        if (ids.size() > 8 || ids.toSet().size() != ids.size() ||
+                ids.any { it in ['minecraft', 'neoforge', 'huntersgates', 'huntersgates_test', 'huntersgates_client_test'] })
+            throw new GradleException("Duplicate or reserved trial mod identity: ${role}.")
+        def audited = slrTrialAudit.artifacts.findAll { it.role == role.toLowerCase(java.util.Locale.ROOT) }
+        if (audited.size() != 1 || audited[0].projectID != slrAddonProjects[role] ||
+                audited[0].fileID != slrAddonFileIds[role] || audited[0].filename != filename ||
+                audited[0].observationSource != 'official-cdn-observed' || audited[0].sha256 != hash ||
+                audited[0].modIds.keySet().toSet() != ids.toSet())
+            throw new GradleException("Trial arguments do not match the retained official archive audit: ${role}.")
+        def candidate = file(path)
+        if (candidate.name != filename)
+            throw new GradleException("Unexpected ${role} trial filename; expected ${filename}.")
+        if (allMods.any { it.projectID == slrAddonProjects[role] || it.filename.equalsIgnoreCase(filename) })
+            throw new GradleException("The ${role} candidate is already present in the pack/dependency locks.")
+        slrAddonCandidates.add([role: role, artifact: candidate, sha256: hash, size: audited[0].size,
+                fileID: slrAddonFileIds[role], modIds: ids])
+    } else if (path != null || hash != null || reviewedIds != null) {
+        throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
+    }
+}
+if (includesHunterLife || hunterLifeDiagnostic) {
+    def dir = file(hunterLifeTrialDir)
+    def pin = new JsonSlurper().parse(file('hunterlife-dependency-trial.audit.json'))
+    def receipt = new JsonSlurper().parse(new File(dir, 'trial-metadata.json'))
+    if (pin.schema != 1 || pin.scope != 'isolated-hunterlife-dependency-trial-only' ||
+            pin.approvedForActivation != false ||
+            receipt.scope != 'hunterlife-provider-presence-only' ||
+            receipt.approvedForActivation != false || receipt.unresolvedProviders != [] ||
+            receipt.ambiguousProviders != [])
+        throw new GradleException('HunterLife recursive provider presence audit is not complete.')
+    if (pin.dependencies.size() != 9 || receipt.topLevel != ([pin.hunter] + pin.dependencies).collect {
+        [filename: it.filename, sha256: it.sha256, modIds: it.modIds]
+    })
+        throw new GradleException('HunterLife trial receipt differs from exact pinned candidate graph.')
+    if (hunterLifeDiagnostic) {
+        if (!slrAddonCandidates.isEmpty() || allMods.any { it.projectID == pin.hunter.projectID ||
+                it.filename.equalsIgnoreCase(pin.hunter.filename) || it.modId == 'hunterbond' })
+            throw new GradleException('Provider diagnostics must exclude HunterLife itself.')
+    } else {
+        def hunterCandidates = slrAddonCandidates.findAll { it.role == 'HunterLife' }
+        if (hunterCandidates.size() != 1 ||
+                hunterCandidates[0].artifact.canonicalFile != new File(dir, pin.hunter.filename).canonicalFile ||
+                hunterCandidates[0].sha256 != pin.hunter.sha256 || hunterCandidates[0].size != pin.hunter.size ||
+                hunterCandidates[0].modIds.toSet() != pin.hunter.modIds.keySet().toSet())
+            throw new GradleException('Use the exact HunterLife JAR from the verified trial directory.')
+    }
+    def selectedProviders = hunterLifeDiagnostic ?
+            pin.dependencies.findAll { it.role in hunterLifeDiagnosticRoles[slrAddonTrial] } : pin.dependencies
+    if (hunterLifeDiagnostic) {
+        def roles = hunterLifeDiagnosticRoles[slrAddonTrial].toSet()
+        if (selectedProviders.collect { it.role }.toSet() != roles || selectedProviders.size() != roles.size())
+            throw new GradleException('Diagnostic profile differs from exact provider pins.')
+        def selectedArtifacts = receipt.artifacts.findAll { it.role in roles }
+        if (selectedArtifacts.collect { it.role }.toSet() != roles || selectedArtifacts.size() != roles.size())
+            throw new GradleException('Diagnostic provider metadata missing or duplicated.')
+        def owners = selectedArtifacts.collectMany { a ->
+            a.modIds.keySet().toList() + (a.nestedProviders ?: []).collectMany { it.modIds.keySet().toList() }
+        }.toSet()
+        if (receipt.requiredEdges.any { edge -> edge.owner in owners &&
+                (edge.providers.size() != 1 ||
+                        !(edge.providers[0].source == 'active' ||
+                                edge.providers[0].source.toString().split(':')[0] in roles)) })
+            throw new GradleException('Diagnostic profile omits a required provider.')
+    }
+    selectedProviders.each { item ->
+        def ids = item.modIds.keySet().toList().sort()
+        if (ids.size() != 1 || !ids[0].matches('[a-z][a-z0-9_]{1,63}') ||
+                !(item.filename ==~ /[A-Za-z0-9_.+ -]+[.]jar/) ||
+                !(item.sha256 ==~ /[a-f0-9]{64}/) || item.size <= 0)
+            throw new GradleException("Invalid HunterLife dependency pin: ${item.role}")
+        def existing = allMods.find { it.filename.equalsIgnoreCase(item.filename) ||
+                (item.projectID != null && it.projectID == item.projectID) ||
+                (item.modrinthProjectID != null && it.modrinthProjectID == item.modrinthProjectID) }
+        if (existing != null && !(item.role == 'staged-food' &&
+                existing.runtimeGroup == 'food' && existing.sha256 == item.sha256 &&
+                existing.size == item.size && existing.modId == ids[0]))
+            throw new GradleException("HunterLife candidate would duplicate or replace a baseline dependency: ${item.role}")
+        slrAddonCandidates.add([role: item.role, artifact: new File(dir, item.filename),
+                sha256: item.sha256, size: item.size, modIds: ids])
+    }
+}
+def slrAddonTrialEnabled = !slrAddonCandidates.isEmpty()
+def slrExpectedIds = slrAddonCandidates.collectMany { it.modIds }
+if (slrExpectedIds.toSet().size() != slrExpectedIds.size())
+    throw new GradleException('Candidate native mod IDs overlap.')
+def slrAddonRuntimeProof = slrAddonCandidates.collectMany { candidate ->
+    candidate.modIds.collect { id -> id + '=' + candidate.sha256 }
+}.join(';')
+def slrSystemPresentation = providers.gradleProperty('slrSystemPresentation').getOrElse('pinned')
+if (!(slrSystemPresentation in ['pinned', 'prefer-sls']))
+    throw new GradleException('Unknown isolated System presentation policy.')
+def slrSlsPresentationTrial = slrSystemPresentation == 'prefer-sls'
+if (hunterLifeDiagnostic && slrSlsPresentationTrial)
+    throw new GradleException('Provider diagnostics require pinned System presentation.')
+if (slrSlsPresentationTrial && !fullPackRuntime)
+    throw new GradleException('The isolated SLS presentation trial requires the existing full pack.')
+if (slrAddonTrialEnabled && !fullPackRuntime)
+    throw new GradleException('SLR addon qualification requires the existing full pack.')
+// Include the selected content hashes in the disposable directories so a
+// changed upstream binary cannot accidentally reuse a different trial's world.
+def slrAddonTrialKey = slrAddonTrialEnabled ? slrAddonTrial + '-' + MessageDigest.getInstance('SHA-256')
+        .digest(slrAddonCandidates.collect { it.sha256 }.join(':').getBytes('UTF-8')).encodeHex().toString().substring(0, 24) : 'off'
 // Optional local diagnosis reuses selected real gallery scenarios. Its receipt
 // is deliberately not a complete client acceptance result.
 def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull
+def slrSystemRoutingOnly = providers.gradleProperty('slrSystemRoutingOnly').map { it.toBoolean() }.getOrElse(false)
+if (slrSystemRoutingOnly && (!fullPackRuntime || clientSmokeGallery != null || slrAddonTrialEnabled))
+    throw new GradleException('Focused native System routing requires the original full pack without other candidate trials.')
+def slrMonarchAuraOnly = providers.gradleProperty('slrMonarchAuraOnly').map { it.toBoolean() }.getOrElse(false)
+def slrMonarchAuraIdentityProperty = providers.gradleProperty('slrMonarchAuraIdentity')
+def slrMonarchAuraIdentity = slrMonarchAuraIdentityProperty.getOrElse('soul_warden')
+if (!(slrMonarchAuraIdentity in ['soul_warden', 'iron_body', 'plague', 'creation', 'void']) ||
+        slrMonarchAuraIdentityProperty.isPresent() && !slrMonarchAuraOnly)
+    throw new GradleException('An explicit Monarch Aura identity requires the focused fixture and one of its five registered identities.')
+if (slrMonarchAuraOnly && (!fullPackRuntime || !(slrAddonTrial in ['auras', 'both']) ||
+        clientSmokeGallery != null || slrSystemRoutingOnly || slrSlsPresentationTrial || hunterLifeDiagnostic ||
+        slrAddonTrial == 'both' && hunterLifeMcaPolicy != 'preserve-owned-population'))
+    throw new GradleException('Focused Monarch aura qualification requires exact Auras or combined providers and pinned presentation in its own disposable client.')
 if (clientSmokeGallery != null && clientSmokeGallery.trim().isEmpty()) {
     throw new GradleException('clientSmokeGallery requires one or more exact gallery ability IDs.')
 }
@@ -46,6 +212,8 @@ if (!(shaderSmokeMode in ['baseline','iris-off','complementary','photon'])) {
     throw new GradleException('Unknown isolated shader smoke mode.')
 }
 def shaderTestRuntime = shaderSmokeMode != 'baseline'
+if (slrMonarchAuraOnly && shaderTestRuntime)
+    throw new GradleException('Focused Monarch aura qualification requires the original baseline renderer profile.')
 def activeShaderRole = shaderSmokeMode in ['complementary','photon'] ? shaderSmokeMode : null
 def shaderToggleSmoke = providers.gradleProperty('shaderToggleSmoke').map { it.toBoolean() }.getOrElse(false)
 if (shaderToggleSmoke && activeShaderRole == null) {
@@ -70,13 +238,40 @@ def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find 
 if (clientSmokeGallery != null && shaderTestRuntime) {
     throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
 }
-def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
+def smokeDirectory = slrMonarchAuraOnly ? 'slr-monarch-client-' + slrAddonTrialKey +
+        (slrMonarchAuraIdentity == 'soul_warden' ? '' : '-' + slrMonarchAuraIdentity) :
+        slrSystemRoutingOnly ? 'slr-routing-client-' + slrSystemPresentation : slrSlsPresentationTrial ? 'slr-system-client-' + slrAddonTrialKey :
+        slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
+smokeDirectory += hunterLifePolicySuffix
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
-// Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
+// Local diagnostic profile; release evidence still requires the complete native suites.
+def intelligenceOnly = providers.gradleProperty('intelligenceOnly').map { it.toBoolean() }.getOrElse(false)
+// Separate opt-in fixture. Never modifies the managed pack or its delivery pins.
+def foodRuntime = providers.gradleProperty('foodRuntime').map { it.toBoolean() }.getOrElse(false)
+// Dedicated food CI can exercise every food regression without loading the
+// unrelated native suites. This is independent of optional food-mod presence.
+def foodTestsOnly = providers.gradleProperty('foodTestsOnly').map { it.toBoolean() }.getOrElse(false)
+def currencyRuntime = providers.gradleProperty('currencyRuntime').map { it.toBoolean() }.getOrElse(false)
+def currencyTestsOnly = providers.gradleProperty('currencyTestsOnly').map { it.toBoolean() }.getOrElse(false)
+def focusedEconomyTests = foodTestsOnly || currencyTestsOnly
+def foodHeap = providers.gradleProperty('foodHeap').getOrElse('2G')
+if (!(foodHeap ==~ /[1-9][0-9]*[mMgG]/)) throw new GradleException('Invalid food fixture heap size.')
+def foodLock = new JsonSlurper().parse(file('food-test.lock.json'))
+if (foodLock.schema != 1 || foodLock.integrationAllowed != false ||
+        foodLock.purpose != 'isolated-food-development-only' || foodLock.minecraft != minecraft_version ||
+        foodLock.neoforge != neo_version) throw new GradleException('Invalid isolated food fixture lock.')
+def foodMods = foodRuntime ? foodLock.mods : []
+// The exact currency test pin must match the reviewed runtime dependency.
+def currencyLock = new JsonSlurper().parse(file('currency-test.lock.json'))
+if (currencyLock.schema != 1 || currencyLock.integrationAllowed != false ||
+        currencyLock.purpose != 'isolated-currency-development-only' || currencyLock.minecraft != minecraft_version ||
+        currencyLock.neoforge != neo_version) throw new GradleException('Invalid isolated currency fixture lock.')
+// Retain the independently checked read-only currency trial. Loading the
+// reviewed production pin is controlled separately by currencyRuntime.
 def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
 def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
 def currencyHash = providers.gradleProperty('currencyCandidateSha256').getOrElse('')
@@ -96,9 +291,6 @@ if (taczCandidate != null && (taczCandidate.name != 'tacz-neoforge-1.21.1-1.2.0-
     throw new GradleException('TaCZ trial requires the selected 1.21.1-1.2.0-hotfix candidate and a SHA-256 digest.')
 }
 if (currencyCandidate && taczCandidate != null) throw new GradleException('Keep the two optional runtime trials isolated.')
-def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
-        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
-        (withoutSociety ? 'gametest-without-society' : 'gametest-world')
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -121,6 +313,9 @@ def cityFacilityReopen = providers.gradleProperty('cityFacilityReopen').map { it
 if (cityFacilityReopen && !cityFacilityProof) throw new GradleException('Facility reopen requires the same explicit facility proof profile.')
 if (cityFacilityProof && !cityProviderPreviewEnabled) throw new GradleException('Facility proof requires the isolated city provider profile.')
 if (cityArchitectureEnabled && !cityProviderPreviewEnabled) throw new GradleException('Original city architecture requires the isolated city provider profile.')
+def cityProviderPackaged = providers.gradleProperty('cityProviderPackaged').map { it.toBoolean() }.getOrElse(false)
+if (cityProviderPackaged && cityProviderPreviewEnabled)
+    throw new GradleException('Select the packaged or loose city provider profile explicitly; they cannot be combined.')
 
 // Explicit isolated GPL terrain candidate; never replaces the ordinary locked dependency.
 def cityTerrainPath = providers.gradleProperty('cityTerrainJar').getOrNull()
@@ -166,20 +361,67 @@ if (cityTerrainCandidate != null) {
             throw new GradleException('City terrain candidate lacks the exact original/modified source identity.')
     }
 }
-def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
-        (cityRuntime ? '-cities' : '-no-cities') +
-        (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings-' + cityFurnishingsPalette : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz') + (cityDevelopmentCompatibilityProof ? '-development-compatibility' : '')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
 }
+// Loading Lightman is independent of choosing a world's monetary authority.
+// Baseline Phase 4 tests retain their original native wallet. Focused tests
+// explicitly create disposable Credits worlds; no existing world is migrated.
+def currencyBackend = providers.gradleProperty('currencyBackend').getOrElse(
+        currencyTestsOnly ? 'lightmanscurrency' : foodTestsOnly ? 'builtin' : 'preserve')
+if (!(currencyBackend in ['preserve', 'legacy', 'builtin', 'lightmanscurrency']))
+    throw new GradleException('Unknown currencyBackend test selection.')
+if (currencyBackend == 'lightmanscurrency' && !currencyRuntime)
+    throw new GradleException('The explicit bank backend requires -PcurrencyRuntime=true.')
+def phase4CurrencyTests = currencyTestsOnly && fullPackRuntime && cityRuntime && transportRuntime && !withoutSociety
+// Explicit candidate trials keep their established disposable worlds separate
+// from the focused food/Credits fixtures and the unchanged baseline worlds.
+if ((currencyCandidate || taczCandidate != null) &&
+        (foodRuntime || foodTestsOnly || currencyRuntime || currencyTestsOnly))
+    throw new GradleException('Keep optional candidate trials separate from food and currency runtime fixtures.')
+if (intelligenceOnly && (focusedEconomyTests || currencyCandidate || taczCandidate != null))
+    throw new GradleException('Keep the focused intelligence profile separate from economy and optional candidate fixtures.')
+if ((slrAddonTrialEnabled || slrSlsPresentationTrial || slrSystemRoutingOnly) && (withoutSociety || intelligenceOnly || cityRuntime || cityProviderPreviewEnabled || transportRuntime || foodRuntime || foodTestsOnly ||
+        currencyRuntime || currencyTestsOnly || currencyCandidate || taczCandidate != null ||
+        shaderTestRuntime || clientSmokeGallery != null || currencyBackend != 'preserve'))
+    throw new GradleException('First qualify SLR addons against the unchanged full pack, separately from other experimental runtimes.')
+def gameTestDirectory = slrAddonTrialEnabled ? 'slr-addon-gametest-' + slrAddonTrialKey + hunterLifePolicySuffix : intelligenceOnly ? (withoutSociety ? 'intelligence-without-society' : 'intelligence-world') : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
+        currencyTestsOnly ? 'gametest-currency-world' : foodRuntime || foodTestsOnly ? 'gametest-food-world' :
+        currencyRuntime ? 'gametest-legacy-currency-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
+// NeoForge discovers compiled holders, so every selected runtime must retain
+// its own output directory, including absent mods and focused economy tests.
+def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
+        (cityRuntime ? '-cities' : '-no-cities') +
+        (transportRuntime ? '-transport' : '-no-transport') +
+        (withoutSociety ? '-no-society' : '-society') +
+        (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') +
+        (cityTerrainCandidate != null ? '-tellus-terrain' : '') +
+        (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') +
+        (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings-' + cityFurnishingsPalette : '') +
+        (cityFacilityProof ? '-facility-proof' : '') + (cityDevelopmentCompatibilityProof ? '-development-compatibility' : '') +
+        (foodRuntime ? '-food-mods' : '-no-food-mods') +
+        (currencyRuntime ? '-currency-mod' : '-no-currency-mod') + '-' + currencyBackend +
+        (currencyTestsOnly ? '-currency-tests' : foodTestsOnly ? '-food-tests' : '-baseline') +
+        (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz') +
+        (intelligenceOnly ? '-intelligence-only' : '') +
+        (slrAddonTrialEnabled ? '-slr-addon-' + slrAddonTrialKey + hunterLifePolicySuffix : '')
+def focusedClasses = 'gameTest-' + gameTestProfile
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
-    (fullPackRuntime || requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport') &&
+    (fullPackRuntime || it.projectID != null && requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport' || currencyRuntime && it.runtimeGroup == 'currency' || foodRuntime && it.runtimeGroup == 'food') &&
             (it.runtimeGroup != 'cities' || cityRuntime) &&
             (it.runtimeGroup != 'transport' || transportRuntime) &&
+            (it.runtimeGroup != 'currency' || currencyRuntime) &&
+            (it.runtimeGroup != 'food' || foodRuntime) &&
             !(withoutSociety && it.projectID == 1686831)
+}
+def fixtureFoodMods = foodMods.findAll { food -> !runtimeMods.any { it.filename == food.filename } }
+foodMods.each { food ->
+    def reviewed = allMods.find { it.runtimeGroup == 'food' && it.modId == food.modId }
+    if (reviewed == null || ['filename', 'url', 'sha256', 'size', 'side', 'modId', 'modVersion'].any { reviewed[it] != food[it] })
+        throw new GradleException('The food fixture and reviewed runtime artifact must match exactly: ' + food.modId)
 }
 def slr = lockedPack.mods.find { it.projectID == 1003429 }
 def epicFight = allMods.find { it.projectID == 405076 }
@@ -206,10 +448,18 @@ def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null &
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
+def cityParkingProfiles = [prepared: 'CityParkingPreparedCut', economics: 'CityParkingEconomicsCut',
+                           recovered: 'CityParkingNative', reopen: 'CityParkingNativeReopen']
+def cityParkingPackagedProfile = 'pack-cities-transport-society-city-provider-packaged-no-food-mods-no-currency-mod-preserve-baseline-no-tacz'
+def cityParkingPackagedProfiles = [prepared: 'CityParkingPackagedPreparedCut', economics: 'CityParkingPackagedEconomicsCut',
+                                  recovered: 'CityParkingPackagedNative', reopen: 'CityParkingPackagedNativeReopen']
 
 if (cityProviderPreviewEnabled) runtimeMods = runtimeMods.findAll { it.projectID != 269024 }
 
 def parCool = allMods.find { it.projectID == 482378 }
+def lightmanCurrency = allMods.find { it.projectID == 472521 }
+if (lightmanCurrency == null || ['filename', 'url', 'sha256', 'size', 'side'].any { lightmanCurrency[it] != currencyLock.mods[0][it] })
+    throw new GradleException('The currency fixture and reviewed runtime artifact must match exactly.')
 if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == null || lostCities == null || parCool == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
     throw new GradleException('The addon and pack.lock.json must target the same Minecraft, NeoForge and SLR versions.')
 }
@@ -241,11 +491,29 @@ sourceSets {
         java.srcDir 'src/nativeTestSupport/java'
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
         output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
+        if (focusedEconomyTests) {
+            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java'
+            if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
+            // A separate output prevents a prior full-suite compile from
+            // leaving discoverable non-food test classes on this runtime path.
+            output.resourcesDir = layout.buildDirectory.dir('resources/' + focusedClasses).get().asFile
+        } else {
+            java.exclude '**/Food*GameTests.java', '**/Credits*GameTests.java'
+        }
+        if (!phase4CurrencyTests) java.exclude '**/CreditsPhase4GameTests.java'
+        if (!currencyRuntime || focusedEconomyTests || withoutSociety || !(currencyBackend in ['preserve', 'legacy']))
+            java.exclude '**/LegacyCurrency*GameTests.java'
+        if (intelligenceOnly) java.exclude { details ->
+            details.name.endsWith('GameTests.java') && !details.name.endsWith('IntelligenceGameTests.java')
+        }
+        // The passive NPC trace references its original fixture, which these profiles omit.
+        if (withoutSociety || intelligenceOnly) java.exclude '**/NpcNativeMotionObservation.java'
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
+            java.exclude '**/NativeTransportDriverVisibilityGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
             java.exclude '**/NativeTransportDispatchGameTests.java'
             java.exclude '**/NativeTransportWorldEventGameTests.java'
@@ -266,7 +534,11 @@ sourceSets {
         // sources yet; combined trees must compile and execute the fixture.
         if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
             java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
-        if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
+        if (!transportRuntime) {
+            java.exclude '**/NativeTransport*GameTests.java'
+            // The destruction-road probe shares the genuine transport fixture.
+            java.exclude '**/NativeSocietyDestructionRoadGameTests.java'
+        }
         if (!cityProviderPreviewEnabled) {
             java.exclude '**/NativeTransportLayeredRoadsGameTests.java'
             java.exclude '**/CityProviderNativeProbe.java'
@@ -305,6 +577,20 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    cityRoadTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+    cityParkingTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+    // The original fixture remains the only loose mod in this optional runtime.
+    // Production classes and the provider enter solely through their actual JARs.
+    cityParkingPackagedRuntime {
+        java.srcDirs = []
+        resources.srcDirs = []
+    }
     clientTest {
         java.srcDir 'src/testSupport/java'
         java.srcDir 'src/nativeTestSupport/java'
@@ -325,6 +611,29 @@ if (cityProviderPreviewEnabled) {
     sourceSets.cityProviderTest.runtimeClasspath += sourceSets.cityProvider.output
 }
 
+if (focusedEconomyTests) {
+    tasks.named('compileGameTestJava', JavaCompile).configure {
+        destinationDirectory.set(layout.buildDirectory.dir('classes/java/' + focusedClasses))
+    }
+    sourceSets.gameTest.output.classesDirs.setFrom(layout.buildDirectory.dir('classes/java/' + focusedClasses))
+    sourceSets.gameTest.output.classesDirs.builtBy(tasks.named('compileGameTestJava'))
+}
+tasks.named('processGameTestResources', ProcessResources).configure {
+    inputs.property 'foodTestsOnly', foodTestsOnly
+    inputs.property 'currencyTestsOnly', currencyTestsOnly
+    if (focusedEconomyTests) {
+        // The focused source set intentionally omits unrelated test-only
+        // instrumentation. Keep every declared test mixin config valid and empty;
+        // production mod mixins are untouched.
+        doLast {
+            fileTree(sourceSets.gameTest.output.resourcesDir).matching { include '*.mixins.json' }.files.each { config ->
+                def document = new JsonSlurper().parse(config)
+                ['mixins', 'client', 'server'].each { side -> if (document.containsKey(side)) document[side] = [] }
+                config.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(document)) + '\n'
+            }
+        }
+    }
+}
 configurations {
     localRuntime
     cityArchitectureImplementation.extendsFrom implementation
@@ -338,6 +647,14 @@ configurations {
     cityProviderTestImplementation.extendsFrom implementation
     cityProviderTestCompileOnly.extendsFrom compileOnly
     cityProviderTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    cityRoadTestImplementation.extendsFrom implementation
+    cityRoadTestCompileOnly.extendsFrom compileOnly
+    cityRoadTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    cityParkingTestImplementation.extendsFrom implementation
+    cityParkingTestCompileOnly.extendsFrom compileOnly
+    cityParkingTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    cityParkingPackagedRuntimeImplementation.extendsFrom implementation
+    cityParkingPackagedRuntimeRuntimeOnly.extendsFrom runtimeOnly
     runtimeClasspath.extendsFrom localRuntime
     gameTestImplementation.extendsFrom implementation
     gameTestCompileOnly.extendsFrom compileOnly
@@ -346,6 +663,8 @@ configurations {
     clientTestCompileOnly.extendsFrom compileOnly
     clientTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
 }
+sourceSets.cityParkingPackagedRuntime.runtimeClasspath = files(sourceSets.cityParkingTest.output) +
+        configurations.cityParkingPackagedRuntimeRuntimeClasspath
 
 tasks.named('processGameTestResources').configure { destinationDir = sourceSets.gameTest.output.resourcesDir }
 
@@ -376,6 +695,17 @@ wukongProvider.tasks.named('sourcesJar').configure { dependsOn prepareWukongProv
 def wukongRuntimeJar = wukongProvider.tasks.named('jar', Jar)
 def wukongSourcesJar = wukongProvider.tasks.named('sourcesJar', Jar)
 
+// Configure only this caller's disposable test environment. The reviewed
+// standalone staff rebuild kit and all native compilation inputs stay intact.
+wukongProvider.tasks.named('prepareClientSmokeEnvironment').configure {
+    doLast {
+        def directory = wukongProvider.layout.buildDirectory.dir('client-test-world').get().asFile
+        def earlyDisplayConfig = new File(directory, 'config/fml.toml')
+        earlyDisplayConfig.parentFile.mkdirs()
+        earlyDisplayConfig.setText('earlyWindowControl = false\n', 'UTF-8')
+    }
+}
+
 neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
@@ -383,6 +713,9 @@ neoForge {
     addModdingDependenciesTo sourceSets.cityArchitecture
     addModdingDependenciesTo sourceSets.cityFurnitureRooms
     addModdingDependenciesTo sourceSets.cityProviderTest
+    addModdingDependenciesTo sourceSets.cityRoadTest
+    addModdingDependenciesTo sourceSets.cityParkingTest
+    addModdingDependenciesTo sourceSets.cityParkingPackagedRuntime
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
     // Keep the ordinary JUnit runner; only add the pinned mapped dependencies.
@@ -406,6 +739,12 @@ neoForge {
         }
         huntersgates_city_preview {
             sourceSet sourceSets.cityProviderTest
+        }
+        huntersgates_city_road_test {
+            sourceSet sourceSets.cityRoadTest
+        }
+        huntersgates_city_parking_test {
+            sourceSet sourceSets.cityParkingTest
         }
         huntersgates_client_test {
             sourceSet sourceSets.clientTest
@@ -491,6 +830,48 @@ neoForge {
             systemProperty 'huntersgates.cityCivilizationReopen', cityCivilizationReopen.toString()
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
+        ['fresh', 'reopen'].each { phase ->
+            register(phase == 'fresh' ? 'cityRoadNative' : 'cityRoadNativeReopen') {
+                server()
+                sourceSet = sourceSets.cityRoadTest
+                loadedMods = [mods.huntersgates, mods.huntersgates_city_road_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx4096m'
+                gameDirectory = layout.buildDirectory.dir('city-road-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.cityRoadNativePhase', phase
+                systemProperty 'huntersgates.cityRoadNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
+        }
+        cityParkingProfiles.each { phase, suffix ->
+            register(suffix.uncapitalize()) {
+                server()
+                sourceSet = sourceSets.cityParkingTest
+                loadedMods = [mods.huntersgates, mods.huntersgates_city_parking_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx4096m'
+                gameDirectory = layout.buildDirectory.dir('city-parking-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.cityParkingNativePhase', phase == 'reopen' ? 'reopen' : 'fresh'
+                systemProperty 'huntersgates.cityParkingCommissionPhase', phase == 'reopen' ? 'none' : phase
+                systemProperty 'huntersgates.cityParkingNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
+        }
+        cityParkingPackagedProfiles.each { phase, suffix ->
+            register(suffix.uncapitalize()) {
+                server()
+                sourceSet = sourceSets.cityParkingPackagedRuntime
+                loadedMods = [mods.huntersgates_city_parking_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx4096m'
+                gameDirectory = layout.buildDirectory.dir('city-parking-packaged-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.cityParkingNativePhase', phase == 'reopen' ? 'reopen' : 'fresh'
+                systemProperty 'huntersgates.cityParkingCommissionPhase', phase == 'reopen' ? 'none' : phase
+                systemProperty 'huntersgates.cityParkingRuntimeProfile', cityParkingPackagedProfile
+                systemProperty 'huntersgates.cityParkingNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
+        }
         cityTerrainNative {
             server()
             sourceSet = sourceSets.gameTest
@@ -507,9 +888,17 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.roadHandlingSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
+            systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
+            systemProperty 'huntersgates.foodTestsOnly', foodTestsOnly.toString()
+            systemProperty 'huntersgates.currencyRuntime', currencyRuntime.toString()
+            systemProperty 'huntersgates.currencyTestsOnly', currencyTestsOnly.toString()
+            systemProperty 'huntersgates.phase4CurrencyTests', phase4CurrencyTests.toString()
             systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
-            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
+            systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
+            systemProperty 'huntersgates.hunterLifeMcaPolicy', hunterLifeMcaPolicy
+            gameDirectory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         }
         godAcquisitionGameTest {
             type = 'gameTestServer'
@@ -553,12 +942,29 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.developmentRestart', 'true'
         }
+        municipalRestart {
+            // Normal dedicated Main retains level.dat, native block entities and saved owners.
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir('municipal-restart/unused-direct-launch').get().asFile
+            systemProperty 'neoforge.enableGameTest', 'true'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.municipalRestart', 'true'
+        }
         clientSmoke {
             client()
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
             gameDirectory = layout.buildDirectory.dir(smokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            systemProperty 'huntersgates.slrAddonRuntimeProof', slrAddonRuntimeProof
+            systemProperty 'huntersgates.slrSystemPresentation', slrSystemPresentation
+            systemProperty 'huntersgates.hunterLifeMcaPolicy', hunterLifeMcaPolicy
+            systemProperty 'huntersgates.slrSystemRoutingOnly', slrSystemRoutingOnly.toString()
+            systemProperty 'huntersgates.slrMonarchAuraOnly', slrMonarchAuraOnly.toString()
+            systemProperty 'huntersgates.slrMonarchAuraIdentity', slrMonarchAuraIdentity
             if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
@@ -568,6 +974,26 @@ neoForge {
                 systemProperty 'huntersgates.shaderSmokeSize', selectedShader.size.toString()
             }
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
+        }
+        foodClientSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('food-client-test-world').get().asFile
+            systemProperty 'huntersgates.foodSmoke', 'true'
+            systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
+            systemProperty 'huntersgates.currencyRuntime', currencyRuntime.toString()
+            programArguments.addAll('--username', 'HG_Food_Test', '--width', '960', '--height', '540')
+        }
+        npcLocomotionSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('npc-locomotion-world').get().asFile
+            systemProperty 'huntersgates.npcLocomotionSmoke', 'true'
+            systemProperty 'huntersgates.npcLocomotionSource', providers.gradleProperty('npcLocomotionSource')
+                    .getOrElse(providers.environmentVariable('GITHUB_SHA').getOrElse('local'))
+            programArguments.addAll('--username', 'HG_Npc_Test', '--width', '1280', '--height', '720')
         }
         cityClientSmoke {
             client()
@@ -648,13 +1074,14 @@ neoForge {
             }
         }
         configureEach {
-            if (cityProviderPreviewEnabled) loadedMods.add(mods.huntersgates_city_provider)
+            if (cityProviderPreviewEnabled && !name.startsWith('cityParkingPackaged')) loadedMods.add(mods.huntersgates_city_provider)
             if (cityArchitectureEnabled) loadedMods.add(mods.huntersgates_city_architecture)
             if (cityFurnishingsPalette == 'neutral_2') {
                 loadedMods.add(mods.huntersgates_city_furniture_rooms)
                 systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
             }
             logLevel = org.slf4j.event.Level.INFO
+            if ((foodRuntime || currencyTestsOnly) && !(cityRuntime && transportRuntime)) jvmArguments.addAll('-Xmx' + foodHeap, '-XX:ActiveProcessorCount=2')
         }
     }
 }
@@ -664,6 +1091,8 @@ dependencies {
     cityProviderCompileOnly files(providerFiles)
     cityFurnitureRoomsCompileOnly files(providerFiles)
     cityProviderTestCompileOnly files(providerFiles)
+    cityRoadTestCompileOnly files(providerFiles)
+    cityParkingTestCompileOnly files(providerFiles)
     if (cityProviderPreviewEnabled) localRuntime files(providerFiles)
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
@@ -676,8 +1105,19 @@ dependencies {
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
     if(currencyCandidate) localRuntime files(currencyFile)
     if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
+    // The trial never enters localRuntime, compileOnly or the distributed JAR.
+    slrAddonCandidates.each { candidate ->
+        gameTestRuntimeOnly files(candidate.artifact)
+        clientTestRuntimeOnly files(candidate.artifact)
+    }
     localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
+    // Deliberately independent of localRuntime: its external Wukong JAR must
+    // not compete with the original nested provider in the packaged core.
+    cityParkingPackagedRuntimeRuntimeOnly files(runtimeMods.findAll { it.projectID != 269024 }.collect { file(".runtime-libs/${it.filename}") })
+    cityParkingPackagedRuntimeRuntimeOnly files(providerPins.collect { file(".runtime-libs/${it.filename}") })
     shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
+    fixtureFoodMods.each { mod -> localRuntime files(".food-test-libs/${mod.filename}") }
+    compileOnly files(".runtime-libs/${lightmanCurrency.filename}")
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -688,12 +1128,37 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
+        slrAddonCandidates.each { candidate ->
+            def artifact = candidate.artifact
+            if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath()) ||
+                    artifact.length() == 0 || artifact.length() > 32L * 1024L * 1024L || artifact.length() != candidate.size)
+                throw new GradleException("Missing, unsafe or oversized SLR trial artifact: ${candidate.role}.")
+            def digest = MessageDigest.getInstance('SHA-256')
+            artifact.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+            }
+            if (digest.digest().encodeHex().toString() != candidate.sha256)
+                throw new GradleException("SLR addon trial integrity mismatch: ${candidate.role}.")
+            // Check that it really is a NeoForge mod archive before launch.
+            new java.util.zip.ZipFile(artifact).withCloseable { zip ->
+                if (zip.getEntry('META-INF/neoforge.mods.toml') == null)
+                    throw new GradleException("Missing NeoForge metadata: ${candidate.role}.")
+            }
+        }
         if(currencyCandidate){
             if(!currencyFile.isFile()||MessageDigest.getInstance('SHA-256').digest(currencyFile.bytes).encodeHex().toString()!=currencyHash
                     ||MessageDigest.getInstance('SHA-1').digest(currencyFile.bytes).encodeHex().toString()!='bb16d428902b6d83c5203e9cf50984ef4b9f769a')
                 throw new GradleException('Isolated LC candidate integrity mismatch.')
         }
-        (runtimeMods + [hunterSociety, slrDungeons, lostCities, parCool] + transportMods).unique { it.projectID }.each { mod ->
+        fixtureFoodMods.each { mod ->
+            def artifact = file(".food-test-libs/${mod.filename}")
+            if (!artifact.isFile() || artifact.length() != mod.size ||
+                    MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != mod.sha256)
+                throw new GradleException("Isolated food artifact missing or changed: ${mod.filename}. Run tools/prepare_food_test.py.")
+        }
+        (runtimeMods + [hunterSociety, slrDungeons, lostCities, parCool, lightmanCurrency] + transportMods).unique { dependencyIdentity(it) }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
                 throw new GradleException("Missing ${mod.filename}. Run python tools/fetch_addon_dependencies.py" +
@@ -753,15 +1218,59 @@ def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
     }
 }
 
+def prepareCurrencyEnvironment = { File directory, String selectedBackend = currencyBackend ->
+    if (currencyRuntime) {
+        def manifest = new JsonSlurper().parse(file('currency-config/manifest.json'))
+        if (manifest.schema != 1 || manifest.modId != 'lightmanscurrency' || manifest.modVersion != '1.21-2.3.0.6'
+                || manifest.backendSelection != 'preserve-saved-world-authority'
+                || (manifest.files.keySet() as Set) != (['config/lightmanscurrency-common.txt',
+                    'config/lightmanscurrency-server.txt', 'config/lightmanscurrency/MasterCoinList.json'] as Set))
+            throw new GradleException('Invalid production currency configuration manifest.')
+        manifest.files.each { name, hash ->
+            def source = file('currency-config/' + name)
+            if (!source.isFile() || MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString() != hash)
+                throw new GradleException('Currency configuration hash mismatch: ' + name)
+            def target = directory.toPath().resolve(name).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Currency configuration escaped test directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+    def selection = new File(directory, 'defaultconfigs/huntersgates-currency-server.toml')
+    selection.parentFile.mkdirs()
+    selection.text = '# Explicit disposable test selection; production preserves saved world authority.\n[worldCurrency]\nbackend = "' + selectedBackend + '"\n'
+}
+
+def prepareMcaTrialPolicy = { File directory ->
+    def source = System.getenv('GITHUB_SHA') ?: ''
+    if (!(source ==~ /[a-f0-9]{40}/)) throw new GradleException('MCA policy evidence requires the exact source commit in GITHUB_SHA.')
+    def mca = slrAddonCandidates.findAll { it.modIds == ['mca'] }
+    if (mca.size() != 1) throw new GradleException('MCA policy requires its one reviewed loaded archive.')
+    directory.parentFile.mkdirs()
+    // Refuse existing directories: retain original failed worlds and evidence.
+    providers.exec {
+        workingDir rootProject.projectDir.parentFile
+        commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                'tools/prepare_hunterlife_mca_policy.py', '--policy', hunterLifeMcaPolicy,
+                '--directory', directory.absolutePath, '--source-commit', source,
+                '--mca-jar', mca[0].artifact.absolutePath
+    }.result.get().assertNormalExitValue()
+}
+
 def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
     dependsOn verifyTaczCandidate
     doLast {
-        def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
-        directory.mkdirs()
+        def directory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
+        if (hunterLifeMcaPolicy != 'off') {
+            prepareMcaTrialPolicy(directory)
+        } else directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
+        new File(directory, 'food-runtime.json').delete()
+        new File(directory, 'currency-runtime.json').delete()
+        new File(directory, 'legacy-currency-runtime.json').delete()
         new File(directory, 'family-evidence.json').delete()
         delete new File(directory, 'terrain-evidence')
         new File(directory, 'server.properties').text =
@@ -778,11 +1287,25 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
                 target.toFile().bytes = source.bytes
             }
         }
+        prepareCurrencyEnvironment(directory)
     }
 }
 
 tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
+    if (slrAddonTrialEnabled) dependsOn verifyPinnedDependencies
+}
+// Only these two existing disposable runners are authorized to load trial
+// dependencies; no normal client, server, specialized world or release run.
+if (slrAddonTrialEnabled || slrSlsPresentationTrial || slrSystemRoutingOnly) {
+    // Reject unauthorized run tasks before their preparation tasks can touch
+    // any unrelated test directory.
+    gradle.taskGraph.whenReady { graph ->
+        def allowed = hunterLifeDiagnostic || hunterLifeMcaPolicy == 'preserve-hg-owners' ? ['runGameTestServer'] :
+                (slrSystemRoutingOnly || slrMonarchAuraOnly || slrSlsPresentationTrial && !slrAddonTrialEnabled) ? ['runClientSmoke'] : ['runGameTestServer', 'runClientSmoke']
+        if (graph.allTasks.any { it.project == project && it.name.startsWith('run') && !(it.name in allowed) })
+            throw new GradleException('SLR addon/presentation trial supports only its disposable test launchers.')
+    }
 }
 
 def prepareGodAcquisitionEnvironment = tasks.register('prepareGodAcquisitionEnvironment') {
@@ -963,7 +1486,12 @@ tasks.register('prepareWorkshopRestartEnvironment') {
         sources.addAll(sourceSets.main.allSource.files)
         sources.addAll(sourceSets.gameTest.allSource.files)
         sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
-                       file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py')])
+                       file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py'),
+                       file('../tools/run_monster_save_migration.py'), file('../tools/verify_monster_save_migration.py'),
+                       file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
+                       file('../tools/world_backup.py'), file('../tests/test_monster_save_migration.py'),
+                       file('../.github/workflows/legacy-save-migration.yml')])
+        sources.addAll(fileTree('src/test/resources/com/huntersandgates/monster/legacy-intelligence').files)
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
             output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
@@ -1008,7 +1536,7 @@ tasks.register('prepareDevelopmentRestartEnvironment') {
     doLast {
         if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null
                 || cityProviderPreviewEnabled || cityTerrainCandidate != null || cityCivilizationEnabled || cityConstructionEnabled
-                || gameTestProfile != 'pack-cities-transport-society-legacy-city-provider-no-tacz')
+                || gameTestProfile != 'pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz')
             throw new GradleException('Development restart requires the pinned legacy-provider Society, city and transport profile without preview, terrain or construction overrides.')
         def directory = layout.buildDirectory.dir('development-restart').get().asFile
         def template = new File(directory, 'template')
@@ -1089,6 +1617,95 @@ tasks.register('prepareDevelopmentRestartEnvironment') {
     }
 }
 
+tasks.register('prepareMunicipalRestartEnvironment') {
+    group = 'verification'
+    description = 'Prepares exact-source inputs for the finite-utility dedicated native restart host; never removes a retained world.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes'),
+              tasks.named('prepareMunicipalRestartRun')
+    doLast {
+        if (!fullPackRuntime || cityRuntime || transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null
+                || cityProviderPreviewEnabled || cityTerrainCandidate != null || cityCivilizationEnabled || cityConstructionEnabled
+                || gameTestProfile != 'pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz')
+            throw new GradleException('Municipal restart requires the pinned Society component profile without city, transport, preview, terrain or construction overrides.')
+        def directory = layout.buildDirectory.dir('municipal-restart').get().asFile
+        def template = new File(directory, 'template')
+        // Only the reproducible launch template is refreshed. Case directories
+        // are created by the host with new UUIDs and reused unchanged for resume.
+        delete template
+        template.mkdirs()
+        new File(template, 'eula.txt').text = 'eula=true\n'
+        new File(template, 'server.properties').text =
+                'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                'level-name=native-world\nlevel-seed=707\nlevel-type=minecraft:flat\n' +
+                'generate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\n' +
+                // Native SLR HunterEntity is a TamableAnimal. Disabling
+                // animals makes vanilla discard the original worker on tick.
+                // doMobSpawning=false in the fixture limits natural spawns.
+                'spawn-monsters=false\nspawn-animals=true\nspawn-npcs=true\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = template.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(template.toPath())) throw new GradleException('Pack override escapes restart template.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def root = projectDir.parentFile.toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String, String>()
+            inputs.findAll { it.isFile() }.each { input ->
+                def path = input.toPath().toAbsolutePath().normalize()
+                if (!path.startsWith(root)) throw new GradleException('Restart manifest input escaped repository.')
+                result[root.relativize(path).toString().replace('\\', '/')] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            result
+        }
+        def sources = new LinkedHashSet<File>()
+        sources.addAll(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                       file('../tools/run_development_restart.py'), file('../tools/verify_development_restart.py'),
+                       file('../tools/run_municipal_restart.py'), file('../tools/verify_municipal_restart.py'),
+                       file('../tests/test_municipal_restart_evidence.py')])
+        def compiled = new LinkedHashSet<File>()
+        [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
+            output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
+        }
+        def natives = runtimeMods.collect { mod ->
+            def path = file(".runtime-libs/${mod.filename}")
+            if (!path.isFile()) throw new GradleException("Missing pinned restart dependency: ${mod.filename}")
+            def digest = MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString()
+            if (digest != mod.sha256) throw new GradleException("Changed pinned restart dependency: ${mod.filename}")
+            [name: mod.filename, sha256: digest]
+        }
+        // ModDev adds these at JavaExec execution time; the generated VM and
+        // program argument files alone omit the run-owned classpath/mod roots.
+        def nativeRun = tasks.named('runMunicipalRestart').get()
+        def runClasspath = new LinkedHashSet<File>(nativeRun.classpath.files)
+        runClasspath.addAll(nativeRun.classpathProvider.files)
+        def providerArguments = nativeRun.jvmArgumentProviders.collectMany { provider -> provider.asArguments().toList() }
+        def modFolders = providerArguments.findAll { it.startsWith('-Dfml.modFolders=') }
+        if (modFolders.size() != 1 || runClasspath.isEmpty())
+            throw new GradleException('ModDev did not expose one exact native run classpath and mod-folder authority.')
+        def nativeVm = layout.buildDirectory.file('moddev/municipalRestartRunVmArgs.txt').get().asFile
+        def nativeProgram = layout.buildDirectory.file('moddev/municipalRestartRunProgramArgs.txt').get().asFile
+        def launch = [main_class: nativeRun.mainClass.get(),
+                      classpath: runClasspath.collect { it.toPath().toAbsolutePath().normalize().toString() },
+                      jvm_provider_arguments: providerArguments,
+                      mod_classes: modFolders.first().substring('-Dfml.modFolders='.length()),
+                      vm_file: nativeVm.toPath().toAbsolutePath().normalize().toString(),
+                      program_file: nativeProgram.toPath().toAbsolutePath().normalize().toString(),
+                      argument_files_sha256: hashes([nativeVm, nativeProgram])]
+        def manifest = [schema: 1, runtime_profile: gameTestProfile, runtime_mods: natives,
+                        source_files: hashes(sources), compiled_files: hashes(compiled), launch: launch]
+        new File(directory, 'prepared-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+
 // The environment packs are generated outside the real Prism profile. Only
 // the isolated run receives these files; the client test enables/disables them.
 def generateClientCityPacks = tasks.register('generateClientCityPacks', Exec) {
@@ -1116,7 +1733,7 @@ def generateClientSlrArtPack = tasks.register('generateClientSlrArtPack', Exec) 
     dependsOn verifyPinnedDependencies
     workingDir rootProject.projectDir.parentFile
     inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
-            file('../pack.lock.json'), file('dependencies.lock.json')
+            file('../tools/packlib.py'), file('../pack.lock.json'), file('dependencies.lock.json')
     inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
     outputs.dir layout.buildDirectory.dir('slr-art-fixture')
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
@@ -1142,7 +1759,8 @@ def generateClientCombatArtPacks = tasks.register('generateClientCombatArtPacks'
     dependsOn verifyPinnedDependencies
     workingDir rootProject.projectDir.parentFile
     inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
-            file('../visuals/generate_combat_compat_packs.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+            file('../visuals/generate_combat_compat_packs.py'), file('../tools/packlib.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
     inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
     outputs.dir layout.buildDirectory.dir('combat-art-fixture')
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
@@ -1169,8 +1787,22 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
         def directory = layout.buildDirectory.dir(smokeDirectory).get().asFile
-        delete directory
-        directory.mkdirs()
+        if (slrMonarchAuraOnly && java.nio.file.Files.exists(directory.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
+            throw new GradleException('Focused Monarch aura qualification requires a NEW disposable client directory; preserve the original run before retrying.')
+        if (hunterLifeMcaPolicy != 'off') {
+            prepareMcaTrialPolicy(directory)
+        } else {
+            delete directory
+            directory.mkdirs()
+        }
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
+        // The disposable native client owns its real render window. The
+        // optional mod-loading preview can encounter an unavailable union
+        // filesystem before Minecraft starts and leave that preview hung.
+        def earlyDisplayConfig = new File(directory, 'config/fml.toml')
+        earlyDisplayConfig.parentFile.mkdirs()
+        def earlyDisplayLines = earlyDisplayConfig.exists() ? earlyDisplayConfig.readLines('UTF-8').findAll { !it.trim().startsWith('earlyWindowControl') } : []
+        earlyDisplayConfig.setText(earlyDisplayLines.join('\n') + '\nearlyWindowControl = false\n', 'UTF-8')
         copy {
             from layout.buildDirectory.dir('city-pack-fixture')
             include 'HG-City-Architecture.zip', 'HG-City-Roads.zip'
@@ -1215,6 +1847,18 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
         }
+        if (slrSlsPresentationTrial) {
+            // The hash-checked managed override was copied above. Change only
+            // one documented presentation option in this disposable client.
+            def config = new File(directory, 'config/slrdungeons-common.toml')
+            if (!config.isFile() || java.nio.file.Files.isSymbolicLink(config.toPath()))
+                throw new GradleException('Missing isolated Dungeon Expansion configuration.')
+            def original = config.getText('UTF-8')
+            def setting = /(?m)^([ \t]*replaceTheirSystem[ \t]*=[ \t]*)true([ \t]*)(?=\r?$)/
+            if ((original =~ setting).count != 1)
+                throw new GradleException('Expected exactly one pinned replaceTheirSystem=true setting.')
+            config.setText(original.replaceFirst(setting, '$1false$2'), 'UTF-8')
+        }
         if (shaderTestRuntime) {
             // These files exist only inside the disposable test directory.
             // Use the original reviewed shader ZIP and its default settings;
@@ -1253,6 +1897,7 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
 }
 
 tasks.named('runClientSmoke').configure {
+    if (slrAddonTrialEnabled) dependsOn verifyPinnedDependencies
     dependsOn prepareClientSmokeEnvironment
 }
 
@@ -1264,6 +1909,43 @@ def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
             'tools/family_content.py', 'generate', '--check'
 }
 
+def prepareFoodClientEnvironment = tasks.register('prepareFoodClientEnvironment') {
+    doLast {
+        if (!foodRuntime) throw new GradleException('Food client fixture requires -PfoodRuntime=true.')
+        def directory = layout.buildDirectory.dir('food-client-test-world').get().asFile
+        directory.mkdirs()
+        delete new File(directory, 'food-evidence')
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:6\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        prepareCurrencyEnvironment(directory)
+    }
+}
+tasks.named('runFoodClientSmoke').configure { dependsOn prepareFoodClientEnvironment }
+def prepareNpcLocomotionEnvironment = tasks.register('prepareNpcLocomotionEnvironment') {
+    group = 'verification'
+    description = 'Prepares an isolated rendered NPC locomotion fixture without changing launcher profiles.'
+    doLast {
+        if (!fullPackRuntime) throw new GradleException('NPC locomotion smoke requires -PfullPackRuntime=true.')
+        def directory = layout.buildDirectory.dir('npc-locomotion-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes NPC locomotion directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+
+tasks.named('runNpcLocomotionSmoke').configure {
+    dependsOn prepareNpcLocomotionEnvironment
+}
+
 def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {
     group = 'verification'
     description = 'Prepares only the isolated optional city-generation client fixture.'
@@ -1272,6 +1954,7 @@ def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') 
         def directory = layout.buildDirectory.dir('city-test-world').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
         lockedPack.overrides.each { name, expectedHash ->
             if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1297,6 +1980,7 @@ def prepareModernSmokeEnvironment = tasks.register('prepareModernSmokeEnvironmen
         def directory = layout.buildDirectory.dir('modern-test-world').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:5\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
         lockedPack.overrides.each { name, expectedHash ->
             if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1308,6 +1992,12 @@ def prepareModernSmokeEnvironment = tasks.register('prepareModernSmokeEnvironmen
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
         }
+        // Match the other disposable clients: use Minecraft's actual render
+        // window without FML's optional preview and its union-filesystem race.
+        def earlyDisplayConfig = new File(directory, 'config/fml.toml')
+        earlyDisplayConfig.parentFile.mkdirs()
+        def earlyDisplayLines = earlyDisplayConfig.exists() ? earlyDisplayConfig.readLines('UTF-8').findAll { !it.trim().startsWith('earlyWindowControl') } : []
+        earlyDisplayConfig.setText(earlyDisplayLines.join('\n') + '\nearlyWindowControl = false\n', 'UTF-8')
     }
 }
 tasks.named('runModernClientSmoke').configure { dependsOn prepareModernSmokeEnvironment }
@@ -1322,6 +2012,7 @@ tasks.named('runModernClientSmoke').configure { dependsOn prepareModernSmokeEnvi
             def directory = layout.buildDirectory.dir('modern-order-' + providers.gradleProperty('modernSeed').getOrElse('24') + '-' + direction).get().asFile
             delete directory
             directory.mkdirs()
+            prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
             new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:5\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
             lockedPack.overrides.each { name, expectedHash ->
                 if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1347,6 +2038,7 @@ def prepareModernTerrainCalibration = tasks.register('prepareModernTerrainCalibr
         def directory = layout.buildDirectory.dir('modern-terrain-calibration').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory)
         new File(directory, 'eula.txt').text = 'eula=true\n'
         new File(directory, 'server.properties').text =
                 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
@@ -1374,6 +2066,7 @@ def prepareCityTerrainAuditEnvironment = tasks.register('prepareCityTerrainAudit
         def directory = layout.buildDirectory.dir('city-audit-world').get().asFile
         delete directory
         directory.mkdirs()
+        prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
         lockedPack.overrides.each { name, expectedHash ->
             if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
@@ -1399,6 +2092,7 @@ tasks.named('runCityTerrainAudit').configure { dependsOn prepareCityTerrainAudit
             def directory = layout.buildDirectory.dir('city-order-control-' + direction).get().asFile
             delete directory
             directory.mkdirs()
+            prepareCurrencyEnvironment(directory)
             new File(directory, 'eula.txt').text = 'eula=true\n'
             new File(directory, 'server.properties').text =
                     'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
@@ -1423,6 +2117,13 @@ tasks.withType(JavaCompile).configureEach {
     dependsOn verifyPinnedDependencies, verifyFamilySources
     options.encoding = 'UTF-8'
     options.release = 21
+}
+
+// Keep source/line stack traces while omitting first-party local-variable
+// debugger tables. This keeps the complete addon under its original archive
+// size bound without changing resources or the pinned nested provider bytes.
+tasks.named('compileJava', JavaCompile).configure {
+    options.debugOptions.debugLevel = 'source,lines'
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -1532,6 +2233,122 @@ tasks.named('jar', Jar) {
     from(wukongSourcesJar.flatMap { it.archiveFile }) { into 'META-INF/sources' }
 }
 
+// Explicit optional artifact preparation only. The normal addon/assemble/check
+// graph, active pack pins and every existing preview/runtime profile are unchanged.
+def cityProviderPackageVersion = '0.1.0-parking-pilot.1'
+def cityProviderPackageMetadata = layout.buildDirectory.file('city-provider-package/META-INF/huntersgates-city-provider.json')
+def prepareCityProviderPackage = tasks.register('prepareCityProviderPackage', Exec) {
+    group = 'build setup'
+    description = 'Binds the optional stock-CityWorld package to clean source and actual pinned compiled inputs.'
+    dependsOn tasks.named('cityProviderClasses')
+    workingDir rootProject.projectDir.parentFile
+    // A new commit changes provenance even if these production sources did not.
+    outputs.file cityProviderPackageMetadata
+    outputs.upToDateWhen { false }
+    doFirst {
+        if (project.version.toString() != '0.6.0-alpha.5' || mod_id != 'huntersgates'
+                || minecraft_version != '1.21.1' || neo_version != '21.1.259')
+            throw new GradleException('The optional provider requires the exact reviewed addon, Minecraft and NeoForge build properties.')
+        if (cityTerrainCandidate != null || currencyCandidate || taczCandidate != null)
+            throw new GradleException('The parking package requires the original pinned stock CityWorld inputs; candidate runtime substitutions are not package inputs.')
+        commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                file('../tools/city_provider_package.py').absolutePath,
+                '--prepare', cityProviderPackageMetadata.get().asFile.absolutePath,
+                '--source-root', rootProject.projectDir.parentFile.absolutePath,
+                '--classes', sourceSets.cityProvider.java.destinationDirectory.get().asFile.absolutePath
+    }
+}
+def cityProviderJar = tasks.register('cityProviderJar', Jar) {
+    group = 'build'
+    description = 'Builds the separate optional parking provider; does not publish, install or activate it.'
+    dependsOn prepareCityProviderPackage
+    archiveBaseName = 'huntersgates-city-provider'
+    archiveVersion = cityProviderPackageVersion
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    includeEmptyDirs = false
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from(sourceSets.cityProvider.output) { exclude 'META-INF/neoforge.mods.toml' }
+    from('src/cityProviderPackage/resources')
+    from(cityProviderPackageMetadata) { into 'META-INF' }
+}
+tasks.register('verifyCityProviderJar', Exec) {
+    group = 'verification'
+    description = 'Checks the optional provider closed inventory, original pins and exact parking preset; no native qualification.'
+    dependsOn cityProviderJar
+    workingDir rootProject.projectDir.parentFile
+    doFirst {
+        commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                file('../tools/city_provider_package.py').absolutePath,
+                '--jar', cityProviderJar.get().archiveFile.get().asFile.absolutePath,
+                '--source-root', rootProject.projectDir.parentFile.absolutePath,
+                '--classes', sourceSets.cityProvider.java.destinationDirectory.get().asFile.absolutePath,
+                '--report', layout.buildDirectory.file('reports/city-provider-package.json').get().asFile.absolutePath
+    }
+}
+
+dependencies {
+    cityParkingPackagedRuntimeRuntimeOnly files(tasks.named('jar', Jar).flatMap { it.archiveFile }).builtBy(tasks.named('jar'))
+    cityParkingPackagedRuntimeRuntimeOnly files(cityProviderJar.flatMap { it.archiveFile }).builtBy(cityProviderJar)
+}
+
+// Export the original ModDev-owned launches after all four argument files exist.
+// No native process is started by this preparation task.
+def prepareCityParkingPackagedEnvironment = tasks.register('prepareCityParkingPackagedEnvironment') {
+    group = 'verification'
+    dependsOn tasks.named('jar'), tasks.named('verifyCityProviderJar'), tasks.named('cityParkingTestClasses')
+    dependsOn cityParkingPackagedProfiles.values().collect { 'prepare' + it + 'Run' }
+    outputs.file layout.buildDirectory.file('city-parking-packaged-launch.json')
+    outputs.upToDateWhen { false }
+    doLast {
+        if (!cityProviderPackaged || cityProviderPreviewEnabled || !fullPackRuntime || !cityRuntime || !transportRuntime
+                || withoutSociety || cityTerrainCandidate != null || currencyCandidate || taczCandidate != null
+                || foodRuntime || focusedEconomyTests || currencyRuntime || currencyBackend != 'preserve' || !cityPreviewRun)
+            throw new GradleException('Packaged parking requires its explicit original full runtime, source-bound artifacts and fresh run label.')
+        def launches = new LinkedHashMap<String, Object>()
+        cityParkingPackagedProfiles.each { phase, suffix ->
+            def nativeRun = tasks.named('run' + suffix).get()
+            def classpath = new LinkedHashSet<File>(nativeRun.classpath.files)
+            classpath.addAll(nativeRun.classpathProvider.files)
+            def arguments = nativeRun.jvmArgumentProviders.collectMany { argument -> argument.asArguments().toList() }
+            def folders = arguments.findAll { it.startsWith('-Dfml.modFolders=') }
+            if (folders.size() != 1 || classpath.isEmpty()) throw new GradleException('Missing original packaged ModDev launch authority.')
+            def vm = layout.buildDirectory.file('moddev/' + suffix.uncapitalize() + 'RunVmArgs.txt').get().asFile
+            def program = layout.buildDirectory.file('moddev/' + suffix.uncapitalize() + 'RunProgramArgs.txt').get().asFile
+            def hashes = new TreeMap<String, String>()
+            [vm, program].each { input ->
+                if (!input.isFile()) throw new GradleException('Missing original generated packaged argument file.')
+                hashes[input.toPath().toAbsolutePath().normalize().toString()] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            launches[phase == 'recovered' ? 'fresh' : phase] = [task: ':run' + suffix, main_class: nativeRun.mainClass.get(),
+                    classpath: classpath.collect { it.toPath().toAbsolutePath().normalize().toString() },
+                    jvm_provider_arguments: arguments, mod_classes: folders.first().substring('-Dfml.modFolders='.length()),
+                    vm_file: vm.toPath().toAbsolutePath().normalize().toString(),
+                    program_file: program.toPath().toAbsolutePath().normalize().toString(), argument_files_sha256: hashes]
+        }
+        def output = layout.buildDirectory.file('city-parking-packaged-launch.json').get().asFile
+        output.parentFile.mkdirs()
+        output.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                schema: 1, runtime_profile: cityParkingPackagedProfile,
+                source_commit: providers.environmentVariable('GITHUB_SHA').getOrElse('local'), processes: launches])) + '\n'
+    }
+}
+
+cityParkingPackagedProfiles.each { phase, suffix ->
+    def prepare = tasks.register('prepare' + suffix, Exec) {
+        dependsOn prepareCityParkingPackagedEnvironment
+        doFirst {
+            commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                    file('../tools/verify_native_parking_transport.py').absolutePath,
+                    '--prepare', phase, '--runtime-profile', cityParkingPackagedProfile,
+                    '--directory', layout.buildDirectory.dir('city-parking-packaged-native-' + cityPreviewRun).get().asFile.absolutePath,
+                    '--expected-source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+        }
+    }
+    tasks.named('run' + suffix).configure { dependsOn prepare }
+}
+
 // A rerun never removes a previously generated preview save or evidence.
 // Use a new worktree/output directory if a fresh seed/run is required.
 def prepareCityProviderPreview = tasks.register('prepareCityProviderPreview') {
@@ -1607,8 +2424,8 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         directory.mkdirs()
         new File(directory,'city-provider-native.marker').text = 'ISOLATED NATIVE COMPONENT TEST; NOT A PLAYER WORLD\n'
         new File(directory,'eula.txt').text = 'eula=true\n'
-        new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
-        if (cityArchitectureEnabled || cityCivilizationEnabled) new File(directory,'server.properties').append('level-seed=9\n')
+        // Reproducible positive component fixture; original generator settings and bounded search stay unchanged.
+        new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-seed=9\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
         if (cityDevelopmentCompatibilityProof) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_civilization_native_trial')
         else if (cityConstructionEnabled) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_full_native_trial')
         else if (cityCivilizationEnabled) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_civilization_native_trial')
@@ -1617,6 +2434,42 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
 }
 tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }
 
+// Separate dedicated JVMs exercise a real bound Overworld and its actual save.
+// Existing native, rendered and provider probes keep their original profiles.
+['fresh', 'reopen'].each { phase ->
+    def prepare = tasks.register(phase == 'fresh' ? 'prepareCityRoadNative' : 'prepareCityRoadNativeReopen', Exec) {
+        dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityRoadTestClasses')
+        doFirst {
+            if (!fullPackRuntime || !transportRuntime || !cityProviderPreviewEnabled || cityTerrainCandidate != null)
+                throw new GradleException('Native street acceptance requires the pinned full pack, transport and ordinary CityWorld provider profile.')
+            commandLine 'python', file('../tools/verify_native_street_navigation.py').absolutePath,
+                    '--prepare', phase,
+                    '--directory', layout.buildDirectory.dir('city-road-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile.absolutePath,
+                    '--expected-source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+        }
+    }
+    tasks.named(phase == 'fresh' ? 'runCityRoadNative' : 'runCityRoadNativeReopen').configure { dependsOn prepare }
+}
+
+
+// Independent paid endpoint proof. The original street component retains its
+// own source set, bounds, fixtures and run profiles unchanged.
+cityParkingProfiles.each { phase, suffix ->
+    def prepare = tasks.register('prepare' + suffix, Exec) {
+        dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityParkingTestClasses'), wukongRuntimeJar
+        doFirst {
+            if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || !cityProviderPreviewEnabled
+                    || cityTerrainCandidate != null || currencyCandidate || taczCandidate != null)
+                throw new GradleException('Native parking acceptance requires the exact full pack, cities, transport, Society and ordinary CityWorld profile.')
+            commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                    file('../tools/verify_native_parking_transport.py').absolutePath,
+                    '--prepare', phase, '--runtime-profile', gameTestProfile,
+                    '--directory', layout.buildDirectory.dir('city-parking-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile.absolutePath,
+                    '--expected-source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+        }
+    }
+    tasks.named('run' + suffix).configure { dependsOn prepare }
+}
 
 def prepareCityTerrainNative = tasks.register('prepareCityTerrainNative') {
     dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')

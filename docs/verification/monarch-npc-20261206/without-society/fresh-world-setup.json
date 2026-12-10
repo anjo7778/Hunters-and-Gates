@@ -1,0 +1,14 @@
+{
+  "profile": "absence",
+  "implementation_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "fresh_world_path": "/workspace/scratch/91228df107c9/hunters-monarchs/addon/build/gametest-without-society/world",
+  "reason": "Existing unique-artifact test requires a genuinely unissued world; preserve all prior original saved owners unchanged.",
+  "preserved_world_path": "/workspace/scratch/91228df107c9/monarch-build-cache/native-absence-world-before-fresh-a02f433f-20261206T230924",
+  "preserved_files": {
+    "level.dat": {
+      "size": 3981,
+      "sha256": "9bc5fd877b0f1f268be590c59900d7db59e18431a9c112a463c2e71b52a34770"
+    }
+  },
+  "fresh_world_absent_before_native_launch": true
+}

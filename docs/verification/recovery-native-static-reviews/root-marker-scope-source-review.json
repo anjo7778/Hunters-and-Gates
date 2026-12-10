@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "root_same_instance_hall_origin_fixture_correction_review",
+  "original_source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+  "actual_raw_receipt": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+  "evidence": "3,092 aggregate ineligible observations. The retained first observation at game tick 5,318 and last at 8,409 identify the same legitimate current hall-origin target; the origin marker is outside the boss room while the current target body is inside it.",
+  "deliberate_fixture_policy_change": "Original native same-instance unique encounter-marker provenance remains authoritative; origin marker position in boss room becomes observed metadata rather than an attack admission requirement.",
+  "native_authority_target_damage_pickup_ai_and_deadlines_unchanged": true,
+  "actual_false_origin_location_preserved": true,
+  "shared_checker_reused_in_four_callers": true,
+  "normal_checks_added_not_removed": true,
+  "original_twenty_python_tests_and_verifier_functions_preserved_by_patch": true,
+  "new_python_control_methods": 4,
+  "original_supporting_controls": 59,
+  "additional_actual_java_controls": 8,
+  "total_declared_controls": 71,
+  "exact_operations": 12,
+  "files": [
+    {
+      "scope": "normal",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+      "after": "35b56d46219af71522126dd272dac7201dea5858",
+      "reversible": true
+    },
+    {
+      "scope": "focused",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+      "after": "97ebe2e5784be4bee5f023b0e2b334be0e5586de",
+      "reversible": true
+    },
+    {
+      "scope": "normal",
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "before": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+      "after": "532161c1befca742a83ae02de5db23774f4c7c0f",
+      "reversible": true
+    },
+    {
+      "scope": "normal",
+      "path": "tests/test_npc_aegis_evidence.py",
+      "before": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+      "after": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+      "reversible": true
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/powers.yml",
+      "before": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "after": "bd1259e5923a590308853004a9dc48a02e197f9e",
+      "reversible": true
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "before": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "after": "a468a3cf0e6b5312adbae7e262f1e637b9575ee3",
+      "reversible": true
+    },
+    {
+      "scope": "focused",
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "before": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+      "after": "ad35814cdf1fc11d7c70db28dd39678578f089f0",
+      "reversible": true
+    }
+  ],
+  "decision": "approved_static_by_root_and_two_independent_reviews; four additive Python controls passed; hosted native and actual-Java controls pending",
+  "native_execution": false,
+  "independent_java_review": "354d854c31cdbd7b3ad9054705e0a3c896a0682c",
+  "python_controls_execution": "def8ddf44c7c7e8eee0d9de45fc168c7a7551ac1"
+}

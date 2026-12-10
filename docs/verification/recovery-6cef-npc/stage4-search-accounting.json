@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "read-only-original-stage4-ground-search-analysis",
+  "source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+  "fixture": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+  "job": 145184462982,
+  "record": "a5e046b4fe9a95335ef990f7f27385a4ab6bd391",
+  "raw_log": "824a3e3edbf5dfd4126b5bca77efe34d8a6577e4",
+  "final_original_plan": {
+    "expanded_nodes": 617,
+    "native_max_up_step": 2.200000047683716,
+    "result": "search_budget",
+    "start": [
+      4103.2359649806585,
+      97,
+      3932.7640350193415
+    ],
+    "nodes": 629,
+    "tried_goals": 0,
+    "edge_candidates": 8192,
+    "prospective_pick_rays": 0,
+    "waypoints": 0,
+    "plan": 368,
+    "neighbor_support_probes": 4929,
+    "reach": 3,
+    "blocked_edges": 3825,
+    "combat_elapsed_ticks": 9990,
+    "support_faces_examined": 27482,
+    "game_time": 10152,
+    "ready_altars": 1
+  },
+  "accounting": {
+    "edge_candidates": 8192,
+    "initial_node": 1,
+    "discovered_nodes": 629,
+    "newly_enqueued_nodes": 628,
+    "blocked_edge_candidates": 3825,
+    "already_seen_returned_candidates": 3739,
+    "expanded_nodes": 617,
+    "unexpanded_frontier_nodes": 12,
+    "neighbor_support_probes": 4929,
+    "probes_if_first_616_nodes_expanded_fully": 4928,
+    "remaining_probe_count": 1,
+    "support_faces": 27482,
+    "node_cap": 1024,
+    "edge_cap": 8192,
+    "actual_native_step_height": 2.200000047683716,
+    "goal_budget_count": 0,
+    "scope": "Derived from the exact original receipt plus single-writer counter sites in frozen source; not a replay or claim of a valid final path."
+  },
+  "counter_derivation": [
+    "search.edges increments once for every returned support candidate before seen.contains(key).",
+    "Each counted candidate is either skipped because its destination key is already admitted, rejected by altarGroundSegments (blocked++), or admitted (nodes++). The node cap was not reached; initial nodes=1.",
+    "8192 -3825 -(629-1) =3739 candidates skipped at seen.contains. This is revisited-destination accounting, not proof of duplicated identical directed edges or identical native support queries.",
+    "629admitted minus617expanded leaves12 unexpanded frontier nodes. The receipt does not retain their positions, goal distances or parent paths.",
+    "Each expanded node can issue at most8 nonzero dx/dz probes.4929=616*8+1, so no preceding expanded node skipped its neighbors at the128-depth guard; the final expansion reached its first neighbor probe.",
+    "The support-probe cap8192 and node cap1024 were not reached. Per-probe face/level limits are not individually labelled in the final plan; the candidate counter reached8192, which prevents further candidates regardless of any coincident support limit."
+  ],
+  "source_findings": [
+    "The queue is greedy best-first by actual eye-to-original-altar-AABB squared distance, then path length; it is not FIFO breadth-first.",
+    "TreeMap deduplicates equal-height support faces within each actual probe. The final27482 face count alone does not establish redundant exact shape queries.",
+    "Each successful destination is marked seen on enqueue. Nodes are not reopened for a shorter path; no length-guard skip is evidenced in this final expansion accounting.",
+    "Goal checking occurs when a node is popped, before its neighbor work. It requires an untried non-root node within original capped reach; it performs no prospective native pick and cannot itself authorize an altar attack.",
+    "Final tried_goals=0 shows remembered unselectable standing goals were not the observed budget consumer.",
+    "The original first plan found11waypoints and actual retained segments show54movements.95actualaltarstrikes and8geometry recoveries prove earlier progress, not the existence of a final route to the remaining ready altar."
+  ],
+  "fractional_grid_contract": {
+    "actual_final_start": [
+      4103.2359649806585,
+      97,
+      3932.7640350193415
+    ],
+    "actual_player_width": 0.6000000238418579,
+    "actual_player_half_width": 0.30000001192092896,
+    "actual_fractional_x": 0.23596498065853666,
+    "actual_fractional_z": 0.7640350193414633,
+    "one_block_corridor_admissible_center_fraction": [
+      0.30000001192092896,
+      0.699999988079071
+    ],
+    "x_outside_center_band": true,
+    "z_outside_center_band": true,
+    "proof": "All graph neighbors add integer dx,dz to actual start-derived coordinates; support enumeration changes onlyY. Therefore every node retains the same X/Z fractions. A one-block-wide solid-wall corridor has no physically admissible standing center on this lattice, despite potentially ordinary collision-free positions at its block center.",
+    "limit": "This proves general graph incompleteness for such a geometry. No retained final block map or frontier proves that this exact6cef world had that route."
+  },
+  "original_limits_preserved": {
+    "candidate_edges": 8192,
+    "neighbor_support_probes": 8192,
+    "nodes": 1024,
+    "waypoints": 128,
+    "replan_ticks": 20,
+    "combat_ticks": 10000,
+    "custody_ticks": 4000,
+    "player_segment": 4,
+    "actual_range": 3
+  },
+  "native_queries_replayed": 0,
+  "source_edits": 0,
+  "native_runs": 0,
+  "methods": {
+    "altarGroundSupports": {
+      "git_blob": "45ba271fe4d7c2bc39d5f1f5cd009a6c29dde4cd",
+      "sha256": "1505ea6df83a3f30ea9a6e373b9c413ff162215f8b262b5d04aa98beafe17b1f",
+      "source": "        List<GroundSupport> altarGroundSupports(double x,double z,double minimum,double maximum,GroundSearch search){\n            if(search!=null){if(search.probes>=ALTAR_ROUTE_EDGES){search.limited=true;return List.of();}search.probes++;}\n            var box=altarGroundBox(new Vec3(x,maximum,z));\n            // Enumerate only the part of the prospective support range inside\n            // the original room; an optional lower step must not reject its floor.\n            double lower=Math.max(minimum-ALTAR_SUPPORT_EPS,lair.bounds().min().getY());\n            double upper=Math.min(maximum+ALTAR_SUPPORT_EPS,lair.bounds().max().getY()+1.0);\n            if(lower>=upper)return observeGroundRecoverySupports(minimum,maximum,null,\"empty_room_intersection\",0,List.of());\n            var probe=new net.minecraft.world.phys.AABB(box.minX+ALTAR_SUPPORT_EPS,lower,box.minZ+ALTAR_SUPPORT_EPS,\n                box.maxX-ALTAR_SUPPORT_EPS,upper,box.maxZ-ALTAR_SUPPORT_EPS);\n            if(!altarGroundProbeReady(probe))return observeGroundRecoverySupports(minimum,maximum,probe,\"original_readiness_refused\",0,List.of());\n            var levels=new java.util.TreeMap<Double,GroundSupport>(java.util.Comparator.reverseOrder());int faces=0;\n            for(var shape:dungeon.getBlockCollisions(hunter.player,probe))for(var part:shape.toAabbs()){\n                if(++faces>ALTAR_ROUTE_FACES){if(search!=null)search.limited=true;return observeGroundRecoverySupports(minimum,maximum,probe,\"original_face_cap\",faces,List.of());}\n                if(search!=null)search.faces++;\n                double top=part.maxY;\n                if(top<minimum-ALTAR_SUPPORT_EPS||top>maximum+ALTAR_SUPPORT_EPS||top<lower||top>upper\n                        ||part.maxX<=probe.minX||part.minX>=probe.maxX||part.maxZ<=probe.minZ||part.minZ>=probe.maxZ)continue;\n                levels.putIfAbsent(top,new GroundSupport(new Vec3(x,top,z),part));\n                if(levels.size()>ALTAR_ROUTE_LEVELS){if(search!=null)search.limited=true;return observeGroundRecoverySupports(minimum,maximum,probe,\"original_level_cap\",faces,List.of());}\n            }\n            return observeGroundRecoverySupports(minimum,maximum,probe,\"returned\",faces,List.copyOf(levels.values()));\n        }"
+    },
+    "altarGroundSupport": {
+      "git_blob": "4e59ba80c7df126ddc4e71a7fb317664c4cf2d1d",
+      "sha256": "9fbc39768f23c9d0c16223e89d2c35775e6abbae8c452ff986f1adcd3faea5f4",
+      "source": "        GroundSupport altarGroundSupport(Vec3 point){\n            for(var support:altarGroundSupports(point.x,point.z,point.y,point.y,null))\n                if(Math.abs(support.point().y-point.y)<=ALTAR_SUPPORT_EPS)return support;\n            return null;\n        }"
+    },
+    "altarGroundKey": {
+      "git_blob": "0425fd22f3c67e989f41d39ae2a2c2b27bbfe66e",
+      "sha256": "9bbacd2d51d7d71f782ef409c933f727651ebc442bab8ef43569d5e64ef4675d",
+      "source": "        String altarGroundKey(Vec3 at){\n            return Math.round(at.x*1_000_000)+\":\"+Double.doubleToLongBits(at.y)+\":\"+Math.round(at.z*1_000_000);\n        }"
+    },
+    "altarGroundGoalDistance": {
+      "git_blob": "6e497c765c4eb7407aa094bc04c874c7f5a2506a",
+      "sha256": "e3a4e6c802b50f51c45db7aa1040f2bf737154bca92f220aed0b2cd13255301d",
+      "source": "        double altarGroundGoalDistance(Vec3 at,List<AltarTarget> altars){\n            var eye=at.add(0,hunter.player.getEyeHeight(),0);\n            return altars.stream().mapToDouble(value->value.body().getBoundingBox().distanceToSqr(eye)).min().orElse(Double.POSITIVE_INFINITY);\n        }"
+    },
+    "triedAltarGroundGoal": {
+      "git_blob": "73ffb6d228c249fc49a86290611d37e725dddce6",
+      "sha256": "ed9f8abfbf786be1b352a85c990dfcc8ff6c78ab9210394aad9a5609cdab8019",
+      "source": "        boolean triedAltarGroundGoal(Vec3 point){\n            return unavailableGroundGoals.stream().anyMatch(value->value.distanceToSqr(point)<.0001);\n        }"
+    },
+    "planAltarGroundRoute": {
+      "git_blob": "a925efb01ff184b0ac95b79d071a8b5f7ad05b73",
+      "sha256": "68e8102e07622349e28cfd8dfddd2b49cccae832517e85e019b3cc6b9481159c",
+      "source": "        void planAltarGroundRoute(DungeonMobEntity god,List<AltarTarget> all,long now){\n            if(lastGroundPlanTick!=Long.MIN_VALUE){\n                helper.assertTrue(now-lastGroundPlanTick>=20,\"Ground route replanning preserves the explicit twenty-tick cadence\");\n                minimumGroundPlanInterval=Math.min(minimumGroundPlanInterval,now-lastGroundPlanTick);\n            }\n            lastGroundPlanTick=now;groundPlans++;var search=new GroundSearch();\n            var start=hunter.player.position();var support=altarGroundSupport(start);double maxUpStep=hunter.player.maxUpStep();\n            helper.assertTrue(Double.isFinite(maxUpStep)&&maxUpStep>=0,\"Ground route reads a finite actual native step height\");\n            var altars=all.stream().filter(value->originalAltarReady(god,value)).toList();\n            var facts=new LinkedHashMap<String,Object>();facts.put(\"plan\",groundPlans);facts.put(\"game_time\",now);\n            facts.put(\"combat_elapsed_ticks\",now-stageTick);facts.put(\"start\",coordinates(start));facts.put(\"native_max_up_step\",maxUpStep);\n            facts.put(\"reach\",originalAltarReach());facts.put(\"ready_altars\",altars.size());facts.put(\"prospective_pick_rays\",0);\n            String result=\"no_route\";GroundNode goal=null;\n            if(support==null||!clearAltarPlayerPoint(altarGroundBox(start),null))result=\"unsupported_start\";\n            else if(altars.isEmpty())result=\"no_ready_altars\";\n            else if(unavailableGroundGoals.size()>=ALTAR_ROUTE_WAYPOINTS)result=\"goal_budget\";\n            else{\n                if(altarGroundGoalDistance(start,altars)<originalAltarReach()*originalAltarReach()&&!triedAltarGroundGoal(start))\n                    unavailableGroundGoals.add(start); // The unchanged direct scan just refused this exact standing point.\n                var open=new java.util.PriorityQueue<GroundNode>(java.util.Comparator\n                    .comparingDouble((GroundNode value)->altarGroundGoalDistance(value.support().point(),altars))\n                    .thenComparingInt(GroundNode::length));\n                var seen=new java.util.HashSet<String>();open.add(new GroundNode(support,null,0));seen.add(altarGroundKey(start));search.nodes=1;\n                searchLoop:while(!open.isEmpty()&&search.expanded<ALTAR_ROUTE_NODES&&!search.limited){\n                    var node=open.remove();search.expanded++;var at=node.support().point();\n                    if(node.parent()!=null&&!triedAltarGroundGoal(at)\n                            &&altarGroundGoalDistance(at,altars)<originalAltarReach()*originalAltarReach()){\n                        goal=node;result=\"found\";break;\n                    }\n                    if(node.length()>=ALTAR_ROUTE_WAYPOINTS)continue;\n                    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){\n                        if(dx==0&&dz==0)continue;\n                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y-1,at.y+Math.min(maxUpStep,4),search)){\n                            if(search.edges>=ALTAR_ROUTE_EDGES){search.limited=true;break searchLoop;}search.edges++;\n                            var key=altarGroundKey(next.point());if(seen.contains(key))continue;\n                            var segments=altarGroundSegments(at,next.point(),maxUpStep);\n                            if(segments.isEmpty()){search.blocked++;continue;}\n                            if(search.nodes>=ALTAR_ROUTE_NODES){search.limited=true;break searchLoop;}\n                            seen.add(key);search.nodes++;open.add(new GroundNode(next,node,node.length()+1));\n                        }\n                        if(search.limited)break searchLoop;\n                    }\n                }\n                if(goal==null&&search.limited)result=\"search_budget\";\n            }\n            altarGroundPath.clear();\n            if(goal!=null){\n                for(var node=goal;node.parent()!=null;node=node.parent())altarGroundPath.addFirst(node.support());\n                facts.put(\"goal\",coordinates(goal.support().point()));\n            }\n            groundMaxNodes=Math.max(groundMaxNodes,search.nodes);groundMaxEdges=Math.max(groundMaxEdges,search.edges);\n            groundMaxProbes=Math.max(groundMaxProbes,search.probes);groundMaxWaypoints=Math.max(groundMaxWaypoints,altarGroundPath.size());\n            facts.put(\"result\",result);facts.put(\"nodes\",search.nodes);facts.put(\"expanded_nodes\",search.expanded);\n            facts.put(\"edge_candidates\",search.edges);facts.put(\"neighbor_support_probes\",search.probes);facts.put(\"support_faces_examined\",search.faces);\n            facts.put(\"blocked_edges\",search.blocked);facts.put(\"waypoints\",altarGroundPath.size());facts.put(\"tried_goals\",unavailableGroundGoals.size());\n            lastGroundPlan=java.util.Map.copyOf(facts);if(firstGroundPlan.isEmpty())firstGroundPlan=lastGroundPlan;\n        }"
+    },
+    "altarGroundSegments": {
+      "git_blob": "81e0b7fa8dab90a999f5c6465e4675c0126a9a60",
+      "sha256": "f9ea8f749ad9cc3576df86ca1b9d1d13118938dce676901d19ae4e31b7446b63",
+      "source": "        List<Vec3> altarGroundSegments(Vec3 from,Vec3 to,double maxUpStep){\n            double rise=to.y-from.y,horizontal=Math.hypot(to.x-from.x,to.z-from.z);\n            if(!Double.isFinite(maxUpStep)||maxUpStep<0||rise>maxUpStep+ALTAR_SUPPORT_EPS||rise<-1-ALTAR_SUPPORT_EPS\n                    ||horizontal>Math.sqrt(2)+ALTAR_SUPPORT_EPS||horizontal<ALTAR_SUPPORT_EPS)return List.of();\n            var points=new ArrayList<Vec3>();\n            if(rise>ALTAR_SUPPORT_EPS)points.add(new Vec3(from.x,to.y,from.z));\n            points.add(new Vec3(to.x,Math.max(from.y,to.y),to.z));\n            if(rise<-ALTAR_SUPPORT_EPS)points.add(to);\n            Vec3 previous=from;\n            for(var point:points){if(!clearAltarGroundSegment(previous,point))return List.of();previous=point;}\n            return List.copyOf(points);\n        }"
+    },
+    "clearAltarGroundSegment": {
+      "git_blob": "b070ea6e0cfed2ca1589b4b7dddd61d04b1f16ea",
+      "sha256": "a96286e19c4d036fdb2ebbbae743c1090d27f642dcc56cf7b5f85edd010f5092",
+      "source": "        boolean clearAltarGroundSegment(Vec3 from,Vec3 to){\n            var delta=to.subtract(from);\n            return delta.length()<=4+ALTAR_SUPPORT_EPS\n                &&clearAltarPlayerPoint(altarGroundBox(from).expandTowards(delta),null);\n        }"
+    },
+    "altarGroundProbeReady": {
+      "git_blob": "e7872148f286ab58bc5b3f6993b7701f04a2e573",
+      "sha256": "0eb2831c408c9e0bf41bf9c5c115edac8b559a415ccbf5dfcd37d642b17092ce",
+      "source": "        boolean altarGroundProbeReady(net.minecraft.world.phys.AABB volume){\n            var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);\n            var max=BlockPos.containing(Math.nextDown(volume.maxX),Math.nextDown(volume.maxY),Math.nextDown(volume.maxZ));\n            if(!observeGroundRecoveryGuard(\"support_room_min\",volume,0,lair.bounds().contains(min))\n                    ||!observeGroundRecoveryGuard(\"support_room_max\",volume,0,lair.bounds().contains(max)))return false;\n            for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)\n                if(!observeGroundRecoveryGuard(\"support_entities_loaded\",volume,ChunkPos.asLong(x,z),dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z)))\n                        ||!observeGroundRecoveryGuard(\"support_entity_ticking\",volume,ChunkPos.asLong(x,z),dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4))))return false;\n            return true;\n        }"
+    },
+    "clearAltarPlayerPoint": {
+      "git_blob": "fd8dc8751b1b63840f886b576abb3d7398a790fd",
+      "sha256": "0b996efdd87a49cf13f9f882583a2f114ec7f179c786289cfb99208a533e84ee",
+      "source": "        boolean clearAltarPlayerPoint(net.minecraft.world.phys.AABB volume,Entity originalAltar){\n            if(!clearAltarVolume(hunter.player,volume))return false;\n            var overlaps=dungeon.getEntities(hunter.player,volume,other->other!=originalAltar&&!other.isSpectator()\n                &&other.isPickable()&&other.getBoundingBox().intersects(volume));\n            return observeGroundRecoveryPickables(volume,overlaps);\n        }"
+    },
+    "originalAltarReady": {
+      "git_blob": "4db4da565c97221ba7eb3af8f1b97fd3cf54e644",
+      "sha256": "12469ceeb80f27c367be0f898ca984a1d04b1fb67a6c1586549e4cb8163870cb",
+      "source": "        boolean originalAltarReady(DungeonMobEntity god,AltarTarget target){\n            var altar=target.body();\n            return !altar.isRemoved()&&altar.level()==dungeon&&dungeon.getEntity(altar.getUUID())==altar\n                &&DivineAltars.interaction(god,target.index())==altar\n                &&dungeon.areEntitiesLoaded(altar.chunkPosition().toLong())&&dungeon.isPositionEntityTicking(altar.blockPosition());\n        }"
+    }
+  }
+}

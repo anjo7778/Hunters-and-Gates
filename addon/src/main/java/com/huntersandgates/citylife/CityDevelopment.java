@@ -42,6 +42,7 @@ public final class CityDevelopment {
                 &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
                 &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)
                 &&CityRepairCrew.incidentFree(state,worker)&&CityRepairProcurement.carriedJob(state,worker)==null
+                &&!MunicipalPlantOperations.assigned(state,worker)
                 &&state.repairs.values().stream().noneMatch(r->worker.id.equals(r.repairWorker));
     }
     private static boolean sourceReady(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){

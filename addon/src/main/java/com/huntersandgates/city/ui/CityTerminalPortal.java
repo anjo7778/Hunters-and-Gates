@@ -128,9 +128,9 @@ public final class CityTerminalPortal {
     private static List<Row> overview(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>();rows.add(row("Welcome",List.of("Country "+f.countryId()+" · city "+f.cityId(),"Entrance "+coordinates(f.entrance())+" · construction complete")));
         rows.addAll(institutions(f));
-        var property=state.property(f.id());rows.add(row("Property and access",List.of(property.listed()?"Listed for "+property.price()+" gold":"Owner: "+property.owner().kind().name().toLowerCase(Locale.ROOT),"Access: "+(property.mayEnter(player.getUUID(),CityLifeService.cycle(player.server))?"permitted":"keycard required"))));
+        var property=state.property(f.id());rows.add(row("Property and access",List.of(property.listed()?"Listed for "+property.price()+money(player, " Credits"):"Owner: "+property.owner().kind().name().toLowerCase(Locale.ROOT),"Access: "+(property.mayEnter(player.getUUID(),CityLifeService.cycle(player.server))?"permitted":"keycard required"))));
         long people=state.civilians().stream().filter(c->c.country()==f.countryId()&&c.city()==f.cityId()).count();
-        rows.add(row("Local services",List.of(people+" registered civilian residents","Transport, property and training use your existing gold account.")));
+        rows.add(row("Local services",List.of(people+" registered civilian residents",money(player, "Transport, property and training use your existing Credits account."))));
         if(f.kind().training())rows.add(row("Training safety",List.of("Containment grade "+property.grade()+" · "+property.equipment().size()+" installed systems","Sessions protect civilians and possessions; simulated targets do not drop gate rewards.")));
         return rows;
     }
@@ -144,16 +144,16 @@ public final class CityTerminalPortal {
                 var page=pages.get(index);actions.add(new Action(page.label(),"institution_open",page.name(),choices));
             }
             rows.add(new Row("Hunter institution · "+facility.kind().label(),List.of("Meet the staff assigned to this physical institution.",
-                    "Services retain your existing items, contracts and gold account."),actions));
+                    "Services retain your existing items, contracts and public account."),actions));
         }
         return rows;
     }
     private static List<Row> property(ServerPlayer player,InfrastructurePlan.Facility f,Property p){
         List<Row> rows=new ArrayList<>();List<Action> actions=new ArrayList<>();
-        if(p.listed())actions.add(new Action("Buy · "+p.price()+" gold","buy_property","",""));
+        if(p.listed())actions.add(new Action("Buy · "+p.price()+money(player, " Credits"),"buy_property","",""));
         if(p.mayManage(player.getUUID()))actions.add(new Action("Sell property","sell_property","",""));
         if(p.owner().kind()==OwnerKind.PUBLIC&&p.nightlyRent()>0&&p.renter()==null)actions.add(new Action("Rent one day · "+p.nightlyRent(),"rent_property","","1"));
-        rows.add(new Row(f.kind().label(),List.of(p.address(),"Price "+p.price()+" gold · daily rent "+p.nightlyRent(),"Owner "+p.owner().kind().name().toLowerCase(Locale.ROOT)+" · "+(p.locked()?"controlled access":"public entrance")),actions));
+        rows.add(new Row(f.kind().label(),List.of(p.address(),"Price "+p.price()+money(player, " Credits · daily rent ")+p.nightlyRent(),"Owner "+p.owner().kind().name().toLowerCase(Locale.ROOT)+" · "+(p.locked()?"controlled access":"public entrance")),actions));
         if(p.mayManage(player.getUUID()))for(var other:player.server.getPlayerList().getPlayers())if(!other.getUUID().equals(player.getUUID())){
             boolean allowed=p.guests().contains(other.getUUID());rows.add(new Row(other.getGameProfile().getName(),List.of(allowed?"Guest access enabled":"Guest access disabled"),List.of(new Action(allowed?"Revoke access":"Grant access","grant_guest",other.getUUID().toString(),Boolean.toString(!allowed)))));
         }
@@ -183,7 +183,7 @@ public final class CityTerminalPortal {
     private static List<Row> travel(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan,int offset){
         List<Row> rows=new ArrayList<>();var state=TransportService.state(player.server);
         if(state!=null)for(var trip:state.trips())if(trip.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))&&!trip.terminal()){
-            rows.add(new Row("Your ticket · "+label(trip.status().name()),List.of("Destination "+plan.facility(trip.destination()).map(v->v.kind().label()+" · city "+v.cityId()).orElse(trip.destination()),"Paid "+trip.paid()+" gold · unused fare "+trip.refundable()),List.of(new Action("Board service","board",trip.id().toString(),""),new Action("Cancel ticket","cancel_ticket",trip.id().toString(),""))));
+            rows.add(new Row("Your ticket · "+label(trip.status().name()),List.of("Destination "+plan.facility(trip.destination()).map(v->v.kind().label()+" · city "+v.cityId()).orElse(trip.destination()),"Paid "+trip.paid()+money(player, " Credits · unused fare ")+trip.refundable()),List.of(new Action("Board service","board",trip.id().toString(),""),new Action("Cancel ticket","cancel_ticket",trip.id().toString(),""))));
             long aircraft=PrivateAirService.charteredAircraft(state.route(trip.currentRoute()));
             var reserved=aircraft==0?null:state.vehicle(PrivateAirService.recordId(player.serverLevel(),aircraft));
             if(reserved!=null&&player.getUUID().equals(reserved.renter()))for(var guest:player.server.getPlayerList().getPlayers())if(!guest.getUUID().equals(player.getUUID())){
@@ -194,7 +194,7 @@ public final class CityTerminalPortal {
         TravelChoice selected=TRAVEL_CHOICES.getOrDefault(player,TravelChoice.ALL);
         for(int first=0;first<TravelChoice.values().length;first+=3){
             List<Action> choices=new ArrayList<>();for(int i=first;i<Math.min(first+3,TravelChoice.values().length);i++){var choice=TravelChoice.values()[i];choices.add(new Action((choice==selected?"Selected: ":"")+choice.label,"travel_mode","",choice.name()));}
-            rows.add(new Row(first==0?"Choose your transport":"More transport choices",List.of(first==0?"Showing "+selected.label.toLowerCase(Locale.ROOT)+" · fares use your gold account.":"Services open when their routes and departure stops are ready."),choices));
+            rows.add(new Row(first==0?"Choose your transport":"More transport choices",List.of(first==0?"Showing "+selected.label.toLowerCase(Locale.ROOT)+money(player, " · fares use your Credits account."):"Services open when their routes and departure stops are ready."),choices));
         }
         // One row per relevant destination; the network sends only a five-row page.
         for(var destination:plan.facilities())if(!destination.id().equals(f.id())&&selected.destination(destination.kind())){
@@ -202,16 +202,16 @@ public final class CityTerminalPortal {
             if(selected==TravelChoice.CHARTER){
                 var offer=PrivateAirService.offer(player,f.id(),destination.id());
                 rows.add(new Row("Private flight · country "+destination.countryId()+", city "+destination.cityId(),
-                        offer.available()?List.of(offer.fare()+" gold · exclusive aircraft",offer.message(),"Uses the scheduled flight and its normal airport gates."):List.of(offer.message()),
-                        offer.available()?List.of(new Action("Charter · "+offer.fare()+" gold","charter_buy",destination.id(),offer.aircraft()+":"+offer.fare())):List.of()));
+                        offer.available()?List.of(offer.fare()+money(player, " Credits · exclusive aircraft"),offer.message(),"Uses the scheduled flight and its normal airport gates."):List.of(offer.message()),
+                        offer.available()?List.of(new Action("Charter · "+offer.fare()+money(player, " Credits"),"charter_buy",destination.id(),offer.aircraft()+":"+offer.fare())):List.of()));
                 continue;
             }
             var quote=TransportService.quote(player.server,f.id(),destination.id(),PlayerGuildFunds.balance(player),selected.modes);
             var actions=new ArrayList<Action>();
-            if(quote.available())actions.add(new Action("Buy · "+quote.fare()+" gold","ticket",destination.id(),selected.name()+":"+quote.fare()));
+            if(quote.available())actions.add(new Action("Buy · "+quote.fare()+money(player, " Credits"),"ticket",destination.id(),selected.name()+":"+quote.fare()));
             if(destination.kind()!=FacilityKind.ISLAND_ESTATE&&f.kind()!=FacilityKind.ISLAND_ESTATE)actions.add(new Action("Road directions","navigate",destination.id(),""));
             rows.add(new Row(destination.kind().label()+" · country "+destination.countryId()+", city "+destination.cityId(),
-                    quote.available()?List.of(quote.fare()+" gold · "+quote.message(),quote.legs().stream().map(leg->label(leg.mode().name())).distinct().collect(java.util.stream.Collectors.joining(" → ")),"Departure "+quote.departure()+" · arrival "+quote.arrival()):List.of(quote.message()),
+                    quote.available()?List.of(quote.fare()+money(player, " Credits · ")+quote.message(),quote.legs().stream().map(leg->label(leg.mode().name())).distinct().collect(java.util.stream.Collectors.joining(" → ")),"Departure "+quote.departure()+" · arrival "+quote.arrival()):List.of(quote.message()),
                     actions));
         }
         return rows.isEmpty()?List.of(row("Departures",List.of("No passenger destinations are registered yet."))):rows;
@@ -220,7 +220,7 @@ public final class CityTerminalPortal {
         UUID guild=VEHICLE_OWNERS.get(player);if(guild!=null&&!VehicleOwnershipService.managedGuilds(player).contains(guild)){VEHICLE_OWNERS.remove(player);guild=null;}return guild;
     }
     private static String selectVehicleOwner(ServerPlayer player,String target){
-        if(target.isEmpty()){VEHICLE_OWNERS.remove(player);return "Vehicle purchases now use your own native gold account.";}
+        if(target.isEmpty()){VEHICLE_OWNERS.remove(player);return money(player, "Vehicle purchases now use your own Credits account.");}
         UUID guild=UUID.fromString(target);if(!VehicleOwnershipService.managedGuilds(player).contains(guild))return "Only a native guild owner may select its treasury.";
         VEHICLE_OWNERS.put(player,guild);return "Vehicle purchases now use the selected native guild treasury and register to that guild.";
     }
@@ -260,29 +260,29 @@ public final class CityTerminalPortal {
         List<Row> rows=new ArrayList<>();var state=TransportService.state(player.server);UUID selected=vehicleOwner(player);
         boolean aircraft=net.neoforged.fml.ModList.get().isLoaded("simpleplanes");
         if(f.kind()==FacilityKind.DEALERSHIP||f.kind()==FacilityKind.HANGAR||f.kind()==FacilityKind.HELIPAD||f.kind()==FacilityKind.ISLAND_ESTATE||f.kind()==FacilityKind.AIRPORT){
-            rows.add(new Row("Purchase account",List.of(selected==null?"Personal ownership · your native gold":"Guild ownership · selected native treasury"),List.of(new Action("Use personal account","vehicle_owner","",""))));
+            rows.add(new Row("Purchase account",List.of(selected==null?money(player, "Personal ownership · your Credits"):"Guild ownership · selected native treasury"),List.of(new Action("Use personal account","vehicle_owner","",""))));
             for(UUID guild:VehicleOwnershipService.managedGuilds(player).stream().limit(32).toList()){
                 var nativeGuild=net.solocraft.guild.GuildSavedData.get(player.serverLevel()).getGuild(guild);
-                rows.add(new Row("Guild fleet · "+nativeGuild.name,List.of(TransportService.balance(player.server,new Actor(ActorKind.GUILD,guild))+" treasury gold",guild.equals(selected)?"Selected for new and used vehicle purchases":"Purchases belong to this native guild"),
+                rows.add(new Row("Guild fleet · "+nativeGuild.name,List.of(TransportService.balance(player.server,new Actor(ActorKind.GUILD,guild))+money(player, " treasury Credits"),guild.equals(selected)?"Selected for new and used vehicle purchases":"Purchases belong to this native guild"),
                         List.of(new Action("Use guild treasury","vehicle_owner",guild.toString(),""))));
             }
         }
         if(f.kind()==FacilityKind.DEALERSHIP){
             var storage=plan.bySite(f.site()).stream().filter(v->(v.kind()==FacilityKind.GARAGE||v.kind()==FacilityKind.PARKING)&&InfrastructureServer.isReady(player.serverLevel(),v.id())&&CityLifeService.canUseGarage(player,v.id())).sorted(Comparator.comparing(v->v.kind()!=FacilityKind.PARKING)).findFirst();
-            for(var offer:TransportService.OFFERS)rows.add(new Row(offer.name(),List.of(offer.price()+" gold · "+offer.seats()+" seat(s)",storage.map(v->"Collection: "+v.address()).orElse("The local garage is still under construction")),storage.map(v->List.of(new Action("Buy vehicle","vehicle_buy",offer.model(),v.id()))).orElse(List.of())));
+            for(var offer:TransportService.OFFERS)rows.add(new Row(offer.name(),List.of(offer.price()+money(player, " Credits · ")+offer.seats()+" seat(s)",storage.map(v->"Collection: "+v.address()).orElse("The local garage is still under construction")),storage.map(v->List.of(new Action("Buy vehicle","vehicle_buy",offer.model(),v.id()))).orElse(List.of())));
             for(var used:VehicleOwnershipService.used(player,f.id())){
                 var parking=plan.facility(used.garage()).orElseThrow();
-                rows.add(new Row("Used · "+used.model(),List.of(used.price()+" gold · condition "+used.condition()+"% · "+used.odometer()+" m","Collection: "+parking.address(),"Includes this vehicle's existing installed parts"),List.of(new Action("Buy used · "+used.price(),"vehicle_used_buy",used.registration().toString(),Long.toString(used.price())))));
+                rows.add(new Row("Used · "+used.model(),List.of(used.price()+money(player, " Credits · condition ")+used.condition()+"% · "+used.odometer()+" m","Collection: "+parking.address(),"Includes this vehicle's existing installed parts"),List.of(new Action("Buy used · "+used.price(),"vehicle_used_buy",used.registration().toString(),Long.toString(used.price())))));
             }
             if(state!=null)for(var vehicle:state.vehicles()){
                 long price=VehicleOwnershipService.buybackQuote(player,f.id(),vehicle.id());if(price<1)continue;
-                rows.add(new Row("Sell · "+vehicle.model(),List.of("Buyback: "+price+" gold to the registered owner", "Includes installed parts; all cargo must be removed", "Registration "+vehicle.id()),List.of(new Action("Sell · "+price+" gold","vehicle_used_sell",vehicle.id().toString(),Long.toString(price)))));
+                rows.add(new Row("Sell · "+vehicle.model(),List.of("Buyback: "+price+money(player, " Credits to the registered owner"), "Includes installed parts; all cargo must be removed", "Registration "+vehicle.id()),List.of(new Action("Sell · "+price+money(player, " Credits"),"vehicle_used_sell",vehicle.id().toString(),Long.toString(price)))));
             }
         }
         if(aircraft)for(var offer:PrivateAircraftService.offers())if(PrivateAircraftService.supports(offer.model(),f)&&PrivateAircraftService.mayUseFacility(player,f))
-            rows.add(new Row(offer.label(),List.of(offer.price()+" gold · "+offer.seats()+" seats","Native engine, starting fuel, storage and seats installed", "Collect at this facility and fly with the native controls"),List.of(new Action("Buy aircraft","aircraft_buy",offer.model(),Long.toString(offer.price())))));
+            rows.add(new Row(offer.label(),List.of(offer.price()+money(player, " Credits · ")+offer.seats()+" seats","Native engine, starting fuel, storage and seats installed", "Collect at this facility and fly with the native controls"),List.of(new Action("Buy aircraft","aircraft_buy",offer.model(),Long.toString(offer.price())))));
         if((f.kind()==FacilityKind.GARAGE||f.kind()==FacilityKind.PARKING)&&CityLifeService.canUseGarage(player,f.id()))
-            for(var offer:TransportService.OFFERS)rows.add(new Row("Rent "+offer.name(),List.of(Math.max(20,offer.price()/20)+" gold per society day","Collect and return at this garage; cargo remains yours."),List.of(new Action("Rent one day","vehicle_rent",offer.model(),"1"))));
+            for(var offer:TransportService.OFFERS)rows.add(new Row("Rent "+offer.name(),List.of(Math.max(20,offer.price()/20)+money(player, " Credits per society day"),"Collect and return at this garage; cargo remains yours."),List.of(new Action("Rent one day","vehicle_rent",offer.model(),"1"))));
         if(state!=null)for(var vehicle:state.vehicles())if((roadVehicle(vehicle.model())||aircraft&&PrivateAircraftService.supported(vehicle.model()))&&VehicleOwnershipService.mayManage(player,vehicle)){
             boolean air=!roadVehicle(vehicle.model());List<Action> actions=new ArrayList<>();
             if(vehicle.garage().equals(f.id())&&vehicle.status()==VehicleStatus.STORED)actions.add(new Action("Collect vehicle","vehicle_collect",vehicle.id().toString(),""));
@@ -300,7 +300,7 @@ public final class CityTerminalPortal {
         for(var vehicle:VehicleRecoveryService.nearby(player).stream().filter(v->roadVehicle(v.model())).limit(4).toList())
             for(var destination:VehicleRecoveryService.destinations(player,vehicle.id()).stream().limit(4).toList()){
                 var quote=VehicleRecoveryService.quote(player,vehicle.id(),destination.id());if(!quote.available())continue;
-                rows.add(new Row("Roadside recovery · "+vehicle.model(),List.of("To "+destination.address(),quote.fare()+" gold · "+quote.seconds()+" game seconds", "Keeps the original vehicle, installed parts and cargo"),List.of(new Action("Recover · "+quote.fare(),"vehicle_recover",vehicle.id().toString(),destination.id()+"|"+quote.fare()))));
+                rows.add(new Row("Roadside recovery · "+vehicle.model(),List.of("To "+destination.address(),quote.fare()+money(player, " Credits · ")+quote.seconds()+" game seconds", "Keeps the original vehicle, installed parts and cargo"),List.of(new Action("Recover · "+quote.fare(),"vehicle_recover",vehicle.id().toString(),destination.id()+"|"+quote.fare()))));
             }
         for(var vehicle:VehicleRecoveryService.recoveries(player)){
             var status=VehicleRecoveryService.status(player.serverLevel(),vehicle.id());
@@ -312,29 +312,46 @@ public final class CityTerminalPortal {
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
         var development=com.huntersandgates.citylife.CityDevelopment.status(player.serverLevel(),state,f);
         if(!development.isEmpty())rows.add(row("Local development",development));
-        if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
+        if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of(money(player, "40 Credits · professional recovery of up to 8 health points"),"One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         if(f.municipalPowerPilot()){
             var power=com.huntersandgates.citylife.MunicipalPowerService.reading(player.server,f.id());
-            rows.add(row("Municipal electricity · grid-feed pilot",List.of(power.status().message(),
+            rows.add(row(f.municipalOperatingUtilities()?"Municipal electricity · fuelled generation":f.municipalEssentialPower()?"Municipal electricity · essential-service grid":"Municipal electricity · grid-feed pilot",List.of(power.status().message(),
                     power.capacity()<0?"Capacity not yet observed":power.allocated()+" / "+power.capacity()+" observed grid units allocated",
-                    power.demand()>0?"Ordinary retail connection demand: "+power.demand()+" units":"Civic feed; physical cells and logical local connections")));
+                    power.demand()>0?(f.municipalEssentialPower()?"Connection demand: ":"Ordinary retail connection demand: ")+power.demand()+" units":
+                            f.municipalOperatingUtilities()?"Three native furnace banks; 2 units reserved for waterworks":"Civic feed; physical cells and logical local connections")));
+            if(f.municipalOperatingUtilities()&&f.kind()==FacilityKind.GOVERNMENT){
+                var plant=com.huntersandgates.citylife.MunicipalGeneration.reading(player.serverLevel(),f);
+                var first=com.huntersandgates.city.infrastructure.MunicipalPlantFixtures.furnace(f,0);
+                rows.add(row("Power plant operation",List.of(plant.activeBanks()+" / 3 generator banks supplying the substation.",
+                        "Local engineers carry real input and fuel, collect finished output and supply charcoal filters. Exhausted banks stop supplying power.",
+                        "First furnace: "+first.getX()+", "+first.getY()+", "+first.getZ()+". Other banks are 2 and 4 blocks east.")));
+                rows.add(row("Plant workers",com.huntersandgates.citylife.MunicipalPlantOperations.status(player.serverLevel(),f)));
+            }
         }
         if(f.municipalWaterPilot()){
             var water=com.huntersandgates.citylife.MunicipalWaterService.reading(player.server,f.id());
-            rows.add(row("Municipal water · cistern pilot",List.of(water.status().message(),
+            rows.add(row(f.municipalOperatingUtilities()?"Municipal water · supply and sewage":"Municipal water · cistern pilot",List.of(water.status().message(),
                     water.capacity()<0?"Capacity not yet observed":water.allocated()+" / "+water.capacity()+" observed water units allocated",
-                    water.demand()>0?"Ordinary retail connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
+                    water.demand()>0?"Connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
+            if(f.municipalOperatingUtilities()&&f.kind()==FacilityKind.GOVERNMENT)
+                rows.add(row("Water treatment",com.huntersandgates.citylife.MunicipalWaterWorks.status(player.serverLevel(),f)));
         }
-        if(f.municipalMaterialRepairPilot()){
+        if(f.municipalMaterialRepairPilot()||f.municipalOperatingUtilities()||f.municipalOperatingSupplier()){
             var supply=com.huntersandgates.citylife.CityReconstruction.supplyStatus(player.serverLevel(),state,f);
             for(int i=0;i<supply.size();i+=2)rows.add(row("Municipal reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
+            if((f.municipalOperatingUtilities()||f.municipalOperatingSupplier())&&!CityLifeState.RESIDENTIAL.contains(f.kind().name())){
+                var locker=com.huntersandgates.citylife.MunicipalRepairSupply.locker(f);
+                rows.add(row("Utility maintenance",List.of("Local engineers use actual repair materials and receive payment after restoring damaged equipment.",
+                        "Repair stock: "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+". Rebuilt furnaces and barrels start empty; their old contents are not recreated.")));
+            }
         }
         if(f.municipalRepairSupplier()){
             var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
-            if(plan!=null&&plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot)){
+            if(plan!=null&&(plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot)
+                    ||plan.allPowerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalOperatingUtilities))){
                 var quote=com.huntersandgates.citylife.MunicipalSupplyIntake.quote(player,f.id());
-                rows.add(new Row("Municipal material intake",List.of(quote.message(),"Only real materials for outstanding repair demand; finite treasury."),
-                        quote.available()?List.of(new Action("Sell "+quote.count()+" · "+quote.total()+" gold","supply_sell",quote.item(),quote.count()+":"+quote.total())):List.of()));
+                rows.add(new Row("Municipal material intake",List.of(quote.message(),"Buys needed materials for repairs, construction and plant operation from the existing public funds."),
+                        quote.available()?List.of(new Action("Sell "+quote.count()+" · "+quote.total()+money(player, " Credits"),"supply_sell",quote.item(),quote.count()+":"+quote.total())):List.of()));
             }
         }
         if(state.ordinaryRetailRepairPending(f.id()))rows.add(row("Ordinary retail temporarily paused",List.of("Public repair records await inspection or restoration.","Ordinary purchases resume when the existing reconstruction queue clears this facility.")));
@@ -342,13 +359,13 @@ public final class CityTerminalPortal {
             boolean retail=Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(f.kind())
                     &&Good.valueOf(offer.id().toUpperCase(Locale.ROOT)).admitted(f.kind().name());
             List<Action> purchases=retail?CityServiceDirectory.purchaseQuantities(offer.available()).stream()
-                    .map(quantity->new Action("Buy "+quantity+" · "+offer.price()*quantity+" gold","shop_buy",offer.id(),Integer.toString(quantity))).toList():List.of();
-            rows.add(new Row(offer.label(),List.of(offer.price()+" gold per item · "+offer.available()+" in stock"),purchases));
+                    .map(quantity->new Action("Buy "+quantity+" · "+offer.price()*quantity+money(player, " Credits"),"shop_buy",offer.id(),Integer.toString(quantity))).toList():List.of();
+            rows.add(new Row(offer.label(),List.of(offer.price()+money(player, " Credits per item · ")+offer.available()+" in stock"),purchases));
         }
         if(f.kind()==FacilityKind.SHOP)for(var print:com.huntersandgates.society.commerce.CityPressService.offers(player,f.id()))
-            rows.add(new Row(print.title(),List.of(print.price()+" gold · one original consigned print","Historical collectible; no power or membership bonus"),
+            rows.add(new Row(print.title(),List.of(print.price()+money(player, " Credits · one original consigned print"),"Historical collectible; no power or membership bonus"),
                     List.of(new Action("Buy print","press_buy",print.id().toString(),""))));
-        business.ifPresent(b->rows.add(row("Business services",List.of("Staff "+b.employees().size()+" · "+label(b.job().name()),"Recorded sales "+b.totalSales()+" gold · wages paid "+b.totalWages()))));
+        business.ifPresent(b->rows.add(row("Business services",List.of("Staff "+b.employees().size()+" · "+label(b.job().name()),"Recorded sales "+b.totalSales()+money(player, " Credits · wages paid ")+b.totalWages()))));
         for(var report:state.reports())if(report.actor().equals(player.getUUID())&&report.facility().equals(f.id()))rows.add(row("Practice report · "+label(report.scenario().name()),List.of("Hits "+report.hits()+" · measured damage "+String.format(Locale.ROOT,"%.1f",report.damage()),report.reason())));
         for(var incident:state.incidents())if(incident.country()==f.countryId()&&incident.city()==f.cityId())rows.add(row(label(incident.kind().name()),List.of("Response "+label(incident.status().name()),"Affected residents "+incident.affected().size())));
         for(var parcel:state.parcels())if(parcel.sender().equals(player.getUUID())||parcel.recipient().equals(player.getUUID())){
@@ -426,4 +443,10 @@ public final class CityTerminalPortal {
     private static Row row(String title,List<String> lines){return new Row(title,lines,List.of());}
     private static String label(String name){String s=name.toLowerCase(Locale.ROOT).replace('_',' ');return Character.toUpperCase(s.charAt(0))+s.substring(1);}
     private static String description(Equipment e){return switch(e){case DUMMY->"Adjustable rank and resistance against a contained physical target.";case BARRIER->"Containment checks for bounded attacks.";case GRAVITY->"Controlled movement resistance with emergency cleanup.";case REFLEX->"Reaction and defensive practice.";case ENDURANCE->"Measured effort and recovery.";case PRECISION->"Ranged accuracy inside the arena.";case LABORATORY->"Native experiment workstations and safe testing.";case SIMULATION->"Discovered scenarios without gate loot or raid rewards.";case RECOVERY->"Bounded recovery between practice sessions.";case MEASUREMENT->"Recorded hits, output and completed objectives.";case POWER_TEST->"Native ability evaluation within the facility's safe limits.";};}
+    /** Currency-only literal fragments are formatted before names, addresses or item text are joined. */
+    private static String money(ServerPlayer player, String template) {
+        return com.huntersandgates.society.WorldCurrencyLabels.forCurrency(template,
+                com.huntersandgates.currency.WorldCredits.displaysCredits(player));
+    }
+
 }

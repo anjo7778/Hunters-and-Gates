@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.NativeMonarchStateTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-06T22:59:52.533Z" hostname="652b197e67a4" time="0.01">
+  <properties/>
+  <testcase name="malformedOrUnearnedSovereignRecordsAreRejected()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.001"/>
+  <testcase name="realIndependentActivityCompletesOnlyCandidacyUntilAClaimCommits()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.001"/>
+  <testcase name="largeNativeCountersRemainBoundedWithoutOverflowOrFreeSovereignty()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.0"/>
+  <testcase name="pausedActivityIsConsumedWithoutReplayingItWhenProgressionResumes()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.0"/>
+  <testcase name="waypointsAreBoundedImmutableOwnedLocationsAndNeverSupplyAscension()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.001"/>
+  <testcase name="trainingOrRetrospectiveWinsAloneNeverSubstituteForRaids()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.0"/>
+  <testcase name="earnedRetainersRemainBoundedAndDistinctAcrossCareerAndPausedHistory()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.005"/>
+  <testcase name="rarityIsStableAndExtremesAreExact()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.0"/>
+  <testcase name="foreignArmyAndRouteRecordsCannotBeAttachedToAnotherIdentity()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.001"/>
+  <testcase name="enrollmentAndRepeatedHistoryCannotCompleteANewCandidateTrial()" classname="com.huntersandgates.society.NativeMonarchStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

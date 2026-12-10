@@ -16,6 +16,7 @@ public final class PowerEvolution {
     }
     public static int minimumLevel(PowerCatalog.Ability ability){
         if(ability==null)return 1;
+        if(com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(ability.id()).isPresent())return com.huntersandgates.monarch.MonarchTechniques.PLAYER_LEVEL;
         if(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id()))return com.huntersandgates.families.sans.SansRoadmapRules.level(ability.id());
         if(ability.tier().equals("authority"))return AUTHORITY_NATIVE_LEVEL;
         if(com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id()))return 50;
@@ -23,6 +24,8 @@ public final class PowerEvolution {
     }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
         if(ability==null)return false;
+        if(ability.family().equals("sans")&&com.huntersandgates.families.sans.SansSummonRetirement.retired(ability.id()))return false;
+        if(ability.id().startsWith("monarch_"))return com.huntersandgates.monarch.MonarchTechniques.canUse(actor,ability);
         if(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id()))return actor instanceof ServerPlayer player
                 &&com.huntersandgates.families.sans.SansRoadmapRules.eligible(player,ability);
         if(ability.family().equals("sans")&&com.huntersandgates.families.sans.SansTechniqueRules.playerOnly(ability.id()))

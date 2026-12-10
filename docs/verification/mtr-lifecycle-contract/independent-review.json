@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "independent_pinned_mtr_lifecycle_interpretation",
+  "source": {
+    "commit": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+    "tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+    "summary_blob": "1c8a02468fb2c5b368335ac70834f1153663ab6d",
+    "summary_sha256": "78f90956654560c1f8b44f8c60821f560429dd519c55dec1c99ba6db2b1762b4",
+    "binding_blob": "d5b31ea97a1975b4df9bc890ada48989b7e2af67",
+    "run": 47336857381,
+    "job": 145054335349,
+    "jar": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "reviewed_primary_sections": [
+    "Complete Simulator constructor (bytecode0..499)",
+    "Complete Simulator.stop() (0..5)",
+    "Complete Simulator.tick(long) (0..228)",
+    "Visible complete save(boolean) and save(FileLoader,boolean) methods",
+    "Exact source MtrServerClockMixin and existing TRAIN native disk-reopen call site"
+  ],
+  "facts": [
+    "stop() is exactly this.save(false) followed by return. It directly neither sets a running/stopped flag nor invokes tick or shutdown.",
+    "Private tick(long) first sets lastMillis from this current clock, then adds its supplied quantum to this instance. Its complete method has no stopped/running guard.",
+    "The exact unthreaded clock mixin delegates private tick(50) at public tick HEAD and cancels original public wall-time catch-up.",
+    "Constructor allocates its own clients, message queues, riding map, jammed-route IDs and vehicle-position cache, loads/synchronizes native data and restores Settings.lastSimulationMillis. Its complete body contains no tick or scheduler/thread-start invocation.",
+    "The current TRAIN proof constructs the copy only as a local variable, invokes its public tick once, and asserts the live authoritative simulator's clock is unchanged.",
+    "Visible save(boolean) writes Settings using this instance's current clock and invokes its file loaders; stop is therefore a persistence operation, not evidence of a lifecycle pause."
+  ],
+  "interpretations": [
+    "The proposed explanation that TRAIN stop leaves the shared live AIR simulator halted is not supported by these exact methods. An added start/resume correction has no demonstrated contract basis.",
+    "No continuing background simulator is demonstrated by the local reopened copy's constructor and single explicit tick. The absence of an extra stop call is not evidence of a leaked scheduler.",
+    "Adding stop() to the copy as generic cleanup would itself invoke save(false) on the shared save location; it is not a neutral shutdown. No such change is proposed.",
+    "Preparation-budget consumption and final AIR arrival state remain unproven; the reviewed passive timing observer is an appropriate next-run observation without changing the native contract."
+  ],
+  "limits": [
+    "Visible save/constructor helpers delegate to additional native code; unlogged lambda/FileLoader and superclass details are not independently established by this bounded subset.",
+    "This is static contract evidence, not the state of the historical failing AIR run.",
+    "The hosted audit authenticated JAR bytes; I authenticated supplied durable summary/binding blobs. No local ZIP replay or new runtime was performed.",
+    "No native run, source/ref mutation or deadline change."
+  ]
+}

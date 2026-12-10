@@ -220,7 +220,7 @@ public final class NativeSocietyPortalGameTests {
             helper.assertTrue(offer.card() instanceof QuotePreview preview&&preview.gold()==350&&preview.days()==7
                             &&preview.subject()==null&&preview.offhand()==null,
                     "Quote projection exposes only real insurance terms, not the customer's inventory");
-            helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 gold") && buyer.state().golds == 1000,
+            helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 Gold") && buyer.state().golds == 1000,
                     "Reviewing a real service exposes the exact price without spending gold");
             var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders","no matching records"));
             helper.assertTrue(filtered.total()==1&&filtered.rows().getFirst().id().equals(offer.id())&&buyer.state().golds==1000,
@@ -270,7 +270,7 @@ public final class NativeSocietyPortalGameTests {
                 "Seller sees the native fixed-price listing and cancellation action");
             var offer=SocietyPortal.handle(buyer.player,request(0,Page.MARKET,"read",""));
             var row=offer.rows().stream().filter(r->r.id().equals(id)).findFirst().orElseThrow();
-            helper.assertTrue(row.lines().contains("Fixed price · 100 gold total")&&row.title().endsWith("×1")
+            helper.assertTrue(row.lines().contains("Fixed price · 100 Gold total")&&row.title().endsWith("×1")
                 &&row.actions().stream().anyMatch(a->a.verb().equals("fixed_price_buy"))
                 &&row.actions().stream().noneMatch(a->a.verb().equals("auction_bid")||a.verb().equals("fixed_price_cancel")),
                 "Buyer sees the exact whole-lot price, not an auction or a foreign cancellation");

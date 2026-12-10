@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "kind": "read_only_original_player_movement_support_contract",
+  "source_commit": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+  "source_tree": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+  "fixture_blob": "415a9d48fb35aff1400aab6048645a603b19e12c",
+  "parent_fixture_blob": "a4092356c0d22c50348b9c7c7955d0ab5334dc35",
+  "scope": "Static inspection of the original controlled movement paths relevant to stage4 recovery. No runtime attribution or policy change.",
+  "methods": [
+    {
+      "name": "AltarChoice altarApproach(",
+      "bytes": 8378,
+      "sha256": "3042f4ac3810480f9de6b29360d08f56f141533b0429e49af8d56ffc147fb8a8",
+      "git_blob": "a556df5122f4af423f9c746fbc11a4299c08f949",
+      "sha1": "be6392a92ac75b5c44264adbc1517763deecc293"
+    },
+    {
+      "name": "boolean moveToOriginalAltar(",
+      "bytes": 1048,
+      "sha256": "427c19914b9a732b91a190ab900af33de3fe1bcc0f38ba74856dd2ecbe10f014",
+      "git_blob": "712f242b02dd4e07750038c7159e66c42486a314",
+      "sha1": "3d776022d3baafe9477a7d0a0d2f2fe52b62f36e"
+    },
+    {
+      "name": "MeleeApproach npcMeleeApproach(",
+      "bytes": 5095,
+      "sha256": "59f15254394728c6fc9fbb4346bc512798791ea3df5463072836bebbdbc28325",
+      "git_blob": "57d26967d15195ef128b0ffbf6faa8795ae137cf",
+      "sha1": "aa533268c6d620245834916810a060e42cd73bd9"
+    },
+    {
+      "name": "boolean approachForNpcMelee(",
+      "bytes": 3395,
+      "sha256": "8235169765541ecfd58ff03178ba1018ef15c31f85db100281e6d17fe96c70f4",
+      "git_blob": "0e14832bac03fe64647b92260ed6a16f944eef61",
+      "sha1": "96ce2a40244ffa5cb43b0217c74550e2b6d13bbd"
+    },
+    {
+      "name": "boolean moveWithinOriginalParty(Vec3 position,boolean moveOriginalBody)",
+      "bytes": 2840,
+      "sha256": "366f43d5c87e85ced2274e258c34b4dbe3b73fd1c9ad898715295d49fffcc231",
+      "git_blob": "5f8d5ed7a42f907d017c512fb8252151f270544e",
+      "sha1": "416f71080490840a517a0c83c4b55aa4880d9ea7"
+    },
+    {
+      "name": "boolean recoverAltarGroundStart(",
+      "bytes": 1619,
+      "sha256": "1a968d9ab2dc256a63529a9b06be7d7e02b5cde53ddba7f30b77cc5289986561",
+      "git_blob": "57ca347ce477cfb689cdb327ce7616821249ea50",
+      "sha1": "006908eaa9c8fc4502ec5bbcc48153de76655622"
+    },
+    {
+      "name": "void advanceAltarGroundTransition(",
+      "bytes": 5193,
+      "sha256": "3e87d8a28f6b8413d57d99a1bdf94ed9ec6365cf2d582d72f3e651fc76b53e40",
+      "git_blob": "87850a37442e8b79511f0c6c1c0b9ddc7e74166f",
+      "sha1": "c75ad5233bc41dff562196d7f21315332216d176"
+    },
+    {
+      "name": "@Override void fight(",
+      "bytes": 3049,
+      "sha256": "9fc49c1bfdb8cd3061f3bd2558ec41922b7393dd12bfa06d5c85ca30dcc2b754",
+      "git_blob": "b310edc8bbef33d570f6e90f72b464dd15de743d",
+      "sha1": "f7df906d29c0f058a5e3e88af10d245775ac8d12"
+    }
+  ],
+  "parent_move": {
+    "name": "void move(Vec3 position)",
+    "bytes": 277,
+    "sha256": "54e279d0644ec5266151c73593e1537419ddda6b03287738576a9bce5fab7fc4",
+    "git_blob": "d2af594352798d081918484282d0df8da92593e6",
+    "sha1": "288520a47871ad5d26c55ad3d57ba253ea612877",
+    "actual_sequence": [
+      "hunter.player.connection.teleport(position.x, position.y, position.z,0,0)",
+      "SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player)",
+      "hunter.player.setDeltaMovement(Vec3.ZERO)"
+    ]
+  },
+  "findings": [
+    {
+      "path": "Direct original altar choice",
+      "vertical_candidates": "Original altar AABB.minY plus0,.75,1.5; also the current player position.",
+      "actual_guards": "Original capped player AABB reach, original endpoint body/pickable/room/readiness checks, whole-sweep clearance and actual original native ray selection.",
+      "execution": "moveToOriginalAltar rechecks the actual next endpoint/sweep and uses moveWithinOriginalParty(choice.position,false), keeping the original NPC body/target/AI unchanged.",
+      "support_contract": "Neither candidate qualification nor direct execution calls altarGroundSupport. A clear airborne candidate is not excluded by these predicates."
+    },
+    {
+      "path": "Original NPC melee pair",
+      "vertical_candidates": "Current original boss.position.y plus0,.75,1.5 for the NPC; paired player offset has zero additional Y.",
+      "actual_guards": "NPC room/native distance<3/collision/original COLLIDER clip, followed by player room and noCollision.",
+      "execution": "approachForNpcMelee uses the original party mover and then positions the original NPC at the selected NPC point once the player arrives.",
+      "support_contract": "The pair selector does not query block support; boss-relative height is not a terrain support witness."
+    },
+    {
+      "path": "Shared original movement adapter",
+      "execution": "At most4metres, once per tick; exact admitted original helper/party identity, original next-chunk loading/ticking and navigation tickets remain.",
+      "support_contract": "It calls the exact parent teleport/acknowledge/zero-velocity sequence without a settle or ground-support operation. Caller-specific geometry remains the relevant precondition."
+    },
+    {
+      "path": "Supported route transitions",
+      "support_contract": "Actual original endpoint support is revalidated, every completed transition is asserted supported, and the original standing-edge rise/drop predicates remain.",
+      "limit": "A completed route transition does not constrain a subsequent direct altar or melee move."
+    },
+    {
+      "path": "Recovery control flow",
+      "support_contract": "recoverAltarGroundStart requires actual current support or an actual clear supported landing within[from.y−1,from.y].",
+      "control_flow": "If none exists it sets groundRecoveryRequired. fight then returns through recovery before further direct altar scans or melee approaches, so the same unsupported state can persist if no external/native state changes.",
+      "implementation_boundary": "The existing projection transition requires total descent<=1metre and actual supported step.to. Unsupported intermediate points of any future longer recovery cannot honestly be recorded as completed supported transitions."
+    }
+  ],
+  "limitations": [
+    "Both direct paths are possible writers of unsupported player positions under their source predicates. No retained original marker identifies which wrote either failed final position.",
+    "Native knockback, other native movement or prior fixture movement were not eliminated by this static source review.",
+    "No expanded recovery distance, relaxed reach/collision/selection, alternate NPC motion, new event, test or gameplay run is authorized or performed by this report.",
+    "Original owns the minimal source proposal and original hosted failure summaries; the report does not infer a historical writer from aggregate route completion counts."
+  ]
+}

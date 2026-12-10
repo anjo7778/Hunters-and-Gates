@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "original_pinned_api_contract_authentication",
+  "workflow_source": "2ef1d63deb14a79941e514a63dcbe854bbb4167a",
+  "workflow_tree": "9291f5b234f3f052816008ce53e4b50c803bdf6a",
+  "checkout_source": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+  "checkout_tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+  "run": 47347437213,
+  "attempt": 1,
+  "job": 145090711240,
+  "job_result": "success",
+  "original_log": {
+    "sha256": "71204662ef4980eb2ea200b22413ff1f813fc899026f9652637d8ec93228809b",
+    "bytes": 58201
+  },
+  "original_summary": {
+    "sha256": "29005bddf386e585c800b1cd56c99edc769271018f4b7c1225591715325ce4b1",
+    "bytes": 15908
+  },
+  "whole_mtr_jar": {
+    "projectID": 266707,
+    "fileID": 8371973,
+    "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "size": 110673298,
+    "side": "both",
+    "actual_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "actual_size": 110673298
+  },
+  "root_read_all_selected_bytecode": true,
+  "root_read_both_official_packet_mapping_sections": true,
+  "minecraft_executed": false,
+  "gradle_executed": false,
+  "scope": "Exact pinned MTR bytecode and official1.21.1 API name mapping inspection; not gameplay acceptance and not patched Minecraft class-byte verification."
+}

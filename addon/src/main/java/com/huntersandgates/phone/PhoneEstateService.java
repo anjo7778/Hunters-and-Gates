@@ -6,8 +6,7 @@ import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
-import com.huntersandgates.society.commerce.CommerceState;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -47,7 +46,7 @@ final class PhoneEstateService {
                 .thenComparing(PhoneEstate.Offer::id));
         var visible=List.copyOf(offers.subList(0,Math.min(offers.size(),PhoneEstate.MAX_ROWS)));
         UUID token=null;
-        if(authorize&&visible.stream().anyMatch(o->o.row().buy()||o.row().rent()||o.row().resale()>0)){
+        if(authorize&&WorldCredits.available(viewer)&&visible.stream().anyMatch(o->o.row().buy()||o.row().rent()||o.row().resale()>0)){
             token=UUID.randomUUID();
             LEASES.put(viewer,new PhoneEstate.Lease(viewer.getUUID(),token,viewer.server.overworld().getGameTime(),visible));
         }
@@ -81,7 +80,7 @@ final class PhoneEstateService {
         var lease=LEASES.get(viewer);
         if(lease==null||!lease.token().equals(request.token()))
             return new PhoneNetwork.EstateReply(request.token(),PhoneEstate.unavailable("Listing expired or already used. Reopen the phone."),
-                    PhoneBank.unavailable("Reopen the phone to refresh your native wallet."));
+                    PhoneBank.unavailable("Reopen the phone to refresh your public account."));
         invalidate(viewer);
         if(!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()
                 ||!(SmartphoneItem.ownedBy(viewer.getMainHandItem(),viewer)||SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer)))
@@ -90,6 +89,8 @@ final class PhoneEstateService {
         var state=readyState(viewer);
         if(state==null)return new PhoneNetwork.EstateReply(request.token(),PhoneEstate.unavailable("Property registry unavailable."),
                 PhoneBank.unavailable("Reopen the phone to refresh your wallet."));
+        if(!WorldCredits.available(viewer))return new PhoneNetwork.EstateReply(request.token(),
+                snapshot(viewer,false,WorldCredits.status(viewer)),PhoneCredits.snapshot(viewer));
         var expected=request.index()>=0&&request.index()<lease.offers().size()?lease.offers().get(request.index()):null;
         var property=expected==null?null:state.property(expected.id());
         var current=property==null?null:project(viewer,property,CityLifeService.cycle(viewer.server));
@@ -104,13 +105,9 @@ final class PhoneEstateService {
             };
             message=result.message();
         }
-        PhoneBankSessions.invalidate(viewer);PhoneMarketService.invalidate(viewer);
+        PhoneBankSessions.invalidate(viewer);PhoneMarketService.invalidate(viewer);PhoneFinanceService.invalidate(viewer);
         var services=SocietyServices.state(viewer.server);
-        var bank=services==null?PhoneBank.unavailable("Native payment records unavailable."):
-                PhoneBank.view(PhoneBank.quote(viewer.getUUID(),PlayerGuildFunds.balance(viewer),
-                        services.commerce().payments().stream().filter(p->p.owner.equals(CommerceState.Owner.player(viewer.getUUID())))
-                                .map(p->new PhoneBank.Receipt(viewer.getUUID(),p.id,p.amount,p.reason)).toList()),null,
-                        "Reopen the phone before collecting proceeds.");
+        var bank=PhoneBankService.refreshed(viewer,services,"Reopen the phone before collecting proceeds.");
         return new PhoneNetwork.EstateReply(request.token(),snapshot(viewer,false,message),bank);
     }
 }

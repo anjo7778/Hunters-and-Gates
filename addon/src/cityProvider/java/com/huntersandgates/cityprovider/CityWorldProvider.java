@@ -7,8 +7,12 @@ import com.google.gson.JsonObject;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
+import me.daddychurchill.CityWorld.CityWorldGenerator;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
 import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
@@ -16,6 +20,9 @@ import me.daddychurchill.CityWorld.worldgen.CityWorldSettingsData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.neoforged.fml.common.Mod;
 
@@ -82,6 +89,74 @@ public final class CityWorldProvider implements CityGenerationProvider {
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
     }
     private static boolean architectureEnabled(){return net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture");}
+    @Override public Predicate<BlockState> streetSurfaceMaterials(ServerLevel level){
+        if(!supports(level))return state->false;
+        var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+        var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var encoded=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().getAsJsonObject();
+        var style=encoded.has("style")?Optional.of(encoded.get("style").getAsString()):Optional.<String>empty();
+        // This binding fingerprints the modern street tags. Other styles keep
+        // the SPI's conservative material policy until their palettes are bound.
+        if(CityWorldGenerator.parseStyle(style)!=CityWorldGenerator.WorldStyle.MODERN)
+            return CityGenerationProvider.super.streetSurfaceMaterials(level);
+        Set<Block> surface=palette("palette/modern/street/surface");
+        if(surface.isEmpty())return CityGenerationProvider.super.streetSurfaceMaterials(level);
+        Set<Block> lines=palette("palette/modern/street/lines");
+        if(lines.isEmpty()&&palette("palette/street/lines").isEmpty()){
+            // Pinned RoadLot uses MaterialProvider road entry 1 (QUARTZ_BLOCK)
+            // when both native lines tags are empty. This is original generated
+            // marking material, never permission to accept arbitrary quartz.
+            lines.add(Blocks.QUARTZ_BLOCK);
+        }
+        // Unscoped palette overrides are not in this adapter's saved identity,
+        // so they cannot widen the accepted materials. The actual sidewalk
+        // palette always wins exclusions, including overlapping tag members.
+        Set<Block> sidewalk=palette("palette/modern/street/sidewalk");
+        if(sidewalk.isEmpty())sidewalk=palette("palette/street/sidewalk");
+        if(sidewalk.isEmpty())sidewalk.add(Blocks.STONE_SLAB);
+        surface.addAll(lines);surface.removeAll(sidewalk);
+        Set<Block> accepted=Set.copyOf(surface);
+        return state->state!=null&&accepted.contains(state.getBlock());
+    }
+    private static Set<Block> palette(String path){
+        var key=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                ResourceLocation.fromNamespaceAndPath("cityworld",path));
+        Set<Block> blocks=new HashSet<>();
+        for(var holder:net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTagOrEmpty(key))blocks.add(holder.value());
+        return blocks;
+    }
+    @Override public boolean nativeParkingLot(Lot lot){
+        // Pinned Urban.ParkingLot is the actual isolated native car-park role;
+        // MallLot, generic buildings and schematic lots are not this capability.
+        return lot!=null&&!lot.road()&&lot.nativeType().equals("ParkingLot")&&lot.schematic().isEmpty();
+    }
+    @Override public Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot){
+        if(!supports(level))return state->false;
+        var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+        var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var encoded=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().getAsJsonObject();
+        var style=encoded.has("style")?Optional.of(encoded.get("style").getAsString()):Optional.<String>empty();
+        if(CityWorldGenerator.parseStyle(style)!=CityWorldGenerator.WorldStyle.MODERN)return state->false;
+        var street=streetSurfaceMaterials(level);
+        Set<Block> extra=new HashSet<>();
+        if(parkingLot){
+            // Original ParkingLot.generateActualBlocks uses these two fixed
+            // lane/space markings over RoadLot.cityPavement, independent of tags.
+            // ParkingLot does not use the road kit's asphalt surface tag: the
+            // pinned default cityPavement is CYAN_TERRACOTTA. Read the exact
+            // public native material selector after the loaded lot established
+            // its cached context; this does not plan or request terrain.
+            var pavement=me.daddychurchill.CityWorld.Plats.RoadLot.cityPavement(generator.getContext(level));
+            if(pavement==null||!pavement.isBlock()||pavement.getBlock()==null)return state->false;
+            extra.add(pavement.getBlock());
+            extra.add(Blocks.WHITE_CONCRETE);extra.add(Blocks.YELLOW_CONCRETE);
+        }else{
+            extra.addAll(palette("palette/modern/street/sidewalk"));
+            if(extra.isEmpty()&&palette("palette/street/sidewalk").isEmpty())extra.add(Blocks.STONE_SLAB);
+        }
+        var frozen=Set.copyOf(extra);
+        return state->state!=null&&((!parkingLot&&street.test(state))||frozen.contains(state.getBlock()));
+    }
     @Override public Optional<Origin> countryOrigin(ServerLevel level){
         if(!supports(level))return Optional.empty();
         var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
@@ -114,16 +189,49 @@ public final class CityWorldProvider implements CityGenerationProvider {
     }
     @Override public Optional<Lot> peekLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return Optional.empty();
-        return CityWorldAPI.lotAtIfPlanned(level,chunk.getMiddleBlockPosition(64)).map(lot->snapshot(level,lot));
+        var planned=CityWorldAPI.lotAtIfPlanned(level,chunk.getMiddleBlockPosition(64));
+        if(planned.isEmpty())return Optional.empty();
+        // lotAtIfPlanned has already obtained this per-world native context.
+        var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
+        return planned.flatMap(lot->snapshot(context,snapshotPrefix(level),lot));
     }
     @Override public CompletableFuture<Optional<Lot>> planLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return CompletableFuture.completedFuture(Optional.empty());
-        return CityWorldAPI.lotAtAsync(level,chunk.getMiddleBlockPosition(64)).thenApply(lot->lot.map(value->snapshot(level,value)));
+        var context=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level);
+        String prefix=snapshotPrefix(level);
+        // The continuation reads only the native concurrent metadata cache and
+        // captured identity; it never accesses live chunks from a planner thread.
+        return CityWorldAPI.lotAtAsync(level,chunk.getMiddleBlockPosition(64)).thenApply(lot->lot.flatMap(value->snapshot(context,prefix,value)));
     }
-    private Lot snapshot(ServerLevel level,LotInfo nativeLot){
-        var c=nativeLot.chunk();String identity=id()+"/"+level.dimension().location()+"/"+level.getSeed()+"/lot/"+c.x+"/"+c.z;
+    private String snapshotPrefix(ServerLevel level){return id()+"/"+level.dimension().location()+"/"+level.getSeed();}
+    private Optional<Lot> snapshot(CityWorldGenerator context,String prefix,LotInfo nativeLot){
+        var c=nativeLot.chunk();
+        int streetLevel=nativeLot.streetLevel();
+        if(context.vanillaLand){
+            var sites=context.citySites;
+            if(sites==null)return Optional.empty();
+            int x=c.getMiddleBlockX(),z=c.getMiddleBlockZ();
+            // Pinned LotInfo reports the unshifted generator level. Native
+            // terrain generation and decoration instead use CitySites.shift.
+            // knownVerdictAt is a ConcurrentHashMap lookup, unlike siteAt or
+            // influencing, which may plan terrain or join pending work.
+            var verdict=sites.knownVerdictAt(x,z);
+            if(verdict==null)return Optional.empty();
+            var site=verdict.site();
+            if(site!=null){
+                // Match the native influencing(chunkX,chunkZ) selection using
+                // its cached verdict and reach, without invoking its planner.
+                long dx=(long)x-site.centreX(),dz=(long)z-site.centreZ(),reach=(long)site.reach()+12;
+                if(dx*dx+dz*dz<=reach*reach){
+                    long shifted=(long)streetLevel+sites.shift(site);
+                    if(shifted< -64||shifted>319)return Optional.empty();
+                    streetLevel=(int)shifted;
+                }
+            }
+        }
+        String identity=prefix+"/lot/"+c.x+"/"+c.z;
         // District identity follows the native ten-chunk platmap, including negative coordinates.
-        String district=id()+"/"+level.dimension().location()+"/"+level.getSeed()+"/district/"+Math.floorDiv(c.x,10)+"/"+Math.floorDiv(c.z,10);
-        return new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),planning(level).map(adapter->adapter.streetLevel(level,c,nativeLot.streetLevel())).orElse(nativeLot.streetLevel()),nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName()));
+        String district=prefix+"/district/"+Math.floorDiv(c.x,10)+"/"+Math.floorDiv(c.z,10);
+        return Optional.of(new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),streetLevel,nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName())));
     }
 }

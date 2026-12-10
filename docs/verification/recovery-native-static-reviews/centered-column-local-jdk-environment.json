@@ -1,0 +1,10 @@
+{
+  "java": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+  "compiler_module_present": true,
+  "javac_launcher_present": false,
+  "release_support_ct_sym_present": false,
+  "observed_compile_failure": "error: release version21 not supported",
+  "test_methods_executed": 0,
+  "source_flags_preserved": true,
+  "retry_performed": false
+}

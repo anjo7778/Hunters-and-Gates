@@ -260,6 +260,18 @@ class SansEyeEvidenceTests(unittest.TestCase):
         self.reject(lambda result: self.phase(result, "cast_only_active")["window"].update(cast_frames=0))
         self.reject(lambda result: self.phase(result, "cast_only_idle")["window"].update(cast_frames=1))
 
+    def test_synchronized_mode_cannot_erase_a_later_missing_frame(self):
+        # A correct final frame and successful initial render synchronization
+        # cannot excuse any missing geometry after the measured window began.
+        for case in ("progressive_transcendent", "combat_only_on", "always_on_right", "saved_before", "saved_rejoined"):
+            with self.subTest(case=case):
+                def dropout(result):
+                    result["eye_acceptance_diagnostic"] = {"mode_synchronization": {case: {"latest": {"ready": True}}}}
+                    window = self.phase(result, case)["window"]
+                    window["minimum_opacity"] = 0
+                    window["draw_frames"] = window["samples"] - 1
+                self.reject(dropout)
+
     def test_continuous_window_cannot_reset_or_drop_its_cast_observations(self):
         self.reject(lambda result: self.phase(result, "always_on_end")["window"].update(first_frame=1449))
         self.reject(lambda result: self.phase(result, "always_on_after")["window"].update(

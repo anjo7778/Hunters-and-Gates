@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "kind": "npc_ground_search_fractional_grid_independent_static_review",
+  "reviewer": "currency_pack_wiring",
+  "status": "concrete_representational_limitation_proved_historical_cause_unproven",
+  "source": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "blob": "8649392c2bfa904eaf32580fb385b7fd478b5adf"
+  },
+  "evidence": {
+    "record_blob": "a5e046b4fe9a95335ef990f7f27385a4ab6bd391",
+    "record_sha256": "454ed10182055d7949156f325a32c91470c193d520a85b6d5520e91b34f768ca",
+    "original_log_blob": "824a3e3edbf5dfd4126b5bca77efe34d8a6577e4",
+    "original_log_bytes": 500745,
+    "original_log_sha256": "1463045ead179573f8acb2795b7db644510b5ec1765bde00006dc2a3531391de",
+    "run": 47374094694,
+    "job": 145184462982,
+    "artifact": {
+      "id": 15861088910,
+      "name": "food-credits-native-npc-windows-latest-6cef8686b6941021e3a6d3f0d0c28d046678d771",
+      "size_in_bytes": 643999,
+      "digest": "sha256:e37a6ab43721b0b82247b81240fcec26b581d4bc33d9a2462f5d77536059b7d7",
+      "expired": false,
+      "workflow_run": {
+        "id": 47374094694,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/food-credits-npc-detour-native-cadence-20261204",
+        "head_sha": "6cef8686b6941021e3a6d3f0d0c28d046678d771"
+      },
+      "official_metadata_matches_original_upload_log": true,
+      "zip_locally_downloaded_or_replayed": false
+    },
+    "route_raw_json_sha256": "719e382fc5ed835076d2a3c24a9a6c8f6ffce4d5ee5da4d0d6e490df39eafb47",
+    "original_failure": "2026-12-04T16:41:22.3159443Z net.minecraft.gametest.framework.GameTestAssertException: Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=03669657-6e6c-4adf-8c13-60fadd374272 boss=1585.6095/5683.44 attacks=80 hits=61 damage=3466.898410797119 attackEvents=0 canceledAttacks=0 incomingEvents=94 canceledIncoming=0 npcPhase=0 altarStrikes=95 helpers=8 altarGeometryUnavailable=3607 altarGeometryRecoveries=8 raidBody=f0618c0d-234e-4524-ba59-99245ed5967e health=616.4774 removed=null nativeBodyLoaded=true"
+  },
+  "observed_scope": {
+    "stage": 4,
+    "stage5_detour_attempts": 0,
+    "stage5_cadence_attempts": 0,
+    "final_plan": {
+      "expanded_nodes": 617,
+      "native_max_up_step": 2.200000047683716,
+      "result": "search_budget",
+      "start": [
+        4103.2359649806585,
+        97,
+        3932.7640350193415
+      ],
+      "nodes": 629,
+      "tried_goals": 0,
+      "edge_candidates": 8192,
+      "prospective_pick_rays": 0,
+      "waypoints": 0,
+      "plan": 368,
+      "neighbor_support_probes": 4929,
+      "reach": 3,
+      "blocked_edges": 3825,
+      "combat_elapsed_ticks": 9990,
+      "support_faces_examined": 27482,
+      "game_time": 10152,
+      "ready_altars": 1
+    },
+    "last_recorded_move_combat_tick": 2290,
+    "last_recorded_pickable_refusal_combat_tick": 8067,
+    "terminal_pending_transition": false,
+    "terminal_recovery_required": false,
+    "final_target_geometry_or_frontier_retained": false
+  },
+  "algorithm_findings": [
+    {
+      "claim": "Greedy best-first, not breadth-first.",
+      "source_lines": [
+        823,
+        825
+      ],
+      "detail": "PriorityQueue orders actual altar-body distance from the prospective eye, then node path length."
+    },
+    {
+      "claim": "Every generated point retains starting X/Z modulo one.",
+      "source_lines": [
+        744,
+        765,
+        789,
+        790,
+        834,
+        842
+      ],
+      "detail": "Neighbors use at.x+integer dx and at.z+integer dz. Support enumeration changes only Y. Keying rounds X/Z for identity but never snaps coordinates. Neither projection recovery nor standing-edge interpolation adds block-centered search candidates."
+    },
+    {
+      "claim": "The terminal edge budget counts revisits to already admitted destination states.",
+      "source_lines": [
+        837,
+        842
+      ],
+      "detail": "8,192 processed candidates minus3,825 failed segment candidates minus628 admitted nonroot nodes leaves3,739 already-seen destination candidates. These are not proven duplicate directed edges or repeated identical support queries; moving the count across the seen check would redefine the current candidate budget."
+    },
+    {
+      "claim": "Twelve admitted nodes were not expanded at the terminal cap.",
+      "source_lines": [
+        827,
+        847
+      ],
+      "detail": "629 admitted nodes minus617 expanded nodes. No retained frontier distance/state proves any was an eligible goal. The final4929 support probes equal616 complete8-neighbor expansions plus1; this excludes a previous expanded node being skipped by the128-waypoint guard during this particular final search."
+    },
+    {
+      "claim": "Same-height support faces are already deduplicated within a single query.",
+      "source_lines": [
+        755,
+        765
+      ],
+      "detail": "The TreeMap<Double,GroundSupport> uses putIfAbsent(top); the retained record has no exact query-tuple inventory to establish repeated identical queries."
+    }
+  ],
+  "geometric_counterexample": {
+    "classification": "Constructed static geometry only; no world or test was created and this is not a reconstruction of the unretained final scene.",
+    "native_geometry_assumptions": {
+      "full_block_floor": "Actual standard full-block floor top Y97 throughout the original room footprint.",
+      "corridor": "A one-block opening X in[4104,4105] through a full-block barrier Z in[3927,3932].",
+      "side_walls": "The barrier fills the original room horizontally except the corridor: X[4089,4104] and[4105,4120], Y[97,110], Z[3927,3932]. Its height and room bounds prevent going over or around it.",
+      "guards": "Original room/readiness/support/body/swept collision checks remain authoritative. The constructed opening contains no pickable obstacle; all route points have actual floor support atY97.",
+      "endpoint": "A supported open area north of the corridor. No actual historical altar coordinate or missing final path is inferred."
+    },
+    "math": {
+      "actual_start": [
+        4103.2359649806585,
+        97,
+        3932.7640350193415
+      ],
+      "actual_bounds": [
+        4102.935964968738,
+        97,
+        3932.4640350074205,
+        4103.5359649925795,
+        98.79999995231628,
+        3933.0640350312624
+      ],
+      "actual_width": 0.6000000238418579,
+      "actual_depth": 0.6000000238418579,
+      "body_half_width": 0.30000001192092896,
+      "corridor_center_interval": [
+        4104.300000011921,
+        4104.699999988079
+      ],
+      "generated_x_coordinates_in_interval": [],
+      "nearest_generated_x_below": 4104.2359649806585,
+      "overlap_left_wall_if_using_nearest_lattice": 0.0640350312623923,
+      "alignment": [
+        4103.5,
+        97,
+        3932.5
+      ],
+      "alignment_distance": 0.37340190529413997,
+      "legs": [
+        {
+          "from": [
+            4103.2359649806585,
+            97,
+            3932.7640350193415
+          ],
+          "to": [
+            4103.5,
+            97,
+            3932.5
+          ],
+          "distance": 0.37340190529413997,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4102.935964968738,
+            "maxX": 4103.800000011921,
+            "minZ": 3932.199999988079,
+            "maxZ": 3933.0640350312624
+          },
+          "intersects_hypothetical_side_wall": false
+        },
+        {
+          "from": [
+            4103.5,
+            97,
+            3932.5
+          ],
+          "to": [
+            4104.5,
+            97,
+            3932.5
+          ],
+          "distance": 1,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4103.199999988079,
+            "maxX": 4104.800000011921,
+            "minZ": 3932.199999988079,
+            "maxZ": 3932.800000011921
+          },
+          "intersects_hypothetical_side_wall": false
+        },
+        {
+          "from": [
+            4104.5,
+            97,
+            3932.5
+          ],
+          "to": [
+            4104.5,
+            97,
+            3931.5
+          ],
+          "distance": 1,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4104.199999988079,
+            "maxX": 4104.800000011921,
+            "minZ": 3931.199999988079,
+            "maxZ": 3932.800000011921
+          },
+          "intersects_hypothetical_side_wall": false
+        },
+        {
+          "from": [
+            4104.5,
+            97,
+            3931.5
+          ],
+          "to": [
+            4104.5,
+            97,
+            3930.5
+          ],
+          "distance": 1,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4104.199999988079,
+            "maxX": 4104.800000011921,
+            "minZ": 3930.199999988079,
+            "maxZ": 3931.800000011921
+          },
+          "intersects_hypothetical_side_wall": false
+        },
+        {
+          "from": [
+            4104.5,
+            97,
+            3930.5
+          ],
+          "to": [
+            4104.5,
+            97,
+            3929.5
+          ],
+          "distance": 1,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4104.199999988079,
+            "maxX": 4104.800000011921,
+            "minZ": 3929.199999988079,
+            "maxZ": 3930.800000011921
+          },
+          "intersects_hypothetical_side_wall": false
+        },
+        {
+          "from": [
+            4104.5,
+            97,
+            3929.5
+          ],
+          "to": [
+            4104.5,
+            97,
+            3928.5
+          ],
+          "distance": 1,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4104.199999988079,
+            "maxX": 4104.800000011921,
+            "minZ": 3928.199999988079,
+            "maxZ": 3929.800000011921
+          },
+          "intersects_hypothetical_side_wall": false
+        },
+        {
+          "from": [
+            4104.5,
+            97,
+            3928.5
+          ],
+          "to": [
+            4104.5,
+            97,
+            3927.5
+          ],
+          "distance": 1,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4104.199999988079,
+            "maxX": 4104.800000011921,
+            "minZ": 3927.199999988079,
+            "maxZ": 3928.800000011921
+          },
+          "intersects_hypothetical_side_wall": false
+        },
+        {
+          "from": [
+            4104.5,
+            97,
+            3927.5
+          ],
+          "to": [
+            4104.5,
+            97,
+            3926.5
+          ],
+          "distance": 1,
+          "within_existing_horizontal_bound": true,
+          "has_zero_rise": true,
+          "sweep": {
+            "minX": 4104.199999988079,
+            "maxX": 4104.800000011921,
+            "minZ": 3926.199999988079,
+            "maxZ": 3927.800000011921
+          },
+          "intersects_hypothetical_side_wall": false
+        }
+      ],
+      "terminal_accounting": {
+        "candidate_edges": 8192,
+        "new_node_admissions": 628,
+        "failed_segment_candidates": 3825,
+        "already_seen_destination_candidates": 3739,
+        "unexpanded_admitted_nodes": 12,
+        "neighbor_probes": 4929,
+        "completed_neighbor_expansions": 616,
+        "last_node_neighbor_probes": 1
+      }
+    },
+    "proof": [
+      "Any search descendant has X =4103.2359649806585+integer and Z =3932.7640350193415+integer.",
+      "The actual body width0.6000000238418579 requires its center in[4104.300000011921,4104.699999988079] to fit the one-block X corridor.",
+      "No descendant X is in that interval. The closest candidate below is4104.2359649806585, whose body overlaps the left wall by0.06403503126258m. Larger integer candidates are outside the opening on the right.",
+      "A supported center-alignment segment to[4103.5,97,3932.5] is0.3734019053m and remains in the open lobby; a following1m east segment reachesX4104.5, then unchanged1m north segments pass through the opening.",
+      "All constructed segments are flat, shorter than the existing sqrt(2) ground-edge cap and four-metre player mover bound, and their swept boxes avoid the constructed walls.",
+      "The bounded movement is geometrically representable with the existing guards, but the current successor generator cannot propose its necessary fractional alignment. Increasing search budgets alone cannot insert absent coordinates."
+    ]
+  },
+  "correction_boundary": {
+    "no_change_prepared": true,
+    "principled_review_direction": "A separately reviewed candidate generator may consider supported block-centered alignment points under the original complete segment/readiness/collision/identity checks and existing caps. This is a direction for a concrete geometry correction, not authorization to move the player to an unvalidated point.",
+    "not_supported_by_evidence": [
+      "Raising1024/8192/128 or combat10000 bounds",
+      "Reclassifying seen destination revisits as proven duplicate directed edges",
+      "Relaxing actual pickable/body/sweep checks",
+      "Moving or deleting native actors",
+      "Claiming a valid corridor existed in the recorded final scene",
+      "Claiming the unexecuted stage5 detour/cadence passed"
+    ]
+  },
+  "validation_boundary": {
+    "authenticated_git_blobs": true,
+    "read_only_source_and_retained_log_analysis": true,
+    "performed_only_static_coordinate_arithmetic": true,
+    "no_java_or_python_tests": true,
+    "no_minecraft_or_gradle_run": true,
+    "no_source_or_ref_mutation": true,
+    "required_next_evidence": "Any proposed graph change needs source review and meaningful bounded geometric controls; the original native acquisition and complete final-source gates remain decisive."
+  },
+  "source_excerpts": {
+    "support_and_key": "744:         List<GroundSupport> altarGroundSupports(double x,double z,double minimum,double maximum,GroundSearch search){\n745:             if(search!=null){if(search.probes>=ALTAR_ROUTE_EDGES){search.limited=true;return List.of();}search.probes++;}\n746:             var box=altarGroundBox(new Vec3(x,maximum,z));\n747:             // Enumerate only the part of the prospective support range inside\n748:             // the original room; an optional lower step must not reject its floor.\n749:             double lower=Math.max(minimum-ALTAR_SUPPORT_EPS,lair.bounds().min().getY());\n750:             double upper=Math.min(maximum+ALTAR_SUPPORT_EPS,lair.bounds().max().getY()+1.0);\n751:             if(lower>=upper)return observeGroundRecoverySupports(minimum,maximum,null,\"empty_room_intersection\",0,List.of());\n752:             var probe=new net.minecraft.world.phys.AABB(box.minX+ALTAR_SUPPORT_EPS,lower,box.minZ+ALTAR_SUPPORT_EPS,\n753:                 box.maxX-ALTAR_SUPPORT_EPS,upper,box.maxZ-ALTAR_SUPPORT_EPS);\n754:             if(!altarGroundProbeReady(probe))return observeGroundRecoverySupports(minimum,maximum,probe,\"original_readiness_refused\",0,List.of());\n755:             var levels=new java.util.TreeMap<Double,GroundSupport>(java.util.Comparator.reverseOrder());int faces=0;\n756:             for(var shape:dungeon.getBlockCollisions(hunter.player,probe))for(var part:shape.toAabbs()){\n757:                 if(++faces>ALTAR_ROUTE_FACES){if(search!=null)search.limited=true;return observeGroundRecoverySupports(minimum,maximum,probe,\"original_face_cap\",faces,List.of());}\n758:                 if(search!=null)search.faces++;\n759:                 double top=part.maxY;\n760:                 if(top<minimum-ALTAR_SUPPORT_EPS||top>maximum+ALTAR_SUPPORT_EPS||top<lower||top>upper\n761:                         ||part.maxX<=probe.minX||part.minX>=probe.maxX||part.maxZ<=probe.minZ||part.minZ>=probe.maxZ)continue;\n762:                 levels.putIfAbsent(top,new GroundSupport(new Vec3(x,top,z),part));\n763:                 if(levels.size()>ALTAR_ROUTE_LEVELS){if(search!=null)search.limited=true;return observeGroundRecoverySupports(minimum,maximum,probe,\"original_level_cap\",faces,List.of());}\n764:             }\n765:             return observeGroundRecoverySupports(minimum,maximum,probe,\"returned\",faces,List.copyOf(levels.values()));\n766:         }\n767:         GroundSupport altarGroundSupport(Vec3 point){\n768:             for(var support:altarGroundSupports(point.x,point.z,point.y,point.y,null))\n769:                 if(Math.abs(support.point().y-point.y)<=ALTAR_SUPPORT_EPS)return support;\n770:             return null;\n771:         }\n772:         boolean clearAltarGroundSegment(Vec3 from,Vec3 to){\n773:             var delta=to.subtract(from);\n774:             return delta.length()<=4+ALTAR_SUPPORT_EPS\n775:                 &&clearAltarPlayerPoint(altarGroundBox(from).expandTowards(delta),null);\n776:         }\n777:         List<Vec3> altarGroundSegments(Vec3 from,Vec3 to,double maxUpStep){\n778:             double rise=to.y-from.y,horizontal=Math.hypot(to.x-from.x,to.z-from.z);\n779:             if(!Double.isFinite(maxUpStep)||maxUpStep<0||rise>maxUpStep+ALTAR_SUPPORT_EPS||rise<-1-ALTAR_SUPPORT_EPS\n780:                     ||horizontal>Math.sqrt(2)+ALTAR_SUPPORT_EPS||horizontal<ALTAR_SUPPORT_EPS)return List.of();\n781:             var points=new ArrayList<Vec3>();\n782:             if(rise>ALTAR_SUPPORT_EPS)points.add(new Vec3(from.x,to.y,from.z));\n783:             points.add(new Vec3(to.x,Math.max(from.y,to.y),to.z));\n784:             if(rise<-ALTAR_SUPPORT_EPS)points.add(to);\n785:             Vec3 previous=from;\n786:             for(var point:points){if(!clearAltarGroundSegment(previous,point))return List.of();previous=point;}\n787:             return List.copyOf(points);\n788:         }\n789:         String altarGroundKey(Vec3 at){\n790:             return Math.round(at.x*1_000_000)+\":\"+Double.doubleToLongBits(at.y)+\":\"+Math.round(at.z*1_000_000);\n791:         }\n792:         double altarGroundGoalDistance(Vec3 at,List<AltarTarget> altars){\n793:             var eye=at.add(0,hunter.player.getEyeHeight(),0);\n794:             return altars.stream().mapToDouble(value->value.body().getBoundingBox().distanceToSqr(eye)).min().orElse(Double.POSITIVE_INFINITY);\n795:         }\n",
+    "search": "804:         void planAltarGroundRoute(DungeonMobEntity god,List<AltarTarget> all,long now){\n805:             if(lastGroundPlanTick!=Long.MIN_VALUE){\n806:                 helper.assertTrue(now-lastGroundPlanTick>=20,\"Ground route replanning preserves the explicit twenty-tick cadence\");\n807:                 minimumGroundPlanInterval=Math.min(minimumGroundPlanInterval,now-lastGroundPlanTick);\n808:             }\n809:             lastGroundPlanTick=now;groundPlans++;var search=new GroundSearch();\n810:             var start=hunter.player.position();var support=altarGroundSupport(start);double maxUpStep=hunter.player.maxUpStep();\n811:             helper.assertTrue(Double.isFinite(maxUpStep)&&maxUpStep>=0,\"Ground route reads a finite actual native step height\");\n812:             var altars=all.stream().filter(value->originalAltarReady(god,value)).toList();\n813:             var facts=new LinkedHashMap<String,Object>();facts.put(\"plan\",groundPlans);facts.put(\"game_time\",now);\n814:             facts.put(\"combat_elapsed_ticks\",now-stageTick);facts.put(\"start\",coordinates(start));facts.put(\"native_max_up_step\",maxUpStep);\n815:             facts.put(\"reach\",originalAltarReach());facts.put(\"ready_altars\",altars.size());facts.put(\"prospective_pick_rays\",0);\n816:             String result=\"no_route\";GroundNode goal=null;\n817:             if(support==null||!clearAltarPlayerPoint(altarGroundBox(start),null))result=\"unsupported_start\";\n818:             else if(altars.isEmpty())result=\"no_ready_altars\";\n819:             else if(unavailableGroundGoals.size()>=ALTAR_ROUTE_WAYPOINTS)result=\"goal_budget\";\n820:             else{\n821:                 if(altarGroundGoalDistance(start,altars)<originalAltarReach()*originalAltarReach()&&!triedAltarGroundGoal(start))\n822:                     unavailableGroundGoals.add(start); // The unchanged direct scan just refused this exact standing point.\n823:                 var open=new java.util.PriorityQueue<GroundNode>(java.util.Comparator\n824:                     .comparingDouble((GroundNode value)->altarGroundGoalDistance(value.support().point(),altars))\n825:                     .thenComparingInt(GroundNode::length));\n826:                 var seen=new java.util.HashSet<String>();open.add(new GroundNode(support,null,0));seen.add(altarGroundKey(start));search.nodes=1;\n827:                 searchLoop:while(!open.isEmpty()&&search.expanded<ALTAR_ROUTE_NODES&&!search.limited){\n828:                     var node=open.remove();search.expanded++;var at=node.support().point();\n829:                     if(node.parent()!=null&&!triedAltarGroundGoal(at)\n830:                             &&altarGroundGoalDistance(at,altars)<originalAltarReach()*originalAltarReach()){\n831:                         goal=node;result=\"found\";break;\n832:                     }\n833:                     if(node.length()>=ALTAR_ROUTE_WAYPOINTS)continue;\n834:                     for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){\n835:                         if(dx==0&&dz==0)continue;\n836:                         for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y-1,at.y+Math.min(maxUpStep,4),search)){\n837:                             if(search.edges>=ALTAR_ROUTE_EDGES){search.limited=true;break searchLoop;}search.edges++;\n838:                             var key=altarGroundKey(next.point());if(seen.contains(key))continue;\n839:                             var segments=altarGroundSegments(at,next.point(),maxUpStep);\n840:                             if(segments.isEmpty()){search.blocked++;continue;}\n841:                             if(search.nodes>=ALTAR_ROUTE_NODES){search.limited=true;break searchLoop;}\n842:                             seen.add(key);search.nodes++;open.add(new GroundNode(next,node,node.length()+1));\n843:                         }\n844:                         if(search.limited)break searchLoop;\n845:                     }\n846:                 }\n847:                 if(goal==null&&search.limited)result=\"search_budget\";\n848:             }\n849:             altarGroundPath.clear();\n850:             if(goal!=null){\n851:                 for(var node=goal;node.parent()!=null;node=node.parent())altarGroundPath.addFirst(node.support());\n852:                 facts.put(\"goal\",coordinates(goal.support().point()));\n853:             }\n854:             groundMaxNodes=Math.max(groundMaxNodes,search.nodes);groundMaxEdges=Math.max(groundMaxEdges,search.edges);\n855:             groundMaxProbes=Math.max(groundMaxProbes,search.probes);groundMaxWaypoints=Math.max(groundMaxWaypoints,altarGroundPath.size());\n856:             facts.put(\"result\",result);facts.put(\"nodes\",search.nodes);facts.put(\"expanded_nodes\",search.expanded);\n857:             facts.put(\"edge_candidates\",search.edges);facts.put(\"neighbor_support_probes\",search.probes);facts.put(\"support_faces_examined\",search.faces);\n858:             facts.put(\"blocked_edges\",search.blocked);facts.put(\"waypoints\",altarGroundPath.size());facts.put(\"tried_goals\",unavailableGroundGoals.size());\n859:             lastGroundPlan=java.util.Map.copyOf(facts);if(firstGroundPlan.isEmpty())firstGroundPlan=lastGroundPlan;\n",
+    "original_segment_guards": "772:         boolean clearAltarGroundSegment(Vec3 from,Vec3 to){\n773:             var delta=to.subtract(from);\n774:             return delta.length()<=4+ALTAR_SUPPORT_EPS\n775:                 &&clearAltarPlayerPoint(altarGroundBox(from).expandTowards(delta),null);\n776:         }\n777:         List<Vec3> altarGroundSegments(Vec3 from,Vec3 to,double maxUpStep){\n778:             double rise=to.y-from.y,horizontal=Math.hypot(to.x-from.x,to.z-from.z);\n779:             if(!Double.isFinite(maxUpStep)||maxUpStep<0||rise>maxUpStep+ALTAR_SUPPORT_EPS||rise<-1-ALTAR_SUPPORT_EPS\n780:                     ||horizontal>Math.sqrt(2)+ALTAR_SUPPORT_EPS||horizontal<ALTAR_SUPPORT_EPS)return List.of();\n781:             var points=new ArrayList<Vec3>();\n782:             if(rise>ALTAR_SUPPORT_EPS)points.add(new Vec3(from.x,to.y,from.z));\n783:             points.add(new Vec3(to.x,Math.max(from.y,to.y),to.z));\n784:             if(rise<-ALTAR_SUPPORT_EPS)points.add(to);\n785:             Vec3 previous=from;\n786:             for(var point:points){if(!clearAltarGroundSegment(previous,point))return List.of();previous=point;}\n787:             return List.copyOf(points);\n"
+  }
+}

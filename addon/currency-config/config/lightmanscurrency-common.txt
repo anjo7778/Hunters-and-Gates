@@ -1,0 +1,26 @@
+# Hunters & Gates public economy: all currency issuance is funded.
+[crafting.coin_mint]
+canCraftCoinMint=false
+canMint=false
+canMelt=false
+[loot.entities]
+enabled=false
+allowSpawnedDrops=false
+allowFakePlayerDrops=false
+[loot.chests]
+enabled=false
+[events]
+chocolate=false
+startingRewards=false
+lootReplacements=false
+[villagers]
+piglinsBarterCoins=false
+addCustomWanderingTrades=false
+addBanker=false
+addCashier=false
+[villagers.modification]
+changeVanillaTrades=false
+changeModdedTrades=false
+changeWanderingTrades=false
+[compat]
+impactorModule=false

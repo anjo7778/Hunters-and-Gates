@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "scope": "Authenticated failed native fixture and reviewed bounded readiness correction; one focused corrected-source native case passed, while full hosted qualification remains pending.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "failed_source": {
+    "head": "e9c0964878d72c8fad230b2065c1ad5cb33cdf19",
+    "base": "2c716afdf7c887dd8d38ea3ef60827b4fd94d7eb",
+    "tested_merge": "2875f70b81a2755bb80ac08e8d612023bd66555d",
+    "tree": "4fe37160f6bd2250f19917ee2787481deffd4369",
+    "equivalent_local": "8f79590db1b17d413a552ec1181dd01ea4a58857"
+  },
+  "workflow": {
+    "run_id": 47898123935,
+    "attempt": 1,
+    "job_id": 146906125560,
+    "job_name": "native-city-smoke / native-regressions (absent)",
+    "conclusion": "failure",
+    "completed_at": "2026-12-07T19:57:12Z"
+  },
+  "runtime_profile": {
+    "cityProviderPreview": true,
+    "fullPackRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": true,
+    "scope": "Replacement city generators are loaded in both profiles; present/absent refers to optional Hunter Society."
+  },
+  "artifact": {
+    "id": 16098641563,
+    "size_bytes": 766843,
+    "sha256": "7614952f415dd93b1c1e8dfedd628a0258b294289f51c0311d36fad244c50c85",
+    "size_and_sha256_verified": true
+  },
+  "reports": {
+    "native_xml": {
+      "member": "gametest-without-society/gametest-results.xml",
+      "size_bytes": 90784,
+      "sha256": "ae5e35b1229ec950d8d818b11434385dbdad532babe00ce5759d0e45796707ee"
+    },
+    "provider_component": {
+      "member": "city-provider-native/city-provider-native-result.json",
+      "size_bytes": 1026,
+      "sha256": "20797e84cc3287230c652335b134374932942d7655abbd4ad97d6ba552e181fa"
+    }
+  },
+  "native_case_count": 744,
+  "native_failure_count": 1,
+  "native_error_count": 0,
+  "native_skipped_count": 0,
+  "jvm": {
+    "reports": 313,
+    "cases": 1469,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failure": {
+    "case": {
+      "classname": "huntersgates:formation_arena",
+      "name": "unpaiddirectexecutioncannotearnironcertificates",
+      "time": "0.131"
+    },
+    "failure": {
+      "message": "(1886569, -60, -9767563) The unpaid negative case still waits for the original native melee opportunity; tick=334539,targetHP=1023.39355,targetIFrames=0,strength=0.9,actionLocked=false,attackDamage=1.65,paidSource=false,forms=[monarch_iron_manifestation],mayEarn=true,hostile=true,los=true,distance=2.0,evidence=0,elapsed=35,playerTicks=35,targetTicks=35,targetEntityTicking=true,targetEntitiesLoaded=true"
+    }
+  },
+  "retained_log_fragments": {
+    "matched-log.txt": {
+      "size_bytes": 1605,
+      "sha256": "6cc8247e9dfd09fb7d9046064530b16af96d9f7e642296586319c381ef10d46c"
+    },
+    "iron-weapon-traces.log": {
+      "size_bytes": 1434,
+      "sha256": "4414e8d213e55af4319d1350d5975f15f5e22bb6042991ce955ac2d4dd40b09d"
+    }
+  },
+  "actual_readiness": {
+    "world_tick": 334539,
+    "elapsed_ticks": 35,
+    "player_ticks": 35,
+    "target_ticks": 35,
+    "native_attack_strength": 0.9,
+    "original_required_strength": 0.95,
+    "target_invulnerability_ticks": 0,
+    "target_health": 1023.39355,
+    "native_attack_damage": 1.65,
+    "action_locked": false,
+    "paid_source": false,
+    "active_form": "monarch_iron_manifestation",
+    "may_earn": true,
+    "hostile": true,
+    "line_of_sight": true,
+    "distance": 2.0,
+    "rampart_evidence": 0,
+    "target_entity_ticking": true,
+    "target_entities_loaded": true
+  },
+  "trace_limit": "The target-scoped observer retained only the original unpaid Rebuke reflection at elapsed10: mage incoming0.65 and actual0.60644996 damage. It retained no prior melee against this target. It does not observe all possible native cooldown resets or unrelated-target attacks.",
+  "native_source_review": {
+    "charge_formula": "clamp((attackStrengthTicker + partialTick)/(20/ATTACK_SPEED),0,1)",
+    "vanilla_lifecycle": "Player.tick increments the native attack-strength ticker and resets it when the held item type changes; native attacks also reset it. Additional pinned native managers have their own legitimate reset calls.",
+    "unpaid_form": "The declared Iron form has a finite180-tick duration and no attack-speed parameter; this correction changes neither.",
+    "exact_last_reset_cause": "unknown; the original artifact did not retain ticker, attack-speed or held-item state at that moment",
+    "concrete_fixture_mismatch": "The fixture asserted charge at one fixed elapsed35 callback instead of observing the original native readiness predicate within its declared65-tick case. The actual native charge was still0.9 at that callback."
+  },
+  "correction": {
+    "parent_commit": "8b257cdcc5a2b458204cd435995963413fc882ba",
+    "test_file": "addon/src/gameTest/java/com/huntersandgates/test/IronBodyDevelopmentGameTests.java",
+    "failed_and_parent_test_file_sha256": "78a026cedb4e8d6b0adb3fbf9c3b15d443fb0f821f8230bf728714958f892e5e",
+    "earliest_attempt_tick": 35,
+    "original_total_timeout_ticks": 65,
+    "latest_permitted_elapsed_tick": 64,
+    "readiness_predicate": "getAttackStrengthScale(.5f) >= .95f && hostile.invulnerableTime <= 0",
+    "behavior": "Keep the original time10 action and time35 hit action byte-identical. Retain the time35 action in its timeline while native readiness is false, observing existing maintenance once per real native tick; remove and execute it exactly once only when ready inside the original bound. If readiness never arrives, the original GameTest deadline still fails.",
+    "preserved": [
+      "original unpaid Rebuke and manifestation executions",
+      "all native identity/mastery/form/hostility/pressure assertions",
+      "actual native useful-hit damage threshold",
+      "zero Rampart and Tempered Counter evidence requirements",
+      "empty native payment receipts and unchanged mana",
+      "original no-AI/no-gravity test setup",
+      "original native maintenance implementation",
+      "all other Iron cases"
+    ],
+    "diagnostics": "Only first/latest readiness strings, at most2048 characters each, plus a poll count. Adds public attack delay/speed and held-item identity reads; no snapshots mutate native state. Cleanup logs only cached observations.",
+    "validation": "Root and city_release_readiness independently reviewed the frozen +33/-1 diff. Mechanical source comparison confirmed original setup and both timeline action bodies plus the shared timeline helper remain byte-identical. git diff --check passed. No build, native execution, or corrected-source pass is claimed."
+  },
+  "focused_qualification": {
+    "scope": "Independent artifact audit of one original focused native case; not complete hosted acceptance.",
+    "source": "b5be6ade5b1fd79cd534dc7c571d13103a54f619",
+    "tree": "5f755d2cc2744b6c86cc559e2a974d42ff3b319a",
+    "source_clean_before_and_after": true,
+    "profile": "provider-absent",
+    "native_heap_mib": 1024,
+    "gradle_heap_mib": 384,
+    "started_at": "2026-12-07T20:07:35.415016+00:00",
+    "finished_at": "2026-12-07T20:08:39.162082+00:00",
+    "process_elapsed_seconds": 63.747066,
+    "exit_code": 0,
+    "native_results": {
+      "expected": [
+        "unpaiddirectexecutioncannotearnironcertificates"
+      ],
+      "actual": [
+        "unpaiddirectexecutioncannotearnironcertificates"
+      ],
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_case_seconds": 0.84
+    },
+    "verified_files": {
+      "execution": {
+        "file": "unpaid-native-readiness-reviewed-execution.json",
+        "size_bytes": 1761,
+        "sha256": "4e4132999b5cbf4bb08e73ddb85337ffc6b44c110e1f12e63a422a8652c1a6ad"
+      },
+      "log": {
+        "file": "unpaid-native-readiness-reviewed.log",
+        "size_bytes": 78079,
+        "sha256": "24fe8639008e4b3cd275ce657b5a785c2241e000b2ab1cec99e925b6d1a82a1a"
+      },
+      "native_xml": {
+        "file": "unpaid-native-readiness-reviewed-native.xml",
+        "size_bytes": 276,
+        "sha256": "d10cebad98f3df1a0569395e2efe499c226e0f2bdce6b0f89a26b478e9f8ae2e"
+      }
+    },
+    "init_script_sha256_verified": "7ceb0bccab13e1f9f4e294d70129203d3531435038a0c7a6d68f16ea971dd90f",
+    "original_readiness": {
+      "polls": 1,
+      "first_and_last_elapsed_ticks": 35,
+      "charge": 1.0,
+      "attack_speed": 4.0,
+      "attack_delay": 5.0,
+      "main_hand": "minecraft:air",
+      "target_iframes": 0,
+      "paid_source": false,
+      "rampart_evidence_before_hit": 0,
+      "native_player_ticks": 35,
+      "native_target_ticks": 35,
+      "snapshot_distance_before_original_place": 3.9886286,
+      "action_distance_after_original_place": 2.0
+    },
+    "conclusion": "The corrected fixture compiled and executed its one original useful native hit with every original unpaid/payment/evidence assertion passing. Native charge was already1.0 at the first elapsed35 poll.",
+    "limits": [
+      "The hosted0.9-at35 condition was not reproduced in this focused world.",
+      "The deferred readiness path was not exercised; no later poll or hit is claimed.",
+      "The exact original native cooldown-reset cause remains unknown.",
+      "Original tick35 earliest opportunity and65-tick whole bound remain unchanged.",
+      "Full same-source hosted qualification remains required."
+    ],
+    "verified_remote_source": "23eb34a876469c3d6baa0198ac578210bc25f01e",
+    "independent_audit_sha256": "74105b5d31757a9ae7c649f728c36edafc8cb2f266b551708f8d0c9cdcb8a844"
+  }
+}

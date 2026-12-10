@@ -1,0 +1,186 @@
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPlagueMonarchGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPlagueMonarchGameTests.java
+@@ -144,7 +144,7 @@
+                         .filter(target -> NativeHunterAccess.isValidTarget(fixture.hunter, target)
+                                 && fixture.hunter.distanceToSqr(target) <= 49 && PowerCombat.hasLoadedLineOfSight(fixture.hunter, target)).count();
+                 helper.assertTrue(initiallyEligible >= 2,
+-                        "Multiple real eligible hostiles contest the initial one-seed admission; this is not a single-target cap test" + diagnostic());
++                        "Multiple real eligible hostiles contest the initial one-seed admission; this is not a single-target cap test" + brief());
+                 fixture.hunter.setTarget(candidates.getFirst());
+                 NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, damageObserver);
+                 NeoForge.EVENT_BUS.addListener(MobEffectEvent.Added.class, poisonObserver);
+@@ -158,7 +158,7 @@
+                                 && payments.getFirst().paidAmount() == fixture.fatigue() - fatigue
+                                 && payments.getFirst().holder().equals(PowerHolder.nativeHunter(profile().hunterId))
+                                 && profile().combatSkillsUsed == nativeSkillsBefore + 1,
+-                        "One exact native fatigue payment starts the genuine owned Plague field" + diagnostic());
++                        "One exact native fatigue payment starts the genuine owned Plague field" + brief());
+                 deadline = castTick + 175;
+                 trace("paid field; initial eligible=" + initiallyEligible);
+                 // One observer is registered up front. Transitions use recorded infection times,
+@@ -210,7 +210,7 @@
+             var bounds = helper.getBounds();
+             helper.assertTrue(bounds.contains(box.minX + .001, box.minY + .001, box.minZ + .001)
+                             && bounds.contains(box.maxX - .001, box.maxY - .001, box.maxZ - .001),
+-                    "Every complete Plague encounter body stays inside the reserved arena: " + phase + " destination=" + at + diagnostic());
++                    "Every complete Plague encounter body stays inside the reserved arena: " + phase + " destination=" + at + brief());
+             force(at);
+             body.teleportTo(at.x, at.y, at.z);
+         }
+@@ -229,20 +229,20 @@
+             if (ally != null) move(ally, origin.add(0, 0, 2), "passive in-field control");
+             for (var body : entities) if (body.isAlive() && !body.isRemoved()) {
+                 helper.assertTrue(PowerCombat.isLoadedAndUnobstructed(helper.getLevel(), body, body.getBoundingBox()),
+-                        "The actual Plague scene has clear whole-body collision after its controlled placement: " + label(body) + diagnostic());
++                        "The actual Plague scene has clear whole-body collision after its controlled placement: " + label(body) + brief());
+             }
+             for (var target : candidates) {
+                 boolean outside = target == second && heatStarted && !heatReturned;
+                 helper.assertTrue(NativeHunterAccess.isValidTarget(fixture.hunter, target)
+                                 && PowerCombat.hasLoadedLineOfSight(fixture.hunter, target)
+                                 && (outside ? fixture.hunter.distanceToSqr(target) > 49 : fixture.hunter.distanceToSqr(target) <= 49),
+-                        "Every actual hostile retains the intended live field range and sight: " + label(target) + diagnostic());
++                        "Every actual hostile retains the intended live field range and sight: " + label(target) + brief());
+             }
+             if (seed != null && !(heatStarted && !heatReturned)) {
+                 helper.assertTrue(seed.distanceToSqr(second) < 9 && second.distanceToSqr(third) < 9
+                                 && (heatStarted ? seed.distanceToSqr(third) < 9 : seed.distanceToSqr(third) > 9)
+                                 && PowerCombat.hasLoadedLineOfSight(seed, second) && PowerCombat.hasLoadedLineOfSight(second, third),
+-                        "The real controlled positions form the required chain or counterplay overlap without a direct endpoint shortcut" + diagnostic());
++                        "The real controlled positions form the required chain or counterplay overlap without a direct endpoint shortcut" + brief());
+             }
+         }
+ 
+@@ -278,22 +278,22 @@
+                                 && grant.tick() >= castTick && grant.tick() % 20 == 0
+                                 && grant.target().getEffect(MobEffects.POISON) == grant.effect()
+                                 && payments.size() == 1 && sourceActive(),
+-                        "A sovereign infection requires its real same-tick mage hit, caster-sourced poison instance and original paid live field" + diagnostic());
++                        "A sovereign infection requires its real same-tick mage hit, caster-sourced poison instance and original paid live field" + brief());
+                 helper.assertTrue(infections.putIfAbsent(grant.target().getUUID(), grant.tick()) == null,
+-                        "Counterplay cannot silently manufacture a second infection of an already observed carrier" + diagnostic());
++                        "Counterplay cannot silently manufacture a second infection of an already observed carrier" + brief());
+                 trace("confirmed infection " + label(grant.target()) + " original tick=" + grant.tick());
+             }
+             pendingGrants.clear();
+         }
+ 
+         void observe() {
+-            helper.assertTrue(now() < deadline, "Paid Plague did not complete the bounded observed generations and counterplay" + diagnostic());
++            helper.assertTrue(now() < deadline, "Paid Plague did not complete the bounded observed generations and counterplay" + brief());
+             confirmInfections();
+             if (seed == null && !infections.isEmpty()) {
+                 seedTick = infections.values().stream().mapToLong(Long::longValue).min().orElseThrow();
+                 helper.assertTrue(infections.values().stream().filter(tick -> tick == seedTick).count() == 1
+                                 && infections.size() == 1 && now() - seedTick <= 2,
+-                        "The first actually observed source infection admits exactly one of the multiple eligible hostiles on its own pulse" + diagnostic());
++                        "The first actually observed source infection admits exactly one of the multiple eligible hostiles on its own pulse" + brief());
+                 seed = candidates.stream().filter(target -> infections.containsKey(target.getUUID())).findFirst().orElseThrow();
+                 var remaining = candidates.stream().filter(target -> target != seed).toList();
+                 third = foreignCarrier != null ? foreignCarrier : remaining.getLast();
+@@ -304,7 +304,7 @@
+                     var evidence = progress.evidence().get(MonarchResearch.PLAGUE_SYMBIOSIS);
+                     helper.assertTrue(evidence != null && evidence.outcomes() == 1
+                                     && !progress.completed().contains(MonarchResearch.PLAGUE_SYMBIOSIS),
+-                            "The actual paid infection starts durable Symbiosis evidence without granting an unearned specialization" + diagnostic());
++                            "The actual paid infection starts durable Symbiosis evidence without granting an unearned specialization" + brief());
+                 }
+             }
+             layout();
+@@ -312,12 +312,12 @@
+             if (infections.containsKey(second.getUUID()) && secondTick < 0) {
+                 secondTick = infections.get(second.getUUID());
+                 helper.assertTrue(secondTick - seedTick >= 20,
+-                        "The second real infection starts on a later twenty-tick field pulse" + diagnostic());
++                        "The second real infection starts on a later twenty-tick field pulse" + brief());
+             }
+             if (counter == Counter.NONE && infections.containsKey(third.getUUID())) {
+                 helper.assertTrue(secondTick >= 0 && infections.get(third.getUUID()) - secondTick >= 20
+                                 && third.hasEffect(MobEffects.POISON),
+-                        "The real third infection follows the established second carrier on a later pulse, never cascading in the same pulse" + diagnostic());
++                        "The real third infection follows the established second carrier on a later pulse, never cascading in the same pulse" + brief());
+                 finish();
+                 return;
+             }
+@@ -329,14 +329,14 @@
+             if (!cleanseApplied && now() >= seedTick + 5) {
+                 helper.assertTrue(now() == seedTick + 5 && infections.size() == 1 && magicReceipts(second) == 0
+                                 && PowerTargets.cleanse(seed) && !seed.hasEffect(MobEffects.POISON),
+-                        "A real native cleanse removes the actual observed seed strictly between its recorded field pulses" + diagnostic());
++                        "A real native cleanse removes the actual observed seed strictly between its recorded field pulses" + brief());
+                 cleanseApplied = true;
+                 trace("native cleanse of actual seed");
+             }
+             if (cleanseApplied && now() >= seedTick + 45) {
+                 helper.assertTrue(magicReceipts(second) == 0 && magicReceipts(third) == 0 && infections.size() == 1
+                                 && !second.hasEffect(MobEffects.POISON) && !third.hasEffect(MobEffects.POISON),
+-                        "The cleansed carrier cannot seed either later generation during two further live-field pulses" + diagnostic());
++                        "The cleansed carrier cannot seed either later generation during two further live-field pulses" + brief());
+                 finish();
+             }
+         }
+@@ -344,10 +344,10 @@
+         void observeHeatAndExit() {
+             if (secondTick < 0) return;
+             helper.assertTrue(!infections.containsKey(third.getUUID()) && magicReceipts(third) == 0,
+-                    "The third hostile has no sovereign infection or damage lineage before or during counterplay" + diagnostic());
++                    "The third hostile has no sovereign infection or damage lineage before or during counterplay" + brief());
+             if (!heatStarted && now() >= secondTick + 5) {
+                 helper.assertTrue(now() == secondTick + 5 && third.hasEffect(MobEffects.POISON) && PowerTargets.cleanse(third),
+-                        "The third hostile's foreign poison is genuinely cleansed between the recorded second and third field pulses" + diagnostic());
++                        "The third hostile's foreign poison is genuinely cleansed between the recorded second and third field pulses" + brief());
+                 seed.setRemainingFireTicks(6);
+                 heatStarted = true;
+                 layout();
+@@ -355,12 +355,12 @@
+             }
+             if (heatStarted && !heatReturned && now() >= secondTick + 6 && now() <= secondTick + 8) {
+                 helper.assertTrue(seed.isOnFire() && second.distanceToSqr(fixture.hunter) > 49 && magicReceipts(third) == 0,
+-                        "One actual carrier burns and the other remains physically outside seven blocks on each intervening server tick" + diagnostic());
++                        "One actual carrier burns and the other remains physically outside seven blocks on each intervening server tick" + brief());
+                 burningTicks++;
+                 outsideTicks++;
+                 if (now() == secondTick + 8) {
+                     helper.assertTrue(!second.hasEffect(MobEffects.POISON),
+-                            "The departed carrier's real source-owned poison has retired while outside the field" + diagnostic());
++                            "The departed carrier's real source-owned poison has retired while outside the field" + brief());
+                     seed.clearFire();
+                     heatReturned = true;
+                     layout();
+@@ -370,7 +370,7 @@
+             if (heatReturned && now() >= secondTick + 45) {
+                 helper.assertTrue(outsideTicks == 3 && burningTicks == 3 && magicReceipts(third) == 0
+                                 && !third.hasEffect(MobEffects.POISON) && seed.distanceToSqr(third) < 9 && second.distanceToSqr(third) < 9,
+-                        "Neither briefly heated nor briefly departed carrier can infect the clean hostile within reach of both during later live pulses" + diagnostic());
++                        "Neither briefly heated nor briefly departed carrier can infect the clean hostile within reach of both during later live pulses" + brief());
+                 finish();
+             }
+         }
+@@ -382,11 +382,11 @@
+ 
+         void finish() {
+             helper.assertTrue(!passiveExposurePulses.isEmpty() && ally.getHealth() == 1024 && !ally.hasEffect(MobEffects.POISON),
+-                    "A real passive bystander remains unharmed while visibly inside at least one actual paid colony pulse" + diagnostic());
++                    "A real passive bystander remains unharmed while visibly inside at least one actual paid colony pulse" + brief());
+             helper.assertTrue(payments.size() == 1 && payments.getFirst().paidAmount() > 0
+                             && profile().combatSkillsUsed == nativeSkillsBefore + 1 && !fixture.hunter.isNoAi()
+                             && fixture.cooldown(MonarchTechniques.PLAGUE_DOMAIN) && sourceActive(),
+-                    "All generations and counterplay retain the same single native payment and active source, without recasts or disabling native AI" + diagnostic());
++                    "All generations and counterplay retain the same single native payment and active source, without recasts or disabling native AI" + brief());
+             if (counter == Counter.NONE) {
+                 var loaded = SocietyHunterProfile.load(profile().save());
+                 helper.assertTrue(((NativeGrowthCarrier) (Object) loaded).hg$getPowers().portfolio()
+@@ -405,6 +405,13 @@
+         void trace(String event) {
+             if (trace.size() >= 24) trace.removeFirst();
+             trace.addLast("tick=" + now() + " phase=" + now() % 20 + " " + event);
++        }
++        /** Native GameTest also writes assertion messages into a size-limited book. */
++        String brief() {
++            return " [counter=" + counter + " tick=" + now() + " cast=" + castTick + " payments=" + payments.size()
++                    + " seed=" + label(seed) + "@" + seedTick + " second=" + label(second) + "@" + secondTick
++                    + " infections=" + infections.size() + " mage=" + candidates.stream().map(this::magicReceipts).toList()
++                    + "; full trace=HG_PLAGUE_CAUSAL_TRACE]";
+         }
+         String diagnostic() {
+             if (fixture == null) return " [no native fixture]";

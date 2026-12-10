@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "kind": "npc_stage5_assistance_guard_and_charge_telemetry_review",
+  "status": "read_only_branch_analysis_original_receipt_audit_pending",
+  "source": {
+    "commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "fixture_blob": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+    "observer_blob": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+    "player_factory_blob": "bfbf4fc7b6c3c2b756d17a139690c0facaf3110c",
+    "player_registration_blob": "a4092356c0d22c50348b9c7c7955d0ab5334dc35",
+    "civic_fixture_blob": "a65b3a0eaf50c992e5c9fbb3a8ffa15d7ef7dcf3"
+  },
+  "known_reported_boundary": {
+    "provider": "ubuntu-latest",
+    "original_custody_limit_ticks": 4000,
+    "original_boss_dead": true,
+    "admitted_attempts": 182,
+    "actual_post_hits": 98,
+    "approach_calls": 4,
+    "approach_selected": 4,
+    "detour_invocations": 0,
+    "final_reported_current_target": "32574121-44f4-44d4-9123-c6860ee33932",
+    "current_target_type": "first_draft",
+    "latest_reported_health": 60.71372,
+    "attribution": "Original agent's authenticated-log summary; the full retained entrant/spawn JSON is being recovered separately, not recreated here."
+  },
+  "control_flow": [
+    {
+      "order": 1,
+      "source_lines": [
+        2024,
+        2040
+      ],
+      "gate": "Original core is not in commerce and the actual finder has a live current target.",
+      "consequence": "Only this actual branch calls assistOriginalNonbossCombat. An idle finder or already-collected core is a separate path."
+    },
+    {
+      "order": 2,
+      "source_lines": [
+        1837,
+        1843
+      ],
+      "gate": "Original target eligibility, then original drop still alive/unremoved.",
+      "retained": "ineligible_current_target_observations and first/last_ineligible_current_target; or wait_counts.no_eligible_original_finder_target."
+    },
+    {
+      "order": 3,
+      "source_lines": [
+        1845,
+        1870
+      ],
+      "gate": "Actual reach, line of sight and current body/core/readiness/collision volume.",
+      "retained": "A failed first geometry disjunction calls original entrantApproach. Its refusal invokes the separately guarded detour; selected candidate can wait for original navigation tick, no-motion or actual readiness."
+    },
+    {
+      "order": 4,
+      "source_lines": [
+        1871,
+        1875
+      ],
+      "gate": "Target eligibility and all current geometry are revalidated after any original movement.",
+      "retained": "A second ineligibility snapshot, or wait_counts.native_attack_geometry_not_ready."
+    },
+    {
+      "order": 5,
+      "source_lines": [
+        1877,
+        1885
+      ],
+      "gate": "One finite actual getAttackStrengthScale(.5F) admission read must be at least1; actual player-level game time must be strictly later than the last admitted attempt.",
+      "retained": "wait_counts.native_attack_not_fully_charged or original_server_tick_not_advanced; all-attempt admitted charge/tick aggregates for successful admissions."
+    },
+    {
+      "order": 6,
+      "source_lines": [
+        1887,
+        1895
+      ],
+      "gate": "Original pendant/frame and zero-player-core assertions, then the same actual Player.attack.",
+      "retained": "Actual admitted attempt before/after facts and independent LivingDamageEvent.Post; zero damage is not reclassified as a successful hit."
+    }
+  ],
+  "target_eligibility": {
+    "first_false_reason_priority": [
+      "not_original_post_boss_phase",
+      "not_native_nonboss",
+      "not_current_finder_target",
+      "not_live_target",
+      "not_exact_loaded_target",
+      "target_not_ticking",
+      "outside_original_lair",
+      "not_native_hostile",
+      "native_spawn_observer_unhealthy",
+      "no_original_native_spawn_provenance",
+      "wrong_or_absent_native_instance",
+      "no_original_native_encounter",
+      "no_unique_original_native_marker",
+      "original_marker_outside_lair"
+    ],
+    "scope": "The actual first/last facts retain current UUID, native tags, private observed spawn ancestry, health-independent authority/readiness and first-false reason; they must be read rather than inferred from the entity type.",
+    "historical_relevance": "Repeated same target type or a low remaining target health does not demonstrate which guard returned."
+  },
+  "actual_player_and_charge_boundary": {
+    "factory": "TestHunters constructs the real net.minecraft.server.level.ServerPlayer directly, not a subclass overriding attack strength or a FakePlayer.",
+    "registration": "The base fixture registers the player in the level and native connection list, installs the native game protocol, and asserts the exact registered player is alive, present and connected on every fixture tick.",
+    "tested_fixture_behavior": "The new admission uses actual getAttackStrengthScale(.5F); no attack-strength ticker reset or attack-speed mutation was added. Exactly one actual Player.attack follows each successful admission; the observation's extra strength reads do not replace the admission sample.",
+    "no_fixed_period_claim": "No fixed five-tick, twenty-tick or particular tick-counter formula is used as evidence of why assistance stopped. Attribute values alone do not substitute for the recorded actual return.",
+    "primary_patch_lookup": {
+      "repository": "NeoForged/NeoForge",
+      "path": "patches/net/minecraft/world/entity/player/Player.java.patch",
+      "read_ref": "1.21.1",
+      "blob": "0c398111a8e82797454fea38d7ac7fd74c2d4e64",
+      "finding": "The primary1.21.1 patch shows native attack reading getAttackStrengthScale(.5F), with its reset moved to later in the original attack path and an early CommonHooks player-attack refusal.",
+      "exact_runtime_limit": "No Git ref21.1.259 exists in that repository; this branch patch is not authenticated as the exact loaded21.1.259 class. It is contextual source only, not a pinned runtime formula or a diagnosis of the Ubuntu stop."
+    }
+  },
+  "required_existing_receipt_fields": {
+    "entrant": [
+      "wait_counts",
+      "ineligible_current_target_observations",
+      "first_ineligible_current_target",
+      "last_ineligible_current_target",
+      "first_attack_game_time",
+      "last_attack_game_time",
+      "initial_player",
+      "final_player",
+      "fully_charged_attempts",
+      "invalid_native_charge_attempts",
+      "non_increasing_native_tick_attempts",
+      "admitted_tick_mismatches",
+      "previous_interval_mismatches",
+      "minimum_observed_attack_interval",
+      "rows",
+      "rows_omitted_by_cap",
+      "observation_errors"
+    ],
+    "latest_rejected_target": [
+      "game_time",
+      "reason",
+      "target",
+      "current_finder_target",
+      "alive",
+      "exact_loaded",
+      "entity_ticking",
+      "same_lair",
+      "native_hostile",
+      "native_spawn_witness",
+      "origin_kind",
+      "origin_instance",
+      "origin_encounter",
+      "origin_marker"
+    ],
+    "player_snapshots": [
+      "attack_strength",
+      "attack_speed",
+      "main_hand",
+      "off_hand",
+      "position",
+      "health",
+      "creative",
+      "spectator"
+    ],
+    "spawn": [
+      "scope health and first failure",
+      "overflow/error counters",
+      "retained actual original insertions and ancestry for the current target",
+      "retention counts"
+    ],
+    "limits": "A final charge snapshot is an instantaneous actual value, not the whole waiting interval. First/last rejected-target timestamps and aggregate wait counts are needed together. Omitted attack rows remain omitted."
+  },
+  "conclusions": [
+    "Four selected approach calls alone cannot establish a late geometry stall, cooldown stall or continuing native replenishment.",
+    "No detour invocation means a centered-column correction is not demonstrated to address this distinct post-boss failure.",
+    "182 admitted attempts and98 Post events demonstrate different stages of the native path; a native damage refusal remains a legitimate unsuccessful attempt.",
+    "The already retained bounded JSON should identify the dominant branch before any new observation or runtime is proposed."
+  ],
+  "changes_performed": [],
+  "native_runs_performed": 0,
+  "existing_bounds_or_authority_changed": false
+}

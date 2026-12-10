@@ -22,6 +22,16 @@ public final class NativeAirCarPose {
     public static Pose read(VehicleCar car,List<Vehicle.BogiePosition> bogies,boolean reversed){
         if(!car.getVehicleId().equals("a320")||bogies.size()!=2)
             throw new IllegalArgumentException("Only the pinned two-bogie A320 pose is supported");
+        return twoBogies(car,bogies,reversed);
+    }
+    /** The pinned single-car light rail uses the same native two-bogie constructor
+     * and both native TRAIN pitch flags are enabled. The AIR entry stays strict. */
+    public static Pose readTrain(VehicleCar car,List<Vehicle.BogiePosition> bogies,boolean reversed){
+        if(!car.getVehicleId().equals("light_rail_3r_rht")||bogies.size()!=2)
+            throw new IllegalArgumentException("Only the pinned two-bogie light rail pose is supported");
+        return twoBogies(car,bogies,reversed);
+    }
+    private static Pose twoBogies(VehicleCar car,List<Vehicle.BogiePosition> bogies,boolean reversed){
         int sign=reversed?-1:1;
         Pose first=bogie(bogies.get(0),sign),second=bogie(bogies.get(1),sign);
         Vector average=Vector.getAverage(first.position(),second.position());

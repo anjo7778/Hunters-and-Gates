@@ -152,6 +152,12 @@ public final class RoadFurnitureGameTests {
                 if(!level.isPositionEntityTicking(vehicle)||!level.areEntitiesLoaded(position.toLong())){
                     if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket: "
                             +signalReadiness(level,position,vehicle,fullHalo,forcedAt[0],readyWait[0]));
+                    // Unpaced GameTest ticks can outrun native entity IO. Service native
+                    // tasks for at most one ordinary tick, then allow the normal entity
+                    // manager tick to consume completed work. Keep the original poll limit.
+                    long sliceEnd=System.nanoTime()+50_000_000L;
+                    level.getServer().managedBlock(()->(level.isPositionEntityTicking(vehicle)
+                            &&level.areEntitiesLoaded(position.toLong()))||System.nanoTime()>=sliceEnd);
                     return;
                 }
                 if(phase[0]==1)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_READY {}",

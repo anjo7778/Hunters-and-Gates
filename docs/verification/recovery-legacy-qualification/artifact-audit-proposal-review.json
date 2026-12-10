@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "scope": "Proposed read-only evidence audit only; no Minecraft, Gradle, native execution, acceptance replacement, contents write or trigger.",
+  "original_source": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+  "original_tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+  "original_run": 47331275426,
+  "original_job": 145035231102,
+  "original_attempt": 1,
+  "workflow_path": ".github/workflows/food-credits-retained-legacy-artifact-audit.yml",
+  "branch": "diagnostic/food-credits-legacy-artifact-audit-20261204",
+  "workflow_encoding": "JSON document, a YAML subset; no extra YAML runtime dependency.",
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "job_minutes": 8,
+  "unknown_official_artifact_facts": "No digest, size or artifact ID is invented. The script requires the exact original run to be terminal, selects its unique exact-source artifact, reads official metadata and independently hashes downloaded bytes. Root can cross-check returned facts against the GitHub connector.",
+  "log_tool_boundary": "fetch_workflow_job_logs follows the temporary redirect and returns decoded text. It does not offer bounded archive extraction or an independent ZIP/source rehash. download_workflow_artifact provides a binary file reference, inaccessible to local parsing while the executor is unavailable. Generic GitHub fetch rejects binary/oversized bodies.",
+  "guards": [
+    "Exact checkout commit/tree and original workflow blob",
+    "Terminal exact push/run/job/attempt and unique source-bound artifact",
+    "Token only to api.github.com; signed redirects carry no credentials and must match explicit HTTPS artifact hosts",
+    "32MiB compressed/expanded,128member bounds; unsafe/linked/duplicate/noncanonical archive paths rejected",
+    "All retained source hashes rechecked against the exact checkout and complete original inclusion set",
+    "All25 fetched artifact records compared with the four original source locks",
+    "Exact clean Wukong8fab/tree68af identity and original diagnostic prelaunch directory absence receipt; this is not a native custody/fresh-world run marker",
+    "Original XML, Arsenal, Rain, FirstTrial Python checks extracted from the pinned source workflow and run unchanged",
+    "Original verify_currency_results.py CLI replayed unchanged",
+    "Failed original verifier outcomes are reported without treating an evidence-audit success as native/source acceptance",
+    "Structured job-log JSON at most64KiB; raw native logs and signed URLs are not printed"
+  ],
+  "original_scripts": {
+    "Require all original 1122 native cases and exact Arsenal, Treasury and FirstTrial cases": "dc2d2ba96e5417dfe78a3faca44065185ba1ffd875317f3003c563db3ba4a441",
+    "Require the actual bounded cast-admission observation": "e5816bffd4719220b40db8a711fb6949e1781c80a2579aab6e162ff134162904",
+    "Require bounded actual Rain damage and controller-call observation": "7a6e5f012b5b0fb9afd0f228a6ffeb448b2101d4f528c85502fd706b9094f6ac",
+    "Require the bounded original FirstTrial readiness and native-action observation": "f81b80db3de56cde6bdb7550a2c16f99a7771c81dec12f31138cf7b3cc86d962"
+  },
+  "limits": [
+    "Class hashes and provider-archive hashes are retained manifest evidence; their bytes are not part of the original ZIP and cannot be independently rehashed here.",
+    "This audits a retained diagnostic scene, not the28 final source gates, release bytes or installed26-artifact pack.",
+    "Final script/workflow has not been locally parsed or run after executor loss; root review and hosted execution are pending."
+  ],
+  "program_sha256": "ef516032ab3fa421bb2f81ee57d948892934be8a64322a0b32262e6c3e299fed",
+  "workflow_sha256": "bab0e4c36059c1a6737616dc1d71f9cb72a4685bf6f808980ed4bc0f021b919e",
+  "workflow_bytes": 24906,
+  "native_execution_performed": false,
+  "triggered": false,
+  "review": "Root statically reviewed the original draft and JSON structure; colon-prefix defect corrected and diagnostic-prelaunch scope made explicit. No Python/native execution claim."
+}

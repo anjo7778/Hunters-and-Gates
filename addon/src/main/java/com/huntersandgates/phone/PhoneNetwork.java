@@ -48,7 +48,7 @@ public final class PhoneNetwork {
             if (!(context.player() instanceof ServerPlayer player) || !connected(player)) return;
             var bank = ModList.get().isLoaded("hunter_society")
                     ? PhoneBankService.collect(player, payload.token())
-                    : PhoneBank.unavailable("Native economy is unavailable.");
+                    : PhoneCredits.snapshot(player);
             context.reply(new BankReply(payload.token(), bank));
         });
         registrar.playToClient(MarketReply.TYPE, MarketReply.CODEC, (payload, context) -> marketReceiver.accept(payload));
@@ -121,6 +121,7 @@ public final class PhoneNetwork {
                     PhoneBank.View bank, PhoneMarket.View market) {
             this(feed, inbox, publicView, bank, market, PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."), PhoneCredentials.unavailable("Native credential records unavailable."), PhoneSafety.unavailable("Modern safety records unavailable."),PhoneTravel.unavailable("Modern transport registry unavailable."),PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."),PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
+        Open withBank(PhoneBank.View bank) { return new Open(feed, inbox, publicView, bank, market, map, estate, credentials, safety, travel, finance, chat, preferences); }
         Open withMap(PhoneMap.View map) { return new Open(feed, inbox, publicView, bank, market, map, estate, credentials, safety, travel, finance, chat, preferences); }
         Open withEstate(PhoneEstate.View estate){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
         Open withCredentials(PhoneCredentials.View credentials){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}

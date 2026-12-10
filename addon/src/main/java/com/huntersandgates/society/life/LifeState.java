@@ -431,8 +431,8 @@ public final class LifeState {
     public boolean partnerSupport(UUID donor, UUID recipient, long cycle, long actualAmount) {
         if (actualAmount <= 0 || !canSupportPartner(donor, recipient, cycle)) return false;
         Person a = people.get(donor), b = people.get(recipient); a.supportCycle = cycle;
-        remember(a, cycle, "FAMILY_SUPPORT", recipient, "Paid " + actualAmount + " gold to support an injured partner.", false);
-        remember(b, cycle, "FAMILY_SUPPORT", donor, "Received " + actualAmount + " gold from a partner during recovery.", false);
+        remember(a, cycle, "FAMILY_SUPPORT", recipient, "Paid " + actualAmount + " Credits to support an injured partner.", false);
+        remember(b, cycle, "FAMILY_SUPPORT", donor, "Received " + actualAmount + " Credits from a partner during recovery.", false);
         changes++; return true;
     }
 

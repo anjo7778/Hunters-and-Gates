@@ -10,13 +10,17 @@ import struct
 from uuid import UUID
 
 from compatibility import scrub
-from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_menu
+from sans_menu_evidence import CAPTURES as RETIRED_ABILITY_CAPTURES, verify_retired_ability_denials
 from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 from osteoforge_evidence import CAPTURES as OSTEOFORGE_CAPTURES, verify_osteoforge
 from sans_remote_evidence import CAPTURES as SANS_REMOTE_CAPTURES, verify_sans_remote_cues
-from family_evidence import NATIVE_ADMISSION_DENIALS
+from family_evidence import (NATIVE_ADMISSION_DENIALS, MONARCH_QUALIFICATION_ROOTS, NPC_ONLY_CAPABILITIES,
+                             LINEAGE_CERTIFICATES, verify_monarch_qualification_fixtures,
+                             verify_npc_only_capabilities, verify_lineage_fixtures,verify_material_fixtures,verify_route_fixtures)
+from family_evidence import RETIRED_ABILITIES
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
+from monarch_development_evidence import MONARCH_DEVELOPMENT_FRAMES, verify_monarch_development_frames
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -24,7 +28,8 @@ EVIDENCE = CLIENT / "client-evidence"
 LEGACY = {"bone_barrage", "shortcut", "gaster_blaster", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release"}
 CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_text(encoding="utf-8"))
 CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
-GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
+GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY and a["id"] not in RETIRED_ABILITIES and a["id"] not in NPC_ONLY_CAPABILITIES}
+NPC_GALLERY={a['id']:a for a in CATALOG['abilities'] if a['id'] in NPC_ONLY_CAPABILITIES}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 FIELDS={key for key,a in GALLERY.items()if any(s['type']=='field'for s in a['operators'])}
 ARMAMENTS={key for key,a in GALLERY.items()if any(s['type']=='formation'and s.get('behavior')=='armament'for s in a['operators'])}
@@ -34,17 +39,20 @@ CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
                     "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
-                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "MONSTER_NOT_READY", "FAMILY_CONDITION"}
+                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "MONSTER_NOT_READY", "FAMILY_CONDITION",
+                    "FORMATION_NODE_COUNT", "FORMATION_FIRING_COUNT"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
+REQUIRED |= {'npc_family_'+key for key in NPC_GALLERY}
 REQUIRED|={'active_'+key for key in FIELDS}
 REQUIRED|={'flight_'+key for key in ARMAMENT_FLIGHTS}
+REQUIRED |= {name for key, name in MONARCH_DEVELOPMENT_FRAMES.items() if key in GALLERY}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
                   "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_mastery_wide": "MASTERY", "settings_conflict": "AWAKENING"}
 REQUIRED |= SETTINGS_PAGES.keys() | {"npc_gaster_blaster"}
 REQUIRED.add("npc_kinetic_release")
 REQUIRED |= {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 REQUIRED.add("fx_color_reference")
-REQUIRED |= COLOSSUS_MENU_PAGES.keys()
+REQUIRED |= set(RETIRED_ABILITY_CAPTURES)
 REQUIRED |= set(SANS_EYE_CAPTURES)
 if "sans_osteoforge" in GALLERY:
     REQUIRED |= set(OSTEOFORGE_CAPTURES)
@@ -162,6 +170,7 @@ REQUIRED |= PHONE_PAGES.keys()
 PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
               "phone deposit debits original native wallet","phone withdrawal restores exactly the original native wallet",
               "restore held item and verify no money created"}
+REQUIRED.add("intelligence_combat")
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
@@ -622,18 +631,123 @@ NEW_TRANSCENDENT_FIXTURE_ROOTS = {'sans_causality_lock', 'sans_gaster_constellat
 
 def verify_qualification_fixtures(catalog, result):
     """Render tests may load explicit earned-state fixtures, never claim a progression playthrough or native future entitlement."""
-    required = NEW_TRANSCENDENT_FIXTURE_ROOTS & {ability['id'] for ability in catalog['abilities']}
+    required = (NEW_TRANSCENDENT_FIXTURE_ROOTS | set(MONARCH_QUALIFICATION_ROOTS)) & {ability['id'] for ability in catalog['abilities']}
     fixtures = result.get('family_qualification_fixtures', {})
     if type(fixtures) is not dict or set(fixtures) != required:
-        raise ValueError('New Transcendent rendering requires the exact declared client-only earned-state fixtures.')
+        raise ValueError('Qualified rendering requires the exact declared client-only earned-state fixtures.')
+    verify_monarch_qualification_fixtures(catalog, {key: value for key, value in fixtures.items()
+                                                 if key in MONARCH_QUALIFICATION_ROOTS})
     expected = {'setup': 'synthetic_earned_state', 'progression_playthrough': False,
                 'new_transcendent_qualified': True, 'master_certificates': 6,
                 'transcendence_trial_certified': True, 'true_authority_qualified': False,
                 'god_qualified': False, 'native_state_preserved': True}
     for key, receipt in fixtures.items():
+        if key in MONARCH_QUALIFICATION_ROOTS:
+            continue
         if type(receipt) is not dict or set(receipt) != set(expected) or any(
                 type(receipt[field]) is not type(value) or receipt[field] != value for field, value in expected.items()):
             raise ValueError('Client newT setup must preserve native state and distinguish rendering from earning progression: ' + key)
+
+
+def verify_monarch_manifestation_frames(catalog,result):
+    for ability in catalog['abilities']:
+        for step in ability['operators']:
+            mode=step.get('mode','')
+            if step['type']!='transformation' or not mode.startswith('monarch_'):continue
+            key=ability['id'];name=('npc_family_' if key in NPC_ONLY_CAPABILITIES else 'family_')+key
+            frame=result.get('screenshots',{}).get(name,{})
+            if (frame.get('monarch_form_mode')!=mode or frame.get('monarch_form_in_frame') is not True
+                    or ability['family']+':form_'+mode not in result.get('family_render_audit',{}).get(key,[])):
+                raise ValueError('Monarch manifestation requires its exact synchronized form geometry in the captured frame: '+key)
+
+
+def verify_monarch_field_outcomes(catalog,result):
+    ids={ability['id'] for ability in catalog['abilities']}
+    for key in ids & {'monarch_plague_domain','monarch_creation_workshop'}:
+        receipt=result.get('family_gameplay',{}).get(key,{})
+        if type(receipt) is not dict:raise ValueError('Missing actual Monarch field outcome: '+key)
+        if key=='monarch_plague_domain':
+            start=receipt.get('target_health_before');finish=receipt.get('target_health_after')
+            if (receipt.get('poison_susceptible_target')!='minecraft:pillager' or receipt.get('actual_poison_infection') is not True
+                    or any(type(value) not in (int,float) or not math.isfinite(value) for value in (start,finish))
+                    or not 0<=finish<start):
+                raise ValueError('Plague rendering requires actual infection of a susceptible native hostile.')
+        elif (receipt.get('original_worn_item_repaired') is not True
+                or type(receipt.get('item_damage_before')) is not int or receipt['item_damage_before']!=100
+                or type(receipt.get('item_damage_after')) is not int or not 0<=receipt['item_damage_after']<100):
+            raise ValueError('Creation workshop rendering requires actual finite repair of its original worn item.')
+
+
+def verify_npc_monarch_gallery(catalog, result):
+    """A separate actual saved NPC cast and its actor-matched frame satisfy the Shadow adapter audience."""
+    required=verify_npc_only_capabilities(catalog,result.get('npc_only_capabilities',{}))
+    casts=result.get('family_npc_native_casts',[])
+    gameplay=result.get('family_npc_gameplay',{})
+    fixtures=result.get('family_npc_qualification_fixtures',{})
+    if (type(casts) is not list or set(casts)!=required or len(casts)!=len(required)
+            or type(gameplay) is not dict or set(gameplay)!=required
+            or type(fixtures) is not dict or set(fixtures)!=required):
+        raise ValueError('NPC-only Shadow rendering requires every exact positive native NPC case.')
+    if (required & set(result.get('family_native_casts',[]))
+            or required & set(result.get('family_gameplay',{}))
+            or required & set(result.get('family_qualification_fixtures',{}))
+            or required & set(result.get('family_native_qualification_denied',{}))):
+        raise ValueError('NPC-only Shadow adapters cannot be represented as player gameplay or denial evidence.')
+    for key in required:
+        qualification=fixtures[key]
+        expected={'setup':'synthetic_earned_state','progression_playthrough':False,'monarch_id':'shadow',
+                  'native_career_observed':True,'native_unique_claim':True,'restores_original_policy':True,
+                  'eligible_hostile_defeat_recorded':True}
+        if (type(qualification) is not dict or set(qualification)!=set(expected)|{'saved_retainer_count'}
+                or any(type(qualification[field]) is not type(value) or qualification[field]!=value for field,value in expected.items())
+                or type(qualification.get('saved_retainer_count')) is not int or not 1<=qualification['saved_retainer_count']<=6):
+            raise ValueError('Shadow NPC qualification must prove its real career, hostile defeat and unique native claim: '+key)
+        receipt=gameplay[key]
+        if type(receipt) is not dict:
+            raise ValueError('Malformed native NPC Monarch gameplay receipt: '+key)
+        for field,value in {'actor_scope':'npc_only','native_cast_path':'paid_native_npc_adapter',
+                            'native_monarch_id':'shadow','native_unique_claim':True,'native_cooldown_committed':True,
+                            'fixture_profile_and_claim_removed':True}.items():
+            if type(receipt.get(field)) is not type(value) or receipt[field]!=value:
+                raise ValueError('NPC Monarch gameplay lost its original actor/payment/cleanup boundary: '+key)
+        try:
+            actor=UUID(receipt.get('caster_entity_uuid',''));owner=UUID(receipt.get('native_hunter_uuid',''))
+        except (ValueError,TypeError,AttributeError) as error:
+            raise ValueError('NPC Monarch receipt lacks real native actor/character identities: '+key) from error
+        if not actor.int or not owner.int or actor==owner:
+            raise ValueError('NPC body and canonical saved character identities must remain distinct: '+key)
+        before=receipt.get('native_fatigue_before');after=receipt.get('native_fatigue_after')
+        if (type(before) is not int or type(after) is not int or not 0<=before<after
+                or type(receipt.get('native_skill_uses')) is not int or receipt['native_skill_uses']!=1):
+            raise ValueError('NPC Monarch rendering requires one paid native fatigue/cooldown cast: '+key)
+        frame=result.get('screenshots',{}).get('npc_family_'+key,{})
+        if (frame.get('actor_scope')!='npc_only' or frame.get('source_ability')!=key
+                or frame.get('caster_entity_uuid')!=str(actor) or frame.get('native_actor_visible') is not True
+                or type(frame.get('world_frame')) is not int or frame['world_frame']<1
+                or type(frame.get('render_frame')) is not int or frame['render_frame']<1
+                or not result.get('family_render_audit',{}).get(key)):
+            raise ValueError('NPC Monarch capture must show the same real paid caster and source effect: '+key)
+        if key=='monarch_shadow_retinue':
+            prior=receipt.get('target_health_before');current=receipt.get('target_health_after')
+            bodies=receipt.get('deployed_body_types');visible=frame.get('visible_retainer_types')
+            if (receipt.get('functional_outcome')!='saved_retainer_deployed_and_damaged_hostile'
+                    or type(receipt.get('deployed_body_count')) is not int or not 1<=receipt['deployed_body_count']<=3
+                    or type(bodies) is not list or not bodies or len(bodies)!=len(set(bodies))
+                    or not set(bodies)<={'minecraft:skeleton','minecraft:phantom','minecraft:wolf','minecraft:polar_bear'}
+                    or type(visible) is not list or not visible or not set(visible)<=set(bodies)
+                    or any(type(value) not in (int,float) or not math.isfinite(value) for value in (prior,current))
+                    or not 0<=current<prior):
+                raise ValueError('Shadow retinue needs a real earned body, hostile damage and its visible native model: '+key)
+        elif receipt.get('functional_outcome')!='paid_manifestation_attributes_changed':
+            raise ValueError('Shadow manifestation must change actual native NPC attributes: '+key)
+        ability=next(a for a in catalog['abilities'] if a['id']==key)
+        for step in ability['operators']:
+            if step['type']=='transformation' and 'scale' in step:
+                actual=frame.get('client_actor_scale');baseline=receipt.get('base_scale')
+                if (any(type(value) not in (int,float) or not math.isfinite(value) or value<=0 for value in (actual,baseline))
+                        or abs(actual-baseline*step['scale'])>.01):
+                    raise ValueError('NPC Monarch transformation requires its own synchronized body scale: '+key)
+    return required
 
 
 def verify_capture_diagnostics(result, screenshots):
@@ -876,6 +990,157 @@ def verify_native_combat_interface(screenshots, checks):
             raise ValueError("Invalid native combat interface equipped menu evidence: " + name)
 
 
+def verify_monster_intelligence(record, screenshots, checks, world_frames):
+    """Bind paid combat, delayed movement, actual outcomes and the same rendered bodies."""
+    if type(record) is not dict or any(record.get(key) is not True for key in (
+            "ordinary_ai", "native_tick_owner", "world_settings_unchanged", "native_cooldown",
+            "can_see_caster_at_cast", "reaction_pending", "native_attributes_unchanged",
+            "outcome_verified", "cleanup_complete", "screenshot_captured",
+            "fixture_mana_restored", "fixture_regeneration_restored")):
+        raise ValueError("Monster intelligence lacks its actual native combat and cleanup proof.")
+    if record.get("ability") != "gaster_blaster" or record.get("observer_type") != "minecraft:cave_spider":
+        raise ValueError("Monster intelligence must exercise the reviewed real paid encounter.")
+    identities = []
+    for key in ("caster_uuid", "observer_uuid", "construct_uuid"):
+        raw = record.get(key)
+        try:
+            identity = UUID(raw) if type(raw) is str else None
+        except (ValueError, TypeError, AttributeError) as error:
+            raise ValueError("Monster intelligence has an invalid native identity.") from error
+        if identity is None or identity.int == 0 or str(identity) != raw:
+            raise ValueError("Monster intelligence requires canonical native identities.")
+        identities.append(raw)
+    if len(set(identities)) != 3:
+        raise ValueError("Monster intelligence caster, creature and attack must be distinct bodies.")
+    sources = {record["caster_uuid"], record["construct_uuid"]}
+    outcome_sources = record.get("outcome_opponent_uuids")
+    if (type(record.get("cue_opponent_uuid")) is not str or record["cue_opponent_uuid"] not in sources
+            or type(record.get("caster_identified_from_cue")) is not bool
+            or record["caster_identified_from_cue"] != (record["cue_opponent_uuid"] == record["caster_uuid"])
+            or type(outcome_sources) is not list or len(outcome_sources) != 1
+            or type(outcome_sources[0]) is not str or outcome_sources[0] not in sources):
+        raise ValueError("Monster intelligence must bind the actual seen hazard and resolved outcome to this caster or exact construct.")
+
+    def number(key):
+        value = record.get(key)
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise ValueError("Monster intelligence needs finite measurements: " + key)
+        return value
+
+    if (number("mana_cost") <= 0 or number("mana_after") < 0
+            or abs(number("mana_before") - number("mana_after") - number("mana_cost")) > .0001):
+        raise ValueError("Monster intelligence must pay exactly one actual quoted mana cost.")
+    if number("fixture_mana_before") < 0 or number("fixture_mana_before") != number("fixture_mana_after"):
+        raise ValueError("Monster intelligence cleanup must preserve the preceding fixture's native resource proof.")
+    for attribute in ("movement_speed", "attack_damage", "max_health"):
+        if number(attribute + "_before") <= 0 or number(attribute + "_before") != number(attribute + "_after"):
+            raise ValueError("Monster intelligence may not modify native combat attributes for the reaction.")
+    if (number("fixture_max_health") != 100 or number("max_health_before") != 100
+            or not 0 < number("health_after") <= number("health_before") <= 100
+            or number("maximum_lateral_displacement") <= .25
+            or number("maximum_client_lateral_displacement") <= .25):
+        raise ValueError("Monster intelligence lacks actual physical movement in its disclosed survival fixture.")
+    integer_keys = ("cast_game_tick", "observed_game_tick", "reaction_pending_tick", "dodge_game_tick",
+                    "reaction_ticks", "measured_reaction_ticks", "observation_ticks", "cue_exposures",
+                    "dodges", "failed_counters", "observed_hits", "body_render_frames", "firing_render_frames")
+    if any(type(record.get(key)) is not int or record[key] < 0 for key in integer_keys):
+        raise ValueError("Monster intelligence timings and counters must be native nonnegative integers.")
+    if (not record["cast_game_tick"] <= record["observed_game_tick"] <= record["reaction_pending_tick"] < record["dodge_game_tick"]
+            or record["measured_reaction_ticks"] != record["dodge_game_tick"] - record["observed_game_tick"]
+            or not 3 <= record["reaction_ticks"] <= record["measured_reaction_ticks"]
+            or not 45 <= record["observation_ticks"] <= 200
+            or record["dodge_game_tick"] > record["cast_game_tick"] + record["observation_ticks"]):
+        raise ValueError("Monster intelligence reaction proof violates real observation and native tick ordering.")
+    if (record["dodges"] + record["failed_counters"] != 1 or record["cue_exposures"] < 2
+            or not 1 <= record["firing_render_frames"] <= record["body_render_frames"] <= world_frames
+            or record.get("outcome") != ("evaded" if record["dodges"] == 1 else "failed_evasion")
+            or record["failed_counters"] and record["health_after"] >= record["health_before"]):
+        raise ValueError("Monster intelligence must report an actual fired-beam outcome and rendered movement.")
+    history = record.get("decision_history")
+    if (type(history) is not list or not 2 <= len(history) <= 16
+            or any(type(step) is not dict or type(step.get("game_tick")) is not int
+                   or type(step.get("sample_game_tick")) is not int
+                   or not 0 <= step["game_tick"] <= step["sample_game_tick"] <= record["cast_game_tick"] + record["observation_ticks"]
+                   or type(step.get("target_uuid")) is not str or step["target_uuid"] not in sources | {""} for step in history)
+            or [step["game_tick"] for step in history] != sorted(step["game_tick"] for step in history)
+            or not any(step.get("reason") == "reaction_pending" and step["game_tick"] == record["reaction_pending_tick"]
+                       and step["target_uuid"] in sources for step in history)
+            or not any(step.get("action") == "DODGE" and step["game_tick"] == record["dodge_game_tick"]
+                       and step["target_uuid"] in sources for step in history)):
+        raise ValueError("Monster intelligence requires the actual bounded reaction and decision history.")
+    for key in ("start_position", "end_position", "beam_direction"):
+        vector = record.get(key)
+        if type(vector) is not list or len(vector) != 3 or any(type(v) not in (int, float) or not math.isfinite(v) for v in vector):
+            raise ValueError("Monster intelligence requires finite native geometry.")
+    if abs(sum(v * v for v in record["beam_direction"]) - 1) > .0001:
+        raise ValueError("Monster intelligence beam direction must be its normalized native ray.")
+    frame = record.get("captured_frame")
+    screenshot = screenshots.get("intelligence_combat", {})
+    if (type(frame) is not dict or screenshot.get("native_intelligence") != frame
+            or record.get("screenshot") != "intelligence_combat" or screenshot.get("construct_kind") != 2
+            or type(screenshot.get("world_frame")) is not int or not 0 < screenshot["world_frame"] <= world_frames
+            or frame.get("observer_uuid") != record["observer_uuid"] or frame.get("construct_uuid") != record["construct_uuid"]
+            or frame.get("observer_renderer") not in ("CaveSpiderRenderer", "PSpiderRenderer") or frame.get("construct_renderer") != "PowerConstructRenderer"
+            or frame.get("native_body_drawn") is not True or frame.get("firing_construct_drawn") is not True
+            or type(frame.get("lateral_displacement")) not in (int, float) or not math.isfinite(frame["lateral_displacement"])
+            or frame["lateral_displacement"] <= .25
+            or type(frame.get("beam_length")) not in (int, float) or not math.isfinite(frame["beam_length"])
+            or not 0 < frame["beam_length"] <= 2048
+            or type(frame.get("construct_visual_age")) is not int or not 24 <= frame["construct_visual_age"] <= 200):
+        raise ValueError("Monster intelligence PNG must bind the exact native moving body and actual firing blaster.")
+    required = ("prepare native monster intelligence combat",
+                "native intelligence combat arena and ordinary creature settle",
+                "native intelligence creature synchronizes with its ordinary renderer",
+                "arm actual native intelligence firing frame",
+                "cast one paid blaster at the ordinary native creature",
+                "ordinary native ticks complete delayed movement and actual beam outcome",
+                "native intelligence firing screenshot saved", "clean up native intelligence combat fixture")
+    if any(checks.count(step) != 1 for step in required) or [checks.index(step) for step in required] != sorted(checks.index(step) for step in required):
+        raise ValueError("Monster intelligence lacks its uniquely completed native encounter sequence.")
+    presets = {s + "/" + r for s in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME")
+               for r in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME")}
+    frames, native = record.get("preset_frame_intervals_ns"), record.get("preset_native_checks")
+    if (type(frames) is not dict or set(frames) != presets or type(native) is not dict or set(native) != presets
+            or record.get("frame_sweep_settings_restored") is not True
+            or type(record.get("frame_sweep_game_ticks")) is not int or not 1 <= record["frame_sweep_game_ticks"] <= 1600
+            or type(record.get("frame_timing_scope")) is not str or not record["frame_timing_scope"]):
+        raise ValueError("Monster intelligence requires all sixteen measured client presets and restored settings.")
+
+    def frame_times(sample, minimum):
+        if (type(sample) is not dict or type(sample.get("samples")) is not int or not minimum <= sample["samples"] <= 20000
+                or any(type(sample.get(key)) not in (int, float) or not math.isfinite(sample[key]) or sample[key] <= 0
+                       for key in ("mean_ns", "p95_ns", "max_ns"))
+                or sample["mean_ns"] > sample["max_ns"] or sample["p95_ns"] > sample["max_ns"]):
+            raise ValueError("Monster intelligence frame costs must be actual bounded positive timing samples.")
+
+    frame_times(record.get("combat_frame_intervals_ns"), 2)
+    for key in sorted(presets):
+        row, proof = frames[key], native[key]
+        frame_times(row, 20)
+        sophistication, retention = key.split("/")
+        if (row.get("sophistication") != sophistication or row.get("retention") != retention
+                or row.get("observer_uuid") != record["observer_uuid"] or row.get("native_body_drawn") is not True
+                or type(proof) is not dict or proof.get("observer_uuid") != record["observer_uuid"]
+                or any(proof.get(flag) is not True for flag in ("ordinary_ai", "native_attributes_unchanged", "observer_alive"))
+                or any(type(proof.get(field)) is not int or proof[field] < 0
+                       for field in ("game_tick", "active_minds", "stored_minds", "last_decisions", "decision_budget"))
+                or not 1 <= proof["decision_budget"] <= 128 or proof["last_decisions"] > proof["decision_budget"]
+                or not 1 <= proof["active_minds"] <= 4096 or not 1 <= proof["stored_minds"] <= 8192):
+            raise ValueError("Monster intelligence frame timing must match its live body and applied native preset.")
+    sweep_steps = ["begin separate native intelligence frame sweep"]
+    for s in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME"):
+        for r in ("ENCOUNTER", "SHORT_TERM", "LONG_TERM", "LIFETIME"):
+            preset = s + "/" + r
+            sweep_steps += ["apply native intelligence frame preset " + preset,
+                            "twenty actual native creature frame intervals " + preset,
+                            "verify native creature and budget for timed preset " + preset]
+    sweep_steps += ["restore original intelligence settings after timed frame sweep", "clean up native intelligence combat fixture"]
+    if (any(checks.count(step) != 1 for step in sweep_steps)
+            or [checks.index(step) for step in sweep_steps] != sorted(checks.index(step) for step in sweep_steps)
+            or checks.index(sweep_steps[0]) <= checks.index("native intelligence firing screenshot saved")):
+        raise ValueError("Monster intelligence frame sweep must follow real combat and restore settings before cleanup.")
+
+
 def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_shader_toggle=False):
     if require_shader_toggle and shader_mode not in ("complementary","photon"):
         raise ValueError("Shader toggle requires an active pinned shader mode.")
@@ -891,7 +1156,15 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         verify_sans_remote_cues(result)
     verify_family_probes(CATALOG,result)
     denied=verify_native_qualification_denials(CATALOG,result)
+    verify_retired_ability_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)
+    verify_lineage_fixtures(CATALOG,result.get('family_lineage_fixtures',{}),advanced=True)
+    verify_material_fixtures(CATALOG,result.get('family_material_fixtures',{}))
+    verify_route_fixtures(CATALOG,result.get('family_route_fixtures',{}))
+    verify_monarch_field_outcomes(CATALOG,result)
+    verify_monarch_manifestation_frames(CATALOG,result)
+    verify_monarch_development_frames(CATALOG,result)
+    verify_npc_monarch_gallery(CATALOG,result)
     verify_performance(result)
     verify_ranked_gallery_trials(result)
     verify_live_ore_trial(result)
@@ -948,7 +1221,9 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     monsters = result.get("monster_society", {})
     if (set(monsters.get("rendered_species", [])) != MONSTER_SPECIES
             or any(monsters.get(key) is not True for key in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command",
-                "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"))
+                "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection",
+                "intelligence_native_damage", "intelligence_same_mind_after_rejoin", "intelligence_knowledge_after_reprojection"))
+            or type(monsters.get("intelligence_saved_exposures")) is not int or monsters["intelligence_saved_exposures"] < 1
             or not 0 < monsters.get("saved_health_fraction", 0) < 1):
         raise ValueError("Missing actual colony models, owner commands, or wounded survivor save/rejoin evidence.")
     audit=result.get("family_render_audit",{})
@@ -1429,7 +1704,6 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
-    verify_colossus_menu(result)
     verify_sans_eye(result)
     if "sans_osteoforge" in GALLERY:
         verify_osteoforge(result)
@@ -1440,6 +1714,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_sanctuary(result.get("phase6_sanctuary",{}),screenshots,result.get("checks",[]))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
+    verify_monster_intelligence(result.get("monster_intelligence"), screenshots, result.get("checks", []), result["world_frames"])
     return result
 
 

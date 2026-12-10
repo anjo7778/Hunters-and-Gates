@@ -29,6 +29,7 @@ public final class SansCastClient {
     private static final Map<UUID,Samples> SAMPLES=new LinkedHashMap<>();
     private static net.minecraft.client.multiplayer.ClientLevel world;
     private static long frame;
+    private static int auditStops;
     private SansCastClient(){}
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(()->{
         SansCastNetwork.installClientReceiver(SansCastClient::receive);SansEpicFightClient.install();
@@ -52,6 +53,10 @@ public final class SansCastClient {
     }
     private static void clear(LivingEntity actor,Active active){
         if(ACTIVE.get(actor)!=active)return;
+        if(AUDIT&&auditStops++<64)
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_CASTER_CLIENT_STOP generation={} source={} actor={} tick={} began={} duration={} frame={} swinging={} hurtTicks={} usingItem={} lastDraw={}",
+                    active.generation(),active.source(),actor.getUUID(),actor.level().getGameTime(),active.began(),active.gesture().durationTicks(),frame,
+                    actor.swinging,actor.hurtTime,actor.isUsingItem(),DRAWN.get(actor.getUUID()));
         SansEpicFightClient.stop(actor,active.gesture());ACTIVE.remove(actor);PREPARED.remove(actor);
     }
     private static void tick(ClientTickEvent.Post event){

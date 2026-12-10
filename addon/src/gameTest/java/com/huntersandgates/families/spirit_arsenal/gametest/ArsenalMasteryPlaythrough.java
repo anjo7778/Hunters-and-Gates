@@ -7,6 +7,7 @@ import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.*;
 import com.huntersandgates.progression.*;
 import com.huntersandgates.test.FamilyTestFixture;
+import com.huntersandgates.test.ArsenalCastObservation;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -27,11 +28,13 @@ public final class ArsenalMasteryPlaythrough {
         final GameTestHelper h;FamilyTestFixture fixture;Husk witness;PowerArmamentEntity dominion;
         int outcomes;boolean closed,system;double level,manaAfterTranscendence;String rank;
         net.minecraft.world.phys.Vec3 origin;
+        ArsenalCastObservation castObservation;
         Trial(GameTestHelper h){this.h=h;}
         void later(int delay,Runnable action){h.runAfterDelay(delay,()->{if(closed)return;try{action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}
         FamilyProgress progress(){return PowerProgression.get(fixture.player).orElseThrow().families().get("spirit_arsenal");}
         void start(){
             fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("spirit_arsenal").orElseThrow());
+            castObservation=new ArsenalCastObservation(fixture.player);
             h.assertTrue(progress().equals(FamilyProgress.BEGINNER),"Arsenal begins without seeded stages, challenge witnesses or legacy grants");
             fixture.state().Intelligence=100;net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",1000000);
             origin=fixture.player.position();
@@ -43,7 +46,10 @@ public final class ArsenalMasteryPlaythrough {
         void cast(String id){
             var skill=PowerAbilities.byId(id);double before=HunterMana.current(fixture.player);
             h.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&NativeHunterAccess.hasLearned(fixture.player,skill.name()),"Native learning and elapsed cooldown admit the earned weapon technique: "+id);
-            HunterAbilityRegistry.cast(fixture.player,skill.name());h.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&HunterMana.current(fixture.player)==before-HunterMana.cost(fixture.player,skill.cost()),"Each survival weapon technique pays its single native initial cost: "+id+" outcome="+outcomes+" mana="+before+" -> "+HunterMana.current(fixture.player)+" cost="+HunterMana.cost(fixture.player,skill.cost())+" position="+fixture.player.position()+" mastery="+progress().earned()+" constructs="+PowerCombat.activeConstructs(fixture.player));
+            try(var observation=castObservation.begin(id,outcomes,before,witness)){
+                boolean handled=HunterAbilityRegistry.cast(fixture.player,skill.name());observation.returned(handled);
+            }
+            h.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&HunterMana.current(fixture.player)==before-HunterMana.cost(fixture.player,skill.cost()),"Each survival weapon technique pays its single native initial cost: "+id+" outcome="+outcomes+" mana="+before+" -> "+HunterMana.current(fixture.player)+" cost="+HunterMana.cost(fixture.player,skill.cost())+" position="+fixture.player.position()+" mastery="+progress().earned()+" constructs="+PowerCombat.activeConstructs(fixture.player));
         }
         void arrow(){var arrow=new Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(witness);arrow.setNoGravity(true);arrow.setPos(fixture.player.getEyePosition().add(0,0,2));arrow.setDeltaMovement(0,0,-.7);h.getLevel().addFreshEntity(arrow);}
         void next(){

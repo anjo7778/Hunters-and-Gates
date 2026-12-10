@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "native-evidence-profile-contract-correction",
+  "original_failure": {
+    "source_commit": "b8888435bd7f0152d2240729d72145e1bb8e6977",
+    "source_tree": "fb3d187bd572e600aaf6648360b7360cd0bdcb34",
+    "workflow_run": 47249958392,
+    "job": 144762852292,
+    "provider": "Linux",
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47249958392/job/144762852292",
+    "failure_at": "2026-12-04T02:23:53.249Z",
+    "job_log_sha256": "936b8d0d55306d1a0082fbdd06c04cbb71332ceb9fbd188ef09b68f39fa0e0d5",
+    "job_log_bytes": 78942,
+    "error": "Wrong compiled native restart profile",
+    "stage": "verify_manifest before native process launch",
+    "observed": "Exact source checkout, 11 Python controls and native launcher compilation succeeded; manifest verification then failed. No host-result or artifact was produced."
+  },
+  "matching_windows_failure": {
+    "job": 144762852857,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47249958392/job/144762852857",
+    "failure_at": "2026-12-04T02:31:47.0388492Z",
+    "job_log_sha256": "5d9379849b1b5f53a16ce7465a6e36a251f208b4f9cdb4fa325075c8ca7d8135",
+    "job_log_bytes": 80373,
+    "observed": "The same exact source compiled successfully after its 11 Python controls passed; the unchanged profile check rejected the manifest before native process launch."
+  },
+  "correction": {
+    "workshop_expected_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "cause": "The integration expanded Gradle gameTestProfile with food, currency, backend and test-scope dimensions, while inherited evidence verifiers still expected the old name.",
+    "consumers": [
+      "tools/verify_workshop_restart.py",
+      "tools/verify_god_acquisition.py",
+      "tools/verify_npc_aegis_acquisition.py through the shared acquisition verifier"
+    ],
+    "acquisition_scope": "Retain both existing city and transport choices; require the exact no-food, no-currency, preserve, baseline and no-TaCZ dimensions.",
+    "retained_gates": "Source and compiled hashes, canonical classpath and mod folders, native original owners, payment assertions, six interruption boundaries, provider identity and all existing budgets remain required."
+  },
+  "acceptance": "This records the original failure and its verifier correction. It does not claim a native restart, acquisition or integration pass for a successor source."
+}

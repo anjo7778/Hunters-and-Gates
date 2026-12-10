@@ -1,0 +1,18 @@
+{
+  "source_stable": true,
+  "full_native_acceptance": false,
+  "native_java_heap_out_of_memory": true,
+  "native_process_exit": 1,
+  "preceding_observed_assertion_failures": [],
+  "heap_cap_mib": 2048,
+  "gc_samples": 627,
+  "maximum_after_collection_mib": 2048,
+  "scope": "Actual Java heap OOME in this bounded run. This does not establish the cause of the earlier exit137. The wrapper gc-summary out_of_memory_logged field inspected the GC file only; exceptions are recorded in gradle.log.",
+  "process_log_sha256": "dd3742b8a372e9b6cd26c17fe4c9c6ed894c62feb34bd464242b1996f90956c9",
+  "excerpt_lines": [
+    16532,
+    16547,
+    16573,
+    16595
+  ]
+}

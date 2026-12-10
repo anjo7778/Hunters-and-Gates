@@ -1,6 +1,7 @@
 """Negative controls for the evidence gate, not simulated native recovery passes."""
 from copy import deepcopy
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,25 +11,51 @@ gate = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gate)
 
 
+def prepared_manifest(profile):
+    """Complete checker input only; these hashes are not native run evidence."""
+    sources={f"addon/src/manifest-fixture/Source{index}.java":"a"*64 for index in range(100)}
+    sources.update({"addon/src/manifest-fixture/"+name:"b"*64 for name in (
+        "NativeSocietyWorkshopRestartGameTests.java", "WorkshopRestartServer.java", "WorkshopRestartProbe.java",
+        "WorkshopRestartCheckpointMixin.java", "WorkshopScheduler.java", "WorkshopSaveCheckpoint.java", "AtomicSocietySave.java")})
+    prefix="addon/build/classes/java/gameTest-"+profile+"/com/huntersandgates/test/"
+    compiled={prefix+f"ManifestFixture{index}.class":"c"*64 for index in range(100)}
+    compiled[prefix+"NativeSocietyWorkshopRestartGameTests.class"]="d"*64
+    names=["SLR1.3.3.jar","SLHS-1.0.11.jar",*(f"manifest-fixture-{index}.jar" for index in range(8))]
+    folders="huntersgates%%fixture-main;huntersgates_test%%"+prefix
+    return {"schema":1,"runtime_profile":profile,"source_files":sources,"compiled_files":compiled,
+            "runtime_mods":[{"name":name,"sha256":"e"*64} for name in names],
+            "launch":{"main_class":"net.neoforged.devlaunch.Main",
+                      "classpath":["fixture-runtime/"+name for name in names],
+                      "jvm_provider_arguments":["-Dfml.modFolders="+folders],"mod_classes":folders,
+                      "argument_files_sha256":{"addon/build/fixture-vm.txt":"f"*64,
+                                               "addon/build/fixture-program.txt":"1"*64}}}
+
+
 def pair(cut="staged_witness"):
     identities = [f"00000000-0000-4000-8000-{number:012d}" for number in range(1, 8)]
     owners = {name: "a" * 64 for name in (
         "level.dat", "data/hunter_society.dat", "data/huntersgates_countries.dat", "data/huntersgates_infrastructure.dat",
+        "data/huntersgates_modern_world.dat",
         "playerdata/" + identities[2] + ".dat", "region/r.1.1.mca", "entities/r.1.1.mca")}
     common = {"schema": 1, "run": identities[0], "cut": cut, "provider": "sun.nio.fs.WindowsFileSystemProvider",
               "file_store": "NTFS", "os": "Windows 11", "java": "21.0.13", "world": "C:/test/native-world",
               "native_seed": 606, "baseline_time": 4, "interruption_time": 1004,
               "original_hunter": identities[1], "original_supplier": identities[2], "original_body": identities[3],
               "original_lots": identities[4:7], "original_job": "00000000-0000-4000-8000-000000000008",
+              "modern_generation_policy": {"schema": 3, "policy": "modern_world_v3_ordered_feature_inputs",
+                                           "enabled": False, "healthy": True, "cities": "", "roads": "",
+                                           "facilities": "", "construction": "", "rail": ""},
               "checkpoint_observations": [{"owner": "society", "tick": 1004, "success": True, "nanos": 1000}]}
     fault = {**deepcopy(common), "stage": "fault", "status": "interrupted_at_verified_barrier", "pid": 100,
              "process_started": "2026-12-03T12:00:00Z", "halt_code": 73, "graceful_shutdown": False,
              "fault_owner_sha256": deepcopy(owners), "fault_nbt_sha256": "b" * 64,
+             "baseline_owner_sha256": deepcopy(owners), "modern_policy_saved_before_work": True,
              "checkpoint_owner": "society" if cut in {"furnishing_intent", "collecting_intent"} else "machines"}
     resume = {**deepcopy(common), "stage": "resume", "status": "passed", "pid": 101,
               "process_started": "2026-12-03T12:00:10Z", "boot_time": 4, "finished_tick": 2004,
               "same_native_world": True, "exact_native_owners_loaded": True, "exact_controller_checkpoint_loaded": True,
               "supplier_playerdata_loaded": True, "supplier_observer_loaded": True,
+              "modern_policy_loaded_exactly": True,
               "original_body_loaded": True, "resume_owner_sha256": deepcopy(owners),
               "level_dat_startup": {"original_sha256": owners["level.dat"], "loaded_sha256": owners["level.dat"],
                                     "original_last_played": 1796291509729, "loaded_last_played": 1796291530675,
@@ -46,6 +73,89 @@ def pair(cut="staged_witness"):
 
 
 class WorkshopRestartEvidenceTest(unittest.TestCase):
+    def test_manifest_accepts_only_current_complete_baseline_profile(self):
+        # Synthetic gate input only; this does not claim native process evidence.
+        baseline = ("pack-cities-transport-society-legacy-city-provider-no-food-mods"
+                    "-no-currency-mod-preserve-baseline-no-tacz")
+        sources = {f"addon/src/synthetic/Source{i}.java": "a" * 64 for i in range(100)}
+        for name in ("NativeSocietyWorkshopRestartGameTests.java", "WorkshopRestartServer.java",
+                     "WorkshopRestartProbe.java", "WorkshopRestartCheckpointMixin.java",
+                     "WorkshopScheduler.java", "WorkshopSaveCheckpoint.java", "AtomicSocietySave.java"):
+            sources["addon/src/synthetic/" + name] = "a" * 64
+        compiled = {f"addon/build/classes/synthetic/Class{i}.class": "b" * 64 for i in range(100)}
+        compiled["addon/build/classes/synthetic/NativeSocietyWorkshopRestartGameTests.class"] = "b" * 64
+        folders = "huntersgates%%/synthetic/main;huntersgates_test%%/synthetic/test"
+        manifest = {
+            "schema": 1, "runtime_profile": baseline,
+            "source_files": sources, "compiled_files": compiled,
+            "runtime_mods": [{"name": name, "sha256": "c" * 64}
+                             for name in ["SLR1.3.3.jar", "SLHS-1.0.11.jar"]
+                             + [f"synthetic-{i}.jar" for i in range(8)]],
+            "launch": {
+                "main_class": "net.neoforged.devlaunch.Main",
+                "classpath": [f"/synthetic/classpath/{i}" for i in range(10)],
+                "jvm_provider_arguments": ["-Dfml.modFolders=" + folders],
+                "mod_classes": folders,
+                "argument_files_sha256": {
+                    "addon/build/moddev/workshopRestartRunVmArgs.txt": "d" * 64,
+                    "addon/build/moddev/workshopRestartRunProgramArgs.txt": "e" * 64,
+                },
+            },
+        }
+        rejected = (
+            "pack-cities-transport-society-legacy-city-provider-no-tacz",
+            baseline.replace("-legacy-city-provider", ""),
+            baseline.replace("-legacy-city-provider", "-city-provider-preview"),
+            baseline.replace("-legacy-city-provider", "-city-provider-preview-tellus-terrain"),
+            baseline.replace("-legacy-city-provider", "-legacy-city-provider-tellus-terrain"),
+            baseline.replace("-no-tacz", "-currency-candidate-no-tacz"),
+            baseline.replace("pack-", "minimal-", 1),
+            "pack-cities-transport-society-no-tacz",
+            baseline.replace("-no-food-mods", "-food-mods"),
+            baseline.replace("-no-currency-mod", "-currency-mod"),
+            baseline.replace("-preserve-", "-legacy-"),
+            baseline.replace("-preserve-", "-builtin-"),
+            baseline.replace("-preserve-", "-lightmanscurrency-"),
+            baseline.replace("-baseline-", "-food-tests-"),
+            baseline.replace("-baseline-", "-currency-tests-"),
+            baseline.replace("-cities-", "-no-cities-"),
+            baseline.replace("-transport-", "-no-transport-"),
+            baseline.replace("-society-", "-no-society-"),
+            baseline.replace("-no-tacz", "-tacz"),
+            baseline + "-extra",
+        )
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "prepared-source.json"
+            path.write_text(json.dumps(manifest))
+            self.assertEqual(gate.verify_manifest(path)["native_jars"], 10)
+            for profile in rejected:
+                with self.subTest(profile=profile):
+                    manifest["runtime_profile"] = profile
+                    path.write_text(json.dumps(manifest))
+                    with self.assertRaisesRegex(ValueError, "Wrong compiled native restart profile"):
+                        gate.verify_manifest(path)
+            manifest["runtime_profile"] = baseline
+            for label, mutate, message in (
+                ("missing source hashes", lambda row: row.pop("source_files"), "Missing original owner hashes"),
+                ("invalid source hash", lambda row: row["source_files"].update({
+                    "addon/src/synthetic/Source0.java": ""}), "Invalid original hash"),
+                ("missing compiled native case", lambda row: row["compiled_files"].pop(
+                    "addon/build/classes/synthetic/NativeSocietyWorkshopRestartGameTests.class"),
+                    "Native scenario was not compiled"),
+                ("missing argument hash", lambda row: row["launch"]["argument_files_sha256"].pop(
+                    "addon/build/moddev/workshopRestartRunVmArgs.txt"), "Missing original owner hashes"),
+                ("missing classpath", lambda row: row["launch"].update(classpath=[]),
+                    "Missing canonical Gradle run classpath"),
+                ("missing mod folders", lambda row: row["launch"].update(jvm_provider_arguments=[]),
+                    "Wrong compiled native mod folders"),
+            ):
+                with self.subTest(control=label):
+                    changed = deepcopy(manifest)
+                    mutate(changed)
+                    path.write_text(json.dumps(changed))
+                    with self.assertRaisesRegex(ValueError, message):
+                        gate.verify_manifest(path)
+
     def test_all_six_distinct_expected_outcomes_are_required(self):
         for cut in gate.CUTS:
             with self.subTest(cut=cut):
@@ -78,6 +188,43 @@ class WorkshopRestartEvidenceTest(unittest.TestCase):
                 fault, resume, host = pair()
                 if field == "original_lots": resume[field][0] = "00000000-0000-4000-8000-000000000099"
                 else: resume[field] = "00000000-0000-4000-8000-000000000099"
+                with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
+
+    def test_missing_enabled_corrupt_or_rebuilt_generation_policy_cannot_admit_the_fixture(self):
+        for stage in ("fault", "resume"):
+            for defect in ("missing", "enabled", "unhealthy", "schema", "policy", "component", "unknown_field", "boolean_alias"):
+                with self.subTest(stage=stage, defect=defect):
+                    fault, resume, host = pair()
+                    row = fault if stage == "fault" else resume
+                    policy = row["modern_generation_policy"]
+                    if defect == "missing": del row["modern_generation_policy"]
+                    elif defect == "enabled": policy["enabled"] = True
+                    elif defect == "unhealthy": policy["healthy"] = False
+                    elif defect == "schema": policy["schema"] = 99
+                    elif defect == "policy": policy["policy"] = "modern_world_v1"
+                    elif defect == "component": policy["facilities"] = "f" * 64
+                    elif defect == "unknown_field": policy["reconstructed"] = True
+                    else: policy["enabled"] = 0
+                    with self.assertRaisesRegex(ValueError, "disabled modern generation policy"):
+                        gate.verify_pair(fault, resume, host)
+
+    def test_original_generation_policy_bytes_are_required_at_every_native_boundary(self):
+        for stage, field in (("fault", "baseline_owner_sha256"), ("fault", "fault_owner_sha256"),
+                             ("host", "before_resume_owner_sha256"), ("resume", "resume_owner_sha256"),
+                             ("resume", "verified_pre_shutdown_owner_sha256"), ("host", "after_resume_owner_sha256")):
+            for defect in ("missing", "changed"):
+                with self.subTest(stage=stage, field=field, defect=defect):
+                    fault, resume, host = pair()
+                    row = {"fault": fault, "resume": resume, "host": host}[stage]
+                    if defect == "missing": del row[field][gate.MODERN_POLICY_OWNER]
+                    else: row[field][gate.MODERN_POLICY_OWNER] = "e" * 64
+                    with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
+
+    def test_explicit_policy_must_precede_work_and_be_loaded_exactly(self):
+        for stage, field in (("fault", "modern_policy_saved_before_work"), ("resume", "modern_policy_loaded_exactly")):
+            with self.subTest(stage=stage):
+                fault, resume, host = pair()
+                (fault if stage == "fault" else resume)[field] = False
                 with self.assertRaises(ValueError): gate.verify_pair(fault, resume, host)
 
     def test_replay_window_must_follow_original_custody_clock_catch_up(self):

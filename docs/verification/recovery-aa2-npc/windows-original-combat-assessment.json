@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "kind": "read_only_windows_native_npc_custody_assessment",
+  "source": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "head": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+    "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+    "parent": "7c0a346224596cc393c461975fdf9851b160afb0",
+    "fixture_blob": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+    "workflow_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+    "branch": "diagnostic/food-credits-npc-supported-fall-20261204"
+  },
+  "run_id": 47365386916,
+  "run_attempt": 1,
+  "job_id": 145153684426,
+  "corrected_original_record": {
+    "git_blob": "1f144a2ce12423192e5a316a0bfa791e193dee57",
+    "bytes": 163818,
+    "sha256": "6d0db60821bf95619eb3159b0f6fe7f15ca24a9e0daa854d5ba06f5ff998ea36",
+    "supersedes_digest_fields_in": "2d0da677ed4663ad3e423c496ef47eec53d59ef1"
+  },
+  "original_log": {
+    "utf8_bytes": 633141,
+    "sha256": "309742d7cd61de862794f6fd386431a4f1ddcae76db7767c6a57277e9e7cc373"
+  },
+  "official_artifact": {
+    "id": 15857630381,
+    "name": "food-credits-native-npc-windows-latest-aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+    "size_in_bytes": 663348,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15857630381/zip",
+    "expired": false,
+    "created_at": "2026-12-04T15:35:00Z",
+    "expires_at": "2026-12-11T15:34:59Z",
+    "updated_at": "2026-12-04T15:35:00Z",
+    "digest": "sha256:db1a8b31eb7048c5138d6a9db1eb83ca7b414487b0eccf766d4b1af7019b1e88",
+    "workflow_run": {
+      "id": 47365386916,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+      "head_sha": "aa2ecefc3029ef54132e794e324ac6ed4caa6558"
+    }
+  },
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+      "bytes": 192784,
+      "sha256": "0da04260428c5780db111cd1b1ac6684e2b4093f120707f7a4782ecac6e2d4fc"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java",
+      "git_blob": "d5811a93b375918a08d62f41d4cc5eee1e984fcd",
+      "bytes": 15741,
+      "sha256": "43eb163190939e3fa978f34cbd95220e684888a8daf0809e78ca0f3b39db90f2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "git_blob": "5417125541833abf18c2217062576a75a232580b",
+      "bytes": 22626,
+      "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "git_blob": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+      "bytes": 9601,
+      "sha256": "fada3839746c844c971d883341639521e4e52def4f69dd606ac62bfc9c507e4b"
+    }
+  ],
+  "actual_terminal_failure": {
+    "stage": 5,
+    "after_phase": 0,
+    "original_custody_bound": 4000,
+    "core_collected": false,
+    "original_escrow_calls": 200,
+    "collector_counts": {
+      "eligible:true": 200,
+      "profileFor:value": 200,
+      "identity:true": 200,
+      "sessionParty.exact_body_row:true": 382,
+      "npcParty.accepted:true": 382,
+      "npcCoreOwner:value": 182,
+      "admitted_drop_count:value": 200,
+      "getTarget:value": 364
+    },
+    "body_active_alive_loaded": true,
+    "portal_query_reached": false
+  },
+  "immediate_blocker": {
+    "finding": "Original production collector returned while the original finder had a live native target; the physical original core was not collected.",
+    "last_original_collection_sample": {
+      "native_tick": 6760,
+      "game_time": 6835,
+      "body_position": [
+        4218.696121667463,
+        98.23152379758702,
+        4151.594304049587
+      ],
+      "drop_position": [
+        4212.121600757819,
+        99,
+        4159.364944595461
+      ],
+      "body_velocity": [
+        -0.08077206860598388,
+        -0.37663049823865513,
+        -0.09150331712271796
+      ],
+      "body_swinging": true,
+      "body_swing_time": -1,
+      "last_hurt_mob": "none",
+      "last_hurt_mob_timestamp": 6645,
+      "native_navigation": {
+        "done": true,
+        "stuck": false,
+        "has_path": false
+      },
+      "drop_age": 3991,
+      "drop_removed": false,
+      "managed_presence": false,
+      "raid_helper": true,
+      "support_helper": false,
+      "profile_tag": "c3310de0-3809-46cf-84aa-089a2d217acc",
+      "calls": [
+        {
+          "call": "eligible",
+          "result": true
+        },
+        {
+          "call": "profileFor",
+          "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+        },
+        {
+          "call": "identity",
+          "result": true
+        },
+        {
+          "call": "sessionParty.exact_body_row",
+          "result": true
+        },
+        {
+          "call": "npcParty.accepted",
+          "result": true
+        },
+        {
+          "call": "sessionParty.exact_body_row",
+          "result": true
+        },
+        {
+          "call": "npcParty.accepted",
+          "result": true
+        },
+        {
+          "call": "npcCoreOwner",
+          "result": "c3310de0-3809-46cf-84aa-089a2d217acc"
+        },
+        {
+          "call": "admitted_drop_count",
+          "result": 1
+        },
+        {
+          "call": "getTarget",
+          "result": {
+            "maximum_health": 3588,
+            "body_distance_squared": 6.882785262601527,
+            "alive": true,
+            "removed": false,
+            "position": [
+              4216.537500023842,
+              99,
+              4152.872029445992
+            ],
+            "id": "572127e8-e660-4fdd-8d58-dd9658c48152",
+            "health": 1261.6953,
+            "invulnerable_ticks": 8,
+            "type": "entity.slrdungeons.first_draft"
+          }
+        },
+        {
+          "call": "getTarget",
+          "result": {
+            "maximum_health": 3588,
+            "body_distance_squared": 6.882785262601527,
+            "alive": true,
+            "removed": false,
+            "position": [
+              4216.537500023842,
+              99,
+              4152.872029445992
+            ],
+            "id": "572127e8-e660-4fdd-8d58-dd9658c48152",
+            "health": 1261.6953,
+            "invulnerable_ticks": 8,
+            "type": "entity.slrdungeons.first_draft"
+          }
+        }
+      ]
+    },
+    "source_contract": "NativeAegisDiscovery invokes NpcAegisEscrow.tick only at hunter.tickCount%20==0. NpcAegisEscrow.tick returns unless exactly one admitted original drop exists and there is no live target; collectCore separately retains pickup delay, distance, LOS, live-target and original-ownership checks.",
+    "source_change_proposed": false
+  },
+  "idle_interval": {
+    "first": {
+      "kind": "read_only_native_npc_custody_wait_v1",
+      "diagnostic_only": true,
+      "snapshot": 4,
+      "snapshot_limit": 6,
+      "before_original_bound_assertion": false,
+      "after_phase": 0,
+      "phase0_last_wait": "original_core_escrow",
+      "wait_observed_tick": 6260,
+      "sample_tick": 6260,
+      "stage_elapsed_ticks": 3416,
+      "original_stage_tick_limit": 4000,
+      "stage_wall_elapsed_nanos": 12066187100,
+      "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+      "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+      "player": {
+        "present": true,
+        "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+        "position": [
+          4214.832209862097,
+          99.75,
+          4153.959364726895
+        ],
+        "ticks": 6226,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "removed": false,
+        "removal_reason": "null",
+        "loaded_identity": true,
+        "alive": true,
+        "health": 25.499998
+      },
+      "raid_body": {
+        "present": true,
+        "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+        "position": [
+          4212.121600757819,
+          99,
+          4159.364944595461
+        ],
+        "ticks": 6185,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "removed": false,
+        "removal_reason": "null",
+        "loaded_identity": true,
+        "alive": true,
+        "health": 616.30817,
+        "no_ai": false,
+        "target": "none",
+        "target_alive": false
+      },
+      "drop": {
+        "present": true,
+        "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "position": [
+          4212.121600757819,
+          99,
+          4159.364944595461
+        ],
+        "ticks": 3417,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "removed": false,
+        "removal_reason": "null",
+        "loaded_identity": true
+      },
+      "drop_is_core": true,
+      "drop_item_count": 1,
+      "drop_has_pickup_delay": false,
+      "body_drop_distance_squared": 0,
+      "core_present_at_existing_lookup": false,
+      "player_core_count": 0,
+      "finder_status": "ACTIVE",
+      "finder_operation": "RAIDING",
+      "finder_retirement_requested": false,
+      "portal_query_tick": -1,
+      "original_portal_query_radius": 192,
+      "original_scoped_portal_count": -1,
+      "portal_sample_limit": 2,
+      "portal_sample": [],
+      "stored_instance_exit_present": true,
+      "stored_instance_exit_block": [
+        4101,
+        97,
+        4098
+      ],
+      "stored_instance_exit_chunk": 1099511628032,
+      "stored_exit_listed_in_fixture_tickets": true,
+      "stored_exit_entities_loaded_at_sample": true,
+      "stored_exit_entity_ticking_at_sample": true,
+      "next_chunk_observed_tick": 6209,
+      "navigation_wait": "advancing_original_party",
+      "observed_next_position": [
+        4214.832209862097,
+        99.75,
+        4153.959364726895
+      ],
+      "observed_next_chunk": 1112396529927,
+      "observed_entities_loaded": true,
+      "position_entity_ticking_was_checked": true,
+      "observed_position_entity_ticking": true,
+      "held_fixture_ticket_count": 10,
+      "original_fixture_ticket_limit": 16,
+      "navigation_steps": 332,
+      "maximum_navigation_step": 4
+    },
+    "next": {
+      "kind": "read_only_native_npc_custody_wait_v1",
+      "diagnostic_only": true,
+      "snapshot": 5,
+      "snapshot_limit": 6,
+      "before_original_bound_assertion": false,
+      "after_phase": 0,
+      "phase0_last_wait": "original_native_combat",
+      "wait_observed_tick": 6261,
+      "sample_tick": 6261,
+      "stage_elapsed_ticks": 3417,
+      "original_stage_tick_limit": 4000,
+      "stage_wall_elapsed_nanos": 12075235800,
+      "original_instance": "5f8561ff-43d2-4911-b570-06270a0194ad",
+      "original_drop": "4e9f037f-20f6-4c18-8002-499517171fe4",
+      "player": {
+        "present": true,
+        "uuid": "303e2d45-d1c3-40e0-89cd-467f1b596703",
+        "position": [
+          4214.832209862097,
+          99.75,
+          4153.959364726895
+        ],
+        "ticks": 6227,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "removed": false,
+        "removal_reason": "null",
+        "loaded_identity": true,
+        "alive": true,
+        "health": 25.499998
+      },
+      "raid_body": {
+        "present": true,
+        "uuid": "4eb6d663-f4c9-47fc-92fe-a7b999f5ad06",
+        "position": [
+          4211.973800761684,
+          99,
+          4159.193232667021
+        ],
+        "ticks": 6186,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "removed": false,
+        "removal_reason": "null",
+        "loaded_identity": true,
+        "alive": true,
+        "health": 616.30817,
+        "no_ai": false,
+        "target": "92f1e42c-f3fd-4a08-baa9-8020a9aa3173",
+        "target_alive": true
+      },
+      "drop": {
+        "present": true,
+        "uuid": "4e9f037f-20f6-4c18-8002-499517171fe4",
+        "position": [
+          4212.121600757819,
+          99,
+          4159.364944595461
+        ],
+        "ticks": 3418,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "removed": false,
+        "removal_reason": "null",
+        "loaded_identity": true
+      },
+      "drop_is_core": true,
+      "drop_item_count": 1,
+      "drop_has_pickup_delay": false,
+      "body_drop_distance_squared": 0.051329825225713,
+      "core_present_at_existing_lookup": false,
+      "player_core_count": 0,
+      "finder_status": "ACTIVE",
+      "finder_operation": "RAIDING",
+      "finder_retirement_requested": false,
+      "portal_query_tick": -1,
+      "original_portal_query_radius": 192,
+      "original_scoped_portal_count": -1,
+      "portal_sample_limit": 2,
+      "portal_sample": [],
+      "stored_instance_exit_present": true,
+      "stored_instance_exit_block": [
+        4101,
+        97,
+        4098
+      ],
+      "stored_instance_exit_chunk": 1099511628032,
+      "stored_exit_listed_in_fixture_tickets": true,
+      "stored_exit_entities_loaded_at_sample": true,
+      "stored_exit_entity_ticking_at_sample": true,
+      "next_chunk_observed_tick": 6209,
+      "navigation_wait": "advancing_original_party",
+      "observed_next_position": [
+        4214.832209862097,
+        99.75,
+        4153.959364726895
+      ],
+      "observed_next_chunk": 1112396529927,
+      "observed_entities_loaded": true,
+      "position_entity_ticking_was_checked": true,
+      "observed_position_entity_ticking": true,
+      "held_fixture_ticket_count": 10,
+      "original_fixture_ticket_limit": 16,
+      "navigation_steps": 332,
+      "maximum_navigation_step": 4
+    },
+    "observed_native_body_tick": 6185,
+    "remainder_mod20": 5,
+    "inference": "The retained one-tick target-free interval was not a scheduled production collector turn. Its next retained tick already had a live target. This explains that specific noncollection interval without establishing every unretained tick.",
+    "guards_must_remain": true
+  },
+  "final_target": {
+    "original_aggregate": {
+      "id": "572127e8-e660-4fdd-8d58-dd9658c48152",
+      "type": "entity.slrdungeons.first_draft",
+      "first_game_time": 5903,
+      "first_health": 3588,
+      "first_maximum_health": 3588,
+      "damage_counts": {
+        "incoming_lowest.original_body": 7,
+        "pre_lowest.original_body": 3,
+        "post.original_body": 3,
+        "incoming_lowest.other_source": 97,
+        "pre_lowest.other_source": 63,
+        "post.other_source": 63
+      },
+      "damage_amounts": {
+        "incoming_lowest.original_body": 441.603816986084,
+        "pre_lowest.original_body": 151.95063018798828,
+        "post.original_body": 151.95063018798828,
+        "incoming_lowest.other_source": 5085.678301811218,
+        "pre_lowest.other_source": 2174.353630542755,
+        "post.other_source": 2174.353630542755
+      },
+      "target_reads": 12,
+      "last_game_time": 6835,
+      "last_health": 1261.6953,
+      "minimum_health": 1261.6953,
+      "last_maximum_health": 3588,
+      "last_alive": true,
+      "last_removed": false
+    },
+    "observed_health_loss": 2326.3046999999997,
+    "actual_post_damage_sum": 2326.3042607307434,
+    "float_difference": 0.0004392692562760203,
+    "conclusion": "Ordinary damage reached the final target and approximately equals its retained health loss. The observed record does not support regeneration or permanent invulnerability as the cause of its remaining health.",
+    "first_observation_is_not_spawn_time": true
+  },
+  "combat_scope": {
+    "entrant_attempts": 200,
+    "entrant_native_post_hits": 200,
+    "entrant_native_damage": 23198.728275299072,
+    "retained_target_aggregates": 16,
+    "targets_dead_at_last_observation": 11,
+    "targets_alive_at_last_observation": 5,
+    "untracked_target_observations": 6,
+    "observed_native_insertions": 16,
+    "caveats": [
+      "Target aggregates are last-observed states, not a final live-population census.",
+      "Entrant damage may already be included in the core observer's other-source damage; do not sum those totals.",
+      "Six untracked target observations do not establish six distinct extra bodies.",
+      "Later first-observed times do not establish continuing summons.",
+      "The existing scalar log does not allocate all200 entrant hits to exact targets."
+    ]
+  },
+  "pinned_native_contract": {
+    "record_blob": "0971225c5cdb075460bdb5fc686ebb5817b96f84",
+    "field": "native_target_evidence",
+    "limits": "Recovered source-bound summary of previously inspected pinned bytecode. Original javap byte arrays are unavailable in this turn.",
+    "established": [
+      "Exact Summon/Rally original insertion calls retain the actual caster and child, original boolean/Throwable, native tick and raw origin.",
+      "Both inspected native abilities set child target from the caster, persistence and ability-add; no instance/encounter tags are manufactured.",
+      "TheAbsoluteBeing definitions include first_draft-producing Summon/Rally abilities; type alone cannot attribute any current body."
+    ]
+  },
+  "remaining_evidence": {
+    "required": [
+      "npc-native-spawn-provenance-observation.json",
+      "npc-entrant-combat-observation.json"
+    ],
+    "purpose": "Read actual original insertion times/caster/child identity chains and retained per-attempt target allocation; distinguish these from first observation or type-only inference.",
+    "method": "Existing officially retained failed artifact only, via proposed bounded read-only audit. No native rerun or new observation.",
+    "proposal_tree": "59f488db1c4945b4104307047665bba4255f7123",
+    "workflow_blob": "2c0695b36649248496ed93765b107acc7366e71b"
+  },
+  "prohibitions_preserved": [
+    "No native health/damage/stat/equipment/population/AI/target changes.",
+    "No pickup or custody predicate relaxation.",
+    "No4000-tick or native/process/job bound change.",
+    "No source ref, branch, commit or workflow run created by this assessment."
+  ],
+  "actual_validation": {
+    "source_texts_independently_hashed": true,
+    "corrected_record_independently_hashed": true,
+    "artifact_zip_replayed": false,
+    "native_execution": false,
+    "full_acceptance": false
+  }
+}

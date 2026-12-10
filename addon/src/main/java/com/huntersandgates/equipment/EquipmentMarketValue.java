@@ -13,7 +13,7 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 /** Read-only appraisal of exact first-party items; the caller owns native wallet and escrow. */
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
-    private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+    private static final Map<String,Profile> COMPONENTS=Map.<String,Profile>ofEntries(
         Map.entry("huntersgates:argentite_shortbow_tension_core",new Profile(Grade.D,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:argentite_shortbow_tension_frame",new Profile(Grade.D,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:mithril_repeater_tension_core",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),

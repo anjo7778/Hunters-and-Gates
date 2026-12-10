@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "approved_static_review_only",
+  "reviewer": "currency_pack_wiring",
+  "proposal_tree": "3c53ad5f36c37c88c4c4fe163645437b0c160ebb",
+  "operations_blob": "18c986d1e64272b0117887fef4fceac3ff923d4d",
+  "powers_blob": "e40f4a38327d0dad487e3b044618f6b6759911f9",
+  "workshop_blob": "84fd8a1bfe79d323fe8639c55429dd4352488847",
+  "reader_blob": "d1478d3ec695fc31e88e198464722f66a19ea8e1",
+  "exact_reverse_base_blobs": {
+    "powers": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+    "workshop": "15922419bb060d6b3be534fc341ea484b3cce1ad"
+  },
+  "findings": [
+    "13 exact semantic operations account for the full delta.",
+    "All original steps/deadlines/native assertions/late collectors remain byte-identical after reversal.",
+    "Both actual CLI flags and original sibling source/marker/scan binding match the current reader.",
+    "Three original acquisition jobs retain the single fixed16KiB receipt and always run its complete validator.",
+    "Separate8control module and relevant trigger paths are additive; no focused workflow imported."
+  ],
+  "execution": false
+}

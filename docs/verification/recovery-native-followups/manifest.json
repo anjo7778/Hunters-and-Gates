@@ -1,0 +1,962 @@
+{
+  "schema": 1,
+  "kind": "path_bound_authenticated_native_followup_evidence",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_draft_tree": "fdbf24ab8f4aa8d5238aff71e0b0a199fbf88ae9",
+  "recorded_at_utc": "2026-12-04T18:09:04Z",
+  "evidence_files": [
+    {
+      "path": "docs/verification/recovery-a929-npc-audit/windows-original-audit-summary.json",
+      "sha": "ec9d8f761ff7d038e84b3a2967df50ba0cacd769",
+      "bytes": 33295,
+      "sha256": "9e82706e76897e33f53843ab21fc37a896319ff134ccd0b00f0b585b3c991c71",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-a929-npc-audit/ubuntu-original-audit-summary.json",
+      "sha": "840f5198c141917678b01261f9977ef14c936af3",
+      "bytes": 37486,
+      "sha256": "dbeb4981dd332727481217584f662de8dcf71574677a1aaca53634ad25ea7586",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-90403c-npc-audit/windows-original-audit-summary.json",
+      "sha": "787d685fc1d647b6204fd5691118e9ed43bed8fe",
+      "bytes": 54714,
+      "sha256": "62d7e1e8c3b349d759b3774b0a84dc92e1a2b371f8d53b91781d1cf930c070ad",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-90403c-npc-audit/ubuntu-original-audit-summary.json",
+      "sha": "0e5e35c15942e154bc59511d36634df5a9654974",
+      "bytes": 26590,
+      "sha256": "d998ed335517eac949b4da7545c6b62080bad19bcda3fa0628a7f0d871fa7980",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-90403c-npc-audit/bindings-and-limits.json",
+      "sha": "13f56bd503f61be7aa432177421ba55fda58b56e",
+      "bytes": 17888,
+      "sha256": "fd36a369d950ceb792645cae7c7e75278fb7804aae9f867fd716dbcd15fc0ee4",
+      "kind": "authenticated_904_retained_npc_audit_bindings"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/compile-source-artifact-authentication.json",
+      "sha": "540665a42e394c844a8c610508e6447380c6f17a",
+      "bytes": 4391,
+      "sha256": "87d41a0d1e1a868ec3a43fe3c3add506d617bded89ddf8072938d4c737cc2370",
+      "kind": "authenticated_compile_only_source_bound_job_log"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-api-contract.json",
+      "sha": "09f9c1a9cc294feafe8c30162f535dd52417ef9f",
+      "bytes": 15908,
+      "sha256": "29005bddf386e585c800b1cd56c99edc769271018f4b7c1225591715325ce4b1",
+      "kind": "pinned_mtr_boarding_contract_v1"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-api-binding.json",
+      "sha": "f829fbd10605643eb32541a7cd593a7a1ae44e87",
+      "bytes": 1472,
+      "sha256": "0967b23725fef3d3b8270bbbecb9fcfea3d70862722d97703224fe1660d7c2eb",
+      "kind": "original_pinned_api_contract_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/independent-boarding-review.json",
+      "sha": "788e5f2953e0787f033a0b1b19a7b9c3024399d0",
+      "bytes": 8768,
+      "sha256": "1849074f47f2fc5ba7632629a14be8cafc92fac719b3c8546978a2661853dfee",
+      "kind": "independent_actual_native_boarding_rejection_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/independent-compile-workflow-review.json",
+      "sha": "a829f0acc8e7c3bbe45ca904dbb35e02385c0c49",
+      "bytes": 1454,
+      "sha256": "94aba529ecd66a7d4bbac97e09633979129bdf0d5aed5b8fa7b2533746e4cec5",
+      "kind": "independent_boarding_compile_only_workflow_review"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/compile-workflow-notes.json",
+      "sha": "366468ca3f097c03bcf23ce3213f8cca6372f960",
+      "bytes": 1949,
+      "sha256": "7d3490742db5452fdb2327ad7e27c4fc9255277be455908bb2e673ee18f47430",
+      "kind": "review_only_boarding_compile_workflow"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/route-support-probe-correction.json",
+      "sha": "0d0e48697923fb02f91af0e308094e92aed97e3c",
+      "bytes": 3237,
+      "sha256": "52d6ec8f160cf50a3a05dec9cb76993057e615a69b69a78b0586fc82ffe0a371",
+      "kind": 1
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-route-and-source-metadata.json",
+      "sha": "785510592fba90e8a1b6739845f0929a9b66f079",
+      "bytes": 8398,
+      "sha256": "7c3cea71fb492f2b6c6e1c3a40c04d87327bf5f23411709daa4c4d34b2e81d18",
+      "kind": 1
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/linux-recovery-observation.json",
+      "sha": "89ab28c09fcc49d64a18aabbeff1b8f418e9c56b",
+      "bytes": 5181,
+      "sha256": "6e5ca3ca761c8c02f803ef1ad65aef1090191affbf017dcf11eb879065b26ef4",
+      "kind": "independent_904_ground_recovery_observer_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/entrant-approach-observation.json",
+      "sha": "1667ee622c0f10fd06dc062c18cc039747a6b80c",
+      "bytes": 15199,
+      "sha256": "d8c9d142049f57907666976a05aa47e84c4a0f108c8e3a73ab0811871cf429f7",
+      "kind": "independent-static-review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/a929-retained-auditor-review.json",
+      "sha": "9e9e9ca94d748cad72ec4715ca9b900fa5915db9",
+      "bytes": 2238,
+      "sha256": "f733f03c27aefc533f7b57d459611fdacf8d09bb078cbab59deb0a94cfa18c4d",
+      "kind": 1
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/player-movement-support-contract.json",
+      "sha": "076c6b8901b0b8fa9cc5bd349a209569d1e47b53",
+      "bytes": 6831,
+      "sha256": "49489bd1bfd8e09360f3813f4e97f5adb0574f7b8fd11c4533296b634b58b755",
+      "kind": "read_only_original_player_movement_support_contract"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-entrant-workflow-composition.json",
+      "sha": "cdfdb91d9a3df785995bdd221c157e452339efe6",
+      "bytes": 30034,
+      "sha256": "21600395587dedd03efe3f6cb31e3c94cd3e7abb1f34975c3c4266a6a06898e5",
+      "kind": "review_only_normal_npc_entrant_observation_workflow_wiring"
+    },
+    {
+      "path": "docs/verification/recovery-73601-npc/ubuntu-original-log-summary.json",
+      "sha": "73b754d3bcebc03d3103c577554b60923c5de324",
+      "sha256": "e261afe8ec3eeab1cb480ed7a88b02681aeac7f097ba85f8d4cec0fd53509157",
+      "bytes": 57596,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-73601-npc/windows-original-log-summary.json",
+      "sha": "88cef4b1bed883f9066e4795b1f7ce97f2a16a08",
+      "sha256": "7ee55fae82e4aeedf2ab51743735aed617ea9309f8a84629beb3932f6ad51331",
+      "bytes": 58157,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-73601-npc/root-original-log-authentication.json",
+      "sha": "9b75da4dbc7caaa3c0676714f782b7a7d65fdda4",
+      "sha256": "3df47ab3aa6448ce8d9d40be6dd0c937a6185422e0ae29c25f7388c532d9bd60",
+      "bytes": 2567,
+      "kind": "root_original_npc_log_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-static-review.json",
+      "sha": "10ef7c473d15de51b34f309b0876a51c2cbd5799",
+      "sha256": "e515a0e964bd590727146bc15ad5cb7c0bdcd5fc8b637a43f8fd7d07bba06772",
+      "bytes": 12778,
+      "kind": "independent_supported_fall_recovery_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-proposal-manifest.json",
+      "sha": "81469e57e1b65c6b6c1151a0212edaeb9ef9b722",
+      "sha256": "0a6562a4f0030e295bf6c116d3f461e01af5b1824e3ec5425efd92cb159a6bc5",
+      "bytes": 6979,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-compile-failure.json",
+      "sha": "9246beb7b3a919b063f1d5e9210d63234cfb2648",
+      "sha256": "33c64ea565c6d7182241595bd5cbac68750d6ebea61c6a0df9e3b01a62a7650c",
+      "bytes": 6032,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-fall-compile-correction.json",
+      "sha": "77226059b63dd7ec9a22962997f983efe15b56b0",
+      "sha256": "3d0fbef24a321a791fcd23c3c73eae92225a136f999268699d6736078b702cfe",
+      "bytes": 4659,
+      "kind": "static_review_followup_correction"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-supported-fall-compile-authentication.json",
+      "sha": "edaba2d1989357fad84091cd5d0e38ba615fe7b4",
+      "sha256": "247469e143d01d679d8e31e7584f6a20fb756d356344c77e04e10dd464c007d3",
+      "bytes": 3271,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-supported-fall-identifier-review.json",
+      "sha": "9c7c53b04aa0afd0a2ed9044c2c209a0e0d72b02",
+      "sha256": "e99e39b847d5866e338995f90949b6d438a0531a749a56efdfdd008d5b1b1a84",
+      "bytes": 1678,
+      "kind": "root_scalar_only_npc_compile_correction"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/first-runtime-failure.json",
+      "sha": "dd1aa44bd320fff59de349b73fe98f6748134cdb",
+      "sha256": "df2f5b1821132f6cae39f65d5697d3c12baa931ce600d68b7101ec69ff2f91f0",
+      "bytes": 7041,
+      "kind": "original_full_journey_failed_before_unpaid_reentry_arm"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-first-audit-failure.json",
+      "sha": "c1404a1c3d8baad15c6c5e32b182b4e6847ec56b",
+      "sha256": "00c53ad44b1fcf9b1fbe7197bfc45fd4ffeb4a3936e3296ef660ff290cdc755a",
+      "bytes": 6323,
+      "kind": "failed_read_only_mtr_dwell_selector_record"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-selector-review.json",
+      "sha": "89328fae3816ba41b8529bca2c5527b04a8b85ac",
+      "sha256": "0d6bbf799f8f601791af8ceea975c6aa8138896a2674b2a780f772f7ea0644bf",
+      "bytes": 3720,
+      "kind": "independent_read_only_mtr_dwell_selector_review"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-contract.json",
+      "sha": "9de17cd24eb9d714a195aeafa4bd5aa38322e86d",
+      "sha256": "3af66af2b830849165271e3329aa87c50e85d1eb411acb2ddcdd302cd62b5300",
+      "bytes": 64378,
+      "kind": "pinned_mtr_dwell_contract_v1"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/pinned-dwell-binding.json",
+      "sha": "06afb4d5ec94bcff89169047d0904c1ace7ba85c",
+      "sha256": "f6e59885353965c14b3f1128f8a8b617132af7b2d7ad35ab639de287a5409b87",
+      "bytes": 11227,
+      "kind": "authenticated_read_only_mtr_dwell_contract"
+    },
+    {
+      "path": "docs/verification/recovery-boarding-qualification/root-pinned-dwell-authentication.json",
+      "sha": "e689b87c3dc36bd90c6dc5a021b05ad942bd6470",
+      "sha256": "035b18fcf6aecfa44fdc755dc5ac5fe24c05d300f8a22113dd6d999bba8d73e3",
+      "bytes": 686,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/event-paid-alighting-reentry-review.json",
+      "sha": "7602b8e0bbf834fc4e59e8f79f28f6605bc0ccd5",
+      "sha256": "95b5d1deafb6a4011d8ea6da81cb101f4c8cc3db9c0457c457cfe40f459f6354",
+      "bytes": 15051,
+      "kind": "independent_event_driven_paid_alighting_and_unpaid_reentry_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/event-paid-alighting-reentry-manifest.json",
+      "sha": "cc4eca1ed307c011784b50e7004f1ebc7cb781ed",
+      "sha256": "7bdf4c3ed24aed02a6a2b5c9a57c259255314c67ae6774b83171ad8fde9d8fe7",
+      "bytes": 8003,
+      "kind": "review_only_original_arrival_paid_alighting_reentry_correction"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-event-paid-alighting-review.json",
+      "sha": "1f41047986630467da8eb27bf7eb3dcbbbd4ba16",
+      "sha256": "a3d3d9871783ced04b6f9f08fef3b431790b26612e03ad41c20d244324311976",
+      "bytes": 4859,
+      "kind": "root_event_paid_alighting_review"
+    },
+    {
+      "path": "docs/verification/recovery-178011/root-visual-review.json",
+      "sha": "a33adf5bc4b72573826cd0618d39494aa91aed4d",
+      "sha256": "e54dc8668d91005bd4984dfd4f35297010b556b126f33536f45b79de77f33faa",
+      "bytes": 1872,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-02934/root-spawn-provenance-review.json",
+      "sha": "7d01b553a12cc90ef30dc15a3256a55e268b6f99",
+      "sha256": "5bbad838bce72b875ac2baf4192b758073eaabdbc7482d9c80a7d9938ef49f63",
+      "bytes": 1794,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-legacy-qualification/root-audit-authentication.json",
+      "sha": "7402c14621b754c0d9b49bf9511d0db0f588be9c",
+      "sha256": "76ba0cef9f7a25fd0927ef69a597f4506f8e2c6f78f585ef66280e92343a7811",
+      "bytes": 1481,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/ubuntu-original-log-summary.json",
+      "sha": "7c2bae8afe5886c3b33bbded4d5c650de17d8394",
+      "sha256": "c71459f49bdd6b39ec406ca76b03039f3491a8fe5e8e495c8488ef93be144e06",
+      "bytes": 175442,
+      "kind": "authenticated-hosted-original-npc-log-evidence"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-log-summary.json",
+      "sha": "1f144a2ce12423192e5a316a0bfa791e193dee57",
+      "sha256": "6d0db60821bf95619eb3159b0f6fe7f15ca24a9e0daa854d5ba06f5ff998ea36",
+      "bytes": 163818,
+      "kind": "authenticated-hosted-original-npc-log-evidence"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/root-original-log-authentication.json",
+      "sha": "b45e05d4d75f22c5cedc66d7bed8f712d0822bea",
+      "sha256": "4780edccfb2bd8d238d1626784448f7d384b5b1427a96733a5802965954368f9",
+      "bytes": 7942,
+      "kind": "root_source_bound_original_aa2_logs"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-combat-assessment.json",
+      "sha": "e0c5cc695be802050a63273e837331b391c20b9a",
+      "sha256": "8a983a39a9e940460c7488d635651f987a56dc4f3386669a32816e30c92a3ef8",
+      "bytes": 18463,
+      "kind": "read_only_windows_native_npc_custody_assessment"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/full-legacy-air-workflow-manifest.json",
+      "sha": "7afa794df3fd8fe690526b38f361f7a20e58bff6",
+      "sha256": "fd7445d2d5a6786e55809f110d673348021e5e850bcc908ef98edc4d65cae854",
+      "bytes": 10769,
+      "kind": "review_only_complete_legacy_air_observer_workflow"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-full-legacy-air-workflow-review.json",
+      "sha": "02e885c97471fdfd1e58409abf7a6b854ac438ae",
+      "sha256": "ac8ce556f51a8cf4fe1a9c9503a0770af323bf4427d705ee38abb4e7598078c3",
+      "bytes": 2367,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/windows-combat-artifact-audit-manifest.json",
+      "sha": "3e5b17328da6ede072dbdf28320bcd3a3ebdb7c1",
+      "sha256": "52ee30fc706915accb1809369c1ce8d17e3dbb475949b9ab54a5322bb9c81378",
+      "bytes": 3327,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/windows-combat-artifact-audit-independent-review.json",
+      "sha": "c435a6eba9efbe0cfc513c003ac5ff1adff32017",
+      "sha256": "0ad5b896a7d019859bb384532b57792629310fca2685fc21dd7d36eee0d204c6",
+      "bytes": 5388,
+      "kind": "independent_aa2_windows_retained_combat_artifact_audit_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-windows-combat-artifact-audit-review.json",
+      "sha": "fb8c58385ccc6776a8264497b2ff4446123c9159",
+      "sha256": "d7332b2595cc1afa0ba33c67c097aa7f16cf8e3613ae5541ff82a8c97f214fab",
+      "bytes": 1633,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-spawn-receipt.json",
+      "sha": "0ad0befe1c389c83d79e5b28b7c96cdf68060a37",
+      "sha256": "d4fddb7bbce70a24bcc50f1497c065e3d50ec96afe842ae1cbf9a434a066e922",
+      "bytes": 19491,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-entrant-receipt.json",
+      "sha": "3e96fd3c94cf54fb77d77f3eac26c4eb3ab789db",
+      "sha256": "731112506e757eb7803d7847a5ef5fe7e43b0c7fc7daadbd375646900c67c38c",
+      "bytes": 30401,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-original-artifact-audit.json",
+      "sha": "a900547fa693d3594f000aa355f0483705553fe6",
+      "sha256": "29e3dcb7179db250ac7c0502bd0526e6e94008a23056dd1938385857949ca00f",
+      "bytes": 5617,
+      "kind": "retained_original_windows_npc_combat_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/root-windows-artifact-authentication.json",
+      "sha": "bef6929f5935d7d5ea09ac1d61055097e30a077b",
+      "sha256": "1b44a9c0ca893ce91ab29cfd736173d7837d089c30562e5c8666cd750dc38cd7",
+      "bytes": 1441,
+      "kind": "root_original_retained_windows_combat_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-legacy-qualification/full-legacy-air-terminal-status.json",
+      "sha": "cb25f8f7019ce7e872ab7a9fcb43fbf1e7f534a1",
+      "sha256": "404d7ac822b3a8a2d3bfef7981071dd66e9d14407660ea021e6234f4d956e3d7",
+      "bytes": 11775,
+      "kind": "exact_source_complete_legacy_diagnostic_terminal_status"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-entrant-detour-manifest.json",
+      "sha": "5e1ab34ab24e2f25b2ba12174749b8b67b57bf3a",
+      "sha256": "bc8da9f85347dbb547ce6dfd4e1d98bd566ad1924ba34aae5ab27e18fc519f88",
+      "bytes": 6877,
+      "kind": "review-only-supported-entrant-detour-proposal"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/supported-entrant-detour-review.json",
+      "sha": "bc40ba0da12b36ed182b28d05fcaafab085dd669",
+      "sha256": "a92f69ae6757cbd2e27e546cf7625fc4c5b2eafd43bc25e4e65101aa8d6b4af7",
+      "bytes": 13137,
+      "kind": "independent_original_entrant_supported_detour_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-wiring-manifest.json",
+      "sha": "74e91987d5eef7b71ce58be92e06c6dea1267707",
+      "sha256": "f74ece8fb92f4ed2e9d62f077440bbac4226023ac239d22d2c77c9938264955b",
+      "bytes": 26327,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-wiring-operations.json",
+      "sha": "18c986d1e64272b0117887fef4fceac3ff923d4d",
+      "sha256": "a130bd41774d045da8c2fff5e77fac32143f7c6ae4b33e4eae272ad41d160f27",
+      "bytes": 10134,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-wiring-review.json",
+      "sha": "4bd8cd3cbe90df51c1dae149b4ee1c0ab725bca2",
+      "sha256": "51a7be52a396b662ad45d0f0f16aa92828f3d11a83ee3c39815d55651e3d51ae",
+      "bytes": 1100,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-normal-detour-wiring-review.json",
+      "sha": "20572e557894157cd1bf17aa7817e7a5055abef6",
+      "sha256": "ebf65cc3ebf52bc7e733fc4db0ba5277b498f8294d07f51843a8033679e93817",
+      "bytes": 934,
+      "kind": "root_static_normal_detour_wiring_review"
+    },
+    {
+      "path": "docs/verification/recovery-aa2-npc/windows-artifact-audit-binding.json",
+      "sha": "7166cf4b038e46cdc993921486e03b2d5d19d98f",
+      "sha256": "339b9575f689ab2c5b7fcfe4b16eade23b1eb9b24542e525f36c8e3a47d9d73a",
+      "bytes": 7590,
+      "kind": "authenticated_windows_npc_combat_retained_artifact_audit"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/native-charge-cadence-manifest.json",
+      "sha": "509a7cbff957fd7e39df5d228286511ac4ab2835",
+      "sha256": "873c3c1a3ea53891122b0f3293dc04ccd3de01af26fcdfce256e7a97f599cd5d",
+      "bytes": 7812,
+      "kind": "review_only_original_entrant_native_charge_cadence"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/native-charge-cadence-operations.json",
+      "sha": "cb22a827e96f2692be8f2a7157d0bc0351086d1e",
+      "sha256": "7ab3250830640f3abe316b36cbe1435efb18b8de0978cd753a8b5492cb18372b",
+      "bytes": 5706,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-native-charge-component-review.json",
+      "sha": "22c4d321cdc106cf6b97f2f29935d83733108dcf",
+      "sha256": "a66bec790f6635f71dac91ae081068f49346462b34de0fd61f56f95336fbc2c6",
+      "bytes": 1784,
+      "kind": "root_native_charge_component_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/detour-native-charge-composition-manifest.json",
+      "sha": "1f2e2a9c661b4fe9976cc96d83896a9205770686",
+      "sha256": "27fcfb75129765ae2ae9f20d12556b4cd3efaef9193291389dd2f241b3bcf6ca",
+      "bytes": 8094,
+      "kind": "combined-supported-entrant-detour-native-charge-source"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/detour-native-charge-composition-review.json",
+      "sha": "81ae0b727627b67eae0fd1bf5165c9d6c32e2ca2",
+      "sha256": "dfb4c66d117ec55ada40dff200d91d0623eff993e1036165bf2abd5a02208f09",
+      "bytes": 14405,
+      "kind": "independent-static-review-native-charge-and-detour-composition"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-native-charge-wiring-manifest.json",
+      "sha": "4a9858606d01a9421657d5185fd1df8172fa029f",
+      "sha256": "aac47eb47a986857e67a2cd508c507cd4c191a78baded60b5fb262cd77692d67",
+      "bytes": 2328,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-native-charge-wiring-operations.json",
+      "sha": "64d325e4d3e936ceb757cae7ed96ae9d396db0b2",
+      "sha256": "076e6fc7f32019a453dd1fb1c06801950a476417792f4f8fd179a8b541bfd8b4",
+      "bytes": 13339,
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-normal-native-charge-wiring-review.json",
+      "sha": "b525e50a0400bb826d9b7749eb3cbac1445a2a35",
+      "sha256": "591f84b40a6d25437849fd26c24755044f0acf40c9a0a031822f1e98ce9fe66c",
+      "bytes": 1151,
+      "kind": "root_normal_native_charge_wiring_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-detour-native-charge-composition-review.json",
+      "sha": "3defdef75a9ce4a2ce8603dbf4865945a246445b",
+      "sha256": "800781060da24e72ebeaf3b9ecb76547e7a07604d769f4fbf7367cb600dc53b2",
+      "bytes": 2893,
+      "kind": "root_native_charge_component_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-entrant-independent-review.json",
+      "sha": "0ec122caeeb5c2a1f43c04f9cc1e990226dbf932",
+      "sha256": "b82815bc950cbed89dbc59f7d85719d20b0652fd902abf630718fa01173de6de",
+      "bytes": 4219,
+      "kind": "independent_normal_npc_entrant_workflow_review"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/root-static-review.json",
+      "sha": "0123cb71182af3f3b5582c82af2745088f8d7c8b",
+      "bytes": 5064,
+      "sha256": "24fa8b151298730abd34e7a09af164816065c74e6b6704dbb652126013c1b217",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/air-native-timing/root-static-review.json",
+      "sha": "ec3252c3a35d35a4b9f83080912fbc3840ae5171",
+      "bytes": 893,
+      "sha256": "316e892e81c2e624b0835a50fb0f1378c264ff348e1a64239ae4dcbb18ee30ca",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/mtr-lifecycle-contract/root-log-authentication.json",
+      "sha": "0c063e6d55801e0707728d437a461184364788a4",
+      "bytes": 4689,
+      "sha256": "c2a46f840ccf50efc389507c6ef955f1a60d054829157aa52530f908bd7488f4",
+      "kind": "pinned_mtr_lifecycle_evidence_binding"
+    },
+    {
+      "path": "docs/verification/mtr-lifecycle-contract/root-contract-review.json",
+      "sha": "3709c0edb316d30b90187cc892df11a1a5a67629",
+      "bytes": 1185,
+      "sha256": "56ffc2ef337adbc55af1dd125e882328b190f5d076d4da8393049bbc523932ab",
+      "kind": "root_review_of_authenticated_pinned_mtr_lifecycle"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/ubuntu-authenticated-artifact-summary.json",
+      "sha": "9cbb890d6b66822c615e20d46c22879b1be21253",
+      "bytes": 19432,
+      "sha256": "689b983b7f9a11ad5bf4655ae7047f0c7859d023003cef0d745140ef6c9513c5",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/windows-authenticated-artifact-summary.json",
+      "sha": "ee86421e0387467416e39b0e025a931925d6dcdd",
+      "bytes": 18391,
+      "sha256": "76a07643571d35dc46aa7b98bd3e7fdddfc84c9cd22fdcd9ae19aa36b6911941",
+      "kind": "retained_original_npc_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/npc-native-selection/root-artifact-audit-authentication.json",
+      "sha": "a693ea675a2b473e805e81d8f20dd2668f4f1b12",
+      "bytes": 1120,
+      "sha256": "5a9dc9213c37ea62aab0f6d80e5874d94d317b64bd498ba41f496c6df413cb4e",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/phase4-boarding/root-integration-review.json",
+      "sha": "e13ac973084dfa4b973d1c58f8b5a22d5ed417c0",
+      "bytes": 2389,
+      "sha256": "65c2fe9cc80333d61e39b7f1891bc6bc0e0909962dab8c11a09594955d4e536f",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/full-legacy-retained-artifact-audit-manifest.json",
+      "sha": "351162702f00095c26cbcf47519d456821302000",
+      "bytes": 9833,
+      "sha256": "750b22394eac7a890fc33b7e1e7e08532389f721ff4fac869bf22a84cfff86d4",
+      "kind": "review_only_retained_full_legacy_air_artifact_audit_proposal"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/full-legacy-retained-artifact-audit-review.json",
+      "sha": "b6631906b2fed1bd25aa0aaa86a7798e975f8a1a",
+      "bytes": 2676,
+      "sha256": "03b42252c13dc49c6d0c3c90e761edb03ddd4242f4c9bf3a52414384aec421fb",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-full-legacy-artifact-audit-review.json",
+      "sha": "b7d3466982b842c9df99667adc0b77d59f9dc68f",
+      "bytes": 1388,
+      "sha256": "caa3219fd90ead4156938a8f606d71a9552a5f865dc4b39b71c7473c01a26e67",
+      "kind": "root_read_only_full_legacy_artifact_audit_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-detour-native-charge-composition-review.json",
+      "sha": "55c8f431863e037990d229a73009c85cc8f23980",
+      "bytes": 9943,
+      "sha256": "f4a8e7fd5b5343267cb61319f3435099c43dcd6a1fba12359ff6cca6acdb4411",
+      "kind": "normal_native_detour_cadence_composition_independent_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/windows-original-log-summary.json",
+      "sha": "a5e046b4fe9a95335ef990f7f27385a4ab6bd391",
+      "bytes": 112189,
+      "sha256": "454ed10182055d7949156f325a32c91470c193d520a85b6d5520e91b34f768ca",
+      "kind": "original-focused-native-failure-authentication"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/stage4-search-accounting.json",
+      "sha": "ffac8dddc7183b203cc4471e6bb4a3699c8678a4",
+      "bytes": 18528,
+      "sha256": "8ba00176f00a733f3d4c434d801140c41f7695601170233124497c9cea921567",
+      "kind": "read-only-original-stage4-ground-search-analysis"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/centered-grid-source-counterexample.json",
+      "sha": "a8bf14c3bac19670fabe27ff9f8c49bb76b4f4f1",
+      "bytes": 25282,
+      "sha256": "cd858969878af7b524d5df2f66a51e4bb32dc5e189e6314cc34e45ed083f3b76",
+      "kind": "npc_ground_search_fractional_grid_independent_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/retained-artifact-audit-summary.json",
+      "sha": "c3893a1e16f63783715112d37f7848178efff247",
+      "bytes": 17769,
+      "sha256": "315bfbf03ea83f5283d5ec88ba8a1faa7b7c7a1389c88f7500af33b681b39895",
+      "kind": "retained_full_legacy_air_artifact_audit_v1"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/retained-artifact-audit-binding.json",
+      "sha": "3d9e6ef96776dea8db7af96136299b146a45fc77",
+      "bytes": 17772,
+      "sha256": "65b2d03a1dd41b56ced797ce7248676c31df392c74bfdfc14d9c25bdbae14f8a",
+      "kind": "authenticated_original_full_legacy_air_and_wallet_evidence"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/air-observation-log-record.json",
+      "sha": "bbedf026901c171e3020178db7d9423e23ba177f",
+      "bytes": 36221,
+      "sha256": "badae6e02ef5baa5445b6449c37196f18aafaed5e30a6cf7ccd12ef8cbc0c778",
+      "kind": "original_native_airplane_route_observation"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/arsenal-observation-source-trace.json",
+      "sha": "9ce223dc2ffbda75fa3d6cc5d8d37618622fe6b2",
+      "bytes": 9341,
+      "sha256": "a42370dd64a1cf63194e0ac5f4ef66170b99b335ee4e412487990023a5aad2e0",
+      "kind": "read_only_missing_arsenal_receipt_source_trace"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/root-windows-original-log-authentication.json",
+      "sha": "860f031aff798ac77b57b20ae82b11b51817d557",
+      "bytes": 4937,
+      "sha256": "96af9ff3153d49518a8f987fa7b98b8005e3f60002e4adb802b593137f1ffc33",
+      "kind": "root_original_6cef_windows_log_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-deaaea7/root-original-artifact-audit-authentication.json",
+      "sha": "d7f4cc92466b514594a407c33036d1663638eece",
+      "bytes": 2160,
+      "sha256": "fef3d44956d548e449e3b5e699b8be0f30c69abe63c5f1f587d7476fdae4feab",
+      "kind": "root_original_full_legacy_retained_audit_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-log-summary.json",
+      "sha": "674d9509b64923f85027ed47a14be990aad2810a",
+      "bytes": 327798,
+      "sha256": "583dc0e9d1916e0694f2ed1894af5f32fb826b951a16a018e02e6ebe8b7e896a",
+      "kind": "original-focused-native-failure-authentication"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/two-provider-terminal-boundary.json",
+      "sha": "a3864a49711d0265bd4ec428221e48462d26992a",
+      "bytes": 16915,
+      "sha256": "5c5c7b3100217b8185bf22113b92b4cca56a50b6d12fc4a96e548847cd7a87ed",
+      "kind": "focused-original-source-terminal-boundary"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-source-manifest.json",
+      "sha": "f745d46685152cd05a553ded2ed37d0f64df394d",
+      "bytes": 7593,
+      "sha256": "f14510820cc9eb753cadf88a28d12b19a53f4d45d49bd73a0fcd7fe0b34d1d31",
+      "kind": "npc_centered_ground_columns_review_component"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-call-site-operations.json",
+      "sha": "70aaf1272bdb52ceb767b0da7d377b0b590bb122",
+      "bytes": 1248,
+      "sha256": "320e7f2e32d6e38f4ebf43fc6892766eddea98542857df916ae0a5ace0da5e9b",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/root-ubuntu-original-log-authentication.json",
+      "sha": "308b5991d5492deac563cd00d11728884ecf1b97",
+      "bytes": 10542,
+      "sha256": "41e7aa5322f0d823152bf4b0824bb39f3b3c60b24bb822b40ca799948389a192",
+      "kind": "root_original_6cef_ubuntu_log_authentication"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-centered-column-source-review.json",
+      "sha": "0b70646995bfd5ad7cfe7e441b67a79e7a7235ce",
+      "bytes": 912,
+      "sha256": "056fd28237df58a6fe5e0fa39af8a28fe701623b5f1b57594c805db1642460c1",
+      "kind": "root_centered_ground_column_static_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-controls-manifest.json",
+      "sha": "a677bf346bb66e7852cf1b8cddf43d70379a3faf",
+      "bytes": 6993,
+      "sha256": "2382bbb007ac886d05fc6c088eae1aecabea7201af20dca2d339adfb9bf1e993",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-workflow-operations.json",
+      "sha": "d33c5e42f150ce0de644bafb70d3bb85c9449ca5",
+      "bytes": 6261,
+      "sha256": "7ac38e6f26ff3fdc1020748a5d133c05f8e767295091ef71aa2efde6e531bb51",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-workflow-preservation.json",
+      "sha": "2e3ebe8b8be08a3126c8444cd9b5fd441a8269d0",
+      "bytes": 22362,
+      "sha256": "2604518f8a2f66d9a401c3270ddd209d0920a77c28b48f587cc23604e0dfc4c1",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-full-tree-proof.json",
+      "sha": "02a98feb4e3efd2cdc30c06141e50309198b789f",
+      "bytes": 3591,
+      "sha256": "187020ddba02af808d65cd596090616c6059c58a5f4bffe904f7399f84eb566e",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-independent-review.json",
+      "sha": "499d7b99766f75e63496f685c00bca9f58aec0bc",
+      "bytes": 8758,
+      "sha256": "eb02cd9b4e57a4f4c33ea191b4ef43d1b386c8fcf7e2693be5fb35210460978e",
+      "kind": "npc_centered_columns_actual_helper_controls_and_workflow_independent_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-original-independent-review.json",
+      "sha": "ffd136218974578c1772b8cd95a0d2aee8356dab",
+      "bytes": 8924,
+      "sha256": "9d448019e43c6500c9a986c71aa848c19848ce6ac48a19b3ba924f285ec5fb11",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/assistance-source-review.json",
+      "sha": "9407b4e8d1be07d57ef54046ddfd439ef14f0c75",
+      "bytes": 8294,
+      "sha256": "b93601ac184dc946894267692f7e97a0d44e0c0023f191ae0420826894a9205b",
+      "kind": "npc_stage5_assistance_guard_and_charge_telemetry_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/ubuntu-retained-combat-audit-manifest.json",
+      "sha": "cc2ea7af2fda2444ed5a9c11681e286117165fd8",
+      "bytes": 5530,
+      "sha256": "803aab97049f5208cea2c0129a6e5871cacd5abcbe6917c9f3f3c26c2451dbe4",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/ubuntu-retained-combat-audit-independent-review.json",
+      "sha": "d0e37ce890b77cdbead74b2f46eba51edac436a2",
+      "bytes": 5134,
+      "sha256": "ebc56cc7129745c6d4fa6ab9bda638d4e74b408cee547b63fe661df12dca0f09",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-centered-column-controls-review.json",
+      "sha": "6aae7fc56238d0a2a58f651c3039bf936856754a",
+      "bytes": 1845,
+      "sha256": "961357669ed2d8f0ac6cc3aadb636e52ab817618ccca3972a8f49c8fd699c8aa",
+      "kind": "root_actual_java_ground_columns_controls_and_workflow_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-centered-column-focused-tree-review.json",
+      "sha": "780aa8cc1cddf9922e3ad58f80cfb4765a243c08",
+      "bytes": 808,
+      "sha256": "b7336ac2718c630a37fe56597aaaa829ba9e821e11b82868fc9f062dbb5c9db7",
+      "kind": "source_bound_review_or_observation"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-ubuntu-retained-combat-audit-review.json",
+      "sha": "7d6887ae1f0580512a84c539aa292278d4fdb9c1",
+      "bytes": 1697,
+      "sha256": "5b175de9a6c72c63500806cf6c0de7215a396c6dd727e90d776f5c4d2e80b401",
+      "kind": "root_retained_6cef_ubuntu_artifact_audit_source_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-artifact-audit.json",
+      "sha": "a10d72991e8f85e8d5d70acbdaa70b6d140f6bfa",
+      "sha256": "d058161e4d0c259df824e8781edd6c394e413841e02d34dd81581b426fd5f3c7",
+      "bytes": 5628,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-artifact-audit-binding.json",
+      "sha": "3f9f44e9449a250168a7219d355d1c724cdeab2a",
+      "sha256": "b1cd0c85c29d2e50942b02647d1b73f1137c21e360dcc65cb9deaa402e2c298b",
+      "bytes": 10673,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-spawn-receipt.json",
+      "sha": "c465bcbfb0b91fe0dc296417f933cc2d3f146f7b",
+      "sha256": "5f5b9fd7b1ece8fdea2343c07811e45a8b8098b9687efea888a93e2311f142a0",
+      "bytes": 24388,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-original-entrant-receipt.json",
+      "sha": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+      "sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a",
+      "bytes": 30519,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/ubuntu-local-original-zip-binding.json",
+      "sha": "d25bed0027787aa6c3afd2c13bf538c20bbb8090",
+      "sha256": "e062885e979fc1d1673a67995e73fbaa65cd777502a0c8389527a98b3b732948",
+      "bytes": 11293,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-java-independent-review.json",
+      "sha": "354d854c31cdbd7b3ad9054705e0a3c896a0682c",
+      "sha256": "ce40d8ec8b08fb27e003f119c0cd306a39dc7cc8fb25e6ad003bf6a8e63e6a9e",
+      "bytes": 4041,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-python-independent-review.json",
+      "sha": "a35fbed17cec61c16f9f591e0b98e0859edb4d8f",
+      "sha256": "53c099bafbfe498fd2a1d0fa4387ba7203e27788ca17aec93fa7149e596c2d14",
+      "bytes": 7658,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-operations.json",
+      "sha": "997b7a2497eed8ea5ac225878829dfee81279eef",
+      "sha256": "d127fe56718ebf083ccbd89fb34dfc92059440a953963c055f6e106c5065503a",
+      "bytes": 28676,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-preservation.json",
+      "sha": "d1c5ea380e24ef225d066bf3378033baec432303",
+      "sha256": "55e9fa6cf452248997aee0a8aae568904287689449fa48785eb41f3d0c66d4d2",
+      "bytes": 3300,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-independent-reversal.json",
+      "sha": "0af719bda98c02b17357d876c951b75007a426c7",
+      "sha256": "efe18e8fc8de7a7c66c41a83139802937af7aaf56e7a8570cfc73bf8833fa471",
+      "bytes": 2643,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-independent-tree-review.json",
+      "sha": "a440fa6227792106d7ce7bbc88035dd8eb28261a",
+      "sha256": "3d3ee9fcb7e698d91a822fbdf747d5dc0dbe14f3d4a687f623822b21c494ba61",
+      "bytes": 4301,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-four-control-execution.json",
+      "sha": "def8ddf44c7c7e8eee0d9de45fc168c7a7551ac1",
+      "sha256": "d017bc298aa87737d7cbd8d070be21f857d6e1a3714712756d5a6880d530a48d",
+      "bytes": 2554,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-four-control-output.log",
+      "sha": "b04e08f608e5c6eab8768eec95ade65bf93e3a52",
+      "sha256": "c489d5a8e5c00669051aa5f74145c7d48eac45645c1039a65e2b56be75e89498",
+      "bytes": 878,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-local-jdk-attempt.json",
+      "sha": "bc50b88a40ce6c7bb089adb49815c6efafbe15fb",
+      "sha256": "c0d800ec674c82c0ee1354ab47ad037bc2d1581bd9785e305dfa16ebb5401b6f",
+      "bytes": 2475,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/centered-column-local-jdk-environment.json",
+      "sha": "44b7dc00dee38011ffa9e096757c0f49d5be36dd",
+      "sha256": "23a229024a49510e325e7d7eba59d4cbee20c9e55a527ad4843e544e8bbca230",
+      "bytes": 337,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-6cef-npc/root-original-artifact-audit-authentication.json",
+      "sha": "28d447f4dafc77f89101660bf7ceb3d4c0b5ee37",
+      "sha256": "3e4db31695f55bbcfd949e73b147e09d1e7eb47e450b102ac8279d1c47a8ba82",
+      "bytes": 1182,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-marker-scope-source-review.json",
+      "sha": "70023c5db8ce1681d53fa2656246e5a386e23a46",
+      "sha256": "6a7ead62b46b9226c30efb5328c0c4fea9a510f11c244c247ba2a393f2ac4a25",
+      "bytes": 3336,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/root-marker-scope-focused-tree-review.json",
+      "sha": "c19d9e626ebbabb06c5b4fc5ecce05611cd5acd7",
+      "sha256": "8d214ce6c0aba10b74ed4c9290962dec56eda4a7223077604bf55384bdc7ee72",
+      "bytes": 1496,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/marker-scope-components-manifest.json",
+      "sha": "39fdc269438b1e22aa09b811548d1a6bd08af341",
+      "sha256": "845450c2ee18d1d7799829eb308490f34aa26e3ae40b5045d346242cf861974d",
+      "bytes": 15585,
+      "kind": "authenticated_record_or_source_bound_review"
+    },
+    {
+      "path": "docs/verification/recovery-native-static-reviews/normal-centered-column-composition-review.json",
+      "sha": "9413d08b92b0521dbc5f1feeaf4cfa54dbcae6cd",
+      "sha256": "1891461a0c2c8575d9d3e917d7b31ddfc9459da4b4da317ce662f8bb9dcf57da",
+      "bytes": 8125,
+      "kind": "authenticated_record_or_source_bound_review"
+    }
+  ],
+  "documentation": [
+    {
+      "path": "docs/PHASE419_NATIVE_QUALIFICATION_FOLLOWUP.md",
+      "sha256": "416f8738823727b05df56172581d00d972579572d2a168d8991d958da7c87a83",
+      "bytes": 21031,
+      "git_blob": "f1c127203872f64e1b55708072f2a9fa6d9bc1ae"
+    },
+    {
+      "path": "docs/verification/food-credits-native-2abc-index.json",
+      "sha256": "82e6890f026f565742ef777dcd7e8ff9e1bc70ac9ed7d10074632d51d283f4d6",
+      "bytes": 96777,
+      "git_blob": "bf8c3190598576cc43ed0390e5b46c2d1622c950"
+    },
+    {
+      "path": "docs/verification/food-credits-pr200-history-20261204.md",
+      "bytes": 65592,
+      "sha256": "b216c7a6d320016e6a91e5a26f8d611dc775801d626e78f71f5d3b40bcea51be",
+      "git_blob": "0271a3875b05948fef45a626cff27c738036b6d5",
+      "sha1": "898656af7e9bffb09905361ec79e4243187d904c"
+    },
+    {
+      "path": "docs/verification/food-credits-pr200-history-20261204-150329.md",
+      "sha256": "555bd337a1bed30bdaaea4e2e795953b10b41408bfe28046a9e0baa5cb936887",
+      "bytes": 65195,
+      "git_blob": "b0b0a8e4dc934063748806853c68d4144a159f5d"
+    }
+  ],
+  "fidelity": [
+    "Previously retained evidence keeps its recorded original Git blob bytes. Newly assembled review and binding records are explicitly identified by their kind and hashes; they are not replacement native receipts.",
+    "The first17 historical source/run records are byte-identical in JSON serialization; appended records distinguish original failed native gates, successful read-only audits and compile-only success.",
+    "The PR history preserves the exact body updated2026-12-04T14:31:52Z after an explicitly historical header.",
+    "The NPC audits rehash complete source inventories and compare retained class-hash records; compiled class bytes were absent, so full strict CLI/class-byte replay is not claimed.",
+    "The compile-only result is authenticated from actual original hosted log records and official artifact metadata; its ZIP was not independently replayed.",
+    "Static review records do not claim local execution or native acceptance. The later entrant review explicitly preserves original queries, predicates, movement and budgets.",
+    "No historical native failure is reclassified. All28 original gates remain required on the final coherent combined source.",
+    "No full job logs, cached dependencies or generated replacement evidence are included.",
+    "Later source-bound records preserve the73601 and45577 native failures, the7c0 pre-world compile failure and its scalar-only correction, and the failed/successful bounded read-only dwell audits.",
+    "Root matched original decoded logs and actual bounded JSON for the new observations; no independent ZIP replay is claimed for these later records.",
+    "The five-file event correction deliberately evaluates original paid alighting predicates earlier once, preserves native input/authority/bounds, and is statically reviewed but not yet compiled or runtime-qualified.",
+    "The aa2 native custody failures are preserved despite successful bounded falls; the Windows read-only audit recovers exact original16-insertion and9-retained-attack receipts.",
+    "The native-charge correction deliberately removes an added20-tick fixture throttle and keeps actual native charge, population, target, damage refusal and original custody authority. Static composition is not execution.",
+    "The complete deaa legacy native process,1122XMLcases and saved-wallet gate passed. Its successful read-only artifact audit reproduced an extra diagnostic collector's outdated filename precondition; the whole original job remains failed and no missing cast observations are invented.",
+    "Both6cef providers executed and failed under unchanged original native bounds. Root authenticated actual original logs, bounded JSON records and official artifact upload digests. Their successful diagnostic sub-gates do not count as native acceptance.",
+    "The centered-column helper and eight actual-Java regression controls are statically reviewed. Their independent synthetic geometry exposes a fractional-lattice limitation, not the actual missing route in the failed Windows world; hosted execution remains pending.",
+    "The successful 032f read-only audit authenticated the exact original 6cef ZIP and both bounded raw receipts. Root independently downloaded the original ZIP and matched all three audit log records. The original native/strict failures remain unchanged.",
+    "The recorded 3,092 ineligible observations are aggregate. Only the first and last refusal snapshots identify the same same-instance hall-origin target; intermediate target/reason values are not reconstructed.",
+    "The marker-location correction and all 12 exact semantic operations passed two independent source reviews. Four additive Python controls executed successfully. The separate eight actual-Java controls stopped in local environment setup before any test; unchanged release 21 requirements remain for hosted execution.",
+    "The corrected 2738 original Windows/Linux pair is submitted with 71 declared supporting controls. Its runtime outcome is pending; original 59 controls and native/custody bounds remain."
+  ],
+  "preceding_normal_checkpoint": "44da677a3a5f00f2f25d05bd50b44f789cb9a57f"
+}

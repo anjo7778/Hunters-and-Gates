@@ -54,6 +54,7 @@ public abstract class LifeOutcomeMixin {
         var before = stack.pop();
         LifeService.recordSharedActivity(data, List.copyOf(before.keySet()),
                 success ? LifeState.Activity.RAID_SUCCESS : LifeState.Activity.RAID_FAILURE, before);
+        com.huntersandgates.monster.intelligence.hunter.NativeHunterIntelligence.afterNativeRaid(data,before);
         if (stack.isEmpty()) huntersgates$raids.remove();
     }
 }

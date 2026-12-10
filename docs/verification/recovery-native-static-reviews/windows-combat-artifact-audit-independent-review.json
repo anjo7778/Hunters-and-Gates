@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "independent_aa2_windows_retained_combat_artifact_audit_review",
+  "disposition": "approved_static_only",
+  "reviewed_at": "2026-12-04 15:55:59 UTC",
+  "workflow": {
+    "bytes": 32714,
+    "sha256": "53feccb38f833f1dfe7f2d5d6a322e7ea112520350ed970060c7dd6cf372b02d",
+    "git_blob": "2c0695b36649248496ed93765b107acc7366e71b",
+    "sha1": "f54b97a03e19cf17a5d169fc021c5e93b91b1d91"
+  },
+  "program": {
+    "bytes": 29360,
+    "sha256": "cb32cc7056497d71ad5e7690e18e43b1e1afdd647093bdc043ff17020d7cfba6",
+    "git_blob": "0d86391ad40f26894ea766f5ffa969d5177cabed",
+    "sha1": "a793a4f34fd0c05a3256a1af44d397c85608146a"
+  },
+  "manifest_blob": "3e5b17328da6ede072dbdf28320bcd3a3ebdb7c1",
+  "tree_authentication": {
+    "base": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+    "proposed": "59f488db1c4945b4104307047665bba4255f7123",
+    "base_entries": 5776,
+    "proposed_entries": 5777,
+    "differences": [
+      {
+        "path": ".github/workflows/food-credits-npc-windows-combat-artifact-audit.yml",
+        "before": null,
+        "after": "2c0695b36649248496ed93765b107acc7366e71b"
+      }
+    ],
+    "removed": []
+  },
+  "template": {
+    "commit": "eedf8ccf9b06ba1acccd91ec31231af541933ace",
+    "workflow_blob": "ef1e38e0a5eeac2223283456e31ef99a958d759b",
+    "unchanged_helpers": [
+      {
+        "name": "need",
+        "exact": true
+      },
+      {
+        "name": "sha",
+        "exact": true
+      },
+      {
+        "name": "git",
+        "exact": true
+      },
+      {
+        "name": "request",
+        "exact": true
+      },
+      {
+        "name": "api",
+        "exact": true
+      },
+      {
+        "name": "download_artifact",
+        "exact": true
+      },
+      {
+        "name": "read_bounded",
+        "exact": true
+      },
+      {
+        "name": "parse_json",
+        "exact": true
+      },
+      {
+        "name": "short",
+        "exact": true
+      },
+      {
+        "name": "source_python_step",
+        "exact": true
+      },
+      {
+        "name": "safe_manifest_path",
+        "exact": true
+      },
+      {
+        "name": "rehash_sources",
+        "exact": true
+      },
+      {
+        "name": "compiled_records",
+        "exact": true
+      },
+      {
+        "name": "native_xml_summary",
+        "exact": true
+      },
+      {
+        "name": "replay_observer_step",
+        "exact": true
+      }
+    ]
+  },
+  "exact_observer_programs": [
+    {
+      "name": "Require and retain original native spawn provenance",
+      "bytes": 5225,
+      "sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b",
+      "git_blob": "e234d48524eaf573589978b693a6fb66f4c203ce",
+      "sha1": "c5d739d315b23d5da73ec53cce083c25b7adc208",
+      "expected_sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b",
+      "exact": true
+    },
+    {
+      "name": "Require and retain bounded original entrant combat observations",
+      "bytes": 9114,
+      "sha256": "e398563db599e92d15efad7cae911baf09589e002734e3683f3a6ec135331c9d",
+      "git_blob": "c4325328a03151c7ab5476eea6368c7a5dbd4b4a",
+      "sha1": "42d76cf9bddb332ebcd5918e78ec4f6b73d9b056",
+      "expected_sha256": "e398563db599e92d15efad7cae911baf09589e002734e3683f3a6ec135331c9d",
+      "exact": true
+    }
+  ],
+  "findings": [
+    "One isolated push-triggered8-minute Linux auditor checks out originalaa2 source exactly; contents/actions permissions are read-only and persist-credentials=false.",
+    "The new bindings require the exact original failed Windows run47365386916/job145153684426 and artifact15857630381/663348bytes/SHA256db1a8b31eb7048c5138d6a9db1eb83ca7b414487b0eccf766d4b1af7019b1e88. Whole original source/tree/workflow and official ZIP identity are asserted before bounded extraction.",
+    "All15 inherited download, redirect, safe-path, ZIP/source/class/XML and replay helpers are byte-identical to the already successfuleedf auditor. The signed download redirect does not carry GitHub credentials.",
+    "The complete original diagnostic source inventory includes the actualaa2 entrant-approach reader/test paths. Native selected-source rules match unchanged pinned build.gradled4a09131. Class hash records are cross-compared; actual class bytes remain absent and are not claimed rehashed.",
+    "Both original native and strict custody steps must remain failure. The original single XML case must preserve the exact4000-tick custody failure predicate. This auditor cannot convert either original result into a pass.",
+    "Only the two exact successful original spawn/entrant observer Python programs replay on the original marker and unedited retained files. Their extracted5225/9114-byte code hashes match independently. No native, Gradle, world, custody-NBT regeneration or original custody verifier runs.",
+    "The32KiB audit binding plus full bounded64KiB spawn/32KiB entrant JSON are emitted separately. Native instance/source/fresh-marker binding remains checked, and omissions are explicit; no absent census, attack or spawn chronology is reconstructed.",
+    "Full5776→5777 tree comparison adds exactly the new workflow, without altering any original source or verifier."
+  ],
+  "limits": {
+    "static_review_only": true,
+    "python_executed": false,
+    "native_execution": false,
+    "download_performed_by_reviewer": false,
+    "class_bytes_available": false,
+    "refs_changed": false
+  }
+}

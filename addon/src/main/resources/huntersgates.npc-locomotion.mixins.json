@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.client.epic.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["NativeHunterVariantAccessor", "NativeHunterRendererInvoker"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "base_head": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+  "base_tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+  "directory": "docs/verification/recovery-02934",
+  "scope": "Unreferenced Git tree only; no commit/ref/workflow action",
+  "files": [
+    {
+      "path": "source-binding.json",
+      "bytes": 752,
+      "git_blob_sha": "4af03aea4afa7b3a2e85f203e177e0e7f3e11039",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_binding",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "source-run-terminal.json",
+      "bytes": 11644,
+      "git_blob_sha": "5c399437440f91ce51e41d1f074fc6fae59dd249",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_terminal",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "workflow-run-api-snapshot.json",
+      "bytes": 14646,
+      "git_blob_sha": "9b343e7be30b41cd358e3f2811628610220f8cb9",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_run",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "workflow-jobs-api-snapshot.json",
+      "bytes": 12831,
+      "git_blob_sha": "b3c1956d4fdf0355d383045f28bbcb9b36e6ac17",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_full_jobs",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "artifact-metadata.json",
+      "bytes": 1843,
+      "git_blob_sha": "c3ca107c439acded988042767b76b0d094560721",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_artifacts",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "linux-authenticated-review.json",
+      "bytes": 4119,
+      "git_blob_sha": "84205ae8ae4861034cf79655e99a2b796e24fd51",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_review_linux-15836447676",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "windows-authenticated-review.json",
+      "bytes": 20206,
+      "git_blob_sha": "ca91e423c7c1973380eaeb2a6b9f796bd45a6c99",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_review_windows-15836394478",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "original-extraction-tool-result.json",
+      "bytes": 5989,
+      "git_blob_sha": "db392bc15da74db979adbce207babfde42f3950c",
+      "recovery": "exact_stored_object_serialized",
+      "details": {
+        "store_key": "diag02934_quick_originals",
+        "note": "All stored values preserved; JSON formatting is newly serialized and is not claimed to match the unavailable original local file bytes."
+      }
+    },
+    {
+      "path": "entrant-proposal-manifest.json",
+      "bytes": 2177,
+      "git_blob_sha": "c078f7b962207952fa12efb59bcd2318be973356",
+      "recovery": "exact_stored_text",
+      "details": {
+        "store_key": "npc_entrant_proposal_manifest"
+      }
+    },
+    {
+      "path": "entrant-original-contract-assessment.json",
+      "bytes": 8332,
+      "git_blob_sha": "672c32851e5f7da91628b3548ab0a64f65aeb548",
+      "recovery": "exact_stored_text",
+      "details": {
+        "store_key": "npc_entrant_proposal_contract"
+      }
+    },
+    {
+      "path": "entrant-unchanged-gate-comparison.json",
+      "bytes": 842,
+      "git_blob_sha": "15697b0fe68cdd897a50dd4559212fb4eb1753f5",
+      "recovery": "exact_stored_text",
+      "details": {
+        "store_key": "npc_entrant_proposal_gates"
+      }
+    },
+    {
+      "path": "altar-geometry-recomputed.json",
+      "bytes": 11780,
+      "git_blob_sha": "80a0516374dd17e2e2afa06e0088caa64a38bab1",
+      "recovery": "recomputed_from_context",
+      "details": {
+        "original_local_name": "altar-geometry-calculation.json",
+        "original_bytes": 10770,
+        "original_bytes_recovered": false
+      }
+    },
+    {
+      "path": "native-contract-review-reconstructed.json",
+      "bytes": 6748,
+      "git_blob_sha": "b28c3b5e65b7727a3580729a20f713ea7175eb43",
+      "recovery": "summarized_reconstruction_from_context",
+      "details": {
+        "original_report_bytes_recovered": false
+      }
+    },
+    {
+      "path": "firsttrial-144d-assessment-reconstructed.json",
+      "bytes": 4228,
+      "git_blob_sha": "8618fea6d6781f85aefe1dc48b0cf9bf979a54af",
+      "recovery": "summarized_reconstruction_from_context",
+      "details": {
+        "original_report_bytes_recovered": false
+      }
+    },
+    {
+      "path": "selected-native-excerpts-context.txt",
+      "bytes": 10253,
+      "git_blob_sha": "98232dedad5c2e06848d8f6449b572909f804591",
+      "recovery": "selected_context_transcription",
+      "details": {
+        "full_prior_file_recovered": false,
+        "prior_file_bytes": 87200,
+        "descriptor_comment_restoration_disclosed": false,
+        "context_display_abbreviation_preserved": true
+      }
+    },
+    {
+      "path": "native-class-identities-context.json",
+      "bytes": 2876,
+      "git_blob_sha": "2386f624001de3be80747eab52616f1c332a52b8",
+      "recovery": "retained_context_values",
+      "details": {
+        "full_prior_file_recovered": false
+      }
+    },
+    {
+      "path": "README.md",
+      "bytes": 3435,
+      "git_blob_sha": "96de2af2522a702b7dcc8cc7ed2847264ea7eaa5",
+      "recovery": "new_recovery_index",
+      "details": {
+        "source": "Retained reports and investigator context"
+      }
+    }
+  ]
+}

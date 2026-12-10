@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "kind": "normal_native_detour_cadence_composition_independent_review",
+  "reviewer": "currency_pack_wiring",
+  "status": "approved_unreferenced_composition_checkpoint",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_tree": "b9e93d26eed3ebfa381eb5646d625061b1707d68",
+  "candidate_tree": "4ac7cb0d1e00189c06c87f734094f73abae74438",
+  "integration_source": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+  "integration_tree": "633c17c9c30366b26fc8133308a2b46b0cc8bcda",
+  "tree_proof": {
+    "base_non_tree_entries": 5901,
+    "candidate_non_tree_entries": 5937,
+    "changed_paths": 43,
+    "source_changed_paths": 8,
+    "documentation_changed_paths": 35,
+    "total_added_paths": 36,
+    "source_added_paths": 4,
+    "documentation_added_paths": 32,
+    "deleted_paths": 0,
+    "existing_modes_or_types_changed": 0,
+    "recursive_responses_truncated": false
+  },
+  "source_delta": [
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "old": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+      "new": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "old": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+      "new": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "old": "af268e06088a9be5c582ed9eda4316647f378a2f",
+      "new": "305e3bed365e7b460554f041f7e6344a8c3f532d",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "old": "da1dbbe93534e6087a9128a9e5895d5c40825d25",
+      "new": "d711393bdd47dd6f0f05791d70bb68940d109f16",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_npc_entrant_cadence.py",
+      "old": null,
+      "new": "1cea68908a9ed4ee28e972185e4a9150feaff66a",
+      "old_mode": null,
+      "new_mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_npc_entrant_detour.py",
+      "old": null,
+      "new": "56e6cb0c045b7500c559f540989ba0ad69977e62",
+      "old_mode": null,
+      "new_mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/verify_npc_entrant_cadence.py",
+      "old": null,
+      "new": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37",
+      "old_mode": null,
+      "new_mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/verify_npc_entrant_detour.py",
+      "old": null,
+      "new": "d1478d3ec695fc31e88e198464722f66a19ea8e1",
+      "old_mode": null,
+      "new_mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "exact_component_proofs": {
+    "fixture": {
+      "normal_blob": "305e3bed365e7b460554f041f7e6344a8c3f532d",
+      "approved_focused_blob": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "only_difference": "Three pre-reviewed source-label expressions prefer EXACT_SOURCE over GITHUB_SHA; all detour/cadence/native fixture bytes otherwise match.",
+      "bytes": 215946,
+      "sha256": "674021cbbefa4de86871893705f49638274a18943eb1d31facd5b6cc3c1dc5fb"
+    },
+    "observer": {
+      "normal_blob": "d711393bdd47dd6f0f05791d70bb68940d109f16",
+      "approved_focused_blob": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "only_difference": "One pre-reviewed source-label expression prefers EXACT_SOURCE over GITHUB_SHA; all actual charge/tick/damage observation bytes otherwise match.",
+      "bytes": 11672,
+      "sha256": "6563a607aeeb13b003723460f94f93267e101d84fe703bcbb76ff9810772316c"
+    },
+    "normal_workflows": "Both exact previously reviewed detour-plus-cadence workflow blobs match the frozen component in memory. The composition does not add any other workflow delta.",
+    "cadence_reader_and_eight_controls": "Exact c0ea149c and 1cea6890 frozen reviewed bytes.",
+    "detour_reader_and_eight_controls": "Exact d1478d3e and 56e6cb0c frozen reviewed blobs."
+  },
+  "protected_source": {
+    "all_other_non_documentation_paths": "Exact blob, mode and type equality with b9e93; no removals.",
+    "production_java_and_resources_unchanged": true,
+    "all_five_event_driver_and_reader_files_unchanged": true,
+    "all_seven_native_boarding_observer_mixins_unchanged": true,
+    "native_transport_train_air_holder_unchanged": true,
+    "credits_refund_revision_and_authority_changes_preserved": true,
+    "active_pack_and_manifest_unchanged": true,
+    "gradle_version_and_dependency_lock_unchanged": true,
+    "selected_path_inventory": [
+      {
+        "path": "addon/dependencies.lock.json",
+        "sha": "d9925f654f54886fdb4c87b3eeeb9c1eb2489855",
+        "unchanged": true
+      },
+      {
+        "path": "addon/gradle.properties",
+        "sha": "30f5f9ba25ff0dbbdb52d4738279f3d4d16609d2",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+        "sha": "cc58ea346f429796fcb7719caff1c483893dcebb",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "sha": "4430d4f5c9ee27359c2e24fb7be47050cb616c65",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "sha": "0272d95f95817ac17620c11b22aec7ba5d1ea19e",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+        "sha": "578d00dda19b496efa219b1871071d6ed1d84173",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportNpcMtrGameTests.java",
+        "sha": "baa9d51e0852d85d0405b57b5f5e95db3f7c33a9",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+        "sha": "e181532bbf909b08ba305702571b2380f7ebc0ed",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+        "sha": "916fbed409e8d89e74af2db89e389038b270e690",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportPaymentSettlement.java",
+        "sha": "9447081aa574ece6a6831cc7103b228e2445f4e3",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/test/java/com/huntersandgates/transport/service/TransportPaymentSettlementTest.java",
+        "sha": "99b22cd05edd7133deacb815fd1f722584dd446f",
+        "unchanged": true
+      },
+      {
+        "path": "manifest.json",
+        "sha": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+        "unchanged": true
+      },
+      {
+        "path": "overrides/config/fml.toml",
+        "sha": "1bd1c3485399841618df5eab07b49790a140ebc6",
+        "unchanged": true
+      },
+      {
+        "path": "overrides/config/hunter_society/skin_library.json",
+        "sha": "75e7259fb24b142d73da9fc79eadfe9eeaf9c7fd",
+        "unchanged": true
+      },
+      {
+        "path": "overrides/config/neoforge-client.toml",
+        "sha": "95f12b561a6f6013382c18ee07dc9a1bbc095a59",
+        "unchanged": true
+      },
+      {
+        "path": "overrides/config/neoforge-common.toml",
+        "sha": "78b8f5bd8393904c497cf393289f0a1d2e117733",
+        "unchanged": true
+      },
+      {
+        "path": "overrides/config/neoforge-server.toml",
+        "sha": "a9e1b62d09077f0c7de410f6f9f144f0e3a49ec6",
+        "unchanged": true
+      },
+      {
+        "path": "overrides/config/slrdungeons-common.toml",
+        "sha": "27e4cf8eebd58f19e7860df68be743887478ec50",
+        "unchanged": true
+      },
+      {
+        "path": "pack.lock.json",
+        "sha": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_native_boarding_rejection.py",
+        "sha": "ae9abff73b83a277e64d11377dc749921be1e022",
+        "unchanged": true
+      },
+      {
+        "path": "tools/verify_native_boarding_rejection.py",
+        "sha": "8d06cae6722a4e7e7773d17788b799befee567f9",
+        "unchanged": true
+      }
+    ]
+  },
+  "documentation": {
+    "relative_to_integration_tree": {
+      "prior": {
+        "total": 161,
+        "docs": 104,
+        "other": 57
+      },
+      "checkpoint": {
+        "total": 197,
+        "docs": 136,
+        "other": 61
+      }
+    },
+    "evidence_history_growth": "32 added documentation paths; the supplied 103-to-135 count excludes the one integration-link document counted in 104-to-136 total changed docs.",
+    "manifest_blob": "eb4955dffaa11f2569a4bdc96970d0b6b12609d6",
+    "manifest_path_blob_size_references_checked": 74,
+    "manifest_reference_mismatches": 0,
+    "original_first_twenty_run_records_preserved": true,
+    "current_doc_additions": "Explicitly retain both aa2 custody failures and the deaa overall observer-gate failure; describe 6cef as a separate qualification, not accepted final source."
+  },
+  "review_limits": [
+    "Read-only Git object and text comparison only. No Python, Java, Gradle, Minecraft or hosted rerun was executed by this review.",
+    "This is an unreferenced composition checkpoint, not the final qualified source.",
+    "Focused two-provider cadence/detour outcomes and the retained deaa Arsenal artifact diagnosis remain separate pending evidence; no prior result is carried to a future combined source.",
+    "All original 28 normal gates remain required for the eventual frozen source; release pins and active managed delivery remain unchanged."
+  ],
+  "blockers": []
+}

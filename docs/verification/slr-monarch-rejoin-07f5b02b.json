@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-07",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "verification_scope": "Original unguarded focused native Monarch Aura save/rejoin diagnostic; not fixed-source acceptance.",
+  "diagnostic_source": {
+    "sha": "07f5b02b012edff6cfadb7d7343f41c374ffaa14",
+    "tree": "0d26e258d6fca87376afcfe979a47bc1f7e01b62",
+    "parent_sha": "dda87f8b52c15f5410ed842a95d3b958f1af840d",
+    "branch": "diagnostic/slr-monarch-rejoin-20261207",
+    "only_changes": [
+      "Existing MonarchAuraClientProbe equality assertion diagnostics",
+      "New focused push workflow for auras and both"
+    ],
+    "production_guard_present": false,
+    "acceptance_conditions_changed": false
+  },
+  "workflow": {
+    "id": 47842274493,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47842274493",
+    "name": "SLR native claim rejoin diagnostic",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-07T14:28:18Z",
+    "updated_at": "2026-12-07T14:32:32Z"
+  },
+  "earlier_source_context": {
+    "sha": "dda87f8b52c15f5410ed842a95d3b958f1af840d",
+    "run_id": 47743921875,
+    "role": "Both original focused profiles failed at the same reload invariant without field-level diagnostics. Their earlier receipts remain evidence for this parent SHA only."
+  },
+  "profiles": [
+    {
+      "profile": "auras",
+      "job_id": 146708757696,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47842274493/job/146708757696",
+      "artifact": {
+        "id": 16069219278,
+        "name": "slr-monarch-aura-auras-07f5b02b012edff6cfadb7d7343f41c374ffaa14",
+        "size_bytes": 1068038,
+        "sha256": "cd47e31a0a1d96d143fdf894119abc318d44db34ed626d63412ca6206f27552a",
+        "original_zip_retained": true,
+        "metadata_digest_and_crc_verified": true
+      },
+      "result_sha256": "4fa69c5faa3969a64ac5bf97dfc1facb5520487f05edaa37a87cd0374ef4d78c",
+      "job_log_sha256": "61e9a6e9a8c3059d71cfc540126aedacb49289007a0a273ca9f27f1725ea58ea",
+      "status": "failed",
+      "failed_step": "actual reload preserves native Monarch claim and identity",
+      "completed_checks": 58,
+      "last_completed_checks": [
+        "retain actual native Monarch claim before save",
+        "save and disconnect actual Monarch aura world",
+        "Monarch aura world fully disconnects",
+        "reopen saved Monarch aura world",
+        "saved Monarch aura world rejoins",
+        "verify exact Monarch aura runtime after actual rejoin"
+      ],
+      "changed_fields": {
+        "claim_ledger.Claims": {
+          "actual_type": "net.minecraft.nbt.ListTag",
+          "actual": "[]",
+          "expected": "[{Key:\"vessel:huntersgates:soul_warden\",Owner:[I;-1125487559,-2129251222,-1438757933,255901614]}]",
+          "expected_type": "net.minecraft.nbt.ListTag"
+        }
+      },
+      "expected_claim_owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+      "actual_player_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+      "registered_object_identity_matches": true,
+      "progression_difference_reported": false,
+      "failure_cleanup": {
+        "original_native_config_and_camera_restored": true,
+        "complete_native_variables_restored": true,
+        "complete_native_claim_ledger_restored": true,
+        "fixture_attachments_and_persistent_data_restored": true,
+        "native_gamerules_unchanged": true,
+        "fixture_state_restored": true,
+        "original_client_state_restored": true
+      },
+      "pre_save_silent_auto_refresh": true,
+      "captures": [
+        {
+          "stage": "slr_monarch_auto_before",
+          "sha256": "347b539b63764232acb550271ab420acc9e8ebbb08fc5870b350740425822921",
+          "palette": "BLUE",
+          "smoke_palette": "BLUE",
+          "hash_verified": true
+        },
+        {
+          "stage": "slr_monarch_manual_red",
+          "sha256": "503ddb92070834f74e8fd14a46d784a87225377dc728d0fa32c701b18fe7bbb9",
+          "palette": "RED",
+          "smoke_palette": "WHITE",
+          "hash_verified": true
+        },
+        {
+          "stage": "slr_monarch_auto_restored",
+          "sha256": "be4f15bd9b4ee07910b4997ee79064e1e7cff3605cd09a892ff8007bd97f43ec",
+          "palette": "BLUE",
+          "smoke_palette": "BLUE",
+          "hash_verified": true
+        }
+      ],
+      "launch_step": "success",
+      "strict_original_verifier": "failure",
+      "artifact_upload": "success"
+    },
+    {
+      "profile": "both",
+      "job_id": 146708757076,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47842274493/job/146708757076",
+      "artifact": {
+        "id": 16069083048,
+        "name": "slr-monarch-aura-both-07f5b02b012edff6cfadb7d7343f41c374ffaa14",
+        "size_bytes": 1268782,
+        "sha256": "7c363a4c9ff99f4848233ac175d0796614b0af43a716dbf10e21172acaf6562e",
+        "original_zip_retained": true,
+        "metadata_digest_and_crc_verified": true
+      },
+      "result_sha256": "831256229dd8f8342ec7b87a6e6582147058a44725b21efaa2ccc2863eb4cf77",
+      "job_log_sha256": "678173d88f8aaa221ffbe4e7cd0f7b9a3e1263b0b45d0642634296279d6ad280",
+      "status": "failed",
+      "failed_step": "actual reload preserves native Monarch claim and identity",
+      "completed_checks": 58,
+      "last_completed_checks": [
+        "retain actual native Monarch claim before save",
+        "save and disconnect actual Monarch aura world",
+        "Monarch aura world fully disconnects",
+        "reopen saved Monarch aura world",
+        "saved Monarch aura world rejoins",
+        "verify exact Monarch aura runtime after actual rejoin"
+      ],
+      "changed_fields": {
+        "claim_ledger.Claims": {
+          "expected": "[{Key:\"vessel:huntersgates:soul_warden\",Owner:[I;-1125487559,-2129251222,-1438757933,255901614]}]",
+          "expected_type": "net.minecraft.nbt.ListTag",
+          "actual_type": "net.minecraft.nbt.ListTag",
+          "actual": "[]"
+        }
+      },
+      "expected_claim_owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+      "actual_player_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+      "registered_object_identity_matches": true,
+      "progression_difference_reported": false,
+      "failure_cleanup": {
+        "original_native_config_and_camera_restored": true,
+        "complete_native_variables_restored": true,
+        "complete_native_claim_ledger_restored": true,
+        "fixture_attachments_and_persistent_data_restored": true,
+        "native_gamerules_unchanged": true,
+        "fixture_state_restored": true,
+        "original_client_state_restored": true
+      },
+      "pre_save_silent_auto_refresh": true,
+      "captures": [
+        {
+          "stage": "slr_monarch_auto_before",
+          "sha256": "40a1336b3922d0cbfc7076e04a49cd23e1dd29516473b17ea8f44c9b6bc8a95d",
+          "palette": "BLUE",
+          "smoke_palette": "BLUE",
+          "hash_verified": true
+        },
+        {
+          "stage": "slr_monarch_manual_red",
+          "sha256": "0263d393c1b256f1cc1a1300b1b8e351a3265b5a2bad1c01951b937b68c0051b",
+          "palette": "RED",
+          "smoke_palette": "WHITE",
+          "hash_verified": true
+        },
+        {
+          "stage": "slr_monarch_auto_restored",
+          "sha256": "3102f92bd65c07acb5d6e977714f6d28ae0207744a7124d9dbef725ff38aabe0",
+          "palette": "BLUE",
+          "smoke_palette": "BLUE",
+          "hash_verified": true
+        }
+      ],
+      "launch_step": "success",
+      "strict_original_verifier": "failure",
+      "artifact_upload": "success"
+    }
+  ],
+  "confirmed_runtime_diagnosis": "Both profiles lose the exact native vessel:huntersgates:soul_warden claim entry for the actual player UUID after real world save/rejoin. The claim list is empty afterward; canonical registered Vessel object identity and every compared progression field remain unchanged.",
+  "native_contract": {
+    "archive": "SLR1.3.3.jar",
+    "size_bytes": 42573194,
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "contributed_job_sentinel": 1000,
+    "claim_key": "vessel:huntersgates:soul_warden",
+    "serialized_claim_fields": [
+      "Key",
+      "Owner"
+    ],
+    "clock_or_session_field_in_claim_ledger": false,
+    "reviewed_control_flow": [
+      "VesselManager.onPlayerLogin and onPlayerRespawn invoke reconcileExistingPlayer.",
+      "currentDefinition resolves only the private legacy definitions list, then the legacy JOB value; built-in definitions use IDs 1 through 10.",
+      "An unresolved legacy definition invokes releaseClaim and returns.",
+      "Contributed native registration/selection uses namespaced identity and JOB1000, with its real owner claim written by selectContributedVessel."
+    ]
+  },
+  "repair_candidate": {
+    "status": "Implemented in continuation; runtime qualification pending.",
+    "helper": "NativeContributedVesselClaims",
+    "mixin": "NativeContributedVesselReconcileMixin",
+    "boundary": "Only reconcileExistingPlayer -> releaseClaim, with require=expect=allow=1.",
+    "preservation_requires": [
+      "Actual server-thread player owner",
+      "Same canonical registered contributed Vessel object",
+      "Exact full stored identity, native kind and contributed JOB sentinel",
+      "Exact native vessel:<full ID> claim for the same player UUID",
+      "No conflicting claim key for that UUID"
+    ],
+    "invalid_missing_or_other_owner_claim": "Decline preservation and execute the original native release.",
+    "explicit_release_and_reset": "Original native calls remain authoritative and are outside the intercepted callsite.",
+    "new_grant_assignment_or_snapshot_restoration": false,
+    "pin_contract": "Mandatory SLR[1.3.3], exact pack.lock archive and required single native callsite; no optional Aura dependency."
+  },
+  "preserved_acceptance_invariants": [
+    "Exact claimed progression map equality",
+    "Exact complete native claim-ledger equality",
+    "Canonical registered native Vessel object identity",
+    "Original strict focused verifier and capture requirements"
+  ],
+  "qualification_limits": [
+    "Neither original diagnostic profile is accepted.",
+    "The prerequisite certificate and prepared native level/class/family are disclosed synthetic fixture setup; the subsequent selection is the actual guarded native operation, not earned progression evidence.",
+    "Three pre-save captures and silent AUTO refresh are observed; auto_rejoined capture and successful post-rejoin restoration gates were not reached.",
+    "Successful failure cleanup does not qualify normal successful fixture completion.",
+    "Component login/respawn handler regressions do not establish actual save/rejoin or death/respawn Aura-refresh coverage.",
+    "Other four Monarch identities remain unregistered/unqualified in this compatibility source.",
+    "Fixed-source focused auras and both, plus original full native/rendered gates, remain required."
+  ]
+}

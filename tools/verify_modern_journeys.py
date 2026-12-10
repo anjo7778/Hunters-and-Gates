@@ -19,6 +19,8 @@ from uuid import UUID
 import verify_modern_smoke as foundation
 import verify_native_timetable
 import verify_air_timetable
+import verify_municipal_commissioning
+import verify_native_boarding_rejection
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, finite_vector, integer, mapping, require
 
 MODELS = {
@@ -465,9 +467,13 @@ def validate_journeys(result):
             require(leg.get("mode") == mode and leg.get("origin") == previous, "Native transfer itinerary is disconnected.")
             facility(leg.get("destination")); previous = leg["destination"]
             native = leg.get("native_vehicle")
+            # Finite native AIR pools retire idle bodies between separate trips.
+            # Authenticate aircraft against their immutable boarding observation;
+            # the foundation independently checks the final fleet across reopen.
+            if mode != "FLIGHT":
+                require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
             begin = integer(leg.get("start_tick"), start, end, "Native boarding tick")
             if mode in ("INTERNATIONAL_RAIL", "METRO"):
-                require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
                 verify_native_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet, expected_mode="TRAIN")
                 if index:
                     require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
@@ -521,6 +527,7 @@ def verify(evidence=foundation.EVIDENCE, expected_source=None, expected_seed=24,
     evidence = Path(evidence)
     facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)
     result = json.loads(_read_file(evidence / "result.json", 64, 2_000_000), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+    facts.update(verify_municipal_commissioning.validate(result))
     journey_facts = validate_journeys(result)
     screenshots = mapping(result.get("screenshots"), "Actual passenger captures")
     for name, view in journey_facts.pop("expected_images").items():
@@ -529,6 +536,7 @@ def verify(evidence=foundation.EVIDENCE, expected_source=None, expected_seed=24,
                 "A required native journey capture is absent or shows the wrong surface: " + name)
         require(result["checks"].count(name + " screenshot captured") == 1, "Required native capture is missing from completed steps: " + name)
     facts.update(journey_facts)
+    facts.update(verify_native_boarding_rejection.validate(result))
     return facts
 
 

@@ -9,6 +9,15 @@
     "NativeGateClearPublicationObservationMixin",
     "NativeGateClearConsumptionObservationMixin",
     "NativeWeaponRollObservationMixin",
+    "ArsenalNativeCastObservationMixin",
+    "ArsenalNativeMessageObservationMixin",
+    "ArsenalEngineObservationMixin",
+    "ArsenalArmamentObservationMixin",
+    "TreasuryRainObservationMixin",
+    "JudgmentDamageObservationMixin",
+    "NpcNativeAbilitySpawnObservationMixin",
+    "NativeWeaponFundsMarketObservationMixin",
+    "NativeEncounterRollbackSpawnObservationMixin",
     "NativeStopEvidenceMixin"
   ],
   "injectors": {

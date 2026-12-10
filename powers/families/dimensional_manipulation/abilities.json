@@ -74,6 +74,76 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "monarch_void_domain",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Folded Horizon",
+      "summary": "Folded Horizon \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Marks bounded visible hostile positions and punishes continued movement through the finite field. Leaving or occlusion breaks its history; no terrain or dimension is created.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "monarch_void",
+          "duration_ticks": 200,
+          "pulse_ticks": 20,
+          "radius": 8,
+          "damage": 2,
+          "amount": 6,
+          "target_limit": 8
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_void_route",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Sovereign Route",
+      "summary": "Sovereign Route \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Place an owned endpoint while sneaking, or travel to the selected saved endpoint. Destination space must already be loaded, safe and permitted. NPC movement retains native intent.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "anchor",
+          "mode": "monarch_void_route",
+          "duration_ticks": 20,
+          "range": 48
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_void_manifestation",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Void Monarch Manifestation",
+      "summary": "Void Monarch Manifestation \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. A temporary spatial mantle improves native movement and melee with bounded armor. It never changes game mode, disables collision or grants an invulnerability flag.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_void",
+          "duration_ticks": 180,
+          "movement_speed": 0.35,
+          "attack_speed": 0.15,
+          "attack_damage": 0.25,
+          "armor": 5,
+          "knockback_resistance": 0.3,
+          "slow_falling": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

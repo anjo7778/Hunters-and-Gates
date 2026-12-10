@@ -78,7 +78,9 @@
     "registered_ids": [
       "necromancy_1",
       "necromancy_2",
-      "necromancy_authority"
+      "necromancy_authority",
+      "monarch_shadow_retinue",
+      "monarch_shadow_manifestation"
     ],
     "authority_eligible": true,
     "fusion_paths": [],

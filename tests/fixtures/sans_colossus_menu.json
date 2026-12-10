@@ -1,1264 +1,526 @@
 {
-  "synthetic_fixture": "Unit-test data only; never actual rendered-client acceptance evidence.",
-  "checks": [
-    "Colossus menu fixture restored"
-  ],
-  "screenshots": {
-    "probe_sans_gaster_colossus_menu_roster": {
-      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
-      "render_frame": 100,
-      "family_screen": {
-        "page": "ROSTER",
-        "gui_width": 320,
-        "gui_height": 180,
-        "widgets": [
-          {
-            "label": "Roster",
-            "x": 14,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Orders",
-            "x": 88,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Attacks",
-            "x": 162,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Recovery",
-            "x": 236,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Selected 1: follow / 85% HP",
-            "x": 14,
-            "y": 80,
-            "width": 292,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Colossus 2: Dormant / 55% HP",
-            "x": 14,
-            "y": 101,
-            "width": 292,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Colossus 3: Locked",
-            "x": 14,
-            "y": 122,
-            "width": 292,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Refresh",
-            "x": 14,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Revert",
-            "x": 112,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Close",
-            "x": 210,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          }
-        ],
-        "capacity": 2,
-        "selected": 0,
-        "active": 1,
-        "slots": [
-          {
-            "slot": 0,
-            "health_bps": 8500,
-            "phase": "follow",
-            "active": true,
-            "orders": true
-          },
-          {
-            "slot": 1,
-            "health_bps": 5500,
-            "phase": "Dormant",
-            "active": false,
-            "orders": false
-          },
-          {
-            "slot": 2,
-            "health_bps": -1,
-            "phase": "Locked",
-            "active": false,
-            "orders": false
-          }
-        ],
-        "baseline": "1:0:1:25:NORMAL:DISABLED",
-        "draft": "1:0:1:25:NORMAL:DISABLED",
-        "packet_sequence": 0,
-        "packet_session": 1
-      },
-      "construct_kind": -2,
-      "source_ability": "sans_gaster_colossus",
-      "viewpoint": "actual production family management screen"
-    },
-    "probe_sans_gaster_colossus_menu_orders": {
-      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
-      "render_frame": 110,
-      "family_screen": {
-        "page": "ORDERS",
-        "gui_width": 320,
-        "gui_height": 180,
-        "widgets": [
-          {
-            "label": "Roster",
-            "x": 14,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Orders",
-            "x": 88,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Attacks",
-            "x": 162,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Recovery",
-            "x": 236,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Follow",
-            "x": 14,
-            "y": 80,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Guard",
-            "x": 112,
-            "y": 80,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Attack aimed",
-            "x": 210,
-            "y": 80,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Hold",
-            "x": 14,
-            "y": 101,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Ride",
-            "x": 112,
-            "y": 101,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Land",
-            "x": 210,
-            "y": 101,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Dismiss Colossus",
-            "x": 14,
-            "y": 122,
-            "width": 292,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Refresh",
-            "x": 14,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Revert",
-            "x": 112,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Close",
-            "x": 210,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          }
-        ],
-        "capacity": 2,
-        "selected": 0,
-        "active": 1,
-        "slots": [
-          {
-            "slot": 0,
-            "health_bps": 8500,
-            "phase": "follow",
-            "active": true,
-            "orders": true
-          },
-          {
-            "slot": 1,
-            "health_bps": 5500,
-            "phase": "Dormant",
-            "active": false,
-            "orders": false
-          },
-          {
-            "slot": 2,
-            "health_bps": -1,
-            "phase": "Locked",
-            "active": false,
-            "orders": false
-          }
-        ],
-        "baseline": "1:0:1:25:NORMAL:DISABLED",
-        "draft": "1:0:1:25:NORMAL:DISABLED",
-        "packet_sequence": 0,
-        "packet_session": 1
-      },
-      "construct_kind": -2,
-      "source_ability": "sans_gaster_colossus",
-      "viewpoint": "actual production family management screen"
-    },
-    "probe_sans_gaster_colossus_menu_attacks": {
-      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
-      "render_frame": 120,
-      "family_screen": {
-        "page": "ATTACKS",
-        "gui_width": 320,
-        "gui_height": 180,
-        "widgets": [
-          {
-            "label": "Roster",
-            "x": 14,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Orders",
-            "x": 88,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Attacks",
-            "x": 162,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Recovery",
-            "x": 236,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Claw",
-            "x": 14,
-            "y": 80,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Bite",
-            "x": 162,
-            "y": 80,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Tail sweep",
-            "x": 14,
-            "y": 101,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Ground slam",
-            "x": 162,
-            "y": 101,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Gaster beam (4% mana)",
-            "x": 14,
-            "y": 122,
-            "width": 292,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Refresh",
-            "x": 14,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Revert",
-            "x": 112,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Close",
-            "x": 210,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          }
-        ],
-        "capacity": 2,
-        "selected": 0,
-        "active": 1,
-        "slots": [
-          {
-            "slot": 0,
-            "health_bps": 8500,
-            "phase": "follow",
-            "active": true,
-            "orders": true
-          },
-          {
-            "slot": 1,
-            "health_bps": 5500,
-            "phase": "Dormant",
-            "active": false,
-            "orders": false
-          },
-          {
-            "slot": 2,
-            "health_bps": -1,
-            "phase": "Locked",
-            "active": false,
-            "orders": false
-          }
-        ],
-        "baseline": "1:0:1:25:NORMAL:DISABLED",
-        "draft": "1:0:1:25:NORMAL:DISABLED",
-        "packet_sequence": 0,
-        "packet_session": 1
-      },
-      "construct_kind": -2,
-      "source_ability": "sans_gaster_colossus",
-      "viewpoint": "actual production family management screen"
-    },
-    "probe_sans_gaster_colossus_menu_recovery": {
-      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
-      "render_frame": 130,
-      "family_screen": {
-        "page": "RECOVERY",
-        "gui_width": 320,
-        "gui_height": 180,
-        "widgets": [
-          {
-            "label": "Roster",
-            "x": 14,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Orders",
-            "x": 88,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Attacks",
-            "x": 162,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Recovery",
-            "x": 236,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Auto repair: OFF",
-            "x": 14,
-            "y": 80,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Auto rebuild: ON",
-            "x": 162,
-            "y": 80,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Repair: NORMAL",
-            "x": 14,
-            "y": 101,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Beam: DISABLED",
-            "x": 162,
-            "y": 101,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Mana reserve: 25%",
-            "x": 14,
-            "y": 122,
-            "width": 192,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Apply",
-            "x": 210,
-            "y": 122,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Refresh",
-            "x": 14,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Revert",
-            "x": 112,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Close",
-            "x": 210,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          }
-        ],
-        "capacity": 2,
-        "selected": 0,
-        "active": 1,
-        "slots": [
-          {
-            "slot": 0,
-            "health_bps": 8500,
-            "phase": "follow",
-            "active": true,
-            "orders": true
-          },
-          {
-            "slot": 1,
-            "health_bps": 5500,
-            "phase": "Dormant",
-            "active": false,
-            "orders": false
-          },
-          {
-            "slot": 2,
-            "health_bps": -1,
-            "phase": "Locked",
-            "active": false,
-            "orders": false
-          }
-        ],
-        "baseline": "1:0:1:25:NORMAL:DISABLED",
-        "draft": "1:0:1:25:NORMAL:DISABLED",
-        "packet_sequence": 0,
-        "packet_session": 1
-      },
-      "construct_kind": -2,
-      "source_ability": "sans_gaster_colossus",
-      "viewpoint": "actual production family management screen"
-    },
-    "probe_sans_gaster_colossus_menu_dormant": {
-      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
-      "render_frame": 140,
-      "family_screen": {
-        "page": "ROSTER",
-        "gui_width": 320,
-        "gui_height": 180,
-        "widgets": [
-          {
-            "label": "Roster",
-            "x": 14,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Orders",
-            "x": 88,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Attacks",
-            "x": 162,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Recovery",
-            "x": 236,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Colossus 1: follow / 85% HP",
-            "x": 14,
-            "y": 80,
-            "width": 292,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Selected 2: Dormant / 55% HP",
-            "x": 14,
-            "y": 101,
-            "width": 292,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Colossus 3: Locked",
-            "x": 14,
-            "y": 122,
-            "width": 292,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Refresh",
-            "x": 14,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Revert",
-            "x": 112,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Close",
-            "x": 210,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          }
-        ],
-        "capacity": 2,
-        "selected": 1,
-        "active": 1,
-        "slots": [
-          {
-            "slot": 0,
-            "health_bps": 8500,
-            "phase": "follow",
-            "active": true,
-            "orders": true
-          },
-          {
-            "slot": 1,
-            "health_bps": 5500,
-            "phase": "Dormant",
-            "active": false,
-            "orders": false
-          },
-          {
-            "slot": 2,
-            "health_bps": -1,
-            "phase": "Locked",
-            "active": false,
-            "orders": false
-          }
-        ],
-        "baseline": "1:0:0:26:NORMAL:DISABLED",
-        "draft": "1:0:0:26:NORMAL:DISABLED",
-        "packet_sequence": 5,
-        "packet_session": 1
-      },
-      "construct_kind": -2,
-      "source_ability": "sans_gaster_colossus",
-      "viewpoint": "actual production family management screen"
-    },
-    "probe_sans_gaster_colossus_menu_reopened": {
-      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
-      "render_frame": 150,
-      "family_screen": {
-        "page": "RECOVERY",
-        "gui_width": 320,
-        "gui_height": 180,
-        "widgets": [
-          {
-            "label": "Roster",
-            "x": 14,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Orders",
-            "x": 88,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Attacks",
-            "x": 162,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Recovery",
-            "x": 236,
-            "y": 57,
-            "width": 70,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Auto repair: OFF",
-            "x": 14,
-            "y": 80,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Auto rebuild: OFF",
-            "x": 162,
-            "y": 80,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Repair: NORMAL",
-            "x": 14,
-            "y": 101,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Beam: DISABLED",
-            "x": 162,
-            "y": 101,
-            "width": 144,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Mana reserve: 26%",
-            "x": 14,
-            "y": 122,
-            "width": 192,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Apply",
-            "x": 210,
-            "y": 122,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Refresh",
-            "x": 14,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          },
-          {
-            "label": "Revert",
-            "x": 112,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": false,
-            "visible": true
-          },
-          {
-            "label": "Close",
-            "x": 210,
-            "y": 153,
-            "width": 94,
-            "height": 18,
-            "active": true,
-            "visible": true
-          }
-        ],
-        "capacity": 2,
-        "selected": 1,
-        "active": 1,
-        "slots": [
-          {
-            "slot": 0,
-            "health_bps": 8500,
-            "phase": "follow",
-            "active": true,
-            "orders": true
-          },
-          {
-            "slot": 1,
-            "health_bps": 5500,
-            "phase": "Dormant",
-            "active": false,
-            "orders": false
-          },
-          {
-            "slot": 2,
-            "health_bps": -1,
-            "phase": "Locked",
-            "active": false,
-            "orders": false
-          }
-        ],
-        "baseline": "1:0:0:26:NORMAL:DISABLED",
-        "draft": "1:0:0:26:NORMAL:DISABLED",
-        "packet_sequence": 0,
-        "acceptance": {
-          "command_open": true,
-          "locked_packet_rejected": true,
-          "dormant_packet_selected": true,
-          "paid_second_source": true,
-          "selected_hold_packet": true,
-          "selected_dismiss_packet": true,
-          "no_redirect": true,
-          "revert_local": true,
-          "apply_packet": true,
-          "saved_reopen": true,
-          "stale_settings_rejected": true,
-          "stale_source_rejected": true,
-          "foreign_token_rejected": true,
-          "replay_rejected": true,
-          "source_uuids": [
-            "11111111-1111-4111-8111-111111111111",
-            "22222222-2222-4222-8222-222222222222"
+  "synthetic_fixture": "Unit-test data only. This is parser input, never evidence that Minecraft ran or rendered.",
+  "source_commit": "abc123",
+  "world_frames": 300,
+  "rendered_frames": 1000,
+  "family_retired_ability_denied": {
+    "sans_gaster_colossus": {
+      "native_dispatch_recognized": true,
+      "migration_changed": true,
+      "migration_idempotent": true,
+      "unrelated_slots_preserved": true,
+      "server_command_absent": true,
+      "client_command_absent": true,
+      "stale_command_sent": true,
+      "ordered_owner_menu_received": true,
+      "learned_id_preserved": true,
+      "save_prepared": true,
+      "server_player_changed": true,
+      "integrated_server_changed": true,
+      "save_rejoin_verified": true,
+      "fixture_restored": true,
+      "committed_casts": 0,
+      "owned_bodies": 0,
+      "owned_anchors": 0,
+      "active_slots": 0,
+      "active_runtime": 0,
+      "active_operations": 0,
+      "source_effects": 0,
+      "wire_reply_count": 0,
+      "reopened_owned_bodies": 0,
+      "reopened_owned_anchors": 0,
+      "reopened_retired_slots": 0,
+      "source_commit": "abc123",
+      "reason": "retired player Colossus compatibility identity",
+      "setup": "explicit legacy learned identity, two-slot recovery record and stale native slot; not earned progression",
+      "owner_uuid": "11111111-1111-4111-8111-111111111111",
+      "saved_owner_uuid": "11111111-1111-4111-8111-111111111111",
+      "request_token": "22222222-2222-4222-8222-222222222222",
+      "mana_before": 1000,
+      "mana_after": 1000,
+      "cooldown_started": false,
+      "request_count": 1,
+      "request_tick": 100,
+      "observed_tick": 121,
+      "no_screen_frames": 4,
+      "visible_root_ids": [
+        "bone_barrage",
+        "gaster_blaster",
+        "monarch_judgment_domain",
+        "monarch_judgment_manifestation",
+        "sans_absolute_dominion",
+        "sans_absolute_judgment",
+        "sans_authority",
+        "sans_autonomous_bone_manipulation",
+        "sans_battle_trance",
+        "sans_blaster_barrage",
+        "sans_blaster_dome",
+        "sans_blaster_formation",
+        "sans_blaster_shield",
+        "sans_blaster_tunnel",
+        "sans_blaster_wall",
+        "sans_blastermination",
+        "sans_blue_bones",
+        "sans_blue_soul",
+        "sans_bone_armor",
+        "sans_bone_cage",
+        "sans_bone_fortress",
+        "sans_bone_lance",
+        "sans_bone_platform",
+        "sans_bone_prison",
+        "sans_bone_spikes",
+        "sans_bone_storm",
+        "sans_bone_vortex",
+        "sans_bone_wall",
+        "sans_bone_wave",
+        "sans_causality_lock",
+        "sans_chain_shortcut",
+        "sans_concentrated_judgment",
+        "sans_counter_blaster",
+        "sans_crossfire",
+        "sans_dimensional_shortcut",
+        "sans_emergency_shortcut",
+        "sans_final_judgment",
+        "sans_gaster_armageddon",
+        "sans_gaster_constellation",
+        "sans_gravity_reversal",
+        "sans_infinite_corridor",
+        "sans_instinctive_dodge",
+        "sans_judgment_domain",
+        "sans_judgment_rain",
+        "sans_karmic_retribution",
+        "sans_orange_bones",
+        "sans_orbital_blasters",
+        "sans_osteoforge",
+        "sans_phantom_step",
+        "sans_quad_blasters",
+        "sans_shortcut_anchor",
+        "sans_skeletal_cataclysm",
+        "sans_skeletal_reconstruction",
+        "sans_soul_crush",
+        "sans_soul_dominion",
+        "sans_soul_drain",
+        "sans_soul_grip",
+        "sans_soul_immobilization",
+        "sans_soul_impact",
+        "sans_soul_levitation",
+        "sans_soul_marionette",
+        "sans_soul_overdrive",
+        "sans_soul_restoration",
+        "sans_soul_slam",
+        "sans_spatial_exchange",
+        "sans_spatial_prison",
+        "sans_spatial_pursuit",
+        "sans_tracking_blasters",
+        "sans_twin_blasters",
+        "shortcut"
+      ],
+      "legacy_roster_sha256": "3c8006c8c90dc74cb7db68d91cf814cc6a500dff4f6bd258b2fb82fdd77e39c9",
+      "reopened_roster_sha256": "3c8006c8c90dc74cb7db68d91cf814cc6a500dff4f6bd258b2fb82fdd77e39c9",
+      "legacy_settings_sha256": "a2ff9f5633734eb4704d6ef2aee3fa3d556b8609ef5be64cd22787bdcb2e1afe",
+      "reopened_settings_sha256": "a2ff9f5633734eb4704d6ef2aee3fa3d556b8609ef5be64cd22787bdcb2e1afe",
+      "progression_before_sha256": "7090173f18cf195506796a5ba2e7721f7d2aa341c01292953d388e32711d8124",
+      "progression_after_sha256": "7090173f18cf195506796a5ba2e7721f7d2aa341c01292953d388e32711d8124",
+      "inventory_before_sha256": "0e535dd3bb26b8db90a27bcb1360e6281f6351e091ab4869fbc20f8180e97a32",
+      "inventory_after_sha256": "0e535dd3bb26b8db90a27bcb1360e6281f6351e091ab4869fbc20f8180e97a32",
+      "hostile_boss": {
+        "owner_uuid": "11111111-1111-4111-8111-111111111111",
+        "boss_uuid": "33333333-3333-4333-8333-333333333333",
+        "source": "sans_judgment_trial",
+        "setup": "explicit prior JOB_CHANGE checkpoint 5 for shared hostile rig coverage; not earned trial completion",
+        "native_session_live": true,
+        "certificate_earned": false,
+        "audit_frame": 180,
+        "boss_survived": true,
+        "trial_abandoned": true,
+        "fixture_restored": true,
+        "preparation_path": {
+          "first_preparation_observed": true,
+          "second_preparation_observed": true,
+          "same_server_player": true,
+          "native_selection_pending": true,
+          "ordinary_screen_free": true,
+          "return_control_input": true,
+          "native_selection_returned": true,
+          "hall_control_input": true,
+          "owner_uuid": "11111111-1111-4111-8111-111111111111",
+          "native_finished": false,
+          "certificate_earned": false,
+          "choice_input": "native VesselSelectionScreen mouse input",
+          "hall_entry_input": "SansControlScreen Job trial mouse input",
+          "native_choice_count": 2,
+          "native_points_before": 1000,
+          "native_points_after": 1000,
+          "native_job_before": 0,
+          "native_job_after": 0,
+          "native_claims_before": 0,
+          "native_claims_after": 0,
+          "progression_before_sha256": "c10b42dcf9cc162fdc590b5d7193ddaa3ad4b5bf8c5521da14c1ce1b32ff0a26",
+          "trial_before_sha256": "f876595b0358ad3dd78bf7e902c5b2d01ebe88b08d42f52ac64326ac997c9984",
+          "native_choice_audit_frames": [
+            110,
+            150
           ],
-          "receipt_ids": [
-            "33333333-3333-4333-8333-333333333333",
-            "44444444-4444-4444-8444-444444444444"
-          ],
-          "paid_amounts": [
-            180,
-            180
-          ],
-          "native_max_mana": 1000,
-          "initial_settings": "1:0:1:25:NORMAL:DISABLED",
-          "saved_settings": "1:0:0:26:NORMAL:DISABLED",
-          "responses": [
-            {
-              "case": "apply",
-              "action": "SAVE",
-              "request_sequence": 1,
-              "response_sequence": 1,
-              "request_session": 1,
-              "response_session": 1,
-              "success": true,
-              "message": "Recovery preferences saved.",
-              "selected": 0,
-              "active": 1,
-              "encoded": "1:0:0:25:NORMAL:DISABLED"
-            },
-            {
-              "case": "stale_settings",
-              "action": "SAVE",
-              "request_sequence": 2,
-              "response_sequence": 2,
-              "request_session": 1,
-              "response_session": 1,
-              "success": false,
-              "message": "Settings changed elsewhere. Review the refreshed values.",
-              "selected": 0,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "stale_source",
-              "action": "HOLD",
-              "request_sequence": 3,
-              "response_sequence": 3,
-              "request_session": 1,
-              "response_session": 1,
-              "success": false,
-              "message": "Selected Colossus changed. Review the refreshed roster.",
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "select_first",
-              "action": "SELECT_1",
-              "request_sequence": 4,
-              "response_sequence": 4,
-              "request_session": 1,
-              "response_session": 1,
-              "success": true,
-              "message": "Selected Colossus 1.",
-              "selected": 0,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "select_dormant",
-              "action": "SELECT_2",
-              "request_sequence": 5,
-              "response_sequence": 5,
-              "request_session": 1,
-              "response_session": 1,
-              "success": true,
-              "message": "Selected Colossus 2.",
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "locked_slot",
-              "action": "SELECT_3",
-              "request_sequence": 6,
-              "response_sequence": 6,
-              "request_session": 1,
-              "response_session": 1,
-              "success": false,
-              "message": "That Colossus slot has not been unlocked.",
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "second_ready",
-              "action": "REFRESH",
-              "request_sequence": 1,
-              "response_sequence": 1,
-              "request_session": 2,
-              "response_session": 2,
-              "success": true,
-              "message": "Refreshed.",
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "selected_hold",
-              "action": "HOLD",
-              "request_sequence": 2,
-              "response_sequence": 2,
-              "request_session": 2,
-              "response_session": 2,
-              "success": true,
-              "message": "Order accepted: hold",
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "foreign_barrier",
-              "action": "REFRESH",
-              "request_sequence": 3,
-              "response_sequence": 3,
-              "request_session": 2,
-              "response_session": 2,
-              "success": true,
-              "message": "Refreshed.",
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "replay",
-              "action": "FOLLOW",
-              "request_sequence": 3,
-              "response_sequence": 3,
-              "request_session": 2,
-              "response_session": 2,
-              "success": false,
-              "message": "Request refused: REPLAY",
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "selected_dismiss",
-              "action": "DISMISS",
-              "request_sequence": 4,
-              "response_sequence": 4,
-              "request_session": 2,
-              "response_session": 2,
-              "success": true,
-              "message": "Order accepted: dismiss",
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            },
-            {
-              "case": "no_redirect",
-              "action": "HOLD",
-              "request_sequence": 5,
-              "response_sequence": 5,
-              "request_session": 2,
-              "response_session": 2,
-              "success": false,
-              "message": "Displayed Colossus source changed. Review the refreshed roster.",
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED"
-            }
-          ],
-          "command_opens": 3,
-          "foreign_reply_count": 0,
-          "received_states": [
-            {
-              "session": 1,
-              "sequence": 0,
-              "open": true,
-              "success": true,
-              "selected": 0,
-              "active": 1,
-              "encoded": "1:0:1:25:NORMAL:DISABLED",
-              "message": "Select a Colossus. Recovery settings apply to all."
-            },
-            {
-              "session": 1,
-              "sequence": 1,
-              "open": false,
-              "success": true,
-              "selected": 0,
-              "active": 1,
-              "encoded": "1:0:0:25:NORMAL:DISABLED",
-              "message": "Recovery preferences saved."
-            },
-            {
-              "session": 1,
-              "sequence": 2,
-              "open": false,
-              "success": false,
-              "selected": 0,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Settings changed elsewhere. Review the refreshed values."
-            },
-            {
-              "session": 1,
-              "sequence": 3,
-              "open": false,
-              "success": false,
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Selected Colossus changed. Review the refreshed roster."
-            },
-            {
-              "session": 1,
-              "sequence": 4,
-              "open": false,
-              "success": true,
-              "selected": 0,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Selected Colossus 1."
-            },
-            {
-              "session": 1,
-              "sequence": 5,
-              "open": false,
-              "success": true,
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Selected Colossus 2."
-            },
-            {
-              "session": 1,
-              "sequence": 6,
-              "open": false,
-              "success": false,
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "That Colossus slot has not been unlocked."
-            },
-            {
-              "session": 2,
-              "sequence": 0,
-              "open": true,
-              "success": true,
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Select a Colossus. Recovery settings apply to all."
-            },
-            {
-              "session": 2,
-              "sequence": 1,
-              "open": false,
-              "success": true,
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Refreshed."
-            },
-            {
-              "session": 2,
-              "sequence": 2,
-              "open": false,
-              "success": true,
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Order accepted: hold"
-            },
-            {
-              "session": 2,
-              "sequence": 3,
-              "open": false,
-              "success": true,
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Refreshed."
-            },
-            {
-              "session": 2,
-              "sequence": 3,
-              "open": false,
-              "success": false,
-              "selected": 1,
-              "active": 2,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Request refused: REPLAY"
-            },
-            {
-              "session": 2,
-              "sequence": 4,
-              "open": false,
-              "success": true,
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Order accepted: dismiss"
-            },
-            {
-              "session": 2,
-              "sequence": 5,
-              "open": false,
-              "success": false,
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Displayed Colossus source changed. Review the refreshed roster."
-            },
-            {
-              "session": 3,
-              "sequence": 0,
-              "open": true,
-              "success": true,
-              "selected": 1,
-              "active": 1,
-              "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Select a Colossus. Recovery settings apply to all."
-            }
-          ]
-        },
-        "packet_session": 3
-      },
-      "construct_kind": -2,
-      "source_ability": "sans_gaster_colossus",
-      "viewpoint": "actual production family management screen"
+          "native_reopen_interval_ticks": 40,
+          "ordinary_player_tick_start": 400,
+          "ordinary_player_tick_end": 442,
+          "ordinary_world_frames": 20,
+          "ordinary_first_audit_frame": 120,
+          "ordinary_last_audit_frame": 139,
+          "progression_after_sha256": "c10b42dcf9cc162fdc590b5d7193ddaa3ad4b5bf8c5521da14c1ce1b32ff0a26",
+          "trial_after_sha256": "f876595b0358ad3dd78bf7e902c5b2d01ebe88b08d42f52ac64326ac997c9984"
+        }
+      }
     }
   },
-  "rendered_frames": 400
+  "family_render_audit": {
+    "sans_judgment_trial": [
+      "sans:colossus_body"
+    ]
+  },
+  "family_probe_checks": {
+    "sans_gaster_colossus": [
+      "Synthetic retirement contract observation; not gameplay evidence"
+    ]
+  },
+  "checks": [
+    "prepare explicit old Colossus save and reject native compatibility cast",
+    "send stale Colossus command and real registered menu packet",
+    "actual retired packet arrival preserves native resources and save owners",
+    "send ordered valid owner menu after retired input",
+    "verify retirement hides only the removed player identity",
+    "verify original refinement controls survived retirement",
+    "retired cast and menu attempts preserve exact original native state",
+    "prepare actual native selection and disclosed hostile checkpoint",
+    "choose unearned Soul Warden through actual native screen input",
+    "native preparation choice preserves actual job points and certificate",
+    "close actual preparation controls for ordinary play",
+    "retain original native preparation player clock",
+    "ordinary preparation survives a complete native selection reopen interval",
+    "retain actual preparation interval and reopen owner controls",
+    "return through actual Vessel selection control",
+    "native selection return releases only the presentation deferral",
+    "choose preparation again through actual native Soul Warden input",
+    "second native preparation choice preserves the original pending owner",
+    "enter the actual Hall through Job trial pointer input",
+    "enter actual hostile Judgment session from disclosed checkpoint fixture",
+    "leave actual hostile encounter without earning a certificate and restore setup",
+    "preserve retired compatibility owners through actual saved world",
+    "save and disconnect actual singleplayer session",
+    "world fully disconnected",
+    "reopen saved test world",
+    "saved singleplayer rejoins",
+    "verify retired compatibility owners after actual saved world rejoin"
+  ],
+  "screenshots": {
+    "probe_sans_gaster_colossus_retired_world": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "0ce65eb5157680c13b0e84c2b2ec770271ca3206dedebcc7972ede3e5f818286",
+      "construct_kind": -1,
+      "world_frame": 100,
+      "family_phase": {
+        "role": "retired_player_summon",
+        "owner_uuid": "11111111-1111-4111-8111-111111111111",
+        "request_token": "22222222-2222-4222-8222-222222222222",
+        "native_request_observed": true,
+        "request_tick": 100,
+        "observed_tick": 121,
+        "no_screen_frames": 4,
+        "wire_reply_count": 0,
+        "active_player_summons": 0
+      }
+    },
+    "probe_sans_gaster_colossus_retired_loadout": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "d633c9b1d43ba3cc2bbe0cb81207a5e8ac6ae505d988af8eb10b07adfff3bfdc",
+      "construct_kind": -2,
+      "screen_class": "com.huntersandgates.families.sans.client.SansControlScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 200,
+      "family_screen": {
+        "production_page": "LOADOUT",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "registered_root_ids": [
+          "bone_barrage",
+          "gaster_blaster",
+          "monarch_judgment_domain",
+          "monarch_judgment_manifestation",
+          "sans_absolute_dominion",
+          "sans_absolute_judgment",
+          "sans_authority",
+          "sans_autonomous_bone_manipulation",
+          "sans_battle_trance",
+          "sans_blaster_barrage",
+          "sans_blaster_dome",
+          "sans_blaster_formation",
+          "sans_blaster_shield",
+          "sans_blaster_tunnel",
+          "sans_blaster_wall",
+          "sans_blastermination",
+          "sans_blue_bones",
+          "sans_blue_soul",
+          "sans_bone_armor",
+          "sans_bone_cage",
+          "sans_bone_fortress",
+          "sans_bone_lance",
+          "sans_bone_platform",
+          "sans_bone_prison",
+          "sans_bone_spikes",
+          "sans_bone_storm",
+          "sans_bone_vortex",
+          "sans_bone_wall",
+          "sans_bone_wave",
+          "sans_causality_lock",
+          "sans_chain_shortcut",
+          "sans_concentrated_judgment",
+          "sans_counter_blaster",
+          "sans_crossfire",
+          "sans_dimensional_shortcut",
+          "sans_emergency_shortcut",
+          "sans_final_judgment",
+          "sans_gaster_armageddon",
+          "sans_gaster_constellation",
+          "sans_gravity_reversal",
+          "sans_infinite_corridor",
+          "sans_instinctive_dodge",
+          "sans_judgment_domain",
+          "sans_judgment_rain",
+          "sans_karmic_retribution",
+          "sans_orange_bones",
+          "sans_orbital_blasters",
+          "sans_osteoforge",
+          "sans_phantom_step",
+          "sans_quad_blasters",
+          "sans_shortcut_anchor",
+          "sans_skeletal_cataclysm",
+          "sans_skeletal_reconstruction",
+          "sans_soul_crush",
+          "sans_soul_dominion",
+          "sans_soul_drain",
+          "sans_soul_grip",
+          "sans_soul_immobilization",
+          "sans_soul_impact",
+          "sans_soul_levitation",
+          "sans_soul_marionette",
+          "sans_soul_overdrive",
+          "sans_soul_restoration",
+          "sans_soul_slam",
+          "sans_spatial_exchange",
+          "sans_spatial_prison",
+          "sans_spatial_pursuit",
+          "sans_tracking_blasters",
+          "sans_twin_blasters",
+          "shortcut"
+        ],
+        "widget_labels": [
+          "Loadout",
+          "Blasters",
+          "Automation",
+          "Refinements",
+          "Appearance",
+          "Progression",
+          "Refresh",
+          "Close",
+          "Gaster Blaster",
+          "<",
+          ">",
+          "< slot",
+          "slot >",
+          "Equip 1",
+          "Cast"
+        ],
+        "ordered_owner_menu_received": true,
+        "retired_ability": "sans_gaster_colossus",
+        "retired_menu_opened": false
+      }
+    },
+    "probe_sans_gaster_colossus_retired_refinements": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "dca076455636564da2054631fa2a58d767644607c81efc0b2e1cbc542559bf83",
+      "construct_kind": -2,
+      "screen_class": "com.huntersandgates.families.sans.client.SansControlScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 210,
+      "family_screen": {
+        "production_page": "REFINEMENTS",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "registered_root_ids": [
+          "bone_barrage",
+          "gaster_blaster",
+          "monarch_judgment_domain",
+          "monarch_judgment_manifestation",
+          "sans_absolute_dominion",
+          "sans_absolute_judgment",
+          "sans_authority",
+          "sans_autonomous_bone_manipulation",
+          "sans_battle_trance",
+          "sans_blaster_barrage",
+          "sans_blaster_dome",
+          "sans_blaster_formation",
+          "sans_blaster_shield",
+          "sans_blaster_tunnel",
+          "sans_blaster_wall",
+          "sans_blastermination",
+          "sans_blue_bones",
+          "sans_blue_soul",
+          "sans_bone_armor",
+          "sans_bone_cage",
+          "sans_bone_fortress",
+          "sans_bone_lance",
+          "sans_bone_platform",
+          "sans_bone_prison",
+          "sans_bone_spikes",
+          "sans_bone_storm",
+          "sans_bone_vortex",
+          "sans_bone_wall",
+          "sans_bone_wave",
+          "sans_causality_lock",
+          "sans_chain_shortcut",
+          "sans_concentrated_judgment",
+          "sans_counter_blaster",
+          "sans_crossfire",
+          "sans_dimensional_shortcut",
+          "sans_emergency_shortcut",
+          "sans_final_judgment",
+          "sans_gaster_armageddon",
+          "sans_gaster_constellation",
+          "sans_gravity_reversal",
+          "sans_infinite_corridor",
+          "sans_instinctive_dodge",
+          "sans_judgment_domain",
+          "sans_judgment_rain",
+          "sans_karmic_retribution",
+          "sans_orange_bones",
+          "sans_orbital_blasters",
+          "sans_osteoforge",
+          "sans_phantom_step",
+          "sans_quad_blasters",
+          "sans_shortcut_anchor",
+          "sans_skeletal_cataclysm",
+          "sans_skeletal_reconstruction",
+          "sans_soul_crush",
+          "sans_soul_dominion",
+          "sans_soul_drain",
+          "sans_soul_grip",
+          "sans_soul_immobilization",
+          "sans_soul_impact",
+          "sans_soul_levitation",
+          "sans_soul_marionette",
+          "sans_soul_overdrive",
+          "sans_soul_restoration",
+          "sans_soul_slam",
+          "sans_spatial_exchange",
+          "sans_spatial_prison",
+          "sans_spatial_pursuit",
+          "sans_tracking_blasters",
+          "sans_twin_blasters",
+          "shortcut"
+        ],
+        "widget_labels": [
+          "Loadout",
+          "Blasters",
+          "Automation",
+          "Refinements",
+          "Appearance",
+          "Progression",
+          "Refresh",
+          "Close",
+          "Armor: OFF",
+          "Release refinements",
+          "Orbit volley",
+          "Bone volley",
+          "Legion volley"
+        ],
+        "ordered_owner_menu_received": true,
+        "retired_ability": "sans_gaster_colossus",
+        "retired_menu_opened": false
+      }
+    },
+    "probe_sans_gaster_colossus_retired_hostile_boss": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "02422fde734b4fc89eec503713b541f0776f13f2941dca950dce65df7457c256",
+      "construct_kind": -1,
+      "world_frame": 180,
+      "family_phase": {
+        "role": "hostile_judgment_boss",
+        "owner_uuid": "11111111-1111-4111-8111-111111111111",
+        "boss_uuid": "33333333-3333-4333-8333-333333333333",
+        "native_session_live": true,
+        "render_source": "sans_judgment_trial",
+        "renderer_component": "sans:colossus_body",
+        "audit_frame": 180,
+        "dimension": "huntersgates:judgment_hall",
+        "seeded_checkpoint": 5,
+        "certificate_earned": false
+      }
+    },
+    "probe_sans_gaster_colossus_retired_native_selection": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "86c094edb770099371da9b3ad97cf0a0eabf8c6769e1d5a143e1a06801ca3698",
+      "construct_kind": -2,
+      "screen_class": "net.solocraft.client.gui.system.VesselSelectionScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 220,
+      "family_screen": {
+        "role": "initial_native_selection",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "native_choice_count": 0,
+        "certificate_earned": false,
+        "choice_identity": "huntersgates:soul_warden",
+        "choice_type": "monarch",
+        "choice_visible": true,
+        "choice_active": true
+      }
+    },
+    "probe_sans_gaster_colossus_retired_trial_preparation": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "bdf43230e5fe8c62eef1a33fbab447e5832a8db4385376d9cddfcb1784275944",
+      "construct_kind": -2,
+      "screen_class": "com.huntersandgates.families.sans.client.SansControlScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 230,
+      "family_screen": {
+        "role": "native_selection_preparation",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "native_choice_count": 1,
+        "certificate_earned": false,
+        "production_page": "PROGRESSION",
+        "widget_labels": [
+          "Loadout",
+          "Blasters",
+          "Automation",
+          "Refinements",
+          "Appearance",
+          "Progression",
+          "Refresh",
+          "Close",
+          "Job trial",
+          "Transcendence trial",
+          "Full progress in chat",
+          "Practice job trial",
+          "Practice Transcendence",
+          "Leave trial",
+          "Vessel selection"
+        ]
+      }
+    },
+    "probe_sans_gaster_colossus_retired_native_selection_return": {
+      "source_ability": "sans_gaster_colossus",
+      "sha256": "ecd22345040c7de76d737b09119e8758d4d8627d7e6b3008262bf80f7b25fd2f",
+      "construct_kind": -2,
+      "screen_class": "net.solocraft.client.gui.system.VesselSelectionScreen",
+      "viewpoint": "actual production family management screen",
+      "render_frame": 240,
+      "family_screen": {
+        "role": "returned_native_selection",
+        "native_owner": "11111111-1111-4111-8111-111111111111",
+        "native_choice_count": 1,
+        "certificate_earned": false,
+        "choice_identity": "huntersgates:soul_warden",
+        "choice_type": "monarch",
+        "choice_visible": true,
+        "choice_active": true
+      }
+    }
+  }
 }

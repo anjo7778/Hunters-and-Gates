@@ -73,6 +73,54 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "monarch_shadow_retinue",
+      "family": "necromancy",
+      "name": "Hunter Shadow Monarch Retinue",
+      "summary": "NPC Shadow Monarch: deploy retainers earned from confirmed hostile defeats.",
+      "detail": "Requires an authenticated Society Shadow Monarch and earned Master Necromancy. Up to three individually recorded retainers deploy from a durable roster of six eligible hostile defeats. Reviewed guard, archer, specter and beast bodies share the existing command controller, have finite health and duration, and yield no loot or experience. Native Society fatigue and cooldown must commit before deployment. Native player Ashborn storage remains separate.",
+      "color": "DARK_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "mode": "monarch_shadow",
+          "entity": "minecraft:skeleton",
+          "count": 3,
+          "duration_ticks": 240,
+          "health": 36,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_shadow_manifestation",
+      "family": "necromancy",
+      "name": "Hunter Shadow Monarch Mantle",
+      "summary": "NPC Shadow Monarch: take a finite sovereign mantle while commanding the earned retinue.",
+      "detail": "Requires the exact saved Society Shadow identity, its native world claim and earned Master Necromancy. A temporary mantle adds armor, movement, measured attack strength and resistance through the existing paid native combat path. Losing eligibility or ending the source removes its owned benefits. This NPC adapter grants no System and does not replace a player's upstream Shadow manifestation.",
+      "color": "DARK_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 420,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_shadow",
+          "duration_ticks": 220,
+          "movement_speed": 0.2,
+          "attack_damage": 0.15,
+          "armor": 4,
+          "knockback_resistance": 0.2,
+          "resistance": 1,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

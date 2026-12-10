@@ -113,7 +113,9 @@ class AddonDiagnosticRetentionTests(unittest.TestCase):
             self.source.write_bytes(b'{ "passed": false, "cursor": 342 }\r\n')
             after = evidence.collect(self.root)
         self.assertEqual(after, before)
-        self.assertEqual(after["native_integration"], {"status": "fail", "tests": 1, "failed": 1, "skipped": 0})
+        self.assertEqual(after["native_integration"], {"status": "fail", "tests": 1, "failed": 1, "skipped": 0,
+            "failure_details": [{"test": "fullshop", "classname": "huntersgates:empty", "kind": "failure", "message": "original deadline"}],
+            "failure_details_omitted": 0})
         self.assertEqual(native.read_bytes(), xml)
         self.assertEqual((self.output / "gametest-world/gametest-results.xml").read_bytes(), xml)
         self.assertEqual(self.target.read_bytes(), self.source.read_bytes())

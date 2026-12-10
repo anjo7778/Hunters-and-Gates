@@ -1,0 +1,15 @@
+{
+  "names": [
+    "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+    "remotecuesrespectactualgasterninetysixblockrendererboundary"
+  ],
+  "regex": "^(remotecuescarryactualpaidgeometrytonativeaudienceandexpire|remotecuesrespectactualgasterninetysixblockrendererboundary)$",
+  "arguments": [
+    "python",
+    "/workspace/scratch/91228df107c9/monarch-build-cache/run_gradle.py",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=^(remotecuescarryactualpaidgeometrytonativeaudienceandexpire|remotecuesrespectactualgasterninetysixblockrendererboundary)$",
+    "-PwithoutSociety=true",
+    ":runGameTestServer"
+  ]
+}

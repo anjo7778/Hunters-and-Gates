@@ -73,7 +73,16 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
     @GameTest(template="empty",batch="huntersgates_development_brain_endpoint_handoff",
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
     public static void initiallySelectedWorkEndpointMustFinishAcrossNativeBrainHandoff(GameTestHelper helper)throws Exception{
-        new Work(helper,54,true).start();
+        if(Boolean.getBoolean("huntersgates.developmentEntryNaturalLateSetup")){
+            // Focused diagnostic: wait for an actual native late-day phase.
+            // No clock, original readiness window or gameplay budget changes.
+            helper.startSequence().thenWaitUntil(()->{
+                long phase=Math.floorMod(helper.getLevel().getDayTime(),24_000);
+                long minimum=Math.clamp(Long.getLong("huntersgates.developmentEntryNaturalSetupMinimumTick",0L),0,200_000);
+                helper.assertTrue(helper.getLevel().getGameTime()>=minimum&&phase>=9_000&&phase<10_000,
+                        "Await original native late-day preparation phase and declared diagnostic age");
+            }).thenExecute(()->{try{new Work(helper,54,true).start();}catch(Exception failure){throw new IllegalStateException(failure);}});
+        }else new Work(helper,54,true).start();
     }
     private static final class Work implements AutoCloseable {
         final GameTestHelper helper;
@@ -86,6 +95,11 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         final List<Map<String,Object>> early=new ArrayList<>();
         final ArrayDeque<Map<String,Object>> tail=new ArrayDeque<>();
         final long setupStarted=System.nanoTime();
+        // Passive preparation operands only. The original readiness predicate,
+        // 30-second wall guard, native clocks and 600-tick gameplay stay unchanged.
+        long readinessStartedNanos=-1,readinessInitialGame=-1,readinessInitialDay=-1;
+        long readinessChecks,readinessGame=-1,readinessDay=-1,firstReadyGame=-1;
+        boolean readinessChunks,readinessWorkWindow,readinessAll;
         InfrastructurePlan plan;
         InfrastructureSavedData infrastructure;
         RoadConstructionPlan road;
@@ -171,6 +185,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 present=CityDevelopment.class.getDeclaredMethod("present",ServerLevel.class,Villager.class,BlockPos.class);present.setAccessible(true);
                 observer=TestHunters.unawakened(helper);observer.player.setPos(Vec3.atBottomCenterOf(target.entrance().offset(0,0,-4)));level.addNewPlayer(observer.player);
                 money=state.totalGold();escrow=project.escrow();supplierValue=company.cash()+company.totalWages()+stockValue();inflow=state.externalInflow();outflow=state.externalOutflow();
+                if(initialWorkSelection)CityExternalFlowObservation.begin(state);
             }catch(Exception|Error failure){close();throw failure;}
         }
         private void createPlans() throws ReflectiveOperationException {
@@ -262,10 +277,18 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             return ItemStack.EMPTY;
         }
         void start(){
-            NativeFixtureReadiness.run(helper,"development_entry_delay_"+prefix,
-                    ()->NativeFixtureReadiness.ready(level,chunks,target.groundY()+1)
-                            &&(prefix!=54||Math.floorMod(level.getDayTime(),24_000)>=2_000&&Math.floorMod(level.getDayTime(),24_000)<=8_000),600,
+            readinessStartedNanos=System.nanoTime();readinessInitialGame=level.getGameTime();readinessInitialDay=level.getDayTime();
+            NativeFixtureReadiness.run(helper,"development_entry_delay_"+prefix,this::ready,600,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
+        }
+        private boolean ready(){
+            readinessChunks=NativeFixtureReadiness.ready(level,chunks,target.groundY()+1);
+            readinessGame=level.getGameTime();readinessDay=level.getDayTime();readinessChecks++;
+            long phase=Math.floorMod(readinessDay,24_000);
+            readinessWorkWindow=prefix!=54||phase>=2_000&&phase<=8_000;
+            readinessAll=readinessChunks&&readinessWorkWindow;
+            if(readinessAll&&firstReadyGame<0)firstReadyGame=readinessGame;
+            return readinessAll;
         }
         private void step()throws ReflectiveOperationException{
             if(closed)return;
@@ -344,7 +367,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             helper.assertTrue(state.totalGold()==money&&state.externalInflow()==inflow&&state.externalOutflow()==outflow
                             &&project.escrow()==escrow-(project.cursor()-prefix)
                             &&company.cash()+company.totalWages()+stockValue()==supplierValue+(project.cursor()-prefix),
-                    "Original city funds and supplier value settle only actual attended work, retaining ordinary wages and restock costs");
+                    "Original city funds and supplier value settle only actual attended work, retaining ordinary wages and restock costs; "+financialObservation());
             helper.assertTrue(worker.trip()==null&&worker.destination().isEmpty()&&worker.location().equals(source.id()),
                     "The original supplier anchor keeps this component local without synthetic transport or arrival");
             if(project.cursor()==prefix)return;
@@ -366,6 +389,19 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         private int cargo()throws ReflectiveOperationException{return ((Number)value(project,"cargoCount")).intValue();}
         private int remaining(){int count=0;for(int slot=0;slot<stock.getContainerSize();slot++)count+=stock.getItem(slot).getCount();return count;}
         private long stockValue(){return company.stock().entrySet().stream().mapToLong(e->e.getKey().supplierPrice()*e.getValue()).sum();}
+        private Map<String,Object> financialObservation(){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("initial_money",money);row.put("current_money",state.totalGold());
+            row.put("initial_inflow",inflow);row.put("current_inflow",state.externalInflow());
+            row.put("initial_outflow",outflow);row.put("current_outflow",state.externalOutflow());
+            row.put("initial_escrow",escrow);row.put("current_escrow",project.escrow());
+            row.put("paid_cells",project.cursor()-prefix);row.put("initial_supplier_value",supplierValue);
+            row.put("current_supplier_cash",company.cash());row.put("current_supplier_wages",company.totalWages());
+            row.put("current_supplier_stock_value",stockValue());row.put("native_cycle",CityLifeService.cycle(level.getServer()));
+            row.put("readiness_initial_game",readinessInitialGame);row.put("first_ready_game",firstReadyGame);
+            row.put("original_external_flow_changes",CityExternalFlowObservation.snapshot(state));
+            return row;
+        }
         private void observe(String phase){
             if(body==null)return;
             var row=new LinkedHashMap<String,Object>();row.put("phase",phase);row.put("tick",level.getGameTime());row.put("day_time",level.getDayTime());row.put("entity_tick",body.tickCount);
@@ -391,7 +427,13 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
         private String diagnostics(){
             return NativeFixtureReadiness.describe(level,chunks,target.groundY()+1,setupStarted)+"/prefix="+prefix+"/cursor="+(project==null?-1:project.cursor())
                     +"/body="+(body==null?"absent":body.position())+"/path="+(body==null?"none":pathObservation(body.getNavigation().getPath()))
-                    +"/pickedUp="+pickedUp+"/entrancePath="+sawEntrancePath+"/entranceArrived="+entranceArrived+"/entered="+entered+"/walked="+walked+"/largestStep="+largestStep;
+                    +"/pickedUp="+pickedUp+"/entrancePath="+sawEntrancePath+"/entranceArrived="+entranceArrived+"/entered="+entered+"/walked="+walked+"/largestStep="+largestStep
+                    +(prefix!=54?"":"/readiness_initial_game="+readinessInitialGame+"/readiness_initial_day="+readinessInitialDay
+                            +"/readiness_game="+readinessGame+"/readiness_day="+readinessDay+"/readiness_phase="+Math.floorMod(readinessDay,24_000)
+                            +"/daylight_cycle="+level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DAYLIGHT)
+                            +"/readiness_checks="+readinessChecks+"/readiness_chunks="+readinessChunks+"/readiness_work_window="+readinessWorkWindow
+                            +"/readiness_all="+readinessAll+"/first_ready_game="+firstReadyGame
+                            +"/readiness_wall_ms="+(readinessStartedNanos<0?-1:(System.nanoTime()-readinessStartedNanos)/1_000_000));
         }
         @Override public void close(){
             if(closed)return;closed=true;RuntimeException receiptFailure=null;
@@ -402,6 +444,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 report.put("initial_original_work_selection",initialWorkSelection);
                 if(selectedBeforeBrain!=null)report.put("initial_work_path_at_cleanup",pathObservation(selectedBeforeBrain));
                 report.put("diagnostic",target==null?"setup_not_complete":diagnostics());report.put("total_observations",observations);
+                if(company!=null&&project!=null)report.put("financial_observation",financialObservation());
                 report.put("commissioned_tool_transfer",commissioningCustody==null?Map.of():Map.of(
                         "source",position(stock.getBlockPos()),"retained_barrel",position(commissioningCustody.getBlockPos()),
                         "item",key(commissionedTool.getItem()),"count",commissionedTool.getCount(),
@@ -415,6 +458,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 com.mojang.logging.LogUtils.getLogger().error("Native entry-delay receipt failed",failure);
             }finally{
                 var failures=new ArrayList<Throwable>();
+                CityExternalFlowObservation.end(state);
                 cleanup(failures,()->{if(body!=null)body.discard();});cleanup(failures,()->{if(observer!=null)observer.close();});
                 cleanup(failures,()->{if(roadsInstalled){if(previousRoads==null)activeRoads.remove(level);else activeRoads.put(level,previousRoads);}});
                 cleanup(failures,()->TransportService.stopped(level.getServer()));

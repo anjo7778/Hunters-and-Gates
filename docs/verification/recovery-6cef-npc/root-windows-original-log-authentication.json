@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "root_original_6cef_windows_log_authentication",
+  "source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+  "run": 47374094694,
+  "job": 145184462982,
+  "original_log": {
+    "sha256": "1463045ead179573f8acb2795b7db644510b5ec1765bde00006dc2a3531391de",
+    "bytes": 500745
+  },
+  "records": [
+    {
+      "marker": "HG_NPC_ALTAR_GROUND_ROUTE_OBSERVATION",
+      "values_exact": true,
+      "raw_normalized_equal": true,
+      "actual_raw": {
+        "sha256": "d2301b26fe12d5d3be048fd9f679c8518c683745c6658a220ede37fcabb32039",
+        "bytes": 33326
+      },
+      "recorded_raw_sha256": "719e382fc5ed835076d2a3c24a9a6c8f6ffce4d5ee5da4d0d6e490df39eafb47",
+      "normalization": "CRLF to LF on both pretty-printed decoded job-log JSON strings; not original compact receipt bytes",
+      "normalized_hash": {
+        "sha256": "719e382fc5ed835076d2a3c24a9a6c8f6ffce4d5ee5da4d0d6e490df39eafb47",
+        "bytes": 31933
+      }
+    },
+    {
+      "marker": "HG_NPC_ALTAR_NAVIGATION_OBSERVATION",
+      "values_exact": true,
+      "raw_normalized_equal": true,
+      "actual_raw": {
+        "sha256": "1be1fb0c8775b9f400077a32f76399fb969385dcc2589b352db730b89745fcb7",
+        "bytes": 4033
+      },
+      "recorded_raw_sha256": "a43e765a69b9920c7979d5e6d2d0f6e9e9dd164c0fc700cae177da4c919e212e",
+      "normalization": "CRLF to LF on both pretty-printed decoded job-log JSON strings; not original compact receipt bytes",
+      "normalized_hash": {
+        "sha256": "a43e765a69b9920c7979d5e6d2d0f6e9e9dd164c0fc700cae177da4c919e212e",
+        "bytes": 3870
+      }
+    },
+    {
+      "marker": "HG_NPC_ENTRANT_APPROACH_OBSERVATION",
+      "values_exact": true,
+      "raw_normalized_equal": true,
+      "actual_raw": {
+        "sha256": "d607ec674a6129126d68bfb92c011bf832bc6b5da6215185fb8d44405a1a3a83",
+        "bytes": 1501
+      },
+      "recorded_raw_sha256": "2311f4e07aef1b89c37a1d76ba10400badb8366c04cb8d93c6ba9c1d7fadf368",
+      "normalization": "CRLF to LF on both pretty-printed decoded job-log JSON strings; not original compact receipt bytes",
+      "normalized_hash": {
+        "sha256": "2311f4e07aef1b89c37a1d76ba10400badb8366c04cb8d93c6ba9c1d7fadf368",
+        "bytes": 1444
+      }
+    },
+    {
+      "marker": "HG_NPC_ENTRANT_DETOUR_OBSERVATION",
+      "values_exact": true,
+      "raw_normalized_equal": true,
+      "actual_raw": {
+        "sha256": "f67a2ff9ab2975b9c71923da8ae673289d17dc8987e566acf88301f00d57775d",
+        "bytes": 1620
+      },
+      "recorded_raw_sha256": "8a7113657421e590ec600b7fd61be11cce6c9b7ca271752bfdc3b1145c6c2f03",
+      "normalization": "CRLF to LF on both pretty-printed decoded job-log JSON strings; not original compact receipt bytes",
+      "normalized_hash": {
+        "sha256": "8a7113657421e590ec600b7fd61be11cce6c9b7ca271752bfdc3b1145c6c2f03",
+        "bytes": 1555
+      }
+    },
+    {
+      "marker": "HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY",
+      "values_exact": true,
+      "raw_normalized_equal": true,
+      "actual_raw": {
+        "sha256": "436499161fdaca3fb2cec353443019eb8b2bddf46e09c269c8e9c6a2a5666fe5",
+        "bytes": 3313
+      },
+      "recorded_raw_sha256": "d4b2a7231e223f7747124392de60825f834025101ad5580e8e37ede31d7477cb",
+      "normalization": "CRLF to LF on both pretty-printed decoded job-log JSON strings; not original compact receipt bytes",
+      "normalized_hash": {
+        "sha256": "d4b2a7231e223f7747124392de60825f834025101ad5580e8e37ede31d7477cb",
+        "bytes": 3162
+      }
+    }
+  ],
+  "actual_unit_counts": [
+    {
+      "count": 20,
+      "seconds": "0.134"
+    },
+    {
+      "count": 17,
+      "seconds": "0.014"
+    },
+    {
+      "count": 6,
+      "seconds": "0.008"
+    },
+    {
+      "count": 8,
+      "seconds": "0.011"
+    },
+    {
+      "count": 8,
+      "seconds": "0.000"
+    }
+  ],
+  "original_native_assertion_present": true,
+  "stage": 4,
+  "original_combat_bound": 10000,
+  "post_boss_detour_cadence_executed": false,
+  "local_zip_replay": false,
+  "official_artifact": {
+    "id": 15861088910,
+    "name": "food-credits-native-npc-windows-latest-6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "size_in_bytes": 643999,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15861088910",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15861088910/zip",
+    "expired": false,
+    "created_at": "2026-12-04T16:41:31Z",
+    "expires_at": "2026-12-11T16:41:30Z",
+    "updated_at": "2026-12-04T16:41:31Z",
+    "digest": "sha256:e37a6ab43721b0b82247b81240fcec26b581d4bc33d9a2462f5d77536059b7d7",
+    "workflow_run": {
+      "id": 47374094694,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-npc-detour-native-cadence-20261204",
+      "head_sha": "6cef8686b6941021e3a6d3f0d0c28d046678d771"
+    }
+  },
+  "actual_upload_digest_present": true
+}

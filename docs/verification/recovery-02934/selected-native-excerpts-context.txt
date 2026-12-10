@@ -1,0 +1,191 @@
+# Selected native bytecode excerpts recovered from the conversation
+
+Recovery status: these are selected verbatim javap output spans retained in tool-result text.
+They are NOT the unavailable prior 87,200-byte exact-native-method-excerpts.txt in its entirety.
+Full class hashes and pinned JAR hashes are recorded separately. No native execution occurred.
+
+## SLR DungeonEncounterRuntime.completeInstance — completion cleanup span
+
+     275: aload_1
+     276: invokevirtual #70                 // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.encounters:()Ljava/util/List;
+     279: invokeinterface #35,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     284: astore        6
+     286: aload         6
+     288: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     293: ifeq          415
+     296: aload         6
+     298: invokeinterface #47,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     303: checkcast     #73                 // class net/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState
+     306: astore        7
+     308: getstatic     #110                // Field RETRY_AFTER:Ljava/util/Map;
+     311: aload_1
+     312: aload         7
+     314: invokestatic  #106                // Method retryKey:(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState;)Ljava/lang/String;
+     317: invokeinterface #138,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     322: pop
+     323: getstatic     #448                // Field MISSING_SINCE:Ljava/util/Map;
+     326: aload_1
+     327: aload         7
+     329: invokestatic  #106                // Method retryKey:(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState;)Ljava/lang/String;
+     332: invokeinterface #138,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     337: pop
+     338: aload         4
+     340: ifnull        400
+     343: aload         7
+     345: invokevirtual #445                // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState.trackedMobs:()Ljava/util/Set;
+     348: invokeinterface #736,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     353: astore        8
+     355: aload         8
+     357: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     362: ifeq          400
+     365: aload         8
+     367: invokeinterface #47,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     372: checkcast     #277                // class java/util/UUID
+     375: astore        9
+     377: aload         4
+     379: aload         9
+     381: invokevirtual #737                // Method net/minecraft/server/level/ServerLevel.getEntity:(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;
+     384: ifnull        397
+     387: aload         4
+     389: aload         9
+     391: invokevirtual #737                // Method net/minecraft/server/level/ServerLevel.getEntity:(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;
+     394: invokevirtual #583                // Method net/minecraft/world/entity/Entity.discard:()V
+     397: goto          355
+     400: aload         7
+     402: invokevirtual #740                // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState.clearTrackedMobs:()Z
+     405: pop
+     406: aload         7
+     408: invokevirtual #524                // Method net/solocraft/dungeon/runtime/DungeonInstanceSavedData$EncounterState.markCompleted:()Z
+     411: pop
+     412: goto          286
+
+## slrdungeons DungeonMobEntity.remove — complete method
+
+  public void remove(net.minecraft.world.entity.Entity$RemovalReason);
+    Code:
+       0: aload_1
+       1: getstatic     #830                // Field net/minecraft/world/entity/Entity$RemovalReason.DISCARDED:Lnet/minecraft/world/entity/Entity$RemovalReason;
+       4: if_acmpne     56
+       7: aload_0
+       8: invokevirtual #361                // Method isAlive:()Z
+      11: ifeq          56
+      14: aload_0
+      15: invokevirtual #291                // Method level:()Lnet/minecraft/world/level/Level;
+      18: astore_3
+      19: aload_3
+      20: instanceof    #364                // class net/minecraft/server/level/ServerLevel
+      23: ifeq          56
+      26: aload_3
+      27: checkcast     #364                // class net/minecraft/server/level/ServerLevel
+      30: astore_2
+      31: aload_0
+      32: invokevirtual #543                // Method getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+      35: ldc_w         #836                // String slr_dungeon_encounter
+      38: invokevirtual #838                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+      41: ifeq          56
+      44: aload_2
+      45: getstatic     #841                // Field fr/saruki/slrdungeons/config/SlrGameRules.KEEP_FLOOR:Lnet/minecraft/world/level/GameRules$Key;
+      48: iconst_1
+      49: invokestatic  #847                // Method fr/saruki/slrdungeons/config/SlrGameRules.enabled:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/GameRules$Key;Z)Z
+      52: ifeq          56
+      55: return
+      56: aload_0
+      57: aload_1
+      58: invokespecial #851                // Method net/minecraft/world/entity/monster/Monster.remove:(Lnet/minecraft/world/entity/Entity$RemovalReason;)V
+      61: return
+
+## SlrGameRules KEEP_FLOOR registration — selected initialization span
+
+    1105: ldc_w         #439                // String slrKeepFloorAfterBoss
+    1108: getstatic     #129                // Field net/minecraft/world/level/GameRules$Category.MOBS:Lnet/minecraft/world/level/GameRules$Category;
+    1111: iconst_1
+    1112: invokestatic  #66                 // Method net/minecraft/world/level/GameRules$BooleanValue.create:(Z)Lnet/minecraft/world/level/GameRules$Type;
+    1115: invokestatic  #72                 // Method net/minecraft/world/level/GameRules.register:(Ljava/lang/String;Lnet/minecraft/world/level/GameRules$Category;Lnet/minecraft/world/level/GameRules$Type;)Lnet/minecraft/world/level/GameRules$Key;
+    1118: putstatic     #441                // Field KEEP_FLOOR:Lnet/minecraft/world/level/GameRules$Key;
+
+## Player actual body reach — complete methods
+
+  public boolean canInteractWithEntity(net.minecraft.world.entity.Entity, double);
+    Code:
+       0: aload_1
+       1: invokevirtual #782                // Method net/minecraft/world/entity/Entity.isRemoved:()Z
+       4: ifeq          11
+       7: iconst_0
+       8: goto          20
+      11: aload_0
+      12: aload_1
+      13: invokevirtual #791                // Method net/minecraft/world/entity/Entity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+      16: dload_2
+      17: invokevirtual #2714               // Method canInteractWithEntity:(Lnet/minecraft/world/phys/AABB;D)Z
+      20: ireturn
+
+  public boolean canInteractWithEntity(net.minecraft.world.phys.AABB, double);
+    Code:
+       0: aload_0
+       1: invokevirtual #1957               // Method entityInteractionRange:()D
+       4: dload_2
+       5: dadd
+       6: dstore        4
+       8: aload_1
+       9: aload_0
+      10: invokevirtual #2718               // Method getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+      13: invokevirtual #2721               // Method net/minecraft/world/phys/AABB.distanceToSqr:(Lnet/minecraft/world/phys/Vec3;)D
+      16: dload         4
+      18: dload         4
+      20: dmul
+      21: dcmpg
+      22: ifge          29
+      25: iconst_1
+      26: goto          30
+      29: iconst_0
+      30: ireturn
+
+## Interaction dynamic size update — complete method
+
+  public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #180                // Method net/minecraft/world/entity/Entity.onSyncedDataUpdated:(Lnet/minecraft/network/syncher/EntityDataAccessor;)V
+       5: getstatic     #29                 // Field DATA_HEIGHT_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+       8: aload_1
+       9: invokevirtual #184                // Method net/minecraft/network/syncher/EntityDataAccessor.equals:(Ljava/lang/Object;)Z
+      12: ifne          25
+      15: getstatic     #13                 // Field DATA_WIDTH_ID:Lnet/minecraft/network/syncher/EntityDataAccessor;
+      18: aload_1
+      19: invokevirtual #184                // Method net/minecraft/network/syncher/EntityDataAccessor.equals:(Ljava/lang/Object;)Z
+      22: ifeq          33
+      25: aload_0
+      26: aload_0
+      27: invokevirtual #142                // Method makeBoundingBox:()Lnet/minecraft/world/phys/AABB;
+      30: invokevirtual #146                // Method setBoundingBox:(Lnet/minecraft/world/phys/AABB;)V
+      33: return
+
+## DivineAltars.countsFrom — complete method
+
+  private static boolean countsFrom(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.player.Player, net.minecraft.world.entity.Entity);
+    Code:
+       0: aload_1
+       1: instanceof    #368                // class net/minecraft/server/level/ServerPlayer
+       4: ifeq          43
+       7: aload_1
+       8: checkcast     #368                // class net/minecraft/server/level/ServerPlayer
+      11: astore_3
+      12: aload_3
+      13: invokevirtual #370                // Method net/minecraft/server/level/ServerPlayer.isSpectator:()Z
+      16: ifne          43
+      19: aload_3
+      20: invokevirtual #373                // Method net/minecraft/server/level/ServerPlayer.level:()Lnet/minecraft/world/level/Level;
+      23: aload_0
+      24: if_acmpne     43
+      27: aload_3
+      28: aload_2
+      29: invokevirtual #374                // Method net/minecraft/server/level/ServerPlayer.distanceToSqr:(LEntity;)D
+      32: ldc2_w        #378                // double 36.0d
+      35: dcmpg
+      36: ifgt          43
+      39: iconst_1
+      40: goto          44
+      43: iconst_0
+      44: ireturn
+

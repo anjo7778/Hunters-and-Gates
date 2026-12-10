@@ -24,9 +24,10 @@ public final class JudgmentTrialProgressChecks {
             case SPACE -> {many(a,Kind.SEAL,4);many(a,Kind.SAFE_EVASION,4);if(advanced)many(a,Kind.GUARD,2);}
             case SOUL -> {many(a,Kind.GUARDIAN_DEFEAT,3);many(a,Kind.SOUL_OUTCOME,3);if(advanced)many(a,Kind.CHANNEL_INTERRUPT,1);}
             case BLASTERS -> {
-                many(a,Kind.FORMATION_OUTCOME,3);UUID body=id();
-                for(int i=0;i<3;i++)send(a,Kind.COLOSSUS_OUTCOME,id(),body.toString());
-                for(int i=0;i<20;i++)send(a,Kind.COLOSSUS_SECOND,body,"");many(a,Kind.ROOM_CLEAR,1);
+                many(a,Kind.FORMATION_OUTCOME,3);
+                check(!a.accept(new Witness(a.owner(),a.id(),a.chamber(),Kind.COLOSSUS_OUTCOME,id(),tick,"legacy")));
+                for(int i=0;i<6;i++)send(a,Kind.PERSONAL_OUTCOME,id(),"bone");
+                for(int i=0;i<20;i++)send(a,Kind.PERSONAL_SECOND,a.owner(),"recent_personal_outcome");many(a,Kind.ROOM_CLEAR,1);
             }
             case OSTEOFORGE -> {
                 for(String form:List.of("spear","staff","eclipse"))for(int i=0;i<2;i++)send(a,Kind.WEAPON_HIT,id(),form);

@@ -33,7 +33,7 @@ jobs:
         run: python tools/family_content.py generate --check
       - name: Validate definition and transaction regression tests
         run: python -m unittest discover -s tests -v
-      - name: Boot, tick, save and stop a disposable NeoForge server
+      - name: Boot, tick, save, stop and reopen the same disposable NeoForge world
         run: python tools/compatibility.py --output test-results --accept-eula
       - name: Publish test summary
         if: always()
@@ -57,3 +57,36 @@ jobs:
             test-results/crash-reports/*.txt
           retention-days: 7
           if-no-files-found: warn
+
+  integration-compatibility-acceptance:
+    needs: [compatibility]
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Collect same-attempt compatibility evidence and verify exact checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-compatibility"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-compatibility/jobs.json"
+          python tools/integration_acceptance.py --scope compatibility --jobs "$RUNNER_TEMP/hg-compatibility/jobs.json" --output "$RUNNER_TEMP/hg-compatibility/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: integration-compatibility-acceptance-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-compatibility/receipt.json
+          if-no-files-found: error
+          retention-days: 7

@@ -77,6 +77,9 @@ final class MunicipalRepairProduction {
         finally{state.reconstructionCommit=previous;}
     }
     private static Batch prepareGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product){
+        return prepareGuarded(level,state,source,product,0);
+    }
+    private static Batch prepareGuarded(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String product,int depth){
         if(!station(level,source))return null;
         if(MunicipalWaterSupply.WATER.equals(product)){
             if(!MunicipalWaterSupply.needsBucket(level,state,source))return null;
@@ -92,9 +95,21 @@ final class MunicipalRepairProduction {
             var stack=barrel.getItem(i).copy();before.add(stack);slots.add(describe(stack,spec,output));
         }
         // The procurement owner should collect finished stock first.
-        if(slots.stream().anyMatch(s->s.kind()==RepairProductionPlan.Kind.PRODUCT))return null;
+        if(depth==0&&slots.stream().anyMatch(s->s.kind()==RepairProductionPlan.Kind.PRODUCT))return null;
         var planned=RepairProductionPlan.plan(spec,slots,Math.min(64,result.getMaxStackSize())).orElse(null);
-        if(planned==null)return null;
+        if(planned==null){
+            // Only the new explicit supplier can prepare a bounded ingredient
+            // chain. Every step still consumes actual native stock through its
+            // own installed crafting recipe; missing leaves stay missing.
+            if(!source.municipalOperatingSupplier()||depth>=3)return null;
+            for(var ingredient:spec.ingredients())
+                if(MunicipalRawSupply.count(before,item(ingredient.item()))<ingredient.count()
+                        &&RepairProductionPlan.specification(ingredient.item()).isPresent()){
+                    var next=prepareGuarded(level,state,source,ingredient.item(),depth+1);
+                    if(next!=null)return next;
+                }
+            return null;
+        }
         var after=new ArrayList<ItemStack>();var reserved=new ArrayList<ItemStack>();
         for(int i=0;i<before.size();i++){
             after.add(plannedStack(planned.after().get(i),before.get(i),result));
@@ -190,10 +205,10 @@ final class MunicipalRepairProduction {
         if(demand==null||!workerAtBench(level,state,source,worker))return false;
         var job=demand.job();
         return job.repairCargo==null&&worker.id.equals(job.repairWorker)&&CityRepairProcurement.carriedJob(state,worker)==null
-                &&source.equals(CityRepairProcurement.supplier(level,state))&&source.site().equals(demand.facility().site())
+                &&source.equals(CityRepairProcurement.supplier(level,state,demand))&&source.site().equals(demand.facility().site())
                 &&demand.equals(CityRepairProcurement.destination(level,state,job))
                 &&CityRepairProcurement.needsWork(level,demand)&&!CityRepairProcurement.alreadySupplied(level,state,demand)
-                &&MunicipalRepairSupply.storage(level,state,demand.facility())!=null
+                &&CityRepairProcurement.canReceive(level,state,demand)
                 &&MunicipalRepairSelection.ready(level,demand.facility(),job)
                 &&CityRepairProcurement.payable(state,demand.facility(),state.business(source.id()),demand.item())
                 &&(job.work!=RepairWork.WATER_REFILL||MunicipalWaterSupply.needsBucket(level,state,source));

@@ -1,0 +1,19 @@
+{
+  "source_file": "gradle.log",
+  "source_sha256": "df11d1b10cddf2ad51cd651105f2d37c91daaf95e650652215f1f7ad7b9c6591",
+  "line_ranges_1_based_inclusive": [
+    [
+      5137,
+      5159
+    ],
+    [
+      14704,
+      14724
+    ],
+    [
+      14838,
+      14877
+    ]
+  ],
+  "excerpt_sha256": "6c22eb8e94f3b89616ca0e2905c87782b8236a02e11a3c604668e17f15b724e5"
+}

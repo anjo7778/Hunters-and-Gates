@@ -18,7 +18,7 @@ the exact published build and completed delivery checks.
 ## Start playing
 
 After awakening as a Sans owner, use `/huntersans menu` to open the Sans control
-panel. Its Loadout, Blasters, Automation, Colossus, Appearance and Progression
+panel. Its Loadout, Blasters, Automation, Refinements, Appearance and Progression
 pages show server-observed
 state and use the existing native controls. Loadout shows the actual next-cast
 mana quote, cooldown, equipped slots and lock reason. The optional **Open Sans
@@ -155,8 +155,9 @@ Select a profile, then cast its original learned ability from your normal slot.
 Profile selection itself does not create a source or pay its native entry cost.
 The original finite version remains the default.
 These profile toggles and the **Release refinements** button are on the panel's
-**Colossus** page; the **Colossus management** button opens the separate native
-Colossus controls.
+**Refinements** page. The player-owned Colossus and its management controls are
+retired. Existing save identities remain readable, and new dependent progression
+uses paid personal combat; see the [retirement contract](modern-city-overhaul/MUNICIPAL_SANS_RETIREMENT_RECONCILIATION.md).
 
 | Profile command | Original skill | Sustained behavior |
 |---|---|---|
@@ -194,8 +195,8 @@ only the behavior you want:
 
 Each switch also accepts `off`. Enabling a switch never grants a missing skill,
 qualification, source, resource or cooldown. The shared reserve accepts 0–90
-percent and defaults to 20 percent. Automatic Colossus spending respects both
-this reserve and its separate local reserve, using the higher requirement.
+percent and defaults to 20 percent. The retired Colossus has no recurring
+spending, even when an old save retains its former recovery settings.
 
 ## Osteoforge controls
 

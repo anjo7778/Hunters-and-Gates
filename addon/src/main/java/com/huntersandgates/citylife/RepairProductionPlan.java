@@ -58,6 +58,8 @@ final class RepairProductionPlan {
         String describe(){return ingredients().stream().map(i->i.count()+" "+i.item()).collect(java.util.stream.Collectors.joining(" + "));}
     }
     private static final List<Specification> MIXED=List.of(
+            mixed("furnace",1,Map.of('C',"cobblestone"),"CCC","C.C","CCC"),
+            mixed("oak_slab",6,Map.of('P',"oak_planks"),"PPP"),
             mixed("barrel",1,Map.of('P',"oak_planks",'S',"oak_slab"),"PSP","P.P","PSP"),
             mixed("smoker",1,Map.of('L',"oak_log",'F',"furnace"),".L.","LFL",".L."),
             mixed("lectern",1,Map.of('S',"oak_slab",'B',"bookshelf"),"SSS",".B.",".S."),

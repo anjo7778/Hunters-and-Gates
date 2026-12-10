@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "scope": "Memory recovery of already completed isolated TRAIN diagnostic evidence; unreferenced tree only, no commit, ref, workflow or native execution.",
+  "tested_head": "17801151356457721a21fdf37fe162fc7c46aca2",
+  "tested_tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+  "run_id": 47315092034,
+  "job_id": 144979963526,
+  "original_summary_file": {
+    "bytes": 39376,
+    "sha256": "4d939ffe2040481e5860d59a2f4a7aef1232789f3b06914c0a16a8aa8d542332"
+  },
+  "serialization": "Recovered JSON objects are reserialized from functions.store. These recovery-file bytes are distinct from the original locally serialized JSON bytes; exact Git blob IDs identify this recovery copy.",
+  "retained_in_memory": [
+    "Complete authenticated summary including all journey receipts and coherence counters",
+    "Official terminal run/job/steps and exact source inventory",
+    "Original strict-verifier stdout/stderr and successful exit",
+    "Official original ZIP metadata and authenticated ZIP/result digests",
+    "Five selected original screenshot hashes/paths",
+    "Independent Rain one-line geometry review"
+  ],
+  "local_only_unavailable_during_outage": [
+    {
+      "file": "original result.json",
+      "sha256": "ff3482eab1fbfb9db91974c870d79ffab92a63391ef175821643b42130d13fb9",
+      "reason": "Full bytes were preserved in the local recovery archive, not separately in functions.store."
+    },
+    {
+      "file": "screenshot-authentication.json",
+      "count": 58,
+      "reason": "All58 hashes were independently verified locally and recorded in this file, but only the selected five hash records were retained in the complete summary in functions.store."
+    },
+    {
+      "file": "train-178011-evidence-recovery.tar.gz",
+      "bytes": 1662666,
+      "sha256": "22614b4f2d3de57823d8c05f0929301bb4caa12cd0ca219af67aa01351032d1b",
+      "reason": "Local archive had original result, selected originals, all58 hashes and authentication records; current executor is unavailable."
+    }
+  ],
+  "original_artifact": {
+    "artifact_id": 15837606738,
+    "run_id": 47315092034,
+    "head_sha": "17801151356457721a21fdf37fe162fc7c46aca2",
+    "size_in_bytes": 17966282,
+    "sha256": "d1606032ff12d1546e91bb65e8673afd3bc06813c467341b69e70420da2c7dde",
+    "zip_members": 60,
+    "uncompressed_bytes": 20707020,
+    "path": "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted"
+  },
+  "acceptance_boundary": "Only exact178011 diagnostic is passed. Combined2abc remains22success/6failure; no future-head acceptance carry."
+}

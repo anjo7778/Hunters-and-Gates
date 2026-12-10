@@ -315,6 +315,110 @@ public final class NativeSocietyGrowthGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void explicitBoundedWorldAdoptionPreservesNativeMasteryAndSavedStrength(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var originalPolicy = com.huntersandgates.policy.PowerPolicyServer.policy(server);
+        try (Fixture fixture = fixture(helper)) {
+            var profile = fixture.profile();
+            var carrier = carrier(profile);
+            var legacy = withGrowth(carrier.hg$getGrowth(), new NpcGrowthProfile(E, D, A, X, E, 17));
+            carrier.hg$setGrowth(legacy);
+            HunterProgressionRules.recalculatePower(profile);
+            var legacyTag = NativeGrowthCodec.write(legacy);
+            helper.assertTrue(legacyTag.getInt("schema") == 1
+                            && legacyTag.equals(NativeGrowthCodec.write(NativeGrowthCodec.read(legacyTag))),
+                    "A supported legacy growth record retains its exact encoding until explicit world adoption");
+            long innate = profile.awakeningPower, cap = profile.powerCeiling;
+            long xp = profile.xp;
+            int mastery = profile.level;
+            profile.trainingSessions += 25; // Prior unobserved native history, never new-policy credit.
+            var rules = new com.huntersandgates.monarch.MonarchRules(
+                    com.huntersandgates.monarch.MonarchRules.Mode.PLAYER_EXCLUSIVE, false, 0);
+            var applied = com.huntersandgates.policy.PowerPolicyServer.update(server,
+                    com.huntersandgates.policy.PowerPolicyServer.revision(server), originalPolicy.withMonarchs(rules));
+            helper.assertTrue(applied.status().equals("applied"), "Explicit saved world policy adopts bounded NPC growth");
+            NativeSocietyGrowthBridge.onNativeAward(profile, 1);
+            var adopted = carrier.hg$getGrowth();
+            helper.assertTrue(adopted.bounded() && adopted.growth().equals(legacy.growth())
+                            && adopted.trainingSessions() == profile.trainingSessions
+                            && adopted.sequence() == legacy.sequence() + 25
+                            && profile.awakeningPower == innate && profile.powerCeiling == cap
+                            && profile.level == mastery && profile.xp == xp,
+                    "Adoption checkpoints old history while preserving earned raw power, rank, ceilings and native mastery");
+            for (int session = 0; session < 25; session++) {
+                profile.trainingSessions++;
+                HunterProgressionRules.awardXp(profile, 20);
+            }
+            var trained = carrier.hg$getGrowth();
+            helper.assertTrue(trained.growth().equals(adopted.growth())
+                            && trained.sequence() == adopted.sequence() + 25
+                            && profile.awakeningPower == innate && profile.powerCeiling == cap
+                            && (profile.level > mastery || profile.xp > xp),
+                    "Real native training still earns native mastery while ordinary raw rank stays in its bounded band");
+            var publicLabel = com.huntersandgates.society.NativeSocietyPresentationBridge
+                    .publicProgressionLabel(server, profile.hunterId);
+            helper.assertTrue(!publicLabel.isEmpty() && !publicLabel.contains("Lv.")
+                            && publicLabel.contains(profile.hunterClass),
+                    "Ordinary NPC presentation uses experience and native class instead of a combat level");
+
+            com.huntersandgates.policy.PowerPolicyServer.update(server,
+                    com.huntersandgates.policy.PowerPolicyServer.revision(server),
+                    originalPolicy.withMonarchs(com.huntersandgates.monarch.MonarchRules.legacy()));
+            profile.trainingSessions++;
+            HunterProgressionRules.awardXp(profile, 20);
+            var paused = carrier.hg$getGrowth();
+            helper.assertTrue(paused.bounded() && paused.growth().equals(trained.growth())
+                            && paused.trainingSessions() == profile.trainingSessions,
+                    "Turning off the mode suspends new extension awards without reverting a saved character to rank grinding");
+            com.huntersandgates.policy.PowerPolicyServer.update(server,
+                    com.huntersandgates.policy.PowerPolicyServer.revision(server), originalPolicy.withMonarchs(rules));
+            NativeSocietyGrowthBridge.onNativeAward(profile, 20);
+            helper.assertTrue(paused.equals(carrier.hg$getGrowth()),
+                    "Reenabling and repeated native observations cannot replay the paused activity");
+            var loaded = SocietyHunterProfile.load(profile.save());
+            helper.assertTrue(paused.equals(carrier(loaded).hg$getGrowth())
+                            && loaded.level == profile.level && loaded.xp == profile.xp
+                            && NativeGrowthCodec.write(paused).getInt("schema") == 2,
+                    "The actual native profile save/load preserves the new policy and the separate original mastery owner");
+        } finally {
+            com.huntersandgates.policy.PowerPolicyServer.update(server,
+                    com.huntersandgates.policy.PowerPolicyServer.revision(server), originalPolicy);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void storedMonarchGrowthRequiresGenuineIdentityForPowerAndPublicLevel(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper)) {
+            var profile = fixture.profile();
+            var initial = carrier(profile).hg$getGrowth();
+            var bounded = initial.adoptBounded(profile.trainingSessions, profile.raids, profile.wins);
+            var unverified = bounded.observeBounded(profile.trainingSessions, profile.raids, profile.wins,
+                    6, true, false, "shadow");
+            profile.trainingSessions += 25;
+            unverified = unverified.observeBounded(profile.trainingSessions, profile.raids, profile.wins,
+                    6, true, false, "shadow");
+            carrier(profile).hg$setGrowth(unverified);
+            HunterProgressionRules.recalculatePower(profile);
+            helper.assertTrue(unverified.boundedProgress().monarch().level() == 2
+                            && profile.awakeningPower == unverified.projectedAwakeningPower()
+                            && profile.powerCeiling == unverified.projectedPowerCeiling()
+                            && !com.huntersandgates.society.NativeSocietyPresentationBridge
+                            .publicProgressionLabel(helper.getLevel().getServer(), profile.hunterId).contains("Lv."),
+                    "Stored numeric progress alone cannot confer a Monarch title or power without authenticated native sovereignty");
+            var encoded = NativeGrowthCodec.write(unverified);
+            helper.assertTrue(unverified.equals(NativeGrowthCodec.read(encoded)),
+                    "Bounded human state and earned Monarch progress roundtrip within one native growth extension");
+            var corrupt = encoded.copy();
+            corrupt.getCompound("bounded_progression").putLong("monarch_level", 0);
+            assertQuarantined(helper, profile.save(), corrupt);
+            var mixed = encoded.copy(); mixed.putInt("schema", 1);
+            assertQuarantined(helper, profile.save(), mixed);
+        }
+        helper.succeed();
+    }
+
     private static void assertQuarantined(GameTestHelper helper, CompoundTag nativeSave, Tag malformed) {
         CompoundTag input = nativeSave.copy();
         input.put(NativeGrowthCodec.TAG_KEY, malformed.copy());

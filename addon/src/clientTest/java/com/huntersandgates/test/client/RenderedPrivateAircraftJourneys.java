@@ -74,12 +74,19 @@ public final class RenderedPrivateAircraftJourneys {
     }
 
     public void appendJourneysAndGallery(){
-        for(Aircraft entry:aircraft){
-            appendPurchase(entry);
-            appendCollection(entry,entry.name+(entry==hangar?"":"_parked"),false);
-            if(entry!=hangar)appendFlight(entry);
-            appendStorage(entry,false);
-        }
+        for(Aircraft entry:aircraft)appendJourneyAndGallery(entry);
+        appendCheckpoint();
+    }
+    public void appendHangarJourneyAndGallery(){appendJourneyAndGallery(hangar);}
+    public void appendHelicopterJourneyAndGallery(){appendJourneyAndGallery(helicopter);}
+    public void appendPlaneJourneyAndGallery(){appendJourneyAndGallery(plane);}
+    private void appendJourneyAndGallery(Aircraft entry){
+        appendPurchase(entry);
+        appendCollection(entry,entry.name+(entry==hangar?"":"_parked"),false);
+        if(entry!=hangar)appendFlight(entry);
+        appendStorage(entry,false);
+    }
+    public void appendCheckpoint(){
         h.serverAction("checkpoint the three personally purchased native aircraft",p->{
             require(activeFlight==null&&!p.isPassenger(),"A private aircraft journey remains active at the save boundary");
             var state=TransportService.state(p.server);

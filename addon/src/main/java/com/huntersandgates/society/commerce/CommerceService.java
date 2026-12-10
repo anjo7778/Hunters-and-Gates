@@ -22,7 +22,7 @@ import com.nexshey.huntersociety.combat.HunterCombatRelationManager;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.market.HunterMarketManager;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.ArrayList;
@@ -59,7 +59,7 @@ import net.solocraft.entity.HunterEntity;
 import net.solocraft.guild.GuildSavedData;
 
 /**
- * Real item escrow and native-wallet transactions. Native Society still owns
+ * Real item escrow and saved-authority public currency transactions. Native Society still owns
  * salaries, guild transactions, ordinary markets, progression and population.
  */
 public final class CommerceService {
@@ -97,9 +97,9 @@ public final class CommerceService {
     private static Result openListing(ServerPlayer player,HunterSocietySavedData data,CommerceState state,long reserve,int days,boolean fixed){
         thread(player.server); prune(state);
         if(!player.isAlive()||player.isRemoved()||player.isSpectator())return fail("Return to active play before listing an item.");
-        if (reserve < 1 || reserve > CommerceState.MAX_PRICE || days < 1 || days > 7) return fail("Choose a price of at least 1 gold and a duration of 1–7 society days.");
+        if (reserve < 1 || reserve > CommerceState.MAX_PRICE || days < 1 || days > 7) return fail(money(player.server, "Choose a price of at least 1 Credits and a duration of 1–7 society days."));
         if (state.lots.size() >= CommerceState.MAX_LOTS) return fail("The marketplace warehouse is full. Claim completed lots first.");
-        if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) 
+        if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID()))
                 && (l.status == LotStatus.AUCTION||l.status==LotStatus.FIXED_PRICE)).count() >= 8)
             return fail("You already have eight open marketplace listings.");
         ItemStack held = player.getMainHandItem();
@@ -141,8 +141,8 @@ public final class CommerceService {
         startAuction(lot, reserve, days, cycle);
         if(fixed)lot.status=LotStatus.FIXED_PRICE;
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
-        return ok((fixed?"Fixed-price listing opened.":"Auction opened.")+" The exact held item is in escrow; your native gold wallet is unchanged."
-            +(reviewed!=null?" Suggested regional appraisal: "+regionalSuggestion+" gold (not a guaranteed sale).":""), lot.id);
+        return ok((fixed?"Fixed-price listing opened.":"Auction opened.")+" The exact held item is in escrow; your public currency account is unchanged."
+            +(reviewed!=null?" Suggested regional appraisal: "+regionalSuggestion+money(player.server, " Credits (not a guaranteed sale)."):""), lot.id);
     }
 
     /** Only ordinary, unmodified supply stacks are added to fixed-price listings.
@@ -239,8 +239,8 @@ public final class CommerceService {
         var payable=new Payment(UUID.randomUUID(),seller,expected,"Fixed-price sale: "+trim(lot.title,72));
         if(state.payments.containsKey(payable.id))return fail("Payment identity unavailable; no charge.");
         boolean funded=present!=null&&buyer.equals(Owner.player(present.getUUID()))
-                ?PlayerGuildFunds.balance(present)<=MAX_WALLET&&PlayerGuildFunds.spend(present,expected):spend(server,data,buyer,expected);
-        if(!funded)return fail("Insufficient native gold for the exact price.");
+                ?WorldCredits.balance(present)<=MAX_WALLET&&WorldCredits.spend(present,expected):spend(server,data,buyer,expected);
+        if(!funded)return fail("Insufficient funds in the selected public account for the exact price.");
         state.payments.put(payable.id,payable);
         lot.owner=buyer;lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
         RegionalFreightService.receive(server,lot,freight.regional(),cycle);
@@ -249,7 +249,7 @@ public final class CommerceService {
         if(buyer.kind()==Kind.HUNTER){var profile=data.getHunterProfile(buyer.id());if(profile!=null)profile.marketPurchases++;}
         state.changed();data.setDirty();
         recordCompletedTrade(server,data,seller,buyer);
-        return ok("Purchased for "+expected+" native gold. Claim the original item from the warehouse; the seller has funded proceeds.",lot.id);
+        return ok("Purchased for "+expected+money(server, " Credits. Claim the original item from the warehouse; the seller has funded proceeds."),lot.id);
     }
     public static Result cancelFixedPrice(ServerPlayer seller,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
         thread(seller.server);var lot=state.lot(id);
@@ -555,7 +555,7 @@ public final class CommerceService {
     }
 
     private static Result fundPlayerTransfer(ServerPlayer sender,UUID recipient,HunterSocietySavedData data,CommerceState state,long amount) {
-        if(amount<1||amount>CommerceState.MAX_PRICE||PlayerGuildFunds.balance(sender)>MAX_WALLET)
+        if(amount<1||amount>CommerceState.MAX_PRICE||WorldCredits.balance(sender)>MAX_WALLET)
             return fail("Invalid transfer amount.");
         // Leave capacity for existing auction and service refund obligations.
         if(state.payments.size()>=CommerceState.MAX_PAYMENTS-16)
@@ -564,9 +564,9 @@ public final class CommerceService {
         if(state.payments.containsKey(id))return fail("Retry the transfer.");
         var payment=new Payment(id,Owner.player(recipient),amount,
                 trim("Bank transfer from "+sender.getGameProfile().getName(),96));
-        if(!PlayerGuildFunds.spend(sender,amount))return fail("Insufficient native gold for that transfer.");
+        if(!WorldCredits.spend(sender,amount))return fail("Insufficient funds in the selected public account for that transfer.");
         state.payments.put(id,payment);state.changed();data.setDirty();
-        return ok("Transfer of "+amount+" gold funded in the recipient's native payment escrow.",id);
+        return ok("Transfer of "+amount+money(sender.server, " Credits funded in the recipient's existing payment escrow."),id);
     }
 
     public static Result claimProceeds(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
@@ -577,7 +577,7 @@ public final class CommerceService {
             }
         }
         if (count > 0) { state.changed(); data.setDirty(); }
-        return count > 0 ? ok("Received " + amount + " gold in your native wallet.", null) : fail("No payable proceeds, or your native wallet cannot receive them yet.");
+        return count > 0 ? ok("Received " + amount + money(player.server, " Credits in your Credits account."), null) : fail(money(player.server, "No payable proceeds, or your Credits account cannot receive them yet."));
     }
 
     /** Uses the actual native recipe, ingredients, result components and container remainders. */
@@ -595,7 +595,7 @@ public final class CommerceService {
         thread(player.server);
         if(assay&&(SocietyServices.nativeData(player.server)!=data
                 ||!com.huntersandgates.endgame.PrivateMaterialResearch.canCommission(player,state,recipeId)))
-            return fail("This private assay is already recorded, reserved or unavailable. No original material or gold was taken.");
+            return fail("This private assay is already recorded, reserved or unavailable. No original material or payment was taken.");
         prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId,assay);
         if(!prepared.quote.available())return fail(prepared.quote.message());
         long fee=prepared.quote.fee();int days=prepared.quote.days();
@@ -603,10 +603,10 @@ public final class CommerceService {
         order.profession=profession(player.server,data.getHunterProfile(specialistId));
         order.production=prepared.production;
         if(assay)order.assay=com.huntersandgates.equipment.MaterialAssay.forRecipe(recipeId.toString(),data.getSimulationCycle()).orElseThrow();
-        if(!PlayerGuildFunds.spend(player,fee))return fail("This commission costs "+fee+" gold in labor, plus its ingredients.");
+        if(!WorldCredits.spend(player,fee))return fail("This commission costs "+fee+money(player.server, " Credits in labor, plus its ingredients."));
         for(int slot=0;slot<prepared.used.length;slot++)if(prepared.used[slot]>0)player.getInventory().getItem(slot).shrink(prepared.used[slot]);
         state.orders.put(order.id,order);state.changed();data.setDirty();
-        return ok("Commission accepted: "+fee+" gold, "+days+" completed work days. Materials and fee are in escrow.",order.id);
+        return ok("Commission accepted: "+fee+money(player.server, " Credits, ")+days+" completed work days. Materials and fee are in escrow.",order.id);
     }
 
     public static Quote quoteRecipe(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
@@ -752,7 +752,7 @@ public final class CommerceService {
         Order order=new Order(UUID.randomUUID(),player.getUUID(),specialist,trim(prepared.title,160),prepared.inputs,prepared.outputs,
                 prepared.quote.fee(),prepared.quote.days(),data.getSimulationCycle());
         order.profession=profession(player.server,data.getHunterProfile(specialist));
-        if(!PlayerGuildFunds.spend(player,prepared.quote.fee()))return fail("Commission labor costs "+prepared.quote.fee()+" gold.");
+        if(!WorldCredits.spend(player,prepared.quote.fee()))return fail("Commission labor costs "+prepared.quote.fee()+money(player.server, " Credits."));
         player.getMainHandItem().shrink(1);player.getOffhandItem().shrink(1);
         if(prepared.fuelSlot>=0)player.getInventory().getItem(prepared.fuelSlot).shrink(1);
         state.orders.put(order.id,order);state.changed();data.setDirty();return ok("Materials and labor reserved. Collect the native result after the specialist completes the required work.",order.id);
@@ -794,8 +794,8 @@ public final class CommerceService {
                 PublicityOrder.LABOR_GOLD,PublicityOrder.WORK_DAYS,cycle);
         order.profession="REPORTER";
         order.publicity=spec;
-        if(PlayerGuildFunds.balance(player)>MAX_WALLET||!PlayerGuildFunds.spend(player,order.fee))
-            return fail("Printing labor costs "+order.fee+" gold.");
+        if(WorldCredits.balance(player)>MAX_WALLET||!WorldCredits.spend(player,order.fee))
+            return fail("Printing labor costs "+order.fee+money(player.server, " Credits."));
         held.shrink(1);ink.shrink(1);player.getInventory().setChanged();
         state.orders.put(order.id,order);state.changed();data.setDirty();
         return ok("Print order funded. Collect it through Services after the reporter completes a later society work day.",order.id);
@@ -840,7 +840,7 @@ public final class CommerceService {
                 List.of(encode(item.copy(), player.server), encode(material.copyWithCount(count), player.server)),
                 List.of(encode(repaired, player.server)), fee, 1, data.getSimulationCycle());
         order.profession=profession(player.server,specialist);
-        if (!PlayerGuildFunds.spend(player, fee)) return fail("Repair labor costs " + fee + " gold.");
+        if (!WorldCredits.spend(player, fee)) return fail("Repair labor costs " + fee + money(player.server, " Credits."));
         item.shrink(1); material.shrink(count); state.orders.put(order.id, order); state.changed(); data.setDirty();
         return ok("Repair commissioned. Original components are preserved; only damage is repaired with the supplied material.", order.id);
     }
@@ -854,7 +854,7 @@ public final class CommerceService {
         long daily = managerRate(specialist); long fee = daily * days;
         long cycle = data.getSimulationCycle();
         Contract contract = new Contract(UUID.randomUUID(), ContractKind.MANAGER, customer, specialistId, cycle, cycle + days, fee, 0, daily);
-        if (!PlayerGuildFunds.spend(player, fee)) return fail("The manager contract costs " + fee + " gold.");
+        if (!WorldCredits.spend(player, fee)) return fail("The manager contract costs " + fee + money(player.server, " Credits."));
         state.contracts.put(contract.id, contract); state.changed(); data.setDirty();
         return ok("Manager hired. While available, they collect your payable proceeds and report completed commissions each society day.", contract.id);
     }
@@ -873,7 +873,7 @@ public final class CommerceService {
         Contract contract = new Contract(UUID.randomUUID(), ContractKind.SPONSORSHIP, Owner.player(player.getUUID()), sponsorId,
                 cycle, cycle + 14, funding, applicant.soloGateClears + applicant.partyGateClears, funding);
         sponsor.marketGold -= funding; state.contracts.put(contract.id, contract); state.changed(); data.setDirty();
-        return ok("Sponsorship reserved: " + funding + " gold for your next recorded solo or party gate clear within 14 society days.", contract.id);
+        return ok("Sponsorship reserved: " + funding + money(player.server, " Credits for your next recorded solo or party gate clear within 14 society days."), contract.id);
     }
 
     /** An economic guild funds its commercial sponsorship from its existing native organization treasury. */
@@ -895,7 +895,7 @@ public final class CommerceService {
                 funding,applicant.soloGateClears+applicant.partyGateClears,funding);contract.sponsorGuild=guildId;
         if(!GuildTreasuryManager.spend(guild,funding,data,GuildTreasuryManager.FlowKind.OPERATIONS))return fail("The native organization treasury cannot fund this campaign.");
         state.contracts.put(contract.id,contract);state.changed();data.setDirty();
-        return ok(guild.name+" reserved "+funding+" gold from its native business treasury for your next recorded gate clear within 14 days.",contract.id);
+        return ok(guild.name+" reserved "+funding+money(player.server, " Credits from its native business treasury for your next recorded gate clear within 14 days."),contract.id);
     }
     public static boolean canGuildSponsor(MinecraftServer server,HunterSocietySavedData data,UUID guildId){
         var guild=GuildSavedData.get(server.overworld()).getGuild(guildId);var profile=data.getProfile(guildId);
@@ -913,9 +913,9 @@ public final class CommerceService {
         long premium = 50L * days;
         if (state.insuranceReserve > CommerceState.MAX_PRICE - premium) return fail("The insurer is not accepting more premiums.");
         long cycle=data.getSimulationCycle(); Contract contract=new Contract(UUID.randomUUID(),ContractKind.INSURANCE,customer,null,cycle,cycle+days,0,0,premium*3);
-        if (!PlayerGuildFunds.spend(player,premium)) return fail("The premium is " + premium + " gold.");
+        if (!WorldCredits.spend(player,premium)) return fail("The premium is " + premium + money(player.server, " Credits."));
         state.insuranceReserve += premium; state.contracts.put(contract.id,contract); state.changed(); data.setDirty();
-        return ok("Insurance active. One actual death pays up to " + contract.rate + " gold from the available premium pool; uncovered funds are never created.",contract.id);
+        return ok("Insurance active. One actual death pays up to " + contract.rate + money(player.server, " Credits from the available premium pool; uncovered funds are never created."),contract.id);
     }
 
     /** Hiring never materializes a remote NPC or requires a guild: meet the existing hunter. */
@@ -930,7 +930,7 @@ public final class CommerceService {
                 &&(Objects.equals(c.specialist,guardId)||c.customer.equals(Owner.player(player.getUUID()))))) return fail("The hunter or customer already has a security contract.");
         long rate=securityRate(guard); long fee=rate*days;
         long cycle=data.getSimulationCycle(); Contract contract=new Contract(UUID.randomUUID(),ContractKind.SECURITY,Owner.player(player.getUUID()),guardId,cycle,cycle+days,fee,0,rate);
-        if (!PlayerGuildFunds.spend(player,fee)) return fail("The security retainer is "+fee+" gold.");
+        if (!WorldCredits.spend(player,fee)) return fail("The security retainer is "+fee+money(player.server, " Credits."));
         guard.setOperationalState(HunterOperationalState.SUPPORTING); state.contracts.put(contract.id,contract); state.changed(); data.setDirty();
         return ok("Local security hired. Your guard follows through loaded terrain, protects against attacking monsters and earns pay only for observed duty. They do not teleport or cross gates.",contract.id);
     }
@@ -1296,7 +1296,7 @@ public final class CommerceService {
                 &&!eligibleIndustrialBid(server,data,state,lot,bidder,amount,cycle))
             return fail("Only an eligible specialist with a matching native recipe and budget can buy this material.");
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
-        if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
+        if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + money(server, " Credits."));
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
         var freightCheck=RegionalFreightService.checkBid(server,lot,bidder);
         if(!freightCheck.allowed())return fail("No lawful regional freight route is available for this purchase.");
@@ -1311,7 +1311,7 @@ public final class CommerceService {
         }
         long debit = bidder.equals(lot.bidder) ? amount - lot.bid : amount;
         boolean funded=presentPlayer!=null&&bidder.equals(Owner.player(presentPlayer.getUUID()))
-                ? PlayerGuildFunds.balance(presentPlayer)<=MAX_WALLET&&PlayerGuildFunds.spend(presentPlayer,debit):spend(server,data,bidder,debit);
+                ? WorldCredits.balance(presentPlayer)<=MAX_WALLET&&WorldCredits.spend(presentPlayer,debit):spend(server,data,bidder,debit);
         if (!funded) return fail("Insufficient available native funds for that bid.");
         if (lot.bidder != null && !bidder.equals(lot.bidder)) payment(state, lot.bidder, lot.bid, "Auction outbid refund");
         lot.bidder = bidder; lot.bid = amount; lot.bids++; lot.regionalBid=freightCheck.regional();state.changed(); data.setDirty();
@@ -1994,7 +1994,7 @@ public final class CommerceService {
         if (amount <= 0 || amount > CommerceState.MAX_PRICE) return false;
         if (owner.kind() == Kind.PLAYER) {
             ServerPlayer player = server.getPlayerList().getPlayer(owner.id());
-            return player != null && PlayerGuildFunds.balance(player) <= MAX_WALLET && PlayerGuildFunds.spend(player, amount);
+            return player != null && WorldCredits.balance(player) <= MAX_WALLET && WorldCredits.spend(player, amount);
         }
         if(owner.kind()==Kind.CIVILIAN)return com.huntersandgates.citylife.CityLifeService.spendCivilian(server,owner.id(),amount);
         if(owner.kind()==Kind.GUILD){var guild=GuildSavedData.get(server.overworld()).getGuild(owner.id());return guild!=null&&GuildTreasuryManager.spend(guild,amount,data,GuildTreasuryManager.FlowKind.OPERATIONS);}
@@ -2018,8 +2018,8 @@ public final class CommerceService {
         hunter.marketGold += payment.amount; return true;
     }
     private static boolean deliverPlayer(ServerPlayer player,Payment payment) {
-        return payment.owner.equals(Owner.player(player.getUUID()))&&PlayerGuildFunds.balance(player)<=MAX_WALLET-payment.amount
-                &&PlayerGuildFunds.add(player,payment.amount);
+        return payment.owner.equals(Owner.player(player.getUUID()))&&WorldCredits.balance(player)<=MAX_WALLET-payment.amount
+                &&WorldCredits.add(player,payment.amount);
     }
     private static void payment(CommerceState state, Owner owner, long amount, String reason) {
         if (amount <= 0) return;
@@ -2205,4 +2205,10 @@ public final class CommerceService {
     private static void thread(MinecraftServer server) { if (server == null || !server.isSameThread()) throw new IllegalStateException("Commerce requires the authoritative server thread"); }
     private static Result fail(String text) { return new Result(false,text,null); }
     private static Result ok(String text, UUID id) { return new Result(true,text,id); }
+    /** Format only payment-owned literal fragments before any name or identity is concatenated. */
+    private static String money(net.minecraft.server.MinecraftServer server, String template) {
+        return com.huntersandgates.society.WorldCurrencyLabels.forCurrency(template,
+                com.huntersandgates.currency.WorldCredits.displaysCredits(server));
+    }
+
 }

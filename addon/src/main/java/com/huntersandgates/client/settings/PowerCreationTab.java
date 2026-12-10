@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 public final class PowerCreationTab extends GridLayoutTab {
     public PowerCreationTab(CreateWorldScreen parent) {
         super(Component.literal("Hunters & Gates"));
-        var rows = layout.rowSpacing(10).createRowHelper(1);
+        var rows = layout.rowSpacing(8).createRowHelper(1);
         var font = Minecraft.getInstance().font;
         rows.addChild(new StringWidget(Component.literal("Choose this world's power rules."), font));
         rows.addChild(Button.builder(Component.literal(PowerSettingsClient.ENTRY_LABEL),
@@ -21,5 +21,7 @@ public final class PowerCreationTab extends GridLayoutTab {
             rows.addChild(Button.builder(Component.literal("Original society test settings"),
                     button -> SocietyCreationClient.open(parent)).width(210).build());
         else rows.addChild(new StringWidget(Component.literal("Applied before the first hunters are enrolled."), font));
+        com.huntersandgates.food.client.FoodCreationClient.controls(parent, rows);
+        com.huntersandgates.currency.client.CurrencyCreationClient.controls(parent, rows);
     }
 }

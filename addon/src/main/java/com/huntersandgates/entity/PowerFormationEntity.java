@@ -1,5 +1,8 @@
 package com.huntersandgates.entity;
 
+import com.huntersandgates.destruction.DestructionProfile;
+import com.huntersandgates.destruction.DestructionService;
+import java.nio.charset.StandardCharsets;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.formation.FormationLayout;
@@ -80,6 +83,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private double spacing,range;
     private List<LivingEntity> targets=List.of();
     private final Map<UUID,Integer> damagedAt=new HashMap<>();
+    private final Map<String,Integer> terrainWindows=new HashMap<>();
+    private record TerrainBeam(String channel,int window,List<com.huntersandgates.families.sans.SansCorridorGeometry.Segment> paths,double radius,double power) {}
     private final Map<Integer,List<com.huntersandgates.families.sans.SansCorridorGeometry.Segment>> beamPaths=new HashMap<>();
     private CompoundTag cachedFrame;
     private List<Node> cachedNodes=List.of();
@@ -405,6 +410,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         refinementShots.removeIf(shot->age>=shot.started+shot.charge+shot.duration);
         int[] packed=new int[count*STRIDE],profiles=new int[count],charges=new int[count];
         Map<LivingEntity,List<RefinedShot>> hits=new LinkedHashMap<>();
+        var terrain=new ArrayList<TerrainBeam>();
         var cues=new ArrayList<com.huntersandgates.families.sans.SansRemoteCues.Node>();
         var continuations=new ArrayList<CorridorBeam>();
         boolean routing=bonePattern==null&&com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(owner,lease);
@@ -431,6 +437,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                     if(effects&&!shot.fired){
                         shot.fired=true;
                         if(valid){
+                            terrain.add(new TerrainBeam("refined:"+i,shot.started,paths,Math.max(.35,.3*width),damage*blasters.damageMultiplier(i)/4));
                             level.playSound(null,BlockPos.containing(origin),PowerSounds.FIRE.get(),SoundSource.PLAYERS,.5f,1);
                             for(var target:targets)if(SansBlasterProfiles.observed(owner,target,Math.min(range,nodeRange))
                                     &&com.huntersandgates.families.sans.SansRemoteCues.canAffect(this,target,i)
@@ -458,6 +465,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             float amount=(float)(damage*Arrays.stream(shares).sum());
             if(blasters.aroundHits(owner,target,lease,indices,shares,()->PowerTargets.hit(owner,target,amount,spec,lease)))FormationCombatBudget.hit(owner,target.getUUID());
         }
+        for(var shot:terrain)terrainBeams(owner,shot);
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
         syncCorridorBeams(continuations);
         if(cueDue)com.huntersandgates.families.sans.SansRemoteCues.publish(this,owner.getUUID(),sourceAbility(),appearance(),cues);
@@ -510,6 +518,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             }
         }
         var exposed=new HashSet<UUID>();int[] packed=new int[count*STRIDE];
+        var terrain=new ArrayList<TerrainBeam>();
         boolean volley=controls.offense()&&age<volleyUntil,counter=controls.counters()&&age<counterUntil;
         for(int i=0;i<count;i++){
             var role=roles.get(i);boolean bone=role==JudgmentAllocation.Role.BONE;
@@ -523,6 +532,8 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             Vec3 direction=target==null?initialAim:target.getEyePosition().subtract(origin).normalize();
             boolean active=clear&&age>=charge&&(bone?volley:role==JudgmentAllocation.Role.BLASTER&&(volley||counter));
             Vec3 end=active&&!bone?PowerCombat.blockedEnd(level,this,origin,origin.add(direction.scale(range))):origin;
+            if(active&&!bone&&damageEnabled)terrain.add(new TerrainBeam("autonomy:"+i,volley?volleyUntil:counterUntil,
+                    List.of(new com.huntersandgates.families.sans.SansCorridorGeometry.Segment(origin,end)),.35,damage/Math.max(1,count)));
             if(active&&damageEnabled)for(var victim:targets){
                 if(bone?body.inflate(.4).intersects(victim.getBoundingBox()):victim.getBoundingBox().inflate(.3).clip(origin,end).isPresent())exposed.add(victim.getUUID());
             }
@@ -534,6 +545,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         if(damageEnabled)for(var target:targets)if(exposed.contains(target.getUUID())&&lease.valid(actor)
                 &&NativeHunterAccess.isValidTarget(actor,target)&&FormationCombatBudget.mayHit(actor,target.getUUID())
                 &&PowerCombat.hasLoadedLineOfSight(actor,target)&&PowerTargets.hit(actor,target,damage,spec,lease))FormationCombatBudget.hit(actor,target.getUUID());
+        for(var shot:terrain)terrainBeams(actor,shot);
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);entityData.set(FRAME,frame);
     }
     private void simulateBones(ServerLevel level,LivingEntity actor,boolean damageEnabled){
@@ -670,6 +682,11 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                 var paid=profileExposures.computeIfAbsent(target.getUUID(),key->new BitSet());for(int phase:exposure.getValue().values())paid.set(phase);
             }
         }
+        if(damageEnabled&&!behavior.equals("shield"))for(var entry:beamPaths.entrySet()){
+            int node=entry.getKey(),local=age-FormationLayout.offsetTicks(mode,node,gap)-blasters.chargeTicks(node,charge);
+            terrainBeams(actor,new TerrainBeam("profiled:"+node,local/10,entry.getValue(),Math.max(.35,.3*blasters.width(node)),
+                    damage*blasters.damageMultiplier(node)/Math.max(1,blasters.size())));
+        }
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);frame.putIntArray("profiles",profiles);frame.putIntArray("charges",charges);entityData.set(FRAME,frame);
         syncCorridorBeams(continuations);
     }
@@ -716,9 +733,24 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                     ||!FormationCombatBudget.mayHit(actor,target.getUUID()))continue;
             if(PowerTargets.hit(actor,target,damage,spec,lease)){damagedAt.put(target.getUUID(),age);FormationCombatBudget.hit(actor,target.getUUID());}
         }
+        if(damageEnabled&&!behavior.equals("shield"))for(var entry:beamPaths.entrySet()){
+            int node=entry.getKey(),local=age-FormationLayout.offsetTicks(mode,node,gap)-charge;
+            terrainBeams(actor,new TerrainBeam("ordinary:"+node,local/10,entry.getValue(),.35,damage/Math.max(1,count)));
+        }
         damagedAt.entrySet().removeIf(e->age-e.getValue()>100);
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);entityData.set(FRAME,frame);
         syncCorridorBeams(continuations);
+    }
+    private void terrainBeams(LivingEntity actor,TerrainBeam shot){
+        if(isRemoved()||lease==null||!lease.valid(actor)||PowerOperations.suppressed(actor)
+                ||!PowerCombat.isCurrentSession(actor,session)||Objects.equals(terrainWindows.get(shot.channel()),shot.window()))return;
+        terrainWindows.put(shot.channel(),shot.window());
+        // Entity damage has already resolved. Separate path legs never excavate the gap between portals.
+        for(int i=0;i<shot.paths().size();i++){
+            var path=shot.paths().get(i);
+            var attack=UUID.nameUUIDFromBytes((getUUID()+":"+shot.channel()+":"+shot.window()+":"+i).getBytes(StandardCharsets.UTF_8));
+            DestructionService.beam(actor,attack,path.start(),path.end(),DestructionProfile.BEAM,shot.radius(),shot.power());
+        }
     }
     private List<com.huntersandgates.families.sans.SansCorridorGeometry.Segment> ordinaryPaths(ServerLevel level,LivingEntity actor,Vec3 origin,Vec3 direction,double distance,double radius,boolean routing){
         return routing?com.huntersandgates.families.sans.SansCorridorController.trace(actor,lease,origin,direction,distance,radius,Set.of()).segments()

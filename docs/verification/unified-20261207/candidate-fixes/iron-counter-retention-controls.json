@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "scope": "Five scratch-only synthetic file controls of the exact committed Powers diagnostic-retention step; no Minecraft/Gradle/native execution",
+  "source": "940f58961b2df173ac3bdf8dde508c697dbe35e1",
+  "workflow": ".github/workflows/powers.yml",
+  "workflow_sha256": "dbfc28a4150f884f3936148d3fb134553b9caff52c97ed7eef76f8f82691dfbe",
+  "embedded_step_sha256": "cb7ed3bd99356d837745ca43b7291df93721a015a963ade90280fd7a6c276c28",
+  "positive_preserves_original_bytes": true,
+  "cases": [
+    {
+      "case": "original_bytes",
+      "passed": true,
+      "input_bytes": 379,
+      "input_sha256": "c34c5115389b337a0b1d9e3e30529e6ce93e16fc919a512243102f695a83126a",
+      "copy_exists": true,
+      "copied_bytes_identical": true,
+      "omissions": {}
+    },
+    {
+      "case": "wrong_source",
+      "passed": true,
+      "input_bytes": 379,
+      "input_sha256": "79516ca88a0074e60e44d309c3015d7f1366c02e3f42f7dc426bb796b83af068",
+      "copy_exists": false,
+      "copied_bytes_identical": false,
+      "omissions": {
+        "full-native-iron-self-counter-failure-11111111-1111-4111-8111-111111111111.json": "invalid_source_case_or_bounded_timeline"
+      }
+    },
+    {
+      "case": "over_512k",
+      "passed": true,
+      "input_bytes": 524289,
+      "input_sha256": "0a01e1bfe72fd165d531e9b1a8b4061da16b52a91283d730aa305cba22e2d62c",
+      "copy_exists": false,
+      "copied_bytes_identical": false,
+      "omissions": {
+        "full-native-iron-self-counter-failure-11111111-1111-4111-8111-111111111111.json": "exceeds_writer_524288_byte_bound"
+      }
+    },
+    {
+      "case": "two_candidates",
+      "passed": true,
+      "input_bytes": 379,
+      "input_sha256": "c34c5115389b337a0b1d9e3e30529e6ce93e16fc919a512243102f695a83126a",
+      "copy_exists": false,
+      "copied_bytes_identical": false,
+      "omissions": {
+        "case": "multiple_case_files"
+      }
+    },
+    {
+      "case": "symlink",
+      "passed": true,
+      "input_bytes": 379,
+      "input_sha256": "c34c5115389b337a0b1d9e3e30529e6ce93e16fc919a512243102f695a83126a",
+      "copy_exists": false,
+      "copied_bytes_identical": false,
+      "omissions": {
+        "full-native-iron-self-counter-failure-11111111-1111-4111-8111-111111111111.json": "missing_or_linked"
+      }
+    }
+  ],
+  "synthetic_files_removed": true,
+  "unchanged_focused_native_result_reference": {
+    "record": "iron-counter-unmodified-f1-reproduction-execution.json",
+    "sha256": "90ee5ba04928289a0e5ed56dfaaf22331ebf0dca19b9f3f35cb54e49d2ad7f5e",
+    "source": "2cf7b6c777b0e81e4f6e55aea6bd52ecc4cfe02e",
+    "tree": "f2e3370f5492a6a4428e00f50a17be6ed9cbc8d6",
+    "native_cases": 1,
+    "failures": 0,
+    "result": "pass; hosted failure not reproduced"
+  },
+  "limits": [
+    "Synthetic control files exercise retention only and are not runtime gameplay evidence.",
+    "Original whole-log cap, native assertion/bounds, payments, source behavior and35/12/141 acceptance inventory are unchanged."
+  ]
+}

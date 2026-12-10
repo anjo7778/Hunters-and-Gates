@@ -84,7 +84,10 @@
     "registered_ids": [
       "creation_1",
       "creation_2",
-      "creation_authority"
+      "creation_authority",
+      "monarch_creation_workshop",
+      "monarch_creation_construct",
+      "monarch_creation_manifestation"
     ],
     "authority_eligible": true,
     "fusion_paths": [],

@@ -51,9 +51,11 @@ public final class NpcVehicleTrips {
         Route car=new Route(id,surveyed.origin(),surveyed.destination(),Mode.CAR,surveyed.country(),surveyed.distance(),0,
                 surveyed.duration(),1,surveyed.status(),surveyed.verification(),surveyed.roadEdges());
         if(state.routes().size()>=TransportState.MAX_ROUTES&&state.route(id)==null)return null;
+        if(!state.hasRevisionRoom(3))return null;
         state.register(car);itinerary.add(car);long now=TransportService.clock(server);
-        if(!state.canBook(actor,itinerary,now))return null;
-        UUID trip=UUID.randomUUID();state.book(trip,actor,purpose,itinerary,now,"");
+        UUID trip=UUID.randomUUID();
+        if(!state.hasRevisionRoom(2)||!state.canBook(trip,actor,purpose,itinerary,now,""))return null;
+        state.book(trip,actor,purpose,itinerary,now,"");
         if(!state.reserveOwnedVehicle(actor,trip,vehicle.id()))throw new IllegalStateException("Preflighted owned car reservation changed on the server thread");
         SocietyServices.changed(server);return new TransportService.TripResult(true,"Owned vehicle reserved; walk to its actual parking address, then drive the surveyed route.",trip);
     }

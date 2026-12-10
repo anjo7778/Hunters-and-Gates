@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "kind": "review_only_retained_full_legacy_air_artifact_audit_proposal",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+  "base_tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+  "proposed_tree": "6f3a54f0c856bebb8277f11893d25af482e2ea50",
+  "proposed_branch": "diagnostic/food-credits-full-legacy-air-artifact-audit-20261204",
+  "workflow_path": ".github/workflows/food-credits-full-legacy-air-artifact-audit.yml",
+  "workflow": {
+    "sha": "67144a4eedd678b8f5453e43d46879f44cfdb7dd",
+    "bytes": 32903,
+    "sha256": "342625edefd88a14631da27710016480bc176392be0a2362107f3746d41d4032",
+    "git_blob": "67144a4eedd678b8f5453e43d46879f44cfdb7dd",
+    "sha1": "24ef1b60a211993e02e86d360ea5835c82049f9f"
+  },
+  "decoded_python": {
+    "sha": "feee06d4e98ec2b49b44b061d15e9df314167488",
+    "bytes": 29606,
+    "sha256": "a95000676bb122ba3e8c28c8e048b82a054e959b32a5d00883c201eee7da85a6",
+    "git_blob": "feee06d4e98ec2b49b44b061d15e9df314167488",
+    "sha1": "671a1c90d8358bef78604177c4be8a54de02e75b"
+  },
+  "reference": {
+    "workflow_blob": "163e89d1058ba474a04547d0c52786abf1a9a076",
+    "published_commit": "d119a01af4d8029de8041b76e1893b1d90efacaa",
+    "scope": "Previously reviewed and executed read-only retained legacy artifact auditor."
+  },
+  "exact_original": {
+    "source": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+    "tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+    "run": 47369031619,
+    "attempt": 1,
+    "event": "push",
+    "job": 145166609257,
+    "job_name": "original-legacy-qualification",
+    "branch": "diagnostic/food-credits-full-legacy-air-20261204",
+    "workflow": ".github/workflows/food-credits-full-legacy-air-diagnostic.yml",
+    "workflow_blob": "9f28aa2ff361366dfbddb48180d326089b389445",
+    "artifact": {
+      "id": 15857869678,
+      "name": "food-credits-native-full-legacy-air-deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "bytes": 432081,
+      "sha256": "a8260617a85ba7c9d7cbbf899a7027c7ac35012279d6661e956f811ab45bb56a"
+    },
+    "original_job_conclusion": "failure",
+    "original_native_and_1122_case_gate": "success",
+    "original_strict_wallet_gate": "success",
+    "original_air_summary_gate": "success",
+    "original_arsenal_observer_gate": "failure",
+    "terminal_record_blob": "cb25f8f7019ce7e872ab7a9fcb43fbf1e7f534a1"
+  },
+  "actions": [
+    "Checkout only the exact original deaaea7 source; authenticate its tree and original workflow bytes.",
+    "Require the exact completed push/run/job/attempt and known original successful native/wallet/AIR versus failed Arsenal outcomes.",
+    "Download only original artifact15857869678; require frozen ID/name/size/digest and run/head binding, then verify its actual ZIP bytes.",
+    "Reuse the unchanged signed-redirect credential isolation, bounded download, safe ZIP extraction and original source-step parser.",
+    "Rehash the original diagnostic source inventory against the original checkout and compare the original25 available-artifact pin records and clean8fab upstream receipt. Retain original compiled-hash records with explicit absent-class-byte limitation.",
+    "Authenticate direct versus retained original XML/runtime bytes, original1122 no-failure XML, actual original strict-wallet output hashes/source map, and original AIR raw/16KiB summary.",
+    "Replay only the original failed1132-byte Arsenal Python reader, extracted from the pinned source and written byte-identically as a .py file so the real traceback includes its original assertion line.",
+    "Preserve missing, zero-byte, malformed or wrong-source Arsenal observations as rejected original evidence. Diagnostic inspection follows reader execution and does not accept or repair its schema.",
+    "Copy original wallet/runtime/AIR/Arsenal outputs and original ZIP into separate audit output; emit one bounded summary and at most two bounded raw JSON records."
+  ],
+  "original_reader": {
+    "step": "Require the actual bounded cast-admission observation",
+    "bytes": 1132,
+    "sha256": "e5816bffd4719220b40db8a711fb6949e1781c80a2579aab6e162ff134162904",
+    "git_blob": "f4b02a24bc6ea1e1486073d47fb4c5eed9621e0b",
+    "code_unchanged": true,
+    "expected_original_and_replayed_outcome": "failure",
+    "traceback_source": "The exact original code file, not a rewritten assertion or re-evaluated native call."
+  },
+  "bounds": {
+    "audit_job_minutes": 8,
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "push_only_isolated_branch": true,
+    "cancel_in_progress": false,
+    "network_response_default_bytes": 2097152,
+    "archive_bytes": 33554432,
+    "expanded_zip_bytes": 33554432,
+    "zip_entry_count": 128,
+    "redirect_count": 5,
+    "source_manifest_bytes": 8388608,
+    "native_xml_bytes": 8388608,
+    "runtime_and_original_currency_output_bytes": 1048576,
+    "original_arsenal_receipt_bytes": 65536,
+    "original_air_receipt_bytes": 65536,
+    "original_air_summary_bytes": 16384,
+    "audit_summary_bytes": 65536,
+    "each_original_receipt_log_json_bytes": 65536,
+    "raw_receipt_log_records": 2,
+    "original_reader_subprocess_seconds": 90,
+    "original_zip_retention_days": 14,
+    "scope": "Bounds are not raised from the reviewed download/ZIP security pattern. Original receipt limits remain unchanged; only the failed Arsenal byte reader permits zero length so the unchanged reader can reject it honestly."
+  },
+  "explicitly_not_performed": [
+    "No Gradle, JVM, Minecraft, GameTest or native callback execution.",
+    "No strict-wallet acceptance regeneration, no AIR summary regeneration, and no original artifact/receipt replacement.",
+    "No semantic repair or weakening of the failed observer reader.",
+    "No complete28-source acceptance or release/user-PC claim.",
+    "No independent rehash of unavailable compiled class or dependency JAR bytes.",
+    "No ref/commit/workflow launch or tracked source modification by the proposal author."
+  ],
+  "static_review": {
+    "embedded_python_equals_separate_blob": true,
+    "reused_helpers": [
+      {
+        "name": "need",
+        "identical": true,
+        "sha256": "098b7ab9ef05c6267cec7bb1127e289155ed079b6b4e97dcc21dae0b9f8d9fb3"
+      },
+      {
+        "name": "sha",
+        "identical": true,
+        "sha256": "166ad903d6d1b4f98706f40c535e6a84f4a6268f81640d32bb1d0f02c6857de1"
+      },
+      {
+        "name": "git",
+        "identical": true,
+        "sha256": "9f56a718bb5133d48a4a31b2eb31a562d8e24c4ae1f4c94568cd3316196def7c"
+      },
+      {
+        "name": "request",
+        "identical": true,
+        "sha256": "3ded7f5214f76bafce7ba2a028f2a11f0dff8923d2a98c776eb366072070c829"
+      },
+      {
+        "name": "api",
+        "identical": true,
+        "sha256": "1fa793bf318f6334c84a2b09dc2b6c737b07b837af760424719f5e22fbc9a9f5"
+      },
+      {
+        "name": "download_artifact",
+        "identical": true,
+        "sha256": "1281f251e590302033569d95f75833861a818bd2be6fe5c5fbebe15bf68e8a9b"
+      },
+      {
+        "name": "read_bounded",
+        "identical": true,
+        "sha256": "8e8e73a784db6667d614c08d6329275aba07ace4f9d3735d913dfc047151d208"
+      },
+      {
+        "name": "parse_json",
+        "identical": true,
+        "sha256": "4409dcc2282639045e1f786788da72f41fca880ea2a4762750577c75390e4697"
+      },
+      {
+        "name": "short",
+        "identical": true,
+        "sha256": "c5993ee68b1d479fe172510a34df2f563039ae76c116d80de1f734a890823dad"
+      },
+      {
+        "name": "source_step",
+        "identical": true,
+        "sha256": "d6ecfbef33f89909e4b738dfe743cae1c0760122485f59a0a9cfa6550bedd180"
+      },
+      {
+        "name": "run_verifier",
+        "identical": true,
+        "sha256": "76425995b4c3f253fcedcb03cd4fdf6e4f6fc86eb36a19d7947240364efd361f"
+      }
+    ],
+    "unchanged_zip_extractor": {
+      "identical": true,
+      "sha256": "7efc30782195b3c3aae734f9035dd370923ff5c8fc9013c78fa4d559bcf1c53a"
+    },
+    "source_step_decoder_hashes": {
+      "original_manifest": {
+        "bytes": 3158,
+        "sha256": "c97a6e817fb238555f9ce27025ace13f2d37ab220d34e897bb9e3daf71002cb6",
+        "git_blob": "c500519a829d099b3a76c70e08b27dcec54e0a4d",
+        "sha1": "dea7a4796d14204c4cc53f18cd515d05485e8593"
+      },
+      "original_arsenal": {
+        "bytes": 1132,
+        "sha256": "e5816bffd4719220b40db8a711fb6949e1781c80a2579aab6e162ff134162904",
+        "git_blob": "f4b02a24bc6ea1e1486073d47fb4c5eed9621e0b",
+        "sha1": "612ee83effdb23264e7d057d68b7d785fff7c437"
+      },
+      "original_air": {
+        "bytes": 4863,
+        "sha256": "f10400671b114e8ff5c6355472ba02ee3ad1782b0fc9a3442fa1358e465bc06b",
+        "git_blob": "d032286f8645b3914b7156185ad3d8998b9cd32c",
+        "sha1": "71261bf450ec5761b7337d7ecdce09cf2fbbe733"
+      }
+    },
+    "exact_tree": {
+      "base_commit": "deaaea7b43d20a5cc10f5e7dc3d6082bb354f10b",
+      "base_tree": "fc96aa1b35d974a8873a33cc5c506cc893673f59",
+      "proposed_tree": "6f3a54f0c856bebb8277f11893d25af482e2ea50",
+      "base_non_tree_count": 5902,
+      "proposed_non_tree_count": 5903,
+      "changed": [],
+      "removed": [],
+      "added": [
+        {
+          "path": ".github/workflows/food-credits-full-legacy-air-artifact-audit.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "67144a4eedd678b8f5453e43d46879f44cfdb7dd",
+          "size": 32903,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/67144a4eedd678b8f5453e43d46879f44cfdb7dd"
+        }
+      ],
+      "all_original_source_entries_identical": true
+    },
+    "reference_delta": {
+      "added": 186,
+      "removed": 82
+    },
+    "execution": "No Python, native or workflow execution performed during preparation; static JS exact-byte/hash/JSON/tree comparisons only."
+  }
+}

@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.city.infrastructure.MunicipalPowerFixtures;
+import com.huntersandgates.city.infrastructure.MunicipalPlantFixtures;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.transport.RoadNetworkPlan;
@@ -37,10 +38,20 @@ public final class MunicipalDistrictPowerGameTests {
         helper.assertTrue(plan.allPowerFacilities().stream().map(InfrastructurePlan.Facility::site).distinct().count()==2,
                 "Both reserved cities have separate power groups");
         helper.assertTrue(plan.waterFacilities().equals(primary.stream().filter(InfrastructurePlan.Facility::municipalWaterPilot).toList()),
-                "The original water and development cohort has not expanded");
+                "The original repair and development cohort has not expanded");
+        helper.assertTrue(plan.allWaterFacilities().equals(plan.allPowerFacilities())
+                &&plan.allPowerFacilities().stream().allMatch(InfrastructurePlan.Facility::municipalOperatingUtilities),
+                "Fresh plans enroll both the original and additional sites into operating utility layouts");
+        for(var site:plan.allPowerFacilities().stream().map(InfrastructurePlan.Facility::site).distinct().toList()){
+            var houses=plan.bySite(site).stream().filter(f->f.kind()==FacilityKind.HOUSE).toList();
+            helper.assertTrue(houses.size()==2&&houses.stream().allMatch(f->plan.powerGridAt(site).contains(f)),
+                    "Both original house reservations are connected without discarding their city's service group");
+        }
         for(var endpoint:plan.allPowerFacilities()){
             var group=plan.powerGridAt(endpoint.site());
-            helper.assertTrue(group.contains(endpoint)&&group.size()>=2&&group.size()<=4
+            helper.assertTrue(group.contains(endpoint)&&group.size()>=2
+                    &&group.size()<=(endpoint.municipalOperatingUtilities()?MunicipalPowerFixtures.OPERATING_ENDPOINTS
+                        :endpoint.municipalEssentialPower()?MunicipalPowerFixtures.EXPANDED_ENDPOINTS:4)
                     &&group.stream().allMatch(other->other.site().equals(endpoint.site()))
                     &&group.stream().filter(other->other.kind()==FacilityKind.GOVERNMENT).count()==1,
                     "Each endpoint belongs only to its original country's city");
@@ -48,9 +59,26 @@ public final class MunicipalDistrictPowerGameTests {
                 var p=cell.position();var actual=ModernFacilityTemplates.block(endpoint,p.getX(),p.getY(),p.getZ());
                 helper.assertTrue(actual!=null&&MunicipalPowerFixtures.intact(actual,cell.block()),"Original native feeder/meter cell is in the admitted template: "+p);
             }
-            if(endpoint.municipalDistrictPower())helper.assertTrue(!endpoint.municipalWaterPilot()
+            if(endpoint.municipalDistrictPower())helper.assertTrue(endpoint.municipalWaterPilot()
                     &&!endpoint.municipalProcurementPilot()&&!endpoint.municipalDevelopmentLot(),
-                    "District feed adds no competing water, repair or development owner");
+                    "New district utilities gain water without taking the original procurement or development authority");
+        }
+        helper.assertTrue(districts.stream().anyMatch(f->f.municipalEssentialPower()&&f.kind()==FacilityKind.HOSPITAL)
+                &&districts.stream().anyMatch(f->f.municipalEssentialPower()&&f.kind()==FacilityKind.APARTMENT),
+                "Admitted hospital and apartment are now real district endpoints");
+        for(var source:districts.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).toList()){
+            helper.assertTrue(MunicipalPowerFixtures.cells(source).size()==27&&MunicipalPowerFixtures.unitsPerFeed(source)==8
+                    &&MunicipalPlantFixtures.cells(source).size()==15,
+                    "Operating source requires six paired modules, three actual furnaces and three local substations");
+            var legacy=new InfrastructurePlan.Facility(source.id(),source.site(),source.kind(),source.footprint(),
+                    source.groundY(),source.facing(),InfrastructurePlan.DISTRICT_POWER_TEMPLATE_POLICY,source.rooms());
+            var essential=new InfrastructurePlan.Facility(source.id(),source.site(),source.kind(),source.footprint(),
+                    source.groundY(),source.facing(),InfrastructurePlan.DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY,source.rooms());
+            helper.assertTrue(MunicipalPowerFixtures.cells(legacy).size()==6&&MunicipalPowerFixtures.unitsPerFeed(legacy)==2
+                    &&MunicipalPowerFixtures.cells(essential).size()==12&&MunicipalPowerFixtures.unitsPerFeed(essential)==4
+                    &&MunicipalPowerFixtures.cells(source).containsAll(MunicipalPowerFixtures.cells(essential))
+                    &&MunicipalPlantFixtures.cells(legacy).isEmpty()&&MunicipalPlantFixtures.cells(essential).isEmpty(),
+                    "Both frozen legacy templates retain exactly their original physical cells and ratings");
         }
         var saved=InfrastructureSavedData.create(plan);
         var tag=saved.save(new CompoundTag(),helper.getLevel().registryAccess());

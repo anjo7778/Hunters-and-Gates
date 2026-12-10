@@ -72,6 +72,75 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "monarch_creation_workshop",
+      "family": "creation",
+      "name": "Hunter Sovereign Workshop",
+      "summary": "Sovereign Workshop \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Consumes one owned iron ingot for a finite field repair reserve. Repairs worn equipment without manufacturing items or changing profession payments.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "aura",
+          "mode": "monarch_workshop",
+          "duration_ticks": 200,
+          "pulse_ticks": 20,
+          "radius": 6,
+          "amount": 24
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_creation_construct",
+      "family": "creation",
+      "name": "Hunter Forged Guardian",
+      "summary": "Forged Guardian \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. Consumes two owned iron ingots to build one attackable guardian. Its temporary body and damage use the existing summon owner; no material or loot is returned.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 380,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "summon",
+          "mode": "monarch_creation_guardian",
+          "entity": "minecraft:iron_golem",
+          "count": 1,
+          "health": 48,
+          "damage": 6,
+          "duration_ticks": 240
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_creation_manifestation",
+      "family": "creation",
+      "name": "Hunter Creation Monarch Manifestation",
+      "summary": "Creation Monarch Manifestation \u2014 earned Monarch technique.",
+      "detail": "Requires the authentic Monarch identity and earned Master mastery. Uses native mana or NPC fatigue and cooldowns. A temporary articulated shell reinforces native armor and melee. It creates no equipment copy and preserves the original weapon moveset.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_creation",
+          "duration_ticks": 200,
+          "movement_speed": 0.1,
+          "attack_damage": 0.3,
+          "armor": 10,
+          "knockback_resistance": 0.5,
+          "scale": 1
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

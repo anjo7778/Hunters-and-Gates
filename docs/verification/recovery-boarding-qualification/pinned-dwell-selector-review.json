@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_mtr_dwell_selector_review",
+  "decision": "approved_for_bounded_hosted_static_audit",
+  "base_commit": "d745a30cc0ea316db0f6ebc3a0e4497ad2d6722b",
+  "base_tree": "5b072de43c8af2d402cf16b2a519cc9d0b71ed65",
+  "tree": "f595af1f8b39b750d39eb69f5ec2c7b166e94afb",
+  "base_entries": 5863,
+  "entries": 5863,
+  "changes": [
+    {
+      "path": ".github/workflows/food-credits-mtr-dwell-contract.yml",
+      "prior": "d5ab9873796cd44158c423e7f9f7ba5d44d6f352",
+      "blob": "9095ac15e14b51681dd0d3fc761aa1c9db22e2ef"
+    }
+  ],
+  "removed": [],
+  "workflow": {
+    "bytes": 21942,
+    "sha256": "d74182b9c332d093fa5da964722d656aaa2222698b7f5745b59a4de1b0d697f8",
+    "git_blob": "9095ac15e14b51681dd0d3fc761aa1c9db22e2ef",
+    "sha1": "6d323330cec2bc4ff4633ff8da4b4579f8f87766"
+  },
+  "decoded_python": {
+    "bytes": 19165,
+    "sha256": "7e6a851c5af61e6826361edde2cdb9e5e3ef655e0eb411a538c68a080ae869d9",
+    "git_blob": "75902661110700ac61b3733e7568ae31101dd2fc",
+    "sha1": "a6a4da1a39ae16bbe5b55d8388ba57f4e0c2438d"
+  },
+  "proposal_manifest": {
+    "bytes": 1572,
+    "sha256": "fc30ef38cb06204b4507407f95ed96001641659d63538bf9ac095187f74b8807",
+    "git_blob": "358535aada7ba9db689f56b2ad2ca57c43c840fd",
+    "sha1": "96a03b20ace4dee866b8823b674104501e31d1d4"
+  },
+  "preserved_sections": [
+    {
+      "name": "prefix",
+      "bytes": 8940,
+      "sha256": "26ec294f3d920b8551d16528c823b9f0d13f87015edd52be75b293561a65a0e6",
+      "byte_identical": true
+    },
+    {
+      "name": "direct_calls",
+      "bytes": 613,
+      "sha256": "7a31b48f93fc1f1fb5fa2fdb58659d273e9e45a8de8ebaddb386c5401e1ca99d",
+      "byte_identical": true
+    },
+    {
+      "name": "suffix",
+      "bytes": 5175,
+      "sha256": "f786153a770356419391c82e843264b50bb91d376aea44a805970d42ff6e3653",
+      "byte_identical": true
+    }
+  ],
+  "workflow_outside_program_byte_equivalent": true,
+  "findings": [
+    "The failed broad bidirectional recursive selection is replaced by four mandatory original APIs plus actual lifecycle field writers in the three native owners, with one direct caller/callee edge.",
+    "The existing class inventory and actual bytecode provide all member identities; no guessed lambda or upstream source is introduced.",
+    "Optional whole methods are ranked deterministically by actual native elapsed-dwell/door field writes. Selection keeps the original128-member and256KiB limits rather than increasing them.",
+    "Derived but unselected methods and all methods outside the derived scope carry exact identity/content hashes in the bounded selected-member inventory. The report distinguishes selected/omitted/outside counts.",
+    "The source/pin/download/class/javap prefix, existing direct-call parser and output/source-authentication suffix are byte-identical. Replacing only the decoded run string restores the complete previous workflow object.",
+    "Exact45577/a14538 source authentication, the single ff2b MTR JAR pin, fresh cache, read-only permissions, branch trigger, pinned actions,8-minute job and64KiB summary remain unchanged.",
+    "Full selected method bodies remain within the hashed artifact bound; log-omitted methods are explicit. Authentication does not claim complete lifecycle coverage or identify the historically unrecorded false guard."
+  ],
+  "limits": [
+    "Static text/JSON/hash/tree review only; no Python,javap,Gradle,Minecraft or native execution performed by this review.",
+    "The original d745 failure remains a bounded static-audit selection failure, not a gameplay failure or an acceptance result.",
+    "Root owns publication; Pack owns the single read-only audit's monitoring and interpretation."
+  ],
+  "blockers": []
+}

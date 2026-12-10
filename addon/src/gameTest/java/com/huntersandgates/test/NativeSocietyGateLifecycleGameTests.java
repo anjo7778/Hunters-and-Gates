@@ -39,11 +39,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ForcedChunksSavedData;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.DerivedLevelData;
@@ -51,6 +53,7 @@ import net.minecraft.world.level.storage.LevelStorageSource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.world.chunk.ForcedChunkManager;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -85,6 +88,11 @@ public final class NativeSocietyGateLifecycleGameTests {
     private static final ResourceLocation ANNEX = com.huntersandgates.society.gate.HiddenDungeonService.DUNGEON;
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_d"));
+    // Disposable fresh-test-server scope only: a new server/JVM starts a new allocation sequence.
+    // This is not persistent ownership of a reopened world. Never release a slot while native terrain remains.
+    private static final Map<MinecraftServer, Integer> NEXT_DUNGEON_SITE = new WeakHashMap<>();
+    private static final List<Integer> DUNGEON_SITE_AXIS = List.of(24_000, 23_488, 24_512);
+    private static final int DUNGEON_SITE_LIMIT = 9, DUNGEON_SITE_HALF_SPAN = 160;
 
     @BeforeBatch(batch = DEADLINE)
     public static void prepareDeadlineRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
@@ -140,6 +148,16 @@ public final class NativeSocietyGateLifecycleGameTests {
         Fixture[] current = {null};
         boolean[] closed = {false};
         long started = System.nanoTime();
+        var beforeDeadline = new java.util.concurrent.atomic.AtomicReference<Map<String, ?>>();
+        var failureTrace = new NativeFailureObservation(helper.testInfo.getTestName(), line ->
+                org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line));
+        java.util.function.Consumer<Throwable> observeFailure = failure -> failureTrace.capture(() -> {
+            var facts = new LinkedHashMap<String, Object>(beforeDeadline.get() == null
+                    ? failureFacts(helper, current[0], started) : beforeDeadline.get());
+            facts.put("failure_type", failure == null ? "unknown" : failure.getClass().getName());
+            facts.put("failure_message", failure == null ? "" : String.valueOf(failure.getMessage()));
+            return facts;
+        });
         Runnable close = () -> {
             if (closed[0]) return;
             closed[0] = true;
@@ -148,7 +166,10 @@ public final class NativeSocietyGateLifecycleGameTests {
         helper.testInfo.addListener(new GameTestListener() {
             public void testStructureLoaded(GameTestInfo info) {}
             public void testPassed(GameTestInfo info, GameTestRunner runner) { close.run(); }
-            public void testFailed(GameTestInfo info, GameTestRunner runner) { close.run(); }
+            public void testFailed(GameTestInfo info, GameTestRunner runner) {
+                if (hidden && current[0] != null && !closed[0]) current[0].observeHiddenStall("failure");
+                observeFailure.accept(info.getError()); close.run();
+            }
             public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { close.run(); }
         });
         // Register once: adding callbacks while GameTest iterates them is unsafe.
@@ -166,16 +187,50 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (neighbors) current[0].addYoungGateNeighbors();
                     return;
                 }
+                if (hidden) current[0].observeHiddenProgress();
                 if ((red || hidden) ? current[0].tickDungeon() : current[0].tickDeadline()) {
                     close.run();
                     helper.succeed();
                 }
             } catch (Throwable failure) {
+                observeFailure.accept(failure);
+                if (hidden && current[0] != null && !closed[0]) current[0].observeHiddenStall("exception");
                 try { close.run(); } catch (Throwable cleanupFailure) { failure.addSuppressed(cleanupFailure); }
                 if (failure instanceof RuntimeException runtime) throw runtime;
                 throw new IllegalStateException("Native gate lifecycle fixture failed", failure);
+            } finally {
+                // The runner clears forced chunks before later failure listeners.
+                // Retain the final permitted callback's loaded-only facts, and
+                // emit them only if the original native test actually fails.
+                if (!closed[0] && !helper.testInfo.isDone() && beforeDeadline.get() == null
+                        && helper.getTick() >= helper.testInfo.getTimeoutTicks() - 1L) {
+                    try { beforeDeadline.set(failureFacts(helper, current[0], started)); }
+                    catch (RuntimeException unavailable) {
+                        beforeDeadline.set(Map.of("observation_read_failure", unavailable.getClass().getName()));
+                    }
+                }
             }
         });
+    }
+
+    private static Map<String, ?> failureFacts(GameTestHelper helper, Fixture fixture, long started) {
+        var facts = new LinkedHashMap<String, Object>();
+        facts.put("captured_test_tick", helper.getTick());
+        facts.put("original_timeout_ticks", helper.testInfo.getTimeoutTicks());
+        facts.put("elapsed_wall_ms", (System.nanoTime() - started) / 1_000_000);
+        facts.put("server_tick", helper.getLevel().getServer().getTickCount());
+        facts.put("overworld_clocks", clocks(helper.getLevel()));
+        facts.put("capital_entity_chunks_ready", capitalReady(helper.getLevel()));
+        facts.put("stage", fixture == null ? "preparation" : fixture.stage);
+        if (fixture != null) fixture.failureFacts(facts);
+        return facts;
+    }
+
+    private static Map<String, ?> clocks(ServerLevel level) {
+        return Map.of("game_time", level.getGameTime(), "day_time", level.getDayTime(),
+                "rate_bits", Float.floatToRawIntBits(level.getDayTimePerTick()),
+                "fraction_bits", Float.floatToRawIntBits(level.getDayTimeFraction()),
+                "daylight_cycle", level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT));
     }
 
     static boolean capitalReady(ServerLevel level) {
@@ -216,7 +271,10 @@ public final class NativeSocietyGateLifecycleGameTests {
         ResourceLocation selectedDungeon=DUNGEON;
         double lifetime;
         long tickStarted;
+        BlockPos dungeonSite;
+        int dungeonSiteOrdinal;
         int stage;
+        int hiddenFullDependencies;
         boolean closed;
 
         Fixture(GameTestHelper helper) throws Exception {
@@ -224,6 +282,77 @@ public final class NativeSocietyGateLifecycleGameTests {
             NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
             civic = new NativeSocietyGateRightsGameTests.Fixture(helper);
             overworld = helper.getLevel(); server = overworld.getServer();
+        }
+
+        /** Inspect retained native objects and loaded entity/chunk lookups only.
+         * No SavedData getter, native transition, force ticket or chunk load. */
+        void failureFacts(Map<String, Object> facts) {
+            facts.put("selected_dungeon", selectedDungeon.toString());
+            facts.put("hidden", hidden); facts.put("forced_consumption_fixture", forceNativeConsumption);
+            facts.put("journey_start_game_tick", tickStarted); facts.put("stable_return_after", stableReturnAfter);
+            facts.put("native_clear_counts", List.of(nativeMarkCalls, nativePublications, nativeConsumptions));
+            facts.put("native_bodies_killed", killed.size()); facts.put("cleanup_started", closed);
+            if (gate != null) {
+                facts.put("gate", Map.of("id", gate.getStringUUID(), "removed", gate.isRemoved(),
+                        "loaded_original", overworld.getEntity(gate.getUUID()) == gate, "ticks", gate.tickCount));
+                facts.put("gate_native_instance", gate.getPersistentData().getString("slr_datapack_gate_instance"));
+            }
+            if (hunter != null) {
+                var actor = hunter.player; var tags = actor.getPersistentData();
+                facts.put("actor", Map.of("id", actor.getStringUUID(), "dimension", actor.serverLevel().dimension().location().toString(),
+                        "alive", actor.isAlive(), "removed", actor.isRemoved()));
+                facts.put("actor_position", List.of(actor.getX(), actor.getY(), actor.getZ()));
+                facts.put("actor_native_instance", tags.getString("slr_dungeon_instance"));
+                facts.put("actor_native_gate", tags.getString("dungeon_tag"));
+                facts.put("actor_active_gate", tags.hasUUID("hs_active_gate") ? tags.getUUID("hs_active_gate").toString() : "none");
+                var nativeState = actor.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(null);
+                facts.put("actor_native_state", nativeState == null ? "unavailable"
+                        : Map.of("dungeoning", nativeState.dungeoning, "boss_killed", nativeState.BossKilled));
+            }
+            if (dungeon != null) {
+                facts.put("dungeon_dimension", dungeon.dimension().location().toString());
+                facts.put("dungeon_clocks", clocks(dungeon));
+                int loaded = 0, ticking = 0; var unavailable = new ArrayList<List<Integer>>();
+                int inspected = 0;
+                for (long key : dungeonTickets.keySet()) {
+                    if (inspected++ >= 64) break;
+                    var chunk = new ChunkPos(key);
+                    boolean io = dungeon.areEntitiesLoaded(key);
+                    boolean active = dungeon.isPositionEntityTicking(chunk.getMiddleBlockPosition(80));
+                    if (io) loaded++; if (active) ticking++;
+                    if ((!io || !active) && unavailable.size() < 8) unavailable.add(List.of(chunk.x, chunk.z));
+                }
+                facts.put("dungeon_ticket_readiness", Map.of("total", dungeonTickets.size(), "inspected", Math.min(inspected, 64),
+                        "entity_loaded", loaded, "entity_ticking", ticking, "first_unavailable", unavailable));
+                if (instanceId != null) {
+                    var portals = new ArrayList<Portal12Entity>();
+                    dungeon.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(Portal12Entity.class),
+                            new AABB(23_000, -64, 23_000, 25_000, 400, 25_000),
+                            portal -> instanceId.toString().equals(portal.getPersistentData().getString("slr_dungeon_instance")), portals, 16);
+                    facts.put("loaded_scoped_exits", Map.of("count_capped_16", portals.size(),
+                            "first_ids", portals.stream().limit(4).map(Entity::getStringUUID).toList()));
+                }
+            }
+            facts.put("observed_instance", instanceId == null ? "none" : instanceId.toString());
+            if (observedInstance != null) {
+                facts.put("retained_instance_completed", observedInstance.completed());
+                facts.put("retained_participant", hunter != null && observedInstance.participants().contains(hunter.player.getUUID()));
+                facts.put("encounter_count", observedInstance.encounters().size());
+                int index = 0, bodiesInspected = 0;
+                for (var encounter : observedInstance.encounters()) {
+                    if (index >= 8) break;
+                    int bodyCount = 0, loadedAlive = 0;
+                    for (UUID id : encounter.trackedMobs()) {
+                        if (bodiesInspected >= 16 || dungeon == null) break;
+                        bodiesInspected++; bodyCount++;
+                        var body = dungeon.getEntity(id);
+                        if (body != null && body.isAlive()) loadedAlive++;
+                    }
+                    facts.put("encounter_" + index++, Map.of("key", encounter.key(), "activated", encounter.activated(),
+                            "completed", encounter.completed(), "tracked", encounter.trackedMobs().size(),
+                            "bodies_inspected", bodyCount, "loaded_alive", loadedAlive));
+                }
+            }
         }
 
         void player() throws Exception {
@@ -435,6 +564,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         }
 
         void startDungeon(boolean hidden) throws Exception {
+            selectDungeonSite(); // Cancelled and failed native attempts retain their allocation too.
             this.hidden=hidden;selectedDungeon=hidden?ANNEX:DUNGEON;
             player();
             if(hidden)hunter.state().Player=true; // Native System unlock is fixture setup only.
@@ -460,9 +590,17 @@ public final class NativeSocietyGateLifecycleGameTests {
                     "The native owner validates and binds the actual selected D-rank dungeon");
             // Only choose a disposable fixture site; native entry owns planning,
             // structures, instance IDs, participants, encounters and the exit.
-            gate.getPersistentData().putDouble("tpx", 24_000);
+            gate.getPersistentData().putDouble("tpx", dungeonSite.getX());
             gate.getPersistentData().putDouble("tpy", 80);
-            gate.getPersistentData().putDouble("tpz", 24_000);
+            gate.getPersistentData().putDouble("tpz", dungeonSite.getZ());
+            new NativeFailureObservation(helper.testInfo.getTestName()+"/site/"+dungeonSiteOrdinal,
+                    line->org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->Map.of(
+                    "allocation",Map.of("ordinal",dungeonSiteOrdinal,"limit",DUNGEON_SITE_LIMIT,
+                            "origin",List.of(dungeonSite.getX(),dungeonSite.getY(),dungeonSite.getZ()),
+                            "horizontal_half_span",DUNGEON_SITE_HALF_SPAN,"shell_y_bounds",List.of(79,90),"scope","fresh_test_server_only"),
+                    "native_gate_input",Map.of("gate",gate.getStringUUID(),"dungeon",selectedDungeon.toString(),
+                            "target",List.of(gate.getPersistentData().getDouble("tpx"),gate.getPersistentData().getDouble("tpy"),
+                                    gate.getPersistentData().getDouble("tpz")))));
             helper.assertTrue(overworld.addFreshEntity(gate), "The native gate joins the actual capital entity lookup");
             civic.near(hunter.player, gate);
             nativeGate.mobInteract(hunter.player, InteractionHand.MAIN_HAND);
@@ -479,6 +617,92 @@ public final class NativeSocietyGateLifecycleGameTests {
             tickStarted = overworld.getGameTime();
         }
 
+        private void selectDungeonSite() {
+            helper.assertTrue(server.isSameThread(),"Native dungeon fixture allocation stays on its owning server thread");
+            int next=NEXT_DUNGEON_SITE.getOrDefault(server,0);
+            helper.assertTrue(next<DUNGEON_SITE_LIMIT,"The fresh test server refuses to reuse any of its nine native dungeon sites");
+            NEXT_DUNGEON_SITE.put(server,next+1);dungeonSiteOrdinal=next+1;
+            dungeonSite=new BlockPos(DUNGEON_SITE_AXIS.get(next%3),80,DUNGEON_SITE_AXIS.get(next/3));
+        }
+
+        // Read-only bounded diagnostic for the original full-suite timeout.
+        // No entry retry, clock change, chunk ticket, teleport, spawn or completion.
+        final Set<Long> hiddenObservationTicks = new HashSet<>();
+        void observeHiddenProgress() {
+            long elapsed = overworld.getGameTime() - tickStarted;
+            if ((elapsed == 5 || elapsed == 20 || elapsed == 100 || elapsed == 1000
+                    || elapsed == 10000 || elapsed == 29000) && hiddenObservationTicks.add(elapsed)) {
+                observeHiddenStall("checkpoint");
+            }
+        }
+
+        void observeHiddenStall(String reason) {
+            var log = com.mojang.logging.LogUtils.getLogger();
+            try {
+                if (hunter == null || gate == null || dungeon == null) {
+                    log.info("HG_HIDDEN_STALL reason={} stage={} preparationIncomplete=true", reason, stage);
+                    return;
+                }
+                var actor = hunter.player;
+                var actorData = actor.getPersistentData();
+                var gateData = gate.getPersistentData();
+                log.info("HG_HIDDEN_STALL reason={} stage={} elapsed={} actorWorld={} actorRemoved={} actorPos={} dungeoning={} actorTag={} actorInstance={} entryGeneration={} gate={} gateRemoved={} gatePresent={} gateTicks={} generating={} generated={} gateInstance={}",
+                        reason, stage, overworld.getGameTime() - tickStarted, actor.serverLevel().dimension().location(),
+                        actor.isRemoved(), actor.position(), hunter.state().dungeoning, actorData.getString("dungeon_tag"),
+                        actorData.getString("slr_dungeon_instance"), actorData.getLong("slr_player_entry_generation"),
+                        gate.getUUID(), gate.isRemoved(), overworld.getEntity(gate.getUUID()) == gate, gate.tickCount,
+                        gateData.getBoolean("slr_datapack_gate_generating"),
+                        DatapackDungeonGateHandler.isGenerated((DatapackGateEntity) gate),
+                        gateData.getString("slr_datapack_gate_instance"));
+                if (stage == 3) {
+                    var session = hunter.player.getPersistentData();
+                    log.info("HG_HIDDEN_RETURN_SESSION reason={} activeGate={} entered={} occupied={} marks={} publications={} consumptions={} profileClearsBefore={} profileClearsNow={} queuedOriginal={}",
+                            reason, session.hasUUID("hs_active_gate") ? session.getUUID("hs_active_gate") : null,
+                            session.getBoolean("hs_active_gate_entered"), GateEntryManager.isOccupied(gate),
+                            nativeMarkCalls, nativePublications, nativeConsumptions, nativeProfileClearsBefore,
+                            nativeProfileClears(), net.solocraft.util.GateCompletionTokens.contains(
+                                    SololevelingModVariables.MapVariables.get(overworld).GatesCleared, gate.getStringUUID()));
+                }
+                var registry = DungeonInstanceSavedData.get(dungeon);
+                var newInstances = registry.listInstances().stream()
+                        .filter(value -> !previousInstances.contains(value.id())).limit(4).toList();
+                long entityReady = dungeonTickets.keySet().stream().filter(dungeon::areEntitiesLoaded).count();
+                long ticking = dungeonTickets.keySet().stream()
+                        .filter(key -> dungeon.isPositionEntityTicking(new ChunkPos(key).getMiddleBlockPosition(80))).count();
+                log.info("HG_HIDDEN_STALL_STATE reason={} stage={} newInstancesSample={} tickets={} entityReady={} ticking={} fullDependencies={} killed={} objectiveAccepted={}",
+                        reason, stage, newInstances.stream().map(value -> value.id() + ":" + value.dungeonId()).toList(),
+                        dungeonTickets.size(), entityReady, ticking, hiddenFullDependencies, killed.size(), objectiveAccepted);
+                // Observe only the existing bounded ticket footprint. getChunkNow
+                // neither loads a missing dependency nor makes an entity tick.
+                for (long key : dungeonTickets.keySet().stream().limit(64).toList()) {
+                    ChunkPos chunk = new ChunkPos(key);
+                    int nearbyFull = 0;
+                    for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                        if (dungeon.getChunkSource().getChunkNow(chunk.x + dx, chunk.z + dz) != null) nearbyFull++;
+                    log.info("HG_HIDDEN_STALL_CHUNK reason={} stage={} key={} x={} z={} forcedBefore={} forcedNow={} full={} radiusTwoFull={}/25 entityReady={} entityTicking={}",
+                            reason, stage, key, chunk.x, chunk.z, dungeonTickets.get(key),
+                            dungeon.getForcedChunks().contains(key),
+                            dungeon.getChunkSource().getChunkNow(chunk.x, chunk.z) != null, nearbyFull,
+                            dungeon.areEntitiesLoaded(key), dungeon.isPositionEntityTicking(chunk.getMiddleBlockPosition(80)));
+                }
+                var instance = observedInstance;
+                if (instance == null && newInstances.size() == 1) instance = newInstances.getFirst();
+                if (instance != null) {
+                    for (String id : List.of("r0:outer:guards", "r0:outer:warden", "r0:inner:guards", "r0:inner:keeper")) {
+                        var encounter = instance.encounter(id).orElse(null);
+                        if (encounter == null) continue;
+                        long live = encounter.trackedMobs().stream().map(dungeon::getEntity)
+                                .filter(body -> body instanceof LivingEntity living && living.isAlive()).count();
+                        log.info("HG_HIDDEN_STALL_ENCOUNTER reason={} id={} completed={} tracked={} live={} instanceComplete={}",
+                                reason, id, encounter.completed(), encounter.trackedMobs().size(), live, instance.completed());
+                    }
+                }
+            } catch (RuntimeException observationFailure) {
+                // A failed diagnostic must never replace or hide the original test result.
+                log.warn("HG_HIDDEN_STALL observation failed", observationFailure);
+            }
+        }
+
         boolean tickDungeon() throws Exception {
             if (stage == 0) {
                 if (hunter.player.serverLevel() != dungeon) return false;
@@ -487,6 +711,18 @@ public final class NativeSocietyGateLifecycleGameTests {
                 instanceId = UUID.fromString(id);
                 var instance = DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).orElseThrow();
                 observedInstance = instance;
+                // Blood Catacombs has <=7 rooms of side <=21 with adjacent sockets: its shell fits -127..147 from the anchor.
+                // The annex preset shell fits -1..29 by -1..47. Both remain inside the selected site's +/-160 envelope.
+                helper.assertTrue(!instance.rooms().isEmpty()&&instance.rooms().size()<=7,"The actual native layout fits the reviewed seven-room fixture bound");
+                for(var room:instance.rooms()){
+                    var bounds=room.bounds();
+                    helper.assertTrue(bounds.min().getX()-1>=dungeonSite.getX()-DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.max().getX()+1<=dungeonSite.getX()+DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.min().getZ()-1>=dungeonSite.getZ()-DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.max().getZ()+1<=dungeonSite.getZ()+DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.min().getY()-1>=79&&bounds.max().getY()+1<=90,
+                            "Actual generated room and native protective shell stay inside this fixture's disjoint site; origin="+dungeonSite+", room="+bounds);
+                }
                 helper.assertTrue(hunter.state().dungeoning && instance.participants().contains(hunter.player.getUUID())
                                 && id.equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
                                 && instance.dungeonId().equals(selectedDungeon) && !instance.completed(),
@@ -518,12 +754,17 @@ public final class NativeSocietyGateLifecycleGameTests {
                         "Actual native arrival cannot accept the secret before the first boss falls");
                 }
                 helper.assertTrue(dungeonTickets.size() <= 64, "The native dungeon fixture has a finite, bounded chunk footprint");
+                if (hidden) completeHiddenChunkDependencies();
                 stage = 1;
             }
             var instance = observedInstance;
             if (stage < 3) helper.assertTrue(DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).orElse(null) == instance,
                     "The native entry retains the same authoritative instance until its return");
-            if (dungeonTickets.keySet().stream().anyMatch(key -> !dungeon.areEntitiesLoaded(key)
+            // The real return retires the instance and may stop its chunks ticking.
+            // Keep the original readiness guard until the actual overworld return;
+            // afterward verify the original session, token and stability assertions.
+            if ((stage < 3 || hunter.player.serverLevel() != overworld)
+                    && dungeonTickets.keySet().stream().anyMatch(key -> !dungeon.areEntitiesLoaded(key)
                     || !dungeon.isPositionEntityTicking(new ChunkPos(key).getMiddleBlockPosition(80)))) return false;
             if(stage==1&&hidden){
                 var origin=instance.rooms().getFirst().bounds().min();
@@ -670,8 +911,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                 stage = 3;
             }
             if (stage == 3) {
-                if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")
-                        || !gate.isRemoved()) return false;
+                if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
                 com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_RETURN_AFTER gate={} marks={} publications={} consumptions={} removed={} profileClears={}/{} queued={}",
                         gate.getUUID(), nativeMarkCalls, nativePublications, nativeConsumptions, gate.isRemoved(), nativeProfileClearsBefore, nativeProfileClears(), cleared);
@@ -711,7 +951,8 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 + ", clearsAfterReturn=" + cleared
                                 + ", nativeMarkCalls=" + nativeMarkCalls + ", nativePublications=" + nativePublications
                                 + ", nativeConsumptions=" + nativeConsumptions + ", gateRemoved=" + gate.isRemoved()
-                                + ", nativeProfileClears=" + nativeProfileClearsBefore + "/" + nativeProfileClears());
+                                + ", nativeProfileClears=" + nativeProfileClearsBefore + "/" + nativeProfileClears()
+                                + ", returnState=" + returnState);
                 if (nativeConsumptions == 0) {
                     Entity actualGate = overworld.getEntity(gate.getUUID());
                     if (actualGate == null || actualGate.tickCount % 20 != 0) return false;
@@ -720,7 +961,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                     net.solocraft.procedures.IsGateClearedProcedure.execute(overworld, actualGate);
                     return false; // Observe the original removal on the next real tick.
                 }
-                helper.assertTrue(nativeConsumptions == 1
+                helper.assertTrue(nativeConsumptions == 1 && nativeReturnClearObserved && gate.isRemoved()
                                 && !net.solocraft.util.GateCompletionTokens.contains(SololevelingModVariables.MapVariables.get(overworld).GatesCleared, gate.getStringUUID())
                                 && overworld.getEntity(gate.getUUID()) == null
                                 && (!forceNativeConsumption || attemptedEarlyNativeCleanup),
@@ -801,6 +1042,26 @@ public final class NativeSocietyGateLifecycleGameTests {
             }
         }
 
+        void completeHiddenChunkDependencies() {
+            // Prepare once, after all authored annex markers/start/exit/seal
+            // tickets are collected in stage zero. A forced central FULL chunk
+            // alone can still wait on its native radius-two FULL prerequisites.
+            // Keep the original ticket set and entity-ticking readiness guard;
+            // this adds no forced ticket, entity tick, death or completion.
+            Set<Long> required = new TreeSet<>();
+            for (long key : dungeonTickets.keySet()) {
+                ChunkPos chunk = new ChunkPos(key);
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                    required.add(ChunkPos.asLong(chunk.x + dx, chunk.z + dz));
+            }
+            for (long key : required)
+                dungeon.getChunk(ChunkPos.getX(key), ChunkPos.getZ(key), ChunkStatus.FULL, true);
+            hiddenFullDependencies = required.size();
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_HIDDEN_CHUNK_PREPARATION stage={} tickets={} nativeFullDependencies={} elapsed={}",
+                    stage, dungeonTickets.size(), hiddenFullDependencies, overworld.getGameTime() - tickStarted);
+        }
+
         void booleanRule(ServerLevel level, GameRules.Key<GameRules.BooleanValue> key, boolean value) {
             boolean previous = level.getGameRules().getBoolean(key);
             level.getGameRules().getRule(key).set(value, server);
@@ -835,6 +1096,20 @@ public final class NativeSocietyGateLifecycleGameTests {
             });
             levels.put(DESTINATION, nativeLevel); server.markWorldsDirty();
             NeoForge.EVENT_BUS.post(new LevelEvent.Load(nativeLevel));
+            // MinecraftServer.prepareLevels normally restores these live tickets
+            // after level creation. A saved forced bit alone does not re-add its
+            // loading/ticking ticket when setChunkForced(true) is a no-op.
+            var savedForcedChunks = nativeLevel.getDataStorage().get(ForcedChunksSavedData.factory(), "chunks");
+            if (savedForcedChunks != null) {
+                for (long key : savedForcedChunks.getChunks())
+                    nativeLevel.getChunkSource().updateChunkForced(new ChunkPos(key), true);
+                ForcedChunkManager.reinstatePersistentChunks(nativeLevel, savedForcedChunks);
+            }
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_NATIVE_DUNGEON_LEVEL_RESTORED dimension={} savedForcedChunks={} persistentOwnerRestoration={} sampledKeys={}",
+                    DESTINATION.location(), savedForcedChunks == null ? 0 : savedForcedChunks.getChunks().size(),
+                    savedForcedChunks != null, savedForcedChunks == null ? List.of()
+                            : savedForcedChunks.getChunks().stream().limit(64).toList());
             return nativeLevel;
         }
 

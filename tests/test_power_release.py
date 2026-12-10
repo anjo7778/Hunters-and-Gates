@@ -63,6 +63,24 @@ def make_sized_jar(size, extra=None):
     return make_jar(contents)
 
 
+SLR_COMPAT_PROVIDERS = {
+    "huntersgates.mca_revive.mixins.json": ["mcacrime", "playerrevive"],
+    "huntersgates.mca_population.mixins.json": ["mca", "hunter_society"],
+    "huntersgates.hunterlife.mixins.json": ["hunterbond", "hunter_society"],
+    "huntersgates.slr_aura.mixins.json": ["slr_aura", "sololeveling"],
+}
+
+
+def compatibility_fixture(name):
+    resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+    config = json.loads((resources / name).read_bytes())
+    classes = [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]
+    files = {item.replace(".", "/") + ".class": CLASS for item in classes}
+    files[name] = json.dumps(config)
+    metadata = (METADATA + '\n[[mixins]]\nconfig="' + name + '"\nrequiredMods='
+                + json.dumps(SLR_COMPAT_PROVIDERS[name]) + '\n')
+    return files, metadata, config
+
 class FakeGitHub:
     """In-memory release API: tests never contact GitHub or publish anything."""
     def __init__(self):
@@ -162,19 +180,19 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.package(self.root, self.output, SOURCE)
 
-    def test_exact_24_mib_addon_survives_inspection_and_bundle_roundtrip(self):
-        self.jar = make_sized_jar(24 * 1024 * 1024)
-        self.assertEqual(len(self.jar), 24 * 1024 * 1024)
+    def test_exact_21_mib_addon_survives_inspection_and_bundle_roundtrip(self):
+        self.jar = make_sized_jar(21 * 1024 * 1024)
+        self.assertEqual(len(self.jar), 21 * 1024 * 1024)
         release.inspect_jar(self.jar, VERSION)
         (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
         record, jar, checksums = self.packaged()
         self.assertEqual(jar, self.jar)
-        self.assertEqual(record["size"], 24 * 1024 * 1024)
+        self.assertEqual(record["size"], 21 * 1024 * 1024)
         self.assertEqual(record["sha256"], release.digest(self.jar))
         self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
 
-    def test_empty_and_one_byte_over_24_mib_addons_are_rejected(self):
-        for label, data in (("empty", b""), ("one byte over", make_sized_jar(24 * 1024 * 1024 + 1))):
+    def test_empty_and_one_byte_over_21_mib_addons_are_rejected(self):
+        for label, data in (("empty", b""), ("one byte over", make_sized_jar(21 * 1024 * 1024 + 1))):
             with self.subTest(case=label), self.assertRaisesRegex(release.ReleaseError, "Unexpected addon JAR size"):
                 release.inspect_jar(data, VERSION)
 
@@ -187,7 +205,7 @@ class ReleaseTests(unittest.TestCase):
                     payload.write(chunk)
                 payload.write(b"\0")
         data = stream.getvalue()
-        self.assertLess(len(data), 24 * 1024 * 1024)
+        self.assertLess(len(data), 21 * 1024 * 1024)
         with zipfile.ZipFile(io.BytesIO(data)) as jar:
             self.assertGreater(sum(entry.file_size for entry in jar.infolist()), 100 * 1024 * 1024)
         with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):
@@ -195,7 +213,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_archive_still_rejects_more_than_10000_entries(self):
         data = make_jar({f"assets/huntersgates/count/{index}.txt": b"" for index in range(9999)})
-        self.assertLess(len(data), 24 * 1024 * 1024)
+        self.assertLess(len(data), 21 * 1024 * 1024)
         with zipfile.ZipFile(io.BytesIO(data)) as jar:
             self.assertEqual(len(jar.infolist()), 10001)
         with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):
@@ -301,10 +319,11 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(payload=payload),self.assertRaisesRegex(release.ReleaseError,"battleaxe"):
                 release.inspect_jar(make_jar({name:payload}), VERSION)
 
-    def test_archive_accepts_our_native_society_mixin_configuration(self):
-        name = "huntersgates.society.mixins.json"
-        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
-        release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
+    def test_archive_accepts_our_registered_native_mixin_configurations(self):
+        for name in ("huntersgates.society.mixins.json", "huntersgates.npc-locomotion.mixins.json"):
+            config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+            with self.subTest(name=name):
+                release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
     def test_archive_accepts_exact_production_aircraft_config_without_admitting_other_root_configs(self):
         name = "huntersgates.aircraft.mixins.json"
@@ -327,9 +346,15 @@ class ReleaseTests(unittest.TestCase):
         metadata = (resources / "META-INF/neoforge.mods.toml").read_text().replace("${version}", VERSION)
         files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
         files[release.SLS_MIXIN_CLASS] = CLASS
+        files["com/huntersandgates/food/mixin/FoodExhaustionMixin.class"] = CLASS
+        for name in (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE):
+            files[name] = CLASS
         config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
         for name in [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]:
             files[name.replace(".", "/") + ".class"] = CLASS
+        for name in SLR_COMPAT_PROVIDERS:
+            compatibility_files, _, _ = compatibility_fixture(name)
+            files.update(compatibility_files)
         release.inspect_jar(make_jar(files, metadata), VERSION)
 
     def test_every_bundled_native_mixin_rejects_duplicate_keys_and_class_entries(self):
@@ -337,9 +362,15 @@ class ReleaseTests(unittest.TestCase):
         metadata = (resources / "META-INF/neoforge.mods.toml").read_text(encoding="utf-8").replace("${version}", VERSION)
         files = {path.name: path.read_bytes() for path in resources.glob("*.mixins.json")}
         files[release.SLS_MIXIN_CLASS] = CLASS
+        files["com/huntersandgates/food/mixin/FoodExhaustionMixin.class"] = CLASS
+        for name in (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE):
+            files[name] = CLASS
         lost = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
         for name in [lost["plugin"]] + [lost["package"] + "." + item for item in lost["mixins"]]:
             files[name.replace(".", "/") + ".class"] = CLASS
+        for name in SLR_COMPAT_PROVIDERS:
+            compatibility_files, _, _ = compatibility_fixture(name)
+            files.update(compatibility_files)
         release.inspect_jar(make_jar(files, metadata), VERSION)
         for name in sorted(release.REVIEWED_MIXIN_DECLARATIONS):
             config = json.loads(files[name])
@@ -354,6 +385,60 @@ class ReleaseTests(unittest.TestCase):
                     release.ReleaseError, "Duplicate addon mixin class declaration"):
                 release.inspect_jar(make_jar(dict(files, **{name: json.dumps(config)}), metadata), VERSION)
 
+    def test_slr_compatibility_configs_require_exact_owned_classes_and_metadata(self):
+        for name in SLR_COMPAT_PROVIDERS:
+            files, metadata, _ = compatibility_fixture(name)
+            with self.subTest(config=name):
+                release.inspect_jar(make_jar(files, metadata), VERSION)
+            for missing in files:
+                with self.subTest(config=name, missing=missing), self.assertRaisesRegex(
+                        release.ReleaseError, "SLR compatibility"):
+                    release.inspect_jar(make_jar({key: value for key, value in files.items() if key != missing}, metadata), VERSION)
+            with self.subTest(config=name, missing="metadata"), self.assertRaisesRegex(
+                    release.ReleaseError, "SLR compatibility"):
+                release.inspect_jar(make_jar(files, METADATA), VERSION)
+
+    def test_slr_compatibility_configs_reject_changed_hooks_plugins_and_injector_types(self):
+        for name in SLR_COMPAT_PROVIDERS:
+            files, metadata, config = compatibility_fixture(name)
+            changes = (dict(config, required=False), dict(config, required=1),
+                       dict(config, plugin=config["plugin"] + "Other"),
+                       dict(config, mixins=config["mixins"] + ["UnreviewedMixin"]),
+                       dict(config, client=["UnreviewedClientMixin"]),
+                       dict(config, injectors={"defaultRequire": 0}),
+                       dict(config, injectors={"defaultRequire": True}),
+                       {key: value for key, value in config.items() if key != "injectors"})
+            for changed in changes:
+                with self.subTest(config=name, changed=changed), self.assertRaisesRegex(
+                        release.ReleaseError, "SLR compatibility"):
+                    release.inspect_jar(make_jar(dict(files, **{name: json.dumps(changed)}), metadata), VERSION)
+
+    def test_slr_compatibility_configs_reject_changed_or_duplicate_provider_conditions(self):
+        for name, providers in SLR_COMPAT_PROVIDERS.items():
+            files, metadata, _ = compatibility_fixture(name)
+            conditions = ([], providers[:1], providers + ["unexpected"], providers + providers[:1],
+                          ["unexpected", providers[1]], providers[0])
+            for changed in conditions:
+                altered = metadata.replace(json.dumps(providers), json.dumps(changed))
+                with self.subTest(config=name, providers=changed), self.assertRaisesRegex(
+                        release.ReleaseError, "Unexpected or duplicate addon mixin declaration"):
+                    release.inspect_jar(make_jar(files, altered), VERSION)
+            with self.subTest(config=name, duplicate=True), self.assertRaisesRegex(
+                    release.ReleaseError, "Unexpected or duplicate addon mixin declaration"):
+                release.inspect_jar(make_jar(files, metadata + metadata[len(METADATA):]), VERSION)
+
+    def test_slr_compatibility_configs_reject_duplicate_json_keys_and_unreviewed_root_paths(self):
+        for name in SLR_COMPAT_PROVIDERS:
+            files, metadata, config = compatibility_fixture(name)
+            duplicate = json.dumps(config).replace('"required": true', '"required": true, "required": true')
+            with self.subTest(config=name, duplicate=True), self.assertRaisesRegex(
+                    release.ReleaseError, "Duplicate addon mixin configuration key"):
+                release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata), VERSION)
+            unreviewed = name.replace(".mixins.json", ".test.mixins.json")
+            with self.subTest(config=name, unreviewed=unreviewed), self.assertRaisesRegex(
+                    release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar(dict(files, **{unreviewed: json.dumps(config)}), metadata), VERSION)
+
     def test_native_mixin_metadata_rejects_unreviewed_conditions_fields_and_duplicates(self):
         declarations = (
             'config="unexpected.mixins.json"',
@@ -361,6 +446,8 @@ class ReleaseTests(unittest.TestCase):
             'config="huntersgates.society.mixins.json"\nrequiredMods=["unexpected"]',
             'config="huntersgates.society.mixins.json"\nrequiredMods=["hunter_society","unexpected"]',
             'config="huntersgates.society.mixins.json"\nrequiredMods="hunter_society"',
+            'config="huntersgates.npc-locomotion.mixins.json"',
+            'config="huntersgates.npc-locomotion.mixins.json"\nrequiredMods=["hunter_society"]',
             'config="huntersgates.lostcities.mixins.json"\nrequiredMods=["lostcities"]',
             'config="huntersgates.mixins.json"\npriority=1000',
             'config="huntersgates.lostcities.mixins.json"\n[[mixins]]\nconfig="huntersgates.lostcities.mixins.json"',
@@ -458,6 +545,43 @@ class ReleaseTests(unittest.TestCase):
         duplicate=json.dumps(config).replace('"required": false','"required": true, "required": false')
         with self.assertRaises(release.ReleaseError):
             release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:duplicate}),metadata),VERSION)
+
+
+    def test_food_mixin_requires_exact_owned_class_and_metadata(self):
+        name = "huntersgates.food.mixins.json"
+        config = json.loads((Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name).read_text())
+        metadata = METADATA + '\n[[mixins]]\nconfig="huntersgates.food.mixins.json"\n'
+        contents = {name: json.dumps(config), "com/huntersandgates/food/mixin/FoodExhaustionMixin.class": CLASS}
+        release.inspect_jar(make_jar(contents, metadata=metadata), VERSION)
+        for invalid in (dict(contents, **{name: json.dumps(dict(config, package="foreign.mixins"))}),
+                        {name: json.dumps(config)}):
+            with self.assertRaisesRegex(release.ReleaseError, "Food mixin"):
+                release.inspect_jar(make_jar(invalid, metadata=metadata), VERSION)
+        with self.assertRaisesRegex(release.ReleaseError, "sole metadata"):
+            release.inspect_jar(make_jar(contents), VERSION)
+
+    def test_korean_presser_requires_exact_optional_metadata_and_owned_classes(self):
+        name = release.KOREAN_PRESSER_CONFIG
+        config = release.KOREAN_PRESSER_DEFINITION
+        metadata = METADATA + '\n[[mixins]]\nconfig="' + name + '"\nrequiredMods=["korean_food"]\n'
+        paths = (release.KOREAN_PRESSER_MIXIN, release.KOREAN_PRESSER_TABLE, release.KOREAN_PRESSER_BRIDGE)
+        files = {name: json.dumps(config), **{path: CLASS for path in paths}}
+        release.inspect_jar(make_jar(files, metadata=metadata), VERSION)
+        for missing in (name, *paths):
+            incomplete = {key: value for key, value in files.items() if key != missing}
+            with self.subTest(missing=missing), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(incomplete, metadata=metadata), VERSION)
+        for bad in (dict(config, required=False), dict(config, mixins=["Unexpected"]),
+                    dict(config, injectors={"defaultRequire": True}), dict(config, client=["Unexpected"])):
+            with self.subTest(config=bad), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(files, **{name: json.dumps(bad)}), metadata=metadata), VERSION)
+        for bad_metadata in (METADATA, metadata.replace('requiredMods=["korean_food"]', ''),
+                             metadata.replace('["korean_food"]', '["korean_food","unexpected"]')):
+            with self.subTest(metadata=bad_metadata), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(files, metadata=bad_metadata), VERSION)
+        duplicate = json.dumps(config).replace('"required": true', '"required": false, "required": true')
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata=metadata), VERSION)
 
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)

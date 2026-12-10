@@ -9,7 +9,7 @@ description="Native planned-lot metadata and exact saved generator binding. Full
 [[dependencies.huntersgates_city_provider]]
 modId="huntersgates"
 type="required"
-versionRange="[0.6.0-alpha.3,)"
+versionRange="[0.6.0-alpha.5,)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.huntersgates_city_provider]]

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "independent_focused_npc_workflow_review",
+  "verdict": "approved_no_blocking_findings",
+  "base_commit": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+  "base_tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+  "proposal_tree": "1947a876895d4555cd89f3130e8e175533cd9a1f",
+  "workflow": {
+    "path": ".github/workflows/food-credits-native-diagnostic.yml",
+    "blob": "62419e02a316fd550bc45e60739531ab732e244f",
+    "sha256": "8cb9661265212d7c80fcd0e0dd121f6e7a859334b2cc76d6a0c8cdf2607e739f",
+    "bytes": 32793,
+    "branch": "diagnostic/food-credits-npc-native-selection-20261204"
+  },
+  "source_bindings": {
+    "spawn_helper": "5d975027cf9dc83bb16e678b0020fdd1cdecca75",
+    "spawn_mixin": "f4b962ccf20ade0682370a07cb07bf7858788f66",
+    "native_fixture": "547910b545d964a7410767ad477232b1507254bc",
+    "acquisition_verifier": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+    "schema_tests": "df3ce75128dcfce558dedc24c951c5eb40b04618"
+  },
+  "scope": "Independent static workflow/producer schema and accounting review; the root and Original own the fixture/verifier behavioral review.",
+  "checks": [
+    "Both new YAML double-quoted run strings decoded into full intended Python programs; quoting, indentation, expressions and terminating newline literals reviewed.",
+    "All directly indexed top-level spawn fields have exact result.put producers in the frozen helper.",
+    "Healthy scope, no overflow/errors/unfinished or unobserved calls, true/false/throw completion sum, retained+omitted row count, monotonic attempt IDs, first/last preservation, chain limits and identity bounds match the helper.",
+    "Zero insertion attempts and zero entrant attacks remain allowed; the original acquisition verifier determines native success.",
+    "Entrant Python matches the frozen fixture's compactSpawnWitness, including exact four-key chain edges and raw-origin receipt pointer.",
+    "Persistent native origin requires original instance, encounter and unique lair marker; witnessed adds require unchanged original insertion and exact child/parent chain. Cleared post-boss tracked membership is observed but is not an admission requirement.",
+    "Retained raw spawn receipt is bounded at64KiB and its source/run/instance is cross-checked with the entrant receipt.",
+    "Original acquisition task/strict verifier command, original damage and companion validators, exact-source guard, dependency step and upload step have byte-identical step bodies to02934.",
+    "Both Linux and Windows providers remain; fail-fast=false,30-minute job, contents:read and branch-limited push retained.",
+    "Unittest command points to the frozen20-method schema regression file before dependencies/native.",
+    "Source manifest now also hashes this workflow, original verifier and its tests; existing source/compiled/cache/upstream provenance remains."
+  ],
+  "original_step_comparison": [
+    {
+      "name": "Require the exact pushed source",
+      "exact_step_text": true
+    },
+    {
+      "name": "Prepare verified native dependencies",
+      "exact_step_text": true
+    },
+    {
+      "name": "Run only the original fresh-world NPC acquisition",
+      "exact_step_text": true
+    },
+    {
+      "name": "Require the original single NPC acquisition and custody receipts",
+      "exact_step_text": true
+    },
+    {
+      "name": "Require bounded original target health and native damage observations",
+      "exact_step_text": true
+    },
+    {
+      "name": "Require and retain exact original companion restoration observations",
+      "exact_step_text": true
+    },
+    {
+      "name": "Require and retain bounded original entrant combat observations",
+      "exact_step_text": false
+    },
+    {
+      "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+      "exact_step_text": false
+    },
+    {
+      "name": "Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+      "exact_step_text": false
+    },
+    {
+      "name": "Upload bounded NPC diagnostic evidence",
+      "exact_step_text": true
+    }
+  ],
+  "execution": {
+    "python_ast_or_tests_executed": false,
+    "java_or_native_executed": false,
+    "workflow_triggered": false,
+    "refs_changed": false
+  },
+  "limits": [
+    "This review establishes source/schema consistency, not a runtime pass or successful Mixin application.",
+    "No isolated diagnostic certifies the final combined source; all original acquisition and final integration gates remain required."
+  ]
+}

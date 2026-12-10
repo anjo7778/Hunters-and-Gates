@@ -314,6 +314,60 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void laboratoryCannotRecordOrdinaryCastWhenActualNativePaymentFails(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            fixture.buildArena();actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));fixture.level.addNewPlayer(actor.player);
+            com.huntersandgates.power.PowerProfiles.assignForTest(actor.player,com.huntersandgates.power.PowerFamily.SANS);
+            net.solocraft.util.CooldownManager.set(actor.player,"mana_refresh",12000);
+            actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
+            String id="bone_barrage";
+            var sources=new ArrayList<com.huntersandgates.entity.PowerConstructEntity>();
+            try{
+                helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"The ordinary native cast opens a real contained laboratory session");
+                fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
+                helper.assertTrue(TrainingService.active(actor.player)&&net.solocraft.api.HunterMana.current(actor.player)>0
+                        &&!net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id),"The original laboratory actor begins with native mana and no ability cooldown: mana="
+                        +net.solocraft.api.HunterMana.current(actor.player)+", cooldownTicks="+net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id));
+                int nativeCost=net.solocraft.api.HunterMana.cost(actor.player,com.huntersandgates.power.PowerAbilities.byId(id).cost());
+                helper.assertTrue(nativeCost>0,"The ordinary ability has a positive original native payment: cost="+nativeCost);
+                java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> listener=event->{
+                    if(event.getEntity() instanceof com.huntersandgates.entity.PowerConstructEntity source
+                            &&source.ownedBy(actor.player)&&id.equals(source.abilityId())){
+                        sources.add(source);
+                        if(sources.size()==1){
+                            int remaining=(int)net.solocraft.api.HunterMana.current(actor.player);
+                            helper.assertTrue(remaining>0&&net.solocraft.api.HunterMana.spend(actor.player,remaining),
+                                    "The actual construct join spends the real native reserve before the original ability payment: requested="+remaining
+                                    +", mana="+net.solocraft.api.HunterMana.current(actor.player)+", cooldownTicks="+net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id));
+                        }
+                    }
+                };
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,listener);
+                try{
+                    net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId(id).name());
+                }finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(listener);}
+                helper.assertTrue(!sources.isEmpty(),"The actual ordinary native cast reaches original construct admission");
+                double observedMana=net.solocraft.api.HunterMana.current(actor.player);
+                int observedCooldown=net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id);
+                // The pinned ordinary registry preserves its cooldown even when
+                // its post-admission spend fails; laboratory credit still requires payment.
+                helper.assertTrue(observedMana==0&&observedCooldown>0,
+                        "Failed original native payment retains the external spend and original ordinary cooldown: mana="+observedMana
+                        +", cooldownTicks="+observedCooldown+", nativeCost="+nativeCost);
+                // Ordinary effects can be admitted before payment. Their existing
+                // laboratory cleanup remains separate from the paid report gate.
+                helper.assertTrue(TrainingService.stop(actor.player,true,"Ordinary native payment failure observed").ok(),"The original laboratory session stops through its production cleanup");
+                var report=fixture.state.reports().stream().filter(r->r.actor().equals(actor.player.getUUID())&&r.scenario()==CityLifeState.Equipment.LABORATORY).findFirst().orElseThrow();
+                helper.assertTrue(!report.reason().contains(id),"An ordinary ability whose actual native payment failed cannot enter the laboratory report");
+                helper.assertTrue(sources.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),"Stopping the laboratory removes every original attempted construct");
+            }finally{
+                try{if(TrainingService.active(actor.player))TrainingService.stop(actor.player,false,"Ordinary native payment fixture cleanup");}
+                finally{sources.forEach(net.minecraft.world.entity.Entity::discard);}
+            }
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void laboratoryRecordsFundedSansOnlyAfterActualNativePayment(GameTestHelper helper)throws Exception{
         fundedLaboratoryExperiment(helper,false);helper.succeed();
     }
@@ -496,7 +550,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalpowerfeedcapacitycontrolsrealretailandrecovers",timeoutTicks=200)
     public static void municipalPowerFeedCapacityControlsRealRetailAndRecovers(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){
@@ -548,7 +602,84 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_essentialpowerdistrictoutagekeepsremotegridandroutinemedicalpaymentsafe",timeoutTicks=300)
+    public static void essentialPowerDistrictOutageKeepsRemoteGridAndRoutineMedicalPaymentSafe(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,false);var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;var server=level.getServer();
+            var all=new ArrayList<InfrastructurePlan.Facility>();
+            int x=700_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),700)*1024;
+            int z=700_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),700)*1024;
+            var primary=List.of(FacilityKind.GOVERNMENT,FacilityKind.SHOP);
+            var expanded=List.of(FacilityKind.GOVERNMENT,FacilityKind.HOSPITAL,FacilityKind.CLINIC,FacilityKind.FIRE_STATION,
+                    FacilityKind.POLICE,FacilityKind.SUPERMARKET,FacilityKind.APARTMENT,FacilityKind.RESTAURANT,FacilityKind.SHOP);
+            for(int city=0;city<2;city++){
+                var kinds=city==0?primary:expanded;
+                for(int i=0;i<kinds.size();i++){
+                    var kind=kinds.get(i);int fx=x+64*i,fz=z+128*city;
+                    var box=new InfrastructurePlan.Footprint(fx,fz,fx+kind.width()-1,fz+kind.depth()-1);
+                    String policy=city==0?InfrastructurePlan.POWER_TEMPLATE_POLICY:InfrastructurePlan.DISTRICT_ESSENTIAL_POWER_TEMPLATE_POLICY;
+                    all.add(new InfrastructurePlan.Facility("f/0/"+city+"/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",
+                            new SiteKey(0,city),kind,box,80,Direction.NORTH,policy,InfrastructurePlan.rooms(kind,box,80)));
+                }
+            }
+            var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
+            constructor.setAccessible(true);
+            var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
+            var saved=InfrastructureSavedData.create(plan);fixture.state.bind(plan.fingerprint());
+            for(var f:all){
+                for(int cx=Math.floorDiv(f.footprint().minX(),16);cx<=Math.floorDiv(f.footprint().maxX(),16);cx++)
+                    for(int cz=Math.floorDiv(f.footprint().minZ(),16);cz<=Math.floorDiv(f.footprint().maxZ(),16);cz++){
+                        level.getChunk(cx,cz);saved.markComplete(cx,cz);
+                    }
+                fixture.state.registerFacility(f.id(),f.kind().name(),f.countryId(),f.cityId(),f.address());
+                var entry=f.entrance();level.setBlock(entry.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                level.setBlock(entry,Blocks.AIR.defaultBlockState(),3);level.setBlock(entry.above(),Blocks.AIR.defaultBlockState(),3);
+                for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f)){
+                    var pos=cell.position();var block=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+                    helper.assertTrue(block!=null&&block.is(cell.block()),"Native template authors the original physical endpoint");
+                    level.setBlock(pos,block,3);
+                }
+            }
+            fixture.active.put(level,saved);
+            String remoteShop="f/0/0/shop/0",hospital="f/0/1/hospital/0",clinic="f/0/1/clinic/0",shop="f/0/1/shop/0";
+            var source=plan.facility("f/0/1/government/0").orElseThrow();
+            var full=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(full.available()&&full.capacity()==12&&full.allocated()==12
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,"f/0/1/apartment/0").available(),
+                    "All eight actual commissioned district meters fit six physical modules");
+            var sourceCells=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(source);
+            // Remove only the added physical module in banks 1 and 2. The
+            // corresponding original module alone cannot certify an intact bank.
+            for(var cell:sourceCells)if(cell.bit()>0&&cell.position().getX()>=source.footprint().minX()+16)
+                level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            var reduced=com.huntersandgates.citylife.MunicipalPowerService.reading(server,hospital);
+            helper.assertTrue(reduced.available()&&reduced.capacity()==4&&reduced.allocated()==4
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,clinic).available()
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,"f/0/1/fire_station/0").available()
+                    &&!com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,remoteShop).available(),
+                    "Medical and fire load survive bounded shortage without borrowing the other city's capacity");
+            var persisted=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(persisted.hg$getServices().cityLife().municipalPowerObservation(source.id())==1,
+                    "Original three-bit native save retains only the fully intact bank");
+            for(var cell:sourceCells)level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            var care=plan.facility(clinic).orElseThrow();customer.player.setPos(Vec3.atCenterOf(care.entrance()));
+            customer.state().golds=1_000;customer.player.setHealth(5);
+            long wallet=PlayerGuildFunds.balance(customer.player),treasury=fixture.state.publicBalance(0);
+            helper.assertTrue(!CityLifeService.medicalCare(customer.player,clinic).ok()&&customer.player.getHealth()==5
+                    &&PlayerGuildFunds.balance(customer.player)==wallet&&fixture.state.publicBalance(0)==treasury
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,remoteShop).available(),
+                    "Routine medical outage neither heals nor spends; remote primary remains supplied");
+            for(var cell:sourceCells){
+                var pos=cell.position();level.setBlock(pos,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(source,pos.getX(),pos.getY(),pos.getZ()),3);
+            }
+            helper.assertTrue(CityLifeService.medicalCare(customer.player,clinic).ok()&&customer.player.getHealth()==13
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-40&&fixture.state.publicBalance(0)==treasury+40,
+                    "Restored native grid permits exactly the original paid treatment");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_intactcopperagingandwaxingpreserverealpowerbutnotdamagedconnections",timeoutTicks=200)
     public static void intactCopperAgingAndWaxingPreserveRealPowerButNotDamagedConnections(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){
@@ -594,7 +725,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalwatercisterncontentsandvalverepaircontrolrealretail",timeoutTicks=200)
     public static void municipalWaterCisternContentsAndValveRepairControlRealRetail(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.UTILITY_TEMPLATE_POLICY,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){
@@ -644,7 +775,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_utilityrepairconsumesnativesupplyandrequiresengineerattendance",timeoutTicks=200)
     public static void utilityRepairConsumesNativeSupplyAndRequiresEngineerAttendance(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.MATERIAL_REPAIR_TEMPLATE_POLICY,FacilityKind.GOVERNMENT);
                 var sponsor=TestHunters.awakened(helper)){
@@ -730,7 +861,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalprocurementrequiresexactstockandphysicalpickupdeliveryorreturn",timeoutTicks=200)
     public static void municipalProcurementRequiresExactStockAndPhysicalPickupDeliveryOrReturn(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,FacilityKind.GOVERNMENT)){
             var level=fixture.level;var state=fixture.state;var server=level.getServer();
@@ -818,7 +949,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalrepairproductionusesrealregisteredrecipesandnativeworkshopattendance",timeoutTicks=200)
     public static void municipalRepairProductionUsesRealRegisteredRecipesAndNativeWorkshopAttendance(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,FacilityKind.GOVERNMENT)){
             var level=fixture.level;var state=fixture.state;var server=level.getServer();
@@ -904,7 +1035,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalrawsupplyusesfinitenativelootandloadsordinaryfurnace",timeoutTicks=200)
     public static void municipalRawSupplyUsesFiniteNativeLootAndLoadsOrdinaryFurnace(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT)){
             var level=fixture.level;var state=fixture.state;var server=level.getServer();
@@ -994,7 +1125,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_structuralrepairrequiresrealmaterialsandfundedintake",timeoutTicks=200)
     public static void structuralRepairRequiresRealMaterialsAndFundedIntake(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT);
                 var seller=TestHunters.unawakened(helper)){
@@ -1080,7 +1211,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_publicretailresumesafterrecordedphysicalrepair",timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             customer.state().golds=1_000;
@@ -1151,7 +1282,7 @@ public final class NativeSocietyCityLifeGameTests {
 
     /** A disposable component fixture: original template cells and real native settlement,
      * not a claim about a naturally generated CityWorld shop or physical walking. */
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_indoorcountersuseoriginalfacilityandconservebulkretailandcare",timeoutTicks=160)
     public static void indoorCountersUseOriginalFacilityAndConserveBulkRetailAndCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             var level=fixture.level;
@@ -1235,7 +1366,7 @@ public final class NativeSocietyCityLifeGameTests {
 
     /** Component fixture with genuine native entities and original counter geometry.
      * Role assignment and explicit fixture positioning are not a walked-route receipt. */
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_originalcounterrolesadmitonlypresentassignedemployees",timeoutTicks=160)
     public static void originalCounterRolesAdmitOnlyPresentAssignedEmployees(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             var level=fixture.level;
@@ -1296,7 +1427,7 @@ public final class NativeSocietyCityLifeGameTests {
 
     /** Exercise the actual routine scheduler with a deferred departure and
      * its original economic ledger. This is not a physical trip receipt. */
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_deferredciviliandeparturepreservesroutineandledger",timeoutTicks=160)
     public static void deferredCivilianDeparturePreservesRoutineAndLedger(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true)){
             var level=fixture.level;
@@ -1497,7 +1628,8 @@ public final class NativeSocietyCityLifeGameTests {
     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
     static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
-        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();var required=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};
+        var required=new ArrayList<net.minecraft.world.level.ChunkPos>();
+        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
         try{
@@ -1510,16 +1642,34 @@ public final class NativeSocietyCityLifeGameTests {
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);
+                    if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
                 }
             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
-            long readinessStarted=System.nanoTime();
-            NativeFixtureReadiness.run(helper,"native_residence",()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
-                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))),20,()->{
+            long preparationStarted=System.nanoTime();
+            java.util.function.BooleanSupplier residenceReady=()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+                    &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
+            // Preserve both setup contracts: the original 240 unready polls with
+            // at most 50 ms of native completion work per poll, and the shared
+            // 30-second preparation bound. The 20 gameplay ticks start only
+            // after the unchanged native entity-loading predicates are true.
+            NativeFixtureReadiness.run(helper,"native_residence",()->{
+                if(residenceReady.getAsBoolean())return true;
+                helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status; polls="+ticks[0]
+                        +", wallMillis="+(System.nanoTime()-preparationStarted)/1_000_000L+", pending="+required.stream()
+                        .filter(chunk->!fixture.level.areEntitiesLoaded(chunk.toLong())
+                                ||!fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())))
+                        .map(chunk->chunk+"/forced="+fixture.level.getForcedChunks().contains(chunk.toLong())
+                                +"/loaded="+fixture.level.areEntitiesLoaded(chunk.toLong())
+                                +"/ticking="+fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))).toList());
+                long sliceEnd=System.nanoTime()+50_000_000L;
+                fixture.level.getServer().managedBlock(()->residenceReady.getAsBoolean()||System.nanoTime()>=sliceEnd);
+                return false;
+            },20,()->{
                 if(done[0])return;
                 try{assertion.check(fixture,observer);cleanup.run();helper.succeed();}
                 catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
-            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,readinessStarted));
+            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,preparationStarted));
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 

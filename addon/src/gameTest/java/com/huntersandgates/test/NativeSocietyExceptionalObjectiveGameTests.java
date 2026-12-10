@@ -58,7 +58,10 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
             .thenExecute(()->{
                 var plan=f.plan();
                 h.assertTrue(f.guard.position().distanceToSqr(f.start)>4&&plan.closestDistanceSquared()<plan.initialDistanceSquared()-4,
-                        "The actual native navigation moved the conserved individual toward its personally selected target");
+                        "The actual native navigation moved the conserved individual toward its personally selected target: "
+                                +"start="+f.start+" displacementSquared="+f.guard.position().distanceToSqr(f.start)
+                                +" initialDistanceSquared="+plan.initialDistanceSquared()
+                                +" closestDistanceSquared="+plan.closestDistanceSquared()+" "+f.diagnostic());
                 h.assertTrue(f.target.isAlive()&&f.target.getLastHurtByMob()==f.guard&&plan.acceptedHits()>0
                                 &&plan.status()==EliteObjectives.Status.ACTIVE,
                         "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion");
@@ -177,7 +180,19 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                     "The existing owner admitted its original champion into the actual level and physical lease table");
             start=guard.position();guard.getRandom().setSeed(41);
             target=EntityType.HUSK.create(level);h.assertTrue(target!=null,"The registered native target exists");
-            target.setNoAi(true);target.setPersistenceRequired();target.moveTo(Vec3.atBottomCenterOf(center.offset(-6,0,0)));
+            // Native admission can use any of its eight supported offsets, not
+            // just the preferred +6 X column. Keep the intended twelve-block
+            // separation on the original flat pad even when admission falls
+            // back; the old fixed -6 X spawn could overlap the admitted guard.
+            var admitted=guard.blockPosition();
+            int xDirection=Integer.signum(admitted.getX()-center.getX());
+            int zDirection=Integer.signum(admitted.getZ()-center.getZ());
+            h.assertTrue(Math.abs(xDirection)+Math.abs(zDirection)==1,
+                    "Native admission used a cardinal projection offset");
+            var intruder=new BlockPos(admitted.getX()-12*xDirection,center.getY(),admitted.getZ()-12*zDirection);
+            target.setNoAi(true);target.setPersistenceRequired();target.moveTo(Vec3.atBottomCenterOf(intruder));
+            h.assertTrue(start.distanceToSqr(target.position())>=144,
+                    "Original native pursuit starts at least twelve blocks apart: guard="+start+" target="+target.position());
             target.setHealth(Math.min(12,target.getMaxHealth()));target.setTarget(guard);
             h.assertTrue(level.addFreshEntity(target)&&level.getEntity(target.getUUID())==target,"Actual native intruder joined before observation");
             try{

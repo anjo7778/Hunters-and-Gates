@@ -81,7 +81,7 @@ public final class ColossusMenuNetwork {
     }
     public static void installClientReceiver(Consumer<State> value){receiver=java.util.Objects.requireNonNull(value);}
     private static boolean eligible(ServerPlayer player){
-        return player!=null&&player.getServer()!=null&&player.getServer().isSameThread()
+        return !SansSummonRetirement.retired(ColossusSkillRules.ID)&&player!=null&&player.getServer()!=null&&player.getServer().isSameThread()
                 &&player.connection!=null&&player.connection.hasChannel(State.TYPE.id())
                 &&PowerCombat.eligible(player,PowerFamily.SANS);
     }

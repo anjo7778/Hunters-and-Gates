@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.integration.auras.mixin",
+  "plugin": "com.huntersandgates.integration.auras.mixin.SlrAuraMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SlrAuraPaletteMixin"],
+  "injectors": {"defaultRequire": 1}
+}

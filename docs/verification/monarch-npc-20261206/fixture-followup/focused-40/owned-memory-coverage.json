@@ -1,0 +1,10 @@
+{
+  "native_process_memory_captured": false,
+  "observed_processes": [
+    "local Python launcher",
+    "Gradle wrapper JVM",
+    "Gradle daemon JVM"
+  ],
+  "scope": "The original periodic summary contains only these discovered owned processes, not total native-plus-build memory. No assertion about native RSS or prior termination cause is supported by this receipt.",
+  "next_invocation_change": "Owned native GC PID decorator enables parent-checked native process discovery without unrelated process enumeration."
+}

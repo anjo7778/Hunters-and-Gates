@@ -69,6 +69,64 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "monarch_destruction_breath",
+      "family": "destruction",
+      "name": "Hunter Sovereign Ruin Breath",
+      "summary": "Destruction Monarch: commit to a charged cone of destructive breath.",
+      "detail": "Requires the authenticated Destruction Monarch and earned/effective Master Destruction. One paid source locks its direction, charges for 24 ticks, then releases three visible volleys 20 ticks apart against at most eight visible hostiles. Moving outside its cone or behind loaded terrain avoids it. No terrain is destroyed. Confirmed paid breath outcomes can earn the first dragon cohort.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "destruction:monarch_breath",
+          "mode": "monarch_ruin",
+          "damage": 10,
+          "range": 24,
+          "duration_ticks": 80,
+          "charge_ticks": 24,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "fire_ticks": 40
+        }
+      ],
+      "npc_mastery": "master"
+    },
+    {
+      "id": "monarch_destruction_manifestation",
+      "family": "destruction",
+      "name": "Hunter Dragon Heart Manifestation",
+      "summary": "Destruction Monarch: manifest a dragon mantle and deploy earned cohorts.",
+      "detail": "Requires the authentic Destruction Monarch and Master Destruction. A finite paid form adds native armor, attack and knockback resistance. It deploys at most three actual young dragons, each unlocked by a durable earned breath, manifested-combat or summon-assistance certificate. No cohort is granted by selecting the identity. Learned cohorts persist; deployed bodies expire with their paid source and grant no loot or XP.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "monarch_destruction",
+          "duration_ticks": 200,
+          "movement_speed": 0.1,
+          "attack_damage": 0.45,
+          "armor": 8,
+          "knockback_resistance": 0.5,
+          "scale": 1.15
+        },
+        {
+          "type": "summon",
+          "mode": "monarch_dragon_legion",
+          "entity": "huntersgates:young_dragon",
+          "count": 3,
+          "duration_ticks": 200,
+          "damage": 5
+        }
+      ],
+      "npc_mastery": "master"
     }
   ]
 }

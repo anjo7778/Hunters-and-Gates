@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   rendered-cities:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
@@ -28,7 +28,8 @@ jobs:
       - name: Install virtual display and software OpenGL
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified optional city fixture
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
       - name: Verify optional city runtime and existing-world isolation
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :runGameTestServer
@@ -50,6 +51,62 @@ jobs:
           if test -f addon/build/gametest-world/terrain-evidence/terrain-calibration.json; then
             cp addon/build/gametest-world/terrain-evidence/terrain-calibration.json addon/build/city-test-world/city-evidence/terrain-calibration.json
           fi
+          # Exactly two optional native-failure records, each retaining its
+          # producer's unchanged 64 KiB limit; no full stdout or tree upload.
+          for actor in npc player; do
+            evidence="addon/build/modern-native-evidence/full-treasury-${actor}-failure.json"
+            if test -f "$evidence" && test ! -L "$evidence" && test "$(wc -c < "$evidence")" -le 65536; then
+              cp "$evidence" "addon/build/city-test-world/city-evidence/treasury-${actor}-failure.json"
+            fi
+          done
+      - name: Retain bounded native city observations
+        if: always()
+        shell: python {0}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          source = Path('addon/build/modern-native-evidence')
+          output = Path('addon/build/city-test-world/city-evidence/native-observations')
+          output.mkdir(parents=True, exist_ok=True)
+          names = ["full-arsenal-cast-observation.json","full-osteoforge-mastery-observation.json","full-treasury-npc-rain-observation.json","full-first-trial-arsenal-observation.json","full-treasury-npc-failure.json","full-treasury-player-failure.json","full-treasury-npc-damage-trace.json"]
+          max_files, max_file_bytes, max_manifest_bytes = 7, 65_536, 16_384
+          max_total_bytes = max_files * max_file_bytes
+          if len(names) != max_files or len(set(names)) != max_files:
+              raise ValueError('The fixed native receipt inventory changed.')
+          retained, unavailable, total_bytes = {}, {}, 0
+          for name in names:
+              path = source / name
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              try:
+                  with path.open('rb') as stream:
+                      data = stream.read(max_file_bytes + 1)
+              except OSError:
+                  unavailable[name] = 'read_error'
+                  continue
+              if len(data) > max_file_bytes:
+                  unavailable[name] = 'exceeds_per_file_bound'
+                  continue
+              if len(retained) >= max_files or total_bytes + len(data) > max_total_bytes:
+                  unavailable[name] = 'exceeds_count_or_total_bound'
+                  continue
+              (output / name).write_bytes(data)
+              total_bytes += len(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          receipt = {
+              'schema': 1, 'status': 'diagnostic_only', 'source_commit': os.environ['GITHUB_SHA'],
+              'file_limit': max_files, 'file_byte_limit': max_file_bytes, 'total_byte_limit': max_total_bytes,
+              'manifest_byte_limit': max_manifest_bytes, 'retained_bytes': total_bytes,
+              'retained': retained, 'unavailable': unavailable,
+          }
+          encoded = (json.dumps(receipt, indent=2) + '\n').encode('utf-8')
+          if len(encoded) > max_manifest_bytes:
+              raise ValueError('Native receipt retention metadata exceeded its fixed bound.')
+          (output / 'native-retention.json').write_bytes(encoded)
       - name: Upload bounded client evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -60,7 +117,7 @@ jobs:
           retention-days: 7
 
   independent-city-orders:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -85,7 +142,8 @@ jobs:
       - name: Install virtual display and software OpenGL
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified optional city fixture
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
       - name: Compare actual generation in two independent worlds
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PcityAuditSeed=${{ matrix.seed }} runCityTerrainAudit
@@ -126,7 +184,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Prepare the same pinned optional runtime
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
       - name: Generate forward control in an ordinary fresh city-disabled world
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlForward

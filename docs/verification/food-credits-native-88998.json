@@ -1,0 +1,4457 @@
+{
+  "schema": 1,
+  "kind": "native_fixture_failures_and_bounded_corrections",
+  "status": "historical_failed_sources_and_focused_native_diagnostics_not_final_combined_acceptance",
+  "source": {
+    "head": "88998fed9c189b44e495499c766c185612b13a63",
+    "tested_pr_merge": "96f8c28b2d83473bb9a2912013f986d301998204",
+    "tree": "ec87d07dee1a6b3dadea02f4e62922b90596d1b7",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "pull_request": 200
+  },
+  "artifacts": [
+    {
+      "workflow_run": 47275474470,
+      "job": 144848067744,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47275474470/job/144848067744",
+      "artifact_id": 15814211794,
+      "zip_size": 610526,
+      "zip_sha256": "ef60dbab22c2470578fd5462ce5aa2c8139958b4cb3919c8ccb62c292a721abd",
+      "job_conclusion": "failure",
+      "original_members": 19,
+      "report": {
+        "path": "npc-aegis-acquisition/native.xml",
+        "sha256": "0bf45382ed1bab3a7648d843d7c70a51209b7a0b1d8fbae7c0584a49e4f0797e",
+        "case": "huntersgates:npc_aegis_native_acquisition",
+        "seconds": "19.416",
+        "message": "(-5633173, -60, -14816242) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=dcd2fabe-7dd5-4eab-b876-1ae6964ce628 boss=0.0/5683.44 attacks=102 hits=96 damage=5456.1024169921875 attackEvents=0 canceledAttacks=0 incomingEvents=112 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=e1ce1b5d-fca9-499e-88e8-38f6c4337a1c health=616.30817 removed=null nativeBodyLoaded=true"
+      },
+      "source_manifest": {
+        "path": "npc-aegis-acquisition/source-manifest.json",
+        "sha256": "b2c05657359cbf3a7bdadc09a5b4982383202a4f5e1e9c7f86b64d5e9dde9126",
+        "source_files_matched": 3047,
+        "compiled_manifest_entries": 3370,
+        "compiled_bytes_locally_replayed": false
+      },
+      "log": {
+        "path": "npc-aegis-acquisition/latest.scrubbed.log",
+        "sha256": "77f414a476cf47528461c30a9b4d353166d2888ea2a90f2ffa6706d112fa74d8",
+        "complete_custody_snapshots": 4,
+        "unrelated_overlong_lines_omitted": 1
+      },
+      "original_diagnostics_sha256": "cc3fa546d8415c6f77431da46ffeea8810fca1a7e38447b33830fc597a143be1",
+      "fresh_world": "5cd032d8-ea4a-48c6-ba5c-8c12b3a9d9c4",
+      "runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+      "other_actual_steps": {
+        "exact_source_compile": "success",
+        "unit_tests": "success",
+        "god_acquisition_and_strict_receipts": "success",
+        "native_workshop_55_and_strict_inventory": "success",
+        "pinned_callback_audit": "success",
+        "new_spear_resale_control_seconds": 0.178
+      }
+    }
+  ],
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "git_blob": "72a81c16bf6f5de13ae4bafa7df51e1ea84b64c7",
+      "bytes": 87775
+    },
+    "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java": {
+      "git_blob": "5417125541833abf18c2217062576a75a232580b",
+      "bytes": 22626
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java": {
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "bytes": 19653
+    }
+  },
+  "observed_custody": [
+    {
+      "snapshot": 1,
+      "stage_elapsed_ticks": 1,
+      "sample_tick": 2469,
+      "wait_observed_tick": 2469,
+      "stage_wall_elapsed_nanos": 788592,
+      "before_original_bound_assertion": false,
+      "after_phase": 0,
+      "phase0_last_wait": "original_core_escrow",
+      "core_present_at_existing_lookup": false,
+      "player": {
+        "position": [
+          4137.887630514552,
+          98.1875,
+          4073.180290199304
+        ],
+        "ticks": 2447,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 25.499998,
+        "core_count": 0
+      },
+      "raid_body": {
+        "position": [
+          4136.84981324229,
+          97.9143,
+          4073.347614141995
+        ],
+        "ticks": 2404,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 616.30817,
+        "no_ai": false,
+        "target": "none"
+      },
+      "drop": {
+        "position": [
+          4136.84981324229,
+          97.9143,
+          4073.347614141995
+        ],
+        "ticks": 2,
+        "removed": false,
+        "loaded_identity": true,
+        "removal_reason": "null",
+        "item_count": 1,
+        "has_pickup_delay": true,
+        "body_distance_squared": 0
+      },
+      "finder": {
+        "status": "ACTIVE",
+        "operation": "RAIDING",
+        "retirement_requested": false
+      },
+      "portal": {
+        "query_tick": -1,
+        "scoped_count": -1,
+        "sample": [],
+        "stored_exit": [
+          4098,
+          97,
+          4105
+        ],
+        "chunk": 1099511628032,
+        "fixture_ticketed": true,
+        "entities_loaded": true,
+        "entity_ticking": true
+      },
+      "navigation": {
+        "steps": 199,
+        "maximum_step": 4,
+        "held_tickets": 10,
+        "ticket_limit": 16,
+        "next_chunk_observed_tick": -1,
+        "wait": "not_observed"
+      }
+    },
+    {
+      "snapshot": 2,
+      "stage_elapsed_ticks": 1000,
+      "sample_tick": 3468,
+      "wait_observed_tick": 3468,
+      "stage_wall_elapsed_nanos": 1911869070,
+      "before_original_bound_assertion": false,
+      "after_phase": 0,
+      "phase0_last_wait": "original_core_escrow",
+      "core_present_at_existing_lookup": false,
+      "player": {
+        "position": [
+          4137.887630514552,
+          98.1875,
+          4073.180290199304
+        ],
+        "ticks": 3446,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 25.499998,
+        "core_count": 1
+      },
+      "raid_body": {
+        "position": [
+          4137.43681317548,
+          97.39363685614494,
+          4073.9532220544465
+        ],
+        "ticks": 3403,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 616.30817,
+        "no_ai": false,
+        "target": "none"
+      },
+      "drop": {
+        "position": [
+          4137.43681317548,
+          97.39363685614494,
+          4073.9532220544465
+        ],
+        "ticks": 10,
+        "removed": true,
+        "loaded_identity": false,
+        "removal_reason": "DISCARDED",
+        "item_count": 1,
+        "has_pickup_delay": false,
+        "body_distance_squared": 0
+      },
+      "finder": {
+        "status": "ACTIVE",
+        "operation": "RAIDING",
+        "retirement_requested": false
+      },
+      "portal": {
+        "query_tick": -1,
+        "scoped_count": -1,
+        "sample": [],
+        "stored_exit": [
+          4098,
+          97,
+          4105
+        ],
+        "chunk": 1099511628032,
+        "fixture_ticketed": true,
+        "entities_loaded": true,
+        "entity_ticking": true
+      },
+      "navigation": {
+        "steps": 199,
+        "maximum_step": 4,
+        "held_tickets": 10,
+        "ticket_limit": 16,
+        "next_chunk_observed_tick": -1,
+        "wait": "not_observed"
+      }
+    },
+    {
+      "snapshot": 3,
+      "stage_elapsed_ticks": 3000,
+      "sample_tick": 5468,
+      "wait_observed_tick": 5468,
+      "stage_wall_elapsed_nanos": 5010704975,
+      "before_original_bound_assertion": false,
+      "after_phase": 0,
+      "phase0_last_wait": "original_core_escrow",
+      "core_present_at_existing_lookup": false,
+      "player": {
+        "position": [
+          4137.887630514552,
+          98.1875,
+          4073.180290199304
+        ],
+        "ticks": 5446,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 25.499998,
+        "core_count": 1
+      },
+      "raid_body": {
+        "position": [
+          4137.43681317548,
+          97.39363685614494,
+          4073.9532220544465
+        ],
+        "ticks": 5403,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 616.30817,
+        "no_ai": false,
+        "target": "none"
+      },
+      "drop": {
+        "position": [
+          4137.43681317548,
+          97.39363685614494,
+          4073.9532220544465
+        ],
+        "ticks": 10,
+        "removed": true,
+        "loaded_identity": false,
+        "removal_reason": "DISCARDED",
+        "item_count": 1,
+        "has_pickup_delay": false,
+        "body_distance_squared": 0
+      },
+      "finder": {
+        "status": "ACTIVE",
+        "operation": "RAIDING",
+        "retirement_requested": false
+      },
+      "portal": {
+        "query_tick": -1,
+        "scoped_count": -1,
+        "sample": [],
+        "stored_exit": [
+          4098,
+          97,
+          4105
+        ],
+        "chunk": 1099511628032,
+        "fixture_ticketed": true,
+        "entities_loaded": true,
+        "entity_ticking": true
+      },
+      "navigation": {
+        "steps": 199,
+        "maximum_step": 4,
+        "held_tickets": 10,
+        "ticket_limit": 16,
+        "next_chunk_observed_tick": -1,
+        "wait": "not_observed"
+      }
+    },
+    {
+      "snapshot": 4,
+      "stage_elapsed_ticks": 4000,
+      "sample_tick": 6468,
+      "wait_observed_tick": 6467,
+      "stage_wall_elapsed_nanos": 7057759567,
+      "before_original_bound_assertion": true,
+      "after_phase": 0,
+      "phase0_last_wait": "original_core_escrow",
+      "core_present_at_existing_lookup": false,
+      "player": {
+        "position": [
+          4137.887630514552,
+          98.1875,
+          4073.180290199304
+        ],
+        "ticks": 6446,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 25.499998,
+        "core_count": 1
+      },
+      "raid_body": {
+        "position": [
+          4137.43681317548,
+          97.01700635790628,
+          4073.984671735886
+        ],
+        "ticks": 6403,
+        "alive": true,
+        "loaded_identity": true,
+        "health": 616.30817,
+        "no_ai": false,
+        "target": "none"
+      },
+      "drop": {
+        "position": [
+          4137.43681317548,
+          97.39363685614494,
+          4073.9532220544465
+        ],
+        "ticks": 10,
+        "removed": true,
+        "loaded_identity": false,
+        "removal_reason": "DISCARDED",
+        "item_count": 1,
+        "has_pickup_delay": false,
+        "body_distance_squared": 0.1428396146661384
+      },
+      "finder": {
+        "status": "ACTIVE",
+        "operation": "RAIDING",
+        "retirement_requested": false
+      },
+      "portal": {
+        "query_tick": -1,
+        "scoped_count": -1,
+        "sample": [],
+        "stored_exit": [
+          4098,
+          97,
+          4105
+        ],
+        "chunk": 1099511628032,
+        "fixture_ticketed": true,
+        "entities_loaded": true,
+        "entity_ticking": true
+      },
+      "navigation": {
+        "steps": 199,
+        "maximum_step": 4,
+        "held_tickets": 10,
+        "ticket_limit": 16,
+        "next_chunk_observed_tick": -1,
+        "wait": "not_observed"
+      }
+    }
+  ],
+  "snapshot_scope": "Field-preserving observations of each of the four complete original snapshots. Full original JSON and its existing UUID redaction remain in the hash-bound artifact log.",
+  "conclusions": {
+    "failed_branch": "original_core_escrow",
+    "portal_query_reached": false,
+    "pickup_order": "The unchanged native NPC collection path runs on every twentieth Hunter entity tick. Vanilla player pickup runs each ordinary player tick after the original default ten-tick item delay. The fixture leaves the player within pickup reach; the observed original core goes to the player before the next NPC collection opportunity.",
+    "retained_drop_count": "Vanilla ItemEntity.playerTouch restores the old stack count on its discarded entity after a successful inventory pickup; this explains removed=true and item_count=1 alongside one player-owned core.",
+    "excluded_observed_causes": [
+      "missing or unavailable native return exit",
+      "return-portal query geometry",
+      "dead or removed original NPC body",
+      "currency or seller-payable assertion"
+    ],
+    "historical_limit": "The older Windows custody timeout did not retain these core/player fields. This source proves its own pickup race; it does not establish the cause of the older unobserved failure."
+  },
+  "followup_scope": {
+    "kind": "fixture-only bounded player clearance before ordinary delayed core pickup",
+    "fixture": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "000a211614d43ff7b58b375ec792a473f215e8fc",
+      "sha256": "77fca6de0075dc95b8285d71ddde8c4035e1b7a5ad3328450ed4c79dea89570c",
+      "bytes": 90957,
+      "additions": 37,
+      "deletions": 0,
+      "original_assertions_retained": 78,
+      "corrected_assertions": 83,
+      "candidate_count": 8
+    },
+    "actual_geometry": "Actual unmounted Player bounding box inflated by (1.0,0.5,1.0), intersected with the actual original item bounding box.",
+    "candidate_requirements": [
+      "original room",
+      "actual player collision-free",
+      "already loaded and entity-ticking chunk",
+      "distance squared <=16 from both current player and original drop",
+      "translated actual pickup box disjoint from original item"
+    ],
+    "movement": "Existing one-step moveWithinOriginalParty; original code then returns the same NPC to the unchanged original drop.",
+    "first_call_timing": "Inherited stage4 verifies boss death, changes stage and explicitly returns. afterDrops begins only on a later ordinary tick, so combat movement does not consume that tick's one-step allowance.",
+    "unchanged": [
+      "original drop identity, position and default pickup delay",
+      "original living native NPC and admitted party",
+      "production every-twentieth-tick collection cadence",
+      "successful custody through actual native entity ticking",
+      "copied-drop and missing-roster negatives",
+      "all original custody, payment, return and identity assertions",
+      "4000-tick post-discovery limit, sixteen-ticket cap and four-metre navigation bound"
+    ],
+    "explicit_failures": [
+      "player already owns the core",
+      "overlapping pickup volume after original delay expired",
+      "no original ready and collision-free bounded point"
+    ],
+    "prohibited_shortcuts": [
+      "positive direct collectCore call",
+      "inserting or editing inventory or escrow",
+      "changing player game mode or suppressing pickup",
+      "moving or retagging original drop",
+      "extending deadlines or changing native clocks"
+    ],
+    "validation": "Narrow Java21 API compile passed. One actual original NPC native task then failed at its original4000-tick custody bound; all4snapshots show no player core and a surviving uncollected original drop. Original verify_run correctly rejected the native XML; original source/class verifier authenticated3047sources and3371classes. Further predicate diagnosis is required.",
+    "runtime_acceptance": "The exact reviewed follow-up still requires its original hosted native gates."
+  },
+  "legacy_full_profile_failure": {
+    "original_evidence": {
+      "kind": "read_only_original_failed_artifact_diagnostic",
+      "acceptance": "not_claimed",
+      "source_head": "88998fed9c189b44e495499c766c185612b13a63",
+      "tested_merge": "96f8c28b2d83473bb9a2912013f986d301998204",
+      "run": 47275474487,
+      "failed_job": 144848186785,
+      "artifact": 15816208866,
+      "artifact_size": 33871,
+      "artifact_sha256": "d8835dd724a5689ffd9ca70a97cc1ad9c1f3199979ecc709c0cf77f53c253d9a",
+      "native_reports": [
+        {
+          "path": "addon/build/gametest-food-world/gametest-results.xml",
+          "sha256": "421077a913e77255f76a29b1faa24a50ee2ef35d4f73cb209c5c6f06c3535b60",
+          "cases": 1122,
+          "issue_count": 1,
+          "issues": [
+            {
+              "name": "huntersgates:family_npc_gate_of_babylon",
+              "kind": "failure",
+              "message": "(-5658845, -60, 6639143) The real projected trajectories cause confirmed native target damage; ability=gate_of_babylon_authority; mode=crossfire; hits=0; target_health_before=500.0; target_health_after=487.98077; controller_age=20; controller_removed=true",
+              "text": ""
+            }
+          ],
+          "issues_truncated": false,
+          "targeted_original_cases": [
+            {
+              "name": "nativetankerusespaidwornpolearmthroughnativemelee",
+              "seconds": "0.196",
+              "issues": []
+            },
+            {
+              "name": "nativetankerusespaidwornmacethroughnativemelee",
+              "seconds": "0.269",
+              "issues": []
+            },
+            {
+              "name": "legacyinvestigationrefundretainsescrowuntilthenativewalletcanreceiveitexactly",
+              "seconds": "0.006",
+              "issues": []
+            },
+            {
+              "name": "installinglightmanpreservestheexistingnativewalletanditsfractionalmoney",
+              "seconds": "0.028",
+              "issues": []
+            },
+            {
+              "name": "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+              "seconds": "0.166",
+              "issues": []
+            }
+          ]
+        }
+      ],
+      "runtime_summary": [
+        {
+          "path": "addon/build/gametest-food-world/legacy-currency-runtime.json",
+          "sha256": "19d09b2c5f16187944cda86f4006ea8fe0879d47f769d2b34333b206bd4ad156",
+          "top_level_keys": [
+            "authorityPersisted",
+            "backend",
+            "builtInMirrorAccounts",
+            "configuration",
+            "credited",
+            "currency_runtime",
+            "filename",
+            "food_mods",
+            "food_runtime",
+            "modId",
+            "modVersion",
+            "nativeBankAfter",
+            "nativeBankBefore",
+            "nativeGoldAfterCredit",
+            "nativeGoldAfterDebit",
+            "nativeGoldBefore",
+            "publicBalance",
+            "schema",
+            "sha256",
+            "source_commit",
+            "spent"
+          ],
+          "backend": "legacy",
+          "source_identity": {},
+          "original_runtime": {
+            "schema": 1,
+            "source_commit": "96f8c28b2d83473bb9a2912013f986d301998204",
+            "currency_runtime": true,
+            "food_runtime": true,
+            "food_mods": {
+              "architectury": {
+                "status": "READY",
+                "version": "13.0.12",
+                "filename": "architectury-13.0.12-neoforge.jar",
+                "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+                "size": 584731
+              },
+              "farmersdelight": {
+                "status": "READY",
+                "version": "1.3.4",
+                "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+                "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
+                "size": 3160490
+              },
+              "korean_food": {
+                "status": "READY",
+                "version": "2.0.0-b1",
+                "filename": "KRdelight-neoforge-2.0.0-b1.jar",
+                "sha256": "a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633",
+                "size": 601255
+              },
+              "culturaldelights": {
+                "status": "READY",
+                "version": "0.19.8",
+                "filename": "culturaldelights-1.21.1-0.19.8.jar",
+                "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc",
+                "size": 1004043
+              },
+              "youkaisfeasts": {
+                "status": "READY",
+                "version": "1.1.3",
+                "filename": "youkaisfeasts-1.1.3.jar",
+                "sha256": "c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747",
+                "size": 3964237
+              },
+              "foundation": {
+                "status": "READY",
+                "version": "1.1.0",
+                "filename": "letsdo-foundation-neoforge-1.1.0.jar",
+                "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1",
+                "size": 784047
+              },
+              "farm_and_charm": {
+                "status": "READY",
+                "version": "1.1.30",
+                "filename": "letsdo-farm_and_charm-neoforge-1.1.30.jar",
+                "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd",
+                "size": 2875644
+              },
+              "bakery": {
+                "status": "READY",
+                "version": "2.1.12",
+                "filename": "letsdo-bakery-neoforge-2.1.12.jar",
+                "sha256": "d7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231",
+                "size": 1087926
+              },
+              "roll_delight": {
+                "status": "READY",
+                "version": "1.3.0",
+                "filename": "[1.21.1] Roll Delight-1.3.0-neoforge.jar",
+                "sha256": "ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a",
+                "size": 143358
+              }
+            },
+            "backend": "legacy",
+            "configuration": "preserve",
+            "modId": "lightmanscurrency",
+            "modVersion": "1.21-2.3.0.6",
+            "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+            "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+            "nativeGoldBefore": 1000.25,
+            "nativeGoldAfterDebit": 963.25,
+            "nativeGoldAfterCredit": 974.25,
+            "spent": 37,
+            "credited": 11,
+            "publicBalance": 974,
+            "nativeBankBefore": 50,
+            "nativeBankAfter": 50,
+            "builtInMirrorAccounts": 0,
+            "authorityPersisted": true
+          }
+        }
+      ],
+      "members": [
+        {
+          "path": "test-results/currency/legacy-weapon-funds/weapon-funds-observations.log",
+          "bytes": 131104
+        },
+        {
+          "path": "test-results/currency/legacy-weapon-funds/weapon-funds-retention.json",
+          "bytes": 822
+        },
+        {
+          "path": "addon/build/gametest-food-world/gametest-results.xml",
+          "bytes": 134870
+        },
+        {
+          "path": "addon/build/gametest-food-world/legacy-currency-runtime.json",
+          "bytes": 2849
+        }
+      ],
+      "original_job_log": {
+        "job": 144848186785,
+        "run": 47275474487,
+        "head": "88998fed9c189b44e495499c766c185612b13a63",
+        "bytes": 30040768,
+        "sha256": "27e84a7de24d2f7435b2eefb720d02bfb0ae1ef4a48782580c867aaae9af4c7e",
+        "maximum_bytes": 67108864,
+        "treasury_marker_count": 1,
+        "unavailable_marker_count": 0,
+        "snapshots_truncated": false,
+        "snapshots": [
+          {
+            "schema": 1,
+            "kind": "native_treasury_damage_failure",
+            "source_commit": "96f8c28b2d83473bb9a2912013f986d301998204",
+            "scope": "Terminal failure observation only; original 85-tick predicate remains authoritative",
+            "ability": "gate_of_babylon_authority",
+            "mode": "crossfire",
+            "npc": true,
+            "native_game_time": 469178,
+            "observation_ticks": 85,
+            "frozen_hits": 0,
+            "frozen_target_health_before": 500,
+            "frozen_target_health_after": 487.98077,
+            "frozen_confirmed_damage": false,
+            "actor": {
+              "uuid": "fec76975-86d2-4378-b2da-52982afc7f4f",
+              "entity_id": 5685,
+              "type": "sololeveling:hunter",
+              "dimension": "minecraft:overworld",
+              "same_fixture_level": true,
+              "loaded_exact_body": true,
+              "native_level_loaded_exact_body": true,
+              "chunk": [
+                -353678,
+                414947
+              ],
+              "native_entities_loaded": true,
+              "native_position_entity_ticking": true,
+              "added_to_level": true,
+              "removed": false,
+              "removal_reason": "none",
+              "alive": true,
+              "pose": "STANDING",
+              "position": [
+                -5658834.523908694,
+                -58,
+                6639154.842763909
+              ],
+              "eye": [
+                -5658834.523908694,
+                -56.47000002861023,
+                6639154.842763909
+              ],
+              "delta_movement": [
+                0,
+                0,
+                0
+              ],
+              "bounds": [
+                -5658834.823908706,
+                -58,
+                6639154.542763897,
+                -5658834.223908682,
+                -56.200000047683716,
+                6639155.142763921
+              ],
+              "no_gravity": true,
+              "invulnerable": false,
+              "health": 86.174515,
+              "maximum_health": 86.174515,
+              "absorption": 0,
+              "invulnerable_ticks": 0,
+              "no_ai": false,
+              "current_target": "011782a8-140f-4b6f-b9f7-e422796a5fbd"
+            },
+            "target": {
+              "uuid": "011782a8-140f-4b6f-b9f7-e422796a5fbd",
+              "entity_id": 5689,
+              "type": "minecraft:husk",
+              "dimension": "minecraft:overworld",
+              "same_fixture_level": true,
+              "loaded_exact_body": true,
+              "native_level_loaded_exact_body": true,
+              "chunk": [
+                -353678,
+                414947
+              ],
+              "native_entities_loaded": true,
+              "native_position_entity_ticking": true,
+              "added_to_level": true,
+              "removed": false,
+              "removal_reason": "none",
+              "alive": true,
+              "pose": "STANDING",
+              "position": [
+                -5658836.5,
+                -58,
+                6639156.5
+              ],
+              "eye": [
+                -5658836.5,
+                -56.25999999046326,
+                6639156.5
+              ],
+              "delta_movement": [
+                0,
+                0,
+                0.09724903404818813
+              ],
+              "bounds": [
+                -5658836.800000012,
+                -58,
+                6639156.199999988,
+                -5658836.199999988,
+                -56.049999952316284,
+                6639156.800000012
+              ],
+              "no_gravity": true,
+              "invulnerable": false,
+              "health": 487.98077,
+              "maximum_health": 500,
+              "absorption": 0,
+              "invulnerable_ticks": 0,
+              "no_ai": true,
+              "current_target": "none"
+            },
+            "controller": {
+              "uuid": "7ee5cc25-4a5e-4194-a1b6-c0de23480cae",
+              "entity_id": 5771,
+              "type": "huntersgates:families/gate_of_babylon/treasury",
+              "dimension": "minecraft:overworld",
+              "same_fixture_level": true,
+              "loaded_exact_body": false,
+              "native_level_loaded_exact_body": false,
+              "chunk": [
+                -353678,
+                414947
+              ],
+              "native_entities_loaded": true,
+              "native_position_entity_ticking": true,
+              "added_to_level": false,
+              "removed": true,
+              "removal_reason": "DISCARDED",
+              "alive": false,
+              "pose": "STANDING",
+              "position": [
+                -5658835.74514965,
+                -57.6,
+                6639154.824341308
+              ],
+              "eye": [
+                -5658835.74514965,
+                -57.42999999821186,
+                6639154.824341308
+              ],
+              "delta_movement": [
+                0,
+                0,
+                0
+              ],
+              "bounds": [
+                -5658835.845149651,
+                -57.6,
+                6639154.724341307,
+                -5658835.645149648,
+                -57.39999999701977,
+                6639154.92434131
+              ],
+              "no_gravity": false,
+              "invulnerable": false,
+              "source_family": "gate_of_babylon",
+              "source_ability": "gate_of_babylon_authority",
+              "owned_by_exact_actor": true,
+              "age": 20,
+              "hits": 0,
+              "interceptions": 0,
+              "volleys": 1,
+              "commands": 0,
+              "lease_valid_at_observation": false,
+              "pending_funding": false,
+              "funded_active": false,
+              "node_count": 16
+            },
+            "published_node_scope": "Presentation-only last synchronized frame; not live channel state or hit-target attribution",
+            "published_node_count": 16,
+            "published_nodes_retained": 16,
+            "published_nodes_truncated": false,
+            "published_nodes": [
+              {
+                "index": 0,
+                "role": "RETIRED",
+                "pattern": 0,
+                "aperture": [
+                  -5658839.000032462,
+                  -57.1,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.786165275,
+                  -57.03359375,
+                  6639156.132935058
+                ],
+                "direction": [
+                  0.6149174474318674,
+                  0.018433179723502304,
+                  0.7883846552934355
+                ]
+              },
+              {
+                "index": 1,
+                "role": "RETIRED",
+                "pattern": 1,
+                "aperture": [
+                  -5658834.000032462,
+                  -57.1,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.213655509,
+                  -57.03359375,
+                  6639156.132935058
+                ],
+                "direction": [
+                  -0.6149174474318674,
+                  0.018433179723502304,
+                  0.7883846552934355
+                ]
+              },
+              {
+                "index": 2,
+                "role": "RETIRED",
+                "pattern": 2,
+                "aperture": [
+                  -5658840.099885978,
+                  -57.1,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.515413322,
+                  -57.02529296875,
+                  6639156.486206543
+                ],
+                "direction": [
+                  0.7467879268776513,
+                  0.015564439832758568,
+                  0.6648762474440748
+                ]
+              },
+              {
+                "index": 3,
+                "role": "RETIRED",
+                "pattern": 0,
+                "aperture": [
+                  -5658832.899934806,
+                  -57.1,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.484651603,
+                  -57.02529296875,
+                  6639156.486206543
+                ],
+                "direction": [
+                  -0.7467879268776513,
+                  0.015564439832758568,
+                  0.6648762474440748
+                ]
+              },
+              {
+                "index": 4,
+                "role": "RETIRED",
+                "pattern": 1,
+                "aperture": [
+                  -5658841.199983634,
+                  -57.1,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.500032462,
+                  -57.025048828125,
+                  6639156.499878418
+                ],
+                "direction": [
+                  0.826105533005768,
+                  0.013183996093630787,
+                  0.5633716849269081
+                ]
+              },
+              {
+                "index": 5,
+                "role": "RETIRED",
+                "pattern": 2,
+                "aperture": [
+                  -5658831.80008129,
+                  -57.1,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.500032462,
+                  -57.025048828125,
+                  6639156.499878418
+                ],
+                "direction": [
+                  -0.826105533005768,
+                  0.013183996093630787,
+                  0.5633716849269081
+                ]
+              },
+              {
+                "index": 6,
+                "role": "RETIRED",
+                "pattern": 0,
+                "aperture": [
+                  -5658839.000032462,
+                  -55.99990234375,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.853059806,
+                  -56.8802734375,
+                  6639156.047241699
+                ],
+                "direction": [
+                  0.5963621936704612,
+                  -0.2445142979216895,
+                  0.7645802179021577
+                ]
+              },
+              {
+                "index": 7,
+                "role": "RETIRED",
+                "pattern": 1,
+                "aperture": [
+                  -5658834.000032462,
+                  -55.99990234375,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.147005118,
+                  -56.8802734375,
+                  6639156.047241699
+                ],
+                "direction": [
+                  -0.5963621936704612,
+                  -0.2445142979216895,
+                  0.7645802179021577
+                ]
+              },
+              {
+                "index": 8,
+                "role": "RETIRED",
+                "pattern": 2,
+                "aperture": [
+                  -5658840.099885978,
+                  -55.99990234375,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.593294181,
+                  -56.9984375,
+                  6639156.416870605
+                ],
+                "direction": [
+                  0.7305520798364208,
+                  -0.20801416058839686,
+                  0.6504104739524522
+                ]
+              },
+              {
+                "index": 9,
+                "role": "RETIRED",
+                "pattern": 0,
+                "aperture": [
+                  -5658832.899934806,
+                  -55.99990234375,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.406526603,
+                  -56.9984375,
+                  6639156.416870605
+                ],
+                "direction": [
+                  -0.7305520798364208,
+                  -0.20801416058839686,
+                  0.6504104739524522
+                ]
+              },
+              {
+                "index": 10,
+                "role": "RETIRED",
+                "pattern": 1,
+                "aperture": [
+                  -5658841.199983634,
+                  -55.99990234375,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.500032462,
+                  -57.025048828125,
+                  6639156.499878418
+                ],
+                "direction": [
+                  0.8130741294595172,
+                  -0.1773125400555437,
+                  0.554490798669393
+                ]
+              },
+              {
+                "index": 11,
+                "role": "RETIRED",
+                "pattern": 2,
+                "aperture": [
+                  -5658831.80008129,
+                  -55.99990234375,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.500032462,
+                  -57.025048828125,
+                  6639156.499878418
+                ],
+                "direction": [
+                  -0.8130741294595172,
+                  -0.1773125400555437,
+                  0.554490798669393
+                ]
+              },
+              {
+                "index": 12,
+                "role": "RETIRED",
+                "pattern": 0,
+                "aperture": [
+                  -5658839.000032462,
+                  -54.900048828125,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.500032462,
+                  -57.025048828125,
+                  6639156.499878418
+                ],
+                "direction": [
+                  0.5450300607318339,
+                  -0.46327097384563737,
+                  0.6987823114719077
+                ]
+              },
+              {
+                "index": 13,
+                "role": "RETIRED",
+                "pattern": 1,
+                "aperture": [
+                  -5658834.000032462,
+                  -54.900048828125,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.500032462,
+                  -57.025048828125,
+                  6639156.499878418
+                ],
+                "direction": [
+                  -0.5450300607318339,
+                  -0.46327097384563737,
+                  0.6987823114719077
+                ]
+              },
+              {
+                "index": 14,
+                "role": "RETIRED",
+                "pattern": 2,
+                "aperture": [
+                  -5658840.099885978,
+                  -54.900048828125,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.81961254,
+                  -56.836328125,
+                  6639156.21545459
+                ],
+                "direction": [
+                  0.6834009826960051,
+                  -0.4033936582537309,
+                  0.608447523422956
+                ]
+              },
+              {
+                "index": 15,
+                "role": "RETIRED",
+                "pattern": 0,
+                "aperture": [
+                  -5658832.899934806,
+                  -54.900048828125,
+                  6639153.294800293
+                ],
+                "weapon": [
+                  -5658836.180452384,
+                  -56.836328125,
+                  6639156.21545459
+                ],
+                "direction": [
+                  -0.6834009826960051,
+                  -0.4033936582537309,
+                  0.608447523422956
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "strict_legacy_verifier": "skipped because original full native task failed",
+    "historical_damage_attribution": "not established: the terminal snapshot has no actual damage-source history",
+    "native_contract": {
+      "hits": "incremented after a successful native hurt result; no hit-counter reset on cleanup",
+      "failed_channels": "each refused non-dominion hit retires its channel; exhausted allocation may discard controller at age20",
+      "damage_sources": {
+        "npc_projectile": "sololeveling:mage",
+        "ordinary_melee": "minecraft:mob_attack"
+      },
+      "cooldown": "both damage sources do not bypass native damage cooldown in the observed pinned runtime",
+      "observation_ticks": 85
+    },
+    "followup_scope": "only the controlled NPC crossfire target is placed six metres higher before its original cast, inside the original arena, collision-free, loaded/ticking, within original authored range and beyond pinned native melee reach; actual identity, target eligibility and line of sight read back; native combat, health, cooldown, actor AI and original hits-plus-health verdict unchanged"
+  },
+  "local_treasury_diagnostics": [
+    {
+      "kind": "one_focused_original_geometry_native_execution_receipt",
+      "source_identity": "88998fed9c189b44e495499c766c185612b13a63 plus exactly three reviewed source/workflow overlays; not a clean hosted commit",
+      "source_manifest": {
+        "path": "source-manifest.json",
+        "bytes": 2061870,
+        "sha256": "164c0ad733c319bc1d40e2e0360987cd88590b667a164a840eb71a9ea0aa08e7"
+      },
+      "execution": {
+        "path": "execution.json",
+        "bytes": 1845,
+        "sha256": "512731006bd7cdee03ddeb18fc0e54e65b5bb9930d80aa1497bf985627478837"
+      },
+      "profile": "pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz",
+      "filter": "huntersgates:family_npc_gate_of_babylon",
+      "github_sha": "unset; native receipts say local",
+      "exit_code": 0,
+      "wall_seconds": 124.16632342338562,
+      "addon_native_cases": [
+        {
+          "name": "huntersgates:family_npc_gate_of_babylon",
+          "time_seconds": "3.888",
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        }
+      ],
+      "provider_native_cases": [
+        {
+          "name": "originalnativepacketguardallowsonlymatchingphysicalinput",
+          "time_seconds": "0.438",
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        {
+          "name": "nativestancerequestspreservefocusandrejectinvalidinput",
+          "time_seconds": "0.022",
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        {
+          "name": "exactstaffregistryhasnoplayablespells",
+          "time_seconds": "0.001",
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        {
+          "name": "originalstaffanimationclipsloadondedicatedserver",
+          "time_seconds": "0.508",
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        {
+          "name": "stancehandoffusestheactuallytickednativedecaykey",
+          "time_seconds": "0.013",
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        }
+      ],
+      "provider_scope": "Existing unqualified runGameTestServer task also selected :wukongProvider:runGameTestServer within the same single Gradle invocation; no separate command was launched.",
+      "full_acceptance": false,
+      "scope_limit": "The original one-case diagnostic passed; it did not reproduce the hosted full-suite age20/hits0 failure, and does not replace that required full-suite gate.",
+      "trace": {
+        "artifact": {
+          "path": "native-files/modern-native-evidence/other-treasury-npc-damage-trace.json",
+          "bytes": 2066,
+          "sha256": "4f26556cd6e6a8f41795ed057c40d3c1c68c1cb5a5e0ba6e7729007b73992542"
+        },
+        "source_commit": "local",
+        "ability": "gate_of_babylon_authority",
+        "observation_limit": 85,
+        "matching_incoming": 1,
+        "matching_post": 1,
+        "final_controller_hits": 1,
+        "final_target_health": 490.16,
+        "observer_errors": 0
+      },
+      "source_and_pin_errors": [],
+      "original_damage_trace": {
+        "schema": 1,
+        "kind": "native_treasury_damage_trace",
+        "source_commit": "local",
+        "ability": "gate_of_babylon_authority",
+        "scope": "Read-only exact actor-to-target incoming/post events; no replay or inferred damage acceptance. Post events precede the treasury caller's hit-counter increment.",
+        "actor": "e357fc79-5d8f-47f4-bdb8-f06ae52e8ab3",
+        "target": "2795a478-47ca-4a05-9e8d-e79ec9e8a77e",
+        "start_native_game_time": 172,
+        "end_native_game_time": 257,
+        "observation_limit": 85,
+        "event_limit": 64,
+        "matching_incoming": 1,
+        "matching_post": 1,
+        "other_source_incoming": 0,
+        "other_source_post": 0,
+        "retained_events": 2,
+        "dropped_events": 0,
+        "observer_errors": 0,
+        "initial_target_health": 500.0,
+        "final_target_health": 490.16,
+        "final_controller_hits": 1,
+        "events": [
+          {
+            "sequence": 1,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 198,
+            "elapsed_ticks": 26,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "e357fc79-5d8f-47f4-bdb8-f06ae52e8ab3",
+            "direct_source_is_actor": true,
+            "target_health": 500.0,
+            "target_absorption": 0.0,
+            "target_iframes": 0,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -4173600.5,
+              -58.0,
+              2596004.248108825
+            ],
+            "target_position": [
+              -4173600.5,
+              -58.0,
+              2596016.5
+            ],
+            "controller_present": true,
+            "controller_age": 26,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 2,
+            "phase": "post_native_damage",
+            "native_game_time": 198,
+            "elapsed_ticks": 26,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "e357fc79-5d8f-47f4-bdb8-f06ae52e8ab3",
+            "direct_source_is_actor": true,
+            "target_health": 490.16,
+            "target_absorption": 0.0,
+            "target_iframes": 20,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -4173600.5,
+              -58.0,
+              2596004.248108825
+            ],
+            "target_position": [
+              -4173600.5,
+              -58.0,
+              2596016.5
+            ],
+            "controller_present": true,
+            "controller_age": 26,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "new_damage": 9.84,
+            "invulnerability_reduction": 0.0,
+            "configured_post_attack_iframes": 20
+          }
+        ]
+      },
+      "completion_receipt": {
+        "filename": "completion-receipt.json",
+        "bytes": 12498,
+        "sha256": "f69d61776210d7f9bca0992f560ad7feb5516b20347e7fffc362c73183738ac7"
+      },
+      "complete_evidence_archive": {
+        "filename": "babylon-native-88998-evidence.tar.gz",
+        "bytes": 846202,
+        "sha256": "f801e0fa2c475d74c42e3620c0f2fc6963ac59ac632b5c87d2ddc0d3fd816cbd"
+      }
+    },
+    {
+      "kind": "one_controlled_native_melee_counterexample_receipt",
+      "source_identity": "88998 + NPC fixture + Treasury observer + nine evidence upload paths + temporary native-melee control in new stage only; not a clean hosted commit",
+      "base_head": "88998fed9c189b44e495499c766c185612b13a63",
+      "source_manifest": {
+        "path": "source-manifest.json",
+        "bytes": 3097249,
+        "sha256": "5cca2846e164004602e4a25160e820d539a0b96a57ddd6985fe627b6c855b787"
+      },
+      "execution": {
+        "path": "execution.json",
+        "bytes": 2339,
+        "sha256": "c1ef78f717fd414de0e4cae92078aac5a7b88f90de9f942cd829357321950c44"
+      },
+      "profile": "pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz",
+      "filter": "huntersgates:family_npc_gate_of_babylon",
+      "github_sha": "unset; native receipts say local",
+      "exit_code": 1,
+      "wall_seconds": 90.08324384689331,
+      "addon_native_cases": [
+        {
+          "name": "huntersgates:family_npc_gate_of_babylon",
+          "time_seconds": "2.176",
+          "issues": [
+            {
+              "tag": "failure",
+              "message": "(-486271, -60, 1866718) The real projected trajectories cause confirmed native target damage; ability=gate_of_babylon_authority; mode=crossfire; hits=0; target_health_before=500.0; target_health_after=487.11487; controller_age=20; controller_removed=true"
+            }
+          ]
+        }
+      ],
+      "provider_native_cases": [
+        {
+          "name": "originalnativepacketguardallowsonlymatchingphysicalinput",
+          "time_seconds": "0.384",
+          "issues": []
+        },
+        {
+          "name": "nativestancerequestspreservefocusandrejectinvalidinput",
+          "time_seconds": "0.017",
+          "issues": []
+        },
+        {
+          "name": "exactstaffregistryhasnoplayablespells",
+          "time_seconds": "0.001",
+          "issues": []
+        },
+        {
+          "name": "originalstaffanimationclipsloadondedicatedserver",
+          "time_seconds": "0.477",
+          "issues": []
+        },
+        {
+          "name": "stancehandoffusestheactuallytickednativedecaykey",
+          "time_seconds": "0.021",
+          "issues": []
+        }
+      ],
+      "provider_scope": "Existing provider task selected by the same original unqualified Gradle runGameTestServer command; no separate invocation.",
+      "full_acceptance": false,
+      "historical_failure_attribution": false,
+      "scope": "Deliberate single native melee control reproduced original hits0/healthloss predicate failure; this induced result does not prove the historical hosted cause.",
+      "trace": {
+        "file": {
+          "path": "native-files/modern-native-evidence/other-treasury-npc-damage-trace.json",
+          "bytes": 14612,
+          "sha256": "2d73d4e2a1384c8ff32a3bec61a0707357032afa243155806e5184c407f5ac7a"
+        },
+        "summary": {
+          "schema": 1,
+          "kind": "native_treasury_damage_trace",
+          "source_commit": "local",
+          "ability": "gate_of_babylon_authority",
+          "actor": "21c22759-83ae-402f-9be4-81c229652cef",
+          "target": "e19d3f1a-5f68-4039-9308-bf874e1b64e1",
+          "start_native_game_time": 158,
+          "end_native_game_time": 243,
+          "observation_limit": 85,
+          "event_limit": 64,
+          "matching_incoming": 18,
+          "matching_post": 1,
+          "other_source_incoming": 0,
+          "other_source_post": 0,
+          "retained_events": 19,
+          "dropped_events": 0,
+          "observer_errors": 0,
+          "initial_target_health": 500.0,
+          "final_target_health": 487.11487,
+          "final_controller_hits": 0
+        },
+        "event_counts": [
+          {
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "damage_type": "minecraft:mob_attack",
+            "count": 2
+          },
+          {
+            "phase": "post_native_damage",
+            "damage_type": "minecraft:mob_attack",
+            "count": 1
+          },
+          {
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "damage_type": "sololeveling:mage",
+            "count": 16
+          }
+        ]
+      },
+      "controls": [
+        {
+          "kind": "controlled_native_melee_counterexample",
+          "scope": "One deliberate original HunterEntity.doHurtTarget action; mechanism evidence only, not historical attribution or acceptance",
+          "native_game_time": 173,
+          "actor": "21c22759-83ae-402f-9be4-81c229652cef",
+          "target": "e19d3f1a-5f68-4039-9308-bf874e1b64e1",
+          "actor_position": [
+            -486264.1482976752,
+            -57.4771381378883,
+            1866724.2808080455
+          ],
+          "target_original_position": [
+            -486262.5,
+            -58.0,
+            1866731.5
+          ],
+          "target_requested_position": [
+            -486263.81440764206,
+            -57.4771381378883,
+            1866725.743175115
+          ],
+          "target_actual_position": [
+            -486263.81440764206,
+            -57.4771381378883,
+            1866725.743175115
+          ],
+          "native_melee_reach": 1.850000023841858,
+          "native_action_return": true,
+          "health_before": 500.0,
+          "health_after": 487.11487,
+          "actual_health_loss": 12.885132,
+          "iframes_before": 0,
+          "iframes_after": 20,
+          "controller_age": 15,
+          "controller_hits": 0,
+          "controller_volleys": 0,
+          "actual_amount_source": "The retained exact-pair incoming/Post trace records the native amounts for this game time"
+        }
+      ],
+      "original_failure": {
+        "path": "native-files/modern-native-evidence/other-treasury-npc-failure.json",
+        "bytes": 7507,
+        "sha256": "5a9bb92b9b5aff4ed756e7e74d39f375bf1472413f4ef448768283f27353c569"
+      },
+      "source_and_pin_errors": [],
+      "original_damage_trace": {
+        "schema": 1,
+        "kind": "native_treasury_damage_trace",
+        "source_commit": "local",
+        "ability": "gate_of_babylon_authority",
+        "scope": "Read-only exact actor-to-target incoming/post events; no replay or inferred damage acceptance. Post events precede the treasury caller's hit-counter increment.",
+        "actor": "21c22759-83ae-402f-9be4-81c229652cef",
+        "target": "e19d3f1a-5f68-4039-9308-bf874e1b64e1",
+        "start_native_game_time": 158,
+        "end_native_game_time": 243,
+        "observation_limit": 85,
+        "event_limit": 64,
+        "matching_incoming": 18,
+        "matching_post": 1,
+        "other_source_incoming": 0,
+        "other_source_post": 0,
+        "retained_events": 19,
+        "dropped_events": 0,
+        "observer_errors": 0,
+        "initial_target_health": 500.0,
+        "final_target_health": 487.11487,
+        "final_controller_hits": 0,
+        "events": [
+          {
+            "sequence": 1,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 173,
+            "elapsed_ticks": 15,
+            "damage_type": "minecraft:mob_attack",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 500.0,
+            "target_absorption": 0.0,
+            "target_iframes": 0,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.1482976752,
+              -57.4771381378883,
+              1866724.2808080455
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 15,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 13.094657,
+            "amount": 13.094657,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 2,
+            "phase": "post_native_damage",
+            "native_game_time": 173,
+            "elapsed_ticks": 15,
+            "damage_type": "minecraft:mob_attack",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 20,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.1482976752,
+              -57.4771381378883,
+              1866724.2808080455
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 15,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 13.094657,
+            "new_damage": 12.885142,
+            "invulnerability_reduction": 0.0,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 3,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 176,
+            "elapsed_ticks": 18,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 17,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.27869157953,
+              -57.39027056728344,
+              1866724.1052517076
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 18,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 4,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 176,
+            "elapsed_ticks": 18,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 17,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.27869157953,
+              -57.39027056728344,
+              1866724.1052517076
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 18,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 5,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 176,
+            "elapsed_ticks": 18,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 17,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.27869157953,
+              -57.39027056728344,
+              1866724.1052517076
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 18,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 6,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 176,
+            "elapsed_ticks": 18,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 17,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.27869157953,
+              -57.39027056728344,
+              1866724.1052517076
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 18,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 7,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 8,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 9,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 10,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 11,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 12,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 13,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 14,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 177,
+            "elapsed_ticks": 19,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 16,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.314578169,
+              -57.3624651443081,
+              1866724.056935659
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 19,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 15,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 178,
+            "elapsed_ticks": 20,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 15,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.3472349664,
+              -57.33521582926193,
+              1866724.0129680533
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 20,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 16,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 178,
+            "elapsed_ticks": 20,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 15,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.3472349664,
+              -57.33521582926193,
+              1866724.0129680533
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 20,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 17,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 178,
+            "elapsed_ticks": 20,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 15,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.3472349664,
+              -57.33521582926193,
+              1866724.0129680533
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 20,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 18,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 178,
+            "elapsed_ticks": 20,
+            "damage_type": "sololeveling:mage",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 15,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.3472349664,
+              -57.33521582926193,
+              1866724.0129680533
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 20,
+            "controller_hits": 0,
+            "controller_removed": false,
+            "original_amount": 10.0,
+            "amount": 10.0,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          },
+          {
+            "sequence": 19,
+            "phase": "incoming_lowest_before_native_iframe_guard",
+            "native_game_time": 179,
+            "elapsed_ticks": 21,
+            "damage_type": "minecraft:mob_attack",
+            "bypasses_cooldown": false,
+            "direct_source": "21c22759-83ae-402f-9be4-81c229652cef",
+            "direct_source_is_actor": true,
+            "target_health": 487.11487,
+            "target_absorption": 0.0,
+            "target_iframes": 15,
+            "last_hurt_amount": "unavailable: no existing public native accessor",
+            "actor_position": [
+              -486264.3472349664,
+              -57.33521582926193,
+              1866724.0129680533
+            ],
+            "target_position": [
+              -486263.81440764206,
+              -57.4771381378883,
+              1866725.743175115
+            ],
+            "controller_present": true,
+            "controller_age": 20,
+            "controller_hits": 0,
+            "controller_removed": true,
+            "original_amount": 13.094657,
+            "amount": 13.094657,
+            "cancelled": false,
+            "configured_post_attack_iframes": 20
+          }
+        ]
+      },
+      "completion_receipt": {
+        "filename": "completion-receipt.json",
+        "bytes": 9894,
+        "sha256": "ea06630fd7c4ea973386744cd77e06b51bec5f80c187354263cb185216e6a940"
+      },
+      "complete_evidence_archive": {
+        "filename": "babylon-melee-control-88998-evidence.tar.gz",
+        "bytes": 946046,
+        "sha256": "b760dcc36f7f87355b422b71ad0f7fae835c8108d6cc9b968a36552ab88fe71a"
+      },
+      "temporary_control_source": {
+        "git_blob": "47fd04bf0afcd4d6301d0cc25f6e3fd7e7e3c19b",
+        "sha256": "7cac6507ee781c10784a088191c9a26079e63b6693b29a913517a7632a1afc15",
+        "base_observer_blob": "326e00c8234dde5c2c5560e9e56e144368035fcd",
+        "included_in_candidate": false,
+        "exact_patch": "--- reviewed-observer326e00c8\n+++ temporary-control47fd04bf\n@@ -68,6 +68,10 @@\n     public void afterCast(Context context,Object snapshot){\n         var before=(Before)snapshot;var found=context.helper().getLevel().getEntitiesOfClass(TreasuryController.class,context.actor().getBoundingBox().inflate(32),c->c.ownedBy(context.actor())&&c.sourceAbility().equals(context.ability().id()));\n         context.helper().assertTrue(found.size()==1,\"A native paid treasury skill creates one canonical controller\");before.treasury=found.getFirst();\n+        if(context.npc()&&context.ability().id().equals(\"gate_of_babylon_authority\")){\n+            int charge=context.ability().steps().stream().filter(s->s.type()==PowerCatalog.Operator.EXTENSION).findFirst().orElseThrow().integer(\"charge_ticks\",16);\n+            context.helper().runAfterDelay(charge-1,()->nativeMeleeCounterexample(context,before.treasury,charge));\n+        }\n         if(mode(context.ability()).equals(\"dominion\"))blockedOpening(context,before.treasury);\n         if(Set.of(\"shutter\",\"cover\",\"return\",\"rampart\").contains(mode(context.ability()))){\n             int delay=context.ability().steps().stream().filter(s->s.type()==PowerCatalog.Operator.EXTENSION).findFirst().orElseThrow().integer(\"charge_ticks\",16)+3;\n@@ -85,6 +89,46 @@\n             var owner=Class.forName(\"com.nexshey.huntersociety.combat.HunterCombatAIManager\");\n             return context.actor().getPersistentData().getInt((String)owner.getField(\"TAG_FATIGUE\").get(null));\n         }catch(ReflectiveOperationException error){throw new AssertionError(\"Native NPC upkeep proof requires the existing fatigue owner\",error);}\n+    }\n+    /** Temporary mechanism counterexample, never acceptance or attribution of the older failure. */\n+    private static void nativeMeleeCounterexample(Context context,TreasuryController treasury,int charge){\n+        var helper=context.helper();var level=helper.getLevel();var actor=context.actor();var target=context.target();\n+        helper.assertTrue(actor instanceof net.solocraft.entity.HunterEntity&&actor.isAlive()&&target.isAlive()\n+                &&level.getEntity(actor.getUUID())==actor&&level.getEntity(target.getUUID())==target,\n+                \"The counterexample retains the same live, loaded native actor and controlled target\");\n+        helper.assertTrue(!treasury.isRemoved()&&treasury.ownedBy(actor)&&treasury.sourceAbility().equals(context.ability().id())\n+                &&treasury.leaseValid()&&treasury.controllerAge()==charge-1&&treasury.volleys()==0&&treasury.hits()==0,\n+                \"The one native melee action precedes the original first volley: age=\"+treasury.controllerAge()+\" charge=\"+charge+\" volleys=\"+treasury.volleys()+\" hits=\"+treasury.hits());\n+        Vec3 original=target.position(),toward=original.subtract(actor.position()).multiply(1,0,1);\n+        helper.assertTrue(toward.lengthSqr()>.001,\"The controlled target supplies an existing horizontal approach direction\");\n+        Vec3 destination=actor.position().add(toward.normalize().scale(1.5));\n+        var body=target.getBoundingBox().move(destination.subtract(original));var room=helper.getBounds();var pos=BlockPos.containing(destination);\n+        helper.assertTrue(room.contains(body.minX,body.minY,body.minZ)&&room.contains(body.maxX,body.maxY,body.maxZ)\n+                &&PowerCombat.isLoadedAndUnobstructed(level,target,body)\n+                &&level.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(pos).toLong())&&level.isPositionEntityTicking(pos),\n+                \"The entire controlled body fits an existing clear, loaded, ticking part of its original room\");\n+        target.setPos(destination);\n+        // Pinned HunterEntity$2 uses this exact width-derived native melee reach.\n+        double reach=actor.getBbWidth()*.5+target.getBbWidth()*.5+1.25;\n+        helper.assertTrue(actor.distanceToSqr(target)<=reach*reach&&target.position().distanceToSqr(destination)<1.0E-8\n+                &&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(actor,target)&&PowerCombat.hasLoadedLineOfSight(actor,target),\n+                \"The placed original target satisfies native melee reach and real target/LOS eligibility\");\n+        float healthBefore=target.getHealth();int iframesBefore=target.invulnerableTime;\n+        boolean performed=((net.solocraft.entity.HunterEntity)actor).doHurtTarget(target);\n+        var receipt=new LinkedHashMap<String,Object>();receipt.put(\"kind\",\"controlled_native_melee_counterexample\");\n+        receipt.put(\"scope\",\"One deliberate original HunterEntity.doHurtTarget action; mechanism evidence only, not historical attribution or acceptance\");\n+        receipt.put(\"native_game_time\",level.getGameTime());receipt.put(\"actor\",actor.getUUID().toString());receipt.put(\"target\",target.getUUID().toString());\n+        receipt.put(\"actor_position\",coordinates(actor.position()));receipt.put(\"target_original_position\",coordinates(original));\n+        receipt.put(\"target_requested_position\",coordinates(destination));receipt.put(\"target_actual_position\",coordinates(target.position()));\n+        receipt.put(\"native_melee_reach\",reach);receipt.put(\"native_action_return\",performed);\n+        receipt.put(\"health_before\",healthBefore);receipt.put(\"health_after\",target.getHealth());receipt.put(\"actual_health_loss\",healthBefore-target.getHealth());\n+        receipt.put(\"iframes_before\",iframesBefore);receipt.put(\"iframes_after\",target.invulnerableTime);\n+        receipt.put(\"controller_age\",treasury.controllerAge());receipt.put(\"controller_hits\",treasury.hits());receipt.put(\"controller_volleys\",treasury.volleys());\n+        receipt.put(\"actual_amount_source\",\"The retained exact-pair incoming/Post trace records the native amounts for this game time\");\n+        LOGGER.warn(\"HG_NATIVE_TREASURY_MELEE_CONTROL {}\",new com.google.gson.Gson().toJson(receipt));\n+        helper.assertTrue(performed&&target.getHealth()<healthBefore,\"The one original native melee action returns true and causes actual health loss\");\n+        helper.assertTrue(!treasury.isRemoved()&&treasury.leaseValid()&&treasury.controllerAge()==charge-1&&treasury.volleys()==0&&treasury.hits()==0,\n+                \"The melee counterexample leaves the original unlaunched Treasury source live without rewriting it\");\n     }\n     private static void blockedOpening(Context context,TreasuryController treasury){\n         var helper=context.helper();var level=helper.getLevel();var original=new HashMap<BlockPos,BlockState>();\n"
+      }
+    }
+  ],
+  "legacy_artifact_retention": {
+    "workflow": ".github/workflows/currency-economy.yml",
+    "added_literal_paths": 9,
+    "scope": "six existing bounded NPC/player failure files and three new bounded NPC damage-trace files; each <=64KiB, upload always, existing retention unchanged",
+    "native_execution_changed": false
+  },
+  "successor_acceptance": {
+    "status": "pending exact committed followup and all28 original required hosted gates",
+    "local_diagnostics_do_not_transfer_acceptance": true
+  },
+  "treasury_fixture_followup": {
+    "original_blob": "45fbc7abfbed04e2d79d4cac16828573590352b5",
+    "observer_blob": "326e00c8234dde5c2c5560e9e56e144368035fcd",
+    "candidate_blob": "6e45a4f249bc2dce629901be019cc9f86d5a7946",
+    "candidate_sha256": "3914fe7ce9b03ed02447be709ea4265daedcd1d194d6d6e0306ad63083ebdd8e",
+    "observer_additions": 103,
+    "placement_additions": 18,
+    "deletions": 0,
+    "observation_bound": 85,
+    "event_limit": 64,
+    "maximum_bytes_per_trace": 65536,
+    "geometry_patch": "--- a/addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java\n+++ b/addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java\n@@ -48,6 +48,24 @@\n     }\n     public void beforeCast(Context context){\n         if(mode(context.ability()).equals(\"cover\"))coverAlly(context,64).setPos(context.actor().position().add(1,0,0));\n+        if(context.npc()&&context.ability().id().equals(\"gate_of_babylon_authority\")){\n+            var actor=context.actor();var target=context.target();var helper=context.helper();var level=helper.getLevel();\n+            // Keep this already suspended controlled body above ordinary native\n+            // melee while the same live NPC demonstrates real projected damage.\n+            Vec3 destination=target.position().add(0,6,0);var body=target.getBoundingBox().move(destination.subtract(target.position()));\n+            var room=helper.getBounds();var pos=BlockPos.containing(destination);\n+            double meleeReach=actor.getBbWidth()*.5+target.getBbWidth()*.5+1.25;\n+            double range=context.ability().steps().stream().filter(s->s.type()==PowerCatalog.Operator.EXTENSION).findFirst().orElseThrow().number(\"range\",24);\n+            helper.assertTrue(target.isNoGravity()&&body.minY>actor.getBoundingBox().maxY+meleeReach\n+                    &&room.contains(body.minX,body.minY,body.minZ)&&room.contains(body.maxX,body.maxY,body.maxZ)\n+                    &&actor.position().distanceToSqr(destination)<=range*range&&PowerCombat.isLoadedAndUnobstructed(level,target,body)\n+                    &&level.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(pos).toLong())&&level.isPositionEntityTicking(pos),\n+                    \"The original suspended target fits a clear loaded/ticking arena volume beyond native melee and inside the authored projectile range\");\n+            target.setPos(destination);\n+            helper.assertTrue(level.getEntity(target.getUUID())==target&&target.position().distanceToSqr(destination)<1.0E-8\n+                    &&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(actor,target)&&PowerCombat.hasLoadedLineOfSight(actor,target),\n+                    \"The same original target remains natively eligible with actual clear projectile LOS after fixture placement\");\n+        }\n     }\n     private static Wolf coverAlly(Context context,int range){\n         var allies=context.helper().getLevel().getEntitiesOfClass(Wolf.class,context.actor().getBoundingBox().inflate(range),w->context.actor().getUUID().equals(w.getOwnerUUID()));\n",
+    "narrow_api_compile": {
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 2.140586298002745,
+      "compiler": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2/bin/javac",
+      "flags": [
+        "-source 21",
+        "-target 21",
+        "-encoding UTF-8",
+        "-proc:none",
+        "-implicit:none",
+        "empty sourcepath"
+      ],
+      "classpath_entries": 159,
+      "production_jar_sha256": "b3e23b9d1b841fa6c12908b68e26080e37c19879ee2349628191f2b09ff22e87",
+      "native_execution": false,
+      "owner_source_modified": false,
+      "stdout": "",
+      "stderr": "",
+      "classes": [
+        "com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe$Before.class",
+        "com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe$DamageTrace.class",
+        "com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.class",
+        "com/huntersandgates/test/extensions/FamilyGameTestProbe$Context.class",
+        "com/huntersandgates/test/extensions/FamilyGameTestProbe$Prerequisite.class",
+        "com/huntersandgates/test/extensions/FamilyGameTestProbe.class"
+      ]
+    },
+    "unchanged": [
+      "actual native damage rules and cooldown immunity",
+      "actor AI, actor position, target noAI/noGravity flags",
+      "original native cast and authored charge/range",
+      "target health, attributes and resources",
+      "original confirmed-hit AND target-health-decrease assertion",
+      "85-tick observation and all test limits"
+    ],
+    "runtime_validation": "Focused hosted original family case passed3.236s on3f9ec056/run47300393449/job144930188608. Actual Mage10\u2192Post9.84 damage, health500\u2192490.16, controllerhits1, no melee/other-source/dropped/error observations. Full exact integration-source acceptance remains pending."
+  },
+  "local_npc_pickup_diagnostics": [
+    {
+      "original_result": {
+        "schema": 1,
+        "scope": "one_authorized_local_dirty_source_npc_diagnostic",
+        "status": "native_failure",
+        "observed_at": "2026-12-04T08:28:34.038350+00:00",
+        "base_head": "88998fed9c189b44e495499c766c185612b13a63",
+        "base_tree": "ec87d07dee1a6b3dadea02f4e62922b90596d1b7",
+        "committed_source_clean": false,
+        "source_frozen_postrun": true,
+        "upstream_still_clean": true,
+        "process_status": {
+          "finished_at": "2026-12-04T08:27:55.186105+00:00",
+          "gradle_or_timeout_exit_code": 1,
+          "tee_exit_code": 0,
+          "automatic_retry": false
+        },
+        "original_verify_run_exit": 1,
+        "original_verify_run_error": "ValueError: Native NPC acquisition did not pass",
+        "cases": [
+          {
+            "name": "huntersgates:npc_aegis_native_acquisition",
+            "classname": "huntersgates:empty",
+            "seconds": "21.726",
+            "failures": [
+              {
+                "message": "(-13571776, -60, 9000619) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=6467a8b7-241e-4184-9e47-930d879507db boss=0.0/5683.44 attacks=98 hits=94 damage=5342.433616638184 attackEvents=0 canceledAttacks=0 incomingEvents=119 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=55d444b3-7dc8-449e-9de3-a45e3f560018 health=616.2446 removed=null nativeBodyLoaded=true",
+                "text": null
+              }
+            ]
+          }
+        ],
+        "custody_observation_count": 4,
+        "native_log": {
+          "path": "/dev/shm/hg-npc-pickup-verification-prep/native-run.log",
+          "bytes": 156318,
+          "sha256": "c679ea137eb1cd9add1c52cf8f0bc2a6165ae5ab1ccb6b8017580c959ded75f1"
+        },
+        "retained_originals": {
+          "gametest-results.xml": {
+            "original": "/dev/shm/hg-correction-88998/addon/build/gametest-npc-aegis-acquisition/gametest-results.xml",
+            "copy": "/dev/shm/hg-npc-pickup-verification-prep/failed-originals/gametest-results.xml",
+            "bytes": 830,
+            "sha256": "5e6f2f473554e061b7ae58f0557d3581a92d329cc7efbd831c7bbe46c42e4932"
+          },
+          "fresh-world.marker": {
+            "original": "/dev/shm/hg-correction-88998/addon/build/gametest-npc-aegis-acquisition/fresh-world.marker",
+            "copy": "/dev/shm/hg-npc-pickup-verification-prep/failed-originals/fresh-world.marker",
+            "bytes": 37,
+            "sha256": "dabc54184025fbfa70715dd811b7a9738104db5474fd447e58f15fb0d95f56ef"
+          },
+          "npc-aegis-acquisition-source.json": {
+            "original": "/dev/shm/hg-correction-88998/addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquisition-source.json",
+            "copy": "/dev/shm/hg-npc-pickup-verification-prep/failed-originals/npc-aegis-acquisition-source.json",
+            "bytes": 1117032,
+            "sha256": "fb5b7d8fb9901252be0460c231756c5665f629fc76600ecb0748fc9c3194f4da"
+          },
+          "world/data/huntersgates_unique_aegis.dat": {
+            "original": "/dev/shm/hg-correction-88998/addon/build/gametest-npc-aegis-acquisition/world/data/huntersgates_unique_aegis.dat",
+            "copy": "/dev/shm/hg-npc-pickup-verification-prep/failed-originals/world/data/huntersgates_unique_aegis.dat",
+            "bytes": 243,
+            "sha256": "c49bc877406a9926979d6018d859dfdcb262fab6f6576cc3cd8cbfa85f079c4b"
+          },
+          "logs/latest.log": {
+            "original": "/dev/shm/hg-correction-88998/addon/build/gametest-npc-aegis-acquisition/logs/latest.log",
+            "copy": "/dev/shm/hg-npc-pickup-verification-prep/failed-originals/logs/latest.log",
+            "bytes": 168973,
+            "sha256": "7b9774be2aae9455d705ae2de5d976980a6ff91f15bd88c0cba9dd3ab179c86e"
+          }
+        },
+        "missing_completion_files": [
+          "npc-aegis-acquisition-evidence.json",
+          "npc-aegis-acquired-inventory.nbt",
+          "npc-aegis-funded-escrow.nbt",
+          "npc-aegis-restored-escrow.nbt",
+          "npc-aegis-restored-ledger.dat"
+        ],
+        "original_world_preserved": "/dev/shm/hg-correction-88998/addon/build/gametest-npc-aegis-acquisition",
+        "retry_performed": false,
+        "hosted_acceptance_unchanged": "88998:26success/2failure;legacy_strict_verifier_skipped",
+        "custody_observations": {
+          "path": "/dev/shm/hg-npc-pickup-verification-prep/custody-observations.json",
+          "sha256": "8f5afa823bd386d86c5a87b95f2d5fadfb0c6c7358eb08f7e6974a33d936ab99",
+          "raw_json_path": "/dev/shm/hg-npc-pickup-verification-prep/custody-original-json.txt"
+        },
+        "original_source_class_manifest_check": {
+          "source_manifest_sha256": "fb5b7d8fb9901252be0460c231756c5665f629fc76600ecb0748fc9c3194f4da",
+          "runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+          "source_files": 3047,
+          "compiled_files": 3371,
+          "workspace_bytes_verified": true
+        },
+        "original_source_class_manifest_check_scope": "source and class bytes only; native XML failure and full verifier rejection unchanged"
+      },
+      "full_original_custody_snapshots": [
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 1,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": false,
+          "after_phase": 0,
+          "phase0_last_wait": "original_core_escrow",
+          "wait_observed_tick": 2475,
+          "sample_tick": 2475,
+          "stage_elapsed_ticks": 1,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 1613983,
+          "original_instance": "6467a8b7-241e-4184-9e47-930d879507db",
+          "original_drop": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+          "player": {
+            "present": true,
+            "uuid": "ef01db0f-5217-479d-b01b-352556da7c47",
+            "position": [
+              4018.9984198474885,
+              99.5,
+              4002.960460233316
+            ],
+            "ticks": 2422,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "55d444b3-7dc8-449e-9de3-a45e3f560018",
+            "position": [
+              4022.0031920256947,
+              98.4768,
+              4003.607909720656
+            ],
+            "ticks": 2339,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.2446,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+            "position": [
+              4022.0031920256947,
+              98.4768,
+              4003.607909720656
+            ],
+            "ticks": 2,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true
+          },
+          "drop_is_core": true,
+          "drop_item_count": 1,
+          "drop_has_pickup_delay": true,
+          "body_drop_distance_squared": 0.0,
+          "core_present_at_existing_lookup": false,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": -1,
+          "original_portal_query_radius": 192,
+          "original_scoped_portal_count": -1,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4110,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 186,
+          "maximum_navigation_step": 4.0
+        },
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 2,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": false,
+          "after_phase": 0,
+          "phase0_last_wait": "original_core_escrow",
+          "wait_observed_tick": 3474,
+          "sample_tick": 3474,
+          "stage_elapsed_ticks": 1000,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 2247357152,
+          "original_instance": "6467a8b7-241e-4184-9e47-930d879507db",
+          "original_drop": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+          "player": {
+            "present": true,
+            "uuid": "ef01db0f-5217-479d-b01b-352556da7c47",
+            "position": [
+              4018.9984198474885,
+              99.5,
+              4002.960460233316
+            ],
+            "ticks": 3421,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "55d444b3-7dc8-449e-9de3-a45e3f560018",
+            "position": [
+              4022.550105026762,
+              97.0,
+              4003.246942090234
+            ],
+            "ticks": 3338,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.2446,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+            "position": [
+              4022.550105026762,
+              97.0,
+              4003.246942090234
+            ],
+            "ticks": 1001,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true
+          },
+          "drop_is_core": true,
+          "drop_item_count": 1,
+          "drop_has_pickup_delay": false,
+          "body_drop_distance_squared": 0.0,
+          "core_present_at_existing_lookup": false,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": -1,
+          "original_portal_query_radius": 192,
+          "original_scoped_portal_count": -1,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4110,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 186,
+          "maximum_navigation_step": 4.0
+        },
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 3,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": false,
+          "after_phase": 0,
+          "phase0_last_wait": "original_core_escrow",
+          "wait_observed_tick": 5474,
+          "sample_tick": 5474,
+          "stage_elapsed_ticks": 3000,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 7171902868,
+          "original_instance": "6467a8b7-241e-4184-9e47-930d879507db",
+          "original_drop": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+          "player": {
+            "present": true,
+            "uuid": "ef01db0f-5217-479d-b01b-352556da7c47",
+            "position": [
+              4018.9984198474885,
+              99.5,
+              4002.960460233316
+            ],
+            "ticks": 5421,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "55d444b3-7dc8-449e-9de3-a45e3f560018",
+            "position": [
+              4022.550105026762,
+              97.0,
+              4003.246942090234
+            ],
+            "ticks": 5338,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.2446,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+            "position": [
+              4022.550105026762,
+              97.0,
+              4003.246942090234
+            ],
+            "ticks": 3001,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true
+          },
+          "drop_is_core": true,
+          "drop_item_count": 1,
+          "drop_has_pickup_delay": false,
+          "body_drop_distance_squared": 0.0,
+          "core_present_at_existing_lookup": false,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": -1,
+          "original_portal_query_radius": 192,
+          "original_scoped_portal_count": -1,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4110,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 186,
+          "maximum_navigation_step": 4.0
+        },
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 4,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": true,
+          "after_phase": 0,
+          "phase0_last_wait": "original_core_escrow",
+          "wait_observed_tick": 6473,
+          "sample_tick": 6474,
+          "stage_elapsed_ticks": 4000,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 9940449426,
+          "original_instance": "6467a8b7-241e-4184-9e47-930d879507db",
+          "original_drop": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+          "player": {
+            "present": true,
+            "uuid": "ef01db0f-5217-479d-b01b-352556da7c47",
+            "position": [
+              4018.9984198474885,
+              99.5,
+              4002.960460233316
+            ],
+            "ticks": 6421,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "55d444b3-7dc8-449e-9de3-a45e3f560018",
+            "position": [
+              4022.4455926021774,
+              97.0,
+              4003.2532426624734
+            ],
+            "ticks": 6338,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.2446,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+            "position": [
+              4022.550105026762,
+              97.0,
+              4003.246942090234
+            ],
+            "ticks": 4001,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true
+          },
+          "drop_is_core": true,
+          "drop_item_count": 1,
+          "drop_has_pickup_delay": false,
+          "body_drop_distance_squared": 0.010962544103129492,
+          "core_present_at_existing_lookup": false,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": -1,
+          "original_portal_query_radius": 192,
+          "original_scoped_portal_count": -1,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4110,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 186,
+          "maximum_navigation_step": 4.0
+        }
+      ],
+      "source_overlay": "88998+NPC000a+Treasury326e+workflow4811",
+      "interpretation": "Player/core race is absent in this run; the original uncollected drop persists with pickup delay expired and the living original body nearby. The specific collection refusal has not yet been observed. This failed run is not acceptance.",
+      "offline_supplemental_evidence": [
+        {
+          "filename": "npc-pickup-88998-000a2116-20261204T082755Z-summary.json",
+          "bytes": 4171,
+          "sha256": "aad46eae811af25b2fa1f5155b490f7079f36f18263a665635c6cb43938340ae",
+          "summary": {
+            "schema": 1,
+            "scope": "read_only_offline_failed_npc_geometry",
+            "status": "saved_geometry_available_original_entities_removed",
+            "created_at": "2026-12-04T08:33:40.882594+00:00",
+            "native_result_unchanged": "one_case_failed_original_4000_tick_custody_bound",
+            "base_head": "88998fed9c189b44e495499c766c185612b13a63",
+            "npc_source_blob": "000a211614d43ff7b58b375ec792a473f215e8fc",
+            "final_native_snapshot": {
+              "npc_position": [
+                4022.4455926021774,
+                97.0,
+                4003.2532426624734
+              ],
+              "drop_position": [
+                4022.550105026762,
+                97.0,
+                4003.246942090234
+              ],
+              "npc_uuid": "55d444b3-7dc8-449e-9de3-a45e3f560018",
+              "drop_uuid": "bb50986d-1388-4d24-8da5-d324fdd49f44",
+              "player_core_count": 0,
+              "drop_age": 4001
+            },
+            "saved_geometry": {
+              "chunk": [
+                251,
+                250
+              ],
+              "full_chunk_nbt": "/dev/shm/hg-npc-pickup-verification-prep/offline-geometry/block-chunk-251-250.original.nbt",
+              "all_air_at": [
+                [
+                  4022,
+                  97,
+                  4002
+                ],
+                [
+                  4022,
+                  97,
+                  4003
+                ],
+                [
+                  4022,
+                  98,
+                  4002
+                ],
+                [
+                  4022,
+                  98,
+                  4003
+                ],
+                [
+                  4022,
+                  99,
+                  4002
+                ],
+                [
+                  4022,
+                  99,
+                  4003
+                ]
+              ],
+              "floor": [
+                [
+                  4022,
+                  96,
+                  4002,
+                  "minecraft:smooth_stone"
+                ],
+                [
+                  4022,
+                  96,
+                  4003,
+                  "minecraft:smooth_stone"
+                ]
+              ],
+              "nearby_bars": {
+                "position": [
+                  4021,
+                  97,
+                  4003
+                ],
+                "state": {
+                  "Properties": {
+                    "east": "false",
+                    "waterlogged": "false",
+                    "south": "false",
+                    "north": "false",
+                    "west": "false"
+                  },
+                  "Name": "minecraft:iron_bars"
+                }
+              },
+              "original_uuids_present": false,
+              "saved_entity_regions_scanned": 4,
+              "saved_entities_scanned": 66
+            },
+            "conditional_footprints": {
+              "dimension_source": "0.6-wide NPC and 0.25-wide item supplied as the geometry hypothesis; actual final AABBs are not in retained snapshots",
+              "last_sampled_npc": {
+                "assumed_width": 0.6,
+                "min_x": 4022.145592602177,
+                "max_x": 4022.7455926021776,
+                "min_z": 4002.9532426624733,
+                "max_z": 4003.5532426624736,
+                "intersected_xz_block_columns": [
+                  [
+                    4022,
+                    4002
+                  ],
+                  [
+                    4022,
+                    4003
+                  ]
+                ]
+              },
+              "npc_if_teleported_to_exact_final_drop": {
+                "assumed_width": 0.6,
+                "min_x": 4022.250105026762,
+                "max_x": 4022.8501050267623,
+                "min_z": 4002.9469420902337,
+                "max_z": 4003.546942090234,
+                "intersected_xz_block_columns": [
+                  [
+                    4022,
+                    4002
+                  ],
+                  [
+                    4022,
+                    4003
+                  ]
+                ]
+              },
+              "original_drop": {
+                "assumed_width": 0.25,
+                "min_x": 4022.425105026762,
+                "max_x": 4022.675105026762,
+                "min_z": 4003.121942090234,
+                "max_z": 4003.371942090234,
+                "intersected_xz_block_columns": [
+                  [
+                    4022,
+                    4003
+                  ]
+                ]
+              }
+            },
+            "line_of_sight_limit": "The horizontal projection between final NPC and drop positions stays within x4022,z4003. The saved column is air for y97..99. Actual eye height, pose, VoxelShape clipping and live hasLineOfSight were not evaluated.",
+            "cleanup_evidence": [
+              "NativeSocietyNpcAegisAcquisitionGameTests.close clears fixture NPC profiles/presence",
+              "NativeSocietyGodAcquisitionGameTests.close discards remaining originalDrops and tracked mobs and removes instance"
+            ],
+            "conclusion": "Saved geometry does not support obstruction at the proposed z4002 neighbor. This cannot prove the live collector predicate or establish the cause of the failed pickup.",
+            "no_jvm_or_native_rerun": true,
+            "world_and_tracked_source_mutated": false,
+            "archive": {
+              "path": "/workspace/scratch/d0d3d098e659/recovery-diagnostics/npc-pickup-88998-000a2116-20261204T082755Z.tar.gz",
+              "bytes": 568314,
+              "sha256": "8321eb92dd346afa335e8052f09591ae35c01800829647a153b7732204c77629",
+              "members": 41
+            }
+          }
+        },
+        {
+          "filename": "npc-pickup-88998-000a2116-predicate-data-20261204T082755Z-summary.json",
+          "bytes": 3749,
+          "sha256": "1363fd88314f40a6f2ab0302348d14463ca39b22c6aa08546f6650d11df069e0",
+          "summary": {
+            "schema": 1,
+            "scope": "pinned_society_predicates_and_saved_native_admission",
+            "created_at": "2026-12-04T08:37:41.138508+00:00",
+            "base_head": "88998fed9c189b44e495499c766c185612b13a63",
+            "npc_source_blob": "000a211614d43ff7b58b375ec792a473f215e8fc",
+            "native_run_result": "one failed case; no retry; original verifier rejected",
+            "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+            "class_sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+            "isSocietyCombatant": "HunterEntity && (hs_managed_presence || hs_raid_helper || hs_support_helper), each read from persistent data",
+            "profileFor": "HunterEntity + nonnull Society data; parse nonblank hs_profile_id with UUID.fromString (invalid -> null); return data.getHunterProfile(id)",
+            "predicate_scope": "These exact pinned method bodies contain no LOS, distance, life-status, AI, operation, or loaded-entity identity condition; surrounding addon collector has separate checks.",
+            "saved_admission": {
+              "finder": "151f4a02-4f64-474a-bb0d-bd15c3f2532b",
+              "instance": "6467a8b7-241e-4184-9e47-930d879507db",
+              "issued": 0,
+              "player_uuid": "ef01db0f-5217-479d-b01b-352556da7c47",
+              "entered": 1,
+              "party_type": "PUBLIC_PARTY",
+              "party_id": "0df57199-908b-4263-8e84-aa253c746a9f",
+              "gate_id": "68c90767-6c73-47df-928f-3c29c0918300",
+              "entry_generation": 1,
+              "native_rows": [
+                {
+                  "profile": "151f4a02-4f64-474a-bb0d-bd15c3f2532b",
+                  "body": "55d444b3-7dc8-449e-9de3-a45e3f560018"
+                },
+                {
+                  "profile": "ed23c9a6-9c05-4333-86ff-d8cb1e88a93c",
+                  "body": "b4e94673-3e09-49b6-b8fc-21d149d68f4d"
+                },
+                {
+                  "profile": "7dd4c789-a19f-4bdc-a0ac-5c1b744481bd",
+                  "body": "b7bdd741-4dbc-42d4-8a71-c5b469e0e251"
+                },
+                {
+                  "profile": "8e86ac80-c046-4839-9a14-7cb6e11f0eaf",
+                  "body": "0e5a5ec2-1938-4c7c-bd1f-a894b0761780"
+                },
+                {
+                  "profile": "14107bf1-4a5f-4752-a021-742a39025ac3",
+                  "body": "4283f0e6-040a-4d05-aa87-b1bbadbb051c"
+                },
+                {
+                  "profile": "84e5bb4a-f73c-42a9-898f-fe63f1d4e714",
+                  "body": "e3a54c9b-14ce-4bd2-b0e7-40c5e6140331"
+                },
+                {
+                  "profile": "57c3ffd8-e1be-44b9-a03f-c56d49d0eeca",
+                  "body": "b147b0a5-961b-4f6f-a3d8-4fc4985acd8d"
+                },
+                {
+                  "profile": "3fc9e97f-5d9d-47f1-9112-a146f3a6138f",
+                  "body": "97848fa4-60c5-4a72-a047-4f98732b9014"
+                }
+              ],
+              "finder_row_matches_original_body": true,
+              "native_helper_rows": 8
+            },
+            "saved_after_cleanup": {
+              "finder_profile_found": false,
+              "remaining_society_profiles": 2811,
+              "native_parties": 0,
+              "native_instances": 0,
+              "original_body_and_drop_saved": false
+            },
+            "limits": [
+              "Original body/drop persistent entity NBT absent after cleanup.",
+              "Fixture removes finder profile during close; absent saved profile does not establish live profileFor failure.",
+              "Saved player native tags persist, but native party/instance saved registries have been cleaned."
+            ],
+            "inference": "No actual live false collector predicate is established by these post-cleanup files.",
+            "no_jvm_launched": true,
+            "tracked_source_or_world_mutated": false,
+            "main_archive": {
+              "path": "/workspace/scratch/d0d3d098e659/recovery-diagnostics/npc-pickup-88998-000a2116-20261204T082755Z.tar.gz",
+              "sha256": "8321eb92dd346afa335e8052f09591ae35c01800829647a153b7732204c77629"
+            },
+            "supplemental_archive": {
+              "path": "/workspace/scratch/d0d3d098e659/recovery-diagnostics/npc-pickup-88998-000a2116-predicate-data-20261204T082755Z.tar.gz",
+              "bytes": 816787,
+              "sha256": "764c1734e4ae266efce92d55d05ef25e2fbaab63754bd3496f23171e6dcfad57",
+              "members": 13
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "hosted_source_inventory": {
+    "required_leaves": 28,
+    "terminal_success": 26,
+    "terminal_failure": 2,
+    "failed_jobs": [
+      144848067744,
+      144848186785
+    ],
+    "original_powers_profiles": "12 of12 successful",
+    "workshop_profiles": "3 of4 successful",
+    "food_currency_profiles": "8 of9 successful",
+    "companions": "3 of3 successful; active alpha1/11artifact pack, not prepared activation",
+    "strict_legacy_wallet_verifier": "skipped at failed full native step"
+  },
+  "source_coordination_read": {
+    "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "other_phase4_draft_head": "8c67af3cf22750c44ac3f7c571f57cfcc20d9a42",
+    "latest_published_addon": "huntersgates-v0.6.0-alpha.1",
+    "integration_and_activation": "not merged or published",
+    "note": "Exact refs/release state must be refreshed before eventual merge/publication; this is a historical coordination observation.",
+    "read_session": "after NPC recipe authorization and before its native completion; no exact API receipt timestamp retained"
+  },
+  "focused_hosted_diagnostics": [
+    {
+      "schema": 1,
+      "scope": "focused_diagnostic_only_not_full_acceptance",
+      "source_head": "3f9ec0569ba82a96a9bd614c68d2d5b3e3dae573",
+      "source_tree": "9c177f35eb973e2eea703185d66ffa5c6f16dcd1",
+      "run_id": 47300393449,
+      "job_id": 144930188070,
+      "artifact_id": 15823399116,
+      "artifact_bytes": 628194,
+      "artifact_sha256": "643d5114b0f058c3b023d42f72e27ac0fd294f96e4aade73e72489335a173b58",
+      "runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+      "fresh_world_run": "1d07a873-a84e-4d0b-b77d-1476e7510cd8",
+      "fresh_marker": "1d07a873-a84e-4d0b-b77d-1476e7510cd8",
+      "case": {
+        "name": "huntersgates:npc_aegis_native_acquisition",
+        "seconds": "23.841",
+        "status": "failure",
+        "message": "(7966743, -60, -12758600) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=7230c942-7419-4438-8a45-e637a6372860 boss=0.0/5683.44 attacks=98 hits=91 damage=5171.930416107178 attackEvents=0 canceledAttacks=0 incomingEvents=124 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=cd5db00d-9bfd-4753-8545-e4f952e38563 health=616.5409 removed=null nativeBodyLoaded=true"
+      },
+      "source_verification": {
+        "diagnostic_head": "3f9ec0569ba82a96a9bd614c68d2d5b3e3dae573",
+        "tree": "9c177f35eb973e2eea703185d66ffa5c6f16dcd1",
+        "profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+        "verified_source_files": 3660,
+        "native_source_entries": 3051,
+        "shared_entries_match": 3045,
+        "compiled_files": 3374,
+        "missing": [],
+        "mismatches": []
+      },
+      "trace_original_sha256": "915ee04ddbed8b3ea2c2ad0f4667a1bcb22376d73a209a35baefec511f4d9c2d",
+      "trace": {
+        "schema": 1,
+        "body": "cd5db00d-9bfd-4753-8545-e4f952e38563",
+        "original_drop": "8f64d8cd-38a5-46b4-a418-063278d8b8f9",
+        "finder": "f858a03d-e807-4dc7-80da-ad6bcd2eac52",
+        "source_commit": "3f9ec0569ba82a96a9bd614c68d2d5b3e3dae573",
+        "scope": "original-native-npc-aegis-phase0-collection",
+        "sample_limit": 16,
+        "calls_per_sample_limit": 32,
+        "byte_limit": 65536,
+        "native_post_hook_calls": 10,
+        "original_escrow_tick_calls": 1,
+        "call_counts": {
+          "eligible:true": 1,
+          "profileFor:value": 1,
+          "identity:true": 2,
+          "sessionParty.exact_body_row:true": 4,
+          "npcParty.accepted:true": 4,
+          "npcCoreOwner:value": 3,
+          "admitted_drop_count:value": 1,
+          "getTarget:null": 2,
+          "distance_squared:value": 2,
+          "hasPickUpDelay:false": 1,
+          "hasLineOfSight:true": 1,
+          "collectCore:true": 1
+        },
+        "dropped_call_rows": 0,
+        "observation_errors": 0,
+        "collected": true,
+        "samples": [
+          {
+            "native_tick": 2380,
+            "game_time": 2504,
+            "body_position": [
+              3907.971389020172,
+              98.00393944758645,
+              4110.488155142771
+            ],
+            "drop_position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "drop_age": 11,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "f858a03d-e807-4dc7-80da-ad6bcd2eac52",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "f858a03d-e807-4dc7-80da-ad6bcd2eac52"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "f858a03d-e807-4dc7-80da-ad6bcd2eac52"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget"
+              },
+              {
+                "call": "distance_squared",
+                "result": 0.6254207885928077
+              },
+              {
+                "call": "hasPickUpDelay",
+                "result": false
+              },
+              {
+                "call": "distance_squared",
+                "result": 0.6254207885928077
+              },
+              {
+                "call": "hasLineOfSight",
+                "result": true
+              },
+              {
+                "call": "getTarget"
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "f858a03d-e807-4dc7-80da-ad6bcd2eac52"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "f858a03d-e807-4dc7-80da-ad6bcd2eac52"
+              },
+              {
+                "call": "collectCore",
+                "result": true
+              }
+            ]
+          }
+        ],
+        "file_samples_dropped": 0
+      },
+      "custody_snapshot_count": 5,
+      "custody_snapshots_from_scrubbed_original_log": [
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 1,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": false,
+          "after_phase": 0,
+          "phase0_last_wait": "original_core_escrow",
+          "wait_observed_tick": 2494,
+          "sample_tick": 2494,
+          "stage_elapsed_ticks": 1,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 1420479,
+          "original_instance": "[UUID]",
+          "original_drop": "[UUID]",
+          "player": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3907.9630910496967,
+              99.0,
+              4108.700357060438
+            ],
+            "ticks": 2466,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.6922213201756,
+              99.4768,
+              4110.904358273643
+            ],
+            "ticks": 2370,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.5409,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.6922213201756,
+              99.4768,
+              4110.904358273643
+            ],
+            "ticks": 2,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true
+          },
+          "drop_is_core": true,
+          "drop_item_count": 1,
+          "drop_has_pickup_delay": true,
+          "body_drop_distance_squared": 0.0,
+          "core_present_at_existing_lookup": false,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": -1,
+          "original_portal_query_radius": 192,
+          "original_scoped_portal_count": -1,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4109,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 217,
+          "maximum_navigation_step": 4.0
+        },
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 2,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": false,
+          "after_phase": 0,
+          "phase0_last_wait": "original_scoped_return_portal",
+          "wait_observed_tick": 2504,
+          "sample_tick": 2504,
+          "stage_elapsed_ticks": 11,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 59856220,
+          "original_instance": "[UUID]",
+          "original_drop": "[UUID]",
+          "player": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3907.9630910496967,
+              99.0,
+              4108.700357060438
+            ],
+            "ticks": 2476,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "ticks": 2380,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.5409,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "ticks": 11,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": true,
+            "removal_reason": "DISCARDED",
+            "loaded_identity": false
+          },
+          "drop_is_core": false,
+          "drop_item_count": 0,
+          "drop_has_pickup_delay": false,
+          "body_drop_distance_squared": 0.0,
+          "core_present_at_existing_lookup": true,
+          "core_lot": "[UUID]",
+          "core_status": "STORED",
+          "core_owner_kind": "HUNTER",
+          "core_owner": "[UUID]",
+          "core_stack_count": 1,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": 2504,
+          "original_portal_query_radius": 192,
+          "original_portal_query_min": [
+            3715.6630910377758,
+            -93.0,
+            3916.4003570485174
+          ],
+          "original_portal_query_max": [
+            4100.263091061617,
+            292.7999999523163,
+            4301.000357072359
+          ],
+          "original_scoped_portal_count": 0,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4109,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 217,
+          "maximum_navigation_step": 4.0
+        },
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 3,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": false,
+          "after_phase": 0,
+          "phase0_last_wait": "original_scoped_return_portal",
+          "wait_observed_tick": 3493,
+          "sample_tick": 3493,
+          "stage_elapsed_ticks": 1000,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 2070013170,
+          "original_instance": "[UUID]",
+          "original_drop": "[UUID]",
+          "player": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3907.9630910496967,
+              99.0,
+              4108.700357060438
+            ],
+            "ticks": 3465,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "ticks": 3369,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.5409,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "ticks": 11,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": true,
+            "removal_reason": "DISCARDED",
+            "loaded_identity": false
+          },
+          "drop_is_core": false,
+          "drop_item_count": 0,
+          "drop_has_pickup_delay": false,
+          "body_drop_distance_squared": 0.0,
+          "core_present_at_existing_lookup": true,
+          "core_lot": "[UUID]",
+          "core_status": "STORED",
+          "core_owner_kind": "HUNTER",
+          "core_owner": "[UUID]",
+          "core_stack_count": 1,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": 3493,
+          "original_portal_query_radius": 192,
+          "original_portal_query_min": [
+            3715.6630910377758,
+            -93.0,
+            3916.4003570485174
+          ],
+          "original_portal_query_max": [
+            4100.263091061617,
+            292.7999999523163,
+            4301.000357072359
+          ],
+          "original_scoped_portal_count": 0,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4109,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 217,
+          "maximum_navigation_step": 4.0
+        },
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 4,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": false,
+          "after_phase": 0,
+          "phase0_last_wait": "original_scoped_return_portal",
+          "wait_observed_tick": 5493,
+          "sample_tick": 5493,
+          "stage_elapsed_ticks": 3000,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 5490035604,
+          "original_instance": "[UUID]",
+          "original_drop": "[UUID]",
+          "player": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3907.9630910496967,
+              99.0,
+              4108.700357060438
+            ],
+            "ticks": 5465,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "ticks": 5369,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.5409,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "ticks": 11,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": true,
+            "removal_reason": "DISCARDED",
+            "loaded_identity": false
+          },
+          "drop_is_core": false,
+          "drop_item_count": 0,
+          "drop_has_pickup_delay": false,
+          "body_drop_distance_squared": 0.0,
+          "core_present_at_existing_lookup": true,
+          "core_lot": "[UUID]",
+          "core_status": "STORED",
+          "core_owner_kind": "HUNTER",
+          "core_owner": "[UUID]",
+          "core_stack_count": 1,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": 5493,
+          "original_portal_query_radius": 192,
+          "original_portal_query_min": [
+            3715.6630910377758,
+            -93.0,
+            3916.4003570485174
+          ],
+          "original_portal_query_max": [
+            4100.263091061617,
+            292.7999999523163,
+            4301.000357072359
+          ],
+          "original_scoped_portal_count": 0,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4109,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 217,
+          "maximum_navigation_step": 4.0
+        },
+        {
+          "kind": "read_only_native_npc_custody_wait_v1",
+          "diagnostic_only": true,
+          "snapshot": 5,
+          "snapshot_limit": 6,
+          "before_original_bound_assertion": true,
+          "after_phase": 0,
+          "phase0_last_wait": "original_scoped_return_portal",
+          "wait_observed_tick": 6492,
+          "sample_tick": 6493,
+          "stage_elapsed_ticks": 4000,
+          "original_stage_tick_limit": 4000,
+          "stage_wall_elapsed_nanos": 7621831930,
+          "original_instance": "[UUID]",
+          "original_drop": "[UUID]",
+          "player": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3907.9630910496967,
+              99.0,
+              4108.700357060438
+            ],
+            "ticks": 6465,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 25.499998
+          },
+          "raid_body": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2113290411817,
+              98.00393944758645,
+              4110.70989284218
+            ],
+            "ticks": 6369,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": false,
+            "removal_reason": "null",
+            "loaded_identity": true,
+            "alive": true,
+            "health": 616.5409,
+            "no_ai": false,
+            "target": "none",
+            "target_alive": false
+          },
+          "drop": {
+            "present": true,
+            "uuid": "[UUID]",
+            "position": [
+              3908.2451904664963,
+              98.72101411902204,
+              4110.678569092283
+            ],
+            "ticks": 11,
+            "dimension": "sololeveling:dungeon_dimension_s",
+            "removed": true,
+            "removal_reason": "DISCARDED",
+            "loaded_identity": false
+          },
+          "drop_is_core": false,
+          "drop_item_count": 0,
+          "drop_has_pickup_delay": false,
+          "body_drop_distance_squared": 0.5163238578464002,
+          "core_present_at_existing_lookup": true,
+          "core_lot": "[UUID]",
+          "core_status": "STORED",
+          "core_owner_kind": "HUNTER",
+          "core_owner": "[UUID]",
+          "core_stack_count": 1,
+          "player_core_count": 0,
+          "finder_status": "ACTIVE",
+          "finder_operation": "RAIDING",
+          "finder_retirement_requested": false,
+          "portal_query_tick": 6492,
+          "original_portal_query_radius": 192,
+          "original_portal_query_min": [
+            3715.6630910377758,
+            -93.0,
+            3916.4003570485174
+          ],
+          "original_portal_query_max": [
+            4100.263091061617,
+            292.7999999523163,
+            4301.000357072359
+          ],
+          "original_scoped_portal_count": 0,
+          "portal_sample_limit": 2,
+          "portal_sample": [],
+          "stored_instance_exit_present": true,
+          "stored_instance_exit_block": [
+            4109,
+            97,
+            4104
+          ],
+          "stored_instance_exit_chunk": 1099511628032,
+          "stored_exit_listed_in_fixture_tickets": true,
+          "stored_exit_entities_loaded_at_sample": true,
+          "stored_exit_entity_ticking_at_sample": true,
+          "next_chunk_observed_tick": -1,
+          "navigation_wait": "not_observed",
+          "held_fixture_ticket_count": 10,
+          "original_fixture_ticket_limit": 16,
+          "navigation_steps": 217,
+          "maximum_navigation_step": 4.0
+        }
+      ],
+      "observed_failure_branch": "original_scoped_return_portal",
+      "confirmed_collection": {
+        "native_body_tick": 2380,
+        "game_time": 2504,
+        "drop_age": 11,
+        "eligible": true,
+        "identity": true,
+        "admission": true,
+        "drop_count": 1,
+        "target": null,
+        "distance_squared": 0.6254207885928077,
+        "pickup_delay": false,
+        "line_of_sight": true,
+        "original_collectCore_return": true,
+        "native_original_drop_removed": true,
+        "native_original_drop_empty": true,
+        "fixture_core_status": "STORED",
+        "owner_kind": "HUNTER",
+        "player_core_count": 0
+      },
+      "recorded_exit": [
+        4109,
+        97,
+        4104
+      ],
+      "query_x_max": 4100.263091061617,
+      "exit_block_x_beyond_query": 8.73690893838284,
+      "limits": [
+        "This run does not reproduce the prior local uncollected-drop refusal.",
+        "Zero portals inside the original query does not establish global portal absence or prove historical portal existence.",
+        "No production fix, native rerun, or integration ref change was performed."
+      ],
+      "small_proposal": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "base_git_blob": "0ac196917f2d96320bbc2f8c0a97db3e7df25235",
+        "git_blob": "8f8a373930ba37b54499d1c1b33a11236b987a22",
+        "sha256": "f33348cfaf1af5bd47f7e0412020ffe580dff19f8eaf5c644532e0408cc2d595",
+        "bytes": 91961,
+        "added_lines": 17,
+        "removed_lines": 4
+      }
+    },
+    {
+      "kind": "authenticated_focused_treasury_diagnostic",
+      "head": "3f9ec0569ba82a96a9bd614c68d2d5b3e3dae573",
+      "tree": "9c177f35eb973e2eea703185d66ffa5c6f16dcd1",
+      "run_id": 47300393449,
+      "run_conclusion": "failure",
+      "job_id": 144930188608,
+      "job_conclusion": "success",
+      "artifact_id": 15823827203,
+      "artifact_bytes": 335844,
+      "artifact_sha256": "f0acb7675259e108052bd3208c9aeb3cc7916c8e36fd71c03cfd0198ec6f5a44",
+      "native_cases": [
+        {
+          "name": "huntersgates:family_npc_gate_of_babylon",
+          "seconds": "3.236",
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        }
+      ],
+      "provider_cases": 5,
+      "profile": "pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz",
+      "geometry_source_sha256": "3914fe7ce9b03ed02447be709ea4265daedcd1d194d6d6e0306ad63083ebdd8e",
+      "all25_cached_pins_verified": true,
+      "compiled_treasury_classes": {
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe$Before.class": "cc632b5afed5c80401ce1bd9069566b8904da5df441e1eb54fdf1cc388ecb5b4",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe$DamageTrace.class": "68e605dc98ceb393b519d1da90c18ebc3b894bbf96191497054fc7d8bd88675b",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-food-mods-currency-mod-preserve-baseline-no-tacz/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.class": "b3222fae1ce4e698bc3f6f4e71a9747a7831f9d4d75deb5cdbe7b987df849b0d"
+      },
+      "trace": {
+        "schema": 1,
+        "kind": "native_treasury_damage_trace",
+        "source_commit": "3f9ec0569ba82a96a9bd614c68d2d5b3e3dae573",
+        "ability": "gate_of_babylon_authority",
+        "actor": "0e6beaba-c413-482e-93d1-9084ee3d3b1e",
+        "target": "775f1bd1-fe14-4da4-87e4-b53b2f6e283e",
+        "start_native_game_time": 152,
+        "end_native_game_time": 237,
+        "observation_limit": 85,
+        "event_limit": 64,
+        "matching_incoming": 1,
+        "matching_post": 1,
+        "other_source_incoming": 0,
+        "other_source_post": 0,
+        "retained_events": 2,
+        "dropped_events": 0,
+        "observer_errors": 0,
+        "initial_target_health": 500.0,
+        "final_target_health": 490.16,
+        "final_controller_hits": 1
+      },
+      "event_counts": {
+        "incoming_lowest_before_native_iframe_guard / sololeveling:mage": 1,
+        "post_native_damage / sololeveling:mage": 1
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "phase": "incoming_lowest_before_native_iframe_guard",
+          "native_game_time": 178,
+          "elapsed_ticks": 26,
+          "damage_type": "sololeveling:mage",
+          "bypasses_cooldown": false,
+          "direct_source": "0e6beaba-c413-482e-93d1-9084ee3d3b1e",
+          "direct_source_is_actor": true,
+          "target_health": 500.0,
+          "target_absorption": 0.0,
+          "target_iframes": 0,
+          "last_hurt_amount": "unavailable: no existing public native accessor",
+          "actor_position": [
+            14266574.5,
+            -58.0,
+            -14821041.032349411
+          ],
+          "target_position": [
+            14266574.5,
+            -52.0,
+            -14821033.5
+          ],
+          "controller_present": true,
+          "controller_age": 26,
+          "controller_hits": 0,
+          "controller_removed": false,
+          "original_amount": 10.0,
+          "amount": 10.0,
+          "cancelled": false,
+          "configured_post_attack_iframes": 20
+        },
+        {
+          "sequence": 2,
+          "phase": "post_native_damage",
+          "native_game_time": 178,
+          "elapsed_ticks": 26,
+          "damage_type": "sololeveling:mage",
+          "bypasses_cooldown": false,
+          "direct_source": "0e6beaba-c413-482e-93d1-9084ee3d3b1e",
+          "direct_source_is_actor": true,
+          "target_health": 490.16,
+          "target_absorption": 0.0,
+          "target_iframes": 20,
+          "last_hurt_amount": "unavailable: no existing public native accessor",
+          "actor_position": [
+            14266574.5,
+            -58.0,
+            -14821041.032349411
+          ],
+          "target_position": [
+            14266574.5,
+            -52.0,
+            -14821033.5
+          ],
+          "controller_present": true,
+          "controller_age": 26,
+          "controller_hits": 0,
+          "controller_removed": false,
+          "original_amount": 10.0,
+          "new_damage": 9.84,
+          "invulnerability_reduction": 0.0,
+          "configured_post_attack_iframes": 20
+        }
+      ],
+      "family_npc_abilities": [
+        "gate_of_babylon_1",
+        "gate_of_babylon_2",
+        "gate_of_babylon_authority",
+        "gate_of_babylon_crossfire_treasury",
+        "gate_of_babylon_golden_shutter",
+        "gate_of_babylon_kings_procession",
+        "gate_of_babylon_returned_armament",
+        "gate_of_babylon_royal_cover",
+        "gate_of_babylon_royal_treasury_dominion",
+        "gate_of_babylon_treasury_catalogue",
+        "gate_of_babylon_treasury_rain",
+        "gate_of_babylon_vault_rampart",
+        "gate_of_babylon_weapon_gate_net"
+      ],
+      "catalogue_source_matches": [
+        "addon/src/main/resources/data/huntersgates/powers/catalog.json"
+      ],
+      "unavailable_supplemental_files": {
+        "full-treasury-npc-failure.json": "missing_or_linked",
+        "full-treasury-player-failure.json": "missing_or_linked",
+        "full-treasury-npc-damage-trace.json": "missing_or_linked",
+        "without-society-treasury-npc-failure.json": "missing_or_linked",
+        "without-society-treasury-player-failure.json": "missing_or_linked",
+        "without-society-treasury-npc-damage-trace.json": "missing_or_linked",
+        "other-treasury-npc-failure.json": "missing_or_linked",
+        "other-treasury-player-failure.json": "missing_or_linked"
+      },
+      "full_acceptance": false,
+      "historical_failure_attribution": false,
+      "comparison": "Corrected geometry passed the original predicate in this focused full-runtime run. The earlier deliberately induced native-melee counterexample established a mechanism; this passing run does not prove the earlier hosted cause or replace the required full source matrix.",
+      "all25_native_top_level_mod_ids_observed": true,
+      "native_loaded_pin_records": {
+        "architectury": "Architectury 13.0.12 (architectury)",
+        "automobility": "Automobility 0.5.0.b (automobility)",
+        "bakery": "[Let's Do] Bakery 2.1.12 (bakery)",
+        "culturaldelights": "Cultural Delights 0.19.8 (culturaldelights)",
+        "curios": "Curios API 9.5.1+1.21.1 (curios)",
+        "epicfight": "Epic Fight [IP] (epicfight)",
+        "epicparcool": "Epic Parcool 21.0.0 (epicparcool)",
+        "farm_and_charm": "[Let's Do] Farm & Charm 1.1.30 (farm_and_charm)",
+        "farmersdelight": "Farmer's Delight 1.3.4 (farmersdelight)",
+        "foundation": "[Let's Do] Foundation 1.1.0 (foundation)",
+        "geckolib": "GeckoLib 4 4.9.5 (geckolib)",
+        "hunter_society": "Solo Leveling: Hunter Society [IP] (hunter_society)",
+        "korean_food": "Korean Delight 2.0.0-b1 (korean_food)",
+        "lightmanscurrency": "Lightman's Currency 1.21-[IP] (lightmanscurrency)",
+        "lostcities": "LostCities 1.21-8.4.8 (lostcities)",
+        "mtr": "Minecraft Transit Railway 4.1.0-beta.2 (mtr)",
+        "parcool": "ParCool! [IP] (parcool)",
+        "roll_delight": "Roll Delight 1.3.0 (roll_delight)",
+        "simpleplanes": "Simple Planes 5.3.9 (simpleplanes)",
+        "slrdungeons": "SoloCraft: Dungeon Expansion 0.34.1-beta (slrdungeons)",
+        "slrforge": "SoloCraft: Forgeworks 1.0.0 (slrforge)",
+        "sls": "Solo Leveling System [ADDON] 1.2.0 (sls)",
+        "sololeveling": "SoloCraft: Reawakening 1.3.3 (sololeveling)",
+        "wom": "Weapons of miracle 2.0.178 (wom)",
+        "youkaisfeasts": "Youkais' Feasts 1.1.3 (youkaisfeasts)"
+      },
+      "trace_sha256": "be03920d5f85e76e9d5a12f108ef8464d8077b40452c3ede01f403000d3a4c2f"
+    },
+    {
+      "head": "9ddfa642a2847388be2350be21fa5fccbb064cc4",
+      "tree": "a0fe82808a907d55f691830329262ac96ebd3323",
+      "status": "focused_native_diagnostic_pass",
+      "job_id": 144935716158,
+      "run_id": 47302040676,
+      "artifact_id": 15825117264,
+      "artifact_bytes": 2630632,
+      "artifact_sha256": "3ef8f28b6d1459d02d682efba2fbcd760a7392a3d19a34b00be16e0034a41d3b",
+      "source_files_verified": {
+        "diagnostic": 3660,
+        "native": 3051
+      },
+      "original_receipts_verified": 10,
+      "original_verify_run_replay": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "44e3d8af-5525-4276-bb1e-c84b2a82c519",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "7e1781bb10e9f8c71d66087118fd0cf745d6bc0146347b81954381d1cd8af00a",
+          "evidence.json": "16f2141d63ecdc96e50723680c8ce09ec1246428e1eb617af2071aae6087f7de",
+          "fresh-world.marker": "c88f38063c42b49e2175a84cc59f9781182e5a7f2b7cda0badef6a325cec1a59",
+          "source-manifest.json": "c8701ffb1a55a544e27a9621b476251911ecf98a878e70140aba1bc010fde8bd",
+          "native-data/npc-aegis-acquired-inventory.nbt": "cfad070ea2c2a5adcdef0c9d2670b62cf80e400cc3e98930c1322449066bb0eb",
+          "native-data/huntersgates_unique_aegis.dat": "ef18ea800a63d1a14f6757aa6681da101adbc5c3f7353dfbf046d2d4c86ab951",
+          "native-data/npc-aegis-funded-escrow.nbt": "0417736ddd303f0c78e9c8eaef901d7555a01fb92c4d9b20e0e6ec1df9937924",
+          "native-data/npc-aegis-restored-escrow.nbt": "438c4c6aae47553c433ff1096ad1688228787b651e276714723e397b141885f7",
+          "native-data/npc-aegis-restored-ledger.dat": "0c27c62c0269cbabff9bdc5be6061549745c01cd425c00245d9fdb0e609c5a0b"
+        },
+        "source_manifest_sha256": "c8701ffb1a55a544e27a9621b476251911ecf98a878e70140aba1bc010fde8bd",
+        "runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+        "source_files": 3051,
+        "compiled_files": 3374,
+        "workspace_bytes_verified": false
+      },
+      "hosted_clean_source_and_compiled_bytes_verified": true,
+      "hosted_result": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "44e3d8af-5525-4276-bb1e-c84b2a82c519",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "7e1781bb10e9f8c71d66087118fd0cf745d6bc0146347b81954381d1cd8af00a",
+          "evidence.json": "16f2141d63ecdc96e50723680c8ce09ec1246428e1eb617af2071aae6087f7de",
+          "fresh-world.marker": "c88f38063c42b49e2175a84cc59f9781182e5a7f2b7cda0badef6a325cec1a59",
+          "source-manifest.json": "c8701ffb1a55a544e27a9621b476251911ecf98a878e70140aba1bc010fde8bd",
+          "native-data/npc-aegis-acquired-inventory.nbt": "cfad070ea2c2a5adcdef0c9d2670b62cf80e400cc3e98930c1322449066bb0eb",
+          "native-data/huntersgates_unique_aegis.dat": "ef18ea800a63d1a14f6757aa6681da101adbc5c3f7353dfbf046d2d4c86ab951",
+          "native-data/npc-aegis-funded-escrow.nbt": "0417736ddd303f0c78e9c8eaef901d7555a01fb92c4d9b20e0e6ec1df9937924",
+          "native-data/npc-aegis-restored-escrow.nbt": "438c4c6aae47553c433ff1096ad1688228787b651e276714723e397b141885f7",
+          "native-data/npc-aegis-restored-ledger.dat": "0c27c62c0269cbabff9bdc5be6061549745c01cd425c00245d9fdb0e609c5a0b"
+        },
+        "source_manifest_sha256": "c8701ffb1a55a544e27a9621b476251911ecf98a878e70140aba1bc010fde8bd",
+        "runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+        "source_files": 3051,
+        "compiled_files": 3374,
+        "workspace_bytes_verified": true,
+        "source_commit": "9ddfa642a2847388be2350be21fa5fccbb064cc4",
+        "committed_source_clean": true
+      },
+      "trace": {
+        "schema": 1,
+        "body": "6c67d84b-6f22-4760-ac61-2e2e63f96eaf",
+        "original_drop": "40daa52d-59bc-4eb2-9879-56046027ef82",
+        "finder": "4155707a-7a80-4dee-9d93-c82f4eaf97a3",
+        "source_commit": "9ddfa642a2847388be2350be21fa5fccbb064cc4",
+        "scope": "original-native-npc-aegis-phase0-collection",
+        "sample_limit": 16,
+        "calls_per_sample_limit": 32,
+        "byte_limit": 65536,
+        "native_post_hook_calls": 24,
+        "original_escrow_tick_calls": 2,
+        "call_counts": {
+          "eligible:true": 2,
+          "profileFor:value": 2,
+          "identity:true": 3,
+          "sessionParty.exact_body_row:true": 6,
+          "npcParty.accepted:true": 6,
+          "npcCoreOwner:value": 4,
+          "admitted_drop_count:value": 2,
+          "getTarget:null": 3,
+          "distance_squared:value": 3,
+          "hasPickUpDelay:true": 1,
+          "collectCore:false": 1,
+          "hasPickUpDelay:false": 1,
+          "hasLineOfSight:true": 1,
+          "collectCore:true": 1
+        },
+        "dropped_call_rows": 0,
+        "observation_errors": 0,
+        "collected": true,
+        "samples": [
+          {
+            "native_tick": 2240,
+            "game_time": 2320,
+            "body_position": [
+              4018.0374124202817,
+              97.19992344736134,
+              4164.914200239769
+            ],
+            "drop_position": [
+              4018.2779935670665,
+              97.5765539456,
+              4164.852099144386
+            ],
+            "drop_age": 5,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "4155707a-7a80-4dee-9d93-c82f4eaf97a3",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "4155707a-7a80-4dee-9d93-c82f4eaf97a3"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "4155707a-7a80-4dee-9d93-c82f4eaf97a3"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget"
+              },
+              {
+                "call": "distance_squared",
+                "result": 0.20358636643960978
+              },
+              {
+                "call": "hasPickUpDelay",
+                "result": true
+              },
+              {
+                "call": "collectCore",
+                "result": false
+              }
+            ]
+          },
+          {
+            "native_tick": 2260,
+            "game_time": 2340,
+            "body_position": [
+              4017.9341410184197,
+              97.0,
+              4164.379750474779
+            ],
+            "drop_position": [
+              4017.9818541596196,
+              97.0,
+              4164.458530490034
+            ],
+            "drop_age": 25,
+            "drop_removed": false,
+            "managed_presence": false,
+            "raid_helper": true,
+            "support_helper": false,
+            "profile_tag": "4155707a-7a80-4dee-9d93-c82f4eaf97a3",
+            "calls": [
+              {
+                "call": "eligible",
+                "result": true
+              },
+              {
+                "call": "profileFor",
+                "result": "4155707a-7a80-4dee-9d93-c82f4eaf97a3"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "4155707a-7a80-4dee-9d93-c82f4eaf97a3"
+              },
+              {
+                "call": "admitted_drop_count",
+                "result": 1
+              },
+              {
+                "call": "getTarget"
+              },
+              {
+                "call": "distance_squared",
+                "result": 0.008482834646704072
+              },
+              {
+                "call": "hasPickUpDelay",
+                "result": false
+              },
+              {
+                "call": "distance_squared",
+                "result": 0.008482834646704072
+              },
+              {
+                "call": "hasLineOfSight",
+                "result": true
+              },
+              {
+                "call": "getTarget"
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "4155707a-7a80-4dee-9d93-c82f4eaf97a3"
+              },
+              {
+                "call": "identity",
+                "result": true
+              },
+              {
+                "call": "sessionParty.exact_body_row",
+                "result": true
+              },
+              {
+                "call": "npcParty.accepted",
+                "result": true
+              },
+              {
+                "call": "npcCoreOwner",
+                "result": "4155707a-7a80-4dee-9d93-c82f4eaf97a3"
+              },
+              {
+                "call": "collectCore",
+                "result": true
+              }
+            ]
+          }
+        ],
+        "file_samples_dropped": 0
+      },
+      "original_evidence": {
+        "schema": 1,
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "fresh_world_run": "44e3d8af-5525-4276-bb1e-c84b2a82c519",
+        "world_directory": "gametest-npc-aegis-acquisition",
+        "native_public_party_admission": true,
+        "native_helper_spawn_observed": true,
+        "native_player_participant": "28a688f1-1b66-429c-a69c-1827521038a3",
+        "npc_profile": "4155707a-7a80-4dee-9d93-c82f4eaf97a3",
+        "npc_raid_body": "6c67d84b-6f22-4760-ac61-2e2e63f96eaf",
+        "npc_rank": "S",
+        "npc_power": 12833,
+        "npc_system_or_god_access_granted": false,
+        "controlled_entrant_and_helpers": true,
+        "nonwinning_helpers_ai_paused": true,
+        "helper_survival_control": "exact_native_body_incoming_damage_cancellation",
+        "helper_survival_interventions": 243,
+        "helper_survival_damage_types": [
+          "inWall",
+          "mob"
+        ],
+        "fixture_loaded_chunks": 10,
+        "peak_fixture_loaded_chunks": 12,
+        "original_helper_entry_chunks": 1,
+        "navigation_tickets_released": 14,
+        "original_helper_preserved_during_navigation": true,
+        "controlled_navigation_steps": 219,
+        "maximum_player_navigation_step": 4.0,
+        "npc_melee_geometry_policy": "recheck_native_geometry_within_original_combat_budget",
+        "npc_melee_geometry_unavailable_observations": 0,
+        "npc_melee_geometry_recoveries": 0,
+        "first_unavailable_melee_geometry": {},
+        "first_melee_geometry_recovery_elapsed_ticks": -1,
+        "npc_altar_geometry_policy": "recheck_native_geometry_within_original_combat_budget",
+        "npc_altar_geometry_unavailable_observations": 0,
+        "npc_altar_geometry_recoveries": 0,
+        "first_unavailable_altar_geometry": {},
+        "first_altar_geometry_recovery_elapsed_ticks": -1,
+        "native_combat_tick_limit": 10000,
+        "native_npc_attack_limit": 400,
+        "native_spawn_admission_witness": true,
+        "original_source_gate": "2ae899f9-ecd8-4c6e-8740-1d368fd1c0b2",
+        "original_gate_chunk_unloaded": true,
+        "gate_unloaded_through_original_pickup": true,
+        "gate_unload_elapsed_ticks": 120,
+        "core_pickup_elapsed_ticks": 2303,
+        "loaded_gate_contradiction_denied": true,
+        "missing_private_body_witness_denied": true,
+        "copied_native_body_tags_denied": true,
+        "discarded_body_uuid_replacement_denied": true,
+        "dead_native_body_row_denied": true,
+        "duplicate_native_body_row_denied": true,
+        "missing_native_player_participant_denied": true,
+        "stale_native_session_witness_denied": true,
+        "retired_original_body_denied": true,
+        "boss_health_unmodified": true,
+        "boss_ai_unmodified": true,
+        "boss_initial_health": 5683.43994140625,
+        "native_god_protection_unchanged": true,
+        "native_npc_refusals": 1,
+        "actual_player_altar_strikes": 100,
+        "native_npc_attacks": 93,
+        "native_npc_damage_hits": 93,
+        "native_npc_damage": 5285.599216461182,
+        "actual_death_events": 1,
+        "actual_drop_events": 1,
+        "instance": "243ee8f0-5a00-407d-8867-28bffbd59a19",
+        "boss": "f30197fa-4743-41a9-876d-b6f15deb2de5",
+        "encounter": "r8:boss:boss_wave",
+        "marker": "boss_spawn_0",
+        "original_core_drop": "40daa52d-59bc-4eb2-9879-56046027ef82",
+        "core_collected_before_player": true,
+        "copied_drop_denied": true,
+        "missing_native_body_membership_denied": true,
+        "native_return": true,
+        "native_returning_presence": "c4a5a4b9-357f-462d-bd4c-837f5b31dd8b",
+        "prerequisite_stock_preprovisioned": true,
+        "actual_funded_frame_price": 20,
+        "original_frame_lot": "f60d00e9-4344-4fea-9b9a-c66c9787460a",
+        "original_core_and_frame_consumed": true,
+        "npc_first_owner": true,
+        "actual_npc_ward": true,
+        "actual_replacement_original": "017a732b-7db5-4d95-8931-038645373247",
+        "native_seven_day_resale": true,
+        "controlled_native_simulation_cycles": true,
+        "seven_elapsed_gameplay_days": false,
+        "native_resale_cycle_threshold": 7,
+        "native_cycle_before": 1,
+        "native_cycle_after": 18,
+        "cycle_control": "HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance",
+        "conditional_native_return_recovery": true,
+        "native_return_injured": false,
+        "native_return_injury_days": 0,
+        "native_return_recovery_cycles": 0,
+        "native_recovery_cycle_before": 1,
+        "native_recovery_cycle_after": 1,
+        "native_return_recovery_owner": "IndependentHunterPopulation.advanceDay",
+        "original_frame_held_until_recovery": true,
+        "native_frame_listing_cycle": 1,
+        "stale_bearer_denied": true,
+        "cooldown_preserved": true,
+        "final_owner": "28a688f1-1b66-429c-a69c-1827521038a3",
+        "unique_identity": "100c607c-e573-43ae-96c8-beb7ff4695cb",
+        "discovery_finder": "4155707a-7a80-4dee-9d93-c82f4eaf97a3",
+        "final_revision": 4,
+        "production_ledger_reloaded_from_disk": true,
+        "inventory_reloaded_from_disk": true,
+        "original_event_replay_denied": true,
+        "funded_npc_escrow_reloaded": true,
+        "restored_npc_escrow_reloaded": true,
+        "npc_ledger_reloaded_before_use": true,
+        "native_checkpoint_file_limit": 8388608,
+        "native_checkpoint_nbt_budget": 67108864,
+        "native_checkpoint_reads": {
+          "npc-aegis-funded-escrow.nbt": {
+            "native_hunter_profiles": 2819,
+            "nbt_accounted_bytes": 36948234,
+            "compressed_bytes": 1001981
+          },
+          "npc-aegis-restored-escrow.nbt": {
+            "native_hunter_profiles": 2819,
+            "nbt_accounted_bytes": 36950953,
+            "compressed_bytes": 1002223
+          }
+        },
+        "sole_final_original": true,
+        "native_elapsed_ticks": 2616,
+        "inventory_sha256": "cfad070ea2c2a5adcdef0c9d2670b62cf80e400cc3e98930c1322449066bb0eb",
+        "funded_escrow_sha256": "0417736ddd303f0c78e9c8eaef901d7555a01fb92c4d9b20e0e6ec1df9937924",
+        "restored_escrow_sha256": "438c4c6aae47553c433ff1096ad1688228787b651e276714723e397b141885f7",
+        "npc_ledger_checkpoint_sha256": "0c27c62c0269cbabff9bdc5be6061549745c01cd425c00245d9fdb0e609c5a0b",
+        "unique_ledger_sha256": "ef18ea800a63d1a14f6757aa6681da101adbc5c3f7353dfbf046d2d4c86ab951"
+      },
+      "custody_snapshot_branches": [
+        {
+          "branch": "original_core_escrow",
+          "stage_ticks": 1,
+          "exit": [
+            4104,
+            97,
+            4099
+          ],
+          "query_max": null,
+          "navigation_wait": "not_observed"
+        },
+        {
+          "branch": "original_party_navigation",
+          "stage_ticks": 25,
+          "exit": [
+            4104,
+            97,
+            4099
+          ],
+          "query_max": [
+            4207.926496178499,
+            292.2999999523163,
+            4356.785648571472
+          ],
+          "navigation_wait": "advancing_original_party"
+        }
+      ],
+      "limits": [
+        "Focused diagnostic only: no acceptance carryover to final28 gates.",
+        "Earlier local uncollected-drop refusal remains unattributed."
+      ]
+    }
+  ],
+  "npc_return_fixture_followup": {
+    "source": "9ddfa642a2847388be2350be21fa5fccbb064cc4",
+    "tree": "a0fe82808a907d55f691830329262ac96ebd3323",
+    "parent": "3f9ec0569ba82a96a9bd614c68d2d5b3e3dae573",
+    "fixture": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_git_blob": "0ac196917f2d96320bbc2f8c0a97db3e7df25235",
+      "git_blob": "8f8a373930ba37b54499d1c1b33a11236b987a22",
+      "sha256": "f33348cfaf1af5bd47f7e0412020ffe580dff19f8eaf5c644532e0408cc2d595",
+      "bytes": 91961,
+      "added_lines": 17,
+      "removed_lines": 4
+    },
+    "exact_patch": "--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\n+++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\n@@ -676,10 +676,14 @@\n                         \"Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority\");\n                     coreCollectionObservation=NpcCoreCollectionObservation.watch(raidBody,drop,finder());\n                 }\n-                keepPlayerClearOfOriginalCore(drop);\n-                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n                 core=commerce.lot(originalDrop);\n-                if(core==null){observeCustodyWait(\"original_core_escrow\",now);return false;} // The production native entity tick performs collection.\n+                if(core==null){\n+                    keepPlayerClearOfOriginalCore(drop);\n+                    if(!drop.isRemoved()&&drop.isAlive()){\n+                        raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n+                    }\n+                    observeCustodyWait(\"original_core_escrow\",now);return false; // The production native entity tick performs collection.\n+                }\n                 helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))\n                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0\n                     &&!UniqueAegisLedger.get(server).issued(),\n@@ -690,7 +694,16 @@\n                     value->value.getPersistentData().getString(\"slr_dungeon_instance\").equals(instance.id().toString()));\n                 custodyPortalQueryTick=now;custodyScopedPortalCount=portals.size();\n                 custodyPortalSample=portals.stream().limit(2).toList();\n-                if(portals.isEmpty()){observeCustodyWait(\"original_scoped_return_portal\",now);return false;}\n+                if(portals.isEmpty()){\n+                    var recordedExit=instance.exit().orElse(null);\n+                    if(recordedExit!=null&&!custodyPortalQueryBounds.contains(Vec3.atCenterOf(recordedExit))){\n+                        // Approach only the original native exit in existing bounded party steps;\n+                        // retain the same local portal query, real interaction and custody deadline.\n+                        moveWithinOriginalParty(Vec3.atBottomCenterOf(recordedExit));\n+                        observeCustodyWait(\"original_recorded_exit_approach\",now);return false;\n+                    }\n+                    observeCustodyWait(\"original_scoped_return_portal\",now);return false;\n+                }\n                 helper.assertTrue(portals.size()==1,\"Native boss completion creates one original scoped return portal\");\n                 if(!moveWithinOriginalParty(portals.getFirst().position())){observeCustodyWait(\"original_party_navigation\",now);return false;}\n                 portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);\n",
+    "api_compile": {
+      "status": "passed",
+      "seconds": 2.3555233929946553,
+      "compiler": "Java21",
+      "heap_cap_MiB": 256,
+      "class_outputs": 4,
+      "diagnostics": 0,
+      "native_execution": false
+    },
+    "scope": "Approach the original recorded native exit using the existing four-block party navigation only when the unchanged192-block local query does not yet contain that exit. Position the body at the original drop only before custody. Original drop, body, party, portal, interaction, admission, return and ownership assertions remain.",
+    "unchanged_bounds": {
+      "portal_query_radius": 192,
+      "maximum_party_step": 4,
+      "ticket_cap": 16,
+      "custody_stage_ticks": 4000,
+      "game_test_ticks": 16000,
+      "fixture_wall_seconds_strictly_less_than": 240
+    },
+    "focused_native_status": "passed original one-case task and unchanged strict verifier on run47302040676/job144935716158;17.570seconds,2616native ticks,maxstep4,peak12of16tickets",
+    "required_full_integration_acceptance": "not transferred",
+    "earlier_local_pickup_failure": "The local000a run retained an uncollected drop. Its actual collector predicate was not observed; the later successful3f9 collection does not retrospectively explain that earlier run.",
+    "validation_limit": "This generated native exit was already inside the unchanged192query. The outside-query approach branch was not exercised in this positive run; no extra branch-coverage claim. Earlier local000a collection refusal remains unattributed."
+  },
+  "planned_combined_release": {
+    "version": "0.6.0-alpha.4",
+    "reason": "Separate from parallel Phase4 draft alpha3; final source version must be set before fresh28 gates. Existing publishedalpha1 remains active until normal publication and activation.",
+    "publication": "not performed",
+    "activation": "not performed"
+  },
+  "npc_collection_observer": {
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "bytes": 91209,
+        "sha256": "f148382a1ce911e3be27bde2d368bf620225af06fe2f1d737719a97279b8b075",
+        "git_blob": "0ac196917f2d96320bbc2f8c0a97db3e7df25235"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java",
+        "bytes": 7365,
+        "sha256": "330b4412a38553985f45265a0f96408cf69eb5a0044ffa2e85759a49c6f10312",
+        "git_blob": "d000b9c7c63ca67802364caaf38ce93b5385d9d3"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcCoreAdmissionObservationMixin.java",
+        "bytes": 7038,
+        "sha256": "8d3a37b4365fb3fc2df27f33b5a8ead30bb34c0951118550654fa9a6501d1314",
+        "git_blob": "64c8827c141387b8323e04eda82776fd04a68850"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcCoreEscrowObservationMixin.java",
+        "bytes": 5760,
+        "sha256": "7931b50e4d304af54f509300a530b2f0d94fa68019bf72b74b79568f2892730d",
+        "git_blob": "55b4802d2a3fbe0c0b464bec4468b2dd0593d068"
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "bytes": 902,
+        "sha256": "49b4b7832c0d71b6eb268afef3a82be08f9d8b45cd5ce6253198b4e351e0b14d",
+        "git_blob": "01074861da9dc81c54ceb192ecea653fee56c310"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_collection.mixins.json",
+        "bytes": 269,
+        "sha256": "125afa2f6f8321e5bebc803be99eec1d76f9d8e272936adfe9d6f1703e771c4b",
+        "git_blob": "8f0813db7b22ba0b204765cbe17920485d7a37a2"
+      }
+    ],
+    "actual_native_evidence": "Original3f9 run observed one successful originalcollectCore;9dd run observed an original delayed refusal followed by actual success. No diagnostic replay of admission or positive collection calls.",
+    "scope": "GameTest-only Society-guarded config; exactbody/thread;<=16samples of<=32originalcallresults,<=65536UTF8bytes including newline; observation errors/dropped rows explicitly reported",
+    "native_assertions_changed": false,
+    "normal_preflight_retention": "Both Linux and Windows original NPC receipt maps retain the bounded original observation file; every other command/verifier/bound/permission remains."
+  }
+}

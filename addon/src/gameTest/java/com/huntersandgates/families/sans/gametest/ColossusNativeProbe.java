@@ -9,12 +9,14 @@ import net.solocraft.api.HunterMana;
 /** Native matrix must observe the actual paid body and upkeep, not a placeholder effect. */
 public final class ColossusNativeProbe implements FamilyGameTestProbe {
     private final SansPlayableNativeProbe techniques=new SansPlayableNativeProbe();
+    private final MonarchJudgmentNativeProbe monarch=new MonarchJudgmentNativeProbe();
     private record Before(double mana,int price,int upkeep){}
     public String familyId(){return "sans";}
     private record ArsenalBefore(double mana,int price,net.minecraft.world.item.ItemStack original){}
-    public boolean supports(PowerCatalog.Ability ability){return ColossusSkillRules.ID.equals(ability.id())||OsteoforgeSkillRules.ID.equals(ability.id())||techniques.supports(ability);}
+    public boolean supports(PowerCatalog.Ability ability){return monarch.supports(ability)||ColossusSkillRules.ID.equals(ability.id())||OsteoforgeSkillRules.ID.equals(ability.id())||techniques.supports(ability);}
     public void beforePreparation(Context c){if(techniques.supports(c.ability()))techniques.beforePreparation(c);}
     public void beforeCast(Context c){
+        if(monarch.supports(c.ability())){monarch.beforeCast(c);return;}
         if(techniques.supports(c.ability())){techniques.beforeCast(c);return;}
         c.helper().assertTrue(!c.npc()&&c.actor() instanceof ServerPlayer,"Colossus requires player fixture");
         if(OsteoforgeSkillRules.ID.equals(c.ability().id())){
@@ -28,6 +30,7 @@ public final class ColossusNativeProbe implements FamilyGameTestProbe {
         c.target().setPos(c.actor().position().add(7,0,-2));
     }
     public Object capture(Context c){
+        if(monarch.supports(c.ability()))return monarch.capture(c);
         if(techniques.supports(c.ability()))return techniques.capture(c);
         double max=HunterMana.maximum(c.actor());
         if(OsteoforgeSkillRules.ID.equals(c.ability().id()))
@@ -35,6 +38,7 @@ public final class ColossusNativeProbe implements FamilyGameTestProbe {
         return new Before(HunterMana.current(c.actor()),ColossusSkillRules.summonCost(max),ColossusCombatController.cost(max,1));
     }
     public void afterCast(Context c,Object snapshot){
+        if(monarch.supports(c.ability())){monarch.afterCast(c,snapshot);return;}
         if(techniques.supports(c.ability())){techniques.afterCast(c,snapshot);return;}
         if(snapshot instanceof ArsenalBefore b){
             c.helper().assertTrue(HunterMana.current(c.actor())==b.mana-b.price
@@ -44,8 +48,9 @@ public final class ColossusNativeProbe implements FamilyGameTestProbe {
         Before b=(Before)snapshot;
         c.helper().assertTrue(HunterMana.current(c.actor())==b.mana-b.price,"Exactly 18% actual native initial payment");
     }
-    public int maximumObservationTicks(PowerCatalog.Ability ability){return techniques.supports(ability)?techniques.maximumObservationTicks(ability):45;}
+    public int maximumObservationTicks(PowerCatalog.Ability ability){return monarch.supports(ability)?monarch.maximumObservationTicks(ability):techniques.supports(ability)?techniques.maximumObservationTicks(ability):45;}
     public void verify(Context c,Object snapshot){
+        if(monarch.supports(c.ability())){monarch.verify(c,snapshot);return;}
         if(techniques.supports(c.ability())){techniques.verify(c,snapshot);return;}
         if(snapshot instanceof ArsenalBefore b){
             var p=(ServerPlayer)c.actor();

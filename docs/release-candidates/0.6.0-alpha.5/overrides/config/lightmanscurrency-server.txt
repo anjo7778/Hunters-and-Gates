@@ -1,0 +1,4 @@
+# Hunters & Gates public economy: salaries must be funded; interest creates no money.
+[bank_accounts]
+interest=0.0
+forceInterest=false

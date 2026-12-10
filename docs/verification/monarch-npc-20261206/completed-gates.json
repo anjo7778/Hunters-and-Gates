@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "packaged_utc": "2026-12-06T23:15:43.086067+00:00",
+  "qualification_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+  "qualification_source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+  "source_files": 4166,
+  "validation_digest": "334251b0ad0707b5ea3c31370b31cb0372c31fe4b886f8c5c70328ced5bcb00d",
+  "validation_source_files": 263,
+  "gates": [
+    {
+      "profile": "core",
+      "directory": "native-core",
+      "passed": true,
+      "cases": 1049,
+      "source_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+      "source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+      "qualification_changed_files": [
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ],
+      "summary": "native-core/summary.json",
+      "archive_index": "native-core/archive-index.json"
+    },
+    {
+      "profile": "build",
+      "directory": "build",
+      "passed": true,
+      "cases": 1102,
+      "source_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+      "source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+      "qualification_changed_files": [
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ],
+      "summary": "build/summary.json",
+      "archive_index": "build/archive-index.json"
+    },
+    {
+      "profile": "absence",
+      "directory": "without-society",
+      "passed": true,
+      "cases": 607,
+      "source_commit": "a02f433f7b0b74c5daacf88df7bf7b59e7025c56",
+      "source_digest": "9e813c261f7d3b4d73c9a6fe19d95ddf52d320b8fc4b122c842fa3193ed3bf96",
+      "qualification_changed_files": [],
+      "summary": "without-society/summary.json",
+      "archive_index": "without-society/archive-index.json"
+    }
+  ]
+}

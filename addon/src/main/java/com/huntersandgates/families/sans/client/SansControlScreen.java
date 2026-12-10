@@ -17,7 +17,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 /** Server-observed native state and existing survival controls, with no client-side entitlement or cost calculation. */
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class SansControlScreen extends Screen {
-    public enum Page { LOADOUT, BLASTERS, AUTOMATION, COLOSSUS, APPEARANCE, PROGRESSION }
+    public enum Page { LOADOUT, BLASTERS, AUTOMATION, REFINEMENTS, APPEARANCE, PROGRESSION }
     private static final int INK=0xFFE8F0F8,MUTED=0xFFB1C2D3,ACCENT=0xFF67D6F3;
     private SansMenuNetwork.State state;
     private Page page=Page.LOADOUT;
@@ -47,7 +47,7 @@ public final class SansControlScreen extends Screen {
         }
         switch(page){
             case LOADOUT->loadout();case BLASTERS->blasters();case AUTOMATION->automation();
-            case COLOSSUS->colossus();case APPEARANCE->appearance();case PROGRESSION->progression();
+            case REFINEMENTS->refinements();case APPEARANCE->appearance();case PROGRESSION->progression();
         }
         button("Refresh",left+8,top+203,80,()->refresh());
         button("Close",left+panel-88,top+203,80,this::onClose);
@@ -120,9 +120,8 @@ public final class SansControlScreen extends Screen {
         control("End combat stance",0,4,2,()->send("huntersans stance off",false));
         control("Release Soul channel",1,4,2,()->send("huntersans release",false));
     }
-    private void colossus(){
-        control("Colossus management",0,0,2,()->send("huntercolossus menu",false));
-        control("Release refinements",1,0,2,()->send("huntersans refinement release",false));
+    private void refinements(){
+        control("Release refinements",0,0,1,()->send("huntersans refinement release",false));
         int i=0;for(var mode:SansSustainedProfiles.Mode.values())if(mode!=SansSustainedProfiles.Mode.NONE){
             boolean selected=(state.selectedProfiles()&(1<<mode.ordinal()))!=0,available=(state.availableProfiles()&(1<<mode.ordinal()))!=0;
             var b=control(label(mode.id())+": "+(selected?"ON":"OFF"),i%2,1+i/2,2,()->send("huntersans refinement "+mode.id()+(selected?" off":" on"),false));
@@ -151,6 +150,7 @@ public final class SansControlScreen extends Screen {
         control("Practice job trial",0,4,3,()->send("hunterjudgment practice job",true));
         control("Practice Transcendence",1,4,3,()->send("hunterjudgment practice transcendent",true));
         control("Leave trial",2,4,3,()->send("hunterjudgment leave",true));
+        control("Vessel selection",0,5,1,()->send("hunterjudgment selection",true));
     }
     @Override public void tick(){
         age++;if(minecraft==null||minecraft.player==null||minecraft.level==null||!minecraft.player.getUUID().equals(state.owner())

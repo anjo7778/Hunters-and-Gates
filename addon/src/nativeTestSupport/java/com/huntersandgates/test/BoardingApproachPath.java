@@ -84,6 +84,40 @@ public final class BoardingApproachPath {
         }
         return Optional.empty();
     }
+    /** Read-only, same-height recovery onto a collision top already touching the
+     * feet. Never crosses an unsupported gap or asks for a chunk. The original
+     * waiting point is a fallback only when that same physical top supports it.
+     */
+    public static Optional<Vec3> overlappingSupportCenter(BlockGetter world,Predicate<BlockPos> loaded,
+            Vec3 feet,Vec3 fallback,double width,double height){
+        if(!finite(feet)||!finite(fallback)||!Double.isFinite(width)||!Double.isFinite(height)
+                ||width<=0||width>2||height<=0||height>4||!clear(world,loaded,feet,width,height))return Optional.empty();
+        double half=width/2;Vec3 best=null,backup=null;
+        var body=new AABB(feet.x-half+EPS,feet.y+EPS,feet.z-half+EPS,
+                feet.x+half-EPS,feet.y+height-EPS,feet.z+half-EPS);
+        int y=(int)Math.floor(feet.y-EPS);
+        for(var at:BlockPos.betweenClosed((int)Math.floor(body.minX),y,(int)Math.floor(body.minZ),
+                (int)Math.floor(body.maxX),y,(int)Math.floor(body.maxZ))){
+            if(!loaded.test(at))continue;
+            var state=world.getBlockState(at);if(!state.getFluidState().isEmpty())continue;
+            for(var local:state.getCollisionShape(world,at).toAabbs()){
+                var top=local.move(at);
+                if(Math.abs(top.maxY-feet.y)>.02||Math.min(top.maxX,body.maxX)-Math.max(top.minX,body.minX)<=EPS
+                        ||Math.min(top.maxZ,body.maxZ)-Math.max(top.minZ,body.minZ)<=EPS)continue;
+                var center=new Vec3((top.minX+top.maxX)/2,feet.y,(top.minZ+top.maxZ)/2);
+                for(var target:List.of(center,fallback)){
+                    if(Math.abs(target.y-feet.y)>.02||horizontal(feet,target)>1.25*1.25
+                            ||target.x-half+EPS<top.minX||target.x+half-EPS>top.maxX
+                            ||target.z-half+EPS<top.minZ||target.z+half-EPS>top.maxZ
+                            ||!supported(world,loaded,target,width,height)
+                            ||!clearBody(world,loaded,body.expandTowards(target.subtract(feet))))continue;
+                    if(target==fallback)backup=target;
+                    else if(best==null||feet.distanceToSqr(target)<feet.distanceToSqr(best))best=target;
+                }
+            }
+        }
+        return Optional.ofNullable(best==null?backup:best);
+    }
     public static boolean supported(BlockGetter world,Predicate<BlockPos> loaded,Vec3 feet,double width,double height){
         if(!finite(feet)||!clear(world,loaded,feet,width,height))return false;
         var at=BlockPos.containing(feet.add(0,-EPS,0));if(!loaded.test(at))return false;
@@ -93,6 +127,9 @@ public final class BoardingApproachPath {
     private static boolean clear(BlockGetter world,Predicate<BlockPos> loaded,Vec3 feet,double width,double height){
         var body=new AABB(feet.x-width/2+EPS,feet.y+EPS,feet.z-width/2+EPS,
                 feet.x+width/2-EPS,feet.y+height-EPS,feet.z+width/2-EPS);
+        return clearBody(world,loaded,body);
+    }
+    private static boolean clearBody(BlockGetter world,Predicate<BlockPos> loaded,AABB body){
         for(var pos:BlockPos.betweenClosed((int)Math.floor(body.minX),(int)Math.floor(body.minY),(int)Math.floor(body.minZ),
                 (int)Math.floor(body.maxX),(int)Math.floor(body.maxY),(int)Math.floor(body.maxZ))){
             if(!loaded.test(pos))return false;

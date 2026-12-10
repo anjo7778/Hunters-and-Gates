@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:coffee_beans"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": "minecraft:water"
+      },
+      "strict": true
+    }
+  ],
+  "result": {
+    "id": "huntersgates:coffee",
+    "count": 1
+  }
+}

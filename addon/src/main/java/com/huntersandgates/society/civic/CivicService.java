@@ -14,7 +14,7 @@ import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.gate.GateRaidPartyManager;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -337,7 +337,7 @@ public final class CivicService {
         var provider = SocietyServices.nativeData(server).getHunterProfile(brokerId);
         if (!state.underground().canDossier(contractId,cycle) || provider.marketGold < 0 || provider.marketGold > Long.MAX_VALUE - broker.fee())
             return new IntelligenceResult(false,"This broker cannot accept another information contract today.");
-        if (!PlayerGuildFunds.spend(player,broker.fee())) return new IntelligenceResult(false,"This verified report costs " + broker.fee() + " gold.");
+        if (!WorldCredits.spend(player,broker.fee())) return new IntelligenceResult(false,"This verified report costs " + broker.fee() + " Credits.");
         provider.marketGold += broker.fee(); state.underground().commissioned(dossier);
         services.life().recordProfessionalWork(brokerId,cycle); SocietyServices.changed(server);
         return new IntelligenceResult(true,report);

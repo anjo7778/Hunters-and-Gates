@@ -17,5 +17,6 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "uncommon"
-  }
+  },
+  "game_test_provider": "com.huntersandgates.families.adaptation.gametest.EvolutionNativeProbe"
 }

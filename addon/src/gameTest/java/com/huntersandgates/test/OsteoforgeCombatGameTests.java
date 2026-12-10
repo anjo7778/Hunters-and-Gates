@@ -54,6 +54,7 @@ public final class OsteoforgeCombatGameTests {
         final boolean counterProof,shortcutProof;
         boolean counterAttacked;
         CounterProbe counterProbe;
+        MasteryProbe masteryProbe;
         LivingEntity guardAttacker;
         float spearResource;
         int spearStack;
@@ -113,6 +114,7 @@ public final class OsteoforgeCombatGameTests {
             h.assertTrue(source.manifested()&&source.form().orElse(null)==form&&source.generation()==index+1,
                     "A paid current native "+form+" must be equipped before the real attack");
             var target=enemy(1000);
+            if(counterProof&&index==0){masteryProbe=new MasteryProbe(this,target);masteryProbe.start();}
             var origin=arena.at(8,2,8);p.setPos(origin.getX()+.5,origin.getY(),origin.getZ()+.5);
             // Each independently staged strike begins at rest. A fixture teleport
             // does not itself clear the previous native Staff action's momentum.
@@ -151,6 +153,7 @@ public final class OsteoforgeCombatGameTests {
             var form=OsteoforgeNativeForms.Form.values()[index];
             String goal="sans_cert_osteoforge_"+form.name().toLowerCase(Locale.ROOT);
             var earned=PowerProgression.get(p).orElseThrow().families().get("sans").evidence().get(goal);
+            if(masteryProbe!=null&&index==0)masteryProbe.result(form,earned,elapsed);
             h.assertTrue(earned!=null&&earned.outcomes()==1&&earned.targets().contains(target.getUUID()),
                     "Actual "+form+" health loss must reach the existing family mastery evidence owner");
             h.assertTrue(HunterMana.current(p)==paidMana&&p.getMainHandItem().getDamageValue()==0,
@@ -299,6 +302,7 @@ public final class OsteoforgeCombatGameTests {
             if(closed)return;closed=true;
             try{
                 if(counterProbe!=null)counterProbe.close();
+                if(masteryProbe!=null)masteryProbe.close();
                 PowerCombat.clear(fixture.player);OsteoforgeEquipmentEscrow.recover(fixture.player);
                 targets.forEach(LivingEntity::discard);fixture.close();
             }finally{arena.close();}
@@ -317,11 +321,14 @@ public final class OsteoforgeCombatGameTests {
         BlockPos at(int x,int y,int z){return origin.offset(x,y,z);}
         void prepare(){
             var center=new ChunkPos(at(8,2,8));
+            var scene=new ArrayList<ChunkPos>();
             for(int x=center.x-1;x<=center.x+1;x++)for(int z=center.z-1;z<=center.z+1;z++){
                 long key=ChunkPos.asLong(x,z);
                 if(!level.getForcedChunks().contains(key)){level.setChunkForced(x,z,true);forced.add(key);}
                 level.getChunk(x,z);
+                scene.add(new ChunkPos(x,z));
             }
+            NativeEntityTickingPrerequisites.complete(level,scene);
             for(int x=5;x<=12;x++)for(int z=5;z<=14;z++)for(int y=1;y<=5;y++){
                 var pos=at(x,y,z);var before=level.getBlockState(pos);var placed=(y==1?Blocks.STONE:Blocks.AIR).defaultBlockState();
                 if(!before.equals(placed)){
@@ -338,6 +345,112 @@ public final class OsteoforgeCombatGameTests {
             changed.forEach((pos,value)->{if(level.getBlockState(pos).equals(value.placed()))level.setBlock(pos,value.before(),2);});changed.clear();
             for(long key:forced)level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);forced.clear();
         }
+    }
+    /** First counter-fixture strike only. Retain real event attribution and the already-read
+     * mastery result without calling any authority/validation method again. */
+    private static final class MasteryProbe implements AutoCloseable {
+        private static final int MAX_EVENTS=32,MAX_BYTES=64*1024;
+        final Trial trial;final LivingEntity originalTarget;final long started;
+        final List<Map<String,Object>> events=new ArrayList<>();
+        final java.util.IdentityHashMap<net.minecraft.world.damagesource.DamageSource,Integer> sources=new java.util.IdentityHashMap<>();
+        final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> incoming=this::incoming;
+        final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> pre=this::pre;
+        final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post> post=this::post;
+        boolean incomingRegistered,preRegistered,postRegistered,closed;int incomingCount,preCount,postCount,dropped,errors;
+        Map<String,Object> result;
+        MasteryProbe(Trial trial,LivingEntity target){this.trial=trial;originalTarget=target;started=target.level().getGameTime();}
+        void start(){
+            try{
+                var bus=net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+                bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,true,net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class,incoming);incomingRegistered=true;
+                bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,false,net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre.class,pre);preRegistered=true;
+                bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST,false,net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class,post);postRegistered=true;
+            }catch(RuntimeException|LinkageError failure){errors++;close();}
+        }
+        boolean matches(LivingEntity target,net.minecraft.world.damagesource.DamageSource damage){
+            return !closed&&(target==originalTarget||damage.getEntity()==trial.fixture.player);
+        }
+        void incoming(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e){
+            if(!matches(e.getEntity(),e.getSource()))return;incomingCount++;
+            observe("incoming_lowest",e.getEntity(),e.getSource(),e.getAmount(),e.isCanceled());
+        }
+        void pre(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre e){
+            if(!matches(e.getEntity(),e.getSource()))return;preCount++;
+            observe("pre_highest",e.getEntity(),e.getSource(),e.getNewDamage(),null);
+        }
+        void post(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e){
+            if(!matches(e.getEntity(),e.getSource()))return;postCount++;
+            observe("post_lowest",e.getEntity(),e.getSource(),e.getNewDamage(),null);
+        }
+        void observe(String phase,LivingEntity target,net.minecraft.world.damagesource.DamageSource damage,float amount,Boolean canceled){
+            if(events.size()>=MAX_EVENTS){dropped++;return;}
+            try{
+                var owner=trial.fixture.player;var row=new LinkedHashMap<String,Object>();
+                row.put("phase",phase);row.put("tick",target.level().getGameTime());row.put("damage",amount);row.put("canceled",canceled);
+                row.put("target",target.getUUID().toString());row.put("target_is_original",target==originalTarget);
+                row.put("target_type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+                row.put("health",target.getHealth());row.put("absorption",target.getAbsorptionAmount());row.put("iframes",target.invulnerableTime);
+                row.put("target_alive",target.isAlive());row.put("target_removed",target.isRemoved());
+                row.put("target_position",position(target));row.put("owner_position",position(owner));
+                if(!sources.containsKey(damage)&&sources.size()<MAX_EVENTS)sources.put(damage,sources.size()+1);
+                row.put("damage_source_identity",sources.get(damage));
+                row.put("damage_class",damage.getClass().getName());row.put("damage_type",damage.typeHolder().unwrapKey().map(key->key.location().toString()).orElse("unregistered"));
+                row.put("attacker",damage.getEntity()==null?null:damage.getEntity().getUUID().toString());row.put("attacker_is_owner",damage.getEntity()==owner);
+                row.put("direct",damage.getDirectEntity()==null?null:damage.getDirectEntity().getUUID().toString());row.put("direct_is_owner",damage.getDirectEntity()==owner);
+                row.put("held_item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(owner.getMainHandItem().getItem()).toString());row.put("held_damage",owner.getMainHandItem().getDamageValue());
+                row.put("source_removed",trial.source.isRemoved());row.put("source_generation",trial.source.generation());
+                row.put("epic_fight",damage instanceof yesman.epicfight.world.damagesource.EpicFightDamageSource);
+                if(damage instanceof yesman.epicfight.world.damagesource.EpicFightDamageSource nativeDamage){
+                    row.put("animation",bounded(String.valueOf(nativeDamage.getAnimation()),256));
+                    row.put("used_item",net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(nativeDamage.getUsedItem().getItem()).toString());
+                    row.put("used_item_matches_held",net.minecraft.world.item.ItemStack.matches(nativeDamage.getUsedItem(),owner.getMainHandItem()));
+                }
+                events.add(row);
+            }catch(RuntimeException|LinkageError failure){errors++;}
+        }
+        void result(OsteoforgeNativeForms.Form form,com.huntersandgates.progression.ChallengeProgress earned,int elapsed){
+            if(closed)return;
+            try{
+                result=new LinkedHashMap<>();result.put("form",form.name());result.put("observe_elapsed_ticks",elapsed);
+                result.put("earned_present",earned!=null);result.put("outcomes_exactly_one",earned!=null&&earned.outcomes()==1);
+                result.put("contains_original_target",earned!=null&&earned.targets().contains(originalTarget.getUUID()));
+                if(earned!=null){
+                    result.put("outcomes",earned.outcomes());result.put("last_tick",earned.lastTick());
+                    result.put("events",earned.events().stream().map(Object::toString).sorted().toList());
+                    result.put("targets",earned.targets().stream().map(Object::toString).sorted().toList());
+                    result.put("encounters",earned.encounters().stream().map(Object::toString).sorted().toList());result.put("pairs",earned.pairs().stream().sorted().toList());
+                }
+            }catch(RuntimeException|LinkageError failure){errors++;}
+            close();
+        }
+        @Override public void close(){
+            if(closed)return;closed=true;
+            try{if(incomingRegistered)net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(incoming);}catch(RuntimeException|LinkageError failure){errors++;}
+            try{if(preRegistered)net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(pre);}catch(RuntimeException|LinkageError failure){errors++;}
+            try{if(postRegistered)net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(post);}catch(RuntimeException|LinkageError failure){errors++;}
+            try{
+                var receipt=new LinkedHashMap<String,Object>();receipt.put("schema",1);receipt.put("kind","native_osteoforge_mastery_observation");
+                receipt.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));
+                receipt.put("test","skeletalCounterRequiresRealNativeParryAndEmpowersOnlyOneCommittedHit");
+                receipt.put("scope","First SPEAR strike only; read-only NeoForge observer points, not a replay of production witness validation or a counter outcome.");
+                receipt.put("owner",trial.fixture.player.getUUID().toString());receipt.put("target",originalTarget.getUUID().toString());receipt.put("source",trial.source.getUUID().toString());
+                receipt.put("start_tick",started);receipt.put("end_tick",originalTarget.level().getGameTime());
+                receipt.put("final_health",originalTarget.getHealth());receipt.put("requested_combat",bounded(trial.requestedCombat,2048));
+                receipt.put("mastery_assertion_observed",result!=null);receipt.put("mastery",result);receipt.put("event_limit",MAX_EVENTS);
+                receipt.put("incoming_count",incomingCount);receipt.put("pre_count",preCount);receipt.put("post_count",postCount);
+                receipt.put("retained_events",events.size());receipt.put("dropped_events",dropped);receipt.put("observer_errors",errors);receipt.put("events",events);
+                String json=new com.google.gson.Gson().toJson(receipt);byte[] bytes=(json+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(bytes.length>MAX_BYTES){unavailable("byte_limit");return;}
+                System.getLogger(OsteoforgeCombatGameTests.class.getName()).log(System.Logger.Level.WARNING,"HG_NATIVE_OSTEOFORGE_MASTERY_OBSERVATION "+json);
+                String folder=java.nio.file.Path.of("").toAbsolutePath().normalize().getFileName().toString();
+                String profile=switch(folder){case "gametest-world"->"full";case "gametest-without-society"->"without-society";default->"other";};
+                var file=java.nio.file.Path.of("..","modern-native-evidence",profile+"-osteoforge-mastery-observation.json");
+                java.nio.file.Files.createDirectories(file.getParent());java.nio.file.Files.write(file,bytes);
+            }catch(java.io.IOException|RuntimeException|LinkageError failure){unavailable(failure.getClass().getSimpleName());}
+        }
+        static List<Double> position(LivingEntity entity){return List.of(entity.getX(),entity.getY(),entity.getZ());}
+        static String bounded(String value,int maximum){return value.length()<=maximum?value:value.substring(0,maximum);}
+        static void unavailable(String reason){System.getLogger(OsteoforgeCombatGameTests.class.getName()).log(System.Logger.Level.WARNING,"HG_NATIVE_OSTEOFORGE_MASTERY_OBSERVATION_UNAVAILABLE "+reason);}
     }
     /** Read-only observers around the real native damage callback, never an injected test hit. */
     private static final class CounterProbe implements AutoCloseable {

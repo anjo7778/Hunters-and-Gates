@@ -14,6 +14,7 @@ public final class SansCastMotions {
     public record Cue(long generation,String source,SansCastGesture gesture,long until,PowerEngine.StepLease lease,boolean nativePlayback){}
     private static final Map<LivingEntity,Cue> ACTIVE=new WeakHashMap<>();
     private static long sequence;
+    private static int auditStops;
     private SansCastMotions(){}
     public static void register(IEventBus bus){bus.addListener(SansCastNetwork::register);SansEpicFightAnimations.register(bus);NeoForge.EVENT_BUS.register(SansCastMotions.class);}
     public static boolean busy(LivingEntity actor){return actor==null||!actor.isAlive()||actor.isRemoved()||actor.swinging||actor.hurtTime>0||actor.isUsingItem()||SansEpicFightAnimations.busy(actor);}
@@ -42,7 +43,16 @@ public final class SansCastMotions {
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             var actor=entry.getKey();var cue=entry.getValue();
             if(actor==null)continue;
-            if(actor.getServer()==event.getServer()&&(event.getServer().overworld().getGameTime()>=cue.until()||!cue.lease().valid(actor)||busy(actor)))clear(actor);
+            if(actor.getServer()==event.getServer()){
+                String reason=event.getServer().overworld().getGameTime()>=cue.until()?"duration":
+                        !cue.lease().valid(actor)?"lease_invalid":busy(actor)?"native_busy":null;
+                if(reason!=null){
+                    if(Boolean.getBoolean("huntersgates.clientSmoke")&&auditStops++<64)
+                        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_CASTER_SERVER_STOP generation={} source={} actor={} reason={} tick={} until={} swinging={} hurtTicks={} usingItem={}",
+                                cue.generation(),cue.source(),actor.getUUID(),reason,event.getServer().overworld().getGameTime(),cue.until(),actor.swinging,actor.hurtTime,actor.isUsingItem());
+                    clear(actor);
+                }
+            }
         }
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.clear();}

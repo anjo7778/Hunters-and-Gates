@@ -1,0 +1,30 @@
+{
+  "profile": "build",
+  "exit": 0,
+  "evidence": "/workspace/scratch/91228df107c9/monarch-build-cache/all-nine-final-build-42-20261206T225930",
+  "source_commit": "5d199100af46e2a45ecd12e0af2e81d5478363ff",
+  "source_digest": "8b76038e51927b83dd22947d5fd13d803b57dc9fd5cfb992759290c71256ca7f",
+  "source_files": 4166,
+  "source_stable": true,
+  "source_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "passed": true,
+  "runtime_limits": {
+    "HG_NATIVE_HEAP_MIB": "3072",
+    "HG_GRADLE_HEAP_MIB": "512",
+    "HG_NATIVE_PROCESSORS": "2",
+    "HG_GRADLE_WORKERS": "1"
+  },
+  "jvm_tests": 1102,
+  "failures": [],
+  "artifacts": [
+    {
+      "name": "huntersgates-0.6.0-alpha.4.jar",
+      "size": 21306002,
+      "sha256": "60f8cd6d35dee6ff8fd5c475f2c68fad25c19be3a3b794957ca3c8d27993d04b"
+    }
+  ]
+}

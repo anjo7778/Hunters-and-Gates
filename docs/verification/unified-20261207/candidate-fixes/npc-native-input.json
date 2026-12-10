@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "scope": "Separate original native NPC-first Aegis acquisition fixture",
+  "status": "Test-only correction passed one original local native scenario and every unchanged independent NPC validator; complete hosted qualification remains pending.",
+  "hosted_failure": {
+    "run_id": 47898123935,
+    "run_attempt": 1,
+    "job_id": 146906123923,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47898123935/job/146906123923",
+    "source": {
+      "source_head": "e9c0964878d72c8fad230b2065c1ad5cb33cdf19",
+      "source_base": "2c716afdf7c887dd8d38ea3ef60827b4fd94d7eb",
+      "source_checkout": "2875f70b81a2755bb80ac08e8d612023bd66555d",
+      "source_tree": "4fe37160f6bd2250f19917ee2787481deffd4369"
+    },
+    "artifact": {
+      "id": 16097071801,
+      "bytes": 1033130,
+      "sha256": "6adb7caf2672df541a119a481c39377804ecc97a5fe794329052a2d786ae3b16",
+      "native_motion_sha256": "f2cb8ac115fde4fa025adda4dc21d53bfa8b17816ba5449bb1e20b1962dcab24"
+    },
+    "full_core_result": {
+      "cases": 1161,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "separate_npc_result": {
+      "cases": 1,
+      "failures": [
+        "(7976636, -60, -7098317) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=c7251ea2-96dd-4004-ae54-fdeabfad87cc boss=2443.875/5683.44 attacks=66 hits=56 damage=3182.7264099121094 attackEvents=0 canceledAttacks=0 incomingEvents=61 canceledIncoming=0 npcPhase=0 altarStrikes=95 helpers=8 altarGeometryUnavailable=2492 altarGeometryRecoveries=8 raidBody=5b23fbd1-6b4b-4dee-9f21-82306d3146be health=615.5033 removed=null nativeBodyLoaded=true"
+      ],
+      "fresh_world_run": "7c31c2bb-366d-4b68-8dfb-6d1e9d28e92a",
+      "pre_ticks": 10000,
+      "post_ticks": 10000,
+      "recovery_samples": 5091,
+      "observer_errors": 0
+    },
+    "retained_causal_sample": {
+      "combat_tick": 9999,
+      "game_time": 10117,
+      "pre_position": [
+        4053.099999976158,
+        97.0,
+        4020.5
+      ],
+      "native_post_position": [
+        4053.0696948093705,
+        97.0,
+        4020.5867675768363
+      ],
+      "post_recovery_position": [
+        4053.099999976158,
+        97.0,
+        4020.5
+      ],
+      "position_reset_exactly_to_pre": true,
+      "delta_still_exactly_native_post": true,
+      "grounded_pre_post_recovery": [
+        true,
+        true,
+        true
+      ],
+      "pending_teleport_positions": [
+        "none",
+        "none",
+        "none"
+      ],
+      "connection_ticks": [
+        10094,
+        10094,
+        10095
+      ],
+      "received_move_packets": [
+        0,
+        0,
+        0
+      ],
+      "known_move_packets": [
+        0,
+        0,
+        0
+      ]
+    },
+    "actual_recovery_refusal": "The supported current player box still overlapped the original boss; original_pickable_query_empty was false. The original room/loading/native block collision guards were true.",
+    "interpretation": "The retained completed native tick moved the grounded player laterally; connection tick advanced by one, position returned exactly to Pre, native Post velocity survived, and the original recovery correctly refused the original boss overlap. This proves that retained tick was reset; it does not claim every unretained tick was identical.",
+    "observation_limit": "The failed trace did not retain yaw/pitch. The final retained tick proves the reset; it does not record every intervening native tick."
+  },
+  "native_source_order": {
+    "pinned_source": "NeoForge21.1.259 Minecraft sources",
+    "connection_tick": "ServerGamePacketListenerImpl.tick resets firstGood/lastGood, executes player.doTick including native PlayerTick.Pre/Post, resets absolute position to firstGood, then increments connection tickCount.",
+    "fixture_order": "MinecraftServer.tickChildren executes connection ticks before GameTestTicker. The original recovery callback therefore observes the already-reset Pre position.",
+    "teleport_state": "The retained failed Pre/Post/recovery snapshots all have awaitingPositionFromClient=none. awaitingTeleport185 is the last issued ID, not a pending acknowledgement. The correction neither clears that field nor sends a new teleport acknowledgement."
+  },
+  "correction": {
+    "authored_commit": "cf15bf6b3515e2e7a80a4f6713001a151847c47f",
+    "applied_local_commit": "37ea5a9587ca967f3fe74fad1ced1abfd7d5a698",
+    "applied_tree": "3378f1385e14ca95168fadd0632cb7d120312c66",
+    "verified_remote_backup_commit": "858e919d05c46ef7ad057daed6cc2937f6b3b3b4",
+    "verified_remote_backup_parent": "9da8ee903af5f3126ea1ef09ad0346078c0a4de3",
+    "files": [
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/NpcNativeMotionObservation.java"
+    ],
+    "behavior": "Only the existing grounded recovery branch may submit the literal observed native Post absolute position once through ServerGamePacketListenerImpl.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(...)). Native movement admission owns acceptance.",
+    "guards": [
+      "Exact fixture player, original connection, creating server thread, dimension and loaded identity.",
+      "Same native game time and player tick; the completed connection tick must be exactly one beyond the captured Pre/Post.",
+      "Current XYZ equals captured Pre and native firstGood/lastGood; current velocity still equals captured Post.",
+      "Finite position, velocity and angles; no pending/intervening teleport or movement packet, transition, supported fall or abnormal body state.",
+      "Grounded horizontal displacement only, with unchanged room/loading/support/native block-volume checks and existing4-block maximum.",
+      "No packet for changed aim. An otherwise fresh aim-only mismatch is recorded and returns to unchanged original recovery.",
+      "Every sample is consumed once, including native rejection. Stale/moved/teleported frames stop that fixture turn.",
+      "Native endpoint/lastGood/counter/ground/teleport observations must show actual admission; no endpoint is forced."
+    ],
+    "noncandidate_behavior": "Zero-displacement, airborne and changed-Y observations immediately retain the original recovery path. The observer never handles packets or changes gameplay state.",
+    "preserved_contract": {
+      "native_test_timeout_ticks": 16000,
+      "combat_tick_limit": 10000,
+      "original_native_wall_limit_seconds": 240,
+      "attack_limit_exclusive": 400,
+      "custody_tick_limit": 4000,
+      "motion_diagnostic_byte_limit": 16384,
+      "original_route_support_pickable_sweep_and_defense_guards": "unchanged",
+      "boss_and_player_health_damage_ai_physics_payment_and_sole_npc_boss_attribution": "unchanged",
+      "production_code_changed": false
+    },
+    "source_review": "The original complete fixture reconstructs byte-for-byte after removing the added import/method and restoring its single recovery call site. Both final noncandidate-routing changes were independently reviewed before commit."
+  },
+  "focused_qualification": {
+    "source_commit": "37ea5a9587ca967f3fe74fad1ced1abfd7d5a698",
+    "source_tree": "3378f1385e14ca95168fadd0632cb7d120312c66",
+    "committed_source_clean_before_and_after": true,
+    "fresh_world_run": "33f3efab-8f21-431f-be6f-2a070f8749ef",
+    "execution": {
+      "source": "37ea5a9587ca967f3fe74fad1ced1abfd7d5a698",
+      "tree": "3378f1385e14ca95168fadd0632cb7d120312c66",
+      "outer_process_timeout_seconds": 600,
+      "original_native_wall_limit_seconds": 240,
+      "original_combat_tick_limit": 10000,
+      "started_at": "2026-12-07T20:02:38.144779+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T20:04:33.029761+00:00",
+      "source_after": "37ea5a9587ca967f3fe74fad1ced1abfd7d5a698",
+      "source_dirty": false,
+      "native_tests": 1,
+      "actual": [
+        "huntersgates:npc_aegis_native_acquisition"
+      ],
+      "failures": []
+    },
+    "native_xml_case": {
+      "classname": "huntersgates:empty",
+      "name": "huntersgates:npc_aegis_native_acquisition",
+      "time": "53.516"
+    },
+    "execution_record_sha256": "440dffdf77a31e2bb54cb96c87b1657b3009e40d16361eae185cc2e415a338c2",
+    "log_sha256": "55c1b2d9fd66207c69f2447b2ff96af581e83933261560c2e295f19c33e9e4f5",
+    "native_artifact_sha256": {
+      "native.xml": "38704eba61f5ac53664d7218fb349576010802b871140e7864baf3c60e5020d8",
+      "evidence.json": "173f7c162255fb6373fd4cd2e29364d58cea6a33c241e3ba71d260892d9dfa29",
+      "fresh-world.marker": "74eb631dae602212d0ecb14502a3f4f66dea168d26f490dfd99dc46e844bde6a",
+      "source-manifest.json": "cbe579802b52c565cc8f9cf9ace562f4072a28e66a08a73609eeb447d54fee0d",
+      "native-data/npc-aegis-acquired-inventory.nbt": "768a81a6ec7a72088eaa2eba650300127a5da1ff57286ace9a5100298577cccd",
+      "native-data/huntersgates_unique_aegis.dat": "7c7a6a58e01552a205053d3f59ad9d143afef73c108ac6ad6eacc1c95e2fc2b5",
+      "native-data/npc-aegis-funded-escrow.nbt": "c14009484674c9c49a1d3a78d1331cecffa778deb26039a228462ecf1e8906e7",
+      "native-data/npc-aegis-restored-escrow.nbt": "a91de558a607271acf9bf2cc4b1118128864a55acca1614e85b5bcc67f6205dd",
+      "native-data/npc-aegis-restored-ledger.dat": "ba48f6f9ef752faf551cd3c5c2abde229967863fc2fd56eb00132f61ff5cdb0c",
+      "npc-core-collection-observation.json": "22698f25ab704e2dc463429e6cb16b3375340d66080c6873df37b5e0378d9943"
+    },
+    "source_manifest": {
+      "source_manifest_sha256": "cbe579802b52c565cc8f9cf9ace562f4072a28e66a08a73609eeb447d54fee0d",
+      "runtime_profile": "pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+      "source_files": 3314,
+      "compiled_files": 3931,
+      "workspace_bytes_verified": true
+    },
+    "unchanged_original_checks": {
+      "acquisition": "pass",
+      "ground_route": "pass",
+      "entrant_approach": "pass",
+      "entrant_detour": "pass",
+      "entrant_cadence": "pass",
+      "native_input_observation": "pass"
+    },
+    "native_custody": {
+      "npc_first_owner": true,
+      "original_use_and_resale": true,
+      "combat_core_pickup": true
+    },
+    "native_input": {
+      "bytes": 10707,
+      "sha256": "cf28ce095bcec687c1c2c341312d1a578cc56f002a0dbce28b9c62b4c250e97c",
+      "native_ticks": 6107,
+      "consumed": 44,
+      "submitted": 8,
+      "admitted": 8,
+      "rejected": 0,
+      "observer_errors": 0,
+      "retained_samples_checked": [
+        {
+          "retained_sample": "first_native_input",
+          "native_pre": [
+            4112.5,
+            97.0,
+            4292.5
+          ],
+          "native_post": [
+            4112.424887198867,
+            97.0,
+            4292.426492161435
+          ],
+          "native_connection_tick": 4139,
+          "received_before": 0,
+          "received_after": 1,
+          "admission_checks_passed": true
+        },
+        {
+          "retained_sample": "last_native_input",
+          "native_pre": [
+            4112.314167523395,
+            97.0,
+            4291.874211393119
+          ],
+          "native_post": [
+            4112.36132399012,
+            97.0,
+            4291.6627531897075
+          ],
+          "native_connection_tick": 4190,
+          "received_before": 7,
+          "received_after": 8,
+          "admission_checks_passed": true
+        }
+      ],
+      "scope": "Original8input aggregate plus2retained detailed native admissions; does not invent6omitted detailed samples."
+    },
+    "ground_route": {
+      "stage": 5,
+      "transitions_started": 283,
+      "completed_transitions": 283,
+      "maximum_segment": 1.4142135623730951,
+      "maximum_rise": 1.0,
+      "maximum_drop": 1.0,
+      "maximum_finder_displacement": 0.0,
+      "pending_transition": false,
+      "recovery_required": false,
+      "recovery_observation_errors": 0
+    },
+    "entrant_cadence": {
+      "status": "complete",
+      "attack_cadence_policy": "native_full_charge_once_per_server_tick",
+      "attempts": 94,
+      "fully_charged_attempts": 94,
+      "minimum_observed_attack_interval": 5,
+      "custody_tick_bound": 4000,
+      "native_damage_success_inferred": false,
+      "custody_success_inferred": false
+    },
+    "unchanged_verifier_sha256": {
+      "tools/verify_npc_aegis_acquisition.py": "af34be7ae018c37e89dea219eda806833b20a2f49ab3132be117b00bffaa4faf",
+      "tools/verify_npc_altar_ground_route.py": "947e2c56a273cf1d6174cc6dbc453c26e4558b36ccb3e63d49f729821547d0b5",
+      "tools/verify_npc_entrant_approach.py": "724e475b5d958a0c4211df1b43e811aada88f3423bcf87ac14d043832e5b3029",
+      "tools/verify_npc_entrant_detour.py": "504bc68caf28808587bc45a1aafa03f2ec288e5f9998381d52faa55413afe889",
+      "tools/verify_npc_entrant_cadence.py": "36971772cc8e93883dc9f5d7ace310cffc7301c2318760b85a8676dbe7db54d1"
+    }
+  },
+  "qualification_boundary": "This focused local pass is a new source-bound observation, not a repair of the failed hosted e9 attempt. It does not qualify the full combined candidate, publication, activation, or an autonomous NPC raid. The original complete same-attempt35-leaf/12-group/141-critical-step gate and matching independent compatibility receipt remain required.",
+  "compact_local_audit_sha256": {
+    "failed": "ae5a8703844b0ccc84e55da776d3aee752ba8092266327d8a3a016a74ff59443",
+    "corrected": "6115445f5cfdd84d42851414028a1cc899ad8f0703861c6b27f7806d1556d736"
+  }
+}

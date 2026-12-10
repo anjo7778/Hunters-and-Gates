@@ -1,0 +1,42 @@
+{
+  "source": "cb01bbae76308381c53373158dd158f87d23d295",
+  "tree": "efac5e0c4da97d978d1fa19dba13663eb57c2f6f",
+  "scope": "Original unfiltered full modern native profile; absence/rendered/hosted acceptance remain separate",
+  "command": [
+    "/workspace/scratch/31f4e7e027c9/compat-runtime/gradle-9.2.1/bin/gradle",
+    "-p",
+    "addon",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx512m",
+    "-Dorg.gradle.java.installations.paths=/workspace/scratch/80d56686e057/jdk21",
+    "-I",
+    "/workspace/scratch/46b6d3246026/native-final-runtime.gradle",
+    "-PwukongUpstream=/workspace/scratch/a72d58d40517/hunters-and-gates/.wukong-upstream",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    ":test",
+    ":compileGameTestJava",
+    ":compileClientTestJava",
+    ":jar",
+    ":runGameTestServer"
+  ],
+  "process_timeout_seconds": 2100,
+  "init_script_sha256": "c3a4937970ce0647d0587a491acafc78070e86e681efeba997bb45059f7e7f87",
+  "started_at": "2026-12-07T16:35:57.048942+00:00",
+  "status": "fail",
+  "exit_code": 1,
+  "finished_at": "2026-12-07T16:46:40.062309+00:00",
+  "source_after": "cb01bbae76308381c53373158dd158f87d23d295",
+  "source_dirty": false,
+  "unit_results": {
+    "reports": 313,
+    "tests": 1469,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "report_error": "[Errno 2] No such file or directory: '/workspace/scratch/46b6d3246026/hunters-and-gates/addon/build/gametest-world/gametest-results.xml'"
+}

@@ -1,6 +1,13 @@
 name: Phase 6 native workshop process restart
 
 on:
+  workflow_call:
+    inputs:
+      integration_candidate:
+        description: 'Require the system integration merge checkout for both original native restart providers.'
+        type: boolean
+        required: false
+        default: false
   pull_request:
     paths:
       - 'addon/**'
@@ -13,12 +20,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: phase6-workshop-restart-${{ github.event.pull_request.number }}
+  group: phase6-workshop-restart-${{ github.event.pull_request.number }}${{ inputs.integration_candidate && '-system-integration' || '' }}
   cancel-in-progress: true
 
 jobs:
   native-process-restart:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance')
+    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')
     strategy:
       fail-fast: false
       matrix:
@@ -30,14 +37,14 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     env:
-      EXACT_SOURCE: ${{ github.event.pull_request.head.sha }}
+      EXACT_SOURCE: ${{ inputs.integration_candidate && github.sha || github.event.pull_request.head.sha }}
     defaults:
       run:
         shell: pwsh
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ env.EXACT_SOURCE }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:

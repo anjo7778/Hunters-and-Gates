@@ -15,7 +15,7 @@ import static com.huntersandgates.progression.MasteryEvidence.Tactic.*;
 /** Optional, post-Master certificates. Never replace the ordinary family mastery path. */
 public final class SansBranchMastery {
     public enum Branch {
-        BONE("Bone"), BLASTER("Blaster / Colossus"), SOUL("Soul"), SPATIAL("Spatial"),
+        BONE("Bone"), BLASTER("Blaster / Personal combat"), SOUL("Soul"), SPATIAL("Spatial"),
         OSTEOFORGE("Osteoforge"), VITALITY("Vitality");
         private final String label;
         Branch(String label){this.label=label;}
@@ -35,8 +35,8 @@ public final class SansBranchMastery {
         new Certificate(Branch.BLASTER,goal("sans_cert_blaster_beams",Set.of(BEAM),
                 Set.of("sans_blaster_wall","sans_blaster_formation","sans_crossfire","sans_concentrated_judgment"),
                 10,5,4,140,1,Set.of(FORMATION,UNDER_PRESSURE))),
-        new Certificate(Branch.BLASTER,goal("sans_cert_blaster_colossus",Set.of(SUMMON_ASSIST),
-                Set.of("sans_gaster_colossus"),6,3,3,100,1,Set.of(UNDER_PRESSURE))),
+        new Certificate(Branch.BLASTER,goal("sans_cert_blaster_personal",Set.of(HIT,BEAM),
+                Set.of("bone_barrage","sans_bone_lance","sans_osteoforge","gaster_blaster"),6,3,3,100,1,Set.of(UNDER_PRESSURE))),
         new Certificate(Branch.SOUL,goal("sans_cert_soul",Set.of(CONTROL),
                 Set.of("sans_blue_soul","sans_soul_grip","sans_soul_crush","sans_soul_immobilization","sans_gravity_reversal","sans_soul_slam","sans_karmic_retribution"),
                 10,5,4,100,1,Set.of(UNDER_PRESSURE))),
@@ -68,6 +68,11 @@ public final class SansBranchMastery {
     public static boolean eligible(FamilyProgress progress){
         return progress!=null&&progress.earned().ordinal()>=PowerMastery.MASTER.ordinal();
     }
+    /** A completed legacy summon certificate remains earned; partial journals are never translated. */
+    public static boolean certificateCompleted(Set<String> completed,String id){
+        return completed!=null&&id!=null&&(completed.contains(id)
+                ||id.equals("sans_cert_blaster_personal")&&completed.contains("sans_cert_blaster_colossus"));
+    }
     /** Append only once ordinary Master is earned; never make new certificates a legacy stage gate. */
     public static List<MasteryChallenge> withCertificates(FamilyProgress progress,List<MasteryChallenge> normal){
         if(!eligible(progress)||normal.size()+CERTIFICATES.size()>64)return normal;
@@ -86,7 +91,7 @@ public final class SansBranchMastery {
         for(var branch:Branch.values()){
             var required=requirements(branch);
             // Missing requirements never become a vacuous certificate.
-            if(!required.isEmpty()&&required.stream().allMatch(c->progress.completed().contains(c.id())))mask|=branch.bit();
+            if(!required.isEmpty()&&required.stream().allMatch(c->certificateCompleted(progress.completed(),c.id())))mask|=branch.bit();
         }
         return mask;
     }

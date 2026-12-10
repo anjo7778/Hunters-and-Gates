@@ -9,11 +9,10 @@ import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
-import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.PrivateAirService;
 import com.huntersandgates.transport.service.TransportState;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -91,7 +90,7 @@ final class PhoneTravelService {
             for(var leg:legs){
                 var next=plan.facility(leg.destination()).orElseThrow();
                 parts.add(leg.mode().name().replace('_',' ')+" to "+next.kind().label()
-                        +" C"+next.countryId()+"/"+next.cityId()+" ("+leg.fare()+"g)");
+                        +" C"+next.countryId()+"/"+next.cityId()+" ("+leg.fare()+" "+WorldCredits.unitShort(viewer)+")");
             }
             detail="From "+from.address()+" · "+String.join(" → ",parts)+". Board each leg.";
             if(detail.length()>PhoneTravel.MAX_DETAIL)return null; // never hide a quoted transfer
@@ -148,7 +147,7 @@ final class PhoneTravelService {
         var route=services.transport().route(q.route());
         if(!TransportService.publicPassengerRoute(viewer,services.transport(),plan,route)||route.mode()!=TransportState.Mode.FLIGHT)return null;
         return new Offer(row("Private charter · "+to.address(),
-                "From "+from.address()+" · "+q.fare()+" gold · exclusive currently empty native aircraft. Board its open doors; guests need matching tickets.",
+                "From "+from.address()+" · "+q.fare()+" "+WorldCredits.unitLabel(viewer)+" · exclusive currently empty native aircraft. Board its open doors; guests need matching tickets.",
                 q.fare(),-1,-1,PhoneTravel.Action.BOOK_CHARTER),origin,destination,route,null,null,List.of(),q);
     }
     private static PhoneTravel.View snapshot(ServerPlayer viewer,boolean authorize,String message){
@@ -169,11 +168,11 @@ final class PhoneTravelService {
             boolean medical=t.purpose()==TransportState.Purpose.EMERGENCY;
             var currentRoute=state.route(t.currentRoute());
             boolean chartered=currentRoute!=null&&currentRoute.id().startsWith("charter/");
-            String detail=t.status()+" · paid "+t.paid()+" gold · unused fare "+t.refundable()+" gold.";
+            String detail=t.status()+" · paid "+t.paid()+" "+WorldCredits.unitLabel(viewer)+" · unused fare "+t.refundable()+" "+WorldCredits.unitLabel(viewer)+".";
             if(!medical&&currentRoute!=null){
                 String next=plan.facility(currentRoute.origin()).map(InfrastructurePlan.Facility::address).orElse("Recorded departure");
                 detail="Leg "+(t.leg()+1)+"/"+t.routes().size()+" · "+currentRoute.mode().name().replace('_',' ')
-                        +" · "+t.status()+" · Board at "+next+". Unused "+t.refundable()+" gold."
+                        +" · "+t.status()+" · Board at "+next+". Unused "+t.refundable()+" "+WorldCredits.unitLabel(viewer)+"."
                         +(chartered?" Exact reserved aircraft only.":"");
             }
             detail+=(medical?" Medical transport only; treatment is separate. Leaving your ambulance ends unfinished travel after a brief wait.":"");
@@ -182,11 +181,11 @@ final class PhoneTravelService {
                 var roadside=com.huntersandgates.transport.service.MedicalPickup.parse(pickupId);
                 String pickup=roadside!=null?roadside.label():plan.facility(pickupId).map(InfrastructurePlan.Facility::address).orElse("Registered pickup");
                 detail=(t.materialized()?"Ambulance travelling to ":"Dispatch waiting for safe departure to ")+pickup
-                        +" · "+t.refundable()+" gold unused. Remain nearby; reopen to refresh.";
+                        +" · "+t.refundable()+" "+WorldCredits.unitLabel(viewer)+" unused. Remain nearby; reopen to refresh.";
             }else if(t.medicalDispatch()&&!t.materialized())detail=(t.clinician()==null?"Ambulance pickup reached":
                     com.huntersandgates.citylife.CityMedicalResponse.pickupAssessed(viewer.serverLevel(),t)
                         ?"Clinician assessment complete · optional treatment in Safety":"Ambulance pickup reached · wait for your clinician's physical assessment")
-                    +" · stand within six blocks of the departure lane. "+t.refundable()+" gold unused; treatment separate.";
+                    +" · stand within six blocks of the departure lane. "+t.refundable()+" "+WorldCredits.unitLabel(viewer)+" unused; treatment separate.";
             var boardAction=!t.dispatching()&&(t.status()==TransportState.Status.WAITING||t.status()==TransportState.Status.BOARDING
                     ||t.status()==TransportState.Status.TRANSFER||medical&&!t.materialized())
                     ?PhoneTravel.Action.BOARD:PhoneTravel.Action.NONE;
@@ -288,11 +287,8 @@ final class PhoneTravelService {
             }
             default -> message="Invalid travel action.";
         }
-        PhoneBankSessions.invalidate(viewer);
-        var bank=PhoneBank.view(PhoneBank.quote(viewer.getUUID(),PlayerGuildFunds.balance(viewer),
-                services.commerce().payments().stream().filter(p->p.owner.equals(CommerceState.Owner.player(viewer.getUUID())))
-                        .map(p->new PhoneBank.Receipt(viewer.getUUID(),p.id,p.amount,p.reason)).toList()),null,
-                "Reopen your phone before collecting proceeds.");
+        PhoneBankSessions.invalidate(viewer);PhoneFinanceService.invalidate(viewer);
+        var bank=PhoneBankService.refreshed(viewer,services,"Reopen your phone before collecting proceeds.");
         return new PhoneNetwork.TravelReply(request.token(),snapshot(viewer,false,message),bank);
     }
     private static PhoneNetwork.TravelReply denied(PhoneNetwork.TravelRequest r,String message){

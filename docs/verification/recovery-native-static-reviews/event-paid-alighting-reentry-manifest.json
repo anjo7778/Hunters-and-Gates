@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "kind": "review_only_original_arrival_paid_alighting_reentry_correction",
+  "base_commit": "45577f024d52feb2871c95f86ac47dce8ab17114",
+  "base_tree": "a14538cf93ae9960f059bee474c068c71775076a",
+  "review_tree": "af93a10321a0d892252d4b46b8b7c29c28208306",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+      "base_blob": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+      "blob": "cc58ea346f429796fcb7719caff1c483893dcebb",
+      "sha256": "5de245450008ffc5c34bc004de032d0546ca5281ac59695d0e5eaf2008704935",
+      "bytes": 40109,
+      "base_bytes": 25040,
+      "strict_reversal": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base_blob": "d1accebc6285489b419e07f9eb1afdbe7b684942",
+      "blob": "4430d4f5c9ee27359c2e24fb7be47050cb616c65",
+      "sha256": "637b927506a33afb776ce54ccc6d8a57ee7c80bc940063635de445c2e35bead2",
+      "bytes": 103008,
+      "base_bytes": 99611,
+      "strict_reversal": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "base_blob": "88fa9927d5522bc83e7281178e65fc33ee4a7ba9",
+      "blob": "0272d95f95817ac17620c11b22aec7ba5d1ea19e",
+      "sha256": "46f4eb59bcf49ed8e9a4be0434ed342551087adfba62d1da90df925dd5f5c82d",
+      "bytes": 57164,
+      "base_bytes": 57090,
+      "strict_reversal": true
+    },
+    {
+      "path": "tools/verify_native_boarding_rejection.py",
+      "base_blob": "5d3b7f3db94db53b16a59f0b3fe0ed1b4b3483f3",
+      "blob": "8d06cae6722a4e7e7773d17788b799befee567f9",
+      "sha256": "83eb1c860c12777cdf35215fc184b644af1a963b102c90633ddd1861e684d66d",
+      "bytes": 23172,
+      "base_bytes": 12513,
+      "strict_reversal": true
+    },
+    {
+      "path": "tests/test_native_boarding_rejection.py",
+      "base_blob": "99984e772e737df3398bb5d06356797d4d0f4ac1",
+      "blob": "ae9abff73b83a277e64d11377dc749921be1e022",
+      "sha256": "21ca25af35b01a604a2f53a36a0405e8545a022a5bf2671255b0645d07837773",
+      "bytes": 15559,
+      "base_bytes": 10263,
+      "strict_reversal": true
+    }
+  ],
+  "diff_stats": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+      "added": 223,
+      "removed": 25
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "added": 85,
+      "removed": 31
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "tools/verify_native_boarding_rejection.py",
+      "added": 135,
+      "removed": 7
+    },
+    {
+      "path": "tests/test_native_boarding_rejection.py",
+      "added": 80,
+      "removed": 4
+    }
+  ],
+  "patch": {
+    "blob": "9181de6870730ea1c67a5dcc44d03f9710be9d03",
+    "sha256": "f86a5cb21c497930853345ecf1883b31058f983cac65b035b8fe61e42ecef50a",
+    "bytes": 63486
+  },
+  "failed_runtime": {
+    "run": 47355613157,
+    "job": 145119185772,
+    "failure_binding_blob": "dd1aa44bd320fff59de349b73fe98f6748134cdb",
+    "scope": "Original journey failed before arming. No wire sequence or positive mixin application proof."
+  },
+  "pinned_dwell_contract_binding_blob": "06afb4d5ec94bcff89169047d0904c1ace7ba85c",
+  "predicate_proof": {
+    "client_original_predicate_body_normalized_sha256": "ca126700f9a9dbf79495c8a6704b2544b8ca21114effa8a421e7b40f82d12cdb",
+    "server_original_predicate_body_normalized_sha256": "484e5e45addcb309f3a370afea71ff759a72ed50c54d0077982c74ed53a1a311",
+    "exact_predicate_expressions_and_original_order_within_each_body_preserved": true,
+    "actual_evaluation_order_intentionally_earlier_for_first_train": true,
+    "queued_named_step_order_preserved": true,
+    "original_arrival_capture_line_preserved": true,
+    "no_claim_of_original_predicate_evaluation_order_unchanged": true
+  },
+  "implementation": [
+    "Pending witness is established once on the actual first original ARRIVED transition after the original paid leg end tick/distance sample is frozen.",
+    "Existing client tick drives only read-only readiness until the same original body remains at the original open/stopped destination and both native server registration and original client riding have cleared naturally.",
+    "A single server future is outstanding at a time. Client/native-render facts are read on the client thread; immutable player UUID is captured before submission. Server body/ticket/membership/platform facts are read on the original integrated server thread.",
+    "The original paid client exit sample and exact server platform predicate execute once before any unpaid input. For the first train only, their existing queued named steps confirm the immutable result; all other journeys execute the same extracted bodies at their previous queued steps.",
+    "Actual wallet, whole player ticket set, authoritative position, movement flags and original body are sampled at negative-control arming. No clock/session/rider/body/ticket/dwell/door manipulation is introduced.",
+    "Ordinary input is recorded immediately before the original key-up/jump calls. The original seven actual-call native wrappers and all production code remain byte-identical.",
+    "Original positive checkpoint acknowledgement and capture order is retained; the newly added control moves before the original arrival capture. Original paid distance and end tick must remain bit-equal after unpaid input.",
+    "First/last client/server readiness rows, paid witnesses, input timing and original wire events share a bounded arrival-relative monotonic timeline. The unchanged64KiB receipt retains failed arming before a Scope exists.",
+    "Failure cleanup stops the original input, retains pending/active proof and clears observation references; no native/shared future is cancelled.",
+    "Independent-review correction: one private lifecycle guard atomically publishes or closes pending/active references. Both initial arrival and server arming reject publication after closure. Cleanup snapshots retained references only after releasing the lifecycle guard; no lifecycle-to-scope/arrival lock edge and no future/native cancellation."
+  ],
+  "validation": {
+    "strict_replacement_and_reverse_to_all_five_authenticated_base_blobs": true,
+    "original_paid_client_and_server_body_comparison": true,
+    "python_test_methods": 12,
+    "new_negative_subcases": "missing readiness/paid witnesses, early input, changed paid distance/arrival/body/clock/connection, still-registered/riding, lost door/platform/motion, overwritten paid server position, invalid predicate order.",
+    "java_or_python_executed": false,
+    "reason": "Executor unavailable. Exact new source must be compiled and the12 unchanged-named control methods executed by the final normal hosted gates. Initial b0de compile success does not carry to these changed bytes.",
+    "original_three_second_remount_negative_preserved": "Its companion arrival-relative event times now advance consistently, so the existing negative reaches the unchanged3-second rejection-timer check."
+  },
+  "unchanged": [
+    "seven native mixin selectors and exactly-once delegation",
+    "all production files",
+    "normal workflow and dependency pins",
+    "native10-second authored dwell and existing simulator clock",
+    "75-minute fixture/78-minute process/90-minute job and ordinary240-second step bounds",
+    "all original paid journey predicates and captures"
+  ],
+  "remaining": [
+    "Independent/root source review.",
+    "Final assembled-source compile and12 Python controls.",
+    "Actual full original rendered journey within final28 gates; no new standalone native run requested."
+  ],
+  "refs_or_runs_changed": false,
+  "superseded_review_tree": "94290ce1bc4a2b4d266e624361e4eb8392a33683"
+}

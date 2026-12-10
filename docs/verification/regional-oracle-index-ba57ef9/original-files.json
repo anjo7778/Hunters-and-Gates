@@ -1,0 +1,62 @@
+[
+  {
+    "path": "classes/FocusedOracleJUnit.class",
+    "bytes": 3008,
+    "sha256": "a12e2fb7962dd8527d4440a2131b855f5127c7ae88952f6ee976912e05996667"
+  },
+  {
+    "path": "classes/com/huntersandgates/worldgen/CityStructureReferenceFacts$Configuration.class",
+    "bytes": 4062,
+    "sha256": "cd18a9ac6519ca0c86733dbc96dfacf20107583429779678f1fa9d5e223d5770"
+  },
+  {
+    "path": "classes/com/huntersandgates/worldgen/CityStructureReferenceFacts$Decision.class",
+    "bytes": 1510,
+    "sha256": "241a0f671726510a61878a6defc86c00d4632d0195a7e6eb7d33e9803d4e96fa"
+  },
+  {
+    "path": "classes/com/huntersandgates/worldgen/CityStructureReferenceFacts$Footprint.class",
+    "bytes": 2755,
+    "sha256": "de3c199f2f18b22cb02c7b68e327f775b2fdabed4c02b9546d47a586e502a5ae"
+  },
+  {
+    "path": "classes/com/huntersandgates/worldgen/CityStructureReferenceFacts$Rules.class",
+    "bytes": 2384,
+    "sha256": "99af80f7f6b3f21d9e52f38a1be272ff6a019de517e0b6ef71fc15c7ad482e73"
+  },
+  {
+    "path": "classes/com/huntersandgates/worldgen/CityStructureReferenceFacts.class",
+    "bytes": 8580,
+    "sha256": "bb198b9a084d484e911a92fe558b22c34720b91740433ffa6c7fa28f55ec42f9"
+  },
+  {
+    "path": "classes/com/huntersandgates/worldgen/CityStructureReferenceFactsTest.class",
+    "bytes": 10915,
+    "sha256": "50f4897c05916e48d200cd4174bfb3a0087cd3926ed692693e0c8ac5e67c7be8"
+  },
+  {
+    "path": "compiled-outputs.json",
+    "bytes": 978,
+    "sha256": "99f9c1d10cd85da84e61d01b0c35102d40f1f3b3f8acf988674b61cee518fa23"
+  },
+  {
+    "path": "executed-harness/FocusedOracleJUnit.java",
+    "bytes": 1311,
+    "sha256": "0ef59236f1574c9e0e0e909d7f019559dab23cde4006d7e3d31d36db01e4f8e2"
+  },
+  {
+    "path": "inputs-before.json",
+    "bytes": 3679,
+    "sha256": "1f3f12926b149310d7d328a42ad1a166f74a116a5db57fe2362f49a525febce0"
+  },
+  {
+    "path": "original-javac.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "original-junit.log",
+    "bytes": 598,
+    "sha256": "78c5f4a5ad3dad474184915b405f7e4b61c55d56a6fd95609d5dbd6a1b27f3c9"
+  }
+]

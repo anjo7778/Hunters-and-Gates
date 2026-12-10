@@ -37,9 +37,18 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
     public static void engineerRejectsCornerPostAndWalksOriginalSupportedFloorToPaidWork(GameTestHelper helper)throws Exception{
         new Work(helper).start();
     }
+    /** One declared competing request installs the existing original
+     * reachable native shortcut. No body pose/velocity, AI/Brain, path nodes,
+     * clocks, material, payment or successful outcome is assigned. */
+    @GameTest(template="empty",batch="huntersgates_development_unsupported_replacement",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void paidWorkNeverTraversesOriginalUnsupportedNativeReplacementPath(GameTestHelper helper)throws Exception{
+        new Work(helper,true).start();
+    }
     private static final class Work implements AutoCloseable {
         static final int PREFIX=105;
         final GameTestHelper helper;
+        final boolean replaceUnsupported;
         final NativeSocietyCityLifeGameTests.Fixture fixture;
         final ServerLevel level;
         final InfrastructurePlan.Facility target,source;
@@ -61,8 +70,9 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
         double walked,largestStep,minimumY=Double.POSITIVE_INFINITY;
         String rejectedRoute="unqueried",admittedRoute="unselected";
 
-        Work(GameTestHelper helper)throws Exception{
-            this.helper=helper;fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=fixture.level;
+        Work(GameTestHelper helper)throws Exception{this(helper,false);}
+        Work(GameTestHelper helper,boolean replaceUnsupported)throws Exception{
+            this.helper=helper;this.replaceUnsupported=replaceUnsupported;fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=fixture.level;
             try{
                 var state=fixture.state;state.density(0);
                 int x=1_350_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1000)*256;
@@ -181,6 +191,14 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
                         &&actualTarget.getY()==target.groundY()+1&&target.footprint().contains(actualTarget.getX(),actualTarget.getZ())
                         &&body.position().equals(queryPosition)&&project.cursor()==PREFIX&&project.escrow()==escrow&&cargoCount()==4,
                         "The original work owner admits an actual supported native alternate route without moving, consuming or paying during selection");
+                if(replaceUnsupported){
+                    var before=body.position();
+                    helper.assertTrue(body.getNavigation().moveTo(unfiltered,1.05)
+                                    &&body.getNavigation().getPath()==unfiltered&&!unfiltered.isDone()
+                                    &&body.position().equals(before)&&project.cursor()==PREFIX
+                                    &&project.escrow()==escrow&&cargoCount()==4,
+                            "A declared competing request installs the actual original unsupported native path without movement, node advancement or payment");
+                }
                 walking=true;workStarted=level.getGameTime();return;
             }
             if((level.getGameTime()-workStarted)%10==0)physical.invoke(null,level,fixture.state,worker,body);
@@ -219,7 +237,12 @@ public final class NativeSocietyDevelopmentSupportedRouteGameTests {
                     +"/cursor="+project.cursor()+"/target="+point+"/corner="+cornerTop+"/body="+(body==null?"absent":body.position())
                     +"/onGround="+(body==null?"unknown":body.onGround())+"/pathTarget="+(path==null?"none":path.getTarget())
                     +"/pathEnd="+(path==null?"none":path.getEndNode())+"/pathDone="+(body==null?"unknown":body.getNavigation().isDone())+"/walked="+walked
-                    +"/largestStep="+largestStep+"/minimumY="+minimumY+"/rejected="+rejectedRoute+"/admitted="+admittedRoute;
+                    +"/largestStep="+largestStep+"/minimumY="+minimumY+"/rejected="+rejectedRoute+"/admitted="+admittedRoute
+                    +"/workerRoutine="+worker.routine()+"/workerLocation="+worker.location()+"/workerDestination="+worker.destination()
+                    +"/workerTrip="+worker.trip()+"/originalProjectCurrent="+(fixture.state.development()==project)
+                    +"/brainWalk="+(body==null?"none":body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET))
+                    +"/brainPath="+(body==null?"none":body.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH)
+                        .map(p->p.getTarget().toString()).orElse("none"));
         }
         @Override public void close(){
             if(closed)return;closed=true;if(body!=null)body.discard();

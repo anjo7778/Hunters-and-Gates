@@ -2,8 +2,10 @@ import tempfile
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
+import json
 
 from tools.verify_hunter_classes import EXPECTED, verify
+from tools.verify_hunter_class_rendered import verify as verify_rendered
 
 
 class NativeClassReceiptTests(unittest.TestCase):
@@ -34,6 +36,19 @@ class NativeClassReceiptTests(unittest.TestCase):
         for kind in ('failures', 'errors', 'skipped'):
             with self.subTest(kind=kind), self.assertRaises(ValueError):
                 self.read(sorted(EXPECTED), summary={kind: '1'})
+
+    def test_rendered_result_rejects_wrong_source_failure_and_partial_scope(self):
+        source = 'a' * 40
+        for report in (
+            {'status': 'failed', 'verification_scope': 'focused_hunter_classes', 'source_commit': source},
+            {'status': 'passed', 'verification_scope': 'full', 'source_commit': source},
+            {'status': 'passed', 'verification_scope': 'focused_hunter_classes', 'source_commit': 'b' * 40},
+            {'status': 'passed', 'verification_scope': 'focused_hunter_classes', 'source_commit': source},
+        ):
+            with self.subTest(report=report), tempfile.TemporaryDirectory() as directory:
+                (Path(directory) / 'result.json').write_text(json.dumps(report))
+                with self.assertRaises(ValueError):
+                    verify_rendered(directory, source)
 
 
 if __name__ == '__main__':

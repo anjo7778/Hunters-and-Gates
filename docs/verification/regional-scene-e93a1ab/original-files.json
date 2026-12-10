@@ -1,0 +1,27 @@
+[
+  {
+    "member": "regional-scene-diagnostic.log",
+    "bytes": 142419,
+    "sha256": "fba9b80308cb9ba7ad78b7a4f88bd88acb2d38d70ae8d0b2261247185736e897"
+  },
+  {
+    "member": "addon/build/city-regional-food-native-ci-scene-48495333141-1/logs/latest.log",
+    "bytes": 82276,
+    "sha256": "e50daf1e6af250b4bfff893c7020013b39e2c59725e07f2c39338772e6484561"
+  },
+  {
+    "member": "addon/build/city-regional-food-native-ci-scene-48495333141-1/regional-food-metadata-stopped.json",
+    "bytes": 1638,
+    "sha256": "15cf807373f07b59e9abaf075af7553c1fc40aa225bc97d6a08dfe3b229b5331"
+  },
+  {
+    "member": "addon/build/city-regional-food-native-ci-scene-48495333141-1/regional-food-metadata.json",
+    "bytes": 345829,
+    "sha256": "72a247f032ef22f7c353a6b677e07bc2a2677694499b010871f623f9ecc40bc7"
+  },
+  {
+    "member": "addon/build/city-regional-food-native-ci-scene-48495333141-1/regional-food-source.json",
+    "bytes": 1274361,
+    "sha256": "7f7c40ac4f49ef8fb9b21ae02508897c7b5f519b5dff66e0b6463851fca7dff9"
+  }
+]

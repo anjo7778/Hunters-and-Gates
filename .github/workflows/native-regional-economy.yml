@@ -114,6 +114,7 @@ jobs:
     env:
       LANE: ${{ matrix.lane }}
       COMMODITY: ${{ matrix.commodity }}
+      DISCOVERY_ANCHOR: ${{ inputs.discovery_anchor || '4096,0' }}
       JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -151,7 +152,7 @@ jobs:
           timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true \
             -PcityProviderPreview=true -PtransportRuntime=true -PcurrencyBackend=builtin \
-            "-PcityPreviewRun=$FIXTURE_LABEL" "-PcityRegionalCommodity=$COMMODITY" ":$FRESH_TASK"
+            "-PcityPreviewRun=$FIXTURE_LABEL" "-PcityRegionalCommodity=$COMMODITY" "-PcityRegionalAnchor=$DISCOVERY_ANCHOR" ":$FRESH_TASK"
       - name: Reopen the same original world in a distinct normal process
         working-directory: addon
         env:
@@ -160,7 +161,7 @@ jobs:
           timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true \
             -PcityProviderPreview=true -PtransportRuntime=true -PcurrencyBackend=builtin \
-            "-PcityPreviewRun=$FIXTURE_LABEL" "-PcityRegionalCommodity=$COMMODITY" ":$REOPEN_TASK"
+            "-PcityPreviewRun=$FIXTURE_LABEL" "-PcityRegionalCommodity=$COMMODITY" "-PcityRegionalAnchor=$DISCOVERY_ANCHOR" ":$REOPEN_TASK"
       - name: Independently require complete original source and native save evidence
         env:
           READER: ${{ matrix.reader }}

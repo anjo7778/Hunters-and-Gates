@@ -1,0 +1,50 @@
+{
+  "native_source": "04b690aee6206cee092a9ba254fbc3528b4be8ea",
+  "checker_source": "341221e2722140f1e20bd5507a7b8755157254f6",
+  "checker_files_sha256": {
+    "verify_native_population.py": "36cb241b9de99480804fcb0c98c604057a432d05e9e50e4cea523539ab8badf7",
+    "verify_native_population_daily.py": "f52531f30bb7d785651426c10dd03d80ef2b484e1ddfef4f8466292c8c2159ed"
+  },
+  "original_acceptance_result": "retained unchanged; separate supplemental review",
+  "result": {
+    "status": "verified",
+    "source": "04b690aee6206cee092a9ba254fbc3528b4be8ea",
+    "source_tree": "dae36c99c249744b66acc97024a402e084a348df",
+    "manifest_sha256": "40d652b346e2deb97c9dad2592ce196d357a29ba2c6eec60fff6ec0c7f9e1623",
+    "sources": 3116,
+    "compiled": 5254,
+    "runtime": 18,
+    "phase": "home",
+    "original_commutes": 2,
+    "daily_legs": {
+      "home": {
+        "b20c0717-f700-39b3-b385-9a7999820d91": {
+          "distance": 109.44480440250732,
+          "payments": 0,
+          "last_day_time": 18545
+        },
+        "9c089d10-f227-35e3-82d0-db4b6e37fb1b": {
+          "distance": 81.14773692035143,
+          "payments": 0,
+          "last_day_time": 18544
+        }
+      }
+    },
+    "processes": {
+      "fresh": {
+        "process_id": 24668,
+        "session": "512601bc-6ec9-4d9c-aad0-f6a769aac9bc"
+      },
+      "reopen": {
+        "process_id": 62016,
+        "session": "1d18f1d0-1ce4-44af-b850-dfbedfc5ae81"
+      },
+      "home": {
+        "process_id": 41096,
+        "session": "a12ebb52-a4c2-4fec-9842-6a3bdb16048b"
+      }
+    },
+    "total_gold": 1000000,
+    "scope": "Original native household, evening return home and next-workday commute/pay when present; no freight, industrial or recovery acceptance."
+  }
+}

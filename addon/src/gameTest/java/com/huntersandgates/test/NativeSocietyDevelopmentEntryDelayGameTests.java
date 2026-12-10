@@ -78,7 +78,9 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             // No clock, original readiness window or gameplay budget changes.
             helper.startSequence().thenWaitUntil(()->{
                 long phase=Math.floorMod(helper.getLevel().getDayTime(),24_000);
-                helper.assertTrue(phase>=9_000&&phase<10_000,"Await original native late-day preparation phase");
+                long minimum=Math.clamp(Long.getLong("huntersgates.developmentEntryNaturalSetupMinimumTick",0L),0,200_000);
+                helper.assertTrue(helper.getLevel().getGameTime()>=minimum&&phase>=9_000&&phase<10_000,
+                        "Await original native late-day preparation phase and declared diagnostic age");
             }).thenExecute(()->{try{new Work(helper,54,true).start();}catch(Exception failure){throw new IllegalStateException(failure);}});
         }else new Work(helper,54,true).start();
     }

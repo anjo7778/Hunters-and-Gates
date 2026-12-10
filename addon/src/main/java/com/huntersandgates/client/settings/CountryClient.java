@@ -41,8 +41,9 @@ public final class CountryClient {
     }
 
     public static void openCreation(Screen parent, CreateWorldScreen world) {
-        var config = CREATION.computeIfAbsent(world, ignored -> CountryConfig.defaults());
-        boolean cities = CREATION_CITIES.computeIfAbsent(world, ignored -> false);
+        boolean awakening=com.huntersandgates.release.Alpha1Profile.enabled();
+        var config = CREATION.computeIfAbsent(world, ignored -> awakening?new CountryConfig(1,2048,1):CountryConfig.defaults());
+        boolean cities = CREATION_CITIES.computeIfAbsent(world, ignored -> awakening);
         boolean available = LostCitiesIntegration.available();
         Minecraft.getInstance().setScreen(CountryScreen.forCreation(parent, config, value -> CREATION.put(world, value),
                 available && cities, available ? value -> CREATION_CITIES.put(world, value) : null));
@@ -50,8 +51,11 @@ public final class CountryClient {
 
     public static void stageCreation(CreateWorldScreen world, LevelStorageSource.LevelStorageAccess access) {
         CountryConfig config = CREATION.remove(world);
-        boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world));
+        boolean awakening=com.huntersandgates.release.Alpha1Profile.enabled();
+        boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world))||awakening;
+        if(awakening)config=new CountryConfig(1,2048,1);
         boolean cities = requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();
+        if(awakening&&!cities)throw new IllegalStateException("Awakening requires the pinned Lost Cities provider before creating its settlements.");
         if (!cities) {
             LostCitiesIntegration.clearNewWorldSelection();
             if (requestedCities) LOG.warn("Physical cities were requested, but the city generator could not be selected. "

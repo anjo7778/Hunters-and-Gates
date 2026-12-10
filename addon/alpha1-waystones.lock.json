@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "profile": "alpha1-awakening-v1",
+  "scope": "isolated-alpha1-candidate",
+  "approvedForActivation": false,
+  "nativeGameplayPassed": false,
+  "sourceTag": "https://github.com/TwelveIterations/Waystones/tree/v21.1.48",
+  "sourceCommit": "7e28aca5f0a71827fb2cfbbfb151ca76519149f8",
+  "mods": [
+    {
+      "name": "Waystones",
+      "projectID": 245755,
+      "fileID": 10031522,
+      "filename": "waystones-neoforge-1.21.1-21.1.48.jar",
+      "url": "https://edge.forgecdn.net/files/10031/522/waystones-neoforge-1.21.1-21.1.48.jar",
+      "sha256": "55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06",
+      "size": 1254655,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/waystones/files/10031522",
+      "modId": "waystones",
+      "modVersion": "21.1.48",
+      "runtimeGroup": "alpha1-waystones",
+      "modrinthProjectID": "LOpKHB2A",
+      "modrinthVersionID": "EpHwPiaA",
+      "upstreamSha1": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+      "upstreamSha512": "470a7141d90b55fe0cb615ecec2f8d39b503cbd8a9203f6f9e906dca3ffdc1fbf98a0662440658af012829a4dcf36f0b412c102e3bddcd61366a2ed8efcd78f0",
+      "officialMirrorUrl": "https://cdn.modrinth.com/data/LOpKHB2A/versions/EpHwPiaA/waystones-neoforge-1.21.1-21.1.48.jar",
+      "license": "All Rights Reserved; official modpack permission",
+      "licenseUrl": "https://mods.twelveiterations.com/permissions",
+      "metadataUrl": "https://api.modrinth.com/v2/version/EpHwPiaA"
+    },
+    {
+      "name": "Balm",
+      "projectID": 531761,
+      "fileID": 10032224,
+      "filename": "balm-neoforge-1.21.1-21.0.68.jar",
+      "url": "https://edge.forgecdn.net/files/10032/224/balm-neoforge-1.21.1-21.0.68.jar",
+      "sha256": "41aec12fadabbde86c6cad44b69996d6b23e1b8ac3a64ae64e4affeac82f18c5",
+      "size": 786009,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/balm/files/10032224",
+      "modId": "balm",
+      "modVersion": "21.0.68",
+      "runtimeGroup": "alpha1-waystones",
+      "modrinthProjectID": "MBAkmtvl",
+      "modrinthVersionID": "b9HO7oBA",
+      "upstreamSha1": "be8a1146d9d551edb115096c3045711360775fb0",
+      "upstreamSha512": "a581c766b6a286e8534f7a5a18d12850e24f7665daa4a74c39bfb44c44cc93ba2b1e6f8ee3ef621040fde4436f17ab15a43741668eeee8f1b4774e0a99a0c760",
+      "officialMirrorUrl": "https://cdn.modrinth.com/data/MBAkmtvl/versions/b9HO7oBA/balm-neoforge-1.21.1-21.0.68.jar",
+      "license": "All Rights Reserved; official modpack permission",
+      "licenseUrl": "https://mods.twelveiterations.com/permissions",
+      "metadataUrl": "https://api.modrinth.com/v2/version/b9HO7oBA"
+    }
+  ],
+  "embeddedProviders": [
+    {
+      "provider": "balm",
+      "group": "net.blay09.mods",
+      "artifact": "kuma-api-neoforge",
+      "version": "21.0.8+1.21",
+      "versionRange": "[21.0,21.2)",
+      "path": "META-INF/jarjar/kuma-api-neoforge-21.0.8+1.21.jar",
+      "size": 32710,
+      "sha256": "cf04355de63f96a84a10309d1c985200eb54b7bc614c7c3b556b39209e829f40"
+    }
+  ],
+  "requiredEdges": [
+    {
+      "owner": "waystones",
+      "dependency": "minecraft",
+      "range": "[1.21,)"
+    },
+    {
+      "owner": "waystones",
+      "dependency": "neoforge",
+      "range": "[21-beta,)"
+    },
+    {
+      "owner": "waystones",
+      "dependency": "balm",
+      "range": "[21.0.59,)"
+    },
+    {
+      "owner": "balm",
+      "dependency": "minecraft",
+      "range": "[1.21.1,)"
+    },
+    {
+      "owner": "balm",
+      "dependency": "neoforge",
+      "range": "[21.0.82-beta,)"
+    }
+  ],
+  "deliveryPolicy": "Download unchanged bytes from official upstream; never rehost or bundle third-party archives."
+}

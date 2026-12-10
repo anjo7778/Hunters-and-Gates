@@ -1,0 +1,13 @@
+[general]
+defaultVisibility = "ACTIVATION"
+
+[teleports]
+enableCosts = false
+transportPets = "DISABLED"
+transportLeashed = "DISABLED"
+
+[inventoryButton]
+inventoryButton = "NONE"
+
+[worldGen]
+wildWaystonesDimensionAllowList = ["minecraft:overworld"]

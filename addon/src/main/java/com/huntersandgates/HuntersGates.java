@@ -117,6 +117,9 @@ public final class HuntersGates {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            if (ModList.get().isLoaded("waystones") && ModList.get().isLoaded("balm")) {
+                com.huntersandgates.integration.waystones.Alpha1Waystones.init();
+            }
             PowerAbilities.register();
             com.huntersandgates.equipment.SkillRunestoneContent.registerAbilities();
             if (ModList.get().isLoaded("epicfight")) {

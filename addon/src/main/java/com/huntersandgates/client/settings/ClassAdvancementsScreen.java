@@ -40,6 +40,11 @@ public final class ClassAdvancementsScreen extends Screen {
 
     @Override protected void init(){
         int span=Math.min(460,width-32),left=(width-span)/2;
+        if (com.huntersandgates.release.Alpha1Profile.enabled()) {
+            addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose())
+                    .bounds(width/2-70,height-28,140,20).build());
+            return;
+        }
         mode=addRenderableWidget(Button.builder(Component.literal("Loading..."),b->{
             var modes=MonarchRules.Mode.values();
             draft=draft.withMonarchs(draft.monarchs().withMode(modes[(draft.monarchs().mode().ordinal()+1)%modes.length]));refresh();
@@ -112,6 +117,20 @@ public final class ClassAdvancementsScreen extends Screen {
         renderBackground(graphics,mouseX,mouseY,partialTick);super.render(graphics,mouseX,mouseY,partialTick);
         int span=Math.min(460,width-32),left=(width-span)/2;
         graphics.drawCenteredString(font,title,width/2,16,CivicTheme.TEXT);
+        if (com.huntersandgates.release.Alpha1Profile.enabled()) {
+            String routes=String.join(", ",MonarchRoster.definitions().stream()
+                    .filter(job->com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement(job.id()))
+                    .map(MonarchRoster.Definition::name).toList());
+            String description=(routes.isEmpty()?"No new advanced class route is enabled in this release."
+                    :"Available route: "+routes+". Complete the native Job Change quest, trial and advancement requirements to select it.")
+                    +" Additional campaigns belong to later releases. Existing earned jobs and research remain preserved.";
+            int y=48;
+            for(var line:font.split(Component.literal(description),span)){
+                if(y+font.lineHeight>height-40)break;
+                graphics.drawString(font,line,left,y,CivicTheme.MUTED,false);y+=font.lineHeight+3;
+            }
+            return;
+        }
         graphics.drawString(font,"NPC candidates per million (0 to 1000000)",left,77,CivicTheme.MUTED,false);
         int y=121;
         var text="Rare job routes: "+String.join(", ",MonarchRoster.definitions().stream().map(MonarchRoster.Definition::name).toList())

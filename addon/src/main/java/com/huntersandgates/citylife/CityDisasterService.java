@@ -31,6 +31,7 @@ public final class CityDisasterService {
 
     /** A native fire tick is evidence of an actual fire, except intentionally permanent hearth flames. */
     public static void observedFire(ServerLevel level, BlockPos pos) {
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return;
         if (!level.dimension().equals(Level.OVERWORLD) || !level.hasChunkAt(pos)
                 || !level.getBlockState(pos).is(Blocks.FIRE) || level.getBlockState(pos.below()).is(Blocks.NETHERRACK)
                 || level.getBlockState(pos.below()).is(Blocks.MAGMA_BLOCK)) return;
@@ -52,6 +53,7 @@ public final class CityDisasterService {
 
     /** Invoked only after the native vehicle engine reports a material collision. */
     public static UUID observedRoadAccident(ServerLevel level, Entity actualVehicle, UUID registration) {
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return null;
         if (!level.dimension().equals(Level.OVERWORLD) || actualVehicle == null || registration == null) return null;
         var state = CityLifeService.state(level.getServer());
         var plan = InfrastructureServer.planFor(level).orElse(null);

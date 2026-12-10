@@ -72,7 +72,7 @@ public final class HunterCityTravel {
         else return false; // No invented origin for an unknown native citizen.
         var destination=nearest(plan,Vec3.atBottomCenterOf(target));
         if(origin==null||destination==null)return false;
-        CityVehicleDemand.considerHunter(server,profile,origin);
+        if(!com.huntersandgates.release.Alpha1Profile.enabled())CityVehicleDemand.considerHunter(server,profile,origin);
         long cycle=CityLifeService.cycle(server);
         HunterJourney journey=new HunterJourney(profile.hunterId,operation,kind,origin.id(),destination.id(),
                 new Position(target.getX(),target.getY(),target.getZ()),cycle);

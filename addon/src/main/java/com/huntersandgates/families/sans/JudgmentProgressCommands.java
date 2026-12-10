@@ -18,17 +18,22 @@ public final class JudgmentProgressCommands {
         event.getDispatcher().register(Commands.literal("hunterjudgment")
                 .executes(c->status(c.getSource()))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
-                .then(Commands.literal("enter").executes(c->enter(c.getSource()))
+                .then(Commands.literal("enter").requires(JudgmentProgressCommands::mayEnter).executes(c->enter(c.getSource()))
                         .then(Commands.literal("job").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
                         .then(Commands.literal("transcendent").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE)))
                         .then(Commands.literal("authority").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.AUTHORITY)))
                         .then(Commands.literal("ascension").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.ASCENSION))))
-                .then(Commands.literal("practice")
+                .then(Commands.literal("practice").requires(JudgmentProgressCommands::mayEnter)
                         .then(Commands.literal("job").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
                         .then(Commands.literal("transcendent").executes(c->practice(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE))))
                 .then(Commands.literal("leave").executes(c->leave(c.getSource(),false)))
                 .then(Commands.literal("abandon").executes(c->leave(c.getSource(),true)))
-                .then(Commands.literal("claim").executes(c->claim(c.getSource()))));
+                .then(Commands.literal("claim").requires(JudgmentProgressCommands::mayEnter).executes(c->claim(c.getSource()))));
+    }
+    private static boolean mayEnter(CommandSourceStack source){
+        return !com.huntersandgates.release.Alpha1Profile.enabled()
+                || com.huntersandgates.monarch.MonarchNativeAccess.identity(source.getEntity())
+                        .filter("judgment"::equals).isPresent();
     }
     private static int enter(CommandSourceStack source)throws CommandSyntaxException{
         tell(source,JudgmentHall.enter(source.getPlayerOrException()));return 1;

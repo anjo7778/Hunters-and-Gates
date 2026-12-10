@@ -29,6 +29,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class InfrastructureConstructionGameTests {
+    @GameTest(template="empty",batch="alpha1_settlement",timeoutTicks=300)
+    public static void awakeningHubForecourtKeepsNativeFoundationAndSeparateDoorwayForEveryFacing(GameTestHelper helper)throws Exception{
+        for(var direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+            var facility=facility(FacilityKind.ASSOCIATION,direction,71);var world=build(helper,facility,false);
+            var hub=AwakeningSettlementEvents.hubPosition(facility);
+            helper.assertTrue(facility.footprint().contains(hub.getX(),hub.getZ())&&!hub.equals(facility.entrance())&&!hub.equals(facility.terminal()),
+                    "The native Waystone uses its own admitted forecourt, not a doorway or service counter");
+            helper.assertTrue(world.getBlockState(hub).isAir()&&world.getBlockState(hub.above()).isAir()
+                    &&world.getBlockState(hub.below()).is(Blocks.SMOOTH_STONE),"A real two-block native hub column has a solid original foundation: "+direction);
+            helper.assertTrue(List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST).stream().anyMatch(d->canStand(world,hub.relative(d)))
+                    &&canStand(world,facility.entrance())&&world.getBlockState(facility.terminal()).is(Blocks.LECTERN),
+                    "A native landing, public doorway and original service counter remain independently usable: "+direction);
+        }
+        helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=1200)
     public static void everyOriginalAssetHasNativeFurnishingsAndReachableReservedRooms(GameTestHelper helper)throws Exception{
         int assets=0,rooms=0;

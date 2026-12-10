@@ -53,6 +53,8 @@ public final class CityTerminalPortal {
                 Math.max(0,PlayerGuildFunds.balance(player)),property==null?0:property.version(),offset,rows.size(),rows.subList(offset,Math.min(rows.size(),offset+CityTerminalNetwork.PAGE_SIZE)));
     }
     private static String action(ServerPlayer player,Request r,InfrastructurePlan.Facility f,CityLifeState state){
+        if(com.huntersandgates.release.Alpha1Profile.enabled()&&!AwakeningSettlementPolicy.permitsAction(r.verb()))
+            return "This action belongs to the physical transport profile. Activate discovered Association Waystones for travel.";
         return switch(r.verb()){
             case "buy_property" -> CityLifeService.purchase(player,f.id(),r.revision()).message();
             case "sell_property" -> CityLifeService.sell(player,f.id(),r.revision()).message();
@@ -170,6 +172,10 @@ public final class CityTerminalPortal {
         }return rows;
     }
     private static List<Row> travel(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan,int offset){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return List.of(row("Discovered Waystones",List.of(
+                "Activate the Waystone beside each Hunter Association entrance.",
+                "Use an activated Waystone to select another discovered settlement.",
+                "Walk to local services using this terminal's directory.")));
         List<Row> rows=new ArrayList<>();var state=TransportService.state(player.server);
         if(state!=null)for(var trip:state.trips())if(trip.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))&&!trip.terminal()){
             rows.add(new Row("Your ticket · "+label(trip.status().name()),List.of("Destination "+plan.facility(trip.destination()).map(v->v.kind().label()+" · city "+v.cityId()).orElse(trip.destination()),"Paid "+trip.paid()+money(player, " Credits · unused fare ")+trip.refundable()),List.of(new Action("Board service","board",trip.id().toString(),""),new Action("Cancel ticket","cancel_ticket",trip.id().toString(),""))));
@@ -246,6 +252,7 @@ public final class CityTerminalPortal {
         return VehicleRecoveryService.request(player,UUID.fromString(request.target()),quote[0],Long.parseLong(quote[1])).message();
     }
     private static List<Row> garage(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return List.of(row("Waystone travel",List.of("Vehicle services are unavailable in Awakening.","Activate discovered Association Waystones and walk to nearby services.")));
         List<Row> rows=new ArrayList<>();var state=TransportService.state(player.server);UUID selected=vehicleOwner(player);
         boolean aircraft=net.neoforged.fml.ModList.get().isLoaded("simpleplanes");
         if(f.kind()==FacilityKind.DEALERSHIP||f.kind()==FacilityKind.HANGAR||f.kind()==FacilityKind.HELIPAD||f.kind()==FacilityKind.ISLAND_ESTATE||f.kind()==FacilityKind.AIRPORT){

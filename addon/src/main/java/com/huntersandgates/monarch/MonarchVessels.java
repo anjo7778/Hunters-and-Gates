@@ -121,6 +121,7 @@ public final class MonarchVessels {
 
     /** Direct/free assignment cannot create this earned Vessel, including calls below the selection packet. */
     public static boolean assign(Entity actor, Vessel vessel, BooleanSupplier original) {
+        if (!com.huntersandgates.classes.HunterAdvancements.permitsAssignment(actor, vessel)) return false;
         var entry = vessel == null ? null : contribution(vessel.id().toString());
         if (entry == null) return original.getAsBoolean();
         var scope = SELECTING.get();

@@ -91,7 +91,9 @@ public final class CountryScreen extends Screen {
         if (commit != null) {
             resetCreationInputs();
             resultStatus = "draft";
-            message = "Choose country boundaries and planned city sites before creating this world.";
+            message = com.huntersandgates.release.Alpha1Profile.enabled()
+                    ?"Awakening includes two settlements and discovered Waystone travel in this new world."
+                    :"Choose country boundaries and planned city sites before creating this world.";
         }
     }
 
@@ -545,6 +547,13 @@ public final class CountryScreen extends Screen {
     }
 
     private void populateCreation() {
+        if(com.huntersandgates.release.Alpha1Profile.enabled()){
+            list.row(new InfoRow("Awakening settlements","Included automatically: one country, 2,048 blocks across, with a capital and one regional settlement."));
+            list.row(new InfoRow("Hunter services","Each admitted settlement reserves an Association, guild office, equipment workshop, shop, clinic, training center, auction, laboratory, restaurant and homes."));
+            list.row(new InfoRow("Discover your Waystones","Start at the first Association. Visit and activate each settlement's Waystone to unlock native travel."));
+            list.row(new InfoRow("Suitable new-world terrain","Both settlements need suitable terrain. If either site is unsuitable, creation stops with a reason. Use the release candidate's qualified world setup."));
+            return;
+        }
         list.row(new NumberRow("Countries", "count", 1, 32,
                 "Number of persistent countries in this world (1–32)."));
         list.row(new NumberRow("Country size in blocks", "size", 1024, 65536,

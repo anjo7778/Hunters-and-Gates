@@ -11,11 +11,30 @@ import java.util.Set;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.solocraft.api.vessel.Vessel;
+import net.solocraft.api.vessel.VesselRegistry;
 
 /** Adapts an earned native job to class techniques. Never assigns a job, class, claim or resource. */
 public final class HunterAdvancements {
     private HunterAdvancements() {}
+
+    /** Release discovery never unregisters a Vessel or changes its native saved identity. */
+    public static boolean permitsNewVessel(Vessel vessel) {
+        if (!com.huntersandgates.release.Alpha1Profile.enabled()) return true;
+        return vessel != null && MonarchRoster.byVesselId(vessel.id().toString())
+                .filter(job -> com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement(job.id())).isPresent();
+    }
+
+    /** Native login/respawn reconciliation may restore the same earned job and its claim.
+     * New acquisitions still pass through the native quest/claim owner after this scope check. */
+    public static boolean permitsAssignment(Entity actor, Vessel vessel) {
+        if (!com.huntersandgates.release.Alpha1Profile.enabled()) return true;
+        if (actor == null || vessel == null) return false;
+        return VesselRegistry.of(actor).filter(existing -> existing.id().equals(vessel.id())).isPresent()
+                || permitsNewVessel(vessel);
+    }
 
     /** Synced native identity is sufficient for client presentation, never for cast admission. */
     public static Optional<MonarchRoster.Definition> presentationDefinition(LivingEntity actor){
@@ -29,7 +48,14 @@ public final class HunterAdvancements {
         if (actor == null || actor.getServer() == null || !actor.getServer().isSameThread()) return Optional.empty();
         var earned = MonarchNativeAccess.definition(actor);
         if (actor instanceof ServerPlayer player) {
-            int minimum=earned.filter(d->d.id().equals("judgment")).isPresent()?40:100;
+            // Ashborn is earned through SLR's configurable first Job Change. Its
+            // native claim is the authority; a second fixed level 100 requirement
+            // would hide a legitimate level 40 completion (or a preserved save).
+            int minimum = earned.map(d -> switch (d.id()) {
+                case "shadow" -> 0;
+                case "judgment" -> 40;
+                default -> 100;
+            }).orElse(100);
             if (!NativeHunterAccess.isSystemPlayer(player) || NativeHunterAccess.level(player) < minimum
                     || HunterClassAccess.role(player).isEmpty()) return Optional.empty();
             return earned.filter(d -> MonarchNativeAccess.claimKey(d)
@@ -59,7 +85,7 @@ public final class HunterAdvancements {
                 &&(!(actor instanceof ServerPlayer player)||portfolio(player).isPresent());
     }
 
-    /** Native System level 100 plus an authenticated earned job certifies the advanced class baseline.
+    /** An authenticated earned job certifies the advanced class baseline.
      * Existing research/outcome witnesses survive; Transcendent still requires its original milestones. */
     public static PowerPortfolio certify(PowerPortfolio previous, MonarchRoster.Definition job) {
         return certify(previous,job,PowerMastery.MASTER);

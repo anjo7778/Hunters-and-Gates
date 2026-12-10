@@ -39,7 +39,8 @@ public abstract class ModernWorldgenMixin {
             original.call(level,chunk,manager);
             RoadConstructionServer.generate(region,chunk);
             InfrastructureGeneration.generate(region,chunk);
-            com.huntersandgates.transport.service.RailInfrastructureGeneration.generate(region,chunk);
+            if(!com.huntersandgates.release.Alpha1Profile.enabled())
+                com.huntersandgates.transport.service.RailInfrastructureGeneration.generate(region,chunk);
             chunk.setData(InfrastructureServer.GENERATION_PROOF,"committed");chunk.setUnsaved(true);
         }catch(RuntimeException|Error failure){
             chunk.setData(InfrastructureServer.GENERATION_PROOF,"failed");chunk.setUnsaved(true);
@@ -61,7 +62,8 @@ public abstract class ModernWorldgenMixin {
         if(count>4096)throw new IllegalStateException("Structure reservation exceeds the reviewed modern-world footprint budget");
         for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++){
             if(infrastructure!=null&&infrastructure.reservesChunk(x,z)||roads!=null&&roads.reservesChunk(x,z)
-                    ||com.huntersandgates.transport.service.RailInfrastructureServer.reservesChunk(level,x,z))return false;
+                    ||!com.huntersandgates.release.Alpha1Profile.enabled()
+                        &&com.huntersandgates.transport.service.RailInfrastructureServer.reservesChunk(level,x,z))return false;
         }
         return true;
     }

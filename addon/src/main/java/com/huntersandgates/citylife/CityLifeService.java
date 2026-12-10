@@ -191,8 +191,12 @@ public final class CityLifeService {
             if(property!=null&&(!property.kind.equals("WORKSHOP")||InfrastructureServer.isReady(level,shop.facility)))
                 state.restock(shop.facility,cycle);
         }
-        if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
-            CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
+        if(now%20==0){
+            processIncidents(server, state, cycle, plan, Math.min(2, work));
+            if(!com.huntersandgates.release.Alpha1Profile.enabled()){
+                CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);
+            }
+        }
         TrainingService.tick(server, state);
         HunterCityTravel.advance(server,nativeData,state,cycle,work);
         state.changed(); // Cursors and actual entity locations are part of the same checkpoint.
@@ -268,8 +272,10 @@ public final class CityLifeService {
         }
         if(person.trip==null&&person.routine==Routine.SHOPPING){
             state.purchaseNecessities(person.id,person.location,cycle);
-            if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
-            else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
+            if(!com.huntersandgates.release.Alpha1Profile.enabled()){
+                if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
+                else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
+            }
         }
         materialize(server, state, person, plan);
     }
@@ -906,6 +912,12 @@ public final class CityLifeService {
             Incident incident=incidents.get(state.incidentCursor++);
             CityHistoryEvents.incident(server,incident,cycle);
             if (incident.status==IncidentStatus.CLOSED) continue;
+            if(com.huntersandgates.release.Alpha1Profile.enabled()){
+                // Keep the native Gate incident's real observation and resolution.
+                // This profile does not dispatch the deferred municipal services.
+                if(incident.nativeResolved){incident.status=IncidentStatus.CLOSED;incident.changedCycle=cycle;state.changed();}
+                continue;
+            }
             IncidentIntegrationEvents.reconcile(server,incident);
             if (incident.status==IncidentStatus.REPORTED) {
                 incident.shelter=nearest(state,incident.country,incident.city,Set.of("SCHOOL","GOVERNMENT","HOTEL"),"");

@@ -18,6 +18,8 @@ public final class InfrastructureSavedData extends SavedData {
     private final boolean unreadable;
     private final UUID nativeCommissioner;
     private boolean nativeCommitted;
+    private boolean awakening;
+    private final Map<String,UUID> waystones=new LinkedHashMap<>();
     private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable){this(plan,completed,preserved,unreadable,null,false);}
     private InfrastructureSavedData(InfrastructurePlan plan,Set<Long> completed,CompoundTag preserved,boolean unreadable,UUID commissioner,boolean committed){
         this.plan=plan;this.completed=new HashSet<>(completed);this.preserved=preserved;this.unreadable=unreadable;this.nativeCommissioner=commissioner;this.nativeCommitted=committed;
@@ -30,6 +32,20 @@ public final class InfrastructureSavedData extends SavedData {
     public boolean nativeCommitted(){return healthy()&&plan.nativePlan()&&nativeCommitted;}
     public void commitNative(){if(!healthy()||!plan.nativePlan()||nativeCommissioner==null)throw new IllegalStateException("No authorized native manifest");if(!nativeCommitted){nativeCommitted=true;setDirty();}}
     public static InfrastructureSavedData create(InfrastructurePlan plan){if(plan!=null&&plan.nativePlan())throw new IllegalArgumentException("Native plans require explicit commissioning");var value=new InfrastructureSavedData(Objects.requireNonNull(plan),Set.of(),null,false);value.setDirty();return value;}
+    public static InfrastructureSavedData createAwakening(InfrastructurePlan plan){
+        AwakeningSettlementPolicy.validate(plan);var value=create(plan);value.awakening=true;return value;
+    }
+    public boolean awakening(){return healthy()&&awakening;}
+    public Optional<UUID> waystone(String facility){return Optional.ofNullable(waystones.get(facility));}
+    /** Native Waystones owns the UUID; this is only the existing facility's binding receipt. */
+    public boolean bindWaystone(String facility,UUID nativeId){
+        if(!awakening()||nativeId==null||plan.facility(facility).filter(f->f.kind()==FacilityKind.ASSOCIATION).isEmpty())
+            throw new IllegalArgumentException("Waystone requires a real Alpha 1 Association facility");
+        UUID old=waystones.get(facility);
+        if(old!=null){if(!old.equals(nativeId))throw new IllegalStateException("Original settlement Waystone identity changed");return false;}
+        if(waystones.containsValue(nativeId))throw new IllegalArgumentException("A Waystone cannot belong to two facilities");
+        waystones.put(facility,nativeId);setDirty();return true;
+    }
     public static InfrastructureSavedData unreadableFile(){return new InfrastructureSavedData(null,Set.of(),null,true);}
     public boolean healthy(){return plan!=null&&preserved==null&&!unreadable;}
     public InfrastructurePlan plan(){if(!healthy())throw new IllegalStateException("Infrastructure is preserved but unavailable");return plan;}
@@ -44,6 +60,7 @@ public final class InfrastructureSavedData extends SavedData {
         try{
             int schema=integer(tag,"schema");
             if(schema==3)return loadNative(tag);
+            if(schema==4)return loadAwakening(tag,provider);
             if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
             else if(schema==2)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed");
             else throw new IllegalArgumentException("Unknown infrastructure schema");
@@ -108,7 +125,29 @@ public final class InfrastructureSavedData extends SavedData {
             CompoundTag c=new CompoundTag();c.putInt("country",island.city().countryId());c.putInt("city",island.city().cityId());c.putInt("min_x",island.footprint().minX());c.putInt("min_z",island.footprint().minZ());c.putInt("max_x",island.footprint().maxX());c.putInt("max_z",island.footprint().maxZ());c.putInt("water_y",island.waterY());
             ListTag samples=new ListTag();for(var sample:island.samples()){CompoundTag s=new CompoundTag();s.putInt("x",sample.x());s.putInt("z",sample.z());s.putInt("floor",sample.oceanFloorHeight());s.putInt("surface",sample.surfaceHeight());samples.add(s);}c.put("samples",samples);islands.add(c);
         }tag.put("islands",islands);
-        tag.putLongArray("completed",completed.stream().mapToLong(Long::longValue).sorted().toArray());return tag;
+        tag.putLongArray("completed",completed.stream().mapToLong(Long::longValue).sorted().toArray());
+        if(awakening){
+            tag.putInt("schema",4);tag.putString("policy",AwakeningSettlementPolicy.ID);
+            ListTag hubs=new ListTag();for(var entry:waystones.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()){
+                var hub=new CompoundTag();hub.putString("facility",entry.getKey());hub.putString("native_id",entry.getValue().toString());hubs.add(hub);
+            }tag.put("waystones",hubs);
+        }return tag;
+    }
+    private static InfrastructureSavedData loadAwakening(CompoundTag tag,HolderLookup.Provider provider){
+        exact(tag,"schema","policy","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed","waystones");
+        if(!AwakeningSettlementPolicy.ID.equals(string(tag,"policy",48)))throw new IllegalArgumentException("Unknown Alpha 1 settlement policy");
+        var legacy=tag.copy();legacy.remove("policy");legacy.remove("waystones");legacy.putInt("schema",2);
+        var value=load(legacy,provider);if(!value.healthy())throw new IllegalArgumentException("Invalid saved Alpha 1 infrastructure");
+        AwakeningSettlementPolicy.validate(value.plan);value.awakening=true;
+        for(var raw:list(tag,"waystones",32)){
+            var hub=(CompoundTag)raw;exact(hub,"facility","native_id");String id=string(hub,"native_id",36);
+            UUID nativeId=UUID.fromString(id);if(!nativeId.toString().equals(id))throw new IllegalArgumentException("Noncanonical native Waystone identity");
+            String facility=string(hub,"facility",96);
+            if(value.waystones.containsKey(facility)||value.waystones.containsValue(nativeId)
+                    ||value.plan.facility(facility).filter(f->f.kind()==FacilityKind.ASSOCIATION).isEmpty())
+                throw new IllegalArgumentException("Invalid settlement Waystone binding");
+            value.waystones.put(facility,nativeId);
+        }return value;
     }
     private static InfrastructureSavedData loadNative(CompoundTag tag){
         exact(tag,"schema","source","seed","geometry","fingerprint","binding","commissioner","committed","endpoints");

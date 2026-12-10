@@ -29,6 +29,7 @@ public final class JudgmentVesselClaim {
     }
     public static boolean ready(ServerPlayer owner){
         return owner!=null&&owner.getServer()!=null&&owner.getServer().isSameThread()
+                &&com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement("judgment")
                 &&owner.isAlive()&&!owner.isRemoved()&&!owner.isSpectator()&&!owner.isCreative()&&!HunterMana.isFree(owner)
                 &&owner.level().dimension().equals(Level.OVERWORLD)&&!JudgmentReturnStore.pending(owner)
                 &&JudgmentTrialStore.canRequestNativeJob(owner)

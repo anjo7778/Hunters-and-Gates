@@ -1,6 +1,7 @@
 package com.huntersandgates.worldgen;
 
 import com.huntersandgates.integration.SaveCheckpointGuard;
+import com.huntersandgates.release.Alpha1Profile;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
@@ -113,7 +114,7 @@ public final class WorldCityServer {
 
         // A saved/corrupt checkpoint or an imported country ledger must never be
         // treated as fresh just because a world-init flag or revision is zero.
-        if (fresh && request.orElse(false) && newGeography && saved == null && !checkpointFileExists) {
+        if (fresh && (request.orElse(false)||Alpha1Profile.enabled()) && newGeography && saved == null && !checkpointFileExists) {
             // Reject before the pause/fallback catch: a failed writer may have
             // left changed blocks at CARVERS, which ordinary FEATURES must not retry.
             CityGenerationQuarantineSavedData.requireUsable(level);

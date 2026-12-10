@@ -95,6 +95,11 @@ def prepare(root: Path, full_pack: bool = False) -> list[Path]:
             packlib.atomic(path, packlib.mod_bytes(mod, cache, fetch=fetch_with_retries))
         prepared.append(path)
         print(f"Verified {mod['filename']} ({mod['sha256']})")
+    # Optional compile API only. Existing runtime profiles still omit these JARs;
+    # the explicit Alpha 1 Gradle profile owns their native runtime inclusion.
+    if (root / "addon" / "alpha1-waystones.lock.json").is_file():
+        import alpha1_profile
+        prepared.extend(alpha1_profile.prepare_dependencies(root, fetch=fetch_with_retries))
     return prepared
 
 

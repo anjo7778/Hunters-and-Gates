@@ -94,6 +94,9 @@ public final class JudgmentHall {
     static String enter(ServerPlayer p,Trial trial){return enter(p,trial,false);}
     static String practice(ServerPlayer p,Trial trial){return enter(p,trial,true);}
     private static String enter(ServerPlayer p,Trial trial,boolean practice){
+        if (!com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement("judgment")
+                && !com.huntersandgates.monarch.MonarchNativeAccess.identity(p).filter("judgment"::equals).isPresent())
+            return "The Trial of Judgment is reserved for a later release. Your existing trial records are preserved.";
         if(trial!=Trial.JOB_CHANGE&&trial!=Trial.TRANSCENDENCE)return SansQualification.lockReason(p,trial);
         if(!eligible(p)||p.isPassenger()||!p.level().dimension().equals(Level.OVERWORLD))return "Enter from supported Overworld ground as a survival hunter with a native class.";
         String reason=SansQualification.lockReason(p,trial);if(!practice&&!reason.isEmpty())return reason;

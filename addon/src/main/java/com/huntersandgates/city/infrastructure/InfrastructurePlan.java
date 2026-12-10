@@ -226,6 +226,16 @@ public final class InfrastructurePlan {
     }
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts) {
+        return create(seed,countries,cities,terrain,roads,coasts,false);
+    }
+    public static InfrastructurePlan createAwakening(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads) {
+        var plan=create(seed,countries,cities,terrain,roads,List.of(),true);
+        AwakeningSettlementPolicy.validate(plan);
+        return plan;
+    }
+    private static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,boolean awakening) {
         Objects.requireNonNull(terrain);Objects.requireNonNull(roads);
         if(seed!=terrain.seed()||!cities.fingerprint().equals(CitySitePlan.of(seed,countries).fingerprint()))throw new IllegalArgumentException("Infrastructure geography mismatch");
         List<Facility> placed=new ArrayList<>();List<Omission> omitted=new ArrayList<>();
@@ -256,7 +266,7 @@ public final class InfrastructurePlan {
                 FacilityKind.SUPERMARKET,FacilityKind.POLICE,FacilityKind.FIRE_STATION);
         // The final pass reserves optional immersion annexes only after every
         // original essential and optional site has had its normal reservation.
-        for(int pass=0;pass<3;pass++)for(var site:ordered){
+        for(int pass=0;pass<(awakening?1:3);pass++)for(var site:ordered){
             if(pass==2&&!Objects.equals(airportHubs.get(site.countryId()),site.cityId()))continue;
             var decision=terrain.decisions().stream().filter(d->d.countryId()==site.countryId()&&d.cityId()==site.cityId()).findFirst().orElseThrow();
             if(!decision.admitted())continue;
@@ -268,12 +278,12 @@ public final class InfrastructurePlan {
             List<CitySitePlan.Site> nearbyCities=cities.sites().stream().filter(c->c.minChunkX()*16<=right&&c.maxChunkX()*16+15>=left&&c.minChunkZ()*16<=bottom&&c.maxChunkZ()*16+15>=top).toList();
             List<RoadSegment> nearbyRoads=roadSegments.stream().filter(r->r.intersects(left,top,right,bottom,16)).toList();
             Map<String,List<Candidate>> candidateCache=new HashMap<>();
-            List<FacilityKind> desired=pass==2?List.of(FacilityKind.MILITARY_BASE,FacilityKind.RESOURCE_DEPOT)
+            List<FacilityKind> desired=awakening?AwakeningSettlementPolicy.facilities():pass==2?List.of(FacilityKind.MILITARY_BASE,FacilityKind.RESOURCE_DEPOT)
                     :desired(site.capital(),Objects.equals(airportHubs.get(site.countryId()),site.cityId()));
             Map<FacilityKind,Integer> count=new EnumMap<>(FacilityKind.class);
             for(FacilityKind kind:desired){
                 int ordinal=count.merge(kind,1,Integer::sum)-1;
-                if(pass<2&&essential.contains(kind)!=(pass==0))continue;
+                if(!awakening&&pass<2&&essential.contains(kind)!=(pass==0))continue;
                 Facility found=place(seed,site,nations.get(site.countryId()),key,grade,kind,ordinal,nearby,nearbyCities,nearbyRoads,candidateCache);
                 if(found==null)omitted.add(new Omission(key,kind,"no_reserved_site"));else{placed.add(found);nearby.add(found);}
             }

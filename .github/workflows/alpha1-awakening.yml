@@ -45,6 +45,11 @@ jobs:
       - name: Build actual addon and run JVM unit tests
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :build
+      - name: Compile and link the complete reduced-runtime fixture source
+        working-directory: addon
+        run: ./gradlew --no-daemon -Palpha1Runtime=true :verifyGameTestRuntimeIsolation
+      - name: Prepare unpublished candidate from actual built bytes
+        run: python tools/alpha1_profile.py --candidate addon/build/alpha1-candidate --addon addon/build/libs/huntersgates-0.7.0-alpha.1.jar
       - name: Preserve candidate build and original results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -55,5 +60,6 @@ jobs:
             addon/build/libs/
             addon/build/test-results/test/
             addon/build/reports/tests/test/
+            addon/build/alpha1-candidate/
           if-no-files-found: error
           retention-days: 30

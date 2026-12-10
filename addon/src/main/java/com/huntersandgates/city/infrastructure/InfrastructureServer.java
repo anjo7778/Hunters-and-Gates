@@ -1,6 +1,7 @@
 package com.huntersandgates.city.infrastructure;
 
 import com.huntersandgates.integration.SaveCheckpointGuard;
+import com.huntersandgates.release.Alpha1Profile;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkServer;
@@ -37,7 +38,16 @@ public final class InfrastructureServer {
     public static boolean isReady(ServerLevel level,String id){
         var data=ACTIVE.get(level);if(data==null||!data.ready(id))return false;
         var facility=data.plan().facility(id).orElse(null);
-        return facility!=null&&(!data.plan().nativePlan()||NativeParkingObservation.matches(level,facility.nativeEndpoint()));
+        if(facility==null)return false;
+        if(data.awakening()&&level.hasChunkAt(facility.terminal())){
+            var entrance=facility.entrance();
+            if(!level.hasChunkAt(entrance)||!level.getBlockState(facility.terminal()).is(net.minecraft.world.level.block.Blocks.LECTERN)
+                    ||!level.getBlockState(entrance.below()).isFaceSturdy(level,entrance.below(),net.minecraft.core.Direction.UP)
+                    ||!level.getBlockState(entrance).getCollisionShape(level,entrance).isEmpty()
+                    ||!level.getBlockState(entrance.above()).getCollisionShape(level,entrance.above()).isEmpty()
+                    ||!level.getFluidState(entrance).isEmpty()||!level.getFluidState(entrance.above()).isEmpty())return false;
+        }
+        return !data.plan().nativePlan()||NativeParkingObservation.matches(level,facility.nativeEndpoint());
     }
     static void publishNative(ServerLevel level,InfrastructureSavedData saved){
         CountryServer.requireThread(level.getServer());
@@ -62,6 +72,12 @@ public final class InfrastructureServer {
         if(saved==null&&exists)saved=InfrastructureSavedData.unreadableFile();
         if(saved==null){
             if(!freshAuthorized)throw new IllegalStateException("Existing world has no authorized infrastructure checkpoint");
+            if(Alpha1Profile.enabled()){
+                var planned=InfrastructurePlan.createAwakening(level.getSeed(),countries.state().countries(),cities,terrain,roads);
+                planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
+                saved=InfrastructureSavedData.createAwakening(planned);
+                level.getDataStorage().set(InfrastructureSavedData.NAME,saved);ACTIVE.put(level,saved);return;
+            }
             var sampler=com.huntersandgates.worldgen.CityTerrainSampler.create(level);
             var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler);
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
@@ -75,6 +91,13 @@ public final class InfrastructureServer {
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);
         }else{
             if(!saved.healthy())throw new IllegalStateException("Saved infrastructure is unreadable; original data is preserved");
+            if(saved.awakening()!=Alpha1Profile.enabled())throw new IllegalStateException("Saved settlement profile differs; use its original supported release");
+            if(saved.awakening()){
+                var expected=InfrastructurePlan.createAwakening(level.getSeed(),countries.state().countries(),cities,terrain,roads);
+                expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
+                if(!expected.fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Alpha 1 settlement checkpoint no longer matches its frozen world policy");
+                ACTIVE.put(level,saved);return;
+            }
             var expected=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts())
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());

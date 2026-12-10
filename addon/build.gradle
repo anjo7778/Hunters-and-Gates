@@ -34,7 +34,15 @@ addonDependencies.mods.each { mod ->
     }
     if (existing == null) allMods.add(mod)
 }
-def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+def alpha1Runtime = providers.gradleProperty('alpha1Runtime').map { it.toBoolean() }.getOrElse(false)
+def alpha1Waystones = new JsonSlurper().parse(file('alpha1-waystones.lock.json'))
+if (alpha1Waystones.schema != 1 || alpha1Waystones.profile != 'alpha1-awakening-v1'
+        || alpha1Waystones.minecraft != minecraft_version || alpha1Waystones.neoforge != neo_version
+        || alpha1Waystones.approvedForActivation != false
+        || alpha1Waystones.mods.collect { it.modId }.toSet() != ['waystones', 'balm'].toSet()
+        || alpha1Waystones.mods.size() != 2)
+    throw new GradleException('Unknown Alpha 1 Waystones compile dependency audit.')
+def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(alpha1Runtime)
 // Independent SLR addon qualification: official files selected by CurseForge file ID.
 // Local, independently reviewed SHA-256 values are required; never infer a hash
 // from a listing or add a trial binary to managed delivery.
@@ -251,17 +259,17 @@ def smokeDirectory = hunterClassesOnly ? 'hunter-classes-client-test-world' : sl
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 smokeDirectory += hunterLifePolicySuffix
-def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
+def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(alpha1Runtime)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
 // Local diagnostic profile; release evidence still requires the complete native suites.
 def intelligenceOnly = providers.gradleProperty('intelligenceOnly').map { it.toBoolean() }.getOrElse(false)
 // Separate opt-in fixture. Never modifies the managed pack or its delivery pins.
-def foodRuntime = providers.gradleProperty('foodRuntime').map { it.toBoolean() }.getOrElse(false)
+def foodRuntime = providers.gradleProperty('foodRuntime').map { it.toBoolean() }.getOrElse(alpha1Runtime)
 // Dedicated food CI can exercise every food regression without loading the
 // unrelated native suites. This is independent of optional food-mod presence.
 def foodTestsOnly = providers.gradleProperty('foodTestsOnly').map { it.toBoolean() }.getOrElse(false)
-def currencyRuntime = providers.gradleProperty('currencyRuntime').map { it.toBoolean() }.getOrElse(false)
+def currencyRuntime = providers.gradleProperty('currencyRuntime').map { it.toBoolean() }.getOrElse(alpha1Runtime)
 def currencyTestsOnly = providers.gradleProperty('currencyTestsOnly').map { it.toBoolean() }.getOrElse(false)
 def focusedEconomyTests = foodTestsOnly || currencyTestsOnly
 def foodHeap = providers.gradleProperty('foodHeap').getOrElse('2G')
@@ -371,6 +379,16 @@ def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz') +
         (intelligenceOnly ? '-intelligence-only' : '') +
         (slrAddonTrialEnabled ? '-slr-addon-' + slrAddonTrialKey + hunterLifePolicySuffix : '')
+if (alpha1Runtime) {
+    if (!fullPackRuntime || !cityRuntime || transportRuntime || withoutSociety || !foodRuntime || !currencyRuntime
+            || cityProviderPreviewEnabled || cityProviderPackaged || cityTerrainCandidate != null
+            || focusedEconomyTests || hunterClassesOnly || intelligenceOnly || shaderTestRuntime
+            || slrAddonTrialEnabled || slrSlsPresentationTrial || slrSystemRoutingOnly || currencyCandidate || taczCandidate != null)
+        throw new GradleException('Alpha 1 requires its complete reduced runtime, separate from legacy or diagnostic profiles.')
+    gameTestDirectory = 'alpha1-gametest-world'
+    gameTestProfile = 'alpha1-awakening-v1-' + gameTestProfile
+    smokeDirectory = 'alpha1-client-world'
+}
 def focusedClasses = 'gameTest-' + gameTestProfile
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
@@ -419,6 +437,10 @@ if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == 
 sourceSets {
     test { java.srcDir 'src/testSupport/java' }
     gameTest {
+        if (alpha1Runtime) {
+            java.srcDir 'src/alpha1Test/java'
+            resources.srcDir 'src/alpha1Test/resources'
+        }
         if (cityTerrainCandidate != null) {
             java.srcDir 'src/cityTerrainTest/java'
             resources.srcDir 'src/cityTerrainTest/resources'
@@ -907,6 +929,10 @@ neoForge {
 }
 
 dependencies {
+    alpha1Waystones.mods.each { mod ->
+        compileOnly files(".runtime-libs/${mod.filename}")
+        if (alpha1Runtime) localRuntime files(".runtime-libs/${mod.filename}")
+    }
     if (cityProviderPreviewEnabled) gameTestCompileOnly files(providerFiles)
     cityProviderCompileOnly files(providerFiles)
     cityProviderTestCompileOnly files(providerFiles)
@@ -947,6 +973,12 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
+        alpha1Waystones.mods.each { mod ->
+            def artifact = file(".runtime-libs/${mod.filename}")
+            if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath()) || artifact.length() != mod.size
+                    || MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != mod.sha256)
+                throw new GradleException("Missing or changed Alpha 1 compile provider: ${mod.filename}. Run tools/fetch_addon_dependencies.py.")
+        }
         slrAddonCandidates.each { candidate ->
             def artifact = candidate.artifact
             if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath()) ||
@@ -1037,6 +1069,23 @@ def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
     }
 }
 
+def prepareAlpha1Environment = { File directory ->
+    if (alpha1Runtime) {
+        copy {
+            from file('../profiles/alpha1-awakening/overrides')
+            into directory
+        }
+        def actual = runtimeMods.collect { it.filename } + alpha1Waystones.mods.collect { it.filename }
+        if (runtimeMods.any { it.runtimeGroup == 'transport' || it.projectID in [266707, 658286, 388908] })
+            throw new GradleException('Physical transport entered the Alpha 1 runtime.')
+        new File(directory, 'alpha1-runtime-inputs.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                profile: 'alpha1-awakening-v1', source_commit: providers.environmentVariable('GITHUB_SHA').getOrElse('local'),
+                game_test_profile: gameTestProfile, runtime_artifacts: actual.sort(),
+                third_party: (runtimeMods + alpha1Waystones.mods).collect { [filename:it.filename, sha256:it.sha256, size:it.size] },
+                production_configuration: 'profiles/alpha1-awakening/overrides'])) + '\n'
+    }
+}
+
 def prepareCurrencyEnvironment = { File directory, String selectedBackend = currencyBackend ->
     if (currencyRuntime) {
         def manifest = new JsonSlurper().parse(file('currency-config/manifest.json'))
@@ -1107,6 +1156,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
             }
         }
         prepareCurrencyEnvironment(directory)
+        prepareAlpha1Environment(directory)
     }
 }
 
@@ -1437,6 +1487,7 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             directory.mkdirs()
         }
         prepareCurrencyEnvironment(directory, currencyBackend == 'preserve' ? 'legacy' : currencyBackend)
+        prepareAlpha1Environment(directory)
         // The disposable native client owns its real render window. The
         // optional mod-loading preview can encounter an unavailable union
         // filesystem before Minecraft starts and leave that preview hung.

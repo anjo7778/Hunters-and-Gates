@@ -35,6 +35,7 @@ import net.minecraft.world.phys.Vec3;
 public final class CityFreightService {
     private CityFreightService() {}
     public static Outcome send(ServerPlayer sender,String origin,String destination,UUID recipient,long maximumFare){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return CityLifeService.fail("Regional freight is unavailable in Awakening. Carry goods normally.");
         var state=CityLifeService.state(sender.server);if(state==null)return CityLifeService.fail("Delivery records are unavailable.");
         if(state.parcels.size()>=512||state.parcels.values().stream().filter(p->p.sender.equals(sender.getUUID())&&p.status!=ParcelStatus.CLAIMED).count()>=16)
             return CityLifeService.fail("Collect completed deliveries before creating more parcels.");
@@ -59,6 +60,7 @@ public final class CityFreightService {
         if(server==null||!server.isSameThread()||!NativeMiningWork.eligiblePorter(server,guild,porter,country))return 0;
         var data=SocietyServices.nativeData(server);
         if(!NativeMiningWork.validStoredOperation(server,data,guild,op)||op.stored<=0)return 0;
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return -1;
         var state=CityLifeService.state(server);
         if(state==null)return 0;
         if(state.parcels.values().stream().anyMatch(p->p.guildOwned()&&p.sender.equals(guild.id)
@@ -94,6 +96,7 @@ public final class CityFreightService {
      * Source debit occurs once, only after the native guild account books the route. */
     public static int dispatchGuildCrystals(MinecraftServer server,GuildData guild,GateMiningOperation op,
                                            LivingEntity porter,String origin,String destination,long maximumFare){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return 0;
         if(server==null||!server.isSameThread()||porter==null||!porter.isAlive()||porter.isRemoved()
                 ||porter.level()!=server.overworld()||maximumFare<0)return 0;
         var data=SocietyServices.nativeData(server);
@@ -140,6 +143,7 @@ public final class CityFreightService {
     }
 
     public static void advance(MinecraftServer server,CityLifeState state,long cycle,int budget){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return;
         List<Parcel> parcels=new ArrayList<>(state.parcels.values());
         for(int work=0;work<Math.min(Math.clamp(budget,0,16),parcels.size());work++){
             if(state.parcelCursor>=parcels.size())state.parcelCursor=0;

@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 public final class CityReconstruction {
     private CityReconstruction() {}
     public static void observe(ServerLevel level,List<BlockPos> threatened){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return;
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(state==null||plan==null||state.repairs.size()>=256)return;
         Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();int inspected=0;
@@ -45,6 +46,7 @@ public final class CityReconstruction {
     }
     @SuppressWarnings({"rawtypes","unchecked"}) private static String propertyValue(Property property,Comparable value){return property.getName(value);}
     public static int advance(ServerLevel level,CityLifeState state,long cycle,int budget){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return 0;
         int written=0,inspected=0;
         for(RepairJob job:List.copyOf(state.repairs.values())){
             if(inspected>=budget)break;if(job.complete()||cycle<=job.observedCycle)continue;
@@ -88,6 +90,7 @@ public final class CityReconstruction {
     record SponsorTarget(RepairJob job,CityLifeState.Property property,InfrastructurePlan.Facility facility,
                          Business company,int cursor,BlockPos position,BlockState original) {}
     static SponsorTarget sponsorTarget(ServerLevel level,CityLifeState state,RepairJob job,long cycle) {
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return null;
         if(job==null||state.repairs.get(job.id)!=job||job.complete()||cycle<=job.observedCycle)return null;
         var property=state.property(job.facility);
         var facility=InfrastructureServer.facility(level,job.facility).orElse(null);

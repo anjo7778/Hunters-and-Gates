@@ -55,6 +55,20 @@ ordering="AFTER"
 side="BOTH"
 
 [[dependencies.huntersgates]]
+modId="waystones"
+type="optional"
+versionRange="[21.1.48]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.huntersgates]]
+modId="balm"
+type="optional"
+versionRange="[21.0.68]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.huntersgates]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.259,21.2)"

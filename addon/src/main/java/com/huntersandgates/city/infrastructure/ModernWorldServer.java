@@ -1,6 +1,7 @@
 package com.huntersandgates.city.infrastructure;
 
 import com.huntersandgates.integration.SaveCheckpointGuard;
+import com.huntersandgates.release.Alpha1Profile;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkServer;
@@ -33,12 +34,15 @@ public final class ModernWorldServer {
     private static final Map<ServerLevel,Boolean> CANONICAL_FEATURE_LIGHT=new ConcurrentHashMap<>();
     private static final Map<ServerLevel,String> NOTICES=new ConcurrentHashMap<>();
     private ModernWorldServer(){}
-    public static boolean available(){return LostCitiesIntegration.available()&&version("automobility","0.5.0.b")&&version("mtr","4.1.0-beta.2")&&ModList.get().isLoaded("hunter_society");}
+    public static boolean available(){return LostCitiesIntegration.available()&&ModList.get().isLoaded("hunter_society")
+            &&(Alpha1Profile.enabled()||version("automobility","0.5.0.b")&&version("mtr","4.1.0-beta.2"));}
     private static boolean version(String id,String expected){return ModList.get().getModContainerById(id).map(c->c.getModInfo().getVersion().toString().equals(expected)).orElse(false);}
     public static boolean enabled(ServerLevel level){return Boolean.TRUE.equals(ACTIVE.get(level));}
     public static boolean usesCanonicalFeatures(ServerLevel level){return Boolean.TRUE.equals(CANONICAL_FEATURES.get(level));}
     public static boolean usesCanonicalFeatureLight(ServerLevel level){return Boolean.TRUE.equals(CANONICAL_FEATURE_LIGHT.get(level));}
-    public static String status(ServerLevel level){return enabled(level)?"Modern city infrastructure is active. Facilities and routes open as their physical sections generate.":NOTICES.getOrDefault(level,"This world preserves its existing city-generation policy.");}
+    public static String status(ServerLevel level){return enabled(level)?Alpha1Profile.enabled()
+            ?"Awakening settlements are active. Walk to completed service counters and activate discovered Association Waystones."
+            :"Modern city infrastructure is active. Facilities and routes open as their physical sections generate.":NOTICES.getOrDefault(level,"This world preserves its existing city-generation policy.");}
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void loaded(LevelEvent.Load event){
         if(!(event.getLevel() instanceof ServerLevel level)||!level.dimension().equals(Level.OVERWORLD))return;
         CountryServer.requireThread(level.getServer());ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);CANONICAL_FEATURE_LIGHT.remove(level);NOTICES.remove(level);
@@ -58,11 +62,12 @@ public final class ModernWorldServer {
         if(saved==null&&SaveCheckpointGuard.hasModernDependents(root.resolve("data")))
             throw new IllegalStateException("Modern activation is missing but dependent physical checkpoints remain. Preserve the world; explicit recovery is required.");
         if(saved!=null&&!saved.healthy())throw new IllegalStateException("Modern-world activation is unreadable. Its data is preserved; generation cannot fall back to a conflicting older policy.");
-        boolean fresh=saved==null&&!exists&&request.orElse(false)&&!((ServerLevelData)level.getLevelData()).isInitialized()
+        if(saved!=null&&saved.enabled()&&saved.awakening()!=Alpha1Profile.enabled())throw new IllegalStateException("This world's saved settlement profile requires its original supported release; no automatic conversion is allowed");
+        boolean fresh=saved==null&&!exists&&(request.orElse(false)||Alpha1Profile.enabled())&&!((ServerLevelData)level.getLevelData()).isInitialized()
                 &&WorldCityServer.terrainDiagnosticsFor(level).isPresent()&&RoadNetworkServer.diagnosticsFor(level).map(d->d.createdDuringLoad()&&d.newCityWorld()).orElse(false);
         if(saved==null&&!fresh){if(request.isPresent())level.getDataStorage().set(ModernWorldSavedData.NAME,ModernWorldSavedData.disabled());return;}
         if(saved!=null&&!saved.enabled())return;
-        if(!available())throw new IllegalStateException("This full modern world requires its pinned Lost Cities, Automobility, MTR and Hunter Society runtimes. Existing construction is preserved.");
+        if(!available())throw new IllegalStateException(Alpha1Profile.enabled()?"Alpha 1 settlements require their exact Lost Cities and Hunter Society runtimes.":"This full modern world requires its pinned Lost Cities, Automobility, MTR and Hunter Society runtimes. Existing construction is preserved.");
         try{
             ModernGenerationQuarantine.initialize(level);
             ACTIVE.put(level,true);
@@ -70,11 +75,11 @@ public final class ModernWorldServer {
             CANONICAL_FEATURE_LIGHT.put(level,saved==null||saved.usesCanonicalFeatureLight());
             InfrastructureServer.initialize(level,fresh);
             RoadConstructionServer.initialize(level,fresh);
-            com.huntersandgates.transport.service.RailInfrastructureServer.initialize(level,fresh);
+            if(!Alpha1Profile.enabled())com.huntersandgates.transport.service.RailInfrastructureServer.initialize(level,fresh);
             String cities=WorldCityServer.planFor(level).orElseThrow().fingerprint(),roads=RoadNetworkServer.planFor(level).orElseThrow().fingerprint();
             String facilities=InfrastructureServer.planFor(level).orElseThrow().fingerprint(),construction=RoadConstructionServer.planFor(level).orElseThrow().fingerprint();
-            String rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow().fingerprint();
-            if(saved==null){saved=ModernWorldSavedData.create(true,cities,roads,facilities,construction,rail);level.getDataStorage().set(ModernWorldSavedData.NAME,saved);}
+            String rail=Alpha1Profile.enabled()?"":com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow().fingerprint();
+            if(saved==null){saved=Alpha1Profile.enabled()?ModernWorldSavedData.createAwakening(cities,roads,facilities,construction):ModernWorldSavedData.create(true,cities,roads,facilities,construction,rail);level.getDataStorage().set(ModernWorldSavedData.NAME,saved);}
             else if(!saved.matches(cities,roads,facilities,construction,rail))throw new IllegalStateException("Modern-world component identities no longer match the saved activation");
             if(fresh){
                 // Freeze the activation and its component records before native
@@ -90,7 +95,7 @@ public final class ModernWorldServer {
                 }catch(java.io.IOException cannotPreserve){throw new IllegalStateException("Modern activation could not be durably saved before construction",cannotPreserve);}
             }
             LogUtils.getLogger().info("Modern-world policy active: infrastructure {}, construction {}",facilities,construction);
-        }catch(RuntimeException|Error failure){ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);CANONICAL_FEATURE_LIGHT.remove(level);InfrastructureServer.clear(level);RoadConstructionServer.clear(level);com.huntersandgates.transport.service.RailInfrastructureServer.clear(level);NOTICES.put(level,"Modern-world data is preserved and generation is stopped.");throw failure;}
+        }catch(RuntimeException|Error failure){ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);CANONICAL_FEATURE_LIGHT.remove(level);InfrastructureServer.clear(level);RoadConstructionServer.clear(level);if(!Alpha1Profile.enabled())com.huntersandgates.transport.service.RailInfrastructureServer.clear(level);NOTICES.put(level,"Modern-world data is preserved and generation is stopped.");throw failure;}
     }
     @SubscribeEvent public static void unloaded(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level){ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);CANONICAL_FEATURE_LIGHT.remove(level);NOTICES.remove(level);}}
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.keySet().removeIf(l->l.getServer()==event.getServer());CANONICAL_FEATURES.keySet().removeIf(l->l.getServer()==event.getServer());CANONICAL_FEATURE_LIGHT.keySet().removeIf(l->l.getServer()==event.getServer());NOTICES.keySet().removeIf(l->l.getServer()==event.getServer());}

@@ -148,7 +148,11 @@ public final class NativeSocietyMonarchAccess {
     private static boolean familyPermitted(MinecraftServer server, SocietyHunterProfile profile, MonarchRoster.Definition definition) {
         // Candidacy follows the native class; world availability still governs this later job.
         String family = definition.npcFamilyId();
-        return com.huntersandgates.classes.HunterRole.fromSocietyClass(profile.hunterClass).isPresent() && !family.isEmpty()
+        var existing = carrier(profile).hg$getMonarch();
+        boolean earned = existing != null && existing.stage() == NativeMonarchState.Stage.SOVEREIGN
+                && existing.monarchId().equals(definition.id());
+        return (earned || com.huntersandgates.release.Alpha1Profile.permitsNewNpcAdvancement(definition.id()))
+                && com.huntersandgates.classes.HunterRole.fromSocietyClass(profile.hunterClass).isPresent() && !family.isEmpty()
                 && PowerSelection.baseEligible(PowerPolicyServer.policy(server), PowerCatalog.get(), family, true)
                 && !PowerPolicyServer.policy(server).family(family).reservePlayer();
     }
@@ -247,6 +251,9 @@ public final class NativeSocietyMonarchAccess {
             return "This Hunter is not eligible for ascension.";
         var definition = MonarchRoster.byId(state.monarchId()).orElse(null);
         if (definition == null) return "The saved Monarch identity is not registered in this roster.";
+        if (state.stage() != NativeMonarchState.Stage.SOVEREIGN
+                && !com.huntersandgates.release.Alpha1Profile.permitsNewNpcAdvancement(definition.id()))
+            return "This new class advancement is reserved for a later release; existing career records are preserved.";
         String kit = MonarchNativeAccess.npcKitBlocker(state.monarchId());
         if (!kit.isEmpty()) return kit;
         String mastery = primaryMasterBlocker(server, profile, definition);

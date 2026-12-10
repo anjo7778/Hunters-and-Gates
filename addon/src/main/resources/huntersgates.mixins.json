@@ -29,6 +29,7 @@
     "JudgmentVesselSelectionMixin",
     "JudgmentVesselAssignmentMixin",
     "MonarchVesselSelectionMixin",
+    "Alpha1VesselAdmissionMixin",
     "MonarchVesselClaimMixin",
     "MonarchVesselAssignmentMixin",
     "VesselClaimsMixin",

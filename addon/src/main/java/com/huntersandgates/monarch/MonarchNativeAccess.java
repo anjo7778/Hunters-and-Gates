@@ -91,8 +91,10 @@ public final class MonarchNativeAccess {
         if (player == null || player.getServer() == null || !player.getServer().isSameThread())
             return Optional.of("Monarch selection requires the owning server thread.");
         if (!PowerPolicyServer.healthy(player.server)) return Optional.of("Saved power settings are unavailable; selection is paused.");
-        if (!MonarchWorldSettings.active(player.server)) return Optional.empty();
         var requested = VesselRegistry.byStoredIdentity(identity);
+        if (!com.huntersandgates.classes.HunterAdvancements.permitsAssignment(player, requested.orElse(null)))
+            return Optional.of("This class advancement is reserved for a later release. Existing earned jobs are preserved.");
+        if (!MonarchWorldSettings.active(player.server)) return Optional.empty();
         var roster = requested.flatMap(v -> MonarchRoster.byVesselId(v.id().toString()));
         if (roster.isEmpty()) {
             var unavailable = MonarchRoster.definitions().stream().filter(d -> d.nativeVesselId().equals(identity)).findFirst();

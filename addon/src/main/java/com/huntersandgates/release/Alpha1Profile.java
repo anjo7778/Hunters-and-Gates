@@ -48,6 +48,7 @@ public final class Alpha1Profile {
     public static boolean permitsNewAdvancement(String rosterId) {
         return Alpha1Policy.permitsNewAdvancement(selected(), rosterId);
     }
+    public static boolean permitsNewNpcAdvancement(String rosterId) { return !enabled(); }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void starting(ServerAboutToStartEvent event) {

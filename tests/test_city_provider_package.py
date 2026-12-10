@@ -16,6 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("city_provider_package", ROOT / "tools/city_provider_package.py")
 package = importlib.util.module_from_spec(spec); spec.loader.exec_module(package)
 
+# This optional provider is still pinned to its original alpha.5 core. Alpha 1
+# deliberately does not build or activate it. Synthetic package-policy fixtures
+# use the original literal properties, never relax the production pin validator.
+PINNED_PROPERTIES = ROOT / "tests/fixtures/native_city_alpha5_gradle.properties"
+
 
 def class_fixture(path):
     """Small valid class-header fixture, never presented as javac/native evidence."""
@@ -157,12 +162,17 @@ class CityProviderPackageTests(unittest.TestCase):
             with self.assertRaises(ValueError): package.inspect_provider(self.archive(changed), context)
 
     def test_literal_build_properties_reject_hidden_duplicate_or_alternate_pins(self):
-        original = (ROOT / "addon/gradle.properties").read_bytes()
+        original = PINNED_PROPERTIES.read_bytes()
         package.validate_build_properties(original)
         for extra in (b"mod_version=0.6.0-alpha.5\n", b"mod_version:0.7.0\n",
                       b"mod\\u005fversion=0.7.0\n", b"other=value\\\nmod_version=0.7.0\n"):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 package.validate_build_properties(original + b"\n" + extra)
+
+    def test_awakening_core_is_not_silently_accepted_as_the_legacy_city_provider(self):
+        with self.assertRaisesRegex(ValueError, "differ from the declared pins"):
+            package.validate_build_properties(PINNED_PROPERTIES.read_bytes().replace(
+                b"mod_version=0.6.0-alpha.5", b"mod_version=0.7.0-alpha.1"))
 
 
 class ProviderCommittedSourceTests(unittest.TestCase):
@@ -172,7 +182,7 @@ class ProviderCommittedSourceTests(unittest.TestCase):
         self.root = Path(temporary.name); self.classes = self.root / "compiled"
         for name in package.SOURCE_INPUTS:
             target = self.root / name; target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((ROOT / name).read_bytes())
+            target.write_bytes(PINNED_PROPERTIES.read_bytes() if name == "addon/gradle.properties" else (ROOT / name).read_bytes())
         for name in package.CLASSES:
             target = self.classes / name; target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(class_fixture(name))

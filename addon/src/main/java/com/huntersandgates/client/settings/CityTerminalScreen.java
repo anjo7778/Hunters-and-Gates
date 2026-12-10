@@ -27,10 +27,13 @@ public final class CityTerminalScreen extends Screen {
     }
     @Override protected void init(){
         panelWidth=Math.min(900,width-24);panelHeight=Math.min(600,height-20);left=(width-panelWidth)/2;top=(height-panelHeight)/2;
-        int tabWidth=(panelWidth-24)/Section.values().length;
-        for(Section section:Section.values()){
-            var button=addRenderableWidget(Button.builder(Component.literal(label(section.name())),b->request(section,0,"read","",""))
-                    .bounds(left+12+section.ordinal()*tabWidth,top+52,tabWidth-3,20).build());
+        var tabs=Arrays.stream(Section.values()).filter(s->!com.huntersandgates.release.Alpha1Profile.enabled()||s!=Section.GARAGE).toList();
+        int tabWidth=(panelWidth-24)/tabs.size();
+        for(int tab=0;tab<tabs.size();tab++){
+            Section section=tabs.get(tab);
+            String caption=com.huntersandgates.release.Alpha1Profile.enabled()&&section==Section.TRAVEL?"Waystones":label(section.name());
+            var button=addRenderableWidget(Button.builder(Component.literal(caption),b->request(section,0,"read","",""))
+                    .bounds(left+12+tab*tabWidth,top+52,tabWidth-3,20).build());
             button.active=awaiting<0&&section!=snapshot.section();
         }
         rowsTop=top+94;visibleRows=Math.min(snapshot.rows().size(),Math.max(1,(panelHeight-144)/76));rowHeight=Math.max(72,(panelHeight-144)/Math.max(1,visibleRows));

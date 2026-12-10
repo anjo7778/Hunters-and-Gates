@@ -1,0 +1,10 @@
+{
+  "focused-reader-controls-01-failed.log": {
+    "bytes": 10740,
+    "sha256": "8d00801d91aa6a551b7020e6ccab5baf7777d3266255ee8f51ef1949c3169997"
+  },
+  "focused-reader-controls-02-passed.log": {
+    "bytes": 10367,
+    "sha256": "5918a052f0b931c858066466634406dede0c510193e11cfc2742ac79da9fe66c"
+  }
+}

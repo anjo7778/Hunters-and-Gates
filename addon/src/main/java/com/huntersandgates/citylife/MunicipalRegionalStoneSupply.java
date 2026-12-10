@@ -168,8 +168,13 @@ final class MunicipalRegionalStoneSupply {
         int available=constructionSurplus(level,donor,stock,null);
         if(available>=demand.count())return null;
         var cells=cells(level,donor,Blocks.STONE);
+        int replacementWear=naturalReplacementWear(level,donor,stock,true);
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);if(!MunicipalRawSupply.ordinaryPickaxe(tool))continue;
+            int backup=0;
+            for(int other=0;other<stock.size();other++)if(other!=slot&&MunicipalRawSupply.ordinaryPickaxe(stock.get(other)))
+                backup=Math.max(backup,stock.get(other).getMaxDamage()-stock.get(other).getDamageValue());
+            if(!MunicipalOrePolicy.preservesReplacementWear(tool.getMaxDamage()-tool.getDamageValue(),1,replacementWear,backup))continue;
             for(var cell:cells){
                 if(!tool.isCorrectToolForDrops(level.getBlockState(cell)))continue;
                 var after=new ArrayList<>(stock);after.set(slot,worn(tool,1));
@@ -179,6 +184,19 @@ final class MunicipalRegionalStoneSupply {
             }
         }
         return null;
+    }
+    /** Only a complete native tool recipe that unlocks the same current
+     * construction shortage can authorize its first actual bench batch. */
+    static List<ItemStack> constructionReplacementBatch(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,
+                                                        ConstructionDemand demand){
+        if(demand==null||!f.regionalExtraction()||MunicipalRegionalProduction.workpoint(level,f,Items.FURNACE)==null
+                ||constructionExtraction(level,f,before,demand)!=null)return null;
+        var tool=MunicipalRepairProduction.regionalPickaxePath(level,before);
+        return tool!=null&&constructionExtraction(level,f,tool.finished(),demand)!=null?tool.first():null;
+    }
+    static BlockPos constructionOreTask(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,ConstructionDemand demand){
+        var extraction=oreExtraction(level,f,before,Items.COBBLESTONE,demand);
+        return extraction==null?null:extraction.cell();
     }
     /** Detached proof that the current entire furnace shortage can be met
      * with real remaining safe stone cells, tool durability and stock space.
@@ -239,8 +257,17 @@ final class MunicipalRegionalStoneSupply {
         return plan==null?null:plan.cell();
     }
     private static Extraction oreExtraction(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock,Item product){
-        if(!f.regionalOre()||MunicipalRegionalIronSupply.plan(level,f,stock,product)!=null)return null;
-        var needs=MunicipalRegionalIronSupply.inputs(level,f,stock,product);
+        return oreExtraction(level,f,stock,product,null);
+    }
+    private static Extraction oreExtraction(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock,Item product,
+                                             ConstructionDemand construction){
+        if(!f.regionalOre())return null;
+        if(construction==null?MunicipalRegionalIronSupply.plan(level,f,stock,product)!=null
+                :MunicipalRegionalStoneSupply.constructionTask(level,f,stock,construction)!=null
+                    ||constructionReplacementBatch(level,f,stock,construction)!=null
+                    ||MunicipalRegionalIronSupply.constructionPlan(level,f,stock,construction)!=null)return null;
+        var needs=construction==null?MunicipalRegionalIronSupply.inputs(level,f,stock,product)
+                :MunicipalRegionalIronSupply.pickaxeInputs(level,f,stock);
         if(needs==null)return null;
         int raw=Math.max(0,needs.raw()-MunicipalRawSupply.count(stock,Items.RAW_IRON));
         int coal=needs.fuel()&&MunicipalRawSupply.count(stock,Items.COAL)==0?1:0;
@@ -260,8 +287,11 @@ final class MunicipalRegionalStoneSupply {
                 projected.set(slot,worn(tool,++wear));
                 if(!MunicipalRawSupply.insert(projected,new ItemStack(step.drop()))){fits=false;break;}
             }
-            if(fits&&(MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,projected)!=null
-                    ||MunicipalRegionalIronSupply.plan(level,f,projected,product)!=null)){
+            boolean downstream=fits&&(construction==null
+                    ?MunicipalRepairProduction.regionalHardwareFirstBatch(level,product,projected)!=null
+                        ||MunicipalRegionalIronSupply.plan(level,f,projected,product)!=null
+                    :MunicipalRegionalIronSupply.constructionPlan(level,f,projected,construction)!=null);
+            if(downstream){
                 var next=steps.getFirst();
                 if(safe(level,f,next.position(),next.block()))return new Extraction(next.position(),slot,next.block(),next.drop());
             }
@@ -270,11 +300,15 @@ final class MunicipalRegionalStoneSupply {
     }
 
     private static int naturalReplacementWear(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock){
-        var needs=MunicipalRegionalIronSupply.bootstrapInputs(level,f,stock);if(needs==null)return 0;
+        return naturalReplacementWear(level,f,stock,false);
+    }
+    private static int naturalReplacementWear(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> stock,boolean construction){
+        var needs=construction?MunicipalRegionalIronSupply.pickaxeInputs(level,f,stock)
+                :MunicipalRegionalIronSupply.bootstrapInputs(level,f,stock);if(needs==null)return 0;
         int raw=Math.max(0,needs.raw()-MunicipalRawSupply.count(stock,Items.RAW_IRON));
         int coal=needs.fuel()&&MunicipalRawSupply.count(stock,Items.COAL)==0?1:0;
         var steps=oreSteps(level,f,raw,coal);
-        if(steps.isEmpty()||steps.stream().allMatch(c->foundingCell(f,c.position(),c.block())))return 0;
+        if(steps.isEmpty()||!construction&&steps.stream().allMatch(c->foundingCell(f,c.position(),c.block())))return 0;
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);
             if(!MunicipalRawSupply.ordinaryPickaxe(tool)||tool.getMaxDamage()-tool.getDamageValue()<steps.size()
@@ -333,6 +367,12 @@ final class MunicipalRegionalStoneSupply {
     static boolean workConstruction(ServerLevel level,CityLifeState state,ConstructionDemand demand,InfrastructurePlan.Facility f,
                         Civilian person,Villager body,BarrelBlockEntity barrel,List<ItemStack> before,BlockPos pos){
         return perform(level,state,demand,f,person,body,barrel,before,pos,Items.COBBLESTONE,constructionExtraction(level,f,before,demand));
+    }
+    static boolean workConstructionOre(ServerLevel level,CityLifeState state,ConstructionDemand demand,InfrastructurePlan.Facility f,
+                        Civilian person,Villager body,BarrelBlockEntity barrel,List<ItemStack> before,BlockPos pos){
+        if(demand==null)return false;
+        return perform(level,state,demand,f,person,body,barrel,before,pos,Items.COBBLESTONE,
+                oreExtraction(level,f,before,Items.COBBLESTONE,demand));
     }
     private static boolean current(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility donor,
                                    Demand demand,Item product){

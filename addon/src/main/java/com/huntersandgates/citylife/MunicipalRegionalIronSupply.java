@@ -80,6 +80,14 @@ final class MunicipalRegionalIronSupply {
             if(preferExistingWork&&(MunicipalRegionalStoneSupply.task(level,facility,before)!=null
                     ||MunicipalRegionalStoneSupply.replacementBatch(level,facility,before)!=null))return null;
         }else if(MunicipalTimberSupply.regionalTaskWithStock(level,facility,before,product)!=null)return null;
+        return pickaxeInputs(level,facility,before);
+    }
+    /** The installed native furnace is distinct from exported hardware.
+     * Construction may replace its real pickaxe even while a finished
+     * furnace item remains in the same original reserve. */
+    static Inputs pickaxeInputs(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before){
+        if(!level.getServer().isSameThread()||before.size()!=27||!facility.regionalSmelting()
+                ||MunicipalRegionalProduction.workpoint(level,facility,Items.FURNACE)==null)return null;
         int missing=3-MunicipalRawSupply.count(before,Items.IRON_INGOT);
         if(missing<=0||missing>3)return null;
         var furnace=machine(level,facility);int ticks=MunicipalRawSupply.recipeTicks(level,Items.RAW_IRON);
@@ -97,18 +105,28 @@ final class MunicipalRegionalIronSupply {
     static Plan plan(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Item product){
         var needs=inputs(level,facility,before,product);
         if(needs==null)return null;
+        return plan(level,facility,before,needs,stock->{
+            if(product==Items.FURNACE)return MunicipalRegionalStoneSupply.replacementBatch(level,facility,stock)!=null;
+            var timber=MunicipalTimberSupply.regionalTaskWithStock(level,facility,stock,product);
+            return timber!=null&&timber.kind()==MunicipalTimberSupply.Kind.TOOL;
+        });
+    }
+    static Plan constructionPlan(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,
+                                 MunicipalRegionalStoneSupply.ConstructionDemand demand){
+        if(demand==null||MunicipalRegionalStoneSupply.constructionTask(level,facility,before,demand)!=null
+                ||MunicipalRegionalStoneSupply.constructionReplacementBatch(level,facility,before,demand)!=null)return null;
+        return plan(level,facility,before,pickaxeInputs(level,facility,before),
+                stock->MunicipalRegionalStoneSupply.constructionReplacementBatch(level,facility,stock,demand)!=null);
+    }
+    private static Plan plan(ServerLevel level,InfrastructurePlan.Facility facility,List<ItemStack> before,Inputs needs,
+                             java.util.function.Predicate<List<ItemStack>> downstream){
+        if(needs==null)return null;
         var furnace=needs.machine();var output=furnace.getItem(2);
         var projected=new ArrayList<>(before);
         if(!MunicipalRawSupply.remove(projected,Items.RAW_IRON,needs.raw())
                 ||needs.fuel()&&!MunicipalRawSupply.remove(projected,Items.COAL,1)
                 ||!MunicipalRawSupply.insert(projected,new ItemStack(Items.IRON_INGOT,needs.ingots())))return null;
-        boolean downstream;
-        if(product==Items.FURNACE)downstream=MunicipalRegionalStoneSupply.replacementBatch(level,facility,projected)!=null;
-        else{
-            var timber=MunicipalTimberSupply.regionalTaskWithStock(level,facility,projected,product);
-            downstream=timber!=null&&timber.kind()==MunicipalTimberSupply.Kind.TOOL;
-        }
-        if(!downstream)return null;
+        if(!downstream.test(projected))return null;
         Kind kind=!output.isEmpty()?Kind.COLLECT:needs.fuel()?Kind.FUEL:needs.raw()>0?Kind.LOAD:Kind.WAIT;
         return new Plan(kind,MunicipalRegionalSmelter.furnace(facility),furnace);
     }
@@ -147,14 +165,27 @@ final class MunicipalRegionalIronSupply {
 
     static boolean work(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility facility,
                         Civilian person,Villager body,BarrelBlockEntity barrel,Item product,Plan requested){
+        return work(level,state,job,null,facility,person,body,barrel,product,requested);
+    }
+    static boolean workConstruction(ServerLevel level,CityLifeState state,MunicipalRegionalStoneSupply.ConstructionDemand demand,
+                        InfrastructurePlan.Facility facility,Civilian person,Villager body,BarrelBlockEntity barrel,Plan requested){
+        if(demand==null)return false;
+        return work(level,state,null,demand,facility,person,body,barrel,Items.COBBLESTONE,requested);
+    }
+    private static boolean work(ServerLevel level,CityLifeState state,RepairJob job,
+                        MunicipalRegionalStoneSupply.ConstructionDemand construction,InfrastructurePlan.Facility facility,
+                        Civilian person,Villager body,BarrelBlockEntity barrel,Item product,Plan requested){
         var infrastructure=InfrastructureServer.planFor(level).orElse(null);
-        if(state.reconstructionCommit||job==null||infrastructure==null||requested==null||!requested.actionable()
-                ||MunicipalRegionalProduction.currentDemand(level,state,infrastructure,product)!=job
+        BooleanSupplier demandCurrent=()->infrastructure!=null&&(construction!=null
+                ?construction.equals(MunicipalRegionalStoneSupply.constructionDemand(level,state,infrastructure,facility))
+                :job!=null&&MunicipalRegionalProduction.currentDemand(level,state,infrastructure,product)==job);
+        if(state.reconstructionCommit||!demandCurrent.getAsBoolean()||requested==null||!requested.actionable()
                 ||!facility.equals(MunicipalRegionalProduction.donor(level,state,infrastructure,person))
                 ||MunicipalStorageRecovery.donorStock(level,state,facility)!=barrel
                 ||!CityRepairCrew.present(level,body,facility,requested.position())||body.isOnFire()||body.isInWater())return false;
-        var before=MunicipalRawSupply.snapshot(barrel);var current=plan(level,facility,before,product);
-        if(!requested.equals(current)||!MunicipalRawSupply.unchanged(barrel,before))return false;
+        var before=MunicipalRawSupply.snapshot(barrel);
+        var current=construction==null?plan(level,facility,before,product):constructionPlan(level,facility,before,construction);
+        if(!requested.equals(current)||!MunicipalRawSupply.unchanged(barrel,before)||!demandCurrent.getAsBoolean())return false;
         var furnace=current.machine();var locker=MunicipalRepairSupply.locker(facility);
         BooleanSupplier owners=()->level.hasChunkAt(locker)&&level.hasChunkAt(current.position())
                 &&level.getBlockEntity(locker)==barrel&&!barrel.isRemoved()

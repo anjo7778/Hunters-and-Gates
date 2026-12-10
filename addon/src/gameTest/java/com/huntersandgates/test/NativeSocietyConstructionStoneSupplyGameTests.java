@@ -103,6 +103,74 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         h.succeed();
     }
 
+    @GameTest(template="empty",batch="huntersgates_construction_tool_controls",timeoutTicks=300)
+    public static void constructionPickaxeUsesActualRecipeAtOriginalBenchWithoutHardwareRepair(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            var stock=f.donorStock;var bench=new BlockPos(f.donor.footprint().minX()+8,f.donor.groundY()+1,f.donor.footprint().maxZ()-4);
+            var originalBench=f.level.getBlockState(bench);
+            stock.setItem(0,new ItemStack(Items.FURNACE));
+            stock.setItem(1,new ItemStack(Items.IRON_INGOT,3));stock.setItem(2,new ItemStack(Items.STICK,2));
+            var demand=f.demand();long money=f.state.totalGold();long escrow=f.project(0).escrow();int cursor=f.project(0).cursor();
+            h.assertTrue(demand!=null&&f.state.repairs().isEmpty()&&f.task(demand)==null&&f.replacement(demand)!=null,
+                    "The real funded construction shortage alone admits an actual complete pickaxe recipe, even with a held export furnace");
+            f.publishBody(bench.north(2));
+            f.level.setBlock(bench,Blocks.AIR.defaultBlockState(),18);f.advance();
+            h.assertTrue(count(stock,Items.IRON_INGOT)==3&&count(stock,Items.STICK)==2&&count(stock,Items.IRON_PICKAXE)==0,
+                    "Missing original native bench refuses construction tool production without consuming ingredients");
+            f.level.setBlock(bench,originalBench,18);f.advance();
+            h.assertTrue(count(stock,Items.IRON_PICKAXE)==1&&count(stock,Items.IRON_INGOT)==0&&count(stock,Items.STICK)==0
+                            &&count(stock,Items.FURNACE)==1&&f.task(demand)!=null,
+                    "Exactly three real ingots and two sticks become one ordinary pickaxe that unlocks the same current shortage");
+            f.advance();
+            h.assertTrue(count(stock,Items.IRON_PICKAXE)==1&&count(stock,Items.COBBLESTONE)==0&&f.project(0).cursor()==cursor
+                            &&f.project(0).escrow()==escrow&&f.state.totalGold()==money&&f.state.parcels().isEmpty(),
+                    "A second same-tick pass cannot replay tool production, mine remotely, pay freight or advance construction");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_construction_smelter_controls",timeoutTicks=300)
+    public static void constructionSmelterMovesRealInputsAndRejectsStaleProjectWithoutInstantIngots(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            var stock=f.donorStock;var point=MunicipalRegionalSmelter.furnace(f.donor);
+            var furnace=(net.minecraft.world.level.block.entity.FurnaceBlockEntity)f.level.getBlockEntity(point);
+            stock.setItem(0,new ItemStack(Items.FURNACE));stock.setItem(1,new ItemStack(Items.STICK,2));
+            stock.setItem(2,new ItemStack(Items.RAW_IRON,3));stock.setItem(3,new ItemStack(Items.COAL));
+            var demand=f.demand();var requested=f.smelting(demand);long money=f.state.totalGold();
+            h.assertTrue(demand!=null&&requested!=null&&f.state.repairs().isEmpty()&&furnace!=null&&furnace.isEmpty(),
+                    "A real current construction recipe and complete finite native tool path admit the original furnace without a synthetic repair");
+            f.publishBody(point.north(2));f.declareOne(0);
+            h.assertTrue(!demand.equals(f.demand())&&!f.smelt(demand,requested)&&furnace.isEmpty()
+                            &&count(stock,Items.RAW_IRON)==3&&count(stock,Items.COAL)==1,
+                    "The actual paid project prefix invalidates a previously selected construction furnace operation before either owner is debited");
+            long now=f.level.getGameTime();
+            for(int n=0;n<20;n++)f.advance();
+            h.assertTrue(f.level.getGameTime()==now&&furnace.getItem(0).is(Items.RAW_IRON)&&furnace.getItem(0).getCount()==3
+                            &&furnace.getItem(1).is(Items.COAL)&&furnace.getItem(1).getCount()==1&&furnace.getItem(2).isEmpty()
+                            &&count(stock,Items.RAW_IRON)==0&&count(stock,Items.COAL)==0&&count(stock,Items.IRON_INGOT)==0
+                            &&count(stock,Items.IRON_PICKAXE)==0&&f.state.totalGold()==money&&f.state.parcels().isEmpty(),
+                    "Only original input custody moves; repeated same-tick scheduling cannot bypass actual native cooking, create a tool or pay freight");
+        }h.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_construction_ore_controls",timeoutTicks=300)
+    public static void constructionOrePreservesItsLastRealPickaxePathAndRejectsMissingFuel(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            var stock=f.donorStock;stock.setItem(0,new ItemStack(Items.FURNACE));stock.setItem(1,new ItemStack(Items.STICK,2));
+            var tool=new ItemStack(Items.IRON_PICKAXE);tool.setDamageValue(tool.getMaxDamage()-4);stock.setItem(2,tool.copy());
+            var demand=f.demand();var coal=MunicipalRegionalOreYard.cells(f.donor,MunicipalRegionalOreYard.Resource.COAL);
+            h.assertTrue(demand!=null&&f.task(demand)==null&&coal.getFirst().equals(f.ore(demand)),
+                    "Construction retains four actual tool uses for three original iron cells and one coal, instead of spending its last replacement path on stone");
+            var almost=tool.copy();almost.setDamageValue(almost.getMaxDamage()-3);stock.setItem(2,almost);
+            h.assertTrue(f.ore(demand)==null,"Three actual remaining uses cannot assume a fourth use or a future pickaxe");
+            stock.setItem(2,tool.copy());
+            for(var cell:coal)f.level.setBlock(cell,Blocks.AIR.defaultBlockState(),18);
+            h.assertTrue(f.ore(demand)==null,"Missing actual coal denies an incomplete construction ore and native fuel path");
+            h.assertTrue(count(stock,Items.RAW_IRON)==0&&count(stock,Items.COAL)==0&&ItemStack.matches(stock.getItem(2),tool)
+                            &&f.state.repairs().isEmpty()&&f.state.parcels().isEmpty(),
+                    "Detached upstream feasibility never manufactures stock, tool wear, a repair or a shipment");
+        }h.succeed();
+    }
+
     private static final class Extraction implements AutoCloseable {
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
@@ -181,7 +249,8 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         final CityLifeState state;final InfrastructurePlan plan;final InfrastructurePlan.Facility donor;
         final BarrelBlockEntity donorStock;final Civilian clerk;final boolean mobGriefing;
         Villager body;boolean closed;
-        Fixture(GameTestHelper h)throws Exception{
+        Fixture(GameTestHelper h)throws Exception{this(h,false);}
+        Fixture(GameTestHelper h,boolean ore)throws Exception{
             this.h=h;original=new NativeSocietyCityLifeGameTests.Fixture(h,false);level=original.level;state=original.state;
             mobGriefing=level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
             try{
@@ -198,7 +267,7 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                     facilities.add(facility(city,FacilityKind.APARTMENT,dx+208,z,InfrastructurePlan.TEMPLATE_POLICY));
                     facilities.add(facility(city,FacilityKind.HOUSE,dx+64,z+48,policy));
                 }
-                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY);facilities.add(donor);
+                donor=facility(2,FacilityKind.GOVERNMENT,x,z+192,ore?InfrastructurePlan.REGIONAL_ORE_TEMPLATE_POLICY:InfrastructurePlan.REGIONAL_EXTRACTION_TEMPLATE_POLICY);facilities.add(donor);
                 var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
                 plan=((InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of())).withConstructionWorkshops();
                 var saved=InfrastructureSavedData.create(plan);original.active.put(level,saved);h.assertTrue(state.bind(plan.fingerprint()),"Original Society state binds the explicit finite native plan");
@@ -256,6 +325,14 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         BlockPos task(Object demand)throws Exception{return (BlockPos)method("MunicipalRegionalStoneSupply","constructionTask",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,demandType()).invoke(null,level,donor,snapshot(donorStock),demand);}
         boolean work(Object demand,BlockPos point)throws Exception{return (Boolean)method("MunicipalRegionalStoneSupply","workConstruction",ServerLevel.class,CityLifeState.class,demandType(),InfrastructurePlan.Facility.class,Civilian.class,Villager.class,BarrelBlockEntity.class,List.class,BlockPos.class)
                 .invoke(null,level,state,demand,donor,clerk,body,donorStock,snapshot(donorStock),point);}
+        BlockPos ore(Object demand)throws Exception{return (BlockPos)method("MunicipalRegionalStoneSupply","constructionOreTask",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,demandType())
+                .invoke(null,level,donor,snapshot(donorStock),demand);}
+        Object replacement(Object demand)throws Exception{return method("MunicipalRegionalStoneSupply","constructionReplacementBatch",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,demandType())
+                .invoke(null,level,donor,snapshot(donorStock),demand);}
+        Object smelting(Object demand)throws Exception{return method("MunicipalRegionalIronSupply","constructionPlan",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,demandType())
+                .invoke(null,level,donor,snapshot(donorStock),demand);}
+        boolean smelt(Object demand,Object requested)throws Exception{return (Boolean)method("MunicipalRegionalIronSupply","workConstruction",ServerLevel.class,CityLifeState.class,demandType(),InfrastructurePlan.Facility.class,Civilian.class,Villager.class,BarrelBlockEntity.class,
+                Class.forName("com.huntersandgates.citylife.MunicipalRegionalIronSupply$Plan")).invoke(null,level,state,demand,donor,clerk,body,donorStock,requested);}
         int offer(InfrastructurePlan.Facility destination,ItemStack held,int count)throws Exception{return (Integer)method("MunicipalRegionalStoneSupply","constructionOffer",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class)
                 .invoke(null,level,state,donor,destination,held,count);}
         void advance()throws Exception{method("MunicipalRegionalProduction","advance",ServerLevel.class,CityLifeState.class).invoke(null,level,state);}

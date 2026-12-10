@@ -289,7 +289,7 @@ class CityProviderReleaseTests(unittest.TestCase):
                 path.write_bytes((packages.ROOT/name).read_bytes())
             def git(*args):
                 return subprocess.check_output(["git","-C",str(root),*args],stderr=subprocess.DEVNULL,text=True).strip()
-            git("init");git("add",".")
+            git("init");git("config","core.autocrlf","false");git("add",".")
             git("-c","user.name=Release policy test","-c","user.email=release-test@invalid.example","commit","-m","Synthetic source fixture")
             source,tree=git("rev-parse","HEAD"),git("rev-parse","HEAD^{tree}")
             record=deepcopy(self.record);record.update(source_sha=source,source_tree=tree)
@@ -341,7 +341,7 @@ class CityProviderReleaseTests(unittest.TestCase):
                  patch.object(release.core,"inspect_jar") as core_inspector:
                 record=release.package(root,folder,proof,SOURCE,repeat)
                 checker.assert_called_once_with(proof,SOURCE,runtime_profile=release.profiles.PACKAGED)
-                provenance.assert_called_once_with(root,root/"addon/build/classes/java/cityProvider",verify_dependencies=True)
+                provenance.assert_called_once_with(root,root/"addon/build/classes/java/cityProvider-metadata",verify_dependencies=True)
                 core_inspector.assert_called_once_with(core_data,release.CORE_VERSION,require_provider=True)
                 self.assertEqual(release.validate_record(record),record)
                 self.assertEqual((folder/release.provider.FILENAME).read_bytes(),self.jar)

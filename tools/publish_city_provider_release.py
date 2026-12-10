@@ -145,7 +145,7 @@ def package(root: Path, output: Path, proof_directory: Path, source: str, repeat
             and manifest.get("runtime_profile") == profiles.PACKAGED and manifest.get("run_id") == result.get("run_id"),
             "Packaged source manifest does not bind the current tested pair")
     repeat_hash = verify_repeated_artifacts(root, manifest, repeat_file)
-    expected = provider.source_provenance(root, root / "addon/build/classes/java/cityProvider", verify_dependencies=True)
+    expected = provider.source_provenance(root, root / "addon/build/classes/java/cityProvider-metadata", verify_dependencies=True)
     data = read_bytes(root / "addon/build/libs" / provider.FILENAME, provider.MAX_JAR)
     provider.inspect_provider(data, expected)
     require(manifest["artifacts"][provider.MOD_ID]["provenance"] == expected,

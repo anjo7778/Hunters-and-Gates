@@ -1,4 +1,8 @@
-package com.huntersandgates.citylife;
+package com.huntersandgates.test;
+
+import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.citylife.CityLifeCodec;
+import com.huntersandgates.citylife.MunicipalNaturalDepositProvenance;
 
 import com.google.gson.*;
 import com.huntersandgates.city.infrastructure.*;
@@ -79,7 +83,7 @@ public final class NativeNaturalCensusProbe {
                     var candidates=new ArrayList<ChunkPos>();int cx=facility.terminal().getX()>>4,cz=facility.terminal().getZ()>>4;
                     for(int x=cx-5;x<=cx+5;x++)for(int z=cz-5;z<=cz+5;z++){
                         var cp=new ChunkPos(x,z);
-                        if(MunicipalNaturalDepositProvenance.wilderness(level,x,z)&&level.getChunkSource().getChunkNow(x,z)==null
+                        if(MunicipalNaturalDepositProvenance.unreservedWilderness(level,x,z)&&level.getChunkSource().getChunkNow(x,z)==null
                                 &&facility.terminal().distSqr(cp.getMiddleBlockPosition(facility.groundY()))<=96*96)candidates.add(cp);
                     }
                     candidates.sort(Comparator.comparingDouble(cp->facility.terminal().distSqr(cp.getMiddleBlockPosition(facility.groundY()))));
@@ -94,12 +98,12 @@ public final class NativeNaturalCensusProbe {
         try{
             require(System.nanoTime()-began<1_200_000_000_000L,"Natural provenance component exceeded the original20-minute limit");
             var state=SocietyServices.publishedCityState(level.getServer()).orElse(null);
-            if(state==null||!MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElseThrow()))return;
+            if(state==null||!state.infrastructureFingerprint().equals(InfrastructureServer.planFor(level).orElseThrow().fingerprint()))return;
             if(cursor<CHUNKS.size()){
                 var cp=CHUNKS.get(cursor);
-                require(MunicipalNaturalDepositProvenance.wilderness(level,cp.x,cp.z),"Original protected reservations changed");
+                require(MunicipalNaturalDepositProvenance.unreservedWilderness(level,cp.x,cp.z),"Original protected reservations changed");
                 var chunk=level.getChunk(cp.x,cp.z,ChunkStatus.FULL,true);
-                var census=MunicipalNaturalDepositProvenance.original(level,chunk).orElseThrow(()->new IllegalStateException("Actual original FEATURES census did not survive native FULL chunk construction"));
+                var census=MunicipalNaturalDepositProvenance.observeExisting(level,chunk).orElseThrow(()->new IllegalStateException("Actual original FEATURES census did not survive native FULL chunk construction"));
                 require(census.cells().size()<=32,"Original cell cap changed");
                 int matching=0;
                 for(int i=0;i<census.cells().size();i++){
@@ -110,42 +114,42 @@ public final class NativeNaturalCensusProbe {
                 }
                 if(REOPEN){
                     var earlier=previous.getAsJsonArray("observations").get(cursor).getAsJsonObject();
-                    require(census.encode().equals(earlier.get("final_census").getAsString()),"Original saved chunk census changed on distinct reopen");
+                    require(census.raw().equals(earlier.get("final_census").getAsString()),"Original saved chunk census changed on distinct reopen");
                 }
-                var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(cp.x,cp.z));row.put("initial_census",census.encode());
-                row.put("final_census",census.encode());row.put("matching_live_cells",matching);OBSERVATIONS.add(row);cursor++;return;
+                var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(cp.x,cp.z));row.put("initial_census",census.raw());
+                row.put("final_census",census.raw());row.put("matching_live_cells",matching);OBSERVATIONS.add(row);cursor++;return;
             }
             if(REOPEN){
                 var old=previous.getAsJsonObject("mutation");int x=old.get("x").getAsInt(),z=old.get("z").getAsInt(),index=old.get("index").getAsInt();
-                var census=MunicipalNaturalDepositProvenance.original(level,level.getChunkSource().getChunkNow(x,z)).orElseThrow();
-                require(!census.live(index)&&!state.naturalDeposits.available(x,z,census.fingerprint(),census.cells().size(),index),"Original retired cell revived across chunk/primary reopen");
+                var census=MunicipalNaturalDepositProvenance.observeExisting(level,level.getChunkSource().getChunkNow(x,z)).orElseThrow();
+                require(!census.live(index)&&MunicipalNaturalDepositProvenance.retiredIn(state,census,index),"Original retired cell revived across chunk/primary reopen");
                 require(state.totalGold()==previous.get("total_gold").getAsLong(),"Read-only native provenance reopen changed original city money");
                 mutation=old.deepCopy();finish(null);return;
             }
             for(int n=0;n<CHUNKS.size();n++){
                 var cp=CHUNKS.get(n);var chunk=level.getChunkSource().getChunkNow(cp.x,cp.z);
-                var census=MunicipalNaturalDepositProvenance.original(level,chunk).orElseThrow();
+                var census=MunicipalNaturalDepositProvenance.observeExisting(level,chunk).orElseThrow();
                 for(int i=0;i<census.cells().size();i++){
-                    if(!census.live(i)||!state.naturalDeposits.available(cp.x,cp.z,census.fingerprint(),census.cells().size(),i))continue;
+                    if(!census.live(i)||MunicipalNaturalDepositProvenance.retiredIn(state,census,i))continue;
                     var cell=census.cells().get(i);var at=new BlockPos((cp.x<<4)+cell.x(),cell.y(),(cp.z<<4)+cell.z());var original=level.getBlockState(at);
                     // This is explicitly a fixture's external mutation, with
                     // no loot, worker attendance or material-production credit.
                     var before=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();long gold=state.totalGold();
                     require(level.setBlock(at,Blocks.AIR.defaultBlockState(),Block.UPDATE_ALL),"Original native mutation did not remove its block");
-                    var retired=MunicipalNaturalDepositProvenance.original(level,chunk).orElseThrow();
+                    var retired=MunicipalNaturalDepositProvenance.observeExisting(level,chunk).orElseThrow();
                     require(!retired.live(i)&&census.fingerprint().equals(retired.fingerprint())
-                            &&!state.naturalDeposits.available(cp.x,cp.z,census.fingerprint(),census.cells().size(),i),"Actual native mutation did not retire both original witnesses");
+                            &&MunicipalNaturalDepositProvenance.retiredIn(state,census,i),"Actual native mutation did not retire both original witnesses");
                     require(level.setBlock(at,original,Block.UPDATE_ALL),"Original fixture replacement did not complete");
-                    require(!MunicipalNaturalDepositProvenance.original(level,chunk).orElseThrow().live(i),"Replacing the block reminted its original witness");
+                    require(!MunicipalNaturalDepositProvenance.observeExisting(level,chunk).orElseThrow().live(i),"Replacing the block reminted its original witness");
                     var after=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();before.remove("naturalDeposits");after.remove("naturalDeposits");
                     require(before.equals(after)&&state.totalGold()==gold,"Provenance mutation altered original economic state beyond depletion");
                     level.getServer().saveEverything(false,true,true);net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
                     require(SocietyServices.checkpointPublishedCity(level.getServer(),state),"Actual existing original Society primary save/flush/readback failed");
                     var saved=SocietyServices.publishedCityCheckpoint(level.getServer()).orElseThrow();
-                    require(!saved.naturalDeposits.available(cp.x,cp.z,census.fingerprint(),census.cells().size(),i),"Actual primary readback lacks original retirement");
-                    OBSERVATIONS.get(n).put("final_census",MunicipalNaturalDepositProvenance.original(level,chunk).orElseThrow().encode());
+                    require(MunicipalNaturalDepositProvenance.retiredIn(saved,census,i),"Actual primary readback lacks original retirement");
+                    OBSERVATIONS.get(n).put("final_census",MunicipalNaturalDepositProvenance.observeExisting(level,chunk).orElseThrow().raw());
                     mutation=Map.of("x",cp.x,"z",cp.z,"index",i,"block",cell.block(),"position",List.of(at.getX(),at.getY(),at.getZ()),
-                            "original_census",census.encode(),"immutable_sha256",census.fingerprint(),"economic_state_unchanged",true,"source","fixture_external_native_mutation_no_material_credit");
+                            "original_census",census.raw(),"immutable_sha256",census.fingerprint(),"economic_state_unchanged",true,"source","fixture_external_native_mutation_no_material_credit");
                     finish(null);return;
                 }
             }

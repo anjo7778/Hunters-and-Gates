@@ -61,7 +61,7 @@ def current_inputs(directory,build,source):
     require(len(runtime)>10 and len({r['path'] for r in runtime})==len(runtime),'Incomplete actual runtime path list')
     compiled=compiled_inventory(build,{'schema':1},SETS)
     require('main/com/huntersandgates/citylife/MunicipalNaturalDepositProvenance.class' in compiled
-            and 'gameTest/com/huntersandgates/citylife/NativeNaturalCensusProbe.class' in compiled,'Original compiled census/profile missing')
+            and 'gameTest/com/huntersandgates/test/NativeNaturalCensusProbe.class' in compiled,'Original compiled census/profile missing')
     return dict(schema=1,source=source,source_files=source_inventory(source),compiled=compiled,runtime=runtime,
                 scope=SCOPE,maximum_requested_chunks=6)
 def prepare(directory,build,source):

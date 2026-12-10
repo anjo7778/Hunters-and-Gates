@@ -75,6 +75,29 @@ public final class MunicipalNaturalDepositProvenance {
         var geometry=WorldCityServer.planFor(level).orElse(null);if(geometry==null)return Optional.empty();
         var cp=chunk.getPos();return MunicipalNaturalDepositCensus.decode(chunk.getData(CENSUS),level.getSeed(),geometry.fingerprint(),cp.x,cp.z);
     }
+    /** Detached immutable read-only diagnostics. These values confer no
+     * extraction authority; the original chunk and city owner are rechecked
+     * internally by every managed extraction. Never loads a chunk or owner. */
+    public record ObservedCell(int x,int y,int z,String block){}
+    public record Observation(int x,int z,String raw,String fingerprint,List<ObservedCell> cells,long liveMask){
+        public Observation{cells=List.copyOf(cells);}
+        public boolean live(int index){return index>=0&&index<cells.size()&&(liveMask&(1L<<index))!=0;}
+    }
+    public static Optional<Observation> observeExisting(ServerLevel level,ChunkAccess chunk){
+        return original(level,chunk).map(value->{
+            long mask=0;for(int i=0;i<value.cells().size();i++)if(value.live(i))mask|=1L<<i;
+            return new Observation(value.x(),value.z(),value.encode(),value.fingerprint(),value.cells().stream()
+                    .map(c->new ObservedCell(c.x(),c.y(),c.z(),c.block())).toList(),mask);
+        });
+    }
+    public static boolean unreservedWilderness(ServerLevel level,int x,int z){return wilderness(level,x,z);}
+    /** Observe an exact bit already held by a live or independently decoded
+     * original city. Capacity refusal or a mismatched census is not retirement. */
+    public static boolean retiredIn(CityLifeState city,Observation original,int index){
+        if(city==null||original==null||index<0||index>=original.cells().size())return false;
+        return city.naturalDeposits.chunks().stream().anyMatch(c->c.x()==original.x()&&c.z()==original.z()
+                &&c.census().equals(original.fingerprint())&&c.cells()==original.cells().size()&&(c.retired()&(1L<<index))!=0);
+    }
     /** Mutation only retires an original witness. Failure may conservatively
      * retire a cell; it never credits stock, tool wear, wages or another owner. */
     public static void beforeMutation(ServerLevel level,ChunkAccess chunk,BlockPos at,BlockState previous,BlockState next){

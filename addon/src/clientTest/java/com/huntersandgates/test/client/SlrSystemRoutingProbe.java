@@ -219,7 +219,7 @@ public final class SlrSystemRoutingProbe {
         frameStatusWindow = null;
     }
     public static void observeStatusRender(Object window) {
-        if (requested() && window != null && STATUS.equals(window.getClass().getName())) {
+        if ((requested() || UncappedProgressionHudProbe.active()) && window != null && STATUS.equals(window.getClass().getName())) {
             renderedStatusWindow = window;
             frameStatusWindow = window;
             if (statusDraws < Integer.MAX_VALUE) statusDraws++;

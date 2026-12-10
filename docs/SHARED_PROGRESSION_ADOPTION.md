@@ -38,6 +38,14 @@ To revert after adoption, retain the complete backup and use the existing review
 offline restore process. Do not restore only an old policy into a world that has
 since accumulated progress.
 
+## Resource bounds
+
+Numerical refresh does not refill health or MP. Reduced derived maxima retain
+the original native capacity checks: a current resource amount above its new
+maximum may be clamped by Minecraft/SLR after startup. The offline operation
+itself does not rewrite raw player files. There is no separate surplus resource
+ledger or regeneration source.
+
 ## Qualification scope
 
 Actual baseline qualification at `87bae4ad1e31ea104e9c8434c650d855c4fcfa37`
@@ -65,8 +73,21 @@ activation with a paid finite Mana Heart charge and persistent cooldown. They
 also verified equipped/cross-stat malformed-state quarantine before native
 percentage-source construction. These are controlled component and save-policy
 journeys, not naturally earned item or trial qualification. The complete original
-integration profiles and the corrected rendered appearance run remain required
-for the resulting source.
+integration profiles were then executed on exact checkpoint
+`c0b93c9ac085352eca15984a578e455080bfb8f7`: 1,513 JVM tests, 1,200 full-pack native
+tests and 722 without Society passed with zero failures/skips. The original
+Society/family gates and all 23 progression fixtures in both profiles passed the
+evidence collector. The first full rerun crashed in the original NPC objective
+fixture because the reused test world's clock anchor was ahead of its reset
+GameTest time; its directory was retained. The fresh original CI-style world
+passed all cases, including that original native pursuit/reload assertion.
+
+The next client-only checkpoint adds an actual SLS status-window render and
+native UIElement-to-packet allocation probe at the eight required levels, GUI
+scale 2, and a six-billion-point bank. It observes the real render strings and
+restores its controlled raw state, equipment and attributes. Its independent
+evidence validator has six passing synthetic negative controls; those controls
+are not rendered acceptance. The actual corrected rendered run remains required.
 
 The original full Python run exercised privileged symlink controls but failed
 eight modules because of local test-package resolution and the missing Java 21

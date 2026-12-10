@@ -1,0 +1,11 @@
+{
+  "scope": "read-only failed test-world diagnosis; no production data",
+  "clock_seed": 0,
+  "clock_last_game_time": 318508,
+  "ecology_anchor_game_time": 318508,
+  "saved_native_game_time": 60000,
+  "saved_native_day_time": 60000,
+  "clock_pause_reason": "NONE",
+  "clock_enabled": 0,
+  "retained_directory": "C:\\Users\\jonat\\.codex\\worktrees\\shared-progression-20261209\\Hunters-and-Gates\\addon\\build\\gametest-world-retained-c0b93c9ac"
+}

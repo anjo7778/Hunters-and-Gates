@@ -174,6 +174,7 @@ public final class RenderedClientSmoke {
     private Map<String,Map<String,String>> slrAddonCompletion=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
     private final SlrSystemRoutingProbe systemRouting=new SlrSystemRoutingProbe(mc);
+    private final UncappedProgressionHudProbe progressionHud=new UncappedProgressionHudProbe(mc,systemRouting);
     private final MonarchAuraClientProbe monarchAura=new MonarchAuraClientProbe(mc);
     private final HunterLifeContactsClientProbe hunterLifeContacts=new HunterLifeContactsClientProbe(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
@@ -1772,6 +1773,7 @@ public final class RenderedClientSmoke {
         waitFor("native equipped skills window closed",nativeSlsWindow::closed);
         serverAction("restore original native System access",p->{vars(p).Player=false;vars(p).syncPlayerVariables(p);});
         waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
+        sharedProgressionHudPlan();
         action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
@@ -1783,6 +1785,28 @@ public final class RenderedClientSmoke {
             action("verify exact SLR trial runtime at completion", () ->
                     slrAddonCompletion=com.huntersandgates.test.SlrAddonRuntimeProof.verify("client-completed"));
         action("clean singleplayer shutdown", this::disconnectTestWorld);
+    }
+
+    private void sharedProgressionHudPlan() {
+        serverAction("snapshot native progression before controlled HUD checkpoints",progressionHud::snapshot);
+        action("prepare actual System HUD at GUI scale 2",progressionHud::prepareClient);
+        for(int level:UncappedProgressionHudProbe.LEVELS){
+            serverAction("prepare controlled native HUD checkpoint "+level,p->progressionHud.checkpoint(p,level));
+            waitFor("wide native HUD values synchronize "+level,progressionHud::synchronizedCheckpoint);
+            action("prepare real native status key at "+level,progressionHud::beginWindow);
+            pressMapping("open actual native status window at "+level,systemRouting::key);
+            waitFor("actual SLS stat renderer draws checkpoint "+level,progressionHud::drawn);
+            action("retain actual native stat text at "+level,progressionHud::observe);
+            screenshot("shared_progression_status_"+level,-1);
+            action("activate real native Perception widget at "+level,progressionHud::allocate);
+            waitFor("native point allocation response synchronizes "+level,progressionHud::allocated);
+            serverAction("verify original owner spent exactly one point at "+level,progressionHud::verifyAllocation);
+            action("close native checkpoint status window "+level,systemRouting::close);
+            waitFor("native checkpoint status window closes "+level,systemRouting::closed);
+        }
+        serverAction("restore complete native progression and equipment fixture",progressionHud::restore);
+        waitFor("original native progression HUD state synchronizes",progressionHud::originalStateSynchronized);
+        action("restore original GUI scale and camera after native HUD qualification",progressionHud::finish);
     }
 
     private void systemRoutingPlan() {
@@ -4577,6 +4601,8 @@ public final class RenderedClientSmoke {
         if (kind == NATIVE_LOOT_CAPTURE) {
             cameraBeforeLootCapture = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
+        } else if(name.startsWith("shared_progression_status_")){
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
         } else if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
                 ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep")){
             mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
@@ -6583,6 +6609,7 @@ public final class RenderedClientSmoke {
             evidence.put("city_resource_packs",cityPacks.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
+            evidence.put("shared_progression_hud",progressionHud.evidence());
             if(SlrAuraClientProbe.requested()) evidence.put("slr_aura_key_state", auraTrial.evidence());
             evidence.put("icon_visible_cells",iconCellEvidence);
             evidence.put("society_visible_textures",societyFrameEvidence);

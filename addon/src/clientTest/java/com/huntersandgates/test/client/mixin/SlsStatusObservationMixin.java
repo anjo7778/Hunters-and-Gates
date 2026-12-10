@@ -15,5 +15,6 @@ public abstract class SlsStatusObservationMixin {
     @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;F)V", at = @At("RETURN"), remap = false, require = 0)
     private void huntersgatesTest$statusRendered(PoseStack pose, float partialTick, CallbackInfo ci) {
         SlrSystemRoutingProbe.observeStatusRender(this);
+        com.huntersandgates.test.client.UncappedProgressionHudProbe.rendered(this);
     }
 }

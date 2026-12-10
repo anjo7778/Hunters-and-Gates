@@ -1,0 +1,1619 @@
+{
+  "schema": 1,
+  "commit": "c0b93c9ac085352eca15984a578e455080bfb8f7",
+  "unit_tests": {
+    "status": "pass",
+    "tests": 1513,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native_integration": {
+    "status": "pass",
+    "tests": 1200,
+    "failed": 0,
+    "skipped": 0
+  },
+  "without_optional_society": {
+    "status": "pass",
+    "tests": 722,
+    "failed": 0,
+    "skipped": 0
+  },
+  "society_coverage": {
+    "schema": 1,
+    "status": "pass",
+    "native_expected": 189,
+    "native_passed": 189,
+    "domains": {
+      "services": {
+        "status": "pass",
+        "expected": 4,
+        "passed": 4,
+        "methods": [
+          "combinedsocietyenveloperetainsbothlegacydomainsandrejectsambiguity",
+          "futureandcorruptserviceextensionssurvivenativesave",
+          "legacynativesavedoesnotinventservicesduringread",
+          "nativewalletandlargesocialcheckpointsavetogether"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "portal": {
+        "status": "pass",
+        "expected": 7,
+        "passed": 7,
+        "methods": [
+          "deadconnectionscannotconsumesaveditementitlements",
+          "disclosedhunterdossierusesonlypublicregistration",
+          "fixedpriceportalusesexactwholelotquoteandoriginalescrow",
+          "itemmetadatarespectsnativetooltipvisibility",
+          "publicportalredactsconcealedidentityandrejectsunauthorizedpolicy",
+          "quarantinednativeservicesdenyactionswithoutdiscardingoriginal",
+          "servicequotesdonotchargeuntilacceptedandcannotbereplayed"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "life": {
+        "status": "pass",
+        "expected": 8,
+        "passed": 8,
+        "methods": [
+          "academydirectoryhonorsaninstructorscurrentconcealment",
+          "academypanelusesnativeresidenceandrejectsforeignassignment",
+          "academypaysnativeinstructorandawardsonlyoneearnedsession",
+          "academyusescurrentresidencebeforechargingoracceptingamentor",
+          "nativetrainingrecordsstudentsandcannotbetoppedupbyacademy",
+          "noncombatcareergatesrealnativecontractsandpreservesidentity",
+          "sharedraidmemorycomesfromactualnativeparticipants",
+          "witnessedrivalrycandeclinetherealnativeindependentparty"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "lineage": {
+        "status": "pass",
+        "expected": 2,
+        "passed": 2,
+        "methods": [
+          "actualhouseholdcarepaysnativemoneyandsurvivingparentbecomesguardian",
+          "grownchildusesonerealnativepopulationvacancywiththesameidentity"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "civic": {
+        "status": "pass",
+        "expected": 19,
+        "passed": 19,
+        "methods": [
+          "actualnativereportedincidentcreatesonecasewithoutasecondpenalty",
+          "actualtheftconservesnativewalletsandwitnessesandsurvivessave",
+          "articlearchivepreservesactualpublicationandanonymousname",
+          "genuinenativeraidandsolocountersfeedpublicnewsandleaderboards",
+          "investigationbountypaysactualofficerworkandunusedescrowrefundsonce",
+          "licenseblocksrealnativeentrybeforepaymentandpreservesindependentreturn",
+          "localpatroleligibilityfollowsthecurrentnativepubliccareer",
+          "paidintelligenceusesnativemoneyandneverdiscloseshiddenrecords",
+          "personalacademycoursesrequireactualnewnativeclearsandretaincertificates",
+          "physicallicensereadscurrentregistrationandnevergrantsrights",
+          "professionnewsusesonlyverifiedlocalrecordsandcurrentpublicidentity",
+          "realnearbyofficialcanacceptbribeandactualwitnessesexposeit",
+          "repeatedsupportedcrimessanctionactualguildwithoutreplacingitsowner",
+          "resourcecareersprojectonlytheiractualservice",
+          "samecyclefundedworkcannotberefundedandpaystheactualinvestigator",
+          "securityadvisoriesrequiretheexistingpublicprofession",
+          "unawakenedregistrationcannotcreateorupgradeanativehunterlicense",
+          "voluntaryraidcompetitionusesactualnativeactivitieswithoutaddingrewards",
+          "wardrobeusesactualpubliccareerwithoutchangingequipment"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "commerce": {
+        "status": "pass",
+        "expected": 58,
+        "passed": 58,
+        "methods": [
+          "actualhunterdeathretainsoneestateitemandnophysicalduplicate",
+          "alchemistusesnativebrewingrecipewithactualreagentandfuel",
+          "allninenativemetalrefiningcommissionsconservematerialfuelandgold",
+          "auctioncancellationandclaimcannotduplicateoriginal",
+          "authenticuniqueaegisauctiontransfersledgerandnpcwardwithoutsecondoriginal",
+          "autonomousarmorbidsrespectactualslotdemandandnativefunds",
+          "autonomousnpcartifactpurchaseusesrealfundsandrejectsduplicatefamily",
+          "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+          "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+          "blacksmithproductionconsumespaidnativematerialsandlistsactualreciperesult",
+          "cachednativeworkshophandlersobeysavedstockreservation",
+          "enchanterconsumesactualbookandpreservesequipmentwearandcomponents",
+          "escrowvalidationprecedesnativedebitsandpreserveslongnameditems",
+          "fixedpricecancellationandexpiryreturnoriginalwithoutcharge",
+          "fixedpricehunterpurchaseusesrealbudgetandoriginalequipment",
+          "fundedbidsconservenativegoldandexactitemacrosssave",
+          "fundedregionalauctioncargowaitsforlawfultravelandsurvivesreload",
+          "incompatiblexweaponisrelistedbynpcatactualappraisedreserve",
+          "industrialmaterialusesonlyexactregisterednativerecipes",
+          "insurancepaysoneobserveddeathfromactualpremiumsonly",
+          "knownincompatiblegodcrownisresoldwithoutchangingownershipuntilsettlement",
+          "malformedescrowisrejectedratherthaninventingmoney",
+          "managerearnsonlyforactualcollectedproceedsandrefundsidledays",
+          "markedprintauctionusesnativefundsandretainsexacthistoricalcopy",
+          "nativecraftingcommissionconsumesingredientsandpaysonlyafterwork",
+          "nativenpcupgradesownedswordwithoutduplicatingoldgear",
+          "nativeworkshopcheckpointcollectsandreopensrealstation",
+          "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+          "nonuniquegodswordcanberesoldandequippedbynativehunterwithoutrankgrant",
+          "npcaccessoryselectionpersistsandrestrictssameslotreserveswaps",
+          "npcartifactdeadlinekeyspreserveindependentfamiliesandrejectduplicates",
+          "npccompassrecordsactualpublicgatewithoutclaimorgeneration",
+          "npcdefensiveartifactsusenativestatusandrespectactualhazards",
+          "npcelementalartifactusesrealnativetargetandfinitecharge",
+          "npcemergencyblinkpaysonlyforclearloadedretreat",
+          "npcexceptionaldispelconsumesrealownedrelicwithoutremovingunreviewedeffects",
+          "npcfixedpriceresaleusesoriginallotandnativewallet",
+          "npchostileartifactsrequirenativevisiblemonstertarget",
+          "npcmanaheartrestoresonlyactualsynchronizednativefatigue",
+          "npcmonarchcrownhealsonlyactualliveownedsummonleases",
+          "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+          "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+          "npcoriginalregenerationringusesoriginalchargeencoding",
+          "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+          "npcsoulanchorpaysforonenativefatalhitward",
+          "npcsupportartifacthealsonlyauthenticatedalliedhunter",
+          "paidregionalrefiningcreatesmanufacturingevidenceonlyoncompletedwork",
+          "paidsecurityreservesrealhunterdefendsandrefundsunusedretainer",
+          "purchasednativearmorusesindependentexactslotlease",
+          "rankedappraisalusesactualnativecrystalpricesandsaveditemstate",
+          "realnativedrawsheathretainswearandcannotregrowbrokenitem",
+          "regionalequipmentappraisalandartifactcargoremainauthoritative",
+          "regionalmarketusesonlyrealactivefundedauctionlots",
+          "repairusesnativematerialreallaborandpreservescomponents",
+          "reviewednpcarmorpreferenceusesactualnativeslotsandstoredownership",
+          "storedgodgearpassestosoleregisteredadultheirwithoutminting",
+          "unavailableworkerrefundsactualmaterialswithoutmanufacturedproduct",
+          "unqualifiedownedmetaldoesnotblockqualifiednativerefining"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "guild": {
+        "status": "pass",
+        "expected": 9,
+        "passed": 9,
+        "methods": [
+          "availableguildagentnegotiatesrealrecruitmenttermswithoutprepaying",
+          "canonicalleaderispreservedthendeadmastergetsonestablenativesuccessor",
+          "closedbordersandunpaidofficescannotbypassnativerecruitmentdecision",
+          "guilddashboardusesnativeownershipanddisclosedmembers",
+          "nativeguildbusinesssponsorshippaysonlyobservedclearandrefundsunusedreserve",
+          "nativeguildleaderinvitesonlyeligibleknownplayer",
+          "nativeguildliquidityrecoverypreservesmembershipandtreasury",
+          "nativeofficerchallengetakestimeresolvesmembervotesandneverreplacesplayerowner",
+          "regionalofficespendsrealtreasuryandnativemanagersignsexactlyonelocalcontract"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "wire": {
+        "status": "pass",
+        "expected": 10,
+        "passed": 10,
+        "methods": [
+          "boundedcommercecardtypesroundtrip",
+          "boundedsocietypagespreservefullactionexplanations",
+          "malformedsocietychoicesfailbeforeservermutation",
+          "malformedtournamentlimitsfailbeforeclientmutation",
+          "missingnativesocietyproducessafereadonlyportal",
+          "nativeworkshopactivationhonorsdefaultsandoptout",
+          "oversizedliveterrainisrejectedbeforeallocation",
+          "tournamentlimitleaseusesboundedclientonlycodec",
+          "tournamentpagepreserveslegacyidsandauthenticatedchoices",
+          "wardrobeproppacketusesonlyboundedcosmeticfields"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "tournament": {
+        "status": "pass",
+        "expected": 12,
+        "passed": 12,
+        "methods": [
+          "equipmentchangedafterentryischeckedagainduringthebout",
+          "godassessmentandopenentrypreserverankwhileunassessedrequestsleaverecordsuntouched",
+          "leavingthephysicalringrecordstheobservedresult",
+          "nativepairknockoutkeepsloseraliveandprotectsbystanders",
+          "normalnativeaidealsrealdamagetoitsdrawnopponent",
+          "ownernpcselectionrechecksnativeidentitydisclosureandeligibilitywithoutpreviewmutation",
+          "physicalnpcunloadrevokestournamentarrowswithouttakingreassignedownership",
+          "playerknockoutdoesnotbecomeanassaultordeathreward",
+          "prizeescrowdebitsnativegoldandrefundsatmostonce",
+          "releasinglimiterdisqualifieswithoutuncontestedawards",
+          "restartcancelsanunfinishedsavedboutandrestoresentrants",
+          "surrenderusestheactiveboutanddoesnotrefillresources"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "tournament_sponsorship": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "methods": [
+          "recordedarenaresultsunlockonlyanactuallyfundednativecampaign"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "tournament_suppression": {
+        "status": "pass",
+        "expected": 14,
+        "passed": 14,
+        "methods": [
+          "asecondmatchcannotreplaceanactivesuppressionlease",
+          "authorityandunsafedirectoperationsaredenied",
+          "endingsuppressionclearsnativecombateffectsandpreservesprematchutilities",
+          "enormousbasevaluesandresourceregenerationstaywithincaps",
+          "equipmentandenchantmentsfailclosedabovedivision",
+          "malformedandsavedleasescleanupwithoutrestoringresources",
+          "nativecapspreserveprogressionandneverrefillresources",
+          "nativefighterequipmentpassivespermitentrywithoutadmittingprecastbuffs",
+          "newsansextensionsandmanualreactionsrespectexistingtournamentapproval",
+          "outsiderpotionsandexistingcloudscannothealactivetournamentvenues",
+          "pinnedepicfightandwomweaponskeepnativeequipment",
+          "suppressionrejectsprecasteffectsandcleansownedeffects",
+          "temporarysummonsinheritthesamehealthandpopulationlimits",
+          "unreviewednativecallbacksareblockedbeforecostsandresumeafterthebout"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence": {
+        "status": "pass",
+        "expected": 15,
+        "passed": 15,
+        "methods": [
+          "monsterintelligenceadmissionpreservesnativestatsandpassivefallback",
+          "monsterintelligencecapacityandexpiryremainboundedandfair",
+          "monsterintelligencecolonyreportsrequirecurrentleaseandsurvivenativenbt",
+          "monsterintelligencedodgespaidbeamthroughordinarynavigation",
+          "monsterintelligencehiddenshooterhitdoesnotrevealprivateidentity",
+          "monsterintelligencelearnsacceptednativedamagewithoutinventingsecondhit",
+          "monsterintelligencelearnsactualpaidblastercueonceandkeepsocclusion",
+          "monsterintelligencelearnsanactualnativeshieldblock",
+          "monsterintelligencenbtkeepsobservedmemoryandrejectsexposurereplay",
+          "monsterintelligenceperceivesplayerandnativehunterbysamegeometry",
+          "monsterintelligencepreservesunknownnativecheckpointreadonly",
+          "monsterintelligencerespectsactualpaidcontrolandnativecooldown",
+          "monsterintelligencesighthonorswallandblindspot",
+          "monsterintelligenceusessurvivoridentityacrossnativeleasereload",
+          "monsterintelligenceyieldstoactualnativeconsumablespellfuseandravagersequence"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_adapters": {
+        "status": "pass",
+        "expected": 5,
+        "passed": 5,
+        "methods": [
+          "nativedungeonintelligencehonorseverynativestate",
+          "nativedungeonintelligencepreservesexistingabilitycontroller",
+          "nativedungeonintelligenceyieldsduringrealbossphasechange",
+          "nativeslrintelligenceadmitsreviewedcreatureswithoutstatchanges",
+          "nativeslrintelligenceyieldstonativeattackanimations"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_summons": {
+        "status": "pass",
+        "expected": 3,
+        "passed": 3,
+        "methods": [
+          "ownedsummonintelligencedieswithpaidleaseandnevercloneslearning",
+          "ownedsummonintelligencelearnsonlyactualvisiblecommittedattacks",
+          "scriptedsummongroundsupportrefusesairceilingswallsandledges"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_hunters": {
+        "status": "pass",
+        "expected": 7,
+        "passed": 7,
+        "methods": [
+          "hunterknowledgeacademytransfersonlyafterpaidnativelesson",
+          "hunterknowledgeactualharmchangesnativewithdrawalintent",
+          "hunterknowledgecontrolledtraitssurviveactualnativedossierscan",
+          "hunterknowledgenativeprofilepersistenceandreplacement",
+          "hunterknowledgerequiresexactregisteredphysicalidentity",
+          "hunterknowledgesharedcuehonorsactualwallanddamage",
+          "hunterknowledgewaitsfornativeoutcomeandactualreturn"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_dungeons": {
+        "status": "pass",
+        "expected": 3,
+        "passed": 3,
+        "methods": [
+          "nativedungeonintelligencereadsonlycommittednativemeleewindup",
+          "nativedungeonintelligenceremembersonlyvisitedspaceacrossbodyreload",
+          "nativedungeonintelligencerequiresactualencounterpopulation"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_continuity": {
+        "status": "pass",
+        "expected": 3,
+        "passed": 3,
+        "methods": [
+          "actualescapetransferpreservesidentitywithcognitiondisabledandnofacts",
+          "escapedwitnesskeepsidentityacrossrealadoptionfilereloadandstalejoin",
+          "projectedguardidentityrejectscopiedbodyandfalseretirement"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_budget": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "methods": [
+          "monsterintelligencemeasureseverypresetandfairnativebacklog"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_dormant": {
+        "status": "pass",
+        "expected": 3,
+        "passed": 3,
+        "methods": [
+          "dormantintelligencehardidentitycappreserveshistoryuntilconfirmeddeath",
+          "dormantintelligencemigratesv1andquarantinesinvalidarchives",
+          "dormantintelligenceretainsdevelopmentandreplayafternativereload"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_perception": {
+        "status": "pass",
+        "expected": 2,
+        "passed": 2,
+        "methods": [
+          "nativeclimberchasecannotusehiddentargetfallbackandreacquiressight",
+          "nativegroundchaseusesrememberedpointandreacquiresactualsight"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "monster_intelligence_lifecycle": {
+        "status": "pass",
+        "expected": 2,
+        "passed": 2,
+        "methods": [
+          "ordinaryintelligencepermanentdiscardretiresonlyitsownhistory",
+          "ordinaryintelligenceunloadrejoinanddormantdiscardkeepcorrectowner"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "workshop_city": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "methods": [
+          "assignedpubliccityworkshopfurnishesrealnativepaironlyonce"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      }
+    },
+    "without_optional_society": {
+      "status": "pass",
+      "expected": 10,
+      "passed": 10,
+      "methods": [
+        "boundedcommercecardtypesroundtrip",
+        "boundedsocietypagespreservefullactionexplanations",
+        "malformedsocietychoicesfailbeforeservermutation",
+        "malformedtournamentlimitsfailbeforeclientmutation",
+        "missingnativesocietyproducessafereadonlyportal",
+        "nativeworkshopactivationhonorsdefaultsandoptout",
+        "oversizedliveterrainisrejectedbeforeallocation",
+        "tournamentlimitleaseusesboundedclientonlycodec",
+        "tournamentpagepreserveslegacyidsandauthenticatedchoices",
+        "wardrobeproppacketusesonlyboundedcosmeticfields"
+      ],
+      "missing": [],
+      "duplicate": [],
+      "nonpassing": [],
+      "invalid_reports": []
+    },
+    "tournament_suppression_without_optional_society": {
+      "status": "pass",
+      "expected": 14,
+      "passed": 14,
+      "methods": [
+        "asecondmatchcannotreplaceanactivesuppressionlease",
+        "authorityandunsafedirectoperationsaredenied",
+        "endingsuppressionclearsnativecombateffectsandpreservesprematchutilities",
+        "enormousbasevaluesandresourceregenerationstaywithincaps",
+        "equipmentandenchantmentsfailclosedabovedivision",
+        "malformedandsavedleasescleanupwithoutrestoringresources",
+        "nativecapspreserveprogressionandneverrefillresources",
+        "nativefighterequipmentpassivespermitentrywithoutadmittingprecastbuffs",
+        "newsansextensionsandmanualreactionsrespectexistingtournamentapproval",
+        "outsiderpotionsandexistingcloudscannothealactivetournamentvenues",
+        "pinnedepicfightandwomweaponskeepnativeequipment",
+        "suppressionrejectsprecasteffectsandcleansownedeffects",
+        "temporarysummonsinheritthesamehealthandpopulationlimits",
+        "unreviewednativecallbacksareblockedbeforecostsandresumeafterthebout"
+      ],
+      "missing": [],
+      "duplicate": [],
+      "nonpassing": [],
+      "invalid_reports": []
+    },
+    "monster_intelligence_without_optional_society": {
+      "status": "pass",
+      "expected": 34,
+      "passed": 34,
+      "methods": [
+        "monsterintelligenceadmissionpreservesnativestatsandpassivefallback",
+        "monsterintelligencecapacityandexpiryremainboundedandfair",
+        "monsterintelligencecolonyreportsrequirecurrentleaseandsurvivenativenbt",
+        "monsterintelligencedodgespaidbeamthroughordinarynavigation",
+        "monsterintelligencehiddenshooterhitdoesnotrevealprivateidentity",
+        "monsterintelligencelearnsacceptednativedamagewithoutinventingsecondhit",
+        "monsterintelligencelearnsactualpaidblastercueonceandkeepsocclusion",
+        "monsterintelligencelearnsanactualnativeshieldblock",
+        "monsterintelligencenbtkeepsobservedmemoryandrejectsexposurereplay",
+        "monsterintelligenceperceivesplayerandnativehunterbysamegeometry",
+        "monsterintelligencepreservesunknownnativecheckpointreadonly",
+        "monsterintelligencerespectsactualpaidcontrolandnativecooldown",
+        "monsterintelligencesighthonorswallandblindspot",
+        "monsterintelligenceusessurvivoridentityacrossnativeleasereload",
+        "monsterintelligenceyieldstoactualnativeconsumablespellfuseandravagersequence",
+        "nativedungeonintelligencehonorseverynativestate",
+        "nativedungeonintelligencepreservesexistingabilitycontroller",
+        "nativedungeonintelligenceyieldsduringrealbossphasechange",
+        "nativeslrintelligenceadmitsreviewedcreatureswithoutstatchanges",
+        "nativeslrintelligenceyieldstonativeattackanimations",
+        "ownedsummonintelligencedieswithpaidleaseandnevercloneslearning",
+        "ownedsummonintelligencelearnsonlyactualvisiblecommittedattacks",
+        "scriptedsummongroundsupportrefusesairceilingswallsandledges",
+        "nativedungeonintelligencereadsonlycommittednativemeleewindup",
+        "nativedungeonintelligenceremembersonlyvisitedspaceacrossbodyreload",
+        "nativedungeonintelligencerequiresactualencounterpopulation",
+        "monsterintelligencemeasureseverypresetandfairnativebacklog",
+        "dormantintelligencehardidentitycappreserveshistoryuntilconfirmeddeath",
+        "dormantintelligencemigratesv1andquarantinesinvalidarchives",
+        "dormantintelligenceretainsdevelopmentandreplayafternativereload",
+        "nativeclimberchasecannotusehiddentargetfallbackandreacquiressight",
+        "nativegroundchaseusesrememberedpointandreacquiresactualsight",
+        "ordinaryintelligencepermanentdiscardretiresonlyitsownhistory",
+        "ordinaryintelligenceunloadrejoinanddormantdiscardkeepcorrectowner"
+      ],
+      "missing": [],
+      "duplicate": [],
+      "nonpassing": [],
+      "invalid_reports": []
+    },
+    "monster_intelligence_benchmarks": {
+      "schema": 1,
+      "status": "pass",
+      "profiles": {
+        "full": {
+          "status": "pass",
+          "errors": [],
+          "measurement": {
+            "schema": 1,
+            "fixture": "native_monster_intelligence",
+            "active_bodies": 16,
+            "stored_fixture_identities": 2048,
+            "target_invulnerable": true,
+            "stored_records_join_world": false,
+            "excluded_ambient_hunter_admissions": 51,
+            "ambient_admission_isolation_scope": "native Hunters inside the observer's finite 160-block presence neighborhood only",
+            "samples": [
+              {
+                "sophistication": "BASIC",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 39,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3361677,
+                  "p95": 5717800,
+                  "max": 24256501
+                },
+                "cognition_tick_nanos": {
+                  "mean": 560589,
+                  "p95": 803100,
+                  "max": 809699
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868601,
+                "serialization_nanos": 16345799,
+                "process_heap_used_bytes": 3217573536
+              },
+              {
+                "sophistication": "BASIC",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 4500505,
+                  "p95": 8565500,
+                  "max": 20340300
+                },
+                "cognition_tick_nanos": {
+                  "mean": 737204,
+                  "p95": 1372200,
+                  "max": 2527901
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868602,
+                "serialization_nanos": 11181901,
+                "process_heap_used_bytes": 3266976600
+              },
+              {
+                "sophistication": "BASIC",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 4265372,
+                  "p95": 6146800,
+                  "max": 20167499
+                },
+                "cognition_tick_nanos": {
+                  "mean": 416230,
+                  "p95": 533799,
+                  "max": 656201
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868601,
+                "serialization_nanos": 11295400,
+                "process_heap_used_bytes": 3328423768
+              },
+              {
+                "sophistication": "BASIC",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3668334,
+                  "p95": 5047900,
+                  "max": 15178500
+                },
+                "cognition_tick_nanos": {
+                  "mean": 404450,
+                  "p95": 499701,
+                  "max": 815500
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868600,
+                "serialization_nanos": 11390700,
+                "process_heap_used_bytes": 3368493480
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3798607,
+                  "p95": 4386901,
+                  "max": 14322500
+                },
+                "cognition_tick_nanos": {
+                  "mean": 453769,
+                  "p95": 879700,
+                  "max": 1535500
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 12652500,
+                "process_heap_used_bytes": 3419378656
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3962100,
+                  "p95": 4569800,
+                  "max": 15897000
+                },
+                "cognition_tick_nanos": {
+                  "mean": 370294,
+                  "p95": 571499,
+                  "max": 650899
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868605,
+                "serialization_nanos": 12556300,
+                "process_heap_used_bytes": 3468622608
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3518205,
+                  "p95": 4286000,
+                  "max": 15636000
+                },
+                "cognition_tick_nanos": {
+                  "mean": 341962,
+                  "p95": 516701,
+                  "max": 537499
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 11974199,
+                "process_heap_used_bytes": 3522287464
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 4500135,
+                  "p95": 11863300,
+                  "max": 15444200
+                },
+                "cognition_tick_nanos": {
+                  "mean": 410505,
+                  "p95": 919900,
+                  "max": 1165199
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868603,
+                "serialization_nanos": 13847900,
+                "process_heap_used_bytes": 3628857248
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 6315904,
+                  "p95": 8597700,
+                  "max": 19489799
+                },
+                "cognition_tick_nanos": {
+                  "mean": 451515,
+                  "p95": 556500,
+                  "max": 2451201
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868605,
+                "serialization_nanos": 10183601,
+                "process_heap_used_bytes": 3756939560
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 4112029,
+                  "p95": 6349399,
+                  "max": 15433700
+                },
+                "cognition_tick_nanos": {
+                  "mean": 363527,
+                  "p95": 470701,
+                  "max": 679800
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868606,
+                "serialization_nanos": 12261700,
+                "process_heap_used_bytes": 3810768728
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3514665,
+                  "p95": 4727900,
+                  "max": 16110600
+                },
+                "cognition_tick_nanos": {
+                  "mean": 331590,
+                  "p95": 590200,
+                  "max": 842199
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868605,
+                "serialization_nanos": 9833500,
+                "process_heap_used_bytes": 3862061360
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3111207,
+                  "p95": 3871200,
+                  "max": 13454400
+                },
+                "cognition_tick_nanos": {
+                  "mean": 286480,
+                  "p95": 478500,
+                  "max": 553000
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 12470300,
+                "process_heap_used_bytes": 3906307160
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 7277967,
+                  "p95": 11847699,
+                  "max": 15438401
+                },
+                "cognition_tick_nanos": {
+                  "mean": 351192,
+                  "p95": 407899,
+                  "max": 529100
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868603,
+                "serialization_nanos": 12080301,
+                "process_heap_used_bytes": 4147983864
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 6619502,
+                  "p95": 6992800,
+                  "max": 48919700
+                },
+                "cognition_tick_nanos": {
+                  "mean": 328512,
+                  "p95": 429600,
+                  "max": 463600
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 7153499,
+                "process_heap_used_bytes": 1539790952
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 5487852,
+                  "p95": 7241801,
+                  "max": 11928201
+                },
+                "cognition_tick_nanos": {
+                  "mean": 333159,
+                  "p95": 401300,
+                  "max": 557800
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868603,
+                "serialization_nanos": 7280101,
+                "process_heap_used_bytes": 1683323000
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 13,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 5601587,
+                  "p95": 8113000,
+                  "max": 12663000
+                },
+                "cognition_tick_nanos": {
+                  "mean": 336440,
+                  "p95": 396700,
+                  "max": 774899
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868602,
+                "serialization_nanos": 7876800,
+                "process_heap_used_bytes": 1825003624
+              }
+            ]
+          }
+        },
+        "without_optional_society": {
+          "status": "pass",
+          "errors": [],
+          "measurement": {
+            "schema": 1,
+            "fixture": "native_monster_intelligence",
+            "active_bodies": 16,
+            "stored_fixture_identities": 2048,
+            "target_invulnerable": true,
+            "stored_records_join_world": false,
+            "excluded_ambient_hunter_admissions": 0,
+            "ambient_admission_isolation_scope": "native Hunters inside the observer's finite 160-block presence neighborhood only",
+            "samples": [
+              {
+                "sophistication": "BASIC",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 39,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2864663,
+                  "max": 6028500,
+                  "p95": 5649900
+                },
+                "cognition_tick_nanos": {
+                  "mean": 887738,
+                  "max": 3632300,
+                  "p95": 1657301
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868601,
+                "serialization_nanos": 12918400,
+                "process_heap_used_bytes": 739630096
+              },
+              {
+                "sophistication": "BASIC",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2934169,
+                  "max": 16324200,
+                  "p95": 4245599
+                },
+                "cognition_tick_nanos": {
+                  "mean": 621365,
+                  "max": 1421101,
+                  "p95": 912401
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868602,
+                "serialization_nanos": 12317700,
+                "process_heap_used_bytes": 761527328
+              },
+              {
+                "sophistication": "BASIC",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 4237382,
+                  "max": 17080200,
+                  "p95": 5648299
+                },
+                "cognition_tick_nanos": {
+                  "mean": 552074,
+                  "max": 1274100,
+                  "p95": 827200
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868601,
+                "serialization_nanos": 12594000,
+                "process_heap_used_bytes": 807664672
+              },
+              {
+                "sophistication": "BASIC",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3515607,
+                  "max": 16758400,
+                  "p95": 4430900
+                },
+                "cognition_tick_nanos": {
+                  "mean": 527850,
+                  "max": 857500,
+                  "p95": 720701
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868600,
+                "serialization_nanos": 12727300,
+                "process_heap_used_bytes": 836099088
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3318924,
+                  "max": 15973399,
+                  "p95": 4582500
+                },
+                "cognition_tick_nanos": {
+                  "mean": 452382,
+                  "max": 744400,
+                  "p95": 593900
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 12422900,
+                "process_heap_used_bytes": 862653488
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3385772,
+                  "max": 15681299,
+                  "p95": 4497700
+                },
+                "cognition_tick_nanos": {
+                  "mean": 429060,
+                  "max": 823900,
+                  "p95": 576200
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868605,
+                "serialization_nanos": 11059401,
+                "process_heap_used_bytes": 894819344
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2914912,
+                  "max": 13737300,
+                  "p95": 4047500
+                },
+                "cognition_tick_nanos": {
+                  "mean": 340509,
+                  "max": 561800,
+                  "p95": 469500
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 13883001,
+                "process_heap_used_bytes": 924179472
+              },
+              {
+                "sophistication": "ADVANCED",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 3045729,
+                  "max": 17443400,
+                  "p95": 4636100
+                },
+                "cognition_tick_nanos": {
+                  "mean": 404464,
+                  "max": 1529400,
+                  "p95": 656000
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868603,
+                "serialization_nanos": 13538801,
+                "process_heap_used_bytes": 950271008
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2739979,
+                  "max": 15981699,
+                  "p95": 4371400
+                },
+                "cognition_tick_nanos": {
+                  "mean": 301472,
+                  "max": 515700,
+                  "p95": 438201
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868605,
+                "serialization_nanos": 10622599,
+                "process_heap_used_bytes": 982899728
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2205062,
+                  "max": 12295600,
+                  "p95": 2921000
+                },
+                "cognition_tick_nanos": {
+                  "mean": 289407,
+                  "max": 595700,
+                  "p95": 473700
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868606,
+                "serialization_nanos": 11604700,
+                "process_heap_used_bytes": 1008991264
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2067952,
+                  "max": 13863800,
+                  "p95": 2801800
+                },
+                "cognition_tick_nanos": {
+                  "mean": 280412,
+                  "max": 575500,
+                  "p95": 471200
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868605,
+                "serialization_nanos": 9431601,
+                "process_heap_used_bytes": 1037425680
+              },
+              {
+                "sophistication": "REALISTIC",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2370409,
+                  "max": 11988700,
+                  "p95": 3107900
+                },
+                "cognition_tick_nanos": {
+                  "mean": 305382,
+                  "max": 461601,
+                  "p95": 432000
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 11364900,
+                "process_heap_used_bytes": 1067711520
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "ENCOUNTER",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2396432,
+                  "max": 13872300,
+                  "p95": 3621100
+                },
+                "cognition_tick_nanos": {
+                  "mean": 345664,
+                  "max": 1215700,
+                  "p95": 456700
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868603,
+                "serialization_nanos": 10589300,
+                "process_heap_used_bytes": 1096145936
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "SHORT_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2069180,
+                  "max": 12637701,
+                  "p95": 2654401
+                },
+                "cognition_tick_nanos": {
+                  "mean": 266872,
+                  "max": 440000,
+                  "p95": 402899
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868604,
+                "serialization_nanos": 10120900,
+                "process_heap_used_bytes": 1122237472
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "LONG_TERM",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 2106462,
+                  "max": 11681200,
+                  "p95": 3522999
+                },
+                "cognition_tick_nanos": {
+                  "mean": 241314,
+                  "max": 558499,
+                  "p95": 387500
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868603,
+                "serialization_nanos": 10699900,
+                "process_heap_used_bytes": 1152291904
+              },
+              {
+                "sophistication": "EXTREME",
+                "retention": "LIFETIME",
+                "sample_ticks": 40,
+                "decision_budget": 4,
+                "max_decisions": 4,
+                "max_deferred": 12,
+                "served_bodies": 16,
+                "max_first_service_ticks": 3,
+                "server_tick_nanos": {
+                  "mean": 1885677,
+                  "max": 13282301,
+                  "p95": 2900200
+                },
+                "cognition_tick_nanos": {
+                  "mean": 239232,
+                  "max": 601701,
+                  "p95": 475900
+                },
+                "stored_identities": 2048,
+                "encoded_mind_bytes": 749568,
+                "native_nbt_bytes": 868602,
+                "serialization_nanos": 9983600,
+                "process_heap_used_bytes": 1180032016
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "shared_progression_coverage": {
+    "schema": 1,
+    "status": "pass",
+    "scope": "controlled native components; no natural journey or rendered acceptance",
+    "profiles": {
+      "full": {
+        "status": "pass",
+        "expected": 23,
+        "passed": 23,
+        "methods": [
+          "checkednativemanapaysactualquotesateverycheckpoint",
+          "checkednativemanaquarantinesmalformedresolvedstatswithoutrewritingthem",
+          "checkednativemanarejectsoverflowandnegativefreecast",
+          "independentnpcprojectionkeepsoriginalearnedrecord",
+          "nativelevelbatchkeepswideawardacrosstwocommits",
+          "nativelevelbatchpassesmillionandoverflowboundary",
+          "nativelevelbatchpreservesexactrewards",
+          "nativelevelbatchrejectsunrepresentablerewards",
+          "nativelevelbatchretainsbankacrosscapchanges",
+          "projectednativeattributesretainrawandequipmentowners",
+          "projectednativemanasharesbasisandregenwithoutrewritingstats",
+          "sharedprogressionnativearmorstillsuppressesactualregeneration",
+          "sharedprogressionnativeattributemodifiersandenchantmentremainseparate",
+          "sharedprogressionnativecheckpointspreserveawardsandxphud",
+          "sharedprogressionnativecuriospaysrealchargewithoutcreatingregeneration",
+          "sharedprogressionnativeequipmentandeffectsremainnativeatallcheckpoints",
+          "sharedprogressionnativeequipmentandreservoirapplyexactlyonce",
+          "sharedprogressionnativemalformedequippedstatscannotthrowbeforeadmission",
+          "sharedprogressionnativemaximumrefreshneverrefillsmana",
+          "sharedprogressionruntimematchesadoptednativeworldafterrestart",
+          "sharedprogressionsavedpolicykeepslegacyandquarantinesfutureversions",
+          "sharedprogressionwirecarriesonlyknownpolicyversions",
+          "widenativeperceptioninvestmentconservespointsanddisabledrule"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": []
+      },
+      "without_optional_society": {
+        "status": "pass",
+        "expected": 23,
+        "passed": 23,
+        "methods": [
+          "checkednativemanapaysactualquotesateverycheckpoint",
+          "checkednativemanaquarantinesmalformedresolvedstatswithoutrewritingthem",
+          "checkednativemanarejectsoverflowandnegativefreecast",
+          "independentnpcprojectionkeepsoriginalearnedrecord",
+          "nativelevelbatchkeepswideawardacrosstwocommits",
+          "nativelevelbatchpassesmillionandoverflowboundary",
+          "nativelevelbatchpreservesexactrewards",
+          "nativelevelbatchrejectsunrepresentablerewards",
+          "nativelevelbatchretainsbankacrosscapchanges",
+          "projectednativeattributesretainrawandequipmentowners",
+          "projectednativemanasharesbasisandregenwithoutrewritingstats",
+          "sharedprogressionnativearmorstillsuppressesactualregeneration",
+          "sharedprogressionnativeattributemodifiersandenchantmentremainseparate",
+          "sharedprogressionnativecheckpointspreserveawardsandxphud",
+          "sharedprogressionnativecuriospaysrealchargewithoutcreatingregeneration",
+          "sharedprogressionnativeequipmentandeffectsremainnativeatallcheckpoints",
+          "sharedprogressionnativeequipmentandreservoirapplyexactlyonce",
+          "sharedprogressionnativemalformedequippedstatscannotthrowbeforeadmission",
+          "sharedprogressionnativemaximumrefreshneverrefillsmana",
+          "sharedprogressionruntimematchesadoptednativeworldafterrestart",
+          "sharedprogressionsavedpolicykeepslegacyandquarantinesfutureversions",
+          "sharedprogressionwirecarriesonlyknownpolicyversions",
+          "widenativeperceptioninvestmentconservespointsanddisabledrule"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": []
+      }
+    }
+  },
+  "client_visuals": "not_tested_in_this_job",
+  "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
+  "family_coverage": {
+    "status": "pass",
+    "families": 74,
+    "player_abilities": 336,
+    "player_native_qualification_denied": 5,
+    "npc_abilities": 294,
+    "npc_authority_denied": 16,
+    "npc_only_capabilities": 2
+  },
+  "family_coverage_without_society": {
+    "status": "pass",
+    "families": 74,
+    "player_abilities": 336,
+    "player_native_qualification_denied": 5,
+    "npc_only_capabilities": 2,
+    "mode": "without_optional_society"
+  },
+  "population_benchmark": {
+    "schema": 1,
+    "fixture": "native_phase3_population",
+    "loaded_hunters": 48,
+    "hostile_limit": 24,
+    "offscreen_profiles": 1024,
+    "native_registered_rank": "B",
+    "native_mastery_level": 61,
+    "warmup_ticks": 372,
+    "minimum_warmup_ticks": 120,
+    "warmup_waits_for_bounded_reconciliation": true,
+    "active_ticks": 1200,
+    "sampled_active_ticks": 1200,
+    "warmup_ms": {
+      "p50": 3.5622,
+      "p95": 7.807901,
+      "max": 41.9672
+    },
+    "active_ms": {
+      "p50": 17.561599,
+      "p95": 31.336001,
+      "max": 715.266899
+    },
+    "native_daily_cycle_ms": 95.2158,
+    "native_daily_cycle_budgeted": false,
+    "max_offscreen_enrollments_per_tick": 32,
+    "country_profile_budget_per_tick": 16,
+    "max_country_registrations_per_tick": 16,
+    "offscreen_country_citizens": 1024,
+    "loaded_country_citizens": 48,
+    "loaded_uuid_and_country_location_proofs": 48,
+    "loaded_fixture_country": 15,
+    "duplicate_country_identities": 0,
+    "loaded_min": 48,
+    "loaded_max": 48,
+    "hostile_replacements": 34,
+    "native_guard_credits": 47,
+    "observed_custom_cooldown_advances": {
+      "sans": 51,
+      "lightning": 39,
+      "spirit_arsenal": 45,
+      "kinetic": 26
+    },
+    "peak_constructs": 17,
+    "peak_effects": 24,
+    "peak_runtime": 21,
+    "arena_preloaded_chunks": 25,
+    "additional_forced_chunks": 0,
+    "duplicate_presence_identities": 0,
+    "unearned_offscreen_outcomes": 0,
+    "npc_resource_refills": 0,
+    "fabricated_guard_charge": false,
+    "phase8": {
+      "schema": 1,
+      "source_commit": "c0b93c9ac085352eca15984a578e455080bfb8f7",
+      "run_id": "3de794ef-934d-4f45-a64c-6eec3389aa19",
+      "started_epoch_ms": 1796868813980,
+      "measured_epoch_ms": 1796868839616,
+      "measured_game_time": 312141,
+      "window_capacity": 256,
+      "phase_soft_budget_nanos": 1000000,
+      "regional": {
+        "latest": {
+          "gameTime": 312140,
+          "mode": "NATIVE_SOCIETY",
+          "status": "RUNNING",
+          "sweepStarted": false,
+          "profilesProcessed": 16,
+          "profilesRemaining": 432,
+          "citizensProcessed": 16,
+          "citizensRemaining": 3372,
+          "citizenCount": 4045,
+          "observedCycle": 16,
+          "completedCycle": 15,
+          "workCycle": 16,
+          "sweepSetupNanos": 0,
+          "reconciliationNanos": 29500,
+          "countryAdvanceNanos": 13300,
+          "totalNanos": 43900
+        },
+        "totalSamples": 312140,
+        "reconciliationWorkSamples": 277257,
+        "countryAdvanceWorkSamples": 2610,
+        "reconciliationSoftOverruns": 79,
+        "countryAdvanceSoftOverruns": 15,
+        "sweepSetup": {
+          "samples": 256,
+          "p50Nanos": 1076000,
+          "p95Nanos": 1537001,
+          "maxNanos": 1785700,
+          "meanNanos": 1116928.140625
+        },
+        "reconciliation": {
+          "samples": 256,
+          "p50Nanos": 21400,
+          "p95Nanos": 34800,
+          "maxNanos": 164700,
+          "meanNanos": 23156.2578125
+        },
+        "countryAdvance": {
+          "samples": 256,
+          "p50Nanos": 200,
+          "p95Nanos": 14200,
+          "maxNanos": 1276400,
+          "meanNanos": 7370.30078125
+        },
+        "total": {
+          "samples": 256,
+          "p50Nanos": 24201,
+          "p95Nanos": 46900,
+          "maxNanos": 1492701,
+          "meanNanos": 37673.41015625
+        }
+      },
+      "latest_cycle_lag": 1,
+      "regional_window_scope": "server_process_recent_executions",
+      "independent_phase_windows": true,
+      "regional_total_includes_native_daily_cycle": false,
+      "regional_total_includes_player_registration": false,
+      "country_advance_includes_opening_day_sort": true,
+      "runtime": {
+        "os_name": "Windows 11",
+        "java_version": "21.0.7",
+        "logical_processors": 16,
+        "os_arch": "amd64",
+        "max_heap_bytes": 17163091968,
+        "vm_name": "OpenJDK 64-Bit Server VM"
+      }
+    }
+  },
+  "phase8_simulation": {
+    "schema": 1,
+    "status": "unverified",
+    "error": "Unexpected warmup_ticks",
+    "whole_world_acceptance": false
+  }
+}
+

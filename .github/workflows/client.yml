@@ -42,6 +42,7 @@ jobs:
       - name: Require current successful client evidence
         run: |
           python tools/verify_client_smoke.py
+          python tools/verify_shared_progression_client.py
           python tools/verify_integration_diagnostics.py
       - name: Assemble indexed optional visual ZIP collection
         run: |

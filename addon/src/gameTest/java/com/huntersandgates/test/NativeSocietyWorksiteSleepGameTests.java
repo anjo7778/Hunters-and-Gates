@@ -57,10 +57,11 @@ public final class NativeSocietyWorksiteSleepGameTests {
 
     private enum Mode { WORKER, OTHER_CIVILIAN, UNMANAGED_BODY, OTHER_BED, COMMISSIONED }
     private static final class ObservedVillager extends Villager {
+        final Probe probe;
         int sleepCalls,successfulSleeps; BlockPos entered; Vec3 beforeEntry,afterEntry; boolean nativeSleeping;
-        ObservedVillager(ServerLevel level){super(EntityType.VILLAGER,level);}
+        ObservedVillager(ServerLevel level,Probe probe){super(EntityType.VILLAGER,level);this.probe=probe;}
         @Override public void startSleeping(BlockPos position){
-            sleepCalls++;entered=position.immutable();beforeEntry=position();
+            sleepCalls++;probe.observeAdmission(this,position);entered=position.immutable();beforeEntry=position();
             super.startSleeping(position);
             afterEntry=position();nativeSleeping=isSleeping()&&getSleepingPos().filter(position::equals).isPresent();
             if(nativeSleeping)successfulSleeps++;
@@ -70,7 +71,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
         final GameTestHelper h;final Mode mode;final NativeSocietyCityLifeGameTests.Fixture original;
         final ServerLevel level;final CityLifeState state;final Set<Long> chunks=new LinkedHashSet<>(),forced=new LinkedHashSet<>();
         final Map<BlockPos,BlockState> before=new LinkedHashMap<>(),authored=new LinkedHashMap<>();
-        final List<Map<String,Object>> frames=new ArrayList<>();final long setupStarted=System.nanoTime();
+        final List<Map<String,Object>> frames=new ArrayList<>(),admissions=new ArrayList<>();final long setupStarted=System.nanoTime();
         InfrastructurePlan.Facility target,source;DevelopmentProject project;Civilian worker,person;Business company;
         BarrelBlockEntity stock;BlockPos bed;CityResidenceActivity.Assignment positiveHome;ObservedVillager body;TestHunters observer;Vec3 previous;boolean closed,passed,directDenied,homeRetired;
         final long originalDay;boolean declaredNight;
@@ -104,7 +105,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
                 int purchases=0;for(var civilian:state.civilians())if(purchases<16&&state.purchaseNecessities(civilian.id(),"f/0/0/supermarket/0",2))purchases++;
                 h.assertTrue(purchases==16,"Sixteen actual purchases fund the original declared prior-shop demand");
                 worker=state.civilians().stream().filter(c->c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED&&c.workplace().isEmpty())
-                        .filter(c->mode!=Mode.OTHER_BED||CityResidenceActivity.assignment(level,state,c).isPresent()).findFirst().orElseThrow();
+                        .filter(c->(mode!=Mode.OTHER_BED&&mode!=Mode.COMMISSIONED)||CityResidenceActivity.assignment(level,state,c).isPresent()).findFirst().orElseThrow();
                 h.assertTrue(state.employ(worker.id(),source.id()),"The original public supplier employs an existing engineer");
                 field(worker,"routine",Routine.WORKING);field(worker,"location",source.id());field(worker,"lastRoutineSlot",level.getGameTime()/6000);
                 company=state.business(source.id());stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
@@ -134,10 +135,10 @@ public final class NativeSocietyWorksiteSleepGameTests {
                     h.assertTrue(state.employ(person.id(),source.id()),"A different existing engineer owns its independent native HOME control");
                     field(person,"routine",Routine.WORKING);field(person,"location",source.id());
                 }
-                if(mode==Mode.COMMISSIONED){
-                    person=state.civilians().stream().filter(c->c.home().equals(target.id()))
-                            .filter(c->CityResidenceActivity.assignment(level,state,c).isPresent()).findFirst().orElseThrow();
-                }
+                // Commissioning settles the deed, but deliberately leaves the
+                // applicant in its original household until actual move-in.
+                // This local admission component keeps that existing HOME;
+                // the full housing journey separately proves new-home use.
                 if(mode!=Mode.WORKER&&mode!=Mode.UNMANAGED_BODY){
                     // PR326's household owner is authoritative over native
                     // sleep. Positive controls use this actual person's own
@@ -145,9 +146,8 @@ public final class NativeSocietyWorksiteSleepGameTests {
                     // engineer's arbitrary discovered worksite HOME.
                     field(person,"routine",Routine.HOME);field(person,"location",person.home());
                     positiveHome=CityResidenceActivity.assignment(level,state,person).orElseThrow();bed=positiveHome.bed();
-                    h.assertTrue(mode==Mode.COMMISSIONED?positiveHome.facility().id().equals(target.id())
-                                    :!positiveHome.facility().id().equals(target.id()),
-                            "The existing household owner selects the commissioned house or an independent original home");
+                    h.assertTrue(!positiveHome.facility().id().equals(target.id()),
+                            "A paid or commissioned worksite cannot replace the civilian's original assigned HOME before actual move-in");
                 }
                 var chunk=new ChunkPos(bed);for(int cx=chunk.x-1;cx<=chunk.x+1;cx++)for(int cz=chunk.z-1;cz<=chunk.z+1;cz++){
                     level.getChunk(cx,cz);long key=ChunkPos.asLong(cx,cz);chunks.add(key);
@@ -180,7 +180,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
             if(closed)return;
             if(body==null){
                 if(positiveHome!=null){level.setDayTime(18_000);declaredNight=true;}
-                body=new ObservedVillager(level);body.setUUID(mode==Mode.UNMANAGED_BODY?UUID.randomUUID():person.id());body.setPersistenceRequired();
+                body=new ObservedVillager(level,this);body.setUUID(mode==Mode.UNMANAGED_BODY?UUID.randomUUID():person.id());body.setPersistenceRequired();
                 if(mode!=Mode.UNMANAGED_BODY)body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
                 var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,Entity.class);safe.setAccessible(true);BlockPos feet=null;
                 for(var candidate:List.of(bed.east(),bed.west(),bed.south(),bed.north().east(),bed.north().west()))
@@ -245,6 +245,30 @@ public final class NativeSocietyWorksiteSleepGameTests {
             passed=true;close();h.succeed();
         }
         void put(BlockPos point,BlockState value){before.putIfAbsent(point.immutable(),level.getBlockState(point));authored.put(point.immutable(),value);level.setBlock(point,value,18);}
+        void observeAdmission(ObservedVillager actor,BlockPos requested){
+            if(admissions.size()>=8)return;
+            var row=new LinkedHashMap<String,Object>();admissions.add(row);
+            row.put("tick",level.getGameTime());row.put("day_time",level.getDayTime());row.put("requested_bed",requested.toString());
+            row.put("on_ground",actor.onGround());row.put("position",List.of(actor.getX(),actor.getY(),actor.getZ()));
+            row.put("routine",person.routine().name());row.put("home",person.home());row.put("location",person.location());
+            row.put("destination",person.destination());row.put("trip",String.valueOf(person.trip()));
+            row.put("canonical",level.getEntity(actor.getUUID())==actor&&state.civilian(actor.getUUID())==person);
+            row.put("hurt_memory",actor.getBrain().hasMemoryValue(MemoryModuleType.HURT_BY));
+            row.put("hostile_memory",actor.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE));
+            var assigned=CityResidenceActivity.assignment(level,state,person).orElse(null);
+            row.put("assigned_bed",assigned==null?"":assigned.bed().toString());
+            if(assigned==null)return;
+            try{
+                var real=CityResidenceActivity.class.getDeclaredMethod("realBed",ServerLevel.class,CityResidenceActivity.Assignment.class);real.setAccessible(true);
+                var stand=CityResidenceActivity.class.getDeclaredMethod("standing",ServerLevel.class,CityResidenceActivity.Assignment.class,Entity.class);stand.setAccessible(true);
+                var ready=CityResidenceActivity.class.getDeclaredMethod("readyToSleep",ServerLevel.class,CityResidenceActivity.Assignment.class,Villager.class,BlockPos.class);ready.setAccessible(true);
+                var settled=CityResidenceActivity.class.getDeclaredMethod("settled",Civilian.class);settled.setAccessible(true);
+                var point=(BlockPos)stand.invoke(null,level,assigned,actor);
+                row.put("settled",settled.invoke(null,person));row.put("real_bed",real.invoke(null,level,assigned));
+                row.put("standing",String.valueOf(point));row.put("ready_to_sleep",ready.invoke(null,level,assigned,actor,point));
+                row.put("actual_bed",level.getBlockState(assigned.bed()).toString());
+            }catch(ReflectiveOperationException failure){row.put("observation_error",failure.toString());}
+        }
         void observe(String stage){
             if(frames.size()>=101||body==null)return;var frame=new LinkedHashMap<String,Object>();
             frame.put("stage",stage);frame.put("tick",level.getGameTime());frame.put("entity_tick",body.tickCount);frame.put("position",List.of(body.getX(),body.getY(),body.getZ()));
@@ -257,7 +281,7 @@ public final class NativeSocietyWorksiteSleepGameTests {
             try{
                 var proof=new LinkedHashMap<String,Object>();proof.put("passed",passed);proof.put("mode",mode.name());proof.put("direct_native_admission_denied",directDenied);proof.put("original_home_retired",homeRetired);
                 proof.put("scope","Declared finite native prefixes and native HOME/REST behavior inputs; actual owned POI reservation, native sleep admission and normal AI ticks only. Household positives declare one initial night; no game-time advancement, construction journey or restart claim.");
-                proof.put("declared_initial_night",declaredNight);proof.put("original_fixture_day",originalDay);
+                proof.put("native_admission_observations",admissions);proof.put("declared_initial_night",declaredNight);proof.put("original_fixture_day",originalDay);
                 proof.put("frames",frames);proof.put("diagnostic",diagnostic());
                 var file=level.getServer().getWorldPath(LevelResource.ROOT).resolve("development-journey-evidence/worksite-sleep-"+mode.name().toLowerCase(Locale.ROOT)+".json");
                 Files.createDirectories(file.getParent());Files.writeString(file,new GsonBuilder().setPrettyPrinting().create().toJson(proof));

@@ -251,7 +251,7 @@ jobs:
           retention-days: 14
 
   material-controls:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.material_controls && !inputs.scene_diagnostic && !inputs.natural_deposits }}
+    if: ${{ !inputs.scene_diagnostic && !inputs.natural_deposits }}
     needs: regression-controls
     uses: ./.github/workflows/native-natural-materials.yml
 

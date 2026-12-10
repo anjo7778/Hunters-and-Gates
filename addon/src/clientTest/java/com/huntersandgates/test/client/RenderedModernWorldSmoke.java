@@ -107,6 +107,8 @@ public final class RenderedModernWorldSmoke {
     private boolean activeTick,finished,creating,reloading,captureGui,stepNeedsStart;
     private String folder=WORLD,captureName;
     private BooleanSupplier captureReady;
+    private java.util.concurrent.CompletableFuture<Map<String,Object>> charterTicketImage;
+    private String capturedCharterTicket;
     private boolean captureFacility;
     private UUID playerId;
     private InfrastructurePlan infrastructure;
@@ -344,6 +346,7 @@ public final class RenderedModernWorldSmoke {
         serverAwait("explore the saved property through ordinary chunk requests",this::explore);
         serverAwait("compare actual property blocks after reopen",p->verifyFacility(p,FacilityKind.PENTHOUSE));
         openTerminal(FacilityKind.PENTHOUSE);capture("reopened_property",true);action("close reopened terminal",()->click("Close"));
+        waitFor("the actual captured charter ticket PNG and hash are complete",this::finishCharterTicketImage);
         action("finish with normal world shutdown",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
     }
@@ -512,7 +515,7 @@ public final class RenderedModernWorldSmoke {
     private void capture(String name,boolean gui,BooleanSupplier ready){capture(name,gui,ready,false);}
     private void capture(String name,boolean gui,BooleanSupplier ready,boolean facility){
         action("request "+name+" screenshot",()->{captureName=name;captureGui=gui;captureReady=ready;captureFacility=facility;capturePolls=0;captureObservationAt=0;captureAfter=(gui?frames:worldFrames)+(gui?3:20);mc.options.hideGui=!gui;});
-        waitFor(name+" screenshot captured",()->screenshots.containsKey(name));
+        waitFor(name+" screenshot captured",()->screenshots.containsKey(name)||name.equals(capturedCharterTicket));
     }
     private void receipt(String name,Map<String,Object> values){
         check(journeyEvidence.putIfAbsent(name,Map.copyOf(values))==null,"Duplicate journey evidence receipt: "+name);
@@ -535,12 +538,17 @@ public final class RenderedModernWorldSmoke {
                     privateAircraftJourneys!=null&&privateAircraftJourneys.controlsActive(),mc.screen==null?"none":mc.screen.getClass().getSimpleName());
         }
         if(!ready)return;
-        try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+        NativeImage image=null;boolean handedToWriter=false;
+        boolean deferTicket="private_charter_ticket".equals(captureName);
+        try{
+            long readbackStarted=System.nanoTime();
+            image=Screenshot.takeScreenshot(mc.getMainRenderTarget());
+            long readbackNanos=System.nanoTime()-readbackStarted;
             Set<Integer> colors=new HashSet<>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
             Files.createDirectories(output);String name=captureName;Path file=output.resolve(name+".png");
             // Keep the original failing framebuffer; rejection must not discard its evidence.
-            image.writeToFile(file);
-            Map<String,Object> record=new LinkedHashMap<>();record.put("filename",file.getFileName().toString());record.put("width",image.getWidth());record.put("height",image.getHeight());record.put("sampled_colors",colors.size());record.put("world_frame",worldFrames);record.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
+            if(!deferTicket)image.writeToFile(file);
+            Map<String,Object> record=new LinkedHashMap<>();record.put("filename",file.getFileName().toString());record.put("width",image.getWidth());record.put("height",image.getHeight());record.put("sampled_colors",colors.size());record.put("world_frame",worldFrames);if(!deferTicket)record.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
             record.put("view",captureGui?mc.screen.getClass().getSimpleName():captureFacility?"unmodified generated facility":"native gameplay");if(captureFacility&&observed!=null)record.put("facility",observed.id());if(mc.screen instanceof CityTerminalScreen s){record.put("section",s.snapshot().section().name());record.put("message",s.snapshot().message());record.put("gold",s.snapshot().gold());}
             if(name.equals("creation")&&mc.screen instanceof CountryScreen s){
                 record.put("screen","huntersgates_countries");record.put("page","CREATION");
@@ -556,13 +564,52 @@ public final class RenderedModernWorldSmoke {
             check(image.getWidth()>=960&&image.getHeight()>=540
                             &&(creation?CityFramebufferDetail.hasDashboardDetail(image):colors.size()>32),
                     "Framebuffer lacks the expected real rendered detail: "+name+", "+image.getWidth()+"x"+image.getHeight()+", sampled colors="+colors.size());
-            screenshots.put(name,Map.copyOf(record));captureName=null;captureDiagnostic=Map.of();
-        }catch(Throwable error){fail(error);}
+            if(deferTicket){
+                record.put("actual_frame_readback_nanos",readbackNanos);
+                record.put("metadata_frozen_before_boarding",true);
+                check(charterTicketImage==null&&capturedCharterTicket==null,"Only one immutable charter ticket image may be pending");
+                final NativeImage pixels=image;
+                final Map<String,Object> captured=Map.copyOf(record);
+                // Freeze the same actual framebuffer and metadata before walking.
+                // The worker sees no live Minecraft objects, camera or world state.
+                charterTicketImage=java.util.concurrent.CompletableFuture.supplyAsync(()->{
+                    try(pixels){
+                        long encodingStarted=System.nanoTime();
+                        pixels.writeToFile(file);
+                        var encoded=new LinkedHashMap<>(captured);
+                        encoded.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
+                        encoded.put("png_and_hash_nanos",System.nanoTime()-encodingStarted);
+                        return Map.copyOf(encoded);
+                    }catch(Exception failure){throw new java.util.concurrent.CompletionException(failure);}
+                },task->Thread.ofPlatform().daemon().name("HG charter ticket PNG").start(task));
+                handedToWriter=true;capturedCharterTicket=name;
+            }else screenshots.put(name,Map.copyOf(record));
+            captureName=null;captureDiagnostic=Map.of();
+        }catch(Throwable error){
+            if(deferTicket&&image!=null&&!handedToWriter&&captureName!=null){
+                try{Files.createDirectories(output);image.writeToFile(output.resolve(captureName+".png"));}
+                catch(Throwable retentionFailure){error.addSuppressed(retentionFailure);}
+            }
+            fail(error);
+        }finally{if(image!=null&&!handedToWriter)image.close();}
+    }
+    /** One immutable paid-ticket framebuffer may encode off the client thread.
+     * Only completed original PNG bytes and their hash enter final evidence. */
+    private boolean finishCharterTicketImage(){
+        if(charterTicketImage==null)return true;
+        if(!charterTicketImage.isDone())return false;
+        var encoded=charterTicketImage.join();
+        check(capturedCharterTicket!=null&&encoded.get("filename").equals(capturedCharterTicket+".png"),
+                "Deferred charter frame identity changed");
+        screenshots.put(capturedCharterTicket,encoded);
+        charterTicketImage=null;capturedCharterTicket=null;
+        return true;
     }
     private void tick(ClientTickEvent.Post e){
         if(finished||!watchdog.active()||activeTick)return;activeTick=true;
         try{
             tick++;
+            finishCharterTicketImage();
             if(generationFailure!=null)throw new IllegalStateException("Modern generation-order load failed",generationFailure);
             if(System.nanoTime()-memorySampleAt>=15_000_000_000L){sampleMemory();report("running",null);}
             if(mc.screen!=null&&mc.screen.getClass().getName().equals("org.mtr.screen.BetaWarningScreen")){

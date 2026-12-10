@@ -83,7 +83,7 @@ def main() -> None:
     root = ROOT / "addon/build/residence-restart/runs" / str(uuid.uuid4()); root.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(manifest_path, root / "prepared-source.json"); shutil.copyfile(vm, root / "launch-vm-args.txt"); shutil.copyfile(program, root / "launch-program-args.txt")
     classpath = os.pathsep.join(config["classpath"]); require("\n" not in classpath and "\r" not in classpath, "Invalid native classpath newline")
-    cp = root / "launch-classpath-args.txt"; cp.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8")
+    cp = root / "launch-classpath-args.txt"; cp.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8", newline='\n')
     case = root / "native-case"; shutil.copytree(template, case, symlinks=False)
     run = str(uuid.uuid4()); (case / "residence-restart-run.marker").write_text(run + "\n", encoding="ascii")
     host = {"schema": 1, "status": "running", "run": run, "source": source, "source_mode": "exact_committed",

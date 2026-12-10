@@ -144,7 +144,7 @@ def main() -> None:
     classpath = os.pathsep.join(launch_config["classpath"])
     require("\n" not in classpath and "\r" not in classpath, "Invalid newline in Gradle classpath")
     classpath_file = run_root / "launch-classpath-args.txt"
-    classpath_file.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8")
+    classpath_file.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8", newline='\n')
     host = {"schema": 1, "status": "running", "source": source, "source_mode": source_mode,
             "prepared_manifest_sha256": manifest["sha256"], "selected_cuts": cuts,
             "started": datetime.now(timezone.utc).isoformat(), "cases": [], "java": str(java),

@@ -45,7 +45,7 @@ def pair():
                 "native_items": [] if held else [{"uuid": ITEM, "item": base["item"], "count": 1, "position": [326.7, 81.0, 326.6]}]}
     owners = {key: "a" * 64 for key in ("level.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat", "data/chunks.dat",
               "playerdata/" + PLAYER + ".dat", "region/r.0.0.mca", "entities/r.0.0.mca")}
-    common = {"schema": 1, "run": RUN, "world": "/isolated/native-world", "native_seed": 606, "tick_rate": 20,
+    common = {"schema": 1, "run": RUN, "world": str(Path("/isolated/native-world").resolve()), "native_seed": 606, "tick_rate": 20,
               "phase_tick_limit": PHASE_TICKS, "death_interval": DEATH_TICKS, "native_stop_returned": True,
               "original_records": records, "source_barrel_position": [328, 82, 328], "chunks": CHUNKS,
               "observer": PLAYER, "baseline": base, "society_file": "data/hunter_society.dat", "infrastructure_file": "data/huntersgates_infrastructure.dat",
@@ -154,7 +154,7 @@ def native_fixture(case: Path, row: dict, prior: bool, change=None):
     entities = [] if prior else [{"id": "minecraft:item", "UUID": uuid_tag(ITEM), "Item": {"id": base["item"], "count": 1}, "Pos": [326.7, 81.0, 326.6]}]
     write_region(root / "entities/r.0.0.mca", 20, 20, {"Position": Ints([20, 20]), "Entities": entities})
     case.mkdir(parents=True, exist_ok=True); (case / (row["stage"] + ".nbt")).write_bytes(gzip.compress(raw_nbt(witness)))
-    row["owner_sha256"] = {str(path.relative_to(root)): digest(path) for path in root.rglob("*") if path.is_file()}
+    row["owner_sha256"] = {path.relative_to(root).as_posix(): digest(path) for path in root.rglob("*") if path.is_file()}
     return root, witness
 
 

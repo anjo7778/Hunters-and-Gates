@@ -309,3 +309,40 @@ guard will prevent operating-system pointer capture on the disposable native
 desktop. It is excluded from the production addon and changes no world,
 movement, economy, native service or test outcome. The original rendered
 journey assertions, steps, real/native clocks and deadlines remain intact.
+
+
+## Qualified local components and Windows restart-host corrections
+
+Exact `0d6438ba62831a71b85108e6c7e8da5a96c44c7b` passes all 54 selected
+native cases, exits zero after normal saved shutdown, and retains all 11,717
+captured inputs unchanged. Elapsed657.844s; peak working set3,315,789,824 bytes,
+private commit3,336,998,912 bytes. The same source passes eight original broader
+construction/custody/cargo and unload controls, exit zero, unchanged inputs,
+148.563s, working set1,738,956,800 bytes/private commit1,760,047,104 bytes.
+The original strict reader controls pass12 functional+18 residence+13 original
+construction cases. An initial package-style invocation failed before those
+controls executed; corrected discovery and both original logs are retained.
+
+The first actual Windows residence pair on0d6438ba saves and stops both JVMs
+normally (119.875s checkpoint,80.734s resume), retains12 households/24 people,
+24 beds/12 barrels/1,000,000 gold and automatic sleeper retirement. The whole
+host nevertheless fails its final strict qualification: the original Python
+writer translated both classpath argument-file newlines to CRLF while its
+unchanged byte-exact reader requires LF. The original failed pair and raw file
+are preserved; no retained evidence is rewritten or relabeled. All five
+dedicated restart writers now request LF explicitly. Their escaping, argument
+content, readers, phase clocks and resource bounds are unchanged. A new native
+pair is required to qualify the corrected writer.
+
+The imported58 cargo-reader controls initially report47 passes,7 failures and
+4 errors on Windows. Nine failures/errors stem from synthetic owner keys using
+Windows separators while the receipt contract uses POSIX paths. Only fixture
+key serialization and its synthetic absolute-world path are made portable.
+Two other controls cannot create their real symlink inputs under this Windows
+token (WinError1314); those controls remain intact and must execute unchanged
+in Linux CI. No security setting, privilege, reader or rejection is bypassed.
+
+The native desktop probe passes: the child actually uses its separate
+HG_FUNCTIONAL desktop while the input desktop stays Default. No desktop
+switch or input was sent. Both canonical native and rendered profiles compile;
+full rendered gameplay is still pending. The prepared rendered heap is8192MiB.

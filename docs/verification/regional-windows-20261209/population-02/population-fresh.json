@@ -1,0 +1,2197 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "phase": "fresh",
+  "source": "fe43835fca9ede222357337a34507d63d7a01d8b",
+  "session": "710fc872-d188-48f4-a554-9202d75c26ea",
+  "process_id": 36096,
+  "observed_utc": "2026-12-09T23:55:35.709179500Z",
+  "fixture": "declared_beds_civic_stations_and_workstations_in_original_native_interiors; original_residents_and_normal_lifecycle; survival_observers; morning_solar_scene",
+  "chunks": [
+    [
+      71,
+      -54
+    ],
+    [
+      72,
+      -54
+    ],
+    [
+      73,
+      -54
+    ],
+    [
+      74,
+      -54
+    ],
+    [
+      75,
+      -54
+    ],
+    [
+      76,
+      -54
+    ],
+    [
+      77,
+      -54
+    ],
+    [
+      78,
+      -54
+    ],
+    [
+      79,
+      -54
+    ],
+    [
+      80,
+      -54
+    ],
+    [
+      81,
+      -54
+    ],
+    [
+      82,
+      -54
+    ],
+    [
+      83,
+      -54
+    ],
+    [
+      71,
+      -53
+    ],
+    [
+      72,
+      -53
+    ],
+    [
+      73,
+      -53
+    ],
+    [
+      74,
+      -53
+    ],
+    [
+      75,
+      -53
+    ],
+    [
+      76,
+      -53
+    ],
+    [
+      77,
+      -53
+    ],
+    [
+      78,
+      -53
+    ],
+    [
+      79,
+      -53
+    ],
+    [
+      80,
+      -53
+    ],
+    [
+      81,
+      -53
+    ],
+    [
+      82,
+      -53
+    ],
+    [
+      83,
+      -53
+    ],
+    [
+      71,
+      -52
+    ],
+    [
+      72,
+      -52
+    ],
+    [
+      73,
+      -52
+    ],
+    [
+      74,
+      -52
+    ],
+    [
+      75,
+      -52
+    ],
+    [
+      76,
+      -52
+    ],
+    [
+      77,
+      -52
+    ],
+    [
+      78,
+      -52
+    ],
+    [
+      79,
+      -52
+    ],
+    [
+      80,
+      -52
+    ],
+    [
+      81,
+      -52
+    ],
+    [
+      82,
+      -52
+    ],
+    [
+      83,
+      -52
+    ],
+    [
+      71,
+      -51
+    ],
+    [
+      72,
+      -51
+    ],
+    [
+      73,
+      -51
+    ],
+    [
+      74,
+      -51
+    ],
+    [
+      75,
+      -51
+    ],
+    [
+      76,
+      -51
+    ],
+    [
+      77,
+      -51
+    ],
+    [
+      78,
+      -51
+    ],
+    [
+      79,
+      -51
+    ],
+    [
+      80,
+      -51
+    ],
+    [
+      81,
+      -51
+    ],
+    [
+      82,
+      -51
+    ],
+    [
+      83,
+      -51
+    ],
+    [
+      71,
+      -50
+    ],
+    [
+      72,
+      -50
+    ],
+    [
+      73,
+      -50
+    ],
+    [
+      74,
+      -50
+    ],
+    [
+      75,
+      -50
+    ],
+    [
+      76,
+      -50
+    ],
+    [
+      77,
+      -50
+    ],
+    [
+      78,
+      -50
+    ],
+    [
+      79,
+      -50
+    ],
+    [
+      80,
+      -50
+    ],
+    [
+      81,
+      -50
+    ],
+    [
+      82,
+      -50
+    ],
+    [
+      83,
+      -50
+    ],
+    [
+      71,
+      -49
+    ],
+    [
+      72,
+      -49
+    ],
+    [
+      73,
+      -49
+    ],
+    [
+      74,
+      -49
+    ],
+    [
+      75,
+      -49
+    ],
+    [
+      76,
+      -49
+    ],
+    [
+      77,
+      -49
+    ],
+    [
+      78,
+      -49
+    ],
+    [
+      79,
+      -49
+    ],
+    [
+      80,
+      -49
+    ],
+    [
+      81,
+      -49
+    ],
+    [
+      82,
+      -49
+    ],
+    [
+      83,
+      -49
+    ],
+    [
+      71,
+      -48
+    ],
+    [
+      72,
+      -48
+    ],
+    [
+      73,
+      -48
+    ],
+    [
+      74,
+      -48
+    ],
+    [
+      75,
+      -48
+    ],
+    [
+      76,
+      -48
+    ],
+    [
+      77,
+      -48
+    ],
+    [
+      78,
+      -48
+    ],
+    [
+      79,
+      -48
+    ],
+    [
+      80,
+      -48
+    ],
+    [
+      81,
+      -48
+    ],
+    [
+      82,
+      -48
+    ],
+    [
+      83,
+      -48
+    ],
+    [
+      71,
+      -47
+    ],
+    [
+      72,
+      -47
+    ],
+    [
+      73,
+      -47
+    ],
+    [
+      74,
+      -47
+    ],
+    [
+      75,
+      -47
+    ],
+    [
+      76,
+      -47
+    ],
+    [
+      77,
+      -47
+    ],
+    [
+      78,
+      -47
+    ],
+    [
+      79,
+      -47
+    ],
+    [
+      80,
+      -47
+    ],
+    [
+      81,
+      -47
+    ],
+    [
+      82,
+      -47
+    ],
+    [
+      83,
+      -47
+    ],
+    [
+      71,
+      -46
+    ],
+    [
+      72,
+      -46
+    ],
+    [
+      73,
+      -46
+    ],
+    [
+      74,
+      -46
+    ],
+    [
+      75,
+      -46
+    ],
+    [
+      76,
+      -46
+    ],
+    [
+      77,
+      -46
+    ],
+    [
+      78,
+      -46
+    ],
+    [
+      79,
+      -46
+    ],
+    [
+      80,
+      -46
+    ],
+    [
+      81,
+      -46
+    ],
+    [
+      82,
+      -46
+    ],
+    [
+      83,
+      -46
+    ],
+    [
+      71,
+      -45
+    ],
+    [
+      72,
+      -45
+    ],
+    [
+      73,
+      -45
+    ],
+    [
+      74,
+      -45
+    ],
+    [
+      75,
+      -45
+    ],
+    [
+      76,
+      -45
+    ],
+    [
+      77,
+      -45
+    ],
+    [
+      78,
+      -45
+    ],
+    [
+      79,
+      -45
+    ],
+    [
+      80,
+      -45
+    ],
+    [
+      81,
+      -45
+    ],
+    [
+      82,
+      -45
+    ],
+    [
+      83,
+      -45
+    ],
+    [
+      71,
+      -44
+    ],
+    [
+      72,
+      -44
+    ],
+    [
+      73,
+      -44
+    ],
+    [
+      74,
+      -44
+    ],
+    [
+      75,
+      -44
+    ],
+    [
+      76,
+      -44
+    ],
+    [
+      77,
+      -44
+    ],
+    [
+      78,
+      -44
+    ],
+    [
+      79,
+      -44
+    ],
+    [
+      80,
+      -44
+    ],
+    [
+      81,
+      -44
+    ],
+    [
+      82,
+      -44
+    ],
+    [
+      83,
+      -44
+    ]
+  ],
+  "native_metadata": [
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        74,
+        -45
+      ],
+      "street_level": 64,
+      "interior": "School",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        75,
+        -46
+      ],
+      "street_level": 64,
+      "interior": "City hall",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        75,
+        -45
+      ],
+      "street_level": 64,
+      "interior": "School",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        74,
+        -47
+      ],
+      "street_level": 64,
+      "interior": "Courthouse",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        74,
+        -44
+      ],
+      "street_level": 64,
+      "interior": "Courthouse",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        75,
+        -47
+      ],
+      "street_level": 64,
+      "interior": "School",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        73,
+        -47
+      ],
+      "street_level": 64,
+      "interior": "City hall",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        78,
+        -46
+      ],
+      "street_level": 64,
+      "interior": "School",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        78,
+        -45
+      ],
+      "street_level": 64,
+      "interior": "City hall",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        78,
+        -47
+      ],
+      "street_level": 64,
+      "interior": "City hall",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        74,
+        -50
+      ],
+      "street_level": 64,
+      "interior": "Courthouse",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        79,
+        -45
+      ],
+      "street_level": 64,
+      "interior": "Courthouse",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.38999998569488525,
+      "road": false,
+      "schematic": "",
+      "context": "MunicipalContext",
+      "family": "MUNICIPAL",
+      "chunk": [
+        73,
+        -50
+      ],
+      "street_level": 64,
+      "interior": "City hall",
+      "type": "GovernmentBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        80,
+        -46
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        80,
+        -45
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        73,
+        -51
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        76,
+        -51
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        80,
+        -47
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        80,
+        -44
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        75,
+        -52
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        80,
+        -42
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        81,
+        -46
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        81,
+        -45
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        73,
+        -52
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        81,
+        -47
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        81,
+        -44
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        80,
+        -41
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.10999999940395355,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        81,
+        -42
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        75,
+        -53
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        73,
+        -53
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        79,
+        -52
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        75,
+        -54
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        72,
+        -54
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        76,
+        -55
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        79,
+        -54
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        78,
+        -55
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        76,
+        -56
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        78,
+        -56
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        76,
+        -57
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        78,
+        -57
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.6200000047683716,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        79,
+        -57
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.75,
+      "road": false,
+      "schematic": "",
+      "context": "LowriseContext",
+      "family": "LOWRISE",
+      "chunk": [
+        159,
+        -37
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        163,
+        -37
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        163,
+        -36
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        163,
+        -35
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        163,
+        -34
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        163,
+        -32
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        164,
+        -36
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        164,
+        -35
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        164,
+        -34
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        164,
+        -32
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        165,
+        -36
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        165,
+        -35
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        165,
+        -34
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        166,
+        -36
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        166,
+        -35
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        166,
+        -34
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.8500000238418579,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        167,
+        -44
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.9100000262260437,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        166,
+        -29
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.9100000262260437,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        166,
+        -28
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.8500000238418579,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        168,
+        -43
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.8500000238418579,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        168,
+        -42
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        168,
+        -35
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        168,
+        -34
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.9100000262260437,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        168,
+        -29
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        169,
+        -35
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.9100000262260437,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        168,
+        -28
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.05999999865889549,
+      "road": false,
+      "schematic": "",
+      "context": "HighriseContext",
+      "family": "HIGHRISE",
+      "chunk": [
+        169,
+        -34
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "StoreBuildingLot"
+    },
+    {
+      "nature": 0.9100000262260437,
+      "road": false,
+      "schematic": "",
+      "context": "FarmContext",
+      "family": "FARM",
+      "chunk": [
+        170,
+        -44
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    },
+    {
+      "nature": 0.7300000190734863,
+      "road": false,
+      "schematic": "",
+      "context": "NeighborhoodContext",
+      "family": "NEIGHBORHOOD",
+      "chunk": [
+        170,
+        -37
+      ],
+      "street_level": 64,
+      "interior": "",
+      "type": "HouseLot"
+    }
+  ],
+  "declared_furniture": [],
+  "checks": [
+    "cold_home_and_police_observation_requested_no_chunks",
+    "bounded_original_metadata_selected_real_house_store_and_eligible_government"
+  ],
+  "walks": [],
+  "metadata_search": [
+    {
+      "stage": "original_nearest_city",
+      "radius": 4096,
+      "position": [
+        -592,
+        70,
+        784
+      ],
+      "budget_ms": 120000
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -2,
+        -2
+      ],
+      "known": true,
+      "refusals": "(-2848, -2624) x2 water 57%; (-2384, -2992) x2 water 100%; (-3728, -3264) x2 water 31%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -2,
+        -1
+      ],
+      "known": true,
+      "refusals": "(-2864, -576) x2 too high (y 77); ",
+      "centre": [
+        -2544,
+        -1312
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 65,
+      "water": 0.14285714285714285,
+      "near": 0.9387755102040817,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -2,
+        0
+      ],
+      "known": true,
+      "refusals": "(-3520, 656) x2 too high (y 81); (-3168, 1504) x2 too rough (53% near y 75); (-2544, 800) x2 too high (y 111); "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -2,
+        1
+      ],
+      "known": true,
+      "refusals": "(-2928, 3760) x2 water 39%; ",
+      "centre": [
+        -3712,
+        3552
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 66,
+      "water": 0.16326530612244897,
+      "near": 0.9183673469387755,
+      "inside_discovery_radius": false
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -2,
+        2
+      ],
+      "known": true,
+      "refusals": "",
+      "centre": [
+        -2448,
+        5792
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 65,
+      "water": 0.20408163265306123,
+      "near": 0.9795918367346939,
+      "inside_discovery_radius": false
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -1,
+        -2
+      ],
+      "known": true,
+      "refusals": "(-624, -2512) x2 water 100%; (-816, -3344) x2 water 31%; (-1024, -3216) x2 water 27%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -1,
+        -1
+      ],
+      "known": true,
+      "refusals": "",
+      "centre": [
+        -1536,
+        -496
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 67,
+      "water": 0.04081632653061224,
+      "near": 0.8571428571428571,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -1,
+        0
+      ],
+      "known": true,
+      "refusals": "(-432, 512) x2 water 55%; (-432, 1472) x2 water 100%; ",
+      "centre": [
+        -592,
+        784
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 69,
+      "water": 0.1836734693877551,
+      "near": 0.9387755102040817,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -1,
+        1
+      ],
+      "known": true,
+      "refusals": "(-1408, 2864) x2 water 51%; (-1600, 2480) x2 too rough (53% near y 74); (-1344, 2416) x2 water 82%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        -1,
+        2
+      ],
+      "known": true,
+      "refusals": "(-1488, 5584) x2 water 100%; (-496, 4960) x2 water 80%; (-1488, 5440) x2 water 100%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        0,
+        -2
+      ],
+      "known": true,
+      "refusals": "",
+      "centre": [
+        1232,
+        -3728
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 68,
+      "water": 0.02040816326530612,
+      "near": 0.9183673469387755,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        0,
+        -1
+      ],
+      "known": true,
+      "refusals": "(688, -1488) x2 water 47%; ",
+      "centre": [
+        1296,
+        -784
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 64,
+      "water": 0.20408163265306123,
+      "near": 1.0,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        0,
+        0
+      ],
+      "known": true,
+      "refusals": "",
+      "centre": [
+        1232,
+        1152
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 71,
+      "water": 0.061224489795918366,
+      "near": 0.9387755102040817,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        0,
+        1
+      ],
+      "known": true,
+      "refusals": "",
+      "centre": [
+        624,
+        3056
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 71,
+      "water": 0.1836734693877551,
+      "near": 0.7142857142857143,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        0,
+        2
+      ],
+      "known": true,
+      "refusals": "(336, 4800) x2 too high (y 80); (848, 5312) x2 water 67%; (1536, 4624) x2 water 71%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        1,
+        -2
+      ],
+      "known": true,
+      "refusals": "(2464, -3056) x2 too high (y 101); (2624, -2896) x2 too high (y 92); (2368, -3376) x2 too high (y 91); "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        1,
+        -1
+      ],
+      "known": true,
+      "refusals": "(2736, -1296) x2 water 47%; (3440, -448) x2 water 90%; ",
+      "centre": [
+        2656,
+        -576
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 74,
+      "water": 0.02040816326530612,
+      "near": 1.0,
+      "inside_discovery_radius": true
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        1,
+        0
+      ],
+      "known": true,
+      "refusals": "(2624, 768) x2 too high (y 93); (3264, 464) x2 too high (y 97); (3136, 1440) x2 water 33%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        1,
+        1
+      ],
+      "known": true,
+      "refusals": "(3696, 2672) x2 water 31%; (3232, 3344) x2 too high (y 87); (3520, 2656) x2 water 57%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        1,
+        2
+      ],
+      "known": true,
+      "refusals": "(2880, 4528) x2 too high (y 105); (3744, 4576) x2 water 33%; (2576, 5504) x2 water 90%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        2,
+        -2
+      ],
+      "known": true,
+      "refusals": "(4832, -3264) x2 water 100%; (5024, -3104) x2 water 100%; ",
+      "centre": [
+        4496,
+        -2608
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 70,
+      "water": 0.08163265306122448,
+      "near": 0.9591836734693877,
+      "inside_discovery_radius": false
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        2,
+        -1
+      ],
+      "known": true,
+      "refusals": "(5792, -976) x2 water 55%; (4416, -688) x2 water 94%; (4704, -512) x2 water 100%; "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        2,
+        0
+      ],
+      "known": true,
+      "refusals": "(5488, 752) x2 too high (y 79); (5280, 1488) x2 too high (y 107); (5520, 368) x2 too high (y 86); "
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        2,
+        1
+      ],
+      "known": true,
+      "refusals": "",
+      "centre": [
+        5712,
+        3712
+      ],
+      "radius": 160,
+      "districts": 2,
+      "level": 76,
+      "water": 0.08163265306122448,
+      "near": 0.8775510204081632,
+      "inside_discovery_radius": false
+    },
+    {
+      "stage": "original_cached_site",
+      "cell": [
+        2,
+        2
+      ],
+      "known": true,
+      "refusals": "(5232, 4800) x2 water 100%; (4512, 5056) x2 water 71%; (4624, 5328) x2 too high (y 103); "
+    },
+    {
+      "distance_over_radius": 0.6708203932499369,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.6395213670880726,
+      "map_origin": [
+        -170,
+        -90
+      ],
+      "site": [
+        -2544,
+        -1312
+      ],
+      "forecast_only": true,
+      "municipal": false
+    },
+    {
+      "site": [
+        -2544,
+        -1312
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 0
+    },
+    {
+      "distance_over_radius": 0.6082762530298219,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.6126675163305918,
+      "map_origin": [
+        -100,
+        -30
+      ],
+      "site": [
+        -1536,
+        -496
+      ],
+      "forecast_only": true,
+      "municipal": false
+    },
+    {
+      "site": [
+        -1536,
+        -496
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 0
+    },
+    {
+      "distance_over_radius": 0.6324555320336759,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.18901642938252794,
+      "map_origin": [
+        -40,
+        50
+      ],
+      "site": [
+        -592,
+        784
+      ],
+      "forecast_only": true,
+      "municipal": false
+    },
+    {
+      "site": [
+        -592,
+        784
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 0
+    },
+    {
+      "site": [
+        1232,
+        -3728
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 0
+    },
+    {
+      "distance_over_radius": 0.7211102550927978,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.4844069440606228,
+      "map_origin": [
+        70,
+        -50
+      ],
+      "site": [
+        1296,
+        -784
+      ],
+      "forecast_only": true,
+      "municipal": true
+    },
+    {
+      "distance_over_radius": 0.7211102550927978,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.5691900002931279,
+      "map_origin": [
+        80,
+        -60
+      ],
+      "site": [
+        1296,
+        -784
+      ],
+      "forecast_only": true,
+      "municipal": false
+    },
+    {
+      "site": [
+        1296,
+        -784
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 1
+    },
+    {
+      "distance_over_radius": 0.7280109889280518,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.14549231353561454,
+      "map_origin": [
+        70,
+        60
+      ],
+      "site": [
+        1232,
+        1152
+      ],
+      "forecast_only": true,
+      "municipal": false
+    },
+    {
+      "site": [
+        1232,
+        1152
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 0
+    },
+    {
+      "distance_over_radius": 0.7211102550927978,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.7388928068932658,
+      "map_origin": [
+        30,
+        180
+      ],
+      "site": [
+        624,
+        3056
+      ],
+      "forecast_only": true,
+      "municipal": false
+    },
+    {
+      "distance_over_radius": 0.7211102550927978,
+      "stage": "municipal_forecast",
+      "original_macro_draw": 0.824239593834669,
+      "map_origin": [
+        40,
+        190
+      ],
+      "site": [
+        624,
+        3056
+      ],
+      "forecast_only": true,
+      "municipal": false
+    },
+    {
+      "site": [
+        624,
+        3056
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 0
+    },
+    {
+      "site": [
+        2656,
+        -576
+      ],
+      "stage": "site_forecast_count",
+      "municipal_maps": 0
+    },
+    {
+      "site": [
+        1296,
+        -784
+      ],
+      "context": "MunicipalContext",
+      "map_origin": [
+        70,
+        -50
+      ],
+      "stage": "original_planned_context",
+      "original_macro_draw": 0.4844069440606228
+    },
+    {
+      "stage": "original_local_lot_query",
+      "retained_unique_lots": 70,
+      "returned": 70,
+      "remaining_budget_ms": 88527,
+      "radius": 1536,
+      "anchor": [
+        1200,
+        64,
+        -720
+      ]
+    },
+    {
+      "accepted_cached_sites": 8,
+      "stage": "bounded_search_complete",
+      "retained_lots": 70,
+      "local_budget_ms": 90000,
+      "local_elapsed_ms": 10465,
+      "forecast_candidates": 1
+    }
+  ],
+  "metadata_elapsed_ms": 10469,
+  "metadata_bounds": {
+    "home_workshop_center_distance_squared": 8192,
+    "home_police_center_distance_squared": 1280,
+    "home_police_minimum_distance_squared": 290,
+    "police_chunk": [
+      74,
+      -50
+    ],
+    "declared_chunks": 143,
+    "declared_rectangle": [
+      71,
+      -54,
+      83,
+      -44
+    ],
+    "actual_door_distance_limit": 96,
+    "home_workshop_minimum_distance_squared": 4802,
+    "workshop_chunk": [
+      80,
+      -47
+    ],
+    "basis": "Original inclusive lot footprints only; actual doors remain unqualified",
+    "home_chunk": [
+      76,
+      -51
+    ]
+  },
+  "workshop_selection": {
+    "initial_workshop_chunk": [
+      80,
+      -47
+    ],
+    "selected_workshop_chunk": [],
+    "declared_rectangle": [
+      71,
+      -54,
+      83,
+      -44
+    ],
+    "candidate_limit": 16,
+    "loaded_chunks_before": 2284,
+    "candidates": [],
+    "loaded_chunks_after": 2284,
+    "forced_chunks_unchanged": true
+  },
+  "observed_native_doors": [],
+  "city_json": "{\"schema\":1,\"infrastructure\":\"\",\"initialCapital\":0,\"externalInflow\":0,\"externalOutflow\":0,\"facilityCursor\":0,\"personCursor\":0,\"incidentCursor\":0,\"density\":24,\"businessCursor\":0,\"parcelCursor\":0,\"hunterCursor\":0,\"properties\":[],\"civilians\":[],\"households\":[],\"businesses\":[],\"incidents\":[],\"reports\":[],\"trainingSessions\":[],\"repairs\":[],\"parcels\":[],\"hunterJourneys\":[],\"publicFunds\":[],\"recovery\":[]}",
+  "initial_capital": 0,
+  "total_gold": 0,
+  "failure": "java.lang.IllegalStateException: Loaded original workshop metadata changed"
+}

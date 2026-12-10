@@ -1,0 +1,125 @@
+{
+  "positions": [
+    {
+      "navigation_done": true,
+      "leg": 0,
+      "tick": 84,
+      "position": [
+        1496106.5,
+        200.5,
+        1496068.5
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 0,
+      "tick": 94,
+      "position": [
+        1496106.5,
+        200.5,
+        1496068.5
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 0,
+      "tick": 104,
+      "position": [
+        1496104.7387080886,
+        201.0,
+        1496069.1783226288
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 0,
+      "tick": 114,
+      "position": [
+        1496102.7406809665,
+        203.0,
+        1496069.5280353993
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 0,
+      "tick": 124,
+      "position": [
+        1496101.671857928,
+        203.0,
+        1496068.7391218164
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 1,
+      "tick": 134,
+      "position": [
+        1496100.785430292,
+        203.0,
+        1496068.5594292618
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 1,
+      "tick": 144,
+      "position": [
+        1496102.288446181,
+        203.0,
+        1496069.2159879718
+      ]
+    },
+    {
+      "navigation_done": true,
+      "leg": 1,
+      "tick": 154,
+      "position": [
+        1496103.7396576768,
+        202.26636799395752,
+        1496069.5634167138
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 1,
+      "tick": 164,
+      "position": [
+        1496104.2062205444,
+        201.5,
+        1496069.578200457
+      ]
+    },
+    {
+      "navigation_done": false,
+      "leg": 1,
+      "tick": 174,
+      "position": [
+        1496105.2739378295,
+        201.0,
+        1496068.6808800069
+      ]
+    }
+  ],
+  "maximum_step": 0.5486867472106328,
+  "no_gravity": false,
+  "no_ai": false,
+  "body": "a2719ef8-50df-4359-9682-124d5689b296",
+  "descending_stair_rows": [
+    2,
+    3
+  ],
+  "ascending_stair_rows": [
+    2,
+    3
+  ],
+  "actual_distance": 15.194110360988569,
+  "no_physics": false,
+  "ticks": 97,
+  "pillar_bypassed_in_both_directions": true,
+  "status": "passed",
+  "schema": 1,
+  "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+  "process_id": 57732,
+  "scope": "Constructed original-block/native-navigation component; no native lot, population, employment, delivery or recovery qualification"
+}

@@ -127,6 +127,7 @@ public final class NativeSansRangedJourneyServer {
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
+        boolean retainedPlanningObserved;
         final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
@@ -265,6 +266,15 @@ public final class NativeSansRangedJourneyServer {
                 report.put("gaster_precharge_elapsed_native_ticks",server.getTickCount()-castServerTick);report.put("gaster_precharge_source_age",gasterSource.controllerAge());
                 report.put("gaster_precharge_actual_health",target.getHealth());report.put("gaster_precharge_actual_maximum_health",target.getMaxHealth());report.put("gaster_precharge_paid_damage_facts",facts.size());
                 check(target.getHealth()==originalHealth,"A paid skull must finish its charge before hitting");
+            }
+            if(castAt>0&&!retainedPlanningObserved&&server.getTickCount()-castServerTick>=3){
+                var p=player.p;var runtime=RangedCombatRuntime.current(p).orElseThrow();var before=runtime.capacity().occupied();double mana=HunterMana.current(p);float hp=target.getHealth();int sources=FamilyConstructs.count(p);
+                var next=gasterSource.observeRetainedPlanning().orElseThrow();
+                check(next.points()>0&&next.nextVolleyNativePrice()>0&&next.maintenanceNativePrice()>0&&next.capacityStillOccupied(),"Original paid source can price continuing work against its own still-occupied capacity");
+                check(before.equals(runtime.capacity().occupied())&&sources==FamilyConstructs.count(p)&&HunterMana.current(p)==mana&&target.getHealth()==hp,
+                        "Retained source planning must not pay, fire, release capacity or create another native source");
+                report.put("gaster_retained_preparation_only",true);report.put("gaster_retained_points",next.points());report.put("gaster_retained_next_volley_price",next.nextVolleyNativePrice());report.put("gaster_retained_maintenance_price",next.maintenanceNativePrice());
+                retainedPlanningObserved=true;
             }
             if(castAt>0&&ticks-castAt>=40){
                 check(!facts.isEmpty()&&target.getHealth()<originalHealth,"The real paid native beam must produce attributable damage");

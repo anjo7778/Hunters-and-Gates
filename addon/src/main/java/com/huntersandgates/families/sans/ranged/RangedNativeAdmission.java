@@ -106,6 +106,11 @@ public final class RangedNativeAdmission {
             lease=runtime.capacity().commit(reservation,limits(),owner.server.getTickCount()).orElse(null);return lease!=null;
         }
         public boolean capacityActive(UUID actualSource){return retained()&&source!=null&&source.equals(actualSource)&&lease!=null&&lease.active();}
+        Optional<RangedCapacityLedger.Retained> retainedCapacity(UUID actualSource){
+            if(!capacityActive(actualSource))return Optional.empty();
+            var current=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans"));
+            return runtime.capacity().retained(lease,new RangedCapacityLedger.Limits(current.blasterPoints,current.bonePoints),owner.server.getTickCount());
+        }
         public boolean validatePending(UUID actualSource){
             if(source==null||!source.equals(actualSource)||!retained())return false;
             if(lease!=null)return lease.active();

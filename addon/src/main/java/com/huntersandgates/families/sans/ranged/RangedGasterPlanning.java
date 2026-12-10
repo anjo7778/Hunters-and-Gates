@@ -63,12 +63,26 @@ public final class RangedGasterPlanning {
             RangedCapacityLedger capacity,RangedDevelopmentLimits development,boolean titanUnlocked,
             List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,
             RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach){
+        return prepareInternal(owner,choices,observation,capacity,development,titanUnlocked,commitments,committedDamage,previous,emergencyNativePrice,nativeReach,null);
+    }
+    /** Read-only continued-work planning for exactly one original occupied
+     * source. It cannot create a lease, release capacity, debit MP or fire. */
+    static Result prepareRetained(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,
+            RangedCapacityLedger capacity,RangedCapacityLedger.Retained retained,RangedDevelopmentLimits development,boolean titanUnlocked,
+            List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach){
+        if(retained==null)return denied(Denial.BAD_CONTEXT);
+        return prepareInternal(owner,choices,observation,capacity,development,titanUnlocked,commitments,committedDamage,previous,emergencyNativePrice,nativeReach,retained);
+    }
+    private static Result prepareInternal(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,
+            RangedCapacityLedger capacity,RangedDevelopmentLimits development,boolean titanUnlocked,
+            List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach,RangedCapacityLedger.Retained retained){
         if(owner==null||!owner.server.isSameThread()||choices==null||capacity==null||development==null
                 ||committedDamage==null||committedDamage.size()>256)return denied(Denial.BAD_CONTEXT);
         if(observation==null||!observation.belongsTo(owner))return denied(Denial.STALE);
         if(!capacity.matches(owner.getUUID(),PowerCombat.castSession(owner)))return denied(Denial.BAD_CONTEXT);
         capacity.tick(owner.server.getTickCount());var occupied=capacity.occupied();
-        int free=development.blasterPoints-occupied.blasters();if(free<1)return denied(Denial.CAPACITY);
+        if(retained!=null&&(!retained.belongsTo(capacity)||!retained.current(new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),owner.server.getTickCount())))return denied(Denial.STALE);
+        int free=retained==null?development.blasterPoints-occupied.blasters():retained.blasters();if(free<1)return denied(Denial.CAPACITY);
         var g=choices.gaster();var targets=observation.targets();
         if(g.targeting()!=RangedPreferences.Targeting.AUTO||targets.stream().anyMatch(RangedCombatObservation.Target::focused)){
             targets=targets.stream().filter(RangedCombatObservation.Target::focused).toList();
@@ -123,13 +137,13 @@ public final class RangedGasterPlanning {
                 :clustered?RangedPreferences.Firing.VOLLEY:RangedPreferences.Firing.SEQUENTIAL:g.firing();
         double work=switch(firing){case RAPID->2;case CONTINUOUS->3;case SWEEPING->1.5;case CHARGED->2;default->1;};
         var limits=new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints);
-        var priced=price(owner,choices,capacity,limits,kinds,work,emergencyNativePrice,commitments,previous);
+        var priced=price(owner,choices,capacity,limits,kinds,work,emergencyNativePrice,commitments,previous,retained);
         // Type Auto may replace an unaffordable Titan selection with Standard;
         // explicit Standard/Titan/Mixed choices remain unchanged. No terrain
         // work or native action has happened during these price-only attempts.
         if(retryable(priced)&&g.type()==RangedPreferences.BlasterType.AUTO&&kinds.contains(RangedBlasterGeometryPlan.Kind.TITAN)){
             kinds.clear();for(int i=0;i<requested&&i<free;i++)kinds.add(RangedBlasterGeometryPlan.Kind.STANDARD);
-            priced=price(owner,choices,capacity,limits,kinds,work,emergencyNativePrice,commitments,previous);
+            priced=price(owner,choices,capacity,limits,kinds,work,emergencyNativePrice,commitments,previous,retained);
         }
         if(retryable(priced)&&!manualCount&&kinds.size()>1){
             int minimum=g.type()==RangedPreferences.BlasterType.MIXED?2:1;
@@ -138,7 +152,7 @@ public final class RangedGasterPlanning {
             // seven bounded price observations select a smaller Auto count.
             for(int pass=0;pass<7&&low<=high;pass++){
                 int count=low+(high-low)/2;
-                var candidate=price(owner,choices,capacity,limits,kinds.subList(0,count),work,emergencyNativePrice,commitments,previous);
+                var candidate=price(owner,choices,capacity,limits,kinds.subList(0,count),work,emergencyNativePrice,commitments,previous,retained);
                 if(candidate.quote().isPresent()){best=count;bestPrice=candidate;low=count+1;}
                 else if(retryable(candidate))high=count-1;
                 else return new Result(Denial.RESOURCE,Optional.empty(),candidate.denial(),RangedBlasterGeometryPlan.Denial.NONE);
@@ -185,9 +199,9 @@ public final class RangedGasterPlanning {
     }
     private static RangedManaPlanner.Result price(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger capacity,
             RangedCapacityLedger.Limits limits,List<RangedBlasterGeometryPlan.Kind> kinds,double work,int emergency,
-            List<RangedManaForecast.Demand> commitments,RangedJudgmentBudget.Spending previous){
+            List<RangedManaForecast.Demand> commitments,RangedJudgmentBudget.Spending previous,RangedCapacityLedger.Retained retained){
         int titan=(int)kinds.stream().filter(kind->kind==RangedBlasterGeometryPlan.Kind.TITAN).count();
-        return RangedManaPlanner.blasters(owner,choices,capacity,limits,kinds.size()-titan,titan,work,emergency,
-                commitments,previous,UncappedProgressionRules.Band.NOMINAL);
+        return retained==null?RangedManaPlanner.blasters(owner,choices,capacity,limits,kinds.size()-titan,titan,work,emergency,commitments,previous,UncappedProgressionRules.Band.NOMINAL)
+                :RangedManaPlanner.retainedBlasters(owner,choices,capacity,limits,retained,kinds.size()-titan,titan,work,emergency,commitments,previous,UncappedProgressionRules.Band.NOMINAL);
     }
 }

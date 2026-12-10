@@ -47,6 +47,25 @@ public final class RangedCapacityLedger {
         public UUID id(){return id;}
         public boolean pending(){return state==State.PENDING;}
     }
+    /** Read-only same-native-tick view of one already occupied source. A
+     * continued firing quote may reuse its own points without releasing them
+     * or making those points available to any other source. No lease/mutator,
+     * mana, effect, source admission or native payment is exposed here. */
+    public static final class Retained {
+        private final RangedCapacityLedger owner;private final Lease original;
+        private final long tick,revision;private final Occupied occupied;
+        private final int blasters,bones;
+        private Retained(RangedCapacityLedger owner,Lease original,long tick){
+            this.owner=owner;this.original=original;this.tick=tick;revision=original.revision;occupied=owner.occupied();blasters=original.blasters;bones=original.bones;
+        }
+        public UUID source(){return original.source;}public int blasters(){return blasters;}public int bones(){return bones;}
+        boolean belongsTo(RangedCapacityLedger expected){return owner==expected;}
+        public boolean current(Limits limits,long now){
+            return limits!=null&&!owner.closed&&now==tick&&owner.tick==tick&&original.owner==owner&&original.active()
+                    &&owner.active.get(original.source)==original&&original.revision==revision&&original.blasters==blasters&&original.bones==bones
+                    &&occupied.equals(owner.occupied())&&occupied.blasters()<=limits.blasters()&&occupied.bones()<=limits.bones();
+        }
+    }
     private static final int MAX_SOURCES=64;
     private final UUID actor,session;
     private final Map<UUID,Lease> active=new HashMap<>();
@@ -76,6 +95,11 @@ public final class RangedCapacityLedger {
     }
     public Optional<Reservation> reserve(UUID plan,UUID source,int blasters,int bones,Limits limits,long now){
         return prepare(plan,source,null,blasters,bones,limits,now);
+    }
+    Optional<Retained> retained(Lease original,Limits limits,long now){
+        Objects.requireNonNull(limits);time(now);
+        if(closed||original==null||original.owner!=this||!original.active()||active.get(original.source)!=original)return Optional.empty();
+        var view=new Retained(this,original,now);return view.current(limits,now)?Optional.of(view):Optional.empty();
     }
     /** Caller may apply a resize only once old committed charges have completed
      * or been legitimately retired. Positive differences remain reserved while

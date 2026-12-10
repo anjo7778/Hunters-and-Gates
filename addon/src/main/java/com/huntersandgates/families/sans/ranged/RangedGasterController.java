@@ -28,6 +28,23 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     public Optional<RangedBlasterFrame> frame(){return RangedBlasterFrame.decode(entityData.get(FRAME));}
     public SansAppearance appearance(){return SansAppearance.decode(entityData.get(APPEARANCE)).orElse(SansAppearance.CLASSIC);}
     public Optional<UUID> visualOwner(){return entityData.get(OWNER);}
+    public record RetainedPlanningObservation(int points,int nextVolleyNativePrice,int maintenanceNativePrice,boolean capacityStillOccupied){}
+    /** Original paid source, actual next-work pricing only. It does not arm a
+     * firing cycle, debit upkeep, release capacity or issue another native cast. */
+    public Optional<RetainedPlanningObservation> observeRetainedPlanning(){
+        if(plan==null||!fundedActive()||!leaseValid()||committedPlayerMana()!=plan.nativePrice()||!plan.capacityActive(getUUID()))return Optional.empty();
+        var owner=plan.owner();var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);if(choices==null)return Optional.empty();
+        var retained=plan.retainedCapacity(getUUID()).orElse(null);if(retained==null)return Optional.empty();
+        var runtime=plan.runtime();var before=runtime.capacity().occupied();
+        var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        var observed=RangedCombatObservation.capture(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox())).orElse(null);
+        if(observed==null)return Optional.empty();int emergency=net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW);
+        var next=RangedGasterPlanning.prepareRetained(owner,choices,observed,runtime.capacity(),retained,development,
+                development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),List.of(),runtime.committedDamage(),runtime.spending(),emergency,128).plan().orElse(null);
+        var maintenance=RangedManaPlanner.retainedMaintenance(owner,choices,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),retained,emergency,runtime.spending()).quote().orElse(null);
+        if(next==null||maintenance==null||!next.current(owner,choices)||!maintenance.current(owner,choices))return Optional.empty();
+        return Optional.of(new RetainedPlanningObservation(retained.blasters(),next.resource().numerical().nativeManaCost(),maintenance.numerical().nativeManaCost(),before.equals(runtime.capacity().occupied())));
+    }
     @Override protected boolean initialize(FamilyExecution e){
         plan=NativeCastCommits.rangedPlan(e);
         if(plan==null||!plan.reserve(e.lease().nativeCastIdentity(),getUUID()))return false;

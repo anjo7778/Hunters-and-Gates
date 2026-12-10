@@ -135,6 +135,11 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Run unchanged Phase 4 native payments with the bank and all nine food mods installed
         working-directory: addon
+        # This executes the full native inventory, not currencyTestsOnly.
+        # Match the existing complete-present gate's bounded native JVM policy.
+        # Keep every case and the original twenty-minute host deadline.
+        env:
+          JAVA_TOOL_OPTIONS: -Xmx4096m -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -XX:+ExitOnOutOfMemoryError
         run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PfoodRuntime=true -PcurrencyRuntime=true -PcurrencyBackend=preserve runGameTestServer --max-workers=2
       - name: Require the original wallet, fractions and independent bank with the exact food stack
         run: python tools/verify_currency_results.py --legacy --root . --xml addon/build/gametest-food-world/gametest-results.xml --runtime addon/build/gametest-food-world/legacy-currency-runtime.json --source-sha "$GITHUB_SHA" --output test-results/currency/preserved-legacy.json

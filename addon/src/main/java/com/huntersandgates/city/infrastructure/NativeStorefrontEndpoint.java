@@ -95,6 +95,7 @@ public record NativeStorefrontEndpoint(String providerFingerprint,String lotId,S
                 ||connector.getFirst().surface16()!=door.getY()*16)
             throw new IllegalArgumentException("Storefront doorway and standing columns disagree");
         if(plaza!=null){
+            if(!lotId.endsWith("/lot/"+chunkX+"/"+chunkZ))throw new IllegalArgumentException("Plaza access needs its exact original native lot identity");
             String prefix=lotId.substring(0,lotId.lastIndexOf("/lot/")+5);
             var refs=new ArrayList<>(plaza.lots());refs.add(plaza.road());
             for(var ref:refs)if(!ref.id().equals(prefix+ref.x()+"/"+ref.z())||ref.x()==chunkX&&ref.z()==chunkZ)
@@ -111,7 +112,7 @@ public record NativeStorefrontEndpoint(String providerFingerprint,String lotId,S
             }else if(dx!=0||dz!=0){
                 int x=Math.floorDiv(column.x(),16),z=Math.floorDiv(column.z(),16);
                 if(plaza.contains(x,z))traversed.add(x+":"+z);
-                else if(x!=plaza.road().x()||z!=plaza.road().z()||column!=connector.getLast())
+                else if(x!=plaza.road().x()||z!=plaza.road().z()||!column.equals(connector.getLast()))
                     throw new IllegalArgumentException("Plaza connector traverses undeclared native land or an intermediate road");
             }
             previous=column;

@@ -610,6 +610,27 @@ class PlazaAccessControls(unittest.TestCase):
                 home = endpoint("HOUSE", (3, 0), provider); home["plaza"] = row["plaza"]; row = home
             with self.subTest(defect=defect), self.assertRaises(ValueError): proof.endpoint(row, provider)
 
+    def test_obstruction_control_requires_the_original_head_cell_and_exact_restore(self):
+        raw, provider = self.fixture(); value = proof.endpoint(raw, provider)
+        row = {"position": [47, 71, 8], "before_block": "minecraft:air", "test_block": "minecraft:stone",
+               "loaded_chunks_before": 2000, "loaded_chunks_after": 2000, "matches_before": True,
+               "matches_blocked": False, "matches_restored": True, "block_restored_exactly": True,
+               "forced_chunks_unchanged": True, "economic_owners_empty_before_and_after": True}
+        report = {"plaza_obstruction_control": row, "checks": ["original_plaza_obstruction_rejected_and_exactly_restored_before_registration"]}
+        proof.plaza_obstruction_control(report, value, True)
+        for defect in ("position", "before_block", "test_block", "matches_before", "matches_blocked", "matches_restored",
+                       "block_restored_exactly", "forced_chunks_unchanged", "economic_owners_empty_before_and_after", "loaded_chunks_after", "checks"):
+            changed = deepcopy(report)
+            if defect == "position": changed["plaza_obstruction_control"][defect] = [31, 71, 8]
+            elif defect in {"before_block", "test_block"}: changed["plaza_obstruction_control"][defect] = "minecraft:stone" if defect == "before_block" else "minecraft:air"
+            elif defect == "loaded_chunks_after": changed["plaza_obstruction_control"][defect] = 2001
+            elif defect == "checks": changed["checks"] = []
+            else: changed["plaza_obstruction_control"][defect] = not row[defect]
+            with self.subTest(defect=defect), self.assertRaises(ValueError): proof.plaza_obstruction_control(changed, value, True)
+        with self.assertRaises(ValueError): proof.plaza_obstruction_control(report, value, False)
+        direct = proof.endpoint(endpoint("WORKSHOP", (3, 0), provider), provider)
+        with self.assertRaises(ValueError): proof.plaza_obstruction_control(report, direct, True)
+
     def test_native_type_scene_and_property_boundaries_are_required_in_both_processes(self):
         raw, provider = self.fixture()
         endpoints = {"WORKSHOP": proof.endpoint(raw, provider),

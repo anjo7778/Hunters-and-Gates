@@ -362,7 +362,7 @@ def endpoint(row, provider):
     return {"id": ("native-building/" if building else "native-storefront/") + sha(f"{provider}\n{length(lot)}:{lot}"),
             "kind": kind, "type": native_type, "interior": interior, "country": country, "city": city,
             "chunk": (x, z), "hint": hint, "door": (dx, dy, dz), "entrance": (dx + ox, dy, dz + oz),
-            "fixtures": fixtures, "canonical": canonical, "commissioner": tag(row, "commissioner", 8), "plaza": plaza}
+            "fixtures": fixtures, "canonical": canonical, "commissioner": tag(row, "commissioner", 8), "plaza": plaza, "connector": connector}
 
 
 def plaza_access(value, own_id, own, connector):
@@ -436,7 +436,31 @@ def premises(folder, report):
     return result
 
 
+def plaza_obstruction_control(report, endpoint, fresh):
+    plaza = endpoint["plaza"]
+    if plaza is None or not fresh:
+        require("plaza_obstruction_control" not in report, "Unexpected or repeated original plaza obstruction control")
+        return
+    value = report.get("plaza_obstruction_control")
+    fields(value, {"position", "before_block", "test_block", "loaded_chunks_before", "loaded_chunks_after",
+                   "matches_before", "matches_blocked", "matches_restored", "block_restored_exactly",
+                   "forced_chunks_unchanged", "economic_owners_empty_before_and_after"})
+    cells = {cell for cell, _ in plaza["lots"]}
+    column = next(c for c in endpoint["connector"] if (c[0] // 16, c[1] // 16) in cells)
+    require(point(value["position"], True) == (column[0], (column[2]+15)//16+1, column[1])
+            and value["before_block"] in {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
+            and value["test_block"] == "minecraft:stone" and value["matches_before"] is True
+            and value["matches_blocked"] is False and value["matches_restored"] is True
+            and value["block_restored_exactly"] is True and value["forced_chunks_unchanged"] is True
+            and value["economic_owners_empty_before_and_after"] is True
+            and integer(value["loaded_chunks_before"], 1, 1000000)
+            and type(value["loaded_chunks_after"]) is int and value["loaded_chunks_after"] == value["loaded_chunks_before"]
+            and "original_plaza_obstruction_rejected_and_exactly_restored_before_registration" in report.get("checks", []),
+            "Original plaza obstruction was not actually rejected and exactly restored before registration")
+
+
 def geometry(report, endpoints, fresh):
+    plaza_obstruction_control(report, endpoints["WORKSHOP"], fresh)
     plaza = endpoints["WORKSHOP"]["plaza"]
     if plaza is None:
         require("observed_plaza_access" not in report, "Unexpected plaza access observation")

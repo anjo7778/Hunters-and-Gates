@@ -73,7 +73,7 @@ public final class NativePopulationProof {
     private List<Map<String,Object>> metadataSearch=List.of();private long metadataMillis;
     private Map<String,Object> metadataBounds=Map.of();
     private List<LotInfo> civicCandidates=List.of(),workshopCandidates=List.of();
-    private Map<String,Object> workshopSelection=Map.of();
+    private Map<String,Object> workshopSelection=Map.of(),plazaObstructionControl=Map.of();
     private Map<String,Object> civicSelection=Map.of();
     private final Map<UUID,Walk> walks=new LinkedHashMap<>();
     private final List<Observer> observers=new ArrayList<>();
@@ -170,7 +170,7 @@ public final class NativePopulationProof {
             }else if(stage==1){
                 if(cursor==chunks.size()){
                     if(chunks.stream().anyMatch(c->level.getChunkSource().getChunkNow(c.x,c.z)==null||!level.areEntitiesLoaded(c.toLong())))return;
-                    if(phase.equals("fresh")){furnish();register();observePremises();walkingStarted=level.getGameTime();stage=2;}
+                    if(phase.equals("fresh")){furnish();checkPlazaClearance();register();observePremises();walkingStarted=level.getGameTime();stage=2;}
                     else {reopened();observePremises();walkingStarted=level.getGameTime();stage=2;}
                 }else{
                     var cp=chunks.get(cursor);
@@ -308,6 +308,36 @@ public final class NativePopulationProof {
             selection.put("loaded_chunks_after",level.getChunkSource().getLoadedChunksCount());selection.put("forced_chunks_unchanged",forcedBefore.equals(forced()));
             require(loadedBefore==level.getChunkSource().getLoadedChunksCount()&&forcedBefore.equals(forced()),"Workshop selection changed native chunk ownership");
         }
+    }
+    /** Before any economic owner exists, briefly obstruct one actual saved
+     * plaza head cell. Restore its exact state in finally; no terrain is cleared,
+     * road built, or failed scene admitted. The same receipt must fail then pass. */
+    private void checkPlazaClearance(){
+        if(workshop.plaza()==null)return;
+        var access=workshop.plaza();var column=workshop.connector().stream()
+                .filter(c->access.lots().stream().anyMatch(ref->ref.x()==(c.x()>>4)&&ref.z()==(c.z()>>4))).findFirst().orElseThrow();
+        var at=new BlockPos(column.x(),Math.floorDiv(column.surface16()+15,16)+1,column.z());
+        var before=level.getBlockState(at);int loaded=level.getChunkSource().getLoadedChunksCount();var forced=forced();
+        var row=new LinkedHashMap<String,Object>();plazaObstructionControl=row;
+        row.put("position",point(at));row.put("before_block",net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(before.getBlock()).toString());
+        row.put("test_block","minecraft:stone");row.put("loaded_chunks_before",loaded);
+        require(before.isAir()&&level.getBlockEntity(at)==null&&city().initialCapital()==0&&city().totalGold()==0&&city().civilians().isEmpty(),
+                "Plaza obstruction control requires its actual empty head cell before original economic registration");
+        boolean initial=NativeStorefrontObservation.matches(level,workshop);row.put("matches_before",initial);
+        require(initial,"Original plaza receipt was not physically ready before its obstruction control");
+        try{
+            level.setBlock(at,Blocks.STONE.defaultBlockState(),2);
+            require(level.getBlockState(at).is(Blocks.STONE),"Native obstruction was not actually placed");
+            boolean blocked=NativeStorefrontObservation.matches(level,workshop);row.put("matches_blocked",blocked);
+            require(!blocked,"Actual plaza head obstruction did not revoke its original native receipt");
+        }finally{level.setBlock(at,before,2);}
+        boolean restored=level.getBlockState(at).equals(before),matches=NativeStorefrontObservation.matches(level,workshop);
+        row.put("block_restored_exactly",restored);row.put("matches_restored",matches);
+        row.put("loaded_chunks_after",level.getChunkSource().getLoadedChunksCount());row.put("forced_chunks_unchanged",forced.equals(forced()));
+        boolean empty=city().initialCapital()==0&&city().totalGold()==0&&city().civilians().isEmpty();row.put("economic_owners_empty_before_and_after",empty);
+        require(restored&&matches&&empty&&loaded==level.getChunkSource().getLoadedChunksCount()&&forced.equals(forced()),
+                "Plaza obstruction control changed original blocks, chunk ownership or economic owners");
+        checks.add("original_plaza_obstruction_rejected_and_exactly_restored_before_registration");
     }
     private NativeStorefrontEndpoint selectLoadedCivic(){
         int loadedBefore=level.getChunkSource().getLoadedChunksCount();var forcedBefore=forced();
@@ -698,6 +728,7 @@ public final class NativePopulationProof {
             report.put("metadata_bounds",metadataBounds);
             if(!civicSelection.isEmpty())report.put("civic_selection",civicSelection);
             if(!workshopSelection.isEmpty())report.put("workshop_selection",workshopSelection);
+            if(!plazaObstructionControl.isEmpty())report.put("plaza_obstruction_control",plazaObstructionControl);
             if(!premiseDiagnostics.isEmpty())report.put("premise_failure_diagnostics",premiseDiagnostics);
             var doors=new ArrayList<Map<String,Object>>();
             for(var endpoint:new NativeStorefrontEndpoint[]{home,police,workshop})if(endpoint!=null)

@@ -350,14 +350,14 @@ public final class NativeStorefrontObservation {
     }
     private static final class Reader{
         final ServerLevel level;final Bound b;final int maximum,feetY;boolean exhausted;
-        final java.util.function.Predicate<BlockState> streetMaterials;
+        final java.util.function.Predicate<BlockState> streetMaterials,plazaMaterials;
         final boolean plaza;final NativeStorefrontEndpoint.PlazaAccess expected;
         final Map<ChunkPos,Optional<CityGenerationProvider.Lot>> metadata=new HashMap<>();
         final Map<Point,Optional<NativeParkingEndpoint.Column>> cache=new HashMap<>();
         Reader(ServerLevel level,Bound b,int maximum,int feetY){this(level,b,maximum,feetY,false,null);}
         Reader(ServerLevel level,Bound b,int maximum,int feetY,boolean plaza,NativeStorefrontEndpoint.PlazaAccess expected){
             this.level=level;this.b=b;this.maximum=maximum;this.feetY=feetY;this.plaza=plaza;this.expected=expected;
-            streetMaterials=b.provider.nativeParkingAccessMaterials(level,false);
+            streetMaterials=b.provider.nativeParkingAccessMaterials(level,false);plazaMaterials=plaza?b.provider.nativePlazaAccessMaterials(level):state->false;
         }
         CityGenerationProvider.Lot lot(ChunkPos cp){return metadata.computeIfAbsent(cp,c->b.provider.peekLot(level,c)).orElse(null);}
         boolean plazaLot(CityGenerationProvider.Lot lot){
@@ -378,7 +378,7 @@ public final class NativeStorefrontObservation {
                 var lot=lot(cp);
                 boolean road=lot!=null&&lot.road()&&(expected==null||expected.road().x()==cp.x&&expected.road().z()==cp.z&&expected.road().id().equals(lot.id()));
                 if(lot!=null&&cp.equals(lot.chunk())&&(cp.equals(b.lot.chunk())?lot.equals(b.lot):road||plazaLot(lot))){
-                    result=pedestrianColumn(chunk,x,z,feetY,lot.id(),state->cp.equals(b.lot.chunk())||streetMaterials.test(state));
+                    result=pedestrianColumn(chunk,x,z,feetY,lot.id(),state->cp.equals(b.lot.chunk())||(lot.road()?streetMaterials:plazaMaterials).test(state));
                 }
             }
             cache.put(point,Optional.ofNullable(result));return result;

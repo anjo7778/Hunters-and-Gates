@@ -92,6 +92,14 @@ EXPECTED = {
     'orbitingspiritbladescannotlaunchbeyondthinwalls',
     'pendingbeamscannotsurvivelogoutdimensionchangeordeath',
     'shortcutrequiressupportedcleargroundbeforethewall',
+    'actualearnedshadowrootsblockuntilnativeownercleanup',
+    'delayedportalreturnkeepsearnedjobsourceacrossnativeclasschangeandonepayment',
+    'earnedshadowconfusionblocksandcleanuprestoresoriginalnativeai',
+    'invalidoroffthreadcontextfailsclosedwithoutreadingcontrolmaps',
+    'nativedashownsmotionearnedportalsdonotandretiredphasecannotbypassclass',
+    'naturalnoaiismovablebutsourceownedresidualtagsfailclosedwithoutrepair',
+    'residualbindingmodifierblockswithoutbeingremovedbythequery',
+    'revokeddelayedleasecannotmovecreditorchargeitsformerowner',
 }
 
 def verify(report):

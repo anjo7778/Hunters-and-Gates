@@ -107,6 +107,17 @@ public final class TestHunters implements AutoCloseable {
     void qualifyJob(GameTestHelper helper,String technique){
         if(job!=null||closed)throw new IllegalStateException("Fixture already owns a scoped native job or is closed");
         job=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(player,technique);
+        restoreJobOnResult(helper);
+    }
+
+    /** For native player jobs whose separate addon signature is an NPC-only adapter. */
+    void qualifyJobIdentity(GameTestHelper helper,String identity){
+        if(job!=null||closed)throw new IllegalStateException("Fixture already owns a scoped native job or is closed");
+        job=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(player,identity);
+        restoreJobOnResult(helper);
+    }
+
+    private void restoreJobOnResult(GameTestHelper helper){
         helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
             @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test){}
             @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){close();}

@@ -27,6 +27,8 @@ public final class FamilyTestFixture implements AutoCloseable {
     public SololevelingModVariables.PlayerVariables state(){return fixture.state();}
     /** Actual guarded selector/claim with test-only quest history; scope restores on close or failure. */
     public void qualifyNativeJob(GameTestHelper helper,String signature){fixture.qualifyJob(helper,signature);}
+    /** Native player Shadow qualification never authorizes its NPC-only addon signatures. */
+    public void qualifyNativeJobIdentity(GameTestHelper helper,String identity){fixture.qualifyJobIdentity(helper,identity);}
     public void observeNativePresences(){fixture.observeNativePresences();}
     public void acknowledgeNativeTeleports(){fixture.acknowledgeNativeTeleports();}
     @Override public void close(){fixture.close();}

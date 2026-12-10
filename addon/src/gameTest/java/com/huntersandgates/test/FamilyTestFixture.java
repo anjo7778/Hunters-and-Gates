@@ -6,11 +6,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.solocraft.network.SololevelingModVariables;
 
-/** Public test-only boundary for independently packaged family GameTests.
+/** Public test-only boundary for independently packaged mechanic GameTests.
  * Retains the existing survival player/SLR capability/transport owner. Preparation
  * is fixture setup; normal casts still use the actual native registry and costs.
- * The formation arena retains its historical Sans foundation for cross-power
- * tests; a family then acquires its own fixture power through the normal helper.
+ * Positive formation fixtures use an actual guarded Soul Warden selection and
+ * native world claim, with explicitly synthetic quest history. Beginner fixtures
+ * remain ordinary native Fighters and cannot cast the later job's techniques.
+ * The owned native job/claim/capability scope is restored even after test failure.
  */
 public final class FamilyTestFixture implements AutoCloseable {
     private final TestHunters fixture;

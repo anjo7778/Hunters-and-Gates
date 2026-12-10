@@ -7,6 +7,12 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'authoredblasterlayoutsuseboundedsharedsimulationthroughsixtyfournodes',
+    'blasterminationusesactualstaggeredmovingclippedrays',
+    'counterrequiresrealhostileinterceptionandstopswithitslease',
+    'wallusesonecontrollerwithtwentyfouranimatednodeposesandonenativecost',
+    'wallclipsatterrainandprotectsanally',
+    'unearnedwallandcanceledallocationleavenativeresourcesuntouched',
     'pendingmetadatawaitsforanativeclassratherthananindependentnpcdraw',
     'unknownstagedfamilyremainsarchivedwithoutreplacingthenativeclass',
     'legacyfamilypotentialandnativecooldownmigrateonlyonce',

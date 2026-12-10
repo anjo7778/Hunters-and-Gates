@@ -23,7 +23,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class FormationGameTests {
     private static final String WALL="sans_blaster_wall";
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",batch="class_judgment_layouts",setupTicks=4,timeoutTicks=100)
     public static void authoredBlasterLayoutsUseBoundedSharedSimulationThroughSixtyFourNodes(GameTestHelper h){
         try(var fixture=prepare(h,PowerMastery.TRANSCENDENT)){
             var player=fixture.player;var target=enemy(h);var counts=new HashSet<Integer>();
@@ -51,7 +51,7 @@ public final class FormationGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    @GameTest(template="formation_arena",batch="class_judgment_blastermination",setupTicks=4,timeoutTicks=140)
     public static void blasterminationUsesActualStaggeredMovingClippedRays(GameTestHelper h){
         try(var fixture=prepare(h,PowerMastery.MASTER)){
             var player=fixture.player;var target=enemy(h);var id="sans_blastermination";
@@ -97,7 +97,7 @@ public final class FormationGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",batch="class_judgment_counter",setupTicks=4,timeoutTicks=100)
     public static void counterRequiresRealHostileInterceptionAndStopsWithItsLease(GameTestHelper h){
         try(var fixture=prepare(h,PowerMastery.ADVANCED);var ally=TestHunters.awakened(h)){
             var player=fixture.player;var enemy=enemy(h);var id="sans_counter_blaster";
@@ -119,7 +119,7 @@ public final class FormationGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)public static void wallUsesOneControllerWithTwentyFourAnimatedNodePosesAndOneNativeCost(GameTestHelper h){
+    @GameTest(template="formation_arena",batch="class_judgment_wall_payment",setupTicks=4,timeoutTicks=80)public static void wallUsesOneControllerWithTwentyFourAnimatedNodePosesAndOneNativeCost(GameTestHelper h){
         try(var fixture=prepare(h,PowerMastery.MASTER)){
             var player=fixture.player;var enemy=enemy(h);double mana=HunterMana.current(player);
             int cost=HunterMana.cost(player,PowerAbilities.byId(WALL).cost());
@@ -142,7 +142,7 @@ public final class FormationGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)public static void wallClipsAtTerrainAndProtectsAnAlly(GameTestHelper h){
+    @GameTest(template="formation_arena",batch="class_judgment_wall_clipping",setupTicks=4,timeoutTicks=80)public static void wallClipsAtTerrainAndProtectsAnAlly(GameTestHelper h){
         try(var fixture=prepare(h,PowerMastery.MASTER);var ally=TestHunters.awakened(h)){
             var player=fixture.player;var enemy=enemy(h);fixture.state().party="formation_test_party";ally.state().party="formation_test_party";
             var p=h.absolutePos(new BlockPos(8,2,12));ally.player.setPos(p.getX()+.5,p.getY(),p.getZ()+.5);ally.player.setNoGravity(true);h.getLevel().addNewPlayer(ally.player);
@@ -155,13 +155,15 @@ public final class FormationGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)public static void unearnedWallAndCanceledAllocationLeaveNativeResourcesUntouched(GameTestHelper h){
+    @GameTest(template="formation_arena",batch="class_judgment_wall_denial",setupTicks=4,timeoutTicks=80)public static void unearnedWallAndCanceledAllocationLeaveNativeResourcesUntouched(GameTestHelper h){
         try(var fixture=prepare(h,PowerMastery.BEGINNER)){
             var player=fixture.player;NativeHunterAccess.learn(player,PowerAbilities.byId(WALL).name());double mana=HunterMana.current(player);
             HunterAbilityRegistry.cast(player,PowerAbilities.byId(WALL).name());
             h.assertTrue(HunterMana.current(player)==mana&&!AbilityCooldowns.isOnCooldown(player,"huntersgates",WALL)&&PowerCombat.activeConstructs(player)==0,
-                    "A stale learned entry cannot bypass individual mastery or node capacity");
+                    "A stale learned entry cannot bypass the native class and earned job requirement");
+            fixture.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
             grant(player,PowerMastery.MASTER);PowerProfiles.ensureAwakening(player);
+            h.assertTrue(HunterMana.current(player)==mana,"Guarded native job selection supplies no free mana refill");
             var canceled=new java.util.concurrent.atomic.AtomicInteger();
             Consumer<EntityJoinLevelEvent> cancel=e->{if(e.getEntity() instanceof PowerFormationEntity f&&f.ownedBy(player)){canceled.incrementAndGet();e.setCanceled(true);}};
             NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class,cancel);
@@ -176,7 +178,17 @@ public final class FormationGameTests {
         var fixture=TestHunters.awakened(h);var player=fixture.player;
         var pos=h.absolutePos(new BlockPos(8,2,8));player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);player.setYRot(0);player.setXRot(0);player.setNoGravity(true);h.getLevel().addNewPlayer(player);
         for(int i=0;i<61;i++)player.tick();
-        fixture.state().Intelligence=100;PowerProfiles.assignForTest(player,PowerFamily.SANS);grant(player,mastery);PowerProfiles.ensureAwakening(player);
+        fixture.state().Intelligence=100;
+        if(mastery!=PowerMastery.BEGINNER){
+            try{
+                fixture.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+                grant(player,mastery);
+            }catch(RuntimeException|Error failure){
+                try{fixture.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
+        }
+        PowerProfiles.ensureAwakening(player);
         fixture.state().MP=HunterMana.maximum(player);AbilityCooldowns.clear(player,"huntersgates",WALL);return fixture;
     }
     private static void grant(net.minecraft.server.level.ServerPlayer player,PowerMastery mastery){

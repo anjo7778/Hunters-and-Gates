@@ -34,6 +34,8 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
+    private boolean closed;
+    private com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope job;
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -101,6 +103,18 @@ public final class TestHunters implements AutoCloseable {
                 .orElseThrow(() -> new AssertionError("Native capability unexpectedly disappeared"));
     }
 
+    /** Explicit synthetic quest setup; original guarded native selection and the real world claim still commit. */
+    void qualifyJob(GameTestHelper helper,String technique){
+        if(job!=null||closed)throw new IllegalStateException("Fixture already owns a scoped native job or is closed");
+        job=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(player,technique);
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
+            @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test){}
+            @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){close();}
+            @Override public void testFailed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){close();}
+            @Override public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo oldTest,net.minecraft.gametest.framework.GameTestInfo newTest,net.minecraft.gametest.framework.GameTestRunner runner){close();}
+        });
+    }
+
     /** Public vanilla login lifecycle supplies the observer required by native presence management. */
     void observeNativePresences(){
         if(observing)return;
@@ -148,8 +162,9 @@ public final class TestHunters implements AutoCloseable {
 
     @Override
     public void close() {
-        if(observing){player.server.getPlayerList().remove(player);observing=false;}
-        player.discard();
-        channel.finishAndReleaseAll();
+        if(closed)return;closed=true;
+        PvpBatchFixture.cleanupAll(()->{if(job!=null)job.close();},
+                ()->{if(observing){player.server.getPlayerList().remove(player);observing=false;}},
+                player::discard,channel::finishAndReleaseAll);
     }
 }

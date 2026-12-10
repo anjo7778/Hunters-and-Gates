@@ -229,3 +229,17 @@ fresh and reopened native readers each confirm four facilities, 13 households,
 12 households, 24 people/beds, 12 barrels, unchanged 1,000,000 gold, actual
 normal stops and automatic shutdown of sleepers. This qualifies the original
 6f731ee3 source only; the new integration still needs its own proof.
+
+
+The housing observer patch requires its inspected prior native fixture fixes:
+`6962e60d050d44d74862469ea78eed71d70bcc84` retains stalled-passenger evidence;
+`1748edfae0fb624ffc3491ba5a0a1bea7d2cf7f4` admits the initial observer on the
+actual supported apartment lobby outside the departure lane;
+`61b05f4709c12f788d109dabc96626b6835cdeed` observes real commissioning and
+paid worker handoff; `4586047f246570237f4734be42a395111b1437bd` places the
+stationary shop observer inside the original supported shop rather than on
+the house's vehicle approach. Only their cumulative housing-test edits are
+imported at exact owner snapshot 0c898648, together with its inspected
+lectern and transport-ownership test files. No new production vehicle safety
+change or unrelated native cohort is imported by copying those test files.
+Original deadlines, money/material checks, and actual move-in remain required.

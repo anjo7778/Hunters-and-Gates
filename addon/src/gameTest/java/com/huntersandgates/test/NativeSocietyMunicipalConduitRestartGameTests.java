@@ -84,6 +84,7 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
                 witness.put("activation",activation.save(new CompoundTag(),level.registryAccess()));
                 witness.putBoolean("country_partitioned",partitioned);witness.putInt("selected_country",selectedCountry);
                 witness.putString("clinic",clinic);witness.putLongArray("chunks",chunks.stream().mapToLong(Long::longValue).toArray());
+                if(partitioned)witness.putIntArray("country_required",requiredFragments());
                 armed=true;stop();
             }catch(Throwable failure){fail(failure);}
         }
@@ -118,6 +119,7 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
             published.put(level,infrastructure);MunicipalDistributionServer.initialize(level,infrastructure.plan(),roadPlan,graph,cities);
             clinic=witness.getString("clinic");for(long key:witness.getLongArray("chunks"))chunks.add(key);
             int before=level.getChunkSource().getLoadedChunksCount();assertCapacity();
+            if(partitioned)check(Arrays.equals(witness.getIntArray("country_required"),requiredFragments()),"Exact original source and consumer dependencies rederive unchanged across native processes");
             check(level.getChunkSource().getLoadedChunksCount()==before,"Retained continuity rebinds to the exact layout without forcing chunks");
             check(CityLifeCodec.encode(state).equals(new String(witness.getByteArray("citylife"),java.nio.charset.StandardCharsets.UTF_8)),"Reading retained original continuity neither rewrites facts nor settles money");
             report.put("exact_saved_owners_loaded",true);report.put("retained_read_forced_no_chunks",true);armed=true;
@@ -136,6 +138,20 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
         void assertCapacity(){
             var power=MunicipalPowerService.reading(server,clinic);var water=MunicipalWaterService.reading(server,clinic);
             check(power.available()&&power.capacity()==62&&water.available()&&water.capacity()==72,"Original physical source and clinic retain exact finite capacity: "+power+" / "+water);
+        }
+        int[] requiredFragments(){
+            var layout=MunicipalDistributionServer.layoutFor(level,clinic).orElseThrow();
+            var source=infrastructure.plan().facility(layout.source(clinic).orElseThrow()).orElseThrow();
+            var required=new TreeMap<Integer,Integer>();
+            for(var channel:MunicipalConduitGeometry.Channel.values()){
+                int bit=MunicipalConduitNetworkLayout.bit(channel);
+                for(int local:layout.connection(clinic,channel))required.merge(selectedCountry*MunicipalConduitNetworkLayout.MAX_FRAGMENTS+local,bit,(a,b)->a|b);
+                int modules=channel==MunicipalConduitGeometry.Channel.ELECTRICITY?MunicipalPowerFixtures.feeds(source):MunicipalWaterFixtures.cisterns(source);
+                for(int module=0;module<modules;module++)for(int local:layout.sourceModule(source.id(),channel,module))
+                    required.merge(selectedCountry*MunicipalConduitNetworkLayout.MAX_FRAGMENTS+local,bit,(a,b)->a|b);
+            }
+            check(!required.isEmpty()&&required.size()<=MunicipalConduitNetworkLayout.MAX_FRAGMENTS,"Bounded exact original operating dependencies required");
+            return required.entrySet().stream().flatMapToInt(e->java.util.stream.IntStream.of(e.getKey(),e.getValue())).toArray();
         }
         void stop(){
             stopping=true;NativeStopEvidence.observe(server,()->{try{saved();}catch(Throwable failure){fail(failure);}});server.halt(false);
@@ -168,6 +184,7 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
                 var claim=network.getAsJsonArray("countries").asList().stream().map(com.google.gson.JsonElement::getAsJsonObject).filter(c->c.get("country").getAsInt()==selectedCountry).findFirst().orElseThrow();
                 check(network.getAsJsonArray("observations").asList().stream().map(com.google.gson.JsonElement::getAsJsonObject).anyMatch(o->o.get("fragment").getAsInt()>=65536&&o.get("fragment").getAsInt()<131072),"Actual original second-country observations survive ordinary shutdown");
                 report.put("country_geometry",claim.get("fingerprint").getAsString());report.put("country_fragments",claim.get("fragments").getAsInt());
+                report.put("required_fragments",witness.getIntArray("country_required").length/2);
             }
             report.put("power_capacity",62);report.put("water_capacity",72);report.put("owner_sha256",hashes);report.put("witness_sha256",sha(directory.resolve("conduit-checkpoint.nbt")));
             report.put("finished",Instant.now().toString());writeReport();

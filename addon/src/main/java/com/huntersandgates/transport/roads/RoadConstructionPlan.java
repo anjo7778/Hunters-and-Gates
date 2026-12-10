@@ -177,7 +177,10 @@ public final class RoadConstructionPlan {
         var frozenTurns = new HashMap<Integer, List<Vertex>>();
         turns.forEach((z, row) -> frozenTurns.put(z, row.stream()
                 .sorted(Comparator.comparingInt(vertex -> vertex.point().x())).toList()));
-        junctions = Map.copyOf(frozenTurns);
+        // Grid-aligned integer coordinates cluster in MapN's unmixed open-addressed
+        // table. Keep the private hash-spread index and immutable rows without
+        // changing the canonical snapshot or any surface/geometry calculation.
+        junctions = java.util.Collections.unmodifiableMap(frozenTurns);
     }
 
     public static int initialCityGrade(CityTerrainSurvey.Decision decision) {
@@ -627,7 +630,7 @@ public final class RoadConstructionPlan {
     private static Map<Integer, List<Indexed>> freezeIndex(Map<Integer, List<Indexed>> source) {
         var result = new HashMap<Integer, List<Indexed>>();
         source.forEach((key, list) -> result.put(key, list.stream().sorted(Comparator.comparingInt(Indexed::minimum)).toList()));
-        return Map.copyOf(result);
+        return java.util.Collections.unmodifiableMap(result);
     }
     private static Indexed at(List<Indexed> list, int coordinate) {
         if (list == null) return null;

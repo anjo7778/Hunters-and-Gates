@@ -41,6 +41,9 @@ public final class HunterAdvancements {
 
     public static boolean supports(MonarchRoster.Definition job, PowerCatalog.Ability ability) {
         if (job == null || ability == null || PowerCatalog.get().abilities().get(ability.id()) != ability) return false;
+        // This native-owned route requires Ashborn Shadow Exchange. Its stable
+        // legacy sans identifier cannot grant Soul Warden a second native job.
+        if(com.huntersandgates.families.sans.SansDimensionalRoutes.ID.equals(ability.id()))return job.id().equals("shadow");
         var exactJob = MonarchTechniques.requiredIdentity(ability.id());
         return exactJob.isPresent() ? exactJob.get().equals(job.id()) : job.supportedFamilies().contains(ability.family());
     }

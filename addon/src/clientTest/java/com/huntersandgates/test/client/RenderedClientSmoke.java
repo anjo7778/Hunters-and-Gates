@@ -2174,7 +2174,9 @@ public final class RenderedClientSmoke {
             galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(player,job.id());
             // Explicit advanced research isolates paid mechanics AFTER genuine native
             // job/claim selection. This fixture is not an earning playthrough.
-            grantFixtureMastery(player,skill.family());
+            if(job.supportedFamilies().contains(skill.family()))grantFixtureMastery(player,skill.family());
+            else check(job.id().equals("shadow")&&skill.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID),
+                    "Only the genuine native Shadow route can keep its legacy Sans identifier without creating unrelated research");
         }
         PowerProfiles.ensureAwakening(player);
         check(!player.hasData(PowerProfiles.FAMILY),"Class gallery preparation creates no independent family assignment");

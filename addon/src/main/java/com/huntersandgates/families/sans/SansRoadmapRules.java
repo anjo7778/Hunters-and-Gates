@@ -30,12 +30,16 @@ public final class SansRoadmapRules {
     public static boolean requiresGodQualification(String id){return "sans_gaster_armageddon".equals(id);}
     public static boolean eligible(ServerPlayer player,PowerCatalog.Ability ability){
         if(player==null||ability==null||!contains(ability.id())||!ability.family().equals("sans")
-                ||NativeHunterAccess.level(player)<SansQualification.effectiveLevel(player,level(ability.id()))
-                ||PowerProgression.earned(player,"sans").ordinal()<ability.requiredMastery().ordinal())return false;
+                ||NativeHunterAccess.level(player)<SansQualification.effectiveLevel(player,level(ability.id())))return false;
+        // This stable legacy ID extends actual Shadow Exchange. Its real native
+        // Shadow class advancement and runestone replace incompatible Sans
+        // research, while the existing level, paid channel and route guards stay.
+        if(ability.id().equals(SansDimensionalRoutes.ID))return com.huntersandgates.classes.HunterAdvancements.permits(player,ability)
+                &&SansDimensionalRoutes.nativeAuthorized(player);
+        if(PowerProgression.earned(player,"sans").ordinal()<ability.requiredMastery().ordinal())return false;
         if(TRANSCENDENT.contains(ability.id())&&!SansQualification.newTranscendent(player))return false;
         if(requiresTrueAuthority(ability.id())&&!SansQualification.trueAuthority(player))return false;
         if(requiresGodQualification(ability.id())&&!SansQualification.godQualified(player))return false;
-        if(ability.id().equals(SansDimensionalRoutes.ID)&&!SansDimensionalRoutes.nativeAuthorized(player))return false;
         if(ability.id().equals("sans_soul_marionette"))for(String prerequisite:ListOfMarionette.PREREQUISITES){
             var required=PowerCatalog.get().abilities().get(prerequisite);
             if(required==null||!HunterSkills.hasLearned(player,required.name()))return false;

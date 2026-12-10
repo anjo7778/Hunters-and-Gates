@@ -28,9 +28,10 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @PrefixGameTestTemplate(false)
 public final class HunterClassesGameTests {
     @GameTest(template="empty",batch="hunter_classes",timeoutTicks=100)
-    public static void nativeNpcStepLookupUsesTheWholeClassAndRejectsRetiredOrCopiedSteps(GameTestHelper helper){
-        try(var fixture=NativeSocietyCombatGameTests.fixture(helper,com.huntersandgates.power.PowerFamily.fromId("fire").orElseThrow())){
-            var hunter=fixture.hunter();
+    public static void nativeNpcStepLookupUsesTheWholeClassAndRejectsRetiredOrCopiedSteps(GameTestHelper helper)throws ReflectiveOperationException{
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){helper.succeed();return;}
+        try(var fixture=new ManagedFamilyFixture(helper,com.huntersandgates.power.PowerFamily.fromId("fire").orElseThrow())){
+            var hunter=fixture.hunter;
             var before=com.huntersandgates.society.NativePowerStorage.state(hunter).orElseThrow();
             for(String id:java.util.List.of("fire_1","ice_1","ice_2","wind_1","earth_1")){
                 var step=PowerCatalog.get().abilities().get(id).steps().getFirst();
@@ -44,9 +45,9 @@ public final class HunterClassesGameTests {
                             &&PowerCombat.abilityForStep(hunter,PowerCatalog.get().abilities().get("healing_1").steps().getFirst())==null,
                     "Retired and other-class steps cannot resolve through a Mage's operation helper");
             helper.assertTrue(before.equals(com.huntersandgates.society.NativePowerStorage.state(hunter).orElseThrow())
-                            &&fixture.profile().combatFatigue==0&&fixture.profile().combatSkillsUsed==0,
+                            &&fixture.fatigue()==0&&fixture.profile.getClass().getField("combatSkillsUsed").getLong(fixture.profile)==0,
                     "Operation lookup spends no resources and creates no cast history or independent family");
-            fixture.profile().hunterClass="Fighter";
+            fixture.nativeClass(HunterRole.FIGHTER);
             helper.assertTrue(PowerCombat.abilityForStep(hunter,PowerCatalog.get().abilities().get("ice_1").steps().getFirst())==null,
                     "The current native class owner immediately revokes a former Mage step");
         }

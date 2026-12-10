@@ -331,13 +331,14 @@ final class NativeRegionalFoodScenePlanner {
         }
         observations.put("cached_city_survey_inventory",inventories);
         var choices=new ArrayList<SurveyChoice>();int sourceCases=0,protectedRejected=0,walkRejected=0,probeRejected=0;
+        var surveyedSourceSides=new HashSet<List<Integer>>();
         // All these are hypotheses over returned metadata. A missing neighbor
         // is never promoted to road; an unread district cell is never called
         // clear. The original physical observer and full preflight decide.
         cases:for(int layout=0;layout<3;layout++)for(int index=0;index<MAX_LOTS;index++)for(var d:DIRECTIONS)for(int rank=0;rank<sites.size();rank++){
             var parking=parkings.get(rank);if(index>=parking.size())continue;var source=parking.get(index);var cp=source.chunk();
             var road=new ChunkPos(cp.x+d[0],cp.z+d[1]);if(!metadata.getOrDefault(road,Optional.empty()).map(LotInfo::isRoad).orElse(false))continue;
-            if(sourceCases>=MAX_CASES)break cases;sourceCases++;requireDiscoveryTime();
+            if(sourceCases>=MAX_CASES)break cases;sourceCases++;requireDiscoveryTime();surveyedSourceSides.add(List.of(rank,cp.x,cp.z,road.x,road.z));
             int x=d[0]<0?cp.getMinBlockX()+1:d[0]>0?cp.getMaxBlockX()-1:cp.getMinBlockX()+7;
             int z=d[1]<0?cp.getMinBlockZ()+1:d[1]>0?cp.getMaxBlockZ()-1:cp.getMinBlockZ()+7;
             var district=NativeRegionalFoodDistrictOrigins.horizontal(new BlockPos(x,source.streetLevel()+1,z)).get(layout);var footprint=columns(district);int occupied=0,unknown=0;
@@ -366,7 +367,7 @@ final class NativeRegionalFoodScenePlanner {
         choices.sort(Comparator.comparingInt((SurveyChoice c)->c.candidate.occupiedColumns).thenComparingInt(c->c.candidate.unknownColumns)
                 .thenComparingLong(SurveyChoice::walkLowerBound).thenComparingInt(SurveyChoice::rank)
                 .thenComparingInt(c->c.candidate.source.x).thenComparingInt(c->c.candidate.source.z));
-        observations.put("cached_city_survey_rejections",Map.of("source_sides",sourceCases,"protected_footprint",protectedRejected,
+        observations.put("cached_city_survey_rejections",Map.of("source_sides",surveyedSourceSides.size(),"origin_cases",sourceCases,"protected_footprint",protectedRejected,
                 "walk_lower_bound",walkRejected,"initial_probe_budget",probeRejected));
         observations.put("cached_city_survey_hypotheses",choices.stream().map(c->Map.of("site_rank",c.rank,"source",coordinates(c.candidate.source),
                 "destination",coordinates(c.candidate.destination),"store",coordinates(c.candidate.storefront),"district_origin",List.of(c.candidate.district.getX(),c.candidate.district.getY(),c.candidate.district.getZ()),"known_occupied_columns",c.candidate.occupiedColumns,

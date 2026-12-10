@@ -62,7 +62,13 @@ public final class NativeSocietyJudgmentAuthorityGameTests {
                                 && source.authorityReserved(REPRIEVE) && !source.authorityReserved(SENTENCE)
                                 && Math.abs(source.remainingReturn() - (32 - source.returned() - 4)) < .001
                                 && scene.fixture.fatigue() == fatigue,
-                        "The actual paid field retaliates, restores its genuinely wounded native ally, and spends exactly two original points once to remove Poison");
+                        "The actual paid field retaliates, restores its genuinely wounded native ally, and spends exactly two original points once to remove Poison"
+                                + "; observed discharges=" + source.discharges() + " returned=" + source.returned()
+                                + " remaining=" + source.remainingReturn() + " reprieve=" + source.authorityReserved(REPRIEVE)
+                                + " sentence=" + source.authorityReserved(SENTENCE) + " poison=" + scene.ally.hasEffect(MobEffects.POISON)
+                                + " allyHealth=" + scene.ally.getHealth() + " fatigue=" + fatigue + "->" + scene.fixture.fatigue()
+                                + " leaseValid=" + source.leaseValid() + " sourceRemoved=" + source.isRemoved()
+                                + " nativeTick=" + helper.getLevel().getGameTime());
                 var second = scene.opponent(scene.origin.add(2, 0, 2));
                 scene.harmAndPoison(second);
                 scene.later(22, () -> {

@@ -1296,7 +1296,7 @@ public final class RoadTrafficServer {
             facts.put("activeDriverTrafficDecision",drive.nativeBody.trafficDecision);
             facts.put("activeDriverTrafficDecisionTick",Long.toString(drive.nativeBody.trafficDecisionTick));
             facts.put("activeDriverPassengerOwnership",auto.getPassengers().stream().limit(8)
-                    .map(e->e.getUUID()+"/lookup="+(auto.level().getEntity(e.getUUID())==e)
+                    .map(e->e.getUUID()+"/lookup="+(((ServerLevel)auto.level()).getEntity(e.getUUID())==e)
                             +"/registered="+NativeEntityRegistration.contains((ServerLevel)auto.level(),e)
                             +"/alive="+e.isAlive()+"/riding_original="+(e.getVehicle()==auto)
                             +"/civilian_tag="+e.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)).toList().toString());

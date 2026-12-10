@@ -243,3 +243,35 @@ imported at exact owner snapshot 0c898648, together with its inspected
 lectern and transport-ownership test files. No new production vehicle safety
 change or unrelated native cohort is imported by copying those test files.
 Original deadlines, money/material checks, and actual move-in remain required.
+
+
+## Native admission diagnosis and strict host layout
+
+On exact ca23f3caa, the 12 focused cases have nine gameplay passes and three
+positive-sleep failures. All four precise-intent controls and WORK, OBSTRUCTED,
+AIRBORNE, unmanaged sleep and unfinished-worksite denial pass. Native logs
+confirm normal saved shutdown. Read-only admission observations identify the
+sleep fixture race: while asynchronous terrain readiness was pending, the real
+scheduler changed the initially HOME person to COMMUTING with a pending
+workshop destination. The bed is real and later physically ready, but settled
+is correctly false. Production admission is unchanged. The fixture now keeps
+that explicitly declared initial civilian SHELTERED through readiness, asserts
+there is no pending trip/destination to clear, and declares HOME once at initial
+body publication. Original native ticks, AI, 100-tick bound and exact POI checks
+remain. This is scoped initial setup and supplies no natural schedule evidence.
+
+The original restart manifest rejected external compiled outputs at its strict
+repository containment check. Its reader remains unchanged: 38,638,297 bytes
+of exact classes/resources/launch inputs were copied beside source and SHA-256
+verified, then the original verifier passed (3,101 source files, 5,104 compiled
+files, 15 pinned native JARs). Original J inputs remain preserved; bulk native
+worlds, artifacts, caches and evidence stay on J through exact owned junctions.
+No obsolete own C output was eligible for deletion; C space reclaimed is zero.
+
+Independent streaming verification of the original cold-proof inner archives
+checked every file hash, size, mode and nanosecond timestamp: 28,771 complete
+natural-run files, 376 fresh stopped-copy files, and 171 residence pair files.
+This verifies the original successful 6f731ee3 evidence, not the new source.
+The transport lifecycle import was reconciled with all four original PR326
+transport methods intact before building; no native test executed on the
+intermediate older snapshot.

@@ -144,7 +144,9 @@ public final class NativeSocietyWorksiteSleepGameTests {
                     // sleep. Positive controls use this actual person's own
                     // admitted bed and initial HOME routine, never a working
                     // engineer's arbitrary discovered worksite HOME.
-                    field(person,"routine",Routine.HOME);field(person,"location",person.home());
+                    // Readiness may span real scheduler ticks. Keep this declared
+                    // initial civilian sheltered until its one body publication.
+                    field(person,"routine",Routine.SHELTERED);field(person,"location",person.home());
                     positiveHome=CityResidenceActivity.assignment(level,state,person).orElseThrow();bed=positiveHome.bed();
                     h.assertTrue(!positiveHome.facility().id().equals(target.id()),
                             "A paid or commissioned worksite cannot replace the civilian's original assigned HOME before actual move-in");
@@ -179,7 +181,12 @@ public final class NativeSocietyWorksiteSleepGameTests {
         void step()throws ReflectiveOperationException{
             if(closed)return;
             if(body==null){
-                if(positiveHome!=null){level.setDayTime(18_000);declaredNight=true;}
+                if(positiveHome!=null){
+                    h.assertTrue(person.routine()==Routine.SHELTERED&&person.trip()==null&&person.destination().isEmpty(),
+                            "Readiness preserves the declared initial household; no pending native departure is cleared or cancelled");
+                    level.setDayTime(18_000);declaredNight=true;
+                    field(person,"routine",Routine.HOME);field(person,"location",person.home());
+                }
                 body=new ObservedVillager(level,this);body.setUUID(mode==Mode.UNMANAGED_BODY?UUID.randomUUID():person.id());body.setPersistenceRequired();
                 if(mode!=Mode.UNMANAGED_BODY)body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
                 var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,Entity.class);safe.setAccessible(true);BlockPos feet=null;

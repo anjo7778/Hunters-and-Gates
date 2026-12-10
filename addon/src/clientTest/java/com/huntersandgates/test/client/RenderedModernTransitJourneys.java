@@ -400,14 +400,39 @@ public final class RenderedModernTransitJourneys {
                         "at_feet",chunk==null?"unloaded":chunk.getBlockState(feet).toString(),
                         "rail_reserved_chunk",RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().reservesChunk(feet.getX()>>4,feet.getZ()>>4),
                         "rail_generation_proof",chunk!=null&&chunk.hasData(RailInfrastructureServer.CHUNK_PROOF)?chunk.getData(RailInfrastructureServer.CHUNK_PROOF):"absent");
-                h.receipt(ride.name+"_original_setup_observation",original);
+                h.nativeJourneyEvidence(ride.name+"_original_setup_observation",original);
                 LOG.info("Native ferry original setup observation {}",new com.google.gson.Gson().toJson(original));
             }
-            p.setGameMode(GameType.SURVIVAL);
+            // Ferry-only positioning setup must not turn an unreceived
+            // chunk into a survival fall. Native player chunk delivery does
+            // the work; this fixture never requests a new chunk here.
+            p.setGameMode(ride.filter.equals("FERRY")?GameType.SPECTATOR:GameType.SURVIVAL);
             require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),"Actual origin platform is obstructed");
-            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
+            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=!ride.filter.equals("FERRY");
         });
-        h.waitFor(ride.name+" actual platform synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<4);
+        h.waitFor(ride.name+" actual platform synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null
+                &&mc.player.position().distanceToSqr(viewpoint)<4&&(!ride.filter.equals("FERRY")||ferrySetupReady()));
+        if(ride.filter.equals("FERRY")){
+            h.serverAction("end "+ride.name+" positioning setup on the loaded original platform",p->{
+                require(!inJourney&&p.isSpectator()&&p.position().distanceToSqr(viewpoint)<.125*.125,
+                        "The ferry observer left its pre-journey positioning boundary");
+                var feet=BlockPos.containing(viewpoint);
+                var chunk=p.serverLevel().getChunkSource().getChunkNow(feet.getX()>>4,feet.getZ()>>4);
+                require(chunk!=null&&chunk.getBlockState(feet.below()).getBlock() instanceof org.mtr.block.PlatformHelper
+                                &&p.serverLevel().noCollision(p,p.getBoundingBox()),
+                        "The original ferry setup has no loaded clear native platform support");
+                p.setGameMode(GameType.SURVIVAL);
+                require(!p.isSpectator()&&!p.isInvulnerable()&&!p.getAbilities().invulnerable&&!p.getAbilities().flying,
+                        "Ferry boarding requires the original native survival customer");
+                inJourney=true;
+                h.nativeJourneyEvidence(ride.name+"_native_survival_before_boarding",Map.of("server_tick",p.serverLevel().getGameTime(),
+                        "game_mode",p.gameMode.getGameModeForPlayer().getName(),"position",point(p.position()),
+                        "loaded_native_platform",true,"entity_invulnerable",p.isInvulnerable(),
+                        "ability_invulnerable",p.getAbilities().invulnerable,"flying",p.getAbilities().flying));
+            });
+            h.waitFor(ride.name+" native survival customer synchronized",()->mc.player!=null&&mc.player.isAlive()
+                    &&!mc.player.isSpectator()&&!mc.player.getAbilities().invulnerable&&!mc.player.getAbilities().flying);
+        }
         if(ride.charter)h.action("verify charter standoff is not already aboard the reserved native aircraft",()->
                 require(!VehicleRidingMovement.isRiding(ride.charterAircraft),"Charter fixture setup must stay outside the native aircraft"));
         for(int index=0;index<ride.expectedLegs;index++)appendLeg(ride,index);
@@ -597,6 +622,17 @@ public final class RenderedModernTransitJourneys {
             h.nativeJourneyEvidence(NativeBoardingRejectionObservation.RECEIPT,proof);
             h.receipt(NativeBoardingRejectionObservation.RECEIPT,proof);
         });
+    }
+
+    /** Actual native client chunk receipt, not an age allowance or substitute floor.
+     * This runs only during ferry positioning, before survival and any boarding input. */
+    private boolean ferrySetupReady(){
+        if(mc.player==null||mc.level==null||!mc.player.isSpectator()
+                ||mc.player.position().distanceToSqr(viewpoint)>=.125*.125)return false;
+        var feet=BlockPos.containing(viewpoint);
+        var chunk=mc.level.getChunkSource().getChunkNow(feet.getX()>>4,feet.getZ()>>4);
+        return chunk!=null&&chunk.getBlockState(feet.below()).getBlock() instanceof org.mtr.block.PlatformHelper
+                &&mc.level.noCollision(mc.player,mc.player.getBoundingBox());
     }
 
     private void select(ServerPlayer p,Ride ride,Ride reverse){

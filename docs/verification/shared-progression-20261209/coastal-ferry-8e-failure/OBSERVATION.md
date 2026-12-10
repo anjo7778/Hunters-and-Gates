@@ -11,3 +11,16 @@ Original artifact16387092311 was retained unchanged (174122bytes, SHA256 `e23ac4
 The additive clientTest diagnostics read the original server setup through getChunkNow only, then reuse the existing bounded read-only native observer for ferry client/server support, posture, applied damage and push history. They do not force chunks, change input, heal, cancel damage, move the actor, invent geometry, alter native admission, extend the timetable, or change any original verifier. Existing setup teleport remains unchanged.
 
 The separate push/manual diagnostic workflow is restricted to the authorized progression development branch. Its coastal ferry job steps and native/verifier bodies are identical to the original modern-world workflow; only its branch condition and independent concurrency group differ. It is focused diagnosis, not full foundation, merge or release qualification. All original combined acceptance requirements remain mandatory.
+
+
+## Native local diagnosis and stricter setup follow-up
+
+The exact clean5a157fcd1 local rendered fixture completed both real paid ferry legs, the required24-second native pause, normal shutdown and same-world reopen (process0,632.547seconds). This was one focused diagnosis of the retained real CI drowning, not a broad local replacement for CI. The native result was retained unchanged, SHA256 `08ad528a1ca19b22a85d7cc25e820aacb192bf6cc517cc43a18ccaf00ca6bd06`.
+
+Its new original-setup observation proves that the first boarding position had no loaded FULL server chunk before the original survival/teleport setup. The client initially reported void air, then received a real original MTR platform and stayed supported. The return setup already had the loaded original platform. This identifies an inadequate position-only setup predicate; it does not establish every cause in the earlier CI death.
+
+The unchanged independent ferry verifier correctly rejected my5a diagnostic producer: setup observations had been inserted into `journeys`, which must contain exactly the two completed real trips and their reload. That failed verification and original report remain retained. Correct the producer to use the existing separate `native_journey_observations` owner; do not alter the strict journey-inventory check or rewrite the original failed report.
+
+The ferry-only setup correction waits for the actual native client platform receipt while the disposable observer remains in its pre-journey spectator positioning state. It then checks the real loaded server platform and native survival state before any original boarding input. No support is constructed, chunk explicitly requested, route preloaded, damage cancelled, actor healed, door changed, timer extended, or travel skipped. The original setup teleport occurs once, before the journey. Ordinary survival flags must be restored and synchronized before original paid boarding starts.
+
+These are stronger fixture preconditions and a diagnostic producer correction. Required current-source native and original independent rendered qualification remain outstanding until actually executed and passed. No shared gameplay source or original verifier changes are involved.

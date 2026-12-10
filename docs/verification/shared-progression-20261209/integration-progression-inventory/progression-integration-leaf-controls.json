@@ -1,0 +1,23 @@
+{
+  "source_head": "94237f650c6d20c5deba254adc86de4720a930e4",
+  "working_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_integration_acceptance",
+    "tests.test_shared_progression_journey"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 1.8280000000086147,
+  "summary": [
+    "Ran 28 tests in 1.472s",
+    "FAILED (failures=2)"
+  ],
+  "failure_cases": [
+    "test_collectors_remain_cancellable_and_require_every_dependency_group (tests.test_integration_acceptance.AcceptanceTests.test_collectors_remain_cancellable_and_require_every_dependency_group) (collector='integration-acceptance')",
+    "test_current_npc_workflow_and_publisher_preserve_rendered_gate (tests.test_integration_acceptance.AcceptanceTests.test_current_npc_workflow_and_publisher_preserve_rendered_gate)"
+  ],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\progression-integration-leaf-controls.log"
+}

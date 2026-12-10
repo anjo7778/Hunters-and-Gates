@@ -1,0 +1,20 @@
+{
+  "source_head": "94237f650c6d20c5deba254adc86de4720a930e4",
+  "working_diff_sha256": "69159dfb12e0602b6765866207588f935851191dba23150255b55b0e58ba30f4",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_integration_acceptance",
+    "tests.test_shared_progression_journey"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.937000000005355,
+  "summary": [
+    "Ran 30 tests in 1.555s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\progression-integration-current-and-historical-controls.log"
+}

@@ -16,9 +16,18 @@ import sys
 from integration_preflight import checked, tree_errors
 
 SHA = re.compile(r"[a-f0-9]{40}")
-REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "npc-locomotion-smoke", "city-smoke", "modern-smoke",
+REQUIRED_GROUPS = {"shared-progression", "build-and-test", "native-staff", "client-smoke", "npc-locomotion-smoke", "city-smoke", "modern-smoke",
                    "native-city-smoke", "workshop-preflight", "workshop-restart", "legacy-save-migration", "food-economy", "currency-economy"}
 REQUIRED = {
+    **{
+        f"shared-progression / native-progression-journey ({runner}, {provider})": (
+            "Verify exact source and migration evidence controls",
+            "Fetch hash-verified original native runtime",
+            "Compile and prepare the normal dedicated native launcher",
+            "Qualify native checkpoints through offline adoption and two process reopens",
+            "Independently require all eight checkpoints and three native process receipts",
+        ) for runner, provider in (("ubuntu-latest", "Linux"), ("windows-latest", "Windows"))
+    },
     "build-and-test": (
         "Require deterministic family source and generated catalogues",
         "Validate pack definition",

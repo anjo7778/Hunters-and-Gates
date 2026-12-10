@@ -1,0 +1,27 @@
+{
+  "source_head": "94237f650c6d20c5deba254adc86de4720a930e4",
+  "working_diff_sha256": "34aff8190d705bec72f0a3edba2ba6ac3cb9b28a7fa53b149586bd91c614411c",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_integration_acceptance",
+    "tests.test_shared_progression_journey"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 1.7820000000065193,
+  "summary": [
+    "Ran 29 tests in 1.412s",
+    "FAILED (failures=6)"
+  ],
+  "failure_cases": [
+    "test_current_npc_workflow_and_publisher_preserve_rendered_gate (tests.test_integration_acceptance.AcceptanceTests.test_current_npc_workflow_and_publisher_preserve_rendered_gate)",
+    "test_each_legacy_migration_leaf_and_native_step_requires_current_success (tests.test_integration_acceptance.AcceptanceTests.test_each_legacy_migration_leaf_and_native_step_requires_current_success)",
+    "test_previous_thirty_two_leaf_run_cannot_omit_npc_locomotion (tests.test_integration_acceptance.AcceptanceTests.test_previous_thirty_two_leaf_run_cannot_omit_npc_locomotion)",
+    "test_previous_twenty_three_leaf_run_cannot_omit_food_and_currency (tests.test_integration_acceptance.AcceptanceTests.test_previous_twenty_three_leaf_run_cannot_omit_food_and_currency)",
+    "test_prior_nineteen_leaf_receipt_cannot_omit_windows_and_native_restart (tests.test_integration_acceptance.AcceptanceTests.test_prior_nineteen_leaf_receipt_cannot_omit_windows_and_native_restart)",
+    "test_prior_thirty_three_leaf_receipt_cannot_omit_native_legacy_migration (tests.test_integration_acceptance.AcceptanceTests.test_prior_thirty_three_leaf_receipt_cannot_omit_native_legacy_migration)"
+  ],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\progression-integration-leaf-controls-corrected.log"
+}

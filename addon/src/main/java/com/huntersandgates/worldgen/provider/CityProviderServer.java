@@ -86,20 +86,26 @@ public final class CityProviderServer {
         var modern=storage.get(new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null),ModernWorldSavedData.NAME);
         boolean cityFile=SaveCheckpointGuard.mayHaveCheckpoint(data,WorldCitySavedData.NAME);
         boolean modernFile=SaveCheckpointGuard.mayHaveCheckpoint(data,ModernWorldSavedData.NAME);
-        // A saved full-construction candidate owns these same authoritative
-        // files. Restore only its exact healthy native survey and activation;
-        // never adopt a third-party/legacy world or bypass a quarantine.
-        var planning=provider.planning(level).filter(value->value.fullInfrastructure(level));
-        boolean fullRestore=binding!=null&&planning.isPresent()&&city!=null&&city.healthy()
-                &&city.usesNativeProvider()&&city.providerPolicy().equals(planning.orElseThrow().policy())
-                &&modern!=null&&modern.healthy()&&modern.enabled();
-        if(fullRestore){
+        // Restore only this exact bound native planning owner. Geometry-only
+        // profiles have a survey but intentionally no full-infrastructure activation.
+        var planning=provider.planning(level);
+        boolean planningRestore=binding!=null&&planning.isPresent()&&city!=null&&city.healthy()
+                &&city.usesNativeProvider()&&city.providerPolicy().equals(planning.orElseThrow().policy());
+        if(planningRestore){
             binding.requireSame(new CityProviderBinding(provider.id().toString(),provider.version(),level.getSeed(),
                     level.dimension().location().toString(),provider.configurationHash(level)));
             CityGenerationQuarantineSavedData.requireUsable(level);
             ModernGenerationQuarantine.requireSavedUsable(level);
-            // A legacy structure-oracle owner still cannot be adopted by this native profile.
-            return new LegacyState(true,SaveCheckpointGuard.mayHaveCheckpoint(data,CityStructureOracleSavedData.NAME));
+            boolean full=planning.orElseThrow().fullInfrastructure(level);
+            boolean fullDependents=!full&&(SaveCheckpointGuard.mayHaveCheckpoint(data,RoadNetworkSavedData.NAME)
+                    ||java.util.List.of("huntersgates_road_construction","huntersgates_rail_infrastructure","huntersgates_waterway_survey")
+                        .stream().anyMatch(name->SaveCheckpointGuard.mayHaveCheckpoint(data,name)));
+            boolean foreignInfrastructure=!full&&SaveCheckpointGuard.mayHaveCheckpoint(data,com.huntersandgates.city.infrastructure.InfrastructureSavedData.NAME)
+                    &&!com.huntersandgates.city.infrastructure.NativeParkingCommissioning.compatibleCheckpoint(level,binding);
+            boolean conflict=CityProviderAdmission.planningRestoreConflict(full,modern!=null||modernFile,
+                    modern!=null&&modern.healthy(),modern!=null&&modern.enabled(),fullDependents,foreignInfrastructure)
+                    ||SaveCheckpointGuard.mayHaveCheckpoint(data,CityStructureOracleSavedData.NAME);
+            return new LegacyState(true,conflict);
         }
         boolean conflict=(city==null?cityFile:!city.healthy()||city.enabled())
                 ||(modern==null?modernFile:!modern.healthy()||modern.enabled())

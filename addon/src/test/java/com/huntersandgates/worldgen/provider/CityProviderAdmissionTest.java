@@ -26,4 +26,21 @@ final class CityProviderAdmissionTest {
         assertThrows(IllegalStateException.class,()->mode(true,false,false,false,false,true,false));
         assertThrows(IllegalStateException.class,()->mode(true,false,false,false,true,false,true));
     }
+    @Test void sameNativeGeometryOwnerRestoresWithoutAcquiringFullInfrastructure(){
+        assertFalse(CityProviderAdmission.planningRestoreConflict(false,false,false,false,false,false));
+        assertFalse(CityProviderAdmission.planningRestoreConflict(false,true,true,false,false,false));
+        assertEquals(RESTORE,mode(true,true,true,true,
+                CityProviderAdmission.planningRestoreConflict(false,false,false,false,false,false),true,true));
+        for(boolean[] state:new boolean[][]{{true,false,false,false,false},{true,true,true,false,false},
+                {false,false,false,true,false},{false,false,false,false,true}}){
+            boolean conflict=CityProviderAdmission.planningRestoreConflict(false,state[0],state[1],state[2],state[3],state[4]);
+            assertTrue(conflict);assertThrows(IllegalStateException.class,()->mode(true,true,true,true,conflict,true,true));
+        }
+    }
+    @Test void fullNativeOwnerStillRequiresItsHealthyEnabledActivation(){
+        assertFalse(CityProviderAdmission.planningRestoreConflict(true,true,true,true,true,true));
+        for(boolean[] state:new boolean[][]{{false,false,false},{true,false,false},{true,true,false}})
+            assertTrue(CityProviderAdmission.planningRestoreConflict(true,state[0],state[1],state[2],false,false));
+    }
+
 }

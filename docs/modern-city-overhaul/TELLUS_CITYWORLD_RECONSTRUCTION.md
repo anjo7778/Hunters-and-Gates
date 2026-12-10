@@ -356,3 +356,26 @@ have explicit workflow routes. They remain replacement source history for the
 missing Linux commit. The infrastructure branch retains its separate matrix,
 all failed-artifact uploads and the no-cancellation policy. Geographic schema-four
 acceptance stays closed and no reader or native timing assertion is weakened.
+
+
+## Geometry-only native save/reopen correction
+
+CI source fb962460 passes all 1,346 JVM cases and fresh country-aligned native
+creation, including actual generated blocks. The same-world second process fails
+admission because the candidate restore extension recognized only full native
+infrastructure profiles. Exact published-digest-verified logs, result, reports and
+crash evidence are preserved under work/evidence/ci-fb962460-country-present-failure.
+
+The correction allows restoration of the SAME bound native geometry-only owner
+only when its original native survey is healthy and its saved policy and immutable
+provider identity match. It does not activate full infrastructure. Unreadable or
+active foreign modern ownership, full road/rail/waterway checkpoints and unrelated
+infrastructure still reject that geometry-only restore. Existing compatible native
+parking admission stays separate. Both quarantine owners remain enforced read-only;
+full native profiles still require their healthy enabled activation. Pure policy
+regressions cover both profile modes. Actual corrected native reopen validation is
+pending CI; no local full-world retry has been launched.
+
+At that same fb962460 source, CI combined-terrain native generation and the
+architecture-enabled rendered/rejoin job also pass. Their limited profile checks
+do not establish full geographic construction or final visual quality acceptance.

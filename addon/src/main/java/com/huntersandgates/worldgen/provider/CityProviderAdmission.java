@@ -18,4 +18,12 @@ final class CityProviderAdmission {
         if (decoded) return Mode.RESTORE;
         return initialized ? Mode.REPLACEMENT_UNBOUND : Mode.CREATE;
     }
+    /** Caller must already prove the exact saved binding and native survey policy.
+     * This classifies that owner's restore; it never authorizes new adoption. */
+    static boolean planningRestoreConflict(boolean fullInfrastructure,boolean modernPresent,boolean modernHealthy,
+                                            boolean modernEnabled,boolean fullDependents,boolean foreignInfrastructure){
+        if(fullInfrastructure)return !modernPresent||!modernHealthy||!modernEnabled;
+        return modernPresent&&(!modernHealthy||modernEnabled)||fullDependents||foreignInfrastructure;
+    }
+
 }

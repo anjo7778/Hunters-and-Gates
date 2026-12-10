@@ -517,15 +517,20 @@ public final class CityDevelopment {
     private static boolean travelToWork(ServerLevel level,Villager body,BlockPos destination){
         // A reachability query updates native target caching without replacing
         // the active route. Installation still belongs to the travel owner.
-        if(!CityLifeService.safeSpawn(level,destination,body)){body.getNavigation().stop();return false;}
+        if(!CityLifeService.safeSpawn(level,destination,body)){DevelopmentFloorApproach.releasePath(body);body.getNavigation().stop();return false;}
         var path=body.getNavigation().getPath();
-        if(path!=null&&(!exactPath(path,destination)||!supportedPath(level,body,path)))body.getNavigation().stop();
+        if(path!=null&&(!exactPath(path,destination)||!supportedPath(level,body,path))){
+            DevelopmentFloorApproach.releasePath(body);body.getNavigation().stop();
+        }
         HunterCityTravel.navigateTransit(level,body,destination,WORK_ARRIVAL_RADIUS);
         var installed=body.getNavigation().getPath();
         if(installed!=null){
-            if(exactPath(installed,destination)&&supportedPath(level,body,installed))return true;
-            body.getNavigation().stop();return false;
+            if(exactPath(installed,destination)&&supportedPath(level,body,installed)){
+                DevelopmentFloorApproach.retainPath(body,installed);return true;
+            }
+            DevelopmentFloorApproach.releasePath(body);body.getNavigation().stop();return false;
         }
+        DevelopmentFloorApproach.releasePath(body);
         if(body.distanceToSqr(Vec3.atBottomCenterOf(destination))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)return true;
         // Classify the existing travel owner's traffic/chunk holds without
         // selecting another path or retiring a still legitimate endpoint.

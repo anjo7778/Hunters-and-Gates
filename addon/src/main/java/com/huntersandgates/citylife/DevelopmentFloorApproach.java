@@ -28,16 +28,43 @@ final class DevelopmentFloorApproach {
     private static final Map<Villager,Intent> INTENTS=new WeakHashMap<>();
     private DevelopmentFloorApproach(){}
 
-    static void clear(Villager body){INTENTS.remove(body);}
+    private static final class WorkTarget extends net.minecraft.world.entity.ai.memory.WalkTarget {
+        final Path path;
+        WorkTarget(Path path){super(path.getTarget(),1.05F,0);this.path=path;}
+    }
+    /** Only the current paid-work owner publishes an already validated native
+     * path. An idle Brain walk must not replace it between work updates. */
+    static void retainPath(Villager body,Path path){
+        if(!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        if(body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)){releasePath(body);return;}
+        var brain=body.getBrain();
+        var current=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+        if(current instanceof WorkTarget owned&&owned.path==path)return;
+        brain.setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new WorkTarget(path));
+        brain.setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH,path);
+        brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
+    }
+    /** Retire only this owner's intent; later native panic/home walks survive. */
+    static void releasePath(Villager body){
+        if(!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        var brain=body.getBrain();
+        var current=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+        if(!(current instanceof WorkTarget owned))return;
+        brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+        if(brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).orElse(null)==owned.path)
+            brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH);
+        if(body.getNavigation().getPath()==owned.path)body.getNavigation().stop();
+    }
+    static void clear(Villager body){INTENTS.remove(body);releasePath(body);}
     static Intent current(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work){
         var intent=INTENTS.get(body);
         if(intent!=null&&(intent.project!=project||!intent.facility.equals(facility)||!intent.work.equals(work))){
-            INTENTS.remove(body);return null;
+            clear(body);return null;
         }
         return intent;
     }
     static Intent create(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work,double arrivalRadius){
-        var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
+        releasePath(body);var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
     }
 
     static final class Intent {

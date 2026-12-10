@@ -51,7 +51,7 @@ def operator(delivered=0, carried=False):
 def receipts():
     stages = ("burning", "exhausted", "reopen"); times = (350, 1740, 1960); rows = []
     owners = {name: "a" * 64 for name in ("level.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat",
-               "data/chunks.dat", "region/r.2734.2734.mca", "playerdata/" + PLAYER + ".dat")}
+               "data/huntersgates_modern_world.dat", "data/chunks.dat", "region/r.2734.2734.mca", "playerdata/" + PLAYER + ".dat")}
     for index, (stage, at) in enumerate(zip(stages, times)):
         row = dict(schema=1, run=RUN, stage=stage, status="passed" if index == 2 else stage + "_saved",
                    pid=201 + index, process_started=f"2026-12-09T01:0{index}:00Z", world=str(Path("/isolated/native-world").resolve()), native_seed=707,
@@ -78,7 +78,7 @@ def receipts():
                         ("resources", "funds", "policy", "operator", "services_sha256", "infrastructure_sha256", "settlements")})
             row.update(previous_witness_sha256=prior["witness_sha256"], exact_saved_services_loaded=True,
                        exact_saved_infrastructure_loaded=True, exact_saved_native_cells_loaded=True,
-                       original_forced_tickets_loaded=True, native_playerdata_loaded=True, original_body_absent=True)
+                       original_forced_tickets_loaded=True, native_playerdata_loaded=True, original_body_absent=True, exact_saved_modern_activation_loaded=True)
             if index == 1:
                 row.update(first_cargo_delivered=True, first_delivery_tick=410, normal_view_materialized_tick=351,
                            walked=14.5, largest_step=.48)
@@ -117,6 +117,11 @@ def write_nbt(path, node):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def disabled_activation():
+    return 10, dict(schema=(3, 3), policy=(8, "modern_world_v3_ordered_feature_inputs"), enabled=(1, 0),
+                    **{key:(8, "") for key in ("cities", "roads", "facilities", "construction", "rail")})
+
+
 def native_request(row=None):
     row = row or receipts()[0]
     city = dict(civilians=[dict(id=WORKER, position=dict(x=10, y=81, z=20), health=18,
@@ -128,7 +133,7 @@ def native_request(row=None):
     player = dict(id=nbt_uuid(PLAYER), name=(8, "SyntheticObserver"), gold=(4, 123),
                   x=(6, 1.5), y=(6, 81.0), z=(6, 1.5))
     snapshot = dict(run=(8, row["run"]), seed=(4, 707), saved_time=(4, row["saved_time"]), worker=nbt_uuid(WORKER),
-                    services=services, infrastructure=(10, dict(fingerprint=(8, "synthetic-original"))),
+                    services=services, infrastructure=(10, dict(fingerprint=(8, "synthetic-original"))), modern_activation=disabled_activation(),
                     cells=(10, dict(original=(8, "synthetic cells"))), players=(9, (10, [player])))
     body = dict(logical_id=nbt_uuid(WORKER), native_id=nbt_uuid(WORKER), observed_tick=(4, row["saved_time"]),
                 operator=(1, 1), civilian_tag=(1, 1), alive=(1, 1), removed=(1, 0),
@@ -151,6 +156,7 @@ def native_files(case, owner_root, row):
         path = owner_root / relative
         if relative == "data/hunter_society.dat": node = 10, dict(data=(10, dict(huntersgates_society_services=projected)))
         elif relative == "data/huntersgates_infrastructure.dat": node = 10, dict(data=snapshot["infrastructure"])
+        elif relative == "data/huntersgates_modern_world.dat": node = 10, dict(data=snapshot["modern_activation"])
         elif relative == "level.dat": node = 10, dict(Data=(10, dict(Time=(4, row["saved_time"]))))
         elif relative == "playerdata/" + PLAYER + ".dat": node = player
         else: node = 10, dict(synthetic=(8, row["stage"] + relative))
@@ -331,6 +337,26 @@ class NativeDepartureControls(unittest.TestCase):
             write_nbt(witness_path, witness)
             with self.assertRaisesRegex(ValueError, "another original stop-request field"):
                 verify_departure_owners(case, owner_root, row)
+
+    def test_authored_activation_must_be_original_disabled_native_checkpoint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            case=Path(temporary);owner_root=case/"burning-native-files";row=receipts()[0]
+            native_files(case,owner_root,row)
+            path=owner_root/"data/huntersgates_modern_world.dat";original=path.read_bytes()
+            path.unlink()
+            with self.assertRaises(ValueError):verify_departure_owners(case,owner_root,row)
+            path.write_bytes(original)
+            for key,value in (("enabled",(1,1)),("enabled",(3,0)),("schema",(3,2)),
+                              ("policy",(8,"foreign")),("cities",(8,"a"*64))):
+                node=read_nbt(path);node[1]["data"]=disabled_activation();node[1]["data"][1][key]=value
+                write_nbt(path,node)
+                with self.subTest(key=key,value=value),self.assertRaises(ValueError):verify_departure_owners(case,owner_root,row)
+                path.write_bytes(original)
+            # A byte-valid off record still cannot replace a different original snapshot.
+            request=read_nbt(case/row["stop_request_artifact"])
+            request[1]["snapshot"][1]["modern_activation"][1]["rail"]=(8,"foreign")
+            row["stop_request_sha256"]=write_nbt(case/row["stop_request_artifact"],request)
+            with self.assertRaises(ValueError):verify_departure_owners(case,owner_root,row)
 
     def test_bounded_native_parser_rejects_truncation_trailing_bytes_and_wrong_root(self):
         with tempfile.TemporaryDirectory() as temporary:

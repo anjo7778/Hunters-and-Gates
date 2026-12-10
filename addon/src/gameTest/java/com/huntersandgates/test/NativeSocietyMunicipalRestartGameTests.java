@@ -92,12 +92,12 @@ public final class NativeSocietyMunicipalRestartGameTests {
         CityLifeState.Civilian worker;CityLifeState.Business company;
         Villager body;Vec3 previousPosition;double walked,largestStep;
         final List<ServerPlayer> players=new ArrayList<>();final List<EmbeddedChannel> channels=new ArrayList<>();
-        CityLifeState state;InfrastructureSavedData infrastructure;InfrastructurePlan plan;
+        CityLifeState state;InfrastructureSavedData infrastructure;InfrastructurePlan plan;ModernWorldSavedData activation;
         InfrastructurePlan.Facility source,hospital;
         CompoundTag witness,baselineFunds,baselinePolicy,baselineOperator;
         CompoundTag stoppedWitness;
         Map<String,Object> stoppedResources,stoppedFunds,stoppedPolicy,stoppedOperator;
-        Path societyFile,infrastructureFile;
+        Path societyFile,infrastructureFile,activationFile;
         final Set<Path> requiredOwnerFiles=new TreeSet<>(),optionalOwnerFiles=new TreeSet<>();
         long fuelStarted=-1,lastTick=-1,exhaustedAt=-1;int settlements,denied;
         boolean armed,stopping,finished,firstCargoDelivered;
@@ -120,6 +120,15 @@ public final class NativeSocietyMunicipalRestartGameTests {
         void prepare(GameTestHelper helper) {
             try {
                 check(!Files.exists(directory.resolve("burning.nbt"))&&!Files.exists(directory.resolve("exhausted.nbt")),"Fresh setup refuses prior custody evidence");
+                // Fresh declared component input: this no-city/no-transport
+                // world has generation explicitly off. Persist the existing
+                // activation owner's off policy before any physical checkpoint.
+                // Never synthesize or repair this record on a reopened world.
+                var activationFactory=new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null);
+                check(level.getDataStorage().get(activationFactory,ModernWorldSavedData.NAME)==null
+                                &&!ModernWorldServer.enabled(level),"Fresh authored setup refuses an existing activation owner");
+                activation=ModernWorldSavedData.disabled();level.getDataStorage().set(ModernWorldSavedData.NAME,activation);
+                report.put("declared_modern_generation",false);
                 plant=new NativeSocietyMunicipalPlantOperationsGameTests.PlantFixture(helper);fixture=plant.utilities;
                 state=plant.state;plan=plant.plan;source=plant.source;hospital=plan.facility("f/0/1/hospital/0").orElseThrow();
                 infrastructure=fixture.original.active.get(level);check(infrastructure!=null,"Original native infrastructure owns the fixture");
@@ -246,6 +255,10 @@ public final class NativeSocietyMunicipalRestartGameTests {
         @SuppressWarnings("unchecked") void resume()throws Exception {
             String prior=stage.equals("exhausted")?"burning":"exhausted";witness=read(directory.resolve(prior+".nbt"));
             check(run.equals(witness.getString("run"))&&witness.getLong("seed")==level.getSeed()&&bootTime==witness.getLong("saved_time"),"Normal Main loaded the exact saved native clock and seed");
+            var activationFactory=new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null);
+            activation=level.getDataStorage().get(activationFactory,ModernWorldSavedData.NAME);
+            check(activationSnapshot().equals(witness.getCompound("modern_activation")),"Original explicit generation-off checkpoint loaded unchanged");
+            report.put("exact_saved_modern_activation_loaded",true);
             var carrier=(SocietyServicesCarrier)(Object)SocietyServices.nativeData(server);
             check(carrier.hg$getQuarantinedServices()==null&&carrier.hg$getServices()!=null&&services().equals(witness.getCompound("services")),"Complete native service envelope loaded without reconstruction or quarantine");
             state=carrier.hg$getServices().cityLife();worker=state.civilian(witness.getUUID("worker"));
@@ -291,10 +304,10 @@ public final class NativeSocietyMunicipalRestartGameTests {
             // still live. The callback below then verifies the actual stopped
             // disk files without asking a closed world to load another chunk.
             stoppedResources=resources();stoppedFunds=fundSummary();stoppedPolicy=policySummary();stoppedOperator=operatorSummary();
-            societyFile=ownerFile(societyName());infrastructureFile=ownerFile(InfrastructureSavedData.NAME);
+            societyFile=ownerFile(societyName());infrastructureFile=ownerFile(InfrastructureSavedData.NAME);activationFile=ownerFile(ModernWorldSavedData.NAME);
             var saved=new CompoundTag();saved.putString("run",run);saved.putLong("seed",level.getSeed());saved.putLong("saved_time",level.getGameTime());
             saved.putString("source",source.id());saved.putString("hospital",hospital.id());saved.put("services",services().copy());
-            saved.put("infrastructure",infrastructure.save(new CompoundTag(),level.registryAccess()).copy());
+            saved.put("infrastructure",infrastructure.save(new CompoundTag(),level.registryAccess()).copy());saved.put("modern_activation",activationSnapshot().copy());
             saved.put("cells",cells());saved.putString("resources_json",JSON.toJson(stoppedResources));saved.putLongArray("chunks",chunks.stream().mapToLong(Long::longValue).toArray());
             saved.put("baseline_funds",baselineFunds.copy());saved.put("baseline_policy",baselinePolicy.copy());saved.put("baseline_operator",baselineOperator.copy());saved.put("funds",funds());
             saved.putUUID("worker",worker.id());saved.putInt("saved_cargo",cargoStone());saved.putLong("fuel_started",fuelStarted);saved.putInt("settlements",settlements);
@@ -310,7 +323,7 @@ public final class NativeSocietyMunicipalRestartGameTests {
             Path requestPath=directory.resolve(stage+"-request.nbt");check(!Files.exists(requestPath),"A stop-request diagnostic is immutable");
             NbtIo.writeCompressed(request,requestPath);force(requestPath);
             report.put("stop_request_artifact",requestPath.getFileName().toString());report.put("stop_request_sha256",sha(requestPath));
-            requiredOwnerFiles.add(world.resolve("level.dat"));requiredOwnerFiles.add(societyFile);requiredOwnerFiles.add(infrastructureFile);requiredOwnerFiles.add(world.resolve("data/chunks.dat"));
+            requiredOwnerFiles.add(world.resolve("level.dat"));requiredOwnerFiles.add(societyFile);requiredOwnerFiles.add(infrastructureFile);requiredOwnerFiles.add(activationFile);requiredOwnerFiles.add(world.resolve("data/chunks.dat"));
             for(var player:players)requiredOwnerFiles.add(world.resolve("playerdata").resolve(player.getUUID()+".dat"));
             for(long key:chunks){var chunk=new ChunkPos(key);var region="r."+chunk.getRegionX()+"."+chunk.getRegionZ()+".mca";
                 requiredOwnerFiles.add(world.resolve("region").resolve(region));optionalOwnerFiles.add(world.resolve("entities").resolve(region));
@@ -340,26 +353,26 @@ public final class NativeSocietyMunicipalRestartGameTests {
             var projectedServices=nativeDepartureServices(request);
             check(read(world.resolve("level.dat")).getCompound("Data").getLong("Time")==saved.getLong("saved_time"),"Native level.dat saved the stop-request clock without another native tick");
             var nativeServices=read(societyFile).getCompound("data").getCompound(SocietyServicesStorage.TAG_KEY);
-            var nativeInfrastructure=read(infrastructureFile).getCompound("data");
+            var nativeInfrastructure=read(infrastructureFile).getCompound("data");var nativeActivation=read(activationFile).getCompound("data");
             boolean servicesMatch=nativeServices.equals(projectedServices);
-            boolean infrastructureMatch=nativeInfrastructure.equals(saved.getCompound("infrastructure"));
+            boolean infrastructureMatch=nativeInfrastructure.equals(saved.getCompound("infrastructure"));boolean activationMatch=nativeActivation.equals(saved.getCompound("modern_activation"));
             report.put("saved_services_match_stop_request",nativeServices.equals(saved.getCompound("services")));
             report.put("saved_services_match_native_departure_projection",servicesMatch);report.put("saved_infrastructure_match_stop_request",infrastructureMatch);
-            if(!servicesMatch||!infrastructureMatch){
+            if(!servicesMatch||!infrastructureMatch||!activationMatch){
                 var actual=new CompoundTag();actual.putInt("schema",1);actual.putString("run",run);actual.putString("stage",stage);
                 actual.putString("status","failed_owner_comparison");actual.putBoolean("native_stop_return_observed",true);
-                actual.put("services",nativeServices.copy());actual.put("infrastructure",nativeInfrastructure.copy());
+                actual.put("services",nativeServices.copy());actual.put("infrastructure",nativeInfrastructure.copy());actual.put("modern_activation",nativeActivation.copy());
                 actual.put("expected_native_departure_services",projectedServices.copy());
                 Path actualPath=directory.resolve(stage+"-saved-owner-diagnostic.nbt");check(!Files.exists(actualPath),"A saved-owner diagnostic is immutable");
                 NbtIo.writeCompressed(actual,actualPath);force(actualPath);
                 report.put("saved_owner_diagnostic_artifact",actualPath.getFileName().toString());report.put("saved_owner_diagnostic_sha256",sha(actualPath));
                 var differences=new ArrayList<Map<String,Object>>();
                 tagDifferences(projectedServices,nativeServices,"/services",0,differences);
-                tagDifferences(saved.getCompound("infrastructure"),nativeInfrastructure,"/infrastructure",0,differences);
+                tagDifferences(saved.getCompound("infrastructure"),nativeInfrastructure,"/infrastructure",0,differences);tagDifferences(saved.getCompound("modern_activation"),nativeActivation,"/modern_activation",0,differences);
                 report.put("saved_owner_differences",differences);report.put("saved_owner_difference_limit_reached",differences.size()>=64);
             }
             check(servicesMatch,"Native DataStorage persisted exactly the independently observed native departure projection and every other services byte");
-            check(infrastructureMatch,"Native DataStorage persisted the exact stop-request infrastructure");
+            check(infrastructureMatch,"Native DataStorage persisted the exact stop-request infrastructure");check(activationMatch,"Native DataStorage persisted the original explicit generation-off owner");
             report.put("native_departure_projection_verified",true);saved.put("services",projectedServices);
             verifyStoppedCells(saved.getCompound("cells"));
             for(var raw:saved.getList("players",Tag.TAG_COMPOUND)){var row=(CompoundTag)raw;
@@ -653,6 +666,12 @@ public final class NativeSocietyMunicipalRestartGameTests {
         Map<String,Object> policySummary(){var tag=policy();return Map.of("revision",tag.getLong("revision"),"density",tag.getInt("density"),"autonomous_summits",tag.getBoolean("autonomous_summits"),"autonomous_tactics",tag.getBoolean("autonomous_tactics"));}
         CompoundTag services(){var tag=new CompoundTag();SocietyServicesStorage.write((SocietyServicesCarrier)(Object)SocietyServices.nativeData(server),tag);return tag.getCompound(SocietyServicesStorage.TAG_KEY);}
         String societyName(){var data=SocietyServices.nativeData(server);var names=((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$cachedData().entrySet().stream().filter(e->e.getValue()==data).map(Map.Entry::getKey).toList();check(names.size()==1,"One native Society SavedData file");return names.getFirst();}
+        CompoundTag activationSnapshot(){
+            check(activation!=null&&activation.healthy()&&!activation.enabled()&&!ModernWorldServer.enabled(level)
+                            &&!ModernWorldServer.usesCanonicalFeatures(level)&&!ModernWorldServer.usesCanonicalFeatureLight(level),
+                    "Authored utilities retain their explicit generation-off policy; no generated activation is claimed");
+            return activation.save(new CompoundTag(),level.registryAccess());
+        }
         Path ownerFile(String name){return ((WorkshopDataStorageAccessor)(Object)level.getDataStorage()).huntersgates$dataFile(name).toPath();}
         Map<String,String> ownerHashes()throws Exception {
             var paths=new TreeSet<Path>(requiredOwnerFiles);for(var path:optionalOwnerFiles)if(Files.isRegularFile(path))paths.add(path);

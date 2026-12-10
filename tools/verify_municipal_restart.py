@@ -219,6 +219,17 @@ def verify_departure_owners(case: Path, owner_root: Path, row: dict) -> dict:
     require(type(row.get("saved_services_match_stop_request")) is bool
             and row["saved_services_match_stop_request"] is (native_services == snapshot.get("services")),
             "Reported raw stop-request equality does not match original native bytes")
+    native_activation = tag(read_nbt(original_file("data/huntersgates_modern_world.dat")), 10, "native activation").get("data")
+    activation = tag(native_activation, 10, "authored generation-off activation")
+    identities = ("cities", "roads", "facilities", "construction", "rail")
+    require(set(activation) == {"schema", "policy", "enabled", *identities}
+            and tag(activation.get("schema"), 3, "activation schema") == 3
+            and tag(activation.get("policy"), 8, "activation policy") == "modern_world_v3_ordered_feature_inputs"
+            and tag(activation.get("enabled"), 1, "activation enabled") == 0
+            and all(tag(activation.get(key), 8, "activation " + key) == "" for key in identities),
+            "Authored no-city utilities require the original explicit generation-off checkpoint")
+    require(snapshot.get("modern_activation") == witness.get("modern_activation") == native_activation,
+            "Native departure cannot invent or change the original generation-off activation")
     native_level = tag(tag(read_nbt(original_file("level.dat")), 10, "native level").get("Data"), 10, "native level data")
     require(tag(native_level.get("Time"), 4, "native time") == row["saved_time"], "Native departure cannot advance the saved clock")
     require(set(witness) == set(snapshot), "Completed witness changed its original field inventory")
@@ -412,7 +423,7 @@ def verify_chain(burning: dict, exhausted: dict, reopen: dict, host: dict) -> di
         else:
             prior = receipts[index - 1]
             require(boot == prior["saved_time"] and saved - boot >= 220, "Reopen must retain the native saved clock and cross another water cadence")
-            for field in ("exact_saved_services_loaded", "exact_saved_infrastructure_loaded", "exact_saved_native_cells_loaded", "original_forced_tickets_loaded", "native_playerdata_loaded", "original_body_absent"):
+            for field in ("exact_saved_services_loaded", "exact_saved_infrastructure_loaded", "exact_saved_modern_activation_loaded", "exact_saved_native_cells_loaded", "original_forced_tickets_loaded", "native_playerdata_loaded", "original_body_absent"):
                 require(row.get(field) is True, "Missing real native load proof: " + field)
             for key in ("resources", "funds", "policy", "operator", "services_sha256", "infrastructure_sha256"):
                 require(row.get("initial_" + key) == prior[key], "A native loaded owner was replaced or reconstructed: " + key)
@@ -430,7 +441,7 @@ def verify_chain(burning: dict, exhausted: dict, reopen: dict, host: dict) -> di
         for key in ("services_sha256", "infrastructure_sha256", "witness_sha256"):
             require(type(row.get(key)) is str and SHA.fullmatch(row[key]), "Missing exact native witness digest")
         owners = hashes(row.get("owner_sha256"), 5)
-        require({"level.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat", "data/chunks.dat"}.issubset(owners)
+        require({"level.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat", "data/huntersgates_modern_world.dat", "data/chunks.dat"}.issubset(owners)
                 and any(p.startswith("region/") and p.endswith(".mca") for p in owners)
                 and any(p.startswith("playerdata/") and p.endswith(".dat") for p in owners), "Native world, original owners, saved tickets, player and machine region are required")
     require(len(identities) == len(starts) == 3, "An in-process round trip cannot qualify as three native JVMs")

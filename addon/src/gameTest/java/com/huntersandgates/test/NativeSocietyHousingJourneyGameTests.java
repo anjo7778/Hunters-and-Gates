@@ -64,8 +64,7 @@ public final class NativeSocietyHousingJourneyGameTests {
     private static final class Journey implements AutoCloseable {
         private static final int DAMAGE_EVENT_LIMIT=16, AUTOMOBILE_LIMIT=8, HITBOX_LIMIT=16, PASSENGER_LIMIT=8;
         private static final double AUTOMOBILE_RADIUS=6;
-        private static final String AUTOMOBILE_CLASS="io.github.foundationgames.automobility.entity.AutomobileEntity",
-                HITBOX_CLASS="io.github.foundationgames.automobility.entity.HitboxEntity";
+        private static final String AUTOMOBILE_TYPE="automobility:automobile", HITBOX_TYPE="automobility:hitbox";
         final GameTestHelper helper;
         final NativeSocietyCityLifeGameTests.Fixture society;
         final ServerLevel level;
@@ -963,6 +962,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         /** Spatial reads of already-loaded entities only. Optional provider
          * types stay out of this holder's linkage; its public hitbox list and
          * original scalar fields are inspected without ticking any vehicle.
+         * Candidate identity comes from the original registered entity types.
          * Derived boxes describe this snapshot, not an intercepted collision. */
         private Map<String,Object> automobileObservations(){
             var result=new LinkedHashMap<String,Object>();
@@ -975,12 +975,12 @@ public final class NativeSocietyHousingJourneyGameTests {
                     if(level.getChunkSource().getChunkNow(x,z)==null){loaded=false;break;}
             result.put("loaded",loaded);if(!loaded)return result;
             try{
-                var candidates=level.getEntities(body,area,entity->nativeClass(entity,AUTOMOBILE_CLASS)||nativeClass(entity,HITBOX_CLASS));
+                var candidates=level.getEntities(body,area,entity->registeredNativeType(entity,AUTOMOBILE_TYPE)||registeredNativeType(entity,HITBOX_TYPE));
                 result.put("matching_entities",candidates.size());var vehicles=new TreeMap<UUID,Entity>();
                 var errors=new ArrayList<String>();int missingParents=0;
                 for(var entity:candidates){
-                    Object parent=nativeClass(entity,AUTOMOBILE_CLASS)?entity:diagnosticMethod(entity,"automobile");
-                    if(parent instanceof Entity vehicle&&nativeClass(vehicle,AUTOMOBILE_CLASS))vehicles.putIfAbsent(vehicle.getUUID(),vehicle);
+                    Object parent=registeredNativeType(entity,AUTOMOBILE_TYPE)?entity:diagnosticMethod(entity,"automobile");
+                    if(parent instanceof Entity vehicle&&registeredNativeType(vehicle,AUTOMOBILE_TYPE))vehicles.putIfAbsent(vehicle.getUUID(),vehicle);
                     else{missingParents++;if(errors.size()<AUTOMOBILE_LIMIT)errors.add(String.valueOf(parent));}
                 }
                 result.put("unresolved_hitbox_parents",missingParents);result.put("parent_read_errors",errors);
@@ -1044,9 +1044,8 @@ public final class NativeSocietyHousingJourneyGameTests {
             if(entity instanceof LivingEntity living)row.put("health",living.getHealth());
             return row;
         }
-        private static boolean nativeClass(Entity entity,String name){
-            for(Class<?> type=entity.getClass();type!=null;type=type.getSuperclass())if(type.getName().equals(name))return true;
-            return false;
+        private static boolean registeredNativeType(Entity entity,String id){
+            return id.equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
         }
         private static Object diagnosticMethod(Object target,String name){
             try{return target.getClass().getMethod(name).invoke(target);}

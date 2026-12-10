@@ -70,6 +70,7 @@ public final class NativeSansRangedJourneyServer {
                 try{
                     active.player.acknowledge();report.put("original_native_client_feedback",active.player.feedback);
                     report.put("original_native_owner_position",active.player.p.position());report.put("original_native_owner_velocity",active.player.p.getDeltaMovement());report.put("original_native_owner_mana",HunterMana.current(active.player.p));
+                    if(active.target!=null)report.put("original_native_combat_target",active.target.saveWithoutId(new CompoundTag()).toString());
                     RangedCombatRuntime.current(active.player.p).ifPresent(runtime->report.put("original_native_runtime_observation",runtime.observation()));
                 }catch(Throwable observationFailure){report.put("native_observation_failure",observationFailure.toString());}
             }
@@ -125,6 +126,7 @@ public final class NativeSansRangedJourneyServer {
         final Map<String,Object> report=new LinkedHashMap<>();
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
+        RangedGasterController gasterSource;
         final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
@@ -134,7 +136,7 @@ public final class NativeSansRangedJourneyServer {
         RangedGravityController gravitySource;final List<Map<String,Object>> gravitySamples=new ArrayList<>();
         int prisonAt,prisonRequestedAt;double prisonBeforeMana;RangedBoneController prisonSource;RangedPrisonCore prisonCore;
         final List<NativeCastCommits.Receipt> prisonReceipts=new ArrayList<>();
-        int evasionAt,unprotectedAt;double evasionBeforeMana,unprotectedMana;float evasionBeforeHealth,unprotectedHealth;boolean waitingUnprotected;
+        int evasionAt,evasionQueuedAt,unprotectedAt;double evasionBeforeMana,unprotectedMana;float evasionBeforeHealth,unprotectedHealth;boolean waitingUnprotected;
         net.minecraft.world.phys.Vec3 evasionOrigin,unprotectedOrigin,evasionLook,evasionEye,evasionInputDelta;
         net.minecraft.world.entity.projectile.Arrow evasionArrow;boolean evasionSawOriginal;
         final List<NativeCastCommits.Receipt> evasionReceipts=new ArrayList<>();
@@ -224,6 +226,7 @@ public final class NativeSansRangedJourneyServer {
                 }
                 return;
             }
+            if(evasionQueuedAt>0){if(ticks>evasionQueuedAt){evasionQueuedAt=0;beginEvasion();}return;}
             if(evasionAt>0){tickEvasion();return;}
             if(shortcutAt>0){tickShortcut();return;}
             if(prisonAt>0){tickPrison();return;}
@@ -248,6 +251,7 @@ public final class NativeSansRangedJourneyServer {
                 if(receipts.isEmpty())return;
                 var sources=server.overworld().getEntitiesOfClass(RangedGasterController.class,player.p.getBoundingBox().inflate(4),s->s.ownedBy(player.p));
                 check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one original paid ranged controller must be active");
+                gasterSource=sources.getFirst();
                 report.put("gaster_activation_original_health",originalHealth);report.put("gaster_activation_actual_health",target.getHealth());report.put("gaster_activation_original_mana",beforeMana);report.put("gaster_activation_actual_mana",HunterMana.current(player.p));
                 report.put("gaster_activation_original_target",target.saveWithoutId(new CompoundTag()).toString());report.put("gaster_activation_source_age",sources.getFirst().controllerAge());report.put("gaster_activation_paid_damage_facts",facts.size());
                 check(HunterMana.current(player.p)<beforeMana&&target.getHealth()==originalHealth,"Native input/debit must precede charge and damage");
@@ -257,7 +261,11 @@ public final class NativeSansRangedJourneyServer {
                 player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                         new MonarchControlPacket.Input(player.controls.session(),3,1,MonarchInputArbiter.Kind.HOLD_BEGIN.ordinal(),2)));
             }
-            if(castAt>0&&server.getTickCount()-castServerTick<8)check(target.getHealth()==originalHealth,"A paid skull must finish its charge before hitting");
+            if(castAt>0&&server.getTickCount()-castServerTick<8){
+                report.put("gaster_precharge_elapsed_native_ticks",server.getTickCount()-castServerTick);report.put("gaster_precharge_source_age",gasterSource.controllerAge());
+                report.put("gaster_precharge_actual_health",target.getHealth());report.put("gaster_precharge_actual_maximum_health",target.getMaxHealth());report.put("gaster_precharge_paid_damage_facts",facts.size());
+                check(target.getHealth()==originalHealth,"A paid skull must finish its charge before hitting");
+            }
             if(castAt>0&&ticks-castAt>=40){
                 check(!facts.isEmpty()&&target.getHealth()<originalHealth,"The real paid native beam must produce attributable damage");
                 check(receipts.size()==1&&receipts.getFirst().paidAmount()>0&&beforeMana-HunterMana.current(player.p)==receipts.getFirst().paidAmount(),"Exactly one native debit must match its committed receipt");
@@ -320,10 +328,10 @@ public final class NativeSansRangedJourneyServer {
             report.put("bone_source_expired_and_capacity_released",true);report.put("bone_input_replay_rejected",true);
             castWatch.close();damageWatch.close();boneAt=0;
             if(advanced){
-                // Native movement was frozen by NoGravity during the attack
-                // fixture. Let ordinary Minecraft gravity settle the same
-                // original body before measuring a paid Well cast; never
-                // teleport it, switch NoAI or call source motion in setup.
+                // Let the same original body's ordinary native attack
+                // knockback/physics settle before measuring a paid Well.
+                // Advanced fixtures already use normal gravity throughout
+                // attacks; NoAI stays false and no source motion is called.
                 target.setNoGravity(false);target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
                 gravitySettlingAt=ticks;settleMana=HunterMana.current(p);return;
             }
@@ -482,10 +490,26 @@ public final class NativeSansRangedJourneyServer {
                 check(HunterMana.current(p)==beforePreparation&&p.position().equals(position)&&p.getHealth()==hp&&runtime.capacity().occupied().equals(occupied)&&FamilyConstructs.count(p)==0,
                         "Threat/route preparation must produce no evasion, health/resource write or source");
                 report.put("evasion_preparation_only",true);report.put("evasion_preparation_native_price",escape.resource().numerical().nativeManaCost());report.put("evasion_preparation_kind",escape.kind().name());
+                var outward=escape.destination().subtract(p.position()).normalize().scale(p.getBbWidth()*.4);
+                var blocked=BlockPos.containing(escape.destination().add(outward).add(0,.5,0));var original=server.overworld().getBlockState(blocked);
+                check(original.isAir()&&!p.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(blocked)),"This marked disposable fixture owns an empty destination cell clear of the original player body");
+                int beforeClear=runtime.observation().currentWorkUnits();check(escape.currentActivation(p),"Actual unchanged-world activation must still be clear immediately before the dynamic obstacle control");
+                int fullClearWork=runtime.observation().currentWorkUnits()-beforeClear;
+                try{
+                    server.overworld().setBlockAndUpdate(blocked,Blocks.STONE.defaultBlockState());
+                    check(fullClearWork>0&&4096-runtime.observation().currentWorkUnits()>=fullClearWork,"The dynamic obstacle control must retain enough of the original work guard for another full clear-world check; budget exhaustion cannot stand in for geometry rejection");
+                    check(escape.currentObservation(p)&&!escape.currentActivation(p),"Original identity bookkeeping stays current but actual changed-world movement geometry must veto the previously prepared route");
+                    check(HunterMana.current(p)==beforePreparation&&p.position().equals(position)&&p.getHealth()==hp&&runtime.capacity().occupied().equals(occupied)&&FamilyConstructs.count(p)==0,
+                            "Dynamic geometry observation grants no native payment, source, HP protection or displacement");
+                    report.put("evasion_changed_world_geometry_veto_without_effect",true);
+                }finally{server.overworld().setBlockAndUpdate(blocked,original);}
                 arrow.discard();check(!observed.current(p)&&!escape.currentObservation(p),"Retired original projectile cannot retain its prepared evasion/body snapshot");
                 report.put("evasion_retired_projectile_invalidates_snapshot",true);
             }finally{arrow.discard();}
-            castWatch.close();shortcutAt=0;beginEvasion();
+            // A distinct original native tick separates the extra read-only
+            // geometry probes from the real approaching-arrow scenario. The
+            // arrow is launched only then; its four-tick pressure is unchanged.
+            castWatch.close();shortcutAt=0;evasionQueuedAt=ticks;
         }
         net.minecraft.world.entity.projectile.Arrow incomingArrow(){
             var p=player.p;var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,server.overworld());
@@ -586,7 +610,7 @@ public final class NativeSansRangedJourneyServer {
             var p=player.p;custody();
             for(int x=-8;x<=8;x++)for(int z=-8;z<=40;z++)server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
             p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
-            target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(!advanced);target.setNoGravity(true);
+            target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(!advanced);target.setNoGravity(!advanced);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();
             var runtime=RangedCombatRuntime.current(p).orElseThrow();var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
             double beforeQuote=HunterMana.current(p);var occupied=runtime.capacity().occupied();

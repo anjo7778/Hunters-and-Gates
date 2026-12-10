@@ -56,6 +56,7 @@ public final class RangedBoneController extends LeasedFamilyController implement
     @Override protected void serverTick(FamilyExecution e,int age){
         pending.clear();identities.clear();
         if(plan==null||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice()){discard();return;}
+        age=elapsedNativePaidTicks();if(age<0){discard();return;}
         if(!tracked){
             exposure=e.claimExposure("entry");if(exposure==null){discard();return;}
             var originals=plan.bones().program().bones().stream().map(b->plan.bones().originalTarget(b.originalTarget()).orElse(null)).filter(Objects::nonNull).distinct().toList();
@@ -133,7 +134,8 @@ public final class RangedBoneController extends LeasedFamilyController implement
     }
     @Override public Map<UUID,Double> committedDamage(){
         if(plan==null||!fundedActive()||!leaseValid())return Map.of();var result=new HashMap<UUID,Double>();
-        for(var bone:plan.bones().program().bones())if(!ended.get(bone.id())&&bone.fireTick()>controllerAge())
+        int paidAge=elapsedNativePaidTicks();if(paidAge<0)return Map.of();
+        for(var bone:plan.bones().program().bones())if(!ended.get(bone.id())&&bone.fireTick()>paidAge)
             plan.bones().originalTarget(bone.originalTarget()).ifPresent(body->result.merge(body.getUUID(),(double)plan.bones().program().nativeDamage(bone),Double::sum));
         return Map.copyOf(result);
     }

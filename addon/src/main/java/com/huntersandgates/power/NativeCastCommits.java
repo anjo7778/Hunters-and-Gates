@@ -67,6 +67,9 @@ public final class NativeCastCommits {
             return controller==value&&active()&&!frame.open&&frame.payment==PaymentKind.PLAYER_MANA
                     &&frame.spent&&frame.cooldown?frame.paid:0;
         }
+        /** Original successful native MP debit clock, exposed only after the
+         * same real controller's native payment/cooldown commit completed. */
+        public int committedPlayerNativeTick(LeasedFamilyController value){return committedPlayerMana(value)>0?frame.nativePaidTick:-1;}
         /** Exact selected-output budget of this genuinely paid controller.
          * Zero means this is not the private ranged path, never a fallback quote. */
         public double rangedNativeBudget(LeasedFamilyController value){
@@ -134,6 +137,7 @@ public final class NativeCastCommits {
     private static final StackWalker WALKER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final System.Logger LOG=System.getLogger(NativeCastCommits.class.getName());
     private static final class Frame {
+        int nativePaidTick=-1;
         final LivingEntity actor;final ServerLevel level;final PowerCatalog.Ability ability,definition;
         final RangedNativeAdmission.Prepared ranged;
         final UUID session,eventId=UUID.randomUUID();final PowerHolder holder;final Object nativeOwner;
@@ -452,6 +456,7 @@ public final class NativeCastCommits {
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native spend boundary required");
         var frame=current();if(frame!=null&&frame.context==context&&frame.executed&&amount>0&&!HunterMana.isFree(frame.actor)){
             frame.spent=success;frame.paid=amount;
+            frame.nativePaidTick=success?frame.level.getServer().getTickCount():-1;
             if(frame.funded){if(success&&(!(frame.ranged!=null||percentPriced(frame.ability))||amount==frame.fixedPlayerMana))activate(frame);else abort(frame);}
         }
     }

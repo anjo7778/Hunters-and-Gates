@@ -37,7 +37,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'evasion_paid_native_mana':20,'evasion_paid_native_debit':20,'evasion_actual_displacement':1.25,'evasion_native_recovery_ticks':20,
                  'evasion_observer_saw_pre_movement_position':True,'evasion_real_arrow_passed_old_body':True,'evasion_source_and_capacity_released':True,
                  'evasion_disabled_real_arrow_health_lost':2,'evasion_disabled_no_free_defense_or_payment':True,
-                 'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True,
+                 'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True,'evasion_changed_world_geometry_veto_without_effect':True,
                  'evasion_original_learned_root':'sans_emergency_shortcut','evasion_original_alias_clock_preserved':True,
                  'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
                  'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
@@ -54,6 +54,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_native_manual_key_requires_an_actual_matching_debit(self):self.rows['adopted']['manual_evasion_paid_native_debit']=0;self.rejected()
     def test_legacy_alias_requires_preserved_native_group_clock(self):self.rows['reopened']['evasion_original_alias_clock_preserved']=False;self.rejected()
     def test_manual_key_must_work_with_auto_disabled_and_reject_replay(self):self.rows['adopted']['manual_evasion_input_replay_rejected']=False;self.rejected()
+    def test_unchanged_identity_cannot_bypass_changed_native_world_geometry(self):self.rows['reopened']['evasion_changed_world_geometry_veto_without_effect']=False;self.rejected()
     def rejected(self):
         self.save()
         with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)

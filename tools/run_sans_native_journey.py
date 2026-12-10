@@ -109,6 +109,8 @@ def verify_results(output,host):
             require(row.get('evasion_preparation_only') is True and row['evasion_preparation_native_price']>0 and row['evasion_preparation_kind'] in ('STEP','SHORTCUT')
                     and row.get('evasion_retired_projectile_invalidates_snapshot') is True,
                     'Native evasion preparation must observe an original projectile, price a joint loaded route without effects and invalidate retired source snapshots')
+            require(row.get('evasion_changed_world_geometry_veto_without_effect') is True,
+                    'Current identity bookkeeping cannot substitute for the actual changed-world geometry veto and must grant no native effects')
             require(row['evasion_paid_native_mana']>0 and row['evasion_paid_native_debit']==row['evasion_paid_native_mana'] and row['evasion_actual_displacement']>.5
                     and row['evasion_native_recovery_ticks']>0 and row.get('evasion_observer_saw_pre_movement_position') is True
                     and row.get('evasion_real_arrow_passed_old_body') is True and row.get('evasion_source_and_capacity_released') is True

@@ -37,6 +37,7 @@ public final class RangedGravityController extends LeasedFamilyController implem
     }
     @Override protected void serverTick(FamilyExecution e,int age){
         if(plan==null||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice()){discard();return;}
+        age=elapsedNativePaidTicks();if(age<0){discard();return;}
         var program=plan.gravity().program();
         if(!tracked){
             plan.runtime().track(this,this);tracked=true;

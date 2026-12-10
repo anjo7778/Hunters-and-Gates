@@ -37,6 +37,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     @Override protected boolean validateFundedPlan(FamilyExecution e){return plan!=null&&plan.validatePending(getUUID());}
     @Override protected void serverTick(FamilyExecution e,int age){
         if(plan==null||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice()){discard();return;}
+        age=elapsedNativePaidTicks();if(age<0){discard();return;}
         if(!tracked){
             exposure=e.claimExposure("entry");if(exposure==null){discard();return;}
             plan.runtime().track(this,this);tracked=true;
@@ -88,8 +89,9 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         if(plan==null||observer==null||observer.level()!=level()||plan.owner()==observer||!fundedActive()||!leaseValid()
                 ||!plan.capacityActive(getUUID())||!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(plan.owner(),observer))return List.of();
         var result=new ArrayList<ObservedCharge>();var shots=plan.program().shots();
+        int paidAge=elapsedNativePaidTicks();if(paidAge<0)return List.of();
         for(int i=0;i<shots.size();i++){
-            var shot=shots.get(i);int after=shot.fireTick()-controllerAge();if(after<1||after>4||emitted.contains(i))continue;
+            var shot=shots.get(i);int after=shot.fireTick()-paidAge;if(after<1||after>4||emitted.contains(i))continue;
             var node=plan.gaster().geometry().nodes().get(shot.node());var delta=node.committedAim().subtract(node.origin()).yRot((float)Math.toRadians(shot.sweepYaw()));
             result.add(new ObservedCharge(after,node.origin(),node.origin().add(delta),node.kind().beamWidth));
         }
@@ -97,7 +99,8 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     }
     @Override public Map<UUID,Double> committedDamage(){
         if(plan==null||!fundedActive()||!leaseValid())return Map.of();var work=new HashMap<UUID,Double>();
-        var shots=plan.program().shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>controllerAge()){
+        int paidAge=elapsedNativePaidTicks();if(paidAge<0)return Map.of();
+        var shots=plan.program().shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>paidAge){
             var shot=shots.get(i);plan.gaster().geometry().originalTarget(shot.node()).ifPresent(target->work.merge(target.getUUID(),(double)plan.program().nativeDamage(shot),Double::sum));
         }
         return Map.copyOf(work);

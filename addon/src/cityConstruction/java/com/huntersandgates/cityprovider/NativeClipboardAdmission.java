@@ -36,7 +36,7 @@ public final class NativeClipboardAdmission {
     /** Exact-template inner scope: structural rows keep their original bounds,
      * while vanilla's one-block edge updates receive their own checked influence.
      * The enclosing procedural lot scope is restored on every exit. */
-    static boolean placeAdmitted(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,int shift,BooleanSupplier original){
+    public static boolean placeAdmitted(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,int shift,BooleanSupplier original){
         Objects.requireNonNull(template);Objects.requireNonNull(original);
         if(!allowsFootprint(mask,bounds,minY,maxY))return false;
         var influence=placementInfluenceBounds(bounds,minY,maxY);
@@ -49,7 +49,7 @@ public final class NativeClipboardAdmission {
     }
     /** Original StructureTemplate.updateShapeAtEdge writes face-adjacent states
      * with UPDATE_NEIGHBORS cleared. No structural row gains this extra space. */
-    static BoundingBox placementInfluenceBounds(BoundingBox bounds,int minY,int maxY){
+    public static BoundingBox placementInfluenceBounds(BoundingBox bounds,int minY,int maxY){
         return new BoundingBox(Math.subtractExact(bounds.minX(),1),Math.max(minY,Math.subtractExact(bounds.minY(),1)),Math.subtractExact(bounds.minZ(),1),
                 Math.addExact(bounds.maxX(),1),Math.min(maxY-1,Math.addExact(bounds.maxY(),1)),Math.addExact(bounds.maxZ(),1));
     }

@@ -100,6 +100,9 @@ EXPECTED = {
     'naturalnoaiismovablebutsourceownedresidualtagsfailclosedwithoutrepair',
     'residualbindingmodifierblockswithoutbeingremovedbythequery',
     'revokeddelayedleasecannotmovecreditorchargeitsformerowner',
+    'monsterintelligencedodgespaidbeamthroughordinarynavigation',
+    'monsterintelligencelearnsactualpaidblastercueonceandkeepsocclusion',
+    'monsterintelligencerespectsactualpaidcontrolandnativecooldown',
 }
 
 def verify(report):

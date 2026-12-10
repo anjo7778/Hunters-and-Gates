@@ -182,3 +182,11 @@ checks, preserving every original byte/hash, bounded ownership checks and all
 copy-admission guards. Detached controls passed eleven cases; comparing the original
 and independent copy again verified all 30,702 files and 401,016,927 bytes. This is
 verification-tool timing only, not accepted native startup acceleration.
+
+The installed paired-road change passed 41 normal JVM cases and all four optional
+source compiles. Its first native launch was correctly blocked before Minecraft
+by the unchanged test-module package-isolation guard: the new test had used a
+production package for package-local sampler access. The failed log is retained.
+The native test now uses the normal test namespace and an explicit detached-input
+sampler factory, analogous to the existing vanilla input factory. Isolation
+verification and both real native projection cases must pass before acceptance.

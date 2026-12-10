@@ -1,4 +1,6 @@
-package com.huntersandgates.transport.roads;
+package com.huntersandgates.test;
+
+import com.huntersandgates.transport.roads.RoadTerrainSampler;
 
 import com.google.gson.JsonParser;
 import com.huntersandgates.cityprovider.PairedTellusTerrain;
@@ -31,7 +33,7 @@ public final class NativeRoadPairGameTests {
         int x=(int)Math.floor(EarthProjection.longitudeToBlockX(earth.settings().spawnLongitude(),earth.settings().worldScale()));
         int z=(int)Math.floor(EarthProjection.latToBlockZ(earth.settings().spawnLatitude(),earth.settings().worldScale()));
         int chunks=h.getLevel().getChunkSource().getLoadedChunksCount();
-        var sampler=new RoadTerrainSampler(new PairedTellusTerrain(earth,height,random));var actual=sampler.sample(x,z);
+        var sampler=RoadTerrainSampler.fromGenerationInputs(new PairedTellusTerrain(earth,height,random));var actual=sampler.sample(x,z);
         h.assertTrue(actual.oceanFloorHeight()==TellusTerrainBridge.baseHeight(earth,x,z,Heightmap.Types.OCEAN_FLOOR_WG,height,random)
                 &&actual.surfaceHeight()==TellusTerrainBridge.baseHeight(earth,x,z,Heightmap.Types.WORLD_SURFACE_WG,height,random),"Actual road heights must match both original native column predicates");
         h.assertTrue(sampler.sample(x,z)==actual&&sampler.sampledCoordinates()==1&&sampler.nativeColumnCalls()==1&&sampler.baseHeightCalls()==0,"One paired column and the existing exact-coordinate cache");

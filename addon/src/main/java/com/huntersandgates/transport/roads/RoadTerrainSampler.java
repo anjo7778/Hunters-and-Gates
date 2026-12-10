@@ -44,6 +44,10 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
         this.generator = (NoiseBasedChunkGenerator) generator; this.random = random;
         heights = LevelHeightAccessor.create(minY, height);
     }
+    /** Detached native adapter inputs obey the same cache/thread contract and never admit a world or load chunks. */
+    public static RoadTerrainSampler fromGenerationInputs(com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource nativeSource) {
+        return new RoadTerrainSampler(nativeSource);
+    }
     /** Explicit detached inputs allow deterministic development calibration without a world or chunk source. */
     public static RoadTerrainSampler fromGenerationInputs(ChunkGenerator generator, RandomState random, int minY, int height) {
         return new RoadTerrainSampler(generator, random, minY, height);

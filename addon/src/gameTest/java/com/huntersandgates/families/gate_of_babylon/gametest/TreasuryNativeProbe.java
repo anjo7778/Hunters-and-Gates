@@ -194,10 +194,6 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
         }
         return before;
     }
-    public void cleanup(Context context){
-        var trace=damageTraces.remove(context.actor());if(trace!=null)trace.close();
-        var rain=rainTraces.remove(context.actor());if(rain!=null)rain.close();
-    }
     public void afterCast(Context context,Object snapshot){
         var before=(Before)snapshot;var found=context.helper().getLevel().getEntitiesOfClass(TreasuryController.class,context.actor().getBoundingBox().inflate(32),c->c.ownedBy(context.actor())&&c.sourceAbility().equals(context.ability().id()));
         context.helper().assertTrue(found.size()==1,"A native paid treasury skill creates one canonical controller");before.treasury=found.getFirst();

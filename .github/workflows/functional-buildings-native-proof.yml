@@ -619,3 +619,198 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 14
+
+  original-process-restarts:
+    if: github.ref == 'refs/heads/feature/functional-generated-buildings-passenger-desks-20261208'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [development, confirmed_cargo, repair]
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      RESTART_KIND: ${{ matrix.kind }}
+      PROOF_ROOT: work/evidence/functional-original-restarts/${{ matrix.kind }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Bind source, inspect resources and define passive complete-evidence custody
+        run: |
+          mkdir -p "$(dirname "$PROOF_ROOT")"
+          mkdir "$PROOF_ROOT"
+          cp .github/workflows/functional-buildings-native-proof.yml "$PROOF_ROOT/workflow.yml"
+          cat > "$PROOF_ROOT/restart-audit.py" <<'PY'
+          import decimal,hashlib,json,os,stat,subprocess,sys,tarfile
+          from pathlib import Path
+          ROOT=Path.cwd().resolve(); OUT=ROOT/os.environ['PROOF_ROOT']; KIND=os.environ['RESTART_KIND']
+          assert KIND in ('development','confirmed_cargo','repair')
+          def digest(p):
+              h=hashlib.sha256()
+              with p.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+              return h.hexdigest()
+          def write(name,value):
+              with (OUT/name).open('x') as f:json.dump(value,f,indent=2,sort_keys=True);f.write('\n')
+          def resources():
+              mem={l.split(':')[0]:int(l.split()[1])*1024 for l in Path('/proc/meminfo').read_text().splitlines() if l.endswith('kB')}
+              available=mem['MemAvailable']; groups={Path('/sys/fs/cgroup')}
+              for l in Path('/proc/self/cgroup').read_text().splitlines():
+                  if l.startswith('0::'):
+                      q=Path('/sys/fs/cgroup')/l.split('::',1)[1].lstrip('/')
+                      while q==Path('/sys/fs/cgroup') or Path('/sys/fs/cgroup') in q.parents:
+                          groups.add(q)
+                          if q==Path('/sys/fs/cgroup'):break
+                          q=q.parent
+              limits=[]
+              for q in sorted(groups):
+                  if not (q/'memory.max').exists():continue
+                  limit=(q/'memory.max').read_text().strip(); current=int((q/'memory.current').read_text())
+                  if limit!='max':available=min(available,max(0,int(limit)-current))
+                  limits.append({'path':str(q),'max':limit,'current':current})
+              java=[]
+              for p in Path('/proc').glob('[0-9]*'):
+                  try:
+                      if (p/'comm').read_text().strip()=='java':java.append({'pid':int(p.name),'args':(p/'cmdline').read_bytes().decode(errors='replace').split('\0')})
+                  except (FileNotFoundError,ProcessLookupError,PermissionError):pass
+              import shutil
+              return {'memory':mem,'cgroups':limits,'effective_available':available,'free_disk':shutil.disk_usage(ROOT).free,'java':java,'cpus':os.cpu_count()}
+          def source(label,preflight=False):
+              head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+              assert head==os.environ['EXACT_SOURCE']==os.environ['GITHUB_SHA']
+              subprocess.run(['git','diff','--quiet','HEAD'],check=True)
+              names=subprocess.check_output(['git','ls-files','-z','--','addon/','tools/','tests/','wukong-port-compile/']).decode().strip('\0').split('\0')
+              hashes={n:digest(ROOT/n) for n in sorted(names)}; res=resources()
+              write(label+'-source.json',{'source':head,'tree':subprocess.check_output(['git','show','-s','--format=%T','HEAD'],text=True).strip(),'kind':KIND,'resources':res,'software_files':hashes,'run_id':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT']})
+              assert os.environ['GITHUB_RUN_ATTEMPT']=='1','Retain original first attempt; do not qualify an automatic rerun'
+              if preflight:
+                  assert res['effective_available']>=6*1024**3 and res['free_disk']>=8*1024**3
+                  for name in ('JAVA_TOOL_OPTIONS','_JAVA_OPTIONS','JDK_JAVA_OPTIONS','HG_VALIDATION_MAX_HEAP_MB','HG_VALIDATION_CPU_COUNT'):assert not os.environ.get(name),name
+
+          def snapshot(paths):
+              rows={}
+              for p in sorted(set(paths)):
+                  assert not p.is_symlink() and p.resolve().is_relative_to(ROOT),str(p)
+                  st=p.stat();assert stat.S_ISREG(st.st_mode),str(p)
+                  rows[p.relative_to(ROOT).as_posix()]={'sha256':digest(p),'bytes':st.st_size,'mode':stat.S_IMODE(st.st_mode),'mtime_ns':st.st_mtime_ns}
+              return rows
+
+          def archive(name,paths):
+              before=snapshot(paths);target=OUT/(name+'.tar.gz');assert not target.exists()
+              with tarfile.open(target,'w:gz',format=tarfile.PAX_FORMAT) as t:
+                  for relative,row in before.items():
+                      p=ROOT/relative;info=t.gettarinfo(str(p),arcname=relative)
+                      info.pax_headers['mtime']=str(decimal.Decimal(row['mtime_ns'])/decimal.Decimal(10**9))
+                      with p.open('rb') as f:t.addfile(info,f)
+              seen={}
+              with tarfile.open(target) as t:
+                  for m in t:
+                      assert m.isfile() and m.name not in seen
+                      h=hashlib.sha256()
+                      with t.extractfile(m) as f:
+                          for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+                      seen[m.name]={'sha256':h.hexdigest(),'bytes':m.size,'mode':stat.S_IMODE(m.mode),'mtime_ns':int(decimal.Decimal(m.pax_headers['mtime'])*10**9)}
+              assert before==seen==snapshot(paths),'Archive custody changed'
+              write(name+'-archive.json',{'archive':target.name,'sha256':digest(target),'bytes':target.stat().st_size,'files':seen})
+
+          def retain():
+              runroot=ROOT/'addon/build'/({'development':'development-restart','confirmed_cargo':'confirmed-cargo-restart','repair':'repair-restart'}[KIND])
+              if runroot.exists():
+                  allpaths=list(runroot.rglob('*'));assert not any(p.is_symlink() for p in allpaths)
+                  archive('complete-original-restart',[p for p in allpaths if p.is_file()])
+              manifest=ROOT/'addon/build/development-restart/prepared-source.json'
+              if manifest.exists():
+                  row=json.loads(manifest.read_text());names={*row['compiled_files'],*row['launch']['argument_files_sha256'],str(manifest.relative_to(ROOT))}
+                  archive('original-compiled-inputs',[ROOT/n for n in names])
+              source('final')
+          if sys.argv[1]=='source':source(sys.argv[2],True)
+          elif sys.argv[1]=='archive':retain()
+          else:raise ValueError(sys.argv[1])
+          PY
+          python "$PROOF_ROOT/restart-audit.py" source initial
+      - name: Install the exact previously tested Temurin release
+        run: |
+          python - <<'PY'
+          import hashlib,os,tarfile,urllib.request
+          from pathlib import Path
+          base=Path(os.environ['RUNNER_TEMP']); archive=base/'hg-temurin-21.0.13.1_2.tar.gz'
+          url='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz'
+          with urllib.request.urlopen(url,timeout=120) as response,archive.open('xb') as target:
+              while block:=response.read(1024*1024):target.write(block)
+          assert archive.stat().st_size==207869899
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()=='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e'
+          destination=base/'hg-temurin-exact';destination.mkdir()
+          with tarfile.open(archive) as compressed:compressed.extractall(destination,filter='data')
+          home=destination/'jdk-21.0.13.1+2'; release=(home/'release').read_text()
+          for expected in ('IMPLEMENTOR="Eclipse Adoptium"','IMPLEMENTOR_VERSION="Temurin-21.0.13.1+2"',
+                           'JAVA_RUNTIME_VERSION="21.0.13.1+2-LTS"','JAVA_VERSION="21.0.13.1"'):
+              assert expected in release,expected
+          (Path(os.environ['PROOF_ROOT'])/'java-release.txt').write_text(release)
+          with open(os.environ['GITHUB_ENV'],'a') as env:env.write('JAVA_HOME='+str(home)+'\n')
+          with open(os.environ['GITHUB_PATH'],'a') as path:path.write(str(home/'bin')+'\n')
+          PY
+      - name: Verify actual Java compiler and original Gradle wrapper versions
+        run: |
+          java -version 2>&1 | tee "$PROOF_ROOT/java-version.log"
+          javac -version 2>&1 | tee "$PROOF_ROOT/javac-version.log"
+          (cd addon && ./gradlew --no-daemon --version) 2>&1 | tee "$PROOF_ROOT/gradle-version.log"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          out=Path(os.environ['PROOF_ROOT'])
+          assert '21.0.13.1+2-LTS' in (out/'java-version.log').read_text()
+          assert 'javac 21.0.13.1' in (out/'javac-version.log').read_text()
+          text=(out/'gradle-version.log').read_text()
+          assert 'Gradle 9.2.1' in text and '21.0.13.1' in text
+          PY
+      - name: Fetch the original hash-locked full native runtime
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$PROOF_ROOT/fetch-runtime.log"
+          python tools/fetch_city_provider_dependencies.py 2>&1 | tee "$PROOF_ROOT/fetch-city-provider.log"
+      - name: Prepare the original ordinary dedicated restart profile
+        working-directory: addon
+        run: |
+          ./gradlew --no-daemon --no-parallel --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2048m -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :prepareDevelopmentRestartRun :prepareDevelopmentRestartEnvironment --info 2>&1 | tee "../$PROOF_ROOT/prepare.log"
+      - name: Run original native process host with unchanged phase deadlines and clocks
+        run: |
+          python "$PROOF_ROOT/restart-audit.py" source before-native
+          /usr/bin/time -v -o "$PROOF_ROOT/host-resources.txt" python "tools/run_${RESTART_KIND}_restart.py" --source "$EXACT_SOURCE" --java "$JAVA_HOME/bin/java" --heap-mib 2048 2>&1 | tee "$PROOF_ROOT/original-host.log"
+      - name: Independently qualify the original stopped world and saved owners
+        run: |
+          python - <<'PY'
+          import os,subprocess,sys
+          from pathlib import Path
+          kind=os.environ['RESTART_KIND']
+          folder={'development':'development-restart','confirmed_cargo':'confirmed-cargo-restart','repair':'repair-restart'}[kind]
+          reports=list((Path('addon/build')/folder/'runs').glob('*/host-result.json'))
+          assert len(reports)==1,'Exactly one original process chain is required'
+          args=[sys.executable,f'tools/verify_{kind}_restart.py']
+          args+=([str(reports[0])] if kind=='confirmed_cargo' else ['--report',str(reports[0])])
+          args+=['--source',os.environ['EXACT_SOURCE']]
+          result=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          (Path(os.environ['PROOF_ROOT'])/'original-reader.log').write_text(result.stdout)
+          print(result.stdout);result.check_returncode()
+          PY
+      - name: Preserve complete successful or failed original world and compiled inputs
+        if: always()
+        run: python "$PROOF_ROOT/restart-audit.py" archive
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: functional-original-${{ matrix.kind }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            work/evidence/functional-original-restarts/${{ matrix.kind }}/
+            addon/build/development-restart/prepared-source.json
+            addon/build/moddev/developmentRestart*Args.txt
+            addon/build/moddev/developmentRestart*Classpath.txt
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

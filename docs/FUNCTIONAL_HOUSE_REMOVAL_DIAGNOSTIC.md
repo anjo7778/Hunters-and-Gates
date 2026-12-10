@@ -1,0 +1,7 @@
+# Original engineer removal diagnostic
+
+The immutable 40b449f2 CI run 48567125768 passes all nine original movement and guard controls. Its original whole-house component physically completes 391 paid steps and 82 material pickups in 17,862 ticks, within the unchanged 23,999-tick bound. It then fails the original same-engineer survival assertion during occupancy at tick 42,596, 635 ticks after commissioning. The stopped original body has health 20 and removal reason DISCARDED; the registered UUID is absent. Both original residents remain separately observed. This is not whole-house acceptance.
+
+Artifact 16418689813 is retained with SHA256 3f62d315a599353ae8f1b9a2234cc48e1ed5b6adc7954ec88ac10e959d17dbcd. The original receipt does not record the removal caller or each observer's distance at removal. Production intentionally culls an unobserved view; the trace is consistent with that possibility but does not establish its cause.
+
+This source-isolated diagnostic will add only a bounded passive leave-event observer for the exact original engineer, with caller frames, native tick, body identity, original ticket and actual player distances. It will retain all original assertions, stationary observer positions, construction and occupancy limits, ordinary AI, gravity, navigation and production culling. The listener will be detached before fixture cleanup. The same ten-case native CI cohort remains required. No main/PR edit, no production change, no merge or release.

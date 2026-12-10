@@ -1,0 +1,5 @@
+# Independent original NPC custody diagnostic samples
+
+The first2b85541c canonical original fresh NPC case and unchanged reader pass in run48556325303. Its actual original core removal is stack-empty, player_core_count0 and caller NpcAegisEscrow.collectCore; ordinary other loot also logs native ItemEntity merging. Complete stopped world/classes/resources and all successful observations remain retained as a control, not a production fix. The earlier ace4000tick original-core loss remains unresolved.
+
+This diagnostic runs exactly the same unmodified software and original case in three separate fresh CI jobs. Sample numbers label evidence only: no Minecraft seed, body, item, event, clock, target, payment, geometry, deadline or assertion changes. Each job runs once and retains every outcome plus its complete stopped world; any failure keeps the workflow failed. There is no gameplay retry or best-of selection. These samples seek the original removal caller and inventory state on an actual failure, not acceptance of the final functional candidate. The final candidate's full original gates remain required separately.

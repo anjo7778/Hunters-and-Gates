@@ -1,8 +1,8 @@
-name: Functional original NPC core custody diagnostic
+name: Functional original NPC custody independent fresh samples
 'on':
   push:
     branches:
-    - diagnostic/functional-npc-core-custody-20261210
+    - diagnostic/functional-npc-core-samples-20261210
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -16,6 +16,7 @@ jobs:
     env:
       PROOF_ROOT: work/evidence/functional-npc-core-diagnostic
       PYTHONDONTWRITEBYTECODE: '1'
+      DIAGNOSTIC_SAMPLE: ${{ matrix.sample }}
     defaults:
       run:
         shell: bash
@@ -41,6 +42,8 @@ jobs:
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
         git diff --exit-code
+
+        printf ''%s\n'' "$DIAGNOSTIC_SAMPLE" > "$PROOF_ROOT/diagnostic-sample.txt"
 
         '
     - name: Verify source aggregates and the asset preparation boundary controls
@@ -87,22 +90,23 @@ jobs:
     - name: Preserve complete original stopped native world and compiled evidence
       if: always()
       shell: python
-      run: "import hashlib,json,os,stat,tarfile\nfrom pathlib import Path\nroot=Path.cwd().resolve();out=root/os.environ[\"PROOF_ROOT\"\
-        ];out.mkdir(parents=True,exist_ok=True)\ngame=root/\"addon/build/gametest-npc-aegis-acquisition\"\nfor process in Path(\"/proc\"\
-        ).iterdir():\n    if not process.name.isdecimal():continue\n    try:\n        same_game=(process/\"cwd\").resolve()==game.resolve()\n\
-        \        executable=(process/\"exe\").resolve().name\n    except (OSError,RuntimeError):continue\n    assert not (same_game\
-        \ and executable==\"java\"), \"Original owned native process is still active; do not archive a changing world\"\ninputs=[game,root/\"\
-        addon/build/classes\",root/\"addon/build/resources\"]\npaths=[]\nfor base in inputs:\n    if not base.exists():continue\n  \
-        \  assert base.resolve().is_relative_to(root) and not base.is_symlink()\n    for path in sorted(base.rglob(\"*\")):\n      \
-        \  assert not path.is_symlink()\n        if path.is_file():paths.append(path)\nmanifest={}\ndef digest(path):\n    h=hashlib.sha256()\n\
-        \    with path.open(\"rb\") as source:\n        for block in iter(lambda:source.read(1024*1024),b\"\"):h.update(block)\n   \
-        \ return h.hexdigest()\narchive=out/\"complete-stopped-native-inputs.tar.gz\"\nassert not archive.exists()\nwith tarfile.open(archive,\"\
-        x:gz\") as target:\n    for path in paths:\n        before=path.stat();sha=digest(path);name=path.relative_to(root).as_posix()\n\
+      run: "import hashlib,json,os,stat,tarfile\nfrom pathlib import Path\nroot=Path.cwd().resolve();out=root/os.environ[\"\
+        PROOF_ROOT\"];out.mkdir(parents=True,exist_ok=True)\ngame=root/\"addon/build/gametest-npc-aegis-acquisition\"\nfor\
+        \ process in Path(\"/proc\").iterdir():\n    if not process.name.isdecimal():continue\n    try:\n        same_game=(process/\"\
+        cwd\").resolve()==game.resolve()\n        executable=(process/\"exe\").resolve().name\n    except (OSError,RuntimeError):continue\n\
+        \    assert not (same_game and executable==\"java\"), \"Original owned native process is still active; do not archive\
+        \ a changing world\"\ninputs=[game,root/\"addon/build/classes\",root/\"addon/build/resources\"]\npaths=[]\nfor base\
+        \ in inputs:\n    if not base.exists():continue\n    assert base.resolve().is_relative_to(root) and not base.is_symlink()\n\
+        \    for path in sorted(base.rglob(\"*\")):\n        assert not path.is_symlink()\n        if path.is_file():paths.append(path)\n\
+        manifest={}\ndef digest(path):\n    h=hashlib.sha256()\n    with path.open(\"rb\") as source:\n        for block in\
+        \ iter(lambda:source.read(1024*1024),b\"\"):h.update(block)\n    return h.hexdigest()\narchive=out/\"complete-stopped-native-inputs.tar.gz\"\
+        \nassert not archive.exists()\nwith tarfile.open(archive,\"x:gz\") as target:\n    for path in paths:\n        before=path.stat();sha=digest(path);name=path.relative_to(root).as_posix()\n\
         \        target.add(path,arcname=name,recursive=False)\n        after=path.stat()\n        assert (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns)\
         \ and sha==digest(path)\n        manifest[name]={\"bytes\":before.st_size,\"sha256\":sha,\"mode\":stat.S_IMODE(before.st_mode),\"\
-        mtime_ns\":before.st_mtime_ns}\nreceipt={\"source\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Original stopped NPC world and actual\
-        \ compiled inputs, no native pass inferred\",\"archive\":archive.name,\"bytes\":archive.stat().st_size,\"sha256\":digest(archive),\"\
-        files\":manifest}\n(out/\"complete-stopped-native-inputs.json\").write_text(json.dumps(receipt,indent=2)+\"\\n\")\n"
+        mtime_ns\":before.st_mtime_ns}\nreceipt={\"source\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Original stopped NPC world\
+        \ and actual compiled inputs, no native pass inferred\",\"archive\":archive.name,\"bytes\":archive.stat().st_size,\"\
+        sha256\":digest(archive),\"files\":manifest}\n(out/\"complete-stopped-native-inputs.json\").write_text(json.dumps(receipt,indent=2)+\"\
+        \\n\")\n"
     - name: Require source to remain unchanged
       if: always()
       run: 'git diff --exit-code
@@ -111,7 +115,14 @@ jobs:
     - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
       if: always()
       with:
-        name: functional-npc-core-custody-${{ github.sha }}
+        name: functional-npc-core-custody-${{ github.sha }}-sample-${{ matrix.sample }}
         path: work/evidence/functional-npc-core-diagnostic/
         if-no-files-found: error
         retention-days: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        sample:
+        - 1
+        - 2
+        - 3

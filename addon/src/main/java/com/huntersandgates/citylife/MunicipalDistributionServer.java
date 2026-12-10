@@ -117,6 +117,35 @@ public final class MunicipalDistributionServer {
         }
         if(changed)SocietyServices.changed(level.getServer());
     }
+    /** Observe only a currently published FULL native chunk. Chunk load and
+     * unload callbacks keep short visits from waiting for a world-size sweep.
+     * No missing neighbor is requested and no continuity value is assigned. */
+    public static void observeLoadedChunk(ServerLevel level,ChunkAccess chunk){
+        if(chunk==null||!level.getServer().isSameThread()
+                ||level.getChunkSource().getChunkNow(chunk.getPos().x,chunk.getPos().z)!=chunk)return;
+        observeChunk(level,chunk);
+    }
+    private static void observeChunk(ServerLevel level,ChunkAccess chunk){
+        var state=CityLifeService.state(level.getServer());var active=bound(level,state);if(active==null)return;
+        long key=MunicipalConduitNetworkLayout.chunkKey(chunk.getPos().x,chunk.getPos().z);
+        int remaining=32768;boolean changed=false;
+        for(var fragment:active.layout.chunks().getOrDefault(key,List.of())){
+            if(fragment.cells().size()>remaining){changed|=state.conduitNetwork.forget(fragment.index());continue;}
+            remaining-=fragment.cells().size();int value=MunicipalConduitInspection.read(chunk,active.layout,fragment);
+            if(value<0)changed|=state.conduitNetwork.forget(fragment.index());
+            else changed|=state.conduitNetwork.record(fragment.index(),value);
+        }
+        if(changed)SocietyServices.changed(level.getServer());
+    }
+    @SubscribeEvent public static void chunkLoaded(net.neoforged.neoforge.event.level.ChunkEvent.Load event){
+        if(!(event.getLevel() instanceof ServerLevel level)||!ACTIVE.containsKey(level))return;
+        var active=ACTIVE.get(level);var chunk=event.getChunk();
+        level.getServer().execute(()->{if(ACTIVE.get(level)==active)observeLoadedChunk(level,chunk);});
+    }
+    @SubscribeEvent public static void chunkUnloaded(net.neoforged.neoforge.event.level.ChunkEvent.Unload event){
+        if(event.getLevel() instanceof ServerLevel level&&level.getServer().isSameThread()
+                &&event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk)observeChunk(level,event.getChunk());
+    }
     public static void clear(ServerLevel level){ACTIVE.remove(level);}
     @SubscribeEvent public static void unloaded(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level)ACTIVE.remove(level);}
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.keySet().removeIf(level->level.getServer()==event.getServer());}

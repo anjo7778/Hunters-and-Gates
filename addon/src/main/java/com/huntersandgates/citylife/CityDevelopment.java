@@ -64,8 +64,18 @@ public final class CityDevelopment {
         MunicipalPowerService.refresh(level,state,plan,target.site());MunicipalWaterService.refresh(level,state,plan,target.site());
         var source=plan.powerFacilities(target.site()).stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
         if(source==null||!MunicipalPowerService.commissioned(level,state,source))return false;
-        int power=MunicipalPowerService.capacity(state.municipalPowerObservation(source.id()));
-        int water=state.municipalWaterObservation(source.id());if(power<0||water<0)return false;
+        var physical=target.municipalDistribution()?MunicipalDistributionServer.observation(level,state):null;
+        if(target.municipalDistribution()&&physical==null)return false;
+        try{
+        int power=physical==null?MunicipalPowerService.capacity(state.municipalPowerObservation(source.id()))
+                :physical.powerCapacity(source,state.municipalPowerObservation(source.id()));
+        int water=physical==null?state.municipalWaterObservation(source.id()):physical.waterCapacity(source);
+        if(power<0||water<0)return false;
+        // Reserved ground-level lots retain their originally generated buried
+        // handoff. Future construction cannot reserve service from an unknown
+        // or broken original road/source connection.
+        if(physical!=null&&(physical.connection(target.id(),MunicipalConduitGeometry.Channel.ELECTRICITY)!=1
+                ||physical.connection(target.id(),MunicipalConduitGeometry.Channel.WATER)!=1))return false;
         var powerRequests=new ArrayList<MunicipalUtilityAllocation.Request>();var waterRequests=new ArrayList<MunicipalUtilityAllocation.Request>();
         for(var f:plan.powerFacilities(target.site()).stream().filter(x->MunicipalPowerFixtures.consumer(x))
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f)).thenComparing(InfrastructurePlan.Facility::id)).toList()){
@@ -74,8 +84,11 @@ public final class CityDevelopment {
                 if(!prospective&&!MunicipalPowerService.commissioned(level,state,f))continue;
                 int p=state.municipalPowerObservation(f.id()),w=state.municipalWaterObservation(f.id());
                 if(!prospective&&(p<0||w<0))return false;
-                if(prospective||p==1)powerRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalPowerFixtures.demand(f)));
-                if(prospective||w==1)waterRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f)));
+                int powerLink=physical==null?1:physical.connection(f.id(),MunicipalConduitGeometry.Channel.ELECTRICITY);
+                int waterLink=physical==null?1:physical.connection(f.id(),MunicipalConduitGeometry.Channel.WATER);
+                if(!prospective&&(powerLink<0||waterLink<0))return false;
+                if((prospective||p==1)&&powerLink==1)powerRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalPowerFixtures.demand(f)));
+                if((prospective||w==1)&&waterLink==1)waterRequests.add(new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f)));
                 continue;
             }
             if(!f.id().equals(target.id())&&f.municipalHousingLot()
@@ -89,6 +102,7 @@ public final class CityDevelopment {
                 &&MunicipalUtilityAllocation.allocateServices(water,waterRequests).served().contains(target.id());
         return MunicipalUtilityAllocation.allocate(power,powerRequests,target.municipalHousingPilot()).served().contains(target.id())
                 &&MunicipalUtilityAllocation.allocate(water,waterRequests,target.municipalHousingPilot()).served().contains(target.id());
+        }finally{if(physical!=null)physical.finish();}
     }
     private static long realizedSales(CityLifeState state,InfrastructurePlan.Facility target){
         long total=0;for(var p:state.properties.values())if(p.country==target.countryId()&&p.city==target.cityId()

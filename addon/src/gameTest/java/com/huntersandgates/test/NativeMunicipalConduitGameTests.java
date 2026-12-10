@@ -184,6 +184,9 @@ public final class NativeMunicipalConduitGameTests {
             }
             h.assertTrue(MunicipalDistributionServer.layoutFor(owner.level).isEmpty(),"This disposable component has no previous physical network to replace");
             MunicipalDistributionServer.initialize(owner.level,infrastructure,base.roads(),base.graph(),base.cities());
+            // Establish all actual facts of these originally selected loaded
+            // chunks before the strict whole-owner restart witness is captured.
+            for(long key:chunks)MunicipalDistributionServer.observeLoadedChunk(owner.level,owner.level.getChunkSource().getChunkNow((int)(key>>32),(int)key));
             try{
                 long gold=owner.state.totalGold();int loaded=owner.level.getChunkSource().getLoadedChunksCount();
                 var power=MunicipalPowerService.reading(owner.level.getServer(),clinic.id());var water=MunicipalWaterService.reading(owner.level.getServer(),clinic.id());
@@ -268,6 +271,37 @@ public final class NativeMunicipalConduitGameTests {
                 }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
             });
         }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+    }
+    @GameTest(template="empty",batch="huntersgates_municipal_physical_growth_admission",timeoutTicks=600)
+    public static void nativePhysicalDevelopmentAdmissionCannotReserveFromBrokenRoadsOrIsolatedSourceModules(GameTestHelper h)throws Exception{
+        var snapshot=physicalOperation(h,false,null,true);var level=snapshot.owner().level;var state=snapshot.owner().state;
+        try{
+            var plan=InfrastructureServer.planFor(level).orElseThrow();var clinic=plan.facility(snapshot.clinic()).orElseThrow();
+            var source=plan.facility(snapshot.government()).orElseThrow();var layout=MunicipalDistributionServer.layoutFor(level).orElseThrow();
+            // Exercise the original common prospective allocation owner against
+            // an actual connected clinic. This is admission, not a new build.
+            var reserve=CityDevelopment.class.getDeclaredMethod("spareUtilities",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,InfrastructurePlan.Facility.class);reserve.setAccessible(true);
+            h.assertTrue(Boolean.TRUE.equals(reserve.invoke(null,level,state,plan,clinic)),"Actual intact source/road/meter capacity can admit its exact original prospective consumer");
+            long funds=state.totalGold();int loaded=level.getChunkSource().getLoadedChunksCount();
+            for(var channel:MunicipalConduitGeometry.Channel.values()){
+                var branches=MunicipalFacilityConduits.create(plan,snapshot.roadPlan(),source.id()).branches().stream().filter(b->b.channel()==channel).toList();
+                var original=new LinkedHashMap<BlockPos,BlockState>();
+                for(var branch:branches){
+                    var cell=branch.cells().stream().filter(p->branches.stream().filter(b->b.cells().contains(p)).count()==1).findFirst().orElseThrow();
+                    original.put(cell,level.getBlockState(cell));level.setBlock(cell,Blocks.AIR.defaultBlockState(),2);
+                }
+                h.assertTrue(MunicipalPowerService.reading(level.getServer(),source.id()).capacity()==(channel==MunicipalConduitGeometry.Channel.ELECTRICITY?0:62)
+                        &&MunicipalWaterService.reading(level.getServer(),source.id()).capacity()==(channel==MunicipalConduitGeometry.Channel.WATER?0:72),"Original hardware cannot provide usable capacity through physically isolated individual source branches");
+                h.assertTrue(!Boolean.TRUE.equals(reserve.invoke(null,level,state,plan,clinic)),"A development reservation cannot spend intact endpoint ratings from a disconnected physical source");
+                for(var entry:original.entrySet())level.setBlock(entry.getKey(),entry.getValue(),2);
+                h.assertTrue(Boolean.TRUE.equals(reserve.invoke(null,level,state,plan,clinic)),"Actual restored source branches recover the original admission");
+                var road=layout.geometry().corridor(clinic.id(),channel).orElseThrow().getLast();var before=level.getBlockState(road);level.setBlock(road,Blocks.AIR.defaultBlockState(),2);
+                h.assertTrue(!Boolean.TRUE.equals(reserve.invoke(null,level,state,plan,clinic)),"An intact meter cannot reserve utility service through its actually broken original road connection");
+                level.setBlock(road,before,2);h.assertTrue(Boolean.TRUE.equals(reserve.invoke(null,level,state,plan,clinic)),"The exact native road repair restores prospective admission");
+            }
+            h.assertTrue(state.totalGold()==funds&&level.getChunkSource().getLoadedChunksCount()==loaded,"Prospective decisions neither settle funds nor force missing chunks");
+            h.succeed();
+        }finally{MunicipalDistributionServer.clear(level);snapshot.owner().close();}
     }
     private static final class FaultChunk extends ProtoChunk{
         BlockPos fail;boolean injected;

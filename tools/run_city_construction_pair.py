@@ -109,10 +109,15 @@ def copy_verified_cache(source, target):
     if shutil.disk_usage(target.anchor).free < sum(item["bytes"] for item in before.values())+2*1024**3:
         raise RuntimeError("Dataset copy not started: insufficient disk headroom")
     target.mkdir(parents=True)
-    for relative in before:
-        destination=Path(target)/relative
-        destination.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(Path(source)/relative,destination)
+    parents=sorted({Path(relative).parent for relative in before},key=lambda path:(len(path.parts),path.as_posix()))
+    for relative in parents:(target/relative).mkdir(parents=True,exist_ok=True)
+    # Exact independent copies remain byte/hash-verified below. Bound both active I/O and queued work.
+    pending=deque()
+    with ThreadPoolExecutor(max_workers=4,thread_name_prefix="city-cache-copy") as workers:
+        for relative in before:
+            pending.append(workers.submit(shutil.copy2,source/relative,target/relative))
+            if len(pending)>=16:pending.popleft().result()
+        while pending:pending.popleft().result()
     copied=cache_snapshot(target)
     if before!=copied or before!=cache_snapshot(source):
         raise ValueError("Native geographic cache changed during independent verified copying")

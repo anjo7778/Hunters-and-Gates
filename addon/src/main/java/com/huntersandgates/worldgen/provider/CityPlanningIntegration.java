@@ -35,6 +35,8 @@ public interface CityPlanningIntegration {
         default CityTerrainSurvey.Heights pair(int x,int z){
             return new CityTerrainSurvey.Heights(firstFreeY(x,z,Heightmap.Types.OCEAN_FLOOR_WG),firstFreeY(x,z,Heightmap.Types.WORLD_SURFACE_WG));
         }
+        /** Opt-in only for detached, immutable inputs whose original native column API supports concurrent calls. */
+        default boolean supportsParallelPairs(){return false;}
         default int baseHeightCallsPerPair(){return 2;}
         default int nativeColumnCallsPerPair(){return 0;}
     }

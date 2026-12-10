@@ -91,7 +91,11 @@ public final class CityConstructionNativeProbe {
             }else hospital=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&!InfrastructureServer.isReady(level,f.id())).findFirst().orElseThrow(()->new IllegalStateException("Fixture has no genuinely unbuilt hospital to exercise"));
             var waterways=com.huntersandgates.transport.service.WaterwayPlan.initialize(level,facilities,false);
             var raw=planning.captureRawColumns(level).orElseThrow();
-            var probe=waterways.probes().isEmpty()?null:waterways.probes().getFirst();
+            var probe=waterways.probes().stream().min((a,b)->{
+                long da=Math.abs((long)a.x()-hospital.entrance().getX())+Math.abs((long)a.z()-hospital.entrance().getZ());
+                long db=Math.abs((long)b.x()-hospital.entrance().getX())+Math.abs((long)b.z()-hospital.entrance().getZ());
+                int compared=Long.compare(da,db);if(compared!=0)return compared;compared=Integer.compare(a.x(),b.x());return compared==0?Integer.compare(a.z(),b.z()):compared;
+            }).orElse(null);
             int rawX=probe==null?hospital.footprint().minX():probe.x(),rawZ=probe==null?hospital.footprint().minZ():probe.z();
             int loaded=level.getChunkSource().getLoadedChunksCount();
             var actual=raw.column(rawX,rawZ);
@@ -102,7 +106,7 @@ public final class CityConstructionNativeProbe {
             CHECKS.add(Map.of("name","original_native_water_columns_retained","matching_blocks",matching,"height",level.getHeight(),"waterway_probes",waterways.probes().size(),"accepted_connections",waterways.connections().size(),"waterway_fingerprint",waterways.fingerprint()));
             if(GEOGRAPHIC){
                 originalBuilding=NativeOriginalBuildingProof.select(level);
-                elevatedCrossing=NativeElevatedCrossingProof.select(level);
+                elevatedCrossing=NativeElevatedCrossingProof.select(level,hospital.entrance());
                 var selected=new LinkedHashSet<net.minecraft.world.level.ChunkPos>(originalBuilding.chunks());
                 selected.add(new net.minecraft.world.level.ChunkPos(elevatedCrossing.road()));geographicChunks.addAll(selected);
             }

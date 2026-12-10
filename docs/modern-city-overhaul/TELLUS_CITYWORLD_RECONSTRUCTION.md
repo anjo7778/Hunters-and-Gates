@@ -249,3 +249,34 @@ final native translation crosses the ceiling. All four optional source compiles
 and module isolation pass; the updated native controls and physical trial are
 pending. The independent reader still rejects schema four pending the remaining
 terrain/coastal/procedural coverage. These observers alone do not complete it.
+
+## Procedural validation and bounded input preparation
+
+The source-2abc9820 fresh geographic diagnostic constructed real asphalt and four
+original building chunks, then exceeded the unchanged twenty-minute level budget
+while loading its final crossing chunk. Native startup had completed after about
+18.5 minutes. Its in-progress result is FAILED, with raw world/logs/data/thread
+observations retained. It cannot satisfy save/reopen or startup acceptance.
+
+The next candidate checks the original procedural lot dispatch (including native
+subclass overrides), original post-substitution InitialBlocks write, and the
+original final WorldGenRegion write. Each call uses its complete native connected
+footprint through the same immutable mask; every actual final position/state is
+checked without adding a writer or readiness owner. A complete structure must
+remain inside one admitted city/country. Nongeographic and unrelated writes keep
+the original path. Native hook/control verification remains pending.
+
+Native road input preparation now has an explicit opt-in for detached concurrent
+inputs. Only the actual paired Tellus adapter opts in; at most two workers and
+four queued pairs prepare exactly the original selected coordinates. The original
+sampler owner alone publishes its cache and diagnostics. Native errors propagate,
+and neither replacement heights nor terrain sampling shortcuts are used. Actual
+concurrent-versus-serial native checks in both projections remain required.
+
+The physical fixture prefers an actual crossing and native water probe near its
+hospital, retaining every original block/clearance/identity assertion. Dataset
+copying now also bounds four independent copies/sixteen queued items and creates
+parent directories once, retaining complete before/after source and destination
+byte hashes. Twelve copy/startup safety controls pass. This is not a native startup
+speedup claim. The normal JVM cohort and all four optional source compiles plus
+module isolation pass; actual native and full-world gates are still pending.

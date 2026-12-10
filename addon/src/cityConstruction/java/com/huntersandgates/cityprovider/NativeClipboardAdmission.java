@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** Exact-call native structure preflight. No writer, cache, completion receipt or world owner. */
 public final class NativeClipboardAdmission {
-    public static final String POLICY="complete_post_palette_rotated_shifted_clipboard_v2";
+    public static final String POLICY="complete_post_palette_rotated_shifted_single_city_v3";
     private static final ThreadLocal<Scope> CURRENT=new ThreadLocal<>();
     private record Scope(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,int shift){}
     private NativeClipboardAdmission(){}
@@ -47,8 +47,15 @@ public final class NativeClipboardAdmission {
         if(box.getXSpan()<1||box.getXSpan()>512||box.getZSpan()<1||box.getZSpan()>512||box.getYSpan()<1||box.getYSpan()>384
                 ||box.minY()<minY||box.maxY()>=maxY||Math.abs((long)box.minX())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE||Math.abs((long)box.maxX())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE
                 ||Math.abs((long)box.minZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE||Math.abs((long)box.maxZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE)throw new IllegalStateException("Native building exceeds its complete admitted envelope");
-        for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)
+        int sameSite=-1;
+        for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++){
             if(mask.blocksBuildings(x,z))throw new IllegalStateException("Complete native building footprint overlaps a road, rail, facility or unadmitted city chunk");
+            if(mask instanceof GeographicConstructionPolicy geographic&&geographic.geographic()){
+                int site=geographic.siteKey(x,z);
+                if(site<0||(sameSite>=0&&sameSite!=site))throw new IllegalStateException("Complete native building footprint must stay within its one original admitted city/country");
+                sameSite=site;
+            }
+        }
     }
     public static List<StructureTemplate.StructureBlockInfo> processed(StructureTemplate template,StructurePlaceSettings settings,List<StructureTemplate.StructureBlockInfo> rows){
         var scope=CURRENT.get();if(scope==null||scope.template()!=template)return rows;

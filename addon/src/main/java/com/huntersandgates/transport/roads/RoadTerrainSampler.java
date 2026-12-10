@@ -69,6 +69,36 @@ public final class RoadTerrainSampler implements RoadConstructionPlan.Sampler {
             samples.put(key,sample);return sample;
         } finally { elapsedNanos += System.nanoTime() - started; }
     }
+    private record Measured(com.huntersandgates.transport.RoadNetworkPlan.Point at,CityTerrainSurvey.Heights heights){}
+    @Override public void prefetch(java.util.List<com.huntersandgates.transport.RoadNetworkPlan.Point> coordinates){
+        if(Thread.currentThread()!=owner)throw new IllegalStateException("Road terrain sampler changed thread");
+        if(nativeSource==null||!nativeSource.supportsParallelPairs())return;
+        var missing=coordinates.stream().distinct().filter(p->!samples.containsKey(key(p.x(),p.z()))).toList();
+        if(samples.size()+missing.size()>RoadConstructionPlan.MAX_TERRAIN_SAMPLES)throw new IllegalStateException("Road terrain budget exceeded");
+        if(missing.isEmpty())return;
+        long started=System.nanoTime();
+        var workers=java.util.concurrent.Executors.newFixedThreadPool(2,task->{var t=new Thread(task,"hg-native-road-input");t.setDaemon(true);return t;});
+        var pending=new java.util.ArrayDeque<java.util.concurrent.Future<Measured>>();
+        try{
+            for(var at:missing){
+                pending.addLast(workers.submit(()->new Measured(at,nativeSource.pair(at.x(),at.z()))));
+                if(pending.size()>=4)store(pending.removeFirst());
+            }
+            while(!pending.isEmpty())store(pending.removeFirst());
+        }finally{workers.shutdownNow();elapsedNanos+=System.nanoTime()-started;}
+    }
+    private void store(java.util.concurrent.Future<Measured> future){
+        try{
+            var result=future.get();samples.put(key(result.at().x(),result.at().z()),result.heights());
+            calls+=nativeSource.baseHeightCallsPerPair();columnCalls+=nativeSource.nativeColumnCallsPerPair();
+        }catch(InterruptedException interrupted){
+            Thread.currentThread().interrupt();throw new IllegalStateException("Native road input preparation interrupted",interrupted);
+        }catch(java.util.concurrent.ExecutionException failed){
+            var cause=failed.getCause();if(cause instanceof RuntimeException error)throw error;if(cause instanceof Error error)throw error;
+            throw new IllegalStateException("Original native road input failed",cause);
+        }
+    }
+    private static long key(int x,int z){return ((long)x<<32)|(z&0xffffffffL);}
     private int firstFree(int x,int z,Heightmap.Types type){return nativeSource==null?generator.getBaseHeight(x,z,type,heights,random):nativeSource.firstFreeY(x,z,type);}
     public int sampledCoordinates() { return samples.size(); }
     public long baseHeightCalls() { return calls; }

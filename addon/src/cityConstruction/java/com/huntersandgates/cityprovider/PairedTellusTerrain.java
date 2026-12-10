@@ -26,6 +26,7 @@ public final class PairedTellusTerrain implements HeightSource {
         }
         return new CityTerrainSurvey.Heights(floor,surface);
     }
+    @Override public boolean supportsParallelPairs(){return true;}
     @Override public int baseHeightCallsPerPair(){return 0;}
     @Override public int nativeColumnCallsPerPair(){return 1;}
 }

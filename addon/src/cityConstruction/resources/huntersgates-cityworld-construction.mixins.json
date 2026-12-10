@@ -13,7 +13,10 @@
     "GeographicDistrictMixin",
     "CityWorldConstructionMaskAccess",
     "NativeClipboardAdmissionMixin",
-    "NativeProcessedStructureAdmissionMixin"
+    "NativeProcessedStructureAdmissionMixin",
+    "NativeLotDispatchAdmissionMixin",
+    "NativeInitialBuildingWriteMixin",
+    "NativeRegionBuildingWriteMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -68,4 +68,36 @@ public final class NativeBuildingAdmissionGameTests {
                 "An ordinary actual level has no native shift; translated-world integration remains a full-world check");
         h.succeed();
     }
+    private static final class AdjacentCities implements ExternalConstructionMask,com.huntersandgates.cityprovider.GeographicConstructionPolicy {
+        public String fingerprint(){return "0".repeat(64);}public boolean geographic(){return true;}
+        public boolean blocksBuildings(int x,int z){return false;}public boolean blocksRoads(int x,int z){return false;}
+        public boolean forcedRoad(int x,int z){return false;}public int siteKey(int x,int z){return x==0?0:1;}
+    }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void geographicBuildingCannotBridgeTwoIndependentlyAdmittedCities(GameTestHelper h){
+        var mask=new AdjacentCities();boolean denied=false;
+        try{NativeClipboardAdmission.requireFootprint(mask,new BoundingBox(0,70,0,31,90,15),-64,320);}
+        catch(IllegalStateException expected){denied=true;}
+        h.assertTrue(denied,"Two separately admitted chunks are not permission for one building to cross a city/country boundary");
+        NativeClipboardAdmission.requireFootprint(mask,new BoundingBox(0,70,0,15,90,15),-64,320);h.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void geographicBuildingProceduralSinkChecksFinalStateAndWorldPosition(GameTestHelper h){
+        h.assertTrue(me.daddychurchill.CityWorld.Support.PlatMap.class.getName().endsWith("PlatMap")
+                &&me.daddychurchill.CityWorld.Support.InitialBlocks.class.getName().endsWith("InitialBlocks")
+                &&net.minecraft.server.level.WorldGenRegion.class.getName().endsWith("WorldGenRegion"),
+                "All original dispatch and final-write sink classes must link their required mixins");
+        var box=new BoundingBox(0,-64,0,15,319,15);var state=Blocks.OAK_STAIRS.defaultBlockState().rotate(Rotation.CLOCKWISE_90);
+        com.huntersandgates.cityprovider.NativeProceduralAdmission.validateFinalBlock(box,-64,320,new BlockPos(15,319,15),state);
+        int denied=0;
+        for(var at:List.of(new BlockPos(16,80,1),new BlockPos(1,320,1))){
+            try{com.huntersandgates.cityprovider.NativeProceduralAdmission.validateFinalBlock(box,-64,320,at,state);}
+            catch(IllegalStateException expected){denied++;}
+        }
+        try{com.huntersandgates.cityprovider.NativeProceduralAdmission.validateFinalBlock(box,-64,320,new BlockPos(16,80,1),Blocks.AIR.defaultBlockState());}
+        catch(IllegalStateException expected){denied++;}
+        h.assertTrue(denied==3,"Final procedural blocks and adjacent air clears must respect the complete admitted building, including translated height");
+        com.huntersandgates.cityprovider.NativeProceduralAdmission.validateFinalBlock(box,-64,320,new BlockPos(1,320,1),Blocks.AIR.defaultBlockState());
+        h.succeed();
+    }
 }

@@ -19,13 +19,13 @@ final class NativeElevatedCrossingProof {
     private static final int MAX_CANDIDATES=65_536;
     record Sample(BlockPos road,int railY){}
     private NativeElevatedCrossingProof(){}
-    static Sample select(ServerLevel level){
+    static Sample select(ServerLevel level,BlockPos near){
         var roads=RoadConstructionServer.planFor(level).orElseThrow();
         var rail=RailInfrastructureServer.planFor(level).orElseThrow();
         var facilities=InfrastructureServer.planFor(level).orElseThrow();
         int candidates=0;
         for(var track:rail.tracks().stream().filter(t->t.rail().getTransportMode()==TransportMode.TRAIN)
-                .sorted(Comparator.comparing(t->t.rail().getHexId())).toList()){
+                .sorted(Comparator.comparingDouble((com.huntersandgates.transport.service.RailInfrastructurePlan.Track t)->distance(t,near)).thenComparing(t->t.rail().getHexId())).toList()){
             for(var point:track.samples())for(int dz=-4;dz<=4;dz++)for(int dx=-4;dx<=4;dx++){
                 if(++candidates>MAX_CANDIDATES)throw new IllegalStateException("No actual road/rail crossing within the original bounded native track search");
                 int x=(int)Math.floor(point.x())+dx,z=(int)Math.floor(point.z())+dz;
@@ -38,6 +38,11 @@ final class NativeElevatedCrossingProof {
             }
         }
         throw new IllegalStateException("Native geographic construction has no elevated road/rail crossing to verify");
+    }
+    private static double distance(com.huntersandgates.transport.service.RailInfrastructurePlan.Track track,BlockPos near){
+        var points=track.samples();if(points.isEmpty())return Double.POSITIVE_INFINITY;double best=Double.POSITIVE_INFINITY;
+        for(var p:List.of(points.getFirst(),points.get(points.size()/2),points.getLast()))best=Math.min(best,Math.hypot(p.x()-near.getX(),p.z()-near.getZ()));
+        return best;
     }
     static Map<String,Object> observe(ServerLevel level,Sample sample)throws Exception{
         var roads=RoadConstructionServer.planFor(level).orElseThrow();

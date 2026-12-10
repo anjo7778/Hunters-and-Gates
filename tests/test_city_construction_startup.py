@@ -38,6 +38,15 @@ class StartupObservationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 M.startup_observation(changed)
 
+    def test_failed_copy_preserves_original_and_refuses_partial_destination_reuse(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/'original';source.mkdir();(source/'a').write_bytes(b'original');target=root/'copy';before=M.cache_snapshot(source)
+            with patch.object(M.shutil,'copy2',side_effect=OSError('controlled copy failure')):
+                with self.assertRaises(OSError):M.copy_verified_cache(source,target)
+            self.assertEqual(M.cache_snapshot(source),before)
+            self.assertTrue(target.is_dir())
+            with self.assertRaises(ValueError):M.copy_verified_cache(source,target)
+
     def test_cache_snapshot_observes_actual_bytes_without_writing(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

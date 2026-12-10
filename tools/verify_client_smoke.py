@@ -20,6 +20,10 @@ from family_evidence import (NATIVE_ADMISSION_DENIALS, MONARCH_QUALIFICATION_ROO
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
 from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
 from monarch_development_evidence import MONARCH_DEVELOPMENT_FRAMES, verify_monarch_development_frames
+from hunter_class_contract import MODEL as CLASS_MODEL, inventory as class_inventory
+from hunter_class_rendered_contract import verify as verify_class_inventory
+from hunter_class_full_evidence import (CLASS_UI_FRAMES, CLASS_EXTRA_FRAMES, CLASS_CHECKS, REPLACED_CHECKS,
+    verify_controls as verify_class_controls, verify_job_persistence, verify_npc_classes, verify_tank_guard)
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -966,6 +970,8 @@ def verify_native_combat_interface(screenshots, checks):
         values = frame.get("native_hud_values", {})
         badges = frame.get("native_skill_badges", {})
         expected_slot, expected_skill = ("1", "huntersgates:bone_barrage") if page == 1 else ("16", "huntersgates:gaster_blaster")
+        if CATALOG.get('character_system')==CLASS_MODEL:
+            expected_slot,expected_skill=('1','huntersgates:reinforcement_1') if page==1 else ('16','huntersgates:super_strength_2')
         if (not isinstance(badges, dict) or not 1 <= len(badges) <= 8
                 or badges.get(expected_slot) != expected_skill
                 or any(key not in {str(i) for i in range((page-1)*8+1,page*8+1)}
@@ -1147,22 +1153,33 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
     if result.get("verification_scope", "full") != "full":
         raise ValueError("Focused gallery evidence cannot establish complete rendered client acceptance.")
-    if result.get("schema") != 1 or result.get("status") != "passed" or result.get("source_commit") != expected:
+    class_model=CATALOG.get('character_system')==CLASS_MODEL
+    schema=2 if class_model else 1
+    if type(result.get("schema")) is not int or result.get("schema") != schema or result.get("status") != "passed" or result.get("source_commit") != expected:
         raise ValueError("Rendered client did not pass for the current source commit.")
     if result.get("catalog_sha256")!=CATALOG_SHA:
         raise ValueError("Rendered client tested different kit definitions.")
+    # Trusted checked-in catalogue chooses the version. A report cannot opt a
+    # current class release back into historical family acceptance.
+    if class_model:
+        verify_class_inventory(CATALOG,result,expected,CATALOG_SHA)
+        verify_class_controls(result,result.get('screenshots',{}))
+        verify_job_persistence(result)
+        verify_npc_classes(result,result.get('screenshots',{}))
+        verify_tank_guard(result,result.get('screenshots',{}))
+    active_catalog=dict(CATALOG,abilities=[a for a in CATALOG['abilities'] if a['id'] in CLASS_ACTIVE]) if class_model else CATALOG
     if "sans_gaster_constellation" in GALLERY:
         verify_sans_remote_cues(result)
-    verify_family_probes(CATALOG,result)
-    denied=verify_native_qualification_denials(CATALOG,result)
-    verify_qualification_fixtures(CATALOG,result)
-    verify_lineage_fixtures(CATALOG,result.get('family_lineage_fixtures',{}),advanced=True)
-    verify_material_fixtures(CATALOG,result.get('family_material_fixtures',{}))
-    verify_route_fixtures(CATALOG,result.get('family_route_fixtures',{}))
-    verify_monarch_field_outcomes(CATALOG,result)
-    verify_monarch_manifestation_frames(CATALOG,result)
-    verify_monarch_development_frames(CATALOG,result)
-    verify_npc_monarch_gallery(CATALOG,result)
+    verify_family_probes(active_catalog,result)
+    denied=verify_native_qualification_denials(active_catalog,result)
+    verify_qualification_fixtures(active_catalog,result)
+    verify_lineage_fixtures(active_catalog,result.get('family_lineage_fixtures',{}),advanced=True)
+    verify_material_fixtures(active_catalog,result.get('family_material_fixtures',{}))
+    verify_route_fixtures(active_catalog,result.get('family_route_fixtures',{}))
+    verify_monarch_field_outcomes(active_catalog,result)
+    verify_monarch_manifestation_frames(active_catalog,result)
+    verify_monarch_development_frames(active_catalog,result)
+    verify_npc_monarch_gallery(active_catalog,result)
     verify_performance(result)
     verify_ranked_gallery_trials(result)
     verify_live_ore_trial(result)
@@ -1460,6 +1477,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "native return portal and finite mined deposit",
     }
     required_checks.update("ranked live "+rank+" "+stage for rank in ("C","B","A","S") for stage in RANKED_LIVE_STAGES)
+    if class_model:required_checks=(required_checks-REPLACED_CHECKS)|CLASS_CHECKS
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
     if shader_mode=="baseline":
@@ -1547,74 +1565,75 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
             or not 0 < beam_length <= 64
             or capture.get("construct_uuid") != construct_id):
         raise ValueError("Missing native NPC damage, resource cost, or matching rendered cast evidence.")
-    kinetic = result.get("npc_kinetic", {})
-    wave = screenshots["npc_kinetic_release"]
-    try:
-        kinetic_ids = [str(UUID(kinetic.get(key, ""))) for key in ("caster_entity_uuid", "target_entity_uuid", "effect_uuid")]
-    except (ValueError, TypeError, AttributeError) as error:
-        raise ValueError("Missing actual native Kinetic NPC identities.") from error
-    kinetic_flags = ("actual_damage_event", "guard_event_canceled", "normal_native_tick",
-                     "transient_charge_cleared", "save_rejoin_verified")
-    measurements = [kinetic.get(key) for key in ("incoming_damage", "blocked_damage", "guard_health_before",
-                    "guard_health_after", "energy_before", "energy_after_guard", "energy_after_release",
-                    "target_health_before", "target_health_after")]
-    deadlines = [kinetic.get(key) for key in ("guard_game_tick", "cast_game_tick", "ability_ready_at", "global_ready_at")]
-    fatigue = [kinetic.get(key) for key in ("native_fatigue_before", "native_fatigue_after")]
-    if (kinetic.get("family") != "kinetic" or kinetic.get("ability") != "kinetic_release"
-            or kinetic.get("guard_source") != "slr_hunter_ai_block" or len(set(kinetic_ids)) != 3
-            or any(kinetic.get(flag) is not True for flag in kinetic_flags)
-            or any(type(value) not in (int, float) or not math.isfinite(value) for value in measurements)
-            or any(type(value) is not int or value < 0 for value in deadlines)
-            or any(type(value) is not int for value in fatigue)
-            or type(kinetic.get("native_skill_uses")) is not int or kinetic["native_skill_uses"] != 1
-            or type(kinetic.get("defense_cooldown_after_guard")) is not int
-            or not 0 < kinetic["defense_cooldown_after_guard"] <= 26):
-        raise ValueError("Missing native Kinetic NPC guard, cost, damage, or persistence evidence.")
-    incoming, blocked, health_before, health_after, empty, earned, spent, target_before, target_after = measurements
-    guard_tick, cast_tick, ability_ready, global_ready = deadlines
-    if (not 0 < blocked <= incoming or not 0 < health_before == health_after
-            or empty != 0 or not math.isclose(earned, min(40, blocked * .5), rel_tol=1e-6, abs_tol=1e-4)
-            or earned < 1 or spent != 0 or not 0 <= target_after < target_before
-            or not 0 <= fatigue[0] < fatigue[1] <= 100
-            or not guard_tick <= cast_tick < min(ability_ready, global_ready)):
-        raise ValueError("Native Kinetic NPC evidence must earn real guard charge and spend it with native resources.")
-    age, life, radius = wave.get("effect_age"), wave.get("effect_lifetime"), wave.get("effect_radius")
-    if (wave.get("actor") != "managed_native_npc" or wave.get("construct_kind") != -3
-            or wave.get("effect_uuid") != kinetic_ids[2] or wave.get("effect_style") != 1
-            or type(age) is not int or type(life) is not int or not 2 <= age <= 8 or not age < life <= 40
-            or type(radius) not in (int, float) or not math.isfinite(radius) or not 0 < radius <= 5.5):
-        raise ValueError("Native Kinetic NPC frame must show the matching live synchronized wave.")
-    settings = result.get("world_settings", {})
-    flags = ("creation_handoff", "owner_authorized", "implemented_editable", "stale_rejected",
-             "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
-             "selected_start_applied", "unique_owner_claim", "unique_competitor_rejected")
-    revisions = [settings.get(name) for name in ("base_revision", "conflict_revision", "applied_revision", "saved_revision", "reconnected_revision")]
-    planned_count = sum(not family.get("enabled", False) for family in CATALOG["families"])
-    if (any(settings.get(flag) is not True for flag in flags)
-            or settings.get("pages") != ["AVAILABILITY", "AWAKENING", "MASTERY"]
-            or settings.get("creation_mastery_mode") != "RESTRICTED"
-            or settings.get("applied_mastery_mode") != "BALANCED"
-            or settings.get("creation_start_family") != "sans"
-            or settings.get("catalog_family_count") != len(CATALOG["families"])
-            or settings.get("planned_family_count") != planned_count
-            or settings.get("planned_rows_checked") != (1 if planned_count else 0)
-            or any(type(value) is not int or value < 0 for value in revisions)
-            or not revisions[0] < revisions[1] < revisions[2] <= revisions[3] <= revisions[4]):
-        raise ValueError("Missing authoritative world settings, conflict, or save/rejoin evidence.")
-    for name, page in SETTINGS_PAGES.items():
-        capture = screenshots[name]
-        if (capture.get("screen") != "huntersgates_settings" or capture.get("page") != page
-                or capture.get("creation") is not (name == "settings_creation")
-                or capture.get("construct_kind") != -2):
-            raise ValueError("World settings evidence must capture each actual native screen page.")
-    wide = screenshots["settings_mastery_wide"]
-    if (wide.get("desktop_inspector") is not True or wide.get("dense_rows") is not True
-            or type(wide.get("gui_width")) is not int or wide["gui_width"] < 600
-            or type(wide.get("gui_height")) is not int or wide["gui_height"] < 274):
-        raise ValueError("Desktop settings evidence must exercise the three-panel layout and compact rows.")
-    if (screenshots["settings_creation"].get("result_status") != "draft_applied"
-            or screenshots["settings_conflict"].get("result_status") != "conflict"):
-        raise ValueError("World settings frames are missing the committed creation draft or rejected stale edit.")
+    if not class_model:
+        kinetic = result.get("npc_kinetic", {})
+        wave = screenshots["npc_kinetic_release"]
+        try:
+            kinetic_ids = [str(UUID(kinetic.get(key, ""))) for key in ("caster_entity_uuid", "target_entity_uuid", "effect_uuid")]
+        except (ValueError, TypeError, AttributeError) as error:
+            raise ValueError("Missing actual native Kinetic NPC identities.") from error
+        kinetic_flags = ("actual_damage_event", "guard_event_canceled", "normal_native_tick",
+                         "transient_charge_cleared", "save_rejoin_verified")
+        measurements = [kinetic.get(key) for key in ("incoming_damage", "blocked_damage", "guard_health_before",
+                        "guard_health_after", "energy_before", "energy_after_guard", "energy_after_release",
+                        "target_health_before", "target_health_after")]
+        deadlines = [kinetic.get(key) for key in ("guard_game_tick", "cast_game_tick", "ability_ready_at", "global_ready_at")]
+        fatigue = [kinetic.get(key) for key in ("native_fatigue_before", "native_fatigue_after")]
+        if (kinetic.get("family") != "kinetic" or kinetic.get("ability") != "kinetic_release"
+                or kinetic.get("guard_source") != "slr_hunter_ai_block" or len(set(kinetic_ids)) != 3
+                or any(kinetic.get(flag) is not True for flag in kinetic_flags)
+                or any(type(value) not in (int, float) or not math.isfinite(value) for value in measurements)
+                or any(type(value) is not int or value < 0 for value in deadlines)
+                or any(type(value) is not int for value in fatigue)
+                or type(kinetic.get("native_skill_uses")) is not int or kinetic["native_skill_uses"] != 1
+                or type(kinetic.get("defense_cooldown_after_guard")) is not int
+                or not 0 < kinetic["defense_cooldown_after_guard"] <= 26):
+            raise ValueError("Missing native Kinetic NPC guard, cost, damage, or persistence evidence.")
+        incoming, blocked, health_before, health_after, empty, earned, spent, target_before, target_after = measurements
+        guard_tick, cast_tick, ability_ready, global_ready = deadlines
+        if (not 0 < blocked <= incoming or not 0 < health_before == health_after
+                or empty != 0 or not math.isclose(earned, min(40, blocked * .5), rel_tol=1e-6, abs_tol=1e-4)
+                or earned < 1 or spent != 0 or not 0 <= target_after < target_before
+                or not 0 <= fatigue[0] < fatigue[1] <= 100
+                or not guard_tick <= cast_tick < min(ability_ready, global_ready)):
+            raise ValueError("Native Kinetic NPC evidence must earn real guard charge and spend it with native resources.")
+        age, life, radius = wave.get("effect_age"), wave.get("effect_lifetime"), wave.get("effect_radius")
+        if (wave.get("actor") != "managed_native_npc" or wave.get("construct_kind") != -3
+                or wave.get("effect_uuid") != kinetic_ids[2] or wave.get("effect_style") != 1
+                or type(age) is not int or type(life) is not int or not 2 <= age <= 8 or not age < life <= 40
+                or type(radius) not in (int, float) or not math.isfinite(radius) or not 0 < radius <= 5.5):
+            raise ValueError("Native Kinetic NPC frame must show the matching live synchronized wave.")
+        settings = result.get("world_settings", {})
+        flags = ("creation_handoff", "owner_authorized", "implemented_editable", "stale_rejected",
+                 "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
+                 "selected_start_applied", "unique_owner_claim", "unique_competitor_rejected")
+        revisions = [settings.get(name) for name in ("base_revision", "conflict_revision", "applied_revision", "saved_revision", "reconnected_revision")]
+        planned_count = sum(not family.get("enabled", False) for family in CATALOG["families"])
+        if (any(settings.get(flag) is not True for flag in flags)
+                or settings.get("pages") != ["AVAILABILITY", "AWAKENING", "MASTERY"]
+                or settings.get("creation_mastery_mode") != "RESTRICTED"
+                or settings.get("applied_mastery_mode") != "BALANCED"
+                or settings.get("creation_start_family") != "sans"
+                or settings.get("catalog_family_count") != len(CATALOG["families"])
+                or settings.get("planned_family_count") != planned_count
+                or settings.get("planned_rows_checked") != (1 if planned_count else 0)
+                or any(type(value) is not int or value < 0 for value in revisions)
+                or not revisions[0] < revisions[1] < revisions[2] <= revisions[3] <= revisions[4]):
+            raise ValueError("Missing authoritative world settings, conflict, or save/rejoin evidence.")
+        for name, page in SETTINGS_PAGES.items():
+            capture = screenshots[name]
+            if (capture.get("screen") != "huntersgates_settings" or capture.get("page") != page
+                    or capture.get("creation") is not (name == "settings_creation")
+                    or capture.get("construct_kind") != -2):
+                raise ValueError("World settings evidence must capture each actual native screen page.")
+        wide = screenshots["settings_mastery_wide"]
+        if (wide.get("desktop_inspector") is not True or wide.get("dense_rows") is not True
+                or type(wide.get("gui_width")) is not int or wide["gui_width"] < 600
+                or type(wide.get("gui_height")) is not int or wide["gui_height"] < 274):
+            raise ValueError("Desktop settings evidence must exercise the three-panel layout and compact rows.")
+        if (screenshots["settings_creation"].get("result_status") != "draft_applied"
+                or screenshots["settings_conflict"].get("result_status") != "conflict"):
+            raise ValueError("World settings frames are missing the committed creation draft or rejected stale edit.")
     if result.get("icon_visible_cells")!={"system_icon_atlas":25,"system_skill_textures":7}:
         raise ValueError("Missing per-cell visible System artwork evidence.")
     native=result.get("native_sls_icons",{})
@@ -2240,6 +2259,33 @@ def verify_native_palette(frame, framed):
     if (type(surfaces) is not int or type(labels) is not int or surfaces < 0 or labels < 0
             or (surfaces <= 0 if framed else surfaces != 0 or labels != 0)):
         raise ValueError("Native tablet palette must render inside the frame only.")
+
+
+
+# Frozen historical metadata contract is useful for authenticated archived
+# receipts and explicitly historical unit fixtures. CLI/default validation always
+# selects from the checked-in catalogue, never from untrusted result fields.
+HISTORICAL_CAPTURE_CONTRACT={name:globals()[name] for name in (
+    'LEGACY','GALLERY','NPC_GALLERY','BEAMS','FIELDS','ARMAMENTS','ARMAMENT_FLIGHTS','PROJECTILES',
+    'REQUIRED','SETTINGS_PAGES','FLAT_DASHBOARDS')}
+CLASS_ACTIVE={};CLASS_RETIRED=set()
+def _select_checked_in_character_contract():
+    global CLASS_ACTIVE,CLASS_RETIRED,LEGACY,GALLERY,BEAMS,FIELDS,ARMAMENTS,ARMAMENT_FLIGHTS,PROJECTILES,REQUIRED,SETTINGS_PAGES,FLAT_DASHBOARDS
+    if CATALOG.get('character_system')!=CLASS_MODEL:return
+    CLASS_ACTIVE,CLASS_RETIRED=class_inventory(CATALOG)
+    LEGACY={'bone_barrage','shortcut','gaster_blaster','spirit_arsenal'}
+    GALLERY={a['id']:a for a in CATALOG['abilities'] if a['id'] in CLASS_ACTIVE and a['id'] not in LEGACY and a['id'] not in NPC_ONLY_CAPABILITIES}
+    BEAMS={k for k,a in GALLERY.items() if any(s['type']=='beam' for s in a['operators'])}
+    FIELDS={k for k,a in GALLERY.items() if any(s['type']=='field' for s in a['operators'])}
+    ARMAMENTS={k for k,a in GALLERY.items() if any(s['type']=='formation' and s.get('behavior')=='armament' for s in a['operators'])}
+    ARMAMENT_FLIGHTS={k for k in ARMAMENTS if any(s.get('mode') in {'volley','pinning','dominion','parry'} for s in GALLERY[k]['operators'])}
+    PROJECTILES={k for k,a in GALLERY.items() if any(s['type']=='projectile' for s in a['operators'])}
+    removed=set(SETTINGS_PAGES)|{'phase_wall_passage','npc_kinetic_release'}
+    removed|={prefix+k for k in CLASS_RETIRED for prefix in ('','family_','firing_','active_','flight_')}
+    REQUIRED=(REQUIRED-removed)|CLASS_UI_FRAMES|CLASS_EXTRA_FRAMES
+    FLAT_DASHBOARDS=(FLAT_DASHBOARDS-set(SETTINGS_PAGES))|CLASS_UI_FRAMES
+    SETTINGS_PAGES={}
+_select_checked_in_character_contract()
 
 
 def main():

@@ -8,6 +8,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -38,6 +39,14 @@ def png_fixture_variant():
 
 class ClientEvidenceTests(unittest.TestCase):
     def setUp(self):
+        # Explicit historical schema1 synthetic receipts exercise the original
+        # complete reader gates. The real checked-in class catalogue cannot opt
+        # back into this path; schema2 full integration has separate tests.
+        catalog=deepcopy(client.CATALOG);catalog.pop('character_system',None)
+        self._historical_patches=[patch.object(client,key,value) for key,value in client.HISTORICAL_CAPTURE_CONTRACT.items()]
+        self._historical_patches.append(patch.object(client,'CATALOG',catalog))
+        for change in self._historical_patches:
+            change.start();self.addCleanup(change.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)

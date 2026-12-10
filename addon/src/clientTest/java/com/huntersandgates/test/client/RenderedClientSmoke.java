@@ -1365,6 +1365,8 @@ public final class RenderedClientSmoke {
             check(NativeHunterAccess.isSystemPlayer(p)==savedSystem,"Actual native System state changed across saved-world reconnect");
             hunterClassEvidence.put("saved_native_job",savedNativeJob);hunterClassEvidence.put("saved_system_player",savedSystem);
             hunterClassEvidence.put("saved_native_class",savedClass);hunterClassEvidence.put("no_family_assignment",savedFamily==null);
+            hunterClassEvidence.put("saved_player_uuid",p.getUUID().toString());
+            hunterClassEvidence.put("saved_native_vessel",com.huntersandgates.classes.HunterAdvancements.definition(p).orElseThrow().nativeVesselId());
             hunterClassEvidence.put("native_job_and_claim_saved",true);
             check(constructs(p) == 0, "Transient constructs restored from save");
             check(PowerCombat.kineticEnergy(p) == 0, "Transient energy restored from save");
@@ -1784,7 +1786,7 @@ public final class RenderedClientSmoke {
         // This exact whole-capability fixture cleanup belongs AFTER every real
         // gameplay, economy, quest and saved-world observation in the disposable world.
         serverAction("restore completed disposable native job scope after all gameplay and saved-world checks",p->{
-            closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Final disposable fixture cleanup restores its original native System state");
+            closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Final disposable fixture cleanup restores its original native System state");hunterClassEvidence.put("original_native_state_restored",true);
         });
         action("clean singleplayer shutdown", this::disconnectTestWorld);
     }
@@ -5881,6 +5883,8 @@ public final class RenderedClientSmoke {
                                 &&widget.getX()+widget.getWidth()<=screen.width&&widget.getY()+widget.getHeight()<=screen.height,
                                 "Actual class advancement capture leaves a widget outside the native viewport");
                         capture.put("screen","class_advancements");capture.put("widgets_in_bounds",true);
+                        capture.put("creation_draft",mc.level==null);
+                        capture.put("apply_enabled",widgets(screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Apply")));
                         capture.put("result_status",screen.resultStatus());capture.put("base_revision",screen.revision());
                         capture.put("candidate_chance",screen.draft().monarchs().candidateChancePerMillion());
                         capture.put("monarch_mode",screen.draft().monarchs().mode().name());

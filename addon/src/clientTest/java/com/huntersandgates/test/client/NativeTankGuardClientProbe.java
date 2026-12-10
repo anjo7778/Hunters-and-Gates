@@ -166,6 +166,7 @@ public final class NativeTankGuardClientProbe {
         target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
         var record = new LinkedHashMap<String, Object>();
         record.put("family","barriers");record.put("ability","barriers_2");record.put("native_class","sololeveling:tanker");
+        record.put("native_job",com.huntersandgates.classes.HunterAdvancements.definition(hunter).map(job->job.id()).orElse(""));
         record.put("no_family_assignment",true);record.put("retired_guard_denied",true);
         record.put("guard_source", "slr_hunter_ai_block");
         record.put("actual_damage_event", true); record.put("guard_event_canceled", true);

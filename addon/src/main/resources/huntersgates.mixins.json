@@ -15,6 +15,7 @@
     "NativeOreTrialGenerationMixin",
     "NativeExpansionOutcropMixin",
     "NativeGatePreparationMixin",
+    "NativeGateGroundBoundsMixin",
     "NativePendingDungeonBiomeMixin",
     "NativeUnlimitedLevelDefaultMixin",
     "NativeLevelBatchMixin",

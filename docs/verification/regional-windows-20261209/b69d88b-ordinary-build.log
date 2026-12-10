@@ -1,0 +1,382 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :wukongProvider:createMinecraftArtifacts
+Loaded 145 artifacts from E:\CodexWork\Regional-Economy-20261209\build-wukongProvider\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ DONE  Completed downloadJson in 0.14s
+*** Started working on downloadClientMappings
+*** Started working on downloadClient
+*** Started working on downloadServer
+ DONE  Completed downloadClientMappings in 0.06s
+ DONE  Completed downloadServer in 0.06s
+ DONE  Completed downloadClient in 0.06s
+*** Started working on stripClient
+ REUSE Used cache of stripClient in 0.01s
+*** Started working on mergeMappings
+ REUSE Used cache of mergeMappings in 0.00s
+*** Started working on extractServer
+ REUSE Used cache of extractServer in 0.01s
+*** Started working on stripServer
+ REUSE Used cache of stripServer in 0.01s
+*** Started working on merge
+ REUSE Used cache of merge in 0.00s
+*** Started working on rename
+ REUSE Used cache of rename in 0.00s
+*** Started working on decompile
+ REUSE Used cache of decompile in 0.00s
+*** Started working on inject
+ REUSE Used cache of inject in 0.00s
+*** Started working on patch
+ REUSE Used cache of patch in 0.00s
+*** Started working on applyNeoforgePatches
+ REUSE Used cache of applyNeoforgePatches in 0.00s
+*** Started working on transformSources
+ REUSE Used cache of transformSources in 0.00s
+*** Started working on recompile
+ REUSE Used cache of recompile in 0.02s
+*** Started working on sourcesWithNeoForge
+ REUSE Used cache of sourcesWithNeoForge in 0.00s
+*** Started working on compiledWithNeoForge
+ REUSE Used cache of compiledWithNeoForge in 0.02s
+*** Started working on sourcesAndCompiledWithNeoForge
+ REUSE Used cache of sourcesAndCompiledWithNeoForge in 0.00s
+Total runtime: 3.31s
+
+
+> Task :wukongProvider:jarJar NO-SOURCE
+
+> Task :createMinecraftArtifacts
+Loaded 145 artifacts from E:\CodexWork\Regional-Economy-20261209\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+Waiting for lock on downloadJson_271487b88a13cbe35ef8f66d7fe7972b4b9fd6be. DONE  Completed downloadJson in 1.15s
+*** Started working on downloadServer
+*** Started working on downloadClientMappings
+*** Started working on downloadClient
+ DONE  Completed downloadServer in 0.06s
+ DONE  Completed downloadClientMappings in 0.06s
+ DONE  Completed downloadClient in 0.06s
+*** Started working on mergeMappings
+ REUSE Used cache of mergeMappings in 0.00s
+*** Started working on stripClient
+ REUSE Used cache of stripClient in 0.00s
+*** Started working on extractServer
+ REUSE Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ REUSE Used cache of stripServer in 0.02s
+*** Started working on merge
+ REUSE Used cache of merge in 0.00s
+*** Started working on rename
+ REUSE Used cache of rename in 0.00s
+*** Started working on decompile
+ REUSE Used cache of decompile in 0.00s
+*** Started working on inject
+ REUSE Used cache of inject in 0.00s
+*** Started working on patch
+ REUSE Used cache of patch in 0.00s
+*** Started working on applyNeoforgePatches
+ REUSE Used cache of applyNeoforgePatches in 0.00s
+*** Started working on transformSources
+ REUSE Used cache of transformSources in 0.00s
+*** Started working on recompile
+ REUSE Used cache of recompile in 0.00s
+*** Started working on sourcesWithNeoForge
+ REUSE Used cache of sourcesWithNeoForge in 0.00s
+*** Started working on compiledWithNeoForge
+ REUSE Used cache of compiledWithNeoForge in 0.00s
+*** Started working on sourcesAndCompiledWithNeoForge
+ REUSE Used cache of sourcesAndCompiledWithNeoForge in 0.00s
+Total runtime: 4.32s
+
+
+> Task :verifyFamilySources
+{
+  "status": "passed",
+  "families": 74,
+  "abilities": 343,
+  "selected_family": null,
+  "outputs": [
+    "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+    "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+    "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+    "docs/power-designs/catalogue.json",
+    "asset-library/manifest.json",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+    "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+    "asset-library/research.json"
+  ],
+  "changed": [],
+  "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+}
+
+> Task :verifyPinnedDependencies
+> Task :compileJava
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\AppearanceClient.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                             ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\AppearanceClient.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                     ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\AppearanceControls.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                      ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\AppearanceControls.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                              ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\ClientEyeCues.java:25: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\ClientEyeCues.java:25: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\SansPlayerEyeLayer.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\SansPlayerEyeLayer.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\VisualQualityCommands.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\appearance\VisualQualityCommands.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\ArtifactClientKeys.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\ArtifactClientKeys.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\SansRemoteCues.java:234: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                              ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\SansRemoteCues.java:234: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                    ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\MonsterGuardRenderer.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\MonsterGuardRenderer.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\PowerClient.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                             ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\PowerClient.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+                                                                     ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\ProfessionWardrobeLayer.java:37: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\ProfessionWardrobeLayer.java:37: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\RangedWeaponModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\RangedWeaponModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\settings\CityTerminalClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\client\settings\CityTerminalClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                                  ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\currency\client\WorldCurrencyClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                      ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\currency\client\WorldCurrencyClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                              ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\ColossusClientRegistration.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\ColossusClientRegistration.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\ColossusMenuClient.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\ColossusMenuClient.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\OsteoforgeKeys.java:15: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\OsteoforgeKeys.java:15: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansCastClient.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansCastClient.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansControlScreen.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansControlScreen.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\SansMenuNetwork.java:141: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                              ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\SansMenuNetwork.java:141: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+    @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                    ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansNativeCombatClientRegistration.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansNativeCombatClientRegistration.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansRemoteCuesClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansRemoteCuesClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansTechniqueClientRegistration.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\client\SansTechniqueClientRegistration.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\immersion\ImmersionItems.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\immersion\ImmersionItems.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\immersion\OptionalTaczImmunity.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\immersion\OptionalTaczImmunity.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\monster\MonsterEntities.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                             ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\monster\MonsterEntities.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+                                                                     ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportNativeClockNetwork.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportNativeClockNetwork.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportEngineSetup.java:10: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportEngineSetup.java:10: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportPassengerClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                            ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportPassengerClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+                                                                                  ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportPassengerNetwork.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\service\TransportPassengerNetwork.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+                                                                ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\vehicle\client\CityVehicleModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                          ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\transport\vehicle\client\CityVehicleModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+                                                                ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\main\java\com\huntersandgates\families\sans\SansEpicFightAnimations.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+60 warnings
+
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+
+> Task :prepareWukongProvider
+Prepared 93 source files; migrated ten native combat registrations, omitted spell grants/inputs. This is NOT a compilable or playable port yet.
+Prepared native staff candidate: 61 Java files, 80 original native keys, 284 source-pinned assets; runtime acceptance required.
+Verified and generated native Wukong staff source 8fabccd3e2753907cbb102a8c0d6e84aa150f65c
+
+> Task :wukongProvider:compileJava FROM-CACHE
+> Task :wukongProvider:processResources
+> Task :wukongProvider:classes
+> Task :wukongProvider:jar
+> Task :wukongProvider:sourcesJar
+> Task :compileTestJava
+> Task :jar
+> Task :processTestResources
+> Task :testClasses
+> Task :test
+
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+> Task :compileGameTestJava
+
+> Task :processGameTestResources
+> Task :gameTestClasses
+> Task :compileCityProviderJava
+> Task :processCityProviderResources
+> Task :cityProviderClasses
+> Task :compileCityStorefrontTestJava
+> Task :processCityStorefrontTestResources
+> Task :cityStorefrontTestClasses
+
+> Task :compileCityRegionalFoodTestJava
+Note: C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\cityRegionalFoodTest\java\com\huntersandgates\test\city\NativeRegionalFoodProof.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\cityRegionalFoodTest\java\com\huntersandgates\test\city\NativeRegionalFoodProof.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processCityRegionalFoodTestResources
+> Task :cityRegionalFoodTestClasses
+> Task :assemble
+
+> Task :compileClientTestJava
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\clientTest\java\com\huntersandgates\test\client\NativeHubProgressionClientProbe.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "huntersgates_client_test", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                             ^
+C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\addon\src\clientTest\java\com\huntersandgates\test\client\NativeHubProgressionClientProbe.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "huntersgates_client_test", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                                     ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 warnings
+
+> Task :processClientTestResources
+> Task :clientTestClasses
+
+> Task :verifyCityFixtureWatchdog
+CITY_WATCHDOG_SEPARATE_JVM_CHECKS_PASSED: 6 checks
+
+> Task :verifyCitySupportColumns
+City support column checks passed: valid cellar plus six corrupt/bounds controls
+
+> Task :verifyGameTestRuntimeIsolation
+Linked 286 GameTest holders in pack-cities-transport-society-city-provider-preview-no-food-mods-no-currency-mod-preserve-baseline-no-tacz using isolated compiled output.
+
+> Task :check
+> Task :build
+
+[Incubating] Problems report is available at: file:///E:/CodexWork/Regional-Economy-20261209/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 8m 36s
+28 actionable tasks: 27 executed, 1 from cache

@@ -1,0 +1,109 @@
+test_changed_omitted_or_added_source_compiled_runtime_and_config_fail (tests.test_native_population.FrozenInputControls.test_changed_omitted_or_added_source_compiled_runtime_and_config_fail) ... warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+ok
+test_complete_synthetic_input_inventory_is_hash_bound (tests.test_native_population.FrozenInputControls.test_complete_synthetic_input_inventory_is_hash_bound) ... warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+ok
+test_requested_frozen_git_object_does_not_require_the_checker_head (tests.test_native_population.FrozenInputControls.test_requested_frozen_git_object_does_not_require_the_checker_head) ... ok
+test_actual_failed_furnishing_shape_rejects_before_missing_reopen (tests.test_native_population.PopulationEvidenceControls.test_actual_failed_furnishing_shape_rejects_before_missing_reopen) ... ok
+test_already_paid_worker_is_restored_without_a_second_wage_or_arrival (tests.test_native_population.PopulationEvidenceControls.test_already_paid_worker_is_restored_without_a_second_wage_or_arrival) ... ok
+test_alternate_civic_keeps_original_scene_and_requires_qualified_endpoint (tests.test_native_population.PopulationEvidenceControls.test_alternate_civic_keeps_original_scene_and_requires_qualified_endpoint) ... ok
+test_balanced_but_duplicated_salary_or_founding_grant_is_rejected (tests.test_native_population.PopulationEvidenceControls.test_balanced_but_duplicated_salary_or_founding_grant_is_rejected) ... ok
+test_carried_diagnostic_marker_or_changed_native_position_is_rejected (tests.test_native_population.PopulationEvidenceControls.test_carried_diagnostic_marker_or_changed_native_position_is_rejected) ... ok
+test_civic_school_incomplete_bed_fake_retail_and_wrong_packed_codec_are_rejected (tests.test_native_population.PopulationEvidenceControls.test_civic_school_incomplete_bed_fake_retail_and_wrong_packed_codec_are_rejected) ... ok
+test_cold_doorway_fallback_cannot_replace_saved_observed_cell (tests.test_native_population.PopulationEvidenceControls.test_cold_doorway_fallback_cannot_replace_saved_observed_cell) ... ok
+test_duplicate_json_and_symlinked_reports_fail_closed (tests.test_native_population.PopulationEvidenceControls.test_duplicate_json_and_symlinked_reports_fail_closed) ... ERROR
+test_duplicate_publication_lookup_uuid_or_loaded_body_is_rejected (tests.test_native_population.PopulationEvidenceControls.test_duplicate_publication_lookup_uuid_or_loaded_body_is_rejected) ... ok
+test_last_probe_frame_does_not_invent_a_coherent_original_owner_cut (tests.test_native_population.PopulationEvidenceControls.test_last_probe_frame_does_not_invent_a_coherent_original_owner_cut) ... ok
+test_missing_publication_body_or_arrival_receipts_are_not_inferred (tests.test_native_population.PopulationEvidenceControls.test_missing_publication_body_or_arrival_receipts_are_not_inferred) ... ok
+test_native_scene_or_actual_door_radius_cannot_be_widened (tests.test_native_population.PopulationEvidenceControls.test_native_scene_or_actual_door_radius_cannot_be_widened) ... ok
+test_owner_hash_report_binding_and_actual_primary_city_bytes_are_required (tests.test_native_population.PopulationEvidenceControls.test_owner_hash_report_binding_and_actual_primary_city_bytes_are_required) ... ok
+test_premature_wages_and_distant_paid_arrival_are_rejected (tests.test_native_population.PopulationEvidenceControls.test_premature_wages_and_distant_paid_arrival_are_rejected) ... ok
+test_public_treasury_and_workshop_stock_payments_cannot_disappear (tests.test_native_population.PopulationEvidenceControls.test_public_treasury_and_workshop_stock_payments_cannot_disappear) ... ok
+test_refounded_substituted_or_duplicate_original_people_are_rejected (tests.test_native_population.PopulationEvidenceControls.test_refounded_substituted_or_duplicate_original_people_are_rejected) ... ok
+test_repeat_paid_cycle_is_rejected_even_when_total_money_is_conserved (tests.test_native_population.PopulationEvidenceControls.test_repeat_paid_cycle_is_rejected_even_when_total_money_is_conserved) ... ok
+test_same_process_session_or_source_is_rejected (tests.test_native_population.PopulationEvidenceControls.test_same_process_session_or_source_is_rejected) ... ok
+test_synthetic_complete_controls_parse_without_claiming_native_execution (tests.test_native_population.PopulationEvidenceControls.test_synthetic_complete_controls_parse_without_claiming_native_execution) ... ok
+test_teleport_credit_excessive_step_and_missing_navigation_are_rejected (tests.test_native_population.PopulationEvidenceControls.test_teleport_credit_excessive_step_and_missing_navigation_are_rejected) ... ok
+test_original_ordered_prefix_can_select_an_equipped_alternative_inside_the_same_scene (tests.test_native_population.WorkshopSelectionControls.test_original_ordered_prefix_can_select_an_equipped_alternative_inside_the_same_scene) ... ok
+test_selected_or_rejected_doorways_cannot_invent_home_geography (tests.test_native_population.WorkshopSelectionControls.test_selected_or_rejected_doorways_cannot_invent_home_geography) ... ok
+test_skipped_duplicate_rebound_or_expanded_workshop_search_is_rejected (tests.test_native_population.WorkshopSelectionControls.test_skipped_duplicate_rebound_or_expanded_workshop_search_is_rejected) ... ok
+test_changed_final_ticket_metadata_fails_even_with_updated_retained_hash (tests.test_city_food_restart.CityFoodRestartGateTests.test_changed_final_ticket_metadata_fails_even_with_updated_retained_hash) ... ok
+test_complete_single_cut_policy_and_retained_gate_fixture (tests.test_city_food_restart.CityFoodRestartGateTests.test_complete_single_cut_policy_and_retained_gate_fixture) ... ok
+test_direct_saved_payload_rejects_invented_receipts_accounts_or_replaced_driver (tests.test_city_food_restart.CityFoodRestartGateTests.test_direct_saved_payload_rejects_invented_receipts_accounts_or_replaced_driver) ... ok
+test_disk_load_witness_and_continuous_pre_helper_motion_cannot_be_replaced_by_late_observation (tests.test_city_food_restart.CityFoodRestartGateTests.test_disk_load_witness_and_continuous_pre_helper_motion_cannot_be_replaced_by_late_observation) ... ok
+test_exact_unpaid_cut_and_stock_payment_conservation_required (tests.test_city_food_restart.CityFoodRestartGateTests.test_exact_unpaid_cut_and_stock_payment_conservation_required) ... ok
+test_loaded_body_motion_order_and_post_ack_replay_interval_are_required (tests.test_city_food_restart.CityFoodRestartGateTests.test_loaded_body_motion_order_and_post_ack_replay_interval_are_required) ... ok
+test_local_diagnostic_cannot_be_promoted_or_relabelled_as_six_cut_qualification (tests.test_city_food_restart.CityFoodRestartGateTests.test_local_diagnostic_cannot_be_promoted_or_relabelled_as_six_cut_qualification) ... ok
+test_manifest_identity_sequence_and_original_driver_cannot_be_substituted (tests.test_city_food_restart.CityFoodRestartGateTests.test_manifest_identity_sequence_and_original_driver_cannot_be_substituted) ... ok
+test_normal_batch_cleanup_can_only_empty_the_original_forced_long_array (tests.test_city_food_restart.CityFoodRestartGateTests.test_normal_batch_cleanup_can_only_empty_the_original_forced_long_array) ... ok
+test_ordinary_receiver_restock_transfer_requires_the_matching_public_fund_credit (tests.test_city_food_restart.CityFoodRestartGateTests.test_ordinary_receiver_restock_transfer_requires_the_matching_public_fund_credit) ... ok
+test_original_world_primary_forced_chunks_and_native_clock_cannot_be_replaced (tests.test_city_food_restart.CityFoodRestartGateTests.test_original_world_primary_forced_chunks_and_native_clock_cannot_be_replaced) ... ok
+test_prepared_manifest_requires_new_acceptance_inputs_and_launch_path_binding (tests.test_city_food_restart.CityFoodRestartGateTests.test_prepared_manifest_requires_new_acceptance_inputs_and_launch_path_binding) ... ok
+test_retained_reports_logs_xml_nbt_launch_and_native_bytes_cannot_be_tampered (tests.test_city_food_restart.CityFoodRestartGateTests.test_retained_reports_logs_xml_nbt_launch_and_native_bytes_cannot_be_tampered) ... ok
+test_same_process_wrong_stage_source_world_and_graceful_or_timeout_exit_fail (tests.test_city_food_restart.CityFoodRestartGateTests.test_same_process_wrong_stage_source_world_and_graceful_or_timeout_exit_fail) ... ok
+test_source_and_compiled_bytes_are_rechecked_before_resume (tests.test_city_food_restart.CityFoodRestartGateTests.test_source_and_compiled_bytes_are_rechecked_before_resume) ... ok
+test_typed_startup_level_data_allows_only_last_played (tests.test_city_food_restart.CityFoodRestartGateTests.test_typed_startup_level_data_allows_only_last_played) ... ok
+test_xml_requires_exact_non_skipped_native_resume_case (tests.test_city_food_restart.CityFoodRestartGateTests.test_xml_requires_exact_non_skipped_native_resume_case) ... ok
+test_coherent_synthetic_pair_is_only_a_gate_control (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_coherent_synthetic_pair_is_only_a_gate_control) ... ok
+test_cut_cannot_be_relabelled_success_or_timeout (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_cut_cannot_be_relabelled_success_or_timeout) ... ok
+test_cut_replays_only_visits_before_the_actual_herd_callback (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_cut_replays_only_visits_before_the_actual_herd_callback) ... ok
+test_declared_bound_and_output_cannot_be_widened (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_declared_bound_and_output_cannot_be_widened) ... ok
+test_distinct_later_native_process_is_required (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_distinct_later_native_process_is_required) ... ok
+test_each_recorded_command_requires_exact_prepared_argv (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_each_recorded_command_requires_exact_prepared_argv) ... ok
+test_founder_replacement_and_repeated_disk_join_are_rejected (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_founder_replacement_and_repeated_disk_join_are_rejected) ... ok
+test_host_lifetimes_must_separate_and_contain_the_reported_processes (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_host_lifetimes_must_separate_and_contain_the_reported_processes) ... ok
+test_host_refuses_changed_or_linked_original_world_file (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_host_refuses_changed_or_linked_original_world_file) ... ERROR
+test_host_removes_inherited_java_options_before_popen (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_host_removes_inherited_java_options_before_popen) ... ok
+test_jvm_environment_policy_is_required_for_each_process (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_jvm_environment_policy_is_required_for_each_process) ... ok
+test_launch_limits_and_committed_source_are_strict (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_launch_limits_and_committed_source_are_strict) ... ok
+test_no_other_original_owner_may_change_at_food_cut (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_no_other_original_owner_may_change_at_food_cut) ... ok
+test_not_due_unavailable_player_and_closed_business_are_unchanged (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_not_due_unavailable_player_and_closed_business_are_unchanged) ... ok
+test_old_entity_is_read_from_actual_anvil_entry (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_old_entity_is_read_from_actual_anvil_entry) ... ok
+test_pre_resume_world_replacement_is_rejected (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_pre_resume_world_replacement_is_rejected) ... ok
+test_prepared_launch_paths_must_share_original_checkout (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_prepared_launch_paths_must_share_original_checkout) ... ok
+test_prepared_manifest_requires_all_acceptance_inputs (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_prepared_manifest_requires_all_acceptance_inputs) ... ok
+test_raw_saved_owner_requires_pending_paid_job_and_no_output (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_raw_saved_owner_requires_pending_paid_job_and_no_output) ... ok
+test_recorded_launch_binds_original_inputs_after_evidence_retention (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_recorded_launch_binds_original_inputs_after_evidence_retention) ... ok
+test_retired_cow_requires_actual_denied_native_disk_join (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_retired_cow_requires_actual_denied_native_disk_join) ... ok
+test_retry_derives_hunger_ration_expiry_and_paid_shift (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_retry_derives_hunger_ration_expiry_and_paid_shift) ... ok
+test_same_food_primary_is_not_a_retirement_checkpoint (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_same_food_primary_is_not_a_retirement_checkpoint) ... ok
+test_saved_cow_requires_original_native_site_and_position (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_saved_cow_requires_original_native_site_and_position) ... ok
+test_scheduler_allowance_cannot_hide_economic_mutation (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_scheduler_allowance_cannot_hide_economic_mutation) ... ok
+test_scheduler_rejects_order_changes_and_unmodeled_routines (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_scheduler_rejects_order_changes_and_unmodeled_routines) ... ok
+test_self_rehashed_launch_copies_cannot_escape_prepared_manifest (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_self_rehashed_launch_copies_cannot_escape_prepared_manifest) ... ok
+test_unpadded_native_sector_requires_every_payload_byte (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_unpadded_native_sector_requires_every_payload_byte) ... ok
+test_wrong_source_and_missing_original_block_owner_are_rejected (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_wrong_source_and_missing_original_block_owner_are_rejected) ... ok
+test_xml_requires_the_single_actual_native_resume_case (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_xml_requires_the_single_actual_native_resume_case) ... ok
+
+======================================================================
+ERROR: test_duplicate_json_and_symlinked_reports_fail_closed (tests.test_native_population.PopulationEvidenceControls.test_duplicate_json_and_symlinked_reports_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\tests\test_native_population.py", line 437, in test_duplicate_json_and_symlinked_reports_fail_closed
+    (path / "population-fresh.json").symlink_to(path / "other.json")
+  File "C:\Users\jonat\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1386, in symlink_to
+    os.symlink(target, self, target_is_directory)
+OSError: [WinError 1314] A required privilege is not held by the client: 'E:\\CodexWork\\Regional-Economy-20261209\\temp\\tmp9xwku27d\\other.json' -> 'E:\\CodexWork\\Regional-Economy-20261209\\temp\\tmp9xwku27d\\population-fresh.json'
+
+======================================================================
+ERROR: test_host_refuses_changed_or_linked_original_world_file (tests.test_food_livestock_restart.LivestockRestartRejectionTests.test_host_refuses_changed_or_linked_original_world_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jonat\.codex\worktrees\regional-economy-20261209\Hunters-and-Gates\tests\test_food_livestock_restart.py", line 359, in test_host_refuses_changed_or_linked_original_world_file
+    original.unlink(); original.symlink_to(case / "absent")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jonat\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1386, in symlink_to
+    os.symlink(target, self, target_is_directory)
+OSError: [WinError 1314] A required privilege is not held by the client: 'E:\\CodexWork\\Regional-Economy-20261209\\temp\\tmpd4wy__qg\\absent' -> 'E:\\CodexWork\\Regional-Economy-20261209\\temp\\tmpd4wy__qg\\native-world\\data\\huntersgates_food_economy.dat'
+
+----------------------------------------------------------------------
+Ran 73 tests in 25.870s
+
+FAILED (errors=2)

@@ -244,12 +244,10 @@ public final class MonarchFrostConstructGameTests {
             var player = fixture.player; helper.getLevel().addNewPlayer(player);
             for (int i = 0; i < 61; i++) player.tick();
             player.setNoGravity(true); fixture.state().Intelligence = 100;
-            PowerProfiles.assignForTest(player, PowerFamily.fromId("ice").orElseThrow());
-            var portfolio = PowerProgression.get(player).orElseThrow(); var ice = portfolio.families().get("ice");
-            helper.assertTrue(PowerProgression.updatePlayer(player, portfolio.revision(),
-                            portfolio.progress("ice", ice.preserveLegacy(PowerMastery.MASTER, ice.legacyAbilities()))),
-                    "The isolated effect fixture explicitly supplies earned Master prerequisites");
             qualification = MonarchQualificationFixture.prepare(player, MonarchTechniques.FROST_MANIFESTATION);
+            helper.assertTrue(PowerProgression.earned(player,"ice")==PowerMastery.MASTER
+                            &&!player.hasData(PowerProfiles.FAMILY),
+                    "The actual earned native job supplies its advanced class baseline without a family draw");
             PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server),
                     PowerPolicyServer.policy(player.server).withMonarchs(new MonarchRules(MonarchRules.Mode.UNIQUE, false, 0)));
             PowerProfiles.ensureAwakening(player);

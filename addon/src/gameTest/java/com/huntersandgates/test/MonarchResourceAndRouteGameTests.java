@@ -228,13 +228,10 @@ public final class MonarchResourceAndRouteGameTests {
             for (int i = 0; i < 61; i++) player.tick();
             player.setNoGravity(true);
             fixture.state().Intelligence = 100;
-            PowerProfiles.assignForTest(player, PowerFamily.fromId(family).orElseThrow());
-            var before = PowerProgression.get(player).orElseThrow();
-            var progress = before.families().get(family);
-            var earned = before.progress(family, progress.preserveLegacy(PowerMastery.MASTER, progress.legacyAbilities()));
-            helper.assertTrue(PowerProgression.updatePlayer(player, before.revision(), earned),
-                    "The isolated fixture explicitly supplies earned mastery; it is not a natural progression playthrough");
             qualification = MonarchQualificationFixture.prepare(player, qualificationAbility);
+            helper.assertTrue(PowerProgression.earned(player,family)==PowerMastery.MASTER
+                            &&!player.hasData(PowerProfiles.FAMILY),
+                    "The guarded native job supplies the advanced class baseline; quest setup is not an earning playthrough");
             PowerProfiles.ensureAwakening(player);
             fixture.state().Mana = HunterMana.maximum(player); fixture.state().MP = fixture.state().Mana;
             place(3, 3);

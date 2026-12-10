@@ -25,7 +25,7 @@ import net.solocraft.util.JobChangeQuestManager;
 import net.solocraft.util.VesselClaimSavedData;
 import net.solocraft.util.VesselManager;
 
-/** Native selection/claim fixture; supplied quest/mastery history is not a complete trial playthrough. */
+/** Native selection/claim fixture; supplied native quest history is not a complete trial playthrough. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class MonarchVesselSelectionGameTests {
     @GameTest(template = "empty", batch = "monarch_player_frost_lifecycle", timeoutTicks = 60)
@@ -46,9 +46,6 @@ public final class MonarchVesselSelectionGameTests {
                 fixture = TestHunters.awakened(helper);
                 var player = fixture.player;
                 fixture.state().Intelligence = 100;
-                com.huntersandgates.power.PowerProfiles.assignForTest(player,
-                        com.huntersandgates.power.PowerFamily.fromId("ice").orElseThrow());
-                earnMaster(helper, player, "ice");
                 qualification = com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(player, MonarchTechniques.FROST_MANIFESTATION);
                 com.huntersandgates.power.PowerProfiles.ensureAwakening(player);
                 cast();
@@ -104,26 +101,26 @@ public final class MonarchVesselSelectionGameTests {
     }
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
-    public static void ironBodySelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "iron_body", "super_strength", "WHITE");
+    public static void ironBodySelectionRequiresNativeClassQuestAndTheOriginalNativeClaim(GameTestHelper helper) {
+        selectionRequiresNativeClassQuestAndClaim(helper, "iron_body", "WHITE");
     }
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
-    public static void plagueSelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "plague", "poison", "BLOOD");
+    public static void plagueSelectionRequiresNativeClassQuestAndTheOriginalNativeClaim(GameTestHelper helper) {
+        selectionRequiresNativeClassQuestAndClaim(helper, "plague", "BLOOD");
     }
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
-    public static void creationSelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "creation", "creation", "YELLOW");
+    public static void creationSelectionRequiresNativeClassQuestAndTheOriginalNativeClaim(GameTestHelper helper) {
+        selectionRequiresNativeClassQuestAndClaim(helper, "creation", "YELLOW");
     }
 
     @GameTest(template = "empty", batch = "monarch_native_selection", timeoutTicks = 60)
-    public static void voidSelectionRequiresEarnedMasteryAndTheOriginalNativeClaim(GameTestHelper helper) {
-        selectionRequiresEarnedMasteryAndNativeClaim(helper, "void", "dimensional_manipulation", "PURPLE");
+    public static void voidSelectionRequiresNativeClassQuestAndTheOriginalNativeClaim(GameTestHelper helper) {
+        selectionRequiresNativeClassQuestAndClaim(helper, "void", "PURPLE");
     }
 
-    private static void selectionRequiresEarnedMasteryAndNativeClaim(GameTestHelper helper, String monarch, String family, String expectedPalette) {
+    private static void selectionRequiresNativeClassQuestAndClaim(GameTestHelper helper, String monarch, String expectedPalette) {
         var server = helper.getLevel().getServer();
         var old = PowerPolicyServer.policy(server);
         var reservedBy = UUID.randomUUID();
@@ -139,27 +136,26 @@ public final class MonarchVesselSelectionGameTests {
                         "The Monarch is registered with the actual contributed native Vessel API");
                 fixture.state().Player = true; fixture.state().Level = 100; fixture.state().prevLevel = 100;
                 fixture.state().jobtimer = JobChangeQuestManager.STATE_SELECTION;
-                fixture.state().jobadvpoint = JobChangeQuestManager.requiredPoints(player);
-                PowerProgression.acquireAndSelect(player, family);
+                fixture.state().jobadvpoint = JobChangeQuestManager.requiredPoints(player)-1;
                 int originalClaims = claims.count(key);
                 var originalLedger = claims.save(new CompoundTag(), player.registryAccess()).copy();
                 helper.assertTrue(MonarchAuraBridge.mappedIdentity(player).isEmpty()
                                 && MonarchAuraBridge.paletteName(player).isEmpty()
                                 && !NativeContributedVesselClaims.ownsCanonicalClaim(player),
-                        "Family-only progression cannot supply an aura identity or preserve a nonexistent claim");
+                        "An ordinary native class cannot supply an aura identity or preserve a nonexistent claim");
                 helper.assertTrue(!VesselRegistry.assign(player, vessel), "Direct native assignment cannot mint a protected Monarch");
                 JobChangeQuestManager.selectVessel(player, "monarch", identity);
                 helper.assertTrue(fixture.state().JOB == 0 && claims.count(key) == originalClaims,
-                        "Native quest eligibility alone cannot substitute for earned family Master mastery");
-                earnMaster(helper, player, family);
+                        "A native class cannot substitute for completed native Job Change points");
+                fixture.state().jobadvpoint = JobChangeQuestManager.requiredPoints(player);
                 helper.assertTrue(MonarchVessels.ready(player, identity), "The exact earned native selection state is admitted");
                 fixture.state().Player = false;
-                helper.assertTrue(!MonarchVessels.ready(player, identity), "Master family progression never manufactures the native System");
+                helper.assertTrue(!MonarchVessels.ready(player, identity), "Class eligibility never manufactures the native System");
                 fixture.state().Player = true; fixture.state().Level = 99;
                 helper.assertTrue(!MonarchVessels.ready(player, identity), "The actual native level requirement remains enforced");
                 fixture.state().Level = 100;
                 helper.assertTrue(!VesselRegistry.assign(player, vessel),
-                        "Even earned mastery cannot bypass the one-use native selection scope");
+                        "Even a qualified native class cannot bypass the one-use native selection scope");
                 player.getPersistentData().putBoolean("slr_command_vessel_selection_authorized", true);
                 JobChangeQuestManager.selectVessel(player, "monarch", identity);
                 player.getPersistentData().remove("slr_command_vessel_selection_authorized");
@@ -206,7 +202,7 @@ public final class MonarchVesselSelectionGameTests {
     /**
      * Component regression of the real login/respawn and release handlers for each
      * newly registered contributed Vessel. The fixture above supplies quest and
-     * mastery history; this is not an autonomous earning or rendered rejoin proof.
+     * class and quest history; this is not an autonomous earning or rendered rejoin proof.
      */
     private static void verifyRoutingLifecycle(GameTestHelper helper, ServerPlayer player,
             Vessel vessel, String expectedPalette, CompoundTag originalLedger) {
@@ -269,20 +265,4 @@ public final class MonarchVesselSelectionGameTests {
                 "Native reconciliation cannot recreate an explicitly released claim: " + identity);
     }
 
-    private static void earnMaster(GameTestHelper helper, net.minecraft.server.level.ServerPlayer player, String family) {
-        var challenges = PowerMasteryCatalog.challenges(family);
-        long tick = 100;
-        for (var challenge : challenges) {
-            if (challenge.unlocks().ordinal() > PowerMastery.MASTER.ordinal()) continue;
-            for (int outcome = 0; outcome < challenge.outcomes(); outcome++) {
-                tick += Math.max(1, challenge.minimumInterval());
-                helper.assertTrue(PowerProgression.observe(player, family, challenges, new MasteryEvidence(
-                        UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(), challenge.abilities().iterator().next(),
-                        challenge.kinds().iterator().next(), tick, 10, true, false, false, challenge.tactics())),
-                        "Explicit fixture history passes each actual authored mastery challenge without skipping stages");
-            }
-        }
-        helper.assertTrue(PowerProgression.earned(player, family) == PowerMastery.MASTER,
-                "The fixture contains the production Master certificate");
-    }
 }

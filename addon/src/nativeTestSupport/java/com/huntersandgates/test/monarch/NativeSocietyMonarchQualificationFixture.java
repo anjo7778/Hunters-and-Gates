@@ -6,7 +6,6 @@ import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicyServer;
-import com.huntersandgates.progression.PowerProgression;
 import com.huntersandgates.progression.PowerPortfolio;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeMonarchState;
@@ -26,12 +25,27 @@ import net.solocraft.util.VesselClaimSavedData;
 
 /**
  * Optional, disposable native test setup shared by GameTests and the integrated client.
- * The caller supplies a real saved Hunter and explicit synthetic earned-Master preconditions.
+ * The caller supplies a real saved Hunter with an actual native class and native Master-level preconditions.
  * Career observations, a Shadow's hostile defeat, native selection limits and world claims are real.
  * This is not a production grant API or a progression-playthrough claim.
  */
 public final class NativeSocietyMonarchQualificationFixture {
     private NativeSocietyMonarchQualificationFixture() {}
+
+    /** Suppress alternative jobs through real disposable-world controls, retaining every target rule. */
+    public static com.huntersandgates.policy.PowerPolicy restrictOtherAdvancements(
+            com.huntersandgates.policy.PowerPolicy policy,String monarch){
+        require(MonarchRoster.byId(monarch).isPresent(),"A registered target job is required");
+        var rules=new LinkedHashMap<>(policy.families());
+        for(var other:MonarchRoster.definitions())if(!other.id().equals(monarch)){
+            var prior=rules.get(other.npcFamilyId());
+            if(prior!=null)rules.put(other.npcFamilyId(),new com.huntersandgates.policy.PowerPolicy.FamilyRule(
+                    com.huntersandgates.policy.PowerPolicy.Availability.DISABLED,prior.rarity(),
+                    prior.playerWeight(),prior.npcWeight(),prior.npcOptIn(),false,prior.npcMastery()));
+        }
+        return new com.huntersandgates.policy.PowerPolicy(rules,policy.playerPools(),policy.npcPools(),
+                policy.npcMastery(),policy.playerStart(),policy.monarchs());
+    }
 
     public static Map<String, Object> qualify(HunterEntity hunter, String monarch) {
         var server = hunter.getServer();
@@ -41,10 +55,14 @@ public final class NativeSocietyMonarchQualificationFixture {
         require(profile != null && saved.getHunterProfile(profile.hunterId) == profile && MonarchTechniques.npcReady(monarch),
                 "A canonical saved Hunter and implemented Monarch kit are required");
         String family = MonarchRoster.byId(monarch).orElseThrow().npcFamilyId();
-        require(PowerProgression.owns(hunter, family)
-                        && PowerProgression.earned(hunter, family).ordinal() >= PowerMastery.MASTER.ordinal()
-                        && PowerProgression.effective(hunter, family).ordinal() >= PowerMastery.MASTER.ordinal(),
-                "The caller must supply the explicit earned/effective primary-family Master fixture");
+        var carrier=(NativeGrowthCarrier)(Object)profile;
+        require(com.huntersandgates.classes.HunterRole.fromSocietyClass(profile.hunterClass).isPresent()
+                        &&carrier.hg$getGrowth()!=null
+                        &&PowerMastery.fromNativeLevel(profile.level).ordinal()>=PowerMastery.MASTER.ordinal()
+                        &&PowerPolicyServer.policy(server).npcMasteryFor(family).effective(
+                            PowerMastery.fromNativeLevel(profile.level),carrier.hg$getGrowth().nativeMasteryPotential())
+                            .ordinal()>=PowerMastery.MASTER.ordinal(),
+                "The caller must supply native class mastery within the existing world/potential cap");
         if (NativeSocietyMonarchAccess.identity(hunter).filter(monarch::equals).isPresent()) return evidence(hunter, monarch);
         var claims = VesselClaimSavedData.get(server.overworld());
         require((Object) claims instanceof com.huntersandgates.monarch.NativeVesselClaimView,
@@ -53,12 +71,20 @@ public final class NativeSocietyMonarchQualificationFixture {
         var original = PowerPolicyServer.policy(server);
         boolean acquired = false;
         try {
-            var temporary = original.withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 1_000_000));
+            // Native candidacy no longer follows an owned family. In this disposable scene,
+            // suppress alternative jobs through the existing world settings, retaining the
+            // requested job's actual availability/opt-in/reservation/mastery restrictions.
+            require(com.huntersandgates.policy.PowerSelection.baseEligible(original,
+                            com.huntersandgates.platform.PowerCatalog.get(),family,true)
+                            &&!original.family(family).reservePlayer(),
+                    "The requested native class advancement must already be available to NPCs");
+            var temporary = restrictOtherAdvancements(original,monarch).withMonarchs(
+                    new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 1_000_000));
             PowerPolicyServer.update(server, PowerPolicyServer.revision(server), temporary);
             require(PowerPolicyServer.policy(server).equals(temporary), "Temporary native qualification settings were rejected");
             NativeSocietyGrowthBridge.onNativeAward(profile, 1);
             require(NativeSocietyMonarchAccess.candidate(server, profile).filter(s -> s.monarchId().equals(monarch)).isPresent(),
-                    "Actual owned-family enrollment must select the intended immutable candidate: "
+                    "Actual native class enrollment must select the intended immutable candidate: "
                             + enrollmentDiagnostic(hunter, profile, family));
             for (int i = 0; i < NativeMonarchState.REQUIRED_TRAINING; i++) {
                 profile.trainingSessions++; HunterProgressionRules.awardXp(profile, 20);
@@ -71,7 +97,7 @@ public final class NativeSocietyMonarchQualificationFixture {
             if (monarch.equals("shadow")) earnFirstRetainer(hunter);
             NativeSocietyGrowthBridge.onNativeAward(profile, 1);
             require(NativeSocietyMonarchAccess.identity(hunter).filter(monarch::equals).isPresent(),
-                    "Actual mastery, career, distinctive prerequisite and native slot must commit: "
+                    "Actual native class mastery, career, distinctive prerequisite and native slot must commit: "
                             + NativeSocietyMonarchAccess.status(server, profile));
             acquired = true;
         } finally {

@@ -256,13 +256,10 @@ public final class IronBodyDevelopmentGameTests {
             for (int i = 0; i < 61; i++) fixture.player.tick();
             fixture.player.setNoGravity(true);
             fixture.state().Intelligence = 100;
-            PowerProfiles.assignForTest(fixture.player, PowerFamily.fromId("super_strength").orElseThrow());
-            var portfolio = PowerProgression.get(fixture.player).orElseThrow();
-            var old = portfolio.families().get("super_strength");
-            helper.assertTrue(PowerProgression.updatePlayer(fixture.player, portfolio.revision(), portfolio.progress("super_strength",
-                            old.preserveLegacy(PowerMastery.MASTER, old.legacyAbilities()))),
-                    "The isolated fixture supplies native Master prerequisites, not completed Iron refinements");
             qualification = MonarchQualificationFixture.prepare(fixture.player, MonarchTechniques.IRON_REBUKE);
+            helper.assertTrue(PowerProgression.earned(fixture.player,"super_strength")==PowerMastery.MASTER
+                            &&!fixture.player.hasData(PowerProfiles.FAMILY),
+                    "The actual earned job supplies its advanced class baseline without synthetic Iron refinements");
             PowerProfiles.ensureAwakening(fixture.player);
             fixture.state().Mana = HunterMana.maximum(fixture.player); fixture.state().MP = fixture.state().Mana;
             net.solocraft.util.CooldownManager.set(fixture.player, "mana_refresh", 12000);

@@ -117,7 +117,7 @@ public final class NativeOwnedSummonIntelligenceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 270, batch = BATCH)
+    @GameTest(template = "empty", timeoutTicks = 270, batch = BATCH+"_earned_evolution_pack_cognition")
     public static void ownedSummonIntelligenceDiesWithPaidLeaseAndNeverClonesLearning(GameTestHelper helper) {
         var fixture = summoner(helper);
         List<Mob> original = castPack(helper, fixture);
@@ -155,7 +155,7 @@ public final class NativeOwnedSummonIntelligenceGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 90, batch = BATCH)
+    @GameTest(template = "empty", timeoutTicks = 90, batch = BATCH+"_earned_evolution_pack_custody")
     public static void ownedSummonIntelligenceLearnsOnlyActualVisibleCommittedAttacks(GameTestHelper helper) {
         var fixture = summoner(helper);
         List<Mob> pack = castPack(helper, fixture);
@@ -192,7 +192,13 @@ public final class NativeOwnedSummonIntelligenceGameTests {
         fixture.player.setYRot(0); fixture.player.setYHeadRot(0); fixture.player.setXRot(0);
         fixture.player.setNoGravity(true);
         helper.getLevel().addNewPlayer(fixture.player);
-        PowerProfiles.assignForTest(fixture.player, PowerFamily.fromId("beast_summoning").orElseThrow());
+        // Independent rare-job owners run in separate batches: the actual native
+        // unique claim remains mandatory, with the original combat clocks intact.
+        fixture.qualifyJob(helper,com.huntersandgates.monarch.MonarchTechniques.EVOLUTION_MANIFESTATION);
+        PowerProfiles.ensureAwakening(fixture.player);
+        helper.assertTrue(!fixture.player.hasData(PowerProfiles.FAMILY)
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(fixture.player).filter(job->job.id().equals("evolution")).isPresent(),
+                "Paid summon fixture owns the earned native advancement and actual claim");
         fixture.state().MP = HunterMana.maximum(fixture.player);
         return fixture;
     }

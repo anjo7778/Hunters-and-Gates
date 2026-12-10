@@ -50,6 +50,20 @@ EXPECTED = {
     'unreadablemigrationarchivenevererasesoriginalnativeskills',
     'managednpckitsfollownativeclassratherthanarchivedfamily',
     'runetechniquesrespectclassandpreserveearnedskillsanditems',
+    'areceiptfollowsrealpaymentandcooldownwithoutarecentcastcache',
+    'crawloverlapdoesnotburnnativepowercooldown',
+    'executorexceptionandreentrantsessionrevocationpublishnothing',
+    'failedspendafterreentrantresourcechangerunsnodeferredwork',
+    'guardoverlapdoesnotburnnativepowercooldown',
+    'losingnativespectatoreligibilitywithoutchangingsessioncannotmint',
+    'nestednativecastsuseexactcontextsandfinallyclearbothscopes',
+    'ownedsummonintelligencedieswithpaidleaseandnevercloneslearning',
+    'ownedsummonintelligencelearnsonlyactualvisiblecommittedattacks',
+    'qualifiedobservationrequiresbothnativeentryandcommitboundary',
+    'qualifiedobserversrunbeforedeferredworkmovesthesource',
+    'subscriptionsarefiniteandanexpiredobservercannotwitness',
+    'truenoeffectreturnisnotapaiduseandcannotleavependingstate',
+    'zeromanaandunlearnedrefusalscannotpublish',
 }
 
 def verify(report):

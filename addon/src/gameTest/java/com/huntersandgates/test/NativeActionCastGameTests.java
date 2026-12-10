@@ -42,7 +42,11 @@ public final class NativeActionCastGameTests {
             p.setPos(origin.getX()+3.5,origin.getY()+2,origin.getZ()+1.5);
             p.setYRot(0);p.setXRot(0);p.setNoGravity(true);
             helper.getLevel().addNewPlayer(p);p.setOnGround(true);
-            PowerProfiles.assignForTest(p,PowerFamily.SANS);
+            fixture.qualifyJob(helper,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+            PowerProfiles.ensureAwakening(p);
+            helper.assertTrue(!p.hasData(PowerProfiles.FAMILY)
+                            &&com.huntersandgates.classes.HunterAdvancements.definition(p).filter(job->job.id().equals("judgment")).isPresent(),
+                    "Traversal/action fixture owns its guarded native job and claim without independent family selection");
             fixture.state().Intelligence=100;
             fixture.state().Mana=HunterMana.maximum(p);fixture.state().MP=fixture.state().Mana;
             helper.assertTrue(HunterMana.current(p)>0&&!HunterMana.isFree(p),"Fixture must pay native mana");

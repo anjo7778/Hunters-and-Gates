@@ -24,9 +24,9 @@ public final class RangedShortcutController extends LeasedFamilyController imple
                 var escape=plan.evasion();var origin=e.actor().position();
                 if(escape.currentObservation(plan.owner())){
                     boolean moved=escape.kind()==RangedEvasionPlanning.Kind.STEP?e.rangedEvasionStep(escape.destination()):e.teleport(escape.destination());
-                    if(moved&&e.actor().position().distanceToSqr(origin)>.0025){setPos(e.actor().position());plan.runtime().evaded(this);}
+                    if(moved&&e.actor().position().distanceToSqr(origin)>.0025){setPos(e.actor().position());plan.runtime().evaded(this,origin);}
                 }
-            }else if(plan.runtime().movementAvailable()&&plan.shortcut().currentObservation(plan.owner())&&e.teleport(plan.shortcut().destination())){setPos(e.actor().position());plan.runtime().personallyMoved(this);}
+            }else if(plan.runtime().movementAvailable()&&plan.shortcut().currentObservation(plan.owner())){var origin=e.actor().position();if(e.teleport(plan.shortcut().destination())){setPos(e.actor().position());plan.runtime().personallyMoved(this,origin);}}
         });
     }
     @Override protected boolean validateFundedPlan(FamilyExecution e){return plan!=null&&plan.movementAction()&&plan.validatePending(getUUID());}

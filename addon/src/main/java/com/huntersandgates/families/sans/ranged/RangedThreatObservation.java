@@ -31,14 +31,19 @@ public final class RangedThreatObservation {
         private final int tick;private final Vec3 position,look;private final AABB body;
         private final RangedPlayerSessions.Ready readiness;
         private final List<Source> original;private final List<RangedThreatTrajectory> threats;
-        private Snapshot(ServerPlayer owner,RangedPlayerSessions.Ready ready,List<Source> original,List<RangedThreatTrajectory> threats){
+        private final RangedCombatRuntime runtime;private final Vec3 velocity,translation;
+        private Snapshot(ServerPlayer owner,RangedPlayerSessions.Ready ready,List<Source> original,List<RangedThreatTrajectory> threats,RangedCombatRuntime runtime,Vec3 translation){
             this.owner=owner;world=owner.serverLevel();session=PowerCombat.castSession(owner);tick=owner.server.getTickCount();position=owner.position();look=owner.getLookAngle();body=owner.getBoundingBox();
             readiness=ready;this.original=List.copyOf(original);this.threats=List.copyOf(threats);
+            this.runtime=runtime;this.translation=translation;velocity=owner.getDeltaMovement();
         }
         public List<RangedThreatTrajectory> trajectories(){return threats;}
+        public Vec3 observedTranslation(){return translation;}
+        public Vec3 nativeVelocity(){return velocity;}
         public boolean currentlyThreatened(){return threats.stream().anyMatch(t->t.threatensStationary(body));}
         public boolean current(ServerPlayer player){return owner==player&&world==player.level()&&tick==player.server.getTickCount()&&readiness.current(player)
                 &&PowerCombat.isCurrentSession(player,session)&&position.equals(player.position())&&look.equals(player.getLookAngle())&&body.equals(player.getBoundingBox())
+                &&runtime.live()&&velocity.equals(player.getDeltaMovement())&&runtime.observedTranslation().filter(translation::equals).isPresent()
                 &&original.stream().allMatch(p->p.current(player));}
     }
     private RangedThreatObservation(){}
@@ -57,6 +62,8 @@ public final class RangedThreatObservation {
         if(owner==null||!owner.server.isSameThread()||!owner.isAlive()||owner.isRemoved()||owner.isSpectator()||owner.getAbilities().instabuild
                 ||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner)return deny(Denial.CONTEXT);
         var ready=RangedPlayerSessions.ready(owner).orElse(null);if(ready==null||!ready.current(owner))return deny(Denial.CONTEXT);
+        var runtime=RangedCombatRuntime.current(owner).orElse(null);var translation=runtime==null?null:runtime.observedTranslation().orElse(null);
+        if(translation==null)return deny(Denial.CONTEXT);
         double perception=NativeHunterAccess.perception(owner);if(!Double.isFinite(perception)||perception<0)return deny(Denial.CONTEXT);
         double reach=Math.min(48,8+Math.sqrt(perception));var bounds=owner.getBoundingBox().inflate(reach);
         var query=RangedNativeEntities.query(owner,bounds,128);if(query.denial()!=RangedNativeEntities.Denial.NONE)return deny(Denial.WORK_BUDGET);
@@ -98,6 +105,6 @@ public final class RangedThreatObservation {
             }
             if(observed)originals.add(new OriginalBeam(source,source.controllerAge()));
         }
-        var snapshot=new Snapshot(owner,ready,originals,threats);return snapshot.current(owner)?new Result(Denial.NONE,Optional.of(snapshot)):deny(Denial.STALE);
+        var snapshot=new Snapshot(owner,ready,originals,threats,runtime,translation);return snapshot.current(owner)?new Result(Denial.NONE,Optional.of(snapshot)):deny(Denial.STALE);
     }
 }

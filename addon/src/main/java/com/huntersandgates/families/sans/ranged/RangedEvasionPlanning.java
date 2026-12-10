@@ -14,22 +14,29 @@ public final class RangedEvasionPlanning {
     public static final class Prepared {
         private final ServerPlayer owner;private final RangedThreatObservation.Snapshot observed;
         private final RangedMobilityRoute.Plan route;private final RangedManaPlanner.WorkQuote resource;private final Kind kind;
-        private Prepared(ServerPlayer owner,RangedThreatObservation.Snapshot observed,RangedMobilityRoute.Plan route,RangedManaPlanner.WorkQuote resource,Kind kind){
+        private final List<AABB> envelopes;
+        private Prepared(ServerPlayer owner,RangedThreatObservation.Snapshot observed,RangedMobilityRoute.Plan route,RangedManaPlanner.WorkQuote resource,Kind kind,List<AABB> envelopes){
             this.owner=owner;this.observed=observed;this.route=route;this.resource=resource;this.kind=kind;
+            this.envelopes=List.copyOf(envelopes);
         }
         public Kind kind(){return kind;}public Vec3 destination(){return route.destination();}
         public RangedManaPlanner.WorkQuote resource(){return resource;}
         public RangedThreatObservation.Snapshot observation(){return observed;}
-        public boolean currentObservation(ServerPlayer p){return p==owner&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.current();}
+        public boolean currentObservation(ServerPlayer p){return p==owner&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.current()&&futureClear(p,envelopes);}
     }
     private RangedEvasionPlanning(){}
     private static Result deny(Denial reason){return new Result(reason,Optional.empty());}
+    private static boolean futureClear(ServerPlayer owner,List<AABB> envelopes){
+        for(var envelope:new LinkedHashSet<>(envelopes))if(!owner.serverLevel().getWorldBorder().isWithinBounds(envelope)||!RangedMobilityRoute.supportedForecast(owner,envelope))return false;
+        return true;
+    }
     public static Result prepare(ServerPlayer owner,RangedPreferences preferences,RangedCombatRuntime runtime,RangedDevelopmentLimits development,
             RangedThreatObservation.Snapshot observed,int emergency){
         if(owner==null||preferences==null||runtime==null||development==null||!runtime.live()||observed==null||!observed.current(owner))return deny(Denial.CONTEXT);
         if(!observed.currentlyThreatened())return deny(Denial.NO_PERCEIVED_THREAT);
         if(!RangedShortcutPlanning.motionReady(owner))return deny(Denial.ACTION_LOCK);
         if(!runtime.evasionAvailable())return deny(Denial.ACTION_LOCK);
+        if(observed.nativeVelocity().horizontalDistanceSqr()>64||observed.observedTranslation().horizontalDistanceSqr()>64)return deny(Denial.NO_JOINT_ROUTE);
         var threats=observed.trajectories();int segments=threats.stream().mapToInt(t->t.segments().size()).sum();
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(8),32+3*segments))return deny(Denial.WORK_BUDGET);
         int horizon=threats.stream().flatMap(t->t.segments().stream()).mapToInt(RangedThreatTrajectory.Segment::afterTicks).max().orElse(1);
@@ -46,11 +53,10 @@ public final class RangedEvasionPlanning {
                 // Respect current voluntary horizontal input. Defense may
                 // sidestep it, but must not reverse its actual direction.
                 var voluntary=new Vec3(owner.xxa,0,owner.zza).yRot((float)Math.toRadians(-owner.getYRot()));
+                if(voluntary.lengthSqr()<=.01)voluntary=observed.observedTranslation().multiply(1,0,1);
                 if(voluntary.lengthSqr()>.01&&voluntary.normalize().dot(delta.normalize())<-.1)continue;
-                var destination=owner.position().add(delta);var moved=body.move(delta);var envelopes=new ArrayList<AABB>(horizon);
-                // A physical step must escape through its complete swept body.
-                // A genuine paid Shortcut relocates before the next attack tick.
-                for(int tick=0;tick<horizon;tick++)envelopes.add(tick==0&&kind==Kind.STEP?body.minmax(moved):moved);
+                var destination=owner.position().add(delta);
+                var envelopes=RangedEvasionEnvelope.forecast(body,delta,observed.nativeVelocity(),observed.observedTranslation(),horizon,kind==Kind.STEP);
                 if(RangedThreatTrajectory.avoidsAll(threats,envelopes))candidates.add(new Candidate(kind,destination,Math.max(1,(int)Math.ceil(distance/1.25))*(kind==Kind.SHORTCUT?2:1),List.copyOf(envelopes)));
             }
         }
@@ -63,9 +69,10 @@ public final class RangedEvasionPlanning {
             var mode=candidate.kind()==Kind.STEP?RangedMobilityRoute.Mode.GROUND_STEP:RangedMobilityRoute.Mode.SHORTCUT;
             var route=RangedMobilityRoute.prepare(owner,candidate.destination(),mode,maximum,box->owner.serverLevel().getWorldBorder().isWithinBounds(box)).plan().orElse(null);
             if(route==null)continue;clear=true;
+            if(!futureClear(owner,candidate.envelopes()))continue;
             var resource=RangedManaPlanner.emergencyMotion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending()).quote().orElse(null);
             if(resource==null)continue;
-            var prepared=new Prepared(owner,observed,route,resource,candidate.kind());
+            var prepared=new Prepared(owner,observed,route,resource,candidate.kind(),candidate.envelopes());
             if(prepared.currentObservation(owner)&&resource.current(owner,preferences))return new Result(Denial.NONE,Optional.of(prepared));
         }
         return deny(clear?Denial.RESOURCE:Denial.NO_JOINT_ROUTE);

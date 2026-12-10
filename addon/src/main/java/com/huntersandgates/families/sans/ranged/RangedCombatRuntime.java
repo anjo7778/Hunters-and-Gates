@@ -32,6 +32,7 @@ public final class RangedCombatRuntime {
     private final RangedDodgeCadence evasion=new RangedDodgeCadence();
     private int lastEvasionAttempt=-1;
     private int lastPersonalMovement=-1;
+    private final RangedOwnerMotion motion=new RangedOwnerMotion();
     private java.lang.ref.WeakReference<net.minecraft.world.entity.LivingEntity> focused=new java.lang.ref.WeakReference<>(null);
     private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
         owner=p;this.readiness=readiness;capacity=new RangedCapacityLedger(p.getUUID(),PowerCombat.castSession(p));
@@ -48,19 +49,22 @@ public final class RangedCombatRuntime {
     boolean movementAvailable(){return live()&&owner.server.getTickCount()>lastPersonalMovement;}
     boolean evasionAvailable(){return movementAvailable()&&evasion.available(owner.server.getTickCount());}
     int evasionWeight(){return evasion.weightMultiplier(owner.server.getTickCount());}
-    void evaded(LeasedFamilyController source){
-        personallyMoved(source);
+    java.util.Optional<net.minecraft.world.phys.Vec3> observedTranslation(){return live()?motion.observe(owner.server.getTickCount(),owner.position()):java.util.Optional.empty();}
+    void evaded(LeasedFamilyController source,net.minecraft.world.phys.Vec3 origin){
+        personallyMoved(source,origin);
         evasion.moved(owner.server.getTickCount());
     }
-    void personallyMoved(LeasedFamilyController source){
+    void personallyMoved(LeasedFamilyController source,net.minecraft.world.phys.Vec3 origin){
         if(!live()||source==null||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original paid evasion source required");
         if(!movementAvailable())throw new IllegalStateException("Only one actual personal maneuver per native tick");
+        motion.paidCorrection(owner.server.getTickCount(),origin,owner.position());
         lastPersonalMovement=owner.server.getTickCount();
     }
     /** Explicit saved automatic-dodge preference authorizes only defensive
      * native learned casts. No hurt-event hook and no offensive auto casts. */
     private void automaticEvasion(){
-        int tick=owner.server.getTickCount();if(!live()||lastEvasionAttempt==tick||!evasionAvailable())return;
+        int tick=owner.server.getTickCount();if(!live())return;observedTranslation();
+        if(lastEvasionAttempt==tick||!evasionAvailable())return;
         lastEvasionAttempt=tick;
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
         if(choices==null||!choices.automaticDodge()||!RangedShortcutPlanning.motionReady(owner)

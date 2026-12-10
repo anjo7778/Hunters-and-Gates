@@ -125,4 +125,20 @@ public final class RangedMobilityRoute {
         }
         return Denial.NONE;
     }
+    /** Bounded conservative grounded drift envelope. Uses the same original
+     * loaded collision, hazard and work guards; never enlarges their limits. */
+    static boolean supportedForecast(LivingEntity owner,AABB envelope){
+        if(RangedLoadedSpace.inspect(owner,envelope)!=RangedLoadedSpace.Result.CLEAR)return false;
+        var terrain=PowerCombat.loadedTerrainView((ServerLevel)owner.level());
+        if(hazards(owner,terrain,envelope.expandTowards(0,-.05,0))!=Denial.NONE)return false;
+        int x=(int)Math.ceil(envelope.getXsize()/.5),z=(int)Math.ceil(envelope.getZsize()/.5);
+        long columns=(x+1L)*(z+1L);if(columns>256||!RangedWorldWorkBudget.tryUse(owner,envelope,(int)columns*8))return false;
+        for(int i=0;i<=x;i++)for(int j=0;j<=z;j++){
+            double atX=envelope.minX+1e-4+(envelope.getXsize()-2e-4)*i/x;
+            double atZ=envelope.minZ+1e-4+(envelope.getZsize()-2e-4)*j/z;
+            var feet=new AABB(atX-1e-5,envelope.minY-.05,atZ-1e-5,atX+1e-5,envelope.minY+1e-5,atZ+1e-5);
+            if(!terrain.getBlockCollisions(owner,feet).iterator().hasNext())return false;
+        }
+        return true;
+    }
 }

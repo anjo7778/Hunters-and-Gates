@@ -636,7 +636,8 @@ public final class CityLifeService {
         Property property=state==null?null:state.property(id);
         try{good=Good.valueOf(offer.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return fail("Choose an advertised shop item.");}
         if(!player.isAlive()||player.isRemoved()||player.isSpectator()||shop==null||property==null
-                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)||!good.admitted(property.kind)
+                ||!(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
+                    ||com.huntersandgates.release.Alpha1Profile.enabled()&&property.kind.equals("WORKSHOP"))||!good.admitted(property.kind)
                 ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
                 ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));

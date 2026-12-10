@@ -44,7 +44,8 @@ public final class Alpha1SettlementGameTests {
             helper.assertTrue(planned.coasts().isEmpty()&&planned.islands().isEmpty()&&!planned.nativePlan(),
                     "Awakening never admits coast, island or parking infrastructure");
             for(var f:planned.facilities()){
-                helper.assertTrue(AwakeningSettlementPolicy.permits(f.kind())&&!f.rooms().isEmpty(),
+                helper.assertTrue(AwakeningSettlementPolicy.permits(f.kind())&&!f.rooms().isEmpty()
+                        &&AwakeningSettlementPolicy.TEMPLATE_ID.equals(f.templateId()),
                         "Every selected service retains its real reserved rooms: "+f.id());
                 helper.assertTrue(f.footprint().contains(f.entrance().getX(),f.entrance().getZ())
                         &&f.footprint().contains(f.terminal().getX(),f.terminal().getZ())&&!f.entrance().equals(f.terminal()),
@@ -93,6 +94,10 @@ public final class Alpha1SettlementGameTests {
         var legacyLoaded=InfrastructureSavedData.load(legacy,registries);
         helper.assertTrue(legacy.getInt("schema")==2&&legacyLoaded.healthy()&&!legacyLoaded.awakening()
                 &&legacy.equals(legacyLoaded.save(new CompoundTag(),registries)),"Legacy generated geometry retains its original codec and policy");
+        var downgraded=original.copy();downgraded.putInt("schema",2);downgraded.remove("policy");downgraded.remove("waystones");
+        var rejected=InfrastructureSavedData.load(downgraded,registries);
+        helper.assertTrue(!rejected.healthy()&&downgraded.equals(rejected.save(new CompoundTag(),registries)),
+                "The evaluator-bearing Alpha template cannot be interpreted as the legacy generation policy");
         helper.succeed();
     }
 

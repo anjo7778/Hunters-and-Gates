@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "profile": "alpha1-awakening-v1",
+  "component_only": true,
+  "expected_count": 54,
+  "cases": [
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "activatedPhysicalStonesMoveActualSurvivalPlayerWithoutChargingOrGranting",
+      "name": "activatedphysicalstonesmoveactualsurvivalplayerwithoutchargingorgranting"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "undiscoveredDestinationIsRejectedBeforeCostsAndNeverActivated",
+      "name": "undiscovereddestinationisrejectedbeforecostsandneveractivated"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "nativeGatePendingInstanceAndJobChangeStatesDenyWithoutMutation",
+      "name": "nativegatependinginstanceandjobchangestatesdenywithoutmutation"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "portableUnboundCarriedEntitiesAndNativeCombatCannotEscape",
+      "name": "portableunboundcarriedentitiesandnativecombatcannotescape"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "forcedProviderTeleportStillChecksNativeTrialAndActualBoundary",
+      "name": "forcedproviderteleportstillchecksnativetrialandactualboundary"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "enteringTrialDuringAsyncPreparationCancelsBeforeRequirementsConsume",
+      "name": "enteringtrialduringasyncpreparationcancelsbeforerequirementsconsume"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "leavingSourceDuringAsyncPreparationCancelsWithoutCharges",
+      "name": "leavingsourceduringasyncpreparationcancelswithoutcharges"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystoneHubGameTests",
+      "method": "originalNativeBlockEntityReloadRetainsOneUsableHubIdentity",
+      "name": "originalnativeblockentityreloadretainsoneusablehubidentity"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystoneHubGameTests",
+      "method": "nativeHubIdentityReconcilesWithoutDuplicatesAndSurvivesNativeSerialization",
+      "name": "nativehubidentityreconcileswithoutduplicatesandsurvivesnativeserialization"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystoneHubGameTests",
+      "method": "occupiedUnsupportedAndMissingRecordedHubSitesAreNeverReplaced",
+      "name": "occupiedunsupportedandmissingrecordedhubsitesareneverreplaced"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+      "method": "ordinaryNativeClassCannotSubstituteForSystemAndTheFirstJobTrial",
+      "name": "ordinarynativeclasscannotsubstituteforsystemandthefirstjobtrial"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+      "method": "everyDeferredVesselRejectsSelectionAndBothLowerNativeAssignmentApis",
+      "name": "everydeferredvesselrejectsselectionandbothlowernativeassignmentapis"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+      "method": "historicalDeferredNativeIdentitiesSurviveActualSaveLoadAndNativeReconciliation",
+      "name": "historicaldeferrednativeidentitiessurviveactualsaveloadandnativereconciliation"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+      "method": "preparedLevelFortyShadowSelectionUsesTheNativeClaimAndKeepsNativeProgression",
+      "name": "preparedlevelfortyshadowselectionusesthenativeclaimandkeepsnativeprogression"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1ClassesGameTests",
+      "method": "deferredJudgmentControlsRejectNewEntryWithoutErasingSavedTrialOrRecovery",
+      "name": "deferredjudgmentcontrolsrejectnewentrywithouterasingsavedtrialorrecovery"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1SocietyAdvancementGameTests",
+      "method": "everyNewNpcMonarchStaysDeferredEvenWhenExistingWorldRulesAllowTheJob",
+      "name": "everynewnpcmonarchstaysdeferredevenwhenexistingworldrulesallowthejob"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1SocietyAdvancementGameTests",
+      "method": "historicalNpcSovereigntyRepairsOnlyItsOwnClaimAndRetainsCanonicalIdentity",
+      "name": "historicalnpcsovereigntyrepairsonlyitsownclaimandretainscanonicalidentity"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+      "method": "twoLimitedSettlementsRetainRealServiceRoomsAndStableIdentity",
+      "name": "twolimitedsettlementsretainrealserviceroomsandstableidentity"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+      "method": "completionAndOriginalWaystoneBindingSurviveNativeCodecAndRejectForeignPayloads",
+      "name": "completionandoriginalwaystonebindingsurvivenativecodecandrejectforeignpayloads"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+      "method": "activationBindsExistingCityAndRoadOwnersWithoutInventingRailProof",
+      "name": "activationbindsexistingcityandroadownerswithoutinventingrailproof"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1SettlementGameTests",
+      "method": "selectedServicesUseOneFiniteTreasuryAndPaidRestockAcrossReopen",
+      "name": "selectedservicesuseonefinitetreasuryandpaidrestockacrossreopen"
+    },
+    {
+      "holder": "com.huntersandgates.test.InfrastructureConstructionGameTests",
+      "method": "awakeningHubForecourtKeepsNativeFoundationAndSeparateDoorwayForEveryFacing",
+      "name": "awakeninghubforecourtkeepsnativefoundationandseparatedoorwayforeveryfacing"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "nativeNpcStepLookupUsesTheWholeClassAndRejectsRetiredOrCopiedSteps",
+      "name": "nativenpcsteplookupusesthewholeclassandrejectsretiredorcopiedsteps"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "nativeClassKitsDoNotAssignAnIndependentPowerFamily",
+      "name": "nativeclasskitsdonotassignanindependentpowerfamily"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "retiredSkillsAreArchivedBeforeNativeSlotsAreCleared",
+      "name": "retiredskillsarearchivedbeforenativeslotsarecleared"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "classChangesRevokeOldSkillsWithoutDrawingPowers",
+      "name": "classchangesrevokeoldskillswithoutdrawingpowers"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "healerSkillPaysNativeManaOnceAndKeepsItsCooldown",
+      "name": "healerskillpaysnativemanaonceandkeepsitscooldown"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "retiredSkillArchiveSurvivesActualSaveAndDeathClone",
+      "name": "retiredskillarchivesurvivesactualsaveanddeathclone"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "unreadableMigrationArchiveNeverErasesOriginalNativeSkills",
+      "name": "unreadablemigrationarchivenevererasesoriginalnativeskills"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "managedNpcKitsFollowNativeClassRatherThanArchivedFamily",
+      "name": "managednpckitsfollownativeclassratherthanarchivedfamily"
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "runeTechniquesRespectClassAndPreserveEarnedSkillsAndItems",
+      "name": "runetechniquesrespectclassandpreserveearnedskillsanditems"
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "firstUseExplainsAwakeningWithoutGrantingProgress",
+      "name": "firstuseexplainsawakeningwithoutgrantingprogress"
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "operatorPermissionCannotImpersonateTheWorldOwner",
+      "name": "operatorpermissioncannotimpersonatetheworldowner"
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "classReconciliationUsesNativeSlotsAndPreservesNativeProgress",
+      "name": "classreconciliationusesnativeslotsandpreservesnativeprogress"
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "statusExplainsNativeSlotsModesAndCooldowns",
+      "name": "statusexplainsnativeslotsmodesandcooldowns"
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "statusPreservesUnknownSavedFamilyAndUnslottedSkills",
+      "name": "statuspreservesunknownsavedfamilyandunslottedskills"
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "diagnosticClassCastUsesNativeManaCooldownAndClass",
+      "name": "diagnosticclasscastusesnativemanacooldownandclass"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "aReceiptFollowsRealPaymentAndCooldownWithoutARecentCastCache",
+      "name": "areceiptfollowsrealpaymentandcooldownwithoutarecentcastcache"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "trueNoEffectReturnIsNotAPaidUseAndCannotLeavePendingState",
+      "name": "truenoeffectreturnisnotapaiduseandcannotleavependingstate"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "zeroManaAndUnlearnedRefusalsCannotPublish",
+      "name": "zeromanaandunlearnedrefusalscannotpublish"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "failedSpendAfterReentrantResourceChangeRunsNoDeferredWork",
+      "name": "failedspendafterreentrantresourcechangerunsnodeferredwork"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "nestedNativeCastsUseExactContextsAndFinallyClearBothScopes",
+      "name": "nestednativecastsuseexactcontextsandfinallyclearbothscopes"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "executorExceptionAndReentrantSessionRevocationPublishNothing",
+      "name": "executorexceptionandreentrantsessionrevocationpublishnothing"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "subscriptionsAreFiniteAndAnExpiredObserverCannotWitness",
+      "name": "subscriptionsarefiniteandanexpiredobservercannotwitness"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "qualifiedObservationRequiresBothNativeEntryAndCommitBoundary",
+      "name": "qualifiedobservationrequiresbothnativeentryandcommitboundary"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "qualifiedObserversRunBeforeDeferredWorkMovesTheSource",
+      "name": "qualifiedobserversrunbeforedeferredworkmovesthesource"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "losingNativeSpectatorEligibilityWithoutChangingSessionCannotMint",
+      "name": "losingnativespectatoreligibilitywithoutchangingsessioncannotmint"
+    },
+    {
+      "holder": "com.huntersandgates.test.SkillRunestoneGameTests",
+      "method": "everyOrdinaryRunestoneHasNativeRecipeRegistryAndPaidLearning",
+      "name": "everyordinaryrunestonehasnativereciperegistryandpaidlearning"
+    },
+    {
+      "holder": "com.huntersandgates.test.SkillRunestoneGameTests",
+      "method": "learnedTechniqueUsesNativeManaAndSharedCooldownAcrossGrades",
+      "name": "learnedtechniqueusesnativemanaandsharedcooldownacrossgrades"
+    },
+    {
+      "holder": "com.huntersandgates.test.SkillRunestoneGameTests",
+      "method": "exceptionalSkillsRequirePaidPrerequisiteChainAndHaveNoRecipe",
+      "name": "exceptionalskillsrequirepaidprerequisitechainandhavenorecipe"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeSocietySquadGameTests",
+      "method": "rangerClassSlipstreamFollowsFreshNativeMovementAndPaysOnce",
+      "name": "rangerclassslipstreamfollowsfreshnativemovementandpaysonce"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeSocietySquadGameTests",
+      "method": "rangerSlipstreamRejectsStaleOrForeignNativeIntentWithoutPayment",
+      "name": "rangerslipstreamrejectsstaleorforeignnativeintentwithoutpayment"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
+      "method": "playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare",
+      "name": "playergroceriesusenativeinventorystockandoncedailypaidmedicalcare"
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
+      "method": "staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement",
+      "name": "staffedequipmentcounterusesonereallocalconsignmentandnativesettlement"
+    }
+  ]
+}

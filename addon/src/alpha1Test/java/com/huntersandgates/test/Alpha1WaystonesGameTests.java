@@ -54,6 +54,8 @@ public final class Alpha1WaystonesGameTests {
         Fixture f = new Fixture(h, true);
         h.assertTrue(!WaystonesConfig.getActive().teleports.enableCosts,
                 "Exact Alpha 1 runtime loads its free ordinary Waystones configuration");
+        f.reloadNativeStone(f.source); f.reloadNativeStone(f.target);
+        BlockPos nativeTargetAnchor = f.target.getPos().immutable();
         Vec3 before = f.player.position();
         int experience = f.player.totalExperience;
         double nativeLevel = f.hunter.state().Level, mana = f.hunter.state().MP;
@@ -74,8 +76,9 @@ public final class Alpha1WaystonesGameTests {
                                         && f.hunter.state().MP == mana,
                                 "No XP payment, native Hunter progression or mana is fabricated by travel");
                         h.assertTrue(WaystonesAPI.isWaystoneActivated(f.player, f.source)
-                                        && WaystonesAPI.isWaystoneActivated(f.player, f.target),
-                                "Native activation remains owned by Waystones");
+                                        && WaystonesAPI.isWaystoneActivated(f.player, f.target)
+                                        && f.target.getPos().equals(nativeTargetAnchor),
+                                "Original activation and lower/upper native coordinate representation remain owned by Waystones");
                     } finally { f.close(); }
                 }).thenSucceed();
     }
@@ -313,6 +316,28 @@ public final class Alpha1WaystonesGameTests {
         WaystoneTeleportContext context() {
             return WaystonesAPI.createUncheckedDefaultTeleportContext(player, target,
                     context -> context.setFromWaystone(source)).left().orElseThrow();
+        }
+
+        void reloadNativeStone(Waystone stone) {
+            var anchor = stone.getPos();
+            var state = level.getBlockState(anchor);
+            BlockPos base = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
+                    == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER ? anchor.below() : anchor;
+            var lowerState = level.getBlockState(base); var upperState = level.getBlockState(base.above());
+            var lowerTag = level.getBlockEntity(base).saveWithFullMetadata(level.registryAccess());
+            var upperTag = level.getBlockEntity(base.above()).saveWithFullMetadata(level.registryAccess());
+            level.removeBlockEntity(base); level.removeBlockEntity(base.above());
+            var lower = net.minecraft.world.level.block.entity.BlockEntity.loadStatic(base, lowerState, lowerTag, level.registryAccess());
+            var upper = net.minecraft.world.level.block.entity.BlockEntity.loadStatic(base.above(), upperState, upperTag, level.registryAccess());
+            h.assertTrue(lower instanceof net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase
+                            && upper instanceof net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase,
+                    "Original native block entity codecs must restore both physical halves");
+            level.setBlockEntity(lower); level.setBlockEntity(upper);
+            ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) lower).onLoad();
+            ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) upper).onLoad();
+            h.assertTrue(WaystonesAPI.getWaystoneAt(level, base).orElseThrow().getWaystoneUid().equals(stone.getWaystoneUid())
+                            && WaystonesAPI.getWaystoneAt(level, base.above()).orElseThrow().getWaystoneUid().equals(stone.getWaystoneUid()),
+                    "Reloaded original halves share the same native activation identity");
         }
 
         void denied(WaystoneTeleportContext context, MeasuredRequirements measured, String label) {

@@ -32,7 +32,9 @@ public final class InfrastructureConstructionGameTests {
     @GameTest(template="empty",batch="alpha1_settlement",timeoutTicks=300)
     public static void awakeningHubForecourtKeepsNativeFoundationAndSeparateDoorwayForEveryFacing(GameTestHelper helper)throws Exception{
         for(var direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
-            var facility=facility(FacilityKind.ASSOCIATION,direction,71);var world=build(helper,facility,false);
+            var legacy=facility(FacilityKind.ASSOCIATION,direction,71);
+            var facility=new InfrastructurePlan.Facility(legacy.id(),legacy.site(),legacy.kind(),legacy.footprint(),legacy.groundY(),legacy.facing(),AwakeningSettlementPolicy.TEMPLATE_ID,legacy.rooms());
+            var world=build(helper,facility,false);
             var hub=AwakeningSettlementEvents.hubPosition(facility);
             helper.assertTrue(facility.footprint().contains(hub.getX(),hub.getZ())&&!hub.equals(facility.entrance())&&!hub.equals(facility.terminal()),
                     "The native Waystone uses its own admitted forecourt, not a doorway or service counter");
@@ -41,6 +43,13 @@ public final class InfrastructureConstructionGameTests {
             helper.assertTrue(List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST).stream().anyMatch(d->canStand(world,hub.relative(d)))
                     &&canStand(world,facility.entrance())&&world.getBlockState(facility.terminal()).is(Blocks.LECTERN),
                     "A native landing, public doorway and original service counter remain independently usable: "+direction);
+            var evaluator=AwakeningSettlementPolicy.evaluatorPosition(facility);
+            helper.assertTrue(world.getBlockState(evaluator).is(net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get())
+                    &&world.getBlockEntity(evaluator)!=null&&walk(world,facility).stream().anyMatch(p->p.distSqr(evaluator)<=2),
+                    "The native evaluation block entity is generated on a reachable public Association aisle: "+direction);
+            helper.assertTrue(!ModernFacilityTemplates.block(legacy,evaluator.getX(),evaluator.getY(),evaluator.getZ())
+                    .is(net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get()),
+                    "The legacy furnished template remains unchanged");
         }
         helper.succeed();
     }

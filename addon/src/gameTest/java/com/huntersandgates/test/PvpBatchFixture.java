@@ -37,6 +37,23 @@ public final class PvpBatchFixture {
             throw new IllegalStateException("PvP fixture requires the unpublished GameTestServer and test-only mod profile on its server thread");
         return server;
     }
+    /** Normal Alpha 1 can borrow cleanup tracking only for its two original NPC Ranger cases.
+     * All PvP policy and shared-job setters still require checked(GameTestServer) above. */
+    private static MinecraftServer observationServer(GameTestHelper helper,boolean opposingPlayers){
+        var server=helper.getLevel().getServer();
+        if(server instanceof GameTestServer)return checked(helper.getLevel());
+        if(opposingPlayers||!server.isSameThread()||!ModList.get().isLoaded(HuntersGatesTestMod.MOD_ID)
+                ||!Boolean.getBoolean("huntersgates.alpha1Native"))
+            throw new IllegalStateException("Normal-server cleanup requires the exact active Alpha 1 NPC component owner");
+        try{
+            var owner=Class.forName("com.huntersandgates.test.Alpha1NativeRunner");
+            if(!Boolean.TRUE.equals(owner.getMethod("ownsRangerObservation",GameTestHelper.class).invoke(null,helper)))
+                throw new IllegalStateException("This native test is not owned by the checked Alpha 1 component runner");
+        }catch(ReflectiveOperationException unavailable){
+            throw new IllegalStateException("Original Alpha 1 native runner is unavailable; cleanup authority was not broadened",unavailable);
+        }
+        return server;
+    }
     private static void begin(ServerLevel level,boolean enabled){begin(level,enabled,false);}
     private static void begin(ServerLevel level,boolean enabled,boolean sharedJobs){
         var server=checked(level);
@@ -112,7 +129,7 @@ public final class PvpBatchFixture {
         var scope=SCOPES.get(checked(level));if(scope==null)throw new IllegalStateException("No PvP batch scope is active");return scope.original();
     }
     public static Registration observe(GameTestHelper helper,boolean opposingPlayers,Runnable cleanup){
-        var server=checked(helper.getLevel());var scope=SCOPES.get(server);
+        var server=observationServer(helper,opposingPlayers);var scope=SCOPES.get(server);
         String batch=helper.testInfo.getTestFunction().batchName();
         boolean enabled=ENABLED_BATCH.equals(batch)||SHARED_JOB_BATCH.equals(batch),disabled=DISABLED_BATCH.equals(batch);
         if(opposingPlayers!=enabled||((enabled||disabled)&&(scope==null||scope.enabled()!=enabled||!scope.batch().equals(batch)))
@@ -141,7 +158,8 @@ public final class PvpBatchFixture {
         }
     }
     @SubscribeEvent public static void stopping(ServerStoppingEvent event){
-        var server=event.getServer();if(!(server instanceof GameTestServer))return;
+        var server=event.getServer();
+        if(!(server instanceof GameTestServer)){closeTracked(server);TESTS.remove(server);return;}
         var scope=SCOPES.get(server);
         try{if(scope!=null)end(server.overworld(),scope.enabled(),scope.batch());else closeTracked(server);}
         finally{RESTORED.remove(server);TESTS.remove(server);}

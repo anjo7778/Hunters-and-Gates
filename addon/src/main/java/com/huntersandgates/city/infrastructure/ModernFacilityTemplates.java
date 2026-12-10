@@ -41,6 +41,10 @@ public final class ModernFacilityTemplates {
             if(f.kind().training()&&(x==5||x==6)&&z>=4&&z<=14)return AIR;
             return ground(f,x,z,w,d);
         }
+        if(f.kind()==FacilityKind.ASSOCIATION&&AwakeningSettlementPolicy.TEMPLATE_ID.equals(f.templateId())
+                &&h==1&&AwakeningSettlementPolicy.evaluatorPosition(f).equals(new BlockPos(worldX,y,worldZ)))
+            return net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get().defaultBlockState()
+                    .setValue(HorizontalDirectionalBlock.FACING,f.facing());
         if(f.kind().outdoor())return outdoor(f,x,h,z,w,d);
         if(f.kind()==FacilityKind.AIRPORT)return airport(f,x,h,z,w,d);
         if(f.kind()==FacilityKind.RAIL_STATION||f.kind()==FacilityKind.RAIL_DEPOT||f.kind()==FacilityKind.METRO_STATION)return station(f,x,h,z,w,d);

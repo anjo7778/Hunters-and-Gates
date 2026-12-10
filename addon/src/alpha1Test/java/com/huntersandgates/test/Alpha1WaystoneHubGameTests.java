@@ -42,9 +42,11 @@ public final class Alpha1WaystoneHubGameTests {
             level.setBlockEntity(lower); level.setBlockEntity(upper);
             ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) lower).onLoad();
             ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) upper).onLoad();
+            var nativeAnchor = WaystonesAPI.getWaystone(level.getServer(), id).orElseThrow().getPos().immutable();
             h.assertTrue(placeOrReadHub(level, pos, owner, id, "No rename").filter(id::equals).isPresent()
-                            && WaystonesAPI.getAllWaystones(level.getServer()).count() == count,
-                    "Original native lower/upper load callbacks must retain one usable recorded hub");
+                            && WaystonesAPI.getAllWaystones(level.getServer()).count() == count
+                            && WaystonesAPI.getWaystone(level.getServer(), id).orElseThrow().getPos().equals(nativeAnchor),
+                    "Original native lower/upper load callbacks retain one usable hub without rewriting the provider's own coordinate");
         } finally {
             if (id != null) WaystonesAPI.getWaystone(level.getServer(), id)
                     .ifPresent(stone -> WaystonesAPI.removeWaystoneFromDatabase(level.getServer(), stone));

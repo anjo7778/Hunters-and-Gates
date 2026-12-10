@@ -272,7 +272,7 @@ def foodTestsOnly = providers.gradleProperty('foodTestsOnly').map { it.toBoolean
 def currencyRuntime = providers.gradleProperty('currencyRuntime').map { it.toBoolean() }.getOrElse(alpha1Runtime)
 def currencyTestsOnly = providers.gradleProperty('currencyTestsOnly').map { it.toBoolean() }.getOrElse(false)
 def focusedEconomyTests = foodTestsOnly || currencyTestsOnly
-def foodHeap = providers.gradleProperty('foodHeap').getOrElse('2G')
+def foodHeap = providers.gradleProperty('foodHeap').getOrElse(alpha1Runtime ? '4G' : '2G')
 if (!(foodHeap ==~ /[1-9][0-9]*[mMgG]/)) throw new GradleException('Invalid food fixture heap size.')
 def foodLock = new JsonSlurper().parse(file('food-test.lock.json'))
 if (foodLock.schema != 1 || foodLock.integrationAllowed != false ||
@@ -390,6 +390,9 @@ if (alpha1Runtime) {
     smokeDirectory = 'alpha1-client-world'
 }
 def focusedClasses = 'gameTest-' + gameTestProfile
+def alpha1RunId = UUID.randomUUID().toString()
+def alpha1NativeDirectory = "alpha1-native/${alpha1RunId}"
+def alpha1ClientDirectory = "alpha1-client/${alpha1RunId}"
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
     (fullPackRuntime || it.projectID != null && requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport' || currencyRuntime && it.runtimeGroup == 'currency' || foodRuntime && it.runtimeGroup == 'food') &&
@@ -529,6 +532,10 @@ sourceSets {
         resources.srcDirs = []
     }
     clientTest {
+        if (alpha1Runtime) {
+            java.srcDir 'src/alpha1ClientTest/java'
+            resources.srcDir 'src/alpha1ClientTest/resources'
+        }
         java.srcDir 'src/testSupport/java'
         java.srcDir 'src/nativeTestSupport/java'
         compileClasspath += sourceSets.main.output
@@ -798,6 +805,33 @@ neoForge {
             systemProperty 'neoforge.enableGameTest', 'true'
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.workshopRestart', 'true'
+        }
+        alpha1Native {
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir(alpha1NativeDirectory).get().asFile
+            systemProperty 'neoforge.enableGameTest', 'true'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.gameTestFilter', ''
+            systemProperty 'huntersgates.alpha1Native', 'true'
+            systemProperty 'huntersgates.alpha1NativeRun', alpha1RunId
+            systemProperty 'huntersgates.alpha1NativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
+            systemProperty 'huntersgates.foodRuntime', foodRuntime.toString()
+            systemProperty 'huntersgates.currencyRuntime', currencyRuntime.toString()
+        }
+        alpha1Client {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir(alpha1ClientDirectory).get().asFile
+            systemProperty 'huntersgates.alpha1Client', 'true'
+            systemProperty 'huntersgates.alpha1Seed', providers.gradleProperty('alpha1Seed').getOrElse('3')
+            systemProperty 'huntersgates.alpha1Source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            systemProperty 'huntersgates.alpha1Run', alpha1RunId
+            programArguments.addAll('--username', 'HG_Alpha1_Test', '--width', '1280', '--height', '720')
         }
         clientSmoke {
             client()
@@ -1107,6 +1141,50 @@ def prepareCurrencyEnvironment = { File directory, String selectedBackend = curr
     def selection = new File(directory, 'defaultconfigs/huntersgates-currency-server.toml')
     selection.parentFile.mkdirs()
     selection.text = '# Explicit disposable test selection; production preserves saved world authority.\n[worldCurrency]\nbackend = "' + selectedBackend + '"\n'
+}
+
+// Both Alpha runners use the real candidate policy and genuine normal-world
+// startup. A random run directory retains every failed world and original report.
+def prepareAlpha1Run = { File directory, String kind ->
+    if (!alpha1Runtime) throw new GradleException('Alpha 1 native/client launches require -Palpha1Runtime=true.')
+    def sourceCommit = providers.environmentVariable('GITHUB_SHA').getOrElse('')
+    if (!(sourceCommit ==~ /[a-f0-9]{40}/))
+        throw new GradleException('Alpha 1 evidence requires the exact source commit in GITHUB_SHA.')
+    if (java.nio.file.Files.exists(directory.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
+        throw new GradleException('Preserve the existing Alpha 1 test directory; use a new invocation.')
+    directory.mkdirs()
+    lockedPack.overrides.each { name, expectedHash ->
+        if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+        def source = file('../' + name)
+        if (MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString() != expectedHash)
+            throw new GradleException("Pack override integrity check failed: ${name}")
+        def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+        if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes Alpha 1 directory.')
+        target.parent.toFile().mkdirs()
+        target.toFile().bytes = source.bytes
+    }
+    prepareCurrencyEnvironment(directory)
+    prepareAlpha1Environment(directory)
+    new File(directory, "alpha1-${kind}.marker").text = alpha1RunId + '\n'
+}
+
+def prepareAlpha1NativeEnvironment = tasks.register('prepareAlpha1NativeEnvironment') {
+    dependsOn verifyPinnedDependencies
+    doLast {
+        def directory = layout.buildDirectory.dir(alpha1NativeDirectory).get().asFile
+        prepareAlpha1Run(directory, 'native')
+        def seed = providers.gradleProperty('alpha1Seed').getOrElse('3')
+        if (!(seed ==~ /-?[0-9]{1,19}/)) throw new GradleException('Alpha 1 requires an explicit numeric normal-world seed.')
+        new File(directory, 'eula.txt').text = 'eula=true\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                'level-name=native-world\nlevel-type=minecraft:normal\nlevel-seed=' + seed + '\n' +
+                'gamemode=survival\ndifficulty=normal\ngenerate-structures=true\n' +
+                'view-distance=4\nsimulation-distance=4\nspawn-monsters=true\nspawn-animals=true\nspawn-npcs=true\n'
+    }
+}
+tasks.named('runAlpha1Native').configure {
+    dependsOn prepareAlpha1NativeEnvironment, 'verifyGameTestRuntimeIsolation'
 }
 
 def prepareMcaTrialPolicy = { File directory ->
@@ -1592,6 +1670,31 @@ tasks.named('runClientSmoke').configure {
     if (slrAddonTrialEnabled) dependsOn verifyPinnedDependencies
     dependsOn prepareClientSmokeEnvironment
 }
+
+def prepareAlpha1ClientEnvironment = tasks.register('prepareAlpha1ClientEnvironment') {
+    dependsOn verifyPinnedDependencies, generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack,
+            generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack
+    doLast {
+        def directory = layout.buildDirectory.dir(alpha1ClientDirectory).get().asFile
+        prepareAlpha1Run(directory, 'client')
+        def early = new File(directory, 'config/fml.toml')
+        early.parentFile.mkdirs()
+        def lines = early.exists() ? early.readLines('UTF-8').findAll { !it.trim().startsWith('earlyWindowControl') } : []
+        early.setText(lines.join('\n') + '\nearlyWindowControl = false\n', 'UTF-8')
+        ['city-pack-fixture', 'dungeon-pack-fixture', 'slr-art-fixture', 'forgeworks-art-fixture',
+         'combat-art-fixture', 'society-art-fixture'].each { generated ->
+            copy {
+                from layout.buildDirectory.dir(generated)
+                include '*.zip'
+                into new File(directory, 'resourcepacks')
+            }
+        }
+        new File(directory, 'options.txt').text =
+                'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:4\n' +
+                'maxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+    }
+}
+tasks.named('runAlpha1Client').configure { dependsOn prepareAlpha1ClientEnvironment }
 
 def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
     group = 'verification'

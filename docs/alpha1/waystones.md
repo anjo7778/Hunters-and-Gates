@@ -77,6 +77,16 @@ the world border and build height, supported, collision-free and permitted. The
 adapter does not generate a destination, replace obstructing blocks or teleport
 somewhere else when arrival is unsafe.
 
+The pinned provider's original block-entity load callbacks can record either
+half of a two-block stone as its native coordinate. The adapter observes the
+actual lower/upper block properties and requires the same native UUID in both
+matching halves. It does not rewrite that coordinate or create a second ID.
+The provider resolves its own arrival at a block center, so a native upper-half
+anchor may arrive 1.5 blocks above the floor. The guard checks the player's full
+body and entire short descent for collisions, fluids and hazards, and requires
+solid safe support across the body width. It never invents a floor or moves the
+native destination to make an unsafe arrival pass.
+
 The candidate `config/waystones-common.toml` should contain:
 
 ```toml

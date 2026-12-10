@@ -54,7 +54,7 @@ public final class InfrastructurePlan {
                     &&groundY==Math.floorDiv(nativeEndpoint.service().surface16(),16)-1
                     &&NativeParkingEndpoint.POLICY.equals(templateId)&&rooms!=null&&rooms.isEmpty();
             boolean legacyValid=nativeEndpoint==null&&id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
-                    &&groundY>=0&&groundY<=255&&TEMPLATE_POLICY.equals(templateId);
+                    &&groundY>=0&&groundY<=255&&(TEMPLATE_POLICY.equals(templateId)||AwakeningSettlementPolicy.TEMPLATE_ID.equals(templateId));
             if(!(nativeValid||legacyValid)||!facing.getAxis().isHorizontal()||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
             rooms=List.copyOf(rooms);
@@ -285,6 +285,7 @@ public final class InfrastructurePlan {
                 int ordinal=count.merge(kind,1,Integer::sum)-1;
                 if(!awakening&&pass<2&&essential.contains(kind)!=(pass==0))continue;
                 Facility found=place(seed,site,nations.get(site.countryId()),key,grade,kind,ordinal,nearby,nearbyCities,nearbyRoads,candidateCache);
+                if(awakening&&found!=null)found=new Facility(found.id(),found.site(),found.kind(),found.footprint(),found.groundY(),found.facing(),AwakeningSettlementPolicy.TEMPLATE_ID,found.rooms());
                 if(found==null)omitted.add(new Omission(key,kind,"no_reserved_site"));else{placed.add(found);nearby.add(found);}
             }
         }

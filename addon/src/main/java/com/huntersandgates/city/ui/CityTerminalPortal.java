@@ -322,12 +322,12 @@ public final class CityTerminalPortal {
             else if(parcel.status()==ParcelStatus.READY||parcel.status()==ParcelStatus.RETURNED)details.add("Collect at "+parcel.collectionFacility());
             rows.add(new Row("Parcel · "+label(parcel.status().name()),details,actions));
         }
-        if(f.kind()==FacilityKind.FREIGHT_TERMINAL){
+        if(!com.huntersandgates.release.Alpha1Profile.enabled()&&f.kind()==FacilityKind.FREIGHT_TERMINAL){
             var plan=InfrastructureServer.planFor(player.serverLevel()).orElseThrow();
             for(var destination:plan.facilities())if(!destination.id().equals(f.id())&&destination.kind()==FacilityKind.FREIGHT_TERMINAL&&state.property(destination.id())!=null)
                 rows.add(new Row("Delivery to "+destination.address(),List.of("Send the exact stack held in your main hand.","Collect at the destination after its paid freight journey."),List.of(new Action("Send held item","freight_send",destination.id(),""))));
         }
-        if(f.kind()==FacilityKind.GOVERNMENT&&(player.hasPermissions(2)||player.server.isSingleplayerOwner(player.getGameProfile()))){
+        if(!com.huntersandgates.release.Alpha1Profile.enabled()&&f.kind()==FacilityKind.GOVERNMENT&&(player.hasPermissions(2)||player.server.isSingleplayerOwner(player.getGameProfile()))){
             var transport=TransportService.state(player.server);if(transport!=null){
                 var options=transport.options();rows.add(new Row("Visible road traffic",List.of("Current density: "+options.trafficDensity()+" vehicles","Households and public services continue their daily schedules."),List.of(new Action("Disabled","traffic_density","","0"),new Action("Normal","traffic_density","","12"),new Action("Busy","traffic_density","","32"))));
                 rows.add(new Row("International passenger services",List.of(options.internationalTravel()?"Cross-border services enabled":"Cross-border passenger services suspended","National access policies still apply."),List.of(new Action(options.internationalTravel()?"Suspend":"Enable","international_travel","",Boolean.toString(!options.internationalTravel())))));

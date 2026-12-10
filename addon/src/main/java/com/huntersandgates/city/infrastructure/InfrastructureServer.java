@@ -46,6 +46,10 @@ public final class InfrastructureServer {
                     ||!level.getBlockState(entrance).getCollisionShape(level,entrance).isEmpty()
                     ||!level.getBlockState(entrance.above()).getCollisionShape(level,entrance.above()).isEmpty()
                     ||!level.getFluidState(entrance).isEmpty()||!level.getFluidState(entrance.above()).isEmpty())return false;
+            if(facility.kind()==FacilityKind.ASSOCIATION){
+                var evaluator=AwakeningSettlementPolicy.evaluatorPosition(facility);
+                if(!level.hasChunkAt(evaluator)||!level.getBlockState(evaluator).is(net.solocraft.init.SololevelingModBlocks.HUNTER_RANK_EVALUATOR.get()))return false;
+            }
         }
         return !data.plan().nativePlan()||NativeParkingObservation.matches(level,facility.nativeEndpoint());
     }

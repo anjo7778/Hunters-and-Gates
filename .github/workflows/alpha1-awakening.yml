@@ -63,3 +63,36 @@ jobs:
             addon/build/alpha1-candidate/
           if-no-files-found: error
           retention-days: 30
+
+  native-components:
+    needs: source-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch exact original and Alpha 1 dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute the original native inventory in a normal Alpha 1 world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon -Palpha1Runtime=true :runAlpha1Native
+      - name: Require original native outcomes and complete batch termination
+        run: python tools/verify_alpha1_native.py --source "$GITHUB_SHA" --output test-results/alpha1/native-components.json
+      - name: Preserve every original native result, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha1-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            test-results/alpha1/
+            addon/build/alpha1-native/
+          if-no-files-found: error
+          retention-days: 30

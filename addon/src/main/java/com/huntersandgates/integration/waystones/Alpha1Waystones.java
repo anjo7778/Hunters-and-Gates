@@ -31,6 +31,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
@@ -78,7 +80,7 @@ public final class Alpha1Waystones {
             return;
         }
         Entity originalActor = context.getEntity();
-        Level originalLevel = originalActor.level();
+        ServerLevel originalLevel = (ServerLevel) originalActor.level();
         UUID sourceId = context.getFromWaystone().orElseThrow().getWaystoneUid();
         UUID targetId = context.getTargetWaystone().getWaystoneUid();
         BlockPos targetPos = context.getTargetWaystone().getPos().immutable();
@@ -87,7 +89,7 @@ public final class Alpha1Waystones {
             String issue = context.getEntity() != originalActor || originalActor.level() != originalLevel
                     || context.getFromWaystone().filter(w -> sourceId.equals(w.getWaystoneUid())).isEmpty()
                     || !targetId.equals(context.getTargetWaystone().getWaystoneUid())
-                    || !targetPos.equals(context.getTargetWaystone().getPos())
+                    || !sameRecordedSite(originalLevel, context.getTargetWaystone(), targetPos)
                     ? "Your travel request changed while its destination was loading. Try again."
                     : reason(context, true);
             return CompletableFuture.completedFuture(issue == null ? previous : refusal(context, issue));
@@ -168,13 +170,12 @@ public final class Alpha1Waystones {
                 || !WaystonesAPI.isWaystoneActivated(player, from)
                 || !WaystonesAPI.isWaystoneActivated(player, target))
             return "Discover and activate both ordinary Waystones before travelling.";
-        if (!player.serverLevel().hasChunkAt(from.getPos())
-                || !samePhysicalStone(player.serverLevel(), from)
+        var sourceBase = physicalBase(player.serverLevel(), from);
+        if (!player.serverLevel().hasChunkAt(from.getPos()) || sourceBase.isEmpty()
                 || !player.canInteractWithBlock(from.getPos(), 1.0)
-                || !mayUse(player, from.getPos()) || !mayUse(player, target.getPos()))
+                || !mayUse(player, sourceBase.orElseThrow()) || !mayUse(player, from.getPos()) || !mayUse(player, target.getPos()))
             return "The source or destination is no longer available to you. Use the stone at its location.";
-        if (targetLoaded && (!player.serverLevel().hasChunkAt(target.getPos())
-                || !samePhysicalStone(player.serverLevel(), target)))
+        if (targetLoaded && physicalBase(player.serverLevel(), target).filter(base -> mayUse(player, base)).isEmpty())
             return "The destination Waystone has changed or is unavailable.";
         return null;
     }
@@ -198,11 +199,34 @@ public final class Alpha1Waystones {
     }
 
     private static boolean samePhysicalStone(ServerLevel level, Waystone waystone) {
-        if (!level.hasChunkAt(waystone.getPos()) || !level.hasChunkAt(waystone.getPos().above())) return false;
-        return WaystonesAPI.getWaystoneAt(level, waystone.getPos())
+        return physicalBase(level, waystone).isPresent();
+    }
+
+    /** The provider's original lower and upper onLoad callbacks can anchor its row at either
+     * half. Observe that native representation without rewriting its coordinates or UUID. */
+    private static Optional<BlockPos> physicalBase(ServerLevel level, Waystone waystone) {
+        BlockPos anchor = waystone.getPos();
+        if (!level.hasChunkAt(anchor)) return Optional.empty();
+        var state = level.getBlockState(anchor);
+        if (!state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) return Optional.empty();
+        BlockPos base = state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER
+                ? anchor.below() : anchor;
+        if (!level.hasChunkAt(base) || !level.hasChunkAt(base.above())) return Optional.empty();
+        var lower = level.getBlockState(base); var upper = level.getBlockState(base.above());
+        if (lower.getBlock() != upper.getBlock() || !lower.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                || !upper.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                || lower.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.LOWER
+                || upper.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.UPPER)
+            return Optional.empty();
+        boolean matches = WaystonesAPI.getWaystoneAt(level, base)
                 .filter(stone -> stone.isValid() && stone.getWaystoneUid().equals(waystone.getWaystoneUid())).isPresent()
-                && WaystonesAPI.getWaystoneAt(level, waystone.getPos().above())
+                && WaystonesAPI.getWaystoneAt(level, base.above())
                 .filter(stone -> stone.isValid() && stone.getWaystoneUid().equals(waystone.getWaystoneUid())).isPresent();
+        return matches ? Optional.of(base.immutable()) : Optional.empty();
+    }
+
+    private static boolean sameRecordedSite(ServerLevel level, Waystone waystone, BlockPos recordedAnchor) {
+        return physicalBase(level, waystone).filter(base -> recordedAnchor.equals(base) || recordedAnchor.equals(base.above())).isPresent();
     }
 
     private static boolean mayUse(ServerPlayer player, BlockPos at) {
@@ -223,20 +247,39 @@ public final class Alpha1Waystones {
         if (feet == null || !Double.isFinite(feet.lengthSqr())) return false;
         AABB body = player == null ? new AABB(feet.x - .3, feet.y, feet.z - .3, feet.x + .3, feet.y + 1.8, feet.z + .3)
                 : player.getBoundingBox().move(feet.subtract(player.position()));
-        BlockPos pos = BlockPos.containing(feet);
-        if (level.isOutsideBuildHeight(pos.below()) || level.isOutsideBuildHeight(BlockPos.containing(body.maxX, body.maxY, body.maxZ))
-                || !level.getWorldBorder().isWithinBounds(body)) return false;
-        for (BlockPos corner : new BlockPos[]{BlockPos.containing(body.minX, body.minY, body.minZ),
-                BlockPos.containing(body.maxX, body.minY, body.minZ), BlockPos.containing(body.minX, body.minY, body.maxZ),
-                BlockPos.containing(body.maxX, body.maxY, body.maxZ), pos.below()})
+        BlockPos pos = BlockPos.containing(feet), ground = pos.below();
+        if (!level.hasChunkAt(ground)) return false;
+        // Native resolveDefaultDestination uses the block center (+.5Y), including when an
+        // upper-half load anchored its own row. Permit only that harmless <=1.5-block descent.
+        if (!level.getBlockState(ground).isFaceSturdy(level, ground, Direction.UP)) ground = ground.below();
+        double descent = feet.y - (ground.getY() + 1);
+        if (descent < 0 || descent > 1.5 || level.isOutsideBuildHeight(ground)
+                || !level.hasChunkAt(ground)) return false;
+        AABB sweptBody = body.expandTowards(0, -descent, 0);
+        if (level.isOutsideBuildHeight(BlockPos.containing(sweptBody.maxX, sweptBody.maxY, sweptBody.maxZ))
+                || !level.getWorldBorder().isWithinBounds(sweptBody)) return false;
+        for (BlockPos corner : new BlockPos[]{BlockPos.containing(sweptBody.minX, sweptBody.minY, sweptBody.minZ),
+                BlockPos.containing(sweptBody.maxX, sweptBody.minY, sweptBody.minZ), BlockPos.containing(sweptBody.minX, sweptBody.minY, sweptBody.maxZ),
+                BlockPos.containing(sweptBody.maxX, sweptBody.maxY, sweptBody.maxZ), ground})
             if (!level.hasChunkAt(corner)) return false;
-        var floor = level.getBlockState(pos.below());
-        if (!floor.isFaceSturdy(level, pos.below(), Direction.UP) || floor.is(Blocks.MAGMA_BLOCK)
-                || floor.is(Blocks.CACTUS) || floor.is(Blocks.CAMPFIRE) || floor.is(Blocks.SOUL_CAMPFIRE)
-                || floor.is(Blocks.POWDER_SNOW) || !level.getFluidState(pos).isEmpty()
-                || !level.getFluidState(pos.above()).isEmpty()) return false;
-        return level.noCollision(player, body)
-                && level.getEntities(player, body, e -> e.isAlive() && e.isPickable()).isEmpty();
+        for (BlockPos under : BlockPos.betweenClosed(BlockPos.containing(body.minX, ground.getY(), body.minZ),
+                BlockPos.containing(body.maxX, ground.getY(), body.maxZ))) {
+            if (!level.hasChunkAt(under)) return false;
+            var floor = level.getBlockState(under);
+            if (!floor.isFaceSturdy(level, under, Direction.UP) || floor.is(Blocks.MAGMA_BLOCK)
+                    || floor.is(Blocks.CACTUS) || floor.is(Blocks.CAMPFIRE) || floor.is(Blocks.SOUL_CAMPFIRE)
+                    || floor.is(Blocks.POWDER_SNOW)) return false;
+        }
+        for (BlockPos cell : BlockPos.betweenClosed(BlockPos.containing(sweptBody.minX, sweptBody.minY, sweptBody.minZ),
+                BlockPos.containing(sweptBody.maxX, sweptBody.maxY, sweptBody.maxZ))) {
+            if (!level.hasChunkAt(cell)) return false;
+            var state = level.getBlockState(cell);
+            if (!level.getFluidState(cell).isEmpty() || state.is(Blocks.FIRE) || state.is(Blocks.SOUL_FIRE)
+                    || state.is(Blocks.SWEET_BERRY_BUSH) || state.is(Blocks.WITHER_ROSE) || state.is(Blocks.POWDER_SNOW)
+                    || player != null && !mayUse(player, cell)) return false;
+        }
+        return level.noCollision(player, sweptBody)
+                && level.getEntities(player, sweptBody, e -> e.isAlive() && e.isPickable()).isEmpty();
     }
 
     /** Bind a genuinely ready Association forecourt to the provider's own persistent identity. */
@@ -265,7 +308,7 @@ public final class Alpha1Waystones {
         var existing = WaystonesAPI.getWaystoneAt(level, pos).orElse(null);
         if (existing != null) {
             return ordinaryRegisteredStone(level, existing) && samePhysicalStone(level, existing)
-                    && pos.equals(existing.getPos()) && owner.equals(existing.getOwnerUid())
+                    && physicalBase(level, existing).filter(pos::equals).isPresent() && owner.equals(existing.getOwnerUid())
                     && (expectedId == null || expectedId.equals(existing.getWaystoneUid()))
                     ? Optional.of(existing.getWaystoneUid()) : Optional.empty();
         }

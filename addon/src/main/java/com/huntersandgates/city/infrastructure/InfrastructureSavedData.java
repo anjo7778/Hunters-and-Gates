@@ -57,6 +57,9 @@ public final class InfrastructureSavedData extends SavedData {
         for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)if(!complete(x,z))return false;return true;
     }
     public static InfrastructureSavedData load(CompoundTag tag,HolderLookup.Provider provider){
+        return loadTemplate(tag,provider,false);
+    }
+    private static InfrastructureSavedData loadTemplate(CompoundTag tag,HolderLookup.Provider provider,boolean awakeningTemplate){
         try{
             int schema=integer(tag,"schema");
             if(schema==3)return loadNative(tag);
@@ -97,6 +100,8 @@ public final class InfrastructureSavedData extends SavedData {
                 islands.add(new IslandSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples));
             }
             InfrastructurePlan plan=InfrastructurePlan.restore(seed,geometry,road,facilities,omissions,coasts,islands,hash);
+            if(plan.facilities().stream().anyMatch(f->!(awakeningTemplate?AwakeningSettlementPolicy.TEMPLATE_ID:InfrastructurePlan.TEMPLATE_POLICY).equals(f.templateId())))
+                throw new IllegalArgumentException("Facility template does not belong to this saved generation policy");
             if(!tag.contains("completed",Tag.TAG_LONG_ARRAY))throw new IllegalArgumentException("Invalid completion array");
             long[] receipts=tag.getLongArray("completed");long maximum=facilities.stream().mapToLong(f->f.footprint().chunks()).sum();
             if(receipts.length>maximum)throw new IllegalArgumentException("Too many completion receipts");
@@ -137,7 +142,7 @@ public final class InfrastructureSavedData extends SavedData {
         exact(tag,"schema","policy","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed","waystones");
         if(!AwakeningSettlementPolicy.ID.equals(string(tag,"policy",48)))throw new IllegalArgumentException("Unknown Alpha 1 settlement policy");
         var legacy=tag.copy();legacy.remove("policy");legacy.remove("waystones");legacy.putInt("schema",2);
-        var value=load(legacy,provider);if(!value.healthy())throw new IllegalArgumentException("Invalid saved Alpha 1 infrastructure");
+        var value=loadTemplate(legacy,provider,true);if(!value.healthy())throw new IllegalArgumentException("Invalid saved Alpha 1 infrastructure");
         AwakeningSettlementPolicy.validate(value.plan);value.awakening=true;
         for(var raw:list(tag,"waystones",32)){
             var hub=(CompoundTag)raw;exact(hub,"facility","native_id");String id=string(hub,"native_id",36);

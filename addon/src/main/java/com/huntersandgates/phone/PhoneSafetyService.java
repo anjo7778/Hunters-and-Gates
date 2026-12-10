@@ -56,6 +56,8 @@ final class PhoneSafetyService {
     /** Standalone controller never exposes other vehicles, contacts or unrelated services. */
     static PhoneSafety.View openKey(ServerPlayer player,UUID registration){
         CountryServer.requireThread(player.server);invalidate(player);
+        if(com.huntersandgates.release.Alpha1Profile.enabled())
+            return PhoneSafety.unavailable("Vehicle controls are unavailable in Alpha 1.");
         var services=state(player);
         if(services==null)return PhoneSafety.unavailable("Native vehicle registry unavailable.");
         var v=services.transport().vehicle(registration);
@@ -187,6 +189,7 @@ final class PhoneSafetyService {
         return null;
     }
     private static PhoneSafety.Evidence fireEvidence(ServerPlayer player,SocietyServicesState services){
+        if(com.huntersandgates.release.Alpha1Profile.enabled())return null;
         var pos=witnessedFire(player);
         if(pos==null)return null;
         var level=player.serverLevel();
@@ -334,12 +337,12 @@ final class PhoneSafetyService {
     static PhoneNetwork.SafetyReply act(ServerPlayer player,PhoneNetwork.SafetyRequest request){
         CountryServer.requireThread(player.server);
         if (com.huntersandgates.release.Alpha1Profile.enabled() && switch (request.action()) {
-            case REQUEST_AMBULANCE, DISPATCH_AMBULANCE, ASSIST_BOARDING, RECOVER -> true;
+            case REQUEST_AMBULANCE, DISPATCH_AMBULANCE, TREAT_ON_SCENE, ASSIST_BOARDING, RECOVER, LOCK, UNLOCK, REPORT_FIRE -> true;
             default -> false;
         }) {
             invalidate(player);
             return new PhoneNetwork.SafetyReply(request.token(), PhoneSafety.unavailable(
-                    "Visit a settlement clinic on foot. Physical transport is unavailable in Alpha 1."));
+                    "This service is unavailable in Alpha 1. Visit an available settlement service on foot."));
         }
         var lease=LEASES.get(player);
         if(lease==null||!lease.token().equals(request.token()))

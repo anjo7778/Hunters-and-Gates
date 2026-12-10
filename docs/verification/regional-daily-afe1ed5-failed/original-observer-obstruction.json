@@ -1,0 +1,32 @@
+{
+  "scope": "Read-only original endpoint/log comparison; no native world or actor changed",
+  "source": "afe1ed5762f929d77479e6a3ced0149d40a9b4ae",
+  "failed_phase": "home",
+  "process_id": 60172,
+  "failure": "java.lang.IllegalStateException: Native population proof exceeded 20 minutes at stage 3",
+  "home_entrance": [
+    1231,
+    65,
+    -805
+  ],
+  "original_survival_observer": [
+    1231.5,
+    65.0,
+    -804.5
+  ],
+  "original_connector_columns": [
+    [
+      1231,
+      -805,
+      1040,
+      "4adee7cae7ae4181a4d3160d49652f7b618f8ae725033c3ecbffeb334f8385a4"
+    ],
+    [
+      1232,
+      -805,
+      1048,
+      "6f765e47a9b7d5fd764cda5e2be43ccc995dc3e477555e2760053bee9cbb4add"
+    ]
+  ],
+  "observer_occupies_exact_goal": true
+}

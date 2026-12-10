@@ -1,0 +1,11 @@
+# Failed evening return: survival observer on the home entrance
+
+Exact source `afe1ed5762f929d77479e6a3ced0149d40a9b4ae`. FreshPID60056 and distinct reopenPID51064 passed normal native shutdown and the unchanged complete first-two-process reader. The same original automatically hired workers resumed real commutes, earned original attendance-gated wages and conserved1,000,000gold. The reader verified3,116source inputs,5,254compiler/resource files and18runtimes. Its original stdout/stderr are retained before the world advanced.
+
+The third home process failed the unchanged20-minute native deadline. The original home connector has only two columns. The fixture selected a third connector column when available, otherwise its first column; that fallback put survival observerHG_Population0 at `[1231.5,65,-804.5]`, exactly the native home entrance center. Native movement correctly refused its occupied arrival cell. Both original workers retained pending home travel instead of receiving a fabricated arrival. No worker/clock/payment/terrain edit was made to rescue the live attempt.
+
+`original-observer-obstruction.json` is a read-only comparison of the original saved endpoint and original player-login log. It records the exact obstruction, failed process and original failure. The failed world is preserved and will never be reopened or relabeled. All subsequent phases remain unqualified.
+
+The next fixture source chooses actual supported dry loaded observer positions outside the premises and at least two blocks from all original connector cells. It keeps survival observers, all original chunks, actors, collision/readiness/source checks and the existing time/frame/resource limits. That correction still requires a fresh complete native process sequence.
+
+Exact compiler/runtime archive `afe1ed5-daily-native03-original-compiled.zip` remains on E:20,048,527bytes, SHA-256 `dc63f0c66a00c9c034216b9a2e748332dfabd8f3682b3e28bcb053dd4961706e`. Its inventory exactly matches the immutable source launch manifest. Original reports/stop receipts, all saved primary/clock snapshots, all three logs and the complete first-two reader result are retained in the ZIP with individual hashes. The exact source bundle above the public78e620a prerequisite verified successfully. This failure is not evening, next-day, production, freight or whole-economy acceptance.

@@ -1,0 +1,101 @@
+name: Monarch flight capture fixture diagnostic
+on:
+  push:
+    branches: ['diagnostic/monarch-native-flight-fixture-20261210']
+permissions:
+  contents: read
+concurrency:
+  group: monarch-flight-fixture-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  real-native-takeoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install the existing software renderer
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare the exact existing full client runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Require current generated sources
+        run: python tools/family_content.py generate --check
+      - name: Inspect the existing pinned native artwork resolver
+        run: python tools/inspect_sls_icons.py
+      - name: Render the original predecessor and paid flight with actual native takeoff
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24'
+          ./gradlew --no-daemon -PfullPackRuntime=true
+          -PclientSmokeGallery=sans_soul_impact,sans_soul_levitation :runClientSmoke
+      - name: Require both original flight captures and actual airborne native flight
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from verify_client_smoke import CATALOG_SHA
+          from verify_monarch_gallery import _verify_frame_image
+          root=Path('addon/build/client-gallery-test-world/client-evidence')
+          row=json.loads((root/'result.json').read_text())
+          ability='sans_soul_levitation'
+          assert row['source_commit']==os.environ['GITHUB_SHA'] and row['catalog_sha256']==CATALOG_SHA
+          assert row['status']=='focused_passed' and row['verification_scope']=='focused_gallery' and row.get('error') is None
+          assert len(row['gallery_selection'])==2 and set(row['gallery_selection'])=={'sans_soul_impact',ability}
+          assert set(row['family_native_casts'])=={'sans_soul_impact',ability}
+          payment=row['family_gameplay'][ability]
+          assert 0<=payment['mana_after']<payment['mana_before'] and payment['source_fx']>=1
+          assert 'sans:legacy_effect_2' in row['family_render_audit'][ability]
+          assert 'Both paid levitation captures retain actual native airborne flight' in row['family_probe_checks'][ability]
+          names=['family_sans_soul_impact','family_'+ability,'probe_'+ability+'_paid_technique']
+          for name in names:
+              _verify_frame_image(root,name,row['screenshots'][name])
+          assert row['capture_diagnostics']['family_'+ability]['captured'] is True
+          assert row['screenshots'][names[0]]['world_frame']<row['screenshots'][names[1]]['world_frame']
+          output=Path('test-results/monarch-flight-fixture');output.mkdir(parents=True,exist_ok=True)
+          receipt={'status':'pass','scope':'focused_native_takeoff_and_two_capture_diagnostic',
+              'source':os.environ['GITHUB_SHA'],'native_casts':2,'verified_original_pngs':3,
+              'complete_client_acceptance':False,'progression_playthrough':False,'human_visual_acceptance':False}
+          (output/'verified.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+      - name: Retain original selected evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,'tools')
+          from verify_client_smoke import collect
+          world=Path('addon/build/client-gallery-test-world');source=world/'client-evidence'
+          output=Path('test-results/monarch-flight-fixture/originals');output.mkdir(parents=True,exist_ok=True)
+          retained={};missing=[];total=0
+          for name in ['result.json','family_sans_soul_impact.png','family_sans_soul_levitation.png','probe_sans_soul_levitation_paid_technique.png']:
+              path=source/name;limit=8*1024*1024 if name.endswith('.json') else 4_000_000
+              if not path.is_file() or path.is_symlink() or not 0<path.stat().st_size<=limit:
+                  missing.append(name);continue
+              raw=path.read_bytes();assert total+len(raw)<=24*1024*1024
+              (output/name).write_bytes(raw);total+=len(raw)
+              retained[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+          collect(world,output.parent/'diagnostic')
+          (output/'retention.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'retained':retained,'missing':missing,'bytes':total,'complete_client_acceptance':False},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: monarch-flight-fixture-${{ github.sha }}
+          path: test-results/monarch-flight-fixture/
+          if-no-files-found: error
+          retention-days: 7

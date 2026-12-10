@@ -712,3 +712,28 @@ GameTest directory; all original failure/skip/duplicate/registration checks
 remain required. No full-world, visual or performance pass is inferred from
 these API controls. Current-source full geographic construction and native
 reopen, coastal/grade observations and matched startup are still pending.
+
+
+## Passive coastal-decision diagnostic (not admission evidence)
+
+Read-only decoding of the retained be9b0be5 failed world's original owner
+files confirms32site decisions,8admissions,191facilities, and0accepted
+coasts/islands. Some proposed coastal regional sites are unsuitable; other
+coastal regional sites are admitted. These saved records do not establish
+which geometry, road, depth, raw-column or sampling-budget check rejected
+each harbor. Exact observations and original file hashes are preserved at
+work/evidence/coastal-readonly-be9b0be5. The pinned Tellus projection bytecode
+was also retained; no projection or terrain setting was changed.
+
+An explicit-construction-test-only mixin now passively observes the existing
+single CoastalSurvey call. It records original candidate boxes, actual
+geographic results, existing cached/new sample returns and existing complete-
+envelope attempts. Every original call runs once; the observer neither
+queries terrain nor changes candidate order, budgets, depth, blocks or
+admission. It emits only a diagnostic, never an acceptance or ownership
+receipt. It is disabled outside the geographic full-construction fresh proof,
+is omitted from ordinary profiles/production, preserves prior files, and
+cleans its thread scope on original failures. Optional diagnostic I/O failure
+cannot change the original planner outcome. Full/traffic/startup CI artifacts
+retain this separate diagnostic. Actual coastal trace execution and the
+remaining mandatory positive native water/terrain evidence are still pending.

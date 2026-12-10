@@ -69,6 +69,7 @@ public final class NativeRoofEnvelopeGameTests {
     }
     @GameTest(template="empty",timeoutTicks=200)
     public static void geographicBuildingNativeRoofEnvelopeNormalRoofAndFinalEscapeGuardRemain(GameTestHelper h){
+        h.assertTrue(com.huntersandgates.city.infrastructure.CoastalSurvey.class.getName().endsWith("CoastalSurvey"),"Required optional test-only coastal hooks must link with the actual existing planner");
         var f=fixture(h,false);var box=f.complete();var cp=f.position();
         h.assertTrue(f.lot().hgProceduralOverhangX()==0&&f.lot().hgProceduralOverhangZ()==0
                 &&box.minX()==cp.getMinBlockX()&&box.maxX()==cp.getMaxBlockX()

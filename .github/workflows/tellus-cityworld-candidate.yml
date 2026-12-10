@@ -419,6 +419,7 @@ jobs:
             work/evidence/native-traffic-reopen-runtime-inputs/
             work/evidence/native-traffic-public-cache.json
             addon/build/city-provider-native-construction-traffic/*result.json
+            addon/build/city-provider-native-construction-traffic/native-geographic-coastal-planning-diagnostic.json
             addon/build/city-provider-native-construction-traffic/logs/
             addon/build/city-provider-native-construction-traffic/crash-reports/
             addon/build/city-provider-native-construction-traffic/world/level.dat
@@ -429,6 +430,7 @@ jobs:
             addon/build/moddev/cityProviderNative*Classpath.txt
             addon/build/test-results/
             addon/build/city-provider-native-construction/*result.json
+            addon/build/city-provider-native-construction/native-geographic-coastal-planning-diagnostic.json
             addon/build/city-provider-native-construction/logs/
             addon/build/city-provider-native-construction/crash-reports/
             addon/build/city-provider-native-construction/world/level.dat
@@ -710,6 +712,7 @@ jobs:
             work/vendor-build/native-construction/hg-terrain-build*.log
             work/vendor-build/native-construction/hg-terrain-build.json
             addon/build/city-provider-native-startup-benchmark-*/*result.json
+            addon/build/city-provider-native-startup-benchmark-*/native-geographic-coastal-planning-diagnostic.json
             addon/build/city-provider-native-startup-benchmark-*/logs/
             addon/build/city-provider-native-startup-benchmark-*/crash-reports/
             addon/build/city-provider-native-startup-benchmark-*/world/

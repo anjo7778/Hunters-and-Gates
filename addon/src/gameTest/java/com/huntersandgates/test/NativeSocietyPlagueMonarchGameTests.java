@@ -46,6 +46,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -56,6 +57,238 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyPlagueMonarchGameTests {
     private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
+
+    @GameTest(template="empty",batch="huntersgates_plague_spread_geometry",timeoutTicks=40)
+    public static void plagueSpreadContactKeepsItsThreeBlockAndSightLimits(GameTestHelper helper) {
+        var origin=helper.spawn(EntityType.ZOMBIE,new BlockPos(2,3,2));
+        var candidate=helper.spawn(EntityType.ZOMBIE,new BlockPos(5,3,2));
+        origin.setNoAi(true);candidate.setNoAi(true);
+        var wall=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        try{
+            helper.assertTrue(MonarchFields.withinPlagueSpreadReach(origin,candidate),"Actual three-block contact is inclusive");
+            candidate.setPos(candidate.getX()+.01,candidate.getY(),candidate.getZ());
+            helper.assertTrue(!MonarchFields.withinPlagueSpreadReach(origin,candidate),"Contact never expands past three blocks");
+            candidate.setPos(origin.getX()+2,origin.getY(),origin.getZ());
+            helper.assertTrue(!MonarchFields.withinPlagueSpreadReach(origin,origin),"A carrier cannot transmit to itself");
+            for(int y=3;y<=5;y++){
+                var at=helper.absolutePos(new BlockPos(3,y,2));wall.put(at,helper.getLevel().getBlockState(at));
+                helper.getLevel().setBlockAndUpdate(at,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            }
+            helper.assertTrue(!MonarchFields.withinPlagueSpreadReach(origin,candidate),"A loaded wall still blocks contact");
+        }finally{
+            origin.discard();candidate.discard();wall.forEach((at,state)->helper.getLevel().setBlockAndUpdate(at,state));
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_monarch_brood_step",timeoutTicks=140)
+    public static void paidBroodCrossesASupportedCarpetStepToItsActualTarget(GameTestHelper helper) {
+        broodCrossesSupportedObstacle(helper,false);
+    }
+
+    @GameTest(template="empty",batch="huntersgates_monarch_brood_block_step",timeoutTicks=140)
+    public static void paidBroodClimbsAnOrdinaryStepButRefusesATallWall(GameTestHelper helper) {
+        broodCrossesSupportedObstacle(helper,true);
+    }
+
+    private static void broodCrossesSupportedObstacle(GameTestHelper helper,boolean fullBlock) {
+        var fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow());
+        var blocks=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        var origin=fixture.hunter.position();
+        var bites=new ArrayList<Long>();
+        boolean[] closed={false};
+        Consumer<LivingDamageEvent.Post> observe=event->{
+            if(event.getEntity()==fixture.target&&event.getSource().getEntity()==fixture.hunter&&event.getNewDamage()>0
+                    &&StackWalker.getInstance().walk(frames->frames.anyMatch(frame->
+                    frame.getClassName().equals(PowerRuntime.class.getName())&&frame.getMethodName().equals("tickSummons"))))
+                bites.add(fixture.hunter.level().getGameTime());
+        };
+        Runnable close=()->{
+            if(closed[0])return;closed[0]=true;
+            NeoForge.EVENT_BUS.unregister(observe);fixture.close();
+            blocks.forEach((pos,state)->helper.getLevel().setBlockAndUpdate(pos,state));
+        };
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info) {}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+        });
+        for(int x=-2;x<=7;x++)for(int z=0;z<=12;z++){
+            var pos=helper.absolutePos(new BlockPos(x,1,z));blocks.put(pos,helper.getLevel().getBlockState(pos));
+            helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            // The one-cell empty template does not clear this longer chase
+            // footprint. Retain and restore its real headroom as part of this
+            // bounded controlled scene, so an unrelated wall is not the test.
+            for(int y=2;y<=6;y++){
+                var air=helper.absolutePos(new BlockPos(x,y,z));blocks.put(air,helper.getLevel().getBlockState(air));
+                helper.getLevel().setBlockAndUpdate(air,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
+        }
+        for(int x=-2;x<=7;x++){
+            var pos=helper.absolutePos(new BlockPos(x,2,4));blocks.putIfAbsent(pos,helper.getLevel().getBlockState(pos));
+            helper.getLevel().setBlockAndUpdate(pos,(fullBlock?net.minecraft.world.level.block.Blocks.STONE:
+                    net.minecraft.world.level.block.Blocks.WHITE_CARPET).defaultBlockState());
+        }
+        fixture.target.setPos(origin.add(0,0,8));
+        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);fixture.target.setHealth(4096);
+        fixture.target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+        var ability=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+        helper.assertTrue(fixture.prepareForAbility(ability),"The original NPC qualifies for the real carpet scene: "+fixture.diagnostic(ability.id()));
+        fixture.hunter.setYRot(0);fixture.hunter.setXRot(0);
+        helper.assertTrue(PowerEngine.castNpc(fixture.hunter,ability),
+                "The original native transaction pays for organisms before the supported carpet barrier: "+fixture.diagnostic(ability.id()));
+        var bodies=PowerRuntime.liveOwnedSummons(fixture.hunter);
+        helper.assertTrue(!bodies.isEmpty(),"The source admitted at least one real organism");
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,observe);
+        Vec3[] chase={origin.add(0,0,8)};long started=helper.getLevel().getGameTime();
+        long[] wallAt={-1};int[] beforeWall={0};
+        helper.onEachTick(()->{
+            if(closed[0])return;
+            fixture.hunter.setPos(origin);fixture.hunter.setDeltaMovement(Vec3.ZERO);
+            fixture.target.setPos(chase[0]);fixture.target.setDeltaMovement(Vec3.ZERO);
+            long now=helper.getLevel().getGameTime();
+            if(wallAt[0]<0&&now-started>=90){
+                helper.assertTrue(!bites.isEmpty()&&bodies.stream().allMatch(body->body.isAlive()&&body.getZ()>origin.z+4),
+                        "The original paid organisms cross the real low step and land actual native damage: bites="+bites
+                                +" positions="+bodies.stream().map(LivingEntity::position).toList());
+                for(int x=-2;x<=7;x++)for(int y=2;y<=3;y++){
+                    var pos=helper.absolutePos(new BlockPos(x,y,5));blocks.putIfAbsent(pos,helper.getLevel().getBlockState(pos));
+                    helper.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                }
+                beforeWall[0]=bites.size();wallAt[0]=now;chase[0]=origin.add(0,0,1);
+                fixture.target.setPos(chase[0]);
+            }else if(wallAt[0]>=0&&now-wallAt[0]>=35){
+                helper.assertTrue(bites.size()==beforeWall[0]&&bodies.stream().allMatch(body->body.getZ()>origin.z+4),
+                        "Native collision and sight still stop the original organisms at a two-block wall; there is no teleport or noclip");
+                close.run();helper.succeed();
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_monarch_brood_readiness", timeoutTicks = 80)
+    public static void paidNpcBroodWaitsForTheActualNativeHurtWindow(GameTestHelper helper) {
+        var fixture=new ManagedFamilyFixture(helper,PowerFamily.fromId("poison").orElseThrow());
+        boolean[] closed={false};
+        Runnable close=()->{if(!closed[0]){closed[0]=true;fixture.close();}};
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info) {}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,net.minecraft.gametest.framework.GameTestRunner runner) { close.run(); }
+        });
+        var ability=PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+        helper.assertTrue(fixture.prepareForAbility(ability),"The original NPC qualifies before any hurt-window observation");
+        fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);fixture.target.setHealth(4096);
+        helper.assertTrue(fixture.target.hurt(fixture.target.damageSources().generic(),100)
+                        &&fixture.target.invulnerableTime>10,
+                "A real native incoming hit opens the unchanged damage-immunity window");
+        int fatigue=fixture.fatigue();
+        helper.assertTrue(!PowerEngine.castNpc(fixture.hunter,ability)&&fixture.fatigue()==fatigue
+                        &&!fixture.cooldown(ability.id())&&PowerRuntime.liveOwnedSummons(fixture.hunter).isEmpty(),
+                "The premature NPC deployment spends no fatigue, cooldown or organism");
+        helper.onEachTick(()->{
+            if(closed[0]||fixture.target.invulnerableTime>10)return;
+            helper.assertTrue(fixture.prepareForAbility(ability)&&PowerEngine.castNpc(fixture.hunter,ability)
+                            &&fixture.fatigue()>fatigue&&!PowerRuntime.liveOwnedSummons(fixture.hunter).isEmpty(),
+                    "The original native window expires by ordinary ticks, then a real paid deployment succeeds");
+            close.run();helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_monarch_brood_cadence", timeoutTicks = 100)
+    public static void paidBroodBitesOnFirstReachAndRetainsItsFullAttackInterval(GameTestHelper helper) {
+        var fixture = new ManagedFamilyFixture(helper, PowerFamily.fromId("poison").orElseThrow());
+        var blocks=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        // The one-cell template does not own the rear admission poses. Supply
+        // and restore a bounded physical scene for this later-contact control.
+        for(int x=0;x<=5;x++)for(int z=-2;z<=7;z++)for(int y=1;y<=5;y++){
+            var at=helper.absolutePos(new BlockPos(x,y,z));blocks.put(at,helper.getLevel().getBlockState(at));
+            helper.getLevel().setBlockAndUpdate(at,(y==1?net.minecraft.world.level.block.Blocks.STONE:
+                    net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+        }
+        class Cadence implements AutoCloseable {
+            final List<Long> attempts = new ArrayList<>();
+            final Vec3 origin = fixture.hunter.position();
+            long castAt = -1;
+            LivingEntity body;
+            boolean closed;
+            int refusedCasts;
+            final Consumer<LivingDamageEvent.Post> hits = event -> {
+                if (event.getEntity() == fixture.target && event.getSource().getEntity() == fixture.hunter
+                        &&event.getNewDamage()>0
+                        && StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->
+                        frame.getClassName().equals(PowerRuntime.class.getName()) && frame.getMethodName().equals("tickSummons"))))
+                    attempts.add(fixture.hunter.level().getGameTime());
+            };
+            void tick() {
+                if (closed) return;
+                long now = fixture.hunter.level().getGameTime();
+                fixture.hunter.setPos(origin);
+                fixture.hunter.setDeltaMovement(Vec3.ZERO);
+                fixture.target.setPos(origin.add(0,0,4));
+                fixture.target.setDeltaMovement(Vec3.ZERO);
+                fixture.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(4096);
+                fixture.target.setHealth(fixture.target.getMaxHealth());
+                if (castAt < 0) {
+                    if (now % 20 == 0) return;
+                    var ability = PowerCatalog.get().abilities().get(MonarchTechniques.PLAGUE_BROOD);
+                    helper.assertTrue(fixture.prepareForAbility(ability),"The original native actor qualifies for the cadence scene");
+                    // This case isolates one body's first later reach. Face
+                    // away so admission poses cannot already touch the enemy.
+                    fixture.hunter.setYRot(180);fixture.hunter.setXRot(0);
+                    // Native basic attacks can still own a stronger recent
+                    // hurt window. Wait within the finite test instead of
+                    // clearing that immunity or demanding a cast this tick.
+                    if(!PowerEngine.castNpc(fixture.hunter,ability)){
+                        if(refusedCasts++<8)LOGGER.info("HG_MONARCH_BROOD_CADENCE_WAIT tick={} immunity={} native_ready={} actual_look={} state={}",
+                                now,fixture.target.invulnerableTime,fixture.hunter.getPersistentData().getLong(
+                                        com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY),
+                                fixture.hunter.getLookAngle(),fixture.diagnostic(ability.id()));
+                        return;
+                    }
+                    var bodies = PowerRuntime.liveOwnedSummons(fixture.hunter);
+                    helper.assertTrue(!bodies.isEmpty(), "A paid original organism was admitted");
+                    body = bodies.getFirst();
+                    // Isolate one original paid body's cadence; no replacement
+                    // body, free cast, resource refill or damage is supplied.
+                    bodies.stream().skip(1).forEach(net.minecraft.world.entity.Entity::discard);
+                    castAt = now;
+                }
+                fixture.target.setPos(origin.add(0,0,4));
+                body.setPos(fixture.target.position().add(1,0,0));
+                body.setDeltaMovement(Vec3.ZERO);
+                if (now > castAt + 3) helper.assertTrue(!attempts.isEmpty() && attempts.getFirst() <= castAt + 2
+                                && attempts.getFirst() % 20 != 0,
+                        "The paid organism bites on first valid reach instead of waiting for the global pulse: " + attempts);
+                if (attempts.size() >= 3) {
+                    helper.assertTrue(attempts.get(1)-attempts.get(0)>=20 && attempts.get(2)-attempts.get(1)>=20,
+                            "Accepted native bites retain the full twenty-tick minimum, including real counterplay delays: " + attempts);
+                    PowerRuntime.clear(fixture.hunter);
+                    helper.assertTrue(!PowerRuntime.isLiveOwnedSummon(body) && body.isRemoved(),
+                            "Retiring the original paid source still removes its organism");
+                    close(); helper.succeed();
+                }
+            }
+            public void close() { if (!closed) { closed=true; NeoForge.EVENT_BUS.unregister(hits); fixture.close();
+                blocks.forEach((at,state)->helper.getLevel().setBlockAndUpdate(at,state)); } }
+        }
+        var cadence = new Cadence();
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,
+                LivingDamageEvent.Post.class,cadence.hits);
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info) {}
+            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { cadence.close(); }
+            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner) { cadence.close(); }
+            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,net.minecraft.gametest.framework.GameTestRunner runner) { cadence.close(); }
+        });
+        helper.onEachTick(cadence::tick);
+    }
+
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_plague_focus", timeoutTicks = 120)
+    public static void paidPlagueSeedsTheNativeTargetBeforeCloserEligibleEnemies(GameTestHelper helper) {
+        new Plague(helper, Counter.FOCUSED_SEED).start();
+    }
 
     @GameTest(template = "formation_arena", batch = "huntersgates_monarch_plague_chain", timeoutTicks = 220)
     public static void paidPlagueNeedsAnEligibleSeedAndSpreadsThroughLaterGenerations(GameTestHelper helper) {
@@ -77,7 +310,7 @@ public final class NativeSocietyPlagueMonarchGameTests {
     public static void learnedRecoveryReseedsOneFreshCarrierAfterExtinction(GameTestHelper helper) {
         new Plague(helper, Counter.RECOVERY_LEARNED).start();
     }
-    private enum Counter { NONE, CLEANSE, HEAT_AND_EXIT, RECOVERY_LOCKED, RECOVERY_LEARNED }
+    private enum Counter { NONE, CLEANSE, HEAT_AND_EXIT, RECOVERY_LOCKED, RECOVERY_LEARNED, FOCUSED_SEED }
 
     private static final class Plague implements AutoCloseable {
         private static final ResourceKey<DamageType> NATIVE_MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -332,6 +565,11 @@ public final class NativeSocietyPlagueMonarchGameTests {
                                 && infections.size() == 1 && now() - seedTick <= 2,
                         "The first actually observed source infection admits exactly one of the multiple eligible hostiles on its own pulse" + brief());
                 seed = candidates.stream().filter(target -> infections.containsKey(target.getUUID())).findFirst().orElseThrow();
+                if (counter == Counter.FOCUSED_SEED) {
+                    helper.assertTrue(seed == candidates.getFirst(),
+                            "The real paid field infects its selected native enemy before a closer eligible enemy" + brief());
+                    finish(); return;
+                }
                 var remaining = candidates.stream().filter(target -> target != seed).toList();
                 third = foreignCarrier != null ? foreignCarrier : remaining.getLast();
                 second = remaining.stream().filter(target -> target != third).findFirst().orElseThrow();

@@ -1,0 +1,22 @@
+{
+  "source": "2b95e78240428e9a97289c715904573af81d445f",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "same(Creation|Judgment)NpcEarnsBothStagesAlone|healthyNativeSupportReservesTrialCostButWoundedDefenseWins",
+  "started": "2026-12-09T09:52:36.662287+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-09T09:55:00.545050+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

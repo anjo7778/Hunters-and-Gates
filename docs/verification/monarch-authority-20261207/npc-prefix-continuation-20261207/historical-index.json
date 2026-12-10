@@ -1,0 +1,1104 @@
+{
+  "archive": "historical-originals.tar.xz",
+  "archive_bytes": 400280,
+  "archive_sha256": "94701b17d2bf51699b52817b7d9f89c1874763a661b6d1a8bc55aff3891e0fb2",
+  "incomplete_stages_omitted": [],
+  "members_are_unmodified_original_bytes": true,
+  "schema": 1,
+  "scope": "original_completed_local_attempts",
+  "stages": [
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        0
+      ],
+      "finished_at": "2026-12-08T03:15:09.048555+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 26903,
+          "sha256": "c6d072abf0b0c07042ef19142a6e1cc229e8994e734c97fc43959e60f6cdb134"
+        },
+        "launch.json": {
+          "bytes": 836,
+          "sha256": "803fdcff04bed91b66ad8e54c1025edc9ad147d802984f587ed08db2fa2f343b"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": true,
+      "scope": "local-monarch-validation",
+      "source_commit": "64d6819c510defa9b355c90425e676a0059af40a",
+      "source_tree": "8c3d00e75f5d8e53b131e97323423309bc30ae14",
+      "source_was_dirty": false,
+      "stage": "compile-initial",
+      "started_at": "2026-12-08T03:13:59.305221+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": []
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": " M .github/workflows/monarch-void-pursuit-diagnostic.yml\n",
+      "exit_codes": [
+        0
+      ],
+      "finished_at": "2026-12-08T03:16:06.558662+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 64182,
+          "sha256": "0bd35692fdc8115017b6e422525d449ef2c4c80e9faf2b114a840c396ef2cbd5"
+        },
+        "launch.json": {
+          "bytes": 994,
+          "sha256": "7b9a1274c75944f57d7ac8f70ab06a1d3168b01c19d8cfd06429bd79424b8b20"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": true,
+      "scope": "local-monarch-validation",
+      "source_commit": "64d6819c510defa9b355c90425e676a0059af40a",
+      "source_tree": "8c3d00e75f5d8e53b131e97323423309bc30ae14",
+      "source_was_dirty": true,
+      "stage": "native-crowd-initial",
+      "started_at": "2026-12-08T03:15:28.479468+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": []
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:56:24.902767+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 79516,
+          "sha256": "f48ecb893e13d8c4a68df352f55afbddb47c60c0ec7e3f1b21e677b50bb23d9a"
+        },
+        "launch.json": {
+          "bytes": 897,
+          "sha256": "24501d7a2d9d4afeeb7a6b0e3e061cd94809e5fe9fe09c432f019ef0339185dc"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "3ce2b5ab23bd41ccdcf7ef2fb808a6e8cbd6f4b6d6fd3d2ee09b85bde47ac06e"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 647,
+          "sha256": "ff912333db8a08974d6a7c694bc785b720f732d86e1f4f95931612d46b7c8108"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 82208,
+          "sha256": "3e5d61cfb779d57860708aa41f36afb182e91d6ebc7247e48e08729b3c9ee203"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1185401,
+          "sha256": "c218e2dc1811059520d7ebc8dffcf77cd0c99da0ed4e55b69d254e09b7467a79"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2315,
+          "sha256": "d4afeb9ef7b1a2efaeaabe7a6d2a67e327ad11806062d4ba7aa8868839c07f29"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "ddc691d53dbe62a59f4fe6277036423fd6bcc8e9",
+      "source_tree": "d71224d33ccc2a3ac76779581eb3439cbe235d20",
+      "source_was_dirty": false,
+      "stage": "native-plague-current",
+      "started_at": "2026-12-08T03:53:34.084756+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(10645078, -60, -11901167) The original continuous native party remains admitted: stage=4 instance=9c7ce4d2-4402-4caf-8002-a31cbec1d5dc npc_authority_next=colony_takes_hold player_position=4095, 97, 4097 player_in_room=false body_position=4094, 97, 4097 body_in_room=false navigation_steps=2 body_tick=29 body_alive=true body_entity_ticking=true",
+              "name": "huntersgates:monarch_npc_plague_native_trial_prefix"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "18.934",
+              "timestamp": "2026-12-08T03:56:01.772172573Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T04:03:53.911574+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 100823,
+          "sha256": "9998d28dac2c69ec4c2b7a4ba5d7a304ab68a4c6708773da0c55f49a5b0130bb"
+        },
+        "launch.json": {
+          "bytes": 901,
+          "sha256": "447bc0857d3d8248a68f95330d889be0725a131e161edfb226dcb0004551d7b4"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "ae05895c97aca4eaf63e06eb98a466a35f3351ae58f9321e3bd3c69a4aab794a"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 388,
+          "sha256": "fb777b9d6e0bec1d796cc5b042b6dc0a54e8dc42f570c07d3ddc3e6852cfc3fe"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 109146,
+          "sha256": "cc005b7cfe478dd71214a5e1e0ceba544e8665170affccef76334147094e03da"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1185401,
+          "sha256": "df5c63e0dc3434db24bf00d3d771349d321c335eff76689176c0218d27d6e861"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2331,
+          "sha256": "ac6d8820922d932546dc05c336149669b75446d946e16254af0fe1acf0e735c5"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "d7f398e13bff81e5ee2b3dc10f413c4e5ae54140",
+      "source_tree": "fea0f1bd638244fbb658c665462ac4e3e8f7d8e1",
+      "source_was_dirty": false,
+      "stage": "native-plague-opportunity",
+      "started_at": "2026-12-08T04:02:49.503979+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-1706810, -60, -8995973) The live trial retains the same admitted original raid body",
+              "name": "huntersgates:monarch_npc_plague_native_trial_prefix"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "32.481",
+              "timestamp": "2026-12-08T04:03:18.444429351Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T04:09:03.443321+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 125364,
+          "sha256": "91c992224191efc818287a1714eeda57bd76c87feac94b1b35ae4f93b80f7250"
+        },
+        "launch.json": {
+          "bytes": 899,
+          "sha256": "de32a7023caea07a57c250f8574b9b5328af0bd0bb9fc41c206d7c89a7ae6faa"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "35949db906948a39422bcbba33f62520bbee846c75b42ce97b8f712deeff75dc"
+        },
+        "originals/gametest-results.partial.xml": {
+          "bytes": 375,
+          "sha256": "a5f1d5446934c9311de4837b7ae0e889ccccefe1901acfa83756189b3868fdb9"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 389,
+          "sha256": "e9ffb7b1e5586e83f37719aff930963d83885b639deb752774283ae841ac8eeb"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 136253,
+          "sha256": "f3570ee23039cd687c088aff54275b26635b9db1cfadfcc55a661e327793e478"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1185401,
+          "sha256": "3f6364012bc41402011e01d7a34ec4f71ffff242ea268c6204ade5aa90d02660"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2323,
+          "sha256": "f79a979dff0b4b060cba1ca7c9445b085a7bf59e314725d781dda170fb6baba0"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "e5346acd37309d9d2fad4ec6ae9e7599fb3e69df",
+      "source_tree": "db4e5fa5545801b074a04515209a93377b440d81",
+      "source_was_dirty": false,
+      "stage": "native-plague-readiness",
+      "started_at": "2026-12-08T04:06:59.673840+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-14531750, -60, 13520261) The live trial retains the same admitted original raid body",
+              "name": "huntersgates:monarch_npc_plague_native_trial_prefix"
+            }
+          ],
+          "path": "originals/gametest-results.partial.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "timestamp": "2026-12-08T04:07:26.866609764Z"
+            }
+          ],
+          "testcases": 1
+        },
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-14531750, -60, 13520261) The live trial retains the same admitted original raid body",
+              "name": "huntersgates:monarch_npc_plague_native_trial_prefix"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "93.994",
+              "timestamp": "2026-12-08T04:07:26.866609764Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:59:35.959204+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 103549,
+          "sha256": "d13fe95d0842e320ebc6f7fe4aba19267c06f46a881411c0c6e4a434fc874330"
+        },
+        "launch.json": {
+          "bytes": 899,
+          "sha256": "b0dbf4933eeeb93e273c05bcf59817d3f1f5ec1c7e198893efab8a90434fcbc3"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "639b724153cae406f9bdf26f6d1e3f44c107643afaf97f76cae45b43abea0d11"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 387,
+          "sha256": "5d39743454c47c7048bcd5042b38207dd864b28617f3a8d814d101365b074347"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 112400,
+          "sha256": "180610bfba52588bca3050abdb78d67f33de479429d40b7707c6d8025ba8f93e"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1185401,
+          "sha256": "f8e032f181921e6db90156643bea60d6a4dce03995e752b0cbb1ec2fee08421e"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2330,
+          "sha256": "e5b7ff4aa92995e978c7fde340e48bc0ef91fd5a9d7621b6f009cef07219b047"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "7b3a255a59f817770e79d36d5003476e7c0e1d1f",
+      "source_tree": "3642aa2fd48010d76b697e7d4d816a929b902ddd",
+      "source_was_dirty": false,
+      "stage": "native-plague-supported",
+      "started_at": "2026-12-08T03:58:27.595868+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-9369957, -60, 2827347) The live trial retains the same admitted original raid body",
+              "name": "huntersgates:monarch_npc_plague_native_trial_prefix"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "38.668",
+              "timestamp": "2026-12-08T03:58:53.527939549Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:22:22.878512+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 70961,
+          "sha256": "87f69546aece1f978980212dc71a0206b130dbcbabaaf8c60e52cd2e450e0ee2"
+        },
+        "launch.json": {
+          "bytes": 944,
+          "sha256": "254c259d4087574edfbc885e52c2010b2f1e6e8f4a43df0b0c60ba0f0dd82c9b"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "8b2917aea0f9a909c37343988b53097e7099c116a5ff148040bc83f47f6e1720"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 855,
+          "sha256": "83363287199e348aff46fb9706ca0af8709c673de60b4c5d98585b0f568fd8e3"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 73425,
+          "sha256": "f72e033ad6a0b48befa5fbb47f0e9a1a0a535865b92686e48c724f9228a93b7b"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "0dc2710461f23ffcb4cf8e45da019132043547c78f4f0075a0dcaec3d3013411"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "c7f285866ae1b42d6c89f7c6d15300ce41fa1160",
+      "source_tree": "9c74cd0289be7ecf28ccec5f68189040baf5785b",
+      "source_was_dirty": false,
+      "stage": "native-void-admission-diagnostic",
+      "started_at": "2026-12-08T03:21:30.911794+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(8456017, -60, 13557818) The original attuned raid body retains its authenticated native party: stage=2 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=556d2efc-0010-45e9-98aa-4f37897f2133 boss=none attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=6af3e8b1-1a53-4935-86bf-9985eb4ad3fe health=615.5669 removed=null nativeBodyLoaded=true npc_authority_next=prepare original NPC",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "19.006",
+              "timestamp": "2026-12-08T03:21:58.823681017Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:39:18.281713+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 224824,
+          "sha256": "9cba5d889f73f852f806dcf7c8a0a397fafa215a48f648b61fb6e277d95a500e"
+        },
+        "launch.json": {
+          "bytes": 939,
+          "sha256": "1208867ef5a37aebf09e4580308e33e9992955756db00ff70c3782c4ce01b886"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "886d11bf8a1a4c109dd674c4f6c7b8bb05da997b7b2f0d1d1ab19004c6851496"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 1431,
+          "sha256": "afe1c2ba4ef65a5dfe7f73619de5e609cc12d61a2ff02f1cc82c1a414e139b5f"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 245139,
+          "sha256": "6b272a94c5e74fe91e02a9842199c225ef6b7e28991db79b60b0f5c84fceeba7"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "97a5fda54a7e2d1e6a0d5ffc1b2a89b3b01a6384325f5e5301a30a1eddd244ab"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2955,
+          "sha256": "8400e715c115e7a5571eb08f3f21bf3a4d5f4bed3354f8f7dfa4e2f586c6acae"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "c8d119b188ea3057f7260a61a05822968d665987",
+      "source_tree": "eae54a347ed134760e5496c643121d0f1975acb6",
+      "source_was_dirty": false,
+      "stage": "native-void-client-position",
+      "started_at": "2026-12-08T03:36:33.997686+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-10066812, -60, -9105911) Original native party and finite movement diagnostic: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=eaac2e91-9ee8-481e-ad35-515d98908b12 boss=5683.44/5683.44 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=b53c4ef7-4aa4-47d8-a159-01b7ae28b65c health=615.75757 removed=null nativeBodyLoaded=true npc_authority_next=await original target intent for explicit offer player_position=(4153.657770330436, 97.0, 4112.406876097297) player_in_room=true body_position=(4143.879323039337, 97.0, 4105.022352383389) body_in_room=true navigation_steps=15 body_tick=274 body_entity_ticking=false supplied_attempt=643220ef-da17-4f9f-a680-aee0139447fa native_target=2597b865-f35d-4778-b400-0c0a0d556245 old_target=2597b865-f35d-4778-b400-0c0a0d556245 native_intent=BACKSTEP intent_target=2597b865-f35d-4778-b400-0c0a0d556245 intent_until=729 native_time=8117 may_advance=false native_fatigue=99 native_ready_at=685 observing=true",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "127.33",
+              "timestamp": "2026-12-08T03:37:05.508513407Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:43:50.986681+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 106994,
+          "sha256": "ae2c37c8c3b80ba1548267f0ee15bd1f359bbb1866dbce99e811a69bf3687a26"
+        },
+        "launch.json": {
+          "bytes": 940,
+          "sha256": "ca604027d5210f01d518f7522260d0d86874386d64ab785f4705d9ace2cfb16b"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "a65642d750161a7d5a554e536fbabab3f858c6a86d594c74830f0869b6b0b11c"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 395,
+          "sha256": "dcae535df4ba6d96f7444c4da8a9ef9a7f3c6d51e9cfb6512ea5fe7707f993e3"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 114151,
+          "sha256": "bd852b1528df55b790e28404cf643444bf86c593ab7c52e4c81af435166c344d"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "b70b185da51ef6a9201e20a5e79f6d3ddbe2752ab750d947f8f0306e50c688bb"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2905,
+          "sha256": "a04046af72ee845f4524395897bd77ecbe64ebc0dcda1803f7b59923d9235182"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "4f5ab0f009397488f4e917de955beed18f54e3d3",
+      "source_tree": "8fce280ed26d8ceda4db670cf7b0a4bd09bd374d",
+      "source_was_dirty": false,
+      "stage": "native-void-combat-footprint",
+      "started_at": "2026-12-08T03:40:20.255417+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(3947784, -60, 11600558) An actual admitted Complete session owns the controlled diagnostic",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "30.683",
+              "timestamp": "2026-12-08T03:43:16.042553065Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:25:55.938204+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 76952,
+          "sha256": "330792d87f1952f905c9d25e0d190ac3d5bf50ff3ee990bf1d0562dd580f0be4"
+        },
+        "launch.json": {
+          "bytes": 932,
+          "sha256": "1159ddd3ea651ae3dc6a114aef0e9eeebda43c48bda75d2eb865cae7485c3a6f"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "7d9c6472b9df1bc19ed6e361619b070e44d3c9733fa6cd4c9be5e83ca2f51569"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 390,
+          "sha256": "f8b5059a636092d56f80dd7d0cbbfaa1e1c42d44c9974e1a6edd34d973e53f6d"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 79384,
+          "sha256": "89449c947c86aed50f670546571c852920c17b97713c39b551db5736b9b7bc01"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "6e068c929b18f7a80bbc555446149dd94632d6cebf95f53cb38362e684bbc25a"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2774,
+          "sha256": "9ef130210c43605053326d1a620408452ad987e2e9c2fc11faff0889c23ecb31"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "c55d981315786a28b0753fa9fab272a22444136c",
+      "source_tree": "97a81316e3440cafd0f3818ce046dfb0f2519153",
+      "source_was_dirty": false,
+      "stage": "native-void-entrance",
+      "started_at": "2026-12-08T03:25:07.054730+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(1697408, -60, -14425854) Explicit diagnostic prefix reaches the original active journal",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "17.115",
+              "timestamp": "2026-12-08T03:25:36.119543108Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:18:52.730445+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 1992,
+          "sha256": "85178718a0b4f2ecb8eb5d51c1fceff4e5bbbae7bd9d739b2ca469f5bc64f2b4"
+        },
+        "launch.json": {
+          "bytes": 853,
+          "sha256": "49a53b69abcd1de62e13ec1de0fa44d2624ae8552464067ef175633ca265aa12"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "f8a61704adff8b260ff8b8e7fb213d9b2e496448",
+      "source_tree": "44418cb9f947a8d8e010c52eb1e1d9bfdc8d8be4",
+      "source_was_dirty": false,
+      "stage": "native-void-handoff-bounded",
+      "started_at": "2026-12-08T03:17:49.826960+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": []
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": " M .github/workflows/monarch-void-pursuit-diagnostic.yml\n",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:17:15.491916+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 79371,
+          "sha256": "fb63115efed4f940e507bbde812113f9d33097e103db7799f4dd493272169a31"
+        },
+        "launch.json": {
+          "bytes": 911,
+          "sha256": "0082e3adf0422d4620643ab09b57bf1a83aa50e72d34dc4681d44eeef50dd402"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "0f2bb782fc98300ea20098539abe684e3e034d4cd987326044d60e7a837d0267"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 362,
+          "sha256": "e8543493018dfe5260acff2f8e0d17e5e34c5ee0fea8c9de6d5a4203cada2a0d"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 82164,
+          "sha256": "c95f509ff1e7a9baa91cff61bde2c9d53714305d0c34b76e39fd46580df07a28"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "d77afa5ae452c87470c9e3fd1a95fa3b121da2c80d005387334baa538f51838e"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "64d6819c510defa9b355c90425e676a0059af40a",
+      "source_tree": "8c3d00e75f5d8e53b131e97323423309bc30ae14",
+      "source_was_dirty": true,
+      "stage": "native-void-handoff-initial",
+      "started_at": "2026-12-08T03:16:11.391195+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(4153674, -60, -11853515) Invalid bounded native observation",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "17.094",
+              "timestamp": "2026-12-08T03:16:55.731826310Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:20:34.824218+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 74365,
+          "sha256": "3a4a1e0ccaf16d1e4147eba9ccacedd3d1fc9199ee82de0e4290b709493808e3"
+        },
+        "launch.json": {
+          "bytes": 940,
+          "sha256": "ae672d0d74ad0f58aaaeedd4b85aaf8c4c6f17f98dff9f674a185abf3cd07d1a"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "4f2052291beca18808ea03c46f71ce3c2d60378851c2d4b8b47533792f059bb9"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 402,
+          "sha256": "f1822db86594da442f2fd9010f3911c29d6996f89d21ec12a369e3b20b996caf"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 72850,
+          "sha256": "49b7e7ee2d1a6320e4112f940b7217d66fcbb09878e43ab56d366bc6284162f5"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "003554433ba5321a20ba5137199e5ce9086639a9ff19887f1bebda49cd763a86"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "f8a61704adff8b260ff8b8e7fb213d9b2e496448",
+      "source_tree": "44418cb9f947a8d8e010c52eb1e1d9bfdc8d8be4",
+      "source_was_dirty": false,
+      "stage": "native-void-handoff-isolated",
+      "started_at": "2026-12-08T03:19:42.268752+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-3192245, -60, -6122916) Actual donor-spawned native raid body belongs to the same attuned profile",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "18.901",
+              "timestamp": "2026-12-08T03:20:12.067463924Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:27:12.854029+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 77624,
+          "sha256": "a5bb10dbbe3e6ed7d4415a5f4f42fa3a1131fe4d8bed21d896f35831d30d2688"
+        },
+        "launch.json": {
+          "bytes": 942,
+          "sha256": "c91c7865c5f55b5aae9662dcb6f6acbeacdd57b8e5ddd8671da065eb26b92c05"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "564ec04accb5143902076ed19c5e6a7bbcc4c1676c3f8ed3e2424daa4acdb0cd"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 880,
+          "sha256": "7bfeab2084ea5f2d41e8fee62280a49dc7fbe137d2e74f688c0960d2cf3a11c5"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 80078,
+          "sha256": "f08256d3b0c5c5025075ab613ff5be9ccd337a5bde69dab6990b5771f19e6314"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "dd9de22575bdd856b1a641f8584ab4beb162b7646e2e52157fb1f01d357894ee"
+        },
+        "originals/world-data/huntersgates_world_powers.dat": {
+          "bytes": 2759,
+          "sha256": "f4447aea8aeefd9625d94035dfface60d8162b1d41dc2980e4cc3c13b2edaf6c"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "6d66228c968618e15c79b9fdcd1b267b80f999df",
+      "source_tree": "0802784deba3a061c076806776b4ff6929945974",
+      "source_was_dirty": false,
+      "stage": "native-void-paired-checkpoints",
+      "started_at": "2026-12-08T03:26:30.570954+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-10491694, -60, -13271378) Original native party and finite movement diagnostic: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=d0d16dfe-1da5-49c1-b7e0-eefb78ba911b boss=5683.44/5683.44 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=7fb3fd07-c185-4e2c-9b00-bacc0d924d3a health=616.05414 removed=null nativeBodyLoaded=true npc_authority_next=locate original hostile pair and native pursuit",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "15.104",
+              "timestamp": "2026-12-08T03:26:55.222212895Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:34:40.547877+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 170932,
+          "sha256": "17a33feadff21bbfb4ecedccb5320144203de4bf92e8f91e6e5e7c8f1c41a842"
+        },
+        "launch.json": {
+          "bytes": 943,
+          "sha256": "d7d4d9b3f7429dd4412332aec2f39bc94636296c464144080ad835e511bdd448"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "7d6fe184d8535ac2f1d817f8102aaa92ca2bd64feec20a1762c57a0a8b94989b"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 1033,
+          "sha256": "7cde596fb62d10bf0fcfe13880936a283344c01c06625501a608e25d34f0a8d9"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 191697,
+          "sha256": "39d8c2c1bb457156c7d91f2c0a829439958b1ab2048a5d08775ce05cf8a71e94"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1184669,
+          "sha256": "4b0ec59733dfad12bd7a40ad8d2aa84f0128879de04f439335fd611ba9de9b9d"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2987,
+          "sha256": "7f346be4c8e1ee97200bb31f3036e553893183786cbdcb1cdcf7a4661ac944c0"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "7656121c088bc51b100f3cf4b1c6992b082516db",
+      "source_tree": "8907e27d897387b0f400e62786d283578e03b0a5",
+      "source_was_dirty": false,
+      "stage": "native-void-position-diagnostic",
+      "started_at": "2026-12-08T03:33:21.596165+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(8905023, -60, 5216862) Original native party and finite movement diagnostic: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=c9c4f91f-732b-4d66-acbd-0f3b114d4590 boss=5683.44/5683.44 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=afb29318-05a3-4efb-beab-df4f3dc0f42f health=615.8635 removed=null nativeBodyLoaded=true npc_authority_next=locate original hostile pair and native pursuit player_position=(4114.5, 97.0, 4125.5) player_in_room=true body_position=(4111.628221133311, 97.0, 4120.3884392347445) body_in_room=true navigation_steps=57",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "45.394",
+              "timestamp": "2026-12-08T03:33:52.082459614Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:49:33.103051+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 4199,
+          "sha256": "0fc03ad6e91b40e36e66a51a5e03f8ec74541daea8a8e85d85811eaaa6a93733"
+        },
+        "launch.json": {
+          "bytes": 938,
+          "sha256": "73b5252b547640389f9ad8c24d801b7bbd44043c438d2270927c018150bcb121"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "abaf5040c5e6a37d2f96d2f77d17d3ff885afa86",
+      "source_tree": "ddada4335020a215a0e44d638d566bf89333ad48",
+      "source_was_dirty": false,
+      "stage": "native-void-supported-pair",
+      "started_at": "2026-12-08T03:49:17.604163+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": []
+    },
+    {
+      "ci_receipt": false,
+      "dirty_source": "M  addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests.java\n",
+      "exit_codes": [
+        1
+      ],
+      "finished_at": "2026-12-08T03:51:50.471358+00:00",
+      "native_or_release_acceptance_inferred": false,
+      "original_files": {
+        "gradle.log": {
+          "bytes": 125290,
+          "sha256": "12c0423f2bbb93633c8bb88ec38b1db6bcfd1c297f2a5bc92f776b003b9b73ba"
+        },
+        "launch.json": {
+          "bytes": 1041,
+          "sha256": "f2d951e37d7f1c2c27c20e351d0dc801b4a4f5aab9ba49fd6f3ea452492d8aec"
+        },
+        "originals/fresh-world.marker": {
+          "bytes": 37,
+          "sha256": "9dc77702f02456460e762521a2c3f099cc6753d23ea8360a45c69d133536760d"
+        },
+        "originals/gametest-results.xml": {
+          "bytes": 395,
+          "sha256": "35670510dec9b214accb5e55b1b8146ca1f79ddb0167ca2412d29a76739915fa"
+        },
+        "originals/logs/latest.log": {
+          "bytes": 135097,
+          "sha256": "7061ebd232e8fab05a5bca857920b2569825cacd54414acd2cf9271a65b6ae21"
+        },
+        "originals/monarch-npc-trial-prefix-source.json": {
+          "bytes": 1185401,
+          "sha256": "738c733f7b0bef4688cd321c772d50eb02630d5af5b56da1ff3a0faa2d10ff1b"
+        },
+        "originals/world/data/huntersgates_world_powers.dat": {
+          "bytes": 2763,
+          "sha256": "1b649ff5bd537ddd754491a29111cf0758fbba869bcefbb1159125b557a14b05"
+        }
+      },
+      "original_record_retained": true,
+      "process_completed_successfully": false,
+      "scope": "local-monarch-validation",
+      "source_commit": "abaf5040c5e6a37d2f96d2f77d17d3ff885afa86",
+      "source_tree": "d71224d33ccc2a3ac76779581eb3439cbe235d20",
+      "source_was_dirty": true,
+      "stage": "native-void-supported-ready",
+      "started_at": "2026-12-08T03:50:33.312115+00:00",
+      "unittest_reported_run_counts": [],
+      "xml_observations": [
+        {
+          "error_count": 0,
+          "errors": [],
+          "failure_count": 1,
+          "failures": [
+            {
+              "classname": "huntersgates:empty",
+              "message": "(-9393576, -60, 11488319) An actual admitted Complete session owns the controlled diagnostic",
+              "name": "huntersgates:monarch_npc_void_native_pursuit_handoff"
+            }
+          ],
+          "path": "originals/gametest-results.xml",
+          "result_inferred": false,
+          "skipped": [],
+          "skipped_count": 0,
+          "suite_attributes": [
+            {},
+            {
+              "time": "39.923",
+              "timestamp": "2026-12-08T03:51:07.498983290Z"
+            }
+          ],
+          "testcases": 1
+        }
+      ]
+    }
+  ]
+}

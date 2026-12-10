@@ -16,10 +16,27 @@ import net.solocraft.entity.HunterEntity;
 
 /** Display-only projection. Functional native rank fields remain in the pinned E..S domain. */
 public final class NativeSocietyPresentationBridge {
+    private static final java.util.regex.Pattern GENERATED_MONARCH_LABEL=java.util.regex.Pattern.compile(
+            " • (?:Monarch Lv\\. [0-9]+|(?:"+com.huntersandgates.monarch.MonarchRoster.definitions().stream()
+                    .map(d->java.util.regex.Pattern.quote(d.name())).collect(java.util.stream.Collectors.joining("|"))+ ") • Lv\\. [0-9]+)");
     private static final int MAX_SNAPSHOT_DEPTH = 16;
     private static final int MAX_SNAPSHOT_NODES = 4096;
 
     private NativeSocietyPresentationBridge() {}
+
+    /** Remove stale generated titles before entity tracking can publish an old saved nameplate. */
+    public static void hideUnverifiedMonarchLabel(HunterEntity hunter){
+        var name=hunter.getCustomName();
+        if(name!=null){
+            String original=name.getString(),hidden=GENERATED_MONARCH_LABEL.matcher(original).replaceAll("");
+            if(!hidden.equals(original))hunter.setCustomName(Component.literal(hidden).setStyle(name.getStyle()));
+        }
+        var tag=hunter.getPersistentData();
+        if(tag.contains(HunterPresenceManager.TAG_DISPLAY_NAME,Tag.TAG_STRING)){
+            String original=tag.getString(HunterPresenceManager.TAG_DISPLAY_NAME);
+            tag.putString(HunterPresenceManager.TAG_DISPLAY_NAME,GENERATED_MONARCH_LABEL.matcher(original).replaceAll(""));
+        }
+    }
 
     /** Read-only public registration, including offscreen characters; never enrolls or reassesses. */
     public static Optional<NpcGrowthProfile.PublicStatus> publicStatus(MinecraftServer server, UUID hunterId) {
@@ -52,7 +69,7 @@ public final class NativeSocietyPresentationBridge {
         String role = com.huntersandgates.immersion.AssociationRolePresentation.publicLabel(
                 level.getServer(), profile.hunterId);
         String visible = "[" + tier + "] " + name + (role.isEmpty() ? "" : " • " + role);
-        String progression = publicProgressionLabel(level.getServer(), profile.hunterId);
+        String progression = progressionLabel(level.getServer(), profile.hunterId, true);
         if (!progression.isEmpty()) visible += " • " + progression;
         var mark = com.huntersandgates.immersion.GuildBrandingService.publicMemberMark(level.getServer(),profile);
         var projected = Component.literal(visible).setStyle(original.getStyle());
@@ -72,6 +89,11 @@ public final class NativeSocietyPresentationBridge {
      * identity and matching earned progress. Reads never enroll or reassess.
      */
     public static String publicProgressionLabel(MinecraftServer server, UUID hunterId) {
+        // Association rosters and remote rankings never learn an identity merely
+        // because a character chose to display it elsewhere in the world.
+        return progressionLabel(server,hunterId,false);
+    }
+    private static String progressionLabel(MinecraftServer server, UUID hunterId, boolean liveNameplate) {
         if (server == null || hunterId == null || !server.isSameThread() || server.overworld() == null) return "";
         var data = HunterSocietySavedData.get(server.overworld());
         var profile = data.getHunterProfile(hunterId);
@@ -88,7 +110,10 @@ public final class NativeSocietyPresentationBridge {
         }
         var sovereign = NativeSocietyMonarchAccess.identity(server, profile).orElse(null);
         var monarch = growth.boundedProgress().monarch();
-        if (monarch.authenticates(sovereign)) return "Monarch Lv. " + monarch.level();
+        if (liveNameplate && monarch.authenticates(sovereign)
+                && com.huntersandgates.monarch.MonarchDisclosure.displayed(server,
+                    com.huntersandgates.policy.PowerHolder.nativeHunter(hunterId),sovereign))
+            return com.huntersandgates.monarch.MonarchRoster.byId(sovereign).orElseThrow().name()+" • Lv. "+monarch.level();
         var person = services == null ? null : services.life().person(hunterId);
         if (person != null && (!person.active() || person.dead())) return "";
         if (person != null && !person.career().combat()

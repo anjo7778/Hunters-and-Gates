@@ -305,6 +305,8 @@ public final class NativeSocietyGodAcquisitionGameTests {
         LivingEntity damageActor(){return hunter.player;}
         UUID finder(){return hunter.player.getUUID();}
         net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> attackType(){return DamageTypes.PLAYER_ATTACK;}
+        boolean nativeDamageType(net.minecraft.world.damagesource.DamageSource source){return source.is(attackType());}
+        boolean hasRequiredNativeAttackEvidence(){return attacks>0;}
         boolean nativeAttackFrame(StackWalker.StackFrame frame){
             return frame.getClassName().equals(Player.class.getName())&&frame.getMethodName().equals("attack");
         }
@@ -340,7 +342,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             };
             damageListener = event -> {
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
-                        || event.getSource().getDirectEntity() != damageActor() || !event.getSource().is(attackType())
+                        || event.getSource().getDirectEntity() != damageActor() || !nativeDamageType(event.getSource())
                         || event.getNewDamage() <= 0) return;
                 boolean nativeAttack = StackWalker.getInstance().walk(frames -> frames.anyMatch(this::nativeAttackFrame));
                 if (nativeAttack) {
@@ -350,7 +352,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             };
             deathListener = event -> {
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
-                        || !event.getSource().is(attackType())) return;
+                        || !nativeDamageType(event.getSource())) return;
                 realDeaths++; observedDeath = event;
                 helper.assertTrue(encounter.activated() && !encounter.completed() && encounter.trackedMobs().contains(boss.getUUID())
                                 && lair.bounds().contains(boss.blockPosition()) && lair.bounds().contains(marker.position())
@@ -359,7 +361,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             };
             dropsListener = event -> {
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
-                        || !event.getSource().is(attackType())) return;
+                        || !nativeDamageType(event.getSource())) return;
                 realDrops++; observedDrops = event; originalDrops.addAll(event.getDrops());
             };
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, damageListener);
@@ -409,11 +411,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 if(!entryAcknowledged){acknowledgeTravel();entryAcknowledged=true;}
                 var id = UUID.fromString(hunter.player.getPersistentData().getString("slr_dungeon_instance"));
                 instance = DungeonInstanceSavedData.get(server).getInstance(id).orElseThrow();
+                boolean expectedInventory=expectedInstanceInventory();
                 helper.assertTrue(instance.dungeonId().equals(DUNGEON) && instance.dimension().equals(DESTINATION)
                                 && !instance.completed() && instance.participants().equals(Set.of(hunter.player.getUUID()))
                                 && id.toString().equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
-                                && expectedInstanceInventory(),
-                        "The real God gate generates one fresh native instance and admits exactly its authorized participant");
+                                && expectedInventory,
+                        "The real God gate generates one fresh native instance and admits exactly its authorized participant: dungeon="
+                                +instance.dungeonId()+" dimension="+instance.dimension().location()+" completed="+instance.completed()
+                                +" participants="+instance.participants()+" current="+id+" gate_instance="
+                                +gate.getPersistentData().getString("slr_datapack_gate_instance")+" inventory="+expectedInventory);
                 var deposits = GateDepositLedger.get(server);
                 helper.assertTrue(deposits.healthy() && deposits.size() == expectedDepositCount() && deposits.receipt(id)
                                 .filter(value -> value.nativeThreat() == 9 && value.plannedBlocks() == GateDepositPlan.count(9)
@@ -557,7 +563,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
 
         void verifyDeathAndDrops() {
-            helper.assertTrue(nativeHits > 0 && damage > 0 && attacks > 0 && realDeaths == 1 && realDrops == 1
+            helper.assertTrue(nativeHits > 0 && damage > 0 && hasRequiredNativeAttackEvidence() && realDeaths == 1 && realDrops == 1
                             && observedDeath != null && observedDrops != null && !observedDeath.isCanceled()
                             && !observedDrops.isCanceled() && boss.isDeadOrDying() && ordinaryMeleeRefused
                             && incomingEvents > 0 && dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
@@ -691,7 +697,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             var row = new LinkedHashMap<String, Object>();
             row.put("schema", 1); row.put("test", TEST); row.put("scope", "native_god_acquisition"); row.put("status", "pass");
             row.put("fresh_world_run", runId.toString()); row.put("world_directory", "gametest-god-acquisition");
-            row.put("live_discovery", true); row.put("controlled_entrant", true); row.put("entrant_invulnerable", true);
+            row.put("live_discovery", true); row.put("controlled_entrant", true); row.put("entrant_invulnerable", hunter.player.getAbilities().invulnerable);
             row.put("fixture_level", 350); row.put("fixture_stats", 3000); row.put("native_licence", 6); row.put("native_threat", 9);
             row.put("native_solo_power", soloPower); row.put("native_solo_requirement", soloRequirement);
             row.put("fixture_weapon", BuiltInRegistries.ITEM.getKey(ModItems.DIVINE_BLADE.get()).toString());

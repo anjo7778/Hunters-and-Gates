@@ -1,0 +1,67 @@
+{
+  "source": "429321441ee87f61b0452b11e65a8e87c17067cb",
+  "exit_code": 0,
+  "scope": "derived-local-observations-not-acceptance",
+  "jvm": {
+    "suites": 0,
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native": {
+    "cases": 16,
+    "failures": [],
+    "errors": 0,
+    "skips": 0
+  },
+  "payments": [],
+  "observation_counts": {},
+  "observations": {},
+  "files": {
+    "gradle.log": {
+      "bytes": 74200,
+      "sha256": "420c9843b760a9181234c5efbcdd4b22e87b581041f1e37703056cf3bea470cd"
+    },
+    "launch.json": {
+      "bytes": 1569,
+      "sha256": "f15351f75ff24484276e05162c8de15117f3512c4242e7623061810706b8ff42"
+    },
+    "native/gametest-results.xml": {
+      "bytes": 2049,
+      "sha256": "65b4df49f6b3dfe3bc04c3747ee89fe885e149db2456396703f548fbb3326645"
+    },
+    "native/huntersgates_world_powers.dat": {
+      "bytes": 2006,
+      "sha256": "200b21dc1d06d4a63e479730daee58feb087516dccd16349c705214ab107d189"
+    },
+    "native/usernamecache.json": {
+      "bytes": 2334,
+      "sha256": "f969b8e25d8ef43f7168defdb61077629cc6190863ed4e7fe7ab8011a61558b0"
+    },
+    "native/logs/2026-12-08-1.log.gz": {
+      "bytes": 11715,
+      "sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc"
+    },
+    "native/logs/2026-12-08-2.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug-1.log.gz": {
+      "bytes": 11715,
+      "sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc"
+    },
+    "native/logs/debug-2.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug.log": {
+      "bytes": 81591,
+      "sha256": "92d49db4573dffb5bc491984ef5f23e24bdc52a14b306053fb1a6c2a19d006b4"
+    },
+    "native/logs/latest.log": {
+      "bytes": 81591,
+      "sha256": "92d49db4573dffb5bc491984ef5f23e24bdc52a14b306053fb1a6c2a19d006b4"
+    }
+  }
+}

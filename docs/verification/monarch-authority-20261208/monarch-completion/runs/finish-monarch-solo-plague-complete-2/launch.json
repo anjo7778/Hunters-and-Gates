@@ -1,0 +1,24 @@
+{
+  "source": "4d966785df6bfc8ebaaee319282c9d876f8979b0",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials",
+  "started": "2026-12-09T05:21:38.610686+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "exit_code_scope": "interrupted tool shell, not a completed Gradle/native report",
+  "interrupted": true,
+  "finished": "2026-12-09T05:27:22.707730+00:00",
+  "fresh_native_outputs": false,
+  "verification_error": "Stopped after native logs proved repeated admission failure caused by an original closed-trial exit portal; no Complete pass or completed XML is accepted."
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.SettingsGlyphsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:11.314Z" hostname="BROWNIE" time="0.007">
+  <properties/>
+  <testcase name="eachCurrentFamilyHasDistinctValidArtwork()" classname="com.huntersandgates.client.settings.SettingsGlyphsTest" time="0.006"/>
+  <testcase name="futureFamilyFallbackIsSafe()" classname="com.huntersandgates.client.settings.SettingsGlyphsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,118 @@
+{
+  "source": "ef7bf61358ae4a65e5ec4d2d5f5ccdb69965e7d2",
+  "expected_process_exit": 64,
+  "actual_gradle_exit": 1,
+  "scope": "actual_native_save_before_deliberate_abrupt_test_JVM_exit_not_a_passing_GameTest",
+  "files": [
+    {
+      "path": "data/chunks.dat",
+      "bytes": 78,
+      "sha256": "74146f36255c440108aaea8549bf11deeff80322fcaf99351df4fe1dd8f5ff8c"
+    },
+    {
+      "path": "data/huntersgates_countries.dat",
+      "bytes": 1086,
+      "sha256": "7d21909ed90219264f6f225b9cce791f48ed7e306914fac2715be94d6f196916"
+    },
+    {
+      "path": "data/huntersgates_food_economy.dat",
+      "bytes": 4568,
+      "sha256": "b5dca010b21c1c38d9cc47985447a02dc89b649100d4bdcdeeedfff866ac774c"
+    },
+    {
+      "path": "data/huntersgates_monarch_solo_trials.dat",
+      "bytes": 355,
+      "sha256": "bef292f601a1a52b467ba43833fcf76f6337eba8790fd7257d42580d4420ab39"
+    },
+    {
+      "path": "data/huntersgates_tournaments.dat",
+      "bytes": 190,
+      "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+    },
+    {
+      "path": "data/huntersgates_world_credits.dat",
+      "bytes": 153,
+      "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+    },
+    {
+      "path": "data/huntersgates_world_powers.dat",
+      "bytes": 2120,
+      "sha256": "9a1fb0528d3c863220f01a11a75dea41b14fc4d31c24ec32f8445f36e9a3f1bd"
+    },
+    {
+      "path": "data/hunter_society.dat",
+      "bytes": 339513,
+      "sha256": "b2c201fb2803bf91c500a040640e243720bd751aa9ad415cc59d45a5ae81b76b"
+    },
+    {
+      "path": "data/neoforge_data_attachments.dat",
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    {
+      "path": "data/raids.dat",
+      "bytes": 89,
+      "sha256": "0238f14516b5f37f300a9fc49bf0c021856e8592bec44150f1ebfef0a5d0ae68"
+    },
+    {
+      "path": "data/scoreboard.dat",
+      "bytes": 246,
+      "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+    },
+    {
+      "path": "data/slrdungeons_monarch_defaults.dat",
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    {
+      "path": "data/slrdungeons_raid.dat",
+      "bytes": 199,
+      "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+    },
+    {
+      "path": "data/solocraft_guilds.dat",
+      "bytes": 200355,
+      "sha256": "523d62aca3d616671bd26e4ddc92e828e0d35587673288da22dbf8097f5a240c"
+    },
+    {
+      "path": "data/solocraft_parties.dat",
+      "bytes": 160,
+      "sha256": "b83e8ac0dae79faf006b8919f2bb93390d292c44da654b57eca6996da3d9b9dc"
+    },
+    {
+      "path": "data/sololeveling_dungeon_instances.dat",
+      "bytes": 705,
+      "sha256": "bf7e83e600ba3c94190b80d1a7011baebe859ac3f8a18a008b67b186965d07e8"
+    },
+    {
+      "path": "data/sololeveling_mapvars.dat",
+      "bytes": 165,
+      "sha256": "56d9178b681885bbc201f17da9192a3f7895e2bb01bc05bb493c7106bcc87a20"
+    },
+    {
+      "path": "data/sololeveling_vessel_claims.dat",
+      "bytes": 111,
+      "sha256": "6534f14da931e0237bd048753eab9245a5f45357a58b9076c74bcda87950678d"
+    },
+    {
+      "path": "dimensions/huntersgates/monarch_trials/entities/r.-1.-1.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dimensions/huntersgates/monarch_trials/entities/r.-1.0.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dimensions/huntersgates/monarch_trials/entities/r.0.-1.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dimensions/huntersgates/monarch_trials/entities/r.0.0.mca",
+      "bytes": 17595,
+      "sha256": "b2fb79e828b154530cf151d83d9617147a2fc5f3305dbfe49032147b4e39aa46"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
@@ -58,6 +59,164 @@ public final class NativeSocietyMonarchAccess {
     public static Optional<String> identity(HunterEntity hunter) {
         var profile = profile(hunter);
         return profile == null ? Optional.empty() : identity(hunter.getServer(), profile);
+    }
+
+    /** Stable canonical ownership for private disclosure, including ordinary witnesses. */
+    public static UUID stableHunterId(HunterEntity hunter) {
+        var profile=profile(hunter);return profile==null?null:profile.hunterId;
+    }
+
+    public static boolean soloHeld(SocietyHunterProfile profile){
+        return (Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier&&carrier.hg$getSoloTrial()!=null;
+    }
+    public static boolean readyForSolo(HunterEntity hunter){
+        var profile=profile(hunter);
+        return profile!=null&&!soloHeld(profile)&&profile.isOperationallyIdle()&&profile.combatFatigue<=10
+                &&hunter.getTarget()==null&&hunter.getHealth()>=hunter.getMaxHealth()*.9f
+                &&!hunter.getPersistentData().hasUUID("hs_party_owner")&&com.huntersandgates.society.SocietyPowerAccess.eligible(hunter);
+    }
+    /** Respect the original combat owner's fresh retreat decision when a
+     * wounded candidate can choose to abandon its own personal trial. */
+    public static boolean withdrawingFromSolo(HunterEntity hunter){
+        if(hunter==null||!hunter.isAlive()||hunter.isRemoved()
+                ||hunter.getHealth()>hunter.getMaxHealth()*.35f||hunter.getTarget()==null)return false;
+        var profile=profile(hunter);if(profile==null||!soloHeld(profile))return false;
+        var tag=hunter.getPersistentData();
+        return tag.getString(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT)
+                    .equals(com.nexshey.huntersociety.combat.HunterCombatMovementManager.Intent.RETREAT.name())
+                &&tag.getString(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_TARGET_ID)
+                    .equals(hunter.getTarget().getUUID().toString())
+                &&tag.contains(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT_UNTIL,Tag.TAG_LONG)
+                &&tag.getLong(com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_INTENT_UNTIL)>hunter.level().getGameTime();
+    }
+    /** Free only an authenticated, permanently DEAD NPC's exact original
+     * native slot. Historical records stay with that NPC; no identity, army,
+     * Authority, resources or disclosure is copied to another character. */
+    public static void releasePermanentlyDeadClaims(MinecraftServer server){
+        var saved=cachedOwner(server);if(saved==null)return;
+        var claims=VesselClaimSavedData.get(server.overworld());
+        if(!((Object)claims instanceof NativeVesselClaimView view))return;
+        var eligible=new java.util.LinkedHashMap<UUID,String>();
+        for(var definition:MonarchRoster.definitions()){
+            var key=MonarchNativeAccess.claimKey(definition).orElse(null);if(key==null)continue;
+            for(var id:view.hg$claimHolders(key)){
+                var profile=saved.getHunterProfile(id);
+                if(profile==null||!id.equals(profile.hunterId)||owner(server,profile)!=saved||profile.status!=HunterLifeStatus.DEAD
+                        ||server.getPlayerList().getPlayer(id)!=null||!view.hg$claimKeys(id).equals(java.util.Set.of(key)))continue;
+                var state=candidate(server,profile).orElse(null);
+                if(state!=null&&state.hunterId().equals(id)&&state.monarchId().equals(definition.id())
+                        &&state.stage()==NativeMonarchState.Stage.SOVEREIGN)eligible.put(id,key);
+            }
+        }
+        if(eligible.isEmpty())return;
+        // Persist the native permanent-death owner before reopening its slot.
+        // A crash before release leaves the old claim for a later reconciliation.
+        saved.setDirty();server.overworld().getDataStorage().save();
+        for(var entry:eligible.entrySet()){
+            var profile=saved.getHunterProfile(entry.getKey());
+            if(profile==null||profile.status!=HunterLifeStatus.DEAD
+                    ||!view.hg$claimKeys(entry.getKey()).equals(java.util.Set.of(entry.getValue())))continue;
+            claims.release(entry.getKey());
+            LogUtils.getLogger().info("HG_MONARCH_NPC_SLOT_REOPENED holder={} native_claim={} permanent_death=true",
+                    entry.getKey(),entry.getValue());
+        }
+        server.overworld().getDataStorage().save();
+    }
+    /** Preparation preference only: an authenticated attuned candidate may
+     * spend its own existing recovery gear before another permitted trial.
+     * Item ownership, finite charges, cooldowns and actual healing stay with
+     * the original artifact owner. This never heals or admits the character. */
+    public static boolean recoveringForSolo(HunterEntity hunter){
+        if(hunter==null)return false;
+        var profile=profile(hunter);
+        if(profile==null||soloHeld(profile)||!profile.isOperationallyIdle()||hunter.getTarget()!=null
+                ||!hunter.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)
+                ||hunter.getHealth()<=0||hunter.getHealth()>=hunter.getMaxHealth()*.9f
+                ||hunter.getPersistentData().hasUUID("hs_party_owner")||!SocietyPowerAccess.eligible(hunter))return false;
+        if(PowerPolicyServer.policy(hunter.getServer()).monarchs().mode()!=com.huntersandgates.monarch.MonarchRules.Mode.LIVING_WORLD)return false;
+        var identity=identity(hunter).orElse(null);if(identity==null)return false;
+        var holder=PowerHolder.nativeHunter(profile.hunterId);
+        var ledger=PowerPolicyServer.authorityLedger(hunter.getServer());
+        var progress=ledger.progress(holder,identity).orElse(null);
+        if(progress==null||progress.stage()==com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE)return false;
+        var next=progress.stage()==com.huntersandgates.policy.AuthorityLedger.Stage.ATTUNED
+                ?com.huntersandgates.policy.AuthorityLedger.Stage.PARTIAL:com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE;
+        return ledger.settings().permits(holder,identity,next)&&com.huntersandgates.monarch.MonarchAuthorityProof.qualified(
+                ledger,holder,identity,com.huntersandgates.policy.AuthorityLedger.Stage.ATTUNED);
+    }
+    public static void holdSolo(HunterEntity hunter,UUID instance,boolean hold){
+        var profile=profile(hunter);
+        if(profile==null||!((Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier))throw new IllegalStateException("Original solo profile unavailable");
+        if(hold){
+            if(soloHeld(profile))throw new IllegalStateException("Original profile is already reserved");
+            var tag=new CompoundTag();tag.putUUID("instance",instance);tag.putUUID("body",hunter.getUUID());
+            carrier.hg$setSoloTrial(tag);hunter.getPersistentData().putUUID("huntersgates_solo_trial",instance);
+        }else{
+            var tag=carrier.hg$getSoloTrial();
+            if(tag==null)return;
+            if(!(tag instanceof CompoundTag saved)||!saved.hasUUID("instance")||!instance.equals(saved.getUUID("instance"))
+                    ||!saved.hasUUID("body")||!hunter.getUUID().equals(saved.getUUID("body")))throw new IllegalStateException("Original return reservation changed");
+            carrier.hg$setSoloTrial(null);hunter.getPersistentData().remove("huntersgates_solo_trial");
+        }
+        var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
+    }
+    /** Release by the saved original owner even after the active presence has died.
+     * Unknown or changed reservations remain untouched for recovery; no profile is recreated. */
+    public static boolean releaseSolo(HunterEntity hunter,com.huntersandgates.policy.PowerHolder holder,UUID instance){
+        if(hunter==null||hunter.getServer()==null||!hunter.getServer().isSameThread()||holder==null||!holder.npc())return false;
+        var journal=com.huntersandgates.monarch.MonarchSoloTrialSavedData.get(hunter.getServer());
+        var visit=journal.state().visits().get(instance);
+        if(!journal.healthy()||visit==null||!visit.holder().equals(holder)||!visit.body().equals(hunter.getUUID()))return false;
+        var data=cachedOwner(hunter.getServer());if(data==null)return false;
+        var profile=data.getHunterProfile(holder.id());
+        if(profile==null)return false;
+        {
+            if(!((Object)profile instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier carrier))return false;
+            var tag=carrier.hg$getSoloTrial();
+            if(tag!=null){
+                if(!(tag instanceof CompoundTag saved)||!saved.hasUUID("instance")||!instance.equals(saved.getUUID("instance"))
+                        ||!saved.hasUUID("body")||!hunter.getUUID().equals(saved.getUUID("body")))return false;
+                carrier.hg$setSoloTrial(null);data.setDirty();
+            }
+        }
+        var physical=hunter.getPersistentData();
+        if(physical.hasUUID("huntersgates_solo_trial")&&instance.equals(physical.getUUID("huntersgates_solo_trial")))
+            physical.remove("huntersgates_solo_trial");
+        return true;
+    }
+    public static void checkpointSolo(HunterEntity hunter){
+        var profile=profile(hunter);if(profile==null||!soloHeld(profile))return;
+        double x=profile.presenceX,y=profile.presenceY,z=profile.presenceZ;float yaw=profile.presenceYaw;
+        try{com.huntersandgates.society.mixin.CityHunterPresenceInvoker.hg$save(profile,hunter,hunter.level().getGameTime());}
+        finally{profile.presenceX=x;profile.presenceY=y;profile.presenceZ=z;profile.presenceYaw=yaw;}
+        var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
+    }
+    /** A real safe-spawn rescue updates the actual physical presence anchor through its native owner. */
+    public static void checkpointSafeReturn(HunterEntity hunter){
+        var profile=profile(hunter);
+        if(profile==null||!soloHeld(profile)||!hunter.isAlive()||!hunter.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD))return;
+        com.huntersandgates.society.mixin.CityHunterPresenceInvoker.hg$save(profile,hunter,hunter.level().getGameTime());
+        var saved=owner(hunter.getServer(),profile);if(saved!=null)saved.setDirty();
+    }
+
+    public static void refreshDisclosure(HunterEntity hunter) {
+        var profile=profile(hunter);
+        if(profile!=null)NativeSocietyPresentationBridge.refreshNameplate(hunter,profile);
+    }
+
+    /** A character may expose its power under pressure; disciplined low-profile characters do not. */
+    public static void considerDisclosure(HunterEntity hunter) {
+        var profile=profile(hunter);
+        var id=com.huntersandgates.monarch.MonarchDisclosure.identity(hunter).orElse(null);
+        if(profile==null||id==null)return;
+        var data=com.huntersandgates.monarch.MonarchDisclosureSavedData.get(hunter.getServer());
+        if(!data.healthy())return;
+        var entry=data.state().entry(id);if(entry.manual())return;
+        var target=hunter.getTarget();
+        boolean reveal=profile.ambition>=70&&profile.discipline<50
+                &&target!=null&&target.isAlive()&&hunter.getHealth()<hunter.getMaxHealth()*.5f
+                &&com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,target);
+        if(reveal!=entry.revealed())com.huntersandgates.monarch.MonarchDisclosure.choose(hunter,reveal,false);
     }
 
     static SocietyHunterProfile profile(HunterEntity hunter) {

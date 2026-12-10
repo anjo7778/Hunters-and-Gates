@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.history.WorldChronicleTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:18.879Z" hostname="BROWNIE" time="0.098">
+  <properties/>
+  <testcase name="erasAdvanceOnlyFromDisclosedCommittedRegionalMilestones()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.001"/>
+  <testcase name="capacityDefersRatherThanEvictsCausalHistory()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.088"/>
+  <testcase name="privateRecordsAndRumorsDoNotBecomePublicEvidence()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.002"/>
+  <testcase name="invalidCausalityAndUntrustedBackstoryAreRejected()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.002"/>
+  <testcase name="migrationInventsNoHistoryAndInvalidPayloadsFailClosed()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.002"/>
+  <testcase name="allPresetsAreSeededAndNeverClaimLiveAchievements()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.002"/>
+  <testcase name="replayAndConflictSurviveRoundTripAndFirstMilestoneUsesActualDate()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.001"/>
+  <testcase name="developingPresetDoesNotRequireRefoundingExistingGuilds()" classname="com.huntersandgates.history.WorldChronicleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

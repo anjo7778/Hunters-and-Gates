@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "scope": "local_monarch_plague_brood_diagnostic_not_acceptance",
+  "status": "optional_cast_reservation_verified_full_native_prefix_failed",
+  "ci_receipt": false,
+  "executed_candidate_commit": "88df2fd0dd924f47843d4cf68d815dba28bd9403",
+  "executed_candidate_tree": "f20a951b064ef48eeef48f2ff2d5db1a4782a3d0",
+  "prior_published_head": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+  "branch": "diagnostic/monarch-void-pursuit-viability-20261207",
+  "pull_request": "https://github.com/anjo7778/Hunters-and-Gates/pull/318",
+  "compilation": {
+    "main": "passed",
+    "jvm_tests": "passed",
+    "game_tests": "passed"
+  },
+  "jvm": {
+    "suites": 19,
+    "tests": 104,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_prefix": {
+    "executed": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "colony_verified": true,
+    "brood_payment_observed": false,
+    "brood_join_observed": false,
+    "brood_hit_observed": false,
+    "partial_authority_earned": false,
+    "complete_authority_earned": false
+  },
+  "runs": [
+    {
+      "stage": "native-plague-brood-trace",
+      "source_commit": "667ce381b2985a9e4e8ede78851f62514f63edc4",
+      "source_tree": "83ff0711c8c11db6d68e8ff906cc1c1220ea8a7a",
+      "dirty_source": "",
+      "source_commit_after": "667ce381b2985a9e4e8ede78851f62514f63edc4",
+      "dirty_source_after": "",
+      "exit_code": 1,
+      "fresh_native_output_observed": false,
+      "retained_file_count": 0,
+      "collection_errors": [],
+      "launch_sha256": "60b969501c6609bf6f6260eaecb189195444c782603e77c6116b56aa790f4ec9"
+    },
+    {
+      "stage": "native-plague-brood-trace-fixed",
+      "source_commit": "f9c9af271ceb448df492a98eacaa985795364e3e",
+      "source_tree": "55ba6855bd6c1663ead7184ccf8af67af8755e61",
+      "dirty_source": "",
+      "source_commit_after": "f9c9af271ceb448df492a98eacaa985795364e3e",
+      "dirty_source_after": "",
+      "exit_code": 1,
+      "fresh_native_output_observed": true,
+      "retained_file_count": 13,
+      "collection_errors": [],
+      "launch_sha256": "6250b105fcb6ffc873293151192cc4dba6d80654d1b2ce5948a88a4379bed0b1",
+      "summary_sha256": "fa5e9fc2d194d931d9fe1b927156ce648103f45a26c83099f258b6278cc0baf7",
+      "native_cases": 1,
+      "native_failures": 1,
+      "native_nbt_sha256": "84c80c4ef0062126850099d4f7a13cc5bccb421a65d0c1bc86a270972b5a0512",
+      "observed_custom_payments": [
+        {
+          "ability": "monarch_plague_domain",
+          "event": "7d595d26-c69a-4ebb-aa64-0d33ad56cb55",
+          "paid_fatigue": 21,
+          "native_tick": 143,
+          "world_tick": 143,
+          "body": "8affadb5-ec59-4e2b-8dad-d747195e2eea"
+        },
+        {
+          "ability": "monarch_plague_manifestation",
+          "event": "4d7d0fcb-330a-4ca8-9b43-cef2b89294a0",
+          "paid_fatigue": 21,
+          "native_tick": 195,
+          "world_tick": 195,
+          "body": "8affadb5-ec59-4e2b-8dad-d747195e2eea"
+        }
+      ],
+      "partial_attempts": [
+        {
+          "id": "f95eb13d-de4c-493a-a4fa-657983beed41",
+          "holder": "NATIVE_HUNTER:7cd6e3dd-2e6f-40ba-af90-879facc7c6ec",
+          "monarch": "plague",
+          "stage": "PARTIAL",
+          "status": "ABANDONED",
+          "started_at": 118,
+          "ended_at": 417,
+          "facts": [
+            {
+              "event": "a84140d9-6509-384c-9ebd-f4800bdfe26b",
+              "objective": "authority_paid_fatigue/monarch_plague_domain",
+              "encounter": "508a8477-029e-4a0b-991c-8d9b66829f85",
+              "target": "8affadb5-ec59-4e2b-8dad-d747195e2eea",
+              "native_cast": "7d595d26-c69a-4ebb-aa64-0d33ad56cb55",
+              "tick": 143
+            },
+            {
+              "event": "f95eb13d-de4c-493a-a4fa-657983beed41",
+              "objective": "authority_plague_partial/expedition_infection_v2",
+              "encounter": "508a8477-029e-4a0b-991c-8d9b66829f85",
+              "target": "8affadb5-ec59-4e2b-8dad-d747195e2eea",
+              "native_cast": null,
+              "tick": 118
+            },
+            {
+              "event": "29186ee2-ecbc-48f1-8efb-01cfe30cd221",
+              "objective": "authority_plague_partial/colony_takes_hold_infection_v2",
+              "encounter": "508a8477-029e-4a0b-991c-8d9b66829f85",
+              "target": "13b44c4f-161c-47f8-8915-1c166377c897",
+              "native_cast": "7d595d26-c69a-4ebb-aa64-0d33ad56cb55",
+              "tick": 200
+            }
+          ],
+          "qualifying_events": []
+        }
+      ],
+      "progress": [
+        {
+          "holder": "NATIVE_HUNTER:7cd6e3dd-2e6f-40ba-af90-879facc7c6ec",
+          "monarch": "plague",
+          "attunement": "e96f72df-9e1b-446e-b80a-b94706d34fb7",
+          "partial": null,
+          "complete": null
+        }
+      ]
+    },
+    {
+      "stage": "native-plague-brood-budget",
+      "source_commit": "88df2fd0dd924f47843d4cf68d815dba28bd9403",
+      "source_tree": "f20a951b064ef48eeef48f2ff2d5db1a4782a3d0",
+      "dirty_source": "",
+      "source_commit_after": "88df2fd0dd924f47843d4cf68d815dba28bd9403",
+      "dirty_source_after": "",
+      "exit_code": 1,
+      "fresh_native_output_observed": true,
+      "retained_file_count": 32,
+      "collection_errors": [],
+      "launch_sha256": "3120ccbe1e6427160ec353cf20c92b4ecca357f3754e29230d10317f8d109443",
+      "summary_sha256": "9b437e8b018a00279fc57e367b30f74b3059dcb000329bc960fe2a016df20629",
+      "native_cases": 1,
+      "native_failures": 1,
+      "native_nbt_sha256": "dd68d8f742e8d7668900ab2ba57bfc05eee16e63fe3e3345a939d04d99e15605",
+      "observed_custom_payments": [
+        {
+          "ability": "poison_1",
+          "event": "fa107595-8547-46eb-ad2d-9a01016c51bf",
+          "paid_fatigue": 12,
+          "native_tick": 163,
+          "world_tick": 163,
+          "body": "d315917d-f20a-4f2f-aee5-7c44581fa099"
+        },
+        {
+          "ability": "monarch_plague_domain",
+          "event": "1a98204c-dc4c-405b-8e94-3da9c566305c",
+          "paid_fatigue": 21,
+          "native_tick": 240,
+          "world_tick": 240,
+          "body": "d315917d-f20a-4f2f-aee5-7c44581fa099"
+        }
+      ],
+      "partial_attempts": [
+        {
+          "id": "8d4e37b8-f53f-44cd-90c0-11bb10fd3162",
+          "holder": "NATIVE_HUNTER:78c1a22e-c20c-40e3-90c1-9fe6037b683e",
+          "monarch": "plague",
+          "stage": "PARTIAL",
+          "status": "ABANDONED",
+          "started_at": 116,
+          "ended_at": 451,
+          "facts": [
+            {
+              "event": "8d4e37b8-f53f-44cd-90c0-11bb10fd3162",
+              "objective": "authority_plague_partial/expedition_infection_v2",
+              "encounter": "454c50e8-9d56-4407-9733-5dbb692e4fa7",
+              "target": "d315917d-f20a-4f2f-aee5-7c44581fa099",
+              "native_cast": null,
+              "tick": 116
+            },
+            {
+              "event": "938cc124-d7f8-3541-9630-0440ec221bc6",
+              "objective": "authority_paid_fatigue/monarch_plague_domain",
+              "encounter": "454c50e8-9d56-4407-9733-5dbb692e4fa7",
+              "target": "d315917d-f20a-4f2f-aee5-7c44581fa099",
+              "native_cast": "1a98204c-dc4c-405b-8e94-3da9c566305c",
+              "tick": 240
+            },
+            {
+              "event": "efa09a7c-291a-4b06-9c11-22ded712bf2c",
+              "objective": "authority_plague_partial/colony_takes_hold_infection_v2",
+              "encounter": "454c50e8-9d56-4407-9733-5dbb692e4fa7",
+              "target": "69cea85d-4e22-4f22-8e87-c5627e6bcd0d",
+              "native_cast": "1a98204c-dc4c-405b-8e94-3da9c566305c",
+              "tick": 240
+            }
+          ],
+          "qualifying_events": []
+        }
+      ],
+      "progress": [
+        {
+          "holder": "NATIVE_HUNTER:78c1a22e-c20c-40e3-90c1-9fe6037b683e",
+          "monarch": "plague",
+          "attunement": "c88ec656-698d-414b-9abc-563f096c80a3",
+          "partial": null,
+          "complete": null
+        }
+      ]
+    }
+  ],
+  "runtime_profile": "pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+  "limits": [
+    "Fresh baseline and candidate use distinct actors and encounters; no paired causal effect is claimed.",
+    "Reservation protects one next paid action against optional custom spending; native class decisions, alternation and movement fatigue remain unchanged.",
+    "No Brood payment or physical action occurred, so summon targeting, reach and minimum damage remain unverified.",
+    "No merge, release, installed-pack activation or user-save change occurred."
+  ]
+}

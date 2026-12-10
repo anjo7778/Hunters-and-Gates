@@ -37,6 +37,29 @@ import net.solocraft.network.SololevelingModVariables;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyCombatGameTests {
+    @GameTest(template="formation_arena",timeoutTicks=40)
+    public static void redundantTauntReservationPreservesThreatAndWoundedTankSupport(GameTestHelper helper){
+        try(var fixture=fixture(helper,PowerFamily.SANS)){
+            var hunter=fixture.hunter();var enemy=fixture.target();hunter.setHealth(hunter.getMaxHealth());
+            enemy.setTarget(hunter);
+            hunter.removeEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A tank without the native protective effect keeps its taunt support priority");
+            hunter.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,200,0));
+            helper.assertTrue(!NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A healthy tank already holding its only active threat may reserve its next paid action");
+            enemy.setTarget(fixture.observer().player);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A native threat aimed away from the tank retains taunt priority");
+            enemy.setTarget(hunter);hunter.setHealth(hunter.getMaxHealth()*.5f);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "A wounded tank retains its native support priority");
+            hunter.setHealth(hunter.getMaxHealth());enemy.setTarget(null);
+            helper.assertTrue(NativeSocietyPowerBridge.nativeTauntProtectsParty(hunter),
+                    "Unknown native threat intent keeps the original taunt decision");
+        }
+        helper.succeed();
+    }
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void nativeDecisionCastsWithoutPlayerManaAndChargesFatigueOnce(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
@@ -145,6 +168,98 @@ public final class NativeSocietyCombatGameTests {
             helper.assertTrue(state.equals(NativePowerStorage.state(hunter).orElseThrow())
                             && fixture.profile().combatFatigue == 0 && constructs(hunter).isEmpty(),
                     "All excluded states preserve resources and pending deadlines");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeSkillsRespectAuthenticatedAlliedSummons(GameTestHelper helper) throws Exception {
+        try (var owner = new ManagedFamilyFixture(helper, PowerFamily.fromId("poison").orElseThrow());
+             var ally = fixture(helper, PowerFamily.SANS);
+             var enemy = fixture(helper, PowerFamily.SANS)) {
+            var ability = PowerCatalog.get().abilities().get(com.huntersandgates.monarch.MonarchTechniques.PLAGUE_BROOD);
+            helper.assertTrue(owner.prepareForAbility(ability) && PowerEngine.castNpc(owner.hunter, ability),
+                    "A genuine native payment admits the original managed Brood bodies");
+            var bodies = PowerRuntime.liveOwnedSummons(owner.hunter);
+            helper.assertTrue(!bodies.isEmpty(), "The paid Brood has a live authenticated runtime body");
+            var body = bodies.getFirst();
+            UUID group = UUID.randomUUID();
+            ((SocietyHunterProfile) owner.profile).presenceGroupId = group;
+            ally.profile().presenceGroupId = group;
+            enemy.profile().presenceGroupId = UUID.randomUUID();
+            helper.assertTrue(NativeSocietyPowerBridge.allied(ally.hunter(), owner.hunter)
+                            && !NativeSocietyPowerBridge.allied(enemy.hunter(), owner.hunter),
+                    "Native group membership distinguishes a real ally from an unrelated Hunter");
+            var damage = HunterCombatAIManager.class.getDeclaredMethod("dealDamage", HunterEntity.class,
+                    net.minecraft.world.entity.LivingEntity.class, SocietyHunterProfile.class,
+                    com.nexshey.huntersociety.combat.HunterSkillLibrary.Skill.class, double.class);
+            damage.setAccessible(true);
+            var skill = com.nexshey.huntersociety.combat.HunterSkillLibrary.skillsFor(ally.profile()).stream()
+                    .filter(s -> switch (s.kind()) {
+                        case STRIKE, HEAVY_STRIKE, DASH_STRIKE, RANGED, AOE, CONTROL, ULTIMATE -> true;
+                        default -> false;
+                    }).findFirst().orElseThrow();
+            float health = body.getHealth();
+            var purity = Class.forName("fr.saruki.slrdungeons.dungeon.DungeonPurityHandler")
+                    .getDeclaredMethod("trespasser", net.minecraft.world.entity.monster.Monster.class);
+            purity.setAccessible(true);
+            helper.assertTrue(PowerRuntime.isLiveOwnedSummon(body) && Boolean.FALSE.equals(purity.invoke(null,body)),
+                    "The real dungeon purity predicate retains the authenticated paid Brood body");
+            helper.assertTrue(!com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(ally.hunter(), body),
+                    "Native targeting excludes a real allied paid summon");
+            damage.invoke(null, ally.hunter(), body, ally.profile(), skill, 1.0);
+            helper.assertTrue(body.isAlive() && body.getHealth() == health,
+                    "The original transformed native damage boundary preserves its ally's summon");
+            var forged = helper.spawnWithNoFreeWill(EntityType.CAVE_SPIDER, new BlockPos(5, 2, 5));
+            try {
+                forged.getPersistentData().merge(body.getPersistentData().copy());
+                helper.assertTrue(!PowerRuntime.isLiveOwnedSummon(forged) && Boolean.TRUE.equals(purity.invoke(null,forged)),
+                        "The original purity policy still removes a vanilla intruder with copied summon tags");
+                helper.assertTrue(!NativeSocietyPowerBridge.alliedOwnedSummon(ally.hunter(), forged)
+                                && com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(ally.hunter(), forged),
+                        "Copied tags cannot manufacture ownership or native friendly-fire protection");
+                float before = forged.getHealth();
+                damage.invoke(null, ally.hunter(), forged, ally.profile(), skill, 1.0);
+                helper.assertTrue(forged.isRemoved() || forged.getHealth() < before,
+                        "The same real native damage method still harms the unauthenticated hostile control");
+            } finally { forged.discard(); }
+            helper.assertTrue(com.nexshey.huntersociety.combat.HunterThreatRules.isHostile(enemy.hunter(), body),
+                    "An enemy Hunter retains native hostility to the paid summon");
+            damage.invoke(null, enemy.hunter(), body, enemy.profile(), skill, 1.0);
+            helper.assertTrue(body.isRemoved() || body.getHealth() < health,
+                    "Authenticated ownership does not prevent enemy damage");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void ordinaryCustomActionsStillYieldToNativeSkills(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
+            var hunter = fixture.hunter();
+            long now = helper.getLevel().getServer().overworld().getGameTime();
+            var original = NativePowerStorage.state(hunter).orElseThrow();
+            // Isolate the extra alternation turn after the real global gate
+            // has opened. This actor has no Authority trial or trial preference.
+            var ready = new NativePowerState(original.hunterId(), original.familyId(), now,
+                    Map.of(), original.earnedMastery(), original.portfolio());
+            NativePowerStorage.setState(hunter, ready);
+            hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
+            hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "huntersgates:bone_barrage");
+            long used = fixture.profile().combatSkillsUsed;
+            int fatigue = fixture.profile().combatFatigue;
+            helper.assertTrue(ready.ready("bone_barrage", now)
+                            && com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter).preferredAbility().isEmpty(),
+                    "The ordinary fixture is otherwise ready and has no active paid trial objective");
+            helper.assertTrue(!NativeSocietyPowerBridge.tickCombat(hunter)
+                            && ready.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && fixture.profile().combatFatigue == fatigue
+                            && fixture.profile().combatSkillsUsed == used && constructs(hunter).isEmpty(),
+                    "Ordinary ready custom abilities still yield without effects or resource changes");
+            hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "native_skill");
+            helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter)
+                            && fixture.profile().combatSkillsUsed == used + 1
+                            && fixture.profile().combatFatigue > fatigue && constructs(hunter).size() == 3,
+                    "After a native turn, the same ordinary planner pays and executes its available custom action");
         }
         helper.succeed();
     }
@@ -379,6 +494,15 @@ public final class NativeSocietyCombatGameTests {
     }
 
     static Fixture fixture(GameTestHelper helper, PowerFamily family) {
+        return fixture(helper,family,"E");
+    }
+    static Fixture fixture(GameTestHelper helper, PowerFamily family,String nativeRank) {
+        return fixture(helper,family,nativeRank,"Fighter");
+    }
+    static Fixture fixture(GameTestHelper helper, PowerFamily family,String nativeRank,String nativeRole) {
+        return fixture(helper,family,nativeRank,nativeRole,UUID.randomUUID());
+    }
+    static Fixture fixture(GameTestHelper helper, PowerFamily family,String nativeRank,String nativeRole,UUID characterId) {
         var server = helper.getLevel().getServer();
         NpcGuildBootstrap.ensureNpcGuildsNow(server);
         var data = HunterSocietySavedData.get(server.overworld());
@@ -386,11 +510,11 @@ public final class NativeSocietyCombatGameTests {
         helper.assertTrue(NpcGuildBootstrap.isComplete(server) && data.isWorldAgeInitialized(),
                 "Native initialization completes before character enrollment");
         NativeSocietyGrowthBridge.start(server);
-        var profile = new SocietyHunterProfile(UUID.randomUUID(), null, "HG combat fixture", "E", "Fighter");
+        var profile = new SocietyHunterProfile(characterId, null, "HG combat fixture", nativeRank, nativeRole);
         profile.level = 1;
         profile.potential = 50;
-        profile.awakeningPower = 100;
-        profile.powerCeiling = 200;
+        if(nativeRank.equals("E")){profile.awakeningPower = 100;profile.powerCeiling = 200;}
+        else HunterProgressionRules.ensureAwakeningPowerModel(profile);
         HunterProgressionRules.recalculatePower(profile);
         data.putHunterProfile(profile);
         NativeSocietyGrowthBridge.tick(server);

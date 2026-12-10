@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.bestiary.SlimeRigTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:40:41.630Z" hostname="BROWNIE" time="0.09">
+  <properties/>
+  <testcase name="originalTopologyAndAllFiveAnimationsRemainRenderable()" classname="com.huntersandgates.bestiary.SlimeRigTest" time="0.077"/>
+  <testcase name="timingLoopsAndClampsWithoutInventingNewFrames()" classname="com.huntersandgates.bestiary.SlimeRigTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

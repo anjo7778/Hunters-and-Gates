@@ -333,7 +333,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             spawnProvenance=NpcNativeSpawnProvenanceObservation.open(dungeon,runId);
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
             for(int i=0;i<8;i++){
-                var p=new SocietyHunterProfile(UUID.randomUUID(),null,"Native Aegis party "+i,"S","Fighter");
+                var p=prerequisiteProfile(i);
                 p.markIndependent();p.level=HunterProgressionRules.naturalMaxLevel(p.rank);p.potential=100;
                 HunterProgressionRules.ensureAwakeningPowerModel(p);HunterProgressionRules.recalculatePower(p);
                 p.marketGold=100_000;p.greed=20;p.aggression=0;
@@ -364,7 +364,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingIncomingDamageEvent.class,helperSurvivalControl);
             helperRemovalObserver=event->{
-                if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
+                if(nativeHelpers.contains(event.getEntity()))LogUtils.getLogger().info(
+                    "HG_NPC_ORIGINAL_HELPER_REMOVED body={} reason={} chosen={} {} caller={}",
+                    event.getEntity().getStringUUID(),event.getEntity().getRemovalReason(),event.getEntity()==raidBody,status(),
                     StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,helperRemovalObserver);
@@ -377,6 +379,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,
                 net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class,altarDefenseDamageObserver);
+        }
+        SocietyHunterProfile prerequisiteProfile(int index){
+            return new SocietyHunterProfile(UUID.randomUUID(),null,"Native Aegis party "+index,"S","Fighter");
         }
         @Override void confirmEntry(){
             GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"public_team");
@@ -409,7 +414,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 originalEntryChunks.add(body.chunkPosition().toLong());
                 body.setInvulnerable(true); // Controlled helper survival, never boss state or damage.
             }
-            helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking");
+            var admittedProfiles=originalHelpers.entrySet().stream().map(entry->java.util.Map.of(
+                    "profile",entry.getValue().profile().hunterId.toString(),"body",entry.getKey().getStringUUID(),
+                    "native_class",entry.getValue().profile().hunterClass,
+                    "canonical_saved_owner",civic.data.getHunterProfile(entry.getValue().profile().hunterId)==entry.getValue().profile())).toList();
+            try{Files.writeString(Path.of("npc-original-admission-roster.json"),new GsonBuilder().setPrettyPrinting().create().toJson(admittedProfiles));}
+            catch(java.io.IOException failure){throw new IllegalStateException("Could not retain the actual native admission roster",failure);}
+            helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking: admitted_profiles="
+                    +originalHelpers.values().stream().map(value->value.profile().hunterId.toString()).sorted().toList());
             helper.assertTrue(originalEntryChunks.size()<=4,"The native radius-bounded helper entry occupies at most four pinned chunks");
             for(var body:nativeHelpers)if(body!=raidBody)body.setNoAi(true);
             companionsPausedForBoss=nativeHelpers.stream().filter(body->body!=raidBody).allMatch(HunterEntity::isNoAi);

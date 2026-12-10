@@ -1,22 +1,22 @@
-name: Isolated native Void pursuit handoff diagnostic
+name: Monarch solo boundaries and recovery
 on:
   push:
-    branches: ['diagnostic/monarch-void-native-target-attribution-20261207']
+    branches: ['diagnostic/monarch-void-native-target-attribution-20261207', 'diagnostic/monarch-void-pursuit-viability-20261207']
     paths:
       - 'addon/**'
-      - 'tools/verify_monarch_void_pursuit.py'
-      - 'tests/test_verify_monarch_void_pursuit.py'
+      - 'tools/*monarch*.py'
+      - 'tests/*monarch*.py'
       - '.github/workflows/monarch-void-pursuit-diagnostic.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: monarch-void-pursuit-diagnostic
-  cancel-in-progress: true
+  group: monarch-solo-boundaries-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  void-pursuit:
+  native-boundaries:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -28,54 +28,153 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Verify the independent receipt validator
-        run: python -m unittest discover -s tests -p test_verify_monarch_void_pursuit.py -v
-      - name: Prepare exact pinned full runtime
+      - name: Prepare the exact pinned full runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise controlled native Void pursuit handoff
+      - name: Run JVM regression and compile the actual client test
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 22m ./gradlew --no-daemon -PfullPackRuntime=true -PmonarchNpcVoidPursuit=true :runMonarchNpcTrialPrefixGameTest
-      - name: Require exact checkout, fresh native report and bounded handoff receipt
-        run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python tools/verify_monarch_void_pursuit.py addon/build/gametest-monarch-npc-void-pursuit
-      - name: Retain bounded diagnostic evidence
-        if: always()
+        run: ./gradlew --no-daemon -PfullPackRuntime=true compileClientTestJava test
+      - name: Exercise actual native ownership, privacy, equipment and personal return controls
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 22m ./gradlew --no-daemon -PfullPackRuntime=true
+          '-PgameTestFilter=^(?:allSevenGenericPlayerTrialsAdmitOnlyTheirOriginalPlayerAndPreserveResources|nativeJobTrialRejectsPartyDamageAndForgedAttemptOwnership|actualCandidateDeathClosesItsPersonalReservationWithoutAwardOrReplacement|originalOwnedArmorAndWeaponKeepTheirWearAcrossActualSoloReturns|copiedSummonerTagsCannotBringACompanionIntoAPersonalTrial|foreignAttackCannotDamageAnOriginalTrialGuardOrGrantAuthority|anUnsafeOriginalReturnPointUsesSupportedWorldSpawnWithoutGrantingPower|actualPersonalJournalRoundTripsAndPreservesMalformedOriginals|personalTrialOpensItsOwnNativeInstanceAndReturnsWithoutCompanions|npcPersonalTrialTransfersItsCanonicalBodyAndPreventsASecondHomePresence|learnedJudgmentAidsActualWoundedAllyFromSharedVerdictReserve|paidJudgmentEarnsAidResearchButCannotAidWithoutCertificate|actualHunterDeathRetainsOneEstateItemAndNoPhysicalDuplicate|purchasedNativeArmorUsesIndependentExactSlotLease|reviewedNpcArmorPreferenceUsesActualNativeSlotsAndStoredOwnership|eligibleHostileSelectionSurvivesCrowdedNearestLimit|everyPlayerMonarchConcealsRevealsAndRetainsLocalWitnesses|disclosureReloadRetainsChoicesAndRejectsMalformedPrivateData|loadedLegacyMonarchNameplateIsScrubbedBeforePublicTracking|everyNpcMonarchCanChooseDisclosureWithoutChangingItsEarnedPower|nativeDecisionCastsWithoutPlayerManaAndChargesFatigueOnce|failedFamilyRangeAndExhaustionChecksDoNotCharge|nativeNeutralityProtectsPlayersHuntersAndPassiveBystanders|redundantTauntReservationPreservesThreatAndWoundedTankSupport|healthyNativeSupportReservesTrialCostButWoundedDefenseWins|allNinePermanentNpcDeathsReopenOnlyTheirSlotsAndSuccessorsStartFresh|unloadingOrQuarantinedDeathCannotReleaseAnNpcMonarchClaim|actualPlayerDeathAndRespawnKeepOriginalMonarchClaimAndAttunement|woundedOriginalNpcFollowsNativeRetreatWithoutAwardOrResourceReset|attunedNpcSpendsOnlyItsOriginalHealingPendantBeforeAnotherPermittedTrial|attunedNpcSpendsOnlyOriginalRecoveryChargesBeforeAnotherPermittedTrial|originalGuardianWoundsWearOwnedNpcArmorAndReturnPreservesIt)$'
+          :runGameTestServer
+      - name: Require the exact executed native controls
         run: |
           python - <<'PY'
-          import hashlib, json, os, sys
+          import xml.etree.ElementTree as E
           from pathlib import Path
-          sys.path.insert(0, 'tools')
-          from compatibility import scrub
-          source = Path('addon/build/gametest-monarch-npc-void-pursuit')
-          output = Path('test-results/monarch-void-pursuit-diagnostic')
-          output.mkdir(parents=True, exist_ok=True)
-          limits = {'gametest-results.xml': 2*1024*1024, 'fresh-world.marker': 128,
-                    'monarch-npc-void-pursuit-evidence.json': 2*1024*1024,
-                    'monarch-npc-trial-prefix-source.json': 32*1024*1024,
-                    'logs/latest.log': 2*1024*1024}
-          retained = {}
-          for name, limit in limits.items():
-              path = source / name
-              if not path.is_file() or path.is_symlink() or not 0 < path.stat().st_size <= limit:
-                  continue
-              data = path.read_bytes()
-              if name.endswith('.log'):
-                  data = scrub(data.decode('utf-8', errors='replace')).encode()
-              if len(data) > limit:
-                  continue
-              target = output / name
-              target.parent.mkdir(parents=True, exist_ok=True)
-              target.write_bytes(data)
-              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
-          (output / 'retention.json').write_text(json.dumps({
-              'scope': 'controlled_void_handoff_diagnostic_only',
-              'source_commit': os.environ['GITHUB_SHA'],
-              'retained': retained}, indent=2))
+          expected={'allninepermanentnpcdeathsreopenonlytheirslotsandsuccessorsstartfresh', 'unloadingorquarantineddeathcannotreleaseannpcmonarchclaim', 'actualplayerdeathandrespawnkeeporiginalmonarchclaimandattunement', 'woundedoriginalnpcfollowsnativeretreatwithoutawardorresourcereset', 'attunednpcspendsonlyitsoriginalhealingpendantbeforeanotherpermittedtrial', 'attunednpcspendsonlyoriginalrecoverychargesbeforeanotherpermittedtrial','healthynativesupportreservestrialcostbutwoundeddefensewins','originalguardianwoundswearownednpcarmorandreturnpreservesit','actualhunterdeathretainsoneestateitemandnophysicalduplicate', 'allsevengenericplayertrialsadmitonlytheiroriginalplayerandpreserveresources', 'failedfamilyrangeandexhaustionchecksdonotcharge', 'everyplayermonarchconcealsrevealsandretainslocalwitnesses', 'actualpersonaljournalroundtripsandpreservesmalformedoriginals', 'foreignattackcannotdamageanoriginaltrialguardorgrantauthority', 'paidjudgmentearnsaidresearchbutcannotaidwithoutcertificate', 'anunsafeoriginalreturnpointusessupportedworldspawnwithoutgrantingpower', 'purchasednativearmorusesindependentexactslotlease', 'redundanttauntreservationpreservesthreatandwoundedtanksupport', 'personaltrialopensitsownnativeinstanceandreturnswithoutcompanions', 'npcpersonaltrialtransfersitscanonicalbodyandpreventsasecondhomepresence', 'eligiblehostileselectionsurvivescrowdednearestlimit', 'nativedecisioncastswithoutplayermanaandchargesfatigueonce', 'nativejobtrialrejectspartydamageandforgedattemptownership', 'actualcandidatedeathclosesitspersonalreservationwithoutawardorreplacement', 'loadedlegacymonarchnameplateisscrubbedbeforepublictracking', 'disclosurereloadretainschoicesandrejectsmalformedprivatedata', 'learnedjudgmentaidsactualwoundedallyfromsharedverdictreserve', 'everynpcmonarchcanchoosedisclosurewithoutchangingitsearnedpower', 'nativeneutralityprotectsplayershuntersandpassivebystanders', 'copiedsummonertagscannotbringacompanionintoapersonaltrial', 'reviewednpcarmorpreferenceusesactualnativeslotsandstoredownership', 'originalownedarmorandweaponkeeptheirwearacrossactualsoloreturns'}
+          report=E.parse(Path('addon/build/gametest-world/gametest-results.xml'))
+          names=[c.get('name') for c in report.iter('testcase')]
+          assert len(names)==len(expected) and set(names)==expected
+          assert not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled'))
+          print('Verified exact native boundary cases:',len(names))
+          PY
+      - name: Run evidence verifier rejection tests, including actual Linux symlinks
+        run: PYTHONPATH=tools python -m unittest discover -s tests -p '*monarch*.py' -v
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: monarch-native-boundaries
+          path: |
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+            addon/build/test-results/test/
+          retention-days: 7
+  society-absence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the exact pinned full runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run the full Society-absent native suite in its fresh world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 22m ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer
+      - name: Require all registered compatibility cases and new common player controls
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as E
+          from collections import Counter
+          report=E.parse('addon/build/gametest-without-society/gametest-results.xml')
+          names=[c.get('name') for c in report.iter('testcase')]
+          # Native XML uses the template as classname and loses the owning
+          # family class. Eleven separately registered family journeys therefore
+          # share two method labels. Reject every other repeated label, and
+          # require all eleven original family cases rather than deduplicating.
+          counts=Counter(names)
+          expected_repeats={'allsixstagesareearnedthroughauthorednativeoutcomes':8,
+              'allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows':3}
+          assert len(names)>=633 and {name:n for name,n in counts.items() if n>1}==expected_repeats
+          assert {'allsevengenericplayertrialsadmitonlytheiroriginalplayerandpreserveresources','nativejobtrialrejectspartydamageandforgedattemptownership'}<=set(names)
+          assert not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled'))
+          print('Verified full Society-absent native cases:',len(names))
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: monarch-void-pursuit-diagnostic
-          path: test-results/monarch-void-pursuit-diagnostic/
+          name: monarch-society-absent
+          path: |
+            addon/build/gametest-without-society/gametest-results.xml
+            addon/build/gametest-without-society/logs/latest.log
+          retention-days: 7
+  actual-process-restart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the exact pinned full runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Save an unfinished original trial and deliberately exit the native JVM
+        working-directory: addon
+        run: |
+          mkdir -p ../test-results/monarch-restart
+          set +e
+          timeout --signal=TERM --kill-after=30s 10m ./gradlew --no-daemon -PfullPackRuntime=true -PmonarchSoloRecoveryPhase=prepare '-PgameTestFilter=monarch_solo_recovery_prepare' :runGameTestServer >../test-results/monarch-restart/prepare.log 2>&1
+          outcome=$?
+          set -e
+          test "$outcome" -eq 1
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          log=Path('../test-results/monarch-restart/prepare.log').read_text(errors='replace')
+          assert 'non-zero exit value 64' in log
+          row=json.loads(Path('build/gametest-world/monarch-solo-recovery-prepared.json').read_text())
+          assert row['source']==os.environ['GITHUB_SHA'] and row['expected_process_exit']==64
+          assert row['phase']=='prepare_actual_abrupt_exit'
+          print('Confirmed the opt-in actual native process interruption; this phase is not a passing GameTest')
+          PY
+      - name: Recover the same actual save in a new process and open a fresh personal trial
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 10m ./gradlew --no-daemon -PfullPackRuntime=true -PmonarchSoloRecoveryPhase=verify '-PgameTestFilter=monarch_solo_recovery_verify' :runGameTestServer
+      - name: Verify the exact new-process result without a fabricated award
+        run: |
+          python - <<'PY'
+          import json,os,uuid,xml.etree.ElementTree as E
+          from pathlib import Path
+          root=Path('addon/build/gametest-world')
+          report=E.parse(root/'gametest-results.xml')
+          assert [c.get('name') for c in report.iter('testcase')]==['huntersgates:monarch_solo_recovery_verify']
+          assert not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled'))
+          row=json.loads((root/'monarch-solo-recovery-verified.json').read_text())
+          prepared=json.loads((root/'monarch-solo-recovery-prepared.json').read_text())
+          assert row['source']==os.environ['GITHUB_SHA'] and row['award_granted'] is False
+          assert row['original_instance']!=row['fresh_instance']
+          assert row['original_return_observed'] is True and row['original_return_tick']>=0
+          assert row['original_body']==prepared['body'] and row['holder']==prepared['holder']
+          assert row['original_instance']==prepared['instance']
+          assert str(uuid.UUID(row['fresh_body']))==row['fresh_body']
+          assert row['native_presence_replaced']==(row['fresh_body']!=row['original_body'])
+          print('Verified actual saved NPC recovery, retained disclosure choice and fresh trial ownership')
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: monarch-actual-process-restart
+          path: |
+            test-results/monarch-restart/
+            addon/build/gametest-world/monarch-solo-recovery-*.json
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/latest.log
+            addon/build/gametest-world/world/data/huntersgates_monarch_solo_trials.dat
+            addon/build/gametest-world/world/data/huntersgates_monarch_disclosure.dat
           retention-days: 7

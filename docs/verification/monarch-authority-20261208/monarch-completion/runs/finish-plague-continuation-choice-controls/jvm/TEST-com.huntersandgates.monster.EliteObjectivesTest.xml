@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monster.EliteObjectivesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:49.440Z" hostname="BROWNIE" time="0.047">
+  <properties/>
+  <testcase name="malformedDuplicateForeignAndTruncatedPlanRecordsFailClosed()" classname="com.huntersandgates.monster.EliteObjectivesTest" time="0.029"/>
+  <testcase name="nativeDeathAndCoreCollapseKeepTheirOriginalConservationAndRetirePlans()" classname="com.huntersandgates.monster.EliteObjectivesTest" time="0.005"/>
+  <testcase name="actualOutcomeIsIdempotentAndPerIndividualHistoryIsBounded()" classname="com.huntersandgates.monster.EliteObjectivesTest" time="0.004"/>
+  <testcase name="personalTargetSurvivesLeaseAndCheckpointWithoutChangingCampaignOrPopulation()" classname="com.huntersandgates.monster.EliteObjectivesTest" time="0.002"/>
+  <testcase name="recoveryUsesActualWoundsAndExistingPaidHealingAcrossPhysicalRelease()" classname="com.huntersandgates.monster.EliteObjectivesTest" time="0.001"/>
+  <testcase name="elapsedTimeMissingTargetsAndForeignCallbacksCannotManufactureVictory()" classname="com.huntersandgates.monster.EliteObjectivesTest" time="0.001"/>
+  <testcase name="schemaNineMigrationRetainsEveryExistingOwnerWithoutInventingGoals()" classname="com.huntersandgates.monster.EliteObjectivesTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

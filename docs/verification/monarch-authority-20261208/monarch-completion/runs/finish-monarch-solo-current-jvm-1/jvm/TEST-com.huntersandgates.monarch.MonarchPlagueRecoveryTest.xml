@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchPlagueRecoveryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:44:58.783Z" hostname="BROWNIE" time="0.002">
+  <properties/>
+  <testcase name="clockRollbackOrRestoredCarrierRestartsTheWait()" classname="com.huntersandgates.monarch.MonarchPlagueRecoveryTest" time="0.001"/>
+  <testcase name="historyNeverForgetsOldCarriersToCreateNewRecoveryPrivileges()" classname="com.huntersandgates.monarch.MonarchPlagueRecoveryTest" time="0.0"/>
+  <testcase name="extinctionWaitsAndCannotReusePreviousCarriers()" classname="com.huntersandgates.monarch.MonarchPlagueRecoveryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

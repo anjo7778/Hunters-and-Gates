@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.commerce.MarketListingDetailsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:43.979Z" hostname="BROWNIE" time="0.085">
+  <properties/>
+  <testcase name="ungradedAndMissingDoNotInventMetadata()" classname="com.huntersandgates.society.commerce.MarketListingDetailsTest" time="0.0"/>
+  <testcase name="allGradesRaritiesAndKindsMatchExactly()" classname="com.huntersandgates.society.commerce.MarketListingDetailsTest" time="0.084"/>
+  <testcase name="controlsRemainAvailableAndOtherRowsCannotSpoof()" classname="com.huntersandgates.society.commerce.MarketListingDetailsTest" time="0.001"/>
+  <testcase name="nativeWireBoundsAndActualDurability()" classname="com.huntersandgates.society.commerce.MarketListingDetailsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

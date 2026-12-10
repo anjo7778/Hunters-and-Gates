@@ -1,0 +1,82 @@
+{
+  "source": "b3c68b87352127c5499918908ab6e082680adbff",
+  "exit_code": 1,
+  "scope": "derived-local-observations-not-acceptance",
+  "jvm": {
+    "suites": 0,
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native": {
+    "cases": 17,
+    "failures": [
+      "(540981, -60, 5647016) No value present",
+      "(541081, -60, 5647016) The real paid field infects its selected native enemy before a closer eligible enemy [counter=FOCUSED_SEED tick=981 cast=966 payments=1 seed=hostile-2@980 second=none@-1 infections=1 mage=[0, 1, 0]; full trace=HG_PLAGUE_CAUSAL_TRACE]"
+    ],
+    "errors": 0,
+    "skips": 0
+  },
+  "payments": [],
+  "observation_counts": {},
+  "observations": {},
+  "files": {
+    "gradle.log": {
+      "bytes": 86514,
+      "sha256": "be59da2a09de42d751815eb686c7f7782c0217b359a105744fc71a6023830681"
+    },
+    "launch.json": {
+      "bytes": 1627,
+      "sha256": "e587027b97bc90f71a38277b7977332a0182b39e754b309a65fbfc8aa4a2d2c4"
+    },
+    "native/gametest-results.partial.xml": {
+      "bytes": 2276,
+      "sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e"
+    },
+    "native/gametest-results.xml": {
+      "bytes": 2531,
+      "sha256": "3951748fbf6539c97bef3e816b9682ec821ce9b74ffb48470ae0c520207671a6"
+    },
+    "native/huntersgates_world_powers.dat": {
+      "bytes": 2567,
+      "sha256": "4c7852225ac83b055e448d4cccbe105331a968d2aaa145a0d054d7ece1c69d21"
+    },
+    "native/usernamecache.json": {
+      "bytes": 3712,
+      "sha256": "542bb686914b0cda491f7f94c86cd3523666927df9e7bfabaead2c67c539b47f"
+    },
+    "native/logs/2026-12-08-1.log.gz": {
+      "bytes": 11641,
+      "sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4"
+    },
+    "native/logs/2026-12-08-2.log.gz": {
+      "bytes": 11715,
+      "sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc"
+    },
+    "native/logs/2026-12-08-3.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug-1.log.gz": {
+      "bytes": 11641,
+      "sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4"
+    },
+    "native/logs/debug-2.log.gz": {
+      "bytes": 11715,
+      "sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc"
+    },
+    "native/logs/debug-3.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug.log": {
+      "bytes": 91204,
+      "sha256": "1601295384ee43c78c58fc25a0deac5570a676f09be8243c54047fd6c97aebcf"
+    },
+    "native/logs/latest.log": {
+      "bytes": 91204,
+      "sha256": "1601295384ee43c78c58fc25a0deac5570a676f09be8243c54047fd6c97aebcf"
+    }
+  }
+}

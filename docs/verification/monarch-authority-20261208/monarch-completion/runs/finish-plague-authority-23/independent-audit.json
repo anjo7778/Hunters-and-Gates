@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "scope": "native_npc_partial_authority_with_saved_proof",
+  "source_commit": "b89897a67f8f136ebaf48f80e3f7f6899fe8859f",
+  "fresh_world_run": "ea5f86f6-35bf-41c9-b567-3ed8faf6dbec",
+  "attempt": "cad4d0cb-a316-48d9-ade8-dfe941bfee45",
+  "partial_earned": true,
+  "complete_earned": false,
+  "verified_paid_hostile_continuations": 1,
+  "ordered_paid_outcomes": [
+    {
+      "payment_tick": 401,
+      "planner_receipt": "d0e25fbe-25a9-40dc-8f2a-b6854151aa65",
+      "paid_fatigue": 21,
+      "outcome_tick": 460,
+      "ability": "monarch_plague_domain",
+      "objective": "colony_takes_hold",
+      "native_cast": "d0e25fbe-25a9-40dc-8f2a-b6854151aa65",
+      "target": "f77133f1-c87e-415b-80a2-546feb21a1aa",
+      "event": "a2ba83d6-f75c-4944-a5fc-06ba8679bd6a"
+    },
+    {
+      "payment_tick": 490,
+      "planner_receipt": "949ccb6c-08a1-4dd2-8d1a-653d1db1af4a",
+      "paid_fatigue": 21,
+      "outcome_tick": 501,
+      "ability": "monarch_plague_brood",
+      "objective": "brood_converges",
+      "native_cast": "949ccb6c-08a1-4dd2-8d1a-653d1db1af4a",
+      "target": "f77133f1-c87e-415b-80a2-546feb21a1aa",
+      "event": "a244fb5b-3f90-4529-95a0-b4b0fdb5f333"
+    }
+  ],
+  "actual_brood_damage": 3.959961,
+  "source_manifest": {
+    "source_manifest_sha256": "fc4c498680ebbba00427ea177e783743f3adfd62f290b258a46221c81cfdca0d",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "source_files": 3172,
+    "compiled_files": 3621,
+    "workspace_bytes_verified": true
+  }
+}

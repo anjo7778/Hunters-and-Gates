@@ -1,0 +1,23 @@
+{
+  "source": "cea384083a5a506b5ce124f9aafe766321415be5",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer",
+    "compileClientTestJava"
+  ],
+  "filter": "(?:everyPlayerMonarchConcealsRevealsAndRetainsLocalWitnesses|disclosureReloadRetainsChoicesAndRejectsMalformedPrivateData|everyNpcMonarchCanChooseDisclosureWithoutChangingItsEarnedPower|earnedFrostAscensionFundsWinterAndRetainsPowerAcrossWorldModes|earnedIronAscensionFundsFiniteRebukeAndCleansItsManifestation)",
+  "started": "2026-12-09T03:26:50.168787+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-09T03:28:16.987739+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

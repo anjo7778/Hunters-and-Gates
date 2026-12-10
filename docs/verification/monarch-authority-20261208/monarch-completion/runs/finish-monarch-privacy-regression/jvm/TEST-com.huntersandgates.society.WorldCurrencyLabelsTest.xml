@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.WorldCurrencyLabelsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:33.375Z" hostname="BROWNIE" time="0.005">
+  <properties/>
+  <testcase name="publicLabelsNameCreditsWithoutChangingNativeKeysOrNames()" classname="com.huntersandgates.society.WorldCurrencyLabelsTest" time="0.003"/>
+  <testcase name="creditsPresentationDoesNotRenamePhysicalGoldItems()" classname="com.huntersandgates.society.WorldCurrencyLabelsTest" time="0.001"/>
+  <testcase name="numericNativePaymentFeedbackPreservesGoldItemsAndPrivateNames()" classname="com.huntersandgates.society.WorldCurrencyLabelsTest" time="0.0"/>
+  <testcase name="nativePaymentFeedbackKeepsNamesAndNumbers()" classname="com.huntersandgates.society.WorldCurrencyLabelsTest" time="0.0"/>
+  <testcase name="legacyPresentationPreservesNativeFractionalMoneyAndPublicTemplates()" classname="com.huntersandgates.society.WorldCurrencyLabelsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

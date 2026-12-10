@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.phone.PhoneMapTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:40.904Z" hostname="BROWNIE" time="0.006">
+  <properties/>
+  <testcase name="compassUsesMinecraftNorthAndRealHorizontalDistance()" classname="com.huntersandgates.phone.PhoneMapTest" time="0.002"/>
+  <testcase name="stableDirectoryRejectsDuplicatesAndOutOfRangeSites()" classname="com.huntersandgates.phone.PhoneMapTest" time="0.002"/>
+  <testcase name="projectionKeepsNorthUpAndEqualScale()" classname="com.huntersandgates.phone.PhoneMapTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

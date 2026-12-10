@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.NativeTimetableBoundTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:20:02.878Z" hostname="BROWNIE" time="0.006">
+  <properties/>
+  <testcase name="measuredNativeAirComponentUsesItsOriginalSlotsAndUnextendedFrozenDeadline()" classname="com.huntersandgates.test.NativeTimetableBoundTest" time="0.001"/>
+  <testcase name="rejectsMissingUnorderedNoncyclicAndOversizedComponentInputs()" classname="com.huntersandgates.test.NativeTimetableBoundTest" time="0.004"/>
+  <testcase name="neverWrapsOverflowOrLetsAnUnboundedTimetableExtendTheRun()" classname="com.huntersandgates.test.NativeTimetableBoundTest" time="0.0"/>
+  <testcase name="includesWrapGapResidualCircuitAndOneCompleteFairSidingRotation()" classname="com.huntersandgates.test.NativeTimetableBoundTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

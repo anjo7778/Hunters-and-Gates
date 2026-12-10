@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "original_native_stationary_altar_defense",
+  "source_commit": "b3c68b87352127c5499918908ab6e082680adbff",
+  "fresh_world_run": "4e3d2242-f4e4-4aed-a5cc-a16b749626a0",
+  "full_acceptance": false,
+  "native_combat_tick_limit": 10000,
+  "native_cinematic_wait_ticks": 0,
+  "attempts": 0,
+  "completed_invariant_checks": 0,
+  "native_damage_hits": 0,
+  "native_damage": 0.0,
+  "discovery_encounter_controls": {},
+  "reward_ledger_checks": 0,
+  "native_normal_deaths": 0,
+  "first_native_normal_death": {},
+  "last_native_normal_death": {},
+  "first_attack": {},
+  "last_attack": {}
+}

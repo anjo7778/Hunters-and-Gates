@@ -6,6 +6,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class IronDefenseRulesTest {
+    @Test void inspectingCounterReadinessCannotSpendRenewOrRestoreItsOriginalImpact(){
+        var state=new IronDefenseRules();var aggressor=UUID.randomUUID();var foreign=UUID.randomUUID();
+        assertFalse(state.available(aggressor,10));
+        assertEquals(2,state.prevented(aggressor,10,8));
+        assertFalse(state.available(foreign,11));assertFalse(state.available(aggressor,9));
+        assertTrue(state.available(aggressor,11));assertTrue(state.available(aggressor,11));
+        assertEquals(2,state.consume(aggressor,12));assertFalse(state.available(aggressor,12));
+        assertEquals(1,state.prevented(aggressor,20,4));assertTrue(state.available(aggressor,79));
+        assertFalse(state.available(aggressor,80));assertEquals(0,state.consume(aggressor,80));
+        assertFalse(state.available(aggressor,81));assertEquals(3,state.credited());
+    }
     @Test void onlyNewPreventedHarmCanFundTheSameAggressorsCounter() {
         var state = new IronDefenseRules();
         var first = UUID.randomUUID();

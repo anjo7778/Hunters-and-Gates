@@ -1,0 +1,23 @@
+{
+  "source": "7decf952acd1bccb31aaac2ba43d1d4c8c465013",
+  "diff": "diff --git a/tools/verify_monarch_npc_authority.py b/tools/verify_monarch_npc_authority.py\nindex 32cc0d4..299d28a 100644\n--- a/tools/verify_monarch_npc_authority.py\n+++ b/tools/verify_monarch_npc_authority.py\n@@ -17,10 +17,10 @@ EVIDENCE = 'monarch-npc-plague-authority-evidence.json'\n MANIFEST = 'monarch-npc-trial-prefix-source.json'\n \n \n-def verify_receipt(row: dict, marker: str, source: str) -> list[dict]:\n+def verify_receipt(row: dict, marker: str, source: str, *, expected_test: str = TEST) -> list[dict]:\n     require(type(row.get('schema')) is int and row['schema'] == 1\n             and (row.get('status'),row.get('scope'),row.get('test')) ==\n-            ('pass','native_npc_planner_partial_authority_trial',TEST), 'Wrong NPC Authority receipt')\n+            ('pass','native_npc_planner_partial_authority_trial',expected_test), 'Wrong NPC Authority receipt')\n     require(re.fullmatch(r'[0-9a-f]{40}',source) is not None and row.get('source_commit') == source,\n             'Wrong executed source commit')\n     require(row.get('fresh_world_run') == identity(marker), 'Stale native world receipt')\n",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runMonarchNpcTrialPrefixGameTest",
+    "-PmonarchNpcCompleteTrial=true"
+  ],
+  "filter": "",
+  "started": "2026-12-08T23:10:17.639418+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-08T23:12:22.702439+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-plague-complete",
+  "fresh_native_outputs": true
+}

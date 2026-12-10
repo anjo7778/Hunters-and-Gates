@@ -1,0 +1,408 @@
+{
+  "current": {
+    "status": "implemented_and_locally_verified",
+    "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+    "runtime_source": "9fdca728e409fde6de86d91356f54c61d7526f61",
+    "matrix": {
+      "run": "finish-monarch-solo-matrix-driver-7",
+      "monarchs": 9,
+      "stages_each": 2,
+      "independent_saved_audit": "pass",
+      "altered_evidence_controls": 8
+    },
+    "jvm": {
+      "run": "finish-monarch-solo-final-jvm-1",
+      "tests": 1277,
+      "suites": 281
+    },
+    "native_integration": [
+      {
+        "run": "finish-monarch-solo-final-integration-pass-1",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 56
+      },
+      {
+        "run": "finish-monarch-solo-final-integration-pass-2",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 58
+      },
+      {
+        "run": "finish-monarch-solo-final-integration-pass-3",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 21
+      }
+    ],
+    "without_society": {
+      "run": "finish-monarch-solo-final-without-society-1",
+      "cases": 640,
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+    },
+    "restart": {
+      "prepare": "finish-monarch-solo-final-restart-1-prepare",
+      "verify": "finish-monarch-solo-final-restart-1-verify",
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+    },
+    "client": {
+      "run": "finish-monarch-solo-final-client-2",
+      "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+      "audit": {
+        "status": "pass",
+        "scope": "focused_monarch_gallery",
+        "selected_abilities": 21,
+        "player_native_casts": 19,
+        "npc_native_casts": 2,
+        "verified_ability_frames": 21,
+        "verified_development_frames": 3,
+        "complete_client_acceptance": false,
+        "progression_playthrough": false,
+        "human_visual_acceptance": false
+      }
+    },
+    "publication": "blocked_pending_explicit_user_approval_after_auto_review_rejection",
+    "limitations": [
+      "Prepared finite-equipment progression, not full-game acquisition",
+      "No statistical endgame balance or full-scale army performance claim",
+      "Windows real-symlink validator requires Linux",
+      "No merge, release, installation or user-save edits"
+    ]
+  },
+  "historical_plan": {
+    "objective": "Finish Monarch development against the existing approved roster and completion gates",
+    "status": "active",
+    "publication": {
+      "pr": 318,
+      "branch": "diagnostic/monarch-void-pursuit-viability-20261207",
+      "keep_draft_until_verified": true,
+      "merge_release_or_user_world_activation_authorized": false
+    },
+    "gates": [
+      {
+        "name": "Plague NPC paid sequence plus original boss and saved Partial award",
+        "status": "complete",
+        "latest_run": "finish-plague-complete-28",
+        "independent_audit": "work/finish-plague-complete-28/independent-first-partial-audit.json",
+        "executed_source": "0f7133ed97538a35f22f5d81bb79e39f5ab3784b",
+        "current_source_revalidation": "Saved Partial and exact source/class bytes verified at aeef9da; successors change home recovery and cover activation only. Fresh run27 pending."
+      },
+      {
+        "name": "Plague Complete earning in a later distinct original instance",
+        "status": "in_progress",
+        "latest_run": "finish-plague-complete-30",
+        "remaining": "Actual second Domain payment and infection occurred; fix the fixture lookup from Partial-only keys to the actual Complete objective keys, then verify spread, Brood, Manifestation and original second terminal/save."
+      },
+      {
+        "name": "Current-source Void NPC pursuit, player two-expedition earning and idle expiry",
+        "status": "complete",
+        "runs": [
+          "finish-void-pursuit-current",
+          "finish-void-two-expeditions-current",
+          "finish-void-idle-expiry-current"
+        ],
+        "source": "d6111f69e5c7d995b900e615d309a0504da5d30e"
+      },
+      {
+        "name": "Current-source combined Monarch native integration, all JVM and validator checks",
+        "status": "passed_at_recorded_source",
+        "runner": "work/run_monarch_checks.py",
+        "latest_run": "finish-monarch-native-2",
+        "runs": [
+          "finish-monarch-native-current-1",
+          "finish-monarch-native-current-2",
+          "finish-void-pursuit-current",
+          "finish-monarch-validators-with-tools.log"
+        ],
+        "source": "d6111f69e5c7d995b900e615d309a0504da5d30e"
+      },
+      {
+        "name": "Optional Hunter Society absence compatibility",
+        "status": "passed_at_recorded_source",
+        "runs": [
+          "finish-without-society-current"
+        ],
+        "source": "d6111f69e5c7d995b900e615d309a0504da5d30e"
+      },
+      {
+        "name": "Actual current-source Monarch render evidence",
+        "status": "passed_at_recorded_source",
+        "runs": [
+          "finish-monarch-gallery-current"
+        ],
+        "source": "d6111f69e5c7d995b900e615d309a0504da5d30e"
+      },
+      {
+        "name": "All-nine autonomous Authority earning and equivalent-investment balance",
+        "status": "open",
+        "warning": "Controlled prerequisites and paid-effect tests do not establish these broader gates"
+      },
+      {
+        "name": "Native Mage boss-edge altar overlap",
+        "status": "open",
+        "run": "finish-plague-complete-16",
+        "evidence": "Actual four original altar interaction bodies collapsed to4270.5/98/4119.5 inside the moving original boss at room edge. Bound original ground search and native pick both refused; no attacks or boss movement bypassed."
+      },
+      {
+        "name": "Final source review, accurate evidence, remote checks and PR publication",
+        "status": "open"
+      }
+    ],
+    "current_changes": [
+      "Per-organism Brood first-reach cadence, twenty ticks between accepted strikes",
+      "NPC Brood waits for the real native hurt window before paying; refused contact can retry",
+      "Brood authored base damage now 24, health 64; count/cost/lifetime/cooldown remain finite",
+      "Native room plus registered carved-corridor membership, preserving all other instance and party checks",
+      "Unseeded active NPC trial Domain waits for an original raid carrier",
+      "New isolated full Partial NPC journey with original boss and saved-world readback",
+      "New full-award verifier and 16 synthetic rejection tests",
+      "Brood native collision now crosses supported low steps without bypassing walls",
+      "Planner preserves paid follow-up movement headroom",
+      "Flat controlled route search excludes raised surfaces before choosing its path",
+      "Controlled client falls through real loaded collision; no fabricated grounded flag or flight permission",
+      "Constrained A* checks original-room nodes and actual executable edges, with safe off-center alignment",
+      "Only a healthy, already resistant, self-focused tank with no other party threat may reserve resources against repeat taunts"
+    ],
+    "verified_so_far": [
+      {
+        "run": "finish-brood-cadence-2",
+        "result": "117 JVM plus audited native paid prefix pass; actual Brood damage 2.126709; no Authority award"
+      },
+      {
+        "run": "finish-brood-controls",
+        "result": "18 native controls passed at earlier source 1f4e28ef448dae21fc3d09894b7a6544445b1e57"
+      },
+      {
+        "run": "finish-brood-step-fixed",
+        "result": "One native case passed after baseline zero-bite failure; real carpet crossing and real two-block-wall rejection"
+      },
+      {
+        "run": "finish-monarch-combined-2",
+        "result": "All 1250 JVM tests in 278 suites and client-test compilation passed; no native cases ran because filter exceeded the diagnostic cap"
+      },
+      {
+        "run": "finish-monarch-native-1",
+        "result": "57 exact fresh native cases passed"
+      },
+      {
+        "run": "finish-monarch-validators-portable",
+        "result": "69 Python validator tests completed: 68 passed, one actual symlink control skipped for Windows privilege and still required on Linux"
+      },
+      {
+        "run": "finish-monarch-native-2",
+        "result": "39 exact fresh native cases passed; 96 combined selected native controls at 57341dd"
+      },
+      {
+        "run": "finish-flat-route-control-3",
+        "result": "Exactly one native case passed: supported flat detour around slabs and rejection of closed raised barrier at c8ea193"
+      },
+      {
+        "run": "finish-supported-route-controls-5",
+        "result": "Two exact native cases passed at 24e75fe: flat detours, one-block steps, two-block walls and gaps"
+      },
+      {
+        "run": "finish-taunt-route-controls",
+        "result": "37 proof JVM tests and three exact native controls passed at aee96cc; later taunt protection prerequisite still pending its new native controls"
+      },
+      {
+        "run": "finish-taunt-squad-controls",
+        "result": "35 exact fresh native cases pass at 39d279b, including native healer/tank/defense/escape, Plague counterplay, routes and taunt-reserve support"
+      },
+      {
+        "run": "finish-plague-authority-23",
+        "result": "Exact fresh full native case and independent saved Partial audit pass: Domain paid401 colony460, Brood paid490 hit501 actual3.959961; original native boss90 damage hits, one real death/drop, one paid hostile continuation; 3172 sources and3621 classes verified"
+      },
+      {
+        "run": "finish-plague-complete-7",
+        "result": "1254 JVM/278 suites passed and client-test compilation passed at c164c98; native journey separately failed"
+      },
+      {
+        "run": "finish-brood-block-controls-3",
+        "result": "36 exact native cases passed at c164c98; actual one-block footing and tall-wall refusal"
+      },
+      {
+        "run": "finish-brood-admission-controls-4",
+        "result": "37 exact native cases passed at118ab4a; paid admission contact without extra movement, accepted cadence, support and collision controls"
+      },
+      {
+        "run": "finish-brood-reach-controls",
+        "result": "38 exact native cases passed at1876521; no payment at13 blocks, real payment and damage at10 blocks"
+      },
+      {
+        "run": "finish-continuation-reserve-controls",
+        "result": "43 pure proof JVM tests and38 exact native cases passed at59d5840; future reservation cannot cast early or revive proof"
+      },
+      {
+        "run": "finish-monarch-validators-latest.log",
+        "result": "93 validator tests completed:92 pass,1 Windows symlink privilege skip; Linux rejection still required"
+      },
+      {
+        "run": "finish-plague-complete-17",
+        "result": "Actual saved first Partial independently passes: pairedBrood3.0715332,97 nativecasterhits5512.9368,1 actualdeath/drop. CombinedcaseFAILS atreturn becauseoldcheckexpectedtotalwins1 despitequalification supplied earlierwins. Newcheckrequiresactualdelta1wins/raids/publicsuccess,lossdelta0."
+      },
+      {
+        "run": "finish-monarch-validators-latest.log",
+        "result": "94 verifiercasescompleted:93pass1Windowsactualsymlinkprivilegeskip;16Complete modelcasesincludingactualnativecareer-delta rejection"
+      },
+      {
+        "run": "finish-plague-continuation-choice-controls",
+        "source": "0b6f6f0efd6ec7785f306066b0db8fc7fdb6e7ad",
+        "result": "All1256 rootJVM tests/278 suites,client-testcompile and38 exactfreshnative controls PASS; independentJVMXML count retained"
+      },
+      {
+        "run": "finish-complete-sequence-budget-controls-2",
+        "source": "c30dc7928249c197187834e2455de51e9557d6ac",
+        "result": "46proofJVM tests and38exactfreshnative controls PASS; no earlycasts/sourcefacts; future independent costs across paid same-source spread/sweep"
+      },
+      {
+        "run": "finish-plague-complete-20",
+        "source": "c30dc7928249c197187834e2455de51e9557d6ac",
+        "result": "Saved firstPartial independentPASS:pairedBrood6.034424,95nativecasterboss hits5399.2680168,actualoriginaldeath/drop,3173source/resource+3624compiledfilesbytechecked. Actualnative return/3recoverdays/secondgateopened,combinedCASEFAILatsecondentryguard; noCompleteaward."
+      },
+      {
+        "run": "finish-plague-complete-25",
+        "result": "Independent saved Partial PASS:98 attributed caster boss hits,5569.771217 native damage,paired opening Brood6.321045,one original death/drop,3173 source/resource and3624 compiled files byte checked. Combined case failed because repeated native home materialization replaced an observed body; no replacement accepted."
+      },
+      {
+        "run": "finish-monarch-validators-latest.log",
+        "result": "96 verifier tests completed:95 pass,one Windows symlink privilege skip; Linux workflow expanded to all Monarch validators."
+      },
+      {
+        "run": "finish-plague-complete-27",
+        "result": "Independent first Partial and separate actual return/home-recovery component PASS. All8 original profiles recovered native fatigue to0 in399 real ticks with no reset. Combined case failed second helper reference binding."
+      },
+      {
+        "run": "finish-plague-complete-28",
+        "result": "Saved first Partial independently passes at0f7133e:84 attributed caster boss hits/4774.0896 native damage,paired opening Brood6.034424. Same holder entered second instance after native rest, paid Domain21 at3991 and established actual original infection4000; then abandoned without spread. Fixture wrongly looked up Complete outcomes under Partial keys."
+      }
+    ],
+    "failed_runs_to_retain": [
+      "finish-brood-cadence",
+      "finish-plague-authority-1",
+      "finish-plague-authority-2",
+      "finish-plague-authority-3",
+      "finish-plague-authority-4",
+      "finish-plague-authority-5",
+      "finish-plague-authority-6",
+      "finish-plague-authority-7",
+      "finish-brood-step-baseline",
+      "finish-brood-step-baseline-2",
+      "finish-brood-step-baseline-3",
+      "finish-monarch-combined-1",
+      "finish-monarch-combined-2",
+      "finish-plague-authority-8",
+      "finish-plague-authority-9",
+      "finish-flat-route-control",
+      "finish-flat-route-control-2",
+      "finish-plague-authority-10",
+      "finish-plague-authority-11",
+      "finish-plague-authority-12",
+      "finish-plague-authority-13",
+      "finish-supported-route-controls",
+      "finish-supported-route-controls-2",
+      "finish-supported-route-controls-3",
+      "finish-supported-route-controls-4",
+      "finish-plague-authority-14",
+      "finish-plague-authority-15",
+      "finish-plague-authority-16",
+      "finish-plague-authority-17",
+      "finish-plague-authority-18",
+      "finish-plague-authority-19",
+      "finish-plague-authority-20",
+      "finish-plague-authority-21",
+      "finish-plague-authority-22",
+      "finish-plague-complete-1",
+      "finish-plague-complete-2",
+      "finish-plague-complete-3",
+      "finish-plague-complete-4",
+      "finish-plague-complete-5",
+      "finish-plague-complete-6",
+      "finish-brood-block-baseline",
+      "finish-brood-block-baseline-2",
+      "finish-brood-block-controls",
+      "finish-brood-block-controls-2",
+      "finish-brood-admission-controls",
+      "finish-brood-admission-controls-2",
+      "finish-brood-admission-controls-3",
+      "finish-plague-complete-10",
+      "finish-plague-complete-11",
+      "finish-plague-complete-12",
+      "finish-plague-complete-13",
+      "finish-plague-complete-7",
+      "finish-plague-complete-8",
+      "finish-plague-complete-9",
+      "finish-plague-complete-14",
+      "finish-plague-complete-15",
+      "finish-plague-complete-16",
+      "finish-plague-complete-17",
+      "finish-plague-complete-18",
+      "finish-plague-complete-19",
+      "finish-complete-sequence-budget-controls",
+      "finish-plague-complete-20",
+      "finish-plague-complete-21",
+      "finish-plague-complete-22",
+      "finish-plague-complete-23",
+      "finish-plague-complete-24",
+      "finish-plague-complete-25",
+      "finish-plague-complete-26",
+      "finish-plague-complete-27",
+      "finish-plague-complete-28",
+      "finish-plague-complete-29"
+    ],
+    "rules": [
+      "Do not stop with another diagnostic checkpoint presented as finished development",
+      "Do not weaken native proof or invent outcomes, payments, fragments, boss death or awards",
+      "Do not claim supplied earlier progress as earning during a test",
+      "Keep user informed at meaningful changes and at least every sixty seconds",
+      "Do not spawn subagents"
+    ],
+    "latest_findings": [
+      "Production Brood:24 authored damage,64 health, one-block native footing, own contact LOS, finite220 lifetime/380 cooldown/HIGH actual price",
+      "Paid Brood can contact immediately at an actual admission pose after the completed receipt, without an extra movement step; accepted strikes retain20 ticks",
+      "NPC Brood waits for its actual12-block controller reach, real native hurt availability, and original GodDominion refusal with the exact managed mage damage source",
+      "Future continuation budget reserves the next source before600 ticks but cannot prefer/cast it early; 2400 idle/18000 trial/count30/floor remain unchanged",
+      "Healthy offensive movement uses paired native WALK speed/cost; safe Mage HOLD_DISTANCE can walk with no threat within8; native retreat/dodge/support preserved",
+      "Full Plague fixture now uses a fixed disclosed Mage profile; earlier random Fighter failures retained",
+      "Inherited boss fixture forced repeated NPC melee relocations; after original refusal control, the Mage now retains its own spacing and movement",
+      "Actual native ranged basic attack damages directly through HunterCombatMovementManager.tryBacklineBasicAttack and is now observed alongside original melee/attributed magic",
+      "Two exact original admitted companions are enabled only after ordered goals, with controlled targets and a final pause below30 percent boss health; no resource/cooldown resets",
+      "No current Complete journey has passed. No public source/evidence push, release, merge, installed activation or user-save modification has occurred in this task",
+      "Run14 traced the cover tracking end to PersistentEntitySectionManager.updateChunkStatus with null removal reason, not death/discard. Run15 retains original cover body footprints with a two-block movement margin under the existing16-chunk bound.",
+      "Run15 retained both exact original cover bodies through the entire first fight. Actual Domain481/colony500/Brood533/hit553 plus genuine continuation1228; idle expired around3628 with54 native caster hits/3069 damage and2273 boss health atlate3498. Cover had excluded the boss; run16 allows original native boss targets when nearby adds are absent, keeps strict original caster finisher and final30percent pause.",
+      "Run16 real continuations persisted through4467, but original altar player navigation stalled and idle expired after~6867 withboss3466.8955HP. Last original ray hit the boss before every altar; allfour actual native interaction positions coincided insideboss atroomedge. Run17 restores inherited Fighter prerequisite; original Mage class issue stays open andpassive companion positions/native bossdamage are observed.",
+      "Actual first Partial at2a6f54c verified3173 source/resource files and3624 compiledfiles byte-for-byte; firstoriginalcover3 nativeboss hits170.5032damage withfinalpauseobserved. Complete stillpending.",
+      "Run18 reachedmultiplegenuinecontinuations through9276 butfailed theunchanged10000nativecombat bound withboss3864.7368health. Failed incidentaltransitcastoffers lefttheir targetassigned; ca3c989restoresonlythepriorstillvalidtargetafterafailedcastunlessanativecallbackretargetedelsewhere.",
+      "Run19 failedidle afterboth paidcontinuationBroods were legitimatelykilledbeforetheirfirstqualifyinghit (FourThatWereKept1015,FirstDraft2093/2098);no stageearned. Domaincontinuationpreference now requiresfreshoriginalcarrierinsideauthored7blockradius andactualpositivepayment/infection. All1256+38controls pass at0b6f6f0.",
+      "c30dc79 extendsreservesacrosssame-sourceobservations toallindependentpayments inshortauthoredsequence. Initial46proofchecks hadoneobsoleteassertion expectingnofuturebudgetwhileDestructionawaiteditspaidbreathsweep; replacedwithseparatechecksfornoextraBreathpayment,butreservedfuturetransformation andnoearlycast. Recheck46proof+38native running.",
+      "Currentc94b549 permits only the distinct actual second instance and optionally its completed original predecessor; no unknown instances allowed. Original native dungeon/dimension/participant/gate/deposit guards retained with exact failure details. Firstnative return counters now written passively toJSON before recovery/secondopening.",
+      "Run25 again earned real saved first Partial and completed native return, but strict home-body identity guard caught repeated calls to native materializeNearPlayer replacing an observed canonical body. No replacement or resource reset accepted. Fix only materializes a missing original canonical home presence once, then observes its actual native recovery.",
+      "Run26 retained the unchanged sixteen-chunk guard and failed in transit. Source1af9e1f activates original cover only after actual boss-room arrival, keeping its moving footprint out of transit. No chunk-bound increase.",
+      "4ad4833 reuses each exact actual canonical home presence rather than repeatedly invoking native materializeNearPlayer. Fatigue and cooldown recovery remain native; latest fresh journey27 is pending.",
+      "The public draft remains open; no Complete award or overall completion is claimed. Source/evidence documentation and Linux validator coverage are being prepared for the existing authorized draft PR.",
+      "a7617e5 uses each actual attempt monarch/stage for objective lookup and diagnostic deadlines. Run29 compiled no native world due a diagnostic local-name typo, corrected in a7617e5. Fresh journey30 is pending. No Complete award claimed."
+    ],
+    "current_source": "a7617e5eeaeb86d8d9c111484eee696f89db9f13",
+    "latest_native_status": {
+      "run": "finish-plague-complete-33",
+      "source": "c231933e48dd9f6c49d2ccf39b892a3093ba173b",
+      "first_partial_earned": false,
+      "combined_case": "fail",
+      "complete_earned": false,
+      "failure": "original first boss altar route stalls while protection remains; finite 10000-tick combat bound rejects",
+      "next_work": [
+        "diagnose actual blocked altar route without weakening boss protection",
+        "exercise genuine first Complete seed, same-source spread, paid follow-ups and original second terminal",
+        "independent frozen saved-proof audit before further source/classes changes"
+      ],
+      "native_journey_running": false
+    },
+    "latest_current_controls": {
+      "source": "5882c00",
+      "jvm_cases": 1259,
+      "jvm_suites": 278,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "client_test_compilation": "pass",
+      "exact_native_cases": 39,
+      "native_failures": 0
+    }
+  }
+}

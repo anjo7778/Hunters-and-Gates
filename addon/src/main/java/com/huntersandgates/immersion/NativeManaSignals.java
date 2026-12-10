@@ -37,6 +37,9 @@ public final class NativeManaSignals {
         var growth = state.growth();
         boolean suppression = RankConcealmentPolicy.suppresses(growth,prefersLowProfile(profile),
                 state.lastEvaluationCycle(),Math.max(0,data.getSimulationCycle()));
+        var monarch=com.huntersandgates.society.NativeSocietyMonarchAccess.identity(hunter).orElse(null);
+        if(monarch!=null&&!com.huntersandgates.monarch.MonarchDisclosure.displayed(level.getServer(),
+                com.huntersandgates.policy.PowerHolder.nativeHunter(profile.hunterId),monarch))suppression=true;
         // A basic sense sees the deliberately subdued band, not the hidden rank.
         // Nothing here serializes potential, exact strength, progress, UUID or ability family.
         return ManaPerceptionPolicy.coarse(suppression ? growth.registeredRank() : growth.currentRank());

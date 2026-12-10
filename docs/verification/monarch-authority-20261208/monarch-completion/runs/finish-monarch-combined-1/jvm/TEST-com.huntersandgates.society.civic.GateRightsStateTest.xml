@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.civic.GateRightsStateTest" tests="14" skipped="0" failures="1" errors="0" timestamp="2026-12-08T20:41:43.324Z" hostname="BROWNIE" time="0.215">
+  <properties/>
+  <testcase name="civicCodecRejectsMalformedRightsWithoutCoercingAuthorityModeIdentityOrTime()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.012"/>
+  <testcase name="fullRuleBookRejectsNewRestrictionsWithoutEvictingExistingAuthority()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.151"/>
+  <testcase name="recordWidthsAndAllRightsCapsFitTheSharedStrictCheckpointBudget()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.01">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;50510528&gt; but was: &lt;51100352&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;50510528&gt; but was: &lt;51100352&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:161)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:632)
+	at app//com.huntersandgates.society.civic.GateRightsStateTest.recordWidthsAndAllRightsCapsFitTheSharedStrictCheckpointBudget(GateRightsStateTest.java:273)
+	at java.base@21.0.7/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.7/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.7/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="guildPermissionsBindGateDimensionRecipientModeOwnerAndExactWorldTime()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.0"/>
+  <testcase name="defaultsAddNoRestrictionOrPermissionAndQueriesNeverConsumeOrCleanRecords()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="nativeOwnerTransitionInvalidationPreventsTransferBackReuse()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="civicCodecRejectsDuplicateOrMismatchedGrantRuleReferences()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.012"/>
+  <testcase name="civicCheckpointPreservesBothGrantAuthoritiesWithoutInventingNativeOwnersOrRegisteredPeople()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="fullGrantBookRetainsLiveRightsAllowsReplacementAndReclaimsOnlyExpiredEntries()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.013"/>
+  <testcase name="dimensionsAndTimeBoundsAreStrictAndDoNotOverflow()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.001"/>
+  <testcase name="regrantReplacesOnlyItsAuthorityAndCannotBackdateOverANewerGrant()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.0"/>
+  <testcase name="legacyCivicShapeMigratesOnlyToEmptyRightsWithoutChangingExistingRecords()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.003"/>
+  <testcase name="mandateAndOwnerFieldsCannotForgeCivicOrGuildAuthority()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.002"/>
+  <testcase name="civicRuleChangesRotateMandatesAndRemoveOnlyObsoleteCivicGrants()" classname="com.huntersandgates.society.civic.GateRightsStateTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

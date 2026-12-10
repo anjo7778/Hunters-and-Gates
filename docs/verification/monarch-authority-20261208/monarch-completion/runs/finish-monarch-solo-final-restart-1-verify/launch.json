@@ -1,0 +1,23 @@
+{
+  "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer",
+    "-PmonarchSoloRecoveryPhase=verify"
+  ],
+  "filter": "monarch_solo_recovery_verify",
+  "started": "2026-12-09T11:15:19.935489+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-09T11:16:07.772118+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

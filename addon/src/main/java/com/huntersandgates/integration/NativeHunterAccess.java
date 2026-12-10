@@ -6,6 +6,7 @@ import java.util.function.ToDoubleFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.HunterProgress;
 import net.solocraft.api.HunterStats;
@@ -217,16 +218,27 @@ public final class NativeHunterAccess {
             if(!Float.isFinite(amount)||amount<=0||!isValidTarget(caster,target))return false;
             // The native helper resolves owned animals to their player owner. Managed
             // hunters are independent characters and must remain the credited attacker.
-            var damageType=net.minecraft.resources.ResourceKey.create(
-                    net.minecraft.core.registries.Registries.DAMAGE_TYPE,
-                    ResourceLocation.fromNamespaceAndPath("sololeveling","mage"));
-            var damage=new net.minecraft.world.damagesource.DamageSource(
-                    caster.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
-                            .getHolderOrThrow(damageType),hunter);
-            return target.hurt(damage,amount);
+            return target.hurt(managedDamageSource(hunter),amount);
         }
         return Float.isFinite(amount) && amount > 0.0f && isValidTarget(caster, target)
                 && MageCombatHelper.hurt(caster.level(), caster, target, amount);
+    }
+
+    /** Read the original boss protection using the exact source used by managed
+     * custom hits. This is a planner hint, never permission to bypass a veto. */
+    public static boolean knownNativeDamageRefusal(net.solocraft.entity.HunterEntity caster, LivingEntity target) {
+        return com.huntersandgates.society.SocietyPowerAccess.isManaged(caster)
+                && net.neoforged.fml.ModList.get().isLoaded("slrdungeons")
+                && target instanceof fr.saruki.slrdungeons.entity.mob.DungeonMobEntity mob
+                && fr.saruki.slrdungeons.progress.GodDominion.refuses(mob,managedDamageSource(caster));
+    }
+
+    private static net.minecraft.world.damagesource.DamageSource managedDamageSource(net.solocraft.entity.HunterEntity caster) {
+        var damageType=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                ResourceLocation.fromNamespaceAndPath("sololeveling","mage"));
+        return new net.minecraft.world.damagesource.DamageSource(
+                caster.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(damageType),caster);
     }
 
     private static double effective(Entity entity, ToDoubleFunction<Entity> getter) {

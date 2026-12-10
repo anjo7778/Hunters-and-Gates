@@ -1,0 +1,14 @@
+{
+  "branch": "diagnostic/monarch-void-pursuit-viability-20261207",
+  "branch_head_was_not_queried_or_changed_by_packager": true,
+  "branch_publication_or_ci_acceptance_inferred": false,
+  "complete_tree_equality_verified_from_local_git_objects": true,
+  "execution_identities_retained_in_unchanged_launch_records": true,
+  "expected_previous_branch_head": "64d6819c510defa9b355c90425e676a0059af40a",
+  "github_created_code_commit": "f3dc7c5a4a8d531a28b8457f020920c8d9e4e50d",
+  "github_created_code_tree": "05adcb6403bb69ffe6f528b49f51ec017a783928",
+  "original_local_code_commit": "cc2556fea2d6eef1f5feda134d6527cbcb67927b",
+  "original_local_code_tree": "05adcb6403bb69ffe6f528b49f51ec017a783928",
+  "schema": 1,
+  "scope": "code_tree_identity_mapping_only"
+}

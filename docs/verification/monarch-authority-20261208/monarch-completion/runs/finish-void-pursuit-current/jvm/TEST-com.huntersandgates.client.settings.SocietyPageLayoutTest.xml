@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.SocietyPageLayoutTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:31.784Z" hostname="BROWNIE" time="0.001">
+  <properties/>
+  <testcase name="tightViewportsRetainFooterSearch()" classname="com.huntersandgates.client.settings.SocietyPageLayoutTest" time="0.0"/>
+  <testcase name="commonGuiScalesRetainUsableRecordViewport()" classname="com.huntersandgates.client.settings.SocietyPageLayoutTest" time="0.0"/>
+  <testcase name="ordinaryCompactViewportCanReachFirstRecordActions()" classname="com.huntersandgates.client.settings.SocietyPageLayoutTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -34,6 +34,40 @@ public final class MonarchAuthorityAdmissionGameTests {
     private static final String BATCH = "monarch_authority_native_admission";
     private static final String IDENTITY = "evolution";
 
+    @GameTest(template="empty",batch="monarch_solo_admission",timeoutTicks=100)
+    public static void personalTrialOpensItsOwnNativeInstanceAndReturnsWithoutCompanions(GameTestHelper helper){
+        try(var scene=new Scene(helper)){
+            scene.transcendent();var actor=scene.fixture.player;
+            var entry=helper.absolutePos(new net.minecraft.core.BlockPos(2,3,2));
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+                helper.getLevel().setBlock(entry.offset(dx,-1,dz),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+                for(int dy=0;dy<3;dy++)helper.getLevel().setBlock(entry.offset(dx,dy,dz),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+            }
+            actor.connection.teleport(entry.getX()+.5,entry.getY(),entry.getZ()+.5,0,0);
+            helper.assertTrue(!actor.isCreative()&&!actor.isSpectator(),"The entry fixture is survival after real login");
+            helper.assertTrue(helper.getLevel().noCollision(actor,actor.getBoundingBox()),"The entry fixture occupies clear supported ground");
+            AuthorityFragmentFixture.issue(helper,actor,IDENTITY);MonarchAuthorityTrials.attune(actor);
+            var home=actor.position();var level=actor.serverLevel();
+            String message=MonarchAuthorityTrials.begin(actor,Stage.PARTIAL);
+            try{
+                helper.assertTrue(actor.level().dimension().equals(com.huntersandgates.monarch.MonarchSoloTrials.DIMENSION)
+                        &&MonarchAuthorityTrials.observing(actor),"Real solo entry begins a continuous original-body trial: "+message);
+                var data=com.huntersandgates.monarch.MonarchSoloTrialSavedData.get(actor.server);
+                var visit=data.state().active(scene.holder()).orElseThrow();
+                var instance=net.solocraft.dungeon.runtime.DungeonInstanceSavedData.get(actor.serverLevel()).getInstance(visit.instance()).orElseThrow();
+                helper.assertTrue(instance.participants().equals(java.util.Set.of(actor.getUUID()))
+                        &&instance.encounter("vanguard").orElseThrow().trackedMobs().size()==4
+                        &&!instance.encounter("sovereign").orElseThrow().activated(),"Only the candidate is admitted; four original native guards precede an untriggered boss");
+                helper.assertTrue(!MonarchAuthorityTrials.partialQualified(actor)&&!MonarchAuthorityTrials.completeQualified(actor),"Entry creates no later award");
+                MonarchAuthorityTrials.abandon(actor);
+                helper.assertTrue(actor.level()==level&&actor.position().distanceToSqr(home)<.01&&!MonarchAuthorityTrials.observing(actor)
+                        &&data.state().visits().get(visit.instance()).status()==com.huntersandgates.monarch.MonarchSoloTrialState.Status.CLOSED,
+                        "Abandonment returns the original player and closes the exact room reservation");
+            }finally{MonarchAuthorityTrials.abandon(actor);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 100)
     public static void actualOriginalFragmentRequiresTranscendenceThenAttunesExactlyOnce(GameTestHelper helper) {
         try (var scene = new Scene(helper)) {
@@ -121,19 +155,22 @@ public final class MonarchAuthorityAdmissionGameTests {
         helper.succeed();
     }
 
-    private static final class Scene implements AutoCloseable {
+    static final class Scene implements AutoCloseable {
         final GameTestHelper helper;
         final FamilyTestFixture fixture;
         final PowerPolicy original;
+        final String primaryFamily;
         MonarchQualificationFixture.Scope qualification;
-        Scene(GameTestHelper helper) {
+        Scene(GameTestHelper helper) {this(helper,IDENTITY);}
+        Scene(GameTestHelper helper,String identity) {
+            primaryFamily=com.huntersandgates.monarch.MonarchRoster.byId(identity).orElseThrow().familyId();
             this.helper = helper; original = PowerPolicyServer.policy(helper.getLevel().getServer());
             fixture = FamilyTestFixture.opposing(helper);
             try {
                 fixture.observeNativePresences();
-                PowerProfiles.assignForTest(fixture.player, PowerFamily.fromId("adaptation").orElseThrow());
+                PowerProfiles.assignForTest(fixture.player, PowerFamily.fromId(primaryFamily).orElseThrow());
                 earned(PowerMastery.MASTER);
-                qualification = MonarchQualificationFixture.prepare(fixture.player, MonarchTechniques.EVOLUTION_MANIFESTATION);
+                qualification = MonarchQualificationFixture.prepare(fixture.player, "monarch_"+(identity.equals("iron_body")?"iron":identity)+"_manifestation");
                 var server = fixture.player.server;
                 var configured = PowerPolicyServer.policy(server).withMonarchs(new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 0));
                 PowerPolicyServer.update(server, PowerPolicyServer.revision(server), configured);
@@ -143,9 +180,9 @@ public final class MonarchAuthorityAdmissionGameTests {
         }
         PowerHolder holder() { return PowerHolder.player(fixture.player.getUUID()); }
         void earned(PowerMastery stage) {
-            var before = PowerProgression.get(fixture.player).orElseThrow(); var family = before.families().get("adaptation");
+            var before = PowerProgression.get(fixture.player).orElseThrow(); var family = before.families().get(primaryFamily);
             helper.assertTrue(PowerProgression.updatePlayer(fixture.player, before.revision(),
-                            before.progress("adaptation", family.preserveLegacy(stage, family.legacyAbilities()))),
+                            before.progress(primaryFamily, family.preserveLegacy(stage, family.legacyAbilities()))),
                     "Earned mastery is explicit disposable prerequisite setup, never claimed as natural progression");
         }
         void transcendent() { earned(PowerMastery.TRANSCENDENT); }

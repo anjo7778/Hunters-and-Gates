@@ -1,0 +1,25 @@
+{
+  "source": "59d5840ac8c251f02a238497a6984ceb9ccc70c6",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    "test",
+    "--tests",
+    "com.huntersandgates.monarch.MonarchAuthorityProofTest",
+    ":runGameTestServer"
+  ],
+  "filter": "(?:redundantTauntReservationPreservesThreatAndWoundedTankSupport|nativeDecisionCastsWithoutPlayerManaAndChargesFatigueOnce|failedFamilyRangeAndExhaustionChecksDoNotCharge|nativeNeutralityProtectsPlayersHuntersAndPassiveBystanders|inactiveStagingAndNoAiHuntersCannotCast|nativeSkillsRespectAuthenticatedAlliedSummons|ordinaryCustomActionsStillYieldToNativeSkills|selectionDoesNotStarveBeamBehindTheFirstCheapAbility|tacticalPowerSelectionConservesNativeFatigueAgainstWoundedEnemy|kineticRequiresAConfirmedNativeGuardSource|nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration|nativeTrackingCleanupCannotInvalidateANewerActorSession|paidBroodCrossesASupportedCarpetStepToItsActualTarget|paidBroodClimbsAnOrdinaryStepButRefusesATallWall|paidNpcBroodWaitsForTheActualNativeHurtWindow|paidBroodBitesOnFirstReachAndRetainsItsFullAttackInterval|paidPlagueSeedsTheNativeTargetBeforeCloserEligibleEnemies|paidPlagueNeedsAnEligibleSeedAndSpreadsThroughLaterGenerations|nativeCleanseBreaksPlagueBeforeItsNextPulse|briefHeatAndExitBreakBothCarriersBeforeTheirNextPulse|paidPlagueEarnsRecoveryEvidenceButCannotReseedBeforeLearning|learnedRecoveryReseedsOneFreshCarrierAfterExtinction|paidNpcBroodWaitsForActualControllerReachThenDealsNativeDamage|paidBroodContactsOnAdmissionWithoutAnExtraMovementStep|nativeHealerRepairsWeakestTeammateBeforeReadyCustomOffense|nativeTankTauntsThreatAwayFromBacklinerBeforeCustomOffense|nativeDefenseKeepsItsSelectedActionAndOwnResourcePayment|nativeEscapeKeepsRetreatImpulseAndMovementAftermath|nativeTeamTargetAdoptionFeedsCustomOffense|offensiveReplacementPaysOnceAndSharesNativeGlobalPacing|noReadyNativeDecisionStillOffersCustomFallback|emptyNativeLoadoutStillOffersCustomFallback|missingOrNeutralTargetCannotOpenTheFallbackWindow|retreatKeepsNativeCoverPositionWhileAllowingRangedPower|tankProtectionAndBacklineSpacingRejectOffensiveShortcut|freshNativeFrontlineApproachCanUseShortcut|trialRouteCrossesSupportedLowStepsButRefusesWallsAndGaps|flatTrialGuidanceDetoursAroundRaisedDecorations)",
+  "started": "2026-12-09T00:10:00.903431+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-09T00:11:34.409720+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

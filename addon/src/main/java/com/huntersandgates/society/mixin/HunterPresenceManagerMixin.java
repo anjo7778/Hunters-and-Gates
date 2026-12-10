@@ -17,13 +17,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.presence.HunterPresenceManager", remap = false)
 public abstract class HunterPresenceManagerMixin {
+    @Inject(method="clearPresenceFields",at=@At("HEAD"),cancellable=true)
+    private static void huntersgates$keepSoloAnchor(SocietyHunterProfile profile,CallbackInfo callback){
+        if(com.huntersandgates.society.NativeSocietyMonarchAccess.soloHeld(profile))callback.cancel();
+    }
     @Inject(method="canMaterialize",at=@At("HEAD"),cancellable=true)
     private static void huntersgates$holdWithdrawalPresence(SocietyHunterProfile profile,CallbackInfoReturnable<Boolean> callback){
-        if(com.huntersandgates.monster.NativeWithdrawalService.held(profile))callback.setReturnValue(false);
+        if(com.huntersandgates.monster.NativeWithdrawalService.held(profile)||com.huntersandgates.society.NativeSocietyMonarchAccess.soloHeld(profile))callback.setReturnValue(false);
     }
     @Inject(method="isAmbientEligible",at=@At("HEAD"),cancellable=true)
     private static void huntersgates$holdWithdrawalAmbient(SocietyHunterProfile profile,CallbackInfoReturnable<Boolean> callback){
-        if(com.huntersandgates.monster.NativeWithdrawalService.held(profile))callback.setReturnValue(false);
+        if(com.huntersandgates.monster.NativeWithdrawalService.held(profile)||com.huntersandgates.society.NativeSocietyMonarchAccess.soloHeld(profile))callback.setReturnValue(false);
     }
     @Inject(method = "savePhysicalState(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;"
             + "Lnet/solocraft/entity/HunterEntity;J)V", at = @At("HEAD"))
@@ -40,8 +44,15 @@ public abstract class HunterPresenceManagerMixin {
     private static void huntersgates$captureBeforeNativeDiscard(ServerLevel level,
                                                                HunterEntity hunter,
                                                                CallbackInfo callback) {
+        if(level.dimension().equals(com.huntersandgates.monarch.MonarchSoloTrials.DIMENSION)
+                &&hunter.getPersistentData().hasUUID("huntersgates_solo_trial"))return;
         NativePowerStorage.captureLegacy(hunter);
         CommerceService.captureOwnedEquipment(hunter, false);
         OwnedArmor.detach(hunter,false);
+    }
+    @Inject(method="discardManaged(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;)V",at=@At("HEAD"),cancellable=true)
+    private static void huntersgates$keepPersonalTrialBody(ServerLevel level,HunterEntity hunter,CallbackInfo callback){
+        if(level.dimension().equals(com.huntersandgates.monarch.MonarchSoloTrials.DIMENSION)
+                &&hunter.getPersistentData().hasUUID("huntersgates_solo_trial"))callback.cancel();
     }
 }

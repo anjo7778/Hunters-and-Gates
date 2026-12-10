@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.currency.compat.ExactCreditsTransactionTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:32.102Z" hostname="BROWNIE" time="0.004">
+  <properties/>
+  <testcase name="fixedPriceRequiresWholeBalanceAndPreservesFailedPurchase()" classname="com.huntersandgates.currency.compat.ExactCreditsTransactionTest" time="0.002"/>
+  <testcase name="capOverflowAndUnrepresentableFinalValueNeverWrite()" classname="com.huntersandgates.currency.compat.ExactCreditsTransactionTest" time="0.0"/>
+  <testcase name="exceptionAfterMutationRestoresOriginalBalance()" classname="com.huntersandgates.currency.compat.ExactCreditsTransactionTest" time="0.001"/>
+  <testcase name="partialDebitAndPartialDepositRestoreOriginalBalance()" classname="com.huntersandgates.currency.compat.ExactCreditsTransactionTest" time="0.0"/>
+  <testcase name="preflightIsReadOnlyAndZeroNeedsAValidAccount()" classname="com.huntersandgates.currency.compat.ExactCreditsTransactionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

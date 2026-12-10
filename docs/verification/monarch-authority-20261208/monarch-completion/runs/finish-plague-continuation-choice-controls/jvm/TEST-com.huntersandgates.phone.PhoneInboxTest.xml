@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.phone.PhoneInboxTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:56.151Z" hostname="BROWNIE" time="0.008">
+  <properties/>
+  <testcase name="authenticatedOwnerOnlyAndRepeatIsIdempotent()" classname="com.huntersandgates.phone.PhoneInboxTest" time="0.0"/>
+  <testcase name="historyIsBoundedAndStableAcrossRefresh()" classname="com.huntersandgates.phone.PhoneInboxTest" time="0.002"/>
+  <testcase name="quietDefaultAndPersistentTerminalNotice()" classname="com.huntersandgates.phone.PhoneInboxTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

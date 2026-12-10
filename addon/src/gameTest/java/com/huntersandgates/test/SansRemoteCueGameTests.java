@@ -26,7 +26,9 @@ public final class SansRemoteCueGameTests {
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var viewer=TestHunters.opposing(h);var target=FormationGameTests.enemy(h);
         var forced=new HashSet<Long>();
         var terrain=new HashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
-        Runnable close=()->{PowerCombat.clear(f.player);target.discard();viewer.close();f.close();terrain.forEach((pos,state)->h.getLevel().setBlock(pos,state,2));terrain.clear();for(long key:forced)h.getLevel().setChunkForced(net.minecraft.world.level.ChunkPos.getX(key),net.minecraft.world.level.ChunkPos.getZ(key),false);};
+        boolean[] closed={false};
+        Runnable close=()->{if(closed[0])return;closed[0]=true;PowerCombat.clear(f.player);target.discard();viewer.close();f.close();terrain.forEach((pos,state)->h.getLevel().setBlock(pos,state,2));terrain.clear();for(long key:forced)h.getLevel().setChunkForced(net.minecraft.world.level.ChunkPos.getX(key),net.minecraft.world.level.ChunkPos.getZ(key),false);};
+        PvpBatchFixture.observe(h,false,close); // Also retire owned fixtures if native chunk preparation times out.
         try {
             f.state().Level=81;f.state().prevLevel=81;PowerProfiles.ensureAwakening(f.player);
             f.state().Mana=HunterMana.maximum(f.player);f.state().MP=f.state().Mana;
@@ -40,11 +42,26 @@ public final class SansRemoteCueGameTests {
             for(int x=-2;x<=2;x++)for(int y=0;y<=6;y++)for(int z=0;z<=270;z++){
                 var pos=base.offset(x,y,z);var old=h.getLevel().getBlockState(pos);if(!old.isAir()){terrain.put(pos,old);h.getLevel().setBlock(pos,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),2);}
             }
-            h.getLevel().addNewPlayer(viewer.player);viewer.player.setNoGravity(true);viewer.player.setPos(f.player.position().add(0,0,110));
-            target.discard(); // Keep this transport fixture's authentic cast ray approximately horizontal.
+            h.getLevel().addNewPlayer(viewer.player);viewer.player.setNoGravity(true);
+            // The observer need not be a legal PvP target. Keep it behind the
+            // caster until the real paid source has selected this stationary
+            // hostile along the prepared horizontal observation lane.
+            viewer.player.setPos(f.player.position().add(0,0,-10));
+            target.setPos(f.player.position().add(0,0,220));
+            h.startSequence().thenWaitUntil(()->{
+                var audience=f.player.blockPosition().offset(0,0,110);
+                h.assertTrue(h.getLevel().isPositionEntityTicking(target.blockPosition())
+                                &&h.getLevel().areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(target.blockPosition()).toLong())
+                                &&h.getLevel().isPositionEntityTicking(audience)
+                                &&h.getLevel().areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(audience).toLong()),
+                        "The actual hostile and observer lane become natively entity-ticking before payment");
+            }).thenExecute(()->{try{
             viewer.drainOutboundPackets();
             h.assertTrue(viewer.player.connection.hasChannel(SansRemoteCues.Snapshot.TYPE.id()),"Actual native mock transport negotiated the registered optional cue payload");
             h.assertTrue(SansBlasterProfiles.preferred(f.player,SansBlasterProfiles.Profile.TITAN)&&SansBlasterProfiles.extended(f.player,true),"Earned native Titan extended profile is available");
+            var aimed=SansBlasterProfiles.aimed(f.player,256);
+            h.assertTrue(aimed==target,"The native paid source selects the original stationary hostile before observing its warning volume; actual="
+                    +(aimed==null?"none":aimed.getUUID())+", expected="+target.getUUID());
             double before=HunterMana.current(f.player);
             HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get("gaster_blaster").name());
             var source=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),e->e.ownedBy(f.player)&&e.kind()==PowerConstructEntity.BLASTER).getFirst();
@@ -79,9 +96,12 @@ public final class SansRemoteCueGameTests {
                 LOGGER.info("HG_REMOTE_CUE_TRACE completed observations={}",trace.observations);
                 close.run();h.succeed();
             }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});
+            }catch(RuntimeException|Error error){close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
     }
-    @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=60)
+    // Separate batches prevent this nearby arena's live caster from becoming
+    // the transport fixture's authentic, automatically selected aim target.
+    @GameTest(template="formation_arena",batch="sans_remote_cue_renderer_boundary",setupTicks=4,timeoutTicks=60)
     public static void remoteCuesRespectActualGasterNinetySixBlockRendererBoundary(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;SansQualificationFixture.newTranscendent(f.player);PowerProfiles.ensureAwakening(f.player);

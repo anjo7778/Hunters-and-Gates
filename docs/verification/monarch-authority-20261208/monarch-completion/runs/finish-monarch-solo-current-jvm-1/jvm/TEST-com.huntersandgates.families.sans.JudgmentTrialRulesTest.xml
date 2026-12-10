@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.JudgmentTrialRulesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:44:54.743Z" hostname="BROWNIE" time="0.002">
+  <properties/>
+  <testcase name="nativeEntitlementAndAllTrialsAreIndependentRequirements()" classname="com.huntersandgates.families.sans.JudgmentTrialRulesTest" time="0.001"/>
+  <testcase name="orderedWitnessesRequireActualDistinctEvidenceAndCheckpoint()" classname="com.huntersandgates.families.sans.JudgmentTrialRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

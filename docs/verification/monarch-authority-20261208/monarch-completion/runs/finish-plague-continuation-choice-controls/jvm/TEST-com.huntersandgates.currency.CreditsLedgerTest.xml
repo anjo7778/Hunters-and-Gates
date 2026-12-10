@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.currency.CreditsLedgerTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:41.666Z" hostname="BROWNIE" time="0.012">
+  <properties/>
+  <testcase name="backendSelectionNeverChangesOrMirrorsExternalFunds()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.004"/>
+  <testcase name="identitySurvivesRestoreAndCallerCannotModifySnapshot()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.0"/>
+  <testcase name="exactCapAndInsufficientFundsAreCheckedBeforeMutation()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.0"/>
+  <testcase name="legacyMarkerCannotCreateBalancesOrCreditsLiabilities()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.001"/>
+  <testcase name="existingPaidReceiptsStayTombstonedAcrossReload()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.001"/>
+  <testcase name="rejectedNativePayoutRemainsOwnedPendingAndReplayCannotMintIt()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.0"/>
+  <testcase name="nativeSettlementReservesEveryRevisionBeforeCreditingMoney()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.001"/>
+  <testcase name="invalidAmountsNeverChangeFundsOrRevision()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.0"/>
+  <testcase name="corruptRestoresRejectBalancesDuplicateReceiptsAndFutureRevisionOverflow()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.001"/>
+  <testcase name="newOwnersHaveZeroWithoutReadSideEffects()" classname="com.huntersandgates.currency.CreditsLedgerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

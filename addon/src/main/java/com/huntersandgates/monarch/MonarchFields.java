@@ -4,6 +4,7 @@ import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerEngine;
 import com.huntersandgates.platform.PowerRuntime;
 import com.huntersandgates.platform.PowerTargets;
+import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.progression.PowerMasteryEvents;
 import java.util.ArrayList;
@@ -26,10 +27,12 @@ public final class MonarchFields {
     private final LivingEntity actor;
     private final PowerEngine.StepLease lease;
     private final ServerLevel level;
+    private final UUID intendedSeed;
     private final Map<UUID,Vec3> positions=new HashMap<>();
     private final Map<UUID,Boolean> carriers=new HashMap<>();
     private final Map<UUID,Long> cleansedUntil=new LinkedHashMap<>();
     private boolean seeded;
+    private PlagueCarrierObservation currentCarrierObservation;
     private final MonarchPlagueRecovery recovery=new MonarchPlagueRecovery();
     private int repairReserve;
     private final boolean maintenanceLearned;
@@ -44,6 +47,7 @@ public final class MonarchFields {
 
     private MonarchFields(LivingEntity actor,PowerEngine.StepLease lease){
         this.actor=actor;this.lease=lease;level=(ServerLevel)actor.level();
+        intendedSeed=actor instanceof HunterEntity hunter&&hunter.getTarget()!=null?hunter.getTarget().getUUID():null;
         partialAuthority=MonarchAuthorityTrials.partialQualified(actor);
         completeAuthority=MonarchAuthorityTrials.completeQualified(actor);
         authorityAnchor=actor.position();
@@ -114,8 +118,87 @@ public final class MonarchFields {
         double radius=lease.step().number("radius",7);
         return PowerTargets.hostiles(actor,radius,8).stream().filter(t->actor.distanceToSqr(t)<=radius*radius).toList();
     }
+    /** Existing colony contact geometry, also used before an NPC pays for its first Complete seed. */
+    public static boolean withinPlagueSpreadReach(LivingEntity origin,LivingEntity candidate){
+        return origin!=null&&candidate!=null&&origin!=candidate&&origin.isAlive()&&candidate.isAlive()
+                &&origin.level()==candidate.level()&&origin.distanceToSqr(candidate)<=9
+                &&PowerCombat.hasLoadedLineOfSight(origin,candidate);
+    }
+    private boolean transmittingCarrier(LivingEntity origin,LivingEntity candidate){
+        return origin!=null&&origin!=candidate&&carriers.containsKey(origin.getUUID())
+                &&target(origin.getUUID())==origin&&!origin.isOnFire()
+                &&PowerRuntime.ownsStatus(actor,origin,MobEffects.POISON,lease)
+                &&withinPlagueSpreadReach(origin,candidate);
+    }
+
+    /**
+     * One actual carrier admission from this original paid field. The private
+     * constructor and synchronous delivery scope prevent callers from turning
+     * an observed lease, a poison tag or a retained carrier into another event.
+     */
+    public static final class PlagueCarrierObservation {
+        private final MonarchFields field;
+        private final LivingEntity carrier,origin;
+        private final long tick;
+        private final double actualDamage;
+        private boolean claimed;
+
+        private PlagueCarrierObservation(MonarchFields field,LivingEntity carrier,
+                LivingEntity origin,double actualDamage){
+            this.field=field;this.carrier=carrier;this.origin=origin;this.actualDamage=actualDamage;
+            tick=field.level.getGameTime();
+        }
+        public LivingEntity actor(){return field.actor;}
+        public LivingEntity target(){return carrier;}
+        public PowerEngine.StepLease lease(){return field.lease;}
+        public boolean transmitted(){return origin!=null;}
+        public boolean claim(){
+            if(claimed||field.currentCarrierObservation!=this)return false;
+            claimed=true;
+            var actor=field.actor;var level=field.level;var lease=field.lease;
+            if(!level.getServer().isSameThread()||level.getGameTime()!=tick||!field.live()
+                    ||!Double.isFinite(actualDamage)||actualDamage<=0
+                    ||!MonarchTechniques.PLAGUE_DOMAIN.equals(lease.abilityId())
+                    ||lease.step().type()!=com.huntersandgates.platform.PowerCatalog.Operator.DOMAIN
+                    ||!actor.isAlive()||actor.isRemoved()||level.getEntity(actor.getUUID())!=actor
+                    ||carrier.level()!=level||field.target(carrier.getUUID())!=carrier
+                    ||!level.isPositionEntityTicking(actor.blockPosition())
+                    ||!level.isPositionEntityTicking(carrier.blockPosition())
+                    ||!field.carriers.containsKey(carrier.getUUID())||carrier.isOnFire()
+                    ||!PowerRuntime.ownsPaidMonarchField(actor,lease,field)
+                    ||!PowerRuntime.ownsStatus(actor,carrier,MobEffects.POISON,lease)
+                    ||origin!=null&&!field.transmittingCarrier(origin,carrier))return false;
+            var receipt=NativeCastCommits.paidReceipt(actor,lease).orElse(null);
+            return receipt!=null&&receipt.paidAmount()>0&&!receipt.borrowed()
+                    &&receipt.actorId().equals(actor.getUUID())&&receipt.level()==level
+                    &&receipt.abilityId().equals(lease.abilityId());
+        }
+    }
+    private void observeCarrier(LivingEntity carrier,LivingEntity origin,double actualDamage){
+        if(!MonarchAuthorityTrials.observing(actor))return;
+        var observation=new PlagueCarrierObservation(this,carrier,origin,actualDamage);
+        var previous=currentCarrierObservation;currentCarrierObservation=observation;
+        try{PowerMasteryEvents.plagueCarrierEstablished(observation);}
+        finally{currentCarrierObservation=previous;}
+    }
     private void plague(){
-        var nearby=hostiles();var spreadFrom=new ArrayList<LivingEntity>();float actual=0;
+        double radius=lease.step().number("radius",7);
+        java.util.function.Predicate<LivingEntity> eligible=t->!carriers.containsKey(t.getUUID())
+                &&!cleansedUntil.containsKey(t.getUUID())&&infectable(t)
+                &&(seeded||MonarchAuthorityTrials.permitsInitialPlagueCarrier(actor,t));
+        var nearby=new ArrayList<>(PowerTargets.hostiles(actor,radius,8,eligible));
+        // Respect the native Hunter's selected enemy when seeding. A nearer
+        // incidental enemy must not consume the sole initial carrier slot.
+        // Admission remains loaded, visible, hostile, in-range and infectable.
+        if(actor instanceof HunterEntity hunter){
+            var focus=!seeded&&intendedSeed!=null?target(intendedSeed):hunter.getTarget();
+            if(focus==null)focus=hunter.getTarget();
+            if(focus!=null&&target(focus.getUUID())==focus&&eligible.test(focus)){
+                nearby.remove(focus);nearby.addFirst(focus);
+                if(nearby.size()>8)nearby.removeLast();
+            }
+        }
+        var spreadFrom=new ArrayList<LivingEntity>();float actual=0;
         for(var id:List.copyOf(carriers.keySet())){
             if(!live())return;
             var target=target(id);if(target==null)continue;
@@ -137,9 +220,11 @@ public final class MonarchFields {
             if(!live()||carriers.size()>=8||admitted>=2)break;
             if(carriers.containsKey(candidate.getUUID())||cleansedUntil.containsKey(candidate.getUUID())||!infectable(candidate))continue;
             boolean recovering=mayRecover&&recovery.canReseed(level.getGameTime(),candidate.getUUID());
-            if(seeded&&!recovering&&spreadFrom.stream().noneMatch(origin->target(origin.getUUID())==origin
-                    &&!origin.isOnFire()&&PowerRuntime.ownsStatus(actor,origin,MobEffects.POISON,lease)
-                    &&origin.distanceToSqr(candidate)<=9&&PowerCombat.hasLoadedLineOfSight(origin,candidate)))continue;
+            LivingEntity origin=null;
+            if(seeded&&!recovering){
+                origin=spreadFrom.stream().filter(source->transmittingCarrier(source,candidate)).findFirst().orElse(null);
+                if(origin==null)continue;
+            }
             float before=candidate.getHealth()+candidate.getAbsorptionAmount();
             PowerTargets.hit(actor,candidate,PowerEngine.damage(actor,lease.step().number("damage",1.5)),lease.step(),lease);
             float confirmed=Math.max(0,before-candidate.getHealth()-candidate.getAbsorptionAmount());
@@ -148,7 +233,8 @@ public final class MonarchFields {
                 carriers.put(candidate.getUUID(),true);admitted++;actual+=confirmed;
                 if(recovering)recovery.consume();
                 recovery.recordCarrier(candidate.getUUID());
-                var from=spreadFrom.isEmpty()?actor:spreadFrom.getFirst();
+                observeCarrier(candidate,origin,confirmed);
+                var from=origin==null?actor:origin;
                 com.huntersandgates.entity.PowerEffectEntity.spawn(actor,lease.abilityId(),com.huntersandgates.entity.PowerEffectEntity.TETHER,
                         from.getEyePosition(),candidate.getEyePosition(),.06f,12);
                 if(!seeded||recovering){seeded=true;break;} // Later generations spread on later paid-field pulses.
@@ -330,6 +416,21 @@ public final class MonarchFields {
         }
         return List.copyOf(patients);
     }
+    private RepairObservation currentRepair;
+    /** One callback-local measurement of actual self equipment repair by the original paid field. */
+    public static final class RepairObservation {
+        private final MonarchFields field;private final int restored;private final long tick;private boolean used;
+        private RepairObservation(MonarchFields field,int restored){this.field=field;this.restored=restored;tick=field.level.getGameTime();}
+        public LivingEntity actor(){return field.actor;}
+        public PowerEngine.StepLease lease(){return field.lease;}
+        public int restored(){return restored;}
+        public boolean claim(){
+            if(used||field.currentRepair!=this)return false;used=true;
+            return restored>0&&restored<=4&&field.level.getServer().isSameThread()&&field.level.getGameTime()==tick
+                    &&field.live()&&MonarchTechniques.CREATION_WORKSHOP.equals(field.lease.abilityId())
+                    &&MonarchSoloTrials.active(field.actor)&&PowerRuntime.ownsPaidMonarchField(field.actor,field.lease,field);
+        }
+    }
     private void workshop(){
         int budget=Math.min(4,repairReserve),repaired=0;
         double range=lease.step().number("radius",6);
@@ -366,6 +467,10 @@ public final class MonarchFields {
                 if(ally instanceof HunterEntity hunter&&ModList.get().isLoaded("hunter_society"))
                     com.huntersandgates.society.commerce.CreationMaterialAccess.captureRepairs(hunter);
                 PowerMasteryEvents.repaired(actor,ally,lease,changed);
+                if(ally==actor&&MonarchSoloTrials.active(actor)){
+                    var observation=new RepairObservation(this,changed);currentRepair=observation;
+                    try{PowerMasteryEvents.soloWorkshopRepair(observation);}finally{currentRepair=null;}
+                }
             }
         }
         repairReserve=Math.max(0,repairReserve-repaired);

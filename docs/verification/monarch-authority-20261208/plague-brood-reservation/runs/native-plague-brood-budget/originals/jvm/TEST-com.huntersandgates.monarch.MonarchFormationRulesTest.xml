@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchFormationRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T16:36:42.608Z" hostname="04a00edbdcca" time="0.004">
+  <properties/>
+  <testcase name="playersChooseAndNpcHealthDeterminesGuardWithoutPlayerLevelScaling()" classname="com.huntersandgates.monarch.MonarchFormationRulesTest" time="0.001"/>
+  <testcase name="reservesTradeOffDurabilityDamageAndPursuitWithoutIncreasingWork()" classname="com.huntersandgates.monarch.MonarchFormationRulesTest" time="0.001"/>
+  <testcase name="choiceNeverActivatesBothReservesAndPreservesStandardOrder()" classname="com.huntersandgates.monarch.MonarchFormationRulesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

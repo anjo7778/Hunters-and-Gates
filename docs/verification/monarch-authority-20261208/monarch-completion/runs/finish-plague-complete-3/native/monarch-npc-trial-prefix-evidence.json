@@ -1,0 +1,46 @@
+{
+  "schema": 2,
+  "test": "huntersgates:monarch_npc_plague_native_trial_prefix",
+  "scope": "native_npc_planner_partial_prefix_only",
+  "status": "pass",
+  "fresh_world_run": "0557bab2-6fea-4e18-bd71-5cf74f08c3c8",
+  "identity": "plague",
+  "holder": "NATIVE_HUNTER:b0a6df67-f110-433a-a993-318f2ce208d8",
+  "original_body": "bcc94d98-8053-4945-99c4-5f60dafd7308",
+  "instance": "9cd0edd9-8aa6-4b7d-b8f6-131d7f57891c",
+  "attempt": "5d997a8a-e693-4473-9f9e-374e121fc4ea",
+  "original_consumed_fragment": "252ba3a8-f29b-4cc5-a735-1d5e07c3f1d5",
+  "supplied_earlier_mastery_and_discovery": true,
+  "native_party_admission": true,
+  "controlled_target_and_navigation": true,
+  "controlled_planner_calls": 109,
+  "direct_ability_calls": 0,
+  "attempt_started_at": 116,
+  "partial_earned": false,
+  "complete_earned": false,
+  "terminal_observed": false,
+  "ordered_paid_outcomes": [
+    {
+      "event": "2ffeac79-cea5-4421-9fc2-73fa485bcaa1",
+      "target": "1ad0a9db-1eac-4e77-92b3-5129f2dacb91",
+      "native_cast": "232300ab-4c09-4eda-a4c1-296eeac06b84",
+      "objective": "colony_takes_hold",
+      "ability": "monarch_plague_domain",
+      "outcome_tick": 380,
+      "paid_fatigue": 21,
+      "planner_receipt": "232300ab-4c09-4eda-a4c1-296eeac06b84",
+      "payment_tick": 321
+    },
+    {
+      "event": "9c2555dc-1049-4db7-ae5a-1903e1d5f365",
+      "target": "1ad0a9db-1eac-4e77-92b3-5129f2dacb91",
+      "native_cast": "0fc5f9c7-b89e-49b1-9c66-ab87cd3175ac",
+      "objective": "brood_converges",
+      "ability": "monarch_plague_brood",
+      "outcome_tick": 457,
+      "paid_fatigue": 21,
+      "planner_receipt": "0fc5f9c7-b89e-49b1-9c66-ab87cd3175ac",
+      "payment_tick": 408
+    }
+  ]
+}

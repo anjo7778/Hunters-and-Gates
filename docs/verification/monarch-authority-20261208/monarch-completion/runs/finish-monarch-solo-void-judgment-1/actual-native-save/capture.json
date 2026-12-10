@@ -1,0 +1,18 @@
+{
+  "source": "ea66a41f70235dda9d4358a5b3b86b6092d57866",
+  "completed_native_exit": 1,
+  "fresh_xml": true,
+  "files": [
+    {
+      "name": "huntersgates_world_powers.dat",
+      "bytes": 4543,
+      "sha256": "0df3d38cf4e4b97efbe1f422f19f2b6644814e41de023ab03c49ff8280a58574"
+    },
+    {
+      "name": "huntersgates_monarch_solo_trials.dat",
+      "bytes": 742,
+      "sha256": "725198ab0ade4b0e4a476cfd08de7d7148217fa727a93552cad15b32c7e5c266"
+    }
+  ],
+  "scope": "Failed Void/Judgment batch; individual passing cases remain separate."
+}

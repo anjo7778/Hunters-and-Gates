@@ -1,0 +1,22 @@
+{
+  "source": "fd5477452af012c5ac391d48a245dfee57a1bf4b",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "sameVoidNpcEarnsBothStagesAlone|allSevenGenericPlayerTrialsAdmitOnlyTheirOriginalPlayerAndPreserveResources",
+  "started": "2026-12-09T08:03:05.189165+00:00",
+  "ci_acceptance": false,
+  "exit_code": 0,
+  "finished": "2026-12-09T08:04:49.250613+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

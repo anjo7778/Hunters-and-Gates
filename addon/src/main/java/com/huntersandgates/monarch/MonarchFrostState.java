@@ -213,10 +213,12 @@ public final class MonarchFrostState {
         long now = level.getGameTime();
         if (now >= nextTarget) {
             nextTarget = now + MonarchFrostRules.TARGET_INTERVAL;
+            var trialTarget=MonarchAuthorityTrials.npcTrialTargetRule(actor).orElse(null);
             var candidates = new ArrayList<LivingEntity>();
             level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LivingEntity.class),
                     actor.getBoundingBox().inflate(MonarchFrostRules.GUARDIAN_RANGE),
                     target -> target.isAlive() && !target.isRemoved()
+                            &&(trialTarget==null||trialTarget.matches(target.getUUID()))
                             && actor.distanceToSqr(target) <= MonarchFrostRules.GUARDIAN_RANGE * MonarchFrostRules.GUARDIAN_RANGE
                             && NativeHunterAccess.isValidTarget(actor, target)
                             && PowerCombat.hasLoadedLineOfSight(actor, target)

@@ -1,0 +1,67 @@
+{
+  "status": "implemented_and_locally_verified",
+  "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+  "runtime_source": "9fdca728e409fde6de86d91356f54c61d7526f61",
+  "matrix": {
+    "run": "finish-monarch-solo-matrix-driver-7",
+    "monarchs": 9,
+    "stages_each": 2,
+    "independent_saved_audit": "pass",
+    "altered_evidence_controls": 8
+  },
+  "jvm": {
+    "run": "finish-monarch-solo-final-jvm-1",
+    "tests": 1277,
+    "suites": 281
+  },
+  "native_integration": [
+    {
+      "run": "finish-monarch-solo-final-integration-pass-1",
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+      "cases": 56
+    },
+    {
+      "run": "finish-monarch-solo-final-integration-pass-2",
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+      "cases": 58
+    },
+    {
+      "run": "finish-monarch-solo-final-integration-pass-3",
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+      "cases": 21
+    }
+  ],
+  "without_society": {
+    "run": "finish-monarch-solo-final-without-society-1",
+    "cases": 640,
+    "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+  },
+  "restart": {
+    "prepare": "finish-monarch-solo-final-restart-1-prepare",
+    "verify": "finish-monarch-solo-final-restart-1-verify",
+    "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+  },
+  "client": {
+    "run": "finish-monarch-solo-final-client-2",
+    "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+    "audit": {
+      "status": "pass",
+      "scope": "focused_monarch_gallery",
+      "selected_abilities": 21,
+      "player_native_casts": 19,
+      "npc_native_casts": 2,
+      "verified_ability_frames": 21,
+      "verified_development_frames": 3,
+      "complete_client_acceptance": false,
+      "progression_playthrough": false,
+      "human_visual_acceptance": false
+    }
+  },
+  "publication": "blocked_pending_explicit_user_approval_after_auto_review_rejection",
+  "limitations": [
+    "Prepared finite-equipment progression, not full-game acquisition",
+    "No statistical endgame balance or full-scale army performance claim",
+    "Windows real-symlink validator requires Linux",
+    "No merge, release, installation or user-save edits"
+  ]
+}

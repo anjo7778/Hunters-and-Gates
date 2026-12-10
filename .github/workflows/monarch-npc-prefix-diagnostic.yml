@@ -1,17 +1,16 @@
-name: Isolated NPC Authority planner prefix diagnostic
+name: Monarch personal trial campaigns
 on:
-  push:
-    branches: ['diagnostic/monarch-preserve-paid-trial-source-20261207']
-    paths:
-      - 'addon/**'
-      - '.github/workflows/monarch-npc-prefix-diagnostic.yml'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: monarch-personal-campaigns-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  plague-prefix:
+  nine-personal-campaigns:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -23,127 +22,40 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Prepare exact pinned full runtime
+      - name: Prepare the exact pinned native runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise original NPC raid admission and both production planner paid outcomes
+      - name: Earn both stages with nine prepared original NPCs in personal instances
+        run: timeout --signal=TERM --kill-after=30s 22m python tools/run_monarch_solo_matrix.py test-results/monarch-solo-campaigns
+      - name: Reject altered native custody, payments, roster and protocol
+        run: python tools/check_monarch_solo_matrix_controls.py test-results/monarch-solo-campaigns --output test-results/monarch-solo-campaigns/independent-negative-controls.json
+      - name: Exercise original player solo entry, job ownership and ordinary idle expiry
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 22m ./gradlew --no-daemon -PfullPackRuntime=true :runMonarchNpcTrialPrefixGameTest
-      - name: Require exact fresh-world case and prefix-only receipts
+        run: >-
+          timeout --signal=TERM --kill-after=30s 5m ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true
+          '-PgameTestFilter=^(?:allSevenGenericPlayerTrialsAdmitOnlyTheirOriginalPlayerAndPreserveResources|nativeJobTrialRejectsPartyDamageAndForgedAttemptOwnership|originalPersonalPlayerExpiresThroughOrdinaryNativeTicksWithoutAward)$'
+          :runGameTestServer
+      - name: Require all three actually executed player controls
         run: |
           python - <<'PY'
-          import json, hashlib, os, subprocess
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-          from uuid import UUID
-          root = Path('addon/build/gametest-monarch-npc-trial-prefix')
-          def read(name, limit):
-              path = root / name
-              assert path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= limit, name
-              return path.read_bytes()
-          raw = read('gametest-results.xml', 2*1024*1024)
-          assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
-          report = ET.fromstring(raw)
-          cases = list(report.iter('testcase'))
-          assert len(cases) == 1
-          assert cases[0].get('name') == 'huntersgates:monarch_npc_plague_native_trial_prefix'
-          assert cases[0].get('classname') == 'huntersgates:empty'
-          assert cases[0].get('status', 'run') in {'run','pass','passed'}
+          import xml.etree.ElementTree as E
+          report=E.parse('addon/build/gametest-without-society/gametest-results.xml')
+          expected={'allsevengenericplayertrialsadmitonlytheiroriginalplayerandpreserveresources','nativejobtrialrejectspartydamageandforgedattemptownership','originalpersonalplayerexpiresthroughordinarynativetickswithoutaward'}
+          names=[case.get('name') for case in report.iter('testcase')]
+          assert len(names)==len(expected) and set(names)==expected
           assert not any(list(report.iter(kind)) for kind in ('failure','error','skipped','disabled'))
-          for suite in report.iter('testsuite'):
-              assert all(suite.get(kind,'0') == '0' for kind in ('failures','errors','skipped','disabled'))
-          def unique(pairs):
-              result = {}
-              for key, value in pairs:
-                  assert key not in result
-                  result[key] = value
-              return result
-          def document(name, limit):
-              return json.loads(read(name, limit), object_pairs_hook=unique)
-          def uuid(value):
-              return isinstance(value,str) and str(UUID(value)) == value and UUID(value).int != 0
-          marker = read('fresh-world.marker',128).decode().strip()
-          row = document('monarch-npc-trial-prefix-evidence.json',2*1024*1024)
-          assert uuid(marker) and row['fresh_world_run'] == marker
-          assert row['schema'] == 2 and row['status'] == 'pass'
-          assert row['test'] == cases[0].get('name') and row['scope'] == 'native_npc_planner_partial_prefix_only'
-          assert row['identity'] == 'plague' and row['holder'].startswith('NATIVE_HUNTER:')
-          assert uuid(row['holder'].split(':',1)[1])
-          for name in ('original_body','instance','attempt','original_consumed_fragment'):
-              assert uuid(row[name]), name
-          assert row['supplied_earlier_mastery_and_discovery'] is True and row['native_party_admission'] is True
-          assert all(row[key] is False for key in ('partial_earned','complete_earned','terminal_observed'))
-          assert row['controlled_target_and_navigation'] is True
-          assert type(row['controlled_planner_calls']) is int and 0 <= row['controlled_planner_calls'] <= 8000
-          assert type(row['direct_ability_calls']) is int and row['direct_ability_calls'] == 0
-          assert type(row['attempt_started_at']) is int and row['attempt_started_at'] >= 0
-          outcomes = row['ordered_paid_outcomes']
-          assert len(outcomes) == 2
-          assert [(o['objective'],o['ability']) for o in outcomes] == [
-              ('colony_takes_hold','monarch_plague_domain'),('brood_converges','monarch_plague_brood')]
-          assert outcomes[0]['target'] == outcomes[1]['target']
-          assert outcomes[0]['native_cast'] != outcomes[1]['native_cast']
-          for o in outcomes:
-              assert all(uuid(o[k]) for k in ('event','target','native_cast'))
-              assert type(o['payment_tick']) is int and type(o['outcome_tick']) is int
-              assert row['attempt_started_at'] < o['payment_tick'] <= o['outcome_tick']
-              assert o['planner_receipt'] == o['native_cast']
-              assert type(o['paid_fatigue']) is int and 0 < o['paid_fatigue'] <= 100
-          assert 0 <= outcomes[1]['outcome_tick']-outcomes[0]['outcome_tick'] <= 200
-          manifest = document('monarch-npc-trial-prefix-source.json',8*1024*1024)
-          assert manifest['schema'] == 1 and manifest['fresh_world_run'] == marker
-          for inventory in ('source_files','compiled_files'):
-              assert isinstance(manifest[inventory],dict) and manifest[inventory]
-              for name,digest in manifest[inventory].items():
-                  path = Path(name)
-                  assert not path.is_absolute() and '..' not in path.parts and path.is_file() and not path.is_symlink()
-                  assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
-          name = 'NativeSocietyMonarchNpcTrialPrefixGameTests'
-          assert 'addon/src/gameTest/java/com/huntersandgates/test/'+name+'.java' in manifest['source_files']
-          for suffix in (name+'.class',name+'$Fixture.class'):
-              assert any(key.endswith('/com/huntersandgates/test/'+suffix) for key in manifest['compiled_files'])
-          for package, name in (
-              ('society', 'NativeSocietyPowerBridge'),
-              ('monarch', 'MonarchAuthorityTrials'),
-              ('monarch', 'MonarchAuthorityProof'),
-              ('power', 'NativeCastCommits')):
-              prefix = 'com/huntersandgates/'+package+'/'+name
-              assert 'addon/src/main/java/'+prefix+'.java' in manifest['source_files']
-              assert any(key.endswith('/'+prefix+'.class') for key in manifest['compiled_files'])
-          assert any(key.endswith('/com/huntersandgates/monarch/MonarchAuthorityProof$NpcCastPlan.class')
-                     for key in manifest['compiled_files'])
-          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() == os.environ['GITHUB_SHA']
-          print('Verified controlled native NPC planner prefix only; no autonomous navigation, Partial, Complete, natural discovery or release qualification.')
-          PY
-      - name: Retain bounded diagnostic receipts
-        if: always()
-        run: |
-          python - <<'PY'
-          import json,hashlib,sys,os
-          from pathlib import Path
-          sys.path.insert(0,'tools')
-          from compatibility import scrub
-          source=Path('addon/build/gametest-monarch-npc-trial-prefix')
-          output=Path('test-results/monarch-npc-prefix-diagnostic')
-          output.mkdir(parents=True,exist_ok=True)
-          limits={'gametest-results.xml':2*1024*1024,'fresh-world.marker':128,
-                  'monarch-npc-trial-prefix-evidence.json':2*1024*1024,
-                  'monarch-npc-trial-prefix-source.json':8*1024*1024,'logs/latest.log':2*1024*1024}
-          retained={}
-          for name,limit in limits.items():
-              path=source/name
-              if not path.is_file() or path.is_symlink() or not 0<path.stat().st_size<=limit: continue
-              data=path.read_bytes()
-              if name.endswith('.log'): data=scrub(data.decode('utf-8',errors='replace')).encode()
-              if len(data)>limit: continue
-              target=output/name
-              target.parent.mkdir(parents=True,exist_ok=True)
-              target.write_bytes(data)
-              retained[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
-          (output/'retention.json').write_text(json.dumps({'scope':'diagnostic_only','source_commit':os.environ['GITHUB_SHA'],'retained':retained},indent=2))
+          print('Verified exact personal-player controls:',len(names))
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
-          name: monarch-npc-planner-prefix-diagnostic
-          path: test-results/monarch-npc-prefix-diagnostic/
+          name: monarch-personal-native-campaigns
+          path: test-results/monarch-solo-campaigns/
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: monarch-personal-player-controls
+          path: |
+            addon/build/gametest-without-society/gametest-results.xml
+            addon/build/gametest-without-society/logs/latest.log
           retention-days: 7

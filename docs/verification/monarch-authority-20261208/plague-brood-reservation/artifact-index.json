@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "scope": "all_bundle_files_except_this_index",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 11624,
+      "sha256": "5b246a17903b126d0ef1509b52f4e978c42215473a644f08f7d0ed1d636fa230"
+    },
+    {
+      "path": "native-resource-observations.json",
+      "bytes": 1237,
+      "sha256": "96cc9bd47ce8f53b1291e10bd0c2a0870bf58a0b928ff4818c1eef8dee48a158"
+    },
+    {
+      "path": "prior-head-ci/ci-db9fe3eb-observation.json",
+      "bytes": 9726,
+      "sha256": "b9399906a1d0be5e2a53aea6627d4b751c8f598b8b63bf8d38642ffdc601d7f6"
+    },
+    {
+      "path": "prior-head-ci/prefix-run-48078458833/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "2d9e0938788c0e02a7f39d4b59cfa7c586c047d51aba2ee7734ec34b3af66d95"
+    },
+    {
+      "path": "prior-head-ci/prefix-run-48078458833/gametest-results.xml",
+      "bytes": 388,
+      "sha256": "59ff9129a05921cd0b24022fcb285778e19a5b1b2fe84ea76cb33e1e9db14760"
+    },
+    {
+      "path": "prior-head-ci/prefix-run-48078458833/logs/latest.log.gz",
+      "bytes": 14071,
+      "sha256": "14f82ea3b10cee313ad418c3c9cbbedf1b9b06897c12f6e28da3e24258e89c54"
+    },
+    {
+      "path": "prior-head-ci/prefix-run-48078458833/monarch-npc-trial-prefix-source.json.gz",
+      "bytes": 315373,
+      "sha256": "8c3f352cbb34b3a0ddf12fcc6643241bb6acc8449728aa74cd5f079a02cf36d5"
+    },
+    {
+      "path": "prior-head-ci/prefix-run-48078458833/retention.json",
+      "bytes": 689,
+      "sha256": "a350848bc3427df982eaaf7ffa0d06efc95c55f25abfee36b2351b4dc957c044"
+    },
+    {
+      "path": "prior-head-ci/prefix-run-48078458833-download.json",
+      "bytes": 417,
+      "sha256": "b57517033c3d137707a535db9e5c6ce0f1de0680c101005e898fd926e17197ba"
+    },
+    {
+      "path": "prior-head-ci/prefix-run-48078458833.zip",
+      "bytes": 322205,
+      "sha256": "944e65f90a227064227f6a995b30fa4782fff77bf5074b6a2e1a1a1911bdf0cf"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 8623,
+      "sha256": "3313f4e9561231d64c6da14e50ecd5c369d438f0081b66aeb1baba93d7199e49"
+    },
+    {
+      "path": "retention-map.json",
+      "bytes": 36196,
+      "sha256": "089349cd923acf770c7e1501a11a99d7a5d56ed934e654b05aa081f92c7dd452"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/diagnostic-summary.json.gz",
+      "bytes": 7637,
+      "sha256": "60b6cbb0f053cf1708466a67d8269c5cfbf352edf4541f152d5804a1a867e87b"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/gradle.log.gz",
+      "bytes": 20572,
+      "sha256": "377fd285e24ad3c72447e745cae8e493848ffd4bef5a5d826ea54d05e6e3e0d6"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/jvm-summary.json",
+      "bytes": 6798,
+      "sha256": "c00c77e27f88efe1cb71dfa06df72fb82e9c81ad003ff7ad8bf1e609e86c827e"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/launch.json",
+      "bytes": 1474,
+      "sha256": "3120ccbe1e6427160ec353cf20c92b4ecca357f3754e29230d10317f8d109443"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "4a4b7a3e1956b7c7900f222b08a58d73c4053afdbc8f5c75143a767ed18dd702"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/gametest-results.partial.xml",
+      "bytes": 374,
+      "sha256": "f7355aaf4d7ccde728831059ca4316205bf25addd80c2d0656895d605e5026ea"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/gametest-results.xml",
+      "bytes": 388,
+      "sha256": "fc03f91cfad4caec909e7c34d6a111788998efc88fb5791c6e17b7b67d3583b9"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml",
+      "bytes": 660,
+      "sha256": "74d8c95af337f1aece4e1fa074058f313146f4b5a2a3a774576470fce8879b16"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml",
+      "bytes": 1267,
+      "sha256": "200a4f1131fb562579ed24d345c55a82055fea5669dab6cb3fb71afb3bba71db"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml",
+      "bytes": 1000,
+      "sha256": "c90e11cbd5d2cbd8477f5c98cdd388d7c8e30390be9727ac184d8627bf950392"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml",
+      "bytes": 769,
+      "sha256": "b7dd17de39b40fae0cbbb8a0e0935c6bdecceb93063c21d2c4005e03c5068cc8"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml",
+      "bytes": 5690,
+      "sha256": "9bfff585765fdaac88e232688cb9eee714137b1aaa5f9a8f42c247054c4b2b5e"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml",
+      "bytes": 800,
+      "sha256": "5158fded7ebd6961f0a9aed835c8effd9b7f9b50c10f1bce8ba4813c7379ca9b"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml",
+      "bytes": 662,
+      "sha256": "c12027f7d6c624827728ed6b2c2c2d040732e72adf74bb0ac48093bf6f19fea8"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml",
+      "bytes": 835,
+      "sha256": "962264fbf29a6ed27ed1c9f0a912709544c56b6e6c16343f4ac3b43662976ae1"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml",
+      "bytes": 964,
+      "sha256": "e0ce1e8d3b90c44293984cc1fe8ac8f8f7aa23c113f8d402801d61dcf8541a9b"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml",
+      "bytes": 986,
+      "sha256": "052708a1325136e2fdcd88eecc25d36769124df7d8feabd4aa1e040c993a5011"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml",
+      "bytes": 810,
+      "sha256": "7b112e1fc4c9645dda50dd82e9cb9f04e6a9dab772a32220b76472a3574d5ed0"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml",
+      "bytes": 1274,
+      "sha256": "2e63cced996fcc0daf9adb09f8b966d180b1d212c92109f00c0c18ea1da87c53"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml",
+      "bytes": 795,
+      "sha256": "0ee4f1b20c14615d392fb1cb91d8d23a3ce50831ca394e4b77fddfc9a98e9659"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml",
+      "bytes": 1479,
+      "sha256": "4fad5de22493f0c22768c6496ef606105161c13a90c8d8f421b817be49087f4f"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml",
+      "bytes": 1118,
+      "sha256": "79e4dc9d050fdc428ddcc8786ad95ef84c8a7fa780c14e6f6edd3fdfa535e37c"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml",
+      "bytes": 1513,
+      "sha256": "616469fc8ec6e3c57a62f819161332d620263069efcd9972b8f431ca42194b18"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml",
+      "bytes": 1051,
+      "sha256": "6bfade08fa80fa1237de8706b2093d026589ba55ae62003c991551ab99eb5fc8"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml",
+      "bytes": 657,
+      "sha256": "33fa4834acbe4dcfcbf7d0aab2c7f217fff457933a703862ecbd3e31ee532169"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml",
+      "bytes": 1070,
+      "sha256": "9e4e37bb76c46d163ae948304d49d9ee791deef4c82da0acca0d689322c1228c"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/logs/debug.log.gz",
+      "bytes": 20155,
+      "sha256": "4f91f9fe9f37ce91a768fa034a0cd8503654fa73192f7f69f797d5b49a380e87"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/logs/latest.log.gz",
+      "bytes": 20155,
+      "sha256": "4f91f9fe9f37ce91a768fa034a0cd8503654fa73192f7f69f797d5b49a380e87"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/monarch-npc-trial-prefix-source.json.gz",
+      "bytes": 315577,
+      "sha256": "b683a8852786b30cd9c130ddc60ee54d58184dcf509263bb16c1defee77f4427"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/npc-altar-defense-observation.json",
+      "bytes": 609,
+      "sha256": "e7242c61d49497ddd43d0aa16fab1d126a5b2fa4f49c67b7bf8945029574fa33"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/npc-altar-ground-route-observation.json",
+      "bytes": 2570,
+      "sha256": "a6a0df531ff6e9f6d3df48027d8041abaf92f9fadf42c821c59708cec6deeefb"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/npc-entrant-approach-observation.json",
+      "bytes": 1173,
+      "sha256": "e288487347d31dc43482d50c7439f9077fd267bf44294ab3dbb40cb4a335b84b"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/npc-entrant-detour-observation.json",
+      "bytes": 1278,
+      "sha256": "f0aa6321f344d17b17498e41ae552cbb72388b81203fe413f399bfb6f220ab96"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/npc-native-spawn-provenance-observation.json",
+      "bytes": 978,
+      "sha256": "ebf0a2e5e7a6b97aa664b3d00760524cd30b9961d04f2bb2c7caa2366e582b4b"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/server.properties",
+      "bytes": 1386,
+      "sha256": "2443ca9938762d3e7007dc472efb2603e07cc1c6926f75858ab6b49d9e87a74a"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/originals/world/data/huntersgates_world_powers.dat",
+      "bytes": 2481,
+      "sha256": "dd68d8f742e8d7668900ab2ba57bfc05eee16e63fe3e3345a939d04d99e15605"
+    },
+    {
+      "path": "runs/native-plague-brood-budget/retention.json",
+      "bytes": 5764,
+      "sha256": "31c6d79578e965885934726275b48044f7330c8f737802ba2446f37146329232"
+    },
+    {
+      "path": "runs/native-plague-brood-trace/gradle.log",
+      "bytes": 3000,
+      "sha256": "e89296d7d0af649a53fbc4666bda331473a572d795720282b5f9f94303fe448d"
+    },
+    {
+      "path": "runs/native-plague-brood-trace/launch.json",
+      "bytes": 1338,
+      "sha256": "60b969501c6609bf6f6260eaecb189195444c782603e77c6116b56aa790f4ec9"
+    },
+    {
+      "path": "runs/native-plague-brood-trace/retention.json",
+      "bytes": 272,
+      "sha256": "d4fc92cc3e93be3acfab786ed700197279928ee6afbab5682dacd27ac51f8f20"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/diagnostic-summary.json.gz",
+      "bytes": 7555,
+      "sha256": "4e36955749790a4895fccc78cc9e7b3fb1d1efecd72e2d8c3fd2d227014dd4da"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/gradle.log.gz",
+      "bytes": 20214,
+      "sha256": "f67b9a067a6089de9396dd92b79545db7a59abfa1fd18f472c4741494950991e"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/launch.json",
+      "bytes": 1344,
+      "sha256": "6250b105fcb6ffc873293151192cc4dba6d80654d1b2ce5948a88a4379bed0b1"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "610199d97224c6b45783c7fd011a04e1ed0e770602f9b376de5e183d7c2227c1"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/gametest-results.partial.xml",
+      "bytes": 375,
+      "sha256": "ad22c24fef0a7ecbe2448d72b4efbf5d86a8c953bfba0d82c48ae91b1e07293d"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/gametest-results.xml",
+      "bytes": 389,
+      "sha256": "b8c016fe3654520a4d5a6c30702357de941d0be32f5ee90e93cdf247a17a4052"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/logs/debug.log.gz",
+      "bytes": 19846,
+      "sha256": "c9b5b20547a9acb3af98af4170c0aebea94634e5122de8a8ea6a88572f254e50"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/logs/latest.log.gz",
+      "bytes": 19846,
+      "sha256": "c9b5b20547a9acb3af98af4170c0aebea94634e5122de8a8ea6a88572f254e50"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/monarch-npc-trial-prefix-source.json.gz",
+      "bytes": 315580,
+      "sha256": "0ad573fbfa9a9e8832755770f6c949118cc08d3dfcf5ab21a574b83394f5b56a"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/npc-altar-defense-observation.json",
+      "bytes": 609,
+      "sha256": "1dc9d454f3a862eb389b3861f3ce31573f671e5cc45713c5eb6ce5dd0624e882"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/npc-altar-ground-route-observation.json",
+      "bytes": 2570,
+      "sha256": "00a39b3861146deb9102296ad6cefa38264d703432468bdb847353a6ee8cb9bc"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/npc-entrant-approach-observation.json",
+      "bytes": 1173,
+      "sha256": "6bc569b3ea5a99e7ebe5bfa4b890a4ad4de5c3de3836ed8bd17aea62aa083dcb"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/npc-entrant-detour-observation.json",
+      "bytes": 1278,
+      "sha256": "13e6d5d83d43f971505e801f07c9942ba83cc035920df12ed501508a5b8a3692"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/npc-native-spawn-provenance-observation.json",
+      "bytes": 3395,
+      "sha256": "56ba0bddcc915897e79fa5677c17f6a5d9b1748f2d555eb9a4bff0343bcb5aca"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/server.properties",
+      "bytes": 1386,
+      "sha256": "17d6ad77430f60b1a56112ea64afffaaa17b17ec195bec0171325ec3b3555932"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/originals/world/data/huntersgates_world_powers.dat",
+      "bytes": 2476,
+      "sha256": "84c80c4ef0062126850099d4f7a13cc5bccb421a65d0c1bc86a270972b5a0512"
+    },
+    {
+      "path": "runs/native-plague-brood-trace-fixed/retention.json",
+      "bytes": 2232,
+      "sha256": "857fa8723b0d7c1e4432d713d7e5bdad43baddd8a7908b57a6473092b268f80a"
+    },
+    {
+      "path": "runs/runtime-preparation/runtime-reverification.json",
+      "bytes": 8533,
+      "sha256": "7cdb11588118896e681e4f3e434ba552ae86fcdb408a5d82e9bc6586f3ed2af2"
+    },
+    {
+      "path": "runs/tooling/run_monarch_brood_stage.py",
+      "bytes": 7125,
+      "sha256": "c9ec6248cb6d9a10f80759678cddb6b0b208d0763e67f162b71820b1471ab4ab"
+    },
+    {
+      "path": "runs/tooling/summarize_monarch_brood.py",
+      "bytes": 6007,
+      "sha256": "c7ff97c49d7bd3980be5e294fd28c457d1b5e627d38e672336d029187ba8bcf6"
+    },
+    {
+      "path": "runs/tooling/tooling-scope.json",
+      "bytes": 1020,
+      "sha256": "4cd8cd73f6e22242eb1d1267a634d722e22e605105e622ac36524ff631d3cda3"
+    },
+    {
+      "path": "source-publication.json",
+      "bytes": 1333,
+      "sha256": "debe4405b3e6c98fcd18c5b65da3443c568151592572276b5c1463fc2805fa89"
+    }
+  ]
+}

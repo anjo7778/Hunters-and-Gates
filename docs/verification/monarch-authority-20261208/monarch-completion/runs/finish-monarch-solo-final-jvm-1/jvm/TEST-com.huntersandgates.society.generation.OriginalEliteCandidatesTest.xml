@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.generation.OriginalEliteCandidatesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:31.349Z" hostname="BROWNIE" time="0.062">
+  <properties/>
+  <testcase name="reservedNamesAffectOnlyNamesNotOriginOrRank()" classname="com.huntersandgates.society.generation.OriginalEliteCandidatesTest" time="0.003"/>
+  <testcase name="provisionalRankDistributionIsBoundedAndExplicit()" classname="com.huntersandgates.society.generation.OriginalEliteCandidatesTest" time="0.007"/>
+  <testcase name="sameSeedAndInputSetReproduceCandidatesWithinPopulationBudget()" classname="com.huntersandgates.society.generation.OriginalEliteCandidatesTest" time="0.052"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

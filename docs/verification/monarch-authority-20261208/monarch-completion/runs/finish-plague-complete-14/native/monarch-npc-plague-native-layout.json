@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "scope": "native_generated_instance_geometry_only",
+  "diagnostic_only": true,
+  "fresh_world_run": "70e2fd9c-ea72-4b1e-9426-06dcd19d71b9",
+  "instance": "bb80b94c-910f-4c5f-9ad2-eaa0576c498d",
+  "world_tick": 100,
+  "original_body": "0af3775b-caf6-4a3f-89ab-a5b380fefc01",
+  "player": "7874cc8a-9bc1-441b-a8be-81180f90aadf",
+  "player_position": [
+    4104.5,
+    97.0,
+    4109.5
+  ],
+  "body_position": [
+    4105.772792206136,
+    97.0,
+    4110.772792206136
+  ],
+  "actual_native_step_height": {
+    "player": 2.2,
+    "original_body": 0.6
+  },
+  "actual_native_jump_strength": {
+    "player": 0.41999998688697815,
+    "original_body": 0.41999998688697815
+  },
+  "boss_position": [
+    4104.5,
+    99.0,
+    3925.5
+  ],
+  "lair": [
+    4089,
+    96,
+    3917,
+    4119,
+    109,
+    3947
+  ],
+  "rooms": [
+    {
+      "bounds": [
+        4096,
+        96,
+        4096,
+        4112,
+        103,
+        4112
+      ],
+      "structure": "slrdungeons:the_absolute_being_entrance",
+      "room": "slrdungeons:the_absolute_being_entrance"
+    },
+    {
+      "bounds": [
+        4097,
+        96,
+        4081,
+        4111,
+        102,
+        4095
+      ],
+      "structure": "slrdungeons:the_absolute_being_cache",
+      "room": "slrdungeons:the_absolute_being_cache"
+    },
+    {
+      "bounds": [
+        4095,
+        96,
+        4062,
+        4113,
+        103,
+        4080
+      ],
+      "structure": "slrdungeons:the_absolute_being_warren",
+      "room": "slrdungeons:the_absolute_being_warren"
+    },
+    {
+      "bounds": [
+        4095,
+        96,
+        4043,
+        4113,
+        104,
+        4061
+      ],
+      "structure": "slrdungeons:the_absolute_being_gallery",
+      "room": "slrdungeons:the_absolute_being_gallery"
+    },
+    {
+      "bounds": [
+        4095,
+        96,
+        4024,
+        4113,
+        103,
+        4042
+      ],
+      "structure": "slrdungeons:the_absolute_being_warren",
+      "room": "slrdungeons:the_absolute_being_warren"
+    },
+    {
+      "bounds": [
+        4095,
+        96,
+        4005,
+        4113,
+        103,
+        4023
+      ],
+      "structure": "slrdungeons:the_absolute_being_warren",
+      "room": "slrdungeons:the_absolute_being_warren"
+    },
+    {
+      "bounds": [
+        4095,
+        96,
+        3986,
+        4113,
+        103,
+        4004
+      ],
+      "structure": "slrdungeons:the_absolute_being_warren",
+      "room": "slrdungeons:the_absolute_being_warren"
+    },
+    {
+      "bounds": [
+        4095,
+        96,
+        3967,
+        4113,
+        103,
+        3985
+      ],
+      "structure": "slrdungeons:the_absolute_being_warren",
+      "room": "slrdungeons:the_absolute_being_warren"
+    },
+    {
+      "bounds": [
+        4095,
+        96,
+        3948,
+        4113,
+        103,
+        3966
+      ],
+      "structure": "slrdungeons:the_absolute_being_crossroads",
+      "room": "slrdungeons:the_absolute_being_crossroads"
+    },
+    {
+      "bounds": [
+        4089,
+        96,
+        3917,
+        4119,
+        109,
+        3947
+      ],
+      "structure": "slrdungeons:the_absolute_being_lair",
+      "room": "slrdungeons:the_absolute_being_lair"
+    },
+    {
+      "bounds": [
+        4076,
+        96,
+        3948,
+        4094,
+        104,
+        3966
+      ],
+      "structure": "slrdungeons:the_absolute_being_gallery",
+      "room": "slrdungeons:the_absolute_being_gallery"
+    },
+    {
+      "bounds": [
+        4059,
+        96,
+        3949,
+        4075,
+        103,
+        3965
+      ],
+      "structure": "slrdungeons:the_absolute_being_hall",
+      "room": "slrdungeons:the_absolute_being_hall"
+    },
+    {
+      "bounds": [
+        4040,
+        96,
+        3948,
+        4058,
+        103,
+        3966
+      ],
+      "structure": "slrdungeons:the_absolute_being_warren",
+      "room": "slrdungeons:the_absolute_being_warren"
+    },
+    {
+      "bounds": [
+        4023,
+        96,
+        3949,
+        4039,
+        104,
+        3965
+      ],
+      "structure": "slrdungeons:the_absolute_being_shrine",
+      "room": "slrdungeons:the_absolute_being_shrine"
+    }
+  ],
+  "carved_connections": [
+    [
+      4103,
+      97,
+      4094,
+      4105,
+      100,
+      4097
+    ],
+    [
+      4103,
+      97,
+      4079,
+      4105,
+      100,
+      4082
+    ],
+    [
+      4103,
+      97,
+      4060,
+      4105,
+      100,
+      4063
+    ],
+    [
+      4103,
+      97,
+      4041,
+      4105,
+      100,
+      4044
+    ],
+    [
+      4103,
+      97,
+      4022,
+      4105,
+      100,
+      4025
+    ],
+    [
+      4103,
+      97,
+      4003,
+      4105,
+      100,
+      4006
+    ],
+    [
+      4103,
+      97,
+      3984,
+      4105,
+      100,
+      3987
+    ],
+    [
+      4103,
+      97,
+      3965,
+      4105,
+      100,
+      3968
+    ],
+    [
+      4103,
+      97,
+      3946,
+      4105,
+      100,
+      3949
+    ],
+    [
+      4093,
+      97,
+      3956,
+      4096,
+      100,
+      3958
+    ],
+    [
+      4074,
+      97,
+      3956,
+      4077,
+      100,
+      3958
+    ],
+    [
+      4057,
+      97,
+      3956,
+      4060,
+      100,
+      3958
+    ],
+    [
+      4038,
+      97,
+      3956,
+      4041,
+      100,
+      3958
+    ]
+  ],
+  "truncated": false
+}

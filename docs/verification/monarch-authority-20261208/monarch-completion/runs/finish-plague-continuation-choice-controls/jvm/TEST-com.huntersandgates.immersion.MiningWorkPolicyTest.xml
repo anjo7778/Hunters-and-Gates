@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.immersion.MiningWorkPolicyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:48.415Z" hostname="BROWNIE" time="0.008">
+  <properties/>
+  <testcase name="onlyActualNewNativeOutputCountsAsWork()" classname="com.huntersandgates.immersion.MiningWorkPolicyTest" time="0.003"/>
+  <testcase name="actualCapacityAndNativeStackSizeBoundEveryTransfer()" classname="com.huntersandgates.immersion.MiningWorkPolicyTest" time="0.003"/>
+  <testcase name="guildFreightCannotConsumeReserveOrOverspend()" classname="com.huntersandgates.immersion.MiningWorkPolicyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

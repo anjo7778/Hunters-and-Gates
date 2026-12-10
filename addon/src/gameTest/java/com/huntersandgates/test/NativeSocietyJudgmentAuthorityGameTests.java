@@ -62,7 +62,13 @@ public final class NativeSocietyJudgmentAuthorityGameTests {
                                 && source.authorityReserved(REPRIEVE) && !source.authorityReserved(SENTENCE)
                                 && Math.abs(source.remainingReturn() - (32 - source.returned() - 4)) < .001
                                 && scene.fixture.fatigue() == fatigue,
-                        "The actual paid field retaliates, restores its genuinely wounded native ally, and spends exactly two original points once to remove Poison");
+                        "The actual paid field retaliates, restores its genuinely wounded native ally, and spends exactly two original points once to remove Poison"
+                                + "; observed discharges=" + source.discharges() + " returned=" + source.returned()
+                                + " remaining=" + source.remainingReturn() + " reprieve=" + source.authorityReserved(REPRIEVE)
+                                + " sentence=" + source.authorityReserved(SENTENCE) + " poison=" + scene.ally.hasEffect(MobEffects.POISON)
+                                + " allyHealth=" + scene.ally.getHealth() + " fatigue=" + fatigue + "->" + scene.fixture.fatigue()
+                                + " leaseValid=" + source.leaseValid() + " sourceRemoved=" + source.isRemoved()
+                                + " nativeTick=" + helper.getLevel().getGameTime());
                 var second = scene.opponent(scene.origin.add(2, 0, 2));
                 scene.harmAndPoison(second);
                 scene.later(22, () -> {
@@ -207,7 +213,12 @@ public final class NativeSocietyJudgmentAuthorityGameTests {
                     "The NPC's one actual original field is paid through native fatigue and its existing cooldown: "+fixture.diagnostic(ability.id()));
             var fields=helper.getLevel().getEntitiesOfClass(MonarchJudgmentDomain.class,fixture.hunter.getBoundingBox().inflate(8),f->f.ownedBy(fixture.hunter));
             helper.assertTrue(fields.size()==1&&fields.getFirst().leaseValid()&&MonarchJudgmentDomain.ownsPaidSource(fixture.hunter,null),
-                    "One original live controller owns the exact committed payment and the additional finite allowances");return fields.getFirst();
+                    "One original live controller owns the exact committed payment and the additional finite allowances");
+            // This case isolates the paid field's async accounting, rather than
+            // conflating it with a later unrelated native movement debit. The
+            // actual cast, owner, effects, deadlines and strict assertions stay.
+            cleanup.add(ControlledNativeDecisionScope.hold(fixture.hunter));
+            return fields.getFirst();
         }
         void harmAndPoison(LivingEntity enemy){
             float before=ally.getHealth();helper.assertTrue(ally.hurt(enemy.damageSources().mobAttack(enemy),8)&&ally.getHealth()<before,

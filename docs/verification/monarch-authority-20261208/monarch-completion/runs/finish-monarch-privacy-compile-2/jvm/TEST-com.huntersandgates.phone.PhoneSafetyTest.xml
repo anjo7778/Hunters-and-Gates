@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.phone.PhoneSafetyTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-09T02:41:00.061Z" hostname="BROWNIE" time="0.028">
+  <properties/>
+  <testcase name="medicalActionsRequireTheExactNativeMedicalEvidence()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.015"/>
+  <testcase name="unsafeOrForeignLockChangesAreRefused()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.0"/>
+  <testcase name="sceneCareRequiresSeparateExplicitConsentAndUnchangedClinician()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.002"/>
+  <testcase name="ambulanceFareRequiresExactHospitalAndRoadProof()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.0"/>
+  <testcase name="recoveryOnlyAuthorizesItsOwnExactRow()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.0"/>
+  <testcase name="outboundDispatchIsNotAuthorizedByAnOrdinaryRideQuote()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.003"/>
+  <testcase name="guestChangeBindsExactDeedVersionAndDirection()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.0"/>
+  <testcase name="actionRequiresUnchangedEvidenceAndLease()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.001"/>
+  <testcase name="hunterRescueRequiresExactIncidentAndThreatEvidence()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.001"/>
+  <testcase name="stretcherAssistanceIsASeparateOwnerScopedAction()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.001"/>
+  <testcase name="trackingRequiresPersonalOwnershipOrCurrentRental()" classname="com.huntersandgates.phone.PhoneSafetyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

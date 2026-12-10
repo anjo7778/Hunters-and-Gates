@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.immersion.WardrobeLookTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:19.948Z" hostname="BROWNIE" time="0.007">
+  <properties/>
+  <testcase name="publicJobsSelectDistinctLooksAndGuildAccentIsDecorative()" classname="com.huntersandgates.immersion.WardrobeLookTest" time="0.005"/>
+  <testcase name="invalidNetworkColorsAndImpossibleRolesFailClosed()" classname="com.huntersandgates.immersion.WardrobeLookTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

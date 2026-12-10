@@ -1,0 +1,95 @@
+{
+  "source": "98bedadbafcd61def03b961d9fbd1d8d23f5c67f",
+  "exit_code": 0,
+  "scope": "derived-local-observations-not-acceptance",
+  "jvm": {
+    "suites": 0,
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native": {
+    "cases": 17,
+    "failures": [],
+    "errors": 0,
+    "skips": 0
+  },
+  "payments": [],
+  "observation_counts": {},
+  "observations": {},
+  "files": {
+    "gradle.log": {
+      "bytes": 74948,
+      "sha256": "f8d479d5542e98200a76cae720016e4a64c13118139a0f48ef8de4a58d98614e"
+    },
+    "launch.json": {
+      "bytes": 1627,
+      "sha256": "b42d732645d0ade13cbd3ead71bc2805628e8f5f2ae9d8f1bb89200e6124564a"
+    },
+    "native/gametest-results.partial.xml": {
+      "bytes": 2276,
+      "sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e"
+    },
+    "native/gametest-results.xml": {
+      "bytes": 2178,
+      "sha256": "4a5048374748b63fb2e6f5e6660f64a6ea8af8b6088352878e4c77e8cb23d0ab"
+    },
+    "native/huntersgates_world_powers.dat": {
+      "bytes": 3503,
+      "sha256": "54a6b574a7c3373fd8f90c0e32034fe7265f71fb76456065bae45b40b4e324bf"
+    },
+    "native/usernamecache.json": {
+      "bytes": 6468,
+      "sha256": "719580f0488f5cc1f22965d93c157663812a31bb21cb34ef28a5cdcc90504a9e"
+    },
+    "native/logs/2026-12-08-1.log.gz": {
+      "bytes": 11700,
+      "sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73"
+    },
+    "native/logs/2026-12-08-2.log.gz": {
+      "bytes": 13050,
+      "sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9"
+    },
+    "native/logs/2026-12-08-3.log.gz": {
+      "bytes": 11641,
+      "sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4"
+    },
+    "native/logs/2026-12-08-4.log.gz": {
+      "bytes": 11715,
+      "sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc"
+    },
+    "native/logs/2026-12-08-5.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug-1.log.gz": {
+      "bytes": 11700,
+      "sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73"
+    },
+    "native/logs/debug-2.log.gz": {
+      "bytes": 13050,
+      "sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9"
+    },
+    "native/logs/debug-3.log.gz": {
+      "bytes": 11641,
+      "sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4"
+    },
+    "native/logs/debug-4.log.gz": {
+      "bytes": 11715,
+      "sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc"
+    },
+    "native/logs/debug-5.log.gz": {
+      "bytes": 9317,
+      "sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8"
+    },
+    "native/logs/debug.log": {
+      "bytes": 82564,
+      "sha256": "635c5f789de2cb4fcaeecc0b92d261bfaa34ef0cb1000feafc6832816b12e2a8"
+    },
+    "native/logs/latest.log": {
+      "bytes": 82564,
+      "sha256": "635c5f789de2cb4fcaeecc0b92d261bfaa34ef0cb1000feafc6832816b12e2a8"
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "scope": "local-pinned-runtime-not-installed-pack",
+  "runtime": [
+    {
+      "filename": "[1.21.1] Roll Delight-1.3.0-neoforge.jar",
+      "bytes": 143358,
+      "sha256": "ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a"
+    },
+    {
+      "filename": "architectury-13.0.12-neoforge.jar",
+      "bytes": 584731,
+      "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+    },
+    {
+      "filename": "automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+      "bytes": 1238327,
+      "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e"
+    },
+    {
+      "filename": "culturaldelights-1.21.1-0.19.8.jar",
+      "bytes": 1004043,
+      "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc"
+    },
+    {
+      "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+      "bytes": 410690,
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"
+    },
+    {
+      "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+      "bytes": 387088,
+      "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d"
+    },
+    {
+      "filename": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "bytes": 8578288,
+      "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526"
+    },
+    {
+      "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+      "bytes": 3160490,
+      "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c"
+    },
+    {
+      "filename": "geckolib-neoforge-1.21.1-4.9.5.jar",
+      "bytes": 638963,
+      "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca"
+    },
+    {
+      "filename": "KRdelight-neoforge-2.0.0-b1.jar",
+      "bytes": 601255,
+      "sha256": "a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633"
+    },
+    {
+      "filename": "letsdo-bakery-neoforge-2.1.12.jar",
+      "bytes": 1087926,
+      "sha256": "d7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231"
+    },
+    {
+      "filename": "letsdo-farm_and_charm-neoforge-1.1.30.jar",
+      "bytes": 2875644,
+      "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd"
+    },
+    {
+      "filename": "letsdo-foundation-neoforge-1.1.0.jar",
+      "bytes": 784047,
+      "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1"
+    },
+    {
+      "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+      "bytes": 8073221,
+      "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4"
+    },
+    {
+      "filename": "lostcities-1.21-8.4.8.jar",
+      "bytes": 1433676,
+      "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b"
+    },
+    {
+      "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "bytes": 110673298,
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+    },
+    {
+      "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+      "bytes": 1146864,
+      "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db"
+    },
+    {
+      "filename": "simpleplanes-1.21.1-5.3.9.jar",
+      "bytes": 904148,
+      "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1"
+    },
+    {
+      "filename": "SLHS-1.0.11.jar",
+      "bytes": 2664252,
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+    },
+    {
+      "filename": "SLR1.3.3.jar",
+      "bytes": 42573194,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    },
+    {
+      "filename": "slrdungeons-0.34.1-beta.jar",
+      "bytes": 89310737,
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    {
+      "filename": "slrforge-1.0.0.jar",
+      "bytes": 2177802,
+      "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79"
+    },
+    {
+      "filename": "sls-1.2.2.jar",
+      "bytes": 349626,
+      "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+    },
+    {
+      "filename": "WeaponsOfMiracles-2.0.178.jar",
+      "bytes": 20941584,
+      "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc"
+    },
+    {
+      "filename": "youkaisfeasts-1.1.3.jar",
+      "bytes": 3964237,
+      "sha256": "c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747"
+    }
+  ],
+  "total_bytes": 305707489
+}

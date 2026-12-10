@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DiagnosticGameTestFilterMixin",
+    "ControlledNativeCombatDecisionMixin",
+    "ControlledNativeMovementDecisionMixin",
     "RetreatLanePreparationMixin",
     "NativeGateClearPublicationObservationMixin",
     "NativeGateClearConsumptionObservationMixin",

@@ -1,0 +1,25 @@
+{
+  "source": "097eb0c934559cc609c86f286d301c7ba7a865a3",
+  "exit_code": 1,
+  "scope": "derived-local-observations-not-acceptance",
+  "jvm": {
+    "suites": 0,
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "payments": [],
+  "observation_counts": {},
+  "observations": {},
+  "files": {
+    "gradle.log": {
+      "bytes": 1037,
+      "sha256": "e96f117c687fb61d956e1732b48fbe40276f1072eea6a6a7d053736536f00627"
+    },
+    "launch.json": {
+      "bytes": 1628,
+      "sha256": "71a0d7775a6a15129c6d1b95a4b0c34354fc6e9594aa473e41e4a87aad1649bc"
+    }
+  }
+}

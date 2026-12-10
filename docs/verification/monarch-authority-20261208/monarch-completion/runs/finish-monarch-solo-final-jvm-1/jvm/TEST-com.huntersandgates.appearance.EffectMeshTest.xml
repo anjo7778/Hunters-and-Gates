@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.EffectMeshTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:17.023Z" hostname="BROWNIE" time="0.046">
+  <properties/>
+  <testcase name="arbitraryAndVerticalBeamsKeepTheExactLongitudinalEndpoints()" classname="com.huntersandgates.appearance.EffectMeshTest" time="0.002"/>
+  <testcase name="qualityNeverRemovesCoreAndBoundsGeometry()" classname="com.huntersandgates.appearance.EffectMeshTest" time="0.001"/>
+  <testcase name="billboardHasIndependentOrthogonalDimensions()" classname="com.huntersandgates.appearance.EffectMeshTest" time="0.0"/>
+  <testcase name="localQualitySurvivesReloadAndInvalidFileFallsBack(Path)" classname="com.huntersandgates.appearance.EffectMeshTest" time="0.041"/>
+  <testcase name="invalidAndDegenerateGeometryFailsClosed()" classname="com.huntersandgates.appearance.EffectMeshTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

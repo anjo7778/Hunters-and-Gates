@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.history.DiplomaticChronicleSourceTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:34.907Z" hostname="BROWNIE" time="0.018">
+  <properties/>
+  <testcase name="successfulNativeAidProducesPolicyHistoryNotFabricatedWar()" classname="com.huntersandgates.history.DiplomaticChronicleSourceTest" time="0.002"/>
+  <testcase name="finiteSourceJournalReportsOverflowWithoutPreventingPolicyChanges()" classname="com.huntersandgates.history.DiplomaticChronicleSourceTest" time="0.012"/>
+  <testcase name="legacyCountryCheckpointDoesNotInventPriorDiplomaticEvents()" classname="com.huntersandgates.history.DiplomaticChronicleSourceTest" time="0.0"/>
+  <testcase name="migrationUsesExactRevisionAndReplayRetainsSameDayChanges()" classname="com.huntersandgates.history.DiplomaticChronicleSourceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

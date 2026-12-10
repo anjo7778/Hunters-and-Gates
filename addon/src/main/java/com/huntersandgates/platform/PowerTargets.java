@@ -21,8 +21,15 @@ public final class PowerTargets {
         return PowerCombat.aim(actor);
     }
     public static List<LivingEntity> hostiles(LivingEntity actor,double range,int limit){
+        return hostiles(actor,range,limit,t->true);
+    }
+    /** Apply a caller's additional eligibility rule before ranking and limiting nearby native hostiles. */
+    public static List<LivingEntity> hostiles(LivingEntity actor,double range,int limit,
+                                              java.util.function.Predicate<LivingEntity> accepted){
+        Objects.requireNonNull(accepted);
         return actor.level().getEntitiesOfClass(LivingEntity.class,actor.getBoundingBox().inflate(range),
-                t->NativeHunterAccess.isValidTarget(actor,t)&&t.distanceToSqr(actor)<=range*range&&PowerCombat.hasLoadedLineOfSight(actor,t))
+                t->t.distanceToSqr(actor)<=range*range&&NativeHunterAccess.isValidTarget(actor,t)
+                        &&accepted.test(t)&&PowerCombat.hasLoadedLineOfSight(actor,t))
                 .stream().sorted(Comparator.comparingDouble(actor::distanceToSqr)).limit(Math.min(16,limit)).toList();
     }
     public static LivingEntity aimed(LivingEntity actor,double range){
@@ -112,7 +119,10 @@ public final class PowerTargets {
     }
     public static void effects(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec,PowerEngine.StepLease lease){
         if(lease==null||!lease.permits(actor,spec)||!NativeHunterAccess.isValidTarget(actor,target))return;
-        if(spec.integer("fire_ticks",0)>0&&!target.fireImmune())target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(),spec.integer("fire_ticks",0)));
+        if(spec.integer("fire_ticks",0)>0&&!target.fireImmune()){
+            target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(),spec.integer("fire_ticks",0)));
+            com.huntersandgates.monarch.MonarchSoloTrials.ignited(actor,target,lease);
+        }
         if(spec.integer("frost_ticks",0)>0)target.setTicksFrozen(Math.max(target.getTicksFrozen(),spec.integer("frost_ticks",0)));
         String name=spec.text("effect","");if(name.isBlank())return;
         var key=ResourceLocation.tryParse(name);if(key==null)return;

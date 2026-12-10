@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "local-monarch-infection-validation",
+  "stage": "compile-unit-current",
+  "source_commit": "7583a86536ab4cebf98311ed0aec38dc982fe310",
+  "source_tree": "6bb1cadbe263d60aa82aea58804a995802e76cc4",
+  "dirty_source": "",
+  "command": [
+    "./gradlew",
+    "--gradle-user-home",
+    "/workspace/scratch/79c6b79b329a/monarch-gradle-cache",
+    "--no-daemon",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G -XX:ActiveProcessorCount=2",
+    "-PfullPackRuntime=true",
+    ":compileJava",
+    ":compileTestJava",
+    ":compileGameTestJava",
+    ":test",
+    "--tests",
+    "com.huntersandgates.monarch.*"
+  ],
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "ci_receipt": false,
+  "started_at": "2026-12-08T13:19:51.927144+00:00",
+  "exit_code": 1,
+  "finished_at": "2026-12-08T13:22:43.869451+00:00",
+  "log_sha256": "f96d793bf295b99c265576792800dce6ebe4601e8d81d3edb23674d09459e8dc"
+}

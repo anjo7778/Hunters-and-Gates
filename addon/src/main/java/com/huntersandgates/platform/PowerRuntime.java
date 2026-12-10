@@ -67,6 +67,8 @@ public final class PowerRuntime {
     private static final class Active {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;
         final List<LivingEntity> summons;final PowerEffectEntity effect;final PowerEngine.StepLease lease;
+        final UUID focusTarget;
+        final Map<UUID,Long> broodStrikeReady=new HashMap<>();
         final List<DebuffLease> debuffs;
         final MonarchFields monarchField;
         final MonarchFrostState frostState;
@@ -83,6 +85,9 @@ public final class PowerRuntime {
                PowerEffectEntity effect,PowerEngine.StepLease lease,List<DebuffLease> debuffs){
             this.id=id;this.spec=spec;this.until=until;this.level=level;this.summons=summons;this.effect=effect;
             this.lease=lease;this.debuffs=new ArrayList<>(debuffs);
+            focusTarget=MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())
+                    &&actor instanceof net.solocraft.entity.HunterEntity hunter&&hunter.getTarget()!=null
+                    ?hunter.getTarget().getUUID():null;
             monarchField=MonarchFields.create(actor,lease);
             frostState=MonarchFrostState.create(actor,lease);
             ironDefense=IronDefense.create(actor,lease);
@@ -125,11 +130,17 @@ public final class PowerRuntime {
     /** Attribution for a completed outcome, including the hit which just exhausted a paid reserve.
      * This does not authorize another effect: live effects must use ownsPaidMonarchLease. */
     public static boolean hasPaidMonarchOutcomeSource(LivingEntity actor,String abilityId){
+        return hasPaidMonarchOutcomeSource(actor,abilityId,null);
+    }
+    /** An independently paid follow-up cannot rely on its earlier used cast. */
+    public static boolean hasPaidMonarchOutcomeSource(LivingEntity actor,String abilityId,UUID excludedCast){
         if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread()||!actor.isAlive()||actor.isRemoved())return false;
         return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.nativePaid
                 &&abilityId.equals(state.lease.abilityId())&&state.level==level
-                &&level.getGameTime()<state.until&&state.lease.valid(actor));
+                &&level.getGameTime()<state.until&&state.lease.valid(actor)
+                &&(excludedCast==null||NativeCastCommits.paidReceipt(actor,state.lease)
+                    .filter(receipt->!excludedCast.equals(receipt.eventId())).isPresent()));
     }
     /** Manifestation evidence belongs to the paid transformation itself, not an adjacent summon step. */
     public static boolean hasPaidMonarchManifestationSource(LivingEntity actor,String abilityId){
@@ -166,6 +177,15 @@ public final class PowerRuntime {
     public static boolean ownsIronDefense(LivingEntity actor,PowerEngine.StepLease lease,IronDefense source){
         return source!=null&&ownsPaidMonarchLease(actor,lease)
                 &&ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease&&state.ironDefense==source);
+    }
+    /** Return only the paid original Rebuke with a live impact against this actual aggressor. */
+    public static PowerEngine.StepLease paidIronCounterLease(LivingEntity actor,LivingEntity aggressor,UUID paidCast){
+        if(actor==null||paidCast==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return null;
+        for(var state:ACTIVE.getOrDefault(actor,List.of()))
+            if(state.nativePaid&&state.ironDefense!=null&&valid(actor,state,level.getGameTime())
+                    &&state.ironDefense.awaitingCounter(aggressor)
+                    &&NativeCastCommits.paidReceipt(actor,state.lease).filter(receipt->paidCast.equals(receipt.eventId())).isPresent())return state.lease;
+        return null;
     }
     public static boolean ownsArmyAuthority(LivingEntity actor,PowerEngine.StepLease lease,MonarchArmyAuthority source){
         return source!=null&&ownsPaidMonarchLease(actor,lease)
@@ -229,6 +249,17 @@ public final class PowerRuntime {
                 &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
             .distinct().toList();
     }
+    /** A loaded runtime ownership lease, never a tag alone, authorizes dungeon persistence. */
+    public static boolean isLiveOwnedSummon(Entity entity) {
+        if (!(entity instanceof LivingEntity body) || !(body.level() instanceof ServerLevel level)
+                || !level.getServer().isSameThread()
+                || !body.getPersistentData().getBoolean("huntersgates_temporary_summon")) return false;
+        UUID owner;
+        try { owner=UUID.fromString(body.getPersistentData().getString("huntersgates_summoner")); }
+        catch (IllegalArgumentException invalid) { return false; }
+        return level.getEntity(owner) instanceof LivingEntity actor && liveOwnedSummons(actor).contains(body);
+    }
+
     /** Exact live material-funded guardians, not other summons or bodies with copied tags. */
     public static List<LivingEntity> livePaidCreationGuardians(LivingEntity actor){
         if(actor==null||!actor.isAlive()||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return List.of();
@@ -292,6 +323,15 @@ public final class PowerRuntime {
         return actor!=null&&target!=null&&effect!=null&&lease!=null&&actor.getServer()!=null&&actor.getServer().isSameThread()
                 &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->status.lease==lease&&status.effect.target==target
                     &&status.effect.owned.getEffect().equals(effect)&&statusLive(actor,status));
+    }
+    /** Attribution only: a native tick may precede cleanup after leaving its field.
+     * Exact installed object identity still belongs to this source; this never authorizes an outcome or extends the effect. */
+    public static boolean ownsPhysicalStatus(LivingEntity actor,LivingEntity target,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect){
+        return actor!=null&&target!=null&&effect!=null&&actor.getServer()!=null&&actor.getServer().isSameThread()
+                &&actor.isAlive()&&!actor.isRemoved()&&actor.level()==target.level()
+                &&STATUSES.getOrDefault(actor,List.of()).stream().anyMatch(status->!status.removed&&status.effect.target==target
+                    &&status.effect.contributed&&status.effect.owned.getEffect().equals(effect)
+                    &&target.getEffect(effect)==status.effect.carrier);
     }
     private static StatusRelease retireStatuses(LivingEntity actor,PowerEngine.StepLease exact){
         boolean found=false,pending=false;
@@ -605,7 +645,13 @@ public final class PowerRuntime {
                 departureTick=level.getGameTime();
             }
         }
-        var start=actor.position();boolean moved=teleportUnchecked(actor,lease.step().number("range",6),lease.abilityId(),lease);
+        double reach=lease.step().number("range",6);
+        if(directedTrial&&com.huntersandgates.monarch.MonarchSoloTrials.active(actor)){
+            if(departureTarget==null)return false;
+            reach=com.huntersandgates.monarch.VoidTrialTravelRules.personalReach(reach,actor.distanceTo(departureTarget));
+            if(reach<4)return false;
+        }
+        var start=actor.position();boolean moved=teleportUnchecked(actor,reach,lease.abilityId(),lease);
         if(moved){
             if(directedTrial){
                 if(departureTarget!=null)PowerMasteryEvents.teleportedNativeVoidTrial(
@@ -639,6 +685,13 @@ public final class PowerRuntime {
     private static boolean summon(LivingEntity actor,String id,PowerCatalog.Step spec){
         var lease=PowerEngine.lease(actor,id,spec);if(lease==null||!lease.valid(actor))return false;
         if(!canStartTimed(actor,id))return false;
+        // Native melee cannot contribute while a stronger recent hit still
+        // owns the enemy's immunity window. Wait before committing the paid
+        // short-lived NPC organisms, without changing that native window.
+        if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())
+                &&actor instanceof net.solocraft.entity.HunterEntity hunter
+                &&hunter.getTarget()!=null&&(hunter.distanceToSqr(hunter.getTarget())>144||hunter.getTarget().invulnerableTime>10
+                    ||NativeHunterAccess.knownNativeDamageRefusal(hunter,hunter.getTarget())))return false;
         boolean roster=MonarchRetainers.source(lease.abilityId());
         int maximum=MonarchTechniques.SHADOW_RETINUE.equals(lease.abilityId())
                 ?MonarchRetainers.admissionCount(actor,spec):Math.min(4,spec.integer("count",1));
@@ -665,6 +718,10 @@ public final class PowerRuntime {
             if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.variant(i);
             living.setPos(pos);if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
+            // Authored Brood footing is one block. Native collision still
+            // resolves the complete body and cannot step over a taller wall.
+            if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId())&&living.getAttribute(Attributes.STEP_HEIGHT)!=null)
+                living.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1);
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
             if(living instanceof net.minecraft.world.entity.decoration.ArmorStand puppet)puppet.setShowArms(true);
             if(MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent()&&living.getAttribute(Attributes.MAX_HEALTH)!=null){
@@ -685,14 +742,18 @@ public final class PowerRuntime {
                 if(!paid(actor,lease,receipt)||!canStartTimed(actor,id)||material.isPresent()&&!material.get().spend()){
                     prepared.forEach(p->p.body().discard());return;
                 }
-                if(admitSummons(actor,id,spec,lease,prepared)
-                        &&(roster||MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId()))){
+                if(admitSummons(actor,id,spec,lease,prepared)){
                     // The original positive, unborrowed receipt was checked above. Only the
                     // successfully admitted SUMMON state of this exact lease becomes paid.
-                    for(var state:ACTIVE.getOrDefault(actor,List.of()))
+                    for(var state:List.copyOf(ACTIVE.getOrDefault(actor,List.of())))
                         if(state.lease==lease&&state.spec.type()==PowerCatalog.Operator.SUMMON){
-                            state.nativePaid=true;
-                            if(state.creationAuthority!=null&&!state.protectiveIndexed){state.protectiveIndexed=true;protectiveSources++;}
+                            if(roster||MonarchTechniques.CREATION_CONSTRUCT.equals(lease.abilityId())){
+                                state.nativePaid=true;
+                                if(state.creationAuthority!=null&&!state.protectiveIndexed){state.protectiveIndexed=true;protectiveSources++;}
+                            }
+                            // Only the original completed payment can activate
+                            // contact. Do not add a movement step on admission.
+                            if(MonarchTechniques.PLAGUE_BROOD.equals(lease.abilityId()))tickSummons(actor,state,false);
                         }
                 }
             });
@@ -908,9 +969,20 @@ public final class PowerRuntime {
         }
     }
     private static void tickSummons(LivingEntity actor,Active state){
+        tickSummons(actor,state,true);
+    }
+    private static void tickSummons(LivingEntity actor,Active state,boolean advance){
         if(state.summons.isEmpty())return;
         // One finite target query per paid source, shared by every member of its formation.
-        var candidates=PowerTargets.hostiles(actor,12,8);
+        boolean brood=MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId());
+        var trialTarget=com.huntersandgates.monarch.MonarchAuthorityTrials.npcTrialTargetRule(actor).orElse(null);
+        var candidates=new ArrayList<>(PowerTargets.hostiles(actor,12,8));
+        if(state.focusTarget!=null&&state.level.getEntity(state.focusTarget) instanceof LivingEntity focus
+                &&focus.isAlive()&&!focus.isRemoved()&&actor.distanceToSqr(focus)<=144
+                &&NativeHunterAccess.isValidTarget(actor,focus)&&PowerCombat.hasLoadedLineOfSight(actor,focus)){
+            candidates.remove(focus);candidates.addFirst(focus);
+            if(candidates.size()>8)candidates.removeLast();
+        }
         if(state.armyAuthority!=null)state.armyAuthority.tick(candidates);
         boolean shadow=MonarchTechniques.SHADOW_RETINUE.equals(state.lease.abilityId())
                 &&net.neoforged.fml.ModList.get().isLoaded("hunter_society");
@@ -925,12 +997,13 @@ public final class PowerRuntime {
             LivingEntity nativeTarget=actor instanceof net.solocraft.entity.HunterEntity hunter?hunter.getTarget():null;
             LivingEntity target=order==com.huntersandgates.society.NativeShadowOrders.Order.RECALL?null:candidates.stream()
                     .filter(t->t.isAlive()&&!t.isRemoved()&&t.level()==state.level
+                            &&(trialTarget==null||trialTarget.matches(t.getUUID()))
                             &&state.level.getEntity(t.getUUID())==t&&actor.distanceToSqr(t)<=144
                             &&NativeHunterAccess.isValidTarget(actor,t)&&PowerCombat.hasLoadedLineOfSight(actor,t)
                             &&MonarchFormationRules.pursues(role,actor.distanceToSqr(t))
                             &&(order!=com.huntersandgates.society.NativeShadowOrders.Order.GUARD||actor.distanceToSqr(t)<=16)
-                            &&t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t))
-                    .min(Comparator.comparingDouble(t->!shadow?actor.distanceToSqr(t)
+                            &&t.distanceToSqr(pet)<100&&(brood||PowerCombat.hasLoadedLineOfSight(pet,t)))
+                    .min(Comparator.comparingDouble(t->state.focusTarget!=null&&state.focusTarget.equals(t.getUUID())?-1:!shadow?actor.distanceToSqr(t)
                             :order==com.huntersandgates.society.NativeShadowOrders.Order.FOCUS
                                     &&t==nativeTarget?-1:pet.distanceToSqr(t))).orElse(null);
             boolean healer=state.spec.text("mode","").equals("healer");
@@ -942,9 +1015,24 @@ public final class PowerRuntime {
                 creature.commanded(delta.lengthSqr()>3,false);
                 Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
             }
-            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,MonarchFormationRules.speed(role)));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
+            if(advance&&(delta.lengthSqr()>3||brood)){
+                Vec3 move=delta.lengthSqr()>3?delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,MonarchFormationRules.speed(role))):Vec3.ZERO;
+                if(!pet.isNoGravity())move=move.multiply(1,0,1);
+                if(brood){
+                    // NoAI organisms are moved by this bounded controller. A
+                    // small native-gravity component lets real floor contact
+                    // and Entity.move resolve ordinary steps instead of
+                    // suspending a knocked-back body above a carpet forever.
+                    if(!pet.isNoGravity())move=move.add(0,-Math.clamp(pet.getAttributeValue(Attributes.GRAVITY),0,.08),0);
+                    PowerCombat.moveLoadedWithCollision(pet,move);
+                }else if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);
+            }
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
-            boolean ordinaryPulse=actor.level().getGameTime()%20==0;
+            long now=actor.level().getGameTime();
+            // A newly paid melee organism can act when it first reaches its
+            // target. Subsequent attempts retain a full twenty-tick interval;
+            // the world's arbitrary pulse phase must not delay its first bite.
+            boolean ordinaryPulse=brood?now>=state.broodStrikeReady.getOrDefault(pet.getUUID(),now):now%20==0;
             if(state.armyAuthority!=null?!state.armyAuthority.attackDue(pet,ordinaryPulse):!ordinaryPulse)continue;
             if(state.creationAuthority!=null&&!state.creationAuthority.mayAttack(pet))continue;
             if(healer){
@@ -953,14 +1041,21 @@ public final class PowerRuntime {
             }
             else if(target!=null){
                 boolean ranged=state.spec.text("mode","").equals("ranged")||MonarchRetainers.ranged(pet);
-                if(ranged||pet.distanceToSqr(target)<6){
+                // Brood may approach an owner-visible enemy around a local
+                // obstruction, but contact still requires the organism's own
+                // actual clear line. Stepping never authorizes a wall hit.
+                if((ranged||pet.distanceToSqr(target)<6)&&(!brood||PowerCombat.hasLoadedLineOfSight(pet,target))){
                     pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);float before=target.getHealth()+target.getAbsorptionAmount();
                     double refinement=MonarchTechniques.CREATION_CONSTRUCT.equals(state.lease.abilityId())
                             &&MonarchResearch.has(actor,MonarchResearch.CREATION_BLUEPRINT)?2:0;
                     var assistance=shadow?com.huntersandgates.society.NativeSocietyShadowRetainers.captureAssistance(actor,pet,state.lease,target):null;
                     float damage=PowerEngine.damage(actor,MonarchFormationRules.damage(role,state.spec.number("damage",3)+refinement));
-                    if(state.armyAuthority==null||!state.armyAuthority.strike(pet,target,damage,candidates))
-                        PowerTargets.hit(actor,target,damage,state.spec,state.lease);
+                    boolean struck=state.armyAuthority!=null&&state.armyAuthority.strike(pet,target,damage,candidates);
+                    if(!struck)struck=PowerTargets.hit(actor,target,damage,state.spec,state.lease);
+                    // A refused native hurt never occurred. Retry contact when
+                    // its real immunity/veto permits it; successful strikes
+                    // still have their full per-organism twenty-tick interval.
+                    if(brood)state.broodStrikeReady.put(pet.getUUID(),now+(struck?20:1));
                     if(assistance!=null)assistance.complete();
                     float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
                     if(actual>0&&state.lease.valid(actor)&&MonarchTechniques.PLAGUE_BROOD.equals(state.lease.abilityId())
@@ -969,7 +1064,7 @@ public final class PowerRuntime {
                         com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,state.lease,actor.getHealth()-health);
                     }
                     if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);
-                    PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);
+                    if(!brood||struck)PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);
                 }
             }
             if(state.spec.text("mode","").equals("puppet"))PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.immersion.LocalPatrolPolicyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:23.129Z" hostname="BROWNIE" time="0.003">
+  <properties/>
+  <testcase name="allEightLocalWaypointsAreStableAndBounded()" classname="com.huntersandgates.immersion.LocalPatrolPolicyTest" time="0.003"/>
+  <testcase name="workRequiresCompletedPhysicalProgressAtTheActualWaypoint()" classname="com.huntersandgates.immersion.LocalPatrolPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

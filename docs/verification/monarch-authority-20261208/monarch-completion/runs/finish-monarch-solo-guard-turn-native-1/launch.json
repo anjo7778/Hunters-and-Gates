@@ -1,0 +1,23 @@
+{
+  "source": "50d5067635b572d159d547765f74a696a61a966e",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "same(Creation|Evolution)NpcEarnsBothStagesAlone|actualCandidateDeathClosesItsPersonalReservationWithoutAwardOrReplacement",
+  "started": "2026-12-09T08:23:26.392447+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-09T08:23:40.919122+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": false,
+  "verification_error": "No fresh native result was written; Gradle exit alone is not acceptance."
+}

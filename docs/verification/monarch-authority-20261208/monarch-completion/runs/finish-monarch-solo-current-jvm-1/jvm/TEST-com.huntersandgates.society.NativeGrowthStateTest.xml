@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.NativeGrowthStateTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:45:06.519Z" hostname="BROWNIE" time="0.009">
+  <properties/>
+  <testcase name="explicitDisabledGrowthCannotUnlockCapacityEvenWhenAwakeningAllowed()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.001"/>
+  <testcase name="latestGateDifficultyCannotAwakenEarlierRaidsInABoundedBacklog()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="enrollmentIsDeterministicAndCheckpointsExistingNativeHistory()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.001"/>
+  <testcase name="lowProfileRoutineAssessmentDefersOnlyThePublicRankForBoundedTime()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="reawakeningOnlyUnlocksCapacityAndRaidEligibilityMatters()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.002"/>
+  <testcase name="initialLegacyPotentialIsPreservedButCannotLowerNativeStartingStrength()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="disabledGrowthDiscardsTheWholeBacklogAndNeverAwardsForElapsedTime()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="boundedBacklogPairsWinsWithRaidsThenConsumesLossesAndTraining()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="earnedGrowthRemainsAuthoritativeOverLegacyEntityPotential()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="invalidBaselinesAndSavedCurveProgressFailClosed()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.002"/>
+  <testcase name="regressionDoesNotRewindCheckpointsAndImpossibleDeltaIsRejected()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.001"/>
+  <testcase name="absolutePotentialAndHumanMaximumCannotBeExceeded()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="sequenceAndProjectedPowerSaturateWithoutWrappingOrReplaying()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="disablingExceptionalAwakeningsPreservesTrainingAndConsumesLockedOutcomes()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <testcase name="completedTrainingIsConsumedOnceAcrossRestoreAndEvaluationIsDelayed()" classname="com.huntersandgates.society.NativeGrowthStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

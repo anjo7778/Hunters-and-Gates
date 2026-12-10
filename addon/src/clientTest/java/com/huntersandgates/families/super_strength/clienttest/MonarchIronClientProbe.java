@@ -173,7 +173,11 @@ public final class MonarchIronClientProbe implements FamilyClientProbe {
                             && effect.style() == PowerEffectEntity.BURST && !effect.isRemoved());
             double velocityChange = before.distanceToSqr(target.getDeltaMovement());
             host.check(nativeDamage[0] > 0 && effects.size() == 1 && velocityChange > 1.0e-8,
-                    "Positive direct native melee spends earned counter charge and produces a real shove and one production burst");
+                    "Positive direct native melee spends earned counter charge and produces a real shove and one production burst"
+                            + " damage=" + nativeDamage[0] + " bursts=" + effects.size() + " velocityChange=" + velocityChange
+                            + " guardAge=" + (actor.serverLevel().getGameTime() - guardTick)
+                            + " distanceSquared=" + actor.distanceToSqr(target) + " usingItem=" + actor.isUsingItem()
+                            + " knockbackResistance=" + target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
             burst = effects.getFirst().getUUID();
             outcome = Map.of("aggressor_uuid", aggressor.toString(), "native_prevented_damage", prevented,
                     "native_melee_damage", nativeDamage[0], "velocity_change_squared", velocityChange,

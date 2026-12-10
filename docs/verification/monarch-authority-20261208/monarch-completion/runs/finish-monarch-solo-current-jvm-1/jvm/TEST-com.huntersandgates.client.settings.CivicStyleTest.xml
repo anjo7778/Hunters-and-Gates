@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.CivicStyleTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:44:52.339Z" hostname="BROWNIE" time="0.002">
+  <properties/>
+  <testcase name="flatActionStatesAreSharedAndOpaque()" classname="com.huntersandgates.client.settings.CivicStyleTest" time="0.001"/>
+  <testcase name="normalAndMutedTextRemainLegibleOnAllSurfaces()" classname="com.huntersandgates.client.settings.CivicStyleTest" time="0.001"/>
+  <testcase name="bitmapHeadingsNeverUseFractionalScale()" classname="com.huntersandgates.client.settings.CivicStyleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

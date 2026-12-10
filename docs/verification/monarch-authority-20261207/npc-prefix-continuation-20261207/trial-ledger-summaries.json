@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scope": "derived_summary_of_retained_original_native_nbt",
+  "accepted": false,
+  "runs": [
+    {
+      "stage": "native-plague-pulse-final",
+      "original_checkpoint": "current/native-plague-pulse-final/originals/world/data/huntersgates_world_powers.dat",
+      "checkpoint_sha256": "4507b9be2d4a2e38ca575099284f957e20b6f2bf66d5484ba3d7b63209e4ad01",
+      "supplied_partial_history": false,
+      "attempts": [
+        {
+          "stage": "ATTUNED",
+          "status": "COMPLETED",
+          "started_at": 35,
+          "ended_at": 35,
+          "holder": "NATIVE_HUNTER:23c72d15-8570-4178-8fe9-f6f6f4e1e2f3",
+          "monarch": "plague",
+          "facts": [
+            {
+              "tick": 35,
+              "objective": "authority_plague_attuned_original_v1"
+            }
+          ]
+        },
+        {
+          "stage": "PARTIAL",
+          "status": "ABANDONED",
+          "started_at": 118,
+          "ended_at": 2538,
+          "holder": "NATIVE_HUNTER:23c72d15-8570-4178-8fe9-f6f6f4e1e2f3",
+          "monarch": "plague",
+          "facts": [
+            {
+              "tick": 118,
+              "objective": "authority_plague_partial/expedition_v1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "native-void-workflow-final",
+      "original_checkpoint": "current/native-void-workflow-final/originals/world/data/huntersgates_world_powers.dat",
+      "checkpoint_sha256": "25e7d8b8afa1ad70c7b34b72b7b92942d69471ec02b5f282cb14dbf51f8617da",
+      "supplied_partial_history": true,
+      "attempts": [
+        {
+          "stage": "COMPLETE",
+          "status": "ABANDONED",
+          "started_at": 86,
+          "ended_at": 2505,
+          "holder": "NATIVE_HUNTER:25c871d9-76f4-40b7-a3a7-4f3a84ec3fdf",
+          "monarch": "void",
+          "facts": [
+            {
+              "tick": 86,
+              "objective": "authority_void_complete/expedition_v1"
+            }
+          ]
+        },
+        {
+          "stage": "ATTUNED",
+          "status": "COMPLETED",
+          "started_at": 44,
+          "ended_at": 44,
+          "holder": "NATIVE_HUNTER:25c871d9-76f4-40b7-a3a7-4f3a84ec3fdf",
+          "monarch": "void",
+          "facts": [
+            {
+              "tick": 44,
+              "objective": "authority_void_attuned_original_v1"
+            }
+          ]
+        },
+        {
+          "stage": "PARTIAL",
+          "status": "COMPLETED",
+          "started_at": 44,
+          "ended_at": 59,
+          "holder": "NATIVE_HUNTER:25c871d9-76f4-40b7-a3a7-4f3a84ec3fdf",
+          "monarch": "void",
+          "facts": [
+            {
+              "tick": 59,
+              "objective": "authority_paid_fatigue/dimensional_manipulation_2"
+            },
+            {
+              "tick": 59,
+              "objective": "authority_void_partial/spatial_evasion"
+            },
+            {
+              "tick": 59,
+              "objective": "authority_void_partial/exceptional_defeat_v1"
+            },
+            {
+              "tick": 44,
+              "objective": "authority_void_partial/expedition_v1"
+            },
+            {
+              "tick": 59,
+              "objective": "authority_paid_fatigue/monarch_void_domain"
+            },
+            {
+              "tick": 59,
+              "objective": "authority_void_partial/boundary_contains"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

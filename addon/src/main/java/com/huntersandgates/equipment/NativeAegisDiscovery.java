@@ -227,8 +227,8 @@ public final class NativeAegisDiscovery {
         var instance=DungeonInstanceSavedData.get(server).getInstance(instanceId).orElse(null);
         if(instance==null||!DUNGEON.equals(instance.dungeonId())||!instance.dimension().equals(level.dimension())
                 ||!instance.participants().contains(player.getUUID())
-                ||instance.rooms().stream().noneMatch(room->room.bounds().contains(hunter.blockPosition()))
-                ||instance.rooms().stream().noneMatch(room->room.bounds().contains(player.blockPosition())))return null;
+                ||!NativeDungeonFootprint.contains(instance,hunter.blockPosition())
+                ||!NativeDungeonFootprint.contains(instance,player.blockPosition()))return null;
         if(!one(active.getList("hs_active_gate_helpers",Tag.TAG_COMPOUND),"id",profile.hunterId))return null;
         var bodies=active.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
         if(!one(bodies,"id",hunter.getUUID())||!one(bodies,"profile",profile.hunterId))return null;

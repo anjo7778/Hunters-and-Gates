@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.appearance.AppearanceProjectTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:43:19.124Z" hostname="BROWNIE" time="0.057">
+  <properties/>
+  <testcase name="rejectsExternalSourceAndInvalidSettings()" classname="com.huntersandgates.appearance.AppearanceProjectTest" time="0.017"/>
+  <testcase name="layerVisibilityRemainsIndependentOfContourAndPreservesOrdinaryFastPath()" classname="com.huntersandgates.appearance.AppearanceProjectTest" time="0.006"/>
+  <testcase name="studioV2ReadsNumericStringsAndCinematicDefaults()" classname="com.huntersandgates.appearance.AppearanceProjectTest" time="0.019"/>
+  <testcase name="studioContourDisplacesOnlyFrontAndMaintainsFiniteNormal()" classname="com.huntersandgates.appearance.AppearanceProjectTest" time="0.002"/>
+  <testcase name="legacyV1RestoresWithoutShaping()" classname="com.huntersandgates.appearance.AppearanceProjectTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

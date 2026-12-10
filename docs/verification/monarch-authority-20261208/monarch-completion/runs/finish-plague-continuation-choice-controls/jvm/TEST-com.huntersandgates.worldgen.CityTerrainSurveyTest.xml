@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.worldgen.CityTerrainSurveyTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:20:09.037Z" hostname="BROWNIE" time="0.044">
+  <properties/>
+  <testcase name="immutableResultsAndSamplerFailureCannotMutateInputCountries()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.004"/>
+  <testcase name="dryOriginalsRemainInPlaceAndEachUsesNineCoordinatePairs()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.0"/>
+  <testcase name="nationalBoundsRejectAllAlternativeCandidatesWithoutSamplingThem()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.0"/>
+  <testcase name="maximumConfigurationHasStrictlyBoundedSurveyWork()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.024"/>
+  <testcase name="decisionRestorationRejectsWrongSamplesOutcomesCountsAndHeightPairs()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.002"/>
+  <testcase name="aWetCornerRelocatesToFirstSuitableCandidateWithoutChangingIdentityOrRadius()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.001"/>
+  <testcase name="pendingRegionalSitesBlockCandidatesBeforeTerrainQueries()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.001"/>
+  <testcase name="noSuitableCandidateRetainsOriginalLogicalSiteWithoutPhysicalFallback()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.001"/>
+  <testcase name="nativeGradeThresholdsAndFirstFreeHeightAreAppliedExactly()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.0"/>
+  <testcase name="orderingNamesPoliciesAndRestorationDoNotChangeFrozenDecisions()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.003"/>
+  <testcase name="unsupportedIsExplicitUnsampledAndCannotBeMixedWithSurveyedSites()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.001"/>
+  <testcase name="wetReliefAndNativeLevelSpanEachRejectOtherwisePlausibleTerrain()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.0"/>
+  <testcase name="versionOneFingerprintSerializationRemainsStableForSavedCheckpoints()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.0"/>
+  <testcase name="structuralValidationPrecedesExactCountryBindingAndAccounting()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.001"/>
+  <testcase name="invalidCountryIdentityOrOverlappingNationalBoundsFailBeforeSampling()" classname="com.huntersandgates.worldgen.CityTerrainSurveyTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

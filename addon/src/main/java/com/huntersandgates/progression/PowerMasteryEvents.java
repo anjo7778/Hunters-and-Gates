@@ -72,6 +72,20 @@ public final class PowerMasteryEvents {
         };
         outcome(actor,target,source,kind,actual,true,validatedTactics,lease);
     }
+    /** An established source-owned carrier is an Authority action, not an extra damage or mastery award. */
+    public static void plagueCarrierEstablished(com.huntersandgates.monarch.MonarchFields.PlagueCarrierObservation observed){
+        if(observed==null||!observed.claim())return;
+        var actor=observed.actor();var target=observed.target();var lease=observed.lease();
+        if(temporary(target)||!MonarchAuthorityTrials.observing(actor))return;
+        var ability=PowerCombat.operationAbility(lease.abilityId());
+        if(ability==null||!PowerProgression.owns(actor,ability.family()))return;
+        var kind=observed.transmitted()?Kind.INFECTION_SPREAD:Kind.INFECTION;
+        var evidence=new MasteryEvidence(UUID.randomUUID(),encounter(actor).id,target.getUUID(),
+                lease.abilityId(),kind,clock(actor),1,true,false,false,Set.of());
+        // Keep the unit explicit: one newly admitted carrier. Ordinary damage
+        // already reached its existing mastery path with its actual HP delta.
+        authority(actor,target,lease,evidence);
+    }
     /** Only a live paid Frost guardian can witness its own real summon damage. */
     public static void frostGuardianDamage(LivingEntity actor,LivingEntity body,LivingEntity target,
             PowerEngine.StepLease lease,double actual){
@@ -156,6 +170,14 @@ public final class PowerMasteryEvents {
         var wound=WOUNDS.get(actor);if(wound==null||wound.until()<clock(actor))return;
         outcome(actor,actor,source,Kind.REPAIR,restored,false);
     }
+    /** Personal trial evidence only; ordinary mastery keeps its existing recent hostile wound requirement. */
+    public static void soloWorkshopRepair(com.huntersandgates.monarch.MonarchFields.RepairObservation observed){
+        if(observed==null||!observed.claim())return;
+        var actor=observed.actor();var lease=observed.lease();
+        var evidence=new MasteryEvidence(UUID.randomUUID(),encounter(actor).id,actor.getUUID(),lease.abilityId(),
+                Kind.REPAIR,clock(actor),observed.restored(),false,false,false,Set.of());
+        authority(actor,actor,lease,evidence);
+    }
     /** A source-owned allied repair uses that patient's recent actual hostile wound, not an unrelated caster injury. */
     public static void repaired(LivingEntity actor,LivingEntity patient,PowerEngine.StepLease lease,int restored){
         if(actor==null||patient==null||lease==null||!lease.valid(actor)||restored<=0
@@ -182,6 +204,9 @@ public final class PowerMasteryEvents {
     }
     private static void outcome(LivingEntity actor,LivingEntity target,String source,Kind kind,double magnitude,boolean hostile,
                                 Set<Tactic> validatedTactics,PowerEngine.StepLease lease){
+        // Carrier counts can only arrive through the private field's one-use
+        // observation, never a generic damage/defense API with a supplied kind.
+        if(kind==Kind.INFECTION||kind==Kind.INFECTION_SPREAD)return;
         if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||source==null||temporary(target))return;
         var ability=PowerCombat.operationAbility(source);if(ability==null||!PowerProgression.owns(actor,ability.family()))return;
         // Borrowing is credited to the owned Copy/Theft technique, never to an unacquired donor family.

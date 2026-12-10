@@ -1,0 +1,50 @@
+[
+  {
+    "native_class": "Fighter",
+    "profile": "bf571a22-aff7-3c59-af4a-54debc2b4652",
+    "body": "a5cdf512-3a01-43a4-a13e-3235145717d2",
+    "canonical_saved_owner": true
+  },
+  {
+    "native_class": "Assassin",
+    "profile": "80410198-9473-4e2f-a799-018027c5cb0a",
+    "body": "84c381f1-110f-413c-bdd8-1dfc18df2e9a",
+    "canonical_saved_owner": true
+  },
+  {
+    "native_class": "Fighter",
+    "profile": "cc983695-df36-4987-9a41-e2489e1626b4",
+    "body": "cd5301fd-4b12-4ac1-99dc-43d3ddad8a8f",
+    "canonical_saved_owner": true
+  },
+  {
+    "native_class": "Ranger",
+    "profile": "762bee4a-bb80-4ef6-b1b9-87376029c77a",
+    "body": "642e678f-ce8f-4d12-b509-54b6a95b33e3",
+    "canonical_saved_owner": true
+  },
+  {
+    "native_class": "Fighter",
+    "profile": "242da96a-0715-46e1-ad78-562f57a0c231",
+    "body": "f3f326ac-9aa9-4661-9b02-bc853ba6a398",
+    "canonical_saved_owner": true
+  },
+  {
+    "native_class": "Tanker",
+    "profile": "217bf30c-7cb1-3265-88b6-675995d459e7",
+    "body": "230bd5d1-382e-4ce8-a515-5f391e138c38",
+    "canonical_saved_owner": true
+  },
+  {
+    "native_class": "Fighter",
+    "profile": "3fdeaeeb-da0e-4daf-a76c-d7c8cde200bd",
+    "body": "b99d371a-0df8-4985-81a1-5e60fe9f820a",
+    "canonical_saved_owner": true
+  },
+  {
+    "native_class": "Mage",
+    "profile": "f646887e-92f7-46bd-aac8-48ba24d12b4f",
+    "body": "210ae6f6-b694-4cb2-8d59-6c54fd5c3066",
+    "canonical_saved_owner": true
+  }
+]

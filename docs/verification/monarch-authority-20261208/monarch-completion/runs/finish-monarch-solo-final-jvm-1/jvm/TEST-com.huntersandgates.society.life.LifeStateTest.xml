@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.life.LifeStateTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:31.577Z" hostname="BROWNIE" time="0.026">
+  <properties/>
+  <testcase name="enrollingSameNativeIdentityCannotRerollBiography()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.0"/>
+  <testcase name="academyCertificatesRequirePaidLessonAndFieldEvidenceAndSurviveReload()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.005"/>
+  <testcase name="relationshipDegreeBoundPreventsQuadraticSaveGrowth()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.002"/>
+  <testcase name="malformedOrFutureDataIsRejectedInsteadOfSilentlyRerolled()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.001"/>
+  <testcase name="nativeDeathCreatesBereavementAndDoesNotEraseRelationshipHistory()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.003"/>
+  <testcase name="mentorNeedsCapacityCompatibilityAndActualTrainingOutcome()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.004"/>
+  <testcase name="changedCareerIsReversibleWithoutChangingNativeIdentityOrMasteryCounters()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.0"/>
+  <testcase name="privatePlayerConversationsAreLimitedToOneActualVisitPerNativeDay()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.001"/>
+  <testcase name="romanceRequiresMutualAdultChoiceAndRepeatedActualInteraction()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.0"/>
+  <testcase name="interruptedWorkResumesAndClosedWorldProducesNoCatchUp()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.001"/>
+  <testcase name="allLogicalCapacityFitsTheCodecBudgetWithoutAllocatingAHugeWorld()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.003"/>
+  <testcase name="professionalSuccessionReusesActualNewNativeIdentityWithoutInventingPopulation()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.001"/>
+  <testcase name="relationshipsNeedRealEventsAndReplayCheckpointsSurviveMemoryPruning()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.001"/>
+  <testcase name="immersionCareersArePersistedAdultEmploymentNotRaidingOrPowerGrants()" classname="com.huntersandgates.society.life.LifeStateTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

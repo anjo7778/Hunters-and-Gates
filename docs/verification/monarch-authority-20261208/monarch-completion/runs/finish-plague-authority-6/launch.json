@@ -1,0 +1,23 @@
+{
+  "source": "7a9953c76157ae37ffec48090b3231ce8dbe6cbf",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    "-PmonarchNpcFullTrial=true",
+    "runMonarchNpcTrialPrefixGameTest"
+  ],
+  "filter": "",
+  "started": "2026-12-08T20:21:25.545893+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-08T20:23:39.038764+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-monarch-npc-plague-authority",
+  "fresh_native_outputs": true
+}

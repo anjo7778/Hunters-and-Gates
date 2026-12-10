@@ -82,6 +82,7 @@ public final class OwnedArmor {
     }
     /** Capture only an authenticated slot and exact leased entity. A missing view is not recreated. */
     private static Lot capture(Access a,HunterEntity hunter,EquipmentSlot slot){
+        if(hunter.isRemoved()||!(hunter.level() instanceof ServerLevel level)||level.getEntity(hunter.getUUID())!=hunter)return null;
         var persistent=hunter.getPersistentData();var key=marker(slot);
         var actual=hunter.getItemBySlot(slot);UUID physical=token(actual);
         UUID marked=persistent.hasUUID(key)?persistent.getUUID(key):null;
@@ -114,6 +115,7 @@ public final class OwnedArmor {
     }
     /** Called before native save/discard or real death, never by a client packet. */
     public static void detach(HunterEntity hunter,boolean death){
+        if(hunter.isRemoved()||!(hunter.level() instanceof ServerLevel level)||level.getEntity(hunter.getUUID())!=hunter)return;
         var a=access(hunter);if(a==null)return;
         for(var slot:SLOTS){
             var lot=capture(a,hunter,slot);

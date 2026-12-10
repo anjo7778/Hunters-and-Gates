@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.OsteoforgeSkillRulesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:43:22.293Z" hostname="BROWNIE" time="0.009">
+  <properties/>
+  <testcase name="priceAndPresentationAreFinite()" classname="com.huntersandgates.families.sans.OsteoforgeSkillRulesTest" time="0.009"/>
+  <system-out><![CDATA[Osteoforge pricing and presentation: 102101 checks passed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "scope": "execution_and_read_only_summary_tooling_evidence",
+  "runner": "run_monarch_brood_stage.py",
+  "runner_sha256": "c9ec6248cb6d9a10f80759678cddb6b0b208d0763e67f162b71820b1471ab4ab",
+  "summary_helper": "summarize_monarch_brood.py",
+  "summary_helper_sha256": "c7ff97c49d7bd3980be5e294fd28c457d1b5e627d38e672336d029187ba8bcf6",
+  "stages": [
+    "native-plague-brood-trace",
+    "native-plague-brood-trace-fixed",
+    "native-plague-brood-budget"
+  ],
+  "notes": [
+    "Runner and helper are the exact scratch tools used for the retained executions and derived summaries.",
+    "Runner captures clean source identity before and after execution, preserves new native files only when the fresh-world marker changes, and distinguishes unchanged JVM reports.",
+    "Derived summaries do not replace original reports, logs, source manifests, or saved Authority NBT and do not establish acceptance.",
+    "Original run_monarch_infection_stage.py and earlier infection evidence were unchanged."
+  ]
+}

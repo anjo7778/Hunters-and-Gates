@@ -17,6 +17,7 @@ public final class PvpBatchFixture {
     // This scene deliberately changes the global Monarch mode. Keep its native PvP
     // combat serialized apart from baseline tests that acquire retired families.
     public static final String IRON_AUTHORITY_BATCH="huntersgates_iron_authority_players";
+    public static final String SOVEREIGN_RESISTANCE_BATCH="huntersgates_monarch_sovereign_players";
     public static final String DISABLED_BATCH="huntersgates_pvp_disabled";
     private record Scope(boolean enabled,boolean original) {}
     private record Restoration(boolean original,boolean restored) {}
@@ -29,6 +30,8 @@ public final class PvpBatchFixture {
     @AfterBatch(batch=ENABLED_BATCH) public static void restoreEnabled(ServerLevel level){end(level,true);}
     @BeforeBatch(batch=IRON_AUTHORITY_BATCH) public static void enableIronAuthority(ServerLevel level){begin(level,true);}
     @AfterBatch(batch=IRON_AUTHORITY_BATCH) public static void restoreIronAuthority(ServerLevel level){end(level,true);}
+    @BeforeBatch(batch=SOVEREIGN_RESISTANCE_BATCH) public static void enableSovereignResistance(ServerLevel level){begin(level,true);}
+    @AfterBatch(batch=SOVEREIGN_RESISTANCE_BATCH) public static void restoreSovereignResistance(ServerLevel level){end(level,true);}
     @BeforeBatch(batch=DISABLED_BATCH) public static void disable(ServerLevel level){begin(level,false);}
     @AfterBatch(batch=DISABLED_BATCH) public static void restoreDisabled(ServerLevel level){end(level,false);}
 
@@ -82,7 +85,7 @@ public final class PvpBatchFixture {
     public static Registration observe(GameTestHelper helper,boolean opposingPlayers,Runnable cleanup){
         var server=checked(helper.getLevel());var scope=SCOPES.get(server);
         String batch=helper.testInfo.getTestFunction().batchName();
-        boolean enabled=ENABLED_BATCH.equals(batch)||IRON_AUTHORITY_BATCH.equals(batch),disabled=DISABLED_BATCH.equals(batch);
+        boolean enabled=ENABLED_BATCH.equals(batch)||IRON_AUTHORITY_BATCH.equals(batch)||SOVEREIGN_RESISTANCE_BATCH.equals(batch),disabled=DISABLED_BATCH.equals(batch);
         if(opposingPlayers!=enabled||((enabled||disabled)&&(scope==null||scope.enabled()!=enabled))
                 ||(!(enabled||disabled)&&scope!=null))throw new IllegalStateException("Test does not own a compatible serialized PvP batch");
         if(scope!=null&&server.isPvpAllowed()!=scope.enabled())throw new IllegalStateException("Native PvP policy changed inside an owned batch");

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "scope": "local-monarch-infection-validation",
+  "stage": "native-plague-effects-current",
+  "source_commit": "ea6373bd39dd388e3dc44591e52e1c0d859c84be",
+  "source_tree": "1b1ae2fa05319948bb5e81b173f0b5f7fa4a9327",
+  "dirty_source": "",
+  "command": [
+    "./gradlew",
+    "--gradle-user-home",
+    "/workspace/scratch/79c6b79b329a/monarch-gradle-cache",
+    "--no-daemon",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G -XX:ActiveProcessorCount=2",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer",
+    "-PgameTestFilter=^(paidPlagueNeedsAnEligibleSeedAndSpreadsThroughLaterGenerations|nativeCleanseBreaksPlagueBeforeItsNextPulse|briefHeatAndExitBreakBothCarriersBeforeTheirNextPulse|paidPlagueEarnsRecoveryEvidenceButCannotReseedBeforeLearning|learnedRecoveryReseedsOneFreshCarrierAfterExtinction)$"
+  ],
+  "java_home": "/workspace/scratch/79c6b79b329a/java21/jdk-21.0.13.1+2",
+  "ci_receipt": false,
+  "started_at": "2026-12-08T13:35:22.228372+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-08T13:36:04.897616+00:00",
+  "log_sha256": "74ecabb5857bbbe09c38e923397db219f3f38212916e3b89aa8f9d78e6536fa1"
+}

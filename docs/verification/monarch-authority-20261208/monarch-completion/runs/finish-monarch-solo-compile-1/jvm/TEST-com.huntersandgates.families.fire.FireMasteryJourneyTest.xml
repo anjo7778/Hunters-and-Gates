@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.fire.FireMasteryJourneyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:13.945Z" hostname="BROWNIE" time="0.036">
+  <properties/>
+  <testcase name="primordialDisciplineRejectsUnqualifiedTemporaryAndRepeatedEncounterOutcomes()" classname="com.huntersandgates.families.fire.FireMasteryJourneyTest" time="0.029"/>
+  <testcase name="everyAuthoredTransitionIsReachableWithoutAuthorityOrRankAndRetainsLegacyUnlocks()" classname="com.huntersandgates.families.fire.FireMasteryJourneyTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -11,6 +11,7 @@ import java.util.Locale;
 import java.util.function.UnaryOperator;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,6 +28,7 @@ public final class MonarchCommands {
                 .then(Commands.literal("status").executes(c -> status(c.getSource())))
                 .then(Commands.literal("roster").executes(c -> roster(c.getSource())))
                 .then(Commands.literal("inspect").executes(c -> inspect(c.getSource())))
+                .then(identityCommands())
                 .then(Commands.literal("development").executes(c -> development(c.getSource())))
                 .then(Commands.literal("army").executes(c -> army(c.getSource()))
                         .then(Commands.literal("formation").then(Commands.argument("formation", StringArgumentType.word())
@@ -102,24 +104,58 @@ public final class MonarchCommands {
         source.sendSuccess(() -> Component.literal(monarch.map(d -> d.name() + " lineage. Native level: " + NativeHunterAccess.level(player)
                 + ". Authority, trial stages and abilities retain their earned requirements.")
                 .orElse("No registered Monarch lineage. Complete the native Job Change requirements and your power's trial before selection.")), false);
-        source.sendSuccess(() -> Component.literal("Use /huntermonarch development, /huntermonarch army, /huntermonarch roster, /huntermonarch selection, /huntermonarch inspect or /huntermonarch world."), false);
+        source.sendSuccess(() -> Component.literal(MonarchDisclosure.ownStatus(player)),false);
+        source.sendSuccess(() -> Component.literal("Use /huntermonarch identity conceal or reveal to control disclosure. Development, army, roster, selection, inspect and world are also available."), false);
         return 1;
     }
 
     private static int inspect(CommandSourceStack source) throws CommandSyntaxException {
         var player = source.getPlayerOrException();
-        var nearest = player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,
-                player.getBoundingBox().inflate(12), e -> e.isAlive() && player.distanceToSqr(e)<=144 && player.hasLineOfSight(e))
+        var nearest = player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                player.getBoundingBox().inflate(12), e -> e!=player&&(e instanceof ServerPlayer||e instanceof net.solocraft.entity.HunterEntity)
+                        &&e.isAlive()&&!e.isSpectator()&&!e.isInvisible()&&player.distanceToSqr(e)<=144&&player.hasLineOfSight(e))
                 .stream().min(java.util.Comparator.comparingDouble(player::distanceToSqr));
         if (nearest.isEmpty()) {
-            source.sendFailure(Component.literal("Stand within 12 blocks of a visible Hunter to inspect their Monarch candidacy."));
+            source.sendFailure(Component.literal("Stand within 12 blocks of a visible Hunter to inspect their disclosed identity."));
             return 0;
         }
         source.sendSuccess(() -> Component.literal(nearest.get().getName().getString() + ": "
-                + MonarchNativeAccess.npcStatus(nearest.get())), false);
-        if (MonarchNativeAccess.identity(nearest.get()).isPresent())
-            for (var line : MonarchDevelopment.describe(nearest.get())) source.sendSuccess(() -> Component.literal(line), false);
+                + MonarchDisclosure.inspect(player,nearest.get())), false);
         return 1;
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> identityCommands(){
+        var selected=Commands.argument("hunter",EntityArgument.entity());
+        selected.then(Commands.literal("status").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),null)));
+        selected.then(Commands.literal("conceal").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),false)));
+        selected.then(Commands.literal("reveal").executes(c->npcIdentity(c.getSource(),EntityArgument.getEntity(c,"hunter"),true)));
+        selected.then(Commands.literal("automatic").executes(c->npcAutomatic(c.getSource(),EntityArgument.getEntity(c,"hunter"))));
+        return Commands.literal("identity").executes(c->identity(c.getSource(),null))
+                .then(Commands.literal("status").executes(c->identity(c.getSource(),null)))
+                .then(Commands.literal("conceal").executes(c->identity(c.getSource(),false)))
+                .then(Commands.literal("reveal").executes(c->identity(c.getSource(),true)))
+                .then(Commands.literal("npc").requires(source->source.hasPermission(2)).then(selected));
+    }
+    private static int identity(CommandSourceStack source,Boolean reveal)throws CommandSyntaxException {
+        var player=source.getPlayerOrException();
+        if(reveal!=null){var denial=MonarchDisclosure.choose(player,reveal,true);
+            if(denial.isPresent()){source.sendFailure(Component.literal(denial.get()));return 0;}}
+        source.sendSuccess(()->Component.literal(MonarchDisclosure.ownStatus(player)),false);return 1;
+    }
+    private static int npcIdentity(CommandSourceStack source,net.minecraft.world.entity.Entity target,Boolean reveal){
+        if(!(target instanceof net.solocraft.entity.HunterEntity hunter)||MonarchDisclosure.identity(hunter).isEmpty()){
+            source.sendFailure(Component.literal("Select an authenticated NPC Monarch; this control never assigns an identity."));return 0;}
+        if(reveal!=null){var denial=MonarchDisclosure.choose(hunter,reveal,true);
+            if(denial.isPresent()){source.sendFailure(Component.literal(denial.get()));return 0;}}
+        source.sendSuccess(()->Component.literal(MonarchDisclosure.ownStatus(hunter)),false);return 1;
+    }
+    private static int npcAutomatic(CommandSourceStack source,net.minecraft.world.entity.Entity target){
+        if(!(target instanceof net.solocraft.entity.HunterEntity hunter)||MonarchDisclosure.identity(hunter).isEmpty())return 0;
+        var id=MonarchDisclosure.identity(hunter).orElseThrow();
+        var reveal=MonarchDisclosure.displayed(source.getServer(),id.holder(),id.monarch());
+        var denial=MonarchDisclosure.choose(hunter,reveal,false);
+        if(denial.isPresent()){source.sendFailure(Component.literal(denial.get()));return 0;}
+        source.sendSuccess(()->Component.literal("NPC disclosure follows its personality and immediate combat circumstances."),false);return 1;
     }
 
     private static int roster(CommandSourceStack source) {

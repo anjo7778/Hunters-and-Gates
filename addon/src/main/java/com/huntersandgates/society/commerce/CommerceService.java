@@ -1222,6 +1222,7 @@ public final class CommerceService {
     /** Before native sheathing/discarding, capture the genuine mutable item and detach only its visual representation. */
     public static void captureOwnedEquipment(HunterEntity hunter,boolean nativeSheathing) {
         if(!(hunter.level() instanceof ServerLevel level)||!hunter.getPersistentData().hasUUID(OWNED_VIEW))return;
+        if(hunter.isRemoved()||level.getEntity(hunter.getUUID())!=hunter)return;
         var services=SocietyServices.state(level.getServer());if(services==null)return;
         var data=HunterSocietySavedData.get(level.getServer().overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
         Lot lot=services.commerce().lots.get(hunter.getPersistentData().getUUID(OWNED_VIEW));
@@ -1248,7 +1249,6 @@ public final class CommerceService {
         }
         if(nativeSheathing)hunter.getPersistentData().remove(OWNED_VIEW);
     }
-
     /** Called after the native entity tick; native combat remains responsible for attacks and resource costs. */
     public static void entityTick(Entity entity) {
         applyOwnedEquipment(entity);

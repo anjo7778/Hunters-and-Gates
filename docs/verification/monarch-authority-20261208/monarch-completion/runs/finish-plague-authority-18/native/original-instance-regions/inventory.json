@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "scope": "read_only_failed_trial_geometry_and_entity_snapshot",
+  "native_launch": "finish-plague-authority-18",
+  "captured_at": "2026-12-08T21:58:28.274896+00:00",
+  "authority_earning_evidence": false,
+  "files": [
+    {
+      "file": "region/r.7.7.mca",
+      "bytes": 901120,
+      "sha256": "068a8e31d869ed4a67f2d0eabd9aa0ad71217aca0bc187d4e5699edac483fd9f"
+    },
+    {
+      "file": "region/r.7.8.mca",
+      "bytes": 520192,
+      "sha256": "fda73c136bb87388d89b456a39aff89bb65aaf7f43f7207a0e3803d6206d9049"
+    },
+    {
+      "file": "region/r.8.7.mca",
+      "bytes": 544768,
+      "sha256": "22a5a4b75e5ed1e8d9dddb931ed39c55ef59c6a8249703c4e9399b778322a259"
+    },
+    {
+      "file": "region/r.8.8.mca",
+      "bytes": 405504,
+      "sha256": "78833e16041a02e16554c8a63b8c440076473f21eb4a9ee9e407b960090a1d91"
+    },
+    {
+      "file": "entities/r.7.7.mca",
+      "bytes": 90112,
+      "sha256": "4d36a44c3a854406b87bc6923614fd64b4087654aefa2605c63b92b9d970bf2c"
+    },
+    {
+      "file": "entities/r.7.8.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "entities/r.8.7.mca",
+      "bytes": 32768,
+      "sha256": "11190ebaba6c0b2f0089d38f26b5e359079bcb6b984480030879abf7ce926927"
+    },
+    {
+      "file": "entities/r.8.8.mca",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

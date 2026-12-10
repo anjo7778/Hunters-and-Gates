@@ -475,6 +475,7 @@ public final class RenderedClientSmoke {
         settingsPlan();
         if(!focusedGallery.isEmpty()){
             planNativeAwakening();
+            monarchIdentityPlan();
             planFamilyGallery();
             if(focusedGallery.contains(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE))
                 com.huntersandgates.families.sans.clienttest.SansCastClientProbe.planEyeAcceptance(
@@ -600,6 +601,7 @@ public final class RenderedClientSmoke {
         serverAction("restore original armor and held equipment",Phase2AppearanceProbe::restore);
         action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
         planNativeAwakening();
+        monarchIdentityPlan();
         action("request actual appearance editor through client command",
                 () -> mc.player.connection.sendCommand("hunterappearance edit"));
         waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof PowerAppearanceScreen);
@@ -1323,6 +1325,9 @@ public final class RenderedClientSmoke {
         // occlusion or blue-sky tint determining the material color predicate.
         serverAction("prepare neutral gallery backdrop",p->{
             resetPosition(p);
+            // Earlier paid Weather effects can leave rain over the cosmetic
+            // gallery. Wait for its real clear-weather update before sampling.
+            p.serverLevel().setWeatherParameters(12000,0,false,false);
             for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
                 p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
         });
@@ -1333,6 +1338,7 @@ public final class RenderedClientSmoke {
             mc.gui.getChat().clearMessages(false);
         });
         waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
+                &&mc.level.getRainLevel(1)==0&&mc.level.getThunderLevel(1)==0
                 &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
                 &&mc.options.getCameraType()==CameraType.FIRST_PERSON&&mc.options.hideGui
                 &&galleryBasis().forward().z>.99);
@@ -3343,6 +3349,48 @@ public final class RenderedClientSmoke {
         waitFor("world resumed after policy editor", () -> mc.screen == null);
     }
 
+    private void monarchIdentityPlan(){
+        var originalFamily=new String[1];var originalProgress=new net.minecraft.nbt.CompoundTag[1];
+        var hadAttachments=new boolean[2];var originalAuthority=new com.huntersandgates.policy.AuthorityLedger[1];
+        serverAction("prepare disclosed earlier Monarch identity for real privacy controls",p->{
+            hadAttachments[0]=p.hasData(PowerProfiles.FAMILY);hadAttachments[1]=p.hasData(PowerProfiles.PROGRESSION);
+            originalFamily[0]=p.getData(PowerProfiles.FAMILY);originalProgress[0]=p.getData(PowerProfiles.PROGRESSION).copy();
+            PowerProfiles.assignForTest(p,PowerFamily.fromId("destruction").orElseThrow());grantFixtureMastery(p,"destruction");
+            galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(p,
+                    com.huntersandgates.monarch.MonarchTechniques.DESTRUCTION_BREATH);
+            originalAuthority[0]=PowerPolicyServer.authorityLedger(p.server);
+            check(!com.huntersandgates.monarch.MonarchDisclosure.displayed(p.server,com.huntersandgates.policy.PowerHolder.player(p.getUUID()),"destruction"),
+                    "A newly qualified native Monarch starts concealed");
+        });
+        action("open pause menu for personal Monarch privacy",()->mc.setScreen(new PauseScreen(true)));
+        action("open settings for personal Monarch privacy",()->clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("personal Monarch settings snapshot loaded",()->mc.screen instanceof PowerSettingsScreen screen&&!screen.pending());
+        action("show personal identity controls",()->{clickWidget("NPC mastery");settingsRuleList().setScrollAmount(0);});
+        waitFor("personal identity reveal control visible",()->revealSettingsWidget("Reveal"));
+        waitTicks("let native awakening toasts clear the identity controls",240);
+        action("clear queued qualification notifications before privacy capture",()->mc.getToasts().clear());
+        waitTicks("render unobstructed personal identity controls",2);
+        screenCapture("monarch_identity_controls");
+        action("reveal earned identity through the actual client button",()->clickWidget("Reveal"));
+        serverAwait("actual reveal command updates private server data",p->com.huntersandgates.monarch.MonarchDisclosure.displayed(p.server,
+                com.huntersandgates.policy.PowerHolder.player(p.getUUID()),"destruction"));
+        action("conceal earned identity through the actual client button",()->clickWidget("Conceal"));
+        serverAwait("actual conceal command updates private server data",p->!com.huntersandgates.monarch.MonarchDisclosure.displayed(p.server,
+                com.huntersandgates.policy.PowerHolder.player(p.getUUID()),"destruction"));
+        action("request private status through the actual client button",()->clickWidget("Status"));
+        serverAction("privacy controls preserve Authority and restore disclosed fixture prerequisites",p->{
+            check(PowerPolicyServer.authorityLedger(p.server).equals(originalAuthority[0]),"Privacy buttons changed earned Authority");
+            closeMonarchQualification();
+            if(hadAttachments[0])p.setData(PowerProfiles.FAMILY,originalFamily[0]);else p.removeData(PowerProfiles.FAMILY);
+            if(hadAttachments[1])p.setData(PowerProfiles.PROGRESSION,originalProgress[0]);else p.removeData(PowerProfiles.PROGRESSION);
+            settingsEvidence.put("monarch_identity_buttons",Map.of("rendered",true,"actual_reveal_command",true,
+                    "actual_conceal_command",true,"authority_preserved",true,"identity_setup","disclosed_native_qualification_fixture"));
+        });
+        action("close personal Monarch controls",()->clickWidget("Done"));
+        action("resume after personal Monarch controls",()->clickWidget(Component.translatable("menu.returnToGame").getString()));
+        waitFor("world resumed after personal Monarch controls",()->mc.screen==null);
+    }
+
     private void countryPlan() {
         serverAction("creation country draft reaches the real server", p -> {
             var snapshot = CountryServer.snapshot(p);
@@ -4463,7 +4511,10 @@ public final class RenderedClientSmoke {
         inTick = true;
         try {
             tick++;
-            if (System.nanoTime() - totalStart > 1_200_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded twenty minutes");
+            // The complete gallery includes an unchanged 12,000-tick native
+            // regeneration wait (ten minutes), plus thousands of UI/render
+            // checks. Keep each step's two-minute deadline independent.
+            if (System.nanoTime() - totalStart > 1_800_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded thirty minutes");
             if (creating && mc.screen instanceof ConfirmScreen screen
                     && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
                     || screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {

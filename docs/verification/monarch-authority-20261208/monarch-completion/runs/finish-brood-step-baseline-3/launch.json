@@ -1,0 +1,23 @@
+{
+  "source": "9c420aa332f8e1e28016105666f64174da66deef",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=paidBroodCrossesASupportedCarpetStepToItsActualTarget",
+    ":runGameTestServer"
+  ],
+  "filter": "",
+  "started": "2026-12-08T20:36:32.275255+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-08T20:37:25.468590+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

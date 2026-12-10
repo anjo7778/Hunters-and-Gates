@@ -1,0 +1,15 @@
+{
+  "source_commit": "db9fe3eb51024de19a7e4acff6e7a371a668eca5",
+  "run_id": 48078458833,
+  "job_id": 147519665726,
+  "artifact_id": 16176453010,
+  "zip_bytes": 322205,
+  "zip_sha256": "944e65f90a227064227f6a995b30fa4782fff77bf5074b6a2e1a1a1911bdf0cf",
+  "contents": [
+    "gametest-results.xml",
+    "logs/latest.log",
+    "monarch-npc-trial-prefix-source.json",
+    "fresh-world.marker",
+    "retention.json"
+  ]
+}

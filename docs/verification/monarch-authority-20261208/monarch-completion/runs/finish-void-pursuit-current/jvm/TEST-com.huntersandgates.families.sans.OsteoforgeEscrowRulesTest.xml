@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.families.sans.OsteoforgeEscrowRulesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-08T22:21:33.287Z" hostname="BROWNIE" time="0.017">
+  <properties/>
+  <testcase name="recoveryNeverOverwritesInventoryOrReturnsTwice()" classname="com.huntersandgates.families.sans.OsteoforgeEscrowRulesTest" time="0.017"/>
+  <system-out><![CDATA[Osteoforge escrow recovery: 13008 checks passed
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

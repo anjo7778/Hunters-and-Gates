@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T17:11:58.763Z" hostname="BROWNIE" time="0.008">
+  <properties/>
+  <testcase name="longClocksCannotOverflowAResponseOrBudget()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" time="0.002"/>
+  <testcase name="allNineProfilesHaveDistinctNativeFormsAndNamedCounterplay()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" time="0.001"/>
+  <testcase name="unsupportedModesInvalidDurationsAndMissingSourcesCannotSpend()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" time="0.001"/>
+  <testcase name="shortControlsStillConsumeOneOfTheThreeFiniteResponses()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" time="0.001"/>
+  <testcase name="aQuoteDoesNotSpendAndAResponseNeverErasesTheControl()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" time="0.001"/>
+  <testcase name="oneOriginalHostileCastCannotDrainOrRenewAnotherResponse()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" time="0.001"/>
+  <testcase name="clockReversalOrRetirementCannotRefreshTheOriginalAllowance()" classname="com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

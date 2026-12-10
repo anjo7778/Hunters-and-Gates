@@ -1,0 +1,97 @@
+{
+  "source": "ef7bf61358ae4a65e5ec4d2d5f5ccdb69965e7d2",
+  "completed_native_exit": 0,
+  "scope": "actual_post_process_restart_native_saved_data",
+  "files": [
+    {
+      "name": "chunks.dat",
+      "bytes": 59,
+      "sha256": "7929cf0b046addefca5091025d539a02c1d3c8bf266905d35412caa5156ac8bf"
+    },
+    {
+      "name": "huntersgates_countries.dat",
+      "bytes": 67382,
+      "sha256": "8bc234ffb5a458a75445fd149408eb5f2a01c55971dad1376ce72b349e65c10d"
+    },
+    {
+      "name": "huntersgates_food_economy.dat",
+      "bytes": 4576,
+      "sha256": "72ebe07aa1c131d73f1af4548dc211b41b723b1b06cb9a52882a00d5a6fd1304"
+    },
+    {
+      "name": "huntersgates_monarch_solo_trials.dat",
+      "bytes": 393,
+      "sha256": "d7960aa95aa7217273ebc5ed0c15bb9d5d6ac1d343209bbe1ff0c38ef8ad0a36"
+    },
+    {
+      "name": "huntersgates_tournaments.dat",
+      "bytes": 190,
+      "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+    },
+    {
+      "name": "huntersgates_world_credits.dat",
+      "bytes": 153,
+      "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+    },
+    {
+      "name": "huntersgates_world_powers.dat",
+      "bytes": 2186,
+      "sha256": "5232837e2b693de059b32135061f3d3d465c5ed1f5f77a2bc9fd5ffe9afa3a90"
+    },
+    {
+      "name": "hunter_society.dat",
+      "bytes": 834740,
+      "sha256": "5f586f6607d20f90122304dd198cc55feb731f2383e8847450375b37529f0fee"
+    },
+    {
+      "name": "neoforge_data_attachments.dat",
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    {
+      "name": "raids.dat",
+      "bytes": 89,
+      "sha256": "6911ab8d7b05ee00845029e2668495033f16893a69b0f929d711ed133cd4b1bd"
+    },
+    {
+      "name": "scoreboard.dat",
+      "bytes": 246,
+      "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+    },
+    {
+      "name": "slrdungeons_monarch_defaults.dat",
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    {
+      "name": "slrdungeons_raid.dat",
+      "bytes": 199,
+      "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7"
+    },
+    {
+      "name": "solocraft_guilds.dat",
+      "bytes": 200355,
+      "sha256": "523d62aca3d616671bd26e4ddc92e828e0d35587673288da22dbf8097f5a240c"
+    },
+    {
+      "name": "solocraft_parties.dat",
+      "bytes": 179,
+      "sha256": "0696f3c32328ff8df776e4f2a63224a0e32f1f1084fc2ebf0987513b2e10d248"
+    },
+    {
+      "name": "sololeveling_dungeon_instances.dat",
+      "bytes": 74,
+      "sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024"
+    },
+    {
+      "name": "sololeveling_mapvars.dat",
+      "bytes": 166,
+      "sha256": "77fcdba47ea6dfa6ed98f2a38e4cf90d2228b152856fcce42d3f9ee6071b6152"
+    },
+    {
+      "name": "sololeveling_vessel_claims.dat",
+      "bytes": 111,
+      "sha256": "6534f14da931e0237bd048753eab9245a5f45357a58b9076c74bcda87950678d"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "b3de52f7f98615e2179d70b22007c44191c885d3",
+  "diff": "",
+  "filter": "same.*NpcEarnsBothStagesAlone|samePlagueNpcEarnsPartialAndCompleteAcrossDistinctSoloTrials",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "started": "2026-12-09T10:10:50.984242+00:00",
+  "scope": "nine_disclosed_prepared_native_personal_campaigns",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-09T10:17:12.511039+00:00",
+  "fresh_native_outputs": true
+}

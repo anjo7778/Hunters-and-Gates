@@ -1,0 +1,23 @@
+{
+  "source": "28c50543af076dd4852259361c872d254e5d2cf8",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer",
+    "-PwithoutSociety=true"
+  ],
+  "filter": "",
+  "started": "2026-12-09T03:53:23.497151+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-09T03:58:39.009921+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-without-society",
+  "fresh_native_outputs": true
+}

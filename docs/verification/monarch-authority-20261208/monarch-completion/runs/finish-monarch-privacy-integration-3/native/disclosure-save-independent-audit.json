@@ -1,0 +1,794 @@
+{
+  "scope": "actual-disposable-native-save; independent NBT inspection, not a process-restart test",
+  "source": "28c50543af076dd4852259361c872d254e5d2cf8",
+  "source_boundary": "Unchanged privacy runtime across the three integration batches; source-specific launch records retained alongside this save.",
+  "file_sha256": "d0e2a049e1a4a05cf133c2246c5f29640e5322e2f5446b2ca6f25029f271e128",
+  "file_bytes": 3060,
+  "modified_utc": "2026-12-09T03:47:34.859221+00:00",
+  "schema": 1,
+  "identities": [
+    {
+      "holder": "NATIVE_HUNTER:033c51f2-f9e8-4564-9776-5252be362dc4",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:cc8f51e1-285f-4e29-9a7c-6dbdc89114fb"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:04d4aced-084b-4769-93c5-bb40de68185b",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:9edf84cd-a9dd-42ae-b002-e1528fc079fd"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:1679f050-34c8-4f3b-a7e5-e513780f3fde",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:3352c89f-899b-4dd5-8871-35d8159a648e"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:20373ff6-9bb0-4daa-b16c-89b7e6a62ae7",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:dfa8337a-a5b0-4f99-b61d-243ca7a4350f"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:21127c61-4172-4c48-a11b-ed257f163eb5",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:8d52506b-1bac-4003-b5a8-2caca74a5a8d"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:21712ace-88b9-4039-b7aa-a50eace706e8",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:ef67c002-d7b8-40ef-8f7a-948c312bbb4a"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:280b4bb1-6219-4690-b8ea-e06cf61958fe",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:31cb023f-4f55-475d-aa5e-e98b63d2b6c8"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:2e5ef4fb-175d-4a53-a2fc-cd71f433eec0",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:9801545d-65e4-4791-9b25-ab90cae7f162"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:2efd987b-b0da-4617-b94e-54566538fc0a",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:7f9bdbbb-9b43-4fb1-ab08-9dbed8489525"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:301264b1-240e-4b17-bbab-9a0949debfa2",
+      "monarch": "void",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:0249e291-fd84-4136-870b-5ce26cc5c2ab"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:329b2e80-6098-4ab4-9657-c5f4e651e913",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:a3e8c55d-5059-4852-b877-8a2044403f84"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:386981d4-925b-469f-911f-42ce834562a5",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:09a6cec5-22c8-4ce5-a48d-7f9bf7ce9f26"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:3f04820e-f98e-4a64-8909-51be22d76f07",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:a0417e7b-44d9-4fa9-9983-40e726679de3"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:4e065063-e5a2-4e7a-bc32-85f75e0ebd4f",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:0ed8121f-2aea-4040-b9f0-fb7259f81999"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:5675e91f-1615-4468-a627-72b1ae7560fa",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:97300a0a-f3fe-4116-9151-9f5a223bd679"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:5837e33d-03d8-4fec-bfc3-120a7b028e30",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:109a51f9-3733-4473-86de-f1215b0f6c58"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:5d90e0f7-bbb2-4d92-a0ea-044abcd9eb58",
+      "monarch": "void",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:2c681f1a-3d8b-4097-b967-bef5479d4157"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:5da01583-f2f6-43d9-8e29-1bae41b53094",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:ab4e9220-e336-45fa-a4a2-5c19ec28cff6"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:642c9660-ee54-4dea-804e-1d93122d06d8",
+      "monarch": "void",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:05043ab8-be24-4a9b-bfd2-7af558b4e06f"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:6617e0e1-af95-469b-ab88-439d09b61a4e",
+      "monarch": "void",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:466349a9-f0e4-47b0-a3d9-46462d216bdf"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:66c68425-2227-4db3-a116-52dcfa8bd88e",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:72980443-2f78-42e2-be2a-437da58511ef"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:76fd979e-1a3c-4a1d-9547-163475725545",
+      "monarch": "void",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:ed40ea96-b35c-4c0d-a34a-79e3942e14b3"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:77923724-e238-4e3c-b97f-9d9fbada1d85",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:288edacb-8506-4cc3-99f2-f0e59d17f1da"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:7f0a322e-6c66-40f2-939c-528277d7f5ac",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:0d62df29-c4cf-49da-b398-97e6d5470813"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:851e7283-8e5f-48b3-a07c-b54ae5d3c054",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:775f2466-5e36-4c4e-b465-9ddfd1eb7a60"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:8a4dcdd5-3fb2-45f7-acac-faf3673e6864",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:a28659ce-8574-46e4-9e01-5e7eac8ca8c5"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:8fd970f2-34bb-42da-9db4-c91771b82505",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:b0cbc7c6-afdb-4850-9cdb-c8c7a9cf7430"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:949f7263-b982-4f61-842e-9e5ef70b9344",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:f84a965a-8425-4341-b086-6ed9cef1f701"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:94f555b0-cb72-4f14-aaf4-89562d568cb3",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:8e8b2270-3033-4542-abb1-0378929135ee"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:990dab2d-d40d-4da4-8760-7e70490277f2",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:705df1d1-b05d-475b-af77-2d200579f3fa"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:9f566e42-8974-483b-ad37-4fc8c341fbf5",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:0f6523ce-bc6a-42eb-b460-386e3e65bda7"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:b21e3c58-1e6b-4368-baa8-ef2fedfda9e2",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:fe2502a6-6beb-492d-b23f-8554168db4fe"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:b8060b8e-9542-44ce-add2-24f18f353213",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:a92c7de2-1bb7-4cf4-852b-88fb7f28d4a1"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:b8365c58-bec6-4216-9d88-4032d889d5b1",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:78d48e77-b53a-49d4-8eb8-f40a7b07bcb8"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:bc324f58-43ef-402a-bc35-f4b3f1407d6f",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:174a3752-fa8c-4878-8f3d-93687f0375ed"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:c28864b0-685e-4bfc-8877-5bf302b5aff9",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9516ab2e-5bc7-4b9c-bfee-0a36d3af949f"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:c9fcaaad-2532-48ac-af4d-1f15c5e7a425",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:4d5ed383-8eea-4884-9e9d-80175b238e81"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:ca42da24-f050-4d9f-a85b-8f674a77bded",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:2edf3997-a6e5-4e2c-a933-022815bd7c1c"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:cc215c00-5b86-4455-a9f4-8eea5955e797",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:b12c4229-4c4d-45c8-a66e-70b17b4455f0"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:d101371c-a952-4fa0-be74-58f6b992daaf",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:0ead0360-7dfb-4207-b814-6ccd1fe4f69d"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:d153980e-22e8-451d-a04f-ee8dd2317ed4",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:93f1f923-cbe4-4dab-b9b6-ebe98bc79c7d"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:d77f2541-f544-46d4-9db0-01a1d8c54cdf",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d229196e-ddba-4d75-a00c-cee26d949484"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:da0f03ee-b87b-45b8-b337-0fe1912486fc",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:622b1e01-0f8d-4265-baa9-f0278998e18d"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:dbcd645a-c397-4f89-bb8c-6f6c3323b5ea",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:06e43d34-1735-404b-bbb3-666002526557"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:dd78d8b5-0f80-4624-ae0b-f5a679618fd8",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:68516c90-319c-43d8-85a9-a71fafcd8289"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:f1b8bab8-b248-456b-bbb3-7644e2c0ec1b",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:660c326f-00a7-4c7c-a79e-6620cc264118"
+      ]
+    },
+    {
+      "holder": "NATIVE_HUNTER:f4a25673-08a5-4a3d-9abd-7916bf4f3bd7",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": false,
+      "witnesses": [
+        "PLAYER:47afa31d-de98-4b54-8468-dd0cf47a58f9"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:0754ac2f-fabd-47e9-8bc2-442f66bc6d20",
+      "monarch": "void",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:2b68826e-910c-4671-b890-69f76f9caaa6"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:389cd779-0ecb-4485-bba8-e49f622165f9",
+      "monarch": "void",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:737ee7c3-45c3-45e9-97dd-27072b13e0ab"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:9c493b09-0bab-436b-b004-2be94b0821ca",
+      "monarch": "void",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:9461c749-3aef-44cb-b7dc-31b7184e0ec7"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "creation",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "evolution",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "frost",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "iron_body",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "judgment",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "plague",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:a1286f4d-da16-48da-861a-d6f6669e4d44",
+      "monarch": "void",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:d83fb77e-21e0-40ba-96dd-a43c3256a61c"
+      ]
+    },
+    {
+      "holder": "PLAYER:aa4ec165-b73e-4622-b675-61b3c64de296",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:837c3ae6-b09c-4296-a1cc-5922c520487d"
+      ]
+    },
+    {
+      "holder": "PLAYER:aa4ec165-b73e-4622-b675-61b3c64de296",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:837c3ae6-b09c-4296-a1cc-5922c520487d"
+      ]
+    },
+    {
+      "holder": "PLAYER:d1acb17a-f02e-4b46-9450-f0bf90954b1b",
+      "monarch": "destruction",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:c44ac10d-6ba9-456e-a07c-c214beb86dc7"
+      ]
+    },
+    {
+      "holder": "PLAYER:d1acb17a-f02e-4b46-9450-f0bf90954b1b",
+      "monarch": "shadow",
+      "revealed": false,
+      "manual": true,
+      "witnesses": [
+        "PLAYER:c44ac10d-6ba9-456e-a07c-c214beb86dc7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.phone.PhoneMarketTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:43:29.403Z" hostname="BROWNIE" time="0.009">
+  <properties/>
+  <testcase name="fixedPriceShopCannotBecomeAuctionOrAcceptUnquotedQuantity()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.003"/>
+  <testcase name="expiryAndPreviewBounds()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.001"/>
+  <testcase name="marketSearchKeepsOriginalLeaseIndicesAndDoesNotInventRarity()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.002"/>
+  <testcase name="fixedPriceLotCannotAcceptAnAuctionBidOrClientPriceOverride()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.0"/>
+  <testcase name="customBidAndListingArgumentsAreBounded()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.0"/>
+  <testcase name="rejectOwnedBidAndForeignClaim()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.0"/>
+  <testcase name="structuredSearchUsesActualProjectedDetailsAndOriginalLeasePositions()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.002"/>
+  <testcase name="displayedQuoteCannotAuthorizeDifferentBidOrAction()" classname="com.huntersandgates.phone.PhoneMarketTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -67,6 +67,9 @@ public final class NativeSocietyGrowthBridge {
         if (!onServerThread() || existing == null || incoming == null
                 || !existing.hunterId.equals(incoming.hunterId)) return;
         NativeSocietyMonarchAccess.preserveIdentity(existing, incoming);
+        if((Object)existing instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier from
+                &&(Object)incoming instanceof com.huntersandgates.monarch.MonarchSoloNpcCarrier to)
+            to.hg$setSoloTrial(from.hg$getSoloTrial());
         var source = carrier(existing);
         var target = carrier(incoming);
         if (source.hg$getGrowth() != null || source.hg$getQuarantinedGrowth() != null) {

@@ -1,0 +1,59 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :wukongProvider:createMinecraftArtifacts UP-TO-DATE
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :wukongProvider:jarJar NO-SOURCE
+
+> Task :verifyFamilySources
+{
+  "status": "passed",
+  "families": 74,
+  "abilities": 343,
+  "selected_family": null,
+  "outputs": [
+    "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+    "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+    "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+    "docs/power-designs/catalogue.json",
+    "asset-library/manifest.json",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+    "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+    "asset-library/research.json"
+  ],
+  "changed": [],
+  "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+}
+
+> Task :verifyPinnedDependencies
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :compileGameTestJava
+/workspace/scratch/79c6b79b329a/monarch-development/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests.java:341: error: variable source is already defined in method plaguePulseSample(String,LivingEntity,PlaguePulse)
+            sample.put("source_candidates", pulse.sources().stream().map(source -> {
+                                                                         ^
+1 error
+
+> Task :compileGameTestJava FAILED
+
+[Incubating] Problems report is available at: file:///workspace/scratch/79c6b79b329a/monarch-development/addon/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileGameTestJava'.
+> Compilation failed; see the compiler output below.
+  /workspace/scratch/79c6b79b329a/monarch-development/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchNpcTrialPrefixGameTests.java:341: error: variable source is already defined in method plaguePulseSample(String,LivingEntity,PlaguePulse)
+              sample.put("source_candidates", pulse.sources().stream().map(source -> {
+                                                                           ^
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 13s
+7 actionable tasks: 3 executed, 4 up-to-date

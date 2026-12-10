@@ -1,0 +1,22 @@
+{
+  "source": "0ca8de0ccea85c655213885cf9e6560b8b8bb38b",
+  "diff": "",
+  "command": [
+    "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\gradlew.bat",
+    "--offline",
+    "--no-daemon",
+    "--no-parallel",
+    "--max-workers=2",
+    "--console=plain",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ],
+  "filter": "same(Creation|Evolution|Void|Judgment)NpcEarnsBothStagesAlone|healthyNativeSupportReservesTrialCostButWoundedDefenseWins|redundantTauntReservationPreservesThreatAndWoundedTankSupport",
+  "started": "2026-12-09T09:46:31.410855+00:00",
+  "ci_acceptance": false,
+  "exit_code": 1,
+  "finished": "2026-12-09T09:50:28.402237+00:00",
+  "native_directory": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-08\\monarch-development\\addon\\build\\gametest-world",
+  "fresh_native_outputs": true
+}

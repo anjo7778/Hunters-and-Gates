@@ -1,0 +1,20 @@
+{
+  "scope": "reproduce_release_option_failure_on_incomplete_system_runtime",
+  "command": [
+    "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+    "-m",
+    "jdk.compiler/com.sun.tools.javac.Main",
+    "--release",
+    "21",
+    "-d",
+    "/workspace/scratch/79c6b79b329a/runtime-restore/system-release21-smoke",
+    "/workspace/scratch/79c6b79b329a/runtime-restore/jdk-release21-smoke/JdkRelease21Smoke.java"
+  ],
+  "exit_code": 2,
+  "output": "error: release version 21 not supported\nUsage: javac <options> <source files>\nuse --help for a list of possible options\n",
+  "missing_files": [
+    "bin/javac",
+    "lib/ct.sym",
+    "jmods/jdk.compiler.jmod"
+  ]
+}

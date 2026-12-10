@@ -1,0 +1,14 @@
+{
+  "source": "7b7d6a91390ace18dafa463d7c33d031a299edf4",
+  "diff": "",
+  "ci_acceptance": false,
+  "reconstructed_after_failure": true,
+  "source_scope": "committed clean source at launch; end-of-run write was truncated by disk-full error",
+  "interrupted": true,
+  "exit_code": null,
+  "tool_wrapper_exit_code": 1,
+  "fresh_native_outputs": false,
+  "verification_error": "No space left on device; no fresh XML or completed native result retained. No acceptance claim.",
+  "raw_log": "gradle.log",
+  "recorded": "2026-12-09T06:44:44.491616+00:00"
+}

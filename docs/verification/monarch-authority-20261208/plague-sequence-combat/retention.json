@@ -1,0 +1,2868 @@
+{
+  "scope": "lossless-local-originals-with-derived-observations",
+  "files": {
+    "sequence-reserve-1/gradle.log.gz": {
+      "original_bytes": 391839,
+      "original_sha256": "1a2405b0d2e64cad394cdd5593297e66f33490e6d32d67f707684278c013d201",
+      "stored_bytes": 29079,
+      "stored_sha256": "21b228931098047c0536bb06cddf516d5ae1fff27658fd7e0d0a1f64310345cf",
+      "gzip": true
+    },
+    "sequence-reserve-1/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-reserve-1/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/binary/results.bin.gz": {
+      "original_bytes": 17979,
+      "original_sha256": "412956c9ebb24a7eb7c01adfc761559d1c48a5f00f4ff9fa4cf10b29f1f7ec8c",
+      "stored_bytes": 5308,
+      "stored_sha256": "325dcc2c80931dc3642a434bbe7296a1350d1fa4e24aa2b39f3ca3caf8618d37",
+      "gzip": true
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "36c7a4c4e80409d4f7b1968188f92771c8f1d1edbce2c11df95f1b1391465b98",
+      "stored_bytes": 663,
+      "stored_sha256": "36c7a4c4e80409d4f7b1968188f92771c8f1d1edbce2c11df95f1b1391465b98",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1277,
+      "original_sha256": "82ebf2b2c6233fd8df1ccf141cb89b4280af639f8e6559c9bc49c3e33d10480a",
+      "stored_bytes": 1277,
+      "stored_sha256": "82ebf2b2c6233fd8df1ccf141cb89b4280af639f8e6559c9bc49c3e33d10480a",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1005,
+      "original_sha256": "f4c71c08abbc4201e2f8cdd012d2e5b9188ead1432a85dbdd36fff3d9c5c7399",
+      "stored_bytes": 1005,
+      "stored_sha256": "f4c71c08abbc4201e2f8cdd012d2e5b9188ead1432a85dbdd36fff3d9c5c7399",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 773,
+      "original_sha256": "de3cdffca27228bb7a328dd636512a31bb944ff40abeabaf97262142691ffe2d",
+      "stored_bytes": 773,
+      "stored_sha256": "de3cdffca27228bb7a328dd636512a31bb944ff40abeabaf97262142691ffe2d",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6239,
+      "original_sha256": "e346923b26e816e863d6fc84040aac6c1b8f3fe5d2d9ab97c4c781ec71dd6351",
+      "stored_bytes": 6239,
+      "stored_sha256": "e346923b26e816e863d6fc84040aac6c1b8f3fe5d2d9ab97c4c781ec71dd6351",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 806,
+      "original_sha256": "ff175d44c6642b48c5a13bafa5f0fb3ad65af313bee08449aeb2e53fda2fe298",
+      "stored_bytes": 806,
+      "stored_sha256": "ff175d44c6642b48c5a13bafa5f0fb3ad65af313bee08449aeb2e53fda2fe298",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "4240738bc03aa7d89b0e53fb714a3c3dba4fa293f932ae55eb46f952c95c24db",
+      "stored_bytes": 665,
+      "stored_sha256": "4240738bc03aa7d89b0e53fb714a3c3dba4fa293f932ae55eb46f952c95c24db",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 839,
+      "original_sha256": "ed29f83043d000f2b7413aa7bd54eaeccc8f2ef364aba0265576b2b207e8c66a",
+      "stored_bytes": 839,
+      "stored_sha256": "ed29f83043d000f2b7413aa7bd54eaeccc8f2ef364aba0265576b2b207e8c66a",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 969,
+      "original_sha256": "59f20b2e369286942561ed4d8608e67f423f686861fc39b2be16d47c6237e9b9",
+      "stored_bytes": 969,
+      "stored_sha256": "59f20b2e369286942561ed4d8608e67f423f686861fc39b2be16d47c6237e9b9",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 993,
+      "original_sha256": "b73c2c606309f3050ecae4b7af06acd8ca0d3e3721ee69c1edce774351eed0bf",
+      "stored_bytes": 993,
+      "stored_sha256": "b73c2c606309f3050ecae4b7af06acd8ca0d3e3721ee69c1edce774351eed0bf",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 814,
+      "original_sha256": "3970897da4b663c5f06ab6905b994c5f8e4113ec66beeffd50553ad3fbef6ea3",
+      "stored_bytes": 814,
+      "stored_sha256": "3970897da4b663c5f06ab6905b994c5f8e4113ec66beeffd50553ad3fbef6ea3",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1281,
+      "original_sha256": "b8d7a97df3f3cf027e5e80dc3498ecc535a53a472fcd39c723545c939c9a78fa",
+      "stored_bytes": 1281,
+      "stored_sha256": "b8d7a97df3f3cf027e5e80dc3498ecc535a53a472fcd39c723545c939c9a78fa",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 801,
+      "original_sha256": "bcedc7c5c0cf01e8bc5255a6fcc34f45da41afcd727878c755a88d3509413e6a",
+      "stored_bytes": 801,
+      "stored_sha256": "bcedc7c5c0cf01e8bc5255a6fcc34f45da41afcd727878c755a88d3509413e6a",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1486,
+      "original_sha256": "a9d650451b1755b376bf5a45be41490cc11fdffc5eae296c970192f7450400c2",
+      "stored_bytes": 1486,
+      "stored_sha256": "a9d650451b1755b376bf5a45be41490cc11fdffc5eae296c970192f7450400c2",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1128,
+      "original_sha256": "42d9895fe244dc6f2317686cceec54c26055e67e010e8752c2ec41210f35b7bd",
+      "stored_bytes": 1128,
+      "stored_sha256": "42d9895fe244dc6f2317686cceec54c26055e67e010e8752c2ec41210f35b7bd",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1523,
+      "original_sha256": "96fb4b53515912dfc1b9dc27e5c741f6b4ce2e0b15dcb20798f15bb8e6c76d78",
+      "stored_bytes": 1523,
+      "stored_sha256": "96fb4b53515912dfc1b9dc27e5c741f6b4ce2e0b15dcb20798f15bb8e6c76d78",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1056,
+      "original_sha256": "7544456e1721cdf672375e08a81c42449a9bf60d47f66f0f730f7940406c9d98",
+      "stored_bytes": 1056,
+      "stored_sha256": "7544456e1721cdf672375e08a81c42449a9bf60d47f66f0f730f7940406c9d98",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 662,
+      "original_sha256": "95244cd3e362113e9398a9f09b080097603f50b61380e99e8b0badbaae78dc41",
+      "stored_bytes": 662,
+      "stored_sha256": "95244cd3e362113e9398a9f09b080097603f50b61380e99e8b0badbaae78dc41",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1082,
+      "original_sha256": "1d86af9afec72194e479a43c0fc4f833d89822ef40037121e81dbd80fb083bb2",
+      "stored_bytes": 1082,
+      "stored_sha256": "1d86af9afec72194e479a43c0fc4f833d89822ef40037121e81dbd80fb083bb2",
+      "gzip": false
+    },
+    "sequence-reserve-1/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1924,
+      "original_sha256": "5f9b8d96f049ca714a50a6e0c98fdb435140bd26c7a1ac068774a3c769df6f48",
+      "stored_bytes": 1924,
+      "stored_sha256": "5f9b8d96f049ca714a50a6e0c98fdb435140bd26c7a1ac068774a3c769df6f48",
+      "gzip": false
+    },
+    "sequence-reserve-1/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "59f0ee3790b16838127350c75193b8412fa9ce14f4eb801e9116968207810f27",
+      "stored_bytes": 962,
+      "stored_sha256": "59f0ee3790b16838127350c75193b8412fa9ce14f4eb801e9116968207810f27",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "02f8e44370c63806151d0a353d3b9253b2b1f376e177f615a94a48cc6430503b",
+      "stored_bytes": 37,
+      "stored_sha256": "02f8e44370c63806151d0a353d3b9253b2b1f376e177f615a94a48cc6430503b",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/gametest-results.partial.xml": {
+      "original_bytes": 376,
+      "original_sha256": "7cc38615b0ca67cce79ac3c2818ec3e03df6f6e374fa101bdccebd3bce73221c",
+      "stored_bytes": 376,
+      "stored_sha256": "7cc38615b0ca67cce79ac3c2818ec3e03df6f6e374fa101bdccebd3bce73221c",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/gametest-results.xml": {
+      "original_bytes": 391,
+      "original_sha256": "f07d3a43ee35e584e83380118cfcbf3dc150384a204893929dadaa8f8d0174a1",
+      "stored_bytes": 391,
+      "stored_sha256": "f07d3a43ee35e584e83380118cfcbf3dc150384a204893929dadaa8f8d0174a1",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2333,
+      "original_sha256": "81b15f724896820dd37dcc72b2d0d0a4d09be5f56ea20507aaec87b97dd2dfc9",
+      "stored_bytes": 2356,
+      "stored_sha256": "0e74fbf66a95df835ffdbaeca614892713cb8ad9d691b417e6b9d451f6bcc88d",
+      "gzip": true
+    },
+    "sequence-reserve-1/native/logs/debug.log.gz": {
+      "original_bytes": 407036,
+      "original_sha256": "bdf677979351c38f3b5e8af82dba9eda8d7dffd73bdb2d443101681ae6ff4475",
+      "stored_bytes": 29197,
+      "stored_sha256": "c47d98abf06f7e8e2ad6e67db96c439a7cc076b1f954c6b7a6c6a0245b53f2f8",
+      "gzip": true
+    },
+    "sequence-reserve-1/native/logs/latest.log.gz": {
+      "original_bytes": 407036,
+      "original_sha256": "bdf677979351c38f3b5e8af82dba9eda8d7dffd73bdb2d443101681ae6ff4475",
+      "stored_bytes": 29197,
+      "stored_sha256": "c47d98abf06f7e8e2ad6e67db96c439a7cc076b1f954c6b7a6c6a0245b53f2f8",
+      "gzip": true
+    },
+    "sequence-reserve-1/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187125,
+      "original_sha256": "3a88aae08630bfb1d5fbde0e1124146978d5e2835ff3c35f55f9c1eac11f85f9",
+      "stored_bytes": 315694,
+      "stored_sha256": "b54a60c40cf7a443719624dcd622ae757c6bf938cb50d452b569af656593e47e",
+      "gzip": true
+    },
+    "sequence-reserve-1/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "d17a367f65233d2480108f8f55142262febc4e97ff7e6374239313dc4fbb90bf",
+      "stored_bytes": 609,
+      "stored_sha256": "d17a367f65233d2480108f8f55142262febc4e97ff7e6374239313dc4fbb90bf",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "a8c10922522ca772b6334848b2dbce61601678ed7f7fbff969d75dc9d884ecd0",
+      "stored_bytes": 2570,
+      "stored_sha256": "a8c10922522ca772b6334848b2dbce61601678ed7f7fbff969d75dc9d884ecd0",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "f5bf3006065535cdc2ad9f86ae2cdbf11916c32e17d3c45628459148102f0c58",
+      "stored_bytes": 1173,
+      "stored_sha256": "f5bf3006065535cdc2ad9f86ae2cdbf11916c32e17d3c45628459148102f0c58",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "e7f3699fb49bd1eeb856cbcdb45196a56bfde96f3f72099642de5cd57a85b42a",
+      "stored_bytes": 1278,
+      "stored_sha256": "e7f3699fb49bd1eeb856cbcdb45196a56bfde96f3f72099642de5cd57a85b42a",
+      "gzip": false
+    },
+    "sequence-reserve-1/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 6971,
+      "original_sha256": "40fe483393dbafc4da907c1df6d9d909ddf730b0d2b900e29e4a769fa107ba8a",
+      "stored_bytes": 6971,
+      "stored_sha256": "40fe483393dbafc4da907c1df6d9d909ddf730b0d2b900e29e4a769fa107ba8a",
+      "gzip": false
+    },
+    "sequence-reserve-1/summary.json.gz": {
+      "original_bytes": 378898,
+      "original_sha256": "bfc9fb41aac6caff6f5cac383a852c953a1f8a2790deacac844d2d7a77a7fb82",
+      "stored_bytes": 15665,
+      "stored_sha256": "d5e2e3b6dc016063011bc8c0e4b2c0fa97e19ee7f04c22e0887d9ff429af6511",
+      "gzip": true
+    },
+    "sequence-focus-1/gradle.log.gz": {
+      "original_bytes": 245350,
+      "original_sha256": "39ad80f04e71ff981fd0fac159dbd4fefd8c162fddf3f9ea4c2e5f0ff9b45820",
+      "stored_bytes": 22386,
+      "stored_sha256": "712c410a7f89704bff1c52ad2351dfe90869862712fe47ec741165045826d270",
+      "gzip": true
+    },
+    "sequence-focus-1/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-focus-1/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/binary/results.bin.gz": {
+      "original_bytes": 17978,
+      "original_sha256": "b2d3bc73680aeda32adb2d847c5d72974eae1ea2c5b91a1eba42d9a87031ef56",
+      "stored_bytes": 5274,
+      "stored_sha256": "f413bbb41e4855daad8740b1e8ddcaa3753ab0134b445f2e360a2982cb2deb94",
+      "gzip": true
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "408b442edcf9be4a367adc91ce2493275895a0e012b15d765929154242acd7ad",
+      "stored_bytes": 663,
+      "stored_sha256": "408b442edcf9be4a367adc91ce2493275895a0e012b15d765929154242acd7ad",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1273,
+      "original_sha256": "07cc0e40fd993429cd4d7855d8949aa3b2bd5665dba695681287cf1664f589d5",
+      "stored_bytes": 1273,
+      "stored_sha256": "07cc0e40fd993429cd4d7855d8949aa3b2bd5665dba695681287cf1664f589d5",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1005,
+      "original_sha256": "c1ead0b3b09a79d46b58762ced421ad18fa6bb963b6ae103ea5ac4bb199116a8",
+      "stored_bytes": 1005,
+      "stored_sha256": "c1ead0b3b09a79d46b58762ced421ad18fa6bb963b6ae103ea5ac4bb199116a8",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 773,
+      "original_sha256": "b3b936b435e0f4d2e04690a143cfff29d8bb1b5461d6cb7fbb21c12627326c51",
+      "stored_bytes": 773,
+      "stored_sha256": "b3b936b435e0f4d2e04690a143cfff29d8bb1b5461d6cb7fbb21c12627326c51",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6237,
+      "original_sha256": "8972f6faf4c3463b4abd71e37da64503c2a956f714391d9f763965115164d128",
+      "stored_bytes": 6237,
+      "stored_sha256": "8972f6faf4c3463b4abd71e37da64503c2a956f714391d9f763965115164d128",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 806,
+      "original_sha256": "4b4df418d1874f3ddb2ef78e033654a2984a068811d644cff4c33268da072f61",
+      "stored_bytes": 806,
+      "stored_sha256": "4b4df418d1874f3ddb2ef78e033654a2984a068811d644cff4c33268da072f61",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "7709846ba38088567014a0538c73d2718e9ac06cff5722b42a729e98475686a9",
+      "stored_bytes": 665,
+      "stored_sha256": "7709846ba38088567014a0538c73d2718e9ac06cff5722b42a729e98475686a9",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 839,
+      "original_sha256": "ba61329a410a350c315ef1b9502871833fd6b38f3e1d48f8f9cf92c64d44c40a",
+      "stored_bytes": 839,
+      "stored_sha256": "ba61329a410a350c315ef1b9502871833fd6b38f3e1d48f8f9cf92c64d44c40a",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 968,
+      "original_sha256": "d57b699eb2a5ef4fab3651cdc9800fb3924033abdbce3b5398a84ed552d3a001",
+      "stored_bytes": 968,
+      "stored_sha256": "d57b699eb2a5ef4fab3651cdc9800fb3924033abdbce3b5398a84ed552d3a001",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 992,
+      "original_sha256": "170af10c1a2f0f2b1bab21221a3afbdb930a49657a558e6b1db97f17fd49004c",
+      "stored_bytes": 992,
+      "stored_sha256": "170af10c1a2f0f2b1bab21221a3afbdb930a49657a558e6b1db97f17fd49004c",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 814,
+      "original_sha256": "54d6fa717ea05d6fb75a281450dcf4557ccd5d99078ce28ba3003218224d6463",
+      "stored_bytes": 814,
+      "stored_sha256": "54d6fa717ea05d6fb75a281450dcf4557ccd5d99078ce28ba3003218224d6463",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1283,
+      "original_sha256": "90db473d4d0f4aa91db9d845ef0967b933e17a795343bebc2f6797dbcb357190",
+      "stored_bytes": 1283,
+      "stored_sha256": "90db473d4d0f4aa91db9d845ef0967b933e17a795343bebc2f6797dbcb357190",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 799,
+      "original_sha256": "13a0e50a2d08374f34412a9bd93a17bfb8f7b3c127d4000020e4bb6f4a2340c6",
+      "stored_bytes": 799,
+      "stored_sha256": "13a0e50a2d08374f34412a9bd93a17bfb8f7b3c127d4000020e4bb6f4a2340c6",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1487,
+      "original_sha256": "5f27b2ba5a47aa811806f402648db9780d53107234ef1504d549798dd00ef3ac",
+      "stored_bytes": 1487,
+      "stored_sha256": "5f27b2ba5a47aa811806f402648db9780d53107234ef1504d549798dd00ef3ac",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1128,
+      "original_sha256": "f01783f4e8d5b7e2e06b65fd1a6796fde6dc86a5346c0ef09a34c0776c1c36b4",
+      "stored_bytes": 1128,
+      "stored_sha256": "f01783f4e8d5b7e2e06b65fd1a6796fde6dc86a5346c0ef09a34c0776c1c36b4",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1521,
+      "original_sha256": "46d624042355e464661ee6d63ffed255233cfc5af464d5432f4d46cbd763f845",
+      "stored_bytes": 1521,
+      "stored_sha256": "46d624042355e464661ee6d63ffed255233cfc5af464d5432f4d46cbd763f845",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1053,
+      "original_sha256": "3588edab943b130c041aa54fa37f62c987786f209aee5033975931dba7303f67",
+      "stored_bytes": 1053,
+      "stored_sha256": "3588edab943b130c041aa54fa37f62c987786f209aee5033975931dba7303f67",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 660,
+      "original_sha256": "965715ab9b597760fba184cfe3dda45a0564a6106cef9266574be21b70ec0601",
+      "stored_bytes": 660,
+      "stored_sha256": "965715ab9b597760fba184cfe3dda45a0564a6106cef9266574be21b70ec0601",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1080,
+      "original_sha256": "ac8cfc136c160a918228b9beb4c3d6d337612c10fb736c86df5d700419b08e16",
+      "stored_bytes": 1080,
+      "stored_sha256": "ac8cfc136c160a918228b9beb4c3d6d337612c10fb736c86df5d700419b08e16",
+      "gzip": false
+    },
+    "sequence-focus-1/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1918,
+      "original_sha256": "440ec6c4df85808837531aec19435a1a4ca239d8708856b52c812d43c2ed29c4",
+      "stored_bytes": 1918,
+      "stored_sha256": "440ec6c4df85808837531aec19435a1a4ca239d8708856b52c812d43c2ed29c4",
+      "gzip": false
+    },
+    "sequence-focus-1/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "a27e01995d368a627e0780854bddd6532f00d02afa355fc0b06611439e93f8c7",
+      "stored_bytes": 962,
+      "stored_sha256": "a27e01995d368a627e0780854bddd6532f00d02afa355fc0b06611439e93f8c7",
+      "gzip": false
+    },
+    "sequence-focus-1/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "33d65a2e3bef4f448a056b5d279d6fdcbf08cbb53e1832a04d19d5e6536cfacd",
+      "stored_bytes": 37,
+      "stored_sha256": "33d65a2e3bef4f448a056b5d279d6fdcbf08cbb53e1832a04d19d5e6536cfacd",
+      "gzip": false
+    },
+    "sequence-focus-1/native/gametest-results.partial.xml": {
+      "original_bytes": 372,
+      "original_sha256": "50964153d31f1976c2ffee3fa0aa3d425d9750698eac23ff42bb883105ed2a7e",
+      "stored_bytes": 372,
+      "stored_sha256": "50964153d31f1976c2ffee3fa0aa3d425d9750698eac23ff42bb883105ed2a7e",
+      "gzip": false
+    },
+    "sequence-focus-1/native/gametest-results.xml": {
+      "original_bytes": 386,
+      "original_sha256": "f0d598b131ee6fedfc361e96204ef8c9afe20fae4b60578d130aee83a75f791e",
+      "stored_bytes": 386,
+      "stored_sha256": "f0d598b131ee6fedfc361e96204ef8c9afe20fae4b60578d130aee83a75f791e",
+      "gzip": false
+    },
+    "sequence-focus-1/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2493,
+      "original_sha256": "1f70bcfc0d4ca213a9e141bd3bc7d579c4faa1805843a69f75aa8e02403d06ab",
+      "stored_bytes": 2516,
+      "stored_sha256": "82c7c9a4310bf681cfb36131f3f99717e5a5dc3e8ec723bc246a1b837fe0ec0d",
+      "gzip": true
+    },
+    "sequence-focus-1/native/logs/debug.log.gz": {
+      "original_bytes": 252027,
+      "original_sha256": "9479d77f35434ccaa3784ff1de69bbb9c052e3ccb5094df2d943cb68070ed742",
+      "stored_bytes": 21992,
+      "stored_sha256": "5b09b03ff2ec22b89f0b622df7e9b7feb111f39365dd9de646cb1426d6f0daa4",
+      "gzip": true
+    },
+    "sequence-focus-1/native/logs/latest.log.gz": {
+      "original_bytes": 252027,
+      "original_sha256": "9479d77f35434ccaa3784ff1de69bbb9c052e3ccb5094df2d943cb68070ed742",
+      "stored_bytes": 21992,
+      "stored_sha256": "5b09b03ff2ec22b89f0b622df7e9b7feb111f39365dd9de646cb1426d6f0daa4",
+      "gzip": true
+    },
+    "sequence-focus-1/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187125,
+      "original_sha256": "547bb2cddffcc6b8d62e8b7bd84877b23548bcbd7eca1e11ac00ad983fd64421",
+      "stored_bytes": 315702,
+      "stored_sha256": "ed409c35c1bb1b244f10544f77705025f5c520b598fdc7c2a3853623fa55d679",
+      "gzip": true
+    },
+    "sequence-focus-1/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "52c3acd3f82ab28b478602edc8decbdfc0fc1e6f151eb501aba6686f35692a13",
+      "stored_bytes": 609,
+      "stored_sha256": "52c3acd3f82ab28b478602edc8decbdfc0fc1e6f151eb501aba6686f35692a13",
+      "gzip": false
+    },
+    "sequence-focus-1/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "a3179f0b0350ce27ef4b65e17e22f2668e2f5bce7e684fba185b2e4705f22413",
+      "stored_bytes": 2570,
+      "stored_sha256": "a3179f0b0350ce27ef4b65e17e22f2668e2f5bce7e684fba185b2e4705f22413",
+      "gzip": false
+    },
+    "sequence-focus-1/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "6bdd44b71af7098298e740769a5d5fec7ba960f2ddb36ecbe14f4961750e8eac",
+      "stored_bytes": 1173,
+      "stored_sha256": "6bdd44b71af7098298e740769a5d5fec7ba960f2ddb36ecbe14f4961750e8eac",
+      "gzip": false
+    },
+    "sequence-focus-1/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "3b838e364360834030e7918a5ec9243fd57cd5bf33ad67fe6bc769df3d27f435",
+      "stored_bytes": 1278,
+      "stored_sha256": "3b838e364360834030e7918a5ec9243fd57cd5bf33ad67fe6bc769df3d27f435",
+      "gzip": false
+    },
+    "sequence-focus-1/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 3356,
+      "original_sha256": "409b574dcd543a6de984d4ea1466001b28d0c6266bd4def63908d1ab536e34a4",
+      "stored_bytes": 3356,
+      "stored_sha256": "409b574dcd543a6de984d4ea1466001b28d0c6266bd4def63908d1ab536e34a4",
+      "gzip": false
+    },
+    "sequence-focus-1/summary.json.gz": {
+      "original_bytes": 222470,
+      "original_sha256": "0727fb2aed9c9954cce31781ae1682057a49579a379795c65b7fdb8108fbdf76",
+      "stored_bytes": 11135,
+      "stored_sha256": "51b0248df9950b6531e2d7b884ef6eb1a33ee8101204501e7e6dbcdd09dd3568",
+      "gzip": true
+    },
+    "plague-controls-2/gradle.log.gz": {
+      "original_bytes": 1037,
+      "original_sha256": "e96f117c687fb61d956e1732b48fbe40276f1072eea6a6a7d053736536f00627",
+      "stored_bytes": 631,
+      "stored_sha256": "b52922fd55faa65616bf657752a15a192e9a589faa80a017ec79c376e1e6225a",
+      "gzip": true
+    },
+    "plague-controls-2/launch.json": {
+      "original_bytes": 1628,
+      "original_sha256": "71a0d7775a6a15129c6d1b95a4b0c34354fc6e9594aa473e41e4a87aad1649bc",
+      "stored_bytes": 1628,
+      "stored_sha256": "71a0d7775a6a15129c6d1b95a4b0c34354fc6e9594aa473e41e4a87aad1649bc",
+      "gzip": false
+    },
+    "plague-controls-2/summary.json": {
+      "original_bytes": 608,
+      "original_sha256": "4edbdced83423da2361fc86c625672b882a3eccd4f5fec8c3bdef73fe7296b76",
+      "stored_bytes": 608,
+      "stored_sha256": "4edbdced83423da2361fc86c625672b882a3eccd4f5fec8c3bdef73fe7296b76",
+      "gzip": false
+    },
+    "plague-controls-3/gradle.log.gz": {
+      "original_bytes": 86514,
+      "original_sha256": "be59da2a09de42d751815eb686c7f7782c0217b359a105744fc71a6023830681",
+      "stored_bytes": 13228,
+      "stored_sha256": "3221a69b12edd046ce7e8b5301dbb4e6cd39862c4d8d9000980984ed7ce30e2b",
+      "gzip": true
+    },
+    "plague-controls-3/launch.json": {
+      "original_bytes": 1627,
+      "original_sha256": "e587027b97bc90f71a38277b7977332a0182b39e754b309a65fbfc8aa4a2d2c4",
+      "stored_bytes": 1627,
+      "stored_sha256": "e587027b97bc90f71a38277b7977332a0182b39e754b309a65fbfc8aa4a2d2c4",
+      "gzip": false
+    },
+    "plague-controls-3/native/gametest-results.partial.xml": {
+      "original_bytes": 2276,
+      "original_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "stored_bytes": 2276,
+      "stored_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "gzip": false
+    },
+    "plague-controls-3/native/gametest-results.xml": {
+      "original_bytes": 2531,
+      "original_sha256": "3951748fbf6539c97bef3e816b9682ec821ce9b74ffb48470ae0c520207671a6",
+      "stored_bytes": 2531,
+      "stored_sha256": "3951748fbf6539c97bef3e816b9682ec821ce9b74ffb48470ae0c520207671a6",
+      "gzip": false
+    },
+    "plague-controls-3/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2567,
+      "original_sha256": "4c7852225ac83b055e448d4cccbe105331a968d2aaa145a0d054d7ece1c69d21",
+      "stored_bytes": 2590,
+      "stored_sha256": "cf42a70c8d59b5bbe535000e4f5cfa38cfcde7d3eab66f84c97aa7b121c5bd85",
+      "gzip": true
+    },
+    "plague-controls-3/native/logs/2026-12-08-1.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-3/native/logs/2026-12-08-2.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-3/native/logs/2026-12-08-3.log.gz": {
+      "original_bytes": 9317,
+      "original_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "stored_bytes": 9317,
+      "stored_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "gzip": false
+    },
+    "plague-controls-3/native/logs/debug-1.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-3/native/logs/debug-2.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-3/native/logs/debug-3.log.gz": {
+      "original_bytes": 9317,
+      "original_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "stored_bytes": 9317,
+      "stored_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "gzip": false
+    },
+    "plague-controls-3/native/logs/debug.log.gz": {
+      "original_bytes": 91204,
+      "original_sha256": "1601295384ee43c78c58fc25a0deac5570a676f09be8243c54047fd6c97aebcf",
+      "stored_bytes": 12706,
+      "stored_sha256": "d23133b9f1a2be6289809150f517e8967c35922a8fe0ea50a468b024c1583657",
+      "gzip": true
+    },
+    "plague-controls-3/native/logs/latest.log.gz": {
+      "original_bytes": 91204,
+      "original_sha256": "1601295384ee43c78c58fc25a0deac5570a676f09be8243c54047fd6c97aebcf",
+      "stored_bytes": 12706,
+      "stored_sha256": "d23133b9f1a2be6289809150f517e8967c35922a8fe0ea50a468b024c1583657",
+      "gzip": true
+    },
+    "plague-controls-3/native/usernamecache.json": {
+      "original_bytes": 3712,
+      "original_sha256": "542bb686914b0cda491f7f94c86cd3523666927df9e7bfabaead2c67c539b47f",
+      "stored_bytes": 3712,
+      "stored_sha256": "542bb686914b0cda491f7f94c86cd3523666927df9e7bfabaead2c67c539b47f",
+      "gzip": false
+    },
+    "plague-controls-3/summary.json": {
+      "original_bytes": 2868,
+      "original_sha256": "0e8e2d684fdaf46aa8ac9964eae2fce7090a14e6e1f3d4383a7fba5c3023fae9",
+      "stored_bytes": 2868,
+      "stored_sha256": "0e8e2d684fdaf46aa8ac9964eae2fce7090a14e6e1f3d4383a7fba5c3023fae9",
+      "gzip": false
+    },
+    "sequence-tuned-1/gradle.log.gz": {
+      "original_bytes": 570484,
+      "original_sha256": "7ce93de7c4da81b2d5ef33e5581b97fd08d2c51aeb86a5162c698736dfe958b8",
+      "stored_bytes": 32771,
+      "stored_sha256": "4dafc656b8fa4a9505bccbc44772f1fb13ccc8838fbcef20c571e2cae070c4fe",
+      "gzip": true
+    },
+    "sequence-tuned-1/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-tuned-1/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/binary/results.bin.gz": {
+      "original_bytes": 17978,
+      "original_sha256": "9098422f293b563f12d0108f600a435c97be265bdfa68a877584d6d63b64666a",
+      "stored_bytes": 5290,
+      "stored_sha256": "fc5675a95b69434a758f0f5e0ac1f392898f47086dbbd7b8a45e094ae134ab34",
+      "gzip": true
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "3de734cfe660a7e5be25bfa777b2c6e74bb44df33812b258141d28e2b9f0cf12",
+      "stored_bytes": 663,
+      "stored_sha256": "3de734cfe660a7e5be25bfa777b2c6e74bb44df33812b258141d28e2b9f0cf12",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1273,
+      "original_sha256": "8ef8d222a8b1e97dd59c5b18572d86791f8557c8b9d27bc65ddf078e3fc75697",
+      "stored_bytes": 1273,
+      "stored_sha256": "8ef8d222a8b1e97dd59c5b18572d86791f8557c8b9d27bc65ddf078e3fc75697",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1009,
+      "original_sha256": "106d48ed25e77bc526559ed3bb5c204bf199bb9a039b88f2b79af1c62d5068c0",
+      "stored_bytes": 1009,
+      "stored_sha256": "106d48ed25e77bc526559ed3bb5c204bf199bb9a039b88f2b79af1c62d5068c0",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 773,
+      "original_sha256": "29c1bc5416f17b55e0ebf1eb7c7b1cf6c651421dc64e71b268c5efd8c2d06ae5",
+      "stored_bytes": 773,
+      "stored_sha256": "29c1bc5416f17b55e0ebf1eb7c7b1cf6c651421dc64e71b268c5efd8c2d06ae5",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6238,
+      "original_sha256": "99c9a41d84c1503139622877eb155009f3e54d70a3a0233a05c8743073b9ea1a",
+      "stored_bytes": 6238,
+      "stored_sha256": "99c9a41d84c1503139622877eb155009f3e54d70a3a0233a05c8743073b9ea1a",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 804,
+      "original_sha256": "690648be8039d04da5d017819be5408dea9c3c420cdac11a96fe641fb5290c64",
+      "stored_bytes": 804,
+      "stored_sha256": "690648be8039d04da5d017819be5408dea9c3c420cdac11a96fe641fb5290c64",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "0e4d4857c9c9aa6cfd47a94c359f8945ec1140808ec8c37f20f43f2ff93ddc78",
+      "stored_bytes": 665,
+      "stored_sha256": "0e4d4857c9c9aa6cfd47a94c359f8945ec1140808ec8c37f20f43f2ff93ddc78",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 839,
+      "original_sha256": "9f7eda4d567178c81521ceaf4ff3b8ff681f3b49b754c050a68c29bd12402089",
+      "stored_bytes": 839,
+      "stored_sha256": "9f7eda4d567178c81521ceaf4ff3b8ff681f3b49b754c050a68c29bd12402089",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 969,
+      "original_sha256": "da36a122b3584ca032279609b83e95c6df234d4d6ce3d4311975414e9626374d",
+      "stored_bytes": 969,
+      "stored_sha256": "da36a122b3584ca032279609b83e95c6df234d4d6ce3d4311975414e9626374d",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 992,
+      "original_sha256": "b67e984fdeeccf4efd6e6a0cbdbc60441be6855939430d81621e99f8d327da35",
+      "stored_bytes": 992,
+      "stored_sha256": "b67e984fdeeccf4efd6e6a0cbdbc60441be6855939430d81621e99f8d327da35",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 816,
+      "original_sha256": "e7334cf06f809bd0d2437a6d9317e07c4799f27a32c268b7ef69b9b89120bbab",
+      "stored_bytes": 816,
+      "stored_sha256": "e7334cf06f809bd0d2437a6d9317e07c4799f27a32c268b7ef69b9b89120bbab",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1283,
+      "original_sha256": "78509af735d1289e3126bbe3397ac2c15e45a104693aa4bae1062a9b104d8944",
+      "stored_bytes": 1283,
+      "stored_sha256": "78509af735d1289e3126bbe3397ac2c15e45a104693aa4bae1062a9b104d8944",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 801,
+      "original_sha256": "fe6fe71f15bbd84b292a384d45e4eb8cb054b8ccd6745a0c5421d8d86be4c99c",
+      "stored_bytes": 801,
+      "stored_sha256": "fe6fe71f15bbd84b292a384d45e4eb8cb054b8ccd6745a0c5421d8d86be4c99c",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1487,
+      "original_sha256": "068adac4818de62329dcadb9cb78c6d69933343f363f0522e7441289e23f72d8",
+      "stored_bytes": 1487,
+      "stored_sha256": "068adac4818de62329dcadb9cb78c6d69933343f363f0522e7441289e23f72d8",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1126,
+      "original_sha256": "fc63869f32addc391ba4fb9058e1de31e7d8d4a245acd1bf352c4aac948cc91c",
+      "stored_bytes": 1126,
+      "stored_sha256": "fc63869f32addc391ba4fb9058e1de31e7d8d4a245acd1bf352c4aac948cc91c",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1523,
+      "original_sha256": "101990bb921a991d725542bb7b0b658303d95432807906134575a7db5f86bc53",
+      "stored_bytes": 1523,
+      "stored_sha256": "101990bb921a991d725542bb7b0b658303d95432807906134575a7db5f86bc53",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1056,
+      "original_sha256": "eec3b161ddd05bd025e3f81500cca6d0ce486f4a2e138e3bac943941ac64f36c",
+      "stored_bytes": 1056,
+      "stored_sha256": "eec3b161ddd05bd025e3f81500cca6d0ce486f4a2e138e3bac943941ac64f36c",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 660,
+      "original_sha256": "d96c0ac254aef281226b81c16c544d9cded4d3c6b0be3e08ba1ddb38f32dd836",
+      "stored_bytes": 660,
+      "stored_sha256": "d96c0ac254aef281226b81c16c544d9cded4d3c6b0be3e08ba1ddb38f32dd836",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1076,
+      "original_sha256": "7425515305db40b9447a26ab849dba1468c3404afab8f8f85088e4779eff6cd0",
+      "stored_bytes": 1076,
+      "stored_sha256": "7425515305db40b9447a26ab849dba1468c3404afab8f8f85088e4779eff6cd0",
+      "gzip": false
+    },
+    "sequence-tuned-1/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1922,
+      "original_sha256": "8bc9a7a7ec0655fea5d3d278e7dd85061d0713cd0cf3e7216b10a30373113f63",
+      "stored_bytes": 1922,
+      "stored_sha256": "8bc9a7a7ec0655fea5d3d278e7dd85061d0713cd0cf3e7216b10a30373113f63",
+      "gzip": false
+    },
+    "sequence-tuned-1/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "732e24d695c309b214a2f78197692567e7217fb487ab8a1dc372caefc8922f7f",
+      "stored_bytes": 962,
+      "stored_sha256": "732e24d695c309b214a2f78197692567e7217fb487ab8a1dc372caefc8922f7f",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "befc5a390f545bc308b74a781d70f0bcabf793bc98896fda3621b5af35832539",
+      "stored_bytes": 37,
+      "stored_sha256": "befc5a390f545bc308b74a781d70f0bcabf793bc98896fda3621b5af35832539",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/gametest-results.partial.xml": {
+      "original_bytes": 372,
+      "original_sha256": "90c27b053f388b1fcf04971ba6eeabad2f8565b8575ddd69be6e6de4de6305aa",
+      "stored_bytes": 372,
+      "stored_sha256": "90c27b053f388b1fcf04971ba6eeabad2f8565b8575ddd69be6e6de4de6305aa",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/gametest-results.xml": {
+      "original_bytes": 386,
+      "original_sha256": "21b8a66081c26a48257bade303511477c50b164a6eaa6e677d22205209a0fe9a",
+      "stored_bytes": 386,
+      "stored_sha256": "21b8a66081c26a48257bade303511477c50b164a6eaa6e677d22205209a0fe9a",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2338,
+      "original_sha256": "b731a6602821e2f13562841a826cba18e42fa987a9a014e9b6d931ff1070facc",
+      "stored_bytes": 2361,
+      "stored_sha256": "e7795b1c534bafde29d83be3e09c738a32db84694c0cb0e88cd66afe60cbde0b",
+      "gzip": true
+    },
+    "sequence-tuned-1/native/logs/debug.log.gz": {
+      "original_bytes": 589765,
+      "original_sha256": "a62ec4ddd448f49b7ad925c70af99b188a5e99535043901b5b920c7b1d34ddd4",
+      "stored_bytes": 34061,
+      "stored_sha256": "ddc3046a1e85df6ba837f0d8af36495474054a780ad436604c9c5766af13dfe1",
+      "gzip": true
+    },
+    "sequence-tuned-1/native/logs/latest.log.gz": {
+      "original_bytes": 589765,
+      "original_sha256": "a62ec4ddd448f49b7ad925c70af99b188a5e99535043901b5b920c7b1d34ddd4",
+      "stored_bytes": 34061,
+      "stored_sha256": "ddc3046a1e85df6ba837f0d8af36495474054a780ad436604c9c5766af13dfe1",
+      "gzip": true
+    },
+    "sequence-tuned-1/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187125,
+      "original_sha256": "1db10c0e00596ef0a5583b01baedb8a383d196113ccae2346ad8082439431a0f",
+      "stored_bytes": 315700,
+      "stored_sha256": "c8f8e1479f3179692b329fc01483272975666b6aaf23f5e114cb0ecf3913e144",
+      "gzip": true
+    },
+    "sequence-tuned-1/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "315905ef571fc30b5c5bd4ffc25725dd33ac6792922a00549a39d094911471f5",
+      "stored_bytes": 609,
+      "stored_sha256": "315905ef571fc30b5c5bd4ffc25725dd33ac6792922a00549a39d094911471f5",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "d1f25c015bd2665037c62055199bc630af0bc4738b2ee37390afd89691b89f50",
+      "stored_bytes": 2570,
+      "stored_sha256": "d1f25c015bd2665037c62055199bc630af0bc4738b2ee37390afd89691b89f50",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "6dc6e979cabf2eef2bb3dd1883af8367d789e01f2b6ed2467abbad8cea4b4c8c",
+      "stored_bytes": 1173,
+      "stored_sha256": "6dc6e979cabf2eef2bb3dd1883af8367d789e01f2b6ed2467abbad8cea4b4c8c",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "eafbafeda5cc07e9d3d29d2dcb7dd469fa0d11b89aaa1b9398a2a132f627c369",
+      "stored_bytes": 1278,
+      "stored_sha256": "eafbafeda5cc07e9d3d29d2dcb7dd469fa0d11b89aaa1b9398a2a132f627c369",
+      "gzip": false
+    },
+    "sequence-tuned-1/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 8068,
+      "original_sha256": "df2b2b05b84a34cb87f10fd3cd6ffc2df73639b36e1b454ee2823c339d6ade62",
+      "stored_bytes": 8068,
+      "stored_sha256": "df2b2b05b84a34cb87f10fd3cd6ffc2df73639b36e1b454ee2823c339d6ade62",
+      "gzip": false
+    },
+    "sequence-tuned-1/summary.json.gz": {
+      "original_bytes": 614475,
+      "original_sha256": "00a5fd7705c32c62455e0d34fdb2291e4d34bed10b85bca49dc5061b00396f73",
+      "stored_bytes": 18436,
+      "stored_sha256": "c27b54e4dfd971a5ec432b248d5d21b6a6784a902b68e94f6a40b8f30aa59eb9",
+      "gzip": true
+    },
+    "plague-controls-4/gradle.log.gz": {
+      "original_bytes": 75024,
+      "original_sha256": "c780a2b13a88bf1c33dcd9812bb35f3ec24e16629a1bc051d68ed82774363184",
+      "stored_bytes": 11427,
+      "stored_sha256": "8147ced09e1dd8f909c6294b8f775de84822d51743486af9fa669ebcaebff590",
+      "gzip": true
+    },
+    "plague-controls-4/launch.json": {
+      "original_bytes": 1627,
+      "original_sha256": "016df15cdb33d857b148a97a0ee3337e2a4ca9d9bcb056caf1e7c5d3598fd835",
+      "stored_bytes": 1627,
+      "stored_sha256": "016df15cdb33d857b148a97a0ee3337e2a4ca9d9bcb056caf1e7c5d3598fd835",
+      "gzip": false
+    },
+    "plague-controls-4/native/gametest-results.partial.xml": {
+      "original_bytes": 2276,
+      "original_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "stored_bytes": 2276,
+      "stored_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "gzip": false
+    },
+    "plague-controls-4/native/gametest-results.xml": {
+      "original_bytes": 2177,
+      "original_sha256": "225fbd69fe07f2dca90b6dda8390c9d54cd528675a88beb8c81d9607bf14bb4a",
+      "stored_bytes": 2177,
+      "stored_sha256": "225fbd69fe07f2dca90b6dda8390c9d54cd528675a88beb8c81d9607bf14bb4a",
+      "gzip": false
+    },
+    "plague-controls-4/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 3042,
+      "original_sha256": "5f18691e9591b2e744aab4fd9f927d329434ccb48adc05f54f206ee284c12d2d",
+      "stored_bytes": 3065,
+      "stored_sha256": "086c94ac482b19269c4503bbebf67232002c40502d51e92526cf9bb567988d71",
+      "gzip": true
+    },
+    "plague-controls-4/native/logs/2026-12-08-1.log.gz": {
+      "original_bytes": 13050,
+      "original_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "stored_bytes": 13050,
+      "stored_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/2026-12-08-2.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/2026-12-08-3.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/2026-12-08-4.log.gz": {
+      "original_bytes": 9317,
+      "original_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "stored_bytes": 9317,
+      "stored_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/debug-1.log.gz": {
+      "original_bytes": 13050,
+      "original_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "stored_bytes": 13050,
+      "stored_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/debug-2.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/debug-3.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/debug-4.log.gz": {
+      "original_bytes": 9317,
+      "original_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "stored_bytes": 9317,
+      "stored_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "gzip": false
+    },
+    "plague-controls-4/native/logs/debug.log.gz": {
+      "original_bytes": 82181,
+      "original_sha256": "9a30d723961b462f6593d7a77d1b864776f014aaac3babb1d9b4388ccafe5f7b",
+      "stored_bytes": 11360,
+      "stored_sha256": "692c14bbb325b2726ba2d603b91c0540210b57f3c7e79eb773730e40a5b1f73d",
+      "gzip": true
+    },
+    "plague-controls-4/native/logs/latest.log.gz": {
+      "original_bytes": 82181,
+      "original_sha256": "9a30d723961b462f6593d7a77d1b864776f014aaac3babb1d9b4388ccafe5f7b",
+      "stored_bytes": 11360,
+      "stored_sha256": "692c14bbb325b2726ba2d603b91c0540210b57f3c7e79eb773730e40a5b1f73d",
+      "gzip": true
+    },
+    "plague-controls-4/native/usernamecache.json": {
+      "original_bytes": 5090,
+      "original_sha256": "5f39ab33d021bde05dbd42c6f772203759fafb5efe1a47fe0f72c42a434dbcc3",
+      "stored_bytes": 5090,
+      "stored_sha256": "5f39ab33d021bde05dbd42c6f772203759fafb5efe1a47fe0f72c42a434dbcc3",
+      "gzip": false
+    },
+    "plague-controls-4/summary.json": {
+      "original_bytes": 2855,
+      "original_sha256": "39d1120110a585e9867ea42095deb3bb753fe836148f94a3a295269296c8711c",
+      "stored_bytes": 2855,
+      "stored_sha256": "39d1120110a585e9867ea42095deb3bb753fe836148f94a3a295269296c8711c",
+      "gzip": false
+    },
+    "sequence-final-1/gradle.log.gz": {
+      "original_bytes": 215816,
+      "original_sha256": "6a06f9908c39a916a313fb29d8645684611454fc8330ac3ba93b5be39b0b1ede",
+      "stored_bytes": 21341,
+      "stored_sha256": "982b382bb5e6aa1eedb5a095e5267c6778daa7aa4edcdc49c1dbd3914104c33c",
+      "gzip": true
+    },
+    "sequence-final-1/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-final-1/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/binary/results.bin.gz": {
+      "original_bytes": 17978,
+      "original_sha256": "7ea190192ba277892e35e28428d04eea81521d0c16bffea3174ef4f524980b24",
+      "stored_bytes": 5291,
+      "stored_sha256": "83b96a1f4f6c494584a107242c839f043605d8d418c5a2fb72728813c8d8fce0",
+      "gzip": true
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "91fe1aa47755b517a08f8aa7e238f565c0021fa62c2c43f44b48ea99fbc6b5ea",
+      "stored_bytes": 663,
+      "stored_sha256": "91fe1aa47755b517a08f8aa7e238f565c0021fa62c2c43f44b48ea99fbc6b5ea",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1277,
+      "original_sha256": "88d4f4e6b8838df1ca17314dce8b3e9a85d28ade60fc592aef8c883b7e9c46f3",
+      "stored_bytes": 1277,
+      "stored_sha256": "88d4f4e6b8838df1ca17314dce8b3e9a85d28ade60fc592aef8c883b7e9c46f3",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1007,
+      "original_sha256": "ae2d207b26ceb4f9958038f97f5527e6932206c12a243b0a5c7a24a7792d998a",
+      "stored_bytes": 1007,
+      "stored_sha256": "ae2d207b26ceb4f9958038f97f5527e6932206c12a243b0a5c7a24a7792d998a",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 772,
+      "original_sha256": "721082b8198111fa3be0e11feea4fc5a3dc2a8a7f80cc783833023dea2c39eb2",
+      "stored_bytes": 772,
+      "stored_sha256": "721082b8198111fa3be0e11feea4fc5a3dc2a8a7f80cc783833023dea2c39eb2",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6240,
+      "original_sha256": "28fb8991bba0983369ac725fbecdf7fb8f795e63765124685a2fd5032affa3d0",
+      "stored_bytes": 6240,
+      "stored_sha256": "28fb8991bba0983369ac725fbecdf7fb8f795e63765124685a2fd5032affa3d0",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 806,
+      "original_sha256": "6e72e55e122dc952099a7f937859c90e3c27eadd99580c060d2089659094519a",
+      "stored_bytes": 806,
+      "stored_sha256": "6e72e55e122dc952099a7f937859c90e3c27eadd99580c060d2089659094519a",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "471188d05a3d68261e4857e44257c50e4dc23ae69ae39890f36fcd3c23974f22",
+      "stored_bytes": 665,
+      "stored_sha256": "471188d05a3d68261e4857e44257c50e4dc23ae69ae39890f36fcd3c23974f22",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 839,
+      "original_sha256": "46b2b52cb235a006ed7038205f1aa1be2cc2b444711a00739216555e2304ea74",
+      "stored_bytes": 839,
+      "stored_sha256": "46b2b52cb235a006ed7038205f1aa1be2cc2b444711a00739216555e2304ea74",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 969,
+      "original_sha256": "f8511defca9426d49b11c55423d60132e205f4ddbad0c25d18e00f187774a32f",
+      "stored_bytes": 969,
+      "stored_sha256": "f8511defca9426d49b11c55423d60132e205f4ddbad0c25d18e00f187774a32f",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 992,
+      "original_sha256": "6ddd026ab22dfab8dc5dc668ae5b7b25443df107a8b7a10b189b4e0dcf74e61e",
+      "stored_bytes": 992,
+      "stored_sha256": "6ddd026ab22dfab8dc5dc668ae5b7b25443df107a8b7a10b189b4e0dcf74e61e",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 816,
+      "original_sha256": "0fc2e8a8e5ee6d4bf516e93f27c7b4a2ae6d7a18fa8d4f1ab07c96785635cb71",
+      "stored_bytes": 816,
+      "stored_sha256": "0fc2e8a8e5ee6d4bf516e93f27c7b4a2ae6d7a18fa8d4f1ab07c96785635cb71",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1283,
+      "original_sha256": "c4bbcdd710135c537e6721efc39c8f0af16e9119dc3dd4242141e953f4f1e38f",
+      "stored_bytes": 1283,
+      "stored_sha256": "c4bbcdd710135c537e6721efc39c8f0af16e9119dc3dd4242141e953f4f1e38f",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 801,
+      "original_sha256": "9e526cc9bcb78b04f264d3af927eb19938b4e2be5ba1869d64ba52e0dd9d177b",
+      "stored_bytes": 801,
+      "stored_sha256": "9e526cc9bcb78b04f264d3af927eb19938b4e2be5ba1869d64ba52e0dd9d177b",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1484,
+      "original_sha256": "22cf0bf03a84acaeb87e508e39d6305a53089f3819ecb246a8dd72738d43773f",
+      "stored_bytes": 1484,
+      "stored_sha256": "22cf0bf03a84acaeb87e508e39d6305a53089f3819ecb246a8dd72738d43773f",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1128,
+      "original_sha256": "f9a94c7b4283ce4cb284d3cd7d022449479fc3a0dfbe2ed09f420566f1e46020",
+      "stored_bytes": 1128,
+      "stored_sha256": "f9a94c7b4283ce4cb284d3cd7d022449479fc3a0dfbe2ed09f420566f1e46020",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1517,
+      "original_sha256": "07a1890273cbe5815890f7452b2498970dfbfcb06dc85bc26354ed52316d21b5",
+      "stored_bytes": 1517,
+      "stored_sha256": "07a1890273cbe5815890f7452b2498970dfbfcb06dc85bc26354ed52316d21b5",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1053,
+      "original_sha256": "45a132a4463a8ec5af21f4ee3dff72bc19b75af1b2b8ba354e292ca667183238",
+      "stored_bytes": 1053,
+      "stored_sha256": "45a132a4463a8ec5af21f4ee3dff72bc19b75af1b2b8ba354e292ca667183238",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 660,
+      "original_sha256": "bd9bb525360e5d066cadaf05730a02032d225472012827c9b9d7118434ef20b8",
+      "stored_bytes": 660,
+      "stored_sha256": "bd9bb525360e5d066cadaf05730a02032d225472012827c9b9d7118434ef20b8",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1080,
+      "original_sha256": "8168fa8b0a53eb7bf51a3f22a5065e315b88d9c05b627e4454b78a6f4702714d",
+      "stored_bytes": 1080,
+      "stored_sha256": "8168fa8b0a53eb7bf51a3f22a5065e315b88d9c05b627e4454b78a6f4702714d",
+      "gzip": false
+    },
+    "sequence-final-1/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1924,
+      "original_sha256": "4e5dc6cf7289590a1358bbeec127d084b55179c7f7cf0601aed255b77851609c",
+      "stored_bytes": 1924,
+      "stored_sha256": "4e5dc6cf7289590a1358bbeec127d084b55179c7f7cf0601aed255b77851609c",
+      "gzip": false
+    },
+    "sequence-final-1/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "8edf3bc82fb543268e2336448bdbeb1c2bc84623e1b045cb69a82427d1632ae1",
+      "stored_bytes": 962,
+      "stored_sha256": "8edf3bc82fb543268e2336448bdbeb1c2bc84623e1b045cb69a82427d1632ae1",
+      "gzip": false
+    },
+    "sequence-final-1/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "357b13df5a75debca27f52fbb7c633397568e04c86f386ef1c99d2230d1e7ab9",
+      "stored_bytes": 37,
+      "stored_sha256": "357b13df5a75debca27f52fbb7c633397568e04c86f386ef1c99d2230d1e7ab9",
+      "gzip": false
+    },
+    "sequence-final-1/native/gametest-results.partial.xml": {
+      "original_bytes": 375,
+      "original_sha256": "e6f3786265d0df76b0b3cd7f4c6e6300165aca136996f6e1b053baf3b558334d",
+      "stored_bytes": 375,
+      "stored_sha256": "e6f3786265d0df76b0b3cd7f4c6e6300165aca136996f6e1b053baf3b558334d",
+      "gzip": false
+    },
+    "sequence-final-1/native/gametest-results.xml": {
+      "original_bytes": 389,
+      "original_sha256": "6c92d2fec46f798a54f52cba9c964a50fbe5f54646315452e928ee0514ecb276",
+      "stored_bytes": 389,
+      "stored_sha256": "6c92d2fec46f798a54f52cba9c964a50fbe5f54646315452e928ee0514ecb276",
+      "gzip": false
+    },
+    "sequence-final-1/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2487,
+      "original_sha256": "a51716e9e6b69461912b793f7606774d1b3214074284463be7c332543ec470d2",
+      "stored_bytes": 2510,
+      "stored_sha256": "80524e553ffdeddb83886615c8c7ea765ceeba4fa1007fe16b58ecc48a2b2b3b",
+      "gzip": true
+    },
+    "sequence-final-1/native/logs/debug.log.gz": {
+      "original_bytes": 222070,
+      "original_sha256": "861983866b6ade6775022db2413528adf9b37da842f8721c89ed2567c0cef6ab",
+      "stored_bytes": 21036,
+      "stored_sha256": "54304ed262e72f78ff3c44d904aba724ea72e00ffc7d5b6b6f56364a53853587",
+      "gzip": true
+    },
+    "sequence-final-1/native/logs/latest.log.gz": {
+      "original_bytes": 222070,
+      "original_sha256": "861983866b6ade6775022db2413528adf9b37da842f8721c89ed2567c0cef6ab",
+      "stored_bytes": 21036,
+      "stored_sha256": "54304ed262e72f78ff3c44d904aba724ea72e00ffc7d5b6b6f56364a53853587",
+      "gzip": true
+    },
+    "sequence-final-1/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187391,
+      "original_sha256": "fa897669027362330c62454b3b373e6819c9750a49d4078be19ccd7d64c4f223",
+      "stored_bytes": 315752,
+      "stored_sha256": "a457507b87eb46890ad04fb5be81e3e953d6baf3b18ad1922b55126394ed4c4f",
+      "gzip": true
+    },
+    "sequence-final-1/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "604be5e41451a5125f262c3e89b54c6aa7581673f3dc4643d4b317c9dfa7a7ae",
+      "stored_bytes": 609,
+      "stored_sha256": "604be5e41451a5125f262c3e89b54c6aa7581673f3dc4643d4b317c9dfa7a7ae",
+      "gzip": false
+    },
+    "sequence-final-1/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "9fc19d244d088f40c399940b2ab05c2bf0374cb01a6489c5842dcb3644617323",
+      "stored_bytes": 2570,
+      "stored_sha256": "9fc19d244d088f40c399940b2ab05c2bf0374cb01a6489c5842dcb3644617323",
+      "gzip": false
+    },
+    "sequence-final-1/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "291fd20c9e2bf3a9c06473b922c6a0bc972794deb5e0933ce2338a7132210ece",
+      "stored_bytes": 1173,
+      "stored_sha256": "291fd20c9e2bf3a9c06473b922c6a0bc972794deb5e0933ce2338a7132210ece",
+      "gzip": false
+    },
+    "sequence-final-1/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "064d2acbdc657b151c06b1b168c9f1b5c1f0a669c14c9aa93f873ff616d9fcd6",
+      "stored_bytes": 1278,
+      "stored_sha256": "064d2acbdc657b151c06b1b168c9f1b5c1f0a669c14c9aa93f873ff616d9fcd6",
+      "gzip": false
+    },
+    "sequence-final-1/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 978,
+      "original_sha256": "df06a994ae9f4398ea99dce9929b9bc8ce0114bff73c3497d606f1f58b783462",
+      "stored_bytes": 978,
+      "stored_sha256": "df06a994ae9f4398ea99dce9929b9bc8ce0114bff73c3497d606f1f58b783462",
+      "gzip": false
+    },
+    "sequence-final-1/summary.json.gz": {
+      "original_bytes": 184827,
+      "original_sha256": "cea93c031cb93fb5089ff735d12069e5a3869202cb4f74cd2669034da85bb20d",
+      "stored_bytes": 10557,
+      "stored_sha256": "14fe718ec5da0dfa3b7307779f69024fe8f740c07942f95cb8ce64efaa85e57c",
+      "gzip": true
+    },
+    "sequence-purity-1/gradle.log.gz": {
+      "original_bytes": 204732,
+      "original_sha256": "a719ee537471c13bbcce7b3da2633ebfbcffce3307d5f81a2460ee605dca3072",
+      "stored_bytes": 21665,
+      "stored_sha256": "81d4ac6d32d5bf923c7bf693275d419ca8eb33aa0dcd278ee80688ccfeea8cff",
+      "gzip": true
+    },
+    "sequence-purity-1/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-purity-1/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/binary/results.bin.gz": {
+      "original_bytes": 17979,
+      "original_sha256": "0429963e6b4a173b3f365d13c88dce8bc439ed54bdbc5e899aced3a6b325afb4",
+      "stored_bytes": 5316,
+      "stored_sha256": "4ed8bea813b86f309d8275facd39cc707a850e891a64b1e1351a1849009a554f",
+      "gzip": true
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "9a72003e16f6c396f6324b13308308c8c45fe68e57424f1828757fd6edfd471b",
+      "stored_bytes": 663,
+      "stored_sha256": "9a72003e16f6c396f6324b13308308c8c45fe68e57424f1828757fd6edfd471b",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1271,
+      "original_sha256": "ae8d5841b884b7dbd67dabef447ab263c1eca90a3d8268033d6d5ecf375053da",
+      "stored_bytes": 1271,
+      "stored_sha256": "ae8d5841b884b7dbd67dabef447ab263c1eca90a3d8268033d6d5ecf375053da",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1009,
+      "original_sha256": "d776ff32b38f0c8fb4c17bc01f8084b075a8d452b8c9ce6c74544fa8418ee2b5",
+      "stored_bytes": 1009,
+      "stored_sha256": "d776ff32b38f0c8fb4c17bc01f8084b075a8d452b8c9ce6c74544fa8418ee2b5",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 773,
+      "original_sha256": "4e5e7c841e5deb78dbb64a49fa03fbe6d8f9bc3c51528f9585def29b0b70df02",
+      "stored_bytes": 773,
+      "stored_sha256": "4e5e7c841e5deb78dbb64a49fa03fbe6d8f9bc3c51528f9585def29b0b70df02",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6239,
+      "original_sha256": "ba8a0a9b298ba23315b2208b6f2cf175305b8e723736b96eee5c8b50c3dbe911",
+      "stored_bytes": 6239,
+      "stored_sha256": "ba8a0a9b298ba23315b2208b6f2cf175305b8e723736b96eee5c8b50c3dbe911",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 806,
+      "original_sha256": "325b0b621e4b1e86bd59ec1bec70332c4a45f0db708f726e7cdbb6a9e8b8fac6",
+      "stored_bytes": 806,
+      "stored_sha256": "325b0b621e4b1e86bd59ec1bec70332c4a45f0db708f726e7cdbb6a9e8b8fac6",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "3798eb32824748bad3aae3cac1accd5442c8be39ebaa2babad2fa031f0a00764",
+      "stored_bytes": 665,
+      "stored_sha256": "3798eb32824748bad3aae3cac1accd5442c8be39ebaa2babad2fa031f0a00764",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 838,
+      "original_sha256": "426f602d245a4720059b18cbb89567ebebe385cb0fbbb7ba09f2cb6e5eb2f7e4",
+      "stored_bytes": 838,
+      "stored_sha256": "426f602d245a4720059b18cbb89567ebebe385cb0fbbb7ba09f2cb6e5eb2f7e4",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 969,
+      "original_sha256": "fabd0ab74fb219e6b089af677fa132bb12ea5787a694c55c479d7c2986f8f883",
+      "stored_bytes": 969,
+      "stored_sha256": "fabd0ab74fb219e6b089af677fa132bb12ea5787a694c55c479d7c2986f8f883",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 993,
+      "original_sha256": "437a55bcb9a02d936c640a9b38208688d52ac450d4a89449ebcd042e4d81da0a",
+      "stored_bytes": 993,
+      "stored_sha256": "437a55bcb9a02d936c640a9b38208688d52ac450d4a89449ebcd042e4d81da0a",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 816,
+      "original_sha256": "774a18639b6b6befb9cb19730df347aaffd40078963efb8b0d7fc59f6a0443a0",
+      "stored_bytes": 816,
+      "stored_sha256": "774a18639b6b6befb9cb19730df347aaffd40078963efb8b0d7fc59f6a0443a0",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1283,
+      "original_sha256": "a7447297e6f9cb0f282ee1bd56855356207332f2f0fbb75518cdddd6558c3a93",
+      "stored_bytes": 1283,
+      "stored_sha256": "a7447297e6f9cb0f282ee1bd56855356207332f2f0fbb75518cdddd6558c3a93",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 803,
+      "original_sha256": "0ea3597711c7fecd3e9be88293bb155297f064230cdb3924b278b6ea7dc2a9fa",
+      "stored_bytes": 803,
+      "stored_sha256": "0ea3597711c7fecd3e9be88293bb155297f064230cdb3924b278b6ea7dc2a9fa",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1485,
+      "original_sha256": "2914094d527ef62257e809521eebfa8ddac6d09330d0f3263e9f9af3e83c9605",
+      "stored_bytes": 1485,
+      "stored_sha256": "2914094d527ef62257e809521eebfa8ddac6d09330d0f3263e9f9af3e83c9605",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1127,
+      "original_sha256": "e6d59cbc415b4e882d6a84943e48ae7f820d5d2f0a40f85a518eb8b44520564b",
+      "stored_bytes": 1127,
+      "stored_sha256": "e6d59cbc415b4e882d6a84943e48ae7f820d5d2f0a40f85a518eb8b44520564b",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1525,
+      "original_sha256": "c7aa92046fe612305264decf5d69fd15a228a12c199e299032b977b06db02cdd",
+      "stored_bytes": 1525,
+      "stored_sha256": "c7aa92046fe612305264decf5d69fd15a228a12c199e299032b977b06db02cdd",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1054,
+      "original_sha256": "9afa3f939f00142d38e5497ac1ad5502d67925434edab1f288c59063ea3436cd",
+      "stored_bytes": 1054,
+      "stored_sha256": "9afa3f939f00142d38e5497ac1ad5502d67925434edab1f288c59063ea3436cd",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 662,
+      "original_sha256": "88b61b50332447a664472d49ac11221b0cf4e7e829216511e53f5c283c3b50cc",
+      "stored_bytes": 662,
+      "stored_sha256": "88b61b50332447a664472d49ac11221b0cf4e7e829216511e53f5c283c3b50cc",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1080,
+      "original_sha256": "2da05460d38e2da8a1602706fa06c0532bcb2f12d5324c426ef2049941c79076",
+      "stored_bytes": 1080,
+      "stored_sha256": "2da05460d38e2da8a1602706fa06c0532bcb2f12d5324c426ef2049941c79076",
+      "gzip": false
+    },
+    "sequence-purity-1/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1925,
+      "original_sha256": "2323656aa4ca3608f2996b500a8bbc86b4e7a418361a84b31f3f3358c0c9324e",
+      "stored_bytes": 1925,
+      "stored_sha256": "2323656aa4ca3608f2996b500a8bbc86b4e7a418361a84b31f3f3358c0c9324e",
+      "gzip": false
+    },
+    "sequence-purity-1/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "95346743adea3866337ca0e0d755ff00653aee920556cffcad6be8c65dc359dc",
+      "stored_bytes": 962,
+      "stored_sha256": "95346743adea3866337ca0e0d755ff00653aee920556cffcad6be8c65dc359dc",
+      "gzip": false
+    },
+    "sequence-purity-1/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "b701760df0518c15097a9014ade4bd5ed72949e951da5dc7877c96a9981de819",
+      "stored_bytes": 37,
+      "stored_sha256": "b701760df0518c15097a9014ade4bd5ed72949e951da5dc7877c96a9981de819",
+      "gzip": false
+    },
+    "sequence-purity-1/native/gametest-results.partial.xml": {
+      "original_bytes": 372,
+      "original_sha256": "54adae914632c429b955ce3ee50eb14b96f025eca5f459a2217b388acafa18b9",
+      "stored_bytes": 372,
+      "stored_sha256": "54adae914632c429b955ce3ee50eb14b96f025eca5f459a2217b388acafa18b9",
+      "gzip": false
+    },
+    "sequence-purity-1/native/gametest-results.xml": {
+      "original_bytes": 386,
+      "original_sha256": "6257d24f30ce5819b05018168b7c84824e82340d17c5bf3276950bbfe745e893",
+      "stored_bytes": 386,
+      "stored_sha256": "6257d24f30ce5819b05018168b7c84824e82340d17c5bf3276950bbfe745e893",
+      "gzip": false
+    },
+    "sequence-purity-1/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2512,
+      "original_sha256": "760538bb1138ee459f060a8373fb3c64c7a0aad3527fad0e7e548c22d1972b8d",
+      "stored_bytes": 2535,
+      "stored_sha256": "7223c8d98ff0f01312107c47179fc8538e5bec0cbd4b880b828299db5d7a884d",
+      "gzip": true
+    },
+    "sequence-purity-1/native/logs/debug.log.gz": {
+      "original_bytes": 201414,
+      "original_sha256": "99237ac487d783d499cdfd214a65b5e8b333ba4a8d711db6a99eb719bbf36ab8",
+      "stored_bytes": 20462,
+      "stored_sha256": "2a26609f49f5950f60dca136e208a1aece732906a9de4750fb5552bcc1dda2a7",
+      "gzip": true
+    },
+    "sequence-purity-1/native/logs/latest.log.gz": {
+      "original_bytes": 201414,
+      "original_sha256": "99237ac487d783d499cdfd214a65b5e8b333ba4a8d711db6a99eb719bbf36ab8",
+      "stored_bytes": 20462,
+      "stored_sha256": "2a26609f49f5950f60dca136e208a1aece732906a9de4750fb5552bcc1dda2a7",
+      "gzip": true
+    },
+    "sequence-purity-1/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187708,
+      "original_sha256": "5d9dbdcec9aed64c46fdd4e7d34a87c46df623b104b9c9f69064f33059b9fc40",
+      "stored_bytes": 315869,
+      "stored_sha256": "993827d99482e351dc74cd537ab456a62d2e846916f09b5eae21e3d2663b642f",
+      "gzip": true
+    },
+    "sequence-purity-1/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "c5a69bf87946bdf6658579aff90bc382e5a19033d5c25fdafb4582ad92caeac2",
+      "stored_bytes": 609,
+      "stored_sha256": "c5a69bf87946bdf6658579aff90bc382e5a19033d5c25fdafb4582ad92caeac2",
+      "gzip": false
+    },
+    "sequence-purity-1/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "bc7efbd768a42c89024270a748c01411eb6f6dd0f0414aded56db8770b2efa0b",
+      "stored_bytes": 2570,
+      "stored_sha256": "bc7efbd768a42c89024270a748c01411eb6f6dd0f0414aded56db8770b2efa0b",
+      "gzip": false
+    },
+    "sequence-purity-1/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "ce1613720b8a21bdad70a51e158f580e9f44ec8e76961db3f52690a2885f39d6",
+      "stored_bytes": 1173,
+      "stored_sha256": "ce1613720b8a21bdad70a51e158f580e9f44ec8e76961db3f52690a2885f39d6",
+      "gzip": false
+    },
+    "sequence-purity-1/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "bbda631c727c98352547bfd8cc8c1139b077a054a8bffb866042e370fd9e8161",
+      "stored_bytes": 1278,
+      "stored_sha256": "bbda631c727c98352547bfd8cc8c1139b077a054a8bffb866042e370fd9e8161",
+      "gzip": false
+    },
+    "sequence-purity-1/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 6842,
+      "original_sha256": "f57fa41fb753287c12464ea661a6030a5ebfd729b9c26e6cc76a17bec1942ce6",
+      "stored_bytes": 6842,
+      "stored_sha256": "f57fa41fb753287c12464ea661a6030a5ebfd729b9c26e6cc76a17bec1942ce6",
+      "gzip": false
+    },
+    "sequence-purity-1/summary.json.gz": {
+      "original_bytes": 157059,
+      "original_sha256": "eb81590a6847f5614870b1bab27d2ce423470c2da5d358ae09b98f060fbdf9dd",
+      "stored_bytes": 10170,
+      "stored_sha256": "009cc01301fcc76569735265905705db708c03f9f08912233fe148ec7492dce0",
+      "gzip": true
+    },
+    "sequence-durable-1/gradle.log.gz": {
+      "original_bytes": 181789,
+      "original_sha256": "d0c8cdb9e7f1751a5ea8fb2a84d27501ae32a4a9a106173a3a7ba35dd29eefb4",
+      "stored_bytes": 19336,
+      "stored_sha256": "a0d87f4cbcfdce951da4f00a2be3759ccbd8af59d3dfc111f7faf6a98f5eab3c",
+      "gzip": true
+    },
+    "sequence-durable-1/independent-audit.json": {
+      "original_bytes": 1246,
+      "original_sha256": "4d3cf2129ab6052c1b443a8841ec0c4c6ee9506f724d4498507765f623b4eac2",
+      "stored_bytes": 1246,
+      "stored_sha256": "4d3cf2129ab6052c1b443a8841ec0c4c6ee9506f724d4498507765f623b4eac2",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-durable-1/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/binary/results.bin.gz": {
+      "original_bytes": 17979,
+      "original_sha256": "1992d4c64cbfc7666ab734409813be770cf862e5434416cd16ab0658ed0ba7ea",
+      "stored_bytes": 5324,
+      "stored_sha256": "a49afa789214380cccb3e37938802b8112a2219f692b1a032f25fc00d3d42bdb",
+      "gzip": true
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "a81cd8abac82c5f0e16e1a687be7bc1e97750ebd980c51116028ed0df798f54d",
+      "stored_bytes": 663,
+      "stored_sha256": "a81cd8abac82c5f0e16e1a687be7bc1e97750ebd980c51116028ed0df798f54d",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1275,
+      "original_sha256": "c5cef2b9cd8971388ce3c971f1c7bc5ddf8dcb7b83a113d7c5ed0e02f1388078",
+      "stored_bytes": 1275,
+      "stored_sha256": "c5cef2b9cd8971388ce3c971f1c7bc5ddf8dcb7b83a113d7c5ed0e02f1388078",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1007,
+      "original_sha256": "31b5a7f9f48b52b30755f48fd91eabcd3a71fb85f8a1ded7145e94a293a6eb75",
+      "stored_bytes": 1007,
+      "stored_sha256": "31b5a7f9f48b52b30755f48fd91eabcd3a71fb85f8a1ded7145e94a293a6eb75",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 773,
+      "original_sha256": "0715155de1bcfc94cb63c5321d6d501672ad4070e048068a781ff3f6b4ee3621",
+      "stored_bytes": 773,
+      "stored_sha256": "0715155de1bcfc94cb63c5321d6d501672ad4070e048068a781ff3f6b4ee3621",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6239,
+      "original_sha256": "7199edb324e0698aa2f825895f5af7a86500384cf556511077321d7f657e814f",
+      "stored_bytes": 6239,
+      "stored_sha256": "7199edb324e0698aa2f825895f5af7a86500384cf556511077321d7f657e814f",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 806,
+      "original_sha256": "3e526b5efd0bcfabe8693a072f700643acca1e5ea23552f0e01872d91819b8f3",
+      "stored_bytes": 806,
+      "stored_sha256": "3e526b5efd0bcfabe8693a072f700643acca1e5ea23552f0e01872d91819b8f3",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "548e88164f69ef5b31356923839b3ce369292aeed9c40b964b153c01238dbe09",
+      "stored_bytes": 665,
+      "stored_sha256": "548e88164f69ef5b31356923839b3ce369292aeed9c40b964b153c01238dbe09",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 839,
+      "original_sha256": "fc6ad92975a0766d9ecce59fc9e4b9c44bdf817bb0690347b2fb18fcaa567342",
+      "stored_bytes": 839,
+      "stored_sha256": "fc6ad92975a0766d9ecce59fc9e4b9c44bdf817bb0690347b2fb18fcaa567342",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 969,
+      "original_sha256": "ee7f50828783fb2cff44e51540244b11ab83d16df13b76cc256585197eaf65d3",
+      "stored_bytes": 969,
+      "stored_sha256": "ee7f50828783fb2cff44e51540244b11ab83d16df13b76cc256585197eaf65d3",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 993,
+      "original_sha256": "7ab25e25dc6bc45791901ff5ac10c2a6518f355cd40f5885abc84928214f16ef",
+      "stored_bytes": 993,
+      "stored_sha256": "7ab25e25dc6bc45791901ff5ac10c2a6518f355cd40f5885abc84928214f16ef",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 814,
+      "original_sha256": "271b6e28bbec9393d2443990b6ed8079d0244c7f35e07e1152a5064df1feffc9",
+      "stored_bytes": 814,
+      "stored_sha256": "271b6e28bbec9393d2443990b6ed8079d0244c7f35e07e1152a5064df1feffc9",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1283,
+      "original_sha256": "9647cfd73bf734ab31e74be8b4026190cba396602746477d94bad3beb3d62988",
+      "stored_bytes": 1283,
+      "stored_sha256": "9647cfd73bf734ab31e74be8b4026190cba396602746477d94bad3beb3d62988",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 801,
+      "original_sha256": "e7ac53106198eaa744dd797c45fd460d85a3dd0324c541c27a8ad9cde4e18b37",
+      "stored_bytes": 801,
+      "stored_sha256": "e7ac53106198eaa744dd797c45fd460d85a3dd0324c541c27a8ad9cde4e18b37",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1486,
+      "original_sha256": "f3dfc3d427e01721b345629cf61d48cdfa8526af11a025db332210a50eae49c8",
+      "stored_bytes": 1486,
+      "stored_sha256": "f3dfc3d427e01721b345629cf61d48cdfa8526af11a025db332210a50eae49c8",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1128,
+      "original_sha256": "916a69086bea9f1091d76d0b71ca3e6f6259e3e073bc57a3c2c04c66a913054f",
+      "stored_bytes": 1128,
+      "stored_sha256": "916a69086bea9f1091d76d0b71ca3e6f6259e3e073bc57a3c2c04c66a913054f",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1525,
+      "original_sha256": "48e0d1df8496857d36f77111e15df0146379035e75e37b2588959c0753fa458c",
+      "stored_bytes": 1525,
+      "stored_sha256": "48e0d1df8496857d36f77111e15df0146379035e75e37b2588959c0753fa458c",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1056,
+      "original_sha256": "4fb33f11c31a9a6f461ab9a1b44794cfbb92e377761a1860c5a92b7c2d8b43cd",
+      "stored_bytes": 1056,
+      "stored_sha256": "4fb33f11c31a9a6f461ab9a1b44794cfbb92e377761a1860c5a92b7c2d8b43cd",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 660,
+      "original_sha256": "b480629f7113f5dc7150d6607bedbde1ca004f1c72491a07ce7673d114865585",
+      "stored_bytes": 660,
+      "stored_sha256": "b480629f7113f5dc7150d6607bedbde1ca004f1c72491a07ce7673d114865585",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1080,
+      "original_sha256": "0fb4b41821c5d0e69a199d3d13d8661afd6800b022068becf438e98c4007606e",
+      "stored_bytes": 1080,
+      "stored_sha256": "0fb4b41821c5d0e69a199d3d13d8661afd6800b022068becf438e98c4007606e",
+      "gzip": false
+    },
+    "sequence-durable-1/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1921,
+      "original_sha256": "ced8a91478cea47065760f0db4fd8d1c01dec630b86a118ecd21038c24c223bd",
+      "stored_bytes": 1921,
+      "stored_sha256": "ced8a91478cea47065760f0db4fd8d1c01dec630b86a118ecd21038c24c223bd",
+      "gzip": false
+    },
+    "sequence-durable-1/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "71263256dc054a339f8382fd4af3b464278d87cd3188e2cd2b7b2e8ef452f0ef",
+      "stored_bytes": 962,
+      "stored_sha256": "71263256dc054a339f8382fd4af3b464278d87cd3188e2cd2b7b2e8ef452f0ef",
+      "gzip": false
+    },
+    "sequence-durable-1/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "ba57a512b040f6e0b1202ca9056636dc4c6f69168ff0ab936f87995eb9a98e03",
+      "stored_bytes": 37,
+      "stored_sha256": "ba57a512b040f6e0b1202ca9056636dc4c6f69168ff0ab936f87995eb9a98e03",
+      "gzip": false
+    },
+    "sequence-durable-1/native/gametest-results.xml": {
+      "original_bytes": 272,
+      "original_sha256": "8351ed71aed51fc071896b83defc63e1309a01ff754ff52cda4ff5279bd6dee8",
+      "stored_bytes": 272,
+      "stored_sha256": "8351ed71aed51fc071896b83defc63e1309a01ff754ff52cda4ff5279bd6dee8",
+      "gzip": false
+    },
+    "sequence-durable-1/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2595,
+      "original_sha256": "22b61e5ce9f7c8520e59a122554b516c56a481d2f7eafb61d93727cede063438",
+      "stored_bytes": 2618,
+      "stored_sha256": "06e9679eea957edb3d2893c1e03680810b2c4280e2ec77150d1a62ade1aec756",
+      "gzip": true
+    },
+    "sequence-durable-1/native/logs/debug.log.gz": {
+      "original_bytes": 188148,
+      "original_sha256": "5ee661d049c85504f60fe685beb8ec06536b19b89d60fc943fbea77301324799",
+      "stored_bytes": 19085,
+      "stored_sha256": "ce7ba3c81878b2d9c8a20deafce5ed0dc25fed52b72a654c385cc398294131d9",
+      "gzip": true
+    },
+    "sequence-durable-1/native/logs/latest.log.gz": {
+      "original_bytes": 188148,
+      "original_sha256": "5ee661d049c85504f60fe685beb8ec06536b19b89d60fc943fbea77301324799",
+      "stored_bytes": 19085,
+      "stored_sha256": "ce7ba3c81878b2d9c8a20deafce5ed0dc25fed52b72a654c385cc398294131d9",
+      "gzip": true
+    },
+    "sequence-durable-1/native/monarch-npc-trial-prefix-evidence.json": {
+      "original_bytes": 1701,
+      "original_sha256": "1277ce810329327be45bbff866457f68895902a0289368ccd3df13c308e0410d",
+      "stored_bytes": 1701,
+      "stored_sha256": "1277ce810329327be45bbff866457f68895902a0289368ccd3df13c308e0410d",
+      "gzip": false
+    },
+    "sequence-durable-1/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187708,
+      "original_sha256": "bb713cb856ff9b7a670df66288bfbc82099610f6370382da44e4439db3389d28",
+      "stored_bytes": 315866,
+      "stored_sha256": "876b2dc477ad4f2c5ac8f55b838a16ef2a348a492ddda3edab5d7dd08db12e79",
+      "gzip": true
+    },
+    "sequence-durable-1/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "101d35b562abc50e680e694fbbd85fe9656196157a4ff590085c7098cd4d1361",
+      "stored_bytes": 609,
+      "stored_sha256": "101d35b562abc50e680e694fbbd85fe9656196157a4ff590085c7098cd4d1361",
+      "gzip": false
+    },
+    "sequence-durable-1/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "fa84c559d50efb10721cc99b42f4dddf7d91ba382799b96944b7100850912e7a",
+      "stored_bytes": 2570,
+      "stored_sha256": "fa84c559d50efb10721cc99b42f4dddf7d91ba382799b96944b7100850912e7a",
+      "gzip": false
+    },
+    "sequence-durable-1/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "0115459f214e455bfbbef7d536d4f4906a0ca358676d1ef4b90669aa0275e3d3",
+      "stored_bytes": 1173,
+      "stored_sha256": "0115459f214e455bfbbef7d536d4f4906a0ca358676d1ef4b90669aa0275e3d3",
+      "gzip": false
+    },
+    "sequence-durable-1/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "b6859034f04e9d6783e3b1119dff831dc31e2b6b479ca921d264b2bae447bc0f",
+      "stored_bytes": 1278,
+      "stored_sha256": "b6859034f04e9d6783e3b1119dff831dc31e2b6b479ca921d264b2bae447bc0f",
+      "gzip": false
+    },
+    "sequence-durable-1/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 7085,
+      "original_sha256": "a913d99d1ba119ac6068d92a9c4c91c5887038ef031e4671658129fe49b9920b",
+      "stored_bytes": 7085,
+      "stored_sha256": "a913d99d1ba119ac6068d92a9c4c91c5887038ef031e4671658129fe49b9920b",
+      "gzip": false
+    },
+    "sequence-durable-1/summary.json.gz": {
+      "original_bytes": 150652,
+      "original_sha256": "780e3e53a9a4019ae1216c0686762655370d85961a0e9830b8d5d894248574ff",
+      "stored_bytes": 9746,
+      "stored_sha256": "815056bcfb9584564b35f37b31dd294f043c19236764ec8a514238acdd5e27d2",
+      "gzip": true
+    },
+    "plague-controls-final/gradle.log.gz": {
+      "original_bytes": 74948,
+      "original_sha256": "f8d479d5542e98200a76cae720016e4a64c13118139a0f48ef8de4a58d98614e",
+      "stored_bytes": 11309,
+      "stored_sha256": "44dc86c89fba2ce5df7dd3b62427ac467e311b46a316dc0c1ebbd8f48a39c780",
+      "gzip": true
+    },
+    "plague-controls-final/launch.json": {
+      "original_bytes": 1627,
+      "original_sha256": "b42d732645d0ade13cbd3ead71bc2805628e8f5f2ae9d8f1bb89200e6124564a",
+      "stored_bytes": 1627,
+      "stored_sha256": "b42d732645d0ade13cbd3ead71bc2805628e8f5f2ae9d8f1bb89200e6124564a",
+      "gzip": false
+    },
+    "plague-controls-final/native/gametest-results.partial.xml": {
+      "original_bytes": 2276,
+      "original_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "stored_bytes": 2276,
+      "stored_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "gzip": false
+    },
+    "plague-controls-final/native/gametest-results.xml": {
+      "original_bytes": 2178,
+      "original_sha256": "4a5048374748b63fb2e6f5e6660f64a6ea8af8b6088352878e4c77e8cb23d0ab",
+      "stored_bytes": 2178,
+      "stored_sha256": "4a5048374748b63fb2e6f5e6660f64a6ea8af8b6088352878e4c77e8cb23d0ab",
+      "gzip": false
+    },
+    "plague-controls-final/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 3503,
+      "original_sha256": "54a6b574a7c3373fd8f90c0e32034fe7265f71fb76456065bae45b40b4e324bf",
+      "stored_bytes": 3526,
+      "stored_sha256": "38ebc09f39ad2bd9c579d8d86c115b6a01cb4f96d7bd4ca49460a4fd2476ff13",
+      "gzip": true
+    },
+    "plague-controls-final/native/logs/2026-12-08-1.log.gz": {
+      "original_bytes": 11700,
+      "original_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "stored_bytes": 11700,
+      "stored_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/2026-12-08-2.log.gz": {
+      "original_bytes": 13050,
+      "original_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "stored_bytes": 13050,
+      "stored_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/2026-12-08-3.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/2026-12-08-4.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/2026-12-08-5.log.gz": {
+      "original_bytes": 9317,
+      "original_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "stored_bytes": 9317,
+      "stored_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/debug-1.log.gz": {
+      "original_bytes": 11700,
+      "original_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "stored_bytes": 11700,
+      "stored_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/debug-2.log.gz": {
+      "original_bytes": 13050,
+      "original_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "stored_bytes": 13050,
+      "stored_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/debug-3.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/debug-4.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/debug-5.log.gz": {
+      "original_bytes": 9317,
+      "original_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "stored_bytes": 9317,
+      "stored_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "gzip": false
+    },
+    "plague-controls-final/native/logs/debug.log.gz": {
+      "original_bytes": 82564,
+      "original_sha256": "635c5f789de2cb4fcaeecc0b92d261bfaa34ef0cb1000feafc6832816b12e2a8",
+      "stored_bytes": 11409,
+      "stored_sha256": "b02e89c069c6be1659c188c95968d1148c56e14636ab55aaa32a1261615454e7",
+      "gzip": true
+    },
+    "plague-controls-final/native/logs/latest.log.gz": {
+      "original_bytes": 82564,
+      "original_sha256": "635c5f789de2cb4fcaeecc0b92d261bfaa34ef0cb1000feafc6832816b12e2a8",
+      "stored_bytes": 11409,
+      "stored_sha256": "b02e89c069c6be1659c188c95968d1148c56e14636ab55aaa32a1261615454e7",
+      "gzip": true
+    },
+    "plague-controls-final/native/usernamecache.json": {
+      "original_bytes": 6468,
+      "original_sha256": "719580f0488f5cc1f22965d93c157663812a31bb21cb34ef28a5cdcc90504a9e",
+      "stored_bytes": 6468,
+      "stored_sha256": "719580f0488f5cc1f22965d93c157663812a31bb21cb34ef28a5cdcc90504a9e",
+      "gzip": false
+    },
+    "plague-controls-final/summary.json": {
+      "original_bytes": 3164,
+      "original_sha256": "aeffab0b8877bfedfe100296264e0877893503844a5e9eaeba4c7850e07400cb",
+      "stored_bytes": 3164,
+      "stored_sha256": "aeffab0b8877bfedfe100296264e0877893503844a5e9eaeba4c7850e07400cb",
+      "gzip": false
+    },
+    "sequence-durable-repeat/gradle.log.gz": {
+      "original_bytes": 545264,
+      "original_sha256": "425588fcfef9343eec6c1d08020f2c717006b92b416e2a8f3c7a7d03e6864d7c",
+      "stored_bytes": 32682,
+      "stored_sha256": "23d542201e5b1fac57b5d1ff921557966567dcb621f492a1342a8edb39eae86e",
+      "gzip": true
+    },
+    "sequence-durable-repeat/launch.json": {
+      "original_bytes": 749,
+      "original_sha256": "32d35e952f86e6d1ad9b4a31b540e32a2db441577d040ab197c9bea89e906bf0",
+      "stored_bytes": 749,
+      "stored_sha256": "32d35e952f86e6d1ad9b4a31b540e32a2db441577d040ab197c9bea89e906bf0",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "9860cb0b7ebe772e065f87a213d369206b2e5aaa7302edfd12dcfdc0ed757ab5",
+      "stored_bytes": 37,
+      "stored_sha256": "9860cb0b7ebe772e065f87a213d369206b2e5aaa7302edfd12dcfdc0ed757ab5",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/gametest-results.partial.xml": {
+      "original_bytes": 372,
+      "original_sha256": "2c118b4ca2f935884ed2013dd3dff63e7b62b03b85ddf6f1ceba7bc7134c8e03",
+      "stored_bytes": 372,
+      "stored_sha256": "2c118b4ca2f935884ed2013dd3dff63e7b62b03b85ddf6f1ceba7bc7134c8e03",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/gametest-results.xml": {
+      "original_bytes": 387,
+      "original_sha256": "fbbb5b8e6d9103b3b69724b374bd49011325a4ba5cbe887dae9894c0f9a10439",
+      "stored_bytes": 387,
+      "stored_sha256": "fbbb5b8e6d9103b3b69724b374bd49011325a4ba5cbe887dae9894c0f9a10439",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2337,
+      "original_sha256": "10eaff3c6d4ba8e2a75b3a5b1637b76edc1eb7798a95f5fdc97838da18c6d27d",
+      "stored_bytes": 2360,
+      "stored_sha256": "74cb43ffec10cdc446bd5eb90decfa6133257e1b405a156f8fd658e465c49d04",
+      "gzip": true
+    },
+    "sequence-durable-repeat/native/logs/debug.log.gz": {
+      "original_bytes": 564777,
+      "original_sha256": "438e9e7ec1062d9891e35f7f054d4831e8b94a8703560e0360e9857ed58cf3af",
+      "stored_bytes": 33506,
+      "stored_sha256": "91a6b706327e245ea02c438fa951a981a0b9dd705e6a51d953f0c5635fca463f",
+      "gzip": true
+    },
+    "sequence-durable-repeat/native/logs/latest.log.gz": {
+      "original_bytes": 564777,
+      "original_sha256": "438e9e7ec1062d9891e35f7f054d4831e8b94a8703560e0360e9857ed58cf3af",
+      "stored_bytes": 33506,
+      "stored_sha256": "91a6b706327e245ea02c438fa951a981a0b9dd705e6a51d953f0c5635fca463f",
+      "gzip": true
+    },
+    "sequence-durable-repeat/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187708,
+      "original_sha256": "4036232421a66654fc31163449a8436df44e046dfbaa00df7a6c718c75009bed",
+      "stored_bytes": 315868,
+      "stored_sha256": "01f87daa5e0e022ccadd182de00e7ea393ad2125c0f270cbdef7268784cc680e",
+      "gzip": true
+    },
+    "sequence-durable-repeat/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "f89d0e4a45990e75f2ac211d4902c34b765a90b56dc768037d3f6509a22b4479",
+      "stored_bytes": 609,
+      "stored_sha256": "f89d0e4a45990e75f2ac211d4902c34b765a90b56dc768037d3f6509a22b4479",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "3754cb6d63aa6cfb56441a150edf03908961bb5ec194a80947fe90decd447e88",
+      "stored_bytes": 2570,
+      "stored_sha256": "3754cb6d63aa6cfb56441a150edf03908961bb5ec194a80947fe90decd447e88",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "93d7da432544dbb3e4be69c1d4a78b8e853e145658df76176d5c6924e929751d",
+      "stored_bytes": 1173,
+      "stored_sha256": "93d7da432544dbb3e4be69c1d4a78b8e853e145658df76176d5c6924e929751d",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "e15d496b92989ca6589f675deb5b57fd5c589d3a04b1f6894a9d7af779dc63c5",
+      "stored_bytes": 1278,
+      "stored_sha256": "e15d496b92989ca6589f675deb5b57fd5c589d3a04b1f6894a9d7af779dc63c5",
+      "gzip": false
+    },
+    "sequence-durable-repeat/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 3397,
+      "original_sha256": "30f97cf2cc3d8076b4ad7e0b8450e847c0d7defa7451cd042a43c0fe6cad3fc7",
+      "stored_bytes": 3397,
+      "stored_sha256": "30f97cf2cc3d8076b4ad7e0b8450e847c0d7defa7451cd042a43c0fe6cad3fc7",
+      "gzip": false
+    },
+    "sequence-durable-repeat/summary.json.gz": {
+      "original_bytes": 575053,
+      "original_sha256": "a38046c4bd7827c7d09024ab9e2da43d7c96a639c26965197584470c227b646f",
+      "stored_bytes": 17037,
+      "stored_sha256": "6c60ad64530af20b46b07c8e272a250170e13f924857b644485df82dd2991179",
+      "gzip": true
+    },
+    "sequence-reachable-1/gradle.log.gz": {
+      "original_bytes": 231549,
+      "original_sha256": "009b33a8629e9e85721aa2c2c3bfe3bed38678d08086dd291a8f37d32f1af4a8",
+      "stored_bytes": 21349,
+      "stored_sha256": "03e503a045c9807d8edc944534373aaa112410a4320ed5361f0edf53d03bd77f",
+      "gzip": true
+    },
+    "sequence-reachable-1/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-reachable-1/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/binary/results.bin.gz": {
+      "original_bytes": 17979,
+      "original_sha256": "1992d4c64cbfc7666ab734409813be770cf862e5434416cd16ab0658ed0ba7ea",
+      "stored_bytes": 5324,
+      "stored_sha256": "a49afa789214380cccb3e37938802b8112a2219f692b1a032f25fc00d3d42bdb",
+      "gzip": true
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "a81cd8abac82c5f0e16e1a687be7bc1e97750ebd980c51116028ed0df798f54d",
+      "stored_bytes": 663,
+      "stored_sha256": "a81cd8abac82c5f0e16e1a687be7bc1e97750ebd980c51116028ed0df798f54d",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1275,
+      "original_sha256": "c5cef2b9cd8971388ce3c971f1c7bc5ddf8dcb7b83a113d7c5ed0e02f1388078",
+      "stored_bytes": 1275,
+      "stored_sha256": "c5cef2b9cd8971388ce3c971f1c7bc5ddf8dcb7b83a113d7c5ed0e02f1388078",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1007,
+      "original_sha256": "31b5a7f9f48b52b30755f48fd91eabcd3a71fb85f8a1ded7145e94a293a6eb75",
+      "stored_bytes": 1007,
+      "stored_sha256": "31b5a7f9f48b52b30755f48fd91eabcd3a71fb85f8a1ded7145e94a293a6eb75",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 773,
+      "original_sha256": "0715155de1bcfc94cb63c5321d6d501672ad4070e048068a781ff3f6b4ee3621",
+      "stored_bytes": 773,
+      "stored_sha256": "0715155de1bcfc94cb63c5321d6d501672ad4070e048068a781ff3f6b4ee3621",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6239,
+      "original_sha256": "7199edb324e0698aa2f825895f5af7a86500384cf556511077321d7f657e814f",
+      "stored_bytes": 6239,
+      "stored_sha256": "7199edb324e0698aa2f825895f5af7a86500384cf556511077321d7f657e814f",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 806,
+      "original_sha256": "3e526b5efd0bcfabe8693a072f700643acca1e5ea23552f0e01872d91819b8f3",
+      "stored_bytes": 806,
+      "stored_sha256": "3e526b5efd0bcfabe8693a072f700643acca1e5ea23552f0e01872d91819b8f3",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "548e88164f69ef5b31356923839b3ce369292aeed9c40b964b153c01238dbe09",
+      "stored_bytes": 665,
+      "stored_sha256": "548e88164f69ef5b31356923839b3ce369292aeed9c40b964b153c01238dbe09",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 839,
+      "original_sha256": "fc6ad92975a0766d9ecce59fc9e4b9c44bdf817bb0690347b2fb18fcaa567342",
+      "stored_bytes": 839,
+      "stored_sha256": "fc6ad92975a0766d9ecce59fc9e4b9c44bdf817bb0690347b2fb18fcaa567342",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 969,
+      "original_sha256": "ee7f50828783fb2cff44e51540244b11ab83d16df13b76cc256585197eaf65d3",
+      "stored_bytes": 969,
+      "stored_sha256": "ee7f50828783fb2cff44e51540244b11ab83d16df13b76cc256585197eaf65d3",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 993,
+      "original_sha256": "7ab25e25dc6bc45791901ff5ac10c2a6518f355cd40f5885abc84928214f16ef",
+      "stored_bytes": 993,
+      "stored_sha256": "7ab25e25dc6bc45791901ff5ac10c2a6518f355cd40f5885abc84928214f16ef",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 814,
+      "original_sha256": "271b6e28bbec9393d2443990b6ed8079d0244c7f35e07e1152a5064df1feffc9",
+      "stored_bytes": 814,
+      "stored_sha256": "271b6e28bbec9393d2443990b6ed8079d0244c7f35e07e1152a5064df1feffc9",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1283,
+      "original_sha256": "9647cfd73bf734ab31e74be8b4026190cba396602746477d94bad3beb3d62988",
+      "stored_bytes": 1283,
+      "stored_sha256": "9647cfd73bf734ab31e74be8b4026190cba396602746477d94bad3beb3d62988",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 801,
+      "original_sha256": "e7ac53106198eaa744dd797c45fd460d85a3dd0324c541c27a8ad9cde4e18b37",
+      "stored_bytes": 801,
+      "stored_sha256": "e7ac53106198eaa744dd797c45fd460d85a3dd0324c541c27a8ad9cde4e18b37",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1486,
+      "original_sha256": "f3dfc3d427e01721b345629cf61d48cdfa8526af11a025db332210a50eae49c8",
+      "stored_bytes": 1486,
+      "stored_sha256": "f3dfc3d427e01721b345629cf61d48cdfa8526af11a025db332210a50eae49c8",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1128,
+      "original_sha256": "916a69086bea9f1091d76d0b71ca3e6f6259e3e073bc57a3c2c04c66a913054f",
+      "stored_bytes": 1128,
+      "stored_sha256": "916a69086bea9f1091d76d0b71ca3e6f6259e3e073bc57a3c2c04c66a913054f",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1525,
+      "original_sha256": "48e0d1df8496857d36f77111e15df0146379035e75e37b2588959c0753fa458c",
+      "stored_bytes": 1525,
+      "stored_sha256": "48e0d1df8496857d36f77111e15df0146379035e75e37b2588959c0753fa458c",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1056,
+      "original_sha256": "4fb33f11c31a9a6f461ab9a1b44794cfbb92e377761a1860c5a92b7c2d8b43cd",
+      "stored_bytes": 1056,
+      "stored_sha256": "4fb33f11c31a9a6f461ab9a1b44794cfbb92e377761a1860c5a92b7c2d8b43cd",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 660,
+      "original_sha256": "b480629f7113f5dc7150d6607bedbde1ca004f1c72491a07ce7673d114865585",
+      "stored_bytes": 660,
+      "stored_sha256": "b480629f7113f5dc7150d6607bedbde1ca004f1c72491a07ce7673d114865585",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1080,
+      "original_sha256": "0fb4b41821c5d0e69a199d3d13d8661afd6800b022068becf438e98c4007606e",
+      "stored_bytes": 1080,
+      "stored_sha256": "0fb4b41821c5d0e69a199d3d13d8661afd6800b022068becf438e98c4007606e",
+      "gzip": false
+    },
+    "sequence-reachable-1/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1921,
+      "original_sha256": "ced8a91478cea47065760f0db4fd8d1c01dec630b86a118ecd21038c24c223bd",
+      "stored_bytes": 1921,
+      "stored_sha256": "ced8a91478cea47065760f0db4fd8d1c01dec630b86a118ecd21038c24c223bd",
+      "gzip": false
+    },
+    "sequence-reachable-1/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "5ff04980f087bc013347a7cd9c6ef7a473df8550f8e181f8b082bb2753ca6bbe",
+      "stored_bytes": 962,
+      "stored_sha256": "5ff04980f087bc013347a7cd9c6ef7a473df8550f8e181f8b082bb2753ca6bbe",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "7936e263cffc6125a22cbf97bd4928d5d7a06a0117d965ca1a9bd147a357f852",
+      "stored_bytes": 37,
+      "stored_sha256": "7936e263cffc6125a22cbf97bd4928d5d7a06a0117d965ca1a9bd147a357f852",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/gametest-results.partial.xml": {
+      "original_bytes": 373,
+      "original_sha256": "221e9cbbe03de8a09b8480fd2bc10f03821d1fec6e50104174a984e6fd49b6e8",
+      "stored_bytes": 373,
+      "stored_sha256": "221e9cbbe03de8a09b8480fd2bc10f03821d1fec6e50104174a984e6fd49b6e8",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/gametest-results.xml": {
+      "original_bytes": 385,
+      "original_sha256": "57b45f1962bd5b1a376ca5e697997478472b2e054949889886471e03b5213d96",
+      "stored_bytes": 385,
+      "stored_sha256": "57b45f1962bd5b1a376ca5e697997478472b2e054949889886471e03b5213d96",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2486,
+      "original_sha256": "89932f0ebe1023bb5d3ce3f35a342015bc11915d25b49a3558d78a1831f388c2",
+      "stored_bytes": 2509,
+      "stored_sha256": "35f18f4d19475dc15f4b6672a976f9017e065886ec0ce0f3007d7c2c34d879b9",
+      "gzip": true
+    },
+    "sequence-reachable-1/native/logs/debug.log.gz": {
+      "original_bytes": 238144,
+      "original_sha256": "f4a3171ed8be59826b6247ab1ab8b0afa5d3163461caaf17940b080fd86298cd",
+      "stored_bytes": 21049,
+      "stored_sha256": "a3406532228e5bd9d128120bdbc51420523e02908b1feb96779e0fa50ade4249",
+      "gzip": true
+    },
+    "sequence-reachable-1/native/logs/latest.log.gz": {
+      "original_bytes": 238144,
+      "original_sha256": "f4a3171ed8be59826b6247ab1ab8b0afa5d3163461caaf17940b080fd86298cd",
+      "stored_bytes": 21049,
+      "stored_sha256": "a3406532228e5bd9d128120bdbc51420523e02908b1feb96779e0fa50ade4249",
+      "gzip": true
+    },
+    "sequence-reachable-1/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187708,
+      "original_sha256": "2a6e4969f27312e81e5d40bfd14624aae3b90c8cfe8f5be7d6b02a1d5a25c879",
+      "stored_bytes": 315868,
+      "stored_sha256": "2810daa17692b9c9a6dd01c8dc23267911d449c485ffc091b620f7f70f1594b8",
+      "gzip": true
+    },
+    "sequence-reachable-1/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "457ab5c8bfa98506c399ab04422c74c54e9520ea4eed5f39d8c946576fd24430",
+      "stored_bytes": 609,
+      "stored_sha256": "457ab5c8bfa98506c399ab04422c74c54e9520ea4eed5f39d8c946576fd24430",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "9b3da3b94052657eadb0e41f029048406bd474636d375d4114b04b71d0a5b7ca",
+      "stored_bytes": 2570,
+      "stored_sha256": "9b3da3b94052657eadb0e41f029048406bd474636d375d4114b04b71d0a5b7ca",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "995b3b656dd535adbcc9af6496c7fd668d0e01dd613ec727627cf7bdb61c5c57",
+      "stored_bytes": 1173,
+      "stored_sha256": "995b3b656dd535adbcc9af6496c7fd668d0e01dd613ec727627cf7bdb61c5c57",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "8fdb01ab3e1eb96e949790c4f10f9c8f3f07fdced0c3cb54b2e4fa5f9e93eb17",
+      "stored_bytes": 1278,
+      "stored_sha256": "8fdb01ab3e1eb96e949790c4f10f9c8f3f07fdced0c3cb54b2e4fa5f9e93eb17",
+      "gzip": false
+    },
+    "sequence-reachable-1/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 978,
+      "original_sha256": "f860563f83ea08d91ebd2c7457c75fd469034417ec6f4738b4924c63847334aa",
+      "stored_bytes": 978,
+      "stored_sha256": "f860563f83ea08d91ebd2c7457c75fd469034417ec6f4738b4924c63847334aa",
+      "gzip": false
+    },
+    "sequence-reachable-1/summary.json.gz": {
+      "original_bytes": 205871,
+      "original_sha256": "4d9245d955658d4ff6cb97ba394a5f3e332335b4fe90b2eacb5537f2e65d54c5",
+      "stored_bytes": 10987,
+      "stored_sha256": "bfa328634fe15a5fe29d0afcbff5d70c04fe83e0506cca55550a8df21b4c2dac",
+      "gzip": true
+    },
+    "sequence-reachable-repeat/gradle.log.gz": {
+      "original_bytes": 541056,
+      "original_sha256": "8e034fb91000b52df5b48bc239076246ff8262f684853ce2c1656d0346887d3e",
+      "stored_bytes": 31052,
+      "stored_sha256": "2359226dbc917e4ef9efb067728023530fce158bb627620f99c6f661f669b75a",
+      "gzip": true
+    },
+    "sequence-reachable-repeat/launch.json": {
+      "original_bytes": 748,
+      "original_sha256": "9276dea405f83ecec788af38c5807bda51eabcd50102af6d1228b4cc2045805d",
+      "stored_bytes": 748,
+      "stored_sha256": "9276dea405f83ecec788af38c5807bda51eabcd50102af6d1228b4cc2045805d",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "e9f13bdc1835244b923fa2289e9f7121a9f68785d779f7f180e7a185ac329335",
+      "stored_bytes": 37,
+      "stored_sha256": "e9f13bdc1835244b923fa2289e9f7121a9f68785d779f7f180e7a185ac329335",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/gametest-results.partial.xml": {
+      "original_bytes": 373,
+      "original_sha256": "c32f5543c1c0ac5f9dbd9b93852a13b5f0106ac03ffd5a1eea2d00f6e515609f",
+      "stored_bytes": 373,
+      "stored_sha256": "c32f5543c1c0ac5f9dbd9b93852a13b5f0106ac03ffd5a1eea2d00f6e515609f",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/gametest-results.xml": {
+      "original_bytes": 387,
+      "original_sha256": "2274c37448d3aaaeb6560fa2c9c664344c04d8ebc71da5af9bbebd01b1078c2d",
+      "stored_bytes": 387,
+      "stored_sha256": "2274c37448d3aaaeb6560fa2c9c664344c04d8ebc71da5af9bbebd01b1078c2d",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2330,
+      "original_sha256": "b4645750badfb19272a25c0be2bb11c585a3ce95f44fe79112351adad4cb7281",
+      "stored_bytes": 2353,
+      "stored_sha256": "f5faad863856b83d0bd27a62924ecf9ab07f131b87774971dc661ad7aaeb9675",
+      "gzip": true
+    },
+    "sequence-reachable-repeat/native/logs/debug.log.gz": {
+      "original_bytes": 560505,
+      "original_sha256": "7c614c1f50b9f638583041773b12fd984779a1f0720cce41e33ccf9bace837fa",
+      "stored_bytes": 31917,
+      "stored_sha256": "e4853fbe5954aadb58cc9438ca3019c3cbfa871045a1d508c3aefd745993c8c4",
+      "gzip": true
+    },
+    "sequence-reachable-repeat/native/logs/latest.log.gz": {
+      "original_bytes": 560505,
+      "original_sha256": "7c614c1f50b9f638583041773b12fd984779a1f0720cce41e33ccf9bace837fa",
+      "stored_bytes": 31917,
+      "stored_sha256": "e4853fbe5954aadb58cc9438ca3019c3cbfa871045a1d508c3aefd745993c8c4",
+      "gzip": true
+    },
+    "sequence-reachable-repeat/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187708,
+      "original_sha256": "7aade32b186ba783328d56e1d262668ab3ffcb7e346fc010f523977b564caa48",
+      "stored_bytes": 315869,
+      "stored_sha256": "2d5e423ba9a1a3581a7091a85cbf76466dfa41f013c12729a20e3c31b46e1f21",
+      "gzip": true
+    },
+    "sequence-reachable-repeat/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "03226dc04f7f726541416fe2eb4f67e7bfac540bd46317d3b341e3ddfa42134a",
+      "stored_bytes": 609,
+      "stored_sha256": "03226dc04f7f726541416fe2eb4f67e7bfac540bd46317d3b341e3ddfa42134a",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "65bd7a3ba8c818c3dd1d8b4c8fb0cbbb718274bc4c731547b911787f54c486d7",
+      "stored_bytes": 2570,
+      "stored_sha256": "65bd7a3ba8c818c3dd1d8b4c8fb0cbbb718274bc4c731547b911787f54c486d7",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "5785af702581880b34fd8143a2a54f81f687ab60461ad86a292ede10e27d2a07",
+      "stored_bytes": 1173,
+      "stored_sha256": "5785af702581880b34fd8143a2a54f81f687ab60461ad86a292ede10e27d2a07",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "18cfa9f3829de26634fec2146c65108f3c2d970d21f60f6783b9702914a34b20",
+      "stored_bytes": 1278,
+      "stored_sha256": "18cfa9f3829de26634fec2146c65108f3c2d970d21f60f6783b9702914a34b20",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 9247,
+      "original_sha256": "632d40a0dde8d46d66fabd8608e57e574fbdd7d02bddd394aef417485a03ab6e",
+      "stored_bytes": 9247,
+      "stored_sha256": "632d40a0dde8d46d66fabd8608e57e574fbdd7d02bddd394aef417485a03ab6e",
+      "gzip": false
+    },
+    "sequence-reachable-repeat/summary.json.gz": {
+      "original_bytes": 568353,
+      "original_sha256": "31dc282ffb99b1d5c312391e90cf293daa706d05af051bdbef0f21e6fd1f6667",
+      "stored_bytes": 15000,
+      "stored_sha256": "d471f346dc902dbf348d05e9efe18751b82a97d80f75e2f96a58cdd712373933",
+      "gzip": true
+    },
+    "sequence-catalogue-final/gradle.log.gz": {
+      "original_bytes": 181648,
+      "original_sha256": "f3da062dd58e8e438a370a567c5b73d3f6eab4d4f2bc25704a7b6d453befc401",
+      "stored_bytes": 20257,
+      "stored_sha256": "6e8812f8a90ac891503843a6cdab0e27bb3f9885097670929f8134a380069bcd",
+      "gzip": true
+    },
+    "sequence-catalogue-final/jvm/binary/output.bin.gz": {
+      "original_bytes": 97,
+      "original_sha256": "f64840a7bec63b90f54a1f10b69165b46ce342eb29bf3352ce98a7b3ea5004aa",
+      "stored_bytes": 108,
+      "stored_sha256": "f4468cc66962748124ec47fde91667403bbb49b7050406246e1bc1483332bf3f",
+      "gzip": true
+    },
+    "sequence-catalogue-final/jvm/binary/output.bin.idx": {
+      "original_bytes": 36,
+      "original_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "stored_bytes": 36,
+      "stored_sha256": "f49fb305c5115996830236bccaea78fd76aa92ea4722d2988c7fe5ee37c28b48",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/binary/results.bin.gz": {
+      "original_bytes": 17979,
+      "original_sha256": "1992d4c64cbfc7666ab734409813be770cf862e5434416cd16ab0658ed0ba7ea",
+      "stored_bytes": 5324,
+      "stored_sha256": "a49afa789214380cccb3e37938802b8112a2219f692b1a032f25fc00d3d42bdb",
+      "gzip": true
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml": {
+      "original_bytes": 663,
+      "original_sha256": "a81cd8abac82c5f0e16e1a687be7bc1e97750ebd980c51116028ed0df798f54d",
+      "stored_bytes": 663,
+      "stored_sha256": "a81cd8abac82c5f0e16e1a687be7bc1e97750ebd980c51116028ed0df798f54d",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml": {
+      "original_bytes": 1275,
+      "original_sha256": "c5cef2b9cd8971388ce3c971f1c7bc5ddf8dcb7b83a113d7c5ed0e02f1388078",
+      "stored_bytes": 1275,
+      "stored_sha256": "c5cef2b9cd8971388ce3c971f1c7bc5ddf8dcb7b83a113d7c5ed0e02f1388078",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml": {
+      "original_bytes": 1007,
+      "original_sha256": "31b5a7f9f48b52b30755f48fd91eabcd3a71fb85f8a1ded7145e94a293a6eb75",
+      "stored_bytes": 1007,
+      "stored_sha256": "31b5a7f9f48b52b30755f48fd91eabcd3a71fb85f8a1ded7145e94a293a6eb75",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml": {
+      "original_bytes": 773,
+      "original_sha256": "0715155de1bcfc94cb63c5321d6d501672ad4070e048068a781ff3f6b4ee3621",
+      "stored_bytes": 773,
+      "stored_sha256": "0715155de1bcfc94cb63c5321d6d501672ad4070e048068a781ff3f6b4ee3621",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml": {
+      "original_bytes": 6239,
+      "original_sha256": "7199edb324e0698aa2f825895f5af7a86500384cf556511077321d7f657e814f",
+      "stored_bytes": 6239,
+      "stored_sha256": "7199edb324e0698aa2f825895f5af7a86500384cf556511077321d7f657e814f",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml": {
+      "original_bytes": 806,
+      "original_sha256": "3e526b5efd0bcfabe8693a072f700643acca1e5ea23552f0e01872d91819b8f3",
+      "stored_bytes": 806,
+      "stored_sha256": "3e526b5efd0bcfabe8693a072f700643acca1e5ea23552f0e01872d91819b8f3",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml": {
+      "original_bytes": 665,
+      "original_sha256": "548e88164f69ef5b31356923839b3ce369292aeed9c40b964b153c01238dbe09",
+      "stored_bytes": 665,
+      "stored_sha256": "548e88164f69ef5b31356923839b3ce369292aeed9c40b964b153c01238dbe09",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml": {
+      "original_bytes": 839,
+      "original_sha256": "fc6ad92975a0766d9ecce59fc9e4b9c44bdf817bb0690347b2fb18fcaa567342",
+      "stored_bytes": 839,
+      "stored_sha256": "fc6ad92975a0766d9ecce59fc9e4b9c44bdf817bb0690347b2fb18fcaa567342",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml": {
+      "original_bytes": 969,
+      "original_sha256": "ee7f50828783fb2cff44e51540244b11ab83d16df13b76cc256585197eaf65d3",
+      "stored_bytes": 969,
+      "stored_sha256": "ee7f50828783fb2cff44e51540244b11ab83d16df13b76cc256585197eaf65d3",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml": {
+      "original_bytes": 993,
+      "original_sha256": "7ab25e25dc6bc45791901ff5ac10c2a6518f355cd40f5885abc84928214f16ef",
+      "stored_bytes": 993,
+      "stored_sha256": "7ab25e25dc6bc45791901ff5ac10c2a6518f355cd40f5885abc84928214f16ef",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml": {
+      "original_bytes": 814,
+      "original_sha256": "271b6e28bbec9393d2443990b6ed8079d0244c7f35e07e1152a5064df1feffc9",
+      "stored_bytes": 814,
+      "stored_sha256": "271b6e28bbec9393d2443990b6ed8079d0244c7f35e07e1152a5064df1feffc9",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml": {
+      "original_bytes": 1283,
+      "original_sha256": "9647cfd73bf734ab31e74be8b4026190cba396602746477d94bad3beb3d62988",
+      "stored_bytes": 1283,
+      "stored_sha256": "9647cfd73bf734ab31e74be8b4026190cba396602746477d94bad3beb3d62988",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml": {
+      "original_bytes": 801,
+      "original_sha256": "e7ac53106198eaa744dd797c45fd460d85a3dd0324c541c27a8ad9cde4e18b37",
+      "stored_bytes": 801,
+      "stored_sha256": "e7ac53106198eaa744dd797c45fd460d85a3dd0324c541c27a8ad9cde4e18b37",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml": {
+      "original_bytes": 1486,
+      "original_sha256": "f3dfc3d427e01721b345629cf61d48cdfa8526af11a025db332210a50eae49c8",
+      "stored_bytes": 1486,
+      "stored_sha256": "f3dfc3d427e01721b345629cf61d48cdfa8526af11a025db332210a50eae49c8",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml": {
+      "original_bytes": 1128,
+      "original_sha256": "916a69086bea9f1091d76d0b71ca3e6f6259e3e073bc57a3c2c04c66a913054f",
+      "stored_bytes": 1128,
+      "stored_sha256": "916a69086bea9f1091d76d0b71ca3e6f6259e3e073bc57a3c2c04c66a913054f",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml": {
+      "original_bytes": 1525,
+      "original_sha256": "48e0d1df8496857d36f77111e15df0146379035e75e37b2588959c0753fa458c",
+      "stored_bytes": 1525,
+      "stored_sha256": "48e0d1df8496857d36f77111e15df0146379035e75e37b2588959c0753fa458c",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml": {
+      "original_bytes": 1056,
+      "original_sha256": "4fb33f11c31a9a6f461ab9a1b44794cfbb92e377761a1860c5a92b7c2d8b43cd",
+      "stored_bytes": 1056,
+      "stored_sha256": "4fb33f11c31a9a6f461ab9a1b44794cfbb92e377761a1860c5a92b7c2d8b43cd",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml": {
+      "original_bytes": 660,
+      "original_sha256": "b480629f7113f5dc7150d6607bedbde1ca004f1c72491a07ce7673d114865585",
+      "stored_bytes": 660,
+      "stored_sha256": "b480629f7113f5dc7150d6607bedbde1ca004f1c72491a07ce7673d114865585",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml": {
+      "original_bytes": 1080,
+      "original_sha256": "0fb4b41821c5d0e69a199d3d13d8661afd6800b022068becf438e98c4007606e",
+      "stored_bytes": 1080,
+      "stored_sha256": "0fb4b41821c5d0e69a199d3d13d8661afd6800b022068becf438e98c4007606e",
+      "gzip": false
+    },
+    "sequence-catalogue-final/jvm/TEST-com.huntersandgates.society.NativeMonarchStateTest.xml": {
+      "original_bytes": 1921,
+      "original_sha256": "ced8a91478cea47065760f0db4fd8d1c01dec630b86a118ecd21038c24c223bd",
+      "stored_bytes": 1921,
+      "stored_sha256": "ced8a91478cea47065760f0db4fd8d1c01dec630b86a118ecd21038c24c223bd",
+      "gzip": false
+    },
+    "sequence-catalogue-final/launch.json": {
+      "original_bytes": 962,
+      "original_sha256": "a8f12ab0cac86c413159d2407ab64dc0c6a465b233974b9af87eb584226b5c61",
+      "stored_bytes": 962,
+      "stored_sha256": "a8f12ab0cac86c413159d2407ab64dc0c6a465b233974b9af87eb584226b5c61",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/fresh-world.marker": {
+      "original_bytes": 37,
+      "original_sha256": "a7009280eeeb4b1d9c4db5aa9711d12b4303dc6c8b5a5ae7f9a87e6925e106d3",
+      "stored_bytes": 37,
+      "stored_sha256": "a7009280eeeb4b1d9c4db5aa9711d12b4303dc6c8b5a5ae7f9a87e6925e106d3",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/gametest-results.partial.xml": {
+      "original_bytes": 375,
+      "original_sha256": "e9dcb71f9382d459bf34a428602849396b1ada89a12090f64e0b03752a51fc44",
+      "stored_bytes": 375,
+      "stored_sha256": "e9dcb71f9382d459bf34a428602849396b1ada89a12090f64e0b03752a51fc44",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/gametest-results.xml": {
+      "original_bytes": 389,
+      "original_sha256": "c7b92eb5eb7b405b385316a69bcd8a76461cf5339411022ee3608c78414c7461",
+      "stored_bytes": 389,
+      "stored_sha256": "c7b92eb5eb7b405b385316a69bcd8a76461cf5339411022ee3608c78414c7461",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 2471,
+      "original_sha256": "03026fb208edca4f68096303d8dd9ba2df38d55de9549a4c758c10c1d20d1cef",
+      "stored_bytes": 2494,
+      "stored_sha256": "641c61b728962ac218428d9b3110c9d4d6f54e0e7992b1166c8cdc1346cb1653",
+      "gzip": true
+    },
+    "sequence-catalogue-final/native/logs/debug.log.gz": {
+      "original_bytes": 187139,
+      "original_sha256": "1d75f212c6f31788fef5b94ca12dc69d6e948a2efc1189b901157a33c9072cde",
+      "stored_bytes": 19876,
+      "stored_sha256": "f950b2df56f31395314577ce73444a59a557ae63925fda376d45e71722e279ef",
+      "gzip": true
+    },
+    "sequence-catalogue-final/native/logs/latest.log.gz": {
+      "original_bytes": 187139,
+      "original_sha256": "1d75f212c6f31788fef5b94ca12dc69d6e948a2efc1189b901157a33c9072cde",
+      "stored_bytes": 19876,
+      "stored_sha256": "f950b2df56f31395314577ce73444a59a557ae63925fda376d45e71722e279ef",
+      "gzip": true
+    },
+    "sequence-catalogue-final/native/monarch-npc-trial-prefix-source.json.gz": {
+      "original_bytes": 1187708,
+      "original_sha256": "bd7e89b6b905a3065513e45a68f6d478afd695c014bc12e5710566574522363b",
+      "stored_bytes": 315869,
+      "stored_sha256": "537c456e93d120da68f7ae52c88093e9e9d844e2a3b65f90917c54fe92c4dfea",
+      "gzip": true
+    },
+    "sequence-catalogue-final/native/npc-altar-defense-observation.json": {
+      "original_bytes": 609,
+      "original_sha256": "81b2ca17a6b401dce15d64502ac8ad0bdbc9b68eebd8b5387717d615e4625da3",
+      "stored_bytes": 609,
+      "stored_sha256": "81b2ca17a6b401dce15d64502ac8ad0bdbc9b68eebd8b5387717d615e4625da3",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/npc-altar-ground-route-observation.json": {
+      "original_bytes": 2570,
+      "original_sha256": "c74fd841c8372724ab0ba1a0eb6b013bad0a5a203a89a49e119589e77e2751d5",
+      "stored_bytes": 2570,
+      "stored_sha256": "c74fd841c8372724ab0ba1a0eb6b013bad0a5a203a89a49e119589e77e2751d5",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/npc-entrant-approach-observation.json": {
+      "original_bytes": 1173,
+      "original_sha256": "cffcebfb54eab1365ee72684c537cba8ecc5d405a3d6b824ab201e2043c6a764",
+      "stored_bytes": 1173,
+      "stored_sha256": "cffcebfb54eab1365ee72684c537cba8ecc5d405a3d6b824ab201e2043c6a764",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/npc-entrant-detour-observation.json": {
+      "original_bytes": 1278,
+      "original_sha256": "65dd54f40cb31f6f01c6094cf1b672b5b47f557e5c9a96bedcc8731fdded6857",
+      "stored_bytes": 1278,
+      "stored_sha256": "65dd54f40cb31f6f01c6094cf1b672b5b47f557e5c9a96bedcc8731fdded6857",
+      "gzip": false
+    },
+    "sequence-catalogue-final/native/npc-native-spawn-provenance-observation.json": {
+      "original_bytes": 978,
+      "original_sha256": "292c3d547d0f9954b190567cca3e03569cf0180456f4f239144669491f4b4bed",
+      "stored_bytes": 978,
+      "stored_sha256": "292c3d547d0f9954b190567cca3e03569cf0180456f4f239144669491f4b4bed",
+      "gzip": false
+    },
+    "sequence-catalogue-final/summary.json.gz": {
+      "original_bytes": 141249,
+      "original_sha256": "c05afbe315bbebbfc75671e97bbb59ab5abfa1d8ed25e5dda04bcd76576af48a",
+      "stored_bytes": 9437,
+      "stored_sha256": "3f8168957b5ae3f0a8c5efba2026b6975a44d2057d0f4233a7a2249192587a68",
+      "gzip": true
+    },
+    "plague-controls-release/gradle.log.gz": {
+      "original_bytes": 75715,
+      "original_sha256": "cca6936b2382ba29c8f51d22f6d23d92dfccdc32ea39e9b983e40d7a6d226999",
+      "stored_bytes": 11422,
+      "stored_sha256": "29df02972232ac390a80896f0add18acbf4f453c4a288bcb4916325e873badec",
+      "gzip": true
+    },
+    "plague-controls-release/launch.json": {
+      "original_bytes": 1627,
+      "original_sha256": "ebafffa1801d9453cd8ea1855730df5a1e58442fd7ef85f575c5610a424ca110",
+      "stored_bytes": 1627,
+      "stored_sha256": "ebafffa1801d9453cd8ea1855730df5a1e58442fd7ef85f575c5610a424ca110",
+      "gzip": false
+    },
+    "plague-controls-release/native/gametest-results.partial.xml": {
+      "original_bytes": 2276,
+      "original_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "stored_bytes": 2276,
+      "stored_sha256": "8ab595096ecf4b55022000e71d5460b00cb06c57e28fcda839f98de2d7c20f0e",
+      "gzip": false
+    },
+    "plague-controls-release/native/gametest-results.xml": {
+      "original_bytes": 2177,
+      "original_sha256": "5eee2e76951390159992087b5d59ca3a5f2011e222cc4b05d7e9cfc7201dde97",
+      "stored_bytes": 2177,
+      "stored_sha256": "5eee2e76951390159992087b5d59ca3a5f2011e222cc4b05d7e9cfc7201dde97",
+      "gzip": false
+    },
+    "plague-controls-release/native/huntersgates_world_powers.dat.gz": {
+      "original_bytes": 3965,
+      "original_sha256": "487cb668796d645bdacef4fc66ee00f7a34dd11c1baca4e6cab6f0d542f1ed69",
+      "stored_bytes": 3988,
+      "stored_sha256": "0534dbacec5f461e54fd40977f3e29e9511eb22d1fe3755f053fe64a24fd8c24",
+      "gzip": true
+    },
+    "plague-controls-release/native/logs/2026-12-08-1.log.gz": {
+      "original_bytes": 11745,
+      "original_sha256": "0c3dc19631c53a89bb8224a06c9d0a9306d68b54a63fcb60ea4914e610b2a443",
+      "stored_bytes": 11745,
+      "stored_sha256": "0c3dc19631c53a89bb8224a06c9d0a9306d68b54a63fcb60ea4914e610b2a443",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/2026-12-08-2.log.gz": {
+      "original_bytes": 11700,
+      "original_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "stored_bytes": 11700,
+      "stored_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/2026-12-08-3.log.gz": {
+      "original_bytes": 13050,
+      "original_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "stored_bytes": 13050,
+      "stored_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/2026-12-08-4.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/2026-12-08-5.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/2026-12-08-6.log.gz": {
+      "original_bytes": 9317,
+      "original_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "stored_bytes": 9317,
+      "stored_sha256": "813bd3e4a08676d3e11f5d2a44927b77ac8709d5140e3f786dda65c235bc0df8",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/debug-1.log.gz": {
+      "original_bytes": 11745,
+      "original_sha256": "0c3dc19631c53a89bb8224a06c9d0a9306d68b54a63fcb60ea4914e610b2a443",
+      "stored_bytes": 11745,
+      "stored_sha256": "0c3dc19631c53a89bb8224a06c9d0a9306d68b54a63fcb60ea4914e610b2a443",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/debug-2.log.gz": {
+      "original_bytes": 11700,
+      "original_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "stored_bytes": 11700,
+      "stored_sha256": "0ca7d1decbee9e5dd14ae7f6f917a1fbdce1e768c5df69434c1b86c8f6940d73",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/debug-3.log.gz": {
+      "original_bytes": 13050,
+      "original_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "stored_bytes": 13050,
+      "stored_sha256": "cb31fbd3262d9b9dad5fac9fe0eed861ce5063e66aae051622c4e352643039a9",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/debug-4.log.gz": {
+      "original_bytes": 11641,
+      "original_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "stored_bytes": 11641,
+      "stored_sha256": "851873bff6cf34eba95ee9783f32926cdb299fafc43fa49f22c547a377e2d5c4",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/debug-5.log.gz": {
+      "original_bytes": 11715,
+      "original_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "stored_bytes": 11715,
+      "stored_sha256": "aac11b5487de4760a33a9923d8daa2df82cac84390e4aa4ea8ae95a10e3b54fc",
+      "gzip": false
+    },
+    "plague-controls-release/native/logs/debug.log.gz": {
+      "original_bytes": 83573,
+      "original_sha256": "fd61d0509012a993247f20f33c38b064cfc79890b9dce0e5cdfe09d809153397",
+      "stored_bytes": 11536,
+      "stored_sha256": "c719287fd7b8a2108d24744474b3e1ffe1e14c353393a538cf47581da324e1ef",
+      "gzip": true
+    },
+    "plague-controls-release/native/logs/latest.log.gz": {
+      "original_bytes": 83573,
+      "original_sha256": "fd61d0509012a993247f20f33c38b064cfc79890b9dce0e5cdfe09d809153397",
+      "stored_bytes": 11536,
+      "stored_sha256": "c719287fd7b8a2108d24744474b3e1ffe1e14c353393a538cf47581da324e1ef",
+      "gzip": true
+    },
+    "plague-controls-release/native/usernamecache.json": {
+      "original_bytes": 7846,
+      "original_sha256": "42878921393578fe17fb110204ce9037c45bc105bb009d0691ddd7f83ee8084d",
+      "stored_bytes": 7846,
+      "stored_sha256": "42878921393578fe17fb110204ce9037c45bc105bb009d0691ddd7f83ee8084d",
+      "gzip": false
+    },
+    "plague-controls-release/summary.json": {
+      "original_bytes": 3322,
+      "original_sha256": "bd39ad990e02a88a677fe0db77aeb5bfbb7c912ee1bbe36b9289e036c13263d2",
+      "stored_bytes": 3322,
+      "stored_sha256": "bd39ad990e02a88a677fe0db77aeb5bfbb7c912ee1bbe36b9289e036c13263d2",
+      "gzip": false
+    }
+  }
+}

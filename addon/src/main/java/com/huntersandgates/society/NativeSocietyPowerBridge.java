@@ -1,6 +1,8 @@
 package com.huntersandgates.society;
 import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 
+import com.huntersandgates.monarch.MonarchAuthorityProof;
+import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.platform.HumanPotential;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
@@ -182,6 +184,20 @@ public final class NativeSocietyPowerBridge {
         return false;
     }
 
+    /** Authenticate the loaded runtime body before extending its owner's native alliance. */
+    public static boolean alliedOwnedSummon(HunterEntity hunter, LivingEntity target) {
+        if (!isManaged(hunter) || target == null || target.level() != hunter.level()
+                || !target.isAlive() || target.isRemoved()
+                || !target.getPersistentData().getBoolean("huntersgates_temporary_summon")
+                || !(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()) return false;
+        java.util.UUID ownerId;
+        try { ownerId = java.util.UUID.fromString(target.getPersistentData().getString("huntersgates_summoner")); }
+        catch (IllegalArgumentException invalid) { return false; }
+        var owner = level.getEntity(ownerId);
+        return owner instanceof LivingEntity living && (living == hunter || allied(hunter, living))
+                && com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(living).contains(target);
+    }
+
     /** A persisted checkpoint of native progress, never an award or another XP balance. */
     public static boolean observeMastery(SocietyHunterProfile profile) {
         var server = ServerLifecycleHooks.getCurrentServer();
@@ -219,13 +235,119 @@ public final class NativeSocietyPowerBridge {
         return Double.isFinite(value) ? Math.max(0, value) : 0;
     }
 
-    /** The native utility result retains all support, protection and escape decisions. */
+    /** Native utility keeps its support/escape priorities. In a personal trial,
+     * its selected defensive turn can use the currently required owned guard. */
     public static boolean replaceNativeOffense(HunterEntity hunter, HunterSkillLibrary.Skill skill) {
         if (skill == null) return false;
         return switch (skill.kind()) {
             case STRIKE, HEAVY_STRIKE, DASH_STRIKE, RANGED, AOE, CONTROL, ULTIMATE -> tickCombat(hunter);
-            case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE -> false;
+            case DEFENSE -> replacePersonalTrialGuard(hunter);
+            case HEAL, GROUP_HEAL, TAUNT, BUFF, STEALTH, ESCAPE -> false;
         };
+    }
+
+    private static boolean replacePersonalTrialGuard(HunterEntity hunter){
+        if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter))return false;
+        var plan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        var id=plan.preferredAbility().orElse("");
+        var ability=PowerCatalog.get().abilities().get(id);
+        if(ability==null||!java.util.Set.of("adaptation_1",MonarchTechniques.IRON_REBUKE,MonarchTechniques.JUDGMENT_MANIFESTATION).contains(id)
+                &&ability.steps().stream().noneMatch(step->step.type()==PowerCatalog.Operator.BARRIER
+                    ||step.type()==PowerCatalog.Operator.AUTOMATIC_DEFENSE
+                    ||step.type()==PowerCatalog.Operator.TRANSFORMATION&&step.number("armor",0)>0))return false;
+        // Original native defense remains the fallback on any declined gate.
+        // The actual paid source must still absorb/intercept harm to earn proof.
+        return ability!=null&&canUseAbility(hunter,ability)&&allowsAuthorityBudget(hunter,ability,plan)&&tryCast(hunter,ability);
+    }
+
+    /** Reserve only a live trial's next accessible paid action against unrelated native offense. */
+    public static boolean allowsNativeSkill(HunterEntity hunter, HunterSkillLibrary.Skill skill, int nativeCost) {
+        if (skill == null || !eligible(hunter)) return true;
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter)
+                ||com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalColony(hunter)
+                ||com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalBoundary(hunter))switch(skill.kind()){
+            case STRIKE,HEAVY_STRIKE,DASH_STRIKE,RANGED,AOE,CONTROL,ULTIMATE -> { return false; }
+            default -> { }
+        }
+        switch (skill.kind()) {
+            case HEAL, GROUP_HEAL, STEALTH, ESCAPE -> { return true; }
+            case DEFENSE, BUFF -> {
+                if(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)
+                        ||healthPercent(hunter)<=50)return true;
+            }
+            default -> { }
+        }
+        if(skill.kind()==HunterSkillLibrary.Kind.TAUNT
+                &&(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)||healthPercent(hunter)<=50)
+                &&nativeTauntProtectsParty(hunter))return true;
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(hunter)){
+            switch(skill.kind()){case DEFENSE,BUFF,TAUNT->{return false;}default->{}}
+            // A real weapon hit must not spend a following independent paid
+            // action's reserve. The current form is already paid, so only its
+            // actual outstanding follow-up is reserved here, never charged twice.
+            if(!com.huntersandgates.monarch.MonarchAuthorityTrials.paidManifestationAwaitingHit(hunter))return true;
+            var paidPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+            var paidForm=com.huntersandgates.monarch.MonarchAuthorityTrials.requiredManifestedHit(hunter)
+                    .map(PowerCatalog.get().abilities()::get).orElse(null);
+            var paidProfile=profile(hunter);
+            if(paidForm==null||paidProfile==null)return true;
+            int remaining=authorityFollowUpCost(hunter,paidPlan,paidProfile,paidForm);
+            return remaining==0||paidPlan.allowsNativeOffense(nativeFatigue(hunter.getPersistentData(),-1),nativeCost,remaining);
+        }
+        var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        var preferred = plan.budgetAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
+        if (preferred == null || !canUseAbility(hunter, preferred)) return true;
+        var currentProfile = profile(hunter);
+        int currentCost=currentProfile==null?0:fatigueCost(currentProfile,preferred.cost());
+        int followUpCost=currentProfile==null?0:authorityFollowUpCost(hunter,plan,currentProfile,preferred);
+        return currentProfile != null && plan.allowsNativeOffense(
+                nativeFatigue(hunter.getPersistentData(), -1), nativeCost,
+                currentCost+followUpCost+authorityMovementAllowance(plan,currentProfile,currentCost,followUpCost)
+                    +manifestationExecutionCost(hunter,currentProfile,preferred));
+    }
+
+    /** A healthy actor can walk toward an offensive destination while recovering
+     * its live trial's paid action. Native defensive/support movement wins. */
+    public static boolean prefersAuthorityWalk(HunterEntity hunter, HunterCombatMovementManager.Intent intent) {
+        if (!eligible(hunter) || healthPercent(hunter) <= 50 || intent == null) return false;
+        switch (intent) {
+            case ENGAGE, CHASE, PROBE, STRAFE, FLANK, HOLD_DISTANCE -> { }
+            default -> { return false; }
+        }
+        var plan = com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        var preferred = plan.budgetAbility().map(PowerCatalog.get().abilities()::get).orElse(null);
+        var currentProfile = profile(hunter);
+        if (preferred == null || currentProfile == null || !canUseAbility(hunter, preferred)) return false;
+        // A healthy Mage can keep its original backline destination at a walk
+        // while already safely spaced. Close threats and all evasive/support
+        // intents retain their native movement and speed.
+        if(intent==HunterCombatMovementManager.Intent.HOLD_DISTANCE
+                &&(!"Mage".equalsIgnoreCase(currentProfile.hunterClass)||!validTarget(hunter,hunter.getTarget())
+                    ||hunter.distanceToSqr(hunter.getTarget())<100
+                    ||!com.huntersandgates.platform.PowerTargets.hostiles(hunter,8,1).isEmpty()))return false;
+        int fatigue=nativeFatigue(hunter.getPersistentData(),-1);
+        if(fatigue<0||fatigue>100)return false;
+        int cost = fatigueCost(currentProfile, preferred.cost());
+        int follow = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
+        return !plan.allowsNativeOffense(fatigue, 2,
+                cost + follow + authorityMovementAllowance(plan, currentProfile, cost, follow)
+                    +manifestationExecutionCost(hunter,currentProfile,preferred));
+    }
+
+    /** Repeating a taunt against an already self-focused enemy is optional only
+     * while a healthy, already protected tank has no other loaded party threat to pull. Unknown or
+     * crowded situations retain native support priority. This observes threat,
+     * never changes targets or authorizes an attack. */
+    public static boolean nativeTauntProtectsParty(HunterEntity hunter){
+        if(!eligible(hunter)||healthPercent(hunter)<=50||!hunter.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)
+                ||!(hunter.getTarget() instanceof net.minecraft.world.entity.Mob target)||target.getTarget()!=hunter)return true;
+        var threats=com.huntersandgates.platform.PowerTargets.hostiles(hunter,16,17);
+        if(threats.size()>=17)return true;
+        for(var threat:threats)if(threat instanceof net.minecraft.world.entity.Mob mob){
+            var attacked=mob.getTarget();
+            if(attacked!=null&&attacked!=hunter&&!validTarget(hunter,attacked))return true;
+        }
+        return false;
     }
 
     /**
@@ -233,6 +355,8 @@ public final class NativeSocietyPowerBridge {
      * after canonical-vessel and native support priorities.
      * A successful custom action yields the next decision window to native class
      * skills; if no native action is useful, custom actions resume one delay later.
+     * A live Authority trial's next paid action can use that offensive slot
+     * under its normal readiness and payment gates instead of the extra yield.
      */
     public static boolean tickCombat(HunterEntity hunter) {
         NativePowerStorage.ensure(hunter);
@@ -240,9 +364,10 @@ public final class NativeSocietyPowerBridge {
         SocietyHunterProfile profile = profile(hunter);
         NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
         long now = ((ServerLevel) hunter.level()).getServer().overworld().getGameTime();
-        if (hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
+        boolean nativeTurn = hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
                 .startsWith(CUSTOM_SKILL_PREFIX)
-                && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile))) return false;
+                && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile));
+        if (nativeTurn && !com.huntersandgates.monarch.MonarchAuthorityTrials.observing(hunter)) return false;
         // Admit an eligible attuned helper before its first custom offensive
         // decision, rather than spending the relevant cast during the old
         // 200-tick background polling gap. Native fallback is untouched.
@@ -254,6 +379,16 @@ public final class NativeSocietyPowerBridge {
         // independently paid trial abilities until their own objective opens.
         // Emergency recovery/guard and ordinary native fallback still win.
         var authorityPlan=com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter);
+        boolean waitingForMelee=com.huntersandgates.monarch.MonarchAuthorityTrials.paidNativeWeaponAwaitingHit(hunter);
+        boolean holdingDefense=com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalDefense(hunter)
+                ||com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalColony(hunter)
+                ||com.huntersandgates.monarch.MonarchAuthorityTrials.awaitingPersonalBoundary(hunter);
+        // A live trial's next paid action may compete in this offensive slot
+        // as soon as its actual native and ability cooldowns permit. The extra
+        // custom/native alternation delay must not hand its capacity to a
+        // class attack first. During this turn, no unrelated custom action may
+        // replace the native skill; a failed preferred cast returns to native.
+        if (nativeTurn && authorityPlan.preferredAbility().isEmpty()) return false;
         Comparator<PowerCatalog.Ability> priority=Comparator.comparingInt(
                 (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
                 .thenComparing(Comparator.comparingInt((PowerCatalog.Ability ability)->
@@ -262,17 +397,28 @@ public final class NativeSocietyPowerBridge {
                 Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
         List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
                 .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
+                .filter(ability -> !waitingForMelee || emergencyCast(hunter,ability))
+                .filter(ability -> !holdingDefense || authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()
+                        ||emergencyCast(hunter,ability))
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
-                .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),tacticalPriority(hunter,ability)>0))
+                .filter(ability -> !nativeTurn || authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent())
+                .filter(ability -> authorityPlan.allowsOptionalCast(ability.id(),emergencyCast(hunter,ability)))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
+            // An unaffordable preferred action must not make a cheaper
+            // optional fallback consume the capacity it is waiting to regain.
+            // Re-read after each earlier failed cast and its native callbacks.
+            if (!allowsAuthorityBudget(hunter, ability, authorityPlan)) continue;
             // Apply the trial relation only to the ordinary preferred cast.
             // Emergency priorities and all other native decisions stay intact.
-            if (tacticalPriority(hunter,ability)==0 && authorityPlan.targetRule().isPresent()
+            if (tacticalPriority(hunter,ability)==0 && (authorityPlan.targetRule().isPresent()
+                    || com.huntersandgates.monarch.MonarchTechniques.PLAGUE_DOMAIN.equals(ability.id()))
                     && authorityPlan.preferredAbility().filter(ability.id()::equals).isPresent()) {
                 var original = hunter.getTarget();
-                var selected = com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPreferredCast(
-                        hunter, authorityPlan.targetRule().orElseThrow());
+                var selected = authorityPlan.targetRule().isPresent()
+                        ? com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPreferredCast(
+                                hunter, authorityPlan.targetRule().orElseThrow())
+                        : com.huntersandgates.monarch.MonarchAuthorityTrials.targetForPlagueSeed(hunter);
                 if (selected == null) continue;
                 // Void evasion requires a fresh native movement intent bound
                 // to its current target. The offensive decision must not swap
@@ -295,6 +441,67 @@ public final class NativeSocietyPowerBridge {
             } else if (tryCast(hunter, ability)) return true;
         }
         return false;
+    }
+
+    private static boolean allowsAuthorityBudget(HunterEntity hunter, PowerCatalog.Ability ability,
+                                                  MonarchAuthorityProof.NpcCastPlan plan) {
+        boolean emergency = emergencyCast(hunter, ability);
+        if (!plan.allowsOptionalCast(ability.id(), emergency)) return false;
+        var budgetId = plan.budgetAbility().orElse(null);
+        if (emergency || budgetId == null) return true;
+        var preferred = PowerCatalog.get().abilities().get(budgetId);
+        // An unavailable next action cannot reserve this character's resources.
+        if (preferred == null || !canUseAbility(hunter, preferred)) return true;
+        var currentProfile = profile(hunter);
+        if (currentProfile == null) return false;
+        int preferredCost = fatigueCost(currentProfile, preferred.cost());
+        int followUpCost = authorityFollowUpCost(hunter, plan, currentProfile, preferred);
+        if (plan.preferredAbility().filter(ability.id()::equals).isPresent()) {
+            int fatigue=nativeFatigue(hunter.getPersistentData(),-1);
+            int execution=manifestationExecutionCost(hunter,currentProfile,ability);
+            boolean freeWeapon=execution>0&&com.huntersandgates.society.mixin.NativeMovementAttackInvoker.hg$hasBasicMelee(currentProfile);
+            return plan.allowsPreferredCast(fatigue,preferredCost,followUpCost+(followUpCost>0
+                    ?MonarchAuthorityProof.NpcCastPlan.movementAllowance(preferredCost,followUpCost,globalDelay(currentProfile)):0),execution,freeWeapon);
+        }
+        return plan.allowsOptionalCast(ability.id(), false,
+                nativeFatigue(hunter.getPersistentData(), -1), fatigueCost(currentProfile, ability.cost()),
+                preferredCost+followUpCost+authorityMovementAllowance(plan,currentProfile,preferredCost,followUpCost)
+                    +manifestationExecutionCost(hunter,currentProfile,preferred));
+    }
+
+    /** A paid form still needs an ordinary native attack. Keep enough capacity
+     * for the cheapest original melee skill and its normal global wait rather
+     * than paying a form at exhaustion and immediately retreating. */
+    private static int manifestationExecutionCost(HunterEntity hunter,SocietyHunterProfile profile,PowerCatalog.Ability ability){
+        if(com.huntersandgates.monarch.MonarchAuthorityTrials.requiredManifestedHit(hunter)
+                .filter(ability.id()::equals).isEmpty())return 0;
+        int strike=HunterSkillLibrary.skillsFor(profile).stream().filter(s->switch(s.kind()){
+                    case STRIKE,HEAVY_STRIKE,DASH_STRIKE->true;default->false;
+                }).mapToInt(s->com.huntersandgates.society.mixin.NativeCombatCostInvoker.hg$cost(profile,s))
+                .filter(cost->cost>0&&cost<=100).min().orElse(0);
+        return strike==0?0:Math.min(100,strike+MonarchAuthorityProof.NpcCastPlan.movementAllowance(
+                fatigueCost(profile,ability.cost()),strike,globalDelay(profile)));
+    }
+
+    private static int authorityMovementAllowance(MonarchAuthorityProof.NpcCastPlan plan,
+                                                 SocietyHunterProfile profile,int currentCost,int followUpCost) {
+        // While approaching a short consecutive sequence, optional offense
+        // leaves an allowance for its full bounded movement window. The
+        // preferred current cast itself only reserves the real global wait.
+        return MonarchAuthorityProof.NpcCastPlan.movementAllowance(currentCost,followUpCost,
+                plan.sequenceAbilities().size()>1&&followUpCost>0?240:globalDelay(profile));
+    }
+
+    private static int authorityFollowUpCost(HunterEntity hunter, MonarchAuthorityProof.NpcCastPlan plan,
+                                             SocietyHunterProfile profile, PowerCatalog.Ability preferred) {
+        int cost=0;
+        for(var id:plan.sequenceAbilities().stream().skip(1).toList()){
+            var follow=PowerCatalog.get().abilities().get(id);
+            if(follow!=null&&canUseAbility(hunter,follow))cost+=fatigueCost(profile,follow.cost());
+        }
+        // A combination larger than the entire native pool cannot create an
+        // impossible waiting condition; normal execution and recovery still apply.
+        return cost > 0 && fatigueCost(profile, preferred.cost()) + cost <= 100 ? cost : 0;
     }
 
     private static TacticalActionPriority.Situation tacticalSituation(HunterEntity hunter,SocietyHunterProfile profile,
@@ -355,6 +562,13 @@ public final class NativeSocietyPowerBridge {
                 &&PowerCombat.kineticEnergy(hunter)>=1)return 100;
         if(hunter.getHealth()<hunter.getMaxHealth()*.5&&recoveryAbility(ability))return 200;
         return 0;
+    }
+
+    /** Charged offense is useful, but only immediate recovery/defense may
+     * spend a live trial's reserved capacity ahead of its required action. */
+    private static boolean emergencyCast(HunterEntity hunter,PowerCatalog.Ability ability){
+        int priority=tacticalPriority(hunter,ability);
+        return priority>0&&(!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)||priority>=200||healthPercent(hunter)<=50);
     }
 
     private static boolean recoveryAbility(PowerCatalog.Ability ability){
@@ -514,6 +728,7 @@ public final class NativeSocietyPowerBridge {
                 case BEAM -> step.number("range", 24);
                 case CHAIN -> step.number("range", 18);
                 case KINETIC_RELEASE -> step.number("range", 5.5);
+                case SUMMON -> com.huntersandgates.monarch.MonarchTechniques.PLAGUE_BROOD.equals(ability.id())?12:16;
                 case DEBUFF -> step.number("range", 12);
                 case CONTROL -> step.text("mode","").equals("sense")?step.number("radius",16):step.number("range",14);
                 case AREA_ATTACK, DOMAIN -> step.number("radius", 5);
@@ -523,7 +738,8 @@ public final class NativeSocietyPowerBridge {
             double effectDistance=step.type()==PowerCatalog.Operator.AREA_ATTACK?Math.max(0,distance-dashReach):distance;
             if (effectDistance > Math.max(1, Math.min(32, range))) return false;
             if (step.type() == PowerCatalog.Operator.TELEPORT
-                    && (hunter.isPassenger() || distance <= step.number("range", 6) + 2
+                    && (hunter.isPassenger() || distance <= (com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION.equals(ability.id())
+                        &&com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)?6:step.number("range",6)+2)
                     || !nativeIntentAllowsAdvance(hunter))) return false;
             if((step.type()==PowerCatalog.Operator.DASH||step.type()==PowerCatalog.Operator.PORTAL
                     ||step.type()==PowerCatalog.Operator.CONTROL&&step.text("mode","").equals("blink_strike"))
@@ -548,8 +764,18 @@ public final class NativeSocietyPowerBridge {
                 || !tag.contains(HunterCombatMovementManager.TAG_INTENT_UNTIL, Tag.TAG_LONG)
                 || tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL) <= hunter.level().getGameTime()) return false;
         String intent = tag.getString(HunterCombatMovementManager.TAG_INTENT);
-        return intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
-                || intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name());
+        if(intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
+                ||intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name()))return true;
+        if(!tag.contains(HunterCombatMovementManager.TAG_DEST_X,Tag.TAG_DOUBLE)
+                ||!tag.contains(HunterCombatMovementManager.TAG_DEST_Y,Tag.TAG_DOUBLE)
+                ||!tag.contains(HunterCombatMovementManager.TAG_DEST_Z,Tag.TAG_DOUBLE))return false;
+        var destination=new net.minecraft.world.phys.Vec3(tag.getDouble(HunterCombatMovementManager.TAG_DEST_X),
+                tag.getDouble(HunterCombatMovementManager.TAG_DEST_Y),tag.getDouble(HunterCombatMovementManager.TAG_DEST_Z));
+        return com.huntersandgates.monarch.VoidTrialTravelRules.approachingFlank(
+                com.huntersandgates.monarch.MonarchSoloTrials.active(hunter),
+                com.huntersandgates.monarch.MonarchAuthorityTrials.npcCastPlan(hunter).budgetAbility()
+                    .filter(com.huntersandgates.monarch.MonarchAuthorityProof.VOID_EVASION::equals).isPresent(),
+                intent,hunter.distanceToSqr(hunter.getTarget()),destination.distanceToSqr(hunter.getTarget().position()));
     }
     /**
      * Invoked before the original native movement tick reads its target.
@@ -560,7 +786,7 @@ public final class NativeSocietyPowerBridge {
     public static void offerVoidTrialPursuit(HunterEntity hunter) {
         if (!com.huntersandgates.monarch.MonarchAuthorityTrials.observing(hunter)
                 || !eligible(hunter) || hunter.isPassenger()
-                || hunter.getHealth()<hunter.getMaxHealth()*.65
+                || hunter.getHealth()<=hunter.getMaxHealth()*(com.huntersandgates.monarch.MonarchSoloTrials.active(hunter)?.5:.65)
                 || PowerCombat.kineticEnergy(hunter)>=1
                 || !nativeIntentAllowsAdvance(hunter)) return;
         var ability=PowerCatalog.get().abilities().get(

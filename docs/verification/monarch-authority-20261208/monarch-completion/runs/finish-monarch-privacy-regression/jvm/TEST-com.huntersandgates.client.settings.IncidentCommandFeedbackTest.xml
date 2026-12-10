@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.IncidentCommandFeedbackTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:10.818Z" hostname="BROWNIE" time="0.006">
+  <properties/>
+  <testcase name="acknowledgementNeverClaimsNativeExecution()" classname="com.huntersandgates.client.settings.IncidentCommandFeedbackTest" time="0.004"/>
+  <testcase name="exactDenialAndUnknownOutcomeRemainReadable()" classname="com.huntersandgates.client.settings.IncidentCommandFeedbackTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

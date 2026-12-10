@@ -636,6 +636,11 @@ public final class NativeSocietyMonarchLineageGameTests {
             });
         }
         void observeJudgment(MonarchJudgmentDomain source, LivingEntity ally) {
+            // This controlled field-accounting scene supplies its own genuine
+            // hostile hits. Incidental native weapon attacks would create
+            // unrelated immunity windows on the measured discharge target.
+            fixture.hunter.getPersistentData().putLong(
+                    com.nexshey.huntersociety.combat.HunterCombatMovementManager.TAG_NEXT_BASIC_ATTACK,Long.MAX_VALUE);
             judgmentSource = source;
             judgmentAlly = ally;
             try {

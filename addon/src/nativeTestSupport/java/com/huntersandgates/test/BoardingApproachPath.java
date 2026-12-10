@@ -23,8 +23,41 @@ public final class BoardingApproachPath {
     private BoardingApproachPath() {}
     public static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
             double width,double height,Predicate<BlockState> platform) {
+        return find(world,loaded,from,door,width,height,platform,false);
+    }
+    /** Flat controlled routes must search around decorations rather than choose
+     * a shorter raised path that their caller cannot execute. */
+    public static Optional<List<Vec3>> findFlat(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform) {
+        return find(world,loaded,from,door,width,height,platform,true);
+    }
+    private static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat) {
+        return find(world,loaded,from,door,width,height,platform,flat,p->true,(a,b)->true,false);
+    }
+    /** Search only caller-admissible standing nodes and actual executable edges,
+     * including a safe initial alignment when the current cell center is blocked. */
+    public static Optional<List<Vec3>> findConstrained(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat,Predicate<Vec3> standing,
+            java.util.function.BiPredicate<Vec3,Vec3> edge){
+        return find(world,loaded,from,door,width,height,platform,flat,standing,edge,true);
+    }
+    public static Optional<List<Vec3>> findConstrained(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat,Predicate<Vec3> standing,
+            java.util.function.BiPredicate<Vec3,Vec3> edge,double maximumRise){
+        return find(world,loaded,from,door,width,height,platform,flat,standing,edge,true,maximumRise);
+    }
+    private static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat,Predicate<Vec3> standing,
+            java.util.function.BiPredicate<Vec3,Vec3> edge,boolean align){
+        return find(world,loaded,from,door,width,height,platform,flat,standing,edge,align,1.01);
+    }
+    private static Optional<List<Vec3>> find(BlockGetter world,Predicate<BlockPos> loaded,Vec3 from,Vec3 door,
+            double width,double height,Predicate<BlockState> platform,boolean flat,Predicate<Vec3> standing,
+            java.util.function.BiPredicate<Vec3,Vec3> edge,boolean align,double maximumRise){
         if (!finite(from)||!finite(door)||!Double.isFinite(width)||!Double.isFinite(height)
-                ||width<=0||width>2||height<=0||height>4||from.distanceToSqr(door)>RADIUS*RADIUS) return Optional.empty();
+                ||width<=0||width>2||height<=0||height>4||!Double.isFinite(maximumRise)||maximumRise<1||maximumRise>2.5
+                ||from.distanceToSqr(door)>RADIUS*RADIUS) return Optional.empty();
         int sx=(int)Math.floor(from.x),sz=(int)Math.floor(from.z),low=(int)Math.floor(Math.min(from.y,door.y))-6;
         int high=(int)Math.ceil(Math.max(from.y,door.y))+2;
         if(high-low>16) return Optional.empty();
@@ -37,13 +70,17 @@ public final class BoardingApproachPath {
                 if(!state.getFluidState().isEmpty()||state.is(Blocks.MAGMA_BLOCK)||state.is(Blocks.CACTUS)||state.is(Blocks.POWDER_SNOW))continue;
                 var shape=state.getCollisionShape(world,floor);if(shape.isEmpty())continue;
                 double at=y+shape.max(Direction.Axis.Y);var feet=new Vec3(x+.5,at,z+.5);
-                if(clear(world,loaded,feet,width,height)) result.add(new Node(new Key(x,z,Math.round(at*4096)),feet));
+                if(flat&&Math.abs(at-from.y)>1e-6)continue;
+                if(clear(world,loaded,feet,width,height)&&standing.test(feet)) result.add(new Node(new Key(x,z,Math.round(at*4096)),feet));
             }
             return List.copyOf(result);
         });
-        Node start=column.apply(sx,sz).stream().filter(n->Math.abs(n.feet.y-from.y)<.65)
-                .min(Comparator.comparingDouble(n->n.feet.distanceToSqr(from))).orElse(null);
-        if(start==null)return Optional.empty();
+        var starts=new ArrayList<Node>();
+        int alignment=align?1:0;
+        for(int x=sx-alignment;x<=sx+alignment;x++)for(int z=sz-alignment;z<=sz+alignment;z++)
+            column.apply(x,z).stream().filter(n->Math.abs(n.feet.y-from.y)<.65&&edge.test(from,n.feet)).forEach(starts::add);
+        if(starts.isEmpty())return Optional.empty();
+        if(!align){var nearest=starts.stream().min(Comparator.comparingDouble(n->n.feet.distanceToSqr(from))).orElseThrow();starts.clear();starts.add(nearest);}
         Set<Key> goals=new HashSet<>();
         int dx=(int)Math.floor(door.x),dz=(int)Math.floor(door.z);
         for(int x=dx-2;x<=dx+2;x++)for(int z=dz-2;z<=dz+2;z++)for(var n:column.apply(x,z)){
@@ -54,7 +91,7 @@ public final class BoardingApproachPath {
         var queue=new PriorityQueue<Entry>(Comparator.comparingDouble(Entry::score).thenComparingDouble(Entry::cost)
                 .thenComparingInt(e->e.node.key.x).thenComparingInt(e->e.node.key.z));
         Map<Key,Double> costs=new HashMap<>();Map<Key,Node> previous=new HashMap<>();
-        costs.put(start.key,0d);queue.add(new Entry(start,0,heuristic(start.feet,door)));
+        for(var start:starts){double cost=align?start.feet.distanceTo(from):0;costs.put(start.key,cost);queue.add(new Entry(start,cost,cost+heuristic(start.feet,door)));}
         int expanded=0;
         while(!queue.isEmpty()&&expanded++<MAX_EXPANSIONS){
             var e=queue.remove();if(e.cost>costs.getOrDefault(e.node.key,Double.POSITIVE_INFINITY)+EPS)continue;
@@ -68,14 +105,14 @@ public final class BoardingApproachPath {
                     double rise=next.feet.y-e.node.feet.y;
                     // A real ordinary step/jump or stair descent only. A gap
                     // several blocks below the starting jetbridge is no edge.
-                    if(rise>1.01||rise< -1.01)continue;
+                    if(rise>maximumRise||rise< -maximumRise)continue;
                     boolean passage=true;
                     for(int sample=1;sample<4;sample++){
                         var midpoint=e.node.feet.lerp(next.feet,sample/4.0);
                         midpoint=new Vec3(midpoint.x,Math.max(e.node.feet.y,next.feet.y),midpoint.z);
                         if(!clear(world,loaded,midpoint,width,height)){passage=false;break;}
                     }
-                    if(!passage)continue;
+                    if(!passage||!edge.test(e.node.feet,next.feet))continue;
                     double cost=e.cost+1+Math.abs(rise)*.25;
                     if(cost+EPS>=costs.getOrDefault(next.key,Double.POSITIVE_INFINITY))continue;
                     costs.put(next.key,cost);previous.put(next.key,e.node);

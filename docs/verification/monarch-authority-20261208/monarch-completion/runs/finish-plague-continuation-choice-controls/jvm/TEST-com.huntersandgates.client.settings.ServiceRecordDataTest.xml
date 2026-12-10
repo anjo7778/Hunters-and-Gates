@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.ServiceRecordDataTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-09T01:19:40.786Z" hostname="BROWNIE" time="0.028">
+  <properties/>
+  <testcase name="selectsOnlyActualUniqueAuthorizedServiceRecords()" classname="com.huntersandgates.client.settings.ServiceRecordDataTest" time="0.024"/>
+  <testcase name="classificationsDoNotGuessFromTitlesAndContractBoundsRejectMalformedTerms()" classname="com.huntersandgates.client.settings.ServiceRecordDataTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

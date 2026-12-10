@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "scope": "derived_jvm_test_report_summary_only",
+  "source_commit": "88df2fd0dd924f47843d4cf68d815dba28bd9403",
+  "source_tree": "f20a951b064ef48eeef48f2ff2d5db1a4782a3d0",
+  "ci_receipt": false,
+  "suite_count": 19,
+  "totals": {
+    "cases": 104,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "suites": [
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.AuthorityFragmentRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.AuthorityFragmentRulesTest",
+      "sha256": "74d8c95af337f1aece4e1fa074058f313146f4b5a2a3a774576470fce8879b16",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.IronDefenseRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.IronDefenseRulesTest",
+      "sha256": "200a4f1131fb562579ed24d345c55a82055fea5669dab6cb3fb71afb3bba71db",
+      "cases": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchArmyAuthorityRulesTest",
+      "sha256": "c90e11cbd5d2cbd8477f5c98cdd388d7c8e30390be9727ac184d8627bf950392",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchArmyOrderStateTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchArmyOrderStateTest",
+      "sha256": "b7dd17de39b40fae0cbbb8a0e0935c6bdecceb93063c21d2c4005e03c5068cc8",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchAuthorityProofTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchAuthorityProofTest",
+      "sha256": "9bfff585765fdaac88e232688cb9eee714137b1aaa5f9a8f42c247054c4b2b5e",
+      "cases": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchCombatRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchCombatRulesTest",
+      "sha256": "5158fded7ebd6961f0a9aed835c8effd9b7f9b50c10f1bce8ba4813c7379ca9b",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchCreationRepairRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchCreationRepairRulesTest",
+      "sha256": "c12027f7d6c624827728ed6b2c2c2d040732e72adf74bb0ac48093bf6f19fea8",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchFormationRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchFormationRulesTest",
+      "sha256": "962264fbf29a6ed27ed1c9f0a912709544c56b6e6c16343f4ac3b43662976ae1",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchFrostRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchFrostRulesTest",
+      "sha256": "e0ce1e8d3b90c44293984cc1fe8ac8f8f7aa23c113f8d402801d61dcf8541a9b",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchIronDevelopmentTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchIronDevelopmentTest",
+      "sha256": "052708a1325136e2fdcd88eecc25d36769124df7d8feabd4aa1e040c993a5011",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchJudgmentAidTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchJudgmentAidTest",
+      "sha256": "7b112e1fc4c9645dda50dd82e9cb9f04e6a9dab772a32220b76472a3574d5ed0",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchLineageRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchLineageRulesTest",
+      "sha256": "2e63cced996fcc0daf9adb09f8b966d180b1d212c92109f00c0c18ea1da87c53",
+      "cases": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchPlagueRecoveryTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchPlagueRecoveryTest",
+      "sha256": "0ee4f1b20c14615d392fb1cb91d8d23a3ce50831ca394e4b77fddfc9a98e9659",
+      "cases": 3,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchPolicyTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchPolicyTest",
+      "sha256": "4fad5de22493f0c22768c6496ef606105161c13a90c8d8f421b817be49087f4f",
+      "cases": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchRouteStateTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchRouteStateTest",
+      "sha256": "79e4dc9d050fdc428ddcc8786ad95ef84c8a7fa780c14e6f6edd3fdfa535e37c",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchSovereignResistanceRulesTest",
+      "sha256": "616469fc8ec6e3c57a62f819161332d620263069efcd9972b8f431ca42194b18",
+      "cases": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchSovereignResistanceTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchSovereignResistanceTest",
+      "sha256": "6bfade08fa80fa1237de8706b2093d026589ba55ae62003c991551ab99eb5fc8",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.MonarchVoidDragRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.MonarchVoidDragRulesTest",
+      "sha256": "33fa4834acbe4dcfcbf7d0aab2c7f217fff457933a703862ecbd3e31ee532169",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "originals/jvm/TEST-com.huntersandgates.monarch.VoidTrialTravelRulesTest.xml",
+      "suite": "com.huntersandgates.monarch.VoidTrialTravelRulesTest",
+      "sha256": "9e4e37bb76c46d163ae948304d49d9ee791deef4c82da0acca0d689322c1228c",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "unchanged_reports_not_reexecuted": []
+}

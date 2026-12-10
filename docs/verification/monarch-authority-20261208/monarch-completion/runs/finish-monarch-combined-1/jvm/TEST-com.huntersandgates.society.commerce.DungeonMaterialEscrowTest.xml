@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.commerce.DungeonMaterialEscrowTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:43.826Z" hostname="BROWNIE" time="0.076">
+  <properties/>
+  <testcase name="paidLocalOreHandoffMovesExactStackAndRetainsPermanentSource()" classname="com.huntersandgates.society.commerce.DungeonMaterialEscrowTest" time="0.0"/>
+  <testcase name="originalOreCannotRecoverAgainAfterClaimPruneAndReload()" classname="com.huntersandgates.society.commerce.DungeonMaterialEscrowTest" time="0.0"/>
+  <testcase name="onlySourceBoundMaterialLotsMayHaveGuildOwnership()" classname="com.huntersandgates.society.commerce.DungeonMaterialEscrowTest" time="0.003"/>
+  <testcase name="claimedMaterialRetainsSourceAfterWarehousePruneAndSave()" classname="com.huntersandgates.society.commerce.DungeonMaterialEscrowTest" time="0.0"/>
+  <testcase name="recoveryHistoryNeverEvictsReceiptsAtCapacity()" classname="com.huntersandgates.society.commerce.DungeonMaterialEscrowTest" time="0.073"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

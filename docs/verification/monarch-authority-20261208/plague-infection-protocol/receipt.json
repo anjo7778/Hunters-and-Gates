@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "local_plague_infection_protocol_development",
+  "status": "first_colony_observed_full_prefix_failed",
+  "ci_receipt": false,
+  "executed_code_commit": "54d63174003123a5415dac7aa9a2a351fc2accda",
+  "executed_code_tree": "2bb8604f2b02d0c13b3e7abc3570a7142be0f2b5",
+  "compilation": {
+    "passed": true,
+    "original_local_commit": "5b84a0c136e80e139336bdeebc5f73e7db31cc34",
+    "identical_tree_commit": "ea6373bd39dd388e3dc44591e52e1c0d859c84be",
+    "tree": "1b1ae2fa05319948bb5e81b173f0b5f7fa4a9327",
+    "monarch_jvm_tests": 101,
+    "suites": 19,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "authority_proof_tests": 29,
+    "added_compatibility_tests": 7
+  },
+  "native_plague_mechanics": {
+    "source_commit": "ea6373bd39dd388e3dc44591e52e1c0d859c84be",
+    "executed": 5,
+    "passed": 5,
+    "authority_acquisition_claim": false
+  },
+  "final_native_prefix": {
+    "fresh_world_run": "1bfe2ef6-722b-48ef-85ee-14dfefe95cc2",
+    "executed": 1,
+    "passed": 0,
+    "failed": 1,
+    "first_colony_observed": true,
+    "first_colony_observations": [
+      {
+        "scope": "first_native_colony_only",
+        "world_tick": 181,
+        "attempt": "ad720d59-523d-437c-9394-9af7776871e3",
+        "body": "0980c64a-b7ae-48ea-b8c2-b00018469767",
+        "target": "cc47f447-99fd-4e82-a034-ace7c90e25f8",
+        "objective": "authority_plague_partial/colony_takes_hold_infection_v2",
+        "event": "47c66150-c787-4d0e-8757-e2615f074d04",
+        "native_cast": "6445dcb9-4673-40f9-8b95-a1097cea3269",
+        "paid_fatigue": 21,
+        "payment_tick": 172,
+        "outcome_tick": 180,
+        "poison_present_when_observed": true,
+        "partial_earned": false,
+        "complete_earned": false
+      }
+    ],
+    "attempt_id": "ad720d59-523d-437c-9394-9af7776871e3",
+    "attempt_started_at": 81,
+    "attempt_ended_at": 399,
+    "attempt_status": "ABANDONED",
+    "retained_fact_count": 3,
+    "brood_payment_observed": false,
+    "brood_objective_retained": false,
+    "partial_earned": false,
+    "complete_earned": false,
+    "actual_case_failure": [
+      "(69250, -60, -81465) The live trial retains the same admitted original raid body"
+    ]
+  },
+  "earlier_native_prefix_runs_retained": [
+    "native-plague-infection-current",
+    "native-plague-infection-stage3"
+  ],
+  "production_unchanged_between_native_revisions": true,
+  "limits": [
+    "Controlled survival, navigation and earlier mastery/discovery are supplied fixture prerequisites.",
+    "The observed NPC first colony is a positive observation within a failed two-objective test, not a passing full prefix.",
+    "Player Authority, native Complete-stage transmission, full native Partial/Complete and all-nine autonomous progression are not established.",
+    "The earlier Void diagnostic was not rerun in this continuation."
+  ],
+  "next_work": "Investigate original NPC Brood planning and resource sequencing within existing payment, same-target and 200-tick combination rules; then verify full trials."
+}

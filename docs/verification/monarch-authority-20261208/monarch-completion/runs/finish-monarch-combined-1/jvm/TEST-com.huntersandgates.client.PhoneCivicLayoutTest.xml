@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.PhoneCivicLayoutTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-08T20:41:29.885Z" hostname="BROWNIE" time="0.055">
+  <properties/>
+  <testcase name="ordinaryAutoAndDesktopRemainUsable()" classname="com.huntersandgates.client.PhoneCivicLayoutTest" time="0.001"/>
+  <testcase name="everyUsableViewportSeparatesNavigationReadingAndActions()" classname="com.huntersandgates.client.PhoneCivicLayoutTest" time="0.054"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

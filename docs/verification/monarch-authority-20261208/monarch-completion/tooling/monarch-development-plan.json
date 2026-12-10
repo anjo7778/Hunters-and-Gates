@@ -1,0 +1,156 @@
+{
+  "current": {
+    "status": "implemented_and_locally_verified",
+    "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+    "runtime_source": "9fdca728e409fde6de86d91356f54c61d7526f61",
+    "matrix": {
+      "run": "finish-monarch-solo-matrix-driver-7",
+      "monarchs": 9,
+      "stages_each": 2,
+      "independent_saved_audit": "pass",
+      "altered_evidence_controls": 8
+    },
+    "jvm": {
+      "run": "finish-monarch-solo-final-jvm-1",
+      "tests": 1277,
+      "suites": 281
+    },
+    "native_integration": [
+      {
+        "run": "finish-monarch-solo-final-integration-pass-1",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 56
+      },
+      {
+        "run": "finish-monarch-solo-final-integration-pass-2",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 58
+      },
+      {
+        "run": "finish-monarch-solo-final-integration-pass-3",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 21
+      }
+    ],
+    "without_society": {
+      "run": "finish-monarch-solo-final-without-society-1",
+      "cases": 640,
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+    },
+    "restart": {
+      "prepare": "finish-monarch-solo-final-restart-1-prepare",
+      "verify": "finish-monarch-solo-final-restart-1-verify",
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+    },
+    "client": {
+      "run": "finish-monarch-solo-final-client-2",
+      "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+      "audit": {
+        "status": "pass",
+        "scope": "focused_monarch_gallery",
+        "selected_abilities": 21,
+        "player_native_casts": 19,
+        "npc_native_casts": 2,
+        "verified_ability_frames": 21,
+        "verified_development_frames": 3,
+        "complete_client_acceptance": false,
+        "progression_playthrough": false,
+        "human_visual_acceptance": false
+      }
+    },
+    "publication": "blocked_pending_explicit_user_approval_after_auto_review_rejection",
+    "limitations": [
+      "Prepared finite-equipment progression, not full-game acquisition",
+      "No statistical endgame balance or full-scale army performance claim",
+      "Windows real-symlink validator requires Linux",
+      "No merge, release, installation or user-save edits"
+    ]
+  },
+  "historical_plan": {
+    "objective": "Finish Monarch development with private-by-default optional identity disclosure for all players and NPCs and solo personal trials",
+    "privacy": {
+      "status": "Implemented; all-nine focused matrix, 1264 JVM, 119 Monarch native and 633 fresh-world Society-absent checks pass at their recorded sources; final-source UI and regression pending.",
+      "required": [
+        "persistent per-holder per-identity choices",
+        "owner-only player controls; authorized NPC controls and personality decisions",
+        "no public candidacy or development inspection",
+        "no automatic Association or rankings identity disclosure",
+        "nearby visible witness recognition retained after concealment",
+        "all nine player and all nine NPC native controls",
+        "corrupt/reload/clone isolation and Society-absent checks",
+        "audit native sync and ability presentation for identity leaks"
+      ],
+      "verified_native": {
+        "run": "finish-monarch-privacy-native-5",
+        "source": "f18cbac33308d20275f76b4be582d6405e221040",
+        "cases": 6,
+        "players": 9,
+        "npcs": 9,
+        "controls": [
+          "real non-operator commands",
+          "unauthorized NPC control refused",
+          "manual and autonomous NPC choices",
+          "new observers remain uninformed after concealment",
+          "existing witnesses retain recognition",
+          "malformed saved data retained without disclosure",
+          "actual load-time old nameplate privacy",
+          "old Frost and Iron progression remain functional"
+        ],
+        "scope": "explicit native earned-identity prerequisites; not autonomous progression"
+      },
+      "jvm_regression": {
+        "source": "28c50543af076dd4852259361c872d254e5d2cf8",
+        "tests": 1264,
+        "suites": 279,
+        "failed": 0,
+        "skipped": 0,
+        "client_test_compilation": "pass"
+      },
+      "native_integration": {
+        "source": "28c50543af076dd4852259361c872d254e5d2cf8",
+        "cases": 119,
+        "batches": [
+          58,
+          59,
+          2
+        ],
+        "failed": 0
+      },
+      "without_society": {
+        "source": "846729142f3c08f643d36d7e247ac67b2267c6a0",
+        "cases": 633,
+        "failed": 0,
+        "skipped": 0,
+        "run": "finish-monarch-privacy-without-society-fresh-3"
+      }
+    },
+    "solo_trials": {
+      "status": "Private entry, native instances/encounters, owner-only proof and return journal implemented; three focused player/NPC native admission/return cases pass at d20e9e6. First actual Plague combat run pending at 19506d7. No solo Authority terminal is yet accepted.",
+      "required": [
+        "solo actor admission and exclusion of other players/NPC companions",
+        "owned summons remain allowed when appropriate",
+        "identity-specific solo proof goals without invented allies",
+        "separate Shadow native and Judgment Hall routes preserved",
+        "replace earlier party-assisted acceptance with actual solo evidence",
+        "earn and audit Plague Complete without weakening protection or proof"
+      ],
+      "open_risks": [
+        "Actual solo Partial and Complete earning",
+        "All-nine native progression/balance",
+        "Crash/reload recovery and native death cleanup",
+        "Actual fire/status provenance and foreign assistance controls",
+        "Client rendering and final broad regression"
+      ]
+    },
+    "completion": {
+      "status": "pending",
+      "required": [
+        "final JVM and native integration suites",
+        "Society-absent native suite",
+        "client visual controls",
+        "all-nine meaningful progression and balance qualification",
+        "accurate published evidence and draft PR; no merge/release/activation/user-save edits"
+      ]
+    }
+  }
+}

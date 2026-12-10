@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.policy.AuthorityLedgerCodecTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T10:41:27.951Z" hostname="BROWNIE" time="0.02">
+  <properties/>
+  <testcase name="pendingTerminalCancelledAndEarnedHistoriesRoundTripWithoutRecoveryMutation()" classname="com.huntersandgates.policy.AuthorityLedgerCodecTest" time="0.01"/>
+  <testcase name="saturatedLedgerStillRoundTripsItsOriginalProofs()" classname="com.huntersandgates.policy.AuthorityLedgerCodecTest" time="0.001"/>
+  <testcase name="physicalEventsDoNotAcquireInventedSpellCastIdsDuringPersistence()" classname="com.huntersandgates.policy.AuthorityLedgerCodecTest" time="0.001"/>
+  <testcase name="duplicateNativeReceiptAndBackwardCustodyHistoryAreRejected()" classname="com.huntersandgates.policy.AuthorityLedgerCodecTest" time="0.002"/>
+  <testcase name="alteredHolderPostConsumptionFactsAndPrematureLaterStageCannotGrantAuthorityOnLoad()" classname="com.huntersandgates.policy.AuthorityLedgerCodecTest" time="0.002"/>
+  <testcase name="plausibleFinalFragmentCannotHideForeignCustodyRevisionOrMissingOriginalReceipts()" classname="com.huntersandgates.policy.AuthorityLedgerCodecTest" time="0.001"/>
+  <testcase name="wrongTypesUnknownFieldsFutureSchemaAndDuplicateRecordsNeverNormalizeSilently()" classname="com.huntersandgates.policy.AuthorityLedgerCodecTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

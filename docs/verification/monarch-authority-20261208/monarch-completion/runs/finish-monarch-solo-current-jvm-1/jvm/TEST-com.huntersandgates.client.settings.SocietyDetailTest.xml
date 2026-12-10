@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.settings.SocietyDetailTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:44:52.747Z" hostname="BROWNIE" time="0.04">
+  <properties/>
+  <testcase name="unpublishedRegistrationHasNoFabricatedCounters()" classname="com.huntersandgates.client.settings.SocietyDetailTest" time="0.002"/>
+  <testcase name="mapUsesOnlyUniqueBoundedWitnesses()" classname="com.huntersandgates.client.settings.SocietyDetailTest" time="0.017"/>
+  <testcase name="portraitAndMetricsLeaveEveryTextPageAboveNavigation()" classname="com.huntersandgates.client.settings.SocietyDetailTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

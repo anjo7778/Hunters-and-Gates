@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "synthetic_verifier_unit_tests_only",
+  "source_commit": "cc2556fea2d6eef1f5feda134d6527cbcb67927b",
+  "source_tree": "05adcb6403bb69ffe6f528b49f51ec017a783928",
+  "dirty_source": "",
+  "ci_receipt": false,
+  "commands": [
+    [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_verify_monarch_void_pursuit.py",
+      "-v"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_monarch_authority*.py",
+      "-v"
+    ]
+  ],
+  "started_at": "2026-12-08T04:20:03.811798+00:00",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "finished_at": "2026-12-08T04:20:04.232374+00:00",
+  "log_sha256": "5088687d1f590ddb9055572bd5caaf951c1477340b026bbb247516a1975f8d00"
+}

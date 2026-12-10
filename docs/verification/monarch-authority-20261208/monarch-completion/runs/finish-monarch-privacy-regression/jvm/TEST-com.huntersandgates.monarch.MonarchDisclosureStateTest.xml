@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.monarch.MonarchDisclosureStateTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-09T03:37:20.591Z" hostname="BROWNIE" time="0.01">
+  <properties/>
+  <testcase name="repeatedWitnessesDoNotGrowTheRecordAndManualChoiceIsPreserved()" classname="com.huntersandgates.monarch.MonarchDisclosureStateTest" time="0.007"/>
+  <testcase name="hidingStopsNewDisclosureWithoutErasingWitnesses()" classname="com.huntersandgates.monarch.MonarchDisclosureStateTest" time="0.001"/>
+  <testcase name="playerNpcAndIdentityChangesCannotShareDisclosureByUuidAlone()" classname="com.huntersandgates.monarch.MonarchDisclosureStateTest" time="0.0"/>
+  <testcase name="immutableRecordsCannotBeEditedByAViewer()" classname="com.huntersandgates.monarch.MonarchDisclosureStateTest" time="0.001"/>
+  <testcase name="everyPlayerAndNpcIdentityStartsPrivateEvenAfterAnotherIdentityWasPublic()" classname="com.huntersandgates.monarch.MonarchDisclosureStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

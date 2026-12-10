@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.client.controls.NativeOptionsFileTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-09T07:44:51.943Z" hostname="BROWNIE" time="0.11">
+  <properties/>
+  <testcase name="successfulNativeOutputKeepsUnrelatedRowsAndRemovesTemporaryRecoveryCopy()" classname="com.huntersandgates.client.controls.NativeOptionsFileTest" time="0.032"/>
+  <testcase name="failedFirstSaveRestoresOriginalAbsence()" classname="com.huntersandgates.client.controls.NativeOptionsFileTest" time="0.005"/>
+  <testcase name="lossOfUnrelatedKeyOrEarlierPersonalRowAlsoRollsBack()" classname="com.huntersandgates.client.controls.NativeOptionsFileTest" time="0.026"/>
+  <testcase name="malformedFinalLineCannotCountAsCompleteNativeSave()" classname="com.huntersandgates.client.controls.NativeOptionsFileTest" time="0.011"/>
+  <testcase name="failedAtomicRollbackKeepsRecoveryBytesAndReportsMemoryOnlyRestoration()" classname="com.huntersandgates.client.controls.NativeOptionsFileTest" time="0.011"/>
+  <testcase name="silentlyTruncatedNativeWriterAfterSelectedKeysRestoresEveryOriginalByte()" classname="com.huntersandgates.client.controls.NativeOptionsFileTest" time="0.018"/>
+  <testcase name="unreadableOriginalRejectsBeforeMemoryMutation()" classname="com.huntersandgates.client.controls.NativeOptionsFileTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

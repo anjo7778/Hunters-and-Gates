@@ -1,0 +1,92 @@
+{
+  "status": "implemented_and_locally_verified",
+  "verification": {
+    "status": "implemented_and_locally_verified",
+    "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+    "runtime_source": "9fdca728e409fde6de86d91356f54c61d7526f61",
+    "matrix": {
+      "run": "finish-monarch-solo-matrix-driver-7",
+      "monarchs": 9,
+      "stages_each": 2,
+      "independent_saved_audit": "pass",
+      "altered_evidence_controls": 8
+    },
+    "jvm": {
+      "run": "finish-monarch-solo-final-jvm-1",
+      "tests": 1277,
+      "suites": 281
+    },
+    "native_integration": [
+      {
+        "run": "finish-monarch-solo-final-integration-pass-1",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 56
+      },
+      {
+        "run": "finish-monarch-solo-final-integration-pass-2",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 58
+      },
+      {
+        "run": "finish-monarch-solo-final-integration-pass-3",
+        "source": "00b2061ff73e99384b8d799fa2801229afe027d8",
+        "cases": 21
+      }
+    ],
+    "without_society": {
+      "run": "finish-monarch-solo-final-without-society-1",
+      "cases": 640,
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+    },
+    "restart": {
+      "prepare": "finish-monarch-solo-final-restart-1-prepare",
+      "verify": "finish-monarch-solo-final-restart-1-verify",
+      "source": "00b2061ff73e99384b8d799fa2801229afe027d8"
+    },
+    "client": {
+      "run": "finish-monarch-solo-final-client-2",
+      "source": "7b5ecfdaba21145ebb7e094f4c65fdd62b7f86eb",
+      "audit": {
+        "status": "pass",
+        "scope": "focused_monarch_gallery",
+        "selected_abilities": 21,
+        "player_native_casts": 19,
+        "npc_native_casts": 2,
+        "verified_ability_frames": 21,
+        "verified_development_frames": 3,
+        "complete_client_acceptance": false,
+        "progression_playthrough": false,
+        "human_visual_acceptance": false
+      }
+    },
+    "publication": "blocked_pending_explicit_user_approval_after_auto_review_rejection",
+    "limitations": [
+      "Prepared finite-equipment progression, not full-game acquisition",
+      "No statistical endgame balance or full-scale army performance claim",
+      "Windows real-symlink validator requires Linux",
+      "No merge, release, installation or user-save edits"
+    ]
+  },
+  "historical_design": {
+    "status": "design-not-implemented",
+    "direction": "Personal advancement trials solo; ordinary raids may retain parties; owned summons count as the candidates powers",
+    "implementation": {
+      "world": "dedicated huntersgates:monarch_trials dimension; bounded isolated rooms; native DungeonInstanceSavedData owner with one actor UUID participant",
+      "generation": "prefer native DungeonRuntimeGenerator and data-driven original solo definitions; DungeonEncounterRuntime.activate invoker for NPC owners, no fake players",
+      "encounters": "author solo chamber markers and finite guard/boss waves; preserve native spawnExact, scaling, tracked mob provenance, paid effects, real death/drop. Do not modify Absolute Being/God boss protection",
+      "ownership": "stable player/profile identity plus exact original in-trial body; no other player or unrelated NPC aid; foreign hits invalidate attempt",
+      "return": "durable owner return point; native dimension transfer; keep resource/cooldown history; fail/return on death, disconnect, restart, foreign intrusion, owner mismatch or deadlines",
+      "npc": "canonical owner authentication; full natural home fatigue/cooldown recovery; original entity/profile retained through native transfer; prevent duplicate home materialization during trial; autonomous entry and native planner",
+      "proof": "new solo admission header version; frozen old party awards remain historical legacy records, never called solo acceptance; real post-admission receipts and original source outcomes only",
+      "goals": "retain identity-specific combat mechanics; replace party-only Iron/Judgment/Creation requirements with meaningful personal guard, verdict, own equipment repair and actual owned construct combat; keep multi-target/same-source ordering where appropriate",
+      "special_cases": "native player Shadow Job Change and separate player Judgment Hall remain native-owned solo paths; privacy applies to all nine",
+      "verification": [
+        "entry rejects companions and foreign aid",
+        "owner/summon provenance, positive payment, cooldown/fatigue preserved",
+        "native actual solo two-stage earning for supported identities without supplied stage facts",
+        "separate earlier prerequisite fixtures from autonomous progression and balance claims",
+        "fresh source-specific save/death/drop/proof audit before later mutations"
+      ]
+    }
+  }
+}

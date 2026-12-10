@@ -1,0 +1,4 @@
+{
+  "status": "not_accepted",
+  "reason": "Test-source edit initially failed shell parsing; a subsequent source correction landed while this already-launched run was active. This execution cannot qualify the corrected fixture."
+}

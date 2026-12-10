@@ -81,4 +81,33 @@ class GeographicComponentTests(unittest.TestCase):
             record=copy.deepcopy(self.building);record[field]=value
             with self.subTest(field=field),self.assertRaises(ValueError):M._geographic_building_site(record,self.policy)
 
+    def water_fixture(self):
+        self.active['infrastructure']='1'*64
+        return dict(scope='original_native_raw_water_only',physical_ready_claim=False,operational_route_claim=False,
+                    infrastructure='1'*64,policy='complete_water_footprint_v1',harbors=1,offshore_estates=0,rechecked_columns=2048,
+                    footprints=[dict(kind='harbor',facility='f/0/0/port/0',country=0,city=0,bounds=[64,0,127,31],water_y=64,minimum_depth=4,clearance=7,columns=2048,sha256='2'*64)])
+    def test_complete_raw_water_fixture_is_separate_from_physical_infrastructure(self):
+        record=self.water_fixture();M._geographic_water(record,self.active,self.policy)
+        for field in ['physical_ready_claim','operational_route_claim']:
+            changed=copy.deepcopy(record);changed[field]=True
+            with self.assertRaises(ValueError):M._geographic_water(changed,self.active,self.policy)
+    def test_zero_or_duplicate_waterfronts_are_not_native_coastal_coverage(self):
+        record=self.water_fixture()
+        for field,value in [('harbors',0),('harbors',True),('footprints',[]),('footprints',record['footprints']*2),('rechecked_columns',2047)]:
+            changed=copy.deepcopy(record);changed[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):M._geographic_water(changed,self.active,self.policy)
+    def test_full_water_envelope_rejects_cropping_shallow_or_foreign_native_owners(self):
+        record=self.water_fixture()
+        for field,value in [('bounds',[64,0,126,31]),('minimum_depth',3),('clearance',6),('columns',True),('columns',9),('sha256',''),('facility','f/1/0/port/0'),('country',1)]:
+            changed=copy.deepcopy(record);changed['footprints'][0][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):M._geographic_water(changed,self.active,self.policy)
+        record['infrastructure']='9'*64
+        with self.assertRaises(ValueError):M._geographic_water(record,self.active,self.policy)
+    def test_offshore_estate_requires_its_own_complete_native_landing_envelope(self):
+        record=self.water_fixture();estate=dict(kind='offshore_estate',facility='f/0/0/island_estate/0',country=0,city=0,bounds=[128,0,191,63],water_y=64,minimum_depth=5,clearance=7,columns=4096,sha256='3'*64)
+        record['footprints'].insert(0,estate);record['offshore_estates']=1;record['rechecked_columns']=6144
+        M._geographic_water(record,self.active,self.policy)
+        estate['minimum_depth']=4
+        with self.assertRaises(ValueError):M._geographic_water(record,self.active,self.policy)
+
 if __name__=='__main__':unittest.main()

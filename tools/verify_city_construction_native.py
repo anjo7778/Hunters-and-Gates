@@ -135,6 +135,37 @@ def _geographic_policy(record,active,configuration_hash):
         keys.append((row['country'],row['city']))
     if keys!=sorted(set(keys)):raise ValueError('Duplicate/noncanonical whole native city footprints')
 
+def _geographic_water(record,active,geography):
+    if record.get('scope')!='original_native_raw_water_only' or record.get('physical_ready_claim') is not False or record.get('operational_route_claim') is not False:
+        raise ValueError('Raw vessel envelopes cannot claim physical or operational infrastructure')
+    if record.get('policy')!='complete_water_footprint_v1' or not _geographic_sha(record.get('infrastructure')) or record['infrastructure']!=active.get('infrastructure'):
+        raise ValueError('Raw vessel proof belongs to another infrastructure owner')
+    harbors=record.get('harbors');estates=record.get('offshore_estates');rows=record.get('footprints')
+    if not _geographic_integer(harbors,1,288) or not _geographic_integer(estates,0,64) or not isinstance(rows,list) or len(rows)!=harbors+estates:
+        raise ValueError('Missing positive native harbor coverage or complete vessel envelopes')
+    sites={(row['country'],row['city']) for row in geography['admitted_city_footprints']}
+    ids=[];categories=[];total=0
+    for row in rows:
+        if not isinstance(row,dict) or not _geographic_integer(row.get('country'),0,31) or not _geographic_integer(row.get('city'),0,8) or (row['country'],row['city']) not in sites:
+            raise ValueError('Waterfront belongs to an unadmitted native city')
+        kind=row.get('kind')
+        if kind not in ('harbor','offshore_estate'):raise ValueError('Unsupported native vessel category')
+        width,depth,minimum,ceiling=(64,32,4,128) if kind=='harbor' else (64,64,5,96)
+        facility_kind='port' if kind=='harbor' else 'island_estate'
+        if row.get('facility')!=f"f/{row['country']}/{row['city']}/{facility_kind}/0":raise ValueError('Waterfront lacks its exact canonical facility identity')
+        bounds=row.get('bounds')
+        if not isinstance(bounds,list) or len(bounds)!=4 or any(not _geographic_integer(v,-2000000,2000000) for v in bounds) or bounds[2]-bounds[0]+1!=width or bounds[3]-bounds[1]+1!=depth:
+            raise ValueError('The full native vessel footprint was cropped or changed')
+        if not _geographic_integer(row.get('water_y'),63,ceiling) or type(row.get('minimum_depth')) is not int or row['minimum_depth']!=minimum or type(row.get('clearance')) is not int or row['clearance']!=7:
+            raise ValueError('Native vessel depth or full-body air clearance is incomplete')
+        if type(row.get('columns')) is not int or row['columns']!=width*depth or not _geographic_sha(row.get('sha256')):
+            raise ValueError('Missing complete original raw native column replay')
+        ids.append(row['facility']);categories.append(kind);total+=row['columns']
+    if ids!=sorted(set(ids)) or categories.count('harbor')!=harbors or categories.count('offshore_estate')!=estates:
+        raise ValueError('Duplicate, noncanonical or miscounted waterfront observations')
+    if type(record.get('rechecked_columns')) is not int or record['rechecked_columns']!=total:
+        raise ValueError('Native replay did not account for every vessel column')
+
 def _geographic_building_site(building,policy):
     matches=[row['bounds'] for row in policy['admitted_city_footprints'] if (row['country'],row['city'])==(building['country'],building['city'])]
     if len(matches)!=1:raise ValueError('Observed building has no original admitted geographic site')

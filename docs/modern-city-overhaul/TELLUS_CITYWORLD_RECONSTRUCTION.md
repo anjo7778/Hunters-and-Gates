@@ -437,3 +437,34 @@ increment, subsequent source trials use the existing ci/tellus-cityworld-constru
 20261209 route (which includes startup) plus the infrastructure route and canonical
 PR checks. Requested feature aliases remain preserved at their published checkpoint
 until the final accepted candidate is pinned. No required test is removed.
+
+
+## Original water-envelope replay component
+
+The geographic construction fixture now replays every admitted original harbor
+(64 by 32, four blocks of source water, seven blocks of air) and offshore-estate
+landing (64 by 64, five blocks of water, seven blocks of air). Each replay binds
+the original canonical facility, country/city, geographic landmass, infrastructure
+fingerprint and full native block-state digest. It reads the existing detached
+native columns and grants no facility readiness or operational-route status.
+The observer records an empty plan honestly; the independent component predicate
+requires positive harbor coverage rather than accepting zero as a coastal pass.
+Fresh/new-server reopening must retain the same complete observation.
+
+Both optional source profiles compile (main/provider, GameTest and client-test
+sources, plus runtime linkage verification). Fifteen geographic parser controls
+and all 47 existing construction/startup/traffic/corner controls pass. These are
+source/parser results, not native execution of the new water observer. The strict
+full reader still rejects geographic schema four while the remaining mandatory
+terrain/coastal physical proof is incomplete. Exact source/log hashes are kept
+in work/evidence/geographic-water-component/receipt.json.
+
+On published source 047628f0, CI run 48475910191 independently passed all four
+combined-terrain checks: actual original projected spawn, varied native columns,
+220 paved columns (152 clear) with original Roads asphalt and 16 rural support
+columns. Its published artifact 16371955317 was downloaded and SHA-256 verified
+(49993d5229a76496a4ce1af3b99abf3af5c03a70dd846d4077bf61b3aa6d5f43),
+and the unchanged independent reader was rerun. This remains a terrain component
+result, not full geographic construction, city quality or transport acceptance.
+The separate actual geometry-only save/new-JVM reopen at the same source passed
+16 checks per process with matching physical city blocks and normal shutdown.

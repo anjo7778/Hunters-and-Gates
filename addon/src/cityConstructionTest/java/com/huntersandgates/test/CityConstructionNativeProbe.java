@@ -170,6 +170,7 @@ public final class CityConstructionNativeProbe {
             }
             if(GEOGRAPHIC){
                 addGeographicPhysicalCheck(NativeGeographicPolicyProof.observe(level));
+                addGeographicPhysicalCheck(NativeGeographicWaterProof.observe(level));
                 addGeographicPhysicalCheck(NativeOriginalBuildingProof.observe(level,originalBuilding));
                 addGeographicPhysicalCheck(NativeElevatedCrossingProof.observe(level,elevatedCrossing));
             }

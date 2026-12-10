@@ -571,16 +571,20 @@ public final class CityLifeState {
     boolean initializeDistricts(com.huntersandgates.city.infrastructure.InfrastructurePlan plan){
         var sources=plan.repairSuppliers().stream().filter(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistrictSupplier).toList();
         if(sources.isEmpty())return municipalDistricts.isEmpty()&&conduitNetwork==null;
+        boolean partitioned=sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalCountryDistribution);
+        if(partitioned&&sources.stream().anyMatch(f->f.municipalDistribution()&&!f.municipalCountryDistribution()))return false;
         if(!municipalDistricts.isEmpty())return municipalDistricts.keySet().equals(sources.stream().map(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::id).collect(java.util.stream.Collectors.toSet()))
                 &&sources.stream().allMatch(f->municipalDistricts.get(f.id()).services==f.municipalServices()
-                        &&municipalDistricts.get(f.id()).distribution==f.municipalDistribution())
-                &&(conduitNetwork!=null)==sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistribution);
+                        &&municipalDistricts.get(f.id()).distribution==f.municipalDistribution()
+                        &&municipalDistricts.get(f.id()).partitioned==f.municipalCountryDistribution())
+                &&(conduitNetwork!=null)==sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistribution)
+                &&(conduitNetwork==null||conduitNetwork.countryIndexed()==partitioned);
         if(!plan.fingerprint().equals(infrastructureFingerprint)||sources.size()>MunicipalDistrict.MAX_DISTRICTS
                 ||development!=null||housingDevelopment!=null||housing!=null||!municipalOreSource.isEmpty()||municipalOreMask!=0
                 ||!powerObservations.isEmpty()||!waterObservations.isEmpty())return false;
         var prepared=new LinkedHashMap<String,MunicipalDistrict>();
-        for(var source:sources)prepared.put(source.id(),new MunicipalDistrict(source.id(),source.municipalServices(),source.municipalDistribution()));
-        municipalDistricts.putAll(prepared);if(sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistribution))conduitNetwork=new MunicipalConduitState();
+        for(var source:sources)prepared.put(source.id(),new MunicipalDistrict(source.id(),source.municipalServices(),source.municipalDistribution(),source.municipalCountryDistribution()));
+        municipalDistricts.putAll(prepared);if(sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistribution))conduitNetwork=new MunicipalConduitState(partitioned?MunicipalConduitState.COUNTRY_POLICY:MunicipalConduitState.POLICY,"",Map.of());
         changed();return true;
     }
     HousingReservation housingFor(String facility){return housingReservations().stream().filter(h->h.facility.equals(facility)).findFirst().orElse(null);}

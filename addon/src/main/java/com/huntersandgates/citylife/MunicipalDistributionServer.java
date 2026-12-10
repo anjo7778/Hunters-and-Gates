@@ -10,96 +10,130 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
-/** Physical v12 continuity. Reads only loaded chunks; retained unloaded facts
- * remain attached to the exact original layout. No independent save or clock. */
+/** Original v12 global continuity and explicit v13 bounded country views.
+ * Both read native loaded blocks and retain facts inside the original Society
+ * owner. Derived geometry never owns stock, money, clocks or chunk loading. */
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class MunicipalDistributionServer {
     private static final Map<ServerLevel,Active> ACTIVE=new ConcurrentHashMap<>();
+    private record Resolved(int country,MunicipalConduitNetworkLayout layout){
+        int id(MunicipalConduitNetworkLayout.Fragment fragment){
+            if(fragment.index()>=layout.fragments().size()||layout.fragments().get(fragment.index())!=fragment)
+                throw new IllegalArgumentException("Foreign original physical fragment");
+            return country<0?fragment.index():country*MunicipalConduitNetworkLayout.MAX_FRAGMENTS+fragment.index();
+        }
+    }
     private static final class Active {
-        final MunicipalConduitNetworkLayout layout;int cursor;MunicipalConduitState boundOwner;
-        Active(MunicipalConduitNetworkLayout layout){this.layout=layout;}
+        final String infrastructure;final MunicipalConduitNetworkLayout legacy;final MunicipalConduitCountryNetwork countries;
+        final Map<Integer,Integer> cursors=new HashMap<>();final Map<Integer,Boolean> validated=new HashMap<>();
+        int partitionCursor;MunicipalConduitState boundOwner;
+        Active(InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities){
+            this.infrastructure=infrastructure.fingerprint();
+            boolean partitioned=infrastructure.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalCountryDistribution);
+            if(partitioned&&infrastructure.powerFacilities().stream().anyMatch(f->f.municipalDistribution()&&!f.municipalCountryDistribution()))
+                throw new IllegalArgumentException("Mixed saved global/country conduit policies");
+            legacy=partitioned?null:new MunicipalConduitNetworkLayout(infrastructure,roads,graph,cities);
+            countries=partitioned?new MunicipalConduitCountryNetwork(infrastructure,roads,graph,cities):null;
+        }
+        String fingerprint(){return legacy!=null?legacy.fingerprint():countries.fingerprint();}
+        int slots(){return legacy!=null?legacy.fragments().size():MunicipalConduitCountryNetwork.ID_SLOTS;}
+        Resolved facility(String id){return legacy!=null?new Resolved(-1,legacy):countries.facility(id).map(e->new Resolved(e.country(),e.layout())).orElse(null);}
+        List<Resolved> chunk(int x,int z){return legacy!=null?List.of(new Resolved(-1,legacy)):countries.chunk(x,z).stream().map(e->new Resolved(e.country(),e.layout())).toList();}
+        List<Resolved> cached(){return legacy!=null?List.of(new Resolved(-1,legacy)):countries.cachedEntries().stream().map(e->new Resolved(e.country(),e.layout())).toList();}
+        boolean validCountry(ServerLevel level,CityLifeState state,Resolved resolved){
+            if(resolved.country()<0)return true;
+            var known=validated.get(resolved.country());if(known!=null)return known;
+            var fragments=resolved.layout().fragments();boolean valid=state.conduitNetwork.countryObservations(resolved.country()).entrySet().stream().allMatch(e->{
+                int local=MunicipalConduitCountryNetwork.localOf(e.getKey());return local<fragments.size()&&(e.getValue()&~fragments.get(local).mask())==0;
+            });
+            boolean fresh=!state.conduitNetwork.countryClaims().containsKey(resolved.country());
+            valid=valid&&state.conduitNetwork.bindCountry(resolved.country(),resolved.layout().fingerprint(),fragments.size());
+            validated.put(resolved.country(),valid);if(valid&&fresh)SocietyServices.changed(level.getServer());return valid;
+        }
     }
     private MunicipalDistributionServer(){}
     public static void initialize(ServerLevel level,InfrastructurePlan infrastructure,RoadConstructionPlan roads,RoadNetworkPlan graph,CitySitePlan cities){
         if(!level.getServer().isSameThread())throw new IllegalStateException("Municipal network initialization requires the original server thread");
         ACTIVE.remove(level);
-        if(infrastructure.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalDistribution))
-            ACTIVE.put(level,new Active(new MunicipalConduitNetworkLayout(infrastructure,roads,graph,cities)));
+        if(infrastructure.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalDistribution))ACTIVE.put(level,new Active(infrastructure,roads,graph,cities));
     }
-    /** Worker-readable immutable geometry; only the native first-generation road hook calls this. */
+    /** The original first-generation road writer is the sole construction caller. */
     public static void generate(ServerLevel level,ChunkAccess chunk){
-        var active=ACTIVE.get(level);if(active!=null)MunicipalConduitConstruction.build(chunk,active.layout.geometry());
+        var active=ACTIVE.get(level);if(active==null)return;
+        for(var resolved:active.chunk(chunk.getPos().x,chunk.getPos().z))MunicipalConduitConstruction.build(chunk,resolved.layout().geometry());
     }
-    public static Optional<MunicipalConduitNetworkLayout> layoutFor(ServerLevel level){return Optional.ofNullable(ACTIVE.get(level)).map(a->a.layout);}
+    /** Small legacy component inspection; country callers should name their original facility. */
+    public static Optional<MunicipalConduitNetworkLayout> layoutFor(ServerLevel level){
+        var active=ACTIVE.get(level);if(active==null)return Optional.empty();
+        return Optional.of(active.legacy!=null?active.legacy:active.countries.country(active.countries.countries().iterator().next()).layout());
+    }
+    public static Optional<MunicipalConduitNetworkLayout> layoutFor(ServerLevel level,String facility){
+        var active=ACTIVE.get(level);return active==null?Optional.empty():Optional.ofNullable(active.facility(facility)).map(Resolved::layout);
+    }
     private static Active bound(ServerLevel level,CityLifeState state){
         var active=ACTIVE.get(level);
-        if(active==null||state==null||state.conduitNetwork==null||!level.getServer().isSameThread()
-                ||!active.layout.infrastructure().equals(state.infrastructureFingerprint()))return null;
-        var owner=state.conduitNetwork;if(active.boundOwner==owner)return active;boolean fresh=owner.fingerprint().isEmpty();
-        // A mask for a different channel must never certify this layout.
-        if(owner.observations().entrySet().stream().anyMatch(e->e.getKey()>=active.layout.fragments().size()
-                ||(e.getValue()&~active.layout.fragments().get(e.getKey()).mask())!=0)
-                ||!owner.bind(active.layout.fingerprint(),active.layout.fragments().size()))return null;
-        active.boundOwner=owner;if(fresh)SocietyServices.changed(level.getServer());return active;
+        if(active==null||state==null||state.conduitNetwork==null||!level.getServer().isSameThread()||!active.infrastructure.equals(state.infrastructureFingerprint()))return null;
+        var owner=state.conduitNetwork;if(active.boundOwner==owner)return active;
+        if(owner.countryIndexed()!=(active.countries!=null))return null;
+        boolean fresh=owner.fingerprint().isEmpty();
+        if(active.legacy!=null){
+            if(owner.observations().entrySet().stream().anyMatch(e->e.getKey()>=active.legacy.fragments().size()
+                    ||(e.getValue()&~active.legacy.fragments().get(e.getKey()).mask())!=0))return null;
+        }else if(owner.observations().keySet().stream().anyMatch(i->!active.countries.countries().contains(MunicipalConduitCountryNetwork.countryOf(i))))return null;
+        if(!owner.bind(active.fingerprint(),active.slots()))return null;
+        active.boundOwner=owner;active.validated.clear();if(fresh)SocietyServices.changed(level.getServer());return active;
     }
     static void refresh(ServerLevel level,CityLifeState state){
-        var active=bound(level,state);if(active==null||active.layout.fragments().isEmpty())return;
-        var context=new Observation(level,state,active.layout,4096);
+        var active=bound(level,state);if(active==null)return;var cached=active.cached();if(cached.isEmpty())return;
+        var resolved=cached.get(Math.floorMod(active.partitionCursor++,cached.size()));var fragments=resolved.layout().fragments();if(fragments.isEmpty())return;
+        var context=new Observation(level,state,active,4096);int cursor=active.cursors.getOrDefault(resolved.country(),0);
         for(int visited=0;visited<32&&context.remaining>0;visited++){
-            if(active.cursor>=active.layout.fragments().size())active.cursor=0;
-            context.sample(active.layout.fragments().get(active.cursor++));
+            if(cursor>=fragments.size())cursor=0;context.sample(resolved,fragments.get(cursor++));
         }
-        context.finish();
+        active.cursors.put(resolved.country(),cursor);context.finish();
     }
-    /** One bounded decision observes each required loaded fragment at most once.
-     * If a decision cannot observe its complete finite dependency, it holds. */
-    static Observation observation(ServerLevel level,CityLifeState state){
-        var active=bound(level,state);return active==null?null:new Observation(level,state,active.layout,131072);
-    }
+    static Observation observation(ServerLevel level,CityLifeState state){var active=bound(level,state);return active==null?null:new Observation(level,state,active,131072);}
     static final class Observation {
-        private final ServerLevel level;private final CityLifeState state;
-        private final MunicipalConduitNetworkLayout layout;private final Map<Integer,Integer> sampled=new HashMap<>();
-        private int remaining;private boolean changed;
-        Observation(ServerLevel level,CityLifeState state,MunicipalConduitNetworkLayout layout,int budget){this.level=level;this.state=state;this.layout=layout;remaining=budget;}
-        private int sample(MunicipalConduitNetworkLayout.Fragment fragment){
-            var known=sampled.get(fragment.index());if(known!=null)return known;
-            int x=(int)(fragment.chunk()>>32),z=(int)fragment.chunk();
-            var chunk=level.getChunkSource().getChunkNow(x,z);int value;
-            if(chunk==null)value=state.conduitNetwork.reading(fragment.index());
+        private final ServerLevel level;private final CityLifeState state;private final Active active;
+        private final Map<Integer,Integer> sampled=new HashMap<>();private int remaining;private boolean changed;
+        Observation(ServerLevel level,CityLifeState state,Active active,int budget){this.level=level;this.state=state;this.active=active;remaining=budget;}
+        private int sample(Resolved resolved,MunicipalConduitNetworkLayout.Fragment fragment){
+            int id=resolved.id(fragment);var known=sampled.get(id);if(known!=null)return known;
+            if(!active.validCountry(level,state,resolved)){sampled.put(id,-1);return -1;}
+            var chunk=level.getChunkSource().getChunkNow((int)(fragment.chunk()>>32),(int)fragment.chunk());int value;
+            if(chunk==null)value=state.conduitNetwork.reading(id);
             else if(remaining<fragment.cells().size())value=-1;
-            else {
-                remaining-=fragment.cells().size();value=MunicipalConduitInspection.read(chunk,layout,fragment);
-                if(value>=0)changed|=state.conduitNetwork.record(fragment.index(),value);
-                else changed|=state.conduitNetwork.forget(fragment.index());
+            else{
+                remaining-=fragment.cells().size();value=MunicipalConduitInspection.read(chunk,resolved.layout(),fragment);
+                if(value>=0)changed|=state.conduitNetwork.record(id,value);else changed|=state.conduitNetwork.forget(id);
             }
-            sampled.put(fragment.index(),value);return value;
+            sampled.put(id,value);return value;
         }
-        private int continuity(List<Integer> fragments,MunicipalConduitGeometry.Channel channel){
-            if(fragments.isEmpty())return -1;boolean unknown=false;int bit=MunicipalConduitNetworkLayout.bit(channel);
-            for(int index:fragments){int value=sample(layout.fragments().get(index));if(value<0)unknown=true;else if((value&bit)==0)return 0;}
+        private int continuity(Resolved resolved,List<Integer> fragments,MunicipalConduitGeometry.Channel channel){
+            if(resolved==null||fragments.isEmpty())return -1;boolean unknown=false;int bit=MunicipalConduitNetworkLayout.bit(channel);
+            for(int index:fragments){int value=sample(resolved,resolved.layout().fragments().get(index));if(value<0)unknown=true;else if((value&bit)==0)return 0;}
             return unknown?-1:1;
         }
-        int connection(String id,MunicipalConduitGeometry.Channel channel){return continuity(layout.connection(id,channel),channel);}
+        int connection(String id,MunicipalConduitGeometry.Channel channel){var resolved=active.facility(id);return resolved==null?-1:continuity(resolved,resolved.layout().connection(id,channel),channel);}
         int powerCapacity(InfrastructurePlan.Facility source,int hardware){
-            if(hardware<0)return -1;int capacity=0;boolean unknown=false;
+            if(hardware<0)return -1;var resolved=active.facility(source.id());if(resolved==null)return -1;int capacity=0;boolean unknown=false;
             for(int module=0;module<MunicipalPowerFixtures.feeds(source);module++)if((hardware&(1<<module))!=0){
-                int connected=continuity(layout.sourceModule(source.id(),MunicipalConduitGeometry.Channel.ELECTRICITY,module),MunicipalConduitGeometry.Channel.ELECTRICITY);
+                int connected=continuity(resolved,resolved.layout().sourceModule(source.id(),MunicipalConduitGeometry.Channel.ELECTRICITY,module),MunicipalConduitGeometry.Channel.ELECTRICITY);
                 if(connected<0)unknown=true;else if(connected==1)capacity+=MunicipalPowerFixtures.UNITS_PER_FEED;
             }
             return unknown?-1:capacity;
         }
         int waterCapacity(InfrastructurePlan.Facility source){
-            long levels=state.conduitNetwork.tankLevels(source.id());if(levels<0)return -1;int capacity=0;boolean unknown=false;
+            long levels=state.conduitNetwork.tankLevels(source.id());if(levels<0)return -1;var resolved=active.facility(source.id());if(resolved==null)return -1;int capacity=0;boolean unknown=false;
             for(int module=0;module<MunicipalWaterFixtures.cisterns(source);module++){
                 int contents=(int)((levels>>>(module*2))&3);if(contents==0)continue;
-                int connected=continuity(layout.sourceModule(source.id(),MunicipalConduitGeometry.Channel.WATER,module),MunicipalConduitGeometry.Channel.WATER);
+                int connected=continuity(resolved,resolved.layout().sourceModule(source.id(),MunicipalConduitGeometry.Channel.WATER,module),MunicipalConduitGeometry.Channel.WATER);
                 if(connected<0)unknown=true;else if(connected==1)capacity+=contents;
             }
             return unknown?-1:capacity;
@@ -108,43 +142,38 @@ public final class MunicipalDistributionServer {
     }
     static void invalidateThreatened(ServerLevel level,CityLifeState state,List<BlockPos> threatened){
         var active=bound(level,state);if(active==null||threatened.isEmpty())return;boolean changed=false;
-        if(threatened.size()>512){for(var fragment:active.layout.fragments())changed|=state.conduitNetwork.forget(fragment.index());}
-        else {
-            var positions=new HashSet<>(threatened);var chunks=new HashSet<Long>();
-            for(var pos:positions)chunks.add(MunicipalConduitNetworkLayout.chunkKey(pos.getX()>>4,pos.getZ()>>4));
-            for(long chunk:chunks)for(var fragment:active.layout.chunks().getOrDefault(chunk,List.of()))
-                if(fragment.cells().stream().anyMatch(c->positions.contains(c.position())))changed|=state.conduitNetwork.forget(fragment.index());
+        if(threatened.size()>512)changed=state.conduitNetwork.forgetAll();
+        else{
+            var positions=new HashSet<>(threatened);var chunks=new HashSet<Long>();for(var pos:positions)chunks.add(MunicipalConduitNetworkLayout.chunkKey(pos.getX()>>4,pos.getZ()>>4));
+            for(long key:chunks)for(var resolved:active.chunk((int)(key>>32),(int)key))for(var fragment:resolved.layout().chunks().getOrDefault(key,List.of()))
+                if(fragment.cells().stream().anyMatch(c->positions.contains(c.position())))changed|=state.conduitNetwork.forget(resolved.id(fragment));
         }
         if(changed)SocietyServices.changed(level.getServer());
     }
-    /** Observe only a currently published FULL native chunk. Chunk load and
-     * unload callbacks keep short visits from waiting for a world-size sweep.
-     * No missing neighbor is requested and no continuity value is assigned. */
+    /** Actual published chunks only; callers cannot supply a synthetic chunk. */
     public static void observeLoadedChunk(ServerLevel level,ChunkAccess chunk){
-        if(chunk==null||!level.getServer().isSameThread()
-                ||level.getChunkSource().getChunkNow(chunk.getPos().x,chunk.getPos().z)!=chunk)return;
+        if(chunk==null||!level.getServer().isSameThread()||level.getChunkSource().getChunkNow(chunk.getPos().x,chunk.getPos().z)!=chunk)return;
         observeChunk(level,chunk);
     }
     private static void observeChunk(ServerLevel level,ChunkAccess chunk){
         var state=CityLifeService.state(level.getServer());var active=bound(level,state);if(active==null)return;
-        long key=MunicipalConduitNetworkLayout.chunkKey(chunk.getPos().x,chunk.getPos().z);
-        int remaining=32768;boolean changed=false;
-        for(var fragment:active.layout.chunks().getOrDefault(key,List.of())){
-            if(fragment.cells().size()>remaining){changed|=state.conduitNetwork.forget(fragment.index());continue;}
-            remaining-=fragment.cells().size();int value=MunicipalConduitInspection.read(chunk,active.layout,fragment);
-            if(value<0)changed|=state.conduitNetwork.forget(fragment.index());
-            else changed|=state.conduitNetwork.record(fragment.index(),value);
+        long key=MunicipalConduitNetworkLayout.chunkKey(chunk.getPos().x,chunk.getPos().z);int remaining=32768;boolean changed=false;
+        for(var resolved:active.chunk(chunk.getPos().x,chunk.getPos().z)){
+            if(!active.validCountry(level,state,resolved))continue;
+            for(var fragment:resolved.layout().chunks().getOrDefault(key,List.of())){
+                int id=resolved.id(fragment);if(fragment.cells().size()>remaining){changed|=state.conduitNetwork.forget(id);continue;}
+                remaining-=fragment.cells().size();int value=MunicipalConduitInspection.read(chunk,resolved.layout(),fragment);
+                if(value<0)changed|=state.conduitNetwork.forget(id);else changed|=state.conduitNetwork.record(id,value);
+            }
         }
         if(changed)SocietyServices.changed(level.getServer());
     }
     @SubscribeEvent public static void chunkLoaded(net.neoforged.neoforge.event.level.ChunkEvent.Load event){
-        if(!(event.getLevel() instanceof ServerLevel level)||!ACTIVE.containsKey(level))return;
-        var active=ACTIVE.get(level);var chunk=event.getChunk();
+        if(!(event.getLevel() instanceof ServerLevel level))return;var active=ACTIVE.get(level);if(active==null)return;var chunk=event.getChunk();
         level.getServer().execute(()->{if(ACTIVE.get(level)==active)observeLoadedChunk(level,chunk);});
     }
     @SubscribeEvent public static void chunkUnloaded(net.neoforged.neoforge.event.level.ChunkEvent.Unload event){
-        if(event.getLevel() instanceof ServerLevel level&&level.getServer().isSameThread()
-                &&event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk)observeChunk(level,event.getChunk());
+        if(event.getLevel() instanceof ServerLevel level&&level.getServer().isSameThread()&&event.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk)observeChunk(level,event.getChunk());
     }
     public static void clear(ServerLevel level){ACTIVE.remove(level);}
     @SubscribeEvent public static void unloaded(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level)ACTIVE.remove(level);}

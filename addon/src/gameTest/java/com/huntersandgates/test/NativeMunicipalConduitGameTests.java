@@ -140,15 +140,17 @@ public final class NativeMunicipalConduitGameTests {
             CountryState countries,CityTerrainSurvey.Result terrain,Set<Long> chunks,String clinic,String government){}
     static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop)throws Exception{return physicalOperation(h,retainForNativeStop,null);}
     static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop,java.util.function.Consumer<PhysicalSnapshot> observer)throws Exception{return physicalOperation(h,retainForNativeStop,observer,false);}
-    static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop,java.util.function.Consumer<PhysicalSnapshot> observer,boolean retainForNativePickup)throws Exception{
+    static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop,java.util.function.Consumer<PhysicalSnapshot> observer,boolean retainForNativePickup)throws Exception{return physicalOperation(h,retainForNativeStop,observer,retainForNativePickup,false,0);}
+    static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop,java.util.function.Consumer<PhysicalSnapshot> observer,boolean retainForNativePickup,boolean partitioned,int selectedCountry)throws Exception{
         // Declared loaded operating component. Native writers independently
         // author every sampled cell before endpoint state is installed here.
         // This is not natural world generation or a process-restart claim.
         var owner=new NativeSocietyCityLifeGameTests.Fixture(h,false);boolean retained=false;
         try{
             var base=fixture();var infrastructure=base.infrastructure().withMunicipalDistribution();
+            if(partitioned)infrastructure=infrastructure.withCountryMunicipalDistribution();
             var layout=new MunicipalConduitNetworkLayout(infrastructure,base.roads(),base.graph(),base.cities());
-            var clinic=infrastructure.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&layout.connectedReservation(f.id())).findFirst().orElseThrow();
+            var clinic=infrastructure.facilities().stream().filter(f->f.countryId()==selectedCountry&&f.kind()==FacilityKind.HOSPITAL&&layout.connectedReservation(f.id())).findFirst().orElseThrow();
             var government=infrastructure.facility(layout.source(clinic.id()).orElseThrow()).orElseThrow();
             var checkpoint=InfrastructureSavedData.create(infrastructure);owner.active.put(owner.level,checkpoint);owner.state.bind(infrastructure.fingerprint());
             var initialize=CityLifeState.class.getDeclaredMethod("initializeDistricts",InfrastructurePlan.class);initialize.setAccessible(true);
@@ -223,6 +225,16 @@ public final class NativeMunicipalConduitGameTests {
                 retained=retainForNativeStop||retainForNativePickup;return snapshot;
             }finally{if(!retained)MunicipalDistributionServer.clear(owner.level);}
         }finally{if(!retained)owner.close();}
+    }
+    @GameTest(template="empty",batch="huntersgates_municipal_country_physical_operation",timeoutTicks=600)
+    public static void nativeCountryPartitionedContinuityKeepsGlobalProofAndActualSecondCountryIds(GameTestHelper h)throws Exception{
+        physicalOperation(h,false,snapshot->{
+            var json=com.google.gson.JsonParser.parseString(CityLifeCodec.encode(snapshot.owner().state)).getAsJsonObject();
+            h.assertTrue(json.get("schema").getAsInt()==5&&json.getAsJsonObject("conduitNetwork").get("policy").getAsString().equals("road_conduits_country_v1"),"The explicit new physical capability owns a separate closed original save policy");
+            var observations=json.getAsJsonObject("conduitNetwork").getAsJsonArray("observations");
+            h.assertTrue(observations.asList().stream().anyMatch(raw->raw.getAsJsonObject().get("fragment").getAsInt()>=65536),"Actual second-country native cells retain their distinct sparse original IDs");
+            h.assertTrue(snapshot.clinic().startsWith("f/1/")&&snapshot.government().startsWith("f/1/"),"This real source/consumer component belongs to the second original country");
+        },false,true,1);h.succeed();
     }
     @GameTest(template="empty",batch="huntersgates_municipal_physical_item_repair",timeoutTicks=600)
     public static void nativePhysicalConduitRepairConsumesOnlyItsOriginalNativeDrop(GameTestHelper h)throws Exception{

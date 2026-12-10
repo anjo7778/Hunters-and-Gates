@@ -47,7 +47,7 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
     }
     private static final class Scenario {
         final MinecraftServer server;final ServerLevel level;final Path directory,world;
-        final String stage,run;final long bootTime;final Map<String,Object> report=new LinkedHashMap<>();
+        final String stage,run;final boolean partitioned;final int selectedCountry;final long bootTime;final Map<String,Object> report=new LinkedHashMap<>();
         NativeMunicipalConduitGameTests.PhysicalSnapshot fresh;
         InfrastructureSavedData infrastructure;RoadConstructionSavedData roads;CityLifeState state;
         CompoundTag witness;Set<Long> chunks=new TreeSet<>();String clinic;boolean armed,stopping;int ticks;
@@ -55,6 +55,10 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
             this.server=server;level=server.overworld();bootTime=level.getGameTime();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
             world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             stage=System.getProperty("huntersgates.developmentRestartStage","");run=System.getProperty("huntersgates.developmentRestartRun","");
+            String candidate=System.getProperty("huntersgates.municipalConduitCountryRestart","false");
+            check(candidate.equals("true")||candidate.equals("false"),"Exact explicit country candidate selector required");
+            partitioned=Boolean.parseBoolean(candidate);selectedCountry=partitioned?1:0;
+            report.put("country_partitioned",partitioned);report.put("selected_country",selectedCountry);
             check(Set.of("checkpoint","resume","verify").contains(stage)&&run.matches("[a-zA-Z0-9-]{1,100}"),"Explicit bounded native restart stage and run required");
             check(world.startsWith(directory)&&world.getFileName().toString().equals("native-world"),"Only the isolated native-world can be inspected");
             report.put("schema",1);report.put("run",run);report.put("stage",stage);report.put("pid",ProcessHandle.current().pid());
@@ -71,19 +75,21 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
                 activation.save(ownerFile(ModernWorldSavedData.NAME).toFile(),level.registryAccess());
                 net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
                 check(read(ownerFile(ModernWorldSavedData.NAME)).getCompound("data").equals(activation.save(new CompoundTag(),level.registryAccess())),"The explicit controlled-component generation policy is genuinely saved before physical dependents");
-                fresh=NativeMunicipalConduitGameTests.physicalOperation(helper,true);
+                fresh=NativeMunicipalConduitGameTests.physicalOperation(helper,true,null,false,partitioned,selectedCountry);
                 infrastructure=fresh.infrastructure();roads=fresh.roads();state=fresh.owner().state;chunks.addAll(fresh.chunks());clinic=fresh.clinic();
                 witness=new CompoundTag();witness.putInt("schema",1);witness.putString("run",run);witness.putLong("world_seed",level.getSeed());
                 witness.put("country_decisions",new CountrySavedData(fresh.countries()).save(new CompoundTag(),level.registryAccess()));
                 witness.put("terrain_decisions",WorldCitySavedData.createSurvey(fresh.cities(),fresh.terrain()).save(new CompoundTag(),level.registryAccess()));
                 witness.putByteArray("graph_decisions",new Gson().toJson(fresh.graph().snapshot()).getBytes(java.nio.charset.StandardCharsets.UTF_8));witness.putLong("planning_seed",fresh.graph().snapshot().seed());
                 witness.put("activation",activation.save(new CompoundTag(),level.registryAccess()));
+                witness.putBoolean("country_partitioned",partitioned);witness.putInt("selected_country",selectedCountry);
                 witness.putString("clinic",clinic);witness.putLongArray("chunks",chunks.stream().mapToLong(Long::longValue).toArray());
                 armed=true;stop();
             }catch(Throwable failure){fail(failure);}
         }
         @SuppressWarnings("unchecked") void resume()throws Exception{
             witness=read(directory.resolve("conduit-checkpoint.nbt"));
+            check(witness.getBoolean("country_partitioned")==partitioned&&witness.getInt("selected_country")==selectedCountry,"Original country candidate cannot change across native process boundaries");
             check(witness.getInt("schema")==1&&run.equals(witness.getString("run"))&&level.getSeed()==witness.getLong("world_seed")
                     &&bootTime==witness.getLong(stage.equals("verify")?"resume_saved_time":"checkpoint_saved_time"),"Original native world clock, seed and run survive the process boundary");
             var activation=level.getDataStorage().get(new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null),ModernWorldSavedData.NAME);
@@ -155,6 +161,14 @@ public final class NativeSocietyMunicipalConduitRestartGameTests {
             for(long key:chunks){int x=(int)(key>>32),z=(int)key;var path=world.resolve("region").resolve("r."+(x>>5)+"."+(z>>5)+".mca");check(Files.isRegularFile(path),"Original physical region saved");hashes.put(world.relativize(path).toString().replace('\\','/'),sha(path));}
             report.put("status",stage.equals("checkpoint")?"checkpoint_saved":"passed");report.put("native_stop_returned",true);
             report.put("saved_time",level.getGameTime());report.put("world_seed",level.getSeed());report.put("gold",state.totalGold());report.put("clinic",clinic);
+            if(partitioned){
+                var json=com.google.gson.JsonParser.parseString(city).getAsJsonObject();
+                check(json.get("schema").getAsInt()==5&&clinic.startsWith("f/1/"),"Original second-country native candidate owns its exact schema");
+                var network=json.getAsJsonObject("conduitNetwork");
+                var claim=network.getAsJsonArray("countries").asList().stream().map(com.google.gson.JsonElement::getAsJsonObject).filter(c->c.get("country").getAsInt()==selectedCountry).findFirst().orElseThrow();
+                check(network.getAsJsonArray("observations").asList().stream().map(com.google.gson.JsonElement::getAsJsonObject).anyMatch(o->o.get("fragment").getAsInt()>=65536&&o.get("fragment").getAsInt()<131072),"Actual original second-country observations survive ordinary shutdown");
+                report.put("country_geometry",claim.get("fingerprint").getAsString());report.put("country_fragments",claim.get("fragments").getAsInt());
+            }
             report.put("power_capacity",62);report.put("water_capacity",72);report.put("owner_sha256",hashes);report.put("witness_sha256",sha(directory.resolve("conduit-checkpoint.nbt")));
             report.put("finished",Instant.now().toString());writeReport();
         }

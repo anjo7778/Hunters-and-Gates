@@ -34,7 +34,13 @@ public final class RangedRecoveryObservationGameTests {
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
     public static void onlyTheRealNativeCallbackCanPublishRangedRecoveryObservations(GameTestHelper h){
-        var f=owner(h);f.state().MP=0;
+        var f=owner(h);
+        // The isolated native fixture does not tick SLR's ordinary player-stat
+        // updater. Its capability Mana defaults to0, and the pinned procedure
+        // compares MP against that field directly (not HunterMana.maximum).
+        // Give this controlled fixture a finite native ceiling so a genuine
+        // recovery window is exercised without filling it on the first tick.
+        f.state().Mana=10_000;f.state().MP=0;
         try{
             h.assertTrue(RangedNativeRecovery.begin(f.player)==null,"An addon caller cannot create a fake natural-regeneration scope");
             for(int tick=1;tick<=21;tick++)h.runAfterDelay(tick,()->ManaRegenProcedure.execute(f.player));
@@ -42,7 +48,8 @@ public final class RangedRecoveryObservationGameTests {
                 try(f){
                     var sampled=RangedNativeRecovery.snapshot(f.player).orElseThrow();
                     h.assertTrue(sampled.completeRecoveryWindow()&&sampled.baseRecoveredLastSecond()>0,
-                            "The transformed actual native procedure, not a synthetic event, supplies observed permitted recovery");
+                            "The actual native callback must supply recovery: complete="+sampled.completeRecoveryWindow()
+                                    +", base="+sampled.baseRecoveredLastSecond()+", bank="+sampled.nativeMana()+", capability ceiling="+f.state().Mana);
                     h.assertTrue(sampled.observedManaChangeLastSecond().isPresent()
                                     &&sampled.observedManaChangeLastSecond().getAsDouble()>0,
                             "Actual native MP change is measured separately from natural recovery");

@@ -81,7 +81,7 @@ public final class PowerEngine {
             pendingProfile=NativeCastCommits.pendingProfile(actor,abilityId);
             retainedProfilePayment=NativeCastCommits.retainedProfilePermission(actor,abilityId);
             nativeCastIdentity=NativeCastCommits.currentInvocationIdentity(actor,abilityId);
-            var invocation=CURRENT.get();borrowedDefinition=invocation!=null&&invocation.actor==actor&&invocation.definition!=invocation.authorization?invocation.definition.id():"";
+            var invocation=CURRENT.get();borrowedDefinition=invocation!=null&&invocation.actor==actor&&invocation.definition!=invocation.authorization&&!NativeCastCommits.isRangedDefinition(actor,invocation.definition)?invocation.definition.id():"";
             scope=null;
             funding=NativeCastCommits.effectPermission(actor,abilityId,step);
         }
@@ -154,24 +154,25 @@ public final class PowerEngine {
                 ||!NativeCastCommits.allowsFundedExecution(caster,ability)
                 ||(com.huntersandgates.tournament.TournamentSuppression.limited(caster)&&PowerCatalog.get().abilities().get(ability.id())!=ability)
                 ||(caster instanceof net.solocraft.entity.HunterEntity&&PowerCatalog.get().abilities().get(ability.id())!=ability))return false;
+        var definition=NativeCastCommits.executionDefinition(caster,ability);if(definition==null)return false;
         var family=PowerFamily.fromId(ability.family()).orElse(null);
         if(!(caster.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||!PowerCombat.eligible(caster,family)||!PowerCombat.familyAdmissionOpen(caster,family)
                 ||!PowerEvolution.canUse(caster,ability)||PowerOperations.suppressed(caster)
-                ||!constructBudget(caster,ability))return false;
-        var previous=CURRENT.get();CURRENT.set(new Invocation(caster,ability,ability));
+                ||!constructBudget(caster,definition))return false;
+        var previous=CURRENT.get();CURRENT.set(new Invocation(caster,ability,definition));
         try{
             if(NativeCastCommits.refinementQuote(caster,ability.id()).active())
                 return com.huntersandgates.entity.PowerFormationEntity.spawnRefinement(caster,ability.id(),ability.steps().getFirst());
             boolean changed=false,pendingDash=false;int index=0;
-            for(var step:ability.steps()){
+            for(var step:definition.steps()){
                 if(!PowerCombat.eligible(caster,family)||!PowerCombat.canUseAbility(caster,ability.id()))break;
                 String operationId=index++==0?ability.id():ability.id()+"_"+index;
                 if(pendingDash&&step.type()==PowerCatalog.Operator.AREA_ATTACK){changed|=PowerOperations.afterDash(caster,operationId,step);continue;}
                 boolean performed=executeStep(caster,family,operationId,step);changed|=performed;
                 if(performed&&step.type()==PowerCatalog.Operator.DASH)pendingDash=true;
             }
-            boolean funded=com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
+            boolean funded=definition!=ability||com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
             if(changed&&!funded&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
             if(changed&&!funded)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
             return changed;

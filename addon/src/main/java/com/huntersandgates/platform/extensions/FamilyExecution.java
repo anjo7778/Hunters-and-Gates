@@ -188,7 +188,8 @@ public final class FamilyExecution {
         if(multiple==null||!valid()||controller==null||funding==null||funding.committedPlayerMana(controller)<=0)return null;
         if(channel.equals("entry")){if(entryExposureClaimed)return null;entryExposureClaimed=true;}
         else if(!exposureCredits.remove(channel))return null;
-        double nativeBudget=PowerEngine.damage(actor,step().number("damage",0))*multiple*profileMultiplier;
+        double selected=funding.rangedNativeBudget(controller);
+        double nativeBudget=funding.rangedSource(controller)?selected:PowerEngine.damage(actor,step().number("damage",0))*multiple*profileMultiplier;
         return Double.isFinite(nativeBudget)&&nativeBudget>0?new Exposure(this,nativeBudget):null;
     }
     /** Opaque observation issued only by this original paid native hit path.
@@ -233,17 +234,25 @@ public final class FamilyExecution {
                 ||!(entry.handler().extendedRange()&&family().equals("sans")
                     ?com.huntersandgates.families.sans.SansBlasterProfiles.observed(actor,target,limits().range()):PowerCombat.hasLoadedLineOfSight(actor,target))
                 ||!FormationCombatBudget.mayHit(actor,target.getUUID())||!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(actor,target))return false;
-        if(exposure.allocated.size()>=16&&!exposure.allocated.containsKey(target.getUUID()))return false;
+        boolean ranged=funding!=null&&controller!=null&&funding.rangedSource(controller);
+        if(exposure.allocated.size()>=(ranged?128:16)&&!exposure.allocated.containsKey(target.getUUID()))return false;
         double previous=exposure.allocated.getOrDefault(target.getUUID(),0.0),share=Math.min(fraction,1-previous);
         if(share<=.000001)return false;
         // Consume an attempted exposure before native callbacks; invulnerability or a block cannot bank extra later damage.
         exposure.allocated.put(target.getUUID(),previous+share);
         try(var observation=FamilyDamageObservations.capture(this,target)){
-            if(!PowerTargets.hit(actor,target,(float)(exposure.nativeBudget*share),step(),lease))return false;
+            double amount=exposure.nativeBudget*share;
+            if(!Double.isFinite(amount)||amount<=0||!lease.permits(actor,step()))return false;
+            boolean hit=ranged?paidSource()&&com.huntersandgates.integration.NativeHunterAccess.hurt(actor,target,(float)Math.min(Float.MAX_VALUE,amount))
+                    :PowerTargets.hit(actor,target,(float)amount,step(),lease);
+            if(!hit)return false;
             FormationCombatBudget.hit(actor,target.getUUID());
             if(observation!=null&&paidSource()){
                 double actual=observation.confirmedDamage();
-                if(actual>0)FamilyDamageObservations.complete(observation,new PaidDamage(this,target,actual));
+                if(actual>0){
+                    var paid=new PaidDamage(this,target,actual);FamilyDamageObservations.complete(observation,paid);
+                    if(ranged&&paid.current())com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,step(),lease,(float)Math.min(Float.MAX_VALUE,actual),true);
+                }
             }
         }
         return true;

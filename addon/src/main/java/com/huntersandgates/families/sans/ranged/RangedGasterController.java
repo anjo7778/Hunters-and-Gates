@@ -1,0 +1,93 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.huntersandgates.appearance.AppearanceProfiles;
+import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.platform.extensions.*;
+import com.huntersandgates.power.NativeCastCommits;
+import java.util.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.*;
+
+/** One native paid finite group; logical skulls never tick as entities.
+ * Aim/output are committed at native entry. Missed ticks are never replayed. */
+public final class RangedGasterController extends LeasedFamilyController implements RangedCombatRuntime.PendingWork {
+    private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(RangedGasterController.class,EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<String> APPEARANCE=SynchedEntityData.defineId(RangedGasterController.class,EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Optional<UUID>> OWNER=SynchedEntityData.defineId(RangedGasterController.class,EntityDataSerializers.OPTIONAL_UUID);
+    private RangedNativeAdmission.Prepared plan;
+    private FamilyExecution.Exposure exposure;
+    private final Map<Integer,Vec3> clipped=new HashMap<>();
+    private final Set<Integer> emitted=new HashSet<>();
+    private boolean tracked;
+    private long revision;
+    public RangedGasterController(EntityType<? extends RangedGasterController> type,Level level){super(type,level);}
+    @Override protected void defineFamilyData(SynchedEntityData.Builder b){b.define(FRAME,new CompoundTag());b.define(APPEARANCE,"");b.define(OWNER,Optional.empty());}
+    public Optional<RangedBlasterFrame> frame(){return RangedBlasterFrame.decode(entityData.get(FRAME));}
+    public SansAppearance appearance(){return SansAppearance.decode(entityData.get(APPEARANCE)).orElse(SansAppearance.CLASSIC);}
+    public Optional<UUID> visualOwner(){return entityData.get(OWNER);}
+    @Override protected boolean initialize(FamilyExecution e){
+        plan=NativeCastCommits.rangedPlan(e);
+        if(plan==null||!plan.reserve(e.lease().nativeCastIdentity(),getUUID()))return false;
+        entityData.set(APPEARANCE,AppearanceProfiles.snapshotForCast(e.actor()).encode());entityData.set(OWNER,Optional.of(e.actor().getUUID()));
+        return true;
+    }
+    @Override protected boolean validateFundedPlan(FamilyExecution e){return plan!=null&&plan.validatePending(getUUID());}
+    @Override protected void serverTick(FamilyExecution e,int age){
+        if(plan==null||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice()){discard();return;}
+        if(!tracked){
+            exposure=e.claimExposure("entry");if(exposure==null){discard();return;}
+            plan.runtime().track(this,this);tracked=true;
+        }
+        var amounts=new IdentityHashMap<LivingEntity,Double>();var shots=plan.program().shots();
+        for(int i=0;i<shots.size();i++){
+            var shot=shots.get(i);if(age!=shot.fireTick()||!emitted.add(i))continue;
+            var node=plan.gaster().geometry().nodes().get(shot.node());
+            Vec3 delta=node.committedAim().subtract(node.origin()).yRot((float)Math.toRadians(shot.sweepYaw()));
+            Vec3 requested=node.origin().add(delta);
+            var ray=RangedLoadedBeamTrace.clip(e.actor(),node.origin(),requested,node.kind().beamWidth).trace().orElse(null);
+            // A failed work/loaded query cannot produce a beam or hit.
+            if(ray==null){clipped.put(i,node.origin());continue;}
+            clipped.put(i,ray.end());
+            var bounds=new AABB(ray.start(),ray.end()).inflate(node.kind().beamWidth*.5);
+            var found=RangedNativeEntities.query(e.actor(),bounds,128);
+            if(found.denial()!=RangedNativeEntities.Denial.NONE)continue;
+            // This is an offensive bounded subset, never proof that space is clear.
+            for(var entity:found.entities())if(entity instanceof LivingEntity target
+                    &&RangedHostility.allowed(e.actor(),target,false)
+                    &&e.level().getWorldBorder().isWithinBounds(target.getBoundingBox())
+                    &&RangedBeamGeometry.intersects(ray.start(),ray.end(),ray.width(),target.getBoundingBox()))
+                amounts.merge(target,(double)plan.program().nativeDamage(shot),Double::sum);
+        }
+        // One actual native hit per enemy for same-frame overlapping nodes.
+        for(var entry:amounts.entrySet())if(e.valid())e.hitExposure(exposure,entry.getKey(),Math.min(1,entry.getValue()/exposure.nativeBudget()));
+        publish(age);
+        if(age>=plan.program().expiresAtTick())discard();
+    }
+    private void publish(int age){
+        var nodes=new ArrayList<RangedBlasterFrame.Node>();var shots=plan.program().shots();
+        for(var node:plan.gaster().geometry().nodes()){
+            int selected=-1;
+            for(int i=0;i<shots.size();i++)if(shots.get(i).node()==node.index()){
+                if(selected<0)selected=i;
+                if(shots.get(i).fireTick()<=age)selected=i;
+            }
+            var shot=shots.get(selected);int first=shots.stream().filter(s->s.node()==node.index()).mapToInt(RangedGasterEmissionProgram.Shot::fireTick).min().orElseThrow();
+            var phase=age<first?RangedBlasterFrame.Phase.CHARGING:
+                    age>=shot.fireTick()&&age<shot.fireTick()+shot.readableTicks()&&clipped.containsKey(selected)?RangedBlasterFrame.Phase.FIRING:RangedBlasterFrame.Phase.DISSIPATING;
+            nodes.add(new RangedBlasterFrame.Node(node.index(),node.kind(),node.origin(),clipped.getOrDefault(selected,node.terrainEnd()),age,first,phase));
+        }
+        entityData.set(FRAME,new RangedBlasterFrame(++revision,position(),nodes).encode());
+    }
+    @Override public Map<UUID,Double> committedDamage(){
+        if(plan==null||!fundedActive()||!leaseValid())return Map.of();var work=new HashMap<UUID,Double>();
+        var shots=plan.program().shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>controllerAge()){
+            var shot=shots.get(i);plan.gaster().geometry().originalTarget(shot.node()).ifPresent(target->work.merge(target.getUUID(),(double)plan.program().nativeDamage(shot),Double::sum));
+        }
+        return Map.copyOf(work);
+    }
+    @Override protected void cleanup(FamilyExecution e){if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}}
+    @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(128);}
+}

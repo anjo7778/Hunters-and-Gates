@@ -35,3 +35,27 @@ actor. A completed save record grants no new trial or Authority. This new path
 has API/component controls; its actual adopted-world/restart journey still needs
 native qualification. The unchanged legacy-world gate is a28th prepared native
 component. No complete ranged gameplay acceptance is claimed.
+
+
+The player Gaster path now prepares a private execution definition under the
+original native cast frame, learned alias, native payment/cooldown and opaque
+controller funding. Its finite grouped controller reserves the shared capacity,
+commits it only after the exact native debit, clips actual loaded round beams,
+aggregates same-frame node overlap per target and uses the selected-output curve
+once. Original paid incoming/pre/post observations supply mastery outcomes.
+Grouped visual frames now have a registered renderer. Other families, global
+catalogue entries and ordinary NPC availability do not acquire this path.
+
+This remains implementation awaiting native qualification. Sustained deployment,
+all other redesigned actions, encounter boundaries, the complete trial/native
+job journey, native input/HUD/audio and rendered/performance acceptance remain
+unfinished. No current playable pack has been replaced or activated.
+
+Initial component CI at e1e2453 passed the unit job and failed the native
+recovery-window fixture. Its pinned native capability ceiling defaulted to0;
+the real procedure reads that field directly. The fixture now supplies a finite
+native ceiling and continues requiring real callback recovery. Original failed
+XML/logs and ZIPs are retained externally. Native artifact16434890265 SHA256
+2a36962191f0949d282515553d67aea8b555a64e53147140307401e074e99129.
+The new native denial control checks that caller-created geometry cannot mint
+funding, effects or payment. API compilation alone does not prove it passes.

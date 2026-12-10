@@ -1,0 +1,82 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.platform.extensions.LeasedFamilyController;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.progression.RangedJudgmentBudget;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/** One current native player coordinator. Capacity and planned work are shared
+ * bookkeeping; MP, cooldowns and effect funding remain their original owners. */
+@EventBusSubscriber(modid=HuntersGates.ID)
+public final class RangedCombatRuntime {
+    public interface PendingWork {Map<UUID,Double> committedDamage();}
+    private static final IdentityHashMap<ServerPlayer,RangedCombatRuntime> ACTIVE=new IdentityHashMap<>();
+    private final ServerPlayer owner;
+    private final RangedPlayerSessions.Ready readiness;
+    private final RangedCapacityLedger capacity;
+    private final IdentityHashMap<LeasedFamilyController,PendingWork> sources=new IdentityHashMap<>();
+    private RangedJudgmentBudget.Spending spending=RangedJudgmentBudget.Spending.BALANCED;
+    private boolean closed;
+    private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
+        owner=p;this.readiness=readiness;capacity=new RangedCapacityLedger(p.getUUID(),PowerCombat.castSession(p));
+    }
+    public static Optional<RangedCombatRuntime> current(ServerPlayer p){
+        var ready=RangedPlayerSessions.ready(p).orElse(null);if(ready==null)return Optional.empty();
+        var old=ACTIVE.get(p);
+        if(old!=null&&(!old.live()||old.readiness!=ready)){old.close();ACTIVE.remove(p,old);old=null;}
+        if(old==null){if(ACTIVE.size()>=64)return Optional.empty();old=new RangedCombatRuntime(p,ready);ACTIVE.put(p,old);}
+        return Optional.of(old);
+    }
+    public boolean live(){return !closed&&readiness.current(owner)&&capacity.matches(owner.getUUID(),PowerCombat.castSession(owner));}
+    public RangedCapacityLedger capacity(){return capacity;}
+    public RangedJudgmentBudget.Spending spending(){return spending;}
+    void spending(RangedJudgmentBudget.Spending chosen){spending=java.util.Objects.requireNonNull(chosen);}
+    public void track(LeasedFamilyController source,PendingWork work){
+        if(!live()||source==null||work==null||source.level()!=owner.level()||!source.ownedBy(owner)
+                ||!source.sourceFamily().equals("sans")||!source.fundedActive()||!source.leaseValid()||sources.size()>=64)
+            throw new IllegalStateException("Only a genuine current native paid source can join the coordinator");
+        sources.put(source,work);
+    }
+    public void removed(LeasedFamilyController source){sources.remove(source);}
+    public Map<UUID,Double> committedDamage(){
+        if(!live())return Map.of();var result=new HashMap<UUID,Double>();
+        for(var entry:List.copyOf(sources.entrySet())){
+            var source=entry.getKey();if(source.isRemoved()||!source.fundedActive()||!source.leaseValid()){sources.remove(source);continue;}
+            var work=entry.getValue().committedDamage();
+            if(work.size()>128)throw new IllegalStateException("Unbounded paid source forecast");
+            work.forEach((target,damage)->{
+                if(target==null||!Double.isFinite(damage)||damage<0)throw new IllegalStateException("Invalid paid source forecast");
+                double total=result.getOrDefault(target,0.0)+damage;if(!Double.isFinite(total))throw new IllegalStateException("Unrepresentable forecast");result.put(target,total);
+            });
+        }
+        return Map.copyOf(result);
+    }
+    private void close(){
+        if(closed)return;closed=true;
+        try{
+            for(var source:List.copyOf(sources.keySet()))try{source.discard();}
+            catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans source cleanup remains failed",failure);}
+        }finally{sources.clear();capacity.close();}
+    }
+    @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+        for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&!entry.getValue().live()){
+            entry.getValue().close();ACTIVE.remove(entry.getKey(),entry.getValue());
+        }
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){
+        for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()){
+            entry.getValue().close();ACTIVE.remove(entry.getKey(),entry.getValue());
+        }
+    }
+}

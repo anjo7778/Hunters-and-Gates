@@ -1,0 +1,22 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.google.gson.JsonPrimitive;
+import com.huntersandgates.platform.PowerCatalog;
+import java.util.List;
+import java.util.Map;
+
+/** Private native-invocation execution shapes, never replacements in the global
+ * catalogue. The original registered/learned alias remains the authorization. */
+public final class RangedExecutionDefinitions {
+    public static final PowerCatalog.Step GASTER=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_gaster"),"damage",new JsonPrimitive(12),
+            "range",new JsonPrimitive(128),"node_count",new JsonPrimitive(64),"duration_ticks",new JsonPrimitive(1024)));
+    private RangedExecutionDefinitions(){}
+    static PowerCatalog.Ability gaster(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.GASTER_DOMINION)
+            throw new IllegalArgumentException("Original registered Gaster alias required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),
+                original.cost(),original.cooldown(),original.tier(),List.of(GASTER),original.requiredMastery());
+    }
+}

@@ -54,6 +54,7 @@ public final class FamilyConstructs {
                 &&com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(execution.abilityId())
                 &&execution.actor() instanceof net.minecraft.server.level.ServerPlayer player)
             limit=com.huntersandgates.families.sans.ColossusSessions.earnedLimit(player);
+        if(token!=null&&com.huntersandgates.power.NativeCastCommits.rangedPlan(execution)!=null)limit=64;
         if(owned.stream().filter(c->c.sourceAbility().equals(execution.abilityId())).count()>=limit
                 ||!PowerCombat.constructBudget(execution.actor(),1))return false;
         controller.setPos(execution.actor().position());

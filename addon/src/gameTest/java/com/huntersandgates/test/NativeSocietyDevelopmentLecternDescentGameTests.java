@@ -271,6 +271,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             var row=new LinkedHashMap<String,Object>();
             row.put("stage",stage);row.put("tick",level.getGameTime());row.put("entity_tick",body.tickCount);
             row.put("mode",mode.name());row.put("phase",phase.name());
+            row.put("native_activities",body.getBrain().getActiveActivities().stream().map(Object::toString).sorted().toList());
             row.put("position",List.of(body.getX(),body.getY(),body.getZ()));row.put("on_ground",body.onGround());
             row.put("delta",List.of(body.getDeltaMovement().x,body.getDeltaMovement().y,body.getDeltaMovement().z));
             var active=body.getNavigation().getPath();

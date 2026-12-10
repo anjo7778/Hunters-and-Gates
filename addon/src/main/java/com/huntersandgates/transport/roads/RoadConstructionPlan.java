@@ -114,7 +114,10 @@ public final class RoadConstructionPlan {
         public double surfaceY() { return halfY / 2.0; }
         public boolean slab() { return (halfY & 1) != 0; }
     }
-    @FunctionalInterface public interface Sampler { CityTerrainSurvey.Heights sample(int x, int z); }
+    @FunctionalInterface public interface Sampler {
+        CityTerrainSurvey.Heights sample(int x,int z);
+        default void prefetch(List<Point> coordinates){}
+    }
     public static final class GradeConflictException extends IllegalArgumentException {
         private final List<String> accessIds;
         private GradeConflictException(Point first, List<String> accessIds) {
@@ -292,6 +295,7 @@ public final class RoadConstructionPlan {
         }
         Selection selection = selectSamples(points, pins);
         List<SurveyPoint> samples = new ArrayList<>();
+        sampler.prefetch(selection.indices().stream().map(points::get).toList());
         for (int index : selection.indices()) {
             Point point = points.get(index); var sampled = sampler.sample(point.x(), point.z());
             samples.add(new SurveyPoint(point, sampled.oceanFloorHeight(), sampled.surfaceHeight()));

@@ -8,6 +8,11 @@ on:
         type: boolean
         required: false
         default: false
+      progression_candidate:
+        description: 'Retain every original workshop gate for the isolated shared progression dispatch.'
+        type: boolean
+        required: false
+        default: false
   pull_request:
     paths:
       - 'addon/**'
@@ -20,12 +25,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: phase6-workshop-restart-${{ github.event.pull_request.number }}${{ inputs.integration_candidate && '-system-integration' || '' }}
+  group: phase6-workshop-restart-${{ github.event.pull_request.number }}${{ inputs.integration_candidate && '-system-integration' || inputs.progression_candidate && '-shared-progression' || '' }}
   cancel-in-progress: true
 
 jobs:
   native-process-restart:
-    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')
+    if: (github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')) || (inputs.progression_candidate && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209')
     strategy:
       fail-fast: false
       matrix:
@@ -37,7 +42,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     env:
-      EXACT_SOURCE: ${{ inputs.integration_candidate && github.sha || github.event.pull_request.head.sha }}
+      EXACT_SOURCE: ${{ (inputs.integration_candidate || inputs.progression_candidate) && github.sha || github.event.pull_request.head.sha }}
     defaults:
       run:
         shell: pwsh

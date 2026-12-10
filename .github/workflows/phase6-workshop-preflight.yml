@@ -8,6 +8,11 @@ on:
         type: boolean
         required: false
         default: false
+      progression_candidate:
+        description: 'Retain every original workshop gate for the isolated shared progression dispatch.'
+        type: boolean
+        required: false
+        default: false
   pull_request:
     paths:
       - 'addon/**'
@@ -38,16 +43,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: phase6-workshop-preflight-${{ github.event.pull_request.number }}${{ inputs.integration_candidate && '-system-integration' || '' }}
+  group: phase6-workshop-preflight-${{ github.event.pull_request.number }}${{ inputs.integration_candidate && '-system-integration' || inputs.progression_candidate && '-shared-progression' || '' }}
   cancel-in-progress: true
 
 jobs:
   exact-workshop-preflight:
-    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')
+    if: (github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')) || (inputs.progression_candidate && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      EXACT_SOURCE: ${{ inputs.integration_candidate && github.sha || github.event.pull_request.head.sha }}
+      EXACT_SOURCE: ${{ (inputs.integration_candidate || inputs.progression_candidate) && github.sha || github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -269,11 +274,11 @@ jobs:
           retention-days: 7
 
   windows-workshop-qualification:
-    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')
+    if: (github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance' || github.head_ref == 'integration/phase4-food-credits-20261203')) || (inputs.progression_candidate && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209')
     runs-on: windows-latest
     timeout-minutes: 40
     env:
-      EXACT_SOURCE: ${{ inputs.integration_candidate && github.sha || github.event.pull_request.head.sha }}
+      EXACT_SOURCE: ${{ (inputs.integration_candidate || inputs.progression_candidate) && github.sha || github.event.pull_request.head.sha }}
       JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m'
     defaults:
       run:

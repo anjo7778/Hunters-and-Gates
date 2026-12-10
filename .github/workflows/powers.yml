@@ -57,6 +57,9 @@ on:
       - 'tools/packlib.py'
       - 'tools/integration_preflight.py'
       - 'tools/integration_acceptance.py'
+      - 'tools/verify_progression_qualification.py'
+      - 'tests/test_progression_qualification.py'
+      - 'tests/fixtures/progression-original-workflow-steps.json'
       - 'tools/integration_receipts.py'
       - 'tools/patch_automobility.py'
       - 'tests/**'
@@ -88,6 +91,12 @@ on:
       - 'visuals/generate_hunter_society_pack.py'
       - 'tools/inspect_sls_icons.py'
   workflow_dispatch:
+    inputs:
+      qualify_progression:
+        description: 'Run every original combined integration group for the isolated shared progression branch.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -95,7 +104,7 @@ permissions:
 concurrency:
   group: hunter-powers-${{ github.ref }}
   # Retain the original complete travel run while PR52's corrected successor waits.
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' }}
+  cancel-in-progress: ${{ !inputs.qualify_progression && !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' }}
 
 jobs:
   shared-progression:
@@ -116,20 +125,22 @@ jobs:
     uses: ./.github/workflows/modern-world.yml
 
   native-city-smoke:
-    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    if: ${{ (github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
     uses: ./.github/workflows/modern-city-overhaul.yml
 
   workshop-preflight:
-    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    if: ${{ (github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
     uses: ./.github/workflows/phase6-workshop-preflight.yml
     with:
-      integration_candidate: true
+      integration_candidate: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+      progression_candidate: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression }}
 
   workshop-restart:
-    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    if: ${{ (github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
     uses: ./.github/workflows/phase6-workshop-restart.yml
     with:
-      integration_candidate: true
+      integration_candidate: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+      progression_candidate: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression }}
 
   legacy-save-migration:
     uses: ./.github/workflows/legacy-save-migration.yml
@@ -550,6 +561,39 @@ jobs:
         with:
           name: integration-acceptance-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hg-integration/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+
+  progression-acceptance:
+    needs: [shared-progression, build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, native-city-smoke, workshop-preflight, workshop-restart, legacy-save-migration, food-economy, currency-economy]
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Require all original integration leaves at the exact progression source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-progression-qualification"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-progression-qualification/jobs.json"
+          python tools/verify_progression_qualification.py --jobs "$RUNNER_TEMP/hg-progression-qualification/jobs.json" --output "$RUNNER_TEMP/hg-progression-qualification/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: progression-full-qualification-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-progression-qualification/receipt.json
           if-no-files-found: error
           retention-days: 7
 

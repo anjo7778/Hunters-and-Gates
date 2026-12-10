@@ -1,0 +1,14 @@
+{
+  ".github/workflows/powers.yml": {
+    "build-and-test": "abb5750d9be4772471a80ae54d669323a3e793808601003b6852ee9573d622bf",
+    "integration-acceptance": "e4dda8da42314ed21b53940f1b341ac5b6d52b7a0e77a20d43910961db37c3ec",
+    "publish-prerelease": "4ac07b1d18034a1c27861039d464a52f03dbfd0cd37d3eece075565e40b824fa"
+  },
+  ".github/workflows/phase6-workshop-preflight.yml": {
+    "exact-workshop-preflight": "ab5953bee3a478226e3e3e6ddfad6cc029631879eeb412a21a4c800ce82aefef",
+    "windows-workshop-qualification": "0c0098f32186ec38d8ac5f33c67aa6be0bb7688398eaf242f0783243cc1f971b"
+  },
+  ".github/workflows/phase6-workshop-restart.yml": {
+    "native-process-restart": "9d09e64aa816b0f87abd0af4e40cc82fc52b5e3f5cc047de7cd626deed01246d"
+  }
+}

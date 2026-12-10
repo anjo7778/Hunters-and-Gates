@@ -201,7 +201,7 @@ REQUIRED = {
         "Require the original wallet, fractions and independent bank with the exact food stack",
     ),
 }
-NON_TEST_JOBS = {"integration-acceptance", "publish-prerelease"}
+NON_TEST_JOBS = {"integration-acceptance", "progression-acceptance", "publish-prerelease"}
 COMPATIBILITY_REQUIRED = {
     "compatibility": (
         "Require current family sources",
@@ -314,6 +314,8 @@ SLR_REQUIRED = {
     ),
 }
 SCOPES = {
+    "progression": ("Hunter powers addon", "shared-progression-full-workflow-only",
+                    REQUIRED_GROUPS, REQUIRED, NON_TEST_JOBS | {"progression-acceptance"}),
     "powers": ("Hunter powers addon", "integration-powers-workflow-only",
                REQUIRED_GROUPS, REQUIRED, NON_TEST_JOBS),
     "slr": ("SLR gameplay compatibility", "integration-slr-workflow-only",

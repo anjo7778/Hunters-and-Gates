@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source": "92b61805872984dcef558430a1dafe6bc8af9694",
+  "source_mode": "exact_committed",
+  "scope": "controlled native XP checkpoints; actual disk, offline adoption, login and death; not earned combat or Sans trials",
+  "run": "3abccc9f-8702-4c7f-a0e6-730aaa97bd63",
+  "prepared_manifest_sha256": "8bc8667a1e15d73a2ca07355fc878911f6c27d12975e2fc4be3a2bfbdfffa99e",
+  "processes": [
+    {
+      "stage": "seed",
+      "timed_out": false,
+      "pid": 7840,
+      "exit_code": 0,
+      "wall_seconds": 31.047000000000025,
+      "log_sha256": "97a164965aa9f770653429cfb62f1625d49ccd52c96359c25ca5b3e6eed69366"
+    },
+    {
+      "stage": "adopted",
+      "timed_out": false,
+      "pid": 1224,
+      "exit_code": 0,
+      "wall_seconds": 33.26599999999996,
+      "log_sha256": "669d96a9c52c381df4c7e3b87718c502774ce19336398234708ba98eaf4cdf15"
+    },
+    {
+      "stage": "reopened",
+      "timed_out": false,
+      "pid": 7504,
+      "exit_code": 0,
+      "wall_seconds": 34.79600000000005,
+      "log_sha256": "dba1a1724c261e85333096a2744935637be7c5bcb23f9416c3a6fe9740ef4e97"
+    }
+  ],
+  "native_player_files": {
+    "seed": {
+      "46ee7a80-c95d-3846-9db4-6ae8cbcb13ad.dat": "8e24e8a983b5211a934cb5beda467ef225496c45b44f369d4c1ed22cc4a2f65e",
+      "323a6995-9767-3ead-a242-0cbce6b30197.dat": "5304ff25b52bf1d19ed6d8ac6e2bd1d70d7c7f94a9b3460813b2637969293560",
+      "a250bc02-db44-3308-9146-8916d8eb5e1d.dat": "999384941e33e9dcc0bce90f2bac5f889fac27fc5916158792f3766108ee9de8",
+      "9e806435-3885-3821-b4c3-74b40fef54c4.dat": "8f06ce909dbb7ced2975b412112c2ff5ebdee70d584966d5d7a943538ba8238f",
+      "9a79d86c-9874-3cef-9c82-3ec71a219d72.dat": "8b3861a8f12f055f5b933d65b2dd69c7487d50f03fb3d8f03f02e264ab0888a2",
+      "a51e1e5d-a408-393f-a4ab-341fa9054bdf.dat": "ff545722ffe6eede14954431347bfb7661d0e0b8796fb385ddea5f8a4ec8b08c",
+      "3590be70-561f-3e32-80bf-d7e079beff4f.dat": "10b5e96a3d28d87321f47bee023e77315756cd1a99eaa4e247cbc87cfeaefa66",
+      "ce0cdfa3-7e58-3194-8169-f986a7eac852.dat": "f56d13f429bf0785e5c4e06c4506beb0a11f26338510d1027b710bbddb551ebe"
+    },
+    "adopted": {
+      "46ee7a80-c95d-3846-9db4-6ae8cbcb13ad.dat": "273438f3d8dd6544ce19e27cfa1a1dd7d69457081dfae04484614a13dc736977",
+      "323a6995-9767-3ead-a242-0cbce6b30197.dat": "5edd869c7a99d23045dcd21270e12f31ed6a8787e6317f278b6e5a051570cb07",
+      "a250bc02-db44-3308-9146-8916d8eb5e1d.dat": "e13bb2c4640bc5bcbe41b2edf4a61c0ee81feb6a0868ae0e9961415cc5783387",
+      "9e806435-3885-3821-b4c3-74b40fef54c4.dat": "67416dd74bb2c89d4dce276e96ca3ac591cbe74497325a341b57ebdc552b2569",
+      "9a79d86c-9874-3cef-9c82-3ec71a219d72.dat": "6760cb22f18469db2258b5fea1e6084ae071deba8d2b0be1ee6898d74c09f938",
+      "a51e1e5d-a408-393f-a4ab-341fa9054bdf.dat": "5f2b91fc8471075ac219b12d62969034eaf28b1a989dfedb4273193b46360aa5",
+      "3590be70-561f-3e32-80bf-d7e079beff4f.dat": "a0b3f5dd01a8bd4f73ba9b13db9fd0c3b774f88ce87be5d244e72e2e71169fc4",
+      "ce0cdfa3-7e58-3194-8169-f986a7eac852.dat": "031a2a19ddf7565aeef0ed6dc37bdf54c8592a449119851da4c454b2a28996dc"
+    },
+    "reopened": {
+      "46ee7a80-c95d-3846-9db4-6ae8cbcb13ad.dat": "b66dc240f601255cd2a5acc878cf9f79225a192d12d8ea42394898dccd29d39f",
+      "323a6995-9767-3ead-a242-0cbce6b30197.dat": "ffffd51f295bb81da6b2cbafc23f9d5e88ad35b9f2072a09f0d0226a03b59423",
+      "a250bc02-db44-3308-9146-8916d8eb5e1d.dat": "67fa265d488676ee6edb4a0fa92344fedcf985c7988935a822354b4cbe9f7c14",
+      "9e806435-3885-3821-b4c3-74b40fef54c4.dat": "4cd1ad7cf93bae8ca01890fb7872417e18193ac7dda829bf47e2f95d6f6fac90",
+      "9a79d86c-9874-3cef-9c82-3ec71a219d72.dat": "d4cf6ebcf5feef6eead6c8bcf3ec9124b99cd15d72da46d9f2bb0fb85a500ccb",
+      "a51e1e5d-a408-393f-a4ab-341fa9054bdf.dat": "011eb32c38533ee6d6f516754524dc10b10352932fefcd112a1f903bd159ddea",
+      "3590be70-561f-3e32-80bf-d7e079beff4f.dat": "81dde5bdbdb7e901389706cf3253eb325346a2d820e5be06c547ed1961328fd3",
+      "ce0cdfa3-7e58-3194-8169-f986a7eac852.dat": "633fd56a8b6081d51cb441d38e511aad7c36e8d6d1f124c470797f473d23f04c"
+    }
+  }
+}

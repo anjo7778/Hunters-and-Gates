@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "stage": "seed",
+  "run": "3abccc9f-8702-4c7f-a0e6-730aaa97bd63",
+  "source": "92b61805872984dcef558430a1dafe6bc8af9694",
+  "pid": 7840,
+  "process_started": "2026-12-10T06:08:50.409Z",
+  "world": "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\build\\shared-progression-journey\\3abccc9f-8702-4c7f-a0e6-730aaa97bd63\\native-world",
+  "boot_time": 0,
+  "os": "Windows Server 2025",
+  "scope": "controlled native XP checkpoints; actual disk, offline adoption, login and death; not earned combat or Sans trials",
+  "policy": 0,
+  "status": "passed",
+  "checkpoints": {
+    "10": {
+      "uuid": "46ee7a80-c95d-3846-9db4-6ae8cbcb13ad",
+      "raw_loaded": {
+        "level": 10.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 168.0,
+        "points": 37.0,
+        "strength": 20.0,
+        "agility": 30.0,
+        "perception": 40.0,
+        "vitality": 50.0,
+        "intelligence": 60.0,
+        "durability": 70.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    },
+    "50": {
+      "uuid": "323a6995-9767-3ead-a242-0cbce6b30197",
+      "raw_loaded": {
+        "level": 50.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 808.0,
+        "points": 157.0,
+        "strength": 60.0,
+        "agility": 70.0,
+        "perception": 80.0,
+        "vitality": 90.0,
+        "intelligence": 100.0,
+        "durability": 110.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    },
+    "100": {
+      "uuid": "a250bc02-db44-3308-9146-8916d8eb5e1d",
+      "raw_loaded": {
+        "level": 100.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 1608.0,
+        "points": 307.0,
+        "strength": 110.0,
+        "agility": 120.0,
+        "perception": 130.0,
+        "vitality": 140.0,
+        "intelligence": 150.0,
+        "durability": 160.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    },
+    "250": {
+      "uuid": "9e806435-3885-3821-b4c3-74b40fef54c4",
+      "raw_loaded": {
+        "level": 250.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 4008.0,
+        "points": 757.0,
+        "strength": 260.0,
+        "agility": 270.0,
+        "perception": 280.0,
+        "vitality": 290.0,
+        "intelligence": 300.0,
+        "durability": 310.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    },
+    "1000": {
+      "uuid": "9a79d86c-9874-3cef-9c82-3ec71a219d72",
+      "raw_loaded": {
+        "level": 1000.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 16008.0,
+        "points": 3007.0,
+        "strength": 1010.0,
+        "agility": 1020.0,
+        "perception": 1030.0,
+        "vitality": 1040.0,
+        "intelligence": 1050.0,
+        "durability": 1060.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    },
+    "10000": {
+      "uuid": "a51e1e5d-a408-393f-a4ab-341fa9054bdf",
+      "raw_loaded": {
+        "level": 10000.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 160008.0,
+        "points": 30007.0,
+        "strength": 10010.0,
+        "agility": 10020.0,
+        "perception": 10030.0,
+        "vitality": 10040.0,
+        "intelligence": 10050.0,
+        "durability": 10060.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    },
+    "100000": {
+      "uuid": "3590be70-561f-3e32-80bf-d7e079beff4f",
+      "raw_loaded": {
+        "level": 100000.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 1600008.0,
+        "points": 300007.0,
+        "strength": 100010.0,
+        "agility": 100020.0,
+        "perception": 100030.0,
+        "vitality": 100040.0,
+        "intelligence": 100050.0,
+        "durability": 100060.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    },
+    "1000000": {
+      "uuid": "ce0cdfa3-7e58-3194-8169-f986a7eac852",
+      "raw_loaded": {
+        "level": 1000000.0,
+        "previous": 0.0,
+        "xp": 0.125,
+        "max_xp": 1.6000008E7,
+        "points": 3000007.0,
+        "strength": 1000010.0,
+        "agility": 1000020.0,
+        "perception": 1000030.0,
+        "vitality": 1000040.0,
+        "intelligence": 1000050.0,
+        "durability": 1000060.0,
+        "job": 0.0,
+        "rank": 0.0,
+        "system": true
+      },
+      "raw_mp": 123.0
+    }
+  },
+  "finished_tick": 1
+}

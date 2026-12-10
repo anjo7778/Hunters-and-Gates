@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "previous_version": 0,
+  "target_version": 1,
+  "policy_before_sha256": "b2b67bc2b65b49c019ed91b840e93a3050437f7e020359db6b38739ad9115e6d",
+  "status": "ADOPTED_FOR_NEXT_START",
+  "policy_after_sha256": "a0fdc1f57cabf026dbccd12aa74c0486edba29456209de7162dfa447cb824deb",
+  "backup_manifest_sha256": "20fe473dc779754be1f9028c85aac9ff24f3a7a8a87a44e3e5f1dda4e39bf272",
+  "raw_player_or_npc_files_modified": false
+}

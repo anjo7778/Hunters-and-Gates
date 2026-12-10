@@ -66,6 +66,7 @@ jobs:
         if: always()
         run: >-
           python -B tools/verify_shared_progression_journey.py --source "$env:EXACT_SOURCE"
+          --require-os '${{ matrix.provider }}'
           --report test-results/shared-progression/host-result.json
           --output test-results/shared-progression/verified-provider.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

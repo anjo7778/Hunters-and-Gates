@@ -50,6 +50,16 @@ class NativeProgressionJourneyEvidenceTests(unittest.TestCase):
                 elif defect=='changed_raw_mp':row['raw_mp']=123
                 else:row['after_login_mp']={'negative':-1,'infinite':float('inf'),'overdraw':301}[defect]
                 with self.assertRaises(ValueError):gate.validate(self.host,r,self.source)
+    def test_linux_receipts_cannot_substitute_for_actual_windows_minecraft(self):
+        self.assertEqual(gate.validate(self.host,self.reports,self.source,'Linux')['status'],'passed')
+        with self.assertRaisesRegex(ValueError,'Actual Minecraft on Windows'):
+            gate.validate(self.host,self.reports,self.source,'Windows')
+        r=deepcopy(self.reports)
+        for stage in gate.STAGES:r[stage]['os']='Windows 11'
+        self.assertEqual(gate.validate(self.host,r,self.source,'Windows')['status'],'passed')
+        with self.assertRaisesRegex(ValueError,'Actual Minecraft on Linux'):
+            gate.validate(self.host,r,self.source,'Linux')
+
     def test_diagnostic_or_earned_combat_claim_cannot_replace_controlled_scope(self):
         for key,bad in [('source_mode','working_tree_diagnostic'),('scope','earned Sans combat'),('status','focused_passed')]:
             h=deepcopy(self.host);h[key]=bad

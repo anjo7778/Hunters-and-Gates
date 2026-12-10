@@ -20,7 +20,7 @@ def numerical(row,n):
             'Native XP, automatic rewards, job, rank or System changed')
     require(type(row.get('previous')) in (int,float) and math.isfinite(row['previous']) and 0<=row['previous']<=n,'Invalid native previous-level checkpoint')
 
-def validate(host,reports,source):
+def validate(host,reports,source,required_os=None):
     require(host.get('schema')==1 and host.get('status')=='passed' and host.get('source_mode')=='exact_committed'
             and host.get('source')==source and re.fullmatch('[0-9a-f]{40}',source) and host.get('scope')==SCOPE,'Incomplete or wrong-source native journey')
     require(set(reports)==set(STAGES) and len(host.get('processes',[]))==3,'Three original native processes required')
@@ -37,6 +37,9 @@ def validate(host,reports,source):
         identities.add((r['pid'],started))
         require(type(r.get('boot_time')) is int and type(r.get('finished_tick')) is int and r['finished_tick']>=r['boot_time'],'Missing native world clock')
         require(type(r.get('os')) is str and (r['os']=='Linux' or r['os'].startswith('Windows')),'Actual native provider required')
+        if required_os=='Windows':require(r['os'].startswith('Windows'),'Actual Minecraft on Windows is required')
+        elif required_os=='Linux':require(r['os']=='Linux','Actual Minecraft on Linux is required')
+        elif required_os is not None:raise ValueError('Unknown required native provider')
         if prior is not None:
             require(r['boot_time']==prior['finished_tick'],'Actual level.dat clock did not reopen')
             require(r.get('world')==prior.get('world') and r['os']==prior['os'],'A different world/provider cannot substitute for reopening')
@@ -60,7 +63,7 @@ def validate(host,reports,source):
     require(len(identities)==3,'A single JVM cannot substitute for process restart')
     return {'status':'passed','source':source,'processes':3,'checkpoints':8,'scope':SCOPE}
 
-def verify(path,source):
+def verify(path,source,required_os=None):
     root=Path(path).resolve().parent;host=json.loads(bounded(path));reports={}
     prepared=root/'prepared-source.json';verify_manifest(prepared)
     require(digest(prepared)==host.get('prepared_manifest_sha256'),'Prepared source manifest changed')
@@ -73,10 +76,11 @@ def verify(path,source):
         for name,sha in files.items():require(digest(root/'player-files'/stage/name)==sha,'Original native playerdata bytes changed')
     migration=json.loads(bounded(root/'adoption.json'))
     require(migration.get('status')=='ADOPTED_FOR_NEXT_START','No actual offline native adoption')
-    return validate(host,reports,source)
+    return validate(host,reports,source,required_os)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report',type=Path,required=True);p.add_argument('--source',required=True)
-    p.add_argument('--output',type=Path);a=p.parse_args();r=verify(a.report,a.source)
+    p.add_argument('--require-os',choices=('Linux','Windows'))
+    p.add_argument('--output',type=Path);a=p.parse_args();r=verify(a.report,a.source,a.require_os)
     if a.output:a.output.write_text(json.dumps(r,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(r,indent=2))

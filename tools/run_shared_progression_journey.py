@@ -65,7 +65,7 @@ def main():
                 shutil.copyfile(original,target/name);files[name]=digest(original)
             host['native_player_files'][stage]=files;atomic_json(root/'host-result.json',host)
         host['status']='passed';atomic_json(root/'host-result.json',host)
-        atomic_json(root/'qualification.json',verify(root/'host-result.json',source))
+        atomic_json(root/'qualification.json',verify(root/'host-result.json',source,'Windows' if os.name=='nt' else 'Linux'))
     except BaseException as e:
         failure=e;host['status']='failed';host['failure']=str(e);atomic_json(root/'host-result.json',host)
     finally:

@@ -1,0 +1,22 @@
+{
+  "source_head": "92b61805872984dcef558430a1dafe6bc8af9694",
+  "working_diff_sha256": "33ded8af4feab9eec2c791bb31f91471d023e2fca921ac10e9a0c79e8845be2b",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_integration_receipts",
+    "tests.test_integration_acceptance",
+    "tests.test_shared_progression_journey",
+    "tests.test_adopt_shared_progression"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.077999999979511,
+  "summary": [
+    "Ran 48 tests in 1.591s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\ci-receipt-and-provider-controls.log"
+}

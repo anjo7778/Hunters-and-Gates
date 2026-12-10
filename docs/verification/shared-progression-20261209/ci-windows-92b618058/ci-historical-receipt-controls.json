@@ -1,0 +1,20 @@
+{
+  "source_head": "92b61805872984dcef558430a1dafe6bc8af9694",
+  "working_diff_sha256": "cad9784818cf90108bd1e2638f8d6375620f9954ecd0635dce3319fd5f1d68b3",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_integration_receipts",
+    "tests.test_integration_acceptance"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.6410000000032596,
+  "summary": [
+    "Ran 35 tests in 1.321s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\ci-historical-receipt-controls.log"
+}

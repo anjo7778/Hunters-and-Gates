@@ -5325,6 +5325,7 @@ public final class RenderedClientSmoke {
         if (guiCapture) {
             if (!(familyScreenDetails!=null&&mc.screen==familyCaptureScreen || hunterLifePhoneCapture
                     || mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen
                     || mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || mc.screen instanceof PhoneScreen
                     || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || nativeVaultCapture

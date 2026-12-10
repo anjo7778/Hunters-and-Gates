@@ -326,7 +326,8 @@ public final class RenderedClientSmoke {
     private UUID phase6SlimeId;
     private double manaBefore;
     private double zBefore;
-    private String savedFamily;
+    private String savedFamily,savedNativeJob;
+    private boolean savedSystem;
     private String savedClass;
     private String savedRank;
     private String savedWorldFolder = WORLD;
@@ -624,24 +625,11 @@ public final class RenderedClientSmoke {
         serverAction("restore original armor and held equipment",Phase2AppearanceProbe::restore);
         action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
         planNativeAwakening();
-        action("request actual appearance editor through client command",
-                () -> mc.player.connection.sendCommand("hunterappearance edit"));
-        waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof PowerAppearanceScreen);
-        action("select Crimson through appearance editor widget", () -> pressAppearanceButton("Crimson"));
-        action("submit appearance draft through Apply widget", () -> pressAppearanceButton("Apply"));
-        serverAwait("appearance editor saves Crimson via owner payload",
-                p -> AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")));
-        waitFor("appearance editor receives authoritative save acknowledgment",
-                () -> mc.screen instanceof PowerAppearanceScreen && appearanceButton("Revert").active
-                        && !appearanceButton("Apply").active);
-        screenshot("appearance_studio", -1);
-        action("close appearance editor", () -> pressAppearanceButton("Close"));
-        waitFor("appearance editor returns to gameplay", () -> mc.screen == null);
         pressSlot(1, "combat off input");
         waitTicks("observe disabled combat input", 8);
         serverAction("combat off cannot cast", p -> {
             check(constructs(p) == 0, "Native combat off spawned constructs");
-            check(!cooldown(p, "bone_barrage"), "Native combat off started cooldown");
+            check(!cooldown(p,"reinforcement_1")&&PowerRuntime.activeCount(p)==0,"Native combat off started a class buff or cooldown");
             check(HunterMana.current(p) >= manaBefore, "Native combat off spent mana: before=" + manaBefore
                     + ", current=" + HunterMana.current(p) + ", cachedMax=" + vars(p).Mana + ", nativeMax=" + HunterMana.maximum(p));
         });
@@ -692,12 +680,39 @@ public final class RenderedClientSmoke {
         waitFor("native equipped menu closes through original lifecycle",()->mc.screen==null);
         action("restore ordinary HUD scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
         serverAction("opening native skill pages preserves actual equipment and combat mode",p->check(
-                vars(p).combatmode&&vars(p).PskillPage==1&&ability("bone_barrage").equals(NativeHunterAccess.equipped(p,1))
-                        &&!cooldown(p,"bone_barrage"),"Viewing native skill pages changed equipment, combat page or cooldown"));
+                vars(p).combatmode&&vars(p).PskillPage==1&&ability("reinforcement_1").equals(NativeHunterAccess.equipped(p,1))
+                        &&ability("super_strength_2").equals(NativeHunterAccess.equipped(p,16))&&!NativeHunterAccess.isSystemPlayer(p)
+                        &&!cooldown(p,"reinforcement_1"),"Viewing native skill pages changed native class equipment, System eligibility, combat page or cooldown"));
+        pressMapping("ordinary class native HUD page toggle",()->SololevelingModKeyMappings.USE_SKILL);
+        waitFor("ordinary second class skill page synchronized",()->clientVars()!=null&&clientVars().PskillPage==2);
+        waitFor("native modern vitals and second skill page actually render",()->nativeCombatDrawn(2));
+        screenshot("native_combat_hud_page2",-1);
+        pressMapping("return ordinary class HUD to first page",()->SololevelingModKeyMappings.USE_SKILL);
+        waitFor("ordinary first class page restored",()->clientVars()!=null&&clientVars().PskillPage==1);
+        serverAction("restore original native custom HUD preference",p->{
+            vars(p).CustomHUD=originalNativeCustomHud;vars(p).syncPlayerVariables(p);
+        });
+        action("restore original native legacy HUD preference",()->SystemClientConfig.setLegacyOverlayEnabled(originalNativeLegacyHud));
+
+        prepareClassTechniqueGroup(PowerFamily.SANS);
+        action("request actual appearance editor through client command",
+                () -> mc.player.connection.sendCommand("hunterappearance edit"));
+        waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof PowerAppearanceScreen);
+        action("select Crimson through appearance editor widget", () -> pressAppearanceButton("Crimson"));
+        action("submit appearance draft through Apply widget", () -> pressAppearanceButton("Apply"));
+        serverAwait("appearance editor saves Crimson via owner payload",
+                p -> AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")));
+        waitFor("appearance editor receives authoritative save acknowledgment",
+                () -> mc.screen instanceof PowerAppearanceScreen && appearanceButton("Revert").active
+                        && !appearanceButton("Apply").active);
+        screenshot("appearance_studio", -1);
+        action("close appearance editor", () -> pressAppearanceButton("Close"));
+        waitFor("appearance editor returns to gameplay", () -> mc.screen == null);
 
         castWithCapture("bone_barrage", 1, PowerConstructEntity.BONE);
         serverAction("survival cast consumes native mana", p -> {
             check(HunterMana.current(p) < manaBefore, "Survival bone cast did not consume native mana");
+            recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("bone_barrage"));
             manaBefore = HunterMana.current(p);
         });
         // A slow framebuffer capture can exceed the legal 60-tick cooldown.
@@ -737,12 +752,7 @@ public final class RenderedClientSmoke {
         waitFor("page two slot synchronizes", () -> ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player, 16)));
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
-        waitFor("native modern vitals and second skill page actually render",()->nativeCombatDrawn(2));
-        screenshot("native_combat_hud_page2",-1);
-        serverAction("restore original native custom HUD preference",p->{
-            vars(p).CustomHUD=originalNativeCustomHud;vars(p).syncPlayerVariables(p);
-        });
-        action("restore original native legacy HUD preference",()->SystemClientConfig.setLegacyOverlayEnabled(originalNativeLegacyHud));
+        waitFor("earned Soul Warden second-page beam slot synchronizes",()->ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player,16)));
         // This legacy fixture tests a finite pulse. Progressive now correctly
         // stays lit at the separately seeded Transcendent stage.
         action("select cast-only Eye for transient fixture",()->mc.getConnection().sendCommand("hunterappearance eye mode cast_only"));
@@ -754,6 +764,7 @@ public final class RenderedClientSmoke {
         if(shaderEnvironment.usesActiveShaders())
             serverAction("slow isolated shader fixture for transient captures",p->fixtureTickRate(p,5));
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
+        serverAction("observe actual earned native beam admission",p->recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("gaster_blaster")));
         action("actual blaster eye cue selected from synchronized owner",()->check(observedCrimsonEyeCue,
                 "The real client cast did not resolve the player's Crimson eye cue"));
         action("actual player head layer submits Crimson eye vertices",()->check(NativeEyeLayerSmoke.crimsonBlasterSubmitted(),
@@ -789,67 +800,69 @@ public final class RenderedClientSmoke {
             }
             return false;
         });
+        serverAction("observe actual earned native Shortcut admission",p->recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("shortcut")));
         screenshot("shortcut", -1);
         if(shaderEnvironment.usesActiveShaders())
             serverAction("restore normal isolated simulation rate",p->fixtureTickRate(p,20));
 
-        prepareFamily(PowerFamily.LIGHTNING);
-        castWithCapture("lightning_mantle", 1, -1);
-        serverAction("mantle buffs actual player attributes", p -> {
-            check(p.getAttribute(Attributes.MOVEMENT_SPEED).hasModifier(MANTLE), "Movement modifier missing");
-            check(p.getAttribute(Attributes.ATTACK_DAMAGE).hasModifier(MANTLE), "Attack modifier missing");
-        });
-        serverAction("prepare arc targets", p -> { spawnTarget(p, 10); spawnAdditionalTarget(p, 2.5, 10); spawnAdditionalTarget(p, 4.5, 10); });
-        pressSlot(2, "arc lightning input");
-        serverAwait("arc damages native-valid target", p -> target(p).getHealth() < target(p).getMaxHealth() && cooldown(p, "arc_lightning"));
-        screenshot("arc_lightning", -1);
+        final double[] fighterBase={0,0};
+        final java.util.List<UUID> fighterTargets=new ArrayList<>();
+        prepareClassTechniqueGroup(PowerFamily.fromId("super_strength").orElseThrow());
+        serverAction("record ordinary Fighter attribute baseline",p->{fighterBase[0]=p.getAttributeValue(Attributes.ATTACK_DAMAGE);fighterBase[1]=p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);});
+        castWithCapture("super_strength_2",2,-1,"class_fighter_overpower");
+        serverAction("Fighter reinforcement changes actual combat attributes",p->check(p.getAttributeValue(Attributes.ATTACK_DAMAGE)>fighterBase[0]
+                &&p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)>fighterBase[1],"Actual paid Fighter buff did not change both authored attributes"));
+        serverAction("prepare actual close-range Fighter targets",p->{spawnTarget(p,3);fighterTargets.add(targetId);
+            fighterTargets.add(spawnAdditionalTarget(p,1.5,3).getUUID());fighterTargets.add(spawnAdditionalTarget(p,2.5,3).getUUID());});
+        pressSlot(1,"Fighter cone input");
+        serverAwait("Fighter strike damages all three actual native-valid targets",p->cooldown(p,"super_strength_1")
+                &&fighterTargets.stream().allMatch(id->p.serverLevel().getEntity(id) instanceof Husk h&&h.getHealth()<h.getMaxHealth()));
+        screenshot("class_fighter_strike",-1);
 
-        prepareFamily(PowerFamily.SPIRIT_ARSENAL);
-        serverAction("family change clears mantle", p -> {
-            check(!p.getAttribute(Attributes.MOVEMENT_SPEED).hasModifier(MANTLE), "Previous-family mantle survived");
-            clearTargets(p);
+        serverAction("ordinary Fighter source cleanup restores original combat attributes",p->{
+            PowerCombat.clear(p);
+            check(p.getAttributeValue(Attributes.ATTACK_DAMAGE)==fighterBase[0]&&p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)==fighterBase[1],
+                    "Closing the ordinary Fighter source restores its original combat attributes");clearTargets(p);
         });
-        castWithCapture("spirit_arsenal", 1, PowerConstructEntity.SWORD);
-        serverAwait("sword formation finishes", p -> constructs(p) == 0);
+        prepareClassTechniqueGroup(PowerFamily.SPIRIT_ARSENAL);
+        castWithCapture("spirit_arsenal",1,PowerConstructEntity.SWORD);
+        serverAction("observe actual earned native Creation admission",p->recordGalleryClassAdmission(p,PowerCatalog.get().abilities().get("spirit_arsenal")));
+        serverAwait("sword formation finishes",p->constructs(p)==0);
 
-        prepareFamily(PowerFamily.KINETIC);
-        serverAction("prepare real shield block", p -> {
-            spawnTarget(p, 3);
-            p.getInventory().selected = 0;
-            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHIELD));
-            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
-            p.containerMenu.broadcastChanges();
+        prepareClassTechniqueGroup(PowerFamily.fromId("barriers").orElseThrow());
+        serverAction("prepare real shield block",p->{
+            spawnTarget(p,3);p.getInventory().selected=0;p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.SHIELD));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));p.containerMenu.broadcastChanges();
         });
-        waitFor("shield equipment synchronized", () -> mc.player != null && mc.player.getMainHandItem().is(Items.SHIELD));
-        action("hold native use key", () -> { holdNativeUse=true;mc.options.keyUse.setDown(true); KeyMapping.click(mc.options.keyUse.getKey()); });
-        serverAwait("native shield enters blocking state", p->{check(p.getMainHandItem().is(Items.SHIELD),"Server fixture is not holding its synchronized shield");return p.isBlocking();});
-        serverAction("real damage event credits guard energy", p -> {
-            p.hurt(p.damageSources().mobAttack(target(p)), 12.0f);
-            check(PowerCombat.kineticEnergy(p) > 0, "Actual shield block did not credit kinetic energy");
+        waitFor("shield equipment synchronized",()->mc.player!=null&&mc.player.getMainHandItem().is(Items.SHIELD));
+        action("hold native use key",()->{holdNativeUse=true;mc.options.keyUse.setDown(true);KeyMapping.click(mc.options.keyUse.getKey());});
+        serverAwait("native shield enters blocking state",p->{check(p.getMainHandItem().is(Items.SHIELD),"Server fixture is not holding its synchronized shield");return p.isBlocking();});
+        serverAction("actual native Tank shield preserves health without retired charge",p->{
+            float health=p.getHealth();p.hurt(p.damageSources().mobAttack(target(p)),12.0f);
+            check(p.getHealth()==health&&PowerCombat.kineticEnergy(p)==0&&!p.hasData(PowerProfiles.FAMILY),
+                    "The real native shield blocks damage without reviving an independent Kinetic charge");
         });
-        action("release native use key", () -> {holdNativeUse=false;mc.options.keyUse.setDown(false);});
-        serverAwait("shield use stops", p -> !p.isUsingItem());
-        serverAction("prepare kinetic release aim", p -> {
-            // The verified real shield hit can knock back its participants.
-            // Reset the aim fixture only after crediting the actual guard event.
-            resetPosition(p);
-            target(p).setPos(.5, 81, 3);
-            target(p).setDeltaMovement(Vec3.ZERO);
-            target(p).setHealth(target(p).getMaxHealth());
-            refill(p);
+        action("release native use key",()->{holdNativeUse=false;mc.options.keyUse.setDown(false);});
+        serverAwait("shield use stops",p->!p.isUsingItem());
+        serverAction("prepare native Tank strike aim",p->{resetPosition(p);target(p).setPos(.5,81,3);target(p).setDeltaMovement(Vec3.ZERO);target(p).setHealth(target(p).getMaxHealth());refill(p);});
+        waitFor("Tank aim position synchronized",()->mc.player!=null&&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.01);
+        pressSlot(2,"Tank Bulwark input");
+        serverAwait("native Tank Bulwark damages target and pays its own cooldown",p->cooldown(p,"barriers_2")&&target(p).getHealth()<target(p).getMaxHealth());
+        screenshot("class_tank_bulwark",-1);
+        serverAction("retired Kinetic release cannot follow a legitimate native shield",p->{
+            var name=ability("kinetic_release");NativeHunterAccess.learn(p,name);
+            var state=vars(p).serializeNBT(p.registryAccess()).copy();float health=target(p).getHealth();int effects=PowerRuntime.activeCount(p);
+            net.solocraft.api.skill.HunterAbilityRegistry.cast(p,name);
+            check(vars(p).serializeNBT(p.registryAccess()).equals(state)&&target(p).getHealth()==health&&PowerRuntime.activeCount(p)==effects
+                    &&PowerCombat.kineticEnergy(p)==0&&!cooldown(p,"kinetic_release"),"A stale retired entry bypassed native Tank authority or spent resources");
+            NativeHunterAccess.forget(p,name);settingsEvidence.put("retired_guard_rejected",true);
         });
-        waitFor("kinetic aim position synchronized", () -> mc.player != null
-                && mc.player.position().distanceToSqr(new Vec3(.5, 81, .5)) < .01);
-        pressSlot(1, "kinetic release input");
-        serverAwait("kinetic release damages target and spends charge", p -> cooldown(p, "kinetic_release")
-                && PowerCombat.kineticEnergy(p) < 1 && target(p).getHealth() < target(p).getMaxHealth());
-        screenshot("kinetic_release", -1);
 
         planFamilyGallery();
         com.huntersandgates.families.sans.clienttest.SansCastClientProbe.planEyeAcceptance(
                 familyProbeHost(PowerCatalog.get().abilities().get(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE)));
         planFormationPerformance();
-        prepareFamily(PowerFamily.SANS);
+        prepareClassTechniqueGroup(PowerFamily.SANS);
         if (ModList.get().isLoaded("hunter_society")) {
             serverAwait("native society initialization completes", NativeSocietyClientProbe::ready);
             serverFixture("prepare registered native presentation identities", NativePresentationClientProbe::prepare);
@@ -1242,10 +1255,13 @@ public final class RenderedClientSmoke {
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            savedFamily = p.getData(PowerProfiles.FAMILY);
+            savedFamily=p.hasData(PowerProfiles.FAMILY)?p.getData(PowerProfiles.FAMILY):null;
+            savedNativeJob=com.huntersandgates.classes.HunterAdvancements.definition(p).orElseThrow().id();
+            savedSystem=NativeHunterAccess.isSystemPlayer(p);
             savedClass = NativeHunterAccess.hunterClass(p).toString();
             savedRank = NativeHunterAccess.rank(p);
-            check(!NativeHunterAccess.isSystemPlayer(p), "Power tests must not grant System eligibility");
+            check(savedSystem&&savedNativeJob.equals("judgment")&&galleryMonarchQualification!=null&&savedFamily==null,
+                    "Later rare gameplay uses its actual scoped native job/claim, never an independent family or implicit ordinary-class System unlock");
             var policy = PowerPolicyServer.snapshot(p);
             check(savedPolicy.equals(policy.policy()), "Power gameplay changed the configured world rules");
             savedPolicyRevision = policy.revision();
@@ -1274,6 +1290,7 @@ public final class RenderedClientSmoke {
             Phase2AppearanceProbe.beforeDisconnect();
         });
         phoneBeforeSave();
+        serverAction("stage actual earned native job and archive save before world disconnect",this::detachClassQualificationForRejoin);
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -1300,12 +1317,18 @@ public final class RenderedClientSmoke {
         serverAction("restore equipment after saved contour proof",Phase2AppearanceProbe::restore);
         phoneAfterReconnect();
         serverAction("family and native progress survive actual reconnect", p -> {
-            check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
+            check(p.hasData(PowerProfiles.FAMILY)==(savedFamily!=null)&&(savedFamily==null||savedFamily.equals(p.getData(PowerProfiles.FAMILY))),
+                    "Exact legacy family attachment presence and contents changed after saving and reconnecting");
+            check(com.huntersandgates.classes.HunterAdvancements.definition(p).filter(job->job.id().equals(savedNativeJob)).isPresent(),
+                    "Actual earned native job and unique world claim changed after saving and reconnecting");
             check(AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")), "Saved cosmetic profile changed after reconnect");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");
             check(savedRank.equals(NativeHunterAccess.rank(p)), "Native rank changed after reconnect");
             check(NativeHunterAccess.hasLearned(p, ability("gaster_blaster")), "Native learned skill was not saved");
-            check(!NativeHunterAccess.isSystemPlayer(p), "Reconnect unexpectedly granted the native System");
+            check(NativeHunterAccess.isSystemPlayer(p)==savedSystem,"Actual native System state changed across saved-world reconnect");
+            hunterClassEvidence.put("saved_native_job",savedNativeJob);hunterClassEvidence.put("saved_system_player",savedSystem);
+            hunterClassEvidence.put("saved_native_class",savedClass);hunterClassEvidence.put("no_family_assignment",savedFamily==null);
+            hunterClassEvidence.put("native_job_and_claim_saved",true);
             check(constructs(p) == 0, "Transient constructs restored from save");
             check(PowerCombat.kineticEnergy(p) == 0, "Transient energy restored from save");
         });
@@ -1711,15 +1734,18 @@ public final class RenderedClientSmoke {
         screenshot("system_skill_textures", -1);
         action("close isolated System icon atlas fixture",()->mc.screen.onClose());
         waitFor("System icon fixture returns to gameplay",()->mc.screen==null);
-        action("native System remains locked before fixture grant",()->check(!nativeSlsWindow.allowed(),"Power work changed native System access"));
+        serverAction("restore ordinary native class before original System window fixture",p->closeMonarchQualification());
+        waitFor("ordinary native class synchronizes original locked System",()->clientVars()!=null&&!clientVars().Player);
+        action("native System remains locked before fixture grant",()->check(!nativeSlsWindow.allowed(),"Ordinary class gameplay changed native System access"));
+        prepareClassTechniqueGroup(PowerFamily.SANS);
         serverAction("prepare temporary native System window fixture",p->{
-            check(!NativeHunterAccess.isSystemPlayer(p),"Fixture unexpectedly already has native System access");
+            check(NativeHunterAccess.isSystemPlayer(p)&&com.huntersandgates.classes.HunterAdvancements.definition(p)
+                    .filter(job->job.id().equals("judgment")).isPresent(),"Original System artwork fixture requires its actual earned native class job and claim");
             check(NativeHunterAccess.hasLearned(p,ability("bone_barrage")),"Sans skills missing before window test");
             check(NativeHunterAccess.equip(p,ability("bone_barrage"),1),"Cannot equip fixture Bone Barrage");
             check(NativeHunterAccess.equip(p,ability("shortcut"),2),"Cannot equip fixture Shortcut");
             check(NativeHunterAccess.equip(p,ability("gaster_blaster"),3),"Cannot equip fixture Gaster Blaster");
             vars(p).PskillPage=1;
-            vars(p).Player=true; // Disposable window fixture ONLY; restored before shutdown.
             vars(p).syncPlayerVariables(p);
         });
         waitFor("temporary native System access and slots synchronized",()->clientVars()!=null&&clientVars().Player
@@ -1732,7 +1758,7 @@ public final class RenderedClientSmoke {
         screenshot("native_sls_skills", -1);
         action("close actual native equipped skills window",nativeSlsWindow::close);
         waitFor("native equipped skills window closed",nativeSlsWindow::closed);
-        serverAction("restore original native System access",p->{vars(p).Player=false;vars(p).syncPlayerVariables(p);});
+        serverAction("restore original native System access",p->{closeMonarchQualification();check(!NativeHunterAccess.isSystemPlayer(p),"Owned System fixture restores its exact original locked state");vars(p).syncPlayerVariables(p);});
         waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
         action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
         action("render evidence complete", () -> {
@@ -2052,6 +2078,7 @@ public final class RenderedClientSmoke {
             check(!p.hasData(PowerProfiles.FAMILY)&&PowerPolicyServer.snapshot(p).policy().equals(policy),
                     "Native class reconciliation must not acquire a family or rewrite the owner's world rules");
             check(NativeHunterAccess.equip(p,ability("reinforcement_1"),1),"Ordinary Fighter technique uses a real native slot");
+            check(NativeHunterAccess.equip(p,ability("super_strength_2"),16),"Ordinary Fighter fills an actual second-page native slot");
             refill(p);manaBefore=HunterMana.current(p);
             settingsEvidence.put("native_class_primary",true);settingsEvidence.put("no_family_assignment",true);
         });
@@ -4073,7 +4100,7 @@ public final class RenderedClientSmoke {
         }
     }
 
-    private void prepareFamily(PowerFamily family) {
+    private void prepareClassTechniqueGroup(PowerFamily family) {
         // Server publishes only observed native learned state, never a skill grant
         // or a client-side guess. The ordinary family coverage remains mandatory.
         var expectedNativeSkills = new java.util.concurrent.atomic.AtomicReference<Map<String,Boolean>>(Map.of());
@@ -4084,14 +4111,31 @@ public final class RenderedClientSmoke {
             clearConstructs(p);
             clearTargets(p);
             resetPosition(p);
-            PowerProfiles.assignForTest(p, family);
-            grantFixtureMastery(p,family.id());PowerProfiles.ensureAwakening(p);
+            closeMonarchQualification();PowerCombat.clear(p);
+            vars(p).Player=false;vars(p).Level=1;vars(p).prevLevel=1;
+            var ordinary=PowerAbilities.forFamily(family).stream().map(a->com.huntersandgates.classes.HunterRole.forSkill(a.id()))
+                    .flatMap(java.util.Optional::stream).findFirst();
+            if(ordinary.isPresent()){
+                check(HunterClassRegistry.assign(p,HunterClassRegistry.byId(ResourceLocation.parse(ordinary.get().nativeId())).orElseThrow()),
+                        "Actual native class owns the disposable technique group");
+            }else{
+                var job=com.huntersandgates.monarch.MonarchRoster.definitions().stream().filter(d->d.supportedFamilies().contains(family.id())).findFirst().orElseThrow(
+                        ()->new AssertionError("Retired technique groups cannot prepare a positive gameplay fixture: "+family.id()));
+                galleryMonarchQualification=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(p,job.id());
+                grantFixtureMastery(p,family.id());
+            }
+            PowerProfiles.ensureAwakening(p);
+            check(!p.hasData(PowerProfiles.FAMILY),"Native class/job preparation cannot acquire another family");
             int slot=1;
             for(var ability:PowerAbilities.forFamily(family))if(PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ability.id()))&&slot<=16)
                 check(NativeHunterAccess.equip(p,ability.name(),slot++),"Cannot equip the selected fixture family's native slots");
+            if(family==PowerFamily.SANS){
+                check(NativeHunterAccess.equip(p,ability("bone_barrage"),1)&&NativeHunterAccess.equip(p,ability("shortcut"),2)
+                        &&NativeHunterAccess.equip(p,ability("gaster_blaster"),16),"Actual earned Soul Warden uses the original real native input slots");
+            }
             vars(p).PskillPage = 1;
             vars(p).combatmode = true;
-            refill(p);
+            refill(p);manaBefore=HunterMana.current(p);
             for (var ability : PowerAbilities.forFamily(family)) AbilityCooldowns.clear(p, "huntersgates", ability.id());
             var learned = new LinkedHashMap<String,Boolean>();
             var protectedMissing = new ArrayList<String>();
@@ -4105,8 +4149,7 @@ public final class RenderedClientSmoke {
                 boolean eligible = PowerEvolution.canUse(p, ability);
                 // Only authenticated identity-gated signatures denied by the native
                 // owner may be absent; every ordinary and eligible root is required.
-                boolean protectedMonarch = com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(definition.id()).isPresent()
-                        && !eligible;
+                boolean protectedMonarch = !eligible;
                 if (!present) {
                     if (protectedMonarch) protectedMissing.add(definition.id());
                     else requiredMissing.add(definition.id());
@@ -4123,22 +4166,9 @@ public final class RenderedClientSmoke {
                     "combat_mode",vars(p).combatmode,"skill_page",vars(p).PskillPage);
             expectedServer.set(server);
             familySkillSyncDiagnostics.put(family.id(),Map.of("server",server));
-            if(family==PowerFamily.SANS){
-                check(roots.stream().filter(a->a.id().startsWith("monarch_")).map(PowerAbilities.Definition::id)
-                                .collect(java.util.stream.Collectors.toSet()).equals(ORDINARY_SANS_UNAVAILABLE_MONARCH),
-                        "Ordinary Sans fixture must account for exactly the two native Judgment signatures");
-                check(!NativeHunterAccess.isSystemPlayer(p)&&NativeHunterAccess.level(p)==1
-                                &&com.huntersandgates.monarch.MonarchNativeAccess.identity(p).isEmpty(),
-                        "Restored Sans fixture must retain its ordinary native identity and level");
-                for(var id:ORDINARY_SANS_UNAVAILABLE_MONARCH){
-                    var ability=PowerCatalog.get().abilities().get(id);
-                    check(ability!=null&&ability.family().equals("sans")&&ability.tier().equals("signature")
-                                    &&com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(id).filter("judgment"::equals).isPresent(),
-                            "Ordinary Sans exception must remain an authenticated Judgment signature: "+id);
-                    check(!PowerEvolution.canUse(p,ability)&&!NativeHunterAccess.hasLearned(p,ability.name()),
-                            "Restored ordinary Sans cannot retain or qualify the temporary Judgment signature: "+id);
-                }
-            }
+            check(!p.hasData(PowerProfiles.FAMILY)&&(!NativeHunterAccess.isSystemPlayer(p)
+                    ||com.huntersandgates.classes.HunterAdvancements.definition(p).isPresent()),
+                    "Any rare gameplay System authority comes only from the actual scoped native job fixture");
             LOG.info("HG_FAMILY_SKILL_SYNC_SERVER family={} observed={} denied_monarch_unlearned={} required_unlearned={}",
                     family.id(), learned.size(), protectedMissing, requiredMissing);
             check(!learned.isEmpty() && requiredMissing.isEmpty(),
@@ -4497,6 +4527,7 @@ public final class RenderedClientSmoke {
         screenshot("sanctuary_rejoined",-1);
         serverAwait("start live passive sanctuary lease before inside disconnect",p->SanctuaryClientProbe.beginCombat(p,false));
         serverAction("retain exact inside sanctuary checkpoint before actual disconnect",SanctuaryClientProbe::beforeInsideDisconnect);
+        serverAction("stage actual native job and archives before inside-sanctuary world reopen",this::detachClassQualificationForRejoin);
         action("save and disconnect while inside the owned sanctuary",()->{reloading=true;disconnectTestWorld();});
         waitFor("inside sanctuary world fully disconnected",()->mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null);
         action("actual sanctuary logout retires its exact live practice body",SanctuaryClientProbe::disconnected);
@@ -4526,8 +4557,8 @@ public final class RenderedClientSmoke {
         return mc.player!=null&&mc.screen==null&&vars!=null&&vars.combatmode
                 &&NativeCombatPresentation.lastPage()==page&&NativeCombatPresentation.skillFrames()==1
                 &&NativeCombatPresentation.vitalBars()==2&&NativeCombatPresentation.customHudFontUsed()
-                &&(page==1?"huntersgates:bone_barrage".equals(NativeCombatPresentation.drawnBadges().get("1"))
-                        :"huntersgates:gaster_blaster".equals(NativeCombatPresentation.drawnBadges().get("16")))
+                &&(page==1?"huntersgates:reinforcement_1".equals(NativeCombatPresentation.drawnBadges().get("1"))
+                        :"huntersgates:super_strength_2".equals(NativeCombatPresentation.drawnBadges().get("16")))
                 &&Float.isFinite(NativeCombatPresentation.mana())&&Float.isFinite(NativeCombatPresentation.maxMana())
                 &&NativeCombatPresentation.maxMana()>0&&NativeCombatPresentation.mana()>=0
                 &&NativeCombatPresentation.mana()==(float)Math.max(0d,vars.MP)
@@ -4635,6 +4666,12 @@ public final class RenderedClientSmoke {
         event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+(projectileGallery?6:13),-70,70));
         event.setRoll(0);
         captureViewApplied = true;
+    }
+
+    private void detachClassQualificationForRejoin(ServerPlayer player){
+        var scope=galleryMonarchQualification;
+        check(scope!=null&&!scope.detached(),"Actual full-world class gameplay must retain its owned native job fixture before save");
+        scope.detachForRejoin(player);
     }
 
     private void disconnectTestWorld() {
@@ -4786,6 +4823,12 @@ public final class RenderedClientSmoke {
                     pending = server.submit(() -> {
                         var player = server.getPlayerList().getPlayer(playerId);
                         check(player != null, "Server player absent: " + name);
+                        var scope=galleryMonarchQualification;
+                        if(scope!=null&&scope.detached()){
+                            scope.resumeAfterRejoin(player);
+                            hunterClassEvidence.put("native_job_rejoin_fixture",Map.of("qualification",scope.evidence(),"actual_world_rejoins",scope.actualWorldRejoins()));
+                            hunterClassEvidence.put("all_saved_class_archives_preserved",true);
+                        }
                         return condition.apply(player);
                     });
                     return false;

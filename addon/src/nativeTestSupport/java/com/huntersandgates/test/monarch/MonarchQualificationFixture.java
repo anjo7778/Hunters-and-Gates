@@ -56,7 +56,12 @@ public final class MonarchQualificationFixture {
     }
 
     public static final class Scope implements AutoCloseable {
-        private final ServerPlayer player;
+        private volatile ServerPlayer player;
+        private final java.util.UUID owner;
+        private final java.nio.file.Path world;
+        private volatile java.lang.ref.WeakReference<net.minecraft.server.MinecraftServer> departingServer;
+        private final Map<Supplier<net.neoforged.neoforge.attachment.AttachmentType<CompoundTag>>,CompoundTag> rejoinBefore=new java.util.LinkedHashMap<>();
+        private int actualWorldRejoins;
         private final String identity;
         private final CompoundTag nativeBefore, persistentBefore;
         private final PowerPolicy policyBefore;
@@ -69,6 +74,8 @@ public final class MonarchQualificationFixture {
         private boolean policyChanged, closed;
         private Scope(ServerPlayer player, String identity) {
             this.player = player;
+            this.owner=player.getUUID();
+            this.world=player.server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize();
             this.identity = identity;
             nativeBefore = state().serializeNBT(player.registryAccess()).copy();
             persistentBefore = player.getPersistentData().copy();
@@ -146,8 +153,49 @@ public final class MonarchQualificationFixture {
             if (!PowerPolicyServer.policy(player.server).equals(policyBefore)) throw new AssertionError("Original fixture policy was not restored");
             policyChanged = false;
         }
+        /** Drop the old player/server reference before the real integrated world
+         * stops. Keep immutable NBT snapshots only; never release or recreate the
+         * actual saved native claim as a substitute for persistence. */
+        public void detachForRejoin(ServerPlayer current){
+            if(closed||current==null||current!=player||!current.server.isSameThread()||policyChanged)
+                throw new IllegalStateException("Only the live native fixture owner can stage its actual world reload");
+            var definition=MonarchRoster.byId(identity).orElseThrow();
+            if(!com.huntersandgates.classes.HunterAdvancements.definition(current).filter(d->d.id().equals(identity)).isPresent()
+                    ||!MonarchNativeAccess.holdsClaim(current.server,owner,MonarchNativeAccess.claimKey(definition).orElseThrow()))
+                throw new AssertionError("Earned native job/claim disappeared before the actual save/rejoin");
+            rejoinBefore.clear();
+            for(var attachment:java.util.List.of(com.huntersandgates.power.PowerProfiles.CLASS_SKILL_ARCHIVE,
+                    com.huntersandgates.power.PowerProfiles.CLASS_ADVANCEMENTS,
+                    com.huntersandgates.power.PowerProfiles.PROGRESSION,com.huntersandgates.power.PowerProfiles.MONARCH_ROUTES))
+                rejoinBefore.put(attachment,current.hasData(attachment)?current.getData(attachment).copy():null);
+            departingServer=new java.lang.ref.WeakReference<>(current.server);player=null;
+        }
+
+        public boolean detached(){return player==null&&departingServer!=null&&!closed;}
+        public int actualWorldRejoins(){return actualWorldRejoins;}
+
+        /** Resume cleanup ownership only after the same actual save reopened.
+         * Verify persisted class research and native claim before any restoration;
+         * this method grants no job, claim, skill, progress or resource. */
+        public void resumeAfterRejoin(ServerPlayer current){
+            var old=departingServer==null?null:departingServer.get();
+            if(closed||player!=null||departingServer==null||current==null||!current.server.isSameThread()
+                    ||!owner.equals(current.getUUID())||current.server.getPlayerList().getPlayer(owner)!=current
+                    ||old!=null&&!old.isStopped()
+                    ||!world.equals(current.server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize()))
+                throw new IllegalStateException("Native fixture requires its same owner and actual reopened save after the old server stopped");
+            if(!com.huntersandgates.classes.HunterAdvancements.definition(current).filter(d->d.id().equals(identity)).isPresent())
+                throw new AssertionError("The actual native class, System, earned job and world claim did not survive saved-world reload");
+            for(var entry:rejoinBefore.entrySet())
+                if(current.hasData(entry.getKey())!=(entry.getValue()!=null)
+                        ||entry.getValue()!=null&&!entry.getValue().equals(current.getData(entry.getKey())))
+                    throw new AssertionError("An actual saved class/research/legacy archive changed through world reload");
+            player=current;departingServer=null;rejoinBefore.clear();actualWorldRejoins++;
+        }
+
         @Override public void close() {
             if (closed) return;
+            if(player==null)throw new IllegalStateException("Detached native fixture must resume through its actual rejoined owner");
             if (!player.server.isSameThread()) throw new IllegalStateException("Native fixture cleanup requires the server thread");
             closed = true;
             Throwable failure = null;

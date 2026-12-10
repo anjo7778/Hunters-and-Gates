@@ -177,7 +177,8 @@ def pinned_runtime(contracts):
 
 def verify_inputs(directory, repo, build, built_runtime, source, runtime_directory=None):
     manifest = read(directory / "population-source.json")
-    fields(manifest, {"schema", "source", "storefront_only", "population_proof", "sources", "compiled", "runtime"}, {"output_directories"})
+    fields(manifest, {"schema", "source", "storefront_only", "population_proof", "sources", "compiled", "runtime"}, {"output_directories", "population_daily_schedule"})
+    require("population_daily_schedule" not in manifest or manifest["population_daily_schedule"] is True, "Invalid source-bound daily schedule mode")
     require(type(manifest["schema"]) is int and manifest["schema"] in (1, 2) and manifest["source"] == source
             and manifest["storefront_only"] is True and manifest["population_proof"] is True,
             "Foreign source or population runtime profile")
@@ -234,7 +235,10 @@ def reports(directory, source):
         checks = row.get("checks")
         require(type(checks) is list and all(type(v) is str for v in checks) and len(set(checks)) == len(checks)
                 and REQUIRED[phase] <= set(checks), "Missing original live population controls: " + phase)
-        fields(stopped, {"schema", "status", "source", "session", "process_id", "city_json", "owners_sha256", "report_sha256"})
+        fields(stopped, {"schema", "status", "source", "session", "process_id", "city_json", "owners_sha256", "report_sha256"}, {"normal_stop_completed", "level_dat_sha256"})
+        require("normal_stop_completed" not in stopped or stopped["normal_stop_completed"] is True, "Unsuccessful native daily stop")
+        require("daily_schedule" not in row or stopped.get("normal_stop_completed") is True, "Daily fixture lacks successful native stopServer return")
+        require("daily_schedule" not in row or checksum(stopped.get("level_dat_sha256")), "Daily fixture lacks original saved native clock bytes")
         require(type(stopped["schema"]) is int and stopped["schema"] == 1 and stopped["status"] == "passed"
                 and stopped["source"] == source and stopped["session"] == row["session"]
                 and type(stopped["process_id"]) is int and stopped["process_id"] == row["process_id"]
@@ -786,7 +790,8 @@ def city_state(raw, report, endpoints):
     return {"raw": city, "people": people, "properties": properties, "businesses": businesses, "household": households, "total": total}
 
 
-def owners(directory, phases):
+def owners(directory, phases, final_phase="reopen"):
+    require(final_phase in {"reopen", "home", "nextwork"} and final_phase in phases, "Missing actual final population phase")
     result, endpoints = {}, None
     for phase, (report, stopped) in phases.items():
         folder = directory / "population-original-owners" / phase
@@ -807,7 +812,7 @@ def owners(directory, phases):
     for name in OWNERS - {"hunter_society"}:
         require(phases["fresh"][1]["owners_sha256"][name] == phases["reopen"][1]["owners_sha256"][name],
                 "Cold process changed an immutable original physical owner")
-    for name, expected in phases["reopen"][1]["owners_sha256"].items():
+    for name, expected in phases[final_phase][1]["owners_sha256"].items():
         require(digest(directory / "world/data" / (name + ".dat")) == expected, "Final stopped world lost an original population owner")
     reference = result["fresh"][0]
     immutable_person = set("id household name home country city adultAge job workplace".split())

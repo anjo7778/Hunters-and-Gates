@@ -1,5 +1,6 @@
 """Replay real retained native results at the JavaExec completion boundary."""
 import json
+import hashlib
 from pathlib import Path
 import sys
 import tempfile
@@ -58,6 +59,25 @@ class NativeProcessResultControls(unittest.TestCase):
             stopped.write_text(json.dumps(row),encoding='utf-8')
             with self.assertRaisesRegex(ValueError,'different processes'):
                 gate.verify(path,'population','reopen',source)
+
+    def test_synthetic_daily_extension_requires_successful_native_return(self):
+        # Detached protocol control only; the retained original report is
+        # unchanged and this copy is never classified as native evidence.
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d);source=self.population(path,'fresh')
+            report=path/'population-fresh.json';row=json.loads(report.read_bytes())
+            row['daily_schedule']={'mode':'native_natural_daylight','daylight_cycle':True}
+            report.write_text(json.dumps(row),encoding='utf-8')
+            stopped=path/'population-fresh-stopped.json';receipt=json.loads(stopped.read_bytes())
+            receipt['report_sha256']=hashlib.sha256(report.read_bytes()).hexdigest()
+            stopped.write_text(json.dumps(receipt),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'successful original native'):
+                gate.verify(path,'population','fresh',source)
+            receipt['normal_stop_completed']=False;stopped.write_text(json.dumps(receipt),encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'successful original native'):
+                gate.verify(path,'population','fresh',source)
+            receipt['normal_stop_completed']=True;stopped.write_text(json.dumps(receipt),encoding='utf-8')
+            self.assertEqual('process_verified',gate.verify(path,'population','fresh',source)['status'])
 
     def test_changed_report_bytes_or_missing_normal_stop_fail(self):
         with tempfile.TemporaryDirectory() as d:

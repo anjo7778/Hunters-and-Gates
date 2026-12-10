@@ -586,3 +586,14 @@ hidden-bus publication scenario. The fixture now retains the complete original
 canonical municipal plan and publishes only the requested physical endpoint
 chunks. No production traffic/admission owner changes. The original failing CI
 XML/log remains retained; receiving-source verification is recorded separately.
+
+Receiving-source verification: 01b9bad94f43a7b2600710160beb6dfec44b7f03
+passes the exact previously failing hidden-bus native test in a fresh private
+world, with no skips. Its report/log hashes are in
+work/evidence/hidden-bus-01b9bad9-v1/receipt.json. Municipal owner evidence
+identifies tested source a62b4021 and fixture-only correction a41ac337.
+Both optional construction source profiles compile with the native report
+producer; the final absent profile also passes isolated GameTest-holder linkage.
+The first absent compilation invocation failed only because PowerShell split
+a Gradle JVM property into a task name. That failed log remains unchanged; a
+structured-argument invocation passed without source changes.

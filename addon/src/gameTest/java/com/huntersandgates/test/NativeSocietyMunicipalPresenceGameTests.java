@@ -190,6 +190,22 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                 helper.assertTrue(job.repairCargo().equals(cargo)&&supplierStock.isEmpty()&&stock.equals(f.nativeOwners())
                                 &&f.state.totalGold()==total&&f.level.getBlockState(cistern).is(Blocks.CAULDRON),
                         "Transit admission neither delivers nor consumes the retained bucket, supplies water, or spends another fare");
+                // The original owner releases the work reservation, explicitly
+                // preserving the active paid trip and its original finite cargo.
+                // Recovery must finish that trip physically before returning.
+                var crew=Class.forName("com.huntersandgates.citylife.CityRepairCrew");
+                var release=crew.getDeclaredMethod("release",ServerLevel.class,CityLifeState.class,CityLifeState.RepairJob.class);
+                release.setAccessible(true);release.invoke(null,f.level,f.state,job);
+                helper.assertTrue(job.repairWorker()==null&&job.repairCargo().equals(cargo)
+                                &&purchase.tripId().equals(f.worker.trip())&&f.worker.destination().equals(f.source.id())
+                                &&f.state.totalGold()==total,
+                        "Original release preserves the actual paid leg and finite cargo without refund, movement or reassignment");
+                helper.assertTrue(!CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "Released finite cargo must finish its unchanged paid leg physically before the original supplier-return duty");
+                helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==body
+                                &&job.repairCargo().equals(cargo)&&supplierStock.isEmpty()&&stock.equals(f.nativeOwners())
+                                &&f.state.totalGold()==total&&f.level.getBlockState(cistern).is(Blocks.CAULDRON),
+                        "Release retains the same native carrier without teleporting, delivering, duplicating cargo, filling water or spending another fare");
                 f.close();helper.succeed();
             }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
         },f::close,f::diagnostic);

@@ -1,5 +1,7 @@
 """Negative controls for the independent native receipt checker, not gameplay evidence."""
 import copy
+import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -11,6 +13,32 @@ import verify_native_street_navigation as proof
 
 
 class NativeStreetReceiptTests(unittest.TestCase):
+    def test_manifest_requires_exact_metadata_profile_and_original_pinned_runtime(self):
+        source = "a" * 40
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for kind in ("classes/java", "resources"):
+                for name in ("main", "cityProvider-metadata", "cityRoadTest"):
+                    file = root / "addon/build" / kind / name / "fixture.bin"
+                    file.parent.mkdir(parents=True, exist_ok=True); file.write_bytes(b"compiled")
+            pin = root / "addon/.runtime-libs/original.jar"
+            pin.parent.mkdir(parents=True); pin.write_bytes(b"pinned")
+            lock = root / "addon/modern-city-dependencies.lock.json"
+            lock.write_text(json.dumps({"mods": [{"filename": pin.name, "size": pin.stat().st_size,
+                                                   "sha256": hashlib.sha256(pin.read_bytes()).hexdigest()}]}))
+            def git(*args):
+                return "" if args[0] == "status" else source if args[-1] == "HEAD" else "b" * 40
+            with patch.object(proof, "ROOT", root), patch.object(proof, "git", side_effect=git):
+                manifest = proof.source_manifest(source)
+                self.assertEqual(len(manifest["compiled_sha256"]), 6)
+                actual = root / "addon/build/classes/java/cityProvider-metadata/fixture.bin"
+                actual.unlink()
+                stale = root / "addon/build/classes/java/cityProvider/fixture.bin"
+                stale.parent.mkdir(parents=True); stale.write_bytes(b"compiled")
+                with self.assertRaisesRegex(ValueError, "cityProvider-metadata"): proof.source_manifest(source)
+                actual.write_bytes(b"compiled"); pin.write_bytes(b"different")
+                with self.assertRaisesRegex(ValueError, "Changed original native runtime"): proof.source_manifest(source)
+
     def fixtures(self):
         source = "a" * 40
         run_id = "12345678-1234-1234-1234-123456789012"

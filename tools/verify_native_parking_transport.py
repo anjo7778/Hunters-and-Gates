@@ -25,6 +25,7 @@ from packlib import dependency_identity
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = profiles.LOOSE
 SOURCE_SETS = ("main", "cityProvider", "cityParkingTest")
+COMPILED_OUTPUTS = {"main": "main", "cityProvider": "cityProvider-metadata", "cityParkingTest": "cityParkingTest"}
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 ENDPOINT = re.compile(r"native-parking/[a-f0-9]{64}")
@@ -50,7 +51,7 @@ REQUIRED_COMPILED = {
     "addon/build/classes/java/main/com/huntersandgates/city/infrastructure/InfrastructureServer.class",
     "addon/build/classes/java/main/com/huntersandgates/evolution/time/LivingTimeServer.class",
     "addon/build/classes/java/main/com/huntersandgates/evolution/time/LivingTimeSavedData.class",
-    "addon/build/classes/java/cityProvider/com/huntersandgates/cityprovider/CityWorldProvider.class",
+    "addon/build/classes/java/cityProvider-metadata/com/huntersandgates/cityprovider/CityWorldProvider.class",
     "addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/NativeParkingTransportProof.class",
     "addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/NativeParkingCommissionCutProbe.class",
     "addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/mixin/NativeParkingCommissionCutMixin.class",
@@ -118,7 +119,7 @@ def source_manifest(source: str, profile: str) -> dict:
     compiled = {}
     for kind in ("classes/java", "resources"):
         for name in SOURCE_SETS:
-            directory = ROOT / "addon/build" / kind / name
+            directory = ROOT / "addon/build" / kind / COMPILED_OUTPUTS[name]
             files = sorted(p for p in directory.rglob("*") if p.is_file()) if directory.is_dir() else []
             require(bool(files), f"Missing actual compiled source-set output: {directory}")
             for path in files:

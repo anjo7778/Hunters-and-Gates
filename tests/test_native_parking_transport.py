@@ -105,6 +105,34 @@ class NativeParkingVerifierTest(unittest.TestCase):
     def check(self, manifest, reports, source):
         return proof.validate(manifest, *reports, source)
 
+    def test_actual_metadata_output_does_not_replace_original_provider_source_attribution(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for relative in proof.REQUIRED_COMPILED:
+                file = root / relative; file.parent.mkdir(parents=True, exist_ok=True); file.write_bytes(b"compiled")
+            for kind in ("classes/java", "resources"):
+                for name in ("main", "cityProvider-metadata", "cityParkingTest"):
+                    file = root / "addon/build" / kind / name / "fixture.bin"
+                    file.parent.mkdir(parents=True, exist_ok=True); file.write_bytes(b"compiled")
+            required_inputs = ("addon/build.gradle", "addon/gradle.properties", "pack.lock.json",
+                               "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json",
+                               "tools/verify_native_parking_transport.py", "tools/verify_native_parking_commission.py",
+                               "tools/run_native_parking_transport.py", "tools/native_parking_profiles.py", proof.BUILT_PROVIDER)
+            for relative in required_inputs:
+                file = root / relative; file.parent.mkdir(parents=True, exist_ok=True); file.write_bytes(b"input")
+            source = root / "addon/src/cityProvider/java/OriginalProvider.java"
+            source.parent.mkdir(parents=True); source.write_bytes(b"actual original source")
+            with patch.object(proof, "ROOT", root), patch.object(proof, "exact_source", return_value="b"*40), \
+                    patch.object(proof, "runtime_pins", return_value=({}, {})):
+                manifest = proof.source_manifest("a"*40, proof.PROFILE)
+                self.assertIn(source.relative_to(root).as_posix(), manifest["source_sha256"])
+                actual = root / "addon/build/resources/cityProvider-metadata/fixture.bin"
+                actual.unlink()
+                stale = root / "addon/build/resources/cityProvider/fixture.bin"
+                stale.parent.mkdir(parents=True); stale.write_bytes(b"compiled")
+                with self.assertRaisesRegex(ValueError, "cityProvider-metadata"):
+                    proof.source_manifest("a"*40, proof.PROFILE)
+
     def test_complete_checker_shape_is_internally_consistent(self):
         self.assertEqual([], self.check(*fixture()))
 

@@ -131,14 +131,14 @@ def fixture():
 
 
 def write_evidence(directory, records, files, source, run_id, launches):
-    (directory/"city-parking-source.json").write_text(text({"source_commit":source,"source_tree":"f"*40,"run_id":run_id}))
+    (directory/"city-parking-source.json").write_text(text({"source_commit":source,"source_tree":"f"*40,"run_id":run_id}), encoding="utf-8", newline="\n")
     for phase,row in records.items():
-        (directory/gate.FILES[phase]).write_text(text(row)+"\n")
+        (directory/gate.FILES[phase]).write_text(text(row)+"\n", encoding="utf-8", newline="\n")
     for phase,owners in files.items():
         for name,data in owners.items():
             path=directory/"commission-native-owners"/phase/name; path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(data)
     for phase,row in launches.items():
-        (directory/gate.LAUNCH_FILES[phase]).write_text(text(row)+"\n")
+        (directory/gate.LAUNCH_FILES[phase]).write_text(text(row)+"\n", encoding="utf-8", newline="\n")
 
 
 class NativeCommissionVerifierTest(unittest.TestCase):

@@ -52,7 +52,7 @@ def packaged_fixture():
     required = {name for name in parking.REQUIRED_COMPILED if any(name.startswith(base+"/") for base in packaged.FIXTURE_ROOTS)}
     required.add("addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/NativeParkingPackagedRuntime.class")
     build = {}
-    for mod, kind in (("huntersgates","main"),(city.MOD_ID,"cityProvider")):
+    for mod, kind in (("huntersgates","main"),(city.MOD_ID,"cityProvider-metadata")):
         build.update({"addon/build/classes/java/"+kind+"/"+name:value for name,value in artifacts[mod]["entries_sha256"].items()
                       if name.endswith(".class")})
     manifest = {"schema":2,"source_commit":source,"source_tree":original["source_tree"],"run_id":original["run_id"],
@@ -154,6 +154,12 @@ class PackagedParkingPolicyTests(unittest.TestCase):
         reports[2].pop("runtime_profile")
         self.assertTrue(parking.validate(manifest,*reports,source,runtime_profile=profiles.PACKAGED))
 
+    def test_stale_unprofiled_compiled_provider_cannot_replace_exact_metadata_outputs(self):
+        manifest, reports, source, required = packaged_fixture()
+        manifest["build_compiled_sha256"] = {name.replace("/cityProvider-metadata/", "/cityProvider/"): checksum
+                                               for name, checksum in manifest["build_compiled_sha256"].items()}
+        self.assertTrue(packaged.validate_manifest(manifest, required))
+
     def test_source_pair_class_and_original_limit_changes_are_rejected(self):
         for defect in ("core_limit","provider_limit","tree","provenance_class","core_class","core_resource","loose_owner","external_staff","preset"):
             manifest,reports,source,_=packaged_fixture()
@@ -249,10 +255,10 @@ class PackagedParkingPolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as value:
             root=Path(value);launch,source=exported_launch(root)
             self.assertIs(packaged.validate_launch(launch,root,source),launch)
-            for defect in ("loose_main","loose_provider","missing_jar","extra_loose","duplicate_root","wrong_task","wrong_profile","external_staff"):
+            for defect in ("loose_main","loose_provider","loose_metadata_provider","missing_jar","extra_loose","duplicate_root","wrong_task","wrong_profile","external_staff"):
                 changed=deepcopy(launch);row=changed["processes"]["prepared"]
-                if defect in ("loose_main","loose_provider","extra_loose"):
-                    name={"loose_main":"main","loose_provider":"cityProvider","extra_loose":"unbound"}[defect]
+                if defect in ("loose_main","loose_provider","loose_metadata_provider","extra_loose"):
+                    name={"loose_main":"main","loose_provider":"cityProvider","loose_metadata_provider":"cityProvider-metadata","extra_loose":"unbound"}[defect]
                     path=root/"addon/build/classes/java"/name;path.mkdir(exist_ok=True);row["classpath"].append(str(path))
                 elif defect=="missing_jar":row["classpath"].remove(str(root/packaged.CORE_PATH))
                 elif defect=="duplicate_root":row["mod_classes"]+=os.pathsep+row["mod_classes"].split(os.pathsep)[0]

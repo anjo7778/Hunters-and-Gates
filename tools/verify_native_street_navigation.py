@@ -55,7 +55,7 @@ def source_manifest(source: str) -> dict:
         raise ValueError("Native acceptance requires a clean committed source tree")
     compiled = {}
     for kind in ("classes/java", "resources"):
-        for name in ("main", "cityProvider", "cityRoadTest"):
+        for name in ("main", "cityProvider-metadata", "cityRoadTest"):
             directory = ROOT / "addon/build" / kind / name
             files = sorted(p for p in directory.rglob("*") if p.is_file()) if directory.is_dir() else []
             if not files:

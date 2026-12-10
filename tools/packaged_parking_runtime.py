@@ -101,7 +101,7 @@ def validate_launch(launch, root, source):
             and set(launch["processes"]) == set(profiles.PHASES), "Missing exact packaged ModDev launch inputs")
     allowed_roots = {(root/name).resolve() for name in FIXTURE_ROOTS}
     required_jars = {(root/name).resolve() for name in ARTIFACT_PATHS.values()}
-    forbidden = {(root/"addon/build"/kind/name).resolve() for kind in ("classes/java", "resources") for name in ("main", "cityProvider")}
+    forbidden = {(root/"addon/build"/kind/name).resolve() for kind in ("classes/java", "resources") for name in ("main", "cityProvider", "cityProvider-metadata", "cityProvider-civilization", "cityProvider-construction")}
     for phase, row in launch["processes"].items():
         require(type(row) is dict and row.get("main_class") == "net.neoforged.devlaunch.Main"
                 and row.get("task") == profiles.TASKS[profiles.PACKAGED][profiles.PHASES.index(phase)],
@@ -165,7 +165,7 @@ def source_manifest(root, source, tree, ordinary, provider):
             require(bool(classes), "Missing independently compiled core inputs")
             expected = None
         else:
-            compiled = root/"addon/build/classes/java/cityProvider"
+            compiled = root/"addon/build/classes/java/cityProvider-metadata"
             expected = city_package.source_provenance(root, compiled, verify_dependencies=True)
             require(expected["source"]["revision"] == source and expected["source"]["tree"] == tree,
                     "Provider artifact belongs to a different source commit/tree")
@@ -235,7 +235,7 @@ def validate_manifest(manifest, required_fixture):
     check(hash_inventory(build), "Missing independent packaged build inputs")
     build = build if type(build) is dict else {}
     check(all(name.endswith(".class") and any(name.startswith("addon/build/classes/java/"+kind+"/")
-                                              for kind in ("main", "cityProvider")) for name in build),
+                                              for kind in ("main", "cityProvider-metadata")) for name in build),
           "Unexpected independently compiled packaged build input")
     artifacts = manifest.get("artifacts")
     if type(artifacts) is not dict or set(artifacts) != set(ARTIFACT_PATHS):
@@ -259,7 +259,7 @@ def validate_manifest(manifest, required_fixture):
                         "Packaged provider archive class hashes differ from its independent source")
             except (ValueError, KeyError, TypeError):errors.append("Missing independently bound exact provider provenance")
         if type(artifact) is dict and hash_inventory(artifact.get("entries_sha256")):
-            base = "addon/build/classes/java/" + ("main" if mod_id == "huntersgates" else "cityProvider") + "/"
+            base = "addon/build/classes/java/" + ("main" if mod_id == "huntersgates" else "cityProvider-metadata") + "/"
             classes = {base+name:checksum for name,checksum in artifact["entries_sha256"].items() if name.endswith(".class")}
             check(bool(classes) and classes == {name:checksum for name,checksum in build.items() if name.startswith(base)},
                   "Packaged class archive differs from original independently compiled inputs: "+mod_id)

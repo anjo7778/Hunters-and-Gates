@@ -66,11 +66,6 @@ The supported provider boundaries are deliberately distinct:
 2. `WaystoneTeleportEvent.Prepare` adds a supported preparation task that rechecks
    the same actor, source, destination and native state after loading and before
    requirements consumption, including the provider's own resolved safe landing.
-   FULL completion can precede the native block-entity `onLoad` pass. Final
-   validation therefore waits for `ServerTickEvent.Post` in a strictly later
-   server tick. The bounded, in-memory validation queue allows one request per
-   actual player and at most 256 requests; logout or server shutdown refuses
-   pending work. It owns no chunks, teleport tickets or payments.
    Merely cancelling this event would be insufficient:
    the pinned provider does not read its cancellation flag. A refused forced
    request also clears the event's supported chunk-position set.
@@ -87,15 +82,19 @@ The pinned provider's original block-entity load callbacks can record either
 half of a two-block stone as its native coordinate. The adapter observes the
 actual lower/upper block properties and requires the same native UUID in both
 matching halves. It does not rewrite that coordinate or create a second ID.
+FULL chunk completion can precede NeoForge's original block-entity `onLoad`
+pass. An intact cold pair whose provider identity view is still uninitialized
+may wait once for the next native level tick; then its original block-entity
+objects, block states and every travel guard must still match. Warm requests
+retain the original immediate path. The adapter never calls `onLoad`, accepts
+NBT as an alternate identity owner or requests extra terrain. See the
+[cold-load review](waystone-cold-load-review.md) for the retained refusal,
+native lifecycle proof and test scope.
 The provider resolves its own arrival at a block center, so a native upper-half
 anchor may arrive 1.5 blocks above the floor. The guard checks the player's full
 body and entire short descent for collisions, fluids and hazards, and requires
 solid safe support across the body width. It never invents a floor or moves the
 native destination to make an unsafe arrival pass.
-
-The [cold-load review](waystone-cold-load-review.md) records the original failed
-reopen journey, its exact provider boundaries, and the correction's pending
-native verification. A warm arrival does not qualify the cold-reopen path.
 
 The candidate `config/waystones-common.toml` should contain:
 
@@ -147,13 +146,15 @@ not permission to create a second destination or overwrite a player's blocks.
 
 ## Verification inventory and remaining proof
 
-The dedicated Waystones `alpha1Test` inventory contains thirteen native cases:
+The dedicated Waystones `alpha1Test` inventory contains thirteen original native cases:
 
 - Activated physical stone travel moves the original survival ServerPlayer and
-  preserves existing XP, Hunter progression and mana.
-- A cold target restored by native block-entity codecs waits for the actual
-  server's `onLoad` pass before one native requirement consumption and movement.
-- Removing that cold target during the wait refuses without movement or payment.
+  preserves existing XP, Hunter progression and mana, including a forced
+  original codec-to-onLoad gap immediately after native FULL completion.
+- Cold native block-entity deserialization waits for original initialization
+  before one native requirement consumption and actual travel.
+- Removing a cold target's physical half during preparation refuses before
+  requirement consumption or movement.
 - An undiscovered destination refuses without consuming requirements or granting
   activation.
 - Native Gate preparation, instance ownership and each active Job Change stage
@@ -165,7 +166,9 @@ The dedicated Waystones `alpha1Test` inventory contains thirteen native cases:
   stone to an arbitrary coordinate.
 - A trial entered while asynchronous preparation is pending refuses before
   requirement consumption.
-- Moving away during asynchronous preparation refuses without charging.
+- Moving away during asynchronous preparation refuses without charging;
+  changed source/target UUIDs, site, block property, block-entity objects and
+  actor identity are also refused during the cold wait.
 - An obstructed native arrival refuses before the original requirements owner
   consumes anything and retains the player's discovery.
 - Native hub creation, exact-identity reuse, crash-receipt reconciliation and

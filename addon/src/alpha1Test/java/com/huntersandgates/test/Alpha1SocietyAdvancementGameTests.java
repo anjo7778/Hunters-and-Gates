@@ -103,12 +103,12 @@ public final class Alpha1SocietyAdvancementGameTests {
                 ((NativeGrowthCarrier) (Object) original).hg$setMonarch(sovereign);
                 var encoded = original.save().copy();
                 var profile = SocietyHunterProfile.load(encoded);
-                NativeStateAssertions.exactCompound(helper, encoded, profile.save(),
-                        "Native historical " + job + " decode before any claim repair");
                 var carrier = (NativeGrowthCarrier) (Object) profile;
                 saved.putHunterProfile(profile);
                 try {
                     String key = MonarchNativeAccess.claimKey(MonarchRoster.byId(job).orElseThrow()).orElseThrow();
+                    assertSameProfile(helper, encoded, profile.save(),
+                            "Native historical profile decode preserves every normalized saved field: " + job);
                     helper.assertTrue(sovereign.equals(carrier.hg$getMonarch()) && profile.marketGold == 543
                                     && NativeSocietyMonarchAccess.identity(server, profile).isEmpty(),
                             "Actual native profile decode retains historical sovereignty, resources and records without inventing its missing claim");
@@ -118,10 +118,9 @@ public final class Alpha1SocietyAdvancementGameTests {
                                     && MonarchNativeAccess.holdsClaim(server, profile.hunterId, key)
                                     && NativeSocietyMonarchAccess.identity(server, profile).filter(job::equals).isPresent(),
                             "An interrupted historical save may repair its own missing native claim under existing limits: " + job);
-                    NativeStateAssertions.exactCompound(helper, encoded, profile.save(),
-                            "Historical " + job + " claim repair preserves every saved native field");
-                    helper.assertTrue(sovereign.equals(carrier.hg$getMonarch()),
-                            "Claim repair preserves the exact retained sovereign records");
+                    assertSameProfile(helper, encoded, profile.save(),
+                            "Claim repair does not rewrite native resources, class, career or retained sovereign records: " + job);
+                    helper.assertTrue(sovereign.equals(carrier.hg$getMonarch()), "Claim repair retains the exact historical sovereign state: " + job);
                     var repairedLedger = claims.save(new CompoundTag(), server.registryAccess()).copy();
                     helper.assertTrue(!NativeSocietyMonarchAccess.observeCareer(server, profile)
                                     && repairedLedger.equals(claims.save(new CompoundTag(), server.registryAccess())),
@@ -156,17 +155,25 @@ public final class Alpha1SocietyAdvancementGameTests {
         profile.raids = NativeMonarchState.REQUIRED_RAIDS;
         profile.wins = NativeMonarchState.REQUIRED_WINS;
         profile.marketGold = 543;
-        // A constructor-only preview has ambition/power/economics zero. Native
-        // load clamps ambition and recomputes derived power/economics. Prepare a
-        // valid historical native record before taking the exact save snapshot;
-        // claim recovery itself must not change even those derived fields.
+        // Native load clamps ambition to [1, 100]. A real historical profile
+        // must start inside that range before exact save/reopen comparisons.
         profile.ambition = 50;
         var carrier = (NativeGrowthCarrier) (Object) profile;
         carrier.hg$setGrowth(NativeGrowthState.enroll(profile.hunterId, NpcGrowthProfile.HumanRank.E,
                 100, 200, 100, profile.trainingSessions, profile.raids, profile.wins, 0));
         carrier.hg$setPowers(NativePowerState.fresh(profile.hunterId, MonarchRoster.byId(job).orElseThrow().npcFamilyId()));
+        // The pinned native loader recalculates derived power and economics.
+        // Establish the same valid native projection before taking the saved
+        // fixture snapshot, rather than treating an uninitialized cache as earned data.
         HunterProgressionRules.recalculatePower(profile);
         return profile;
+    }
+
+    private static void assertSameProfile(GameTestHelper helper, CompoundTag before, CompoundTag after, String reason) {
+        var keys = new java.util.TreeSet<>(before.getAllKeys());
+        keys.addAll(after.getAllKeys());
+        var changed = keys.stream().filter(key -> !java.util.Objects.equals(before.get(key), after.get(key))).limit(24).toList();
+        helper.assertTrue(before.equals(after), reason + "; changed keys=" + changed);
     }
 
     private static NativeMonarchState historicalJobState(UUID owner, String job, NativeMonarchState.Stage stage) {

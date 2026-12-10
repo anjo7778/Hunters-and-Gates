@@ -82,7 +82,7 @@ Its actual bytecode agrees with this ordering:
    chunk. That method queues them through `Level.addFreshBlockEntities`.
 3. `Level.tickBlockEntities` invokes the queued original `onLoad` callbacks on a
    native level tick. FULL completion alone does not establish that this pass
-   has happened. `ServerTickEvent.Post` in a strictly later server tick occurs
+   has happened. `LevelTickEvent.Post` in a strictly later server tick occurs
    after that normal level pass.
 4. The pinned Waystones block entity initially holds `InvalidWaystone`.
    Server-side disk `loadAdditional` restores the saved UUID; its native
@@ -111,49 +111,81 @@ part of this correction.
 ## Correction and safeguards
 
 [Alpha1Waystones](../../addon/src/main/java/com/huntersandgates/integration/waystones/Alpha1Waystones.java)
-now returns a pending supported preparation future after FULL completion. It
-validates only at `ServerTickEvent.Post` when the native server tick count is
-strictly greater than the enqueue tick. A warm valid request incurs the same
-single-tick boundary; a stopped server or a rolled-back clock refuses.
+keeps warm valid requests on the original preparation path. Only an intact
+physical pair at the recorded site, with at least one uninitialized provider
+view, may wait for the next native level tick. An already-valid foreign UUID,
+missing block, wrong half or changed site is refused immediately. The adapter
+never reads private UUID fields or uses raw NBT to replace native identity.
 
-The temporary queue has a hard limit of 256 entries and one entry per original
-`ServerPlayer` identity. It rejects a stale actor/current-player-list binding
-before enqueueing, retains the exact original world, player and stone IDs, and
-rechecks those identities and every existing `reason(context,true)` guard after
-the wait. Logout and both normal stopping and final stopped events complete
-pending work with a refusal. An unexpected validation exception remains an
-exceptional provider future, preserving the native failure-reporting path.
+The supported preparation future resumes once at `LevelTickEvent.Post` in a
+later server tick. This bound excludes same-event reentrancy even if another
+post-tick listener initiated the request. There is no polling, retry, timeout
+extension, chunk request or ticket. If original initialization still has not
+established both matching native identities after that pass, the request
+refuses. The original two block-entity objects and exact block states must
+remain in place throughout the wait.
 
-The queue has no saved data and creates no owner, registry, teleport, chunk
-request, chunk ticket, balance or payment. It never calls `onLoad`, initializes
-a Waystone, changes an activation or substitutes an arrival coordinate. The
-provider retains its existing FULL futures, tickets, destination selection and
-requirement consumption. The final `Entity.Pre` guard remains unchanged,
-including direct/forced travel, exact player identity, native Gate/trial/combat
-state, permissions, physical pair and safe-landing checks.
+The temporary queue admits at most one request per original connected
+`ServerPlayer`. Before admission and again after the native pass, the adapter
+checks the original actor object and level, source and target UUIDs, native
+registry and physical site, player-list binding, discovery, source reach,
+permissions, native Gate/trial/combat/current-action state, and the provider's
+safe landing. Native requirement consumption occurs only after that complete
+revalidation. The final `Entity.Pre` guard remains unchanged.
 
-## Verification still required on the integrated source
+Completed work leaves the queue before its future completes. Logout, normal
+stopping and final stopped events remove only their owning player/server and
+complete pending work with refusal. A second request cannot displace a pending
+request. Unexpected validation exceptions remain exceptional futures.
+The queue has no saved data and creates no owner, registry, teleport, balance
+or payment. It never invokes `onLoad`, initializes a Waystone, changes an
+activation, rewrites native coordinates or substitutes an arrival.
 
-This correction adds two cases to the original 68, preserving all 68
-original entries and adding:
+## Native regression coverage
 
-- `nativeColdDestinationWaitsForOriginalBlockEntityInitializationBeforeConsumption`:
-  save both actual target block entities, reconstruct them with native
-  `BlockEntity.loadStatic`/`Level.setBlockEntity`, assert that their native API
-  identities are not initialized yet, and call the real asynchronous travel
-  API. Before a later tick, require no completed teleport or consumption. Let
-  the real server initialize both halves, then require one native requirement
-  consumption, the original player at the original destination, unchanged XP,
-  the original two UUIDs and retained activation.
-- `nativeColdDestinationRemovalStillRefusesBeforeRequirementsConsume`: use the
-  same uninitialized native reload, start the real preparation, and remove the
-  upper target block during the wait. Require terminal refusal, no movement and
-  zero consumption. The wait grants no exception for a damaged destination.
+The complete native inventory now contains 74 cases: all 68 prior entries,
+the two versioned cold-load cases introduced in `3366f85cb` below, and four
+[Alpha service and transport-policy components](transport-policy-native-coverage.md).
 
-The existing late-trial and departed-source cases remain required. Direct
-Java 21 compilation of the changed adapter, holder and runner, eight strict
-reader tests, and inventory consistency checks passed during preparation.
-These checks are not execution of the new native cases. The complete integrated
-native inventory and a new exact-source rendered save/reopen journey must pass
-before this failure can be considered resolved. The original failed run stays
-failed, and no release approval is implied.
+- `nativeColdDestinationWaitsForOriginalBlockEntityInitializationBeforeConsumption`
+  restores both real block entities through the native codecs and queues their
+  original load callbacks. It requires pending travel with no movement or
+  consumption, then later actual arrival, one native requirement consumption,
+  unchanged XP, unchanged UUIDs and retained activation.
+- `nativeColdDestinationRemovalStillRefusesBeforeRequirementsConsume` starts
+  the same native cold request and removes its upper physical block. It
+  requires terminal refusal, no movement and zero consumption.
+
+The original successful travel case is also stronger: a declared HIGH-priority
+fixture preparation task restores the original target block entities
+immediately after the provider's actual FULL futures and before the adapter's
+preparation task. This makes the precise uninitialized-view window unavoidable
+regardless of how quickly the fixture terrain was already loaded. It verifies
+both original serialized UUIDs and invalid pre-onLoad native views; it never
+manually calls `onLoad`. The actual level performs those callbacks. The case
+then requires the original player's movement, one native requirement
+consumption, unchanged XP/Hunter progression/mana, retained activations and the
+original native anchor.
+
+The existing late-trial and departed-source methods now exercise that same
+cold wait. The latter retains its source-movement assertion and also tests
+changed source UUID, target UUID, target site, target block property, replaced
+target block entities, a distinct same-profile actor object, and removed
+actor. Mutations occur while the actual provider future is pending. Site
+mutation occurs after native onLoad, before the LOWEST guard, because native
+onLoad may legitimately restore its own recorded coordinate. Refusals must
+preserve original position apart from declared source movement, XP,
+discoveries and zero requirement consumption. Mutation errors are reported
+through the GameTest sequence rather than thrown into the level event loop.
+
+The adapter, holder and native runner compiled under Java 21 together with the
+integrated player-profile and city-life fixture helpers against 176 actual
+mapped runtime/classpath entries. All 14 strict native evidence-reader tests
+passed. That cold-load candidate's versioned inventory and runner declared the
+same 70 methods in the same order; each method existed, with no duplicate cases.
+The subsequent four policy cases extend the current required inventory to 74.
+
+These are declared component fixtures. Compilation and reader checks do not
+execute the native cases. The fresh integrated 74-case native run and rendered
+same-world save/reopen journey must still pass. The original failed receipts
+remain failed and do not qualify the new source or a release.

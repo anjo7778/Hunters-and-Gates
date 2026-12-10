@@ -1,10 +1,10 @@
 # Alpha service and transport-policy native coverage
 
 This is an executable component specification, **not an executed native result**.
-The four cases in `Alpha1TransportPolicyGameTests` supplement the unchanged original
-68 cases and two native Waystone cold-load cases. The runner and exact versioned
-inventory require all **74**; no case,
-failure, timeout, batch hook or historical full-runtime requirement is removed.
+The four cases in `Alpha1TransportPolicyGameTests` supplement the unchanged
+original 68 cases and two native Waystone cold-load cases. The runner and exact
+versioned inventory require all **74**; no case, failure, timeout, batch hook or
+historical full-runtime requirement is removed.
 
 The review of source `1a4731c47e7a2a53da4f263cee2190c49198c45d` identified three
 enabled Alpha boundaries not asserted by its 68 selected cases or its rendered
@@ -56,9 +56,11 @@ a passing result establishes the tested custody boundary only.
 
 Cleanup restores the previous native Society-services owner and infrastructure
 map, removes the fixture actors, and restores every changed block and original
-block-entity data on pass, failure or timeout. The existing 16 arena and 40
-city-life preparation columns are unchanged. These additions introduce no
-vehicle bodies, freight process, municipal simulation or new native runtime.
+block-entity data on pass, failure or timeout. The existing 16 arena and 49
+city-life support columns (40 footprint plus 9 neighbor columns) are unchanged:
+65 distinct columns share the original single six-minute preparation deadline.
+These additions introduce no vehicle bodies, freight process, municipal
+simulation or new native runtime.
 
 Direct Java compilation and evidence-reader tests cannot qualify these cases.
 All four require exact-source native execution with the original terminal XML

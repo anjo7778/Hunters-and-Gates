@@ -56,7 +56,7 @@ public final class TestHunters implements AutoCloseable {
     }
 
     private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level,
-                        boolean opposing, GameProfile profile) {
+            boolean opposing, GameProfile profile) {
         opposingLogin=opposing;
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
@@ -86,11 +86,12 @@ public final class TestHunters implements AutoCloseable {
         return new TestHunters(helper);
     }
 
-    /** Controlled persistence component for the same authenticated player identity.
-     * Vanilla Player.readAdditionalSaveData restores the GameProfile UUID, so a
-     * different random profile is not a save-reopen fixture for the original owner.
-     * This does not register another login or grant any native character state. */
-    static TestHunters unawakenedForProfile(GameTestHelper helper, GameProfile profile) {
+    /** A distinct unregistered player object with the same authenticated profile.
+     * Native Player.readAdditionalSaveData deliberately restores its GameProfile
+     * UUID after reading entity NBT; loading one account's save into another
+     * account cannot establish same-player persistence. No native gameplay data
+     * is supplied here, and this is not a login or whole-process reopen. */
+    static TestHunters reopenIdentity(GameTestHelper helper, GameProfile profile) {
         return new TestHunters(helper, helper.getLevel(), false, profile);
     }
 

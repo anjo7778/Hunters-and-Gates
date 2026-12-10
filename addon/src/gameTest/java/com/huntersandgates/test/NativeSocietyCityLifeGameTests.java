@@ -26,8 +26,10 @@ import com.huntersandgates.transport.service.TransportState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,6 +45,7 @@ import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -1258,24 +1261,47 @@ public final class NativeSocietyCityLifeGameTests {
         var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
     }
 
+    /** Original fixture geometry, shared with the normal-world runner's bounded terrain preparation. */
+    static List<InfrastructurePlan.Facility> fixtureFacilities(BlockPos origin,FacilityKind...additional){
+        int x=100_000+Math.floorMod(origin.getX(),1_000)*512;
+        int z=100_000+Math.floorMod(origin.getZ(),1_000)*512;
+        var all=new ArrayList<>(List.of(
+                fixtureFacility(FacilityKind.PENTHOUSE,x,z),fixtureFacility(FacilityKind.TRAINING_CENTER,x+64,z),
+                fixtureFacility(FacilityKind.WORKSHOP,x+144,z),fixtureFacility(FacilityKind.HOTEL,x+208,z),
+                fixtureFacility(FacilityKind.SHOP,x+256,z),fixtureFacility(FacilityKind.HOSPITAL,x+304,z),
+                fixtureFacility(FacilityKind.APARTMENT,x+368,z),fixtureFacility(FacilityKind.POLICE,x+416,z),
+                fixtureFacility(FacilityKind.SCHOOL,x+464,z)));
+        for(int index=0;index<additional.length;index++)all.add(fixtureFacility(additional[index],x+544+index*128,z));
+        return List.copyOf(all);
+    }
+
+    static Set<ChunkPos> fixtureSupportColumns(BlockPos origin){
+        var columns=new LinkedHashSet<ChunkPos>();
+        for(var facility:fixtureFacilities(origin)){
+            var footprint=facility.footprint();
+            for(int cx=Math.floorDiv(footprint.minX(),16);cx<=Math.floorDiv(footprint.maxX(),16);cx++)
+                for(int cz=Math.floorDiv(footprint.minZ(),16);cz<=Math.floorDiv(footprint.maxZ(),16);cz++)
+                    columns.add(new ChunkPos(cx,cz));
+            // The original flags=3 entry writes synchronously read their six
+            // neighbors during native shape updates. North-facing entries lie
+            // on a chunk edge; footprint-only preparation misses those columns.
+            var entry=facility.entrance();
+            for(var changed:List.of(entry.below(),entry,entry.above()))
+                for(var direction:Direction.values())columns.add(new ChunkPos(changed.relative(direction)));
+        }
+        return Set.copyOf(columns);
+    }
+
+    private static InfrastructurePlan.Facility fixtureFacility(FacilityKind kind,int x,int z){
+        var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
+        return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));
+    }
+
     static final class Fixture implements AutoCloseable{
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
-        /** Pure original geometry, shared with normal-world preparation before any live owner is replaced. */
-        static List<InfrastructurePlan.Facility> facilitiesAt(BlockPos origin,FacilityKind...additional){
-            int x=100_000+Math.floorMod(origin.getX(),1_000)*512;
-            int z=100_000+Math.floorMod(origin.getZ(),1_000)*512;
-            List<InfrastructurePlan.Facility> all=new ArrayList<>(List.of(
-                    facility(FacilityKind.PENTHOUSE,x,z),facility(FacilityKind.TRAINING_CENTER,x+64,z),
-                    facility(FacilityKind.WORKSHOP,x+144,z),facility(FacilityKind.HOTEL,x+208,z),
-                    facility(FacilityKind.SHOP,x+256,z),facility(FacilityKind.HOSPITAL,x+304,z),
-                    facility(FacilityKind.APARTMENT,x+368,z),facility(FacilityKind.POLICE,x+416,z),
-                    facility(FacilityKind.SCHOOL,x+464,z)));
-            for(int index=0;index<additional.length;index++)all.add(facility(additional[index],x+544+index*128,z));
-            return List.copyOf(all);
-        }
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
@@ -1283,7 +1309,7 @@ public final class NativeSocietyCityLifeGameTests {
             state=SocietyServices.state(level.getServer()).cityLife();
             var field=InfrastructureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);active=(Map<ServerLevel,InfrastructureSavedData>)field.get(null);oldInfrastructure=active.remove(level);
             if(!facilities)return;
-            var all=facilitiesAt(helper.absolutePos(BlockPos.ZERO),additional);
+            var all=fixtureFacilities(helper.absolutePos(BlockPos.ZERO),additional);
             home=all.get(0);training=all.get(1);workshop=all.get(2);hotel=all.get(3);shop=all.get(4);
             hospital=all.get(5);apartment=all.get(6);police=all.get(7);school=all.get(8);
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
@@ -1299,8 +1325,6 @@ public final class NativeSocietyCityLifeGameTests {
             }
             active.put(level,checkpoint);
         }
-        private static InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
-            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

@@ -14,6 +14,12 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "addon/src/alpha1Test/resources/alpha1-native-inventory.json"
 PROFILE = "alpha1-awakening-v1"
+PREPARATION_DEADLINE_MS = 360_000
+PREPARATION_FIELDS = frozenset({
+    "columns", "requested", "ready", "pending", "real_ticks", "elapsed_ms", "retained_tickets",
+    "runner_started", "arena_columns", "citylife_support_columns", "deadline_ms", "deadline_scope",
+    "requests_per_tick_limit", "pending_limit",
+})
 
 
 def require(condition: bool, reason: str) -> None:
@@ -32,6 +38,41 @@ def document(path: Path) -> dict:
 def digest(path: Path) -> dict:
     raw = path.read_bytes()
     return {"file": path.name, "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def preparation(summary: dict) -> dict:
+    observed = summary.get("preparation")
+    require(isinstance(observed, dict) and set(observed) == PREPARATION_FIELDS,
+            "Complete original terrain preparation and its exact total bound are required")
+    fixed = {"columns": 65, "requested": 65, "ready": 65, "pending": 0, "retained_tickets": 0,
+             "arena_columns": 16, "citylife_support_columns": 49, "deadline_ms": PREPARATION_DEADLINE_MS,
+             "requests_per_tick_limit": 2, "pending_limit": 4}
+    for key, expected in fixed.items():
+        require(type(observed[key]) is int and observed[key] == expected,
+                "Native preparation must retain its completed original bound: " + key)
+    require(observed["runner_started"] is True
+            and observed["deadline_scope"] == "entire_preparation_before_first_case",
+            "Native cases must follow completed preparation within one total deadline")
+    elapsed, ticks = observed["elapsed_ms"], observed["real_ticks"]
+    require(type(elapsed) is int and 0 < elapsed < PREPARATION_DEADLINE_MS,
+            "Original preparation must finish strictly within its six-minute total deadline")
+    # Sixty-five requests need at least 33 ticks at two per tick. Their final
+    # futures can first be observed at the beginning of the following tick.
+    require(type(ticks) is int and 34 <= ticks <= 2_147_483_647,
+            "Original preparation lacks enough genuine ticks for its bounded requests")
+    support = summary.get("citylife_support")
+    require(isinstance(support, dict) and set(support) == {"owner", "fixture_origin", "columns"}
+            and support["owner"] == "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
+            "Original city-life fixture owner is required")
+    origin, columns = support["fixture_origin"], support["columns"]
+    require(isinstance(origin, list) and len(origin) == 3 and all(type(value) is int for value in origin)
+            and origin == [16384, 199, 16384], "Original city-life fixture origin changed")
+    require(isinstance(columns, list) and len(columns) == 49
+            and all(isinstance(pair, list) and len(pair) == 2 and all(type(value) is int for value in pair)
+                    for pair in columns)
+            and len({tuple(pair) for pair in columns}) == 49,
+            "Every original city-life support column must be recorded once")
+    return dict(observed)
 
 
 def verify(directory: Path, source: str, inventory_path: Path = INVENTORY) -> dict:
@@ -63,6 +104,7 @@ def verify(directory: Path, source: str, inventory_path: Path = INVENTORY) -> di
     require(summary.get("expected_count") == len(names) and summary.get("batches") == len(names)
             and summary.get("finished_batches") == len(names), "Every original native batch must complete")
     require(not summary.get("failure"), "The native runner recorded an inventory or batch failure")
+    prepared = preparation(summary)
     require(isinstance(summary.get("pid"), int) and summary["pid"] > 0, "Missing original native process identity")
     start = datetime.fromisoformat(summary["started_utc"].replace("Z", "+00:00"))
     end = datetime.fromisoformat(summary["updated_utc"].replace("Z", "+00:00"))
@@ -109,6 +151,7 @@ def verify(directory: Path, source: str, inventory_path: Path = INVENTORY) -> di
     return {
         "schema": 1, "status": "passed", "qualification": False, "profile": PROFILE,
         "source_commit": source, "run": run, "original_cases": len(names),
+        "preparation": prepared,
         "scope": "Native component fixtures only; natural survival, process reopen, rendered and Windows acceptance remain separate",
         "original_evidence": [digest(path) for path in (summary_path, report_path, runtime_path, marker, inventory_path)],
     }

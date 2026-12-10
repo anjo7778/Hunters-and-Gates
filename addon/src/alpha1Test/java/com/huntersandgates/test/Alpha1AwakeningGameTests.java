@@ -116,18 +116,19 @@ public final class Alpha1AwakeningGameTests {
 
             // Exact native player serialization proves only this persistence component,
             // never a client disconnect or a whole-process reopen.
-            try (var restored = TestHunters.unawakenedForProfile(helper, player.getGameProfile())) {
+            try (var restored = TestHunters.reopenIdentity(helper, player.getGameProfile())) {
                 var saved = player.saveWithoutId(new CompoundTag());
                 restored.player.load(saved);
                 var restoredProof = PlayerProof.capture(restored);
-                helper.assertTrue(restored.player.getUUID().equals(player.getUUID()),
-                        "Native player save/load retains the same authenticated GameProfile UUID");
+                helper.assertTrue(restored.player != player && restored.player.getUUID().equals(player.getUUID())
+                                && restored.player.getGameProfile().equals(player.getGameProfile()),
+                        "Native save/load restores a distinct player object with the original authenticated identity");
                 helper.assertTrue(evaluation(restored.player).equals(evaluation(player)),
-                        "Native player save/load retains the exact evaluation and initial reward marker");
+                        "Native player save/load retains the exact evaluator record and reward marker");
                 helper.assertTrue(restoredProof.inventory().equals(PlayerProof.capture(fixture.hunter).inventory()),
-                        "Native player save/load retains every original inventory item");
+                        "Native player save/load retains every original item, count and data component");
                 helper.assertTrue(restored.state().Classes == selectedClass && restored.state().HunterRank == selectedRank,
-                        "Native player save/load retains the actual selected class and rank");
+                        "Native player save/load retains the actual native evaluated class and rank");
                 HunterEvaluationManager.handleAction(restored.player, token, Action.ACCEPT_RESULT);
                 restoredProof.assertUnchanged(helper, restored, "Stale acceptance after native player save/load");
             }

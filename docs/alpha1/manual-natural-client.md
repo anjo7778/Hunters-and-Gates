@@ -1,8 +1,8 @@
 # Manual Alpha 1 client and passive journey observation
 
 `runAlpha1NaturalClient` opens a development client at the normal title screen.
-It loads the reviewed reduced Alpha dependencies, production Alpha profile and
-original generated resource packs, plus the passive
+It loads the reviewed reduced Alpha dependencies and production Alpha profile,
+makes the optional generated resource-pack ZIPs available, and enables the passive
 `Alpha1NaturalJourneyObservation` from the client test source set. It does not
 create or select a world, press a control, start a fixture/watchdog, relocate a
 player, grant resources or change progression.
@@ -63,6 +63,26 @@ development runtime uses the requested heap (4 GiB above) and a two-processor
 JVM cap; record those conditions rather than treating its performance as a
 measurement of the packaged Windows client.
 
+### Optional art packs
+
+None of the copied ZIPs is required for the baseline natural-survival test.
+They start **disabled** because the manual launcher does not create or alter
+the native resource-pack selection. Keep them disabled for the baseline run.
+The automatic Alpha rendered component likewise copies these files without
+activating them; the separate historical artwork fixture owns activation tests.
+
+For a deliberately separate visual variant, use **Options → Resource Packs**
+to enable the chosen ZIPs and wait for the native resource reload to finish.
+The available names are `HG-City-Architecture.zip`, `HG-City-Roads.zip`,
+`HG-Dungeon-Environments.zip`, `HG-SLR-Skill-Art.zip`,
+`HG-Forgeworks-Materials.zip`, `HG-EpicFight-Skill-Art.zip`,
+`HG-WoM-Skill-Art.zip` and `HG-HunterSociety-Office-Materials.zip`.
+Record the selected names and their visible priority order, capture the
+selection screen, and retain the corresponding `resourcePacks` entry in
+`options.txt` with that variant's evidence. The launcher preserves native
+options on resume. A passive state trace does not attest which textures were
+active; neither copying ZIPs nor this manual variant certifies visual acceptance.
+
 ## Deliberate whole-process resume
 
 Use **Save and Quit to Title**, then **Quit Game**, and wait for Gradle to return.
@@ -90,10 +110,10 @@ packs, allowing native TOML comments/default expansion and the original
 Lightman's Currency text parser's permitted expansion. It performs no writes
 to the retained directory. Changed reviewed policy, missing or changed inputs,
 linked saves, an unmarked folder, or an arbitrary path fail before launch.
-The retained `mods` directory must be absent or empty: this development launcher
-already supplies the reviewed dependencies through its classpath, and the
-native loader could otherwise discover additional JARs there. Refusal leaves
-all retained files unchanged.
+It also rejects additional regular `.jar` files (case-insensitive suffix) in
+the session's `mods` directory, matching the pinned native loader's actual
+additional-mod discovery. The development dependencies already come from the
+verified Gradle runtime; a second copy there would also be refused.
 The task never repairs an old session into compliance or adopts a Studio or
 managed launcher directory.
 

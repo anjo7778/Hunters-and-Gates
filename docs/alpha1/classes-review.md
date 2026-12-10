@@ -101,7 +101,14 @@ The implementation was inspected against `SLR1.3.3.jar`, SHA-256
 - Native `CartenonTempleManager.resolveAwakeningChoice(true)` grants that System
   eligibility. The ordinary Cartenon offer is based on 1–3 distinct eligible
   dungeon boss clears, determined by the player's stable native UUID. Eligible
-  dungeon paths are D, C, B, A, S and Snow; E does not qualify this offer.
+  dimension paths are `dungeon_dimension_d`, `_c`, `_b`, `_a`, `_s` and `_snow`;
+  the guard does not test a Gate's displayed rank. The pinned
+  `DatapackDungeonGateHandler.destinationFor` maps both E and D datapack Gates
+  to `dungeon_dimension_d`, so an eligible E datapack boss clear can contribute.
+  Original boss-credit, active-participant and distinct-clear requirements still
+  apply; this does not qualify every E-labelled Gate. The
+  [native route owner review](natural-route-owner-review.md) records those
+  boundaries and the ordinary D team-entry route.
 - Native Job Change defaults are level **40** and **50** advancement points.
   Unlock requires the native System, level threshold, no existing job, the
   original quest state and the Overworld. The original Igris attempt and native

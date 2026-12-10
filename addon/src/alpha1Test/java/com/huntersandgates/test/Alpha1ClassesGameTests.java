@@ -9,6 +9,7 @@ import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monarch.MonarchNativeAccess;
 import com.huntersandgates.monarch.MonarchRoster;
 import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.power.PowerAbilities;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.release.Alpha1Profile;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -110,7 +111,7 @@ public final class Alpha1ClassesGameTests {
         for (var vessel : VesselRegistry.all()) {
             if (HunterAdvancements.permitsNewVessel(vessel)) continue;
             try (var original = TestHunters.awakened(helper);
-                    var restored = TestHunters.unawakenedForProfile(helper, original.player.getGameProfile())) {
+                    var restored = TestHunters.reopenIdentity(helper, original.player.getGameProfile())) {
                 var claims = VesselClaimSavedData.get(helper.getLevel().getServer().overworld());
                 UUID owner = original.player.getUUID();
                 try {
@@ -121,6 +122,7 @@ public final class Alpha1ClassesGameTests {
                     state.prevLevel = state.Level;
                     state.Xp = 37;
                     state.golds = 113;
+                    state.MP = 17;
                     state.JOB = vessel.hasLegacyJobId() ? vessel.legacyJobId() : VesselRegistry.CUSTOM_VESSEL_LEGACY_MIRROR;
                     state.vesselType = vessel.kind().legacyType();
                     state.vesselIdentity = VesselRegistry.storedIdentity(vessel);
@@ -133,10 +135,9 @@ public final class Alpha1ClassesGameTests {
                     var saved = Snapshot.capture(original);
                     restored.player.load(original.player.saveWithoutId(new CompoundTag()));
                     saved.assertUnchanged(helper, restored, "Actual historical player NBT restoration for " + vessel.id());
-                    helper.assertTrue(restored.player.getUUID().equals(owner),
-                            "Actual player NBT restore retains its original authenticated owner: " + vessel.id());
-                    helper.assertTrue(VesselRegistry.of(restored.player).filter(v -> v.id().equals(vessel.id())).isPresent(),
-                            "Actual player NBT restore retains the historical native Vessel: " + vessel.id());
+                    helper.assertTrue(restored.player.getUUID().equals(owner)
+                                    && VesselRegistry.of(restored.player).filter(v -> v.id().equals(vessel.id())).isPresent(),
+                            "Actual player NBT restore retains the historical native identity: " + vessel.id());
                     var before = Snapshot.capture(restored);
                     helper.assertTrue(HunterAdvancements.permitsAssignment(restored.player, vessel),
                             "The release policy permits recovery of the same persisted earned identity: " + vessel.id());
@@ -274,34 +275,51 @@ public final class Alpha1ClassesGameTests {
         return vessel.hasLegacyJobId() ? VesselManager.definitionForJob(vessel.legacyJobId()).key() : "vessel:" + vessel.id();
     }
 
-    /** Complete this declared historical save through the same native entitlement owner used by login.
-     * Setting JOB alone leaves Plist="." and is not an already reconciled historical character.
-     * Only the native learned list and its synchronization marker may change during this setup;
-     * the complete canonical snapshot, including both fields, is immutable after save/load. */
+    /** Legacy native assignment reconciles the earned kit before saving an initialized character.
+     * The declared identity above needs that original owner before its save/preservation baseline;
+     * an empty Plist is not a fully initialized level-100 historical Vessel. */
     private static void prepareHistoricalEntitlements(GameTestHelper helper, TestHunters fixture, Vessel vessel) {
+        String ordinarySkill = PowerAbilities.byId("super_strength_1").name();
+        NativeHunterAccess.learn(fixture.player, ordinarySkill);
+        helper.assertTrue(NativeHunterAccess.hasLearned(fixture.player, ordinarySkill)
+                        && NativeHunterAccess.equip(fixture.player, ordinarySkill, 16),
+                "Declared historical save carries a real learned and equipped ordinary Fighter skill");
+        var learnedBefore = List.copyOf(NativeHunterAccess.learned(fixture.player));
         var declared = Snapshot.capture(fixture);
         var player = fixture.player;
         int experienceLevel = player.experienceLevel, totalExperience = player.totalExperience;
         float experienceProgress = player.experienceProgress, health = player.getHealth();
         int food = player.getFoodData().getFoodLevel();
         float saturation = player.getFoodData().getSaturationLevel();
-        VesselProgressionManager.reconcileEntitlements(player);
 
-        var expectedState = declared.nativeState.copy();
-        expectedState.putString("Plist", fixture.state().Plist);
-        var expectedPersistent = declared.persistent.copy();
-        expectedPersistent.putInt("sololeveling:last_synced_job_skills", (int) fixture.state().JOB);
-        new Snapshot(expectedState, expectedPersistent, declared.claims, declared.inventory,
+        VesselProgressionManager.reconcileEntitlements(fixture.player);
+        helper.assertTrue(NativeHunterAccess.learned(fixture.player).containsAll(learnedBefore)
+                        && ordinarySkill.equals(NativeHunterAccess.equipped(fixture.player, 16)),
+                "Native entitlement initialization retains every prior learned skill and its occupied slot: " + vessel.id());
+        if (vessel.id().equals(VesselRegistry.id("christopher_reed"))) {
+            var earned = VesselProgressionManager.unlockedSkills(fixture.player, vessel.legacyJobId());
+            helper.assertTrue(earned.equals(List.of("Fire Charge", "Meteor Rain", "Fireflies"))
+                            && NativeHunterAccess.learned(fixture.player).containsAll(earned),
+                    "The original native level-100 Christopher Reed kit is present before saving");
+        }
+
+        // Only this explicit pre-save entitlement setup may populate the native skill list
+        // and its own sync marker. Every other original field must already be unchanged.
+        var initializedState = declared.nativeState.copy();
+        initializedState.putString("Plist", fixture.state().Plist);
+        var initializedPersistent = declared.persistent.copy();
+        initializedPersistent.putInt("sololeveling:last_synced_job_skills", (int) fixture.state().JOB);
+        new Snapshot(initializedState, initializedPersistent, declared.claims, declared.inventory,
                 declared.familyPresent, declared.family, declared.progressionPresent, declared.progression)
-                .assertUnchanged(helper, fixture, "Native historical entitlement setup for " + vessel.id());
+                .assertUnchanged(helper, fixture, "Native historical entitlement initialization for " + vessel.id());
         helper.assertTrue(player.experienceLevel == experienceLevel && player.totalExperience == totalExperience
                         && player.experienceProgress == experienceProgress && player.getHealth() == health
                         && player.getFoodData().getFoodLevel() == food && player.getFoodData().getSaturationLevel() == saturation,
-                "Native entitlement setup preserves vanilla XP, health and food without refills: " + vessel.id());
+                "Native entitlement initialization preserves vanilla XP, health and food without refills: " + vessel.id());
 
         var canonical = Snapshot.capture(fixture);
-        VesselProgressionManager.reconcileEntitlements(player);
-        canonical.assertUnchanged(helper, fixture, "Repeated native historical entitlement setup for " + vessel.id());
+        VesselProgressionManager.reconcileEntitlements(fixture.player);
+        canonical.assertUnchanged(helper, fixture, "Repeated native historical entitlement reconciliation for " + vessel.id());
     }
 
     private record Snapshot(CompoundTag nativeState, CompoundTag persistent, CompoundTag claims,
@@ -316,16 +334,20 @@ public final class Alpha1ClassesGameTests {
                     player.hasData(PowerProfiles.PROGRESSION) ? player.getData(PowerProfiles.PROGRESSION).copy() : new CompoundTag());
         }
         void assertUnchanged(GameTestHelper helper, TestHunters fixture, String operation) {
-            var actual = capture(fixture);
-            NativeStateAssertions.exactCompound(helper, nativeState, actual.nativeState, operation + " native capability");
-            NativeStateAssertions.exactCompound(helper, persistent, actual.persistent, operation + " native persistence");
-            NativeStateAssertions.exactCompound(helper, claims, actual.claims, operation + " complete claim ledger");
-            helper.assertTrue(inventory.equals(actual.inventory), operation + " preserves every inventory item and native component");
-            helper.assertTrue(familyPresent == actual.familyPresent && family.equals(actual.family),
-                    operation + " preserves the exact legacy family and attachment presence");
-            helper.assertTrue(progressionPresent == actual.progressionPresent,
-                    operation + " preserves the legacy progression attachment presence");
-            NativeStateAssertions.exactCompound(helper, progression, actual.progression, operation + " legacy progression");
+            var after = capture(fixture);
+            helper.assertTrue(equals(after), operation + " preserves the complete native capability, claim ledger, inventory and legacy progression"
+                    + "; changed native keys=" + changedKeys(nativeState, after.nativeState)
+                    + "; changed persistent keys=" + changedKeys(persistent, after.persistent)
+                    + "; changed claim keys=" + changedKeys(claims, after.claims)
+                    + "; inventory changed=" + !inventory.equals(after.inventory)
+                    + "; family changed=" + (familyPresent != after.familyPresent || !family.equals(after.family))
+                    + "; progression changed=" + (progressionPresent != after.progressionPresent || !progression.equals(after.progression)));
         }
+    }
+
+    private static List<String> changedKeys(CompoundTag before, CompoundTag after) {
+        var keys = new java.util.TreeSet<>(before.getAllKeys());
+        keys.addAll(after.getAllKeys());
+        return keys.stream().filter(key -> !java.util.Objects.equals(before.get(key), after.get(key))).limit(24).toList();
     }
 }

@@ -1707,7 +1707,7 @@ def prepareAlpha1ClientEnvironment = tasks.register('prepareAlpha1ClientEnvironm
             }
         }
         new File(directory, 'options.txt').text =
-                'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:4\n' +
+                'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\n' +
                 'maxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
     }
 }

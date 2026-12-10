@@ -34,6 +34,13 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
             "selected": [{**self.case, "template": "huntersgates:formation_arena", "timeout_ticks": 100}],
             "outcomes": [{"name": "actualcase", "required": True, "started": True, "done": True,
                           "passed": True, "failed": False, "runtime_ms": 1}],
+            "preparation": {"columns": 65, "requested": 65, "ready": 65, "pending": 0, "real_ticks": 100,
+                            "elapsed_ms": 5_000, "retained_tickets": 0, "runner_started": True,
+                            "arena_columns": 16, "citylife_support_columns": 49, "deadline_ms": 360_000,
+                            "deadline_scope": "entire_preparation_before_first_case",
+                            "requests_per_tick_limit": 2, "pending_limit": 4},
+            "citylife_support": {"owner": "com.huntersandgates.test.NativeSocietyCityLifeGameTests",
+                                 "fixture_origin": [16384, 199, 16384], "columns": self.support_columns()},
         }
         pins = alpha1_profile.runtime_pins(reader.ROOT)
         self.runtime = {"profile": reader.PROFILE, "source_commit": self.source,
@@ -48,6 +55,17 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
     def write(path, value):
         path.write_text(json.dumps(value), encoding="utf-8")
 
+    @staticmethod
+    def support_columns():
+        # Reviewed native nine-facility footprint plus the actual entry neighbors.
+        footprints = ((18538, 18539, 18539), (18542, 18544, 18540), (18547, 18548, 18539),
+                      (18551, 18552, 18539), (18554, 18554, 18538), (18557, 18558, 18540),
+                      (18561, 18562, 18539), (18564, 18565, 18539), (18567, 18568, 18539))
+        columns = {(x, z) for left, right, far in footprints
+                   for x in range(left, right + 1) for z in range(18538, far + 1)}
+        columns.update((x, 18537) for x in (18538, 18543, 18547, 18551, 18554, 18557, 18561, 18564, 18567))
+        return [list(pair) for pair in sorted(columns)]
+
     def save(self):
         self.write(self.directory / "alpha1-native-summary.json", self.summary)
 
@@ -59,6 +77,64 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
         self.assertFalse(result["qualification"])
         self.assertEqual(result["original_cases"], 1)
         self.assertEqual(len(result["original_evidence"]), 5)
+        self.assertEqual(result["preparation"], self.summary["preparation"])
+
+    def test_missing_partial_or_unknown_preparation_proof_is_rejected(self):
+        original = deepcopy(self.summary)
+        for value in (None, {}, {key: value for key, value in original["preparation"].items() if key != "deadline_ms"},
+                      {**original["preparation"], "second_stage_deadline_ms": 360_000}):
+            with self.subTest(value=value):
+                self.summary = deepcopy(original); self.summary["preparation"] = value; self.save()
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_passed_label_cannot_hide_unprepared_columns_pending_futures_or_tickets(self):
+        original = deepcopy(self.summary)
+        for key, value in (("columns", 56), ("ready", 16), ("requested", 20), ("pending", 4),
+                           ("arena_columns", 15), ("citylife_support_columns", 40), ("retained_tickets", 1),
+                           ("runner_started", False), ("runner_started", 1), ("pending", False)):
+            with self.subTest(key=key, value=value):
+                self.summary = deepcopy(original); self.summary["preparation"][key] = value; self.save()
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_only_one_fixed_finite_six_minute_total_preparation_bound_is_admitted(self):
+        original = deepcopy(self.summary)
+        for key, value in (("deadline_ms", 180_000), ("deadline_ms", 720_000), ("deadline_ms", 0),
+                           ("deadline_ms", 360_000.0), ("deadline_ms", float("inf")),
+                           ("deadline_scope", "per_stage"), ("deadline_scope", "per_tick"),
+                           ("elapsed_ms", -1), ("elapsed_ms", 0), ("elapsed_ms", 360_000), ("elapsed_ms", 720_000),
+                           ("elapsed_ms", float("nan")), ("elapsed_ms", float("inf")),
+                           ("elapsed_ms", 1.0), ("elapsed_ms", True)):
+            with self.subTest(key=key, value=value):
+                self.summary = deepcopy(original); self.summary["preparation"][key] = value; self.save()
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_preparation_request_limits_and_real_ticks_are_not_relaxed(self):
+        original = deepcopy(self.summary)
+        for key, value in (("requests_per_tick_limit", 3), ("requests_per_tick_limit", 1),
+                           ("pending_limit", 5), ("pending_limit", 4.0), ("real_ticks", 0),
+                           ("real_ticks", 33), ("real_ticks", True), ("real_ticks", 34.0)):
+            with self.subTest(key=key, value=value):
+                self.summary = deepcopy(original); self.summary["preparation"][key] = value; self.save()
+                with self.assertRaises(ValueError): self.verify()
+
+    def test_success_may_complete_within_the_extended_total_bound(self):
+        self.summary["preparation"].update(elapsed_ms=359_999, real_ticks=7_200)
+        self.save()
+        self.assertFalse(self.verify()["qualification"])
+
+    def test_original_citylife_owner_origin_and_each_support_column_are_required(self):
+        original = deepcopy(self.summary)
+        support = original["citylife_support"]
+        mutations = (None, {**support, "owner": "other.NativeFixture"},
+                     {**support, "fixture_origin": [16384, 200, 16384]},
+                     {**support, "fixture_origin": [16384, 199.0, 16384]},
+                     {**support, "columns": support["columns"][:-1]},
+                     {**support, "columns": support["columns"][:-1] + [support["columns"][0]]},
+                     {**support, "columns": [[18538, True]] + support["columns"][1:]})
+        for index, value in enumerate(mutations):
+            with self.subTest(index=index):
+                self.summary = deepcopy(original); self.summary["citylife_support"] = value; self.save()
+                with self.assertRaises(ValueError): self.verify()
 
     def test_missing_or_repeated_original_xml_case_is_rejected(self):
         for body in ("", '<testcase name="actualcase"/><testcase name="actualcase"/>', '<testcase name="foreign"/>'):

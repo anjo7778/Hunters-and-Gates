@@ -71,7 +71,6 @@ class NaturalClientTests(unittest.TestCase):
 
     def test_resume_is_explicit_and_preserves_world_options_logs_and_evidence(self):
         self.prepare()
-        (self.directory / "mods").mkdir()
         for name in ("saves/Manual/level.dat", "options.txt", "logs/latest.log",
                      "alpha1-natural-evidence/observation-first.json"):
             path = self.directory / name
@@ -83,18 +82,6 @@ class NaturalClientTests(unittest.TestCase):
         with self.assertRaisesRegex(packlib.PackError, "explicit resume"):
             self.prepare()
         self.assertTrue(self.prepare(resume=True)["resumed"])
-        self.assertEqual(before, self.retained())
-
-    def test_resume_refuses_directory_mods_and_preserves_all_retained_bytes(self):
-        self.prepare()
-        for name in ("mods/unreviewed.jar", "saves/Manual/level.dat", "options.txt",
-                     "logs/latest.log", "alpha1-natural-evidence/observation-first.json"):
-            path = self.directory / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(("retained input: " + name).encode())
-        before = self.retained()
-        with self.assertRaisesRegex(packlib.PackError, "mods directory must be absent or empty"):
-            self.prepare(resume=True)
         self.assertEqual(before, self.retained())
 
     def test_existing_unmarked_folder_is_never_adopted(self):
@@ -149,6 +136,23 @@ class NaturalClientTests(unittest.TestCase):
         with self.assertRaisesRegex(packlib.PackError, "unchanged reduced Alpha"):
             self.prepare(profile=natural.RUNTIME_PROFILE.replace("preserve", "builtin"))
         self.assertFalse(self.directory.exists())
+
+    def test_resume_refuses_additional_discoverable_jars_without_touching_session(self):
+        self.prepare()
+        mods = self.directory / "mods"
+        mods.mkdir()
+        (mods / "README.txt").write_text("Ordinary notes are not discovered as mods.\n")
+        (mods / "archived.jar.disabled").write_bytes(b"not selected by the pinned locator")
+        self.prepare(resume=True)
+        for name in ("unreviewed.jar", "UNREVIEWED.JAR"):
+            with self.subTest(name=name):
+                added = mods / name
+                added.write_bytes(b"an additional native discovery candidate")
+                before = self.retained()
+                with self.assertRaisesRegex(packlib.PackError, "Additional JARs"):
+                    self.prepare(resume=True)
+                self.assertEqual(before, self.retained())
+                added.unlink()
 
     def test_changed_reviewed_policy_is_not_repaired_on_resume(self):
         self.prepare()

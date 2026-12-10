@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.integration.waystones.Alpha1Waystones;
 import com.huntersandgates.release.Alpha1Profile;
 import com.mojang.datafixers.util.Either;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import net.blay09.mods.waystones.api.MutableWaystone;
 import net.blay09.mods.waystones.api.Waystone;
 import net.blay09.mods.waystones.api.WaystoneStyles;
 import net.blay09.mods.waystones.api.WaystoneTeleportContext;
@@ -19,6 +21,7 @@ import net.blay09.mods.waystones.api.event.WaystoneTeleportEntityEvent;
 import net.blay09.mods.waystones.api.event.WaystoneTeleportEvent;
 import net.blay09.mods.waystones.api.requirement.WarpRequirement;
 import net.blay09.mods.waystones.config.WaystonesConfig;
+import net.blay09.mods.waystones.block.WaystoneBlockBase;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -38,6 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.util.JobChangeQuestManager;
@@ -54,31 +58,29 @@ public final class Alpha1WaystonesGameTests {
         Fixture f = new Fixture(h, true);
         h.assertTrue(!WaystonesConfig.getActive().teleports.enableCosts,
                 "Exact Alpha 1 runtime loads its free ordinary Waystones configuration");
-        f.reloadNativeStone(f.source); f.reloadNativeStone(f.target);
-        BlockPos nativeTargetAnchor = f.target.getPos().immutable();
-        Vec3 before = f.player.position();
-        int experience = f.player.totalExperience;
-        double nativeLevel = f.hunter.state().Level, mana = f.hunter.state().MP;
-        WaystoneTeleportContext context = f.context();
-        CompletableFuture<Either<List<Entity>, WaystoneTeleportError>> future = WaystonesAPI.tryTeleportAsync(context);
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(future.isDone(), "Native asynchronous travel must finish"))
+        ColdPreparation[] travel = {null};
+        h.startSequence().thenIdle(1).thenExecute(() -> travel[0] = new ColdPreparation(f, f.context(), null))
+                .thenWaitUntil(() -> h.assertTrue(travel[0].future.isDone(), "Native asynchronous travel must finish"))
                 .thenExecute(() -> {
                     try {
-                        var result = future.join();
-                        h.assertTrue(result.left().isPresent() && result.left().orElseThrow().contains(f.player),
-                                "Actual provider reports the original teleported player");
+                        var request = travel[0];
+                        var result = request.future.join();
+                        h.assertTrue(request.restored && result.left().isPresent() && result.left().orElseThrow().contains(f.player)
+                                        && f.level.getServer().getTickCount() != request.restoredTick && request.meter.consumed == 1,
+                                "Original provider completes after native deserialization and the queued native onLoad");
                         f.hunter.acknowledgeNativeTeleports();
-                        h.assertTrue(f.player.position().distanceToSqr(before) > 36
+                        h.assertTrue(f.player.position().distanceToSqr(request.before) > 36
                                         && f.player.position().distanceToSqr(Vec3.atCenterOf(f.target.getPos())) <= 4
                                         && f.player.serverLevel() == f.level && !f.player.isCreative(),
                                 "Original survival body arrives beside the original discovered destination");
-                        h.assertTrue(f.player.totalExperience == experience && f.hunter.state().Level == nativeLevel
-                                        && f.hunter.state().MP == mana,
+                        h.assertTrue(f.player.totalExperience == request.experience && f.hunter.state().Level == request.nativeLevel
+                                        && f.hunter.state().MP == request.mana,
                                 "No XP payment, native Hunter progression or mana is fabricated by travel");
                         h.assertTrue(WaystonesAPI.isWaystoneActivated(f.player, f.source)
                                         && WaystonesAPI.isWaystoneActivated(f.player, f.target)
-                                        && f.target.getPos().equals(nativeTargetAnchor),
+                                        && f.target.getPos().equals(request.nativeTargetAnchor),
                                 "Original activation and lower/upper native coordinate representation remain owned by Waystones");
+                        f.assertRestoredNativeIdentity(f.target);
                     } finally { f.close(); }
                 }).thenSucceed();
     }
@@ -88,7 +90,7 @@ public final class Alpha1WaystonesGameTests {
         Fixture f = new Fixture(h, true);
         BlockPos targetBase = f.baseOf(f.target);
         UUID originalId = f.target.getWaystoneUid();
-        f.reloadNativeStone(f.target, false);
+        f.reloadNativeStone(f.target);
         h.assertTrue(WaystonesAPI.getWaystoneAt(f.level, targetBase).filter(Waystone::isValid).isEmpty()
                         && WaystonesAPI.getWaystoneAt(f.level, targetBase.above()).filter(Waystone::isValid).isEmpty(),
                 "Native disk codecs queue original physical halves without calling their onLoad early");
@@ -124,7 +126,7 @@ public final class Alpha1WaystonesGameTests {
     public static void nativeColdDestinationRemovalStillRefusesBeforeRequirementsConsume(GameTestHelper h) {
         Fixture f = new Fixture(h, true);
         BlockPos targetBase = f.baseOf(f.target);
-        f.reloadNativeStone(f.target, false);
+        f.reloadNativeStone(f.target);
         var context = f.context(); var meter = new MeasuredRequirements(context.getRequirements());
         context.setRequirements(meter);
         Vec3 before = f.player.position(); int experience = f.player.totalExperience;
@@ -279,65 +281,143 @@ public final class Alpha1WaystonesGameTests {
     @GameTest(template = "formation_arena", batch = BATCH, timeoutTicks = 400)
     public static void enteringTrialDuringAsyncPreparationCancelsBeforeRequirementsConsume(GameTestHelper h) {
         Fixture f = new Fixture(h, true);
-        var context = f.context();
-        var meter = new MeasuredRequirements(context.getRequirements()); context.setRequirements(meter);
-        var barrier = new CompletableFuture<Either<Void, WaystoneTeleportError>>();
-        boolean[] prepared = {false};
-        Consumer<WaystoneTeleportEvent.Prepare> hold = event -> {
-            if (event.getContext() == context) {
-                prepared[0] = true;
-                event.addPreparationTask(previous -> previous.right().isPresent()
-                        ? CompletableFuture.completedFuture(previous) : barrier);
-            }
-        };
-        NeoForge.EVENT_BUS.addListener(hold);
-        f.cleanup.add(() -> NeoForge.EVENT_BUS.unregister(hold));
-        f.cleanup.add(() -> barrier.complete(Either.right(new WaystoneTeleportError(Component.literal("Fixture closed")))));
-        Vec3 before = f.player.position();
-        var future = WaystonesAPI.tryTeleportAsync(context);
-        h.assertTrue(prepared[0] && !future.isDone(), "Valid native request actually reaches pending preparation");
-        f.hunter.state().jobtimer = JobChangeQuestManager.STATE_DUNGEON_ACTIVE;
-        barrier.complete(Either.left(null));
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(future.isDone(), "Interrupted asynchronous request must finish"))
+        ColdPreparation[] travel = {null};
+        h.startSequence().thenIdle(1).thenExecute(() -> travel[0] = new ColdPreparation(f, f.context(),
+                        () -> f.hunter.state().jobtimer = JobChangeQuestManager.STATE_DUNGEON_ACTIVE))
+                .thenWaitUntil(() -> h.assertTrue(travel[0].future.isDone(), "Interrupted asynchronous request must finish"))
                 .thenExecute(() -> {
                     try {
-                        h.assertTrue(future.join().right().isPresent() && f.player.position().equals(before)
-                                        && meter.consumed == 0 && f.hunter.state().jobtimer == JobChangeQuestManager.STATE_DUNGEON_ACTIVE,
-                                "Delayed trial entry refuses without consumed requirements, movement or trial mutation");
-                    } finally { NeoForge.EVENT_BUS.unregister(hold); f.close(); }
+                        var request = travel[0];
+                        if (request.changeFailure != null) throw request.changeFailure;
+                        h.assertTrue(request.restored && request.changedWhileWaiting && request.future.join().right().isPresent()
+                                        && f.player.position().equals(request.before) && request.meter.consumed == 0
+                                        && f.hunter.state().jobtimer == JobChangeQuestManager.STATE_DUNGEON_ACTIVE,
+                                "Trial entry during the cold native identity wait refuses without charges, movement or trial mutation");
+                    } finally { f.close(); }
                 }).thenSucceed();
     }
 
     @GameTest(template = "formation_arena", batch = BATCH, timeoutTicks = 400)
     public static void leavingSourceDuringAsyncPreparationCancelsWithoutCharges(GameTestHelper h) {
-        Fixture f = new Fixture(h, true);
-        var context = f.context();
-        var meter = new MeasuredRequirements(context.getRequirements()); context.setRequirements(meter);
-        var barrier = new CompletableFuture<Either<Void, WaystoneTeleportError>>();
-        boolean[] prepared = {false};
-        Consumer<WaystoneTeleportEvent.Prepare> hold = event -> {
-            if (event.getContext() == context) {
-                prepared[0] = true;
-                event.addPreparationTask(previous -> previous.right().isPresent()
-                        ? CompletableFuture.completedFuture(previous) : barrier);
+        Fixture[] fixture = {null};
+        ColdPreparation[] travel = {null};
+        Vec3[] interrupted = {null};
+        var sequence = h.startSequence();
+        for (String change : List.of("source movement", "source identity", "target identity", "target site",
+                "target property", "target block entity", "actor instance", "actor removal")) {
+            sequence.thenExecute(() -> fixture[0] = new Fixture(h, true)).thenIdle(1).thenExecute(() -> {
+                Fixture f = fixture[0];
+                var original = f.context();
+                Entity[] actor = {f.player};
+                TestHunters replacement = change.equals("actor instance")
+                        ? TestHunters.reopenIdentity(h, f.player.getGameProfile()) : null;
+                if (replacement != null) f.cleanup.add(replacement::close);
+                WaystoneTeleportContext context = change.equals("actor instance")
+                        ? (WaystoneTeleportContext) Proxy.newProxyInstance(WaystoneTeleportContext.class.getClassLoader(),
+                                new Class<?>[]{WaystoneTeleportContext.class}, (proxy, method, args) ->
+                                        method.getName().equals("getEntity") ? actor[0] : method.invoke(original, args))
+                        : original;
+                travel[0] = new ColdPreparation(f, context, () -> {
+                    switch (change) {
+                        case "source movement" -> f.player.setPos(f.player.position().add(10, 0, 0));
+                        case "source identity" -> context.setFromWaystone(f.target);
+                        case "target identity" -> context.setTargetWaystone(f.source);
+                        case "target site" -> {
+                            var target = (MutableWaystone) f.target;
+                            var old = f.target.getPos().immutable();
+                            f.cleanup.add(() -> target.setPos(old));
+                            target.setPos(old.offset(3, 0, 0));
+                        }
+                        case "target property" -> {
+                            BlockPos base = f.baseOf(f.target);
+                            var state = f.level.getBlockState(base);
+                            f.level.setBlock(base, state.setValue(WaystoneBlockBase.FACING,
+                                    state.getValue(WaystoneBlockBase.FACING).getClockWise()), 3);
+                        }
+                        case "target block entity" -> f.reloadNativeStone(f.target);
+                        case "actor instance" -> actor[0] = replacement.player;
+                        case "actor removal" -> f.player.discard();
+                        default -> throw new IllegalStateException(change);
+                    }
+                    interrupted[0] = f.player.position();
+                }, change.equals("target site"));
+            }).thenWaitUntil(() -> h.assertTrue(travel[0].future.isDone(), "Cold request must finish after " + change))
+                    .thenExecute(() -> {
+                        Fixture f = fixture[0];
+                        try {
+                            var request = travel[0];
+                            if (request.changeFailure != null) throw request.changeFailure;
+                            h.assertTrue(request.restored && request.changedWhileWaiting && request.future.join().right().isPresent()
+                                            && f.player.position().distanceToSqr(interrupted[0]) < 1
+                                            && f.player.totalExperience == request.experience && request.meter.consumed == 0,
+                                    "Cold wait rejects " + change + " before requirements or teleport movement");
+                            h.assertTrue(WaystonesAPI.isWaystoneActivated(f.player, f.source)
+                                            && WaystonesAPI.isWaystoneActivated(f.player, f.target),
+                                    "Refusal retains both original discovery identities after " + change);
+                        } finally { f.close(); }
+                    });
+        }
+        sequence.thenSucceed();
+    }
+
+    /** Reproduce the real FULL-to-onLoad gap with original codecs and the level's normal queue. */
+    private static final class ColdPreparation {
+        CompletableFuture<Either<List<Entity>, WaystoneTeleportError>> future;
+        final MeasuredRequirements meter;
+        final Vec3 before;
+        final BlockPos nativeTargetAnchor;
+        final int experience;
+        final double nativeLevel, mana;
+        boolean restored, changeAttempted, changedWhileWaiting;
+        int restoredTick;
+        RuntimeException changeFailure;
+
+        ColdPreparation(Fixture f, WaystoneTeleportContext context, Runnable changeWhileWaiting) {
+            this(f, context, changeWhileWaiting, false);
+        }
+
+        ColdPreparation(Fixture f, WaystoneTeleportContext context, Runnable changeWhileWaiting, boolean afterNativeLoad) {
+            before = f.player.position(); nativeTargetAnchor = f.target.getPos().immutable();
+            experience = f.player.totalExperience; nativeLevel = f.hunter.state().Level; mana = f.hunter.state().MP;
+            meter = new MeasuredRequirements(context.getRequirements()); context.setRequirements(meter);
+            Consumer<WaystoneTeleportEvent.Prepare> restore = event -> {
+                if (event.getContext() == context) event.addPreparationTask(previous -> {
+                    if (previous.right().isPresent()) return CompletableFuture.completedFuture(previous);
+                    // This runs after the provider's original FULL futures, before its addon
+                    // preparation guard, exactly where the reopened target was still unbound.
+                    f.reloadNativeStone(f.target); restoredTick = f.level.getServer().getTickCount(); restored = true;
+                    return CompletableFuture.completedFuture(previous);
+                });
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, WaystoneTeleportEvent.Prepare.class, restore);
+            f.cleanup.add(() -> NeoForge.EVENT_BUS.unregister(restore));
+            if (changeWhileWaiting != null) {
+                if (afterNativeLoad) {
+                    // Native onLoad may restore its own row position. Alter it afterwards,
+                    // before the LOWEST guard, so this control tests a real remaining change.
+                    Consumer<LevelTickEvent.Post> change = event -> {
+                        if (f.level.getServer().getTickCount() != restoredTick) change(f, event, changeWhileWaiting);
+                    };
+                    NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, LevelTickEvent.Post.class, change);
+                    f.cleanup.add(() -> NeoForge.EVENT_BUS.unregister(change));
+                } else {
+                    Consumer<LevelTickEvent.Pre> change = event -> change(f, event, changeWhileWaiting);
+                    NeoForge.EVENT_BUS.addListener(change);
+                    f.cleanup.add(() -> NeoForge.EVENT_BUS.unregister(change));
+                }
             }
-        };
-        NeoForge.EVENT_BUS.addListener(hold);
-        f.cleanup.add(() -> NeoForge.EVENT_BUS.unregister(hold));
-        f.cleanup.add(() -> barrier.complete(Either.right(new WaystoneTeleportError(Component.literal("Fixture closed")))));
-        var future = WaystonesAPI.tryTeleportAsync(context);
-        h.assertTrue(prepared[0] && !future.isDone(), "Valid native request actually reaches pending preparation");
-        f.player.setPos(f.player.position().add(10, 0, 0));
-        Vec3 interrupted = f.player.position();
-        barrier.complete(Either.left(null));
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(future.isDone(), "Source interruption must finish"))
-                .thenExecute(() -> {
-                    try {
-                        h.assertTrue(future.join().right().isPresent() && f.player.position().distanceToSqr(interrupted) < 1
-                                        && meter.consumed == 0,
-                                "Original source cannot be used remotely after its pending selection");
-                    } finally { NeoForge.EVENT_BUS.unregister(hold); f.close(); }
-                }).thenSucceed();
+            future = WaystonesAPI.tryTeleportAsync(context);
+        }
+
+        private void change(Fixture f, LevelTickEvent event, Runnable mutation) {
+            if (event.getLevel() != f.level || !restored || changeAttempted) return;
+            changeAttempted = true;
+            changedWhileWaiting = future != null && !future.isDone();
+            if (changedWhileWaiting) {
+                try { mutation.run(); }
+                catch (RuntimeException failure) { changeFailure = failure; }
+            }
+        }
     }
 
     private static final class MeasuredRequirements implements WarpRequirement {
@@ -408,10 +488,6 @@ public final class Alpha1WaystonesGameTests {
         }
 
         void reloadNativeStone(Waystone stone) {
-            reloadNativeStone(stone, true);
-        }
-
-        void reloadNativeStone(Waystone stone, boolean initializeImmediately) {
             BlockPos base = baseOf(stone);
             var lowerState = level.getBlockState(base); var upperState = level.getBlockState(base.above());
             var lowerTag = level.getBlockEntity(base).saveWithFullMetadata(level.registryAccess());
@@ -423,12 +499,19 @@ public final class Alpha1WaystonesGameTests {
                             && upper instanceof net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase,
                     "Original native block entity codecs must restore both physical halves");
             level.setBlockEntity(lower); level.setBlockEntity(upper);
-            if (!initializeImmediately) return;
-            ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) lower).onLoad();
-            ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) upper).onLoad();
+            h.assertTrue(!WaystonesAPI.getWaystoneAt(level, base).orElseThrow().isValid()
+                            && !WaystonesAPI.getWaystoneAt(level, base.above()).orElseThrow().isValid(),
+                    "Original deserialized halves retain UUIDs but await their normal queued native onLoad");
+            h.assertTrue(lowerTag.getUUID("UUID").equals(stone.getWaystoneUid())
+                            && upperTag.getUUID("UUID").equals(stone.getWaystoneUid()),
+                    "Controlled reload uses both original serialized UUIDs without rewriting either owner");
+        }
+
+        void assertRestoredNativeIdentity(Waystone stone) {
+            BlockPos base = baseOf(stone);
             h.assertTrue(WaystonesAPI.getWaystoneAt(level, base).orElseThrow().getWaystoneUid().equals(stone.getWaystoneUid())
                             && WaystonesAPI.getWaystoneAt(level, base.above()).orElseThrow().getWaystoneUid().equals(stone.getWaystoneUid()),
-                    "Reloaded original halves share the same native activation identity");
+                    "The level's original load callbacks bind both restored halves to their unchanged native identity");
         }
 
         void denied(WaystoneTeleportContext context, MeasuredRequirements measured, String label) {

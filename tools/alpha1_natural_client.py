@@ -102,6 +102,17 @@ def unlinked_tree(directory: Path) -> None:
                 pending.append(child)
 
 
+def no_additional_mods(directory: Path) -> None:
+    mods = directory / "mods"
+    if not mods.exists():
+        return
+    require(mods.is_dir(), "The natural client's mods location must remain a directory.")
+    # Pinned FML 4.0.45 ModsFolderLocator lists this directory, lowercases the
+    # filename, and admits regular *.jar files. It does not recurse into it.
+    require(not any(path.is_file() and path.name.lower().endswith(".jar") for path in mods.iterdir()),
+            "Additional JARs in the natural client's mods directory would change its pinned development runtime.")
+
+
 def includes(actual, expected) -> bool:
     # NeoForge may add defaults/comments to a config. Every reviewed value must remain.
     if isinstance(expected, dict):
@@ -137,11 +148,7 @@ def prepare(root: Path, source: str, run: str, runtime_files: list[str], runtime
     if resume:
         require(directory.is_dir(), "Resume requires this launcher's retained natural-client directory.")
         unlinked_tree(directory)
-        # FML also discovers JARs in the game directory. All reviewed external
-        # dependencies for this development launcher already come from its classpath.
-        mods = directory / "mods"
-        require(not mods.exists() or mods.is_dir() and next(mods.iterdir(), None) is None,
-                "The retained mods directory must be absent or empty; development dependencies are supplied by the reviewed classpath.")
+        no_additional_mods(directory)
         require(packlib.read_native_json(directory / MARKER) == marker,
                 "Resume marker differs: use the same exact source, UUID, profile and original inputs.")
         for name, original in files.items():

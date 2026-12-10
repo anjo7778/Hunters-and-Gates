@@ -240,9 +240,12 @@ public final class MonarchAuthorityTrials {
         var session=SESSIONS.get(actor);
         if(!(actor instanceof HunterEntity)||session==null||!session.monarch.equals("void")
                 ||actor.getHealth()<=actor.getMaxHealth()*.5f||!MonarchSoloTrials.active(actor)||!live(session,false))return false;
-        var goal=MonarchAuthorityProof.next(PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt)).orElse(null);
-        return goal!=null&&goal.ability().equals(MonarchTechniques.VOID_DOMAIN)
-                &&PowerRuntime.hasPaidMonarchOutcomeSource(actor,goal.ability());
+        var attempt=PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt);
+        var goal=MonarchAuthorityProof.next(attempt).orElse(null);
+        if(goal==null||!goal.ability().equals(MonarchTechniques.VOID_DOMAIN))return false;
+        var prior=goal.castReference()<0?null:MonarchAuthorityProof.objectiveFact(attempt,goal.castReference());
+        if(goal.castReference()>=0&&(prior==null||prior.nativeCast()==null||goal.sameCast()))return false;
+        return PowerRuntime.hasPaidMonarchOutcomeSource(actor,goal.ability(),prior==null?null:prior.nativeCast());
     }
     /** Select the candidate's exact paid guard before an older optional
      * formation consumes the shared reaction. This grants no new allowance. */

@@ -8,6 +8,64 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Native taxi restore correction — December 9, 2026
+
+Actual saved-world evidence identifies a pre-existing restore loop. The original
+`f55eb69d` failed world retains the original cargo taxi at generation 510,
+`huntersgates_stuck:1200`, and zero route progress. Its original owner NBT SHA-256
+is `e8cf8d5d4a3f8bdcdfb91805305dd9a820445a5518f4cb34c055460180fba9c4`.
+The fresh `7ad5de86` world reproduces the same exhausted counter at generation
+218; stable original NBT SHA-256:
+`2f04543de522c320fee1f4603ad6a13d3b246bc0252948fbe0365169b26b9282`.
+Original admission observations show repeated successful publication followed
+by dematerialization. This is not a departure-clearance or vehicle-budget fix.
+
+A retired body's counter was restored into each new generation. With no initial
+native movement, the first clear driving tick could retire that replacement
+before native physics could respond. Commit
+`104a1d5253c7fed349eedc7b196514425d4cda11` clears only this counter when the
+existing production `begin` starts its next native generation. Same-generation
+chunk reload and `joined` behavior, original stuck thresholds, physical route,
+fares, identities, components, native clocks and acceptance deadlines remain
+unchanged. No NPC or car is moved by the verification to authorize delivery.
+
+The same authored native regression fails before the fix at exact source
+`249a378f87cf7051644cd959c48f5e63a5c2f6e8`, at its assertion against repeated
+zero-progress generations. Original failure XML SHA-256:
+`8f36c8648429763a14feb5aee14ff4bb0b9dcdd895b98c57bad77f4737b59a0a`.
+It passes at exact `104a1d52`: generation 218 / stuck 1200 becomes one surviving
+native generation 219, with 2.223468184153142 metres of physical movement after
+36 gameplay ticks, one original civilian seat, the same paid four-gold ticket,
+196 remaining gold, unchanged wear 47 and mileage 1234. All 11,777 recorded
+inputs remain unchanged; native exit is zero and no case fails/skips. Success
+XML SHA-256 `20fa428c6ef2a49f4eabdc830add24ebc8513a4514235ef51bbcc6bef2cef22b`.
+This component fixture does not substitute for a generated-city delivery.
+An earlier fixture setup rejected an incomplete workshop supplier reservation;
+that failure is retained separately and is not counted as the causal baseline.
+
+The fix's build, native/client compilation and 1,073 JUnit cases / 258 suites
+pass without failures/errors/skips. There remain 294 linked holders. The added
+native case makes the complete present inventory 1,292; the absent inventory
+remains 702 because the original optional-Society exclusion still applies.
+
+The complete earlier `f55eb69d` absent selection passes all 702 exact native cases,
+including personal-certificate and retired-Colossus checks, with all 11,626
+recorded inputs unchanged. Its local diagnostic used 4 GiB; the required CI
+absent profile uses 2 GiB, so it is not CI resource qualification. A fresh
+`104a1d52` absent attempt uses the original 2 GiB / four CPUs / 256 MiB direct
+memory and the original 27-minute deadline measured from preparation start.
+No incomplete or queued attempt is a pass.
+
+The fresh `7ad5de86` rendered attempt earned original extraction/input carry and
+an actual 1280x720 native taxi/building framebuffer (SHA-256
+`e1c6445345a1dff2f515b541ad713ebffb6aa160fbb8e18659a009a9ad4c15f8`), but a
+native Venom Snake killed its observer before refill eligibility. It failed
+its independent reader despite native exit zero; all 11,776 inputs were unchanged.
+No death was suppressed. Full generated operation after the production fix,
+exact-source restart, complete present/absent and hosted gates, performance and
+the accepted combined baseline still require their own original evidence.
+Do not promote this component fix into whole Municipal Services acceptance.
+
 ## Windows continuation on December 9, 2026 — acceptance remains open
 
 The active municipal implementation is draft PR #327 on

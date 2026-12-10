@@ -223,7 +223,9 @@ jobs:
                   for setting in event.findall('setting'):
                       setting.attrib.pop('control',None)
               for controls in list(root.findall('control')):root.remove(controls)
-              for name in ['jdk.InitialEnvironmentVariable','jdk.InitialSystemProperty','jdk.InitialSecurityProperty','jdk.SystemProcess','jdk.JVMInformation']:
+              for name in ['jdk.InitialEnvironmentVariable','jdk.InitialSystemProperty','jdk.InitialSecurityProperty','jdk.SystemProcess','jdk.JVMInformation',
+                            'minecraft.ServerTickTime','minecraft.NetworkSummary','minecraft.ChunkGeneration','minecraft.PacketReceived',
+                            'minecraft.PacketSent','minecraft.LoadWorld','minecraft.ChunkRegionRead','minecraft.ChunkRegionWrite']:
                   event=root.find("event[@name='"+name+"']")
                   if event is None:event=ET.SubElement(root,'event',{'name':name})
                   enabled=event.find("setting[@name='enabled']")

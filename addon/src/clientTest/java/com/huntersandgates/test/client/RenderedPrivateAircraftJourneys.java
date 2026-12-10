@@ -251,6 +251,9 @@ public final class RenderedPrivateAircraftJourneys {
         h.action("close the private aircraft storage menu",()->h.click("Close"));
     }
 
+    /** Active native keyboard trial; no aircraft/world mutation. */
+    public boolean controlsActive(){return activeFlight!=null&&!activeFlight.done;}
+
     private void clientTick(ClientTickEvent.Post event){
         Flight flight=activeFlight;if(flight==null)return;
         try{flight.tick();}catch(Throwable failure){flight.failure=failure;releaseKeys();activeFlight=null;}

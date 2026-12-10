@@ -77,6 +77,7 @@ public final class RoadTrafficServer {
         catch(Exception malformed){return false;}
     }
     private static final Map<ServerLevel, Map<UUID, Drive>> ACTIVE = new WeakHashMap<>();
+    private static final double LOOK_AHEAD_DISTANCE = 10;
     // Bounded observations only in the existing disposable rendered fixture.
     // Values are captured at the original decisions, never by rerunning them.
     private static final boolean OBSERVE_ADMISSION=Boolean.getBoolean("huntersgates.modernSmoke");
@@ -168,6 +169,7 @@ public final class RoadTrafficServer {
                         &&level.getEntity(e.getKey())==e.getValue().nativeBody.body)
                 .min(java.util.Comparator.<Map.Entry<UUID, Drive>>comparingLong(e -> e.getValue().retryAfter)
                         .thenComparing(Map.Entry::getKey)).map(Map.Entry::getKey).orElse(null);
+        var terminalDepartures = terminalDepartures(level,state,active);
         for (var entry : List.copyOf(active.entrySet())) {
             Drive drive = entry.getValue(); AutomobileEntity auto=drive.nativeBody.body;
             if(auto.isRemoved()){retireRemoved(level,state,drive);continue;}
@@ -298,6 +300,11 @@ public final class RoadTrafficServer {
                         Math.max(1.25, auto.getBbWidth()/2.0)) || !nativeSupportAtVehicle(level, drive.path, auto))) continue;
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
+            }
+            // The endpoint taper is a shared throat. Let its actual outgoing
+            // owner clear the original blend before another car enters it.
+            if (terminalDepartureAhead(level,state,drive,route,remaining,terminalDepartures)) {
+                AutomobilityAdapter.halt(auto); continue;
             }
             var target = lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
@@ -553,6 +560,65 @@ public final class RoadTrafficServer {
         return Map.of("last_original_decision",last,"last_original_window",ADMISSION_WINDOW.getOrDefault(level,Map.of()));
     }
 
+    /** Read only the original active body, saved generation and materialized
+     * ticket. HIDDEN remains a real native owner; this never loads its chunk. */
+    private static Route terminalRoute(ServerLevel level,TransportState state,Drive drive) {
+        if(drive.path==null||drive.path.nativeObserved()||drive.nativeBody.body.isRemoved()
+                ||!drive.nativeBody.body.isAlive())return null;
+        Trip trip=state.trip(drive.tripId);Vehicle vehicle=state.vehicle(drive.vehicleId);
+        if(trip==null||!trip.materialized()||!drive.vehicleId.equals(trip.vehicle())
+                ||!drive.nativeBody.matches(level,drive.vehicleId,vehicle)
+                ||!NativeEntityRegistration.contains(level,drive.nativeBody.body))return null;
+        return state.route(trip.currentRoute());
+    }
+
+    private static double nativeProgress(Drive drive) {
+        var body=drive.nativeBody.body;
+        return drive.path.project(body.getX(),body.getZ(),Math.max(0,body.getPersistentData().getDouble(PROGRESS)));
+    }
+
+    private static double terminalClearance(Drive drive) {
+        return com.huntersandgates.transport.service.RoadLaneGeometry.ENDPOINT_BLEND_DISTANCE
+                +AutomobilityAdapter.parkingApproach(drive.nativeBody.body);
+    }
+
+    private static boolean committedTerminalApproach(ServerLevel level,TransportState state,String endpoint) {
+        for(Drive drive:ACTIVE.getOrDefault(level,Map.of()).values()) {
+            Route route=terminalRoute(level,state,drive);
+            if(route==null||!endpoint.equals(route.destination()))continue;
+            double zone=terminalClearance(drive)+LOOK_AHEAD_DISTANCE;
+            double remaining=drive.path.distance()-nativeProgress(drive);
+            var end=drive.path.sample(drive.path.distance(),0);
+            if(remaining<=zone&&drive.nativeBody.body.position().distanceToSqr(new Vec3(end.x(),end.y(),end.z()))<=zone*zone)
+                return true;
+        }
+        return false;
+    }
+
+    /** One index per traffic tick; incoming drivers inspect only their own
+     * endpoint, rather than scanning the entire active fleet for every car. */
+    private static Map<String,List<Drive>> terminalDepartures(ServerLevel level,TransportState state,Map<UUID,Drive> active) {
+        Map<String,List<Drive>> result=new HashMap<>();
+        for(Drive drive:active.values()) {
+            Route route=terminalRoute(level,state,drive);
+            if(route!=null&&nativeProgress(drive)<=terminalClearance(drive))
+                result.computeIfAbsent(route.origin(),ignored->new java.util.ArrayList<>()).add(drive);
+        }
+        return result;
+    }
+
+    private static boolean terminalDepartureAhead(ServerLevel level,TransportState state,Drive incoming,Route route,
+                                                   double remaining,Map<String,List<Drive>> departures) {
+        if(incoming.path.nativeObserved()||remaining>terminalClearance(incoming)+LOOK_AHEAD_DISTANCE)return false;
+        for(Drive outgoing:departures.getOrDefault(route.destination(),List.of())) {
+            if(outgoing==incoming)continue;
+            Route current=terminalRoute(level,state,outgoing);
+            if(current!=null&&route.destination().equals(current.origin())&&nativeProgress(outgoing)<=terminalClearance(outgoing))
+                return true;
+        }
+        return false;
+    }
+
     private static AutomobileEntity begin(ServerLevel level, TransportState state, Trip trip) {
         Route route = state.route(trip.currentRoute());
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
@@ -592,6 +658,11 @@ public final class RoadTrafficServer {
         var nearby=level.getEntitiesOfClass(AutomobileEntity.class,new net.minecraft.world.phys.AABB(position,position).inflate(5));
         if(!nearby.isEmpty())return admissionFailure(level,trip,"automobile_inside_original_departure_spacing",position,
                 OBSERVE_ADMISSION?nearby.stream().limit(8).map(e->e.getUUID()+"@"+e.position()).toList().toString():"");
+        // A new opposed body must not be published in front of an already
+        // committed incoming car. This preflight precedes every ledger write.
+        if (!path.nativeObserved() && startProgress <= com.huntersandgates.transport.service.RoadLaneGeometry.ENDPOINT_BLEND_DISTANCE
+                && committedTerminalApproach(level,state,route.origin()))
+            return admissionFailure(level,trip,"committed_native_terminal_approach",position,"");
         if (registration == null) {
             if (state.vehicles().size() >= TransportState.MAX_VEHICLES) return admissionFailure(level,trip,"original_vehicle_registry_full",position,"");
             registration = new Vehicle(vehicleId, new Actor(ActorKind.PUBLIC, new UUID(0, route.country() + 1)),
@@ -1011,7 +1082,7 @@ public final class RoadTrafficServer {
     public static RoadVehicleRoute.Sample lookAhead(RoadVehicleRoute.Path path, double progress, AutomobileEntity auto) {
         double halfWidth = Math.max(2.5, auto.getBbWidth()) / 2;
         double finalTarget = Math.max(0, path.distance() - halfWidth);
-        return path.sample(Math.min(finalTarget, progress + 10), 2);
+        return path.sample(Math.min(finalTarget, progress + LOOK_AHEAD_DISTANCE), 2);
     }
     private static boolean loadedAhead(ServerLevel level, BlockPos from, BlockPos to) {
         if (Math.abs((long)from.getX()) > 29_999_984 || Math.abs((long)from.getZ()) > 29_999_984

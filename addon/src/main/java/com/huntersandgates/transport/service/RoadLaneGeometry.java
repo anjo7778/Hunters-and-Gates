@@ -10,6 +10,7 @@ import com.huntersandgates.transport.roads.NativeStreetCorridor;
 
 /** Shared horizontal steering geometry. Height observations never commission a road. */
 public final class RoadLaneGeometry {
+    public static final double ENDPOINT_BLEND_DISTANCE = 8;
     public record Point(int x, int z) {}
     public record Horizontal(double x, double z, double distance, int segment) {}
     public record SurfaceSample(double x, double y, double z, double distance, int segment) {}
@@ -42,10 +43,10 @@ public final class RoadLaneGeometry {
         double dx=direction(a.x(),b.x()),dz=direction(a.z(),b.z());
         double fromStart=along-distances[segment-1],toEnd=distances[segment]-along;
         boolean joinedStart=laneJoins[segment-1],joinedEnd=laneJoins[segment];
-        double offset=laneOffset*Math.min(joinedStart?1:Math.clamp(fromStart/8,0,1),joinedEnd?1:Math.clamp(toEnd/8,0,1));
+        double offset=laneOffset*Math.min(joinedStart?1:Math.clamp(fromStart/ENDPOINT_BLEND_DISTANCE,0,1),joinedEnd?1:Math.clamp(toEnd/ENDPOINT_BLEND_DISTANCE,0,1));
         x-=dz*offset;z+=dx*offset;
-        double startWeight=joinedStart?Math.clamp(1-fromStart/8,0,1):0;
-        double endWeight=joinedEnd?Math.clamp(1-toEnd/8,0,1):0;
+        double startWeight=joinedStart?Math.clamp(1-fromStart/ENDPOINT_BLEND_DISTANCE,0,1):0;
+        double endWeight=joinedEnd?Math.clamp(1-toEnd/ENDPOINT_BLEND_DISTANCE,0,1):0;
         double weightTotal=Math.max(1,startWeight+endWeight);
         if(startWeight>0){
             Point previous=points.get(segment-2);double weight=startWeight/weightTotal;

@@ -457,6 +457,13 @@ if (cityFurnishingsEnabled) {
 def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null && pin.modId == 'cityworld' ? cityTerrainCandidate : file(".runtime-libs/${pin.filename}") }
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
+// A different declared scene preserves the original4096-block discovery
+// radius, shared query/deadline/candidate budgets and every physical gate.
+def cityRegionalAnchor = providers.gradleProperty('cityRegionalAnchor').getOrElse('4096,0')
+if (!(cityRegionalAnchor ==~ /-?[0-9]{1,7},-?[0-9]{1,7}/)) throw new GradleException('Invalid regional discovery anchor.')
+def regionalAnchorXZ = cityRegionalAnchor.split(',').collect { Integer.parseInt(it) }
+if (regionalAnchorXZ.any { Math.abs((long)it) > 1_000_000L }) throw new GradleException('Regional discovery anchor exceeds the original world coordinate bound.')
+def regionalAnchorCoordinates = [regionalAnchorXZ[0], 0, regionalAnchorXZ[1]]
 def cityRegionalCommodity = providers.gradleProperty('cityRegionalCommodity').getOrElse('food')
 if (!(cityRegionalCommodity in ['food', 'paper', 'book'])) throw new GradleException('Regional fixture commodity must be food, paper or book.')
 def cityRegionalMetadataOnlyValue = providers.gradleProperty('cityRegionalMetadataOnly').getOrElse('false')
@@ -960,6 +967,7 @@ neoForge {
                 systemProperty 'huntersgates.regionalFoodPhase', phase
                 systemProperty 'huntersgates.regionalFoodSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
                 systemProperty 'huntersgates.regionalFoodCommodity', cityRegionalCommodity
+                systemProperty 'huntersgates.regionalFoodAnchor', cityRegionalAnchor
                 if (cityRegionalMetadataOnly) systemProperty 'huntersgates.regionalFoodMetadataOnly', 'true'
             }
         }
@@ -2562,6 +2570,7 @@ def requireNativeProcessResult = { String kind, String phase ->
             def directory = layout.buildDirectory.dir('city-regional-food-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             def manifest = regionalFoodInputs()
             manifest.commodity_mode = cityRegionalCommodity
+            manifest.discovery_anchor = regionalAnchorCoordinates
             if (cityRegionalMetadataOnly) manifest.metadata_only = true
             def checkpoint = new File(directory, 'regional-food-source.json')
             if (phase == 'fresh') {

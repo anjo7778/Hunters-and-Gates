@@ -36,7 +36,14 @@ final class NativeRegionalFoodScenePlanner {
     private static final Set<String> MALL_CONTEXTS=Set.of("NeighborhoodContext","FarmContext","OutlandContext");
     private static final long DISCOVERY_MILLIS=120_000L;
     private static final int[][] DIRECTIONS={{-1,0},{1,0},{0,-1},{0,1}};
-    private static final BlockPos DISCOVERY_ANCHOR=new BlockPos(4096,0,0);
+    private static final BlockPos DISCOVERY_ANCHOR=discoveryAnchor();
+    private static BlockPos discoveryAnchor(){
+        var value=System.getProperty("huntersgates.regionalFoodAnchor","4096,0");
+        if(!value.matches("-?[0-9]{1,7},-?[0-9]{1,7}"))throw new IllegalArgumentException("Invalid declared regional anchor");
+        var parts=value.split(",");int x=Integer.parseInt(parts[0]),z=Integer.parseInt(parts[1]);
+        if(Math.abs((long)x)>1_000_000L||Math.abs((long)z)>1_000_000L)throw new IllegalArgumentException("Declared regional anchor exceeds world bounds");
+        return new BlockPos(x,0,z);
+    }
     record Selection(List<ChunkPos> chunks,ChunkPos source,ChunkPos destination,
                      ChunkPos storefront,Map<String,Object> observations) {}
     record GuardCoverage(boolean covered,Set<ChunkPos> required,Map<String,Object> receipt) {}

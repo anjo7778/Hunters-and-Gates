@@ -145,7 +145,43 @@ def attachment(value):
         elif type(node) is list:
             for child in node:visit(child)
     visit(value);require(len(found)==1 and type(found[0]) is str,'Actual native chunk lacks one original census attachment');return found[0]
-def verify(directory,build,source,phase):
+def saved_block(chunk,cell):
+    sections=[s for s in chunk.get('sections',[]) if s.get('Y')==cell['y']//16]
+    require(len(sections)==1,'Original ore section missing or duplicated')
+    states=sections[0]['block_states'];palette=states['palette']
+    require(type(palette) is list and 1<=len(palette)<=4096,'Invalid original block palette')
+    if len(palette)==1:return palette[0]['Name']
+    bits=max(4,(len(palette)-1).bit_length());per=64//bits
+    index=((cell['y']&15)<<8)|(cell['z']<<4)|cell['x']
+    data=states['data'];require(len(data)==(4096+per-1)//per,'Invalid original packed block array')
+    value=((data[index//per]&((1<<64)-1))>>((index%per)*bits))&((1<<bits)-1)
+    require(value<len(palette),'Original packed palette index is invalid')
+    return palette[value]['Name']
+
+def verify_ore_settings(level):
+    generator=level['WorldGenSettings']['dimensions']['minecraft:overworld']['generator']
+    require(generator.get('type')=='cityworld:hg_civilization','Ore qualification requires the original construction generator')
+    delegate=generator['terrain_delegate']
+    require(delegate.get('type')=='tellus:earth' and delegate['biome_source'].get('type')=='tellus:earth',
+            'Ore qualification requires the original Tellus delegate')
+    for settings in (delegate['settings'],delegate['biome_source']['settings']):
+        require(type(settings.get('ore_distribution')) is int and settings['ore_distribution']==1,
+                'The actual saved native generator has ore distribution disabled')
+        require(type(settings.get('cave_generation')) is int and settings['cave_generation']==0,
+                'Ore qualification changed the original thin-shell cave policy')
+
+def original_ores(row,stored):
+    original,_=census(row['initial_census']);final,_=census(row['final_census']);counts={'iron':0,'coal':0}
+    for index,cell in enumerate(original['cells']):
+        material=cell['block'];kind='iron' if material in ('minecraft:iron_ore','minecraft:deepslate_iron_ore') else 'coal' if material in ('minecraft:coal_ore','minecraft:deepslate_coal_ore') else None
+        # Only surviving original live witnesses qualify. The external mutation
+        # and its replaced block provide neither ore nor production credit.
+        if kind and original['live']&(1<<index) and final['live']&(1<<index):
+            require(saved_block(stored,cell)==material,'Original live ore witness differs from the actual saved block')
+            counts[kind]+=1
+    return counts
+
+def verify(directory,build,source,phase,require_ore=False):
     path=directory/'natural-census-inputs.json';manifest=read(path)
     require(manifest==current_inputs(directory,build,source),'Original frozen source, compiled classes or runtime differs')
     report=read(directory/f'natural-census-{phase}.json');validate_report(report,source,sha(path.read_bytes()),phase)
@@ -155,10 +191,15 @@ def verify(directory,build,source,phase):
     for name,checksum in saved.items():
         require(re.fullmatch(r'(hunter_society|huntersgates_[a-z_]+)\.dat',name) and sha((world/'data'/name).read_bytes())==checksum,'Actual saved owner bytes changed')
     level=nbt(world/'level.dat')['Data'];require(level['WorldGenSettings']['seed']==9,'Original native world seed changed')
+    ores={'iron':0,'coal':0}
+    if require_ore:verify_ore_settings(level)
     for cp,row in zip(report['chunks'],report['observations']):
         x,z=cp;stored=region_chunk(world/'region'/f'r.{x//32}.{z//32}.mca',x,z)
         require(stored is not None and stored.get('xPos')==x and stored.get('zPos')==z and stored.get('Status')=='minecraft:full','Missing actual original FULL chunk')
         require(attachment(stored)==row['final_census'],'Actual saved chunk witness differs from native observation')
+        if require_ore:
+            for kind,count in original_ores(row,stored).items():ores[kind]+=count
+    if require_ore:require(all(ores.values()),'The original six chunks lack surviving original iron and coal witnesses; no larger search is allowed')
     primary=nbt(world/'data/hunter_society.dat')['data']['huntersgates_society_services']
     require(primary['schema']>=2,'Original Society city owner absent')
     city=json.loads(primary['citylife'].decode('utf-8'));mutation=report['mutation']
@@ -172,15 +213,15 @@ def verify(directory,build,source,phase):
         require(report['chunks']==old['chunks'] and report['donor']==old['donor'] and report['mutation']==old['mutation'],'Reopen replaced original generated ownership')
         require([r['final_census'] for r in old['observations']]==[r['final_census'] for r in report['observations']],'Original native witnesses changed across reopen')
         require(report['total_gold']==old['total_gold'],'Original city money changed across this read-only component')
-    return dict(status='passed',source=source,phase=phase,process_id=report['process_id'],requested_chunks=6,
+    return dict(status='passed',source=source,phase=phase,process_id=report['process_id'],requested_chunks=6,ore_required=require_ore,surviving_original_ores=ores if require_ore else None,
                 scope='Original FEATURES/chunk/depletion component only; worker mining, material production and freight remain unqualified.')
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--directory',type=Path,required=True)
     parser.add_argument('--build',type=Path,required=True);parser.add_argument('--source',required=True)
-    parser.add_argument('--prepare',action='store_true');parser.add_argument('--phase',choices=('fresh','reopen'),default='fresh');args=parser.parse_args()
+    parser.add_argument('--prepare',action='store_true');parser.add_argument('--phase',choices=('fresh','reopen'),default='fresh');parser.add_argument('--require-ore',action='store_true');args=parser.parse_args()
     try:
         require(re.fullmatch('[0-9a-f]{40}',args.source) is not None,'Exact source commit required')
-        result=prepare(args.directory,args.build,args.source) if args.prepare else verify(args.directory,args.build,args.source,args.phase)
+        result=prepare(args.directory,args.build,args.source) if args.prepare else verify(args.directory,args.build,args.source,args.phase,args.require_ore)
         print(json.dumps(result,sort_keys=True));return 0
     except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as error:
         print(json.dumps(dict(status='rejected',reason=str(error)),sort_keys=True));return 1

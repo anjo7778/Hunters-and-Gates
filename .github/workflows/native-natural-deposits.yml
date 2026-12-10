@@ -1,0 +1,105 @@
+name: Original finite natural deposits
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  original-deposits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Sablednah/CityWorld-ReForged
+          ref: 96353dc12247ed15cefcc4385f59e9b03e29149c
+          path: work/vendor-research/cityworld
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preserve exact source and require reader rejection controls
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m unittest discover -s tests -p test_native_natural_census.py -v
+          python - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          subprocess.run(['git','archive','--format=zip','--output=natural-deposit-source.zip',os.environ['GITHUB_SHA'],'addon/src','addon/build.gradle','addon/gradle.properties','addon/dependencies.lock.json','addon/modern-city-dependencies.lock.json','pack.lock.json','tools','tests','.github/workflows'],check=True)
+          label='ci-natural-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          assert not Path('addon/build/city-provider-native-'+label).exists()
+          with open(os.environ['GITHUB_ENV'],'a') as out:out.write('FIXTURE_LABEL='+label+'\nFIXTURE_DIRECTORY=addon/build/city-provider-native-'+label+'\n')
+          PY
+      - name: Fetch pinned original inputs and reconstruct verified construction provider
+        shell: bash
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+          python tools/build_cityworld_terrain.py --profile construction --checkout work/vendor-research/cityworld --output work/vendor-build/natural-deposits --tellus addon/.runtime-libs/Tellus-neoforge-1.21.1-0.8.4.jar --build
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads(Path('work/vendor-build/natural-deposits/hg-terrain-build.json').read_text())
+          assert d['status']=='BUILT_NOT_GAMEPLAY_VERIFIED'
+          with open(os.environ['GITHUB_ENV'],'a') as out:out.write('CITY_NATIVE_JAR='+d['jar']+'\nCITY_NATIVE_SHA='+d['jar_sha256']+'\n')
+          PY
+      - name: Observe original finite iron and coal in six fresh native chunks
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
+            -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true \
+            -PcityNaturalCensusProof=true -PcurrencyBackend=builtin \
+            "-PcityTerrainJar=$CITY_NATIVE_JAR" "-PcityTerrainSha256=$CITY_NATIVE_SHA" \
+            "-PcityPreviewRun=$FIXTURE_LABEL" :runCityProviderNative 2>&1 | tee ../natural-deposit-fresh.log
+          python ../tools/verify_native_natural_census.py --directory "build/city-provider-native-$FIXTURE_LABEL" \
+            --build build --source "$GITHUB_SHA" --require-ore > "build/city-provider-native-$FIXTURE_LABEL/fresh-ore-verified.json"
+      - name: Reopen the identical native world and independently require original surviving ore
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 30m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
+            -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true \
+            -PcityNaturalCensusProof=true -PcityConstructionReopen=true -PcurrencyBackend=builtin \
+            "-PcityTerrainJar=$CITY_NATIVE_JAR" "-PcityTerrainSha256=$CITY_NATIVE_SHA" \
+            "-PcityPreviewRun=$FIXTURE_LABEL" :runCityProviderNative 2>&1 | tee ../natural-deposit-reopen.log
+          python ../tools/verify_native_natural_census.py --directory "build/city-provider-native-$FIXTURE_LABEL" \
+            --build build --source "$GITHUB_SHA" --phase reopen --require-ore > "build/city-provider-native-$FIXTURE_LABEL/reopen-ore-verified.json"
+      - name: Retain original source, successful and failed evidence, saved blocks and owners
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: original-natural-deposits-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            natural-deposit-source.zip
+            natural-deposit-*.log
+            work/vendor-build/natural-deposits/hg-terrain-build*.log
+            work/vendor-build/natural-deposits/hg-terrain-build.json
+            ${{ env.FIXTURE_DIRECTORY }}/natural-census-*.json
+            ${{ env.FIXTURE_DIRECTORY }}/*-ore-verified.json
+            ${{ env.FIXTURE_DIRECTORY }}/logs/
+            ${{ env.FIXTURE_DIRECTORY }}/crash-reports/
+            ${{ env.FIXTURE_DIRECTORY }}/world/level.dat
+            ${{ env.FIXTURE_DIRECTORY }}/world/region/
+            ${{ env.FIXTURE_DIRECTORY }}/world/data/
+            addon/build/moddev/cityProviderNative*.txt
+          if-no-files-found: error
+          retention-days: 14

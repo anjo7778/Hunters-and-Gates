@@ -14,6 +14,10 @@ on:
         description: 'Run complete ordinary and fixed native material/regression controls'
         type: boolean
         default: false
+      natural_deposits:
+        description: 'Qualify original finite iron/coal deposits in six native chunks and a distinct-process reopen'
+        type: boolean
+        default: false
       discovery_anchor:
         description: 'Declared X,Z discovery anchor; existing radius, budgets and scene gates apply'
         type: string
@@ -50,10 +54,11 @@ jobs:
         env:
           SCENE_DIAGNOSTIC: ${{ inputs.scene_diagnostic }}
           MATERIAL_CONTROLS: ${{ inputs.material_controls }}
+          NATURAL_DEPOSITS: ${{ inputs.natural_deposits }}
         shell: python
         run: |
           import os
-          assert not (os.environ['SCENE_DIAGNOSTIC'] == 'true' and os.environ['MATERIAL_CONTROLS'] == 'true'), 'Choose one diagnostic mode'
+          assert sum(os.environ[name] == 'true' for name in ('SCENE_DIAGNOSTIC','MATERIAL_CONTROLS','NATURAL_DEPOSITS')) <= 1, 'Choose one component mode'
       - name: Require the complete original Python regression suite
         shell: bash
         run: |
@@ -69,7 +74,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   native-regional:
-    if: ${{ !inputs.scene_diagnostic && !inputs.material_controls }}
+    if: ${{ !inputs.scene_diagnostic && !inputs.material_controls && !inputs.natural_deposits }}
     needs: regression-controls
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -181,7 +186,7 @@ jobs:
           retention-days: 14
 
   scene-diagnostic:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.scene_diagnostic && !inputs.material_controls }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.scene_diagnostic && !inputs.material_controls && !inputs.natural_deposits }}
     needs: regression-controls
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -245,6 +250,12 @@ jobs:
           retention-days: 14
 
   material-controls:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.material_controls && !inputs.scene_diagnostic }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.material_controls && !inputs.scene_diagnostic && !inputs.natural_deposits }}
     needs: regression-controls
     uses: ./.github/workflows/native-natural-materials.yml
+
+
+  natural-deposits:
+    if: ${{ !inputs.scene_diagnostic && !inputs.material_controls }}
+    needs: regression-controls
+    uses: ./.github/workflows/native-natural-deposits.yml

@@ -64,7 +64,7 @@
               "realtime_weather": false,
               "experimental_increase_height": false,
               "cave_generation": false,
-              "ore_distribution": false
+              "ore_distribution": true
             }
           },
           "settings": {
@@ -84,7 +84,7 @@
             "realtime_weather": false,
             "experimental_increase_height": false,
             "cave_generation": false,
-            "ore_distribution": false
+            "ore_distribution": true
           }
         },
         "external_cities": true,

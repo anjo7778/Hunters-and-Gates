@@ -1,0 +1,54 @@
+{
+  "source": "35afe17ee4fbe90e5bd19ff0683f4afea0725b73",
+  "scope": "Read-only original stopped wild-chunk block distribution. Ore existence is not original census authority, an exposed stance, worker mining, recipe production or freight acceptance.",
+  "original_reopen_report_sha256": "347ead971a58893ee791b0f08ec7866a6e6b355295a23d48d871fa8666248f02",
+  "original_regions_sha256": {
+    "E:\\CodexWork\\Regional-Economy-20261209\\native-build\\city-provider-native-windows-natural-census-04\\world\\region\\r.915.-305.mca": "11cb79dea050601b39ec80a21a28ec3a9f7971bc419c8507b61da0cb2b984048"
+  },
+  "chunks": [
+    {
+      "chunk": [
+        29295,
+        -9739
+      ],
+      "actual_saved_ore_counts": {}
+    },
+    {
+      "chunk": [
+        29296,
+        -9739
+      ],
+      "actual_saved_ore_counts": {}
+    },
+    {
+      "chunk": [
+        29296,
+        -9742
+      ],
+      "actual_saved_ore_counts": {}
+    },
+    {
+      "chunk": [
+        29297,
+        -9739
+      ],
+      "actual_saved_ore_counts": {}
+    },
+    {
+      "chunk": [
+        29297,
+        -9742
+      ],
+      "actual_saved_ore_counts": {}
+    },
+    {
+      "chunk": [
+        29296,
+        -9738
+      ],
+      "actual_saved_ore_counts": {}
+    }
+  ],
+  "total_saved_ore_counts": {},
+  "actual_saved_ore_y_ranges": {}
+}

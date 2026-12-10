@@ -79,4 +79,40 @@ class NativeNaturalCensusReaderControls(unittest.TestCase):
         self.assertEqual(value,reader.attachment({'neoforge:attachments':{key:value}}))
         for tree in ({},{'first':{key:value},'second':{key:value}},{key:True}):
             with self.assertRaises(ValueError):reader.attachment(tree)
+class OriginalOreReaderControls(unittest.TestCase):
+    def generator(self):
+        return {'WorldGenSettings':{'dimensions':{'minecraft:overworld':{'generator':{
+            'type':'cityworld:hg_civilization','terrain_delegate':{'type':'tellus:earth',
+            'settings':{'ore_distribution':1,'cave_generation':0},
+            'biome_source':{'type':'tellus:earth','settings':{'ore_distribution':1,'cave_generation':0}}}}}}}}
+    def test_actual_saved_settings_require_both_original_ore_flags(self):
+        reader.verify_ore_settings(self.generator())
+        for side in ('settings','biome_source'):
+            for flag,value in (('ore_distribution',0),('ore_distribution',True),('cave_generation',1)):
+                level=self.generator();delegate=level['WorldGenSettings']['dimensions']['minecraft:overworld']['generator']['terrain_delegate']
+                settings=delegate['settings'] if side=='settings' else delegate['biome_source']['settings']
+                settings[flag]=value
+                with self.subTest(side=side,flag=flag,value=value),self.assertRaises(ValueError):reader.verify_ore_settings(level)
+    def ore_row(self,live=1):
+        raw=json.loads(original(10,20,live));raw['cells'][0]['block']='minecraft:iron_ore'
+        return dict(initial_census=json.dumps(raw),final_census=json.dumps(raw))
+    def test_surviving_original_ore_requires_the_actual_saved_block(self):
+        chunk={'sections':[{'Y':4,'block_states':{'palette':[{'Name':'minecraft:iron_ore'}]}}]}
+        self.assertEqual({'iron':1,'coal':0},reader.original_ores(self.ore_row(),chunk))
+        chunk['sections'][0]['block_states']['palette'][0]['Name']='minecraft:stone'
+        with self.assertRaises(ValueError):reader.original_ores(self.ore_row(),chunk)
+    def test_retired_or_fixture_replaced_ore_provides_no_new_deposit_credit(self):
+        row=self.ore_row();final=json.loads(row['final_census']);final['live']=0;row['final_census']=json.dumps(final)
+        self.assertEqual({'iron':0,'coal':0},reader.original_ores(row,{'sections':[]}))
+        self.assertEqual({'iron':0,'coal':0},reader.original_ores(self.ore_row(0),{'sections':[]}))
+    def test_packed_saved_palette_reads_signed_longs_and_negative_sections(self):
+        cell={'x':2,'y':-1,'z':3};index=(15<<8)|(3<<4)|2
+        values=[0]*256;values[index//16]=1<<((index%16)*4)
+        # Include a signed long without changing the queried nibble.
+        values[0]=-(1<<63)
+        chunk={'sections':[{'Y':-1,'block_states':{'palette':[{'Name':'minecraft:stone'},{'Name':'minecraft:coal_ore'}], 'data':values}}]}
+        self.assertEqual('minecraft:coal_ore',reader.saved_block(chunk,cell))
+        values.pop()
+        with self.assertRaises(ValueError):reader.saved_block(chunk,cell)
+
 if __name__=='__main__':unittest.main()

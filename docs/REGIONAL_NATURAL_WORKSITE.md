@@ -9,3 +9,8 @@ Natural candidate selection now shares the existing36 loaded standing positions 
 The authored-block native control checks complete burial, one exposed standing position, obstructed headroom, fluid support and range. It restores every changed fixture block, requests no chunks and grants no generation, worker or production acceptance. Its actual execution result must be recorded before claiming it passed. Broad ordinary/native compatibility runs belong on CI.
 
 Actual qualified-worker extraction after founding exhaustion, sufficient reachable natural inputs, finite repeated recipes, freight, recovery and final combined acceptance remain required. A clear stance alone is not proof of a reachable path or available iron.
+
+
+## Existing Tellus ore generation for new worlds
+
+[Original saved-block discovery and qualification contract](verification/regional-natural-ore-generation/README.md) explain why the existing ore-disabled preset supplied no recurring iron. New full-construction worlds now use the original provider's finite native ores. Existing saved generators and chunks are preserved. The CI component must prove actual original iron/coal and distinct-process persistence before worker/recipe/freight qualification can proceed; source changes are not a gameplay pass.

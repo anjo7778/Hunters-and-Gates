@@ -113,7 +113,7 @@ def build_with_dependency_retry(command: list[str], output: Path, result: dict) 
     """
     deadline = time.monotonic() + 900
     attempts = result.setdefault('build_attempts', [])
-    for number in range(1, 4):
+    for number in range(1, 7):
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise subprocess.TimeoutExpired(command, 900)
@@ -137,10 +137,10 @@ def build_with_dependency_retry(command: list[str], output: Path, result: dict) 
         transient = (('Could not resolve' in tail or 'Could not get resource' in tail)
                      and re.search(r'Received status code (429|503)\b', tail) is not None
                      and 'Compilation failed' not in tail and not re.search(r'\berror:', tail))
-        if not transient or number == 3:
+        if not transient or number == 6:
             print(tail[-16_000:], file=sys.stderr)
             raise subprocess.CalledProcessError(completed.returncode, command)
-        delay = 10 * number
+        delay = min(10 * 2 ** (number - 1), 60)
         if deadline - time.monotonic() <= delay:
             raise subprocess.TimeoutExpired(command, 900)
         print(f'Original dependency fetch returned HTTP 429/503; preserved attempt {number}; retry in {delay}s', flush=True)

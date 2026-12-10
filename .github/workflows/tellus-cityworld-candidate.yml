@@ -39,6 +39,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Verify original generator and pack bytes
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
@@ -139,6 +147,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Verify original pack and terrain dependency inputs
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
@@ -209,6 +225,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Verify exact original dependency inputs
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
@@ -273,6 +297,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Fetch exact original dependency inputs
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
@@ -397,6 +429,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Fetch the exact original GPL source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -458,6 +498,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Fetch the exact original GPL source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -524,6 +572,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Verify the original optional furniture and pack bytes
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
@@ -592,6 +648,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            addon/build.gradle
+            addon/settings.gradle
+            addon/gradle/wrapper/gradle-wrapper.properties
+            docs/modern-city-overhaul/vendor/cityworld/source.json
+            docs/modern-city-overhaul/vendor/cityworld-civilization/source.json
+            docs/modern-city-overhaul/vendor/cityworld-construction/source.json
       - name: Fetch exact original dependency inputs
         run: |
           python tools/fetch_addon_dependencies.py --full-pack

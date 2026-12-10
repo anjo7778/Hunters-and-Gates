@@ -597,3 +597,25 @@ producer; the final absent profile also passes isolated GameTest-holder linkage.
 The first absent compilation invocation failed only because PowerShell split
 a Gradle JVM property into a task name. That failed log remains unchanged; a
 structured-argument invocation passed without source changes.
+
+
+## Native source-build download throttling
+
+A later be9b0be5 absent-country CI job never launched Minecraft: the exact
+upstream source build failed all three dependency attempts on Maven HTTP429
+for Gson2.10.1. Its published artifact digest was verified, and every original
+build attempt/log/source manifest is preserved at
+work/evidence/ci-be9b0be5-country-sites-absent. This is a dependency-download
+failure, not a failed native country observation.
+
+The existing pinned setup-java action now enables its supported Gradle
+dependency cache, keyed by the actual addon inputs and all native source pins.
+Native Tellus datasets, worlds and reports are not shared through this cache.
+The existing strict dependency-only429/503 retry can now make at most six
+logged attempts with10/20/40/60/60-second backoff, all inside the ORIGINAL
+900-second source-build deadline. It never retries compiler errors, native
+tests or a process timeout. Thirteen source-build controls pass, including
+late recovery, immutable failures and deadline exhaustion during backoff.
+No native source bytes, dependency versions, fixture scope, Minecraft clocks
+or construction/startup/process/CI bounds were changed. Actual CI benefit
+remains unmeasured.

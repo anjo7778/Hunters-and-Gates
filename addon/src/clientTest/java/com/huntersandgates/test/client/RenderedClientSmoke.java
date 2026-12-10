@@ -1752,11 +1752,22 @@ public final class RenderedClientSmoke {
         final net.minecraft.nbt.CompoundTag[] original={null,null,null};
         final boolean[] hadArchive={false};
         final Map<String,Map<String,Object>> roles=new LinkedHashMap<>();
+        final Map<java.util.function.Supplier<net.neoforged.neoforge.attachment.AttachmentType<net.minecraft.nbt.CompoundTag>>,net.minecraft.nbt.CompoundTag> opaqueBefore=new LinkedHashMap<>();
+        final Map<java.util.function.Supplier<net.neoforged.neoforge.attachment.AttachmentType<net.minecraft.nbt.CompoundTag>>,net.minecraft.nbt.CompoundTag> opaqueSaved=new LinkedHashMap<>();
         serverAction("snapshot original native class component state",p->{
             var vars=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
             original[0]=vars.serializeNBT(p.registryAccess()).copy();
             hadArchive[0]=p.hasData(PowerProfiles.CLASS_SKILL_ARCHIVE);
             if(hadArchive[0])original[1]=p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy();
+            // Explicit unknown saved data must keep its exact numeric-list and
+            // array types through actual stop/reopen, not just entity load.
+            for(var type:java.util.List.of(PowerProfiles.PROGRESSION,PowerProfiles.MONARCH_ROUTES,PowerProfiles.CLASS_ADVANCEMENTS)){
+                opaqueBefore.put(type,p.hasData(type)?p.getData(type).copy():null);
+                var future=new net.minecraft.nbt.CompoundTag();future.putInt("schema",77);
+                var numeric=new net.minecraft.nbt.ListTag();numeric.add(net.minecraft.nbt.IntTag.valueOf(2));numeric.add(net.minecraft.nbt.IntTag.valueOf(7));
+                future.put("future_numeric_list",numeric);future.putLongArray("future_array",new long[]{3,5,8});
+                p.setData(type,future.copy());opaqueSaved.put(type,future.copy());
+            }
             hunterClassEvidence.put("original_class",NativeHunterAccess.hunterClass(p).toString());
             hunterClassEvidence.put("original_player",p.getUUID().toString());
             check(PowerPolicyServer.policy(p.server).monarchs().mode()==com.huntersandgates.monarch.MonarchRules.Mode.LIVING_WORLD
@@ -1811,6 +1822,9 @@ public final class RenderedClientSmoke {
             check(p.getUUID().toString().equals(hunterClassEvidence.get("original_player")),"Saved class world changed its real player identity");
             check(NativeHunterAccess.hunterClass(p).toString().equals(hunterClassEvidence.get("saved_class")),"Actual native class did not survive reload");
             check(original[2].equals(p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE)),"Actual saved migration archive changed on reload; expected="+original[2]+"; actual="+p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE));
+            for(var entry:opaqueSaved.entrySet())check(entry.getValue().equals(p.getData(entry.getKey())),
+                    "Actual saved unknown progression/job archive changed on reload: expected="+entry.getValue()+"; actual="+p.getData(entry.getKey()));
+            hunterClassEvidence.put("all_saved_class_archives_preserved",true);
             hunterClassEvidence.put("same_world_rejoined",true);
         });
         waitFor("reloaded healer class synchronizes",()->NativeHunterAccess.hunterClass(mc.player).toString().equals(com.huntersandgates.classes.HunterRole.HEALER.nativeId()));
@@ -1823,6 +1837,9 @@ public final class RenderedClientSmoke {
             var vars=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
             vars.deserializeNBT(p.registryAccess(),original[0].copy());vars.syncPlayerVariables(p);
             if(hadArchive[0])p.setData(PowerProfiles.CLASS_SKILL_ARCHIVE,original[1].copy());else p.removeData(PowerProfiles.CLASS_SKILL_ARCHIVE);
+            for(var entry:opaqueBefore.entrySet()){
+                if(entry.getValue()==null)p.removeData(entry.getKey());else p.setData(entry.getKey(),entry.getValue().copy());
+            }
             check(vars.serializeNBT(p.registryAccess()).equals(original[0]),"Original native class variables were not restored exactly");
             hunterClassEvidence.put("original_native_state_restored",true);
         });

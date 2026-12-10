@@ -6,10 +6,30 @@ import json
 
 from tools.verify_hunter_classes import EXPECTED, verify
 from tools.verify_hunter_class_rendered import verify as verify_rendered
-from tools.verify_hunter_class_rendered import ADVANCEMENT_CONTROLS, verify_advancement_controls
+from tools.verify_hunter_class_rendered import ADVANCEMENT_CONTROLS, ROLES, verify_advancement_controls
 
 
 class NativeClassReceiptTests(unittest.TestCase):
+    def test_actual_world_reload_requires_every_archive_and_native_restoration(self):
+        source='a'*40
+        flags=('same_world_rejoined','original_native_state_restored','advancement_creation_rules_applied',
+               'advancement_world_rules_applied','all_saved_class_archives_preserved')
+        proof={key:True for key in (*flags,*ADVANCEMENT_CONTROLS)}
+        proof.update(original_class='sololeveling:none',saved_class=ROLES['HEALER'],
+                     original_player='00000000-0000-0000-0000-000000000001',
+                     roles={role:{'native_class':native,'no_independent_family':True,'preview_preserved_native_class':True}
+                            for role,native in ROLES.items()})
+        # Metadata only. No PNG is supplied or claimed as actual rendered proof.
+        report={'schema':1,'status':'passed','verification_scope':'focused_hunter_classes',
+                'source_commit':source,'native_hunter_classes':proof,'screenshots':{}}
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'result.json';path.write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError,'Every exact class frame'):verify_rendered(directory,source)
+            for key in flags:
+                proof[key]=False;path.write_text(json.dumps(report))
+                with self.subTest(key=key),self.assertRaisesRegex(ValueError,'Actual class save/rejoin'):verify_rendered(directory,source)
+                proof[key]=True
+
     def test_class_owner_controls_require_all_real_observations(self):
         proof={key:True for key in ADVANCEMENT_CONTROLS}
         verify_advancement_controls(proof)

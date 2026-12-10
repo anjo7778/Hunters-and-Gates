@@ -145,7 +145,7 @@ final class MunicipalTimberSupply {
     }
     static Task regionalTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility donor,
                              BarrelBlockEntity stock,Item product){
-        if(!donor.regionalForestry()||(product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN)
+        if(!donor.regionalForestry()||(product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN&&product!=Items.FURNACE)
                 ||stock==null||stock.getContainerSize()!=27||!plotReady(level,donor)
                 ||MunicipalRegionalProduction.workpoint(level,donor,product)==null
                 ||MunicipalStorageRecovery.donorStock(level,state,donor)!=stock)return null;
@@ -154,15 +154,54 @@ final class MunicipalTimberSupply {
     /** Detached upstream iron feasibility proof only. No live inventory
      * authority or work receipt is obtained by simulating the stock. */
     static Task regionalTaskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,Item product){
-        if(!donor.regionalForestry()||(product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN)
+        if(!donor.regionalForestry()||(product!=Items.CRAFTING_TABLE&&product!=Items.LECTERN&&product!=Items.FURNACE)
                 ||stock.size()!=27||!plotReady(level,donor)||MunicipalRegionalProduction.workpoint(level,donor,product)==null)return null;
         return taskWithStock(level,donor,stock,product);
+    }
+    /** Reuse the same real tree/seed/axe for the exact current construction
+     * tool shortage. No RepairJob, hypothetical tree yield or stock owner. */
+    static Task constructionTaskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,
+                                          MunicipalRegionalStoneSupply.ConstructionDemand demand){
+        if(demand==null||!donor.regionalForestry()||stock.size()!=27||!plotReady(level,donor)
+                ||MunicipalRegionalProduction.workpoint(level,donor,Items.FURNACE)==null)return null;
+        return taskWithStock(level,donor,stock,Items.COBBLESTONE,demand);
+    }
+    private static boolean woodPath(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,
+                                    MunicipalRegionalStoneSupply.ConstructionDemand demand){
+        if(demand!=null)return MunicipalRegionalStoneSupply.constructionTask(level,donor,stock,demand)!=null
+                ||MunicipalRegionalStoneSupply.constructionReplacementBatch(level,donor,stock,demand)!=null
+                ||MunicipalRegionalIronSupply.constructionPlan(level,donor,stock,demand)!=null
+                ||MunicipalRegionalStoneSupply.constructionOreTask(level,donor,stock,demand)!=null;
+        return MunicipalRawSupply.count(stock,Items.FURNACE)>0
+                ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,stock)!=null
+                ||MunicipalRegionalStoneSupply.task(level,donor,stock)!=null
+                ||MunicipalRegionalStoneSupply.replacementBatch(level,donor,stock)!=null
+                ||MunicipalRegionalIronSupply.plan(level,donor,stock,Items.FURNACE)!=null
+                ||MunicipalRegionalStoneSupply.oreTask(level,donor,stock,Items.FURNACE)!=null;
+    }
+    private static boolean missingWood(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,Item product,
+                                       MunicipalRegionalStoneSupply.ConstructionDemand demand){
+        if(demand==null&&product!=Items.FURNACE)return missingWood(level,stock,product);
+        // These existing furnace/construction selectors never call timber.
+        // Project at most three logs solely to prove the current tool path;
+        // only native harvest below can put a real log into the barrel.
+        if(woodPath(level,donor,stock,demand))return false;
+        for(int n=1;n<=3;n++){
+            var prospective=new ArrayList<>(stock);
+            if(MunicipalRawSupply.insert(prospective,new ItemStack(Items.OAK_LOG,n))
+                    &&woodPath(level,donor,prospective,demand))return true;
+        }
+        return false;
     }
     private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before){
         return taskWithStock(level,donor,before,Items.BARREL);
     }
     private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before,Item product){
-        if(!missingWood(level,before,product))return null;
+        return taskWithStock(level,donor,before,product,null);
+    }
+    private static Task taskWithStock(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> before,Item product,
+                                      MunicipalRegionalStoneSupply.ConstructionDemand demand){
+        if(!missingWood(level,donor,before,product,demand))return null;
         var root=MunicipalTimberYard.root(donor);
         if(!cellSafe(level,donor,root)||!level.getBlockState(root.below()).is(Blocks.DIRT))return null;
         var b=donor.footprint();Task log=null,leaf=null;boolean tree=false;
@@ -185,7 +224,7 @@ final class MunicipalTimberSupply {
         if(needsTool){
             if(!station(level,donor))return null;
             var path=MunicipalRepairProduction.timberToolPath(level,before);
-            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished(),product))return null;
+            if(path==null||axeSlot(path.finished())<0||!missingWood(level,donor,path.finished(),product,demand))return null;
             effective=path.finished();
         }
         // Real native leaf loot replenishes seeds locally; storage recovery
@@ -223,6 +262,16 @@ final class MunicipalTimberSupply {
         return perform(level,state,new RegionalDemand(job.id,job.cursor,product),donor,worker,stock,
                 regionalTask(level,state,donor,stock,product),product,REGIONAL_WORK);
     }
+    static boolean constructionWork(ServerLevel level,CityLifeState state,MunicipalRegionalStoneSupply.ConstructionDemand demand,
+                                    InfrastructurePlan.Facility donor,Civilian worker,BarrelBlockEntity stock){
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(state.reconstructionCommit||plan==null||demand==null||worker==null||stock==null||stock.getContainerSize()!=27
+                ||!demand.equals(MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,donor))
+                ||!donor.equals(MunicipalRegionalProduction.donor(level,state,plan,worker))
+                ||MunicipalStorageRecovery.donorStock(level,state,donor)!=stock)return false;
+        return perform(level,state,demand,donor,worker,stock,
+                constructionTaskWithStock(level,donor,MunicipalRawSupply.snapshot(stock),demand),Items.COBBLESTONE,REGIONAL_WORK);
+    }
     private static boolean perform(ServerLevel level,CityLifeState state,Object demand,InfrastructurePlan.Facility donor,
                                    Civilian worker,BarrelBlockEntity stock,Task task,Item product,
                                    WeakHashMap<ServerLevel,LinkedHashMap<String,Work>> attendance){
@@ -236,7 +285,8 @@ final class MunicipalTimberSupply {
         if(task.kind()==Kind.TOOL){
             if(axeSlot(before)>=0||!station(level,donor))return false;
             var path=MunicipalRepairProduction.timberToolPath(level,before);
-            if(path==null||axeSlot(path.finished())<0||!missingWood(level,path.finished(),product)
+            if(path==null||axeSlot(path.finished())<0||!missingWood(level,donor,path.finished(),product,
+                        demand instanceof MunicipalRegionalStoneSupply.ConstructionDemand construction?construction:null)
                     ||MunicipalRepairSupply.storage(level,state,donor)!=stock||!MunicipalRawSupply.unchanged(stock,before))return false;
             active.remove(donor.id());state.reconstructionCommit=true;
             try{MunicipalRawSupply.commit(stock,before,path.first());return true;}

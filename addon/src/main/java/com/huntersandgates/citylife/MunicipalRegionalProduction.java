@@ -182,7 +182,7 @@ public final class MunicipalRegionalProduction {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var required=demands(level,state,plan);
         if(required.isEmpty()){
-            MunicipalTimberSupply.stopRegional(level);advanceConstruction(level,state,plan);return;
+            advanceConstruction(level,state,plan);return;
         }
         for(var type:required)for(var f:plan.regionalRecoveryDonors()){
             var company=state.business(f.id());
@@ -262,21 +262,23 @@ public final class MunicipalRegionalProduction {
     /** One ephemeral next action for the same original construction demand.
      * All projections stay detached; the native owners revalidate at commit. */
     private record ConstructionWork(BlockPos point,boolean excavation,boolean ore,List<ItemStack> after,
-                                    MunicipalRegionalIronSupply.Plan iron){}
+                                    MunicipalRegionalIronSupply.Plan iron,MunicipalTimberSupply.Task timber){}
     private static ConstructionWork constructionWork(ServerLevel level,InfrastructurePlan.Facility f,List<ItemStack> before,
                                                      MunicipalRegionalStoneSupply.ConstructionDemand demand){
         if(demand==null)return null;
         var point=MunicipalRegionalStoneSupply.constructionTask(level,f,before,demand);
-        if(point!=null)return new ConstructionWork(point,true,false,null,null);
+        if(point!=null)return new ConstructionWork(point,true,false,null,null,null);
         var after=MunicipalRegionalStoneSupply.constructionReplacementBatch(level,f,before,demand);
         if(after!=null){
             point=workpoint(level,f,Items.FURNACE);
-            return point==null?null:new ConstructionWork(point,false,false,after,null);
+            return point==null?null:new ConstructionWork(point,false,false,after,null,null);
         }
+        var timber=MunicipalTimberSupply.constructionTaskWithStock(level,f,before,demand);
+        if(timber!=null)return new ConstructionWork(timber.position(),false,false,null,null,timber);
         var iron=MunicipalRegionalIronSupply.constructionPlan(level,f,before,demand);
-        if(iron!=null)return iron.actionable()?new ConstructionWork(iron.position(),false,false,null,iron):null;
+        if(iron!=null)return iron.actionable()?new ConstructionWork(iron.position(),false,false,null,iron,null):null;
         point=MunicipalRegionalStoneSupply.constructionOreTask(level,f,before,demand);
-        return point==null?null:new ConstructionWork(point,true,true,null,null);
+        return point==null?null:new ConstructionWork(point,true,true,null,null,null);
     }
     /** The existing local clerk and finite stone owner are reused only
      * after original hardware recovery yields. No new labor or stock owner. */
@@ -298,6 +300,11 @@ public final class MunicipalRegionalProduction {
                 if(!demand.equals(MunicipalRegionalStoneSupply.constructionDemand(level,state,plan,f))
                         ||MunicipalStorageRecovery.donorStock(level,state,f)!=barrel
                         ||!MunicipalRawSupply.unchanged(barrel,before))continue;
+                if(work.timber()!=null){
+                    MunicipalRegionalStoneSupply.stopped(level);
+                    MunicipalTimberSupply.constructionWork(level,state,demand,f,person,barrel);return;
+                }
+                MunicipalTimberSupply.stopRegional(level);
                 if(work.ore())MunicipalRegionalStoneSupply.workConstructionOre(level,state,demand,f,person,body,barrel,before,point);
                 else if(work.excavation())MunicipalRegionalStoneSupply.workConstruction(level,state,demand,f,person,body,barrel,before,point);
                 else{
@@ -316,7 +323,7 @@ public final class MunicipalRegionalProduction {
                 return;
             }
         }
-        MunicipalRegionalStoneSupply.stopped(level);
+        MunicipalRegionalStoneSupply.stopped(level);MunicipalTimberSupply.stopRegional(level);
     }
     /** Existing native worksite navigation, no teleport or forced loading. */
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian person,Villager body){

@@ -1,0 +1,42 @@
+{
+  "population-fresh.json": {
+    "bytes": 63798,
+    "sha256": "fd271c6e690c8f2e2888ec85588c9d4a1fb31ad94a1d50c2a78b0ef946c040a5"
+  },
+  "population-fresh-stopped.json": {
+    "bytes": 5004,
+    "sha256": "20d50d35b95e2559c27a6fe80cb66e8a0feee70b7014755d4ec441fb40290883"
+  },
+  "population-reopen.json": {
+    "bytes": 186726,
+    "sha256": "f7d8c3ef8753c869b5ff78d65224f5b69f65ed6df559c5b92b6bfdc82e9d9b82"
+  },
+  "population-reopen-stopped.json": {
+    "bytes": 4880,
+    "sha256": "f1e78ac4ecd9b53e037cd8ea26ec82863681866cb26ff0e4d326d064be495a3a"
+  },
+  "population-source.json": {
+    "bytes": 1271002,
+    "sha256": "300a007d49d134ccaac69c86b3eb626e11ab08a0479363f2b83fe6de9ca339a8"
+  },
+  "verified.json": {
+    "bytes": 1427,
+    "sha256": "7e4a4a9d2a25b44ed5feb827099b34bf74584eff13c5052caf362e55e9763bb5"
+  },
+  "archive-original-retention.json": {
+    "bytes": 2024,
+    "sha256": "59683a847ae9e968265396a27fa3708acf0c3d40ea955a313ab96b7053dcfc22"
+  },
+  "independent-owner-walk-recheck.json": {
+    "bytes": 6910,
+    "sha256": "37952c7b1d220314b426b53098798630301fad281b09e2fdbb6baf6e0cf1f122"
+  },
+  "hosted-original-job-failed.log": {
+    "bytes": 352590,
+    "sha256": "bb5ff1681f3d8d85e12ddf396dacc21b4479135ba736453ba52ecdd5e898cb12"
+  },
+  "hosted-original-retention.json": {
+    "bytes": 248,
+    "sha256": "42e9b9831b2ccb992df1ed7a03a0be3ab45e315d686ee204b2d0c13099b17811"
+  }
+}

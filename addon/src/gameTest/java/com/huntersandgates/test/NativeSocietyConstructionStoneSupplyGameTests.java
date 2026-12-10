@@ -171,6 +171,41 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
         }h.succeed();
     }
 
+    /** Authored finite tree/paid-worker dependency component only. */
+    @GameTest(template="empty",batch="huntersgates_construction_timber_controls",timeoutTicks=300)
+    public static void constructionAndFurnaceToolsReuseActualTimberWithoutInventingLogs(GameTestHelper h)throws Exception{
+        try(var f=new Fixture(h,true)){
+            var stock=f.donorStock;var root=MunicipalTimberYard.root(f.donor);var cap=root.above(MunicipalTimberYard.CAP-1);
+            f.level.setBlock(root,Blocks.OAK_LOG.defaultBlockState(),18); // authored grown-log input, no native growth claim
+            stock.setItem(0,new ItemStack(Items.FURNACE));stock.setItem(1,new ItemStack(Items.IRON_INGOT,3));
+            stock.setItem(2,new ItemStack(Items.IRON_AXE));stock.setItem(3,new ItemStack(Items.OAK_SAPLING));
+            var demand=f.demand();var timber=f.timber(demand);
+            h.assertTrue(demand!=null&&f.task(demand)==null&&f.replacement(demand)==null&&timber!=null,
+                    "Only missing real tool wood blocks the original funded construction stone shortage; the existing tree and axe admit its same owner");
+            h.assertTrue(f.regionalTimber(Items.FURNACE)==null,"A held finished export furnace does not authorize unrelated timber work");
+            stock.setItem(0,ItemStack.EMPTY);
+            h.assertTrue(f.regionalTimber(Items.FURNACE)!=null,"The actual missing furnace may reuse the existing tree solely for its complete original pickaxe path");
+            stock.setItem(0,new ItemStack(Items.FURNACE));
+            stock.setItem(1,ItemStack.EMPTY);h.assertTrue(f.timber(demand)==null,"Missing actual iron/fuel cannot justify hypothetical future wood and a speculative tool");
+            stock.setItem(1,new ItemStack(Items.IRON_INGOT,3));stock.setItem(2,ItemStack.EMPTY);
+            h.assertTrue(f.timber(demand)==null,"No real axe or complete native axe recipe means no invented harvest tool");
+            stock.setItem(2,new ItemStack(Items.IRON_AXE));stock.setItem(4,new ItemStack(Items.IRON_PICKAXE));
+            h.assertTrue(f.task(demand)!=null&&f.timber(demand)==null,"An existing usable native stone tool wins without unnecessary tree cutting");
+            stock.setItem(4,ItemStack.EMPTY);var originalCap=f.level.getBlockState(cap);
+            f.level.setBlock(cap,Blocks.AIR.defaultBlockState(),18);h.assertTrue(f.timber(demand)==null,"The original cap remains mandatory for bounded timber work");
+            f.level.setBlock(cap,originalCap,18);f.publishBody(root.north(2));
+            long now=f.level.getGameTime(),money=f.state.totalGold();int cursor=f.project(0).cursor();long escrow=f.project(0).escrow();
+            for(int n=0;n<80;n++)f.advance();
+            h.assertTrue(f.level.getGameTime()==now&&f.level.getBlockState(root).is(Blocks.OAK_LOG)
+                            &&count(stock,Items.OAK_LOG)==0&&count(stock,Items.STICK)==0&&count(stock,Items.IRON_PICKAXE)==0
+                            &&count(stock,Items.IRON_INGOT)==3&&stock.getItem(2).getDamageValue()==0&&f.state.totalGold()==money
+                            &&f.project(0).cursor()==cursor&&f.project(0).escrow()==escrow&&f.state.repairs().isEmpty()&&f.state.parcels().isEmpty(),
+                    "Repeated same-tick selection never invents wood, wear, a tool, construction, a repair, a freight fare or wages");
+            f.declareOne(0);h.assertTrue(!demand.equals(f.demand())&&!f.timberWork(demand),
+                    "The changed original paid project prefix invalidates its previous timber attendance scope");
+        }h.succeed();
+    }
+
     private static final class Extraction implements AutoCloseable {
         final GameTestHelper h;final Fixture f;final Set<Long> chunks=new TreeSet<>(),forced=new TreeSet<>();
         final BlockPos cell;final long money,escrow,setupStarted=System.nanoTime();final int cursor,toolDamage;
@@ -333,6 +368,12 @@ public final class NativeSocietyConstructionStoneSupplyGameTests {
                 .invoke(null,level,donor,snapshot(donorStock),demand);}
         boolean smelt(Object demand,Object requested)throws Exception{return (Boolean)method("MunicipalRegionalIronSupply","workConstruction",ServerLevel.class,CityLifeState.class,demandType(),InfrastructurePlan.Facility.class,Civilian.class,Villager.class,BarrelBlockEntity.class,
                 Class.forName("com.huntersandgates.citylife.MunicipalRegionalIronSupply$Plan")).invoke(null,level,state,demand,donor,clerk,body,donorStock,requested);}
+        Object timber(Object demand)throws Exception{return method("MunicipalTimberSupply","constructionTaskWithStock",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,demandType())
+                .invoke(null,level,donor,snapshot(donorStock),demand);}
+        Object regionalTimber(Item product)throws Exception{return method("MunicipalTimberSupply","regionalTaskWithStock",ServerLevel.class,InfrastructurePlan.Facility.class,List.class,Item.class)
+                .invoke(null,level,donor,snapshot(donorStock),product);}
+        boolean timberWork(Object demand)throws Exception{return (Boolean)method("MunicipalTimberSupply","constructionWork",ServerLevel.class,CityLifeState.class,demandType(),InfrastructurePlan.Facility.class,Civilian.class,BarrelBlockEntity.class)
+                .invoke(null,level,state,demand,donor,clerk,donorStock);}
         int offer(InfrastructurePlan.Facility destination,ItemStack held,int count)throws Exception{return (Integer)method("MunicipalRegionalStoneSupply","constructionOffer",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,InfrastructurePlan.Facility.class,ItemStack.class,int.class)
                 .invoke(null,level,state,donor,destination,held,count);}
         void advance()throws Exception{method("MunicipalRegionalProduction","advance",ServerLevel.class,CityLifeState.class).invoke(null,level,state);}

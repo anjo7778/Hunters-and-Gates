@@ -1,0 +1,176 @@
+{
+  "source": "60cd29324b1a77d8cb0203e4a95a4984df9ae7c4",
+  "utc": "2026-12-10T14:34:45.815947+00:00",
+  "originals": {
+    "population-fresh-stopped.json": {
+      "bytes": 5004,
+      "sha256": "20d50d35b95e2559c27a6fe80cb66e8a0feee70b7014755d4ec441fb40290883"
+    },
+    "population-fresh.json": {
+      "bytes": 63798,
+      "sha256": "fd271c6e690c8f2e2888ec85588c9d4a1fb31ad94a1d50c2a78b0ef946c040a5"
+    },
+    "population-original-owners/fresh/hunter_society.dat": {
+      "bytes": 721791,
+      "sha256": "c7e8dc6e8ed398441e61a86613905004ac474ec47655ae3574e4a827a311fb7a"
+    },
+    "population-original-owners/fresh/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/fresh/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/fresh/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-original-owners/reopen/hunter_society.dat": {
+      "bytes": 866418,
+      "sha256": "03f7bf7d5934a4460e12b8a556ffd6aa27314f3b2aa3b0d48f8782ed8c9163bd"
+    },
+    "population-original-owners/reopen/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "population-original-owners/reopen/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "population-original-owners/reopen/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "population-progress.json": {
+      "bytes": 107717,
+      "sha256": "708866c6c8b1240ebc394e923f8bdbd64565a4d5418b963ef83b7e3f0fc32206"
+    },
+    "population-reopen-stopped.json": {
+      "bytes": 4880,
+      "sha256": "f1e78ac4ecd9b53e037cd8ea26ec82863681866cb26ff0e4d326d064be495a3a"
+    },
+    "population-reopen.json": {
+      "bytes": 186726,
+      "sha256": "f7d8c3ef8753c869b5ff78d65224f5b69f65ed6df559c5b92b6bfdc82e9d9b82"
+    },
+    "population-source.json": {
+      "bytes": 1271002,
+      "sha256": "300a007d49d134ccaac69c86b3eb626e11ab08a0479363f2b83fe6de9ca339a8"
+    },
+    "verified.json": {
+      "bytes": 1427,
+      "sha256": "7e4a4a9d2a25b44ed5feb827099b34bf74584eff13c5052caf362e55e9763bb5"
+    },
+    "world/data/chunks.dat": {
+      "bytes": 381,
+      "sha256": "fdd04022d749ae64472a3420055518c7632429c8bbe064cda63866c4a09b0fb2"
+    },
+    "world/data/hunter_society.dat": {
+      "bytes": 866418,
+      "sha256": "03f7bf7d5934a4460e12b8a556ffd6aa27314f3b2aa3b0d48f8782ed8c9163bd"
+    },
+    "world/data/huntersgates_city_provider.dat": {
+      "bytes": 219,
+      "sha256": "b7b3c1058041b3d6d618b8698f8fbde7ebbd0f9fe8a05b7c986be04f545b3308"
+    },
+    "world/data/huntersgates_countries.dat": {
+      "bytes": 106542,
+      "sha256": "68d83b7026fb918f5c80ab6111b9e0c709fb3ea1feaa19753d152e3885fd52ee"
+    },
+    "world/data/huntersgates_destruction.dat": {
+      "bytes": 156,
+      "sha256": "6b74e75d2bbd25bea327bd29adb88161ac2f919386e84ce731b142ba09b4dd7e"
+    },
+    "world/data/huntersgates_food_economy.dat": {
+      "bytes": 4706,
+      "sha256": "f2ba42b2a7a3b13855ddb5f120fe011dbd734fdb6658dff9ca47266191c893ee"
+    },
+    "world/data/huntersgates_infrastructure.dat": {
+      "bytes": 415,
+      "sha256": "fa88cf1b8da2be34c6452c9bfa2efd8f9485d449e6bcfd87c0af80d5e91d88df"
+    },
+    "world/data/huntersgates_native_storefronts.dat": {
+      "bytes": 2358,
+      "sha256": "65cc29e2f615b123fd93f129224207234b9c5df3ecffba0f0ab2a2c80514322f"
+    },
+    "world/data/huntersgates_tournaments.dat": {
+      "bytes": 190,
+      "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8"
+    },
+    "world/data/huntersgates_world_credits.dat": {
+      "bytes": 153,
+      "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d"
+    },
+    "world/data/huntersgates_world_powers.dat": {
+      "bytes": 1194,
+      "sha256": "295cf741cd293dc5e52f7570f25c0d6592610bc0a4e9381650ffdf04c7cf4572"
+    },
+    "world/data/neoforge_data_attachments.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "world/data/raids.dat": {
+      "bytes": 90,
+      "sha256": "719ab4f0bdc485d6b13ae4f8c3c4f190bcfa3c44807ea3046acf1d4c56b507bf"
+    },
+    "world/data/random_sequences.dat": {
+      "bytes": 396,
+      "sha256": "32891243d67de1420a3d00503830a325d04c554530cde6e197c3c2030d2009f4"
+    },
+    "world/data/scoreboard.dat": {
+      "bytes": 246,
+      "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c"
+    },
+    "world/data/slrdungeons_monarch_defaults.dat": {
+      "bytes": 48,
+      "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562"
+    },
+    "world/data/slrdungeons_raid.dat": {
+      "bytes": 218,
+      "sha256": "02958281e0b20310ca2e7900bc45997dc41303da637a11f626980aafd01aa16a"
+    },
+    "world/data/slrdungeons_shrines.dat": {
+      "bytes": 176,
+      "sha256": "c4d65498d2020e8a5a01b0c1573b337dd8f7a4ee11d881739392637e929fabf0"
+    },
+    "world/data/solocraft_guilds.dat": {
+      "bytes": 197207,
+      "sha256": "110ed39a4651f2ab283bf8b7c68322142f2259751cee9b45b5b7f3a0041d5888"
+    },
+    "world/data/solocraft_parties.dat": {
+      "bytes": 179,
+      "sha256": "86a345f41eea4dcdaee875d2a07b04e22459a9691859461e831d0be438c7ee66"
+    },
+    "world/data/sololeveling_mapvars.dat": {
+      "bytes": 166,
+      "sha256": "dee7c50f08f7ffc07810a8f0939ed696e1a78761e4e9084d22a4ba28b5688282"
+    }
+  },
+  "observed_walking_distance": {
+    "fresh": {
+      "b20c0717-f700-39b3-b385-9a7999820d91": 3.7564534270630547,
+      "9c089d10-f227-35e3-82d0-db4b6e37fb1b": 3.145843962073741
+    },
+    "reopen": {
+      "b20c0717-f700-39b3-b385-9a7999820d91": 106.22371507931062,
+      "9c089d10-f227-35e3-82d0-db4b6e37fb1b": 70.25842640674249
+    }
+  },
+  "total_gold": 1000000,
+  "people": [
+    "9c089d10-f227-35e3-82d0-db4b6e37fb1b",
+    "b20c0717-f700-39b3-b385-9a7999820d91"
+  ],
+  "processes": {
+    "fresh": {
+      "process_id": 4039,
+      "session": "09124252-d2ee-4a31-b44f-390d4904f055"
+    },
+    "reopen": {
+      "process_id": 4389,
+      "session": "85c796ac-a1c0-4202-97f8-e48759f4ae09"
+    }
+  },
+  "scope": "Read-only replay of unchanged reports, original saved premises and Society primaries, identity/commute/wage/conservation assertions. Original full hosted verifier result retained separately. Compiled/runtime input verification was not rerun locally; no four-process daily, regional freight, mining or combined acceptance."
+}

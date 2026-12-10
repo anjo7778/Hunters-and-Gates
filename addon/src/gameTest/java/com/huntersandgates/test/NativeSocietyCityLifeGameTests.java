@@ -550,7 +550,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalpowerfeedcapacitycontrolsrealretailandrecovers",timeoutTicks=200)
     public static void municipalPowerFeedCapacityControlsRealRetailAndRecovers(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){
@@ -602,7 +602,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=300)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_essentialpowerdistrictoutagekeepsremotegridandroutinemedicalpaymentsafe",timeoutTicks=300)
     public static void essentialPowerDistrictOutageKeepsRemoteGridAndRoutineMedicalPaymentSafe(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,false);var customer=TestHunters.unawakened(helper)){
             var level=fixture.level;var server=level.getServer();
@@ -679,7 +679,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_intactcopperagingandwaxingpreserverealpowerbutnotdamagedconnections",timeoutTicks=200)
     public static void intactCopperAgingAndWaxingPreserveRealPowerButNotDamagedConnections(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){
@@ -725,7 +725,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalwatercisterncontentsandvalverepaircontrolrealretail",timeoutTicks=200)
     public static void municipalWaterCisternContentsAndValveRepairControlRealRetail(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.UTILITY_TEMPLATE_POLICY,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
                 var customer=TestHunters.unawakened(helper)){
@@ -775,7 +775,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_utilityrepairconsumesnativesupplyandrequiresengineerattendance",timeoutTicks=200)
     public static void utilityRepairConsumesNativeSupplyAndRequiresEngineerAttendance(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.MATERIAL_REPAIR_TEMPLATE_POLICY,FacilityKind.GOVERNMENT);
                 var sponsor=TestHunters.awakened(helper)){
@@ -861,7 +861,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalprocurementrequiresexactstockandphysicalpickupdeliveryorreturn",timeoutTicks=200)
     public static void municipalProcurementRequiresExactStockAndPhysicalPickupDeliveryOrReturn(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,FacilityKind.GOVERNMENT)){
             var level=fixture.level;var state=fixture.state;var server=level.getServer();
@@ -949,7 +949,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalrepairproductionusesrealregisteredrecipesandnativeworkshopattendance",timeoutTicks=200)
     public static void municipalRepairProductionUsesRealRegisteredRecipesAndNativeWorkshopAttendance(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,FacilityKind.GOVERNMENT)){
             var level=fixture.level;var state=fixture.state;var server=level.getServer();
@@ -1035,7 +1035,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_municipalrawsupplyusesfinitenativelootandloadsordinaryfurnace",timeoutTicks=200)
     public static void municipalRawSupplyUsesFiniteNativeLootAndLoadsOrdinaryFurnace(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT)){
             var level=fixture.level;var state=fixture.state;var server=level.getServer();
@@ -1125,7 +1125,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_structuralrepairrequiresrealmaterialsandfundedintake",timeoutTicks=200)
     public static void structuralRepairRequiresRealMaterialsAndFundedIntake(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT);
                 var seller=TestHunters.unawakened(helper)){
@@ -1211,7 +1211,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_publicretailresumesafterrecordedphysicalrepair",timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             customer.state().golds=1_000;
@@ -1282,7 +1282,7 @@ public final class NativeSocietyCityLifeGameTests {
 
     /** A disposable component fixture: original template cells and real native settlement,
      * not a claim about a naturally generated CityWorld shop or physical walking. */
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_indoorcountersuseoriginalfacilityandconservebulkretailandcare",timeoutTicks=160)
     public static void indoorCountersUseOriginalFacilityAndConserveBulkRetailAndCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             var level=fixture.level;
@@ -1366,7 +1366,7 @@ public final class NativeSocietyCityLifeGameTests {
 
     /** Component fixture with genuine native entities and original counter geometry.
      * Role assignment and explicit fixture positioning are not a walked-route receipt. */
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_originalcounterrolesadmitonlypresentassignedemployees",timeoutTicks=160)
     public static void originalCounterRolesAdmitOnlyPresentAssignedEmployees(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             var level=fixture.level;
@@ -1427,7 +1427,7 @@ public final class NativeSocietyCityLifeGameTests {
 
     /** Exercise the actual routine scheduler with a deferred departure and
      * its original economic ledger. This is not a physical trip receipt. */
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_municipal_deferredciviliandeparturepreservesroutineandledger",timeoutTicks=160)
     public static void deferredCivilianDeparturePreservesRoutineAndLedger(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true)){
             var level=fixture.level;

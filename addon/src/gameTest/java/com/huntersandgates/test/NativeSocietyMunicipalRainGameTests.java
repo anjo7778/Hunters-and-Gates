@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMunicipalRainGameTests {
-    private static final String BATCH="huntersgates_citylife";
+    private static final String BATCH="huntersgates_municipalrain";
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void municipalRainWaterUsesNativeBucketRecipeAndExistingDelivery(GameTestHelper helper)throws Exception{
         try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,

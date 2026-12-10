@@ -29,7 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMunicipalReserveGameTests {
-    private static final String BATCH="huntersgates_citylife";
+    private static final String BATCH="huntersgates_municipalreserve";
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void poweredReserveRequiresAttendedIntakeAndExistingCisternDelivery(GameTestHelper helper)throws Exception{
         try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true,InfrastructurePlan.STRUCTURAL_REPAIR_TEMPLATE_POLICY,

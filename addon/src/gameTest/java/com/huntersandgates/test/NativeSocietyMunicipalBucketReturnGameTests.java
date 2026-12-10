@@ -32,7 +32,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMunicipalBucketReturnGameTests {
-    private static final String BATCH="huntersgates_citylife";
+    private static final String BATCH="huntersgates_municipalbucketreturn";
     @GameTest(template="empty",batch=BATCH,timeoutTicks=240)
     public static void completedCisternReturnsOneBucketThroughSavedOriginalCourier(GameTestHelper helper)throws Exception{
         completedReturn(helper,InfrastructurePlan.RAIN_SUPPLIER_TEMPLATE_POLICY);

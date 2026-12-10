@@ -38,7 +38,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMunicipalWaterMaintenanceGameTests {
-    private static final String BATCH = "huntersgates_citylife";
+    private static final String BATCH = "huntersgates_municipalwatermaintenance";
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 240)
     public static void fundedWaterBucketCourierRefillsCisternAndReopensRetail(GameTestHelper helper) throws Exception {

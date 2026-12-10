@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyRepairSchedulingGameTests {
-    @GameTest(template="empty",batch="huntersgates_citylife",timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_repairscheduling",timeoutTicks=160)
     public static void blockedRepairsDoNotStarveLaterWorkAcrossSaveReload(GameTestHelper helper)throws Exception {
         var occupants=new ArrayList<Husk>();
         try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true)){

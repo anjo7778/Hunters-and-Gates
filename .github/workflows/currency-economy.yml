@@ -2,7 +2,19 @@ name: Credits and Phase 4 payments
 
 on:
   workflow_call:
+    inputs:
+      legacy_only:
+        description: 'Diagnostic selection of the complete original wallet/all-food job; default retains every currency job.'
+        type: boolean
+        required: false
+        default: false
   workflow_dispatch:
+    inputs:
+      legacy_only:
+        description: 'Run only the entire unfiltered original-wallet/all-food native inventory; not complete currency acceptance.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -15,6 +27,7 @@ concurrency:
 # This job cannot publish, activate a pack, update its delivery pins, or merge.
 jobs:
   native-credits:
+    if: ${{ !inputs.legacy_only }}
     name: native-credits (${{ matrix.profile }})
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -76,6 +89,7 @@ jobs:
           retention-days: 14
 
   rendered-credits:
+    if: ${{ !inputs.legacy_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:

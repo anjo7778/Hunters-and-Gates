@@ -25,8 +25,8 @@ public final class ArsenalSourceCancellationGameTests {
     public static void ownerArmamentCleanupCannotResumePinning(GameTestHelper h){cancel(h,true);}
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_arsenalsourcecancellationgametests_e5c49767b646")
     public static void worldAdmissionCannotRetainAnAlreadyRemovedArmament(GameTestHelper h){
-        try(var f=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT)){
-            PowerProfiles.assignForTest(f.player,PowerFamily.SPIRIT_ARSENAL);var p=PowerProgression.get(f.player).orElseThrow();var prior=p.families().get("spirit_arsenal");
+        try(var f=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER)){
+            f.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);var p=PowerProgression.get(f.player).orElseThrow();var prior=p.families().get("spirit_arsenal");
             var next=p.progress("spirit_arsenal",prior.preserveLegacy(PowerMastery.TRANSCENDENT,prior.legacyAbilities()));
             if(!next.equals(p)&&!PowerProgression.updatePlayer(f.player,p.revision(),next))throw new AssertionError("Cannot prepare native Arsenal admission fixture");
             PowerProfiles.ensureAwakening(f.player);f.state().MP=HunterMana.maximum(f.player);net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
@@ -47,8 +47,8 @@ public final class ArsenalSourceCancellationGameTests {
         }h.succeed();
     }
     private static void cancel(GameTestHelper h,boolean clearOwner){
-        try(var f=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT)){
-            PowerProfiles.assignForTest(f.player,PowerFamily.SPIRIT_ARSENAL);var p=PowerProgression.get(f.player).orElseThrow();var prior=p.families().get("spirit_arsenal");
+        try(var f=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER)){
+            f.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);var p=PowerProgression.get(f.player).orElseThrow();var prior=p.families().get("spirit_arsenal");
             var next=p.progress("spirit_arsenal",prior.preserveLegacy(PowerMastery.TRANSCENDENT,prior.legacyAbilities()));
             if(!next.equals(p)&&!PowerProgression.updatePlayer(f.player,p.revision(),next))throw new AssertionError("Cannot prepare native Arsenal fixture");
             PowerProfiles.ensureAwakening(f.player);f.state().MP=HunterMana.maximum(f.player);net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);

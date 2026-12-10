@@ -19,8 +19,8 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ArmamentGameTests {
     private static FamilyTestFixture prepare(GameTestHelper h){
-        var f=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT);
-        PowerProfiles.assignForTest(f.player,PowerFamily.SPIRIT_ARSENAL);
+        var f=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);
+        f.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
         var portfolio=PowerProgression.get(f.player).orElseThrow();var prior=portfolio.families().get("spirit_arsenal");
         var next=portfolio.progress("spirit_arsenal",prior.preserveLegacy(PowerMastery.TRANSCENDENT,prior.legacyAbilities()));
         if(!next.equals(portfolio)&&!PowerProgression.updatePlayer(f.player,portfolio.revision(),next))throw new AssertionError("Cannot prepare existing family mastery");

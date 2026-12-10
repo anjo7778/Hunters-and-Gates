@@ -426,7 +426,8 @@ public final class NativeSocietyCombatGameTests {
         profile.presenceX=hunter.getX();profile.presenceY=hunter.getY();profile.presenceZ=hunter.getZ();
         profile.presenceLastSeenTick=helper.getLevel().getGameTime();
         HunterPresenceManager.syncIdentity(profile, hunter, helper.getLevel().getGameTime());
-        hunter.getPersistentData().putString("huntersgates_family_v1", family.id());
+        helper.assertTrue(!hunter.getPersistentData().contains("huntersgates_family_v1"),
+                "A fresh native class fixture does not create an independent superhero-family selection");
         helper.assertTrue(helper.getLevel().addFreshEntity(hunter), "Native hunter enters the real test level");
         target.setPos(origin.getX() + 2.5, origin.getY() + 2, origin.getZ() + 5.5);
         target.setNoGravity(true);
@@ -448,6 +449,9 @@ public final class NativeSocietyCombatGameTests {
     record Fixture(HunterSocietySavedData data, SocietyHunterProfile profile,
                    HunterEntity hunter, Husk target, TestHunters observer) implements AutoCloseable {
         @Override public void close() {
+            // This record owns the disposable saved profile and its native claim.
+            // Release before removing the exact native presence used to resolve it.
+            NativeSocietyMonarchFixtures.release(hunter);
             observer.close();
             PowerCombat.clear(hunter);
             PowerRuntime.clear(hunter);

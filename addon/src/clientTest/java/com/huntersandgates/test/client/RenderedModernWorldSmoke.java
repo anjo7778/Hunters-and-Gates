@@ -88,7 +88,7 @@ public final class RenderedModernWorldSmoke {
     private static final boolean TAXI_DIAGNOSTIC=Boolean.getBoolean("huntersgates.modernTaxiDiagnostic");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
-    private static final long TOTAL_LIMIT=TAXI_DIAGNOSTIC?1_800_000_000_000L:FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;
+    private static final long TOTAL_LIMIT=TAXI_DIAGNOSTIC?1_800_000_000_000L:FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:7_200_000_000_000L,STEP_LIMIT=240_000_000_000L;
     private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
     private final String generationOrder=System.getProperty("huntersgates.modernOrder","");
     private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);

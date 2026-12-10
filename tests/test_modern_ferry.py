@@ -246,7 +246,7 @@ class NativeTimetableEvidenceContractTest(unittest.TestCase):
                     with self.assertRaises(ValueError): self.validate(wait)
         for key, value in (
             ("policy", "another_policy"), ("quantum_millis", 100), ("stop_grace_millis", 20_000),
-            ("stall_wall_limit_millis", 600_000), ("fixture_total_limit_millis", 3_600_000), ("fixture_total_limit_millis", 4_500_000),
+            ("stall_wall_limit_millis", 600_000), ("fixture_total_limit_millis", 3_600_000), ("fixture_total_limit_millis", 4_500_000), ("fixture_total_limit_millis", 6_300_000), ("fixture_total_limit_millis", 7_200_000),
             ("schema", True), ("entry_native_millis", 2**63 - 1),
         ):
             with self.subTest(key=key):

@@ -1,0 +1,45 @@
+name: PR339 recovered approved full transport budget
+
+on:
+  push:
+    branches: [diagnostic/pr339-approved-full-journey-2e6]
+
+permissions:
+  contents: read
+
+jobs:
+  source-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the recovered approved scope and unchanged production
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, subprocess
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          base = '2e6c84e53b7dab6a359301677b1f8dc82baba6cd'
+          assert git('rev-parse', 'HEAD') == os.environ['GITHUB_SHA']
+          assert git('rev-parse', 'HEAD^') == base
+          assert git('rev-parse', base + '^{tree}') == 'dc30b29300818b4a4549d454b7d59519cfa3a748'
+          assert not git('status', '--porcelain=v1')
+          expected = {".github/workflows/modern-world.yml":"dbbeab393f7d22b3585573b47f1c92ae00bbd2308177076a61c6a7cb01f11f31","addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java":"210f6e175d644b52c033711d1d3457de01a1ac10a93d333d14edcefca8724316","addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java":"b70cd9626a5fd2fac40632b9136e2dbfe45f03c27b23f9ea3f65617f1ff9c209","tests/test_air_timetable.py":"8052c058ae197f0140af6cc99d93326e7b85fb2d1ceec702eaa62234a91a859b","tests/test_modern_evidence.py":"81d45b090ec215b03f427aa9d327e506e0c99fb2618c2cb340e4bea518c3f162","tests/test_modern_ferry.py":"171351d44b07cb0d9549bf6792251ea0497fd31b872e4b14888243eba053770e","tests/test_modern_journeys.py":"9b176e311a904b90f79d8594176a526b033a37197ea4a90d69b3ed23e458295a","tools/verify_modern_journeys.py":"ecffd5b052d64df94aae3d9d3a528205bd4ad9ab3f8139a0cb8cde7915729587","tools/verify_modern_smoke.py":"d10c46699242066ce19cab5d53d1c7adcac81d72479c89493a89f155d7ec8764","tools/verify_native_timetable.py":"406bc4af27d608009215e8b7a1f05da7fb7318dad733389066d97348798eaae7","docs/PR339_FULL_TRANSPORT_BUDGET_RECOVERY.md":"2e93d3bb051d5c933651522bbf99d98e76d03554069823d01f1d553ac50f620a"}
+          workflow = '.github/workflows/pr339-approved-full-journey.yml'
+          assert set(git('diff', '--name-only', base, 'HEAD').splitlines()) == set(expected) | {workflow}
+          assert all(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() == h for p, h in expected.items())
+          for folder in ('addon/src/main', 'addon/src/gameTest', 'addon/src/test', 'addon/src/testSupport', 'overrides'):
+              assert git('rev-parse', base + ':' + folder) == git('rev-parse', 'HEAD:' + folder)
+          print(json.dumps({'source': os.environ['GITHUB_SHA'], 'tree': git('rev-parse', 'HEAD^{tree}'),
+              'checkpoint': base, 'approval_source': 'f05ff0d53115be9cd526491c06e705353f5d5662',
+              'approved_patch_sha256': '57709a219c5e3a7336370a5ae41fc015f3f23df255a927d01cd35af341380ef0',
+              'enclosing_fixture_process_ci_minutes': [120, 123, 135],
+              'individual_air_limits_minutes': 45, 'ordinary_and_stall_guard_seconds': 240,
+              'production_and_native_cases_unchanged': True, 'full_pr_acceptance_credit': False}, indent=2))
+  complete-rendered-journey:
+    needs: source-preflight
+    uses: ./.github/workflows/modern-world.yml
+    with:
+      journeys_only: true

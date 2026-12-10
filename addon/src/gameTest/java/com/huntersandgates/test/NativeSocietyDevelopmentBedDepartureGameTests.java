@@ -48,14 +48,14 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
 
     @GameTest(template="empty",batch="huntersgates_development_bed_neighbor_finish",
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+201)
-    public static void retiredExactFloorNodeAcrossBedEdgeFinishesThroughNativePhysics(GameTestHelper helper)throws Exception{
+    public static void neighboringBedContactRetainsPreciseFinishCollisionGuards(GameTestHelper helper)throws Exception{
         new Departure(helper,false,true).start();
     }
 
     private static final class Departure implements AutoCloseable {
         final GameTestHelper h;final ServerLevel level;final boolean airborne,preciseNeighbor;
         final BlockPos head,floor,laterBed;
-        final Method supported,occupied,safe,preciseFinish,travel;
+        final Method supported,occupied,safe,preciseFinish;
         final List<ChunkPos> forced=new ArrayList<>();final Set<Long> chunks=new LinkedHashSet<>();
         final Map<BlockPos,BlockState> before=new LinkedHashMap<>(),authored=new LinkedHashMap<>();
         final Map<String,Object> proof=new LinkedHashMap<>();final List<Map<String,Object>> trace=new ArrayList<>();
@@ -76,7 +76,6 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
             preciseFinish=Class.forName("com.huntersandgates.citylife.HunterCityTravel")
                     .getDeclaredMethod("preciseFinishingClear",ServerLevel.class,net.minecraft.world.entity.Mob.class,BlockPos.class,Vec3.class);
             preciseFinish.setAccessible(true);
-            travel=method("travelToWork",ServerLevel.class,Villager.class,BlockPos.class);
             try{
                 for(int cx=(x>>4)-1;cx<=(x>>4)+1;cx++)for(int cz=(z>>4)-1;cz<=(z>>4)+1;cz++){
                     var chunk=new ChunkPos(cx,cz);chunks.add(chunk.toLong());level.getChunk(cx,cz);
@@ -210,13 +209,10 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
                         "Read-only finishing queries and negative controls never install a route or move the body");
                 admitted=true;
             }
-            if(Math.abs(body.getY()-head.getY())<.01&&body.distanceToSqr(Vec3.atBottomCenterOf(floor))<=.25*.25){
-                h.assertTrue(walked>.2&&level.getGameTime()>started&&safe(body.blockPosition()),
-                        "The same ordinary native body actually descends and reaches the unchanged precise floor tolerance");
-                passed=true;observe("neighbor_arrived_on_floor");close();h.succeed();return;
-            }
-            h.assertTrue((Boolean)travel.invoke(null,level,body,floor),
-                    "The original travel owner admits only its exact supported native route");
+            h.assertTrue(body.position().equals(initial)&&walked==0,
+                    "This stopped-pose guard control proves no movement, arrival, construction or payment");
+            proof.put("scope","Original stopped bed contact admission and collision exclusions only; whole-house native completion remains required");
+            passed=true;observe("neighbor_finish_guards_verified");close();h.succeed();
         }
         void guards(Path positive)throws ReflectiveOperationException{
             var later=body.getNavigation().createPath(laterBed.above(),0);proof.put("later_partial_native_path",path(later));

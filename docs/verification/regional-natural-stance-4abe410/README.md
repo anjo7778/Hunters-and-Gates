@@ -1,0 +1,11 @@
+# Natural supplier stance geometry component
+
+Corrected source `4abe4109b78b6211767913ca6279e0b3e59a91c1` passed exactly one required native XML testcase, `naturalsupplydefersburiedcellsandrejectsunsafeexposedstances`, zero failures/errors/skips. The testcase recorded0.024s; the complete native invocation exited0 in59s after normal native save/shutdown. This is authored-block geometry only, not original resource generation, worker extraction, sufficient iron, production, wages, freight or combined acceptance.
+
+The control checks enclosed stone, one actual supported exposed stance, real headroom obstruction, fluid support and the original96-block range. It changes no resource ledger or inventory, requests no chunks and restores every changed fixture block. Production candidate selection shares its original36 loaded stances with actual navigation; final exact path and actual worker attendance remain mandatory.
+
+Focused native control01 at `36620123f02943cfe8f7d39e5f4fb7b8674e2f9b` compiled successfully but its actual native invocation failed because the planning ray supplied a null entity to Minecraft's entity collision context. Original failed XML/log/world remain retained. The corrected planner explicitly uses the empty native collision context; actual worker rays retain their real entity context. No failure was suppressed or relabeled.
+
+Original current-output archives are retained on E. Failed3662012:25,273,060bytes, SHA-256 `88bc273cba1b4fc90b2be785f4349f42a83115f4b39ad2034dd32fd648c4f58e`. Passed4abe410:25,273,168bytes, SHA-256 `90dc8c3b85430fb74d3ffa549a13800d09f78353311a57b9489b1717cf1a954d`. Each contains7,694 current compiler/resource/report files; its inventory explicitly distinguishes unchanged older inactive profile outputs from this native execution. Neither is retroactively represented as an immutable launch manifest.
+
+`original-reports.zip` retains original compilation and both native attempt logs/XML. `original-files.json` binds exact execution sources and hashes. Both untouched worlds remain on E. The exact source bundle above the public78e620a prerequisite verified successfully. Complete ordinary/native compatibility CI run48486031477 targets exact4abe source and remains separately required; this component does not imply a broad CI pass.

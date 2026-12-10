@@ -57,7 +57,7 @@ public final class NativeSocietyCityDevelopmentGameTests {
         boolean rejected=false;try{plan(16,0,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY).withSavedTemplatePolicies(legacy);}catch(IllegalArgumentException expected){rejected=true;}
         helper.assertTrue(rejected,"Preserving template lineage must not hide moved land");helper.succeed();
     }
-    @GameTest(template="empty",batch="huntersgates_city_development_custody",timeoutTicks=600)
+    @GameTest(template="empty",batch="huntersgates_city_development_elapsed_custody",timeoutTicks=600)
     public static void realDemandFundsAttendedConstructionAndCannotReplayOrOverwrite(GameTestHelper helper)throws Exception{
         var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);var retained=new RetainedConstructionFixture(fixture);boolean scheduled=false;
         try{

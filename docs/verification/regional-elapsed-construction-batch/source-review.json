@@ -1,0 +1,13 @@
+{
+  "parent_source": "2b45e39daf599d31f068384f69e99e12847eedf9",
+  "utc": "2026-12-10T16:24:24.994102+00:00",
+  "status": "SOURCE_REVIEW_ONLY_NATIVE_PENDING",
+  "test_method_body_unchanged": true,
+  "original_timeout_ticks": 600,
+  "original_elapsed_delay_ticks": 21,
+  "original_native_batch_lines": [
+    "2026-12-10T15:27:17.3504979Z [15:27:17] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_city_development_custody:0' (6 tests)..."
+  ],
+  "original_full_native_log_sha256": "ec7592e4d0d9b2727f4f0015329429601c94253158dfed04273a910025e6fb56",
+  "production_or_assertion_changes": false
+}

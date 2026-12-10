@@ -15,6 +15,7 @@ EXPECTED_OUTPUTS={'main':['classes/java/main','resources/main'],
 POLICY='municipal_natural_features_v1'
 QUARRY_POLICY='municipal_natural_quarry_features_v2'
 STAIR_POLICY='municipal_natural_stair_access_v3'
+STONE_STAIR_POLICY='municipal_natural_stone_access_v4'
 SOILS={'minecraft:dirt','minecraft:grass_block','minecraft:rooted_dirt','minecraft:coarse_dirt'}
 SCOPE='original_features_chunk_and_society_depletion_component'
 BLOCKS={'minecraft:stone','minecraft:deepslate','minecraft:iron_ore','minecraft:deepslate_iron_ore',
@@ -31,9 +32,9 @@ def census(raw):
     value=json.loads(raw)
     require(type(value) is dict,'Invalid original census object')
     fields={'schema','policy','seed','geometry','chunkX','chunkZ','cells','live'}
-    if value.get('schema')==3:fields|={'access','target'}
+    if value.get('schema') in (3,4):fields|={'access','target'}
     require(set(value)==fields,'Changed original census fields')
-    require(type(value['schema']) is int and (value['schema'],value['policy']) in ((1,POLICY),(2,QUARRY_POLICY),(3,STAIR_POLICY)),'Unknown original census policy')
+    require(type(value['schema']) is int and (value['schema'],value['policy']) in ((1,POLICY),(2,QUARRY_POLICY),(3,STAIR_POLICY),(4,STONE_STAIR_POLICY)),'Unknown original census policy')
     allowed=BLOCKS if value['schema']==1 else BLOCKS|SOILS
     require(integer(value['seed'],-2**63,2**63-1) and re.fullmatch('[0-9a-f]{64}',value['geometry']) is not None,'Invalid original world binding')
     require(all(integer(value[k],-125000,125000) for k in ('chunkX','chunkZ')),'Invalid original chunk')
@@ -47,7 +48,7 @@ def census(raw):
         require(cells and any(c['block'] in BLOCKS for c in cells),'A quarry must contain original resource blocks')
         require(all(max(c[k] for c in cells)-min(c[k] for c in cells)<=limit for k,limit in (('x',1),('z',1),('y',7))),
                 'Original quarry escaped its2x2x8 face')
-    if value['schema']==3:
+    if value['schema'] in (3,4):
         def position(point):
             require(type(point) is dict and set(point)=={'x','y','z'} and integer(point['x'],1,14)
                     and integer(point['z'],1,14) and integer(point['y'],-64,319),'Invalid original stair position')
@@ -66,14 +67,14 @@ def census(raw):
             require(any(c['x']==x and c['y']==y-1 and c['z']==z for c in cells),'Original stair support lacks its immutable witness')
         mouth=points[0]
         require(not any(c['x']==mouth[0] and c['z']==mouth[2] and mouth[1]<=c['y']<=mouth[1]+2 for c in cells),'Original access mouth is not three-high open terrain')
-        require(any(position({k:c[k] for k in ('x','y','z')})==target and c['block'].endswith(('iron_ore','coal_ore')) for c in cells),
+        require(any(position({k:c[k] for k in ('x','y','z')})==target and (c['block']=='minecraft:stone' if value['schema']==4 else c['block'].endswith(('iron_ore','coal_ore'))) for c in cells),
                 'Original stair lacks its exact ordinary ore target')
         require(all((c['x'],c['y'],c['z']) in allowed and not c['block'].endswith('copper_ore') for c in cells),'Original stair escaped its finite original clearance/cap')
     require(integer(value['live'],0,(1<<len(cells))-1),'Expanded live mask')
     immutable={k:v for k,v in value.items() if k!='live'}
     return value,sha(json.dumps(immutable,separators=(',',':'),ensure_ascii=False).encode())
 def mineable(value,cell):
-    if value['schema']!=3:return True
+    if value['schema'] not in (3,4):return True
     point=(cell['x'],cell['y'],cell['z']);target=value['target']
     return point==(target['x'],target['y'],target['z']) or any(
         cell['x']==p['x'] and cell['z']==p['z'] and p['y']<=cell['y']<=p['y']+2 for p in value['access'])
@@ -223,7 +224,7 @@ def original_ores(row,stored):
 def original_quarry(row,stored):
     original,fingerprint=census(row['initial_census']);final,final_hash=census(row['final_census'])
     require(fingerprint==final_hash and final['live']&~original['live']==0,'Original quarry changed immutable authority or revived a bit')
-    if original['schema'] not in (2,3):return {'faces':0,'resource_cells':0,'soil_cells':0}
+    if original['schema'] not in (2,3,4):return {'faces':0,'resource_cells':0,'soil_cells':0}
     counts={'faces':1,'resource_cells':0,'soil_cells':0}
     for index,cell in enumerate(original['cells']):
         if not original['live']&(1<<index) or not final['live']&(1<<index):continue
@@ -234,7 +235,7 @@ def original_quarry(row,stored):
 def original_stair(row,stored):
     original,fingerprint=census(row['initial_census']);final,final_hash=census(row['final_census'])
     require(fingerprint==final_hash and final['live']&~original['live']==0,'Original stair changed immutable authority or revived a bit')
-    if original['schema']!=3:return 0
+    if original['schema'] not in (3,4):return 0
     cells={(c['x'],c['y'],c['z']):(i,c) for i,c in enumerate(original['cells'])}
     positions=set()
     for point in original['access']:
@@ -255,7 +256,7 @@ def original_stair(row,stored):
             elif block not in ('minecraft:air','minecraft:cave_air','minecraft:void_air'):return 0  # Retired replacement never qualifies a usable route.
     return 1
 
-def verify(directory,build,source,phase,require_ore=False,require_quarry=False,require_stair=False):
+def verify(directory,build,source,phase,require_ore=False,require_quarry=False,require_stair=False,require_stone=False):
     path=directory/'natural-census-inputs.json';manifest=read(path)
     require(manifest==current_inputs(directory,build,source),'Original frozen source, compiled classes or runtime differs')
     report=read(directory/f'natural-census-{phase}.json');validate_report(report,source,sha(path.read_bytes()),phase)
@@ -265,18 +266,21 @@ def verify(directory,build,source,phase,require_ore=False,require_quarry=False,r
     for name,checksum in saved.items():
         require(re.fullmatch(r'(hunter_society|huntersgates_[a-z_]+)\.dat',name) and sha((world/'data'/name).read_bytes())==checksum,'Actual saved owner bytes changed')
     level=nbt(world/'level.dat')['Data'];require(level['WorldGenSettings']['seed']==9,'Original native world seed changed')
-    stairs=0;ores={'iron':0,'coal':0};quarries={'faces':0,'resource_cells':0,'soil_cells':0}
+    stairs=0;stone_stairs=0;ores={'iron':0,'coal':0};quarries={'faces':0,'resource_cells':0,'soil_cells':0}
     if require_ore:verify_ore_settings(level)
     for cp,row in zip(report['chunks'],report['observations']):
         x,z=cp;stored=region_chunk(world/'region'/f'r.{x//32}.{z//32}.mca',x,z)
         require(stored is not None and stored.get('xPos')==x and stored.get('zPos')==z and stored.get('Status')=='minecraft:full','Missing actual original FULL chunk')
         require(attachment(stored)==row['final_census'],'Actual saved chunk witness differs from native observation')
-        if require_stair:stairs+=original_stair(row,stored)
+        if require_stair or require_stone:
+            count=original_stair(row,stored);stairs+=count
+            if census(row['initial_census'])[0]['schema']==4:stone_stairs+=count
         if require_quarry:
             for kind,count in original_quarry(row,stored).items():quarries[kind]+=count
         if require_ore:
             for kind,count in original_ores(row,stored).items():ores[kind]+=count
     if require_ore:require(all(ores.values()),'The original six chunks lack surviving original iron and coal witnesses; no larger search is allowed')
+    if require_stone:require(stone_stairs>0,'The original six chunks lack an actual surviving original stone-access route; no larger search is allowed')
     if require_stair:require(stairs>0,'The original six chunks lack a surviving bounded original stair route; no larger search is allowed')
     if require_quarry:require(all(quarries.values()),'The original six chunks lack a surviving original bounded quarry resource/soil face; no larger search is allowed')
     primary=nbt(world/'data/hunter_society.dat')['data']['huntersgates_society_services']
@@ -292,15 +296,15 @@ def verify(directory,build,source,phase,require_ore=False,require_quarry=False,r
         require(report['chunks']==old['chunks'] and report['donor']==old['donor'] and report['mutation']==old['mutation'],'Reopen replaced original generated ownership')
         require([r['final_census'] for r in old['observations']]==[r['final_census'] for r in report['observations']],'Original native witnesses changed across reopen')
         require(report['total_gold']==old['total_gold'],'Original city money changed across this read-only component')
-    return dict(status='passed',source=source,phase=phase,process_id=report['process_id'],requested_chunks=6,ore_required=require_ore,surviving_original_ores=ores if require_ore else None,quarry_required=require_quarry,original_quarries=quarries if require_quarry else None,stair_required=require_stair,original_stair_routes=stairs if require_stair else None,
+    return dict(status='passed',source=source,phase=phase,process_id=report['process_id'],requested_chunks=6,ore_required=require_ore,surviving_original_ores=ores if require_ore else None,quarry_required=require_quarry,original_quarries=quarries if require_quarry else None,stair_required=require_stair,original_stair_routes=stairs if require_stair else None,stone_access_required=require_stone,original_stone_access_routes=stone_stairs if require_stone else None,
                 scope='Original FEATURES/chunk/depletion component only; worker mining, material production and freight remain unqualified.')
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--directory',type=Path,required=True)
     parser.add_argument('--build',type=Path,required=True);parser.add_argument('--source',required=True)
-    parser.add_argument('--prepare',action='store_true');parser.add_argument('--phase',choices=('fresh','reopen'),default='fresh');parser.add_argument('--require-ore',action='store_true');parser.add_argument('--require-quarry',action='store_true');parser.add_argument('--require-stair-access',action='store_true');args=parser.parse_args()
+    parser.add_argument('--prepare',action='store_true');parser.add_argument('--phase',choices=('fresh','reopen'),default='fresh');parser.add_argument('--require-ore',action='store_true');parser.add_argument('--require-quarry',action='store_true');parser.add_argument('--require-stair-access',action='store_true');parser.add_argument('--require-stone-access',action='store_true');args=parser.parse_args()
     try:
         require(re.fullmatch('[0-9a-f]{40}',args.source) is not None,'Exact source commit required')
-        result=prepare(args.directory,args.build,args.source) if args.prepare else verify(args.directory,args.build,args.source,args.phase,args.require_ore,args.require_quarry,args.require_stair_access)
+        result=prepare(args.directory,args.build,args.source) if args.prepare else verify(args.directory,args.build,args.source,args.phase,args.require_ore,args.require_quarry,args.require_stair_access,args.require_stone_access)
         print(json.dumps(result,sort_keys=True));return 0
     except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as error:
         print(json.dumps(dict(status='rejected',reason=str(error)),sort_keys=True));return 1

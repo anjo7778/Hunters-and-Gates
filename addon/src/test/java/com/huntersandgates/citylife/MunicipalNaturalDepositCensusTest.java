@@ -124,4 +124,20 @@ final class MunicipalNaturalDepositCensusTest {
         }
     }
 
+    @Test void stoneStairAccessCannotUpgradeOldOreWitnessesOrMineItsSupports(){
+        var original=stair();String oldBytes=original.encode();var cells=new ArrayList<MunicipalNaturalDepositCensus.Cell>();
+        for(var cell:original.cells())cells.add(cell.position().equals(original.target())
+                ?new MunicipalNaturalDepositCensus.Cell(cell.x(),cell.y(),cell.z(),"minecraft:stone"):cell);
+        var stone=MunicipalNaturalDepositCensus.stoneStairQuarry(9,GEOMETRY,5,-7,cells,MunicipalNaturalDepositCensus.mask(cells.size()),original.target(),original.access());
+        assertTrue(stone.stairway());assertEquals(4,stone.cells().stream().filter(stone::mineable).count());
+        assertEquals(4,JsonParser.parseString(stone.encode()).getAsJsonObject().get("schema").getAsInt());
+        assertEquals(stone.encode(),MunicipalNaturalDepositCensus.decode(stone.encode(),9,GEOMETRY,5,-7).orElseThrow().encode());
+        assertEquals(stone.fingerprint(),stone.retire(0).fingerprint());
+        assertEquals(oldBytes,original.encode());assertEquals(oldBytes,MunicipalNaturalDepositCensus.decode(oldBytes,9,GEOMETRY,5,-7).orElseThrow().encode());
+        assertThrows(IllegalArgumentException.class,()->MunicipalNaturalDepositCensus.stairQuarry(9,GEOMETRY,5,-7,cells,255,original.target(),original.access()));
+        assertThrows(IllegalArgumentException.class,()->MunicipalNaturalDepositCensus.stoneStairQuarry(9,GEOMETRY,5,-7,original.cells(),255,original.target(),original.access()));
+        var mixed=JsonParser.parseString(stone.encode()).getAsJsonObject();mixed.addProperty("policy",MunicipalNaturalDepositCensus.STAIR_POLICY);
+        assertTrue(MunicipalNaturalDepositCensus.decode(mixed.toString(),9,GEOMETRY,5,-7).isEmpty());
+    }
+
 }

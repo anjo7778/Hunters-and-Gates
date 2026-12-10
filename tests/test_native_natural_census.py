@@ -165,4 +165,33 @@ class OriginalStairReaderControls(unittest.TestCase):
         final['live']&=~8;row['final_census']=json.dumps(final)
         self.assertEqual(0,reader.original_stair(row,self.chunk(value,{(3,68,2):'minecraft:air',(4,68,2):'minecraft:air'})))
 
+class OriginalStoneStairReaderControls(unittest.TestCase):
+    def stone(self):
+        value=OriginalStairReaderControls.stair(self);value.update(schema=4,policy=reader.STONE_STAIR_POLICY)
+        target=value['target']
+        for cell in value['cells']:
+            if all(cell[k]==target[k] for k in ('x','y','z')):cell['block']='minecraft:stone'
+        return value
+    def chunk(self,value,changes=None):return OriginalStairReaderControls.chunk(self,value,changes)
+    def row(self,value):return OriginalStairReaderControls.row(self,value)
+    def test_stone_policy_keeps_only_original_clearance_mineable_and_ore_caps_read_only(self):
+        value=self.stone();loaded,fingerprint=reader.census(json.dumps(value));retired=copy.deepcopy(value);retired['live']&=~1
+        self.assertEqual(fingerprint,reader.census(json.dumps(retired))[1])
+        self.assertEqual(4,sum(reader.mineable(loaded,c) for c in loaded['cells']))
+        self.assertEqual(1,reader.original_stair(self.row(value),self.chunk(value)))
+        self.assertEqual({'iron':0,'coal':0},reader.original_ores(self.row(value),self.chunk(value)))
+        self.assertEqual({'faces':1,'resource_cells':2,'soil_cells':2},reader.original_quarry(self.row(value),self.chunk(value)))
+    def test_old_ore_policy_cannot_be_relabelled_as_stone_authority_or_the_reverse(self):
+        old=OriginalStairReaderControls.stair(self);before=json.dumps(old);reader.census(before)
+        bad=copy.deepcopy(old);bad.update(schema=4,policy=reader.STONE_STAIR_POLICY)
+        with self.assertRaises(ValueError):reader.census(json.dumps(bad))
+        for schema,policy in ((3,reader.STAIR_POLICY),(4,reader.STAIR_POLICY),(1,reader.POLICY),(5,reader.STONE_STAIR_POLICY)):
+            bad=self.stone();bad.update(schema=schema,policy=policy)
+            with self.subTest(schema=schema,policy=policy),self.assertRaises(ValueError):reader.census(json.dumps(bad))
+        self.assertEqual(before,json.dumps(old));reader.census(before)
+    def test_retired_stone_support_never_qualifies_a_restored_route(self):
+        value=self.stone();row=self.row(value);final=copy.deepcopy(value);final['live']&=~1;row['final_census']=json.dumps(final)
+        self.assertEqual(0,reader.original_stair(row,self.chunk(value)))
+        with self.assertRaises(ValueError):reader.original_stair(self.row(value),self.chunk(value,{(3,67,2):'minecraft:air'}))
+
 if __name__=='__main__':unittest.main()

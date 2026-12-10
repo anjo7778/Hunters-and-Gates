@@ -1,0 +1,14 @@
+{
+  "reader-controls-original.log": {
+    "bytes": 4977,
+    "sha256": "aeef902415cded03a0f03aa178e6f0b6f92d08ef67c7f7d5ac62a1c7f32fdeeb"
+  },
+  "f9-stair-capture-stone-fallback-analysis-02.json": {
+    "bytes": 5825,
+    "sha256": "0de547de7c98af4c9a0ea5b05b2cd2742683b0a43cd6bc36ed9b314c259a09f8"
+  },
+  "f9-stone-stencil-and-model-recheck-03.json": {
+    "bytes": 6250,
+    "sha256": "10be673b8bda18cc4832206900730de18a31f158ae5595e73f94881bc05793b5"
+  }
+}

@@ -13,6 +13,7 @@ final class MunicipalNaturalDepositCensus {
     static final int MAX_BYTES=16_384;
     static final String QUARRY_POLICY="municipal_natural_quarry_features_v2";
     static final String STAIR_POLICY="municipal_natural_stair_access_v3";
+    static final String STONE_STAIR_POLICY="municipal_natural_stone_access_v4";
     record Position(int x,int y,int z){
         Position{if(x<1||x>14||z<1||z>14||y< -64||y>319)throw new IllegalArgumentException("Invalid original access position");}
         Position above(){return new Position(x,y+1,z);}
@@ -46,13 +47,17 @@ final class MunicipalNaturalDepositCensus {
                                                      Position target,List<Position> access){
         return new MunicipalNaturalDepositCensus(3,seed,geometry,x,z,cells,live,target,access);
     }
+    static MunicipalNaturalDepositCensus stoneStairQuarry(long seed,String geometry,int x,int z,List<Cell> cells,long live,
+                                                          Position target,List<Position> access){
+        return new MunicipalNaturalDepositCensus(4,seed,geometry,x,z,cells,live,target,access);
+    }
     private MunicipalNaturalDepositCensus(int schema,long seed,String geometry,int x,int z,List<Cell> cells,long live,
                                            Position target,List<Position> access){
         if(geometry==null||!geometry.matches("[0-9a-f]{64}")||Math.abs((long)x)>125_000||Math.abs((long)z)>125_000
                 ||cells==null||cells.size()>MunicipalNaturalDepositLedger.MAX_CELLS||cells.stream().anyMatch(Objects::isNull)||live<0
                 ||(live&~mask(cells.size()))!=0)throw new IllegalArgumentException("Invalid natural resource census");
-        if(schema!=1&&schema!=2&&schema!=3||schema==1&&cells.stream().anyMatch(c->!BLOCKS.contains(c.block()))
-                ||access==null||schema!=3&&(target!=null||!access.isEmpty()))
+        if(schema!=1&&schema!=2&&schema!=3&&schema!=4||schema==1&&cells.stream().anyMatch(c->!BLOCKS.contains(c.block()))
+                ||access==null||schema<3&&(target!=null||!access.isEmpty()))
             throw new IllegalArgumentException("Original schema cannot acquire new excavation authority");
         if(schema==2){
             if(cells.isEmpty()||cells.stream().noneMatch(c->BLOCKS.contains(c.block())))throw new IllegalArgumentException("A quarry must include actual original resource blocks");
@@ -60,7 +65,7 @@ final class MunicipalNaturalDepositCensus {
             for(var cell:cells){minX=Math.min(minX,cell.x());maxX=Math.max(maxX,cell.x());minZ=Math.min(minZ,cell.z());maxZ=Math.max(maxZ,cell.z());minY=Math.min(minY,cell.y());maxY=Math.max(maxY,cell.y());}
             if(maxX-minX>1||maxZ-minZ>1||maxY-minY>7)throw new IllegalArgumentException("Quarry witnesses must stay inside one original2x2x8 native face");
         }
-        if(schema==3)validateAccess(cells,target,access);
+        if(schema>=3)validateAccess(cells,target,access,schema==4);
         int previous=-1;
         for(var cell:cells){if(cell==null||cell.key()<=previous)throw new IllegalArgumentException("Repeated or unordered natural resource cell");previous=cell.key();}
         this.schema=schema;this.seed=seed;this.geometry=geometry;this.x=x;this.z=z;this.cells=List.copyOf(cells);this.live=live;
@@ -68,7 +73,7 @@ final class MunicipalNaturalDepositCensus {
         try{fingerprint=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(tree(false).toString().getBytes(StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
     }
-    private static void validateAccess(List<Cell> cells,Position target,List<Position> access){
+    private static void validateAccess(List<Cell> cells,Position target,List<Position> access,boolean stone){
         if(target==null||access.isEmpty()||access.size()>6||access.stream().anyMatch(Objects::isNull))
             throw new IllegalArgumentException("Require one original bounded stair route and resource");
         var last=access.getLast();int dx=target.x()-last.x(),dz=target.z()-last.z();
@@ -89,13 +94,13 @@ final class MunicipalNaturalDepositCensus {
         var mouth=access.getFirst();
         if(cells.stream().anyMatch(c->c.x()==mouth.x()&&c.z()==mouth.z()&&c.y()>=mouth.y()&&c.y()<=mouth.y()+2))
             throw new IllegalArgumentException("Original access must start at a three-high open native mouth");
-        if(cells.stream().noneMatch(c->c.position().equals(target)&&(c.block().endsWith("iron_ore")||c.block().endsWith("coal_ore")))
+        if(cells.stream().noneMatch(c->c.position().equals(target)&&(stone?c.block().equals("minecraft:stone"):(c.block().endsWith("iron_ore")||c.block().endsWith("coal_ore"))))
                 ||cells.stream().anyMatch(c->!allowed.contains(c.position())||c.block().endsWith("copper_ore")))
             throw new IllegalArgumentException("Original stair can authorize only its finite clearance and exact ordinary ore/cap");
     }
     static long mask(int count){return (1L<<count)-1;}
     boolean quarry(){return schema>=2;}
-    boolean stairway(){return schema==3;}
+    boolean stairway(){return schema>=3;}
     /** Support and roof witnesses authorize the existing overhead guard, never extraction. */
     boolean mineable(Cell cell){
         if(!stairway())return true;
@@ -111,12 +116,12 @@ final class MunicipalNaturalDepositCensus {
         return live(index)?new MunicipalNaturalDepositCensus(schema,seed,geometry,x,z,cells,live&~(1L<<index),target,access):this;
     }
     private JsonObject tree(boolean mutable){
-        var root=new JsonObject();root.addProperty("schema",schema);root.addProperty("policy",schema==1?POLICY:schema==2?QUARRY_POLICY:STAIR_POLICY);root.addProperty("seed",seed);
+        var root=new JsonObject();root.addProperty("schema",schema);root.addProperty("policy",schema==1?POLICY:schema==2?QUARRY_POLICY:schema==3?STAIR_POLICY:STONE_STAIR_POLICY);root.addProperty("seed",seed);
         root.addProperty("geometry",geometry);root.addProperty("chunkX",x);root.addProperty("chunkZ",z);
         var array=new JsonArray();
         for(var cell:cells){var row=new JsonObject();row.addProperty("x",cell.x());row.addProperty("y",cell.y());row.addProperty("z",cell.z());row.addProperty("block",cell.block());array.add(row);}
         root.add("cells",array);
-        if(schema==3){var route=new JsonArray();for(var point:access)route.add(positionTree(point));root.add("access",route);root.add("target",positionTree(target));}
+        if(schema>=3){var route=new JsonArray();for(var point:access)route.add(positionTree(point));root.add("access",route);root.add("target",positionTree(target));}
         if(mutable)root.addProperty("live",live);return root;
     }
     private static JsonObject positionTree(Position point){var row=new JsonObject();row.addProperty("x",point.x());row.addProperty("y",point.y());row.addProperty("z",point.z());return row;}
@@ -140,17 +145,17 @@ final class MunicipalNaturalDepositCensus {
             var root=JsonParser.parseString(raw).getAsJsonObject();
             int schema=Math.toIntExact(number(root,"schema"));
             var fields=new HashSet<>(Set.of("schema","policy","seed","geometry","chunkX","chunkZ","cells","live"));
-            if(schema==3)fields.addAll(Set.of("target","access"));
+            if(schema>=3)fields.addAll(Set.of("target","access"));
             if(!root.keySet().equals(fields)
                     ||!(schema==1&&text(root,"policy").equals(POLICY)||schema==2&&text(root,"policy").equals(QUARRY_POLICY)
-                        ||schema==3&&text(root,"policy").equals(STAIR_POLICY))||number(root,"seed")!=seed
+                        ||schema==3&&text(root,"policy").equals(STAIR_POLICY)||schema==4&&text(root,"policy").equals(STONE_STAIR_POLICY))||number(root,"seed")!=seed
                     ||!text(root,"geometry").equals(geometry)||number(root,"chunkX")!=x||number(root,"chunkZ")!=z)return Optional.empty();
             var array=root.getAsJsonArray("cells");if(array.size()>MunicipalNaturalDepositLedger.MAX_CELLS)return Optional.empty();
             var cells=new ArrayList<Cell>();
             for(var element:array){var row=element.getAsJsonObject();if(!row.keySet().equals(Set.of("x","y","z","block")))return Optional.empty();
                 cells.add(new Cell(Math.toIntExact(number(row,"x")),Math.toIntExact(number(row,"y")),Math.toIntExact(number(row,"z")),text(row,"block")));}
             var route=new ArrayList<Position>();Position target=null;
-            if(schema==3){
+            if(schema>=3){
                 var rawRoute=root.getAsJsonArray("access");if(rawRoute.isEmpty()||rawRoute.size()>6)return Optional.empty();
                 for(var point:rawRoute)route.add(position(point.getAsJsonObject()));target=position(root.getAsJsonObject("target"));
             }

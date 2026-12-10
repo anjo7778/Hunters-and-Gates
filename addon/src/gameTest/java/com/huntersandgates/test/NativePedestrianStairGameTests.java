@@ -218,6 +218,30 @@ public final class NativePedestrianStairGameTests {
         },scene::close,()->scene.diagnostic()+" leg="+leg[0]+" ticks="+ticks[0]+" body="+(scene.body==null?"absent":scene.body.position()));
     }
 
+    /** Negative geometry component: a vertical face is not return access. */
+    @GameTest(template="empty",batch="huntersgates_native_quarry_pit_refusal",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)
+    public static void nativeVerticalQuarryPitCannotAuthorizeACompleteReturnRoute(GameTestHelper h){
+        var scene=new Scene(h,WALK_ORIGIN.offset(0,0,128));boolean[] finished={false};
+        for(int x=-1;x<=8;x++)for(int z=-2;z<=2;z++)for(int y=-1;y<=7;y++)
+            scene.set(scene.origin.offset(x,y,z),(y<=3?Blocks.STONE:Blocks.AIR).defaultBlockState());
+        for(int x=2;x<=3;x++)for(int z=0;z<=1;z++)for(int y=0;y<=3;y++)scene.set(scene.origin.offset(x,y,z),Blocks.AIR.defaultBlockState());
+        var target=scene.origin.offset(6,4,0);
+        NativeFixtureReadiness.run(h,"native_vertical_quarry_pit_refusal",scene::ready,100,()->{
+            if(finished[0])return;
+            if(scene.body==null){scene.publish(Vec3.atBottomCenterOf(scene.origin.offset(2,0,0)));return;}
+            var body=scene.body;if(!body.onGround())return;
+            h.assertTrue(body.isAlive()&&scene.level.getEntity(body.getUUID())==body&&!body.isNoAi()&&!body.isNoGravity()
+                            &&!body.noPhysics&&!body.isPassenger()&&scene.level.getBlockState(body.blockPosition().below()).is(Blocks.STONE),
+                    "The original ordinary native villager really stands on full support with normal gravity, collision and AI");
+            var path=body.getNavigation().createPath(target,0);
+            h.assertTrue(path==null||!path.canReach(),"A four-block vertical original pit has no complete native return path; original witness availability cannot substitute one");
+            report(scene.level,"quarry-pit-refusal",Map.of("body",body.getUUID().toString(),"position",List.of(body.getX(),body.getY(),body.getZ()),
+                    "target",List.of(target.getX(),target.getY(),target.getZ()),"native_path_absent",path==null,
+                    "native_path_can_reach",path!=null&&path.canReach(),"ordinary_native_body_supported",true));
+            finished[0]=true;h.succeed();
+        },scene::close,scene::diagnostic);
+    }
+
     /** Component only: the actual profession-bearing original villager
      * keeps vanilla locomotion while its ledger owns destination selection. */
     @GameTest(template="empty",batch="huntersgates_managed_workforce_walk",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+400)

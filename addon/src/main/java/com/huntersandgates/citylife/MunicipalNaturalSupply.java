@@ -146,9 +146,9 @@ final class MunicipalNaturalSupply {
         if(block==net.minecraft.world.level.block.Blocks.COARSE_DIRT)return net.minecraft.world.item.Items.COARSE_DIRT;
         return null;
     }
-    /** At most32 original blocks of one2x2x8 face. Retired air may be walked
-     * through, but a retired replacement is never mined again. Unknown blocks,
-     * loot, fluids, ownership, or changed originals refuse the entire prefix. */
+    /** New excavation requires original witnessed return access. Legacy
+     * vertical-face records keep every original bit and may supply an
+     * already exposed cell, but cannot authorize a new deep shaft. */
     static List<MiningCell> quarryPrefix(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos target,Block expected){
         var state=owner(level,facility);if(state==null||facility.terminal().distSqr(target)>RANGE*RANGE
                 ||!sameCountry(level,facility,target)||!level.hasChunkAt(target)
@@ -158,24 +158,9 @@ final class MunicipalNaturalSupply {
         var census=original.census();
         if(!census.mineable(census.cells().get(original.index())))return List.of();
         if(census.stairway())return stairPrefix(level,facility,state,census,target);
-        var remaining=new ArrayList<MiningCell>();
-        for(int i=0;i<census.cells().size();i++){
-            var cell=census.cells().get(i);var at=new BlockPos((census.x()<<4)+cell.x(),cell.y(),(census.z()<<4)+cell.z());
-            if(at.getY()<target.getY()||at.getY()==target.getY()&&!at.equals(target))continue;
-            var current=level.getBlockState(at);
-            boolean available=census.live(i)&&state.naturalDeposits.available(census.x(),census.z(),census.fingerprint(),census.cells().size(),i);
-            if(!available){if(current.isAir())continue;return List.of();}
-            if(!BuiltInRegistries.BLOCK.getKey(current.getBlock()).toString().equals(cell.block())
-                    ||!current.getFluidState().isEmpty()||current.hasBlockEntity()
-                    ||facility.terminal().distSqr(at)>RANGE*RANGE||!sameCountry(level,facility,at)
-                    ||level.isOutsideBuildHeight(at)||!level.getWorldBorder().isWithinBounds(at)
-                    ||TrainingService.blocksAt(level,at)||TournamentService.protectedBlock(level,at))return List.of();
-            var drop=ordinaryDrop(current.getBlock());if(drop==null)return List.of();
-            remaining.add(new MiningCell(at,current.getBlock(),drop));
-        }
-        remaining.sort(Comparator.comparingInt((MiningCell c)->c.position().getY()).reversed()
-                .thenComparingInt(c->c.position().getZ()).thenComparingInt(c->c.position().getX()));
-        return List.copyOf(remaining);
+        var drop=ordinaryDrop(expected);if(drop==null)return List.of();
+        var exposed=new MiningCell(target,expected,drop);
+        return readyMiningCell(level,facility,exposed)?List.of(exposed):List.of();
     }
     private static BlockPos absolute(MunicipalNaturalDepositCensus census,MunicipalNaturalDepositCensus.Position point){
         return new BlockPos((census.x()<<4)+point.x(),point.y(),(census.z()<<4)+point.z());

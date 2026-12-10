@@ -70,22 +70,25 @@ public final class MunicipalNaturalDepositProvenance {
         var census=new MunicipalNaturalDepositCensus(level.getSeed(),geometry,cp.x,cp.z,selected,MunicipalNaturalDepositCensus.mask(selected.size()));
         // Keep the original224 discovery block reads. New prospective
         // access uses at most32 additional actual block reads (<=256total),
-        // one original ore target and at most24 cheap same-chunk heightmap
+        // one original ore-or-stone target and at most24 cheap same-chunk heightmap
         // nominations. It never retries another block-capture corridor.
         var target=candidates.stream().filter(c->c.block().endsWith("iron_ore")||c.block().endsWith("coal_ore"))
                 .min(Comparator.comparingInt((MunicipalNaturalDepositCensus.Cell c)->c.block().endsWith("iron_ore")?0:1)
-                        .thenComparingInt(c->depths.get(c.key())).thenComparingInt(MunicipalNaturalDepositCensus.Cell::key)).orElse(null);
+                        .thenComparingInt(c->depths.get(c.key())).thenComparingInt(MunicipalNaturalDepositCensus.Cell::key))
+                .orElseGet(()->candidates.stream().filter(c->c.block().equals("minecraft:stone"))
+                        .min(Comparator.comparingInt((MunicipalNaturalDepositCensus.Cell c)->depths.get(c.key()))
+                                .thenComparingInt(MunicipalNaturalDepositCensus.Cell::key)).orElse(null));
         if(target!=null){var stair=stairAccess(level,chunk,geometry,target);if(stair.isPresent())census=stair.get();}
         chunk.setData(CENSUS,census.encode());chunk.setUnsaved(true);
     }
     private static Optional<MunicipalNaturalDepositCensus> stairAccess(ServerLevel level,ChunkAccess chunk,String geometry,
-                                                                      MunicipalNaturalDepositCensus.Cell ore){
+                                                                      MunicipalNaturalDepositCensus.Cell resource){
         var cp=chunk.getPos();List<MunicipalNaturalDepositCensus.Position> access=null;
         // The nearest real same-chunk mouth wins. These24heightmap lookups
         // are immutable terrain metadata, not new world/chunk observations.
         for(int depth=0;depth<=5&&access==null;depth++)for(var direction:List.of(net.minecraft.core.Direction.NORTH,
                 net.minecraft.core.Direction.EAST,net.minecraft.core.Direction.SOUTH,net.minecraft.core.Direction.WEST)){
-            int x=ore.x()-direction.getStepX()*(depth+1),z=ore.z()-direction.getStepZ()*(depth+1),y=ore.y()+depth;
+            int x=resource.x()-direction.getStepX()*(depth+1),z=resource.z()-direction.getStepZ()*(depth+1),y=resource.y()+depth;
             if(x<1||x>14||z<1||z>14||y< -63||y>316)continue;
             if(chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG,x,z)+1!=y)continue;
             var route=new ArrayList<MunicipalNaturalDepositCensus.Position>();
@@ -107,18 +110,20 @@ public final class MunicipalNaturalDepositProvenance {
                 if(!captureStairCell(state,point,cells,seen))return Optional.empty();
             }
         }
-        // Every support, route ceiling and this ore cap are immutable original
+        // Every support, route ceiling and this resource cap are immutable original
         // overhead authority for the existing safety guard, never planned
         // clearance or mineable output. Six nodes*five reads+twoore/cap
         // reads is at most32, retaining the original extra32read ceiling.
-        for(var point:List.of(ore.position(),ore.position().above())){
+        for(var point:List.of(resource.position(),resource.position().above())){
             var state=chunk.getBlockState(new BlockPos(cp.getMinBlockX()+point.x(),point.y(),cp.getMinBlockZ()+point.z()));
             if(!captureStairCell(state,point,cells,seen))return Optional.empty();
         }
-        if(cells.stream().noneMatch(c->c.equals(ore)))return Optional.empty();
+        if(cells.stream().noneMatch(c->c.equals(resource)))return Optional.empty();
         cells.sort(Comparator.comparingInt(MunicipalNaturalDepositCensus.Cell::key));
-        return Optional.of(MunicipalNaturalDepositCensus.stairQuarry(level.getSeed(),geometry,cp.x,cp.z,cells,
-                MunicipalNaturalDepositCensus.mask(cells.size()),ore.position(),access));
+        long live=MunicipalNaturalDepositCensus.mask(cells.size());
+        return Optional.of(resource.block().equals("minecraft:stone")
+                ?MunicipalNaturalDepositCensus.stoneStairQuarry(level.getSeed(),geometry,cp.x,cp.z,cells,live,resource.position(),access)
+                :MunicipalNaturalDepositCensus.stairQuarry(level.getSeed(),geometry,cp.x,cp.z,cells,live,resource.position(),access));
     }
     private static boolean captureStairCell(BlockState state,MunicipalNaturalDepositCensus.Position point,
                                             List<MunicipalNaturalDepositCensus.Cell> cells,Set<Integer> seen){

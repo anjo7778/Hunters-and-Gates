@@ -69,7 +69,7 @@ jobs:
             "-PcityTerrainJar=$CITY_NATIVE_JAR" "-PcityTerrainSha256=$CITY_NATIVE_SHA" \
             "-PcityPreviewRun=$FIXTURE_LABEL" :runCityProviderNative 2>&1 | tee ../natural-deposit-fresh.log
           python ../tools/verify_native_natural_census.py --directory "build/city-provider-native-$FIXTURE_LABEL" \
-            --build build --source "$GITHUB_SHA" --require-ore --require-quarry --require-stair-access > "build/city-provider-native-$FIXTURE_LABEL/fresh-ore-verified.json"
+            --build build --source "$GITHUB_SHA" --require-ore --require-quarry --require-stair-access --require-stone-access > "build/city-provider-native-$FIXTURE_LABEL/fresh-ore-verified.json"
       - name: Reopen the identical native world and independently require original surviving ore
         working-directory: addon
         shell: bash
@@ -82,7 +82,7 @@ jobs:
             "-PcityTerrainJar=$CITY_NATIVE_JAR" "-PcityTerrainSha256=$CITY_NATIVE_SHA" \
             "-PcityPreviewRun=$FIXTURE_LABEL" :runCityProviderNative 2>&1 | tee ../natural-deposit-reopen.log
           python ../tools/verify_native_natural_census.py --directory "build/city-provider-native-$FIXTURE_LABEL" \
-            --build build --source "$GITHUB_SHA" --phase reopen --require-ore --require-quarry --require-stair-access > "build/city-provider-native-$FIXTURE_LABEL/reopen-ore-verified.json"
+            --build build --source "$GITHUB_SHA" --phase reopen --require-ore --require-quarry --require-stair-access --require-stone-access > "build/city-provider-native-$FIXTURE_LABEL/reopen-ore-verified.json"
       - name: Retain original source, successful and failed evidence, saved blocks and owners
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

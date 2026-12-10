@@ -1,0 +1,13 @@
+{
+  "parent_source": "74de1d9ded961378d96b62a0ca2b55b24446f174",
+  "utc": "2026-12-10T15:25:29.743654+00:00",
+  "reader_controls": {
+    "returncode": 0,
+    "tests": 24,
+    "bytes": 4977,
+    "sha256": "aeef902415cded03a0f03aa178e6f0b6f92d08ef67c7f7d5ac62a1c7f32fdeeb"
+  },
+  "static_native_filter_and_result_gate_case_count": 28,
+  "static_pedestrian_receipts_required": 6,
+  "scope": "Focused synthetic reader controls and static source/gate review only. No current Java compilation, generated capture, native path/body, paid mining, freight or recurring production pass."
+}

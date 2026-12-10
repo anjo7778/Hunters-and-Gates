@@ -1,0 +1,17 @@
+{
+  "original-hosted-11-cases.xml": {
+    "bytes": 1444,
+    "sha256": "583b8af95c95a5f17a2b1bc788eb28a050a388133d0a8da6037caa403e835f72",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\2eb-hosted-failed\\reports\\addon\\build\\gametest-world-ci-regional-regressions-48526039351-1\\gametest-results.xml"
+  },
+  "original-modern-4-cases.xml": {
+    "bytes": 636,
+    "sha256": "da5451264eb922130e9afad74c6edf04d8c0d209d6d11a77f620fce4c941e266",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\2eb-modern-controls-passed\\reports\\addon\\build\\gametest-world-ci-modern-failures-48526039351-1\\gametest-results.xml"
+  },
+  "original-modern-executed.json": {
+    "bytes": 244,
+    "sha256": "741601849a45d9fd64c1b5a5ed514681f0421250c1f091c5d10cfde8ea35552b",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\2eb-modern-controls-passed\\reports\\modern-failure-controls-executed.json"
+  }
+}

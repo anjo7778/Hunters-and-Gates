@@ -4810,7 +4810,7 @@ public final class RenderedClientSmoke {
                         mc.options.keyUp.isDown(),mc.player.input.forwardImpulse,mc.screen==null?"none":mc.screen.getClass().getSimpleName());
             expireShortBeamObservation();
             if(shortBeamProgressReportDeferred&&activeShortBeamObservation==null
-                    &&armedFamilyFrames.values().stream().noneMatch(ArmedFamilyFrame::casterView)){
+                    &&armedFamilyFrames.values().stream().noneMatch(ArmedFamilyFrame::casterView)&&!nativeNpcCasterCapturePending()){
                 shortBeamProgressReportDeferred=false;
                 report("running",null);
             }
@@ -4876,7 +4876,7 @@ public final class RenderedClientSmoke {
                 // JSON snapshot so serialization/IO does not consume the actual finite cue.
                 // Flush after restoration; terminal reports always take the original path.
                 var shortBeam=activeShortBeamObservation;
-                if(shortBeam!=null||armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
+                if(shortBeam!=null||nativeNpcCasterCapturePending()||armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
                     shortBeamProgressReportDeferred=true;
                     if(shortBeam!=null)shortBeam.deferProgressReport();
                 }else report("running", null);
@@ -5230,6 +5230,9 @@ public final class RenderedClientSmoke {
         // A short native caster cue needs multiple actual world frames before
         // any competing readback/PNG encoding can consume its remaining life.
         // The armed capture above removes itself only after proving that motion.
+        if("npc_gaster_blaster".equals(captureName)&&nativeNpcCasterCapturePending()){
+            captureRejected(CaptureBlocker.FAMILY_CONDITION);return;
+        }
         if(captureSource!=null&&armedFamilyFrames.values().stream()
                 .anyMatch(request->request.casterView()&&request.source().equals(captureSource))){
             captureRejected(CaptureBlocker.FAMILY_CONDITION);return;
@@ -5562,6 +5565,7 @@ public final class RenderedClientSmoke {
                             if(r>145&&r>g+40&&g>b+15)warm++;
                             if(b>130&&r>g+25&&b>g+35)violet++;
                         }
+                    if(warm<=8||violet<=8)image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(warm>8&&violet>8,"Missing equipment fire/shadow effect pixels: "+warm+"/"+violet);
                     passed.add(optional==0?"Low equipment ornament cores retained":"Cinematic equipment budget verified");
                 }
@@ -6177,6 +6181,10 @@ public final class RenderedClientSmoke {
         if(server==null||effectGalleryLevel==null)return;
         try{server.submit(this::restoreEffectGalleryBlocks).get(5,java.util.concurrent.TimeUnit.SECONDS);}
         catch(Throwable error){primary.addSuppressed(error);effectGalleryEvidence("restoration_error",error.toString());}
+    }
+
+    private boolean nativeNpcCasterCapturePending(){
+        return npcCasterProbe.armed()&&armedFamilyFrames.containsKey("probe_gaster_blaster_native_hunter_cast");
     }
 
     private void captureArmedFamilyFrames()throws Exception{

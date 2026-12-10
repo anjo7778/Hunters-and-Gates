@@ -81,8 +81,8 @@ final class MunicipalNaturalSupply {
         return !(above.getBlock() instanceof FallingBlock)&&(above.isAir()||witness(level,state,at.above())!=null);
     }
     /** At most121 non-loading chunk/census lookups and16 original32-cell
-+     * block observations per query per20 ticks. Spent or unrelated censuses
-+     * do not conceal a later available deposit in this fixed neighborhood.
+     * block observations per query per20 ticks. Spent or unrelated censuses
+     * do not conceal a later available deposit in this fixed neighborhood.
      * Sorting favors nearby actual sites. Authored founding cells retain
      * priority in the caller; these witnesses only extend finite supply. */
     static List<BlockPos> cells(ServerLevel level,InfrastructurePlan.Facility facility,Block expected){
@@ -110,7 +110,8 @@ final class MunicipalNaturalSupply {
             if(inspectedCensuses++==MAX_CENSUSES)break;
             for(var cell:census.cells()){
                 var at=new BlockPos((census.x()<<4)+cell.x(),cell.y(),(census.z()<<4)+cell.z());
-                if(cell.block().equals(BuiltInRegistries.BLOCK.getKey(expected).toString())&&safe(level,facility,at,expected))positions.add(at);
+                if(cell.block().equals(expectedId)&&safe(level,facility,at,expected)
+                        &&!approaches(level,origin,at,null).isEmpty())positions.add(at);
             }
         }
         positions.sort(Comparator.comparingDouble(origin::distSqr));
@@ -143,6 +144,32 @@ final class MunicipalNaturalSupply {
         var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target);
     }
+    /** The same36 loaded stances are used for planning and actual navigation.
+     * A completely buried cell must not conceal a later exposed witness.
+     * Planning ignores transient occupants; the actual worker still requires
+     * safeSpawn, native path reachability and final physical attendance.
+     * This does not remove overburden or assert a route from the worker. */
+    private static List<BlockPos> approaches(ServerLevel level,BlockPos origin,BlockPos target,Villager body){
+        var candidates=new ArrayList<BlockPos>();
+        for(var direction:Direction.Plane.HORIZONTAL)for(int distance=1;distance<=3;distance++)for(int rise=-1;rise<=1;rise++){
+            var approach=target.relative(direction,distance).above(rise);
+            if(origin.distSqr(approach)>RANGE*RANGE||approach.below().equals(target)
+                    ||level.isOutsideBuildHeight(approach)||level.isOutsideBuildHeight(approach.above())
+                    ||!level.getWorldBorder().isWithinBounds(approach)||!loadedBetween(level,approach,target)
+                    ||!level.hasChunkAt(approach.below())||!level.hasChunkAt(approach.above()))continue;
+            if(body!=null){if(!CityLifeService.safeSpawn(level,approach,body))continue;}
+            else{
+                var volume=new AABB(approach.getX()+.2,approach.getY(),approach.getZ()+.2,
+                        approach.getX()+.8,approach.getY()+1.95,approach.getZ()+.8);
+                if(!level.getBlockState(approach.below()).isFaceSturdy(level,approach.below(),Direction.UP)
+                        ||!level.noCollision(null,volume)||level.containsAnyLiquid(volume))continue;
+            }
+            var hit=level.clip(new ClipContext(Vec3.atBottomCenterOf(approach).add(0,body==null?1.62:body.getEyeHeight(),0),
+                    Vec3.atCenterOf(target),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+            if(hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target))candidates.add(approach);
+        }
+        return candidates;
+    }
     static boolean navigate(ServerLevel level,CityLifeState.Civilian worker,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
         if(body==null||body.isPassenger()||body.level()!=level||facility.terminal().distSqr(target)>RANGE*RANGE
                 ||facility.terminal().distSqr(body.blockPosition())>RANGE*RANGE||!loadedBetween(level,body.blockPosition(),target))return false;
@@ -150,15 +177,7 @@ final class MunicipalNaturalSupply {
         if(present(level,body,facility,target)){
             body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);return true;
         }
-        var candidates=new ArrayList<BlockPos>();
-        for(var direction:Direction.Plane.HORIZONTAL)for(int distance=1;distance<=3;distance++)for(int rise=-1;rise<=1;rise++){
-            var approach=target.relative(direction,distance).above(rise);
-            if(facility.terminal().distSqr(approach)>RANGE*RANGE||approach.below().equals(target)
-                    ||!level.hasChunkAt(approach)||!CityLifeService.safeSpawn(level,approach,body)||!loadedBetween(level,approach,target))continue;
-            var hit=level.clip(new ClipContext(Vec3.atBottomCenterOf(approach).add(0,body.getEyeHeight(),0),Vec3.atCenterOf(target),
-                    ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
-            if(hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target))candidates.add(approach);
-        }
+        var candidates=approaches(level,facility.terminal(),target,body);
         candidates.sort(Comparator.comparingDouble(p->body.distanceToSqr(Vec3.atBottomCenterOf(p))));
         for(var approach:candidates){
             var path=body.getNavigation().createPath(approach,0);

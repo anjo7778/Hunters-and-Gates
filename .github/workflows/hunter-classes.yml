@@ -86,7 +86,7 @@ jobs:
         run: ./gradlew --no-daemon -PfullPackRuntime=true :test :clientTestClasses :gameTestClasses
       - name: Exercise actual native classes and retired-skill migration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=(nativeclasskitsdo|retiredskillsare|classchangesrevoke|healerskillpays|retiredskillarchive|unreadablemigrationarchive|managednpckits|runetechniquesrespectclass|rareclassadvancementrequires|levelfortytrialcountsusefulpaidbone)' :runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=(nativeclasskitsdo|retiredskillsare|classchangesrevoke|healerskillpays|retiredskillarchive|unreadablemigrationarchive|managednpckits|runetechniquesrespectclass|rareclassadvancementrequires|levelfortytrialcountsusefulpaidbone|firstuseexplainsawakening|operatorpermissioncannot|classreconciliationuses|statusexplainsnative|statuspreservesunknown|diagnosticclasscast)' :runGameTestServer
       - name: Require every original raw class component case
         run: python tools/verify_hunter_classes.py --source "$GITHUB_SHA" --report addon/build/gametest-world/gametest-results.xml --output test-results/hunter-classes/component.json
       - name: Preserve successful and failed component evidence

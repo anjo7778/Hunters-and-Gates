@@ -53,6 +53,8 @@ public final class PowerCommands {
         success(source,"Hunter classes: Tank, Fighter, Mage, Assassin, Ranger and Healer.");
         success(source,"Complete SLR's Hunter Rank Evaluator assessment. Your class determines your skills; rank is separate.");
         success(source,"Use native hunter combat controls and skill pages. /hunterclasses status shows your class, rank and slots.");
+        success(source,"Use Toggle Combat Mode and the native equipped skill pages before casting with normal controls.");
+        if(source.hasPermission(2))success(source,"Operator locator: /locate structure sololeveling:evaluator finds the native assessment building.");
         success(source,"Rare class advancements keep the native Job Change quest and claim rules. Class advancement world rules are in Hunters & Gates Settings.");
         success(source,"/hunterclasses equip <1-16> <ability> changes a learned class-skill slot; /hunterclasses cast <ability> uses native payment and cooldowns.");
         return 1;
@@ -60,6 +62,8 @@ public final class PowerCommands {
 
     private static int status(CommandSourceStack source) throws CommandSyntaxException {
         var player=source.getPlayerOrException();
+        success(source,"Awakened: "+(NativeHunterAccess.isAwakened(player)?"Yes":"No")
+                +" | System unlocked: "+(NativeHunterAccess.isSystemPlayer(player)?"Yes":"No"));
         success(source,"Native class: "+HunterClassAccess.role(player).map(r->r.displayName())
                 .orElseGet(()->NativeHunterAccess.hunterClass(player).toString())
                 +" | Rank: "+NativeHunterAccess.rank(player));
@@ -67,17 +71,37 @@ public final class PowerCommands {
                 .ifPresent(job->success(source,"Class advancement: "+job.name()));
         success(source,"Mana: "+Math.round(NativeHunterAccess.mana(player))+"/"+Math.round(NativeHunterAccess.maxMana(player))
                 +" | Skill page: "+NativeHunterAccess.skillPage(player));
+        success(source,"Native combat mode: "+(NativeHunterAccess.isCombatMode(player)?"On":"Off"));
         if(!NativeHunterAccess.isAwakened(player))
             success(source,"Complete the native Hunter Rank Evaluator assessment first.");
         for(int slot=1;slot<=NativeHunterAccess.SKILL_SLOTS;slot++){
             String skill=NativeHunterAccess.equipped(player,slot);
             if(!skill.isBlank()&&!skill.equals("empty"))success(source,"Slot "+slot+": "+skill);
         }
+        boolean unslotted=false;
+        for(var ability:HunterClassAccess.skills(player)){
+            if(!NativeHunterAccess.hasLearned(player,ability.name()))continue;
+            var slots=new java.util.ArrayList<String>();
+            for(int slot=1;slot<=NativeHunterAccess.SKILL_SLOTS;slot++)
+                if(ability.name().equals(NativeHunterAccess.equipped(player,slot)))slots.add(Integer.toString(slot));
+            if(slots.isEmpty())unslotted=true;
+            long remaining=Math.max(0L,AbilityCooldowns.remainingTicks(player,HuntersGates.ID,ability.id()));
+            success(source,ability.id()+" | Slots: "+(slots.isEmpty()?"Not equipped":String.join(", ",slots))
+                    +" | Cooldown: "+((remaining+19)/20)+" s");
+        }
+        if(unslotted)success(source,"An ability has no slot. Choose it in the native skill pages or use /hunterclasses equip.");
+        if(player.hasData(com.huntersandgates.power.PowerProfiles.FAMILY)){
+            String raw=player.getData(com.huntersandgates.power.PowerProfiles.FAMILY);
+            if(!raw.isBlank()&&(!raw.startsWith("1:")||com.huntersandgates.power.PowerFamily.fromId(raw.substring(2)).isEmpty()))
+                success(source,"Unrecognized saved family (preserved) is archived; active skills follow the native class.");
+        }
         return 1;
     }
 
     private static int cast(CommandSourceStack source,String id) throws CommandSyntaxException {
         var player=source.getPlayerOrException();
+        if(!NativeHunterAccess.isAwakened(player))
+            return fail(source,"Complete native awakening at the Hunter Rank Evaluator first.");
         var ability=PowerAbilities.byId(id);
         if(ability==null||!PowerCombat.canUseAbility(player,id)||!NativeHunterAccess.hasLearned(player,ability.name()))
             return fail(source,"That learned skill is not available to your native hunter class.");

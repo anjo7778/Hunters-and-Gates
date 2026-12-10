@@ -7,6 +7,12 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'firstuseexplainsawakeningwithoutgrantingprogress',
+    'operatorpermissioncannotimpersonatetheworldowner',
+    'classreconciliationusesnativeslotsandpreservesnativeprogress',
+    'statusexplainsnativeslotsmodesandcooldowns',
+    'statuspreservesunknownsavedfamilyandunslottedskills',
+    'diagnosticclasscastusesnativemanacooldownandclass',
     'levelfortytrialcountsusefulpaidboneoutcomeswithoutrefill',
     'rareclassadvancementrequiresearnednativejobandkeepslegacydata',
     'nativeclasskitsdonotassignanindependentpowerfamily',

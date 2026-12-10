@@ -127,10 +127,24 @@ public final class RangedMobilityRoute {
     }
     /** Bounded conservative grounded drift envelope. Uses the same original
      * loaded collision, hazard and work guards; never enlarges their limits. */
-    static boolean supportedForecast(LivingEntity owner,AABB envelope){
+    public static boolean supportedForecast(LivingEntity owner,AABB envelope){
         if(RangedLoadedSpace.inspect(owner,envelope)!=RangedLoadedSpace.Result.CLEAR)return false;
         var terrain=PowerCombat.loadedTerrainView((ServerLevel)owner.level());
         if(hazards(owner,terrain,envelope.expandTowards(0,-.05,0))!=Denial.NONE)return false;
+        // A full native collision cube proves support across its complete
+        // floor cell. Charge/read each original cell once per revalidation,
+        // instead of querying the same stone block at many sample points.
+        // Partial shapes still use the original conservative point probes.
+        int floorY=(int)Math.floor(envelope.minY-.05);
+        if(floorY+1>=envelope.minY-.05&&floorY+1<=envelope.minY+1e-5){
+            int minX=(int)Math.floor(envelope.minX),maxX=(int)Math.floor(Math.nextDown(envelope.maxX));
+            int minZ=(int)Math.floor(envelope.minZ),maxZ=(int)Math.floor(Math.nextDown(envelope.maxZ));
+            int cells=(maxX-minX+1)*(maxZ-minZ+1);
+            if(!RangedWorldWorkBudget.tryUse(owner,envelope,cells*8))return false;
+            boolean complete=true;
+            for(var pos:BlockPos.betweenClosed(minX,floorY,minZ,maxX,floorY,maxZ))if(!terrain.getBlockState(pos).isCollisionShapeFullBlock(terrain,pos)){complete=false;break;}
+            if(complete)return true;
+        }
         int x=(int)Math.ceil(envelope.getXsize()/.5),z=(int)Math.ceil(envelope.getZsize()/.5);
         long columns=(x+1L)*(z+1L);if(columns>256||!RangedWorldWorkBudget.tryUse(owner,envelope,(int)columns*8))return false;
         for(int i=0;i<=x;i++)for(int j=0;j<=z;j++){

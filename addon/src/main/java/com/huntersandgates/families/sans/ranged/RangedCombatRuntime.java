@@ -82,7 +82,7 @@ public final class RangedCombatRuntime {
         var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
         if(observed!=null&&observed.currentlyThreatened()){
             boolean accepted=net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());
-            lastEvasionOutcome=accepted?"NATIVE_COMMITTED":"NATIVE_REJECTED";
+            lastEvasionOutcome=accepted?"NATIVE_ACCEPTED":"NATIVE_REJECTED";
             if(!accepted){rejectedEvasionTick=tick;rejectedEvasionWork=RangedWorldWorkBudget.observedOwnerUse(owner);}
         }
     }

@@ -54,4 +54,31 @@ public final class RangedMobilityRouteGameTests {
         }finally{body.discard();}
         h.succeed();
     }
+    @GameTest(template="formation_arena",timeoutTicks=80)
+    public static void nativeForecastFullFloorProofStillRejectsAnInteriorGapAndHazard(GameTestHelper h){
+        var body=body(h);
+        try{
+            var envelope=body.getBoundingBox().minmax(body.getBoundingBox().move(3,0,0));var before=body.position();
+            h.assertTrue(RangedMobilityRoute.supportedForecast(body,envelope),"Complete original full-block native floor supports the entire bounded forecast");
+            h.setBlock(new BlockPos(5,2,3),Blocks.AIR);
+            h.assertTrue(!RangedMobilityRoute.supportedForecast(body,envelope),"An interior hole cannot hide behind supported endpoints or full adjacent cubes");
+            h.setBlock(new BlockPos(5,2,3),Blocks.MAGMA_BLOCK);
+            h.assertTrue(!RangedMobilityRoute.supportedForecast(body,envelope),"A full collision cube is still unsafe when its actual native material is hazardous");
+            h.assertTrue(body.position().equals(before),"Native floor observation never moves the original body");
+        }finally{body.discard();}
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",timeoutTicks=80)
+    public static void nativeForecastPartialFloorUsesActualCollisionSupport(GameTestHelper h){
+        var body=body(h);
+        try{
+            for(int x=2;x<=9;x++)for(int z=2;z<=5;z++)h.setBlock(new BlockPos(x,2,z),Blocks.STONE_SLAB);
+            body.setPos(body.getX(),body.getY()-.5,body.getZ());
+            var envelope=body.getBoundingBox().minmax(body.getBoundingBox().move(3,0,0));
+            h.assertTrue(RangedMobilityRoute.supportedForecast(body,envelope),"Native partial slabs use actual collision probes, never a fabricated full-cube shortcut");
+            h.setBlock(new BlockPos(5,2,3),Blocks.AIR);
+            h.assertTrue(!RangedMobilityRoute.supportedForecast(body,envelope),"A partial-floor gap still vetoes the full original forecast");
+        }finally{body.discard();}
+        h.succeed();
+    }
 }

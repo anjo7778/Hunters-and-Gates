@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "purpose": "Closed first-party Sans ranged control localization; no art or donor text.",
+  "keys": [
+    "gui.huntersgates.monarch.wheel.release",
+    "key.categories.huntersgates.monarch",
+    "key.huntersgates.monarch.position_1",
+    "key.huntersgates.monarch.position_10",
+    "key.huntersgates.monarch.position_11",
+    "key.huntersgates.monarch.position_12",
+    "key.huntersgates.monarch.position_2",
+    "key.huntersgates.monarch.position_3",
+    "key.huntersgates.monarch.position_4",
+    "key.huntersgates.monarch.position_5",
+    "key.huntersgates.monarch.position_6",
+    "key.huntersgates.monarch.position_7",
+    "key.huntersgates.monarch.position_8",
+    "key.huntersgates.monarch.position_9"
+  ]
+}

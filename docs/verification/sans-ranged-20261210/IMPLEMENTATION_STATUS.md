@@ -108,3 +108,15 @@ and native artifact16438155030 SHA256
 8cad3c449fb3bfe5ef5b659370e1b5967296ba33dc2099a71e2ac41ec49b69b5
 remain retained. The older native recovery failure is also preserved. Thirteen
 synthetic journey-evidence controls passed; none earns native gameplay proof.
+
+
+Controls source1fe0 CI stopped before tests at the original English asset hash
+gate. The new fourteen first-party control labels now have an independent closed
+key catalog, mandatory for the operational input host, with the original key,
+duplicate, size, source-copy and provenance checks retained. Only the existing
+English asset record was regenerated; every other asset record and generated
+family output is unchanged. The original family-source check, all761 asset
+records and five localization controls passed in focused diagnosis. CI also
+retains the original asset regression checks. No combat/source authority guard
+was relaxed, and no previously successful native source is substituted for the
+still-required controls-source CI acceptance.

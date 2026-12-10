@@ -47,6 +47,8 @@ OSTEOFORGE_KEYS = {
 
 PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
 PHASE6_LANGUAGE_KEYS_SHA256 = "e4ad271b551a521802715e12530667608f84086df5425f7c22063ffe4eeb1ff2"
+SANS_RANGED_LANGUAGE_KEYS = "asset-library/sans-ranged-localization-keys.json"
+SANS_RANGED_LANGUAGE_KEYS_SHA256 = "2bc099bf1cdcddd10a53eaf9e7294c666270a11618afe4306279ef8f0e5dc0cf"
 FOOD_LANGUAGE_KEYS = "asset-library/food-localization-keys.json"
 FOOD_LANGUAGE_KEYS_SHA256 = "b9db9f97f0ab36639b4934e0f7a56172e306530b3826860855cb2f6c4bb3ec14"
 
@@ -74,6 +76,15 @@ def verify_osteoforge_language(root):
                      "Food localization key catalog integrity mismatch")
         food_keys.update(json.loads(declared)["keys"])
         expected.update(food_keys)
+    ranged_path = root / SANS_RANGED_LANGUAGE_KEYS
+    ranged_host = root / "addon/src/main/java/com/huntersandgates/monarch/input/MonarchInputHost.java"
+    # Removing the catalog cannot silently remove the operational host's labels.
+    has_ranged = ranged_path.exists() or ranged_path.is_symlink() or ranged_host.exists()
+    if has_ranged:
+        declared = art_bytes(root, SANS_RANGED_LANGUAGE_KEYS)
+        checked_hash(declared, SANS_RANGED_LANGUAGE_KEYS_SHA256,
+                     "Sans ranged localization key catalog integrity mismatch")
+        expected.update(json.loads(declared)["keys"])
     if len(data) > (65536 if has_phase6 else 4096 if has_food else 2048):
         raise ValueError("Oversized Osteoforge localization")
 

@@ -2148,6 +2148,8 @@ tasks.register('prepareSansRangedJourneyEnvironment') {
         sources.addAll(sourceSets.main.allSource.files);sources.addAll(sourceSets.gameTest.allSource.files)
         sources.addAll([file('build.gradle'),file('dependencies.lock.json'),file('../pack.lock.json'),
                        file('../tools/run_sans_native_journey.py'),file('../tools/world_backup.py'),file('../tests/test_sans_native_journey.py'),
+                       file('../tools/verify_asset_library.py'),file('../tools/family_content.py'),file('../powers/shared/assets.json'),
+                       file('../asset-library/manifest.json'),file('../asset-library/sans-ranged-localization-keys.json'),
                        file('../.github/workflows/sans-ranged-components.yml')])
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output,sourceSets.gameTest.output].each { output ->

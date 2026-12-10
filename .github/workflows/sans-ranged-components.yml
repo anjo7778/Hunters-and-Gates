@@ -42,6 +42,8 @@ jobs:
             timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_component_checks.py '${{ matrix.mode }}'
             if [ '${{ matrix.mode }}' = 'unit' ]; then
               python -m unittest discover -s tests -p test_sans_native_journey.py -v > addon/build/sans-ranged-evidence/journey-evidence-controls.log 2>&1
+              python -m unittest discover -s tests -p test_sans_control_localization.py -v > addon/build/sans-ranged-evidence/localization-controls.log 2>&1
+              python -m unittest discover -s tests -p 'test_asset*.py' -v > addon/build/sans-ranged-evidence/asset-provenance-regressions.log 2>&1
             fi
           fi
       - name: Retain exact source component evidence and failures

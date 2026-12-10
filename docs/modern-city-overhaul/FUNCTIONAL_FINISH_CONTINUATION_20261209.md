@@ -275,3 +275,37 @@ This verifies the original successful 6f731ee3 evidence, not the new source.
 The transport lifecycle import was reconciled with all four original PR326
 transport methods intact before building; no native test executed on the
 intermediate older snapshot.
+
+
+## Required native shutdown dependency, inspected before import
+
+Exact 1279ee6d5 completes all 51 selected native gameplay cases without a
+failure. Its subsequent normal shutdown reproduces the unowned native unload
+retry loop: two read-only thread samples and the loaded native bytecode show
+the callback requeues while a generation claim remains, starving the original
+chunk executor that must release it. Only verified own PID37648 was stopped;
+the result remains process-failed and its incomplete world and all evidence
+are retained. This is separate from the now-passing gameplay assertions.
+
+Authoritative owner commit `65d12ea4ad9d563d272fafe5263e93a265719bb7` provides
+the missing exact lifecycle fix. It witnesses only actual stopped-server
+native retries with the same successful completed save future, same chunk key
+and a positive generation claim. Existing owned/provider drains and ordinary
+ticks keep their behavior. A witnessed raw native unload pass yields after its
+finite existing allowance; at the original stopServer wait boundary the
+original chunk executor receives a bounded polling opportunity. Every native
+readiness result, unload callback, generation claim and future remains owned
+by Minecraft. Reentrant fallback is guarded and witnesses retire with the
+level/server. No completion, save, path, money, body or clock is synthesized.
+
+The exact five-file owner change is imported with provenance, including its
+declared stopped-checkpoint native regression control. The actual all-case
+normal shutdown must pass independently; the checkpoint is not called a real
+stop. Original gameplay limits and host deadlines remain unchanged.
+
+Local rendered validation also needs the existing offscreen pointer policy in
+the separate client test module. A property-gated MouseHandler grab/release
+guard will prevent operating-system pointer capture on the disposable native
+desktop. It is excluded from the production addon and changes no world,
+movement, economy, native service or test outcome. The original rendered
+journey assertions, steps, real/native clocks and deadlines remain intact.

@@ -38,7 +38,7 @@ final class CityRepairProcurement {
         var block=CityReconstruction.restore(original);
         var required=job.work==RepairWork.WATER_REFILL
                 ?MunicipalWaterMaintenance.required(f,position)?new MunicipalRepairSupply.Required(Items.WATER_BUCKET,MunicipalWaterMaintenance.filled()):null
-                :block==null?null:MunicipalRepairSupply.requiredItem(f,position,block);
+                :MunicipalRoadRepair.work(job)?MunicipalRoadRepair.required(level,state,job):block==null?null:MunicipalRepairSupply.requiredItem(f,position,block);
         if(required==null)return null;
         if(job.work==RepairWork.RESTORE_BLOCK&&f.municipalStructuralRepairPilot()){
             var unit=MunicipalRepairUnit.resolve(f,position,required.replacement());
@@ -76,6 +76,7 @@ final class CityRepairProcurement {
         return missingSupply(level,state,d)==0;
     }
     static int missingSupply(ServerLevel level,CityLifeState state,Destination d){
+        if(MunicipalRoadRepair.work(d.job()))return d.required().count(); // The unpaid item travels all the way to the road cell.
         var stock=MunicipalRepairSupply.storage(level,state,d.facility());
         int available=stock==null?0:MunicipalRawSupply.count(MunicipalRawSupply.snapshot(stock),d.required().item());
         return Math.max(0,d.required().count()-available);
@@ -84,7 +85,7 @@ final class CityRepairProcurement {
         if(job.repairCargo!=null)return true;
         var d=destination(level,state,job);var source=supplier(level,state,d==null?null:d.facility().id());
         if(d==null||source==null||!source.site().equals(d.facility().site())||!MunicipalRepairSelection.ready(level,d.facility(),job)
-                ||MunicipalRepairSupply.storage(level,state,d.facility())==null
+                ||!MunicipalRoadRepair.work(job)&&MunicipalRepairSupply.storage(level,state,d.facility())==null
                 ||alreadySupplied(level,state,d))return false;
         var company=state.business(source.id());var property=state.property(source.id());
         if(property==null||!property.owner.equals(Owner.publicOwner(source.countryId()))||property.locked||property.renter!=null
@@ -137,6 +138,7 @@ final class CityRepairProcurement {
         return type==Items.AIR?ItemStack.EMPTY:new ItemStack(type);
     }
     static boolean needsWork(ServerLevel level,Destination d){
+        if(d!=null&&MunicipalRoadRepair.work(d.job()))return MunicipalRoadRepair.needsWork(level,d.job());
         return d!=null&&level.hasChunkAt(d.position())&&level.getBlockEntity(d.position())==null
                 &&(d.job().work==RepairWork.WATER_REFILL?MunicipalWaterMaintenance.needsWater(level.getBlockState(d.position()))
                     :d.facility().municipalStructuralRepairPilot()?MunicipalRepairUnit.needsWork(level,MunicipalRepairUnit.resolve(d.facility(),d.position(),d.required().replacement()))
@@ -147,6 +149,7 @@ final class CityRepairProcurement {
                 &&(!level.hasChunkAt(d.position())||needsWork(level,d));
     }
     private static boolean deliver(ServerLevel level,CityLifeState state,Destination d,Civilian worker){
+        if(MunicipalRoadRepair.work(d.job()))return false; // Settlement requires the genuine road write, not an anchor locker visit.
         var job=d.job();var cargo=job.repairCargo;
         if(cargo==null||!cargo.carrier().equals(worker.id)||!worker.id.equals(job.repairWorker)||!stillNeeded(level,d,cargo)
                 ||!level.hasChunkAt(d.position())||!atLocker(level,worker,d.facility()))return false;
@@ -185,6 +188,7 @@ final class CityRepairProcurement {
             }
             if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
             if(settledAt(worker,d.facility())){
+                if(MunicipalRoadRepair.work(job)){worker.routine=Routine.WORKING;return false;}
                 worker.routine=Routine.WORKING;deliver(level,state,d,worker);return true;
             }
             if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,d.facility().id());}
@@ -230,6 +234,7 @@ final class CityRepairProcurement {
         var carried=carriedJob(state,worker);
         if(carried!=null){
             var cargo=carried.repairCargo;var d=destination(level,state,carried);
+            if(assigned==carried&&MunicipalRoadRepair.work(carried)&&stillNeeded(level,d,cargo)&&settledAt(worker,d.facility()))return null;
             var f=assigned==carried&&stillNeeded(level,d,cargo)&&!alreadySupplied(level,state,d)?d.facility():supplier(level,state,cargo);
             return f!=null&&settledAt(worker,f)?new Approach(f,MunicipalRepairSupply.locker(f)):null;
         }

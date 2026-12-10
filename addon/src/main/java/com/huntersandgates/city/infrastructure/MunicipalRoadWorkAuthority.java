@@ -29,8 +29,8 @@ public final class MunicipalRoadWorkAuthority {
         Objects.requireNonNull(infrastructure);Objects.requireNonNull(roads);Objects.requireNonNull(country);
         Objects.requireNonNull(fragment);Objects.requireNonNull(cell);
         int global=country.globalId(fragment); // Refuse a copied or foreign fragment instance.
-        var source=infrastructure.facility(fragment.facility()).orElse(null);
-        if(source==null||!source.municipalCountryDistribution()||source.countryId()!=country.country()
+        var source=infrastructure.facility(country.layout().source(fragment.facility()).orElse(fragment.facility())).orElse(null);
+        if(source==null||source.kind()!=FacilityKind.GOVERNMENT||!source.municipalCountryDistribution()||source.countryId()!=country.country()
                 ||!country.layout().infrastructure().equals(infrastructure.fingerprint())
                 ||!country.layout().roads().equals(roads.fingerprint())
                 ||!fragment.cells().contains(cell)||cell.authority()!=MunicipalConduitNetworkLayout.ROAD
@@ -52,7 +52,7 @@ public final class MunicipalRoadWorkAuthority {
         int local=MunicipalConduitCountryNetwork.localOf(permit.fragment());
         if(local>=country.layout().fragments().size())return false;
         var fragment=country.layout().fragments().get(local);
-        if(!fragment.facility().equals(permit.source()))return false;
+        if(!country.layout().source(fragment.facility()).orElse(fragment.facility()).equals(permit.source()))return false;
         return fragment.cells().stream().filter(c->c.position().equals(permit.position())&&c.channel()==permit.channel())
                 .anyMatch(c->admit(infrastructure,roads,country,fragment,c).filter(permit::equals).isPresent());
     }

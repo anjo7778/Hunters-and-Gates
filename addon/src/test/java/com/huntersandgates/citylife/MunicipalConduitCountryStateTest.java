@@ -88,5 +88,12 @@ final class MunicipalConduitCountryStateTest {
         }
         assertThrows(IllegalArgumentException.class,()->new CityLifeState.RepairJob(UUID.randomUUID(),government,job.blocks(),3,CityLifeState.RepairWork.RESTORE_BLOCK,site));
         assertThrows(IllegalArgumentException.class,()->new CityLifeState.RepairJob(UUID.randomUUID(),government,job.blocks(),3,CityLifeState.RepairWork.ROAD_CONDUIT_RESTORE));
+        state.registerFacility("f/1/0/apartment/0","APARTMENT",1,0,"Original fixture apartments");
+        var carrier=state.civilians().stream().filter(c->c.country()==1).findFirst().orElseThrow();
+        job.roadHeldCargo=new CityLifeState.RepairCargo("f/1/0/workshop/0",carrier.id(),"minecraft:iron_block",0);
+        String held=CityLifeCodec.encode(state);var loadedHold=CityLifeCodec.decode(held).repairs().iterator().next();
+        assertEquals(job.roadHeldCargo(),loadedHold.roadHeldCargo());assertNull(loadedHold.repairCargo(),"Uncertain consumed material is not reusable carried cargo");
+        var broken=JsonParser.parseString(held).getAsJsonObject();broken.getAsJsonArray("repairs").get(0).getAsJsonObject().getAsJsonObject("roadHeldCargo").addProperty("supplier","f/0/0/workshop/0");
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(broken.toString()));
     }
 }

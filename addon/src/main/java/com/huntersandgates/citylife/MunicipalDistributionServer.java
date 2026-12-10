@@ -92,7 +92,7 @@ public final class MunicipalDistributionServer {
             var country=active.countries.country(resolved.country());
             for(var fragment:resolved.layout().chunks().getOrDefault(key,List.of()))for(var cell:fragment.cells()){
                 if(!cell.position().equals(position))continue;
-                var source=state.property(fragment.facility());
+                var source=state.property(resolved.layout().source(fragment.facility()).orElse(fragment.facility()));
                 if(source==null||source.country()!=resolved.country()||!source.owner().equals(CityLifeState.Owner.publicOwner(source.country()))
                         ||source.locked()||source.renter()!=null)continue;
                 var expected=cell.channel()==MunicipalConduitGeometry.Channel.ELECTRICITY
@@ -103,6 +103,16 @@ public final class MunicipalDistributionServer {
             }
         }
         return Optional.empty();
+    }
+    static boolean matchesRoadWorksite(ServerLevel level,CityLifeState state,CityLifeState.ConduitRepairSite site){
+        var active=bound(level,state);
+        if(active==null||active.countries==null||site==null||!active.countries.countries().contains(site.country()))return false;
+        var country=active.countries.country(site.country());
+        if(!active.validCountry(level,state,new Resolved(country.country(),country.layout())))return false;
+        var position=site.position();
+        var permit=new MunicipalRoadWorkAuthority.Permit(site.infrastructure(),site.roads(),site.geometry(),site.country(),site.fragment(),site.source(),
+                new BlockPos(position.x(),position.y(),position.z()),MunicipalConduitGeometry.Channel.valueOf(site.channel()));
+        return MunicipalRoadWorkAuthority.matches(permit,active.plan,active.roads,country);
     }
     private static Active bound(ServerLevel level,CityLifeState state){
         var active=ACTIVE.get(level);

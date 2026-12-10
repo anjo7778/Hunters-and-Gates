@@ -176,6 +176,7 @@ final class MunicipalDistributionRoutesTest {
         MunicipalConduitNetworkLayout.Fragment selected=null;MunicipalConduitNetworkLayout.Sample sample=null;
         for(var fragment:country.layout().fragments())for(var cell:fragment.cells()){
             var admitted=MunicipalRoadWorkAuthority.admit(infrastructure,f.roads,country,fragment,cell);
+            admitted.ifPresent(value->assertEquals(FacilityKind.GOVERNMENT,infrastructure.facility(value.source()).orElseThrow().kind(),"Every road branch retains its original public plant as the worksite owner"));
             if(admitted.isPresent()&&permit==null){permit=admitted.get();selected=fragment;sample=cell;}
             if((cell.authority()&MunicipalConduitNetworkLayout.FACILITY)!=0)
                 assertTrue(admitted.isEmpty(),"A road permit cannot reinterpret building authority");

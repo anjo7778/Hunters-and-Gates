@@ -147,7 +147,7 @@ public final class NativeMunicipalConduitGameTests {
         // This is not natural world generation or a process-restart claim.
         var owner=new NativeSocietyCityLifeGameTests.Fixture(h,false);boolean retained=false;
         try{
-            var base=fixture();var infrastructure=base.infrastructure().withMunicipalDistribution();
+            var base=fixture(partitioned);var infrastructure=base.infrastructure().withMunicipalDistribution();
             if(partitioned)infrastructure=infrastructure.withCountryMunicipalDistribution();
             var layout=new MunicipalConduitNetworkLayout(infrastructure,base.roads(),base.graph(),base.cities());
             var clinic=infrastructure.facilities().stream().filter(f->f.countryId()==selectedCountry&&f.kind()==FacilityKind.HOSPITAL&&layout.connectedReservation(f.id())).findFirst().orElseThrow();
@@ -234,6 +234,26 @@ public final class NativeMunicipalConduitGameTests {
             var observations=json.getAsJsonObject("conduitNetwork").getAsJsonArray("observations");
             h.assertTrue(observations.asList().stream().anyMatch(raw->raw.getAsJsonObject().get("fragment").getAsInt()>=65536),"Actual second-country native cells retain their distinct sparse original IDs");
             h.assertTrue(snapshot.clinic().startsWith("f/1/")&&snapshot.government().startsWith("f/1/"),"This real source/consumer component belongs to the second original country");
+            try{
+                var level=snapshot.owner().level;var layout=MunicipalDistributionServer.layoutFor(level,snapshot.clinic()).orElseThrow();
+                var query=MunicipalDistributionServer.class.getDeclaredMethod("roadWorkPermit",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,BlockPos.class);query.setAccessible(true);
+                MunicipalRoadWorkAuthority.Permit permit=null;
+                search:for(var fragment:layout.fragments())for(var cell:fragment.cells()){
+                    @SuppressWarnings("unchecked") var found=(java.util.Optional<MunicipalRoadWorkAuthority.Permit>)query.invoke(null,level,snapshot.owner().state,cell.position());
+                    if(found.isPresent()){permit=found.get();break search;}
+                }
+                h.assertTrue(permit!=null&&permit.country()==1&&permit.fragment()>=65536,"Actual loaded second-country road cells admit only their original exact work authority");
+                var position=permit.position();var chunk=level.getChunkSource().getChunkNow(position.getX()>>4,position.getZ()>>4);
+                var proof=chunk.getData(RoadConstructionServer.CHUNK_PROOF);var original=level.getBlockState(position);
+                try{
+                    chunk.setData(RoadConstructionServer.CHUNK_PROOF,"f".repeat(64));
+                    h.assertTrue(((java.util.Optional<?>)query.invoke(null,level,snapshot.owner().state,position)).isEmpty(),"A foreign actual native road proof cannot authorize maintenance");
+                }finally{chunk.setData(RoadConstructionServer.CHUNK_PROOF,proof);}
+                try{
+                    level.setBlock(position,Blocks.AIR.defaultBlockState(),2);
+                    h.assertTrue(((java.util.Optional<?>)query.invoke(null,level,snapshot.owner().state,position)).isEmpty(),"Missing cells cannot invent a new pre-damage original work authority");
+                }finally{level.setBlock(position,original,2);}
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
         },false,true,1);h.succeed();
     }
     @GameTest(template="empty",batch="huntersgates_municipal_physical_item_repair",timeoutTicks=600)
@@ -324,11 +344,13 @@ public final class NativeMunicipalConduitGameTests {
             return previous;
         }
     }
-    static Fixture fixture(){
-        long seed=223;var countries=new CountryState(seed,new CountryConfig(2,1024,0,1_300_000,1_300_000));
+    static Fixture fixture(){return fixture(false);}
+    static Fixture fixture(boolean perimeter){
+        long seed=223;var countries=new CountryState(seed,perimeter?new CountryConfig(2,4096,0,1_300_000,1_300_000,CountryConfig.SettlementLayout.LARGE_CITIES):new CountryConfig(2,1024,0,1_300_000,1_300_000));
         var terrain=CityTerrainSurvey.survey(seed,countries.countries(),(x,z)->new CityTerrainSurvey.Heights(72,72));
         var cities=CitySitePlan.of(seed,terrain.countries());var graph=RoadNetworkPlan.create(seed,terrain.countries(),cities,terrain);
-        var infrastructure=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,graph,List.of(),true,true,true).withMunicipalServices();
+        var infrastructure=(perimeter?InfrastructurePlan.createPerimeter(seed,terrain.countries(),cities,terrain,graph,List.of(),true,true,true)
+                :InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,graph,List.of(),true,true,true)).withMunicipalServices();
         var access=RoadAccessPlanner.create(graph,List.of(),infrastructure,terrain.countries(),terrain);
         var roads=RoadConstructionPlan.create(graph,cities,terrain,access,List.of(),(x,z)->new CityTerrainSurvey.Heights(72,72));
         var routes=MunicipalDistributionRoutes.create(infrastructure,roads,graph,cities);var geometry=new MunicipalConduitGeometry(routes,roads);

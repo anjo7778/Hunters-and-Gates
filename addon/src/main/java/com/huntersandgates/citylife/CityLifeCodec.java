@@ -206,7 +206,7 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","conduitSite"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","conduitSite","roadHeldCargo"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
@@ -224,6 +224,10 @@ public final class CityLifeCodec {
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK,conduitSite);
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
             job.bucketReturn=row.has("bucketReturn")&&flag(row,"bucketReturn");
+            if(row.has("roadHeldCargo")){
+                if(job.conduitSite==null)throw invalid();var cargo=object(row.get("roadHeldCargo"));fields(cargo,"supplier","carrier","item","cursor");
+                job.roadHeldCargo=new RepairCargo(text(cargo,"supplier",128,false),uuid(cargo,"carrier"),text(cargo,"item",128,false),integer(cargo,"cursor",0,0));
+            }
             if(job.bucketReturn&&(job.work!=RepairWork.WATER_REFILL||!job.complete()))throw invalid();
             job.supportIndex=row.has("supportIndex")?integer(row,"supportIndex",-1,blocks.size()-1):-1;
             if(row.has("paidAhead"))for(var value:array(row,"paidAhead",128)){
@@ -487,6 +491,13 @@ public final class CityLifeCodec {
         Set<Position> roadRepairCells=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             if(!s.properties.containsKey(job.facility))throw invalid();
+            if(job.roadHeldCargo!=null){
+                var cargo=job.roadHeldCargo;var source=s.property(cargo.supplier());var destination=s.property(job.facility);
+                if(job.conduitSite==null||job.complete()||job.repairCargo!=null||source==null||!source.kind.equals("WORKSHOP")
+                        ||s.business(source.id)==null||source.country!=destination.country||source.city!=destination.city
+                        ||source.id.equals(destination.id)||!s.civilians.containsKey(cargo.carrier())||cargo.cursor()!=0
+                        ||!cargo.item().equals(RepairMaterialPolicy.itemFor(job.blocks.getFirst().block())))throw invalid();
+            }
             if(job.conduitSite!=null){
                 var site=job.conduitSite;var property=s.property(job.facility);
                 var claim=s.conduitNetwork==null?null:s.conduitNetwork.countryClaims().get(site.country());

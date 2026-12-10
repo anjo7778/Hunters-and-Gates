@@ -293,6 +293,7 @@ public final class CityLifeState {
         final long observedCycle;
         final RepairWork work;
         final ConduitRepairSite conduitSite;
+        RepairCargo roadHeldCargo;
         int cursor, restored;
         // The ordered prefix remains authoritative. A missing recorded door
         // may temporarily select its exact later recorded supporting floor.
@@ -331,6 +332,7 @@ public final class CityLifeState {
         public boolean bucketReturn(){return bucketReturn;}
         public RepairWork work(){return work;}
         public ConduitRepairSite conduitSite(){return conduitSite;}
+        public RepairCargo roadHeldCargo(){return roadHeldCargo;}
         public int supportIndex(){return supportIndex;}
         public Set<Integer> paidAhead(){return Set.copyOf(paidAhead);}
         int workIndex(){return supportIndex>=0?supportIndex:cursor;}
@@ -1047,7 +1049,8 @@ public final class CityLifeState {
         if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
-                ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility))
+                ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility)
+                    ||job.roadHeldCargo!=null&&job.roadHeldCargo.supplier().equals(facility))
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

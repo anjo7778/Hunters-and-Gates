@@ -61,6 +61,9 @@ final class CityRepairCrew {
                 &&employer(level,state,state.property(job.facility),company)&&eligible(state,worker,company);
         if(job.complete())return false;
         var f=InfrastructureServer.facility(level,job.facility).orElse(null);var p=state.property(job.facility);
+        if(MunicipalRoadRepair.work(job))return MunicipalRoadRepair.valid(level,state,job)&&MunicipalRoadRepair.required(level,state,job)!=null
+                &&p!=null&&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
+                &&(worker.trip==null||job.facility.equals(worker.destination)||job.repairCargo==null&&worker.workplace.equals(worker.destination));
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&(!job.supportState()||f.municipalStructuralRepairPilot())
                 &&InfrastructureServer.isReady(level,job.facility)&&MunicipalRepairSupply.required(f,point(job))
@@ -162,6 +165,7 @@ final class CityRepairCrew {
             if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);
             return navigate(level,worker,body,supply.facility(),supply.position());
         }
+        if(validJob&&MunicipalRoadRepair.work(job))return MunicipalRoadRepair.navigate(level,state,job,worker,body);
         if(!validJob||MunicipalBucketReturn.pending(job)||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;
         var facility=InfrastructureServer.facility(level,job.facility).orElseThrow();
         var salvage=MunicipalStorageRecovery.prepare(level,state,job);

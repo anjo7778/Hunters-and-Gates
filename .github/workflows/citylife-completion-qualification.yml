@@ -1,0 +1,121 @@
+name: Citylife completion candidate qualification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/citylife-distribution-20261209]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: citylife-completion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run the complete original Python suite
+        shell: bash
+        run: |
+          set -o pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m unittest discover -s tests -v 2>&1 | tee citylife-python.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: citylife-python-${{ github.sha }}
+          path: citylife-python.log
+          retention-days: 14
+
+  jvm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch the pinned full native runtime and city provider
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Run all JVM tests and compile native and client proofs
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-parallel --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -PfullPackRuntime=true -PcityRuntime=true -PcityProviderPreview=true -PtransportRuntime=true :test :compileCityProviderJava :compileGameTestJava :compileClientTestJava :verifyGameTestRuntimeIsolation 2>&1 | tee ../citylife-jvm.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: citylife-jvm-${{ github.sha }}
+          path: |
+            citylife-jvm.log
+            addon/build/test-results/
+            addon/build/reports/tests/
+          retention-days: 14
+
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        society: [present, absent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2 -Xmx3G'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch the pinned full native runtime and city provider
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Execute the complete original native suite
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ABSENT=false
+          if [ '${{ matrix.society }}' = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon --no-parallel --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -PfullPackRuntime=true -PcityRuntime=true -PcityProviderPreview=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :runGameTestServer 2>&1 | tee ../citylife-native.log
+      - name: Preserve every native success and failure world
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: citylife-native-${{ matrix.society }}-${{ github.sha }}
+          path: |
+            citylife-native.log
+            addon/build/gametest-world/
+            addon/build/gametest-without-society/
+            addon/build/test-results/
+          retention-days: 14

@@ -33,14 +33,22 @@ public final class NativeRoadCasualtyJourneyGameTests {
                 &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.first.j.level.getServer())&&run.first.j.society.data.isWorldAgeInitialized(),32_001,
                 ()->{try{run.step();}catch(Exception e){throw new IllegalStateException(e);}},run::close,run::diagnostic);
     }
+    @GameTest(template="empty",batch="huntersgates_complete_native_unpaid_road_casualty",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+24_000+8_002)
+    public static void originalUnpaidNativeConduitAndWornToolSurviveActualExcavationDeathWithoutAnotherStockDebitOrMaterialSale(GameTestHelper h)throws Exception{
+        var run=new Scene(h,true);
+        NativeFixtureReadiness.run(h,"complete_native_unpaid_road_casualty",()->NativeFixtureReadiness.ready(run.first.j.level,run.first.j.chunks,72)
+                &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.first.j.level.getServer())&&run.first.j.society.data.isWorldAgeInitialized(),32_001,
+                ()->{try{run.step();}catch(Exception e){throw new IllegalStateException(e);}},run::close,run::diagnostic);
+    }
     static final class Scene implements AutoCloseable{
-        final GameTestHelper h;final NativeSocietyRoadWorkJourneyGameTests.Work first;
+        final GameTestHelper h;final NativeSocietyRoadWorkJourneyGameTests.Work first;final boolean unpaid;
         final CityLifeState.Civilian replacement;final List<Map<String,Object>> milestones=new ArrayList<>();final ArrayDeque<Map<String,Object>> tail=new ArrayDeque<>();
         final Set<UUID> tickets=new LinkedHashSet<>(),leases=new LinkedHashSet<>();
         NativeJourneyVillager successor;Vec3 previousFirst,previousSecond;long previousTick=-1,dead=-1,completed=-1,secondGold;
         double firstWalk,secondWalk,largest;int deathWear=-1;boolean cook,cargo,dig,closedRoad,restored,picked,passed,closed;
-        Scene(GameTestHelper h)throws Exception{
-            this.h=h;first=new NativeSocietyRoadWorkJourneyGameTests.Work(h,false,false,false,null,"complete-native-road-casualty");
+        Scene(GameTestHelper h)throws Exception{this(h,false);}
+        Scene(GameTestHelper h,boolean unpaid)throws Exception{
+            this.h=h;this.unpaid=unpaid;first=new NativeSocietyRoadWorkJourneyGameTests.Work(h,false,false,false,null,unpaid?"complete-native-unpaid-road-casualty":"complete-native-road-casualty");
             var j=first.j;
             replacement=j.state.civilians().stream().filter(c->!c.id().equals(j.worker.id())&&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
             h.assertTrue(j.state.employ(replacement.id(),j.source.id()),"The initial original households supply a second existing engineer, without generating a person or wage");
@@ -83,17 +91,23 @@ public final class NativeRoadCasualtyJourneyGameTests {
             if(dead<0)frame(j.worker,first.body,previousFirst,false);
             else h.assertTrue(!first.body.isAlive()&&j.worker.health()==0&&j.worker.routine()==CityLifeState.Routine.DECEASED,"The actual original casualty cannot be replaced by a resurrected or rewritten first identity");
             frame(replacement,successor,previousSecond,true);verifyMoney();
-            var a=first.access();if(first.job.repairCargo()!=null){h.assertTrue(first.job.repairCargo().carrier().equals(j.worker.id())&&first.job.repairCargo().supplier().equals(j.source.id())&&first.job.repairCargo().item().equals("minecraft:copper_block"),"Actual original unpaid native-produced copper stays with its original first worker before the casualty");cargo=true;}
+            var a=first.access();if(first.job.repairCargo()!=null){h.assertTrue(first.job.repairCargo().carrier().equals(unpaid&&dead>=0?replacement.id():j.worker.id())&&first.job.repairCargo().supplier().equals(j.source.id())&&first.job.repairCargo().item().equals("minecraft:copper_block"),"Actual original unpaid native-produced copper stays with its original first worker before the casualty");cargo=true;}
             for(var body:List.of(first.body,successor))MunicipalRoadTool.ownership(body.getMainHandItem()).ifPresent(lease->leases.add(lease.id()));
             var furnace=j.level.getBlockEntity(MunicipalOreYard.furnace(j.source));if(furnace instanceof AbstractFurnaceBlockEntity f&&f.saveWithFullMetadata(j.level.registryAccess()).getShort("CookTime")>0)cook=true;
             dig|=a.get("harvested").getAsLong()!=0;restored|=a.get("placed").getAsBoolean()&&j.level.getBlockState(first.target).is(Blocks.COPPER_BLOCK);
             if(a.get("excavation").getAsInt()>0&&!a.get("placed").getAsBoolean()){
                 var from=Vec3.atBottomCenterOf(first.target).add(-12,3,0);closedRoad|=com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(j.level,from,from.add(24,0,0),new Vec3(1,0,0));
             }
-            if(dead<0&&restored&&a.get("backfill").getAsInt()>0&&a.get("backfill").getAsInt()<a.getAsJsonArray("parts").size()&&a.get("pendingCount").getAsInt()==0){
-                h.assertTrue(cook&&cargo&&dig&&closedRoad&&leases.size()==1&&a.has("settledMaterial")&&first.job.repairCargo()==null,"The real first worker finishes original production, paid delivery, native excavation and actual copper restoration before its declared casualty");
+            boolean deathPoint=unpaid?cargo&&dig&&!a.get("placed").getAsBoolean()&&a.get("excavation").getAsInt()>0&&a.get("excavation").getAsInt()<a.getAsJsonArray("parts").size()
+                    :restored&&a.get("backfill").getAsInt()>0&&a.get("backfill").getAsInt()<a.getAsJsonArray("parts").size();
+            if(dead<0&&deathPoint&&a.get("pendingCount").getAsInt()==0){
+                h.assertTrue(cook&&cargo&&dig&&closedRoad&&leases.size()==1&&(unpaid?first.job.repairCargo()!=null&&!a.has("settledMaterial")&&j.company.totalSales()==first.baselineSales
+                        :a.has("settledMaterial")&&first.job.repairCargo()==null),"The declared actual native death occurs at its exact original funded-or-unpaid work boundary, after real finite production and excavation");
                 deathWear=first.body.getMainHandItem().getDamageValue();capture("actual_paid_restoration_before_native_casualty",true);first.body.kill();dead=now;
-                a=first.access();h.assertTrue(a.has("recovery")&&j.worker.health()==0&&first.body.getMainHandItem().isEmpty(),"Actual uncanceled native death, rather than a fabricated event or a logical health edit, transfers finite native custody");capture("actual_original_native_worker_death",true);
+                a=first.access();h.assertTrue(a.has("recovery")&&j.worker.health()==0&&first.body.getMainHandItem().isEmpty(),"Actual uncanceled native death, rather than a fabricated event or a logical health edit, transfers finite native custody");
+                if(unpaid)h.assertTrue(first.job.repairCargo()==null&&a.getAsJsonObject("recovery").has("unpaidConduit")&&j.company.totalSales()==first.baselineSales,
+                        "The sole actually produced unpaid conduit moves into original recovery metadata, without an extra stock withdrawal, payment or simultaneous live job cargo owner");
+                capture("actual_original_native_worker_death",true);
             }
             if(dead>=0&&!a.has("recovery")&&MunicipalRoadTool.ownership(successor.getMainHandItem()).isPresent())picked=true;
             int tools=first.count(Items.IRON_PICKAXE)+(first.body.getMainHandItem().is(Items.IRON_PICKAXE)?first.body.getMainHandItem().getCount():0)+(successor.getMainHandItem().is(Items.IRON_PICKAXE)?successor.getMainHandItem().getCount():0);
@@ -107,7 +121,7 @@ public final class NativeRoadCasualtyJourneyGameTests {
                     "Completion follows actual native first-worker production and paid repair, actual death, actual existing successor travel/pickup and original physical backfill");
             h.assertTrue(first.job.restored()==1&&first.job.repairWorker()==null&&first.job.repairCargo()==null&&a.get("backfill").getAsInt()==a.getAsJsonArray("parts").size()
                     &&!a.has("recovery")&&!a.has("tool")&&!a.get("uncertain").getAsBoolean()&&replacement.trip()==null&&replacement.destination().isEmpty()&&replacement.location().equals(j.source.id())
-                    &&successor.getMainHandItem().isEmpty()&&first.count(Items.IRON_PICKAXE)==1&&first.sourceToolDamage()==deathWear,
+                    &&successor.getMainHandItem().isEmpty()&&first.count(Items.IRON_PICKAXE)==1&&(unpaid?first.sourceToolDamage()>=deathWear:first.sourceToolDamage()==deathWear),
                     "The same worn real tool returns once to its original actual supplier after all native backfill and the original crew release");
             var chances=successor.saveWithoutId(new CompoundTag()).getList("HandDropChances",Tag.TAG_FLOAT);h.assertTrue(Float.floatToRawIntBits(chances.getFloat(0))==Float.floatToRawIntBits(.42f),"Actual source return restores the successor's own original native equipment setting");
             var restore=CityReconstruction.class.getDeclaredMethod("restore",CityLifeState.RepairBlock.class);restore.setAccessible(true);
@@ -135,9 +149,9 @@ public final class NativeRoadCasualtyJourneyGameTests {
         }
         String diagnostic(){return "started="+first.started+",tick="+first.j.level.getGameTime()+",death="+dead+",picked="+picked+",first_walk="+firstWalk+",successor_walk="+secondWalk+",replacement="+replacement.location()+"->"+replacement.destination();}
         public void close(){if(closed)return;closed=true;try{
-            capture(passed?"passed_before_cleanup":"failed_before_cleanup",true);var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("scope","Fresh authored original seven-reservation native street, original finite commissioning ore/tool, actual production, paid native trips, first-worker native excavation and restoration, one actual native death, existing successor actual pickup/backfill/same-tool return within original8000 work ticks. No natural generation, crash, restart, unpaid/cover-cargo or repeated-casualty claim.");
+            capture(passed?"passed_before_cleanup":"failed_before_cleanup",true);var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("unpaid_conduit",unpaid);report.put("actual_return_tool_wear",first.sourceToolDamage());report.put("scope","Fresh authored original seven-reservation native street, original finite commissioning ore/tool, actual production, paid native trips, first-worker native excavation and restoration, one actual native death, existing successor actual pickup/backfill/same-tool return within original8000 work ticks. No natural generation, crash, restart, unpaid/cover-cargo or repeated-casualty claim.");
             report.put("initial_inputs","Only original native commissioning ore/tool and two existing household employees initially published on actual workshop floor; no later item, fund, relocation, AI/gravity, clock or safety bypass.");report.put("started",first.started);report.put("completed",completed);report.put("work_limit",8_000);report.put("death",dead);report.put("actual_death_tool_wear",deathWear);report.put("lease_ids",leases);report.put("largest_ordinary_step",largest);report.put("milestones",milestones);report.put("tail",tail);report.put("diagnostic",diagnostic());report.put("original_market_problem",first.income==null?null:first.income.problem());
-            var dir=Path.of("road-custody-evidence");Files.createDirectories(dir);Files.writeString(dir.resolve("complete-native-road-casualty-journey.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+            var dir=Path.of("road-custody-evidence");Files.createDirectories(dir);Files.writeString(dir.resolve(unpaid?"complete-native-unpaid-road-casualty-journey.json":"complete-native-road-casualty-journey.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
         }catch(Exception e){throw new IllegalStateException(e);}finally{if(first.income!=null)first.income.close();first.j.passed=passed;try{first.j.close();}finally{if(successor!=null&&first.j.level.getEntity(successor.getUUID())==successor)successor.discard();}}}
     }
     private static long number(Object value,String field)throws Exception{var m=value.getClass().getDeclaredMethod(field);m.setAccessible(true);return (Long)m.invoke(value);}

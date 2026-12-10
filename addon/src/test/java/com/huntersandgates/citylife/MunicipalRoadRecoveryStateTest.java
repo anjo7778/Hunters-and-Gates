@@ -66,6 +66,38 @@ final class MunicipalRoadRecoveryStateTest {
         var root=JsonParser.parseString(saved).getAsJsonObject();var origin=access(root).getAsJsonObject("recovery").getAsJsonArray("pending").get(1).getAsJsonObject().getAsJsonObject("origin");
         origin.addProperty("recreate",true);assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()));
     }
+    @Test void exactUnpaidConduitAndCoverRemainSoleEscrowWithoutSalesOrCurrencyChanges(){
+        for(boolean conduit:List.of(true,false)){
+            var f=fixture();var a=f.job.roadAccess;var r=a.recovery;var source=a.tool.supplier();long money=f.state.totalGold();long sales=f.state.business(source).totalSales;
+            var cargo=new RepairCargo(source,f.deceased.id,conduit?"minecraft:iron_block":"minecraft:gray_concrete",0);
+            if(conduit){a.placed=false;a.settledMaterial=null;r.unpaidConduit=cargo;}
+            else{a.supplyIndex=0;r.unpaidCover=cargo;}
+            r.pending.add(new MunicipalRoadRecoveryState.Stack(conduit?Kind.CONDUIT:Kind.COVER,cargo.item(),1,0));
+            var saved=CityLifeCodec.encode(f.state);var restored=CityLifeCodec.decode(saved);var held=restored.repairs.get(f.job.id);
+            assertEquals(saved,CityLifeCodec.encode(restored));assertEquals(money,restored.totalGold());assertEquals(sales,restored.business(source).totalSales);
+            assertNull(held.repairCargo);assertNull(held.roadAccess.coverCargo);assertEquals(cargo,conduit?held.roadAccess.recovery.unpaidConduit:held.roadAccess.recovery.unpaidCover);
+            for(int fault=0;fault<4;fault++){
+                var root=JsonParser.parseString(saved).getAsJsonObject();var recovery=access(root).getAsJsonObject("recovery");
+                var metadata=recovery.getAsJsonObject(conduit?"unpaidConduit":"unpaidCover");
+                switch(fault){
+                    case 0->recovery.remove(conduit?"unpaidConduit":"unpaidCover");
+                    case 1->metadata.addProperty("supplier","f/1/0/hospital/0");
+                    case 2->metadata.addProperty("item","minecraft:diamond_block");
+                    case 3->recovery.getAsJsonArray("pending").add(recovery.getAsJsonArray("pending").get(2).deepCopy());
+                }
+                assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()));
+            }
+        }
+    }
+    @Test void collectedUnpaidConduitBelongsOnlyToTheSameExistingRecoverySuccessor(){
+        var f=fixture();var a=f.job.roadAccess;var r=a.recovery;a.placed=false;a.settledMaterial=null;
+        var successor=f.state.civilians().stream().filter(c->c.country()==1&&!c.id.equals(f.deceased.id)&&c.workplace.isEmpty()&&c.job!=Job.STUDENT&&c.job!=Job.RETIRED).findFirst().orElseThrow();
+        assertTrue(f.state.employ(successor.id,a.tool.supplier()));a.carrier=successor.id;f.job.repairWorker=successor.id;r.successor=successor.id;
+        f.job.repairCargo=new RepairCargo(a.tool.supplier(),successor.id,"minecraft:iron_block",0);
+        var saved=CityLifeCodec.encode(f.state);assertEquals(saved,CityLifeCodec.encode(CityLifeCodec.decode(saved)));
+        f.job.repairCargo=new RepairCargo(a.tool.supplier(),f.deceased.id,"minecraft:iron_block",0);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(f.state)));
+    }
     @Test void originalNonCasualtySaveShapeIsUnchanged(){
         var f=fixture();f.job.roadAccess.recovery=null;var saved=CityLifeCodec.encode(f.state);assertFalse(access(JsonParser.parseString(saved).getAsJsonObject()).has("recovery"));assertEquals(saved,CityLifeCodec.encode(CityLifeCodec.decode(saved)));
     }

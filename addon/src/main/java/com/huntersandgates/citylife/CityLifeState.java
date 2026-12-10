@@ -1056,7 +1056,10 @@ public final class CityLifeState {
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
                 ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility)
-                    ||job.roadHeldCargo!=null&&job.roadHeldCargo.supplier().equals(facility))
+                    ||job.roadHeldCargo!=null&&job.roadHeldCargo.supplier().equals(facility)
+                    ||job.roadAccess!=null&&job.roadAccess.recovery!=null
+                        &&(job.roadAccess.recovery.unpaidConduit!=null&&job.roadAccess.recovery.unpaidConduit.supplier().equals(facility)
+                            ||job.roadAccess.recovery.unpaidCover!=null&&job.roadAccess.recovery.unpaidCover.supplier().equals(facility)))
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

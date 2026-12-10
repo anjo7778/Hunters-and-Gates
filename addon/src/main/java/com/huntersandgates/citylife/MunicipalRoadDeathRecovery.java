@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 /** Actual native paid-road casualty custody, never a cold health heuristic.
  * The original repair job alone owns pending stacks and native drop receipts. */
 public final class MunicipalRoadDeathRecovery {
-    private record Pending(CityLifeState state,Civilian person,RepairJob job,Villager body,LivingDeathEvent event,long tick){}
+    private record Pending(CityLifeState state,Civilian person,RepairJob job,Villager body,LivingDeathEvent event,long tick,RepairCargo conduit,RepairCargo cover){}
     private static final Map<ServerLevel,Map<UUID,Pending>> PENDING=new WeakHashMap<>();
     private static final Map<ServerLevel,Long> LAST=new WeakHashMap<>();
     private static final Map<ServerLevel,Integer> NEXT=new WeakHashMap<>();
@@ -31,8 +31,10 @@ public final class MunicipalRoadDeathRecovery {
                 ||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
                 ||!body.getPersistentData().hasUUID(CityLifeService.ROAD_WORK_BODY))return null;
         var job=state.repairs.get(body.getPersistentData().getUUID(CityLifeService.ROAD_WORK_BODY));var a=job==null?null:job.roadAccess;
-        return a!=null&&(a.recovery==null||person.id.equals(a.recovery.successor))&&a.placed&&!a.uncertain&&!job.complete()&&!job.writing
-                &&person.id.equals(a.carrier)&&person.id.equals(job.repairWorker)&&job.repairCargo==null&&a.coverCargo==null&&a.coverUnsettled==null
+        return a!=null&&(a.recovery==null||person.id.equals(a.recovery.successor))&&!a.uncertain&&!job.complete()&&!job.writing
+                &&person.id.equals(a.carrier)&&person.id.equals(job.repairWorker)&&a.coverUnsettled==null
+                &&(job.repairCargo==null||person.id.equals(job.repairCargo.carrier()))
+                &&(a.coverCargo==null||person.id.equals(a.coverCargo.carrier()))
                 &&MunicipalDistributionServer.matchesRoadWorksite(level,state,job.conduitSite)?job:null;
     }
     static boolean deferLethalDamage(LivingEntity entity){
@@ -45,12 +47,13 @@ public final class MunicipalRoadDeathRecovery {
         var state=CityLifeService.state(level.getServer());var person=state==null?null:state.civilian(body.getUUID());
         var job=original(level,state,person,body);if(job==null)return false;
         var pending=PENDING.computeIfAbsent(level,k->new LinkedHashMap<>());if(pending.size()>=256&&!pending.containsKey(person.id))return false;
-        pending.put(person.id,new Pending(state,person,job,body,event,level.getGameTime()));return true;
+        pending.put(person.id,new Pending(state,person,job,body,event,level.getGameTime(),job.repairCargo,job.roadAccess.coverCargo));return true;
     }
     private static boolean bound(ServerLevel level,Pending p){
         return p!=null&&CityLifeService.state(level.getServer())==p.state&&p.state.civilian(p.person.id)==p.person
                 &&p.state.repairs.get(p.job.id)==p.job&&original(level,p.state,p.person,p.body)==p.job
-                &&p.event.getEntity()==p.body&&!p.event.isCanceled()&&p.body.getHealth()<=0;
+                &&p.event.getEntity()==p.body&&!p.event.isCanceled()&&p.body.getHealth()<=0
+                &&p.job.repairCargo==p.conduit&&p.job.roadAccess.coverCargo==p.cover;
     }
     /** Called only by the actual native equipment-drop query. Keep this
      * exact real lease equipped until its observed death reaches die TAIL. */
@@ -76,7 +79,9 @@ public final class MunicipalRoadDeathRecovery {
         }
         var hand=body.getMainHandItem();boolean tool=a.tool!=null&&MunicipalRoadTool.ownership(hand).filter(a.tool::equals).isPresent();
         if(tool)items.add(new Stack(Kind.TOOL,"minecraft:iron_pickaxe",1,hand.getDamageValue()));
-        if(items.size()>9)return;
+        if(p.conduit!=null)items.add(new Stack(Kind.CONDUIT,p.conduit.item(),1,0));
+        if(p.cover!=null)items.add(new Stack(Kind.COVER,p.cover.item(),1,0));
+        if(items.size()>11)return;
         // A second actual death keeps every still-published native identity.
         // Pending older goods keep their original death pose, rather than
         // following the new carrier or becoming a new publication receipt.
@@ -90,9 +95,11 @@ public final class MunicipalRoadDeathRecovery {
                 ||combined.stream().filter(s->s.kind()==Kind.TOOL).count()>1
                 ||combined.stream().filter(s->s.kind()==Kind.MATERIAL).mapToInt(Stack::count).sum()>MunicipalRoadRecoveryState.MAX_MATERIALS)return;
         var escrow=new MunicipalRoadRecoveryState(p.person.id,level.dimension().location().toString(),body.getX(),body.getY(),body.getZ(),prior,drops,null);
+        escrow.unpaidConduit=p.conduit!=null?p.conduit:older==null?null:older.unpaidConduit;
+        escrow.unpaidCover=p.cover!=null?p.cover:older==null?null:older.unpaidCover;
         p.state.reconstructionCommit=true;
         try{
-            a.recovery=escrow;
+            a.recovery=escrow;jobCargoToEscrow(p,escrow);
             for(int n=0;n<slots.size();n++){
                 var actual=body.getInventory().removeItemNoUpdate(slots.get(n));
                 escrow.pending.add(items.get(n));actual.setCount(0);
@@ -100,7 +107,7 @@ public final class MunicipalRoadDeathRecovery {
             if(tool){
                 // The real stack is consumed into its exact canonical escrow;
                 // no equipment setter or native loot copy can publish it too.
-                var actual=hand.split(1);escrow.pending.add(items.getLast());actual.setCount(0);
+                var actual=hand.split(1);escrow.pending.add(items.stream().filter(saved->saved.kind()==Kind.TOOL).findFirst().orElseThrow());actual.setCount(0);
                 body.setDropChance(EquipmentSlot.MAINHAND,Float.intBitsToFloat(a.tool.dropChanceBits()));
             }
             CityLifeService.injured(level,body);CityRepairCrew.release(level,p.state,p.job);
@@ -111,6 +118,10 @@ public final class MunicipalRoadDeathRecovery {
         // original custody remains in pending escrow. This grants no item,
         // arrival, payment or work progress.
         if(a.recovery==escrow&&CityLifeService.state(level.getServer())==p.state)CityRepairCrew.reserveRoadRecovery(level,p.state,p.job);
+    }
+    private static void jobCargoToEscrow(Pending p,MunicipalRoadRecoveryState escrow){
+        if(p.conduit!=null){p.job.repairCargo=null;escrow.pending.add(new Stack(Kind.CONDUIT,p.conduit.item(),1,0));}
+        if(p.cover!=null){p.job.roadAccess.coverCargo=null;escrow.pending.add(new Stack(Kind.COVER,p.cover.item(),1,0));}
     }
     static void flush(ServerLevel level,CityLifeState state){
         if(state==null||state.reconstructionCommit||!level.getServer().isSameThread()||CityLifeService.state(level.getServer())!=state
@@ -200,6 +211,7 @@ public final class MunicipalRoadDeathRecovery {
         var receipt=r.drops.stream().filter(d->d.entity().equals(drop.getUUID())).findFirst().orElse(null);
         if(receipt==null||!matches(state,job,drop.getItem(),receipt.stack()))return;
         var saved=receipt.stack();
+        if(saved.kind()==Kind.CONDUIT||saved.kind()==Kind.COVER){collectUnpaid(level,state,job,r,receipt,drop,worker);return;}
         if(saved.kind()==Kind.TOOL&&!body.getMainHandItem().isEmpty())return;
         MunicipalRoadTool.Lease returning=null;
         if(saved.kind()==Kind.TOOL){
@@ -242,6 +254,29 @@ public final class MunicipalRoadDeathRecovery {
                 changed(level,state);
             }
         }finally{job.writing=false;}
+    }
+    private static void collectUnpaid(ServerLevel level,CityLifeState state,RepairJob job,MunicipalRoadRecoveryState recovery,
+                                     Drop receipt,ItemEntity drop,Civilian worker){
+        boolean conduit=receipt.stack().kind()==Kind.CONDUIT;var a=job.roadAccess;
+        var old=conduit?recovery.unpaidConduit:recovery.unpaidCover;
+        if(old==null||!old.item().equals(receipt.stack().item())||(conduit?job.repairCargo!=null:a.coverCargo!=null))return;
+        var actual=drop.getItem();job.writing=true;boolean transferred=false;
+        try{
+            recovery.drops.remove(receipt);drop.setItem(ItemStack.EMPTY);
+            if(CityLifeService.state(level.getServer())!=state||state.repairs.get(job.id)!=job||a.recovery!=recovery)return;
+            var carried=new RepairCargo(old.supplier(),worker.id,old.item(),old.cursor());
+            if(conduit){job.repairCargo=carried;recovery.unpaidConduit=null;}
+            else{a.coverCargo=carried;recovery.unpaidCover=null;}
+            transferred=true;actual.setCount(0);drop.discard();if(recovery.empty())a.recovery=null;
+        }finally{
+            if(!transferred){
+                // An unexpected callback or replaced owner cannot turn the
+                // published identity into another pending publication grant.
+                a.uncertain=true;if(!recovery.drops.contains(receipt))recovery.drops.add(receipt);
+                if(level.getEntity(drop.getUUID())==drop&&!drop.isRemoved()&&drop.getItem().isEmpty()&&!actual.isEmpty())drop.setItem(actual);
+            }
+            job.writing=false;changed(level,state);
+        }
     }
     static void stopped(ServerLevel level){PENDING.remove(level);LAST.remove(level);NEXT.remove(level);}
     private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}

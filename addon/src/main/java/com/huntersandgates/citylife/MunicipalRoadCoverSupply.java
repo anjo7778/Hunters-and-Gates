@@ -41,7 +41,7 @@ final class MunicipalRoadCoverSupply {
     static int intakeTarget(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
         int wanted=0;
         for(var job:state.repairs.values()){
-            if(!active(job))continue;var part=demand(level,state,job);if(part==null||!part.item().equals(item))continue;
+            if(!active(job)||job.roadAccess.recovery!=null)continue;var part=demand(level,state,job);if(part==null||!part.item().equals(item))continue;
             var original=source(level,state,job);
             if(original==null||!original.equals(source)||!payable(state,job,source,item))continue;
             if(job.roadAccess.carrier==null)continue;

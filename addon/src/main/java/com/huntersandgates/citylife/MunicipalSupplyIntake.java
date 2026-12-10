@@ -51,7 +51,7 @@ public final class MunicipalSupplyIntake {
         int finished=0,inputTarget=0,inspected=0;
         for(var job:state.repairs.values()){
             if(++inspected>256)break;
-            if(job.complete()||job.repairCargo!=null)continue;
+            if(job.complete()||job.repairCargo!=null||job.roadAccess!=null&&job.roadAccess.recovery!=null)continue;
             var d=CityRepairProcurement.destination(level,state,job);
             if(d==null||!d.facility().municipalStructuralRepairPilot()||!source.site().equals(d.facility().site())
                     ||!CityRepairProcurement.needsWork(level,d)||MunicipalRepairSupply.storage(level,state,d.facility())==null

@@ -35,7 +35,7 @@ final class MunicipalToolProduction {
     static boolean requested(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility source,Civilian worker){
         if(state==null||job==null||source==null||worker==null||!level.getServer().isSameThread()||state.reconstructionCommit
                 ||CityLifeService.state(level.getServer())!=state||state.repairs.get(job.id)!=job||job.complete()||job.writing
-                ||job.roadAccess==null||job.roadAccess.placed||job.roadAccess.tool!=null||job.roadAccess.uncertain
+                ||job.roadAccess==null||job.roadAccess.recovery!=null||job.roadAccess.placed||job.roadAccess.tool!=null||job.roadAccess.uncertain
                 ||!MunicipalRoadRepair.valid(level,state,job)||!MunicipalRoadRepair.needsWork(level,job)||MunicipalRoadAccess.geometry(level,state,job)==null
                 ||!source.municipalMaterialProcessing()||!source.equals(CityRepairProcurement.supplier(level,state,job.facility)))return false;
         var property=state.property(source.id());var company=state.business(source.id());

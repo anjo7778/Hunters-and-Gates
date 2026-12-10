@@ -655,12 +655,15 @@ public final class CityLifeCodec {
         return new MunicipalRoadRecoveryState.Stack(enumeration(row,"kind",MunicipalRoadRecoveryState.Kind.class),text(row,"item",128,false),integer(row,"count",1,64),integer(row,"damage",0,249),origin);
     }
     private static MunicipalRoadRecoveryState roadRecovery(JsonObject row){
-        optionalFields(row,Set.of("successor"),"deceased","dimension","x","y","z","pending","drops");
+        optionalFields(row,Set.of("successor","unpaidConduit","unpaidCover"),"deceased","dimension","x","y","z","pending","drops");
         var pending=new ArrayList<MunicipalRoadRecoveryState.Stack>();
         for(var value:array(row,"pending",MunicipalRoadRecoveryState.MAX_STACKS))pending.add(roadRecoveryStack(object(value)));
         var drops=new ArrayList<MunicipalRoadRecoveryState.Drop>();
         for(var value:array(row,"drops",MunicipalRoadRecoveryState.MAX_STACKS)){var drop=object(value);fields(drop,"entity","stack");drops.add(new MunicipalRoadRecoveryState.Drop(uuid(drop,"entity"),roadRecoveryStack(object(drop.get("stack")))));}
-        return new MunicipalRoadRecoveryState(uuid(row,"deceased"),text(row,"dimension",128,false),decimal(row,"x"),decimal(row,"y"),decimal(row,"z"),pending,drops,optionalUuid(row,"successor"));
+        var result=new MunicipalRoadRecoveryState(uuid(row,"deceased"),text(row,"dimension",128,false),decimal(row,"x"),decimal(row,"y"),decimal(row,"z"),pending,drops,optionalUuid(row,"successor"));
+        if(row.has("unpaidConduit"))result.unpaidConduit=accessCargo(object(row.get("unpaidConduit")));
+        if(row.has("unpaidCover"))result.unpaidCover=accessCargo(object(row.get("unpaidCover")));
+        return result;
     }
     private static ConfirmedWorkCargoDeath workCargoDeath(JsonObject row){
         fields(row,"kind","owner","supplier","item","count","cursor","dimension","x","y","z");

@@ -529,3 +529,31 @@ REMAINS CLOSED. No native shaping pass is claimed until the original actual
 method and complete generated/reopened chunks have been observed. No synthetic
 full-acceptance fixture was added. Earlier compile logs, all eight restored draft
 source hashes, and the exact stash are retained independently.
+
+
+## Native startup diagnostic and same-coordinate preparation
+
+Unpushed source d617d7e5 failed its unchanged twenty-real-minute native bound
+before ServerStarted. The new grade observer was never reached. Its default
+eight-country/32-site survey admitted eight sites after about 10m37s; later
+original native spawn resolution was still doing river/elevation work near the
+deadline. Read-only thread/JFR/heap observations and the failed world are kept
+in work/evidence/geographic-shaping-d617-native-diagnostic. No cache-miss rate,
+matched performance result, deadlock or new-observer defect is inferred from
+those samples. The original 81,102-file native cache was independently archived,
+all bytes/hash-verified, then its unpacked copy removed after confirming the
+process had stopped. Original archive, per-file manifest, timestamps, failed
+world and logs remain. The operation observed about 5 GiB more free space on E.
+
+The city sampler can now prepare ONLY the missing nine-point input of the
+CURRENT geometrically valid candidate through the existing reviewed detached
+source flag. It shares the road sampler's two-worker/four-pending preparation
+implementation. Both original thread-confined caches publish measured pairs on
+their owner thread. No new cache or terrain writer exists. Candidate order,
+geometry vetoes, fallback selection, exact coordinate sets, native counters,
+source exceptions and default-denied parallel access remain. Native data/cache
+settings and all fixture/time limits are unchanged. Twenty-three focused JVM
+cases pass, including four new decision/fingerprint/query-set/confinement cases
+and the existing road controls. Optional construction sources compile. Actual
+original-native serial/parallel city comparison in both projections and full
+startup acceptance are still pending; no speedup or full pass is claimed.

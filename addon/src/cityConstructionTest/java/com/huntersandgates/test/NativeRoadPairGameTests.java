@@ -64,4 +64,30 @@ public final class NativeRoadPairGameTests {
         h.assertTrue(h.getLevel().getChunkSource().getLoadedChunksCount()==loaded,"Detached input preparation cannot request or generate chunks");
         h.succeed();
     }
+    @GameTest(template="formation_arena",timeoutTicks=200)
+    public static void nativeRoadPairSourceAlsoPreservesOriginalCitySurvey(GameTestHelper h)throws java.io.IOException{
+        var earth=originalTerrain(h);var height=LevelHeightAccessor.create(earth.getMinY(),earth.getGenDepth());
+        var random=h.getLevel().getChunkSource().randomState();var original=new PairedTellusTerrain(earth,height,random);
+        int x=(int)Math.floor(EarthProjection.longitudeToBlockX(earth.settings().spawnLongitude(),earth.settings().worldScale()));
+        int z=(int)Math.floor(EarthProjection.latToBlockZ(earth.settings().spawnLatitude(),earth.settings().worldScale()));
+        var serialSource=new com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource(){
+            public int firstFreeY(int px,int pz,Heightmap.Types type){return original.firstFreeY(px,pz,type);}
+            public com.huntersandgates.worldgen.CityTerrainSurvey.Heights pair(int px,int pz){return original.pair(px,pz);}
+            public int baseHeightCallsPerPair(){return 0;}public int nativeColumnCallsPerPair(){return 1;}
+        };
+        var countries=com.huntersandgates.country.CountryModel.generate(9,new com.huntersandgates.country.CountryConfig(1,1024,0,x,z));
+        int loaded=h.getLevel().getChunkSource().getLoadedChunksCount();
+        var serial=com.huntersandgates.worldgen.CityTerrainSampler.fromGenerationInputs(serialSource);
+        var parallel=com.huntersandgates.worldgen.CityTerrainSampler.fromGenerationInputs(original);
+        var before=com.huntersandgates.worldgen.CityTerrainSurvey.survey(9,countries,serial);
+        var after=com.huntersandgates.worldgen.CityTerrainSurvey.survey(9,countries,parallel);
+        h.assertTrue(before.fingerprint().equals(after.fingerprint())&&before.decisions().equals(after.decisions()),"Actual original native paired columns must preserve every serial city decision and sample");
+        var a=serial.diagnostics();var b=parallel.diagnostics();
+        h.assertTrue(a.sampledCoordinates()==b.sampledCoordinates()&&a.sampleRequests()==b.sampleRequests()
+                &&a.nativeColumnCalls()==b.nativeColumnCalls()&&b.nativeColumnCalls()==b.sampledCoordinates()&&b.baseHeightCalls()==0,
+                "Native preparation must query the same finite coordinates once without speculative fallback or duplicate native reads");
+        h.assertTrue(h.getLevel().getChunkSource().getLoadedChunksCount()==loaded,"Original detached city input preparation cannot request or generate chunks");
+        h.succeed();
+    }
+
 }

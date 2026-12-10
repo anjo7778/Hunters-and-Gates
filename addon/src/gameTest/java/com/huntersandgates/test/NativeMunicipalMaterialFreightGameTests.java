@@ -94,6 +94,7 @@ public final class NativeMunicipalMaterialFreightGameTests {
         net.minecraft.world.level.block.entity.BarrelBlockEntity sourceStock,targetStock;
         UUID parcelId,tripId,bodyId;Entity originalBody;Vec3 previous;long previousTick,originalPublic,originalCash,originalSales,fare,totalGold;
         int ticks,samples,heldTicks;double walked;
+        final ArrayDeque<Map<String,Object>> movementEvidence=new ArrayDeque<>();
         net.minecraft.world.entity.item.ItemEntity releasedStock;
         @SuppressWarnings("unchecked") Work(GameTestHelper h,boolean fullTarget,boolean limitedFunds,boolean cancelAndReload,boolean sourceLoss,boolean restock)throws Exception{
             this.h=h;this.fullTarget=fullTarget;this.limitedFunds=limitedFunds;quantity=limitedFunds?5:8;
@@ -171,7 +172,7 @@ public final class NativeMunicipalMaterialFreightGameTests {
             }catch(Exception|Error failure){close();throw failure;}
         }
         @SuppressWarnings("unchecked") void tick()throws Exception{
-            if(closed)return;if(++ticks>25000)throw new IllegalStateException("Original native travel component exhausted its finite guard");
+            if(closed)return;if(++ticks>25000){observeMovement("original_guard_exhausted");throw new IllegalStateException("Original native travel component exhausted its finite guard");}
             var server=level.getServer();var city=CityLifeService.state(server);var transport=TransportService.state(server);
             if(!began){
                 h.assertTrue(ticks<=4000,"Native IO setup retains its original bounded readiness guard");
@@ -258,7 +259,7 @@ public final class NativeMunicipalMaterialFreightGameTests {
                 if(bodyId==null){bodyId=body.getUUID();originalBody=body;h.assertTrue(body.distanceToSqr(Vec3.atBottomCenterOf(from.entrance()))<16*16,"The physical vehicle starts at the actual debited workshop");}
                 h.assertTrue(body==originalBody&&bodyId.equals(body.getUUID()),"One continuous original native body carries the sole public parcel");
                 if(previous!=null){long elapsed=Math.max(1,level.getGameTime()-previousTick);double step=body.position().distanceTo(previous);h.assertTrue(step<=4*elapsed,"All observed movement is bounded native vehicle physics");walked+=step;samples++;}
-                previous=body.position();previousTick=level.getGameTime();
+                previous=body.position();previousTick=level.getGameTime();if(ticks%200==0)observeMovement("ordinary_native_tick");
                 if(walked>100&&!roundTrip){exact();roundTrip=true;}
                 if(sourceLoss&&!sourceDestroyed&&walked>path.distance()*.5){
                     var locker=MunicipalRepairSupply.locker(from);
@@ -343,8 +344,30 @@ public final class NativeMunicipalMaterialFreightGameTests {
         }
         long vendorValue(){var b=CityLifeService.state(level.getServer()).business(from.id());return b.cash()+b.totalWages()+restockCost(from.id());}
         String diagnostic(){var city=CityLifeService.state(level.getServer());return "ticks="+ticks+" began="+began+" path="+(path==null?-1:path.distance())+" walked="+walked+" parcel="+(parcelId==null?null:city.parcel(parcelId).status())+" vendor="+(from==null?null:vendorValue())+" original_vendor="+originalCash+" city_gold="+city.totalGold()+" original_gold="+totalGold+" target_material="+(targetStock==null?null:targetStock.getItem(1))+" trip="+(tripId==null?null:TransportService.trip(level.getServer(),tripId));}
+        void observeMovement(String phase){
+            if(!began||tripId==null)return;
+            try{
+                var trip=TransportService.trip(level.getServer(),tripId);var row=new LinkedHashMap<String,Object>();
+                row.put("phase",phase);row.put("tick",level.getGameTime());row.put("observed_ticks",ticks);row.put("walked",walked);row.put("path_distance",path.distance());
+                row.put("trip",trip);row.put("vehicle",trip==null||trip.vehicle()==null?Map.of():RoadTrafficServer.diagnostics(level,trip.vehicle()));
+                if(originalBody!=null){
+                    row.put("nearby_living",level.getEntitiesOfClass(LivingEntity.class,originalBody.getBoundingBox().inflate(12),Entity::isAlive).stream().limit(16).map(body->{
+                        var facts=new LinkedHashMap<String,Object>();facts.put("uuid",body.getUUID().toString());facts.put("type",body.getType().toString());facts.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+                        facts.put("removed",body.isRemoved());facts.put("bounds",body.getBoundingBox().toString());facts.put("passenger",body.isPassenger());
+                        var profile=com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(owner.data,body);
+                        if(profile!=null){facts.put("profile",profile.hunterId.toString());facts.put("presence",String.valueOf(profile.presenceEntityId));facts.put("life",profile.status.name());facts.put("operational",profile.operationalState.name());}
+                        return facts;
+                    }).toList());
+                }
+                movementEvidence.addLast(row);while(movementEvidence.size()>48)movementEvidence.removeFirst();
+                var report=new LinkedHashMap<String,Object>();report.put("scope","Passive original finite municipal freight guard and native collision observations; no clock, driver, blocker, cargo or movement mutation");report.put("samples",movementEvidence);
+                var folder=java.nio.file.Path.of("municipal-freight-evidence");Files.createDirectories(folder);
+                String variant=sourceLoss?"source-loss":restock?"native-restock":cancelAndReload?"cancel-reload":limitedFunds?"public-reserve":fullTarget?"full-storage":"peer-delivery";
+                Files.writeString(folder.resolve(variant+".json"),new com.google.gson.GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(report)+"\n");
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Passive original municipal freight evidence failed",failure);}
+        }
         @SuppressWarnings("unchecked") public void close(){
-            if(closed)return;closed=true;
+            if(closed)return;observeMovement("before_original_cleanup");closed=true;
             if(originalBody instanceof AutomobileEntity auto&&!auto.isRemoved())auto.hitboxes.forEach(Entity::discard);
             if(originalBody!=null&&!originalBody.isRemoved())originalBody.discard();for(var observer:observers)observer.close();
             if(releasedStock!=null&&!releasedStock.isRemoved())releasedStock.discard();

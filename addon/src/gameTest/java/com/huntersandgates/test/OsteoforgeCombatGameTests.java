@@ -92,9 +92,26 @@ public final class OsteoforgeCombatGameTests {
                 later(1,()->admitWhenTicking(0));
             }catch(RuntimeException|Error failure){close();throw failure;}
         }
+        void observeArenaReadiness(){
+            new NativeFailureObservation("osteoforge_original_arena_readiness",line->com.mojang.logging.LogUtils.getLogger().info(line)).capture(()->{
+                var p=fixture.player;var level=p.serverLevel();var facts=new LinkedHashMap<String,Object>();
+                facts.put("tick",level.getGameTime());facts.put("player",p.getUUID().toString());facts.put("position",p.position().toString());
+                facts.put("same_native_lookup",level.getEntity(p.getUUID())==p);facts.put("registered",level.getServer().getPlayerList().getPlayer(p.getUUID())==p);
+                facts.put("alive",p.isAlive());facts.put("removed",p.isRemoved());facts.put("player_ticks",p.tickCount);
+                facts.put("entity_frozen",level.tickRateManager().isEntityFrozen(p));facts.put("entity_ticking",level.isPositionEntityTicking(p.blockPosition()));
+                facts.put("distance_ticking",level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(p.chunkPosition().toLong()));
+                var chunks=new ArrayList<Object>();var center=p.chunkPosition();
+                for(int x=center.x-1;x<=center.x+1;x++)for(int z=center.z-1;z<=center.z+1;z++){
+                    long key=ChunkPos.asLong(x,z);chunks.add(Map.of("x",x,"z",z,"loaded",level.getChunkSource().getChunkNow(x,z)!=null,
+                            "forced",level.getForcedChunks().contains(key),"distance_ticking",level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(key)));
+                }
+                facts.put("original_arena_chunks",chunks);return facts;
+            });
+        }
         void admitWhenTicking(int elapsed){
             var p=fixture.player;
             if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())){
+                if(elapsed==80)observeArenaReadiness();
                 h.assertTrue(elapsed<80,"The finite native combat arena must become genuinely entity-ticking before payment");
                 later(1,()->admitWhenTicking(elapsed+1));return;
             }

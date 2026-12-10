@@ -71,6 +71,7 @@ public final class NativeSocietyDestructionRepairGameTests {
             PlayerGuildFunds.add(f.hunter.player,3);
             h.assertTrue(PlayerGuildFunds.balance(f.hunter.player)==3,"The native wallet accepted actual funding");
             f.repairs();
+            if(!(f.level.getBlockState(f.wall).is(Blocks.STONE)&&PlayerGuildFunds.balance(f.hunter.player)==2&&f.job().spent()==1))f.observeFailedRepair(2);
             h.assertTrue(f.level.getBlockState(f.wall).is(Blocks.STONE)&&PlayerGuildFunds.balance(f.hunter.player)==2
                     &&f.job().spent()==1,"The existing pending job resumes once its real wallet can pay");
         }
@@ -268,12 +269,13 @@ public final class NativeSocietyDestructionRepairGameTests {
             int passes=(saved.ledger().entries().size()+31)/32+1;
             for(int i=0;i<passes;i++)DestructionService.processRepairs(server);
         }
-        void observeFailedRepair(){
+        void observeFailedRepair(){observeFailedRepair(19);}
+        void observeFailedRepair(long expectedWallet){
             var observation=new NativeFailureObservation("paid_repair_native_clearance",
                     line->com.mojang.logging.LogUtils.getLogger().info(line));
             try{
                 if(DestructionService.loaded(level,wall)&&level.getBlockState(wall).is(Blocks.STONE)
-                        &&PlayerGuildFunds.balance(hunter.player)==19)return;
+                        &&PlayerGuildFunds.balance(hunter.player)==expectedWallet)return;
                 observation.capture(()->{
                     var facts=new LinkedHashMap<String,Object>();
                     var ledger=saved.ledger();var policy=ledger.policy();var entries=ledger.entries();var jobs=ledger.jobs();

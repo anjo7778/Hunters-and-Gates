@@ -2,6 +2,16 @@ name: Municipal native compatibility diagnostics
 
 on:
   workflow_dispatch:
+  push:
+    branches: [diagnostic/municipal-native-accounting-20261210]
+    paths:
+      - '.github/workflows/municipal-native-compatibility.yml'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/CityFacilityNativeProbe.java'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/mixin/CityFacilityPreparationTestMixin.java'
+      - 'addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json'
+      - 'tools/verify_native_street_navigation.py'
+      - 'tools/verify_native_parking_transport.py'
+      - 'tools/packaged_parking_runtime.py'
 
 permissions:
   contents: read

@@ -185,6 +185,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 present=CityDevelopment.class.getDeclaredMethod("present",ServerLevel.class,Villager.class,BlockPos.class);present.setAccessible(true);
                 observer=TestHunters.unawakened(helper);observer.player.setPos(Vec3.atBottomCenterOf(target.entrance().offset(0,0,-4)));level.addNewPlayer(observer.player);
                 money=state.totalGold();escrow=project.escrow();supplierValue=company.cash()+company.totalWages()+stockValue();inflow=state.externalInflow();outflow=state.externalOutflow();
+                if(initialWorkSelection)CityExternalFlowObservation.begin(state);
             }catch(Exception|Error failure){close();throw failure;}
         }
         private void createPlans() throws ReflectiveOperationException {
@@ -398,6 +399,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
             row.put("current_supplier_cash",company.cash());row.put("current_supplier_wages",company.totalWages());
             row.put("current_supplier_stock_value",stockValue());row.put("native_cycle",CityLifeService.cycle(level.getServer()));
             row.put("readiness_initial_game",readinessInitialGame);row.put("first_ready_game",firstReadyGame);
+            row.put("original_external_flow_changes",CityExternalFlowObservation.snapshot(state));
             return row;
         }
         private void observe(String phase){
@@ -456,6 +458,7 @@ public final class NativeSocietyDevelopmentEntryDelayGameTests {
                 com.mojang.logging.LogUtils.getLogger().error("Native entry-delay receipt failed",failure);
             }finally{
                 var failures=new ArrayList<Throwable>();
+                CityExternalFlowObservation.end(state);
                 cleanup(failures,()->{if(body!=null)body.discard();});cleanup(failures,()->{if(observer!=null)observer.close();});
                 cleanup(failures,()->{if(roadsInstalled){if(previousRoads==null)activeRoads.remove(level);else activeRoads.put(level,previousRoads);}});
                 cleanup(failures,()->TransportService.stopped(level.getServer()));

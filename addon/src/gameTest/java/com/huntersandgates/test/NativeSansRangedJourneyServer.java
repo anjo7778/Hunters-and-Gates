@@ -251,7 +251,21 @@ public final class NativeSansRangedJourneyServer {
             }
         }
         void beginBones(){
-            var p=player.p;boneAt=ticks;boneBeforeMana=HunterMana.current(p);boneBeforeHealth=target.getHealth();
+            var p=player.p;
+            if(advanced){
+                var choices=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                report.put("bone_restored_pattern_before_selection",choices.bones().pattern().name());
+                if(stage.equals("reopened"))check(choices.bones().pattern()==RangedPreferences.BonePattern.PRISON,"Original saved manual Prison preference must survive reopening before the controlled next selection");
+                // A stationary Prison bars the perimeter; it does not promise
+                // damage to a stationary body in its center. Select the actual
+                // offensive pattern for this damage proof, then separately
+                // select/test native Prison and counterplay below.
+                var request=RangedWheelFields.BONES.apply(choices,RangedPreferences.BonePattern.BARRAGE.ordinal());
+                check(RangedPreferencesStore.update(p,choices.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled manual Barrage choice must pass the original saved revision check");
+                check(RangedPreferencesStore.read(p).preferences().orElseThrow().bones().pattern()==RangedPreferences.BonePattern.BARRAGE,"Actual offensive damage check must execute the selected Barrage pattern");
+                report.put("bone_actual_damage_pattern","BARRAGE");
+            }
+            boneAt=ticks;boneBeforeMana=HunterMana.current(p);boneBeforeHealth=target.getHealth();
             castWatch=NativeCastCommits.observe(p,100,receipt->{
                 check(receipt.ability()==PowerCatalog.get().abilities().get("bone_barrage"),"Actual original learned Bone root must own its receipt");
                 check(AbilityCooldowns.remainingTicks(p,"huntersgates","bone_barrage")>0,"Actual native Bone cooldown required");

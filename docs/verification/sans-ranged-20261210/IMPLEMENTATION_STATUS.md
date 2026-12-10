@@ -403,3 +403,14 @@ passed. This is preparation only; NO evasion movement, automatic driver, hurt
 cancel, immunity, prediction-as-payment or complete incoming-attack coverage is
 enabled. Melee/bone/other windups, native automatic movement/recovery/fatigue,
 client presentation and actual dodge proof remain required. Full Sans continues.
+
+
+443b884 native advanced CI failed on reopening BEFORE evasion: the saved manual
+Prison preference correctly persisted, but the ordinary Bone damage fixture
+incorrectly required stationary perimeter bars to damage the central stationary
+victim. All original four ZIPs/logs/worlds remain retained; the other three lanes
+passed. The fixture now explicitly verifies the restored original Prison choice,
+then requests Barrage through the real saved revision check before its offensive
+collision proof. Native Prison geometry, payment, no-guaranteed-hit behavior,
+separate positive root/core/counter-hit and negative terrain checks are unchanged.
+No production source or acceptance thresholds changed. Full Sans work continues.

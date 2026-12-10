@@ -30,6 +30,7 @@ public final class SansModule implements FamilyModule {
         SansCorridorController.register(registrar);
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
+        com.huntersandgates.families.sans.ranged.RangedActorJournal.register(bus);
         SansNativeEvade.register(bus);
         SansNativeReactions.register(bus);
         SansSpatialReversal.register();

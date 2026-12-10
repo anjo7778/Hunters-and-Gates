@@ -20,7 +20,18 @@ Sans trial/boss.
 
 Still required: native paid ranged execution and original effect funding,
 complete Gaster/bone/gravity/evasion/flight/Karma/Manifestation/domain/ultimate
-controllers, durable actor cutover, all four genuine trials and native Job
+controllers, native qualification of the new durable actor cutover, all four genuine trials and native Job
 Change/claim, real input and HUD registration, local audio playback and rendered
 GUI2/save/death/rejoin/combat/performance acceptance. Legacy certificates cannot
 grant new Partial/Complete/Transcendent/Divine Authority.
+
+The actor cutover now archives immutable original snapshots, persists its pending
+record through the original single-player save owner, settles original equipment,
+return journal, family sources and alias clocks, and checks the actual saved NBT
+before issuing a private current-body readiness object. Native removal vetoes,
+inventory-space waits, unknown records and IO failures remain pending/quarantined.
+Queued IO receives immutable data only. No archived entity NBT is loaded onto an
+actor. A completed save record grants no new trial or Authority. This new path
+has API/component controls; its actual adopted-world/restart journey still needs
+native qualification. The unchanged legacy-world gate is a28th prepared native
+component. No complete ranged gameplay acceptance is claimed.

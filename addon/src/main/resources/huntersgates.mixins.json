@@ -100,7 +100,8 @@
     "NativeShadowManaQuoteMixin",
     "NativeShadowHealingManaQuoteMixin",
     "RangedAbilityCooldownKeyAccess",
-    "RangedCooldownPrefixAccess"
+    "RangedCooldownPrefixAccess",
+    "RangedPlayerSaveAccess"
   ],
   "injectors": {
     "defaultRequire": 1

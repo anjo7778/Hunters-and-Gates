@@ -79,7 +79,24 @@ final class RangedNativeCooldownMigration {
         return preserveGroupDeadlines(owner);
     }
     static int preserveGroupDeadlines(ServerPlayer owner){
-        long now=nativeNow(owner);
+        return preserveAt(owner,nativeNow(owner));
+    }
+    /** The archive/custody owner holds admission closed while migrating clocks.
+     * This separate entry cannot be used to cast through a retiring family. */
+    static int preservePausedGroupDeadlines(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread()||!owner.isAlive()||owner.isRemoved()||owner.isSpectator()
+                ||owner.getAbilities().instabuild||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner
+                ||owner.serverLevel().getEntity(owner.getUUID())!=owner
+                ||!com.huntersandgates.progression.PowerProgression.owns(owner,"sans")
+                ||!com.huntersandgates.policy.PowerPolicyServer.healthy(owner.server)
+                ||com.huntersandgates.policy.PowerPolicyServer.sansRangedVersion(owner.server)!=1
+                ||PowerCombat.familyAdmissionOpen(owner,PowerFamily.SANS))
+            throw new IllegalStateException("Original native paused migration owner required");
+        long now=owner.level().getGameTime();
+        if(now<0||now>Long.MAX_VALUE-Integer.MAX_VALUE)throw new IllegalStateException("Unrepresentable original native clock");
+        return preserveAt(owner,now);
+    }
+    private static int preserveAt(ServerPlayer owner,long now){
         var original=new EnumMap<RangedLegacyRoutes.Destination,Clock>(RangedLegacyRoutes.Destination.class);
         var target=new EnumMap<RangedLegacyRoutes.Destination,Clock>(RangedLegacyRoutes.Destination.class);
         for(var destination:RangedLegacyRoutes.Destination.values())if(destination.castRequest()){

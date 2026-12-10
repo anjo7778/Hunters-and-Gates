@@ -52,6 +52,29 @@ public final class RangedLegacyArchive {
     }
     private static final int LIMIT=16*1024*1024;
     private RangedLegacyArchive(){}
+    /** Re-open only an already validated historical record on an IO worker.
+     * Matching it to a live actor remains a separate native-thread check. */
+    static Receipt reopen(Path data,UUID owner,String expectedSha){
+        Path file=data.resolve("huntersgates_sans_legacy_"+owner+".dat");
+        try{
+            regularDirectory(data);read(file,owner);String actual=sha(file);
+            return new Receipt(actual.equals(expectedSha)?Status.EXISTING:Status.QUARANTINED,file,actual);
+        }catch(Exception invalid){return new Receipt(Status.QUARANTINED,file,"");}
+    }
+    /** A historical receipt is only a prerequisite for retiring old sources.
+     * It is never accepted as actor readiness or new progression authority. */
+    static boolean canBeginCleanup(ServerPlayer owner,Receipt receipt){
+        if(owner==null||receipt==null||!owner.server.isSameThread()
+                ||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner
+                ||owner.serverLevel().getEntity(owner.getUUID())!=owner||!owner.isAlive()||owner.isRemoved()
+                ||!PowerPolicyServer.healthy(owner.server)||PowerPolicyServer.sansRangedVersion(owner.server)!=1
+                ||PowerCombat.familyAdmissionOpen(owner,PowerFamily.SANS)
+                ||receipt.status!=Status.WRITTEN&&receipt.status!=Status.EXISTING
+                ||!receipt.sha.matches("[0-9a-f]{64}"))return false;
+        try{return receipt.path.equals(owner.server.getWorldPath(LevelResource.ROOT).toRealPath().resolve("data")
+                    .resolve("huntersgates_sans_legacy_"+owner.getUUID()+".dat"));}
+        catch(Exception unavailable){return false;}
+    }
     public static Optional<WriteIntent> prepare(ServerPlayer owner,RangedNativeSkillSnapshot.Snapshot snapshot){
         if(owner==null||snapshot==null||!snapshot.currentForArchive(owner)
                 ||!PowerPolicyServer.healthy(owner.server)||PowerPolicyServer.sansRangedVersion(owner.server)!=1

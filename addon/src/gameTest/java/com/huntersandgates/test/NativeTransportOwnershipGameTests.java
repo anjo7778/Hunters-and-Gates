@@ -3,13 +3,17 @@ package com.huntersandgates.test;
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.city.ui.CityTerminalPortal;
+import com.huntersandgates.city.ui.CityTerminalAccess;
 import com.huntersandgates.citylife.*;
 import com.huntersandgates.society.*;
+import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.transport.roads.*;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
 import com.nexshey.huntersociety.data.*;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import io.github.foundationgames.automobility.automobile.attachment.RearAttachmentType;
 import io.github.foundationgames.automobility.entity.AutomobileEntity;
 import java.util.*;
@@ -21,6 +25,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -42,6 +47,166 @@ import net.solocraft.guild.GuildSavedData;
 @PrefixGameTestTemplate(false)
 public final class NativeTransportOwnershipGameTests {
     private NativeTransportOwnershipGameTests(){}
+
+    /** Declared endpoint and quote/payment component evidence. The original
+     * planner registers the accepted routes; no corridor or journey is built. */
+    @GameTest(template="empty",batch="huntersgates_provisioned_road_tickets",timeoutTicks=160)
+    public static void canonicalProvisionedRoadTicketsUseNativeTerminalFundsWithoutCommissioningTheCorridor(GameTestHelper helper)throws Exception{
+        try(var city=new NativeSocietyCityLifeGameTests.Fixture(helper,false);
+                var customer=TestHunters.unawakened(helper);var roads=new PassengerRoadFixture(helper,city)){
+            city.registerPlayer(customer.player);customer.state().golds=100;
+            customer.player.setPos(Vec3.atBottomCenterOf(roads.origin.entrance()));
+            var server=city.level.getServer();var state=TransportService.state(server);
+            var actor=new Actor(ActorKind.PLAYER,customer.player.getUUID());var position=customer.player.position();
+            helper.assertTrue(CityTerminalAccess.permitted(customer.player,roads.origin.id())
+                    &&city.level.getBlockState(roads.origin.terminal()).is(Blocks.LECTERN)
+                    &&TransportService.publicPassengerStop(customer.player,roads.origin)
+                    &&TransportService.publicPassengerStop(customer.player,roads.destination),
+                    "Both declared original endpoints are completed public facilities and the native customer is at the real terminal");
+            var roadCheckpoint=roads.data.save(new CompoundTag(),city.level.registryAccess());
+            for(var mode:List.of(Mode.BUS,Mode.TAXI)){
+                var generated=TransportService.quote(server,roads.origin.id(),roads.destination.id(),100,Set.of(mode));
+                helper.assertTrue(generated.available()&&generated.legs().size()==1,"The original road owner registers a direct "+mode+" quote: "+generated.message());
+                var original=generated.legs().getFirst();var path=TransportService.roadPath(city.level,original);
+                helper.assertTrue(original.mode()==mode&&original.status()==ServiceStatus.PROVISIONED
+                        &&original.equals(state.route(original.id()))&&original.id().startsWith("road/")
+                        &&path!=null&&path.fingerprint().equals(roads.path.fingerprint())
+                        &&!RoadConstructionServer.isReady(city.level,path.points())&&roads.data.completedChunks()==0,
+                        "The accepted service originates in ensureRoadServices and retains the genuinely incomplete corridor");
+                // Negative component inputs only: these never reserve a real
+                // private vehicle, receive a payment, or claim physical travel.
+                for(String prefix:List.of("rescue/","charter/","owned/","ownedwalk/"))
+                    state.register(new Route(prefix+original.id(),original.origin(),original.destination(),mode,
+                            original.country(),original.distance(),0,1,1,ServiceStatus.READY,"private_quote_control",List.of()));
+                state.register(new Route("road/noncanonical-"+mode,original.origin(),original.destination(),mode,
+                        original.country(),original.distance(),0,1,1,ServiceStatus.PROVISIONED,original.verification(),original.roadEdges()));
+                helper.assertTrue(TransportService.quote(server,original.origin(),original.destination(),0,Set.of(mode)).available()
+                        &&!TransportService.quotePassenger(server,original.origin(),original.destination(),0,Set.of(mode)).available(),
+                        "Neither a free private competitor nor an unissued provisioned road ID can replace the canonical paid service");
+                var offered=TransportService.quotePassenger(server,original.origin(),original.destination(),100,Set.of(mode));
+                helper.assertTrue(offered.available()&&offered.legs().equals(List.of(original))&&offered.fare()==original.fare(),
+                        "The public terminal quotes the exact original "+mode+" record despite cheaper private competitors");
+                int before=state.trips().size();long gold=PlayerGuildFunds.balance(customer.player);
+                helper.assertTrue(!TransportState.publicPassengerRoute(original)
+                        &&!TransportService.quoteRegisteredPassenger(customer.player,List.of(original)).available()
+                        &&!TransportService.requestRegisteredPassengerTrip(customer.player,List.of(original),original.fare()).ok()
+                        &&state.trips().size()==before&&PlayerGuildFunds.balance(customer.player)==gold,
+                        "Strict registered phone itineraries still refuse an uncommissioned road without a debit or ticket");
+                var action=passengerTicketAction(customer,roads,mode);
+                helper.assertTrue(action!=null&&action.value().equals(mode.name()+":"+original.fare()),
+                        "The existing Travel page exposes the exact public destination and canonical fare");
+                var request=new CityTerminalNetwork.Request(100,original.origin(),CityTerminalNetwork.Section.TRAVEL,0,
+                        action.verb(),action.target(),action.value(),0);
+                var purchased=CityTerminalPortal.handle(customer.player,request);
+                var active=state.trips().stream().filter(t->t.actor().equals(actor)&&!t.terminal()).toList();
+                helper.assertTrue(purchased.message().startsWith("Ticket reserved")&&active.size()==1
+                        &&state.trips().size()==before+1&&PlayerGuildFunds.balance(customer.player)==gold-original.fare(),
+                        "The real terminal action creates one funded reservation: "+purchased.message());
+                var ticket=active.getFirst();
+                helper.assertTrue(ticket.routes().equals(List.of(original.id()))&&ticket.paid()==original.fare()
+                        &&ticket.refundable()==original.fare()&&ticket.status()==Status.WAITING&&ticket.purpose()==Purpose.PERSONAL
+                        &&!ticket.materialized()&&ticket.vehicle()==null&&ticket.elapsed()==0
+                        &&customer.player.position().equals(position)&&!customer.player.isPassenger(),
+                        "Only an unboarded native ticket is proven; the customer, physical vehicle and journey remain untouched");
+                helper.assertTrue(!CityTerminalPortal.handle(customer.player,request).message().startsWith("Ticket reserved")
+                        &&state.trips().size()==before+1&&PlayerGuildFunds.balance(customer.player)==gold-original.fare(),
+                        "Repeating the terminal purchase cannot duplicate the active reservation or debit");
+                var cancel=new CityTerminalNetwork.Request(101,original.origin(),CityTerminalNetwork.Section.TRAVEL,0,
+                        "cancel_ticket",ticket.id().toString(),"",0);
+                CityTerminalPortal.handle(customer.player,cancel);CityTerminalPortal.handle(customer.player,cancel);
+                helper.assertTrue(state.trip(ticket.id()).status()==Status.CANCELLED&&PlayerGuildFunds.balance(customer.player)==gold
+                        &&state.refund(actor)==0&&state.revenue(original.country())==0,
+                        "The original cancellation owner refunds the unearned fare exactly once");
+                String closed=RoadVehicleRoute.cell(roads.origin.entrance().getX(),roads.origin.entrance().getZ());state.closeRoad(closed,true);
+                try{
+                    helper.assertTrue(TransportService.quote(server,original.origin(),original.destination(),100,Set.of(mode)).available()
+                            &&!TransportService.quotePassenger(server,original.origin(),original.destination(),100,Set.of(mode)).available()
+                            &&passengerTicketAction(customer,roads,mode)==null,
+                            "A real closure removes every public departure even while private competitors remain registered");
+                    helper.assertTrue(!TransportService.requestPassengerTrip(customer.player,original.origin(),original.destination(),Set.of(mode),100).ok()
+                            &&state.trips().size()==before+1&&PlayerGuildFunds.balance(customer.player)==gold,
+                            "The original booking owner rechecks closure policy before any native debit");
+                }finally{state.closeRoad(closed,false);}
+                helper.assertTrue(original.equals(state.route(original.id()))
+                        &&roadCheckpoint.equals(roads.data.save(new CompoundTag(),city.level.registryAccess())),
+                        "Quotation, payment, refund and closure handling never promote the route or modify road construction receipts");
+                roads.assertUnchanged(helper);
+            }
+        }helper.succeed();
+    }
+
+    private static CityTerminalNetwork.Action passengerTicketAction(TestHunters customer,PassengerRoadFixture roads,Mode mode){
+        var page=CityTerminalPortal.handle(customer.player,new CityTerminalNetwork.Request(1,roads.origin.id(),
+                CityTerminalNetwork.Section.TRAVEL,0,"travel_mode","",mode.name(),0));
+        for(int offset=0;offset<page.total();offset+=CityTerminalNetwork.PAGE_SIZE){
+            if(offset>0)page=CityTerminalPortal.handle(customer.player,new CityTerminalNetwork.Request(offset+1,roads.origin.id(),
+                    CityTerminalNetwork.Section.TRAVEL,offset,"read","","",0));
+            var action=page.rows().stream().flatMap(row->row.actions().stream())
+                    .filter(a->a.verb().equals("ticket")&&a.target().equals(roads.destination.id())).findFirst();
+            if(action.isPresent())return action.get();
+        }return null;
+    }
+
+    /** Original plan/writer output copied only for the two declared endpoint
+     * components. No road writer, completed-road receipt or native journey. */
+    private static final class PassengerRoadFixture implements AutoCloseable{
+        final ServerLevel level;final InfrastructurePlan.Facility origin,destination;
+        final RoadConstructionSavedData data;final RoadVehicleRoute.Path path;
+        final Map<ServerLevel,Object> roads,geometry;final Object previousRoads,previousGeometry;
+        final Map<ServerLevel,Boolean> modern;final Boolean previousModern;
+        final Map<Long,net.minecraft.world.level.chunk.LevelChunk> loaded=new LinkedHashMap<>();final int loadedCount;
+        @SuppressWarnings("unchecked") PassengerRoadFixture(GameTestHelper helper,NativeSocietyCityLifeGameTests.Fixture city)throws Exception{
+            level=city.level;var generated=RoadFurnitureGameTests.fixture(23,1_701_280,1_700_000);var plan=generated.infrastructure();
+            origin=plan.facilities().stream().filter(f->f.kind()==FacilityKind.BUS_STOP).findFirst().orElseThrow();
+            destination=plan.facilities().stream().filter(f->f.kind()==FacilityKind.BUS_TERMINAL).findFirst().orElseThrow();
+            path=new RoadVehicleRoute(generated.road()).route(passengerPoint(origin),passengerPoint(destination)).orElseThrow();
+            data=RoadConstructionSavedData.create(generated.road());var checkpoint=InfrastructureSavedData.create(plan);
+            Set<Long> endpoints=new TreeSet<>();
+            for(var facility:List.of(origin,destination))for(int x=facility.footprint().minX()>>4;x<=facility.footprint().maxX()>>4;x++)
+                for(int z=facility.footprint().minZ()>>4;z<=facility.footprint().maxZ()>>4;z++)endpoints.add(ChunkPos.asLong(x,z));
+            // Native terrain is loaded before the narrowly scoped modern
+            // terminal component is activated; no generation bypass is enabled.
+            for(long key:endpoints){
+                var pos=new ChunkPos(key);var live=level.getChunk(pos.x,pos.z);var chunk=RoadFurnitureGameTests.chunk(level,pos);
+                for(int x=pos.getMinBlockX();x<=pos.getMaxBlockX();x++)for(int z=pos.getMinBlockZ();z<=pos.getMaxBlockZ();z++)
+                    for(int y=64;y<70;y++)chunk.setBlockState(new BlockPos(x,y,z),Blocks.STONE.defaultBlockState(),false);
+                InfrastructureGeneration.build(chunk,plan);
+                for(var facility:plan.atChunk(pos.x,pos.z))for(int x=Math.max(pos.getMinBlockX(),facility.footprint().minX());x<=Math.min(pos.getMaxBlockX(),facility.footprint().maxX());x++)
+                    for(int z=Math.max(pos.getMinBlockZ(),facility.footprint().minZ());z<=Math.min(pos.getMaxBlockZ(),facility.footprint().maxZ());z++)for(int y=64;y<=facility.maximumY();y++){
+                        var at=new BlockPos(x,y,z);level.setBlock(at,chunk.getBlockState(at),2);
+                        var source=chunk.getBlockEntity(at);var target=level.getBlockEntity(at);
+                        if(source!=null&&target!=null)target.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()),level.registryAccess());
+                    }
+                helper.assertTrue(chunk.getData(InfrastructureServer.CHUNK_PROOF).equals(plan.fingerprint()),
+                        "The original endpoint writer emitted its actual plan proof");
+                live.setData(InfrastructureServer.CHUNK_PROOF,chunk.getData(InfrastructureServer.CHUNK_PROOF));checkpoint.markComplete(pos.x,pos.z);
+            }
+            city.active.put(level,checkpoint);city.state.bind(plan.fingerprint());
+            for(var facility:List.of(origin,destination))city.state.registerFacility(facility.id(),facility.kind().name(),facility.countryId(),facility.cityId(),facility.address());
+            for(long key:RoadConstructionServer.requiredChunks(path.points()))loaded.put(key,level.getChunkSource().getChunkNow(ChunkPos.getX(key),ChunkPos.getZ(key)));
+            helper.assertTrue(loaded.values().stream().anyMatch(Objects::isNull),"The declared endpoint fixture leaves actual corridor chunks unloaded");
+            loadedCount=level.getChunkSource().getLoadedChunksCount();
+            var field=RoadConstructionServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);roads=(Map<ServerLevel,Object>)field.get(null);
+            var constructor=Class.forName(RoadConstructionServer.class.getName()+"$Active").getDeclaredConstructor(RoadConstructionPlan.class,RoadConstructionSavedData.class,RoadConstructionServer.Diagnostics.class,RoadSurfacePalette.class);
+            constructor.setAccessible(true);previousRoads=roads.put(level,constructor.newInstance(generated.road(),data,new RoadConstructionServer.Diagnostics(false,0,0),RoadSurfacePalette.legacy()));
+            field=TransportService.class.getDeclaredField("GEOMETRY");field.setAccessible(true);geometry=(Map<ServerLevel,Object>)field.get(null);previousGeometry=geometry.get(level);
+            field=ModernWorldServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);modern=(Map<ServerLevel,Boolean>)field.get(null);previousModern=modern.put(level,true);
+        }
+        void assertUnchanged(GameTestHelper helper){
+            helper.assertTrue(data.completedChunks()==0&&!RoadConstructionServer.isReady(level,path.points())
+                    &&level.getChunkSource().getLoadedChunksCount()==loadedCount,
+                    "Native reservations never build, commission or load the unfinished corridor");
+            for(var entry:loaded.entrySet())helper.assertTrue(level.getChunkSource().getChunkNow(ChunkPos.getX(entry.getKey()),ChunkPos.getZ(entry.getKey()))==entry.getValue(),
+                    "The exact native corridor chunk availability is unchanged by terminal transactions");
+        }
+        @Override public void close(){
+            if(previousModern==null)modern.remove(level);else modern.put(level,previousModern);
+            if(previousRoads==null)roads.remove(level);else roads.put(level,previousRoads);
+            if(previousGeometry==null)geometry.remove(level);else geometry.put(level,previousGeometry);
+        }
+    }
+    private static Point passengerPoint(InfrastructurePlan.Facility facility){return new Point(facility.entrance().getX(),facility.entrance().getZ());}
+
     @GameTest(template="empty",batch="huntersgates_native_vehicle_ownership",timeoutTicks=320)
     public static void usedCarTransfersOriginalPartsAndFiniteGoldToNativeGuildWithoutCargoDuplication(GameTestHelper helper)throws Exception{
         var f=new Fixture(helper);int[] ticks={0};boolean[] done={false};

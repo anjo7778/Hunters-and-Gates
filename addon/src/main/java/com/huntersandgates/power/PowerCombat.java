@@ -119,10 +119,10 @@ public final class PowerCombat {
         if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
                 && player.isAlive()&&!player.isRemoved()
                 &&(!SocietyPowerAccess.isManaged(hunter)||SocietyPowerAccess.eligible(hunter))
-                &&com.huntersandgates.progression.PowerProgression.owns(hunter,family.id());
+                &&com.huntersandgates.classes.HunterClassAccess.permitsFamily(hunter,family.id());
         return player.isAlive() && !player.isSpectator() && !player.isRemoved()
                 && NativeHunterAccess.isAwakened(player)
-                && com.huntersandgates.progression.PowerProgression.owns(serverPlayer,family.id());
+                && com.huntersandgates.classes.HunterClassAccess.permitsFamily(serverPlayer,family.id());
     }
 
     /** NPC-only ability admission; the player's native progression and resource rules remain authoritative. */
@@ -130,7 +130,11 @@ public final class PowerCombat {
         if (actor==null||com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(actor.level())) return false;
         if (EntityDepartureCleanup.pending(actor)) return false;
         if (!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, abilityId)) return false;
-        if (!(actor instanceof HunterEntity hunter)) return true;
+        var permitted = operationAbility(abilityId);
+        if (permitted == null || !com.huntersandgates.classes.HunterClassAccess.permits(actor, permitted.id())) return false;
+        if (!(actor instanceof HunterEntity hunter)) return actor instanceof ServerPlayer player
+                && eligible(player, PowerFamily.fromId(permitted.family()).orElse(null))
+                && com.huntersandgates.platform.PowerEvolution.canUse(player, permitted);
         if (!(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()) return false;
         var ability = operationAbility(abilityId);
         if (ability == null || !eligible(hunter, PowerFamily.fromId(ability.family()).orElse(null))
@@ -144,7 +148,7 @@ public final class PowerCombat {
 
     /** Only an already-issued REVIVE lease uses this during the native lethal-damage event. */
     public static boolean canUseAbilityAtDeath(LivingEntity actor,String abilityId,PowerFamily family){
-        if(EntityDepartureCleanup.pending(actor))return false;
+        if(EntityDepartureCleanup.pending(actor)||!com.huntersandgates.classes.HunterClassAccess.permits(actor,abilityId))return false;
         if(com.huntersandgates.tournament.TournamentSuppression.limited(actor))return false;
         if(actor==null||family==null||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread())return false;
@@ -170,7 +174,6 @@ public final class PowerCombat {
             if (!com.huntersandgates.platform.PowerEngine.definesStep(actor, parent, step)
                     || !com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, parent)) return false;
         }
-        if (!(actor instanceof HunterEntity)) return true;
         String parent=com.huntersandgates.platform.PowerEngine.authorizationId(actor,abilityId,step);
         return com.huntersandgates.platform.PowerEngine.definesStep(actor,parent,step)
                 && canUseAbility(actor,parent);

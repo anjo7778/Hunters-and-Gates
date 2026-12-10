@@ -152,34 +152,13 @@ public final class PowerPolicyServer {
     public static Optional<String> acquireInitial(MinecraftServer server, PowerHolder holder,
                                                   Predicate<String> capability) {
         requireThread(server);
-        java.util.Objects.requireNonNull(capability, "Missing acquisition capability filter");
-        var data = data(server);
-        if (!data.healthy() || data.revision() == Long.MAX_VALUE) return Optional.empty();
-        // Recover a committed acquisition even if a separate character save had not caught up.
-        if (data.ownership().hasHolder(holder)) return data.ownership().soleFamily(holder);
-        var selection = isOwner(server, holder) ? data.policy().playerStart() : RANDOM;
-        var family = PowerSelection.choose(data.policy(), PowerCatalog.get(), holder,
-                server.overworld().getSeed(), selection, id -> capability.test(id) && allowed(server, data, holder, id));
-        if (family.isEmpty()) return Optional.empty();
-        try { data.observe(holder, family.get()); return family; }
-        catch (IllegalArgumentException | IllegalStateException full) { return Optional.empty(); }
+        return Optional.empty();
     }
 
     /** Empty means committed; denial leaves the prior ownership and caller's character state intact. */
     public static Optional<String> tryReplace(MinecraftServer server, PowerHolder holder, String family) {
         requireThread(server);
-        var data = data(server);
-        if (!data.healthy()) return Optional.of("Saved world power policy is quarantined.");
-        if (data.revision() == Long.MAX_VALUE) return Optional.of("World policy revision is exhausted.");
-        if (data.ownership().soleFamily(holder).filter(family::equals).isPresent()) return Optional.empty();
-        if (!PowerSelection.baseEligible(data.policy(), PowerCatalog.get(), family, holder.npc())) {
-            return Optional.of("That family is not available for this character under the world settings.");
-        }
-        if (!allowed(server, data, holder, family)) {
-            return Optional.of("That unique family is already held, reserved, or blocked by unresolved legacy ownership.");
-        }
-        try { data.replace(holder, family); return Optional.empty(); }
-        catch (IllegalArgumentException | IllegalStateException invalid) { return Optional.of(invalid.getMessage()); }
+        return Optional.of("Independent power families are retired; abilities follow the native hunter class.");
     }
 
     public static java.util.Set<String> ownedFamilies(MinecraftServer server,PowerHolder holder){
@@ -188,11 +167,8 @@ public final class PowerPolicyServer {
 
     /** Additional acquisition keeps every existing claim; all ordinary restrictions still apply. */
     public static Optional<String> tryAcquireAdditional(MinecraftServer server,PowerHolder holder,String family){
-        requireThread(server);var saved=data(server);
-        if(!saved.healthy()||saved.revision()==Long.MAX_VALUE)return Optional.of("World power ownership is unavailable.");
-        if(saved.ownership().families(holder).contains(family))return Optional.empty();
-        if(!allowed(server,saved,holder,family))return Optional.of("That family is unavailable, reserved, uniquely held, or blocked by unresolved ownership.");
-        try{saved.observe(holder,family);return Optional.empty();}catch(IllegalArgumentException|IllegalStateException e){return Optional.of(e.getMessage());}
+        requireThread(server);
+        return Optional.of("Independent power families are retired; abilities follow the native hunter class.");
     }
 
     public static void transferEntityToNative(MinecraftServer server, UUID entityId, UUID hunterId, String family) {
@@ -217,10 +193,8 @@ public final class PowerPolicyServer {
 
     /** Temporary use is still acquisition policy: a unique power is not lent to a second holder. */
     public static boolean mayBorrow(MinecraftServer server,PowerHolder holder,String family){
-        requireThread(server);var saved=data(server);
-        if(!saved.healthy()||!allowed(server,saved,holder,family))return false;
-        return saved.policy().family(family).availability()!=PowerPolicy.Availability.UNIQUE
-                ||saved.ownership().families(holder).contains(family);
+        requireThread(server);
+        return false;
     }
 
     private static boolean isOwner(MinecraftServer server, PowerHolder holder) {

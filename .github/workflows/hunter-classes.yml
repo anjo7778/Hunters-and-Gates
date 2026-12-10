@@ -1,0 +1,66 @@
+name: Native hunter class component
+
+on:
+  push:
+    branches: ['class/hunter-primary-20261209']
+  pull_request:
+    paths:
+      - 'addon/src/main/java/com/huntersandgates/classes/**'
+      - 'addon/src/main/java/com/huntersandgates/power/**'
+      - 'addon/src/main/java/com/huntersandgates/society/**'
+      - 'addon/src/main/java/com/huntersandgates/client/settings/**'
+      - 'addon/src/main/java/com/huntersandgates/command/PowerCommands.java'
+      - 'addon/src/main/java/com/huntersandgates/platform/**'
+      - 'addon/src/main/java/com/huntersandgates/integration/NativeHunterAccess.java'
+      - 'addon/src/main/java/com/huntersandgates/policy/PowerPolicyServer.java'
+      - 'addon/src/test/java/com/huntersandgates/classes/**'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/HunterClassesGameTests.java'
+      - 'tools/verify_hunter_classes.py'
+      - '.github/workflows/hunter-classes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  class-component:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record exact component source
+        run: |
+          mkdir -p test-results/hunter-classes
+          git rev-parse HEAD > test-results/hunter-classes/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > test-results/hunter-classes/source-tree.txt
+      - name: Fetch the original pinned full pack dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run complete JVM suite and compile native and client fixtures
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :test :clientTestClasses :gameTestClasses
+      - name: Exercise actual native classes and retired-skill migration
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=^(nativeclasskitsdo|retiredskillsare|classchangesrevoke|healerskillpays)' :runGameTestServer
+      - name: Require every original raw class component case
+        run: python tools/verify_hunter_classes.py --source "$GITHUB_SHA" --report addon/build/gametest-world/gametest-results.xml --output test-results/hunter-classes/component.json
+      - name: Preserve successful and failed component evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-hunter-classes-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            test-results/hunter-classes/
+            addon/build/test-results/test/
+            addon/build/reports/tests/test/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/logs/

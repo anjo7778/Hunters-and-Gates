@@ -52,16 +52,12 @@ public final class PowerSettingsClient {
     }
 
     public static void openWorld(Screen parent) {
-        PowerPolicyNetwork.setClientReceiver(reply -> {
-            if (Minecraft.getInstance().screen instanceof PowerSettingsScreen screen) screen.receive(reply);
-        });
-        Minecraft.getInstance().setScreen(PowerSettingsScreen.forWorld(parent));
+        PowerPolicyNetwork.setClientReceiver(null);
+        Minecraft.getInstance().setScreen(new HunterClassesScreen(parent,null));
     }
 
     public static void openCreation(CreateWorldScreen parent) {
-        PowerPolicy initial = CREATION.computeIfAbsent(parent, ignored -> PowerPolicy.defaults());
-        Minecraft.getInstance().setScreen(PowerSettingsScreen.forCreation(parent, initial,
-                policy -> CREATION.put(parent, policy)));
+        Minecraft.getInstance().setScreen(new HunterClassesScreen(parent,parent));
     }
 
     public static void stageCreation(CreateWorldScreen screen, LevelStorageSource.LevelStorageAccess access) {

@@ -49,8 +49,8 @@ public final class PowerAbilities {
                 definition.name(), definition.summary(), definition.detail(), definition.color(), definition.cost(), definition.cooldown(), null);
         HunterAbilityRegistry.register(ability, context -> NativeCastCommits.execute(context,
                 com.huntersandgates.platform.PowerCatalog.get().abilities().get(definition.id()), () -> {
-            if (!PowerCombat.eligible(context.player(), definition.family())) {
-                noEffect(context, "This ability requires your assigned awakened power family.");
+            if (!PowerCombat.eligible(context.player(), definition.family()) || !PowerCombat.canUseAbility(context.player(), definition.id())) {
+                noEffect(context, "This ability is not available to your native hunter class.");
                 return;
             }
             String actionLock=NativeActionCastGate.reason(context.player());

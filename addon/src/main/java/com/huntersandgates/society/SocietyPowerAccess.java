@@ -24,6 +24,9 @@ public final class SocietyPowerAccess {
     public static Optional<UUID> identity(HunterEntity hunter){
         return loaded()?NativeSocietyPowerBridge.identity(hunter):Optional.empty();
     }
+    public static String hunterClass(HunterEntity hunter) {
+        return loaded() ? NativeSocietyPowerBridge.hunterClass(hunter) : "";
+    }
     public static void ensure(HunterEntity hunter) { if (loaded()) NativePowerStorage.ensure(hunter); }
     public static Optional<PowerFamily> family(HunterEntity hunter) {
         return loaded() ? NativeSocietyPowerBridge.family(hunter) : Optional.empty();

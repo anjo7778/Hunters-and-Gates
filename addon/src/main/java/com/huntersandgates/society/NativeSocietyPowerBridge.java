@@ -61,6 +61,9 @@ public final class NativeSocietyPowerBridge {
     public static Optional<java.util.UUID> identity(HunterEntity hunter){
         var profile=profile(hunter);return profile==null?Optional.empty():Optional.of(profile.hunterId);
     }
+    public static String hunterClass(HunterEntity hunter) {
+        var value=profile(hunter);return value==null||value.hunterClass==null?"":value.hunterClass;
+    }
 
     /** Queries never assign a family or potential. Enrollment is an explicit mutation. */
     public static Optional<PowerFamily> family(HunterEntity hunter) {
@@ -137,14 +140,11 @@ public final class NativeSocietyPowerBridge {
     }
 
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
-        if (ability == null || PowerCatalog.get().abilities().get(ability.id()) != ability || !eligible(hunter)) return false;
-        if(!com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability))return false;
-        var progress=portfolio(hunter).map(p->p.families().get(ability.family())).orElse(null);
-        if(progress==null)return false;
-        return effectiveMastery(hunter,ability.family()).filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent()
-                ||progress.legacyAbilities().contains(ability.id())&&maximumMastery(hunter,ability.family())
-                    .filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent();
+        return ability!=null&&PowerCatalog.get().abilities().get(ability.id())==ability&&eligible(hunter)
+                &&com.huntersandgates.classes.HunterClassAccess.permits(hunter,ability.id());
     }
+
+
 
     public static Optional<PowerMastery> masteryForBorrow(HunterEntity hunter,String family){
         var profile=profile(hunter);if(profile==null||!eligible(hunter)||!PowerPolicyServer.healthy(hunter.getServer()))return Optional.empty();
@@ -250,8 +250,7 @@ public final class NativeSocietyPowerBridge {
                 (PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed();
         if(situation!=null)priority=priority.thenComparing(
                 Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalScore(profile,situation,ability)).reversed());
-        List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
-                .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
+        List<PowerCatalog.Ability> choices = com.huntersandgates.classes.HunterClassAccess.skills(hunter).stream()
                 .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
                 .sorted(priority.thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
@@ -331,8 +330,7 @@ public final class NativeSocietyPowerBridge {
     /** Existing per-second entity hook, same native fatigue/deadlines; no independent combat scheduler. */
     public static void tickRecovery(HunterEntity hunter){
         if(!eligible(hunter)||hunter.getTarget()!=null||hunter.getHealth()>=hunter.getMaxHealth()*.65)return;
-        var owned=portfolio(hunter).orElse(null);if(owned==null)return;
-        for(var family:owned.families().keySet())for(var ability:ABILITIES.getOrDefault(family,List.of()))
+        for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(hunter))
             if(recoveryAbility(ability)&&tryCast(hunter,ability))return;
     }
 

@@ -1,0 +1,43 @@
+"""Strict raw inventory for the focused native class component; not full acceptance."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+EXPECTED = {
+    'nativeclasskitsdonotassignanindependentpowerfamily',
+    'retiredskillsarearchivedbeforenativeslotsarecleared',
+    'classchangesrevokeoldskillswithoutdrawingpowers',
+    'healerskillpaysnativemanaonceandkeepsitscooldown',
+}
+
+def verify(report):
+    raw = Path(report).read_bytes()
+    root = ET.fromstring(raw)
+    cases = root.findall('.//testcase')
+    names = [case.get('name', '').lower() for case in cases]
+    if len(cases) != len(EXPECTED) or set(names) != EXPECTED:
+        raise ValueError(f'Expected every exact native class case once; observed {names}')
+    if any(root.findall('.//' + kind) for kind in ('failure', 'error', 'skipped')):
+        raise ValueError('A class case failed, errored or was skipped')
+    return {'native_cases': sorted(names), 'raw_sha256': hashlib.sha256(raw).hexdigest()}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--source', required=True)
+    parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if not re.fullmatch('[0-9a-f]{40}', args.source):
+        raise ValueError('An exact source commit is required')
+    result = verify(args.report)
+    result.update(schema=1, source=args.source, status='passed', qualification=False,
+                  scope='Focused native class component only; full regression, rendered, transit and release gates remain required')
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+
+if __name__ == '__main__':
+    main()

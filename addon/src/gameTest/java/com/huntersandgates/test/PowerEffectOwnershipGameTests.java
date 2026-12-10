@@ -76,7 +76,9 @@ public final class PowerEffectOwnershipGameTests {
         fixture.player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
         fixture.player.setNoGravity(true);
         helper.getLevel().addNewPlayer(fixture.player);
-        com.huntersandgates.power.PowerProfiles.assignForTest(fixture.player,com.huntersandgates.power.PowerFamily.SANS);
+        com.huntersandgates.power.PowerProfiles.ensureAwakening(fixture.player);
+        helper.assertTrue(!fixture.player.hasData(com.huntersandgates.power.PowerProfiles.FAMILY),
+                "Generic owned-effect regression uses the actual native class without acquiring another family");
         return fixture;
     }
 }

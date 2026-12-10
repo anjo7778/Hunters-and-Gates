@@ -22,7 +22,7 @@ public final class PlatformGameTests {
         Map<String,JsonElement> data=new HashMap<>();for(int i=0;i<values.length;i+=2){Object v=values[i+1];data.put((String)values[i],v instanceof Number n?new JsonPrimitive(n):new JsonPrimitive(v.toString()));}return new PowerCatalog.Step(type,Map.copyOf(data));
     }
     private static TestHunters player(GameTestHelper h){
-        var f=TestHunters.awakened(h);var p=h.absolutePos(new BlockPos(3,2,2));f.player.setPos(p.getX()+.5,p.getY(),p.getZ()+.5);f.player.setYRot(0);f.player.setNoGravity(true);h.getLevel().addNewPlayer(f.player);PowerProfiles.assignForTest(f.player,PowerFamily.SANS);return f;
+        var f=TestHunters.awakened(h);var p=h.absolutePos(new BlockPos(3,2,2));f.player.setPos(p.getX()+.5,p.getY(),p.getZ()+.5);f.player.setYRot(0);f.player.setNoGravity(true);h.getLevel().addNewPlayer(f.player);PowerProfiles.ensureAwakening(f.player);h.assertTrue(!f.player.hasData(PowerProfiles.FAMILY),"Generic runtime fixture uses its actual native class without a family grant");return f;
     }
     @GameTest(template="empty",timeoutTicks=40) public static void transformationRevertsAndDuplicateBuffCannotLeak(GameTestHelper h){
         try(var f=player(h)){double scale=f.player.getAttributeValue(Attributes.SCALE);var spec=step(PowerCatalog.Operator.TRANSFORMATION,"radius",1.5,"movement_speed",.2,"duration_ticks",20);
@@ -69,15 +69,17 @@ public final class PlatformGameTests {
     }
     @GameTest(template="empty",timeoutTicks=40) public static void npcPotentialPersistsWithoutInventedMana(GameTestHelper h){
         var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.parse("sololeveling:hunter"));
-        var entity=type.create(h.getLevel());h.assertTrue(entity instanceof HunterEntity,"Pinned native hunter type");var hunter=(HunterEntity)entity;NpcPowerProfiles.ensure(hunter);var family=NpcPowerProfiles.family(hunter);var cap=NpcPowerProfiles.potential(hunter);
-        var restored=(HunterEntity)type.create(h.getLevel());restored.load(hunter.saveWithoutId(new CompoundTag()));NpcPowerProfiles.ensure(restored);h.assertTrue(NpcPowerProfiles.family(restored).equals(family)&&NpcPowerProfiles.potential(restored).equals(cap),"Save/load must preserve family and hidden ceiling");
+        var entity=type.create(h.getLevel());h.assertTrue(entity instanceof HunterEntity,"Pinned native hunter type");var hunter=(HunterEntity)entity;hunter.getEntityData().set(HunterEntity.DATA_HunterClass,"Mage");NpcPowerProfiles.ensure(hunter);var family=NpcPowerProfiles.family(hunter);var cap=NpcPowerProfiles.potential(hunter);
+        var restored=(HunterEntity)type.create(h.getLevel());restored.load(hunter.saveWithoutId(new CompoundTag()));NpcPowerProfiles.ensure(restored);h.assertTrue(NpcPowerProfiles.family(restored).equals(family)&&NpcPowerProfiles.potential(restored).equals(cap),"Save/load preserves the actual native Mage kit and existing hidden ceiling without assigning another family");
         h.assertTrue(cap.orElseThrow().ceiling().ordinal()<=HumanPotential.Rank.X.ordinal(),"NPC cannot transcend X");
         var state=hunter.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
-        var matching=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family.orElseThrow().id())).findFirst().orElseThrow();
+        h.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(restored).filter(r->r==com.huntersandgates.classes.HunterRole.MAGE).isPresent()
+                &&!hunter.getPersistentData().contains("huntersgates_family_v1")&&!restored.getPersistentData().contains("huntersgates_family_v1"),
+                "Actual synced native class persists and no independent NPC family tag is created");
         h.assertTrue(!PowerEvolution.canUse(hunter,PowerCatalog.get().abilities().get(family.orElseThrow().id()+"_authority")),"Native hunters cannot use player-only Authorities");hunter.discard();restored.discard();h.succeed();
     }
     @GameTest(template="empty",timeoutTicks=40) public static void constructSpamHitsBudgetBeforeAllocatingMoreEntities(GameTestHelper h){
-        try(var f=player(h)){var ability=PowerCatalog.get().abilities().get("bone_barrage");for(int i=0;i<4;i++)h.assertTrue(PowerEngine.execute(f.player,ability),"First twelve constructs allowed");long started=System.nanoTime();
+        try(var f=player(h)){f.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);PowerProfiles.ensureAwakening(f.player);var ability=PowerCatalog.get().abilities().get("bone_barrage");for(int i=0;i<4;i++)h.assertTrue(PowerEngine.execute(f.player,ability),"First twelve constructs allowed");long started=System.nanoTime();
             for(int i=0;i<1000;i++)h.assertTrue(!PowerEngine.execute(f.player,ability),"Over-budget cast rejected");double ms=(System.nanoTime()-started)/1e6;
             var constructs=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(96),c->c.ownedBy(f.player));h.assertTrue(constructs.size()==12,"Rejected casts create no extra entities");h.assertTrue(ms<5000,"Thousand budget rejections exceed five-second safety bound");com.mojang.logging.LogUtils.getLogger().info("HUNTERS_GATES_BUDGET_BENCHMARK rejections=1000 elapsed_ms={} live_constructs={}",ms,constructs.size());constructs.forEach(Entity::discard);PowerCombat.clear(f.player);}h.succeed();
     }

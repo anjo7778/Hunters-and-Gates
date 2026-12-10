@@ -32,9 +32,12 @@ public final class SansCastMotionGameTests {
             var actor=fixture.player;double mana=HunterMana.current(actor);
             HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_blue_soul").name());
             h.assertTrue(SansCastMotions.cue(actor).isEmpty()&&HunterMana.current(actor)==mana,"No target means no effect, payment or caster gesture");
-            PowerProfiles.assignForTest(actor,PowerFamily.fromId("fire").orElseThrow());PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);
+            fixture.releaseJob();
+            h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(actor,net.solocraft.api.hunter.HunterClassRegistry.byId(
+                    net.minecraft.resources.ResourceLocation.parse("sololeveling:combat_mage")).orElseThrow()),"Actual native Mage owns the ordinary Fire cast");
+            PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);
             HunterAbilityRegistry.cast(actor,PowerAbilities.byId("fire_1").name());
-            h.assertTrue(AbilityCooldowns.isOnCooldown(actor,"huntersgates","fire_1")&&SansCastMotions.cue(actor).isEmpty(),"Another family's real native cast does not acquire Sans feedback");PowerCombat.clear(actor);
+            h.assertTrue(AbilityCooldowns.isOnCooldown(actor,"huntersgates","fire_1")&&SansCastMotions.cue(actor).isEmpty(),"An ordinary native Mage cast without Soul Warden authority does not acquire its feedback");PowerCombat.clear(actor);
         }h.succeed();
     }
     @GameTest(template="formation_arena",setupTicks=4,batch="class_job_sanscastmotiongametests_22a7465a9ef5")

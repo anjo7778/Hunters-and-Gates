@@ -45,7 +45,7 @@ public final class CityConstructionNativeProbe {
         if(Boolean.getBoolean("huntersgates.cityConstructionNative")&&event.getLevel() instanceof ServerLevel candidate&&candidate.dimension().equals(Level.OVERWORLD))began=System.nanoTime();
     }
     @SubscribeEvent public static void start(ServerStartedEvent event){
-        if(!Boolean.getBoolean("huntersgates.cityConstructionNative"))return;
+        if(!Boolean.getBoolean("huntersgates.cityConstructionNative")||Boolean.getBoolean("huntersgates.cityNaturalCensusProof"))return;
         level=event.getServer().overworld();
         try{
             require(Files.isRegularFile(FMLPaths.GAMEDIR.get().resolve("city-provider-native.marker")),"Only the marked isolated native fixture is admitted");

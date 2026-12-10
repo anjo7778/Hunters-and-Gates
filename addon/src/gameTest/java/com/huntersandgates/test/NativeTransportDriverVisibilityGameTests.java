@@ -345,7 +345,10 @@ public final class NativeTransportDriverVisibilityGameTests {
                 h.assertTrue(!f.body.isRemoved()&&NativeEntityRegistration.contains(level,f.body)
                                 &&f.body.getPassengers().contains(f.road.owner.player)&&!f.body.hitboxes.isEmpty(),
                         "The same original incoming car has actually ticked with real native hitboxes and its original paid passenger");
-                double progress=f.path.project(f.body.getX(),f.body.getZ(),0),remaining=f.path.distance()-progress;
+                var incomingPath=TransportService.roadPath(level,state.route(inbound.currentRoute()));
+                h.assertTrue(incomingPath!=null,"The original paid incoming route remains physically ready");
+                double progress=incomingPath.project(f.body.getX(),f.body.getZ(),f.body.getPersistentData().getDouble("huntersgates_progress")),
+                        remaining=incomingPath.distance()-progress;
                 h.assertTrue(remaining>6&&remaining<16,"The original incoming car is on its narrow terminal approach, outside the unchanged arrival threshold; remaining="+remaining);
             }
             var departure=com.huntersandgates.city.infrastructure.InfrastructureServer.facility(level,f.route.destination()).orElseThrow();

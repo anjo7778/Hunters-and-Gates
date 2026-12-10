@@ -7,6 +7,17 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'everyordinaryrunestonehasnativereciperegistryandpaidlearning',
+    'learnedtechniqueusesnativemanaandsharedcooldownacrossgrades',
+    'exceptionalskillsrequirepaidprerequisitechainandhavenorecipe',
+    'nativedecisioncastswithoutplayermanaandchargesfatigueonce',
+    'selectiondoesnotstarveunusedclassprojectilebehindarecentability',
+    'tacticalclassselectionprefersanareaagainstarealhostilecluster',
+    'ironbodyselectionrequiresnativeclassquestandtheoriginalnativeclaim',
+    'plagueselectionrequiresnativeclassquestandtheoriginalnativeclaim',
+    'creationselectionrequiresnativeclassquestandtheoriginalnativeclaim',
+    'voidselectionrequiresnativeclassquestandtheoriginalnativeclaim',
+    'retiredfamilycontrolcommandscannotacquireorresumearchivedprogress',
     'firstuseexplainsawakeningwithoutgrantingprogress',
     'operatorpermissioncannotimpersonatetheworldowner',
     'classreconciliationusesnativeslotsandpreservesnativeprogress',

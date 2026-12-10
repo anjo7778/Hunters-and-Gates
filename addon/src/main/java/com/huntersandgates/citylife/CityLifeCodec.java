@@ -242,7 +242,7 @@ public final class CityLifeCodec {
             }
             if(row.has("roadAccess")){
                 if(conduitSite==null)throw invalid();var access=object(row.get("roadAccess"));
-                optionalFields(access,Set.of("carrier","tool","settledMaterial","uncertain","pendingBackfill","coverCargo","coverUnsettled"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
+                optionalFields(access,Set.of("carrier","tool","settledMaterial","uncertain","pendingBackfill","coverCargo","coverUnsettled","recovery"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
                 var parts=new ArrayList<MunicipalRoadAccessState.Part>();
                 for(var value:array(access,"parts",MunicipalRoadAccessState.MAX_PARTS)){
                     var part=object(value);fields(part,"before","after","item","count");
@@ -259,6 +259,7 @@ public final class CityLifeCodec {
                 if(access.has("settledMaterial"))saved.settledMaterial=accessCargo(object(access.get("settledMaterial")));
                 if(access.has("coverCargo"))saved.coverCargo=accessCargo(object(access.get("coverCargo")));
                 if(access.has("coverUnsettled"))saved.coverUnsettled=accessCargo(object(access.get("coverUnsettled")));
+                if(access.has("recovery")){if(schema!=5)throw invalid();saved.recovery=roadRecovery(object(access.get("recovery")));}
                 saved.uncertain=access.has("uncertain")&&flag(access,"uncertain");saved.pendingBackfill=access.has("pendingBackfill")&&flag(access,"pendingBackfill");saved.validate();job.roadAccess=saved;
             }
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
@@ -553,6 +554,7 @@ public final class CityLifeCodec {
                     if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null
                             ||source.country!=site.country||source.city!=site.city||!s.civilians.containsKey(cargo.carrier()))throw invalid();
                 }
+                if(access.recovery!=null)access.recovery.validate(s,job);
                 if(access.tool!=null){
                     var source=s.property(access.tool.supplier());
                     if(!access.tool.infrastructure().equals(s.infrastructureFingerprint)||source==null||!source.kind.equals("WORKSHOP")
@@ -642,6 +644,18 @@ public final class CityLifeCodec {
         for(HunterJourney journey:s.hunterJourneys.values()){
             if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();
         }
+    }
+    private static MunicipalRoadRecoveryState.Stack roadRecoveryStack(JsonObject row){
+        fields(row,"kind","item","count","damage");
+        return new MunicipalRoadRecoveryState.Stack(enumeration(row,"kind",MunicipalRoadRecoveryState.Kind.class),text(row,"item",128,false),integer(row,"count",1,64),integer(row,"damage",0,249));
+    }
+    private static MunicipalRoadRecoveryState roadRecovery(JsonObject row){
+        optionalFields(row,Set.of("successor"),"deceased","dimension","x","y","z","pending","drops");
+        var pending=new ArrayList<MunicipalRoadRecoveryState.Stack>();
+        for(var value:array(row,"pending",9))pending.add(roadRecoveryStack(object(value)));
+        var drops=new ArrayList<MunicipalRoadRecoveryState.Drop>();
+        for(var value:array(row,"drops",9)){var drop=object(value);fields(drop,"entity","stack");drops.add(new MunicipalRoadRecoveryState.Drop(uuid(drop,"entity"),roadRecoveryStack(object(drop.get("stack")))));}
+        return new MunicipalRoadRecoveryState(uuid(row,"deceased"),text(row,"dimension",128,false),decimal(row,"x"),decimal(row,"y"),decimal(row,"z"),pending,drops,optionalUuid(row,"successor"));
     }
     private static ConfirmedWorkCargoDeath workCargoDeath(JsonObject row){
         fields(row,"kind","owner","supplier","item","count","cursor","dimension","x","y","z");

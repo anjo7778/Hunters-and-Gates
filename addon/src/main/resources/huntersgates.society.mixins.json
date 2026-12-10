@@ -71,6 +71,8 @@
     "CityHunterIndependentTravelMixin",
     "CityEntitySectionsAccessor",
     "CityCivilianViewPersistenceMixin",
+    "CityRoadNativeDeathMixin",
+    "CityRoadNativeToolDeathMixin",
     "TournamentReservationMixin",
     "TournamentThreatMixin",
     "TournamentHunterTargetMixin",

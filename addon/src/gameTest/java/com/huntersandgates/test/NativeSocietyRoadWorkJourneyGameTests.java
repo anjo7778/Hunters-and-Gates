@@ -104,13 +104,17 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
             this(h,replacementTool,overlappingFault,missingCover,null);
         }
         Work(GameTestHelper h,boolean replacementTool,boolean overlappingFault,boolean missingCover,com.huntersandgates.transport.RoadNetworkPlan.Point sceneOrigin)throws Exception{
+            this(h,replacementTool,overlappingFault,missingCover,sceneOrigin,null);
+        }
+        Work(GameTestHelper h,boolean replacementTool,boolean overlappingFault,boolean missingCover,com.huntersandgates.transport.RoadNetworkPlan.Point sceneOrigin,String receiptPrefix)throws Exception{
+            if(receiptPrefix!=null&&!receiptPrefix.matches("[a-z0-9-]{1,64}"))throw new IllegalArgumentException("Invalid separate native receipt name");
             if(missingCover&&(replacementTool||overlappingFault))throw new IllegalArgumentException("Separate lost-cover native work contract");
             this.missingCover=missingCover;this.replayedGeometry=sceneOrigin!=null;
             if(replacementTool&&overlappingFault)throw new IllegalArgumentException("Separate native work contracts");
             this.h=h;this.replacementTool=replacementTool;this.overlappingFault=overlappingFault;
             workLimit=overlappingFault?NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+2*WORK_TICKS:WORK_TICKS;
-            receiptFile=missingCover?(sceneOrigin==null?"complete-native-road-work-long-cover.json":"complete-native-road-work-long-cover-replayed.json"):overlappingFault?"complete-native-road-work-overlap.json":replacementTool?"complete-native-road-work-tool-replacement.json":"complete-native-road-work.json";
-            j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,false,missingCover?(sceneOrigin==null?"road-work-long-cover-scene.json":"road-work-long-cover-replayed-scene.json"):overlappingFault?"road-work-overlap-scene.json":replacementTool?"road-work-tool-replacement-scene.json":"road-work-scene.json",true,overlappingFault||missingCover,missingCover,sceneOrigin);
+            receiptFile=receiptPrefix!=null?receiptPrefix+"-pre-casualty-helper.json":missingCover?(sceneOrigin==null?"complete-native-road-work-long-cover.json":"complete-native-road-work-long-cover-replayed.json"):overlappingFault?"complete-native-road-work-overlap.json":replacementTool?"complete-native-road-work-tool-replacement.json":"complete-native-road-work.json";
+            j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,false,receiptPrefix!=null?receiptPrefix+"-scene.json":missingCover?(sceneOrigin==null?"road-work-long-cover-scene.json":"road-work-long-cover-replayed-scene.json"):overlappingFault?"road-work-overlap-scene.json":replacementTool?"road-work-tool-replacement-scene.json":"road-work-scene.json",true,overlappingFault||missingCover,missingCover,sceneOrigin);
             if(missingCover){
                 boolean inserted=false;for(int slot=0;slot<j.sourceStock.getContainerSize();slot++)if(j.sourceStock.getItem(slot).isEmpty()){
                     j.sourceStock.setItem(slot,new ItemStack(Items.COBBLESTONE));inserted=true;break;

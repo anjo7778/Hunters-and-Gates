@@ -31,7 +31,7 @@ final class MunicipalRoadWork {
     private record WalkIntent(CityLifeState owner,RepairJob job,Civilian worker,BlockPos feet,net.minecraft.world.entity.ai.memory.WalkTarget target){}
     private static final Map<Villager,WalkIntent> WALK_INTENTS=new WeakHashMap<>();
     private MunicipalRoadWork(){}
-    static void stopped(ServerLevel level){WORK.remove(level);WALK_INTENTS.keySet().removeIf(body->body.level()==level);}
+    static void stopped(ServerLevel level){MunicipalRoadDeathRecovery.stopped(level);WORK.remove(level);WALK_INTENTS.keySet().removeIf(body->body.level()==level);}
     static void releaseIntent(Villager body){
         var intent=WALK_INTENTS.remove(body);if(intent==null)return;
         var brain=body.getBrain();
@@ -207,6 +207,7 @@ final class MunicipalRoadWork {
     }
     static int advance(ServerLevel level,CityLifeState state,RepairJob job){
         if(!current(level,state,job))return 0;
+        if(job.roadAccess.recovery!=null){MunicipalRoadDeathRecovery.collect(level,state,job);return 0;}
         refreshBackfill(level,state,job);
         var a=job.roadAccess;var property=state.property(job.facility);var company=CityRepairCrew.provider(level,state,job,property);
         if(company==null)return 0;
@@ -235,6 +236,7 @@ final class MunicipalRoadWork {
      * Return travel uses the same existing person and paid transport owner. */
     static boolean duty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         if(job.roadAccess==null)return false;
+        if(job.roadAccess.recovery!=null)return MunicipalRoadDeathRecovery.duty(level,state,job,worker);
         if(current(level,state,job))refreshBackfill(level,state,job);
         var a=job.roadAccess;if(a.carrier==null){a.carrier=worker.id;changed(level,state);}
         if(!a.carrier.equals(worker.id)||a.uncertain)return true;
@@ -279,6 +281,7 @@ final class MunicipalRoadWork {
     static boolean navigate(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){
         var a=job.roadAccess;if(a==null||!current(level,state,job)||!worker.id.equals(a.carrier))return false;
         if(worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility))releaseIntent(body);
+        if(a.recovery!=null)return MunicipalRoadDeathRecovery.navigate(level,state,job,worker,body);
         var toolingSource=CityRepairProcurement.supplier(level,state,job.facility);
         var tooling=toolingSource==null?null:MunicipalToolProduction.approach(level,state,job,toolingSource,worker);
         if(tooling!=null)return CityRepairCrew.navigate(level,worker,body,toolingSource,tooling);
@@ -291,9 +294,15 @@ final class MunicipalRoadWork {
         if(worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility)||body(level,state,job)!=body)return false;
         BlockPos target=a.placed?pos(a.parts.get(a.parts.size()-1-a.backfill))
                 :a.excavation<a.parts.size()?pos(a.parts.get(a.excavation)):MunicipalRoadRepair.point(job);
+        return navigateTarget(level,state,job,worker,body,target);
+    }
+    static boolean navigateTarget(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body,BlockPos target){
+        var a=job.roadAccess;
+        if(a==null||!current(level,state,job)||!worker.id.equals(a.carrier)||!CityRepairCrew.ownsRoadIntent(level,state,job,worker)
+                ||worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility))return false;
         if(attended(level,body,target)&&!protectedOrOccupied(level,target)){
             body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);
-            if(!a.placed&&a.tool!=null&&a.excavation<a.parts.size()
+            if(a.recovery==null&&!a.placed&&a.tool!=null&&a.excavation<a.parts.size()
                     &&MunicipalRoadTool.ownership(body.getMainHandItem()).filter(a.tool::equals).isPresent()
                     &&level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                     &&level.getBlockState(target).equals(CityReconstruction.restore(a.parts.get(a.excavation).before())))

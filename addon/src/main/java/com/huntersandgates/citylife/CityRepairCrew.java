@@ -94,6 +94,25 @@ final class CityRepairCrew {
                                 &&CityRepairProcurement.carriedJob(state,c)==null))
                         .thenComparing(Business::facility)).findFirst().orElse(null);
     }
+    static void reserveRoadRecovery(ServerLevel level,CityLifeState state,RepairJob job){
+        var a=job.roadAccess;var r=a==null?null:a.recovery;
+        if(r==null||r.successor!=null||state.reconstructionCommit||job.writing||job.repairWorker!=null||a.uncertain)return;
+        var source=CityRepairProcurement.supplier(level,state,job.facility);var site=state.property(job.facility);
+        var company=source==null?null:state.business(source.id());
+        if(!employer(level,state,site,company)||!MunicipalRoadRepair.valid(level,state,job))return;
+        var worker=company.employees.stream().map(state::civilian)
+                .filter(c->c!=null&&!CityLifeService.retainsNativeCustody(level.getServer(),c.id))
+                .filter(c->eligible(state,c,company)&&c.trip==null&&c.destination.isEmpty()&&c.routine==Routine.WORKING
+                    &&company.facility.equals(c.location)&&assigned(state,c)==null&&CityRepairProcurement.carriedJob(state,c)==null)
+                .filter(c->{var body=CityLifeService.transitBody(level,c.id);return body!=null&&body.isAlive()&&!body.isPassenger()
+                    &&body.getMainHandItem().isEmpty()&&source.usableBounds().contains(body.position());})
+                .min(Comparator.comparing(Civilian::id)).orElse(null);
+        if(worker==null)return;
+        var body=CityLifeService.transitBody(level,worker.id);
+        r.successor=worker.id;a.carrier=worker.id;job.repairWorker=worker.id;
+        body.getPersistentData().putUUID(CityLifeService.ROAD_WORK_BODY,job.id);
+        state.changed();SocietyServices.changed(level.getServer());
+    }
     /** Reserve at most one existing on-duty local engineer; otherwise wait.
      * A real native trip is requested by the existing person's scheduler. */
     static Civilian reserveWorker(ServerLevel level,CityLifeState state,RepairJob job,Property site,Business company){

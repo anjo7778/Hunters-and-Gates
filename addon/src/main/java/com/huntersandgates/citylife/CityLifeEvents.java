@@ -49,7 +49,7 @@ public final class CityLifeEvents {
     public static void damage(LivingDamageEvent.Post event){
         if(!available()||!(event.getEntity().level() instanceof ServerLevel level))return;
         TrainingService.observedHit(event.getEntity(),event.getSource().getEntity(),event.getNewDamage());
-        if(!CityWorkCargoRecovery.deferLethalDamage(event.getEntity()))CityLifeService.injured(level,event.getEntity());
+        if(!MunicipalRoadDeathRecovery.deferLethalDamage(event.getEntity())&&!CityWorkCargoRecovery.deferLethalDamage(event.getEntity()))CityLifeService.injured(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void died(LivingDeathEvent event){
@@ -59,7 +59,7 @@ public final class CityLifeEvents {
         }
         // Carried municipal material waits for the final cancellation state.
         // Ordinary damage still updates health in LivingDamageEvent.Post.
-        if(!CityWorkCargoRecovery.observeDeath(event))CityLifeService.injured(level,event.getEntity());
+        if(!MunicipalRoadDeathRecovery.observeDeath(event)&&!CityWorkCargoRecovery.observeDeath(event))CityLifeService.injured(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void drops(LivingDropsEvent event){

@@ -27,7 +27,7 @@ final class NativeJourneyVillager extends Villager {
 
     private static final int LIMIT=64;
     private final ServerLevel serverLevel;
-    private final CityLifeState city;
+    private CityLifeState city;
     private final List<Exit> exits=new ArrayList<>();
     // Only joined successful mounts retain possible first-seat authority.
     // Native vehicles may repeatedly try to pick up an ineligible nearby mob;
@@ -42,11 +42,35 @@ final class NativeJourneyVillager extends Villager {
     private int consumed;
     private boolean observing=true;
     private String observationError="";
+    private net.neoforged.neoforge.event.entity.EntityJoinLevelEvent savedLoadEvent;
+    private net.minecraft.nbt.CompoundTag savedLoadBody;
+    private Vec3 savedLoadPosition;
+    private long savedLoadWorldTick=-1;
+    private int savedLoadBodyTick;
+    void observeActualDiskLoad(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event){
+        if(!event.loadedFromDisk()||event.getEntity()!=this||savedLoadEvent!=null||serverLevel==null||!serverLevel.getServer().isSameThread())throw new IllegalStateException("One actual native disk-load event required");
+        savedLoadEvent=event;savedLoadPosition=position();savedLoadWorldTick=serverLevel.getGameTime();savedLoadBodyTick=tickCount;savedLoadBody=saveWithoutId(new net.minecraft.nbt.CompoundTag());
+    }
+    boolean actualDiskLoad(){return savedLoadEvent!=null&&savedLoadEvent.loadedFromDisk()&&!savedLoadEvent.isCanceled();}
+    net.minecraft.nbt.CompoundTag diskLoadBody(){return savedLoadBody==null?null:savedLoadBody.copy();}
+    Vec3 diskLoadPosition(){return savedLoadPosition;}
+    long diskLoadWorldTick(){return savedLoadWorldTick;}
+    int diskLoadBodyTick(){return savedLoadBodyTick;}
     private Frame lastFrame;
     private final List<Map<String,Object>> positionWrites=new ArrayList<>();
     private int omittedPositionWrites;
 
-    NativeJourneyVillager(ServerLevel level,CityLifeState city){super(EntityType.VILLAGER,level);this.serverLevel=level;this.city=city;}
+    NativeJourneyVillager(ServerLevel level,CityLifeState city){super(NativeSavedJourneyTypes.forRun(),level);this.serverLevel=level;this.city=city;}
+    /** Native EntityType factory for an ordinary disk reopen. Do not read or
+     * initialize Society state on an asynchronous entity-loading thread. */
+    NativeJourneyVillager(EntityType<? extends Villager> type,net.minecraft.world.level.Level level){
+        super(type,level);this.serverLevel=level instanceof ServerLevel server?server:null;this.city=null;this.observing=false;
+    }
+    void bindLoadedCity(CityLifeState owner){
+        if(owner==null||serverLevel==null||!serverLevel.getServer().isSameThread()||city!=null&&city!=owner)
+            throw new IllegalStateException("Saved native observation cannot replace its original city owner");
+        city=owner;observing=true;
+    }
     void stopObserving(){observing=false;pendingBoarding=null;}
 
     /** Retain the actual caller of a large native position write. This is

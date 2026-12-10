@@ -60,7 +60,7 @@ public final class NativeSocietyMunicipalRoadWorkRestartGameTests {
             public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner owner){active.fail(new AssertionError("Never reuse a failed native world"));}
         });runner.start();
     }
-    private static final class Scenario {
+    static class Scenario {
         final MinecraftServer server;final ServerLevel level;final Path directory,world;
         final String stage,run;final long bootTime;final Map<String,Object> report=new LinkedHashMap<>();
         final List<EmbeddedChannel> channels=new ArrayList<>();final List<ServerPlayer> players=new ArrayList<>();final Set<Long> chunks=new TreeSet<>();
@@ -75,7 +75,7 @@ public final class NativeSocietyMunicipalRoadWorkRestartGameTests {
             this.server=server;level=server.overworld();bootTime=level.getGameTime();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();
             world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             stage=System.getProperty("huntersgates.developmentRestartStage","");run=System.getProperty("huntersgates.developmentRestartRun","");
-            check(Set.of("checkpoint","resume","verify").contains(stage)&&run.equals(UUID.fromString(run).toString()),"Explicit original stage/run required");
+            check((Boolean.getBoolean("huntersgates.municipalRoadCasualtyRestart")?Set.of("checkpoint","published","resume","verify"):Set.of("checkpoint","resume","verify")).contains(stage)&&run.equals(UUID.fromString(run).toString()),"Explicit original stage/run required");
             check(world.startsWith(directory)&&world.getFileName().toString().equals("native-world"),"Only isolated native-world allowed");
             check(!Files.exists(directory.resolve("municipal-road-work-"+stage+".json")),"A stage cannot overwrite an earlier receipt");
             report.put("schema",1);report.put("run",run);report.put("stage",stage);report.put("pid",ProcessHandle.current().pid());report.put("started",Instant.now().toString());

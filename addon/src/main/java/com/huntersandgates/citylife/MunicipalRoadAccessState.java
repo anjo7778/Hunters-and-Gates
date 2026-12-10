@@ -31,6 +31,7 @@ final class MunicipalRoadAccessState {
     UUID carrier;
     MunicipalRoadTool.Lease tool;
     RepairCargo settledMaterial,coverCargo,coverUnsettled;
+    MunicipalRoadRecoveryState recovery;
     MunicipalRoadAccessState(String plan,String direction,List<Part> parts){
         if(plan==null||!plan.matches("[a-f0-9]{64}")||direction==null||!Set.of("NORTH","SOUTH","EAST","WEST").contains(direction)
                 ||parts==null||parts.isEmpty()||parts.size()>MAX_PARTS

@@ -22,6 +22,7 @@ public final class HuntersGatesTestMod {
     public static final String CONTRACT_PATH = "native_contract";
 
     public HuntersGatesTestMod(IEventBus bus) {
+        NativeSavedJourneyTypes.register(bus);
         try {
             GlobalTestReporter.replaceWith(new JUnitLikeTestReporter(new File("gametest-results.xml")) {
                 @Override public void onTestFailed(net.minecraft.gametest.framework.GameTestInfo test) {

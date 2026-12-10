@@ -22,9 +22,17 @@ final class NativeSocietyPaidHunterIncomeObservation implements NativeMarketInco
         if(profile.marketGold!=paidBalance||paidBalance<=0)throw new IllegalArgumentException("Original paid Hunter balance is not established");
         NativeMarketIncomeObservation.register(server,this);
     }
+    /** Passive all-profile first-day observation has no paid focal Hunter.
+     * Every original per-profile income, purchase, stock and seller boundary
+     * remains checked; no wallet or native market input is changed. */
+    NativeSocietyPaidHunterIncomeObservation(MinecraftServer server,HunterSocietySavedData data){
+        this.server=Objects.requireNonNull(server);this.data=Objects.requireNonNull(data);
+        this.profile=null;this.paidBalance=0;this.allProfiles=true;
+        NativeMarketIncomeObservation.register(server,this);
+    }
     public void before(long cycle){
         if(problem!=null)return;
-        if(inside||data.getHunterProfile(profile.hunterId)!=profile||profile.status==HunterLifeStatus.DEAD||profile.marketGold!=balance()){
+        if(inside||profile!=null&&(data.getHunterProfile(profile.hunterId)!=profile||profile.status==HunterLifeStatus.DEAD||profile.marketGold!=balance())){
             problem="Paid Hunter identity, lifetime, balance or native market call ownership changed";return;
         }
         inside=true;purchasing=false;this.cycle=cycle;pending.clear();stocks.clear();seller=null;
@@ -102,7 +110,7 @@ final class NativeSocietyPaidHunterIncomeObservation implements NativeMarketInco
             long delta=Math.subtractExact(value.expected,value.before);totalDelta=Math.addExact(totalDelta,delta);if(value.profile==profile)focusDelta=delta;
         }
         focusNet=Math.addExact(focusNet,focusDelta);totalCredited=Math.addExact(totalCredited,totalDelta);events++;inside=false;
-        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_PAID_HUNTER_INCOME cycle={} focus_after={} exact_income={} exact_all_profiles_market_net={} receipt_purchase_gold={} profiles={} events={}",cycle,profile.marketGold,credited,totalCredited,purchaseGold,pending.size(),events);
+        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_PAID_HUNTER_INCOME cycle={} focus_after={} exact_income={} exact_all_profiles_market_net={} receipt_purchase_gold={} profiles={} events={}",cycle,profile==null?0:profile.marketGold,credited,totalCredited,purchaseGold,pending.size(),events);
     }
     long balance(){return Math.addExact(paidBalance,focusNet);}long credited(){return credited;}long totalCredited(){return totalCredited;}long purchaseGold(){return purchaseGold;}long events(){return events;}String problem(){return problem;}
     public void close(){NativeMarketIncomeObservation.remove(server,this);}

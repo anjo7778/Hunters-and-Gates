@@ -125,3 +125,53 @@ jobs:
             addon/build/gametest-without-society/
             addon/build/test-results/
           retention-days: 14
+
+
+  casualty-restart:
+    needs: jvm
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch the original pinned native runtime
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Prepare immutable ordinary dedicated source and launch
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-parallel --max-workers=2 --no-build-cache -Dorg.gradle.jvmargs=-Xmx1024m -PfullPackRuntime=true -PcurrencyBackend=preserve -PcityRuntime=true -PtransportRuntime=true :prepareMunicipalConduitRestartEnvironment 2>&1 | tee ../citylife-casualty-prepare.log
+      - name: Stop after actual native work and casualty with pending items
+        run: python tools/run_citylife_casualty_restart_ci.py --phase checkpoint --case '${{ runner.temp }}/citylife-casualty/completion-native-casualty'
+      - name: Reopen and stop with original published native item identities
+        run: python tools/run_citylife_casualty_restart_ci.py --phase published --case '${{ runner.temp }}/citylife-casualty/completion-native-casualty'
+      - name: Reopen and complete original pickup backfill and same-tool return
+        run: python tools/run_citylife_casualty_restart_ci.py --phase resume --case '${{ runner.temp }}/citylife-casualty/completion-native-casualty'
+      - name: Reopen completed owners and deny replay
+        run: python tools/run_citylife_casualty_restart_ci.py --phase verify --case '${{ runner.temp }}/citylife-casualty/completion-native-casualty'
+      - name: Preserve all native restart successes failures owners and compiled proofs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: citylife-casualty-restart-${{ github.sha }}
+          path: |
+            citylife-casualty-prepare.log
+            ${{ runner.temp }}/citylife-casualty/
+            addon/build/municipal-conduit-restart/prepared-source.json
+            addon/build/classes/
+            addon/build/resources/
+            addon/build/moddev/*.txt
+          retention-days: 14

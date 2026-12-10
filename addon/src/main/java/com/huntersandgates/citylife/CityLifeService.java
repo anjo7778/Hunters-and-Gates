@@ -203,6 +203,7 @@ public final class CityLifeService {
         if (LAST_TICK.getOrDefault(server, -1L) == now) return;
         LAST_TICK.put(server, now);
         CityWorkCargoRecovery.flush(level,state);
+        MunicipalRoadDeathRecovery.flush(level,state);
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())||!state.initializeDistricts(plan)) return;
         if(now%20==0){

@@ -83,6 +83,15 @@ EXPECTED = {
     'nativetankswordguardresolvesblockeddamagespendsstaminawithoutretiredenergy',
     'nestednativehitcannotcreatearetiredchargereceipt',
     'retiredchargedenialleavesordinarynativemeleeandprogressuntouched',
+    'boneprojectilesrespectpartymembersandstillhithostiles',
+    'chargedbeamfiresonceandstopsatwalls',
+    'nativebonecaststopsatsolidwall',
+    'nativeclassandarchivedfamiliessurviveactualsaveanddeathclone',
+    'nativefighterstrikecannotreachinflatedhitboxesbehindthinwalls',
+    'nativetankguardcannotaccumulateorreleaseretiredkineticenergy',
+    'orbitingspiritbladescannotlaunchbeyondthinwalls',
+    'pendingbeamscannotsurvivelogoutdimensionchangeordeath',
+    'shortcutrequiressupportedcleargroundbeforethewall',
 }
 
 def verify(report):

@@ -22,16 +22,27 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 public final class MunicipalRoadDeathRecovery {
     private record Pending(CityLifeState state,Civilian person,RepairJob job,Villager body,LivingDeathEvent event,long tick,RepairCargo conduit,RepairCargo cover){}
     private static final Map<ServerLevel,Map<UUID,Pending>> PENDING=new WeakHashMap<>();
+    // A native inventory callback may finish an actual death while its
+    // caller still owns the reconstruction transaction. Only the exact
+    // admitted handoff may defer that already-observed die TAIL; no other
+    // body, event, job or later tick gains death authority from this scope.
+    private record Handoff(CityLifeState state,RepairJob job,Villager body,long tick){}
+    private static final Map<ServerLevel,Handoff> HANDOFF=new WeakHashMap<>();
+    private static final Map<ServerLevel,Pending> COMMITTED_HANDOFF=new WeakHashMap<>();
     private static final Map<ServerLevel,Long> LAST=new WeakHashMap<>();
     private static final Map<ServerLevel,Integer> NEXT=new WeakHashMap<>();
     private MunicipalRoadDeathRecovery(){}
     private static RepairJob original(ServerLevel level,CityLifeState state,Civilian person,Villager body){
-        if(state==null||person==null||state.reconstructionCommit||!level.getServer().isSameThread()
+        if(state==null||person==null||!level.getServer().isSameThread()
                 ||!level.dimension().equals(Level.OVERWORLD)||level.getEntity(person.id)!=body
                 ||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
                 ||!body.getPersistentData().hasUUID(CityLifeService.ROAD_WORK_BODY))return null;
         var job=state.repairs.get(body.getPersistentData().getUUID(CityLifeService.ROAD_WORK_BODY));var a=job==null?null:job.roadAccess;
-        return a!=null&&(a.recovery==null||person.id.equals(a.recovery.successor))&&!a.uncertain&&!job.complete()&&!job.writing
+        var handoff=HANDOFF.get(level);
+        boolean exactHandoff=handoff!=null&&handoff.state==state&&handoff.job==job
+                &&handoff.body==body&&handoff.tick==level.getGameTime();
+        return a!=null&&(!(state.reconstructionCommit||job.writing)||exactHandoff)
+                &&(a.recovery==null||person.id.equals(a.recovery.successor))&&!a.uncertain&&!job.complete()
                 &&person.id.equals(a.carrier)&&person.id.equals(job.repairWorker)&&a.coverUnsettled==null
                 &&(job.repairCargo==null||person.id.equals(job.repairCargo.carrier()))
                 &&(a.coverCargo==null||person.id.equals(a.coverCargo.carrier()))
@@ -68,6 +79,14 @@ public final class MunicipalRoadDeathRecovery {
         if(!(entity instanceof Villager body)||!(body.level() instanceof ServerLevel level))return;
         var all=PENDING.get(level);var p=all==null?null:all.get(body.getUUID());
         if(!bound(level,p)||p.body!=body||body.getPose()!=Pose.DYING||level.getGameTime()!=p.tick)return;
+        var handoff=HANDOFF.get(level);
+        if(handoff!=null&&handoff.state==p.state&&handoff.job==p.job&&handoff.body==body
+                &&handoff.tick==p.tick&&(p.state.reconstructionCommit||p.job.writing)){
+            // Cancellation has already been resolved by the actual native
+            // die TAIL. Mark the biography now; the unfinished outer native
+            // inventory write remains the sole physical item owner.
+            CityLifeService.injured(level,body);COMMITTED_HANDOFF.put(level,p);return;
+        }
         var a=p.job.roadAccess;var owner=new MunicipalRoadMaterial.Owner(p.job.id,p.state.infrastructureFingerprint());
         var items=new ArrayList<Stack>();var slots=new ArrayList<Integer>();
         for(int i=0;i<body.getInventory().getContainerSize();i++){
@@ -118,6 +137,18 @@ public final class MunicipalRoadDeathRecovery {
         // original custody remains in pending escrow. This grants no item,
         // arrival, payment or work progress.
         if(a.recovery==escrow&&CityLifeService.state(level.getServer())==p.state)CityRepairCrew.reserveRoadRecovery(level,p.state,p.job);
+    }
+    /** Original advance finally calls this only after releasing its guard.
+     * Admission still requires the exact event, same tick and current owners;
+     * a late health scan never creates this committed-death token. */
+    static void finishCommittedHandoff(ServerLevel level,CityLifeState state){
+        var pending=COMMITTED_HANDOFF.get(level);
+        if(pending==null||pending.state!=state||state.reconstructionCommit||pending.job.writing)return;
+        COMMITTED_HANDOFF.remove(level);
+        if(pending.tick==level.getGameTime()&&bound(level,pending))nativeDeathCommitted(pending.body);
+        else if(CityLifeService.state(level.getServer())==state&&state.repairs.get(pending.job.id)==pending.job){
+            pending.job.roadAccess.uncertain=true;changed(level,state);
+        }
     }
     private static void jobCargoToEscrow(Pending p,MunicipalRoadRecoveryState escrow){
         if(p.conduit!=null){p.job.repairCargo=null;escrow.pending.add(new Stack(Kind.CONDUIT,p.conduit.item(),1,0));}
@@ -240,6 +271,9 @@ public final class MunicipalRoadDeathRecovery {
         }
         var owner=new MunicipalRoadMaterial.Owner(job.id,state.infrastructureFingerprint());var item=drop.getItem().getItem();
         int before=MunicipalRoadMaterial.count(body.getInventory(),owner,item);
+        if(HANDOFF.containsKey(level)||COMMITTED_HANDOFF.containsKey(level))return;
+        var handoff=new Handoff(state,job,body,level.getGameTime());
+        HANDOFF.put(level,handoff);
         var actual=drop.getItem();job.writing=true;
         try{
             r.drops.remove(receipt);drop.setItem(ItemStack.EMPTY);boolean accepted=false;
@@ -271,7 +305,7 @@ public final class MunicipalRoadDeathRecovery {
                 if(r.empty()&&!a.uncertain)a.recovery=null;
                 changed(level,state);
             }
-        }finally{job.writing=false;}
+        }finally{job.writing=false;HANDOFF.remove(level,handoff);}
     }
     private static void collectUnpaid(ServerLevel level,CityLifeState state,RepairJob job,MunicipalRoadRecoveryState recovery,
                                      Drop receipt,ItemEntity drop,Civilian worker){
@@ -296,6 +330,6 @@ public final class MunicipalRoadDeathRecovery {
             job.writing=false;changed(level,state);
         }
     }
-    static void stopped(ServerLevel level){PENDING.remove(level);LAST.remove(level);NEXT.remove(level);}
+    static void stopped(ServerLevel level){PENDING.remove(level);HANDOFF.remove(level);COMMITTED_HANDOFF.remove(level);LAST.remove(level);NEXT.remove(level);}
     private static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
 }

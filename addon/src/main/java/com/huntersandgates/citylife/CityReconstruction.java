@@ -87,7 +87,7 @@ public final class CityReconstruction {
         if(state.reconstructionCommit)return 0;
         state.reconstructionCommit=true;
         try{return advancePass(level,state,cycle,budget);}
-        finally{state.reconstructionCommit=false;}
+        finally{state.reconstructionCommit=false;MunicipalRoadDeathRecovery.finishCommittedHandoff(level,state);}
     }
     /** One ordinary bounded pass owns the shared reconstruction ledgers,
      * including cistern refills. Internal jobs still run in their normal

@@ -40,10 +40,17 @@ public final class NativeRoadCasualtyCustodyGameTests {
                 &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.j.level.getServer())&&run.j.society.data.isWorldAgeInitialized(),32_000,
                 ()->{try{run.step();}catch(Exception e){throw new IllegalStateException(e);}},run::close,run::diagnostic);
     }
+    @GameTest(template="empty",batch="huntersgates_native_road_reentrant_casualty",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+32_000)
+    public static void actualNativeDeathInsideOriginalGuardedInventoryCallbackEscrowsOnlyAfterOuterWrite(GameTestHelper h)throws Exception{
+        var run=new Scene(h,true,true);
+        NativeFixtureReadiness.run(h,"reentrant_native_road_casualty",()->NativeFixtureReadiness.ready(run.j.level,run.j.chunks,72)
+                &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.j.level.getServer())&&run.j.society.data.isWorldAgeInitialized(),32_000,
+                ()->{try{run.step();}catch(Exception error){throw new IllegalStateException(error);}},run::close,run::diagnostic);
+    }
     private static final class Scene implements AutoCloseable{
-        final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;final boolean repeated;
+        final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;final boolean repeated,reentrant;
         CityLifeState.Civilian third,secondCasualty;NativeJourneyVillager thirdBody,secondDeadBody;
-        Vec3 secondDeath,previousThird;UUID untouchedTool;boolean repeatedCommitted,collectedTool;
+        Vec3 secondDeath,previousThird;UUID untouchedTool;boolean repeatedCommitted,collectedTool,callbackDeathObserved,callbackEscrowCommitted;
         final Consumer<EntityJoinLevelEvent> publication=this::publication;
         final List<Map<String,Object>> events=new ArrayList<>();final Set<UUID> accepted=new LinkedHashSet<>();
         CityLifeState.RepairJob job;CityLifeState.Civilian replacement;NativeJourneyVillager original,successor;
@@ -51,8 +58,9 @@ public final class NativeRoadCasualtyCustodyGameTests {
         NativeSocietyPaidHunterIncomeObservation income;
         long started=-1,deadTick=-1,previousTick,whole;double walked;int denials,guardedPickupCallbacks;boolean watched,deny=true,passed,closed,canceled;
         Scene(GameTestHelper h)throws Exception{this(h,false);}
-        Scene(GameTestHelper h,boolean repeated)throws Exception{
-            this.h=h;this.repeated=repeated;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,false,repeated?"native-road-repeated-casualty-scene.json":"native-road-casualty-scene.json",true,true,true,new com.huntersandgates.transport.RoadNetworkPlan.Point(1_600_000,repeated?1_120_000:960_000));
+        Scene(GameTestHelper h,boolean repeated)throws Exception{this(h,repeated,false);}
+        Scene(GameTestHelper h,boolean repeated,boolean reentrant)throws Exception{
+            this.h=h;this.repeated=repeated;this.reentrant=reentrant;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,false,repeated?"native-road-repeated-casualty-scene.json":"native-road-casualty-scene.json",true,true,true,new com.huntersandgates.transport.RoadNetworkPlan.Point(1_600_000,reentrant?1_280_000:repeated?1_120_000:960_000));
             replacement=j.state.civilians().stream().filter(c->!c.id().equals(j.worker.id())&&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).sorted(Comparator.comparing(CityLifeState.Civilian::id)).findFirst().orElseThrow();
             h.assertTrue(j.state.employ(replacement.id(),j.source.id()),"A second existing original household member becomes the initially declared workshop engineer before native readiness");
             if(repeated){
@@ -122,6 +130,24 @@ public final class NativeRoadCasualtyCustodyGameTests {
                     var before=CityLifeCodec.encode(j.state);
                     h.assertTrue(CityReconstruction.advance(j.level,j.state,CityLifeService.cycle(j.level.getServer()),256)==0&&before.equals(CityLifeCodec.encode(j.state)),"A synchronous actual native inventory callback cannot nest repair progress, payments or release the outer owner");
                     flush();h.assertTrue(before.equals(CityLifeCodec.encode(j.state)),"A nested native recovery flush cannot duplicate publication or pickup during the original transaction");guardedPickupCallbacks++;
+                    if(reentrant&&observedSecond==successor&&!repeatedCommitted){
+                        var a=value(job,"roadAccess");var r=value(a,"recovery");var drops=(List<?>)value(r,"drops");
+                        h.assertTrue(drops.size()==1&&successor.getMainHandItem().isEmpty(),"Actual material pickup callback leaves the original worn tool uncollected");
+                        var receipt=drops.getFirst();var entity=receipt.getClass().getDeclaredMethod("entity");entity.setAccessible(true);untouchedTool=(UUID)entity.invoke(receipt);
+                        h.assertTrue(j.level.getEntity(untouchedTool) instanceof ItemEntity,"Same original uncollected tool identity exists before callback death");
+                        var frame=successor.movement(previous,previousTick);h.assertTrue(frame.valid(),"The actual callback death has no unobserved approach");
+                        secondDeath=successor.position();secondCasualty=replacement;secondDeadBody=successor;repeatedCommitted=true;callbackDeathObserved=true;
+                        successor.kill();
+                        h.assertTrue(!successor.isAlive()&&secondCasualty.health()==0&&secondCasualty.routine()==CityLifeState.Routine.DECEASED
+                                &&(Boolean)value(j.state,"reconstructionCommit")&&(Boolean)value(job,"writing")
+                                &&value(a,"recovery")==r&&((List<?>)value(r,"pending")).isEmpty()
+                                &&MunicipalRoadMaterial.count(successor.getInventory(),owner,Items.GRAY_CONCRETE)==1,
+                            "Actual uncanceled native die TAIL marks only the biography while the outer write still owns its actual one native material stack");
+                        var dead=CityLifeCodec.encode(j.state);flush();
+                        h.assertTrue(dead.equals(CityLifeCodec.encode(j.state))&&CityReconstruction.advance(j.level,j.state,CityLifeService.cycle(j.level.getServer()),256)==0,
+                            "Nested callbacks after actual death still cannot settle custody, publish an item or release the outer reconstruction guard");
+                    }
+
                 }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
             });
         }
@@ -147,6 +173,15 @@ public final class NativeRoadCasualtyCustodyGameTests {
         void step()throws Exception{
             if(started<0){prepare();return;}
             long now=j.level.getGameTime();h.assertTrue(now==previousTick+1,"The successor is observed on every ordinary native frame");
+            if(reentrant&&callbackDeathObserved&&!callbackEscrowCommitted){
+                var a=value(job,"roadAccess");var r=value(a,"recovery");
+                h.assertTrue(!(Boolean)value(j.state,"reconstructionCommit")&&!(Boolean)value(job,"writing")&&r!=null
+                        &&value(r,"deceased").equals(secondCasualty.id())&&MunicipalRoadMaterial.count(secondDeadBody.getInventory(),owner,Items.GRAY_CONCRETE)==0
+                        &&((List<?>)value(r,"pending")).size()+((List<?>)value(r,"drops")).size()==2
+                        &&j.level.getEntity(untouchedTool) instanceof ItemEntity,
+                    "Only after the original outer write returns does exact observed native death escrow the one committed material while preserving the original uncollected tool identity");
+                replacement=third;successor=thirdBody;j.body=successor;previous=previousThird;callbackEscrowCommitted=true;assertCodec();
+            }
             if(repeated&&!repeatedCommitted){
                 h.assertTrue(j.level.getEntity(third.id())==thirdBody&&thirdBody.isAlive()&&!thirdBody.isNoGravity()&&(!thirdBody.isNoAi()||thirdBody.isPassenger()),"The third original body retains actual ordinary mechanics even before recovery duty");
                 h.assertTrue(thirdBody.movement(previousThird,previousTick).valid(),"The third original engineer has no unobserved relocation before its later duty");previousThird=thirdBody.position();
@@ -185,7 +220,7 @@ public final class NativeRoadCasualtyCustodyGameTests {
                 replacement=third;successor=thirdBody;j.body=successor;previous=successor.position();assertCodec();return;
             }
             if(r!=null){assertCodec();return;}
-            h.assertTrue((!repeated||repeatedCommitted&&secondCasualty.health()==0)&&guardedPickupCallbacks>0&&accepted.size()==(repeated?3:2)&&job.repairWorker().equals(replacement.id())&&value(a,"carrier").equals(replacement.id())
+            h.assertTrue((!reentrant||callbackDeathObserved&&callbackEscrowCommitted)&&(!repeated||repeatedCommitted&&secondCasualty.health()==0)&&guardedPickupCallbacks>0&&accepted.size()==(repeated?3:2)&&job.repairWorker().equals(replacement.id())&&value(a,"carrier").equals(replacement.id())
                     &&MunicipalRoadTool.ownership(successor.getMainHandItem()).filter(new MunicipalRoadTool.Lease(lease.infrastructure(),lease.supplier(),lease.propertyVersion(),lease.id(),Float.floatToRawIntBits(repeated?.37f:.42f))::equals).isPresent()&&successor.getMainHandItem().getDamageValue()==7
                     &&MunicipalRoadMaterial.count(successor.getInventory(),owner,Items.GRAY_CONCRETE)==1&&walked>32,
                     "The existing successor actually travels and picks up the same finite native material and worn tool lease ID, preserving its own declared .42 native return drop setting without duplicate items or second restoration payment");
@@ -197,10 +232,10 @@ public final class NativeRoadCasualtyCustodyGameTests {
         void flush(){try{var method=MunicipalRoadDeathRecovery.class.getDeclaredMethod("flush",ServerLevel.class,CityLifeState.class);method.setAccessible(true);method.invoke(null,j.level,j.state);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
         String diagnostic(){return "started="+started+",tick="+j.level.getGameTime()+",denials="+denials+",joined="+accepted.size()+",walked="+walked+",replacement="+(replacement==null?null:replacement.location()+"->"+replacement.destination());}
         public void close(){if(closed)return;closed=true;try{
-            var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("repeated_casualty",repeated);report.put("repeated_committed",repeatedCommitted);report.put("original_uncollected_tool",untouchedTool);report.put("scope","Declared after-restoration custody checkpoint only; actual native late cancellation, death, refused publication, original paid transport/physical pickup. No previous production, paid restoration, complete backfill, natural generation or restart claim.");
+            var report=new LinkedHashMap<String,Object>();report.put("passed",passed);report.put("repeated_casualty",repeated);report.put("death_in_guarded_native_callback",callbackDeathObserved);report.put("escrow_after_outer_native_write",callbackEscrowCommitted);report.put("repeated_committed",repeatedCommitted);report.put("original_uncollected_tool",untouchedTool);report.put("scope","Declared after-restoration custody checkpoint only; actual native late cancellation, death, refused publication, original paid transport/physical pickup. No previous production, paid restoration, complete backfill, natural generation or restart claim.");
             report.put("initial_inputs","Original finite source pickaxe declared worn7; one declared initial actual gray concrete source item; two existing household engineers published once at initial native endpoints; no subsequent item, money, body relocation or AI/gravity bypass.");
             report.put("guarded_pickup_callbacks",guardedPickupCallbacks);report.put("successor_original_return_drop_chance",.42f);report.put("baseline_whole_gold",whole);report.put("actual_whole_gold",wholeGold());report.put("original_market_net",income==null?null:income.totalCredited());report.put("original_market_events",income==null?null:income.events());report.put("original_market_problem",income==null?null:income.problem());report.put("diagnostic",diagnostic());report.put("publications",events);report.put("lease",lease);report.put("native_original",original==null?null:original.saveWithoutId(new CompoundTag()).toString());report.put("native_successor",successor==null?null:successor.saveWithoutId(new CompoundTag()).toString());report.put("saved_state",JsonParser.parseString(CityLifeCodec.encode(j.state)));
-            var dir=Path.of("road-custody-evidence");Files.createDirectories(dir);Files.writeString(dir.resolve(repeated?"native-road-repeated-casualty-custody.json":"native-road-casualty-custody.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+            var dir=Path.of("road-custody-evidence");Files.createDirectories(dir);Files.writeString(dir.resolve(reentrant?"native-road-reentrant-casualty-custody.json":repeated?"native-road-repeated-casualty-custody.json":"native-road-casualty-custody.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
         }catch(Exception e){throw new IllegalStateException(e);}finally{if(income!=null)income.close();if(watched)NeoForge.EVENT_BUS.unregister(publication);if(original!=null&&j.level.getEntity(original.getUUID())==original)original.discard();if(secondDeadBody!=null&&j.level.getEntity(secondDeadBody.getUUID())==secondDeadBody)secondDeadBody.discard();if(thirdBody!=null&&j.level.getEntity(thirdBody.getUUID())==thirdBody)thirdBody.discard();j.close();}}
     }
     private static Object value(Object owner,String field)throws ReflectiveOperationException{var f=owner.getClass().getDeclaredField(field);f.setAccessible(true);return f.get(owner);}

@@ -29,6 +29,13 @@ limits. Class advancement research is stored separately from original family
 records; matching valid prior research can migrate without modifying its source.
 Transcendent, Authority and other higher-stage gates keep their original rules.
 
+The initial Soul Warden trial supplies five temporary training techniques only
+inside the entrant's authenticated live arena session. Native payments and all
+six chamber objectives remain required. A learned name or saved pending flag
+does not authorize these techniques outside that session. Exit revokes them;
+completing the trial still requires the actual native Job Change selection to
+claim the job. This avoids requiring the earned job's skills before its trial.
+
 The class browser opens class advancement world controls through the existing
 owner and revision-checked policy protocol. Creation drafts apply only to the
 new world. Existing worlds retain their saved rules until their owner applies a

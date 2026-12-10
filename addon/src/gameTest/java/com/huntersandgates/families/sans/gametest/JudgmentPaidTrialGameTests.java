@@ -23,8 +23,13 @@ public final class JudgmentPaidTrialGameTests {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
     @GameTest(template="formation_arena",batch="judgment_hall_paid_level40",setupTicks=4,timeoutTicks=240)
     public static void levelFortyTrialCountsUsefulPaidBoneOutcomesWithoutRefill(GameTestHelper h){
-        var fixture=FamilyTestFixture.formationArena(h,PowerMastery.INTERMEDIATE);
+        var fixture=FamilyTestFixture.awakened(h);
         var player=fixture.player;var state=fixture.state();
+        var staging=h.absolutePos(new BlockPos(8,2,8));
+        player.setPos(staging.getX()+.5,staging.getY(),staging.getZ()+.5);player.setYRot(0);player.setXRot(0);player.setNoGravity(true);
+        h.getLevel().addNewPlayer(player);
+        for(int i=0;i<61;i++)player.tick();
+        state.Intelligence=100; // Disclosed native resource baseline, not earned progression.
         boolean[] closed={false};
         Runnable cleanup=()->{
             if(closed[0])return;closed[0]=true;
@@ -45,8 +50,10 @@ public final class JudgmentPaidTrialGameTests {
         var ground=h.absolutePos(new BlockPos(8,1,8));h.getLevel().setBlockAndUpdate(ground,Blocks.STONE.defaultBlockState());
         player.setPos(ground.getX()+.5,ground.getY()+1,ground.getZ()+.5);player.setNoGravity(false);
         PowerProfiles.ensureAwakening(player);
-        for(String id:java.util.List.of("bone_barrage","sans_bone_lance","sans_bone_spikes","shortcut","sans_soul_impact"))
-            NativeHunterAccess.learn(player,PowerCatalog.get().abilities().get(id).name());
+        h.assertTrue(JudgmentHall.trialSkills(player).isEmpty()
+                        &&!com.huntersandgates.power.PowerCombat.canUseAbility(player,"sans_bone_lance")
+                        &&!player.hasData(PowerProfiles.FAMILY)&&!player.hasData(PowerProfiles.PROGRESSION),
+                "Native class and prepared Job Change eligibility grant no trial techniques outside the real arena");
         state.MP=HunterMana.maximum(player);state.syncPlayerVariables(player);
         double before=HunterMana.current(player);float health=player.getHealth();
         Husk[] struck={null};float[] victimHealth={0};
@@ -55,6 +62,12 @@ public final class JudgmentPaidTrialGameTests {
             cleanup.run();throw new AssertionError("Native level40 admission failed: "+entered);
         }
         var admitted=(JudgmentSessionTestAccess)JudgmentHallTestAccess.sessions().get(player.getServer());
+        h.assertTrue(JudgmentHall.trialSkills(player).size()==5
+                        &&JudgmentHall.trialSkills(player).stream().allMatch(id->NativeHunterAccess.hasLearned(player,
+                                PowerCatalog.get().abilities().get(id).name())&&com.huntersandgates.power.PowerCombat.canUseAbility(player,id))
+                        &&net.solocraft.api.vessel.VesselRegistry.of(player).isEmpty()
+                        &&!player.hasData(PowerProfiles.FAMILY)&&!player.hasData(PowerProfiles.PROGRESSION),
+                "Only this actual native class entrant receives the finite live-session training kit; no family or job is granted");
         h.assertTrue(admitted!=null&&admitted.enemies().size()==8,"Admission owns all eight authored guardian identities");
         var guardians=java.util.List.copyOf(admitted.enemies().values());
         // A real client acknowledges the original listener's dimension transfer.
@@ -103,6 +116,10 @@ public final class JudgmentPaidTrialGameTests {
                 JudgmentHallTestAccess.leave(player,true);
                 fixture.acknowledgeNativeTeleports();
                 h.assertTrue(!player.level().dimension().equals(JudgmentHall.DIMENSION),"Leave recovers the actual journaled Overworld location");
+                h.assertTrue(JudgmentHall.trialSkills(player).isEmpty()
+                                &&!com.huntersandgates.power.PowerCombat.canUseAbility(player,"sans_bone_lance")
+                                &&!NativeHunterAccess.hasLearned(player,PowerCatalog.get().abilities().get("sans_bone_lance").name()),
+                        "Leaving the real session revokes and archives its temporary native skill entries immediately");
             }finally{cleanup.run();}
         }).thenSucceed();
     }

@@ -55,6 +55,7 @@ public final class JudgmentHall {
     private static final net.minecraft.server.level.TicketType<UUID> ROOM_TICKET=net.minecraft.server.level.TicketType.create("huntersgates_judgment",UUID::compareTo);
     private static final System.Logger LOG=System.getLogger(JudgmentHall.class.getName());
     private static final Set<String> BONES=Set.of("bone_barrage","sans_bone_lance","sans_bone_spikes","sans_bone_prison","sans_bone_wall","sans_bone_wave","sans_bone_storm","sans_blue_bones","sans_orange_bones","sans_bone_fortress","sans_bone_cage");
+    private static final List<String> JOB_TRIAL_KIT=List.of("bone_barrage","sans_bone_lance","sans_bone_spikes","shortcut","sans_soul_impact");
     private static final Set<String> SOUL=Set.of("sans_blue_soul","sans_soul_slam","sans_soul_impact","sans_soul_immobilization","sans_soul_grip","sans_soul_crush","sans_soul_drain","sans_soul_levitation","sans_karmic_retribution","sans_gravity_reversal","sans_advanced_telekinesis");
     private static final Set<String> SHORTCUTS=Set.of("shortcut","sans_chain_shortcut","sans_emergency_shortcut","sans_spatial_pursuit","sans_spatial_exchange");
     private JudgmentHall(){}
@@ -64,7 +65,21 @@ public final class JudgmentHall {
     }
     private static boolean eligible(ServerPlayer p){
         return p!=null&&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()
-                &&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&!HunterMana.isFree(p)&&PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS);
+                &&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&!HunterMana.isFree(p)
+                &&com.huntersandgates.classes.HunterClassAccess.role(p).isPresent();
+    }
+
+    /** Temporary class-advancement training, authenticated by the live private arena and its exact attempt.
+     * A learned name, copied certificate or persistent pending flag cannot authorize these skills outside it. */
+    public static List<String> trialSkills(ServerPlayer player){
+        var s=session(player);
+        if(s==null||s.owner!=player||s.proof.trial()!=Trial.JOB_CHANGE||!s.live()
+                ||!NativeHunterAccess.isSystemPlayer(player)
+                ||!com.huntersandgates.policy.PowerPolicyServer.healthy(player.server))return List.of();
+        var saved=JudgmentTrialStore.read(player).orElse(null);
+        boolean owned=saved!=null&&(s.practice?saved.certified(Trial.JOB_CHANGE)&&saved.activeTrial()==null
+                :saved.activeTrial()==Trial.JOB_CHANGE&&s.proof.id().equals(saved.attempt()));
+        return owned?JOB_TRIAL_KIT:List.of();
     }
     private static boolean known(ServerPlayer p,String id){
         var ability=PowerCatalog.get().abilities().get(id);
@@ -80,7 +95,7 @@ public final class JudgmentHall {
     static String practice(ServerPlayer p,Trial trial){return enter(p,trial,true);}
     private static String enter(ServerPlayer p,Trial trial,boolean practice){
         if(trial!=Trial.JOB_CHANGE&&trial!=Trial.TRANSCENDENCE)return SansQualification.lockReason(p,trial);
-        if(!eligible(p)||p.isPassenger()||!p.level().dimension().equals(Level.OVERWORLD))return "Enter from supported Overworld ground as a survival Sans owner.";
+        if(!eligible(p)||p.isPassenger()||!p.level().dimension().equals(Level.OVERWORLD))return "Enter from supported Overworld ground as a survival hunter with a native class.";
         String reason=SansQualification.lockReason(p,trial);if(!practice&&!reason.isEmpty())return reason;
         var server=p.getServer();var level=server.getLevel(DIMENSION);
         if(level==null)return "Judgment Hall dimension is unavailable.";
@@ -94,7 +109,7 @@ public final class JudgmentHall {
         if(!practice&&save.certified(trial))return "Already certified. Use /hunterjudgment practice job|transcendent for a repeat without unique rewards.";
         if(practice&&save.activeTrial()!=null)return "Finish or abandon the active certification attempt before practice.";
         if(save.activeTrial()!=null&&save.activeTrial()!=trial)return "Finish or abandon the other trial attempt before entering this one.";
-        if(BONES.stream().filter(id->known(p,id)).count()<(trial==Trial.JOB_CHANGE?3:2)||!known(p,"shortcut")||SOUL.stream().noneMatch(id->known(p,id)))
+        if(trial!=Trial.JOB_CHANGE&&(BONES.stream().filter(id->known(p,id)).count()<2||!known(p,"shortcut")||SOUL.stream().noneMatch(id->known(p,id))))
             return "Learn three of the trial bone techniques, Hunter Shortcut and a soul technique before entering.";
         if(!JudgmentReturnStore.journal(p))return "Could not journal the native return location.";
         var proof=practice?JudgmentTrialRules.Attempt.resume(p.getUUID(),UUID.randomUUID(),trial,0):JudgmentTrialStore.beginOrResume(p,trial).orElse(null);
@@ -102,6 +117,7 @@ public final class JudgmentHall {
         var s=new Session(p,level,proof,practice);ACTIVE.put(server,s);
         try{
             if(!s.start())throw new IllegalStateException("Arena could not admit its real entities");
+            com.huntersandgates.power.PowerProfiles.ensureAwakening(p);
             return practice?"Practice entered. Native costs and ordinary death apply; no unique certificate or reward can be earned.":"Trial of Judgment entered. Complete the marked objectives. /hunterjudgment leave keeps completed rooms.";
         }catch(RuntimeException failure){LOG.log(System.Logger.Level.ERROR,"Judgment arena admission failed",failure);finish(s,true);return "Arena admission failed; return recovery retained.";}
     }
@@ -125,6 +141,7 @@ public final class JudgmentHall {
         if(!ACTIVE.remove(s.level.getServer(),s))return;
         s.clearRoom();PowerCombat.clear(s.owner);JudgmentTrialStore.interrupted(s.owner);
         if(recover&&s.owner.isAlive())JudgmentReturnStore.recover(s.owner);
+        com.huntersandgates.power.PowerProfiles.ensureAwakening(s.owner);
     }
     public static boolean isTrialEntity(Entity entity){return entity!=null&&hall(entity.level())&&entity.getPersistentData().contains(TAG);}
     private static Vec3 position(Cell c){return new Vec3(c.x()+.5,c.y(),c.z()+.5);}

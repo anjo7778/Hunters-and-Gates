@@ -35,7 +35,8 @@ public final class HunterClassAccess {
     public static boolean permits(LivingEntity actor, String ability) {
         var definition=PowerCatalog.get().abilities().get(ability);
         return definition!=null&&(role(actor).filter(r -> r.permits(ability)).isPresent()
-                ||HunterAdvancements.permits(actor,definition));
+                ||HunterAdvancements.permits(actor,definition)
+                ||actor instanceof ServerPlayer p&&com.huntersandgates.families.sans.JudgmentHall.trialSkills(p).contains(ability));
     }
 
     public static boolean permitsFamily(LivingEntity actor, String family) {
@@ -63,6 +64,10 @@ public final class HunterClassAccess {
                 .filter(a->HunterAdvancements.supports(job,a)&&(!(actor instanceof ServerPlayer)
                         ||!com.huntersandgates.monarch.MonarchTechniques.npcOnly(a.id())))
                 .forEach(a->result.put(a.id(),a)));
+        if(actor instanceof ServerPlayer player)
+            for(String id:com.huntersandgates.families.sans.JudgmentHall.trialSkills(player)){
+                var ability=PowerCatalog.get().abilities().get(id);if(ability!=null)result.put(id,ability);
+            }
         return java.util.List.copyOf(result.values());
     }
 

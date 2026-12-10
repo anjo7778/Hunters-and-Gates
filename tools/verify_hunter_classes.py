@@ -7,6 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'levelfortytrialcountsusefulpaidboneoutcomeswithoutrefill',
     'rareclassadvancementrequiresearnednativejobandkeepslegacydata',
     'nativeclasskitsdonotassignanindependentpowerfamily',
     'retiredskillsarearchivedbeforenativeslotsarecleared',

@@ -30,7 +30,7 @@ public final class CityStructureReferenceOracle {
     private static final Map<ServerLevel, Session> SESSIONS = new ConcurrentHashMap<>();
 
     private record Snapshot(Map<Long, Integer> facts, Set<String> preparedDomains) {
-        private Snapshot { facts = Map.copyOf(facts); preparedDomains = Set.copyOf(preparedDomains); }
+        private Snapshot { facts = CityStructureReferenceFacts.snapshotFacts(facts); preparedDomains = Set.copyOf(preparedDomains); }
     }
 
     private static final class Session {
@@ -50,7 +50,7 @@ public final class CityStructureReferenceOracle {
                 if (byId.put(domain.id(), domain) != null) throw new IllegalArgumentException("Duplicate coordinated city domain");
                 for (var coordinate : domain.protectedChunks()) protectedChunks.add(coordinate.key());
             }
-            this.domains = Map.copyOf(byId); this.protectedChunks = Set.copyOf(protectedChunks);
+            this.domains = Map.copyOf(byId); this.protectedChunks = CityStructureReferenceFacts.snapshotChunks(protectedChunks);
             this.snapshot = snapshot;
         }
     }

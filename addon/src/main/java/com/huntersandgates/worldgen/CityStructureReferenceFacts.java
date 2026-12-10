@@ -3,6 +3,10 @@ package com.huntersandgates.worldgen;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +21,22 @@ public final class CityStructureReferenceFacts {
     public static final String SOURCE = "lostcities-1.21-8.4.8/complete-reference-oracle-v1";
 
     private CityStructureReferenceFacts() {}
+
+    /** Packed chunk keys hash as x^z. A rectangular city concentrates them
+     * into very few hashes, so JDK immutable open-addressed collections probe
+     * long clusters on every native structure query. Detached HashMap/HashSet
+     * snapshots retain collision-tree lookup and publish the same immutable
+     * values, including absent/unknown facts, without exposing a mutable alias. */
+    static Map<Long,Integer> snapshotFacts(Map<Long,Integer> facts){
+        var copy=new HashMap<>(facts);
+        copy.forEach((key,value)->{Objects.requireNonNull(key);Objects.requireNonNull(value);});
+        return Collections.unmodifiableMap(copy);
+    }
+    static Set<Long> snapshotChunks(Set<Long> chunks){
+        var copy=new HashSet<>(chunks);
+        copy.forEach(Objects::requireNonNull);
+        return Collections.unmodifiableSet(copy);
+    }
 
     public enum Decision { NOT_APPLICABLE, UNKNOWN, NONE, DIRECT, ADJACENT }
 

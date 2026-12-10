@@ -49,6 +49,7 @@ VERSIONS = {"huntersgates": alpha1_profile.VERSION, "sololeveling": "1.3.3", "hu
             "waystones": "21.1.48", "balm": "21.0.68", "lostcities": "1.21-8.4.8"}
 TOP_FIELDS = set("schema kind status source_commit run_id recorded_at world_folder natural_progression human_visual_acceptance scope fixture_inputs observations transactions required_attestations attestations required_frames screenshots checks relocations relocation_limit explicit_chunk_requests explicit_chunk_limit native_waystone_ids versions".split())
 CHECKPOINTS = (
+    "verify actual native animation resources and cache",
     "verify safe native seed default", "select actual normal world and survival",
     "exercise recoverable unsupported seed choice", "native setup correction screen ready",
     "apply supported setup before any save creation", "corrected native creation screen restored",
@@ -77,6 +78,24 @@ CHECKPOINTS = (
 SHA = re.compile(r"[a-f0-9]{64}\Z")
 ITEM = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+\Z")
 LONG_MAX = 9_223_372_036_854_775_807
+ANIMATION_DONOR = "sololeveling:animations/beru_final.animation.json"
+ANIMATION_DONOR_SHA = "7f434472cbd56985efb2fc6e083cdbe7a363e8b2785cb7a726c57bd5d4eb085f"
+ANIMATION_RESOURCES = (
+    {"id": "sololeveling:animations/beru_lucid.animation.json",
+     "source_sha256": "9074f14303dc74dfd46deb1af1015fa395c8340b3e0649e713d88e31b65d0189",
+     "loaded_sha256": "d3ccef329c3a9a58ed5e5fb144ae47b77da56015e8acb69db6dc7d2e824b0417",
+     "source_sequence_names": ["attack", "attack2", "dead", "death", "flyattack", "flying", "hurt", "idle", "scream", "special_attack", "start_flying", "walking"],
+     "restored_static_channels": 65, "omitted_static_channels": 0, "preserved_channels": 232, "preserved_keyed_channels": 215,
+     "provenance": "same pinned SLR authored beru_final channels"},
+    {"id": "sololeveling:animations/nocsy_skeleton_necromancer.animation.json",
+     "source_sha256": "fb2b960ff10a59d8f713b7a24b084ac308f16763d225712a2ff710e6625b3396",
+     "loaded_sha256": "d383a501a599f56f304e580170dbb8adfa582c90903ac5d4be55d7b23406b5b1",
+     "source_sequence_names": ["death", "idle", "lantern_attack", "lantern_summoning", "projectile", "repulsion", "rush", "scepter_attack", "soul_breath", "teleport", "walk"],
+     "restored_static_channels": 0, "omitted_static_channels": 9, "preserved_channels": 156, "preserved_keyed_channels": 156,
+     "provenance": "malformed static channel omission; native bind pose"},
+)
+ANIMATION_COMPARISONS = ("native_resource_policy_equal", "native_cache_equal", "native_preserved_channels_equal",
+                        "native_restored_channels_equal", "native_omitted_channels_empty")
 
 
 def require(condition, message):
@@ -273,6 +292,7 @@ def _snapshots(observed):
 
 def _world_and_actions(report, seed):
     observed = mapping(report.get("observations"), "Native observations")
+    _native_animation_cache(observed)
     _initial_hud(observed)
     world = mapping(observed.get("world"), "Native world")
     for key, value in {"seed": seed, "country_count": 1, "country_size": COUNTRY_SIZE,
@@ -326,6 +346,38 @@ def _world_and_actions(report, seed):
             "Controlled funding must start at the original onboarding balance")
     _waystones(report, observed, facilities, snapshot)
     return observed
+
+
+def _native_animation_cache(observed):
+    cache = mapping(observed.get("native_animation_cache"), "Actual native animation cache")
+    fields = {"schema", "method", "sololeveling_version", "geckolib_version", "resources", "control",
+              "fixture_cache_writes", "fixture_resource_writes", "combat_visual_acceptance"}
+    require(set(cache) == fields, "Native animation cache has missing or unknown observations")
+    require(type(cache["schema"]) is int and cache["schema"] == 1
+            and cache["method"] == "actual FileLoader contents and existing GeckoLib cache"
+            and cache["sololeveling_version"] == "1.3.3" and cache["geckolib_version"] == "4.9.5",
+            "Native animation loader or original owner identity is missing")
+    for key in ("fixture_cache_writes", "fixture_resource_writes"):
+        integer(cache[key], 0, 0, "Read-only animation observation " + key)
+    require(cache["combat_visual_acceptance"] == "not_claimed", "A cache observation cannot claim creature combat or visual acceptance")
+    targets = cache["resources"]
+    require(type(targets) is list and len(targets) == 2, "Both original repaired animation resources are mandatory")
+    for row, expected in zip(targets, ANIMATION_RESOURCES):
+        row = mapping(row, "Native animation resource")
+        require(set(row) == set(expected) | {"cached_sequence_names"} | set(ANIMATION_COMPARISONS),
+                "Native animation resource has missing or unknown observations")
+        for key, value in expected.items():
+            require(type(row[key]) is type(value) and row[key] == value, "Original native animation contract changed: " + key)
+        require(row["cached_sequence_names"] == expected["source_sequence_names"],
+                "Native cache does not contain every original sequence exactly once")
+        for key in ANIMATION_COMPARISONS:
+            require(row[key] is True, "Native animation track or cache comparison failed: " + key)
+    control = mapping(cache["control"], "Original native animation control")
+    require(control == {"id": ANIMATION_DONOR, "source_sha256": ANIMATION_DONOR_SHA, "loaded_sha256": ANIMATION_DONOR_SHA,
+                        "cached_sequence_names": [name for name in ANIMATION_RESOURCES[0]["source_sequence_names"] if name != "flyattack"],
+                        "native_cache_equal": True, "resource_unchanged": True}
+            and control["native_cache_equal"] is True and control["resource_unchanged"] is True,
+            "The unrelated authored donor must remain unchanged in the actual native loader and cache")
 
 
 def _initial_hud(observed):

@@ -203,6 +203,10 @@ public final class RenderedAlpha1SettlementSmoke {
 
     private void schedule() {
         waitFor("title ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
+        action("verify actual native animation resources and cache",()->{
+            try { observed.put("native_animation_cache",Alpha1AnimationCacheObservation.observe(mc.getResourceManager())); }
+            catch (java.io.IOException error) { throw new IllegalStateException("Cannot observe original native animation resources",error); }
+        });
         action("open normal survival creation",()->{
             check(Alpha1Profile.enabled(),"The production Alpha profile is required");
             mc.options.pauseOnLostFocus=false;mc.options.guiScale().set(2);mc.options.renderDistance().set(8);

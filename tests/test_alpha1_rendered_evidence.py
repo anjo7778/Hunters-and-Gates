@@ -79,6 +79,19 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             reader.SHOP: ("SHOP", [140, 65, 100]), reader.WORKSHOP: ("WORKSHOP", [160, 65, 100]),
         }
         observations = {
+            "native_animation_cache": {
+                "schema": 1, "method": "actual FileLoader contents and existing GeckoLib cache",
+                "sololeveling_version": "1.3.3", "geckolib_version": "4.9.5",
+                "resources": [{**deepcopy(row),
+                               "cached_sequence_names": row["source_sequence_names"][:],
+                               **{key: True for key in reader.ANIMATION_COMPARISONS}}
+                              for row in reader.ANIMATION_RESOURCES],
+                "control": {"id": reader.ANIMATION_DONOR, "source_sha256": reader.ANIMATION_DONOR_SHA,
+                            "loaded_sha256": reader.ANIMATION_DONOR_SHA,
+                            "cached_sequence_names": [name for name in reader.ANIMATION_RESOURCES[0]["source_sequence_names"] if name != "flyattack"],
+                            "native_cache_equal": True, "resource_unchanged": True},
+                "fixture_cache_writes": 0, "fixture_resource_writes": 0, "combat_visual_acceptance": "not_claimed",
+            },
             "world": {"seed": 9, "preset": "minecraft:normal", "country_count": 1, "country_size": 1024,
                       "regional_sites": 1, "planned_facilities": 24, "plan_fingerprint": "c" * 64,
                       "spawn": [100, 65, 100], "commands": False},
@@ -260,6 +273,52 @@ class Alpha1RenderedEvidenceTests(unittest.TestCase):
             ("evaluator session", lambda r: r["observations"]["evaluation"].update(session="not-a-uuid")),
             ("evaluator placement", lambda r: r["observations"]["evaluation"].update(station=[100, 65, 100])),
             ("unearned acceptance", lambda r: r["observations"]["evaluation"].update(acceptance="natural passed")),
+        ])
+
+    def test_actual_animation_loader_and_existing_cache_are_mandatory(self):
+        self.reject_changes([
+            ("missing observation", lambda r: r["observations"].pop("native_animation_cache")),
+            ("missing checkpoint", lambda r: r["checks"].remove("verify actual native animation resources and cache")),
+            ("late checkpoint", lambda r: r["checks"].append(r["checks"].pop(0))),
+            ("helper-only substitute", lambda r: r["observations"]["native_animation_cache"].update(method="production helper unit test")),
+            ("wrong GeckoLib", lambda r: r["observations"]["native_animation_cache"].update(geckolib_version="4.9.2")),
+            ("cache injected", lambda r: r["observations"]["native_animation_cache"].update(fixture_cache_writes=1)),
+            ("resource replaced", lambda r: r["observations"]["native_animation_cache"].update(fixture_resource_writes=1)),
+            ("numeric schema", lambda r: r["observations"]["native_animation_cache"].update(schema=True)),
+            ("hidden visual claim", lambda r: r["observations"]["native_animation_cache"].update(combat_visual_acceptance="passed")),
+            ("extra acceptance", lambda r: r["observations"]["native_animation_cache"].update(accepted=True)),
+        ])
+
+    def test_all_twenty_three_native_sequences_and_original_track_provenance_are_required(self):
+        def resource(report, index=0):
+            return report["observations"]["native_animation_cache"]["resources"][index]
+        self.reject_changes([
+            ("partial resource inventory", lambda r: r["observations"]["native_animation_cache"]["resources"].pop()),
+            ("missing native sequence", lambda r: resource(r)["cached_sequence_names"].remove("attack")),
+            ("missing lucid-only flyattack", lambda r: resource(r)["cached_sequence_names"].remove("flyattack")),
+            ("missing necromancer sequence", lambda r: resource(r, 1)["cached_sequence_names"].remove("teleport")),
+            ("duplicate native sequence", lambda r: resource(r)["cached_sequence_names"].append("attack")),
+            ("changed source bytes", lambda r: resource(r).update(source_sha256="d" * 64)),
+            ("changed loader bytes", lambda r: resource(r).update(loaded_sha256="d" * 64)),
+            ("unhooked actual loader", lambda r: resource(r).update(loaded_sha256=resource(r)["source_sha256"])),
+            ("replacement donor story", lambda r: resource(r).update(provenance="guessed native transforms")),
+            ("invented necromancer coordinates", lambda r: resource(r, 1).update(restored_static_channels=9, omitted_static_channels=0)),
+            ("omitted original keyed track", lambda r: resource(r).update(preserved_keyed_channels=214)),
+            ("omitted original static track", lambda r: resource(r).update(preserved_channels=231)),
+            ("numeric comparison", lambda r: resource(r).update(native_cache_equal=1)),
+            ("missing comparison", lambda r: resource(r).pop("native_preserved_channels_equal")),
+        ] + [(key, lambda r, k=key: resource(r).update({k: False})) for key in reader.ANIMATION_COMPARISONS])
+
+    def test_unrelated_authored_donor_is_a_real_unchanged_native_control(self):
+        def control(report):
+            return report["observations"]["native_animation_cache"]["control"]
+        self.reject_changes([
+            ("missing native control", lambda r: r["observations"]["native_animation_cache"].pop("control")),
+            ("modified donor", lambda r: control(r).update(loaded_sha256="d" * 64)),
+            ("invented donor", lambda r: control(r).update(source_sha256="d" * 64)),
+            ("donor cache incomplete", lambda r: control(r)["cached_sequence_names"].pop()),
+            ("donor cache differs", lambda r: control(r).update(native_cache_equal=False)),
+            ("numeric control boolean", lambda r: control(r).update(resource_unchanged=1)),
         ])
 
     def test_first_spawn_requires_complete_untouched_native_hud_timing(self):

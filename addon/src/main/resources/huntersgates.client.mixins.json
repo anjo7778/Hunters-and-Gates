@@ -27,7 +27,8 @@
     "NativeSocietyTutorialFontMixin",
     "NativeSocietyWelcomeFontMixin",
     "NativeEquippedLabelMixin",
-    "NativeClassAdvancementSelectionMixin"
+    "NativeClassAdvancementSelectionMixin",
+    "NativeSlrAnimationResourcesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

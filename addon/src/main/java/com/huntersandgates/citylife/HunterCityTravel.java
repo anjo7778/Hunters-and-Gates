@@ -267,7 +267,7 @@ public final class HunterCityTravel {
     }
     /** Preserve the original same-height centering. A construction villager
      * can also finish a retired exact floor node from a native support edge
-     * within its ordinary step height inside that same block. Sweep horizontally
+     * within its ordinary step height at that nearby exact node. Sweep horizontally
      * at the current height, then down at the destination: the combined
      * downward bounding box would include the supporting edge underneath
      * the departing body. Ordinary gravity and collision still move it. */
@@ -277,7 +277,7 @@ public final class HunterCityTravel {
         var box=actor.getBoundingBox();
         if(Math.abs(delta.y)<.01)return level.noCollision(actor,box.expandTowards(delta));
         if(!(actor instanceof net.minecraft.world.entity.npc.Villager)
-                ||delta.y>=0||-delta.y>actor.maxUpStep()||!actor.blockPosition().equals(boarding)
+                ||delta.y>=0||-delta.y>actor.maxUpStep()||actor.distanceToSqr(destination)>1
                 ||!CityLifeService.safeSpawn(level,boarding,actor))return false;
         var horizontal=box.expandTowards(delta.x,0,delta.z);
         var descent=box.move(delta.x,0,delta.z).expandTowards(0,delta.y,0);

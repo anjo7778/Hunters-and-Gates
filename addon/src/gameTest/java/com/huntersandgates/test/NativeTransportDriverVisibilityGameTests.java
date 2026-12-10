@@ -433,12 +433,16 @@ public final class NativeTransportDriverVisibilityGameTests {
             for(long key:chunks){
                 var position=new ChunkPos(key);road.chunks.add(key);level.setChunkForced(position.x,position.z,true);level.getChunk(position.x,position.z);
                 var chunk=RoadFurnitureGameTests.chunk(level,position);
+                // This authored level has no terrain. Supply real bounded ground
+                // below every local basement before invoking the original kernel.
+                int ground=Math.min(64,only.atChunk(position.x,position.z).stream()
+                        .mapToInt(f->f.minimumY()-1).min().orElse(64));
                 for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)
-                    for(int y=64;y<70;y++)chunk.setBlockState(new BlockPos(x,y,z),Blocks.STONE.defaultBlockState(),false);
+                    for(int y=ground;y<70;y++)chunk.setBlockState(new BlockPos(x,y,z),Blocks.STONE.defaultBlockState(),false);
                 com.huntersandgates.transport.roads.RoadConstruction.build(chunk,roads);
                 com.huntersandgates.city.infrastructure.InfrastructureGeneration.build(chunk,only);
                 for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)
-                    if(roads.surface(x,z).isPresent()||destination.footprint().contains(x,z))for(int y=64;y<=Math.max(road.garage.maximumY(),destination.maximumY());y++){
+                    if(roads.surface(x,z).isPresent()||destination.footprint().contains(x,z))for(int y=ground;y<=Math.max(road.garage.maximumY(),destination.maximumY());y++){
                         var at=new BlockPos(x,y,z);level.setBlock(at,chunk.getBlockState(at),2);
                         var source=chunk.getBlockEntity(at);var live=level.getBlockEntity(at);
                         if(source!=null&&live!=null)live.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()),level.registryAccess());

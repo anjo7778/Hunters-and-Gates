@@ -519,6 +519,18 @@ public final class PowerOperations {
         return !(actor instanceof net.solocraft.entity.HunterEntity hunter)||!com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
                 ||com.huntersandgates.society.SocietyPowerAccess.mayAdvance(hunter);
     }
+    public static void refreshClassSkills(ServerPlayer actor){
+        if(actor==null||!actor.server.isSameThread())return;
+        var states=STATES.get(actor);
+        if(states!=null){
+            for(var state:List.copyOf(states))if(expired(actor,state)){states.remove(state);cleanup(actor,state);}
+            if(states.isEmpty())STATES.remove(actor,states);
+        }
+        CONTROLS.entrySet().removeIf(entry->{var control=entry.getValue();if(control.owner==actor&&!valid(entry.getKey(),control)){restore(entry.getKey(),control);return true;}return false;});
+        RETRIBUTIONS.entrySet().removeIf(entry->{var control=entry.getValue();if(control.owner==actor&&!valid(entry.getKey(),control)){restore(entry.getKey(),control);return true;}return false;});
+        var echo=ECHOES.get(actor);if(echo!=null&&!echo.lease.valid(actor))ECHOES.remove(actor,echo);
+        CHARGED_HITS.entrySet().removeIf(entry->entry.getValue().actor()==actor&&!entry.getValue().lease().valid(actor));
+    }
     public static void refreshNpcPolicy(net.minecraft.server.MinecraftServer server){
         for(var entry:List.copyOf(STATES.entrySet())){
             var actor=entry.getKey();var states=entry.getValue();

@@ -80,7 +80,7 @@ public final class HunterClassAccess {
         if (!player.server.isSameThread() || !NativeHunterAccess.isAvailable(player)
                 || !player.isAlive() || player.isRemoved() || player.isSpectator()) return false;
         String current = NativeHunterAccess.hunterClass(player).toString();
-        if (!current.equals(OBSERVED_CLASS.put(player, current))) PowerCombat.clear(player);
+        if (!current.equals(OBSERVED_CLASS.put(player, current))) PowerCombat.refreshClassSkills(player);
         Set<String> allowed = new LinkedHashSet<>();
         for (var ability : skills(player)) allowed.add(ability.name());
         Set<String> retired = new LinkedHashSet<>();
@@ -95,7 +95,7 @@ public final class HunterClassAccess {
         }
         boolean changed = false;
         if (!retired.isEmpty() && archive(player, retired)) {
-            PowerCombat.clear(player);
+            PowerCombat.refreshClassSkills(player);
             for (String name : retired) changed |= NativeHunterAccess.forget(player, name);
         }
         Set<String> offClassRunes=new LinkedHashSet<>();

@@ -149,8 +149,13 @@ public final class MonarchQualificationFixture {
                 String key = MonarchNativeAccess.claimKey(definition).orElseThrow();
                 if (!MonarchNativeAccess.identity(player).filter(identity::equals).isPresent()
                         || !MonarchNativeAccess.holdsClaim(player.server, player.getUUID(), key)
-                        || !JobChangeQuestManager.isFinished(player))
+                        || !(identity.equals("shadow") ? JobChangeQuestManager.isShadowPresentation(player)
+                                : JobChangeQuestManager.isFinished(player)))
                     throw new AssertionError("Actual native selection did not commit the qualified " + identity + " fixture");
+                // Ashborn selection genuinely commits its native identity and
+                // claim, then enters SLR's separate presentation phase. Keep
+                // that real phase: this synthetic combat fixture neither skips
+                // the presentation nor claims a completed quest playthrough.
                 player.setNoGravity(noGravityBefore);
                 state.syncPlayerVariables(player);
             } finally {

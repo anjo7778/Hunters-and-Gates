@@ -485,6 +485,27 @@ public final class PowerCombat {
         if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);List.copyOf(state.fields).forEach(Entity::discard);List.copyOf(state.armaments).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
     }
 
+    /** Revoke only skills the current native class/job no longer admits.
+     * A valid earned-job source keeps its original session, payment and lifetime
+     * when the ordinary class changes. Logout/death/explicit clear still revoke all. */
+    public static void refreshClassSkills(ServerPlayer player) {
+        if(player==null||!player.server.isSameThread())return;
+        com.huntersandgates.platform.extensions.FamilyConstructs.refresh(player);
+        com.huntersandgates.platform.PowerRuntime.refreshClassSkills(player);
+        State state=STATES.get(player);
+        if(state==null)return;
+        List.copyOf(state.constructs).stream().filter(e->!canUseAbility(player,e.abilityId())).forEach(Entity::discard);
+        List.copyOf(state.effects).stream().filter(e->!canUseAbility(player,e.abilityId())).forEach(Entity::discard);
+        List.copyOf(state.formations).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        List.copyOf(state.fields).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        List.copyOf(state.armaments).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        List.copyOf(state.decoys).stream().filter(e->!canUseAbility(player,e.sourceAbility())).forEach(Entity::discard);
+        state.constructs.removeIf(Entity::isRemoved);state.effects.removeIf(Entity::isRemoved);
+        state.formations.removeIf(Entity::isRemoved);state.fields.removeIf(Entity::isRemoved);
+        state.armaments.removeIf(Entity::isRemoved);state.decoys.removeIf(Entity::isRemoved);
+        if(state.mantleUntil>0&&!canUseAbility(player,"lightning_mantle"))clearMantle(player);
+    }
+
     /** Called after a committed world-policy update; retain lower-stage effects from the same family. */
     public static void refreshNpcPolicy(MinecraftServer server) {
         if (server == null || !server.isSameThread()) return;

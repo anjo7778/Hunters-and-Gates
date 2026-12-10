@@ -847,9 +847,26 @@ public final class RenderedClientSmoke {
         screenshot("class_fighter_strike",-1);
 
         serverAction("ordinary Fighter source cleanup restores original combat attributes",p->{
+            // Native class/equipment/combat owners may update their own stats
+            // after the earlier pre-cast sample. Isolate our exact modifier
+            // against the CURRENT native baseline, without changing live
+            // attributes, widening equality or assuming those owners froze.
+            var source=ResourceLocation.fromNamespaceAndPath("huntersgates","super_strength_2");
+            var attack=p.getAttribute(Attributes.ATTACK_DAMAGE);
+            var knockback=p.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+            check(attack.getModifier(source)!=null&&knockback.getModifier(source)!=null,
+                    "The genuinely paid Fighter source is still active before explicit cleanup");
+            var expectedAttack=new net.minecraft.world.entity.ai.attributes.AttributeInstance(Attributes.ATTACK_DAMAGE,ignored->{});
+            var expectedKnockback=new net.minecraft.world.entity.ai.attributes.AttributeInstance(Attributes.KNOCKBACK_RESISTANCE,ignored->{});
+            expectedAttack.replaceFrom(attack);expectedKnockback.replaceFrom(knockback);
+            expectedAttack.removeModifier(source);expectedKnockback.removeModifier(source);
             PowerCombat.clear(p);
-            check(p.getAttributeValue(Attributes.ATTACK_DAMAGE)==fighterBase[0]&&p.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)==fighterBase[1],
-                    "Closing the ordinary Fighter source restores its original combat attributes");clearTargets(p);
+            check(attack.getModifier(source)==null&&knockback.getModifier(source)==null
+                            &&attack.getBaseValue()==expectedAttack.getBaseValue()&&knockback.getBaseValue()==expectedKnockback.getBaseValue()
+                            &&new java.util.HashSet<>(attack.getModifiers()).equals(new java.util.HashSet<>(expectedAttack.getModifiers()))
+                            &&new java.util.HashSet<>(knockback.getModifiers()).equals(new java.util.HashSet<>(expectedKnockback.getModifiers()))
+                            &&attack.getValue()==expectedAttack.getValue()&&knockback.getValue()==expectedKnockback.getValue(),
+                    "Closing the ordinary Fighter source restores its exact current native baseline and preserves every unrelated modifier: attack="+attack.getValue()+" expected="+expectedAttack.getValue()+" knockback="+knockback.getValue()+" expected="+expectedKnockback.getValue());clearTargets(p);
         });
         prepareClassTechniqueGroup(PowerFamily.SPIRIT_ARSENAL);
         castWithCapture("spirit_arsenal",1,PowerConstructEntity.SWORD);

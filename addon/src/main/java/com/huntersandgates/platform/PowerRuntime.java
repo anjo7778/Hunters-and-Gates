@@ -159,11 +159,9 @@ public final class PowerRuntime {
         var spec=lease.step();
         boolean extension=spec.type()==PowerCatalog.Operator.EXTENSION;
         if(extension&&!com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,effect,lease))return false;
-        boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN
-                &&(spec.text("mode","").equals("ash")||MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent());
-        boolean ownedMonarch=MonarchTechniques.requiredIdentity(lease.abilityId()).isPresent();
-        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain&&!ownedMonarch&&!extension
-                &&!com.huntersandgates.tournament.TournamentSuppression.limited(actor))return target.addEffect(effect,actor);
+        // Ordinary class skills need the same exact source ownership as NPC
+        // and advanced-class statuses. A player projectile must not bypass the
+        // reserved lease merely because it has no Monarch or tournament owner.
         String effectId=BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString();
         boolean explicit=effectId.equals(spec.text("effect",""))&&effect.getAmplifier()<=spec.integer("amplifier",0);
         boolean marker=spec.type()==PowerCatalog.Operator.CONTROL&&Set.of("sense","mark").contains(spec.text("mode",""))
@@ -750,6 +748,17 @@ public final class PowerRuntime {
     }
     @SubscribeEvent public static void experience(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setDroppedExperience(0);}
     public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));retireStatuses(actor,null);PowerOperations.clear(actor);}
+    public static void refreshClassSkills(ServerPlayer actor){
+        if(actor==null||!actor.server.isSameThread())return;
+        var states=ACTIVE.get(actor);
+        if(states!=null){
+            for(var state:List.copyOf(states))if(!valid(actor,state,actor.level().getGameTime())){states.remove(state);cleanup(actor,state);}
+            if(states.isEmpty())ACTIVE.remove(actor,states);
+        }
+        for(var status:List.copyOf(STATUSES.getOrDefault(actor,List.of())))
+            if(!status.granting&&(status.retired||!statusLive(actor,status)))settleStatus(actor,status);
+        PowerOperations.refreshClassSkills(actor);
+    }
     public static void refreshNpcPolicy(MinecraftServer server){
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             var actor=entry.getKey();var states=entry.getValue();

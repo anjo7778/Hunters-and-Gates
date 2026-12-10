@@ -185,8 +185,21 @@ public final class HunterClassesGameTests {
             PowerProfiles.ensureAwakening(player);
             var fighter=PowerCatalog.get().abilities().get("super_strength_1");
             helper.assertTrue(NativeHunterAccess.hasLearned(player,fighter.name()),"Fighter learns its class skill");
+            fixture.state().MP=HunterMana.maximum(player);
+            var source=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates","super_strength_2");
+            var buff=PowerCatalog.get().abilities().get("super_strength_2");
+            double mana=HunterMana.current(player);int cost=com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,buff);
+            HunterAbilityRegistry.cast(player,buff.name());
+            helper.assertTrue(player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).getModifier(source)!=null
+                            &&player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).getModifier(source)!=null
+                            &&HunterMana.current(player)==mana-cost
+                            &&net.solocraft.api.AbilityCooldowns.isOnCooldown(player,"huntersgates",buff.id()),
+                    "The old Fighter owns a genuinely paid live source before the native class change");
             helper.assertTrue(HunterClassRegistry.assign(player,HunterClassRegistry.COMBAT_MAGE),"Actual native class change is fixture setup");
             PowerProfiles.ensureAwakening(player);
+            helper.assertTrue(player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).getModifier(source)==null
+                            &&player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).getModifier(source)==null,
+                    "Reconciliation immediately removes both modifiers of the now-invalid paid Fighter source");
             helper.assertTrue(!PowerCombat.canUseAbility(player,fighter.id())&&!NativeHunterAccess.hasLearned(player,fighter.name()),
                     "A stale skill and old class cannot authorize a cast");
             helper.assertTrue(PowerCombat.canUseAbility(player,"fire_1")&&NativeHunterAccess.hasLearned(player,PowerCatalog.get().abilities().get("fire_1").name()),

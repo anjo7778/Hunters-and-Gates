@@ -30,6 +30,10 @@ on:
       - '.github/workflows/phase6-workshop-preflight.yml'
       - '.github/workflows/phase6-workshop-restart.yml'
       - '.github/workflows/legacy-save-migration.yml'
+      - '.github/workflows/shared-progression.yml'
+      - 'tools/run_shared_progression_journey.py'
+      - 'tools/verify_shared_progression_journey.py'
+      - 'tools/adopt_shared_progression.py'
       - 'tools/run_monster_save_migration.py'
       - 'tools/verify_monster_save_migration.py'
       - 'tools/verify_native_street_navigation.py'
@@ -93,6 +97,8 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') && github.head_ref != 'feature/phase4-final-acceptance' }}
 
 jobs:
+  shared-progression:
+    uses: ./.github/workflows/shared-progression.yml
   native-staff:
     uses: ./.github/workflows/wukong-staff-port.yml
 
@@ -514,7 +520,7 @@ jobs:
           retention-days: 7
 
   integration-acceptance:
-    needs: [build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, native-city-smoke, workshop-preflight, workshop-restart, legacy-save-migration, food-economy, currency-economy]
+    needs: [shared-progression, build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, native-city-smoke, workshop-preflight, workshop-restart, legacy-save-migration, food-economy, currency-economy]
     if: ${{ !cancelled() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -547,7 +553,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, legacy-save-migration, food-economy, currency-economy]
+    needs: [shared-progression, build-and-test, client-smoke, npc-locomotion-smoke, city-smoke, modern-smoke, native-staff, legacy-save-migration, food-economy, currency-economy]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

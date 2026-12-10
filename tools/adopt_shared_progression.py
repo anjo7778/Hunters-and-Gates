@@ -17,12 +17,13 @@ import world_backup
 ROOT=Path(__file__).resolve().parents[1]
 MARKER='HG_SHARED_PROGRESSION_ADOPTION '
 
-def native(world,backup,apply,java=None):
+def native(world,backup,apply,java=None,*,gradle_args=()):
     java=java or (Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java') if os.environ.get('JAVA_HOME') else shutil.which('java'))
     if not java: raise world_backup.BackupError('Java 21 is required for the native offline NBT helper')
     command=[str(java),'-cp','gradle/wrapper/gradle-wrapper.jar','org.gradle.wrapper.GradleWrapperMain',
              '--offline','--console=plain','--max-workers=2',':adoptSharedProgression',
              '-PprogressionWorld='+str(Path(world).resolve())]
+    command+=list(gradle_args)
     if backup is not None: command+=['-PprogressionBackup='+str(Path(backup).resolve())]
     if apply: command+=['-PprogressionApply=true']
     result=subprocess.run(command,cwd=ROOT/'addon',capture_output=True,text=True,timeout=900)

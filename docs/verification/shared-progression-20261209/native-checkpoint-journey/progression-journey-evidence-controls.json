@@ -1,0 +1,21 @@
+{
+  "source_head": "2dc81db3ce198167597e9c6c2c6b164774219c3d",
+  "working_diff_sha256": "372b0883e13097378c8df5b888c207f4192cb5ec545a773fc21a2c55d4566cfa",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_shared_progression_journey",
+    "tests.test_shared_progression_client",
+    "tests.test_adopt_shared_progression"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.8910000000032596,
+  "summary": [
+    "Ran 20 tests in 2.204s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\progression-journey-evidence-controls.log"
+}

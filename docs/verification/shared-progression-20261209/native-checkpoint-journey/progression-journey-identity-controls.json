@@ -1,0 +1,20 @@
+{
+  "source_head": "2dc81db3ce198167597e9c6c2c6b164774219c3d",
+  "working_diff_sha256": "2ca97eedc9c1ad3dcb980b505359de1399c8023eda3fd16be56e93194f0a8de4",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_shared_progression_journey",
+    "tests.test_adopt_shared_progression"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.0939999999827705,
+  "summary": [
+    "Ran 12 tests in 0.234s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\progression-journey-identity-controls.log"
+}

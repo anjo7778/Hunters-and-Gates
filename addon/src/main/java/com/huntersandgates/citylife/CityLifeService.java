@@ -160,7 +160,12 @@ public final class CityLifeService {
         var city=state(server);var person=city==null?null:city.civilian(ticket.actor().id());
         if(person==null||!tripId.equals(person.trip))return false;
         if(city.density()==0)return true;
-        var level=server.overworld();Entity actual=level.getEntity(person.id);
+        var level=server.overworld();
+        // This original paid duty retains a physical passenger even outside
+        // player proximity. Its logical estimate cannot independently finish
+        // while the native publisher or boarding walk is still pending.
+        if(municipalTransitDemand(level,person.id,tripId))return false;
+        Entity actual=level.getEntity(person.id);
         Vec3 point=actual!=null?actual.position():person.position!=null?new Vec3(person.position.x()+.5,person.position.y(),person.position.z()+.5):null;
         if(actual==null&&ticket.elapsed()>0)point=com.huntersandgates.transport.service.TransportService.currentRoadPosition(server,tripId).orElse(point);
         if(point==null){var origin=InfrastructureServer.facility(level,ticket.origin()).orElse(null);if(origin==null)return false;point=Vec3.atBottomCenterOf(origin.entrance());}

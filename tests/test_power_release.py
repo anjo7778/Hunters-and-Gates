@@ -180,19 +180,19 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.package(self.root, self.output, SOURCE)
 
-    def test_exact_24_mib_addon_survives_inspection_and_bundle_roundtrip(self):
-        self.jar = make_sized_jar(24 * 1024 * 1024)
-        self.assertEqual(len(self.jar), 24 * 1024 * 1024)
+    def test_exact_21_mib_addon_survives_inspection_and_bundle_roundtrip(self):
+        self.jar = make_sized_jar(21 * 1024 * 1024)
+        self.assertEqual(len(self.jar), 21 * 1024 * 1024)
         release.inspect_jar(self.jar, VERSION)
         (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
         record, jar, checksums = self.packaged()
         self.assertEqual(jar, self.jar)
-        self.assertEqual(record["size"], 24 * 1024 * 1024)
+        self.assertEqual(record["size"], 21 * 1024 * 1024)
         self.assertEqual(record["sha256"], release.digest(self.jar))
         self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
 
-    def test_empty_and_one_byte_over_24_mib_addons_are_rejected(self):
-        for label, data in (("empty", b""), ("one byte over", make_sized_jar(24 * 1024 * 1024 + 1))):
+    def test_empty_and_one_byte_over_21_mib_addons_are_rejected(self):
+        for label, data in (("empty", b""), ("one byte over", make_sized_jar(21 * 1024 * 1024 + 1))):
             with self.subTest(case=label), self.assertRaisesRegex(release.ReleaseError, "Unexpected addon JAR size"):
                 release.inspect_jar(data, VERSION)
 
@@ -205,7 +205,7 @@ class ReleaseTests(unittest.TestCase):
                     payload.write(chunk)
                 payload.write(b"\0")
         data = stream.getvalue()
-        self.assertLess(len(data), 24 * 1024 * 1024)
+        self.assertLess(len(data), 21 * 1024 * 1024)
         with zipfile.ZipFile(io.BytesIO(data)) as jar:
             self.assertGreater(sum(entry.file_size for entry in jar.infolist()), 100 * 1024 * 1024)
         with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):
@@ -213,7 +213,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_archive_still_rejects_more_than_10000_entries(self):
         data = make_jar({f"assets/huntersgates/count/{index}.txt": b"" for index in range(9999)})
-        self.assertLess(len(data), 24 * 1024 * 1024)
+        self.assertLess(len(data), 21 * 1024 * 1024)
         with zipfile.ZipFile(io.BytesIO(data)) as jar:
             self.assertEqual(len(jar.infolist()), 10001)
         with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):

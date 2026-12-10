@@ -46,6 +46,8 @@
       "visible_root_ids": [
         "bone_barrage",
         "gaster_blaster",
+        "monarch_judgment_domain",
+        "monarch_judgment_manifestation",
         "sans_absolute_dominion",
         "sans_absolute_judgment",
         "sans_authority",
@@ -241,6 +243,8 @@
         "registered_root_ids": [
           "bone_barrage",
           "gaster_blaster",
+          "monarch_judgment_domain",
+          "monarch_judgment_manifestation",
           "sans_absolute_dominion",
           "sans_absolute_judgment",
           "sans_authority",
@@ -343,6 +347,8 @@
         "registered_root_ids": [
           "bone_barrage",
           "gaster_blaster",
+          "monarch_judgment_domain",
+          "monarch_judgment_manifestation",
           "sans_absolute_dominion",
           "sans_absolute_judgment",
           "sans_authority",

@@ -107,7 +107,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             field(replacement,"lastRoutineSlot",f.level.getGameTime()/6_000);
             // Declared finite component stock; this never qualifies generated
             // procurement. No item is supplied after the native death.
-            f.stock.setItem(0,new ItemStack(Items.OAK_LOG,12));f.stock.setChanged();
+            f.stock.setItem(0,new ItemStack(Items.OAK_LOG,loaded?24:12));f.stock.setChanged();
             company=f.state.business(f.employer.id());employees=Set.copyOf(company.employees());
             total=f.state.totalGold();treasury=f.state.publicBalance(f.source.countryId());sales=company.totalSales();wages=company.totalWages();
             f.advance();original=f.job();
@@ -122,10 +122,10 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             if(loaded&&f.body.tickCount<=initialNativeTick)return;
             if(loaded){MunicipalPlantOperations.duty(f.level,f.state,f.worker);
                 if(f.job()==original&&original.phase()==MunicipalPlantCustody.Phase.PICKUP&&original.count()==0){
-                    h.assertTrue(count(f.stock,Items.OAK_LOG)==12,"An unconfirmed native pickup cannot remove source stock");return;
+                    h.assertTrue(count(f.stock,Items.OAK_LOG)==24,"An unconfirmed native pickup cannot remove source stock");return;
                 }
                 h.assertTrue(f.job()==original&&original.phase()==MunicipalPlantCustody.Phase.CARRY&&original.count()==8
-                                &&count(f.stock,Items.OAK_LOG)==4,"Only an actual attended native pickup creates the eight-item cargo");}
+                                &&count(f.stock,Items.OAK_LOG)==16,"Only an actual attended native pickup creates the eight-item cargo");}
             h.assertTrue(f.body.hurt(f.level.damageSources().genericKill(),Float.MAX_VALUE)&&!f.body.isAlive()
                             &&f.worker.health()==0&&f.worker.routine()==CityLifeState.Routine.DECEASED,
                     "Ordinary native damage and the registered death owner mark this exact original employee deceased");
@@ -134,7 +134,7 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
             f.advance();var current=f.job();
             if(loaded){
                 h.assertTrue(current==original&&current.worker().equals(f.worker.id())&&current.count()==8
-                                &&current.phase()==MunicipalPlantCustody.Phase.CARRY&&count(f.stock,Items.OAK_LOG)==4,
+                                &&current.phase()==MunicipalPlantCustody.Phase.CARRY&&count(f.stock,Items.OAK_LOG)==16,
                         "A deceased carrier retains its exact conserved cargo; another employee cannot inherit, refund or duplicate it");
             }else{
                 h.assertTrue(current!=null&&current!=original&&current.worker().equals(replacement.id())

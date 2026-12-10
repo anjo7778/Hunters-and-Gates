@@ -320,10 +320,10 @@ public final class NativeTransportDriverVisibilityGameTests {
                 for(int z=destination.footprint().minZ()>>4;z<=destination.footprint().maxZ()>>4;z++)chunks.add(ChunkPos.asLong(x,z));
             var all=new java.util.TreeSet<Long>(road.chunks);all.addAll(chunks);
             helper.assertTrue(all.size()<=64,"The explicit publication scene owns at most64 constructed native chunks");
-            var constructor=com.huntersandgates.city.infrastructure.InfrastructurePlan.class.getDeclaredConstructor(
-                    long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
-            var only=(com.huntersandgates.city.infrastructure.InfrastructurePlan)constructor.newInstance(infrastructure.seed(),
-                    infrastructure.geometryFingerprint(),infrastructure.roadFingerprint(),List.of(destination),List.of(),List.of());
+            // Preserve the complete authoritative municipal group. Its original
+            // kernel still builds only the requested original native chunks;
+            // a singleton v5 endpoint is not a valid infrastructure manifest.
+            var only=infrastructure;
             var active=road.roads.get(level);var accessor=active.getClass().getDeclaredMethod("data");accessor.setAccessible(true);
             var receipt=(com.huntersandgates.transport.roads.RoadConstructionSavedData)accessor.invoke(active);
             for(long key:chunks){
@@ -343,7 +343,11 @@ public final class NativeTransportDriverVisibilityGameTests {
                     receipt.markComplete(position.x,position.z,roads);
                     level.getChunk(position.x,position.z).setData(com.huntersandgates.transport.roads.RoadConstructionServer.CHUNK_PROOF,roads.fingerprint());
                 }
-                if(only.reservesChunk(position.x,position.z))road.society.active.get(level).markComplete(position.x,position.z);
+                if(position.x>=Math.floorDiv(destination.footprint().minX(),16)
+                        &&position.x<=Math.floorDiv(destination.footprint().maxX(),16)
+                        &&position.z>=Math.floorDiv(destination.footprint().minZ(),16)
+                        &&position.z<=Math.floorDiv(destination.footprint().maxZ(),16))
+                    road.society.active.get(level).markComplete(position.x,position.z);
             }
         }
 

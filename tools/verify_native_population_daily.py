@@ -126,7 +126,7 @@ def verify(directory,source,build,built_runtime,final_phase,runtime_directory=No
     for game,day in clocks.values():
         if prior:require(game>=prior[0] and day>=prior[1],'Original native clocks reversed between normal processes')
         prior=game,day
-    states,endpoints=base.owners(directory,phases,final_phase=final_phase)
+    states,endpoints=base.owners(directory,phases,final_phase=final_phase,daily_schedule=True)
     base_phases={key:phases[key] for key in ('fresh','reopen')};base_states={key:states[key] for key in base_phases}
     initial_commutes=base.walks(base_phases,base_states,endpoints)
     legs={}

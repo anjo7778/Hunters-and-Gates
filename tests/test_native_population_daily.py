@@ -98,4 +98,45 @@ class NativePopulationDailyReaderControls(unittest.TestCase):
             stopped['level_dat_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
             with self.assertRaises(ValueError):daily.clock(root,'home',report,stopped)
 
+class DailyOwnerAccountingControls(unittest.TestCase):
+    def fixture(self,phase):
+        from test_native_population import synthetic_fixture
+        source=synthetic_fixture();city=copy.deepcopy(source['cities']['reopen']);report=copy.deepcopy(source['reports']['reopen'])
+        report['phase']=phase;report['fixture']=daily.DAILY_FIXTURE
+        for person in city['civilians']:
+            person['location']=person['home'] if phase=='home' else person['workplace']
+            person['routine']='HOME' if phase=='home' else 'WORKING';person['destination']=''
+            if phase=='nextwork':
+                wage=daily.base.WAGES[person['job']];person['gold']+=wage;person['lastPaidCycle']+=1
+                business=next(b for b in city['businesses'] if b['facility']==person['workplace'])
+                business['cash']-=wage;business['totalWages']+=wage
+        return city,report,source['endpoints']
+    def check(self,phase,city=None):
+        import json
+        original,report,endpoints=self.fixture(phase)
+        return daily.base.city_state(json.dumps(original if city is None else city),report,endpoints,daily_phase=phase)
+    def test_full_home_and_nextwork_owners_retain_exact_original_accounting(self):
+        for phase in ('home','nextwork'):
+            self.assertEqual(1_000_000,self.check(phase)['total'])
+    def test_generic_first_two_reader_remains_strict_about_home_or_second_pay(self):
+        import json
+        for phase in ('home','nextwork'):
+            city,report,endpoints=self.fixture(phase)
+            with self.assertRaises(ValueError):daily.base.city_state(json.dumps(city),report,endpoints)
+    def test_daily_owner_refill_duplicate_pay_or_wrong_arrival_still_fails(self):
+        for phase in ('home','nextwork'):
+            for defect in ('refill','replayed_pay','routine','location','pending','employer'):
+                city,_,_=self.fixture(phase);person=city['civilians'][0]
+                if defect=='refill':person['gold']+=1
+                if defect=='replayed_pay':person['gold']+=daily.base.WAGES[person['job']]
+                if defect=='routine':person['routine']='COMMUTING'
+                if defect=='location':person['location']='unobserved'
+                if defect=='pending':person['destination']=person['workplace']
+                if defect=='employer':city['businesses'][0]['totalWages']+=1
+                with self.subTest(phase=phase,defect=defect),self.assertRaises(ValueError):self.check(phase,city)
+    def test_daily_owner_mode_cannot_be_selected_by_a_foreign_phase_receipt(self):
+        import json
+        city,report,endpoints=self.fixture('home');report['phase']='reopen'
+        with self.assertRaises(ValueError):daily.base.city_state(json.dumps(city),report,endpoints,daily_phase='home')
+
 if __name__=='__main__':unittest.main()

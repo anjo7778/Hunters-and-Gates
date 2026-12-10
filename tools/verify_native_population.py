@@ -693,7 +693,12 @@ def civic_selection(selection, bounds, metadata, endpoints, chunks):
     require(candidates[-1]["outcome"] == "selected", "No original physical civic candidate was selected")
 
 
-def city_state(raw, report, endpoints):
+def city_state(raw, report, endpoints, daily_phase=None):
+    require(daily_phase is None or daily_phase in {'home','nextwork'}
+            and report.get('phase')==daily_phase
+            and report.get('fixture')=='original_native_population_daily_schedule_no_fixture_time_writes',
+            'Unknown or substituted daily owner phase')
+    salary_count=2 if daily_phase=='nextwork' else 1
     require(type(raw) is str and 0 < len(raw.encode("utf-8")) <= 32 * 1024 * 1024, "Missing bounded original CityLife payload")
     city = parse_json(raw)
     fields(city, CITY_FIELDS)
@@ -755,10 +760,17 @@ def city_state(raw, report, endpoints):
             require(integer(person[key], -1), "Invalid original resident cycle")
         require(integer(person["nextTravelTick"]) and integer(person["gold"], 0, 10**15), "Invalid original resident cash/timing")
         paid = person["lastPaidCycle"] >= 0
-        require(person["gold"] == 200 + (WAGES[person["job"]] if paid else 0)
-                and ((paid and person["destination"] == "" and person["location"] == person["workplace"] and person["routine"] == "WORKING")
-                     or (not paid and person["destination"] == person["workplace"] and person["location"] == home["id"] and person["routine"] == "COMMUTING")),
-                "Original wage/commute state includes a refill, offscreen arrival, or unearned salary")
+        if daily_phase:
+            target=home['id'] if daily_phase=='home' else person['workplace']
+            require(paid and person['destination']=='' and person['location']==target
+                    and person['routine']==('HOME' if daily_phase=='home' else 'WORKING')
+                    and person['gold']==200+salary_count*WAGES[person['job']],
+                    'Daily owner lacks its exact home/work arrival and one conserved salary per observed workday')
+        else:
+            require(person["gold"] == 200 + (WAGES[person["job"]] if paid else 0)
+                    and ((paid and person["destination"] == "" and person["location"] == person["workplace"] and person["routine"] == "WORKING")
+                         or (not paid and person["destination"] == person["workplace"] and person["location"] == home["id"] and person["routine"] == "COMMUTING")),
+                    "Original wage/commute state includes a refill, offscreen arrival, or unearned salary")
         jobs.add(person["job"])
     require(jobs == set(WAGES), "Original automatic employment did not retain both civic and engineer jobs")
     stock_cost = 0
@@ -778,9 +790,9 @@ def city_state(raw, report, endpoints):
             cost = 4 * stock["IRON_INGOT"] + stock["STICK"]
         else:
             require(stock == {}, "Civic employer gained an invented stock owner")
-        earned = WAGES[employee[0]["job"]] if employee[0]["lastPaidCycle"] >= 0 else 0
+        earned = salary_count*WAGES[employee[0]["job"]] if employee[0]["lastPaidCycle"] >= 0 else 0
         require(business["totalWages"] == earned and business["cash"] + earned + cost == 5000,
-                "Original employer did not fund its one observed salary from its original account")
+                "Original employer did not fund its exact observed salaries from its original account")
         stock_cost += cost
     require(city["publicFunds"] == [{"country": home["country"], "amount": 989600 + stock_cost}],
             "Original treasury does not conserve both founding grants, employer capital and legacy restock payments")
@@ -790,7 +802,7 @@ def city_state(raw, report, endpoints):
     return {"raw": city, "people": people, "properties": properties, "businesses": businesses, "household": households, "total": total}
 
 
-def owners(directory, phases, final_phase="reopen"):
+def owners(directory, phases, final_phase="reopen", daily_schedule=False):
     require(final_phase in {"reopen", "home", "nextwork"} and final_phase in phases, "Missing actual final population phase")
     result, endpoints = {}, None
     for phase, (report, stopped) in phases.items():
@@ -804,8 +816,9 @@ def owners(directory, phases, final_phase="reopen"):
         society = tag(read_nbt(folder / "hunter_society.dat"), "data", 10)
         raw = tag(tag(society, "huntersgates_society_services", 10), "citylife", 7).decode("utf-8")
         require(raw == stopped["city_json"], "Stopped JSON is not the actual original primary Society CityLife bytes")
-        live = city_state(report.get("city_json"), report, endpoints)
-        saved = city_state(raw, report, endpoints)
+        daily_phase=phase if daily_schedule is True and phase in {'home','nextwork'} else None
+        live = city_state(report.get("city_json"), report, endpoints, daily_phase)
+        saved = city_state(raw, report, endpoints, daily_phase)
         require(type(report.get("initial_capital")) is int and report["initial_capital"] == 1_000_000
                 and type(report.get("total_gold")) is int and report["total_gold"] == live["total"], "Reported original money totals differ from their owners")
         result[phase] = live, saved

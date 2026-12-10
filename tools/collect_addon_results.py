@@ -338,6 +338,7 @@ def collect(root: Path) -> dict:
     for directory, pattern in [
         ("logs", "*.log"), ("crash-reports", "*.txt"),
         ("development-journey-evidence", "*.json"),
+        ("growth-journey-evidence", "*.json"),
         ("world/development-journey-evidence", "*.json"),
         ("work-cargo-recovery-evidence", "*/*.json"),
         ("work-cargo-retry-evidence", "*/*.json"),

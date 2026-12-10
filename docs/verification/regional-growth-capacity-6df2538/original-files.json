@@ -1,0 +1,57 @@
+{
+  "source": "6df2538204afd2b6686492f7e124f3a1d5252932",
+  "files": [
+    {
+      "member": "growth-capacity-focused-01.log",
+      "bytes": 271384,
+      "sha256": "1d14e3545036132fbbabca5e378ff81f5bf7741e07619f8af5862251980b1e3f",
+      "source": "6df2538204afd2b6686492f7e124f3a1d5252932"
+    },
+    {
+      "member": "growth-capacity-source-postexecution-6df2538.json",
+      "bytes": 721455,
+      "sha256": "7ab28b00bec00842369ef0e0632335002f7d8f5834566ad628607efc2d4593be",
+      "source": "6df2538204afd2b6686492f7e124f3a1d5252932"
+    },
+    {
+      "member": "growth-capacity-verified-6df2538.json",
+      "bytes": 2030,
+      "sha256": "891ecc25b3056ce230e280025644b145cffc665dbd23012163bf3a0c096c32ae",
+      "source": "6df2538204afd2b6686492f7e124f3a1d5252932"
+    },
+    {
+      "member": "native-build/gametest-world-windows-growth-capacity-01/gametest-results.xml",
+      "bytes": 302,
+      "sha256": "6a989d4681f4cb7693b677b67ef7518f70e598abe1f5dfdaaf290e04cdd0526a",
+      "source": "6df2538204afd2b6686492f7e124f3a1d5252932"
+    },
+    {
+      "member": "native-build/gametest-world-windows-growth-capacity-01/growth-journey-evidence/automatic-annex-development.json",
+      "bytes": 15245473,
+      "sha256": "2593f1c91f6be6002980e25571606bdc9a4377fcd496609ec9396dbcffd1259c",
+      "source": "6df2538204afd2b6686492f7e124f3a1d5252932"
+    },
+    {
+      "member": "native-build/gametest-world-windows-growth-capacity-01/logs/latest.log",
+      "bytes": 390493,
+      "sha256": "bd6f219251365eb9c27847372a224cb8c2101e38ba1a4519467eb78b5d647f51",
+      "source": "6df2538204afd2b6686492f7e124f3a1d5252932"
+    },
+    {
+      "member": "hosted-city-regressions-focused-01.log",
+      "bytes": 64156,
+      "sha256": "bb2c57046a27c9cdf6546311d3493961c5cf1ac8a0d794aa31b75f6c432a6c0e",
+      "source": "604c7879f8b0a21597f2e7830fd6f6e6ecf62f97"
+    },
+    {
+      "member": "native-build/gametest-world-windows-hosted-city-regressions-01/gametest-results.xml",
+      "bytes": 512,
+      "sha256": "a3704604cfe4b8216e56e5cde0f09f1803f7f39baf86a9b1bfca1a8b23f137a1",
+      "source": "604c7879f8b0a21597f2e7830fd6f6e6ecf62f97"
+    }
+  ],
+  "archive": {
+    "bytes": 1370752,
+    "sha256": "3229eceaa23f58dbf7831c057d8d1053a38a69908f650a6851011c7cddff01f9"
+  }
+}

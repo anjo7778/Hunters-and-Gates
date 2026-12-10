@@ -100,6 +100,22 @@ jobs:
               raise ValueError('Native receipt retention metadata exceeded its fixed bound.')
           (output / 'native-retention.json').write_bytes(encoded)
 
+      - name: Retain original regional growth and walking reports
+        if: always()
+        run: |
+          if test -d addon/build/gametest-world; then
+            python tools/retain_regional_workforce_evidence.py \
+              --directory addon/build/gametest-world --output regional-workforce-originals --source "$GITHUB_SHA"
+          fi
+      - name: Upload original regional native reports separately
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: city-regional-originals-${{ github.sha }}
+          path: regional-workforce-originals/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload bounded client evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

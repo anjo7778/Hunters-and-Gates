@@ -232,6 +232,6 @@ public final class CityWorldProvider implements CityGenerationProvider {
         String identity=prefix+"/lot/"+c.x+"/"+c.z;
         // District identity follows the native ten-chunk platmap, including negative coordinates.
         String district=prefix+"/district/"+Math.floorDiv(c.x,10)+"/"+Math.floorDiv(c.z,10);
-        return Optional.of(new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),planning(level).map(adapter->adapter.streetLevel(level,c,streetLevel)).orElse(streetLevel),nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName())));
+        return Optional.of(new Lot(identity,district,c,nativeLot.lotClass(),nativeLot.interior()==null?"":nativeLot.interior(),streetLevel,nativeLot.isRoad(),nativeLot.subway(),Optional.ofNullable(nativeLot.schematicName())));
     }
 }

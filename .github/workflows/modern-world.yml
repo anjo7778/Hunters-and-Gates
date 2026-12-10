@@ -172,7 +172,8 @@ jobs:
         run: |
           git rev-parse HEAD
           test -z "$(git diff --name-only 9990e5456ee3a2895a1e3e454ae163b3f16ffb70 HEAD -- addon wukong-port-compile tools tests)"
-          test "$(git diff --name-only 9990e5456ee3a2895a1e3e454ae163b3f16ffb70 HEAD)" = ".github/workflows/modern-world.yml"
+          expected_metadata=$(printf '%s\n' '.github/workflows/modern-world.yml' 'docs/modern-city-overhaul/FUNCTIONAL_FINISH_CONTINUATION_20261209.md')
+          test "$(git diff --name-only 9990e5456ee3a2895a1e3e454ae163b3f16ffb70 HEAD)" = "$expected_metadata"
       - name: Compile and resolve the exact journey runtime before its native process budget
         working-directory: addon
         timeout-minutes: 8

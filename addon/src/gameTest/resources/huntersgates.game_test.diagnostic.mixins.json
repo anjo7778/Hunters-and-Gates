@@ -9,7 +9,11 @@
     "NativeGateClearPublicationObservationMixin",
     "NativeGateClearConsumptionObservationMixin",
     "NativeWeaponRollObservationMixin",
-    "NativeStopEvidenceMixin"
+    "NativeStopEvidenceMixin",
+    "ArsenalNativeCastObservationMixin",
+    "ArsenalNativeMessageObservationMixin",
+    "ArsenalEngineObservationMixin",
+    "ArsenalArmamentObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

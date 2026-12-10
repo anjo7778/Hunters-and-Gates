@@ -168,6 +168,7 @@ public final class NativeSocietyDevelopmentTableReturnGameTests {
                             &&InfrastructureGeneration.developmentClear(level,target,steps,PREFIX),
                     "Original table collision and intact-prefix inspection admit the actual zero-cargo return boundary");
             long tick=level.getGameTime();var installed=body.getNavigation().getPath();var position=body.position();
+            queries.put("synchronous_before",queryFrame());
             queries.put("query_tick",tick);queries.put("body",vector(position));queries.put("foot_contact",true);
             queries.put("prefix_clear",true);queries.put("support",Map.of("position",below.toShortString(),"state",level.getBlockState(below).toString()));
             queries.put("shop_entrance",target.entrance().toShortString());queries.put("source_entrance",source.entrance().toShortString());
@@ -190,12 +191,40 @@ public final class NativeSocietyDevelopmentTableReturnGameTests {
             for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)if(dx!=0||dz!=0)
                 paths.add(query("adjacent_original_floor_landing",new BlockPos(body.getBlockX()+dx,target.groundY()+1,body.getBlockZ()+dz)));
             queries.put("native_endpoint_queries",paths);queries.put("native_cached_target_after",String.valueOf(body.getNavigation().getTargetPos()));
+            queries.put("synchronous_after",queryFrame());
+            var invariants=new LinkedHashMap<String,Boolean>();
+            invariants.put("position_unchanged",body.position().equals(position));
+            invariants.put("clock_unchanged",level.getGameTime()==tick);
+            invariants.put("installed_path_unchanged",body.getNavigation().getPath()==installed);
+            invariants.put("prefix",project.cursor()==PREFIX);invariants.put("empty_cargo",cargo()==0);
+            invariants.put("escrow",project.escrow()==escrow);invariants.put("materials",materials().equals(initialMaterials));
+            invariants.put("city_gold",state.totalGold()==money);invariants.put("inflow",state.externalInflow()==inflow);
+            invariants.put("outflow",state.externalOutflow()==outflow);
+            invariants.put("supplier_value",company.cash()+company.totalWages()+stockValue()==supplierValue);
+            invariants.put("no_trip",worker.trip()==null);invariants.put("no_destination",worker.destination().isEmpty());
+            invariants.put("source_location",worker.location().equals(source.id()));
+            queries.put("synchronous_invariants",invariants);
             helper.assertTrue(body.position().equals(position)&&level.getGameTime()==tick&&body.getNavigation().getPath()==installed
                             &&project.cursor()==PREFIX&&cargo()==0&&project.escrow()==escrow&&materials().equals(initialMaterials)
                             &&state.totalGold()==money&&state.externalInflow()==inflow&&state.externalOutflow()==outflow
                             &&company.cash()+company.totalWages()+stockValue()==supplierValue
                             &&worker.trip()==null&&worker.destination().isEmpty()&&worker.location().equals(source.id()),
-                    "Synchronous native queries may update target caching but never install a path, move a body, mutate custody or advance a clock");
+                    "Synchronous native queries may update target caching but never install a path, move a body, mutate custody or advance a clock; operands="+invariants);
+        }
+        private Map<String,Object> queryFrame()throws ReflectiveOperationException{
+            var row=new LinkedHashMap<String,Object>();
+            row.put("game_tick",level.getGameTime());row.put("body_position",vector(body.position()));
+            row.put("installed_path",path(body.getNavigation().getPath()));
+            row.put("cursor",project.cursor());row.put("cargo",cargo());row.put("escrow",project.escrow());
+            row.put("materials",materials());row.put("city_gold",state.totalGold());
+            row.put("inflow",state.externalInflow());row.put("outflow",state.externalOutflow());
+            row.put("supplier_cash",company.cash());row.put("supplier_wages",company.totalWages());
+            row.put("supplier_stock_value",stockValue());row.put("supplier_total_value",company.cash()+company.totalWages()+stockValue());
+            row.put("worker_trip",String.valueOf(worker.trip()));row.put("worker_destination",worker.destination());
+            row.put("worker_location",worker.location());row.put("source",source.id());
+            row.put("expected",Map.of("cursor",PREFIX,"cargo",0,"escrow",escrow,"materials",initialMaterials,
+                    "city_gold",money,"inflow",inflow,"outflow",outflow,"supplier_total_value",supplierValue));
+            return row;
         }
         private Map<String,Object> query(String purpose,BlockPos endpoint)throws Exception{
             var row=new LinkedHashMap<String,Object>();row.put("purpose",purpose);row.put("endpoint",endpoint.toShortString());

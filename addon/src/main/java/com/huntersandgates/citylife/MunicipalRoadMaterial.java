@@ -60,6 +60,41 @@ public final class MunicipalRoadMaterial {
             inventory.setItem(slot,actual.split(Math.min(actual.getCount(),actual.getMaxStackSize())));
         inventory.setChanged();return actual.isEmpty();
     }
+    /** Return unused actual recovered stacks at the original attended source.
+     * The same stack moves from native inventory to a real empty native slot;
+     * only its exact completed job marker is stripped after that native join. */
+    public static boolean returnTo(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.world.level.block.entity.BarrelBlockEntity source,
+            net.minecraft.world.entity.npc.Villager body,Owner owner,java.util.function.BooleanSupplier authorized){
+        if(!level.getServer().isSameThread()||source==null||body==null||authorized==null||source.isRemoved()
+                ||source.getLevel()!=level||body.level()!=level||!body.isAlive()||body.isRemoved()||body.isPassenger()
+                ||level.getEntity(body.getUUID())!=body)return false;
+        var position=source.getBlockPos();
+        if(level.getChunkSource().getChunkNow(position.getX()>>4,position.getZ()>>4)==null
+                ||level.getBlockEntity(position)!=source||body.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(position))>36
+                ||!CityRepairCrew.loadedBetween(level,body.blockPosition(),position)||!authorized.getAsBoolean())return false;
+        var hit=level.clip(new net.minecraft.world.level.ClipContext(body.getEyePosition(),net.minecraft.world.phys.Vec3.atCenterOf(position),
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,body));
+        if(hit.getType()!=net.minecraft.world.phys.HitResult.Type.MISS&&!hit.getBlockPos().equals(position))return false;
+        var inventory=body.getInventory();int needed=0,empty=0;
+        for(int slot=0;slot<inventory.getContainerSize();slot++)if(ownership(inventory.getItem(slot)).filter(owner::equals).isPresent())needed++;
+        for(int slot=0;slot<source.getContainerSize();slot++)if(source.getItem(slot).isEmpty())empty++;
+        if(empty<needed)return false;
+        for(int slot=0;slot<inventory.getContainerSize();slot++){
+            if(ownership(inventory.getItem(slot)).filter(owner::equals).isEmpty())continue;
+            int target=-1;for(int index=0;index<source.getContainerSize();index++)if(source.getItem(index).isEmpty()){target=index;break;}
+            if(target<0||!authorized.getAsBoolean())return false;
+            var actual=inventory.removeItemNoUpdate(slot);
+            try{source.setItem(target,actual);}
+            catch(RuntimeException failure){com.mojang.logging.LogUtils.getLogger().debug("Native recovered road material return needs inspection",failure);}
+            finally{source.setChanged();inventory.setChanged();}
+            if(source.isRemoved()||level.getBlockEntity(position)!=source||source.getItem(target)!=actual
+                    ||!inventory.getItem(slot).isEmpty()||ownership(actual).filter(owner::equals).isEmpty())return false;
+            actual.remove(DataComponents.CUSTOM_DATA);
+        }
+        return true;
+    }
+
     /** Reserve only the exact job's native material before a world write.
      * An unavailable quantity leaves every slot unchanged. The caller owns
      * successful output until actual placement or an actual native return. */

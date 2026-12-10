@@ -62,7 +62,9 @@ final class CityRepairCrew {
         if(job.complete())return false;
         var f=InfrastructureServer.facility(level,job.facility).orElse(null);var p=state.property(job.facility);
         if(MunicipalRoadRepair.work(job))return MunicipalRoadRepair.valid(level,state,job)&&MunicipalRoadRepair.required(level,state,job)!=null
-                &&p!=null&&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
+                &&p!=null&&(job.roadAccess!=null&&job.roadAccess.placed||state.publicBalance(p.country)>=1)
+                &&employer(level,state,p,company)&&(job.roadAccess!=null&&job.roadAccess.placed||company.cash<CityLifeState.MAX_MONEY)&&eligible(state,worker,company)
+                &&(job.roadAccess==null||job.roadAccess.carrier==null||worker.id.equals(job.roadAccess.carrier))
                 &&(worker.trip==null||job.facility.equals(worker.destination)||job.repairCargo==null&&worker.workplace.equals(worker.destination));
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&(!job.supportState()||f.municipalStructuralRepairPilot())
@@ -95,6 +97,7 @@ final class CityRepairCrew {
         if(worker==null){
             if(job.repairCargo!=null)return null;
             worker=company.employees.stream().map(state::civilian)
+                    .filter(c->c!=null&&(job.roadAccess==null||job.roadAccess.carrier==null||c.id.equals(job.roadAccess.carrier)))
                     .filter(c->eligible(state,c,company)&&c.trip==null&&c.destination.isEmpty()
                             &&c.routine==Routine.WORKING&&(company.facility.equals(c.location)
                                 ||MunicipalBucketReturn.pending(job)&&job.facility.equals(c.location))&&assigned(state,c)==null
@@ -127,6 +130,7 @@ final class CityRepairCrew {
         if(job.writing)return true;
         var company=state.business(person.workplace);
         if(!valid(level,state,job,person,company)){release(level,state,job);return CityRepairProcurement.recoveryDuty(level,state,person);}
+        if(MunicipalRoadWork.duty(level,state,job,person))return true;
         if(CityRepairProcurement.duty(level,state,job,person))return true;
         var server=level.getServer();
         if(person.trip!=null)CityLifeService.updateTrip(server,state,person);
@@ -160,6 +164,8 @@ final class CityRepairCrew {
         var job=assigned(state,worker);
         if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,worker)!=null;
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
+        if(validJob&&job.roadAccess!=null&&(job.roadAccess.tool==null||job.roadAccess.backfilled()))
+            return MunicipalRoadWork.navigate(level,state,job,worker,body);
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
         if(supply!=null){
             if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);

@@ -43,8 +43,11 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
     public static void restoredNativeTaxiCarriesItsOriginalHunterAfterAnExpiredPriorGenerationStall(GameTestHelper h)throws Exception{run(h,false);}
     @GameTest(template="empty",batch="huntersgates_native_restored_hunter_income",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+STEP_TICKS+1)
     public static void restoredNativeTaxiPreservesExactOriginalAccountsAcrossRealNativeMarketIncome(GameTestHelper h)throws Exception{run(h,true);}
-    private static void run(GameTestHelper h,boolean nativeIncomeStimulus)throws Exception{
-        var run=new Restored(h,nativeIncomeStimulus);
+    @GameTest(template="empty",batch="huntersgates_native_hunter_seat_ownership",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+STEP_TICKS+1)
+    public static void nativeHunterTaxiRejectsUnassignedMobPickupBeforeItsExactPaidPassengerTravels(GameTestHelper h)throws Exception{run(h,false,true);}
+    private static void run(GameTestHelper h,boolean nativeIncomeStimulus)throws Exception{run(h,nativeIncomeStimulus,false);}
+    private static void run(GameTestHelper h,boolean nativeIncomeStimulus,boolean seatFaults)throws Exception{
+        var run=new Restored(h,nativeIncomeStimulus,seatFaults);
         NativeFixtureReadiness.run(h,"restored_native_hunter_taxi",
                 ()->NativeFixtureReadiness.ready(run.j.level,run.j.chunks,run.j.source.groundY()+1)
                         &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.j.level.getServer())
@@ -57,13 +60,13 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
         final List<Map<String,Object>> first=new ArrayList<>(),milestones=new ArrayList<>();
         final ArrayDeque<Map<String,Object>> tail=new ArrayDeque<>();final List<Runnable> cleanup=new ArrayList<>();
         SocietyHunterProfile profile;HunterEntity hunter;Entity gate;AutomobileEntity auto;Trip ticket;
-        final boolean nativeIncomeStimulus;NativeSocietyPaidHunterIncomeObservation income;
+        final boolean nativeIncomeStimulus,seatFaults;int deniedUnassignedMounts;NativeSocietyPaidHunterIncomeObservation income;
         UUID guildId,viewId,vehicleId,entityId;String declaredNative="";
         Vec3 initial,previous;long started=-1,previousTick,arrived=-1,walletBefore,pool,cityGold,inflow,outflow,settledBaseline;
         double travelled,largestStep;int movingTicks,restoredStuck=-1;boolean progressed,passed,closed;
 
-        Restored(GameTestHelper h,boolean nativeIncomeStimulus)throws Exception{
-            this.nativeIncomeStimulus=nativeIncomeStimulus;this.h=h;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-restored-generation-fixture.json");
+        Restored(GameTestHelper h,boolean nativeIncomeStimulus,boolean seatFaults)throws Exception{
+            this.seatFaults=seatFaults;this.nativeIncomeStimulus=nativeIncomeStimulus;this.h=h;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,true,"road-restored-generation-fixture.json");
             cleanup.add(j::close);transport=TransportService.state(j.level.getServer());
         }
 
@@ -144,6 +147,33 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
                     "The actual original begin path restores and publishes the next generation of this exact stored taxi");
             cleanup.add(()->{Entity current=level.getEntity(entityId);if(current instanceof AutomobileEntity car&&!car.isRemoved())car.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);});
             restoredStuck=auto.getPersistentData().getInt("huntersgates_stuck");
+            if(seatFaults){
+                ticket=transport.trip(ticket.id());
+                var unknown=(HunterEntity)SololevelingModEntities.HUNTER.get().create(level);
+                h.assertTrue(unknown!=null,"The native Hunter factory supplies the declared unrelated pickup body");
+                unknown.setPos(initial.add(0,0,3));cleanup.add(unknown::discard);
+                h.assertTrue(level.addFreshEntity(unknown)&&level.getEntity(unknown.getUUID())==unknown
+                        &&!unknown.isNoAi()&&!unknown.isNoGravity(),"The unrelated original native body retains ordinary physics and AI");
+                unknown.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,ticket.id());
+                var pose=unknown.position();
+                for(int attempt=0;attempt<65;attempt++){
+                    h.assertTrue(!unknown.startRiding(auto)&&!unknown.isPassenger()&&!auto.getPassengers().contains(unknown)
+                            &&unknown.position().equals(pose),"A forged trip marker cannot give an unrelated Hunter this finite original taxi seat");
+                    deniedUnassignedMounts++;
+                }
+                boolean had=hunter.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG);
+                UUID marker=had?hunter.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG):null;
+                try{
+                    hunter.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,UUID.randomUUID());
+                    h.assertTrue(!hunter.startRiding(auto)&&!hunter.isPassenger(),"Even the original paid rider needs its exact current native trip marker");
+                }finally{
+                    if(had)hunter.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,marker);
+                    else hunter.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
+                    unknown.discard();
+                }
+                h.assertTrue(auto.getPassengers().isEmpty()&&transport.trip(ticket.id()).equals(ticket)
+                        &&profile.marketGold==walletBefore-ticket.paid(),"Denied native pickups alter no paid assignment, vehicle seat or original wallet");
+            }
             h.assertTrue(TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket.id(),auto)
                             &&level.getEntity(viewId)==hunter&&hunter.getVehicle()==auto&&auto.getPassengers().contains(hunter)
                             &&!TransportHunterBridge.mayAdvanceOffscreen(server,ticket.id()),
@@ -227,12 +257,13 @@ public final class NativeSocietyRoadRestoredGenerationGameTests {
                 capture(passed?"passed_before_cleanup":"failed_before_cleanup");var report=new LinkedHashMap<String,Object>();
                 report.put("passed",passed);report.put("scope","Declared native stored taxi generation1 with STUCK1001; actual original paid Hunter assignment, restoration, native boarding, driving and arrival. Prior elapsed stall and a separate process restart are not claimed.");
                 report.put("step_tick_limit",STEP_TICKS);report.put("declared_prior_stuck",DECLARED_STUCK);report.put("declared_native_checkpoint",declaredNative);
+                report.put("denied_unassigned_mounts",deniedUnassignedMounts);report.put("seat_fault_control",seatFaults);
                 report.put("original_restored_stuck",restoredStuck);report.put("vehicle_id",vehicleId);report.put("native_entity_id",entityId);report.put("hunter_view_id",viewId);
                 report.put("route_distance",j.path.distance());report.put("started",started);report.put("arrived",arrived);report.put("travelled",travelled);
                 report.put("largest_vehicle_step",largestStep);report.put("moving_ticks",movingTicks);report.put("passed_four_metre_milestone",progressed);
                 report.put("first",first);report.put("tail",tail);report.put("milestones",milestones);report.put("diagnostic",diagnostic());
                 var folder=Path.of("native-arrival-evidence");Files.createDirectories(folder);
-                Files.writeString(folder.resolve(nativeIncomeStimulus?"restored-hunter-taxi-native-income.json":"restored-hunter-taxi-generation.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+                Files.writeString(folder.resolve(seatFaults?"hunter-taxi-seat-ownership.json":nativeIncomeStimulus?"restored-hunter-taxi-native-income.json":"restored-hunter-taxi-generation.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception problem){if(passed)error=new IllegalStateException("Successful restored native travel requires its receipt",problem);}
             for(int i=cleanup.size()-1;i>=0;i--)try{cleanup.get(i).run();}catch(RuntimeException failure){if(error==null)error=failure;else error.addSuppressed(failure);}
             if(error!=null)throw error;

@@ -20,6 +20,12 @@ public final class MunicipalRoadAccessPlan {
                     ||excavation.isEmpty()||excavation.size()>MAX_CELLS||new HashSet<>(excavation).size()!=excavation.size()
                     ||excavation.contains(permit.position()))throw new IllegalArgumentException("Invalid bounded road access geometry");
         }
+        public String fingerprint(){
+            String canonical="municipal-road-stair-v1\n"+permit+"\n"+direction+"\n"+floors+"\n"+excavation;
+            try{return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(canonical.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}
+            catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+        }
         public BlockPos entry(){return floors.getFirst().above();}
         public BlockPos workStance(){return floors.getLast().above();}
         public List<BlockPos> backfill(){var reversed=new ArrayList<>(excavation);Collections.reverse(reversed);return List.copyOf(reversed);}

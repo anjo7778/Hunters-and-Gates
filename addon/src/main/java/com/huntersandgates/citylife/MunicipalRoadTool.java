@@ -94,6 +94,36 @@ public final class MunicipalRoadTool {
         }
         return Optional.of(lease);
     }
+    /** Return the same worn native stack, after real attendance at its source.
+     * Clearing equipment precedes native container callbacks; an uncertain
+     * callback keeps the lease for inspection rather than issuing a refund. */
+    public static boolean returnTo(ServerLevel level,BarrelBlockEntity source,Villager worker,
+            Lease lease,BooleanSupplier authorized){
+        if(!level.getServer().isSameThread()||source==null||worker==null||lease==null||authorized==null
+                ||source.isRemoved()||source.getLevel()!=level||!worker.isAlive()||worker.isRemoved()||worker.isPassenger()
+                ||worker.level()!=level||level.getEntity(worker.getUUID())!=worker
+                ||ownership(worker.getMainHandItem()).filter(lease::equals).isEmpty())return false;
+        var pos=source.getBlockPos();
+        if(level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null||level.getBlockEntity(pos)!=source
+                ||worker.distanceToSqr(Vec3.atCenterOf(pos))>36||!CityRepairCrew.loadedBetween(level,worker.blockPosition(),pos)
+                ||!authorized.getAsBoolean())return false;
+        var hit=level.clip(new ClipContext(worker.getEyePosition(),Vec3.atCenterOf(pos),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,worker));
+        if(hit.getType()!=HitResult.Type.MISS&&!hit.getBlockPos().equals(pos))return false;
+        int slot=-1;for(int index=0;index<source.getContainerSize();index++)if(source.getItem(index).isEmpty()){slot=index;break;}
+        if(slot<0)return false;
+        var actual=worker.getMainHandItem();
+        try{worker.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);}
+        catch(RuntimeException failure){com.mojang.logging.LogUtils.getLogger().debug("Native municipal tool removal needs inspection",failure);}
+        if(ownership(worker.getMainHandItem()).filter(lease::equals).isPresent())return false;
+        worker.setDropChance(EquipmentSlot.MAINHAND,Float.intBitsToFloat(lease.dropChanceBits()));
+        try{source.setItem(slot,actual);}
+        catch(RuntimeException failure){com.mojang.logging.LogUtils.getLogger().debug("Native municipal tool return needs inspection",failure);}
+        finally{source.setChanged();}
+        if(source.isRemoved()||level.getBlockEntity(pos)!=source||source.getItem(slot)!=actual
+                ||!worker.getMainHandItem().isEmpty()||ownership(actual).filter(lease::equals).isEmpty())return false;
+        return release(actual,lease);
+    }
+
     /** Native durability, including actual breakage; no clock or mining
      * progress is granted here. Only the original equipped lease is worn. */
     public static boolean wear(ServerLevel level,Villager worker,Lease lease){

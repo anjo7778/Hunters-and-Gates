@@ -26,7 +26,10 @@ final class MunicipalRoadAccessPlanTest {
             var plans=MunicipalRoadAccessPlan.candidates(permit,infrastructure,roads);
             assertEquals(plans,MunicipalRoadAccessPlan.candidates(permit,infrastructure,roads));
             for(var plan:plans){
-                assertEquals(permit,plan.permit());assertEquals(permit.channel().depth(),plan.floors().size());
+                assertEquals(permit,plan.permit());
+                assertTrue(plan.fingerprint().matches("[a-f0-9]{64}"));
+                assertEquals(plan.fingerprint(),new MunicipalRoadAccessPlan.Plan(permit,plan.direction(),plan.floors(),plan.excavation()).fingerprint());
+                for(var other:plans)if(!other.direction().equals(plan.direction()))assertNotEquals(plan.fingerprint(),other.fingerprint());assertEquals(permit.channel().depth(),plan.floors().size());
                 assertTrue(plan.excavation().size()<=MunicipalRoadAccessPlan.MAX_CELLS);assertFalse(plan.excavation().contains(permit.position()));
                 assertEquals(plan.floors().getFirst().above(),plan.entry());assertEquals(plan.floors().getLast().above(),plan.workStance());
                 var actual=new ArrayList<>(plan.excavation());Collections.reverse(actual);assertEquals(actual,plan.backfill());

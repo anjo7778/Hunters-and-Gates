@@ -256,6 +256,50 @@ public final class NativeMunicipalConduitGameTests {
             }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
         },false,true,1);h.succeed();
     }
+    @GameTest(template="empty",batch="huntersgates_municipal_native_access_snapshot",timeoutTicks=600)
+    public static void nativeRoadAccessSnapshotsActualCoverAndRejectsChangedSavedGeometry(GameTestHelper h)throws Exception{
+        physicalOperation(h,false,snapshot->{
+            try{
+                var level=snapshot.owner().level;var state=snapshot.owner().state;
+                var infrastructure=InfrastructureServer.planFor(level).orElseThrow();
+                var layout=MunicipalDistributionServer.layoutFor(level,snapshot.clinic()).orElseThrow();
+                // This new declared component authors the original road cover
+                // with the original native writers before taking any snapshot.
+                // It does not qualify natural generation or a worker journey.
+                for(long key:snapshot.chunks()){
+                    var chunk=level.getChunkSource().getChunkNow((int)(key>>32),(int)key);
+                    RoadConstruction.build(chunk,snapshot.roadPlan());MunicipalConduitConstruction.build(chunk,layout.geometry());
+                }
+                var type=Class.forName("com.huntersandgates.citylife.MunicipalRoadAccess");
+                var capture=type.getDeclaredMethod("capture",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,MunicipalRoadWorkAuthority.Permit.class);capture.setAccessible(true);
+                var query=MunicipalDistributionServer.class.getDeclaredMethod("roadWorkPermit",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,BlockPos.class);query.setAccessible(true);
+                MunicipalRoadWorkAuthority.Permit permit=null;Object access=null;
+                search:for(var fragment:layout.fragments())for(var cell:fragment.cells()){
+                    @SuppressWarnings("unchecked") var found=(java.util.Optional<MunicipalRoadWorkAuthority.Permit>)query.invoke(null,level,state,cell.position());
+                    if(found.isEmpty())continue;var retained=capture.invoke(null,level,state,found.get());
+                    if(retained!=null){permit=found.get();access=retained;break search;}
+                }
+                h.assertTrue(permit!=null&&access!=null,"Actual original loaded road columns admit a bounded native pre-damage cover snapshot");
+                var siteMethod=type.getDeclaredMethod("site",MunicipalRoadWorkAuthority.Permit.class);siteMethod.setAccessible(true);
+                var record=type.getDeclaredMethod("record",BlockPos.class,net.minecraft.world.level.block.state.BlockState.class);record.setAccessible(true);
+                var site=(CityLifeState.ConduitRepairSite)siteMethod.invoke(null,permit);
+                var block=(CityLifeState.RepairBlock)record.invoke(null,permit.position(),level.getBlockState(permit.position()));
+                var constructor=CityLifeState.RepairJob.class.getDeclaredConstructor(java.util.UUID.class,String.class,java.util.List.class,long.class,CityLifeState.RepairWork.class,CityLifeState.ConduitRepairSite.class);constructor.setAccessible(true);
+                var job=(CityLifeState.RepairJob)constructor.newInstance(java.util.UUID.randomUUID(),permit.source(),java.util.List.of(block),3L,CityLifeState.RepairWork.ROAD_CONDUIT_RESTORE,site);
+                var field=CityLifeState.RepairJob.class.getDeclaredField("roadAccess");field.setAccessible(true);field.set(job,access);
+                var jobs=CityLifeState.class.getDeclaredField("repairs");jobs.setAccessible(true);
+                @SuppressWarnings("unchecked") var originals=(java.util.Map<java.util.UUID,CityLifeState.RepairJob>)jobs.get(state);originals.put(job.id(),job);
+                String saved=CityLifeCodec.encode(state);var loaded=CityLifeCodec.decode(saved);var cold=loaded.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
+                var geometry=type.getDeclaredMethod("geometry",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,CityLifeState.RepairJob.class);geometry.setAccessible(true);
+                h.assertTrue(geometry.invoke(null,level,loaded,cold)!=null&&saved.equals(CityLifeCodec.encode(loaded)),"The exact saved cover and geometry rebind without creating native material or a tool");
+                var json=com.google.gson.JsonParser.parseString(saved).getAsJsonObject();
+                for(var value:json.getAsJsonArray("repairs"))if(value.getAsJsonObject().get("id").getAsString().equals(job.id().toString()))
+                    value.getAsJsonObject().getAsJsonObject("roadAccess").addProperty("plan","f".repeat(64));
+                var changed=CityLifeCodec.decode(json.toString());var foreign=changed.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
+                h.assertTrue(geometry.invoke(null,level,changed,foreign)==null,"A well-formed foreign saved access digest grants no excavation authority");
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+        },false,true,1);h.succeed();
+    }
     @GameTest(template="empty",batch="huntersgates_municipal_physical_item_repair",timeoutTicks=600)
     public static void nativePhysicalConduitRepairConsumesOnlyItsOriginalNativeDrop(GameTestHelper h)throws Exception{
         var snapshot=physicalOperation(h,false,null,true);var actor=TestHunters.unawakened(h);boolean[] closed={false};var ownForced=new HashSet<Long>();

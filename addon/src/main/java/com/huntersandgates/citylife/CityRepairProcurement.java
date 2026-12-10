@@ -164,7 +164,7 @@ final class CityRepairProcurement {
         state.publicFunds.put(d.facility().countryId(),state.publicBalance(d.facility().countryId())-price);
         company.cash+=price;company.totalSales+=price;job.repairCargo=null;changed(level,state);return true;
     }
-    private static boolean returnCargo(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,InfrastructurePlan.Facility source){
+    static boolean returnCargo(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,InfrastructurePlan.Facility source){
         var cargo=job.repairCargo;
         if(cargo==null||!cargo.carrier().equals(worker.id)||!source.id().equals(cargo.supplier())||!atLocker(level,worker,source))return false;
         if(MunicipalBucketReturn.pending(job))return MunicipalBucketReturn.deposit(level,state,job,worker,source);

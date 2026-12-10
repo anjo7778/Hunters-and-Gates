@@ -104,6 +104,9 @@ public final class MunicipalDistributionServer {
         }
         return Optional.empty();
     }
+    static Optional<RoadConstructionPlan> roadPlanFor(ServerLevel level,CityLifeState state){
+        var active=bound(level,state);return active==null?Optional.empty():Optional.of(active.roads);
+    }
     static boolean matchesRoadWorksite(ServerLevel level,CityLifeState state,CityLifeState.ConduitRepairSite site){
         var active=bound(level,state);
         if(active==null||active.countries==null||site==null||!active.countries.countries().contains(site.country()))return false;

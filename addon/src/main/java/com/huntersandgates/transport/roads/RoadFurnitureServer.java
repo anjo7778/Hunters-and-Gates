@@ -256,7 +256,15 @@ public final class RoadFurnitureServer {
     /** A pedestrian already crossing keeps moving through the clearance phase.
      * The all-red interval after WALK gives a complete lane-width crossing time. */
     public static boolean mayCross(ServerLevel level, Vec3 from, Vec3 target) {
+        return mayCross(level,null,from,target);
+    }
+    public static boolean mayCross(ServerLevel level,Entity body,Vec3 target){
+        return mayCross(level,body,body.position(),target);
+    }
+    private static boolean mayCross(ServerLevel level,Entity body,Vec3 from,Vec3 target){
         CountryServer.requireThread(level.getServer());
+        if(net.neoforged.fml.ModList.get().isLoaded("hunter_society")
+                &&!com.huntersandgates.citylife.CityLifeService.mayCrossRoadWork(level,body,from,target))return false;
         var active = ACTIVE.get(level); if (active == null) return true;
         for (var signal : active.plan.near(((int) Math.floor(from.x)) >> 4, ((int) Math.floor(from.z)) >> 4)) for (var head : signal.heads()) {
             double dx = from.x - signal.junction().x() - .5, dz = from.z - signal.junction().z() - .5;

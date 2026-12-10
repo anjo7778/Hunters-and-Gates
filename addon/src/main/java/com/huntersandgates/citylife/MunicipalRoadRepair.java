@@ -58,6 +58,7 @@ final class MunicipalRoadRepair {
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(pos);
     }
     static boolean navigate(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){
+        if(job.roadAccess!=null)return MunicipalRoadWork.navigate(level,state,job,worker,body);
         if(!valid(level,state,job)||!cargo(job,worker)||worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility))return false;
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());var target=point(job);
         if(present(level,state,job,body)){body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);return true;}
@@ -81,7 +82,10 @@ final class MunicipalRoadRepair {
     }
     static int advance(ServerLevel level,CityLifeState state,RepairJob job){
         if(!valid(level,state,job))return 0;
-        if(job.roadAccess!=null)return 0; // The explicit persisted access owner must finish its native custody protocol.
+        return job.roadAccess==null?advanceExposed(level,state,job):MunicipalRoadWork.advance(level,state,job);
+    }
+    static int advanceExposed(ServerLevel level,CityLifeState state,RepairJob job){
+        if(!valid(level,state,job))return 0;
         var pos=point(job);if(!level.hasChunkAt(pos))return 0;
         var original=CityReconstruction.restore(job.blocks.getFirst());if(original==null)return 0;
         if(level.getBlockState(pos).equals(original)&&level.getBlockEntity(pos)==null){
@@ -115,10 +119,12 @@ final class MunicipalRoadRepair {
             }else refund=false;
             if(completed){
                 state.publicFunds.put(property.country,state.publicBalance(property.country)-price-1);
-                company.cash+=price+1;company.totalSales+=price;job.repairCargo=null;job.cursor=1;job.restored=1;
+                company.cash+=price+1;company.totalSales+=price;job.repairCargo=null;
+                if(job.roadAccess==null){job.cursor=1;job.restored=1;}
+                else{job.roadAccess.placed=true;job.roadAccess.settledMaterial=cargo;}
             }else if(!refund){job.repairCargo=null;job.roadHeldCargo=cargo;}
         }finally{job.writing=false;changed(level,state);}
-        if(completed)CityRepairCrew.release(level,state,job);
+        if(completed&&job.roadAccess==null)CityRepairCrew.release(level,state,job);
         return completed?1:0;
     }
     private static boolean safe(ServerLevel level,BlockPos pos){

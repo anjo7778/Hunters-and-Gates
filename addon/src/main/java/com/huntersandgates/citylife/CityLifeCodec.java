@@ -238,7 +238,7 @@ public final class CityLifeCodec {
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK,conduitSite);
             if(row.has("roadAccess")){
                 if(conduitSite==null)throw invalid();var access=object(row.get("roadAccess"));
-                optionalFields(access,Set.of("carrier","tool","settledMaterial"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
+                optionalFields(access,Set.of("carrier","tool","settledMaterial","uncertain","pendingBackfill"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
                 var parts=new ArrayList<MunicipalRoadAccessState.Part>();
                 for(var value:array(access,"parts",MunicipalRoadAccessState.MAX_PARTS)){
                     var part=object(value);fields(part,"before","after","item","count");
@@ -253,7 +253,7 @@ public final class CityLifeCodec {
                     saved.tool=new MunicipalRoadTool.Lease(text(tool,"infrastructure",64,false),text(tool,"supplier",128,false),number(tool,"propertyVersion",0,Long.MAX_VALUE),uuid(tool,"id"),integer(tool,"dropChanceBits",Integer.MIN_VALUE,Integer.MAX_VALUE));
                 }
                 if(access.has("settledMaterial"))saved.settledMaterial=accessCargo(object(access.get("settledMaterial")));
-                saved.validate();job.roadAccess=saved;
+                saved.uncertain=access.has("uncertain")&&flag(access,"uncertain");saved.pendingBackfill=access.has("pendingBackfill")&&flag(access,"pendingBackfill");saved.validate();job.roadAccess=saved;
             }
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);job.repairWorker=optionalUuid(row,"repairWorker");
             job.bucketReturn=row.has("bucketReturn")&&flag(row,"bucketReturn");

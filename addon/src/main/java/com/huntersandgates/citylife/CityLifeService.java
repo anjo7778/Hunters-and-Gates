@@ -49,6 +49,9 @@ public final class CityLifeService {
     private static final Map<MinecraftServer, Set<UUID>> MATERIALIZED = new WeakHashMap<>();
     private CityLifeService() {}
 
+    public static boolean mayCrossRoadWork(ServerLevel level,Entity body,Vec3 from,Vec3 target){
+        return MunicipalRoadWork.mayCross(level,state(level.getServer()),body,from,target);
+    }
     public static CityLifeState state(MinecraftServer server) {
         CountryServer.requireThread(server); var services = SocietyServices.state(server); return services == null ? null : services.cityLife();
     }
@@ -726,9 +729,11 @@ public final class CityLifeService {
     }
 
     /** Native automobiles may collect nearby mobs themselves. A registered city vehicle
-     * may collect this original civilian only for its current authoritative seat or crew duty. */
+     * may collect an original civilian or Hunter only for its current authoritative seat or crew duty. */
     static boolean mayBoardRoadVehicle(ServerLevel level,Entity rider,Entity vehicle){
-        if(!(rider instanceof Villager body)||!body.getPersistentData().getBoolean(CIVILIAN_TAG)||vehicle==null
+        boolean civilian=rider instanceof Villager&&rider.getPersistentData().getBoolean(CIVILIAN_TAG);
+        boolean hunter=rider instanceof net.solocraft.entity.HunterEntity;
+        if((!civilian&&!hunter)||vehicle==null
                 ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return true;
         var transport=TransportService.state(level.getServer());
         var tag=vehicle.getPersistentData();
@@ -742,6 +747,8 @@ public final class CityLifeService {
                     .filter(v->v.entityId().equals(vehicle.getUUID())).findFirst().orElse(null);
             if(registration==null)return true; // Unmanaged native vehicles retain their own rules.
         }
+        if(hunter)return TransportHunterBridge.mayBoardRoadVehicle(level,(net.solocraft.entity.HunterEntity)rider,vehicle,registration);
+        var body=(Villager)rider;
         var city=state(level.getServer());var person=city==null?null:city.civilian(body.getUUID());
         if(person==null||person.health()<=0||!body.isAlive()||body.isRemoved()||vehicle.isRemoved()
                 ||body.level()!=level||vehicle.level()!=level||level.getEntity(body.getUUID())!=body
@@ -1260,7 +1267,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return WorldClockDomains.serviceCycle(SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld()); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server);MunicipalRawSupply.stopped(server.overworld());MunicipalRoadWork.stopped(server.overworld()); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

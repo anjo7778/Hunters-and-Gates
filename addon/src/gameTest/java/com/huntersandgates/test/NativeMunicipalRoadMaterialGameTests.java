@@ -72,6 +72,17 @@ public final class NativeMunicipalRoadMaterialGameTests {
             h.assertTrue(!MunicipalRoadMaterial.put(full,blocked,owner)&&blocked.getCount()==1&&full.getItem(0).is(Items.DIRT)&&full.getItem(0).getCount()==64,
                     "Unavailable native capacity preserves the actual input and every unrelated destination slot");
             h.assertTrue(MunicipalRoadMaterial.put(inventory,blocked,owner)&&blocked.isEmpty(),"The retained actual input can return through its original native inventory boundary");
+            var returnPos=pos.offset(4,0,0);level.setBlock(returnPos,Blocks.BARREL.defaultBlockState(),2);
+            var source=(BarrelBlockEntity)level.getBlockEntity(returnPos);
+            h.assertTrue(!MunicipalRoadMaterial.returnTo(level,source,body,owner,()->false)
+                    &&MunicipalRoadMaterial.count(inventory,owner,Items.COBBLESTONE)==2,
+                    "Denied source authority cannot remove actual unused recovered material");
+            h.assertTrue(MunicipalRoadMaterial.returnTo(level,source,body,owner,()->true)
+                    &&source.getItem(0).is(Items.COBBLESTONE)&&source.getItem(0).getCount()==2
+                    &&MunicipalRoadMaterial.ownership(source.getItem(0)).isEmpty()
+                    &&MunicipalRoadMaterial.count(inventory,owner,Items.COBBLESTONE)==0
+                    &&inventory.getItem(0)==unrelated&&unrelated.getCount()==8,
+                    "Actual attended return moves only the original recovered native stack and preserves unrelated personal inventory");
         }finally{body.discard();}
         h.succeed();
     }
@@ -105,6 +116,18 @@ public final class NativeMunicipalRoadMaterialGameTests {
             h.assertTrue(MunicipalRoadTool.ownership(unknown).isEmpty()&&!MunicipalRoadTool.release(unknown,lease),"Foreign native components cannot be silently rewritten into ordinary source stock");
             h.assertTrue(MunicipalRoadTool.release(decoded,lease)&&MunicipalRoadTool.ordinary(decoded)
                     &&MunicipalRoadTool.ownership(body.getMainHandItem()).isPresent(),"Inspecting a decoded stack never changes the original equipped item");
+            h.assertTrue(!MunicipalRoadTool.returnTo(level,source,body,wrong,()->true)
+                    &&!MunicipalRoadTool.returnTo(level,source,body,lease,()->false)
+                    &&source.getItem(0).isEmpty()&&body.getMainHandItem()==supplied,
+                    "A foreign lease or denied source owner cannot move the actual returning tool");
+            h.assertTrue(MunicipalRoadTool.returnTo(level,source,body,lease,()->true)
+                    &&body.getMainHandItem().isEmpty()&&source.getItem(0)==supplied
+                    &&source.getItem(0).getDamageValue()==18&&MunicipalRoadTool.ordinary(source.getItem(0))
+                    &&source.getItem(4)==unrelated
+                    &&Float.floatToRawIntBits(body.saveWithoutId(new CompoundTag()).getList("HandDropChances",Tag.TAG_FLOAT).getFloat(0))==beforeChance,
+                    "Actual attended return preserves the original worn native stack and restores the worker's prior drop policy");
+            h.assertTrue(!MunicipalRoadTool.returnTo(level,source,body,lease,()->true)&&source.getItem(0)==supplied,
+                    "An already returned native tool cannot be returned or recreated a second time");
         }finally{body.discard();}
         h.succeed();
     }

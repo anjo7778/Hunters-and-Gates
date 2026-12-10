@@ -27,7 +27,7 @@ final class MunicipalRoadAccessState {
     final String plan,direction;final List<Part> parts;
     int excavation,backfill,supplyIndex=-1,pendingPart=-1,pendingCount;
     long harvested;
-    boolean placed;
+    boolean placed,uncertain,pendingBackfill;
     UUID carrier;
     MunicipalRoadTool.Lease tool;
     RepairCargo settledMaterial;
@@ -40,7 +40,7 @@ final class MunicipalRoadAccessState {
     void validate(){
         int size=parts.size();long prefix=(1L<<excavation)-1;
         if(excavation<0||excavation>size||backfill<0||backfill>size||harvested<0||(harvested&~prefix)!=0
-                ||backfill>0&&!placed||placed&&(excavation!=size||pendingCount!=0)
+                ||backfill>0&&!placed||placed&&excavation!=size||pendingBackfill!=(placed&&pendingCount>0)||placed&&pendingCount>0&&(backfill==size||pendingPart!=size-1-backfill)
                 ||settledMaterial!=null&&!placed||tool!=null&&carrier==null
                 ||pendingPart< -1||pendingPart>=excavation||pendingCount<0
                 ||(pendingPart==-1)!=(pendingCount==0)

@@ -68,7 +68,7 @@ final class MunicipalRoadCoverSupply {
                 if(!needed)returnCargo(level,state,job,worker,source);
                 return true;
             }
-            if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,destination);}
+            if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,destination,0);}
             return true;
         }
         if(part==null){a.supplyIndex=-1;changed(level,state);return false;}
@@ -88,7 +88,7 @@ final class MunicipalRoadCoverSupply {
             }
             return true;
         }
-        if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,source.id());}
+        if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,source.id(),0);}
         return true;
     }
     static boolean atSource(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){

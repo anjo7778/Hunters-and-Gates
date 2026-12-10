@@ -39,7 +39,7 @@ final class MunicipalRoadAccess {
         if(!level.getServer().isSameThread()||MunicipalDistributionServer.roadWorkPermit(level,state,permit.position()).filter(permit::equals).isEmpty())return null;
         var infrastructure=InfrastructureServer.planFor(level).orElse(null);var roads=MunicipalDistributionServer.roadPlanFor(level,state).orElse(null);
         if(infrastructure==null||roads==null)return null;
-        for(var plan:MunicipalRoadAccessPlan.candidates(permit,infrastructure,roads)){
+        for(var plan:MunicipalRoadAccessPlan.repairCandidates(permit,infrastructure,roads)){
             var parts=new ArrayList<MunicipalRoadAccessState.Part>();boolean allowed=true;
             for(var floor:plan.floors()){
                 if(!proved(level,permit.roads(),floor)||!level.getBlockState(floor).isFaceSturdy(level,floor,Direction.UP)
@@ -66,7 +66,7 @@ final class MunicipalRoadAccess {
         var infrastructure=InfrastructureServer.planFor(level).orElse(null);var roads=MunicipalDistributionServer.roadPlanFor(level,state).orElse(null);
         if(infrastructure==null||roads==null)return null;
         var saved=job.roadAccess;
-        for(var plan:MunicipalRoadAccessPlan.candidates(permit(job.conduitSite),infrastructure,roads)){
+        for(var plan:MunicipalRoadAccessPlan.compatibleCandidates(permit(job.conduitSite),infrastructure,roads)){
             if(!plan.fingerprint().equals(saved.plan)||!plan.direction().name().equals(saved.direction)||plan.excavation().size()!=saved.parts.size())continue;
             boolean exact=true;for(int index=0;index<saved.parts.size();index++){
                 var p=saved.parts.get(index).before().position();

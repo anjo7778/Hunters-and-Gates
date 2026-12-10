@@ -166,6 +166,9 @@ public final class RoadFurnitureServer {
     }
 
     private static boolean decision(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction, List<AABB> nativeBodies, Map<String, String> details, Entity approachVehicle) {
+        if(net.neoforged.fml.ModList.get().isLoaded("hunter_society")
+                &&!com.huntersandgates.citylife.CityLifeService.mayDriveRoadWork(level,from,direction,nativeBodies))
+            return decided(details,"municipal_worksite",true);
         var active = ACTIVE.get(level); if (active == null) return decided(details, "unmanaged", false);
         if (details != null) details.put("signalBodyGeometry", nativeBodies == null ? "conservative_unknown" : "original_native_hitboxes");
         boolean eastWest = Math.abs(direction.x) > Math.abs(direction.z);

@@ -22,6 +22,23 @@ import net.minecraft.world.phys.Vec3;
  * material cargo and treasury. No building bounds are extended. */
 final class MunicipalRoadRepair {
     private MunicipalRoadRepair(){}
+    /** One explicit pre-damage observation. Automatic explosion enrollment is
+     * enabled separately after whole native workforce qualification. */
+    static RepairJob recordThreatened(ServerLevel level,CityLifeState state,BlockPos target){
+        if(state==null||state.reconstructionCommit||state.repairs.size()>=256||!level.getServer().isSameThread()
+                ||CityLifeService.state(level.getServer())!=state)return null;
+        var permit=MunicipalDistributionServer.roadWorkPermit(level,state,target).orElse(null);if(permit==null)return null;
+        var access=MunicipalRoadAccess.capture(level,state,permit);if(access==null)return null;
+        var positions=new HashSet<Position>();access.parts.forEach(p->positions.add(p.before().position()));
+        positions.add(new Position(target.getX(),target.getY(),target.getZ()));
+        for(var old:state.repairs.values())if(!old.complete()&&old.conduitSite!=null){
+            if(positions.contains(old.conduitSite.position())||old.roadAccess!=null
+                    &&old.roadAccess.parts.stream().anyMatch(p->positions.contains(p.before().position())))return null;
+        }
+        var job=new RepairJob(UUID.randomUUID(),permit.source(),List.of(MunicipalRoadAccess.record(target,level.getBlockState(target))),
+                CityLifeService.cycle(level.getServer()),RepairWork.ROAD_CONDUIT_RESTORE,MunicipalRoadAccess.site(permit));
+        job.roadAccess=access;state.repairs.put(job.id,job);changed(level,state);return job;
+    }
     static boolean work(RepairJob job){return job!=null&&job.work==RepairWork.ROAD_CONDUIT_RESTORE;}
     static BlockPos point(RepairJob job){var p=job.conduitSite.position();return new BlockPos(p.x(),p.y(),p.z());}
     static boolean valid(ServerLevel level,CityLifeState state,RepairJob job){

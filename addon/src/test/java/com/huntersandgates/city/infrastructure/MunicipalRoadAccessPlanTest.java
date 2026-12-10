@@ -47,6 +47,15 @@ final class MunicipalRoadAccessPlanTest {
                 assertThrows(UnsupportedOperationException.class,()->plan.excavation().clear());
                 assertThrows(UnsupportedOperationException.class,()->plan.floors().clear());checked++;
             }
+            for(var safe:MunicipalRoadAccessPlan.repairCandidates(permit,infrastructure,roads)){
+                assertEquals(permit.channel().depth()+1,safe.floors().size());
+                assertEquals(permit.position().getY()+1,safe.workStance().getY(),"The native fault bottom has an adjacent ordinary one-block climb");
+                assertEquals(1,Math.abs(safe.workStance().getX()-permit.position().getX())+Math.abs(safe.workStance().getZ()-permit.position().getZ()));
+                assertFalse(safe.excavation().contains(permit.position()));assertTrue(safe.excavation().size()<=MunicipalRoadAccessPlan.MAX_CELLS);
+                for(var floor:safe.floors()){assertFalse(safe.excavation().contains(floor));assertTrue(roads.reserved(floor.getX(),floor.getY(),floor.getZ()));assertTrue(infrastructure.at(floor.getX(),floor.getY(),floor.getZ()).isEmpty());}
+                for(int index=1;index<safe.floors().size();index++)assertEquals(safe.floors().get(index-1).getY()-1,safe.floors().get(index).getY());
+                assertTrue(MunicipalRoadAccessPlan.compatibleCandidates(permit,infrastructure,roads).contains(safe));
+            }
             assertThrows(UnsupportedOperationException.class,()->plans.clear());
             if(checked>=32)break search;
         }

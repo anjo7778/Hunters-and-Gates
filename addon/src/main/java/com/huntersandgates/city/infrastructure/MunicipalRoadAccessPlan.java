@@ -16,12 +16,12 @@ public final class MunicipalRoadAccessPlan {
         public Plan{
             Objects.requireNonNull(permit);Objects.requireNonNull(direction);
             floors=floors.stream().map(BlockPos::immutable).toList();excavation=excavation.stream().map(BlockPos::immutable).toList();
-            if(direction.getAxis()==Direction.Axis.Y||floors.size()<2||floors.size()>MAX_DEPTH
+            if(direction.getAxis()==Direction.Axis.Y||floors.size()<2||floors.size()>MAX_DEPTH+1
                     ||excavation.isEmpty()||excavation.size()>MAX_CELLS||new HashSet<>(excavation).size()!=excavation.size()
                     ||excavation.contains(permit.position()))throw new IllegalArgumentException("Invalid bounded road access geometry");
         }
         public String fingerprint(){
-            String canonical="municipal-road-stair-v1\n"+permit+"\n"+direction+"\n"+floors+"\n"+excavation;
+            String canonical=(floors.size()==permit.channel().depth()+1?"municipal-road-stair-v2\n":"municipal-road-stair-v1\n")+permit+"\n"+direction+"\n"+floors+"\n"+excavation;
             try{return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
                     .digest(canonical.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}
             catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
@@ -32,6 +32,18 @@ public final class MunicipalRoadAccessPlan {
     }
     private MunicipalRoadAccessPlan(){}
     public static List<Plan> candidates(MunicipalRoadWorkAuthority.Permit permit,InfrastructurePlan infrastructure,RoadConstructionPlan roads){
+        return candidates(permit,infrastructure,roads,false);
+    }
+    /** Fresh work retains one extra descending step beside a missing target.
+     * A worker which falls into the native fault has an ordinary one-block
+     * climb out; the target itself is never an excavation or support claim. */
+    public static List<Plan> repairCandidates(MunicipalRoadWorkAuthority.Permit permit,InfrastructurePlan infrastructure,RoadConstructionPlan roads){
+        return candidates(permit,infrastructure,roads,true);
+    }
+    public static List<Plan> compatibleCandidates(MunicipalRoadWorkAuthority.Permit permit,InfrastructurePlan infrastructure,RoadConstructionPlan roads){
+        var plans=new ArrayList<>(repairCandidates(permit,infrastructure,roads));plans.addAll(candidates(permit,infrastructure,roads));return List.copyOf(plans);
+    }
+    private static List<Plan> candidates(MunicipalRoadWorkAuthority.Permit permit,InfrastructurePlan infrastructure,RoadConstructionPlan roads,boolean escape){
         Objects.requireNonNull(permit);Objects.requireNonNull(infrastructure);Objects.requireNonNull(roads);
         if(!permit.infrastructure().equals(infrastructure.fingerprint())||!permit.roads().equals(roads.fingerprint()))return List.of();
         var column=roads.surface(permit.position().getX(),permit.position().getZ()).orElse(null);
@@ -41,18 +53,20 @@ public final class MunicipalRoadAccessPlan {
         var plans=new ArrayList<Plan>();
         for(var direction:Direction.Plane.HORIZONTAL){
             var floors=new ArrayList<BlockPos>();var excavation=new ArrayList<BlockPos>();boolean allowed=true;
-            for(int distance=depth;distance>=0;distance--){
+            int entryDistance=depth+(escape?1:0);
+            for(int distance=entryDistance;distance>=0;distance--){
                 var cell=permit.position().relative(direction,distance);
                 var surface=roads.surface(cell.getX(),cell.getZ()).orElse(null);
                 if(surface==null||surface.slab()||surface.floorY()!=column.floorY()){allowed=false;break;}
-                int floor=permit.position().getY()+distance;
+                int floor=permit.position().getY()+distance-(escape?1:0);
                 if(distance>0){
                     var support=new BlockPos(cell.getX(),floor,cell.getZ());
                     if(!permitted(infrastructure,roads,support)){allowed=false;break;}floors.add(support);
                 }
-                if(distance==depth)continue;
+                if(distance==entryDistance)continue;
                 for(int y=column.floorY()+2;y>floor;y--){
                     var position=new BlockPos(cell.getX(),y,cell.getZ());
+                    if(position.equals(permit.position()))continue;
                     if(!permitted(infrastructure,roads,position)){allowed=false;break;}excavation.add(position);
                 }
                 if(!allowed)break;

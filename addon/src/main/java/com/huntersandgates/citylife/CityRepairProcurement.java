@@ -25,6 +25,7 @@ final class CityRepairProcurement {
     }
     static Destination destination(ServerLevel level,CityLifeState state,RepairJob job){
         if(job==null||job.writing||job.complete()||state.repairs.get(job.id)!=job)return null;
+        if(job.roadAccess!=null&&job.roadAccess.placed)return null; // Paid conduit work now owns only finite backfill and return.
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return null;
         var f=plan.facility(job.facility).orElse(null);

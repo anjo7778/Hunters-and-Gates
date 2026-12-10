@@ -51,7 +51,9 @@ public final class NativeSocietyMunicipalJourneyGameTests {
     }
 
     static final class Journey implements AutoCloseable {
-        final boolean repairRestart;
+        final boolean repairRestart,roadMaintenance;
+        com.huntersandgates.city.infrastructure.MunicipalConduitNetworkLayout roadConduits;
+        RoadNetworkPlan workGraph;CitySitePlan workCities;
         final boolean bucketReturnJourney;
         final String receiptFilename;
         final GameTestHelper helper;
@@ -103,6 +105,11 @@ public final class NativeSocietyMunicipalJourneyGameTests {
 
         /** Each component owns its diagnostics; native setup and cleanup remain shared. */
         Journey(GameTestHelper helper, boolean repairRestart, boolean bucketReturnJourney, String receiptFilename) throws Exception {
+            this(helper,repairRestart,bucketReturnJourney,receiptFilename,false);
+        }
+        Journey(GameTestHelper helper,boolean repairRestart,boolean bucketReturnJourney,String receiptFilename,boolean roadMaintenance)throws Exception{
+            if(roadMaintenance&&(repairRestart||bucketReturnJourney))throw new IllegalArgumentException("Separate native work contracts");
+            this.roadMaintenance=roadMaintenance;
             if(repairRestart&&bucketReturnJourney)throw new IllegalArgumentException("Separate native observers cannot share one fixture run");
             if(receiptFilename==null||!receiptFilename.matches("[a-z0-9][a-z0-9_-]*\\.json"))throw new IllegalArgumentException("A simple diagnostic receipt filename is required");
             this.repairRestart = repairRestart;
@@ -117,7 +124,8 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 buildOriginalGeometry();
                 state.bind(plan.fingerprint());
                 for (var facility : plan.facilities()) {
-                    helper.assertTrue(InfrastructureServer.isReady(level, facility.id()), "Original native facility writes precede their ordinary readiness receipts");
+                    if(!roadMaintenance||!facility.municipalDevelopmentLot())
+                        helper.assertTrue(InfrastructureServer.isReady(level, facility.id()), "Original native facility writes precede their ordinary readiness receipts: "+facility.id()+" / "+facility.templateId());
                     state.registerFacility(facility.id(), facility.kind().name(), facility.countryId(), facility.cityId(), facility.address());
                 }
                 for (var person : state.civilians()) field(person, "routine", CityLifeState.Routine.SHELTERED);
@@ -128,8 +136,8 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 // alone may change location, destination or ticket identity.
                 field(worker, "location", source.id());
                 long totalBefore = state.totalGold(), publicBefore = state.publicBalance(0);
-                travelBudgetTransfer = worker.gold();
-                helper.assertTrue(CityLifeService.spendCivilian(level.getServer(), worker.id(), travelBudgetTransfer)
+                travelBudgetTransfer = roadMaintenance?0:worker.gold();
+                if(!roadMaintenance)helper.assertTrue(CityLifeService.spendCivilian(level.getServer(), worker.id(), travelBudgetTransfer)
                         && CityLifeService.creditPublic(level.getServer(), 0, travelBudgetTransfer)
                         && worker.gold() == 0 && state.publicBalance(0) == publicBefore + travelBudgetTransfer
                         && state.totalGold() == totalBefore,
@@ -138,17 +146,26 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 sourceStock = (BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
                 destinationStock = (BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(civic));
                 helper.assertTrue(sourceStock != null && destinationStock != null, "Both original native barrels exist");
+                if(!roadMaintenance){
                 sourceStock.clearContent(); destinationStock.clearContent();
                 if (repairRestart) {
                     sourceStock.setItem(0, new ItemStack(Items.SMOOTH_QUARTZ));
                     destinationStock.setItem(0, new ItemStack(Items.IRON_DOOR));
                 } else sourceStock.setItem(0, new ItemStack(Items.WATER_BUCKET));
                 sourceStock.setItem(4, new ItemStack(Items.GOLD_INGOT, 5));
+                }else{
+                    var initialize=CityLifeState.class.getDeclaredMethod("initializeDistricts",InfrastructurePlan.class);initialize.setAccessible(true);
+                    helper.assertTrue(Boolean.TRUE.equals(initialize.invoke(state,plan)),"The explicit country capability binds its original saved owner");
+                    com.huntersandgates.citylife.MunicipalDistributionServer.initialize(level,plan,road,workGraph,workCities);
+                    for(long key:chunks){var chunk=level.getChunkSource().getChunkNow(ChunkPos.getX(key),ChunkPos.getZ(key));if(chunk!=null)com.huntersandgates.citylife.MunicipalDistributionServer.observeLoadedChunk(level,chunk);}
+                    helper.assertTrue(source.municipalOreSupplier()&&count(sourceStock,Items.IRON_PICKAXE)==1,
+                            "The road fixture retains the native supplier's one finite commissioned pickaxe and original ore yard");
+                }
                 tank = MunicipalWaterFixtures.cells(civic).stream().filter(c -> c.block() == Blocks.WATER_CAULDRON).findFirst().orElseThrow().position();
-                helper.assertTrue(MunicipalRepairSupply.locker(civic).distSqr(tank) > 144,
+                if(!roadMaintenance)helper.assertTrue(MunicipalRepairSupply.locker(civic).distSqr(tank) > 144,
                         "Original locker and cistern attendance spheres are disjoint, so real delivery and later refill are independently observable");
-                addViewer(source.entrance().offset(-8, 0, 0));
-                addViewer(civic.entrance().offset(-8, 0, 0));
+                addViewer(roadMaintenance?roof(source):source.entrance().offset(-8, 0, 0));
+                addViewer(roadMaintenance?roof(civic):civic.entrance().offset(-8, 0, 0));
                 customer = addViewer(shop.entrance().offset(-2, 0, 0));
                 customer.state().golds = 100;
                 customerWallet = PlayerGuildFunds.balance(customer.player);
@@ -177,13 +194,19 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             facilities.add(facility(FacilityKind.SUPERMARKET, x - 128, front, grade));
             facilities.add(facility(FacilityKind.RESTAURANT, x + 128, front, grade));
             facilities.add(facility(FacilityKind.APARTMENT, x + 192, front, grade));
+            if(roadMaintenance)facilities.add(facility(FacilityKind.HOUSE,x+256,front+64,grade));
             facilities.sort(Comparator.comparing(InfrastructurePlan.Facility::id));
             var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class);
             constructor.setAccessible(true);
             plan = (InfrastructurePlan)constructor.newInstance(23L, cities.fingerprint(), graph.fingerprint(), facilities, List.of(), List.of());
+            if(roadMaintenance)plan=plan.withCountryMunicipalDistribution();
             plan = RoadGradeAdmission.fit(plan, graph, cities, terrain, List.of(), terrain.countries());
             var access = RoadAccessPlanner.create(graph, List.of(), plan, terrain.countries(), terrain);
             road = RoadConstructionPlan.create(graph, cities, terrain, access, List.of(), (px, pz) -> new CityTerrainSurvey.Heights(70, 70));
+            if(roadMaintenance){
+                workGraph=graph;workCities=cities;
+                roadConduits=new com.huntersandgates.city.infrastructure.MunicipalConduitCountryNetwork(plan,road,graph,cities).country(0).layout();
+            }
             source = plan.repairSupplier().orElseThrow();
             civic = plan.facilities().stream().filter(f -> f.kind() == FacilityKind.GOVERNMENT).findFirst().orElseThrow();
             shop = plan.facilities().stream().filter(f -> f.kind() == FacilityKind.SHOP).findFirst().orElseThrow();
@@ -213,7 +236,9 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 var chunk = RoadFurnitureGameTests.chunk(level, position);
                 for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)
                     for (int y = 64; y < 70; y++) chunk.setBlockState(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState(), false);
-                RoadConstruction.build(chunk, road); InfrastructureGeneration.build(chunk, plan);
+                RoadConstruction.build(chunk, road);
+                if(roadMaintenance){chunk.setData(RoadConstructionServer.CHUNK_PROOF,road.fingerprint());com.huntersandgates.city.infrastructure.MunicipalConduitConstruction.build(chunk,roadConduits.geometry());}
+                InfrastructureGeneration.build(chunk, plan);
                 for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++) {
                     final int px = x, pz = z;
                     if (road.surface(x, z).isEmpty() && plan.facilities().stream().noneMatch(f -> f.footprint().contains(px, pz))) continue;
@@ -241,6 +266,12 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             helper.assertTrue(RoadConstructionServer.isReady(level, path.points()), "Original physical road writes and exact chunk proofs satisfy ordinary route readiness");
         }
 
+        private BlockPos roof(InfrastructurePlan.Facility facility){
+            var point=facility.entrance().relative(facility.facing().getOpposite(),3).atY(facility.groundY()+facility.kind().floors()*5+1);
+            helper.assertTrue(level.getBlockState(point.below()).isFaceSturdy(level,point.below(),Direction.UP)
+                    &&level.noCollision(new net.minecraft.world.phys.AABB(point)),"A road-work observer starts on an existing supported roof above native traffic");
+            return point;
+        }
         private TestHunters addViewer(BlockPos position) throws Exception {
             var viewer = TestHunters.unawakened(helper); viewers.add(viewer);
             viewer.player.setPos(Vec3.atBottomCenterOf(position));
@@ -564,12 +595,13 @@ public final class NativeSocietyMunicipalJourneyGameTests {
 
         @Override public void close() {
             if (closed) return; closed = true;
+            if(roadMaintenance)com.huntersandgates.citylife.MunicipalDistributionServer.clear(level);
             RuntimeException receiptFailure = null;
             var cleanupFailures = new ArrayList<Throwable>();
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();
-                evidence.put("passed", passed); evidence.put("scope", repairRestart ? "Fresh-only original-template repair street; a failed constructor is not restart evidence" : "Authored original-template street; actual native walking, custody and payments; no natural generation or upstream bucket production claim");
+                evidence.put("passed", passed); evidence.put("scope", roadMaintenance?"Shared original-template road work scene only; its complete native work receipt is separate":repairRestart ? "Fresh-only original-template repair street; a failed constructor is not restart evidence" : "Authored original-template street; actual native walking, custody and payments; no natural generation or upstream bucket production claim");
                 if(bucketReturnJourney){evidence.put("bucket_return_journey",true);evidence.put("original_outbound_assertions_passed",outboundPassed);}
                 if(body instanceof NativeJourneyVillager observed){
                     evidence.put("actual_native_dismount_calls",observed.history());

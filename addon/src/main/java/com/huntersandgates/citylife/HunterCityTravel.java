@@ -206,7 +206,7 @@ public final class HunterCityTravel {
         anchor(profile,destination,j.previousGroup,level.getGameTime());return true;
     }
     static void navigate(ServerLevel level,net.minecraft.world.entity.Mob hunter,Vec3 destination){
-        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,hunter.position(),destination)){
+        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,hunter,destination)){
             hunter.getNavigation().stop();return;
         }
         Vec3 delta=destination.subtract(hunter.position());double distance=delta.length();
@@ -226,7 +226,7 @@ public final class HunterCityTravel {
         if(!Double.isFinite(arrivalRadius)||arrivalRadius<=0||arrivalRadius>1.5)throw new IllegalArgumentException("Invalid native arrival radius");
         if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding))return;
         Vec3 destination=Vec3.atBottomCenterOf(boarding);
-        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor.position(),destination)){
+        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor,destination)){
             actor.getNavigation().stop();return;
         }
         actor.setNoAi(false);actor.setTarget(null);

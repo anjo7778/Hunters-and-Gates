@@ -173,6 +173,12 @@ final class MunicipalConduitCountryStateTest {
         assertEquals(0,restored.harvested,"An uncertain bought delivery cannot invent excavation loot");
         access.uncertain=false;access.coverUnsettled=null;access.harvested=1;access.pendingPart=0;access.pendingCount=1;access.pendingBackfill=true;
         String refund=CityLifeCodec.encode(state);assertEquals(refund,CityLifeCodec.encode(CityLifeCodec.decode(refund)),"A failed native backfill write retains exactly its original reserved input");
+        access.harvested=0;
+        String boughtRefund=CityLifeCodec.encode(state);
+        assertEquals(boughtRefund,CityLifeCodec.encode(CityLifeCodec.decode(boughtRefund)),"An actual bought backfill input can survive a failed native placement without claiming native harvest loot");
+        access.pendingBackfill=false;
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)),"An unpaid pre-placement output still requires its original actual native harvest witness");
+
     }
 
 }

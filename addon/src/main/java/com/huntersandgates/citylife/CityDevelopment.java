@@ -559,7 +559,7 @@ public final class CityDevelopment {
         if(body.distanceToSqr(Vec3.atBottomCenterOf(destination))<=WORK_ARRIVAL_RADIUS*WORK_ARRIVAL_RADIUS)return true;
         // Classify the existing travel owner's traffic/chunk holds without
         // selecting another path or retiring a still legitimate endpoint.
-        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body.position(),Vec3.atBottomCenterOf(destination)))return true;
+        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body,Vec3.atBottomCenterOf(destination)))return true;
         int minX=Math.min(body.getBlockX(),destination.getX())-8,maxX=Math.max(body.getBlockX(),destination.getX())+8;
         int minZ=Math.min(body.getBlockZ(),destination.getZ())-8,maxZ=Math.max(body.getBlockZ(),destination.getZ())+8;
         if(maxX-minX>256||maxZ-minZ>256)return true;

@@ -355,7 +355,7 @@ public final class CityMedicalResponse {
         if(body.isPassenger()||!ticket.dispatching()&&!pickupAssessed(level,ticket))return false;
         if(body.distanceToSqr(vehicle)>16||!body.hasLineOfSight(vehicle)){
             body.setNoAi(false);
-            if(RoadFurnitureServer.mayCross(level,body.position(),vehicle.position()))
+            if(RoadFurnitureServer.mayCross(level,body,vehicle.position()))
                 body.getNavigation().moveTo(vehicle,0.8);
             else body.getNavigation().stop();
             return false;
@@ -515,7 +515,7 @@ public final class CityMedicalResponse {
                     body.getNavigation().stop();body.getLookControl().setLookAt(patient.getX(),patient.getEyeY(),patient.getZ());
                     body.getPersistentData().putBoolean(ATTENDED,true);
                     patient.sendSystemMessage(Component.literal("The assigned clinician reached you. Reopen Safety to review optional on-scene care, or Travel to board. Medical care shares the hospital daily limit."));
-                }else if(RoadFurnitureServer.mayCross(level,body.position(),patient.position())){
+                }else if(RoadFurnitureServer.mayCross(level,body,patient.position())){
                     body.setNoAi(false);body.getNavigation().moveTo(patient,0.8);
                 }else body.getNavigation().stop();
             }
@@ -626,7 +626,7 @@ public final class CityMedicalResponse {
             var result=CityLifeService.medicalCare(patient,r.quote().facility());
             finish(r,result.message());return;
         }
-        if(!RoadFurnitureServer.mayCross(patient.serverLevel(),medic.position(),patient.position())){
+        if(!RoadFurnitureServer.mayCross(patient.serverLevel(),medic,patient.position())){
             medic.getNavigation().stop();return;
         }
         medic.setNoAi(false);medic.getNavigation().moveTo(patient,0.8);

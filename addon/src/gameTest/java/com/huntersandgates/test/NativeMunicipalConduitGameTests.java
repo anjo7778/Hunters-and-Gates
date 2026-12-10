@@ -309,6 +309,35 @@ public final class NativeMunicipalConduitGameTests {
                     value.getAsJsonObject().getAsJsonObject("roadAccess").addProperty("plan","f".repeat(64));
                 var changed=CityLifeCodec.decode(json.toString());var foreign=changed.repairs().stream().filter(j->j.id().equals(job.id())).findFirst().orElseThrow();
                 h.assertTrue(geometry.invoke(null,level,changed,foreign)==null,"A well-formed foreign saved access digest grants no excavation authority");
+                // This component declares completed progress to test current
+                // physical closure only; it makes no worker completion claim.
+                var accessType=access.getClass();
+                var partsField=accessType.getDeclaredField("parts");partsField.setAccessible(true);
+                var parts=(java.util.List<?>)partsField.get(access);
+                var excavation=accessType.getDeclaredField("excavation");excavation.setAccessible(true);excavation.setInt(access,parts.size());
+                var backfill=accessType.getDeclaredField("backfill");backfill.setAccessible(true);backfill.setInt(access,parts.size());
+                var placed=accessType.getDeclaredField("placed");placed.setAccessible(true);placed.setBoolean(access,true);
+                var work=Class.forName("com.huntersandgates.citylife.MunicipalRoadWork");
+                var safe=work.getDeclaredMethod("surfaceRestored",net.minecraft.server.level.ServerLevel.class,accessType);safe.setAccessible(true);
+                h.assertTrue(Boolean.TRUE.equals(safe.invoke(null,level,access)),"An actually intact original cover proves physical completion for this isolated closure component");
+                var first=parts.stream().filter(part->{try{var material=part.getClass().getDeclaredMethod("material");material.setAccessible(true);return (Boolean)material.invoke(part);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}).findFirst().orElseThrow();
+                var before=first.getClass().getDeclaredMethod("before");before.setAccessible(true);
+                var original=(CityLifeState.RepairBlock)before.invoke(first);var point=original.position();var cover=new BlockPos(point.x(),point.y(),point.z());
+                var nativeBefore=level.getBlockState(cover);
+                h.assertTrue(level.setBlock(cover,Blocks.AIR.defaultBlockState(),2)&&level.getBlockState(cover).isAir(),"The component creates one real newly missing cover after recorded backfill");
+                h.assertTrue(Boolean.FALSE.equals(safe.invoke(null,level,access)),"Historical backfill progress cannot prove a newly missing native surface safe");
+                var refresh=work.getDeclaredMethod("refreshBackfill",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,CityLifeState.RepairJob.class);refresh.setAccessible(true);
+                refresh.invoke(null,level,state,job);
+                h.assertTrue(backfill.getInt(access)<parts.size(),"Actual missing completed cover reopens finite backfill instead of retiring the original job");
+                var harvested=accessType.getDeclaredField("harvested");harvested.setAccessible(true);
+                h.assertTrue(harvested.getLong(access)==0,"A second missing cover cannot claim another native excavation output");
+                backfill.setInt(access,parts.size()); // Restore this isolated closure control's declared progress.
+
+                var drive=work.getDeclaredMethod("mayDrive",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,java.util.List.class);drive.setAccessible(true);
+                var origin=net.minecraft.world.phys.Vec3.atCenterOf(cover).add(-10,0,0);
+                h.assertTrue(Boolean.FALSE.equals(drive.invoke(null,level,state,origin,new net.minecraft.world.phys.Vec3(1,0,0),null)),"Original native vehicle braking remains held by the newly missing physical cover");
+                h.assertTrue(level.setBlock(cover,nativeBefore,2)&&Boolean.TRUE.equals(safe.invoke(null,level,access)),"Only actual native surface restoration reestablishes the physical completion proof");
+
             }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
         },false,true,1);h.succeed();
     }

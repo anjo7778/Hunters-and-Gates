@@ -44,7 +44,7 @@ final class MunicipalRoadAccessState {
                 ||settledMaterial!=null&&!placed||tool!=null&&carrier==null
                 ||pendingPart< -1||pendingPart>=excavation||pendingCount<0
                 ||(pendingPart==-1)!=(pendingCount==0)
-                ||pendingPart>=0&&(carrier==null||(harvested&(1L<<pendingPart))==0||pendingCount>parts.get(pendingPart).count())
+                ||pendingPart>=0&&(carrier==null||!pendingBackfill&&(harvested&(1L<<pendingPart))==0||pendingCount>parts.get(pendingPart).count())
                 ||supplyIndex< -1||supplyIndex>=size||supplyIndex>=0&&(!placed||backfill==size||supplyIndex!=size-1-backfill))throw invalid();
         if(coverCargo!=null&&coverUnsettled!=null||coverUnsettled!=null&&!uncertain)throw invalid();
         for(var cargo:Arrays.asList(coverCargo,coverUnsettled))if(cargo!=null&&(!placed||supplyIndex<0||carrier==null

@@ -65,6 +65,9 @@ public final class CityLifeService {
     private static final Map<MinecraftServer, Set<UUID>> MATERIALIZED = new WeakHashMap<>();
     private CityLifeService() {}
 
+    public static boolean mayDriveRoadWork(ServerLevel level,Vec3 from,Vec3 direction,List<AABB> nativeBodies){
+        return MunicipalRoadWork.mayDrive(level,state(level.getServer()),from,direction,nativeBodies);
+    }
     public static boolean mayCrossRoadWork(ServerLevel level,Entity body,Vec3 from,Vec3 target){
         return MunicipalRoadWork.mayCross(level,state(level.getServer()),body,from,target);
     }
@@ -404,10 +407,14 @@ public final class CityLifeService {
     }
 
     static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
+        travel(server,state,person,destination,Math.min(person.gold,100));
+    }
+    static void travel(MinecraftServer server,CityLifeState state,Civilian person,String destination,long maximumFare){
+        if(maximumFare<0)throw new IllegalArgumentException("Invalid original fare budget");
         if (destination.equals(person.location)) { person.destination = ""; if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED; return; }
         person.destination = destination;
         long now=server.overworld().getGameTime();if(now<person.nextTravelTick)return;person.nextTravelTick=safeAdd(now,200);
-        bookTravel(server,state,person,destination,Math.min(person.gold,100));
+        bookTravel(server,state,person,destination,Math.min(person.gold,maximumFare));
     }
     private static boolean bookTravel(MinecraftServer server,CityLifeState state,Civilian person,String destination,long budget){
         var result = com.huntersandgates.transport.service.TransportService.requestTrip(server, person.id,
@@ -480,7 +487,7 @@ public final class CityLifeService {
                 if(origin!=null&&level.hasChunkAt(origin.entrance())){
                     if(CityRoadWaiting.navigate(level,traveler,origin,service))return;
                     Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
-                    if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
+                    if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler,point))traveler.getNavigation().stop();
                     else if(traveler.distanceToSqr(point)>4){traveler.setNoAi(false);traveler.getNavigation().moveTo(point.x,point.y,point.z,.8);}
                 }
             }
@@ -510,7 +517,7 @@ public final class CityLifeService {
             BlockPos counterPoint=CityCounterActivity.destination(level,state,location,person,villager);
             BlockPos workplacePoint=counterPoint==null?activityPoint(level,location,person.id,villager):counterPoint;
             double arrivalDistance=counterPoint==null?4:1;
-            if(workplacePoint!=null&&!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,villager.position(),Vec3.atBottomCenterOf(workplacePoint)))villager.getNavigation().stop();
+            if(workplacePoint!=null&&!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,villager,Vec3.atBottomCenterOf(workplacePoint)))villager.getNavigation().stop();
             else if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>arrivalDistance)
                 villager.getNavigation().moveTo(workplacePoint.getX()+.5,workplacePoint.getY(),workplacePoint.getZ()+.5,.65);
             return;

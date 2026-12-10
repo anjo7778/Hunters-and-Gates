@@ -694,3 +694,21 @@ The new native source reproduces at exact patch SHA256
 source compilation succeeds with native JAR SHA256
 098370bec0e0d6ab25624388e0fe8cec3e3ad13966f0982823ee41dcfdf057fe.
 All13 source-build controls pass. Compilation is not gameplay acceptance.
+
+Source66bf17a030687a101f0a9fa973476df35fc05962 now passes ALL10
+original native building API cases both WITH and WITHOUT Hunter Society
+(20scoped executions, no skips). Three new cases prove unchanged original
+OUTSET_BOX writes inside its complete native extent, whole-call reservation
+denial before any block, ordinary edged roofs without added extent, and
+strict rejection of a late unexpected escape. All7previous native building
+admission controls remain passing. Exact source/JAR/XML/log/hash receipts
+are in work/evidence/roof-envelope-66bf17a0-v1 and its-absent-v1 counterpart.
+
+CI now also runs those10building controls after the3original paired-input
+cases in each native projection job. The mercator row uses Society present;
+the legacy row uses Society absent, exercising both profiles without claiming
+a four-row Cartesian matrix. Each case/report lives in a distinct fresh
+GameTest directory; all original failure/skip/duplicate/registration checks
+remain required. No full-world, visual or performance pass is inferred from
+these API controls. Current-source full geographic construction and native
+reopen, coastal/grade observations and matched startup are still pending.

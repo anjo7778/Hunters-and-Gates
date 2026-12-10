@@ -255,8 +255,27 @@ jobs:
         working-directory: addon
         shell: bash
         run: |
-          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityGeographicProjection=${{ matrix.projection }} -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PnativeDiagnosticRun=native-input-${{ matrix.projection }} -PgameTestFilter=nativeroadpair :runGameTestServer
+          ABSENT=false
+          if [ "${{ matrix.projection }}" = legacy ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityGeographicProjection=${{ matrix.projection }} -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PnativeDiagnosticRun=native-input-${{ matrix.projection }} -PgameTestFilter=nativeroadpair :runGameTestServer
           python ../tools/verify_native_terrain_inputs.py build/gametest-diagnostic-native-input-${{ matrix.projection }}/gametest-results.xml build/gametest-diagnostic-native-input-${{ matrix.projection }}/native-terrain-input-result.json --source "$GITHUB_SHA" --projection ${{ matrix.projection }}
+      - name: Exercise original native building envelope controls
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.projection }}" = legacy ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityConstruction=true -PcityGeographicCandidate=true -PcityGeographicProjection=${{ matrix.projection }} -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PnativeDiagnosticRun=native-buildings-${{ matrix.projection }} -PgameTestFilter=geographicbuilding :runGameTestServer
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          path=Path('build/gametest-diagnostic-native-buildings-${{ matrix.projection }}/gametest-results.xml')
+          expected={'geographicbuildingcannotbridgetwoindependentlyadmittedcities','geographicbuildingdeclinedfootprintskipsoriginalwritesandpreservesouterscope','geographicbuildingnativeroofenvelopenormalroofandfinalescapeguardremain','geographicbuildingnativeroofenvelopepreservesoriginaloutsetgeometry','geographicbuildingnativeroofenvelopereservedoverhangdeclinesbeforeoriginalwrites','geographicbuildingpreflightreadsactualnativepaletteandrotation','geographicbuildingproceduralsinkchecksfinalstateandworldposition','geographicbuildingrejectsalateprocessedblockoutsideitsnativeenvelope','geographicbuildingverticaltranslationkeepsnativerowsandrejectstheceiling','geographicbuildingwholefootprintrejectsareservationbetweenitscorners'}
+          cases=list(ET.parse(path).getroot().iter('testcase'))
+          assert len(cases)==10 and {c.get('name') for c in cases}==expected
+          assert all(c.find(tag) is None for c in cases for tag in ('failure','error','skipped'))
+          print('Verified ten original native building API controls only; full construction remains separate')
+          PY
       - name: Preserve original native input reports and failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -270,6 +289,9 @@ jobs:
             addon/build/gametest-diagnostic-native-input-${{ matrix.projection }}/logs/
             addon/build/gametest-diagnostic-native-input-${{ matrix.projection }}/crash-reports/
             addon/build/gametest-diagnostic-native-input-${{ matrix.projection }}/huntersgates*.json
+            addon/build/gametest-diagnostic-native-buildings-${{ matrix.projection }}/*result*
+            addon/build/gametest-diagnostic-native-buildings-${{ matrix.projection }}/logs/
+            addon/build/gametest-diagnostic-native-buildings-${{ matrix.projection }}/crash-reports/
       - name: Preserve native dataset inputs on failure
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

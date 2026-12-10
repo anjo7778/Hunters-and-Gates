@@ -7,6 +7,10 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'exactcontrollerdiscardduringdamagecannotcreatepostcleanupcontrol',
+    'ownercontrollerclearduringdamagecannotcontinuetheremainingvictims',
+    'sourceretiredinsideworldjoincannotescapeitspendingreservation',
+    'nativeresourcewritercannoteraseaninitializedportfolio',
     'nativemagehitspreservearchivedlavawithoutindependentprogression',
     'nativemagecinderhitspreservearchivedfirewithoutindependentprogression',
     'meteorimpactwaitsfortherealdashdestination',

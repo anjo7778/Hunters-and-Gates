@@ -51,8 +51,18 @@ public final class IndividualMasteryGameTests{
     @GameTest(template="empty")public static void nativeResourceWriterCannotEraseAnInitializedPortfolio(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
         try(var fixture=new ManagedFamilyFixture(h,com.huntersandgates.power.PowerFamily.LIGHTNING)){
+            var fresh=com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
+            h.assertTrue(fresh.portfolio().families().isEmpty()&&PowerProgression.get(fixture.hunter).isEmpty(),
+                    "An ordinary native class begins without independent family research");
+            // Explicit old-save fixture only: load an initialized historical
+            // record through its native profile storage boundary. This grants
+            // neither a class/job nor a live family entitlement.
+            var archived=PowerPortfolio.EMPTY.acquire(fresh.familyId());
+            archived=archived.progress(fresh.familyId(),FamilyProgress.BEGINNER.preserveLegacy(fresh.earnedMastery(),Set.of()));
+            com.huntersandgates.society.NativePowerStorage.setState(fixture.hunter,fresh.withPortfolio(archived));
             var old=com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
-            h.assertTrue(!old.portfolio().families().isEmpty(),"Managed fixture has initialized per-family progress");
+            h.assertTrue(!old.portfolio().families().isEmpty()&&PowerProgression.get(fixture.hunter).isEmpty(),
+                    "The initialized old record stays saved while the ordinary native class has no live family progression owner");
             boolean rejected=false;
             try{com.huntersandgates.society.NativePowerStorage.setState(fixture.hunter,
                     new com.huntersandgates.society.NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),old.earnedMastery()));}

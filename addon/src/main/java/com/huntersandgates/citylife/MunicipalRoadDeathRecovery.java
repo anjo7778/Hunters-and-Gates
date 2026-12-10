@@ -182,9 +182,12 @@ public final class MunicipalRoadDeathRecovery {
     static boolean duty(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
         var r=job.roadAccess.recovery;if(r==null)return false;
         if(!worker.id.equals(r.successor))return true;
+        if(!r.pending.isEmpty())return true; // Publication grants no arrival or free itinerary.
+        var body=CityLifeService.transitBody(level,worker.id);var drop=body==null?null:next(level,state,job,body);if(drop==null)return true;
+        String destination=recoveryFacility(level,state,job,drop);
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
-        if(worker.trip==null&&worker.destination.isEmpty()&&worker.location.equals(job.facility))worker.routine=Routine.WORKING;
-        else if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,job.facility);}
+        if(worker.trip==null&&worker.destination.isEmpty()&&worker.location.equals(destination))worker.routine=Routine.WORKING;
+        else if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,destination);}
         return true;
     }
     private static ItemEntity next(ServerLevel level,CityLifeState state,RepairJob job,Villager body){
@@ -194,8 +197,18 @@ public final class MunicipalRoadDeathRecovery {
                 .filter(e->!e.isRemoved()&&level.hasChunkAt(e.blockPosition()))
                 .min(Comparator.comparingDouble(e->body.distanceToSqr(e))).orElse(null);
     }
+    private static String recoveryFacility(ServerLevel level,CityLifeState state,RepairJob job,ItemEntity drop){
+        var source=CityRepairProcurement.supplier(level,state,job.facility);
+        return source!=null&&source.usableBounds().contains(drop.position())?source.id():job.facility;
+    }
     static boolean navigate(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){
         var drop=next(level,state,job,body);if(drop==null)return true;
+        String destination=recoveryFacility(level,state,job,drop);
+        if(worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(destination))return true;
+        if(!destination.equals(job.facility)){
+            var source=CityRepairProcurement.supplier(level,state,job.facility);
+            return source!=null&&CityRepairCrew.navigate(level,worker,body,source,drop.blockPosition());
+        }
         return MunicipalRoadWork.navigateTarget(level,state,job,worker,body,drop.blockPosition());
     }
     static void collect(ServerLevel level,CityLifeState state,RepairJob job){
@@ -203,11 +216,16 @@ public final class MunicipalRoadDeathRecovery {
                 ||CityLifeService.state(level.getServer())!=state||state.repairs.get(job.id)!=job)return;
         var worker=state.civilian(r.successor);var body=CityLifeService.transitBody(level,r.successor);
         if(worker==null||body==null||!body.isAlive()||body.isPassenger()||!CityRepairCrew.ownsRoadIntent(level,state,job,worker)
-                ||worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility)||worker.routine!=Routine.WORKING
+                ||worker.trip!=null||!worker.destination.isEmpty()||worker.routine!=Routine.WORKING
                 ||!body.getPersistentData().hasUUID(CityLifeService.ROAD_WORK_BODY)
                 ||!job.id.equals(body.getPersistentData().getUUID(CityLifeService.ROAD_WORK_BODY)))return;
         if(r.empty()){a.recovery=null;changed(level,state);return;}
-        var drop=next(level,state,job,body);if(drop==null||!MunicipalRoadWork.attended(level,body,drop.blockPosition()))return;
+        var drop=next(level,state,job,body);if(drop==null||!worker.location.equals(recoveryFacility(level,state,job,drop)))return;
+        var source=CityRepairProcurement.supplier(level,state,job.facility);
+        boolean atSource=source!=null&&source.id().equals(recoveryFacility(level,state,job,drop));
+        // The actual workshop belongs to the original building attendance
+        // owner; it cannot possess a surveyed public road-surface proof.
+        if(atSource?!CityRepairCrew.present(level,body,source,drop.blockPosition()):!MunicipalRoadWork.attended(level,body,drop.blockPosition()))return;
         var receipt=r.drops.stream().filter(d->d.entity().equals(drop.getUUID())).findFirst().orElse(null);
         if(receipt==null||!matches(state,job,drop.getItem(),receipt.stack()))return;
         var saved=receipt.stack();

@@ -277,17 +277,38 @@ final class NativeJourneyVillager extends Villager {
             transport=TransportService.state(serverLevel.getServer());person=city.civilian(getUUID());
             ticket=person==null||person.trip()==null||transport==null?null:transport.trip(person.trip());
             route=ticket==null?null:transport.route(ticket.currentRoute());registration=ticket==null||ticket.vehicle()==null?null:transport.vehicle(ticket.vehicle());
-            originLocation=person==null?"":person.location();
+            originLocation=person==null?"":person.location();boolean transfer=workTaxiTransfer();
             beforeOwned=owners()&&!isPassenger()&&!vehicle.getPassengers().contains(NativeJourneyVillager.this)
                     &&before.distanceToSqr(vehicleBefore)<=16&&ticket!=null&&ticket.status()==Status.TRAVELLING
                     &&ticket.materialized()&&ticket.actor().equals(new Actor(ActorKind.CIVILIAN,getUUID()))
-                    &&ticket.purpose()==Purpose.COMMUTE&&ticket.routes().size()==1&&ticket.leg()==0
+                    &&ticket.purpose()==Purpose.COMMUTE&&(ticket.routes().size()==1&&ticket.leg()==0||transfer)
                     &&route!=null&&route.mode()==Mode.TAXI&&route.status()==ServiceStatus.READY
-                    &&route.origin().equals(ticket.origin())&&route.destination().equals(ticket.destination())
+                    &&(route.origin().equals(ticket.origin())&&route.destination().equals(ticket.destination())||transfer)
                     &&ticket.paid()>0&&ticket.paid()==route.fare()&&ticket.refundable()==ticket.paid()
                     &&registration!=null&&registration.status()==VehicleStatus.TRAVELLING
                     &&registration.id().equals(ticket.vehicle())&&ticket.id().equals(registration.trip())&&nativeVehicle()
                     &&boardings.stream().noneMatch(other->other!=this&&other.mounted&&other.ticket!=null&&other.ticket.id().equals(ticket.id()));
+        }
+        /** Exactly the original two-leg WALK/TAXI quote for a retained
+         * native municipal body. This grants no boarding or arrival: the same
+         * actual mount event and first native passenger-seat write must join.
+         * Paid fare/refund equality, identity, ticks and vehicle movement keep
+         * their original checks in captureBefore/captureSeatBefore. */
+        boolean workTaxiTransfer(){
+            if(!observeWorkTransfers||ticket==null||route==null||ticket.routes().size()!=2
+                    ||ticket.leg()<0||ticket.leg()>1||!CityLifeService.persistedNativeView(NativeJourneyVillager.this)
+                    ||!getPersistentData().hasUUID(CityLifeService.ROAD_WORK_BODY))return false;
+            var walk=transport.route(ticket.routes().get(1-ticket.leg()));
+            if(walk==null||walk.mode()!=Mode.WALK||walk.status()!=ServiceStatus.READY||walk.distance()>192||walk.fare()!=0)return false;
+            boolean first=ticket.leg()==0;
+            if(!route.origin().equals(first?ticket.origin():walk.destination())
+                    ||!route.destination().equals(first?walk.origin():ticket.destination())
+                    ||!walk.origin().equals(first?route.destination():ticket.origin())
+                    ||!walk.destination().equals(first?ticket.destination():route.origin()))return false;
+            String stop=first?route.destination():route.origin();var property=city.property(stop);
+            return property!=null&&Set.of("BUS_STOP","BUS_TERMINAL").contains(property.kind())&&!property.locked()&&property.renter()==null
+                    &&property.owner().equals(CityLifeState.Owner.publicOwner(property.country()))
+                    &&com.huntersandgates.city.infrastructure.InfrastructureServer.isReady(serverLevel,stop);
         }
         boolean owners(){
             return CityLifeService.state(serverLevel.getServer())==city&&city.civilian(getUUID())==person

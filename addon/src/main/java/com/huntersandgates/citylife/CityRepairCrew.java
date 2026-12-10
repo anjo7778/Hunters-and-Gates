@@ -71,7 +71,7 @@ final class CityRepairCrew {
                 &&employer(level,state,p,company)&&(job.roadAccess!=null&&job.roadAccess.placed||company.cash<CityLifeState.MAX_MONEY)&&eligible(state,worker,company)
                 &&(job.roadAccess==null||job.roadAccess.carrier==null||worker.id.equals(job.roadAccess.carrier))
                 &&(worker.trip==null||job.facility.equals(worker.destination)||worker.workplace.equals(worker.destination)
-                    &&(job.repairCargo==null||job.roadAccess!=null&&(job.roadAccess.tool==null||job.roadAccess.backfilled()||MunicipalRoadCoverSupply.active(job))));
+                    &&(job.repairCargo==null||job.roadAccess!=null&&(job.roadAccess.tool==null||job.roadAccess.backfilled()||job.roadAccess.recovery!=null||MunicipalRoadCoverSupply.active(job))));
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&(!job.supportState()||f.municipalStructuralRepairPilot())
                 &&InfrastructureServer.isReady(level,job.facility)&&MunicipalRepairSupply.required(f,point(job))

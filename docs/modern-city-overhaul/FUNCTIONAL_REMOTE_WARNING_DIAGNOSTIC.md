@@ -1,0 +1,7 @@
+# Original native remote-warning follow-up
+
+Isolated terrain source55055de3 integration run48547931481/job149156962949 passes1082JVM and1195/1196default native cases, then fails the unchanged remoteCuesCarryActualPaidGeometryToNativeAudienceAndExpire at its original+7tick fresh-warning assertion. The separate always-run NPC case passes; God and absent-Society execution are not inferred after the earlier failure. Artifact16415045304 SHA256fc1af97f65d8d57b3a7015be20e817b9943e209627f2e28b476dafa77d735d25 preserves all evidence. No terrain or eligibility cause is established.
+
+Read-only owner history already contains exact diagnostic35163f940ccf04701fe7eff80091b53a70d0a0ba. The current ace fixture is byte-identical to that commit's parent. Before import, this provenance records the one-file delivery SansRemoteCueGameTests.java. It observes actual source/viewer positions, source tick/readiness, native decoded packets and original warning rays in at most8frames/8observations. All original +2/+7/+18tick checks,90/60tick bounds, paid native casts, expiry, safety and original packet codec remain required; no production eligibility or renderer is imported or changed. Additional passive packet draining only observes the mock outbound transport, never native audience state. Broader owner changes and WIP are excluded.
+
+The original two cases must execute in fresh full and absent-Society CI profiles with all failures/logs retained. A focused owner historical pass is not current qualification.

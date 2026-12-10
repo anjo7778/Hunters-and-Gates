@@ -87,6 +87,23 @@ public final class NativeRoadPairGameTests {
                 &&a.nativeColumnCalls()==b.nativeColumnCalls()&&b.nativeColumnCalls()==b.sampledCoordinates()&&b.baseHeightCalls()==0,
                 "Native preparation must query the same finite coordinates once without speculative fallback or duplicate native reads");
         h.assertTrue(h.getLevel().getChunkSource().getLoadedChunksCount()==loaded,"Original detached city input preparation cannot request or generate chunks");
+        String mode=EarthProjection.projectionModeId(),requested=System.getProperty("tellus.projection.mode",mode);
+        h.assertTrue(mode.equals(requested),"The actual pinned native projection must match the selected input profile");
+        var report=new java.util.LinkedHashMap<String,Object>();
+        report.put("schema",1);report.put("scope","native_input_comparison_only");
+        report.put("source",System.getProperty("huntersgates.roadHandlingSource","local"));
+        report.put("projection",mode);report.put("requested_projection",requested);report.put("world_scale",earth.settings().worldScale());
+        report.put("native_tellus",net.neoforged.fml.ModList.get().getModContainerById("tellus").orElseThrow().getModInfo().getVersion().toString());
+        report.put("native_cityworld",net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion().toString());
+        report.put("serial_survey",before.fingerprint());report.put("prepared_survey",after.fingerprint());
+        report.put("serial_requests",a.sampleRequests());report.put("prepared_requests",b.sampleRequests());
+        report.put("serial_coordinates",a.sampledCoordinates());report.put("prepared_coordinates",b.sampledCoordinates());
+        report.put("serial_columns",a.nativeColumnCalls());report.put("prepared_columns",b.nativeColumnCalls());
+        report.put("serial_base_calls",a.baseHeightCalls());report.put("prepared_base_calls",b.baseHeightCalls());
+        report.put("loaded_before",loaded);report.put("loaded_after",h.getLevel().getChunkSource().getLoadedChunksCount());
+        var path=net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("native-terrain-input-result.json");
+        h.assertTrue(!java.nio.file.Files.exists(path),"The native input observation must not replace an earlier report");
+        java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
         h.succeed();
     }
 

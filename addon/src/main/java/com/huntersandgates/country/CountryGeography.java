@@ -155,7 +155,8 @@ public final class CountryGeography {
                 int id=cities.size();cities.add(new CountryModel.City(id,id==0?"Capital site":"Regional site "+id,px,pz,radius,id==0));
             }
             if(cities.size()!=config.regionalCities()+1)continue;
-            result.add(new CountryModel.Country(result.size(),region.name(),"Civic Assembly",association(region.name()),bounds,cities,CountryModel.Policy.defaults(),reference));
+            var country=new CountryModel.Country(result.size(),region.name(),"Civic Assembly",association(region.name()),bounds,cities,CountryModel.Policy.defaults(),reference);
+            result.add(config.settlementLayout().modern()?com.huntersandgates.city.infrastructure.GeographicCoastalPlacement.propose(seed,country):country);
             if(result.size()==config.countryCount())return List.copyOf(result);
         }
         throw new IllegalStateException("The requested 1-32 real countries and complete city footprints do not fit this native projection; no rectangular fallback was assigned");

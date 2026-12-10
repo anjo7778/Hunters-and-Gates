@@ -408,3 +408,32 @@ original varied heights, a water tower/construction frame, an entrance and basic
 interior furniture render. Rooms remain sparse and the rural frame shows exposed
 stone/sparse distant coverage. This limited original preview is not final city
 visual-quality or geographic construction acceptance.
+
+
+## Fresh geographic coastal regional placement
+
+Modern fresh geographic layouts can now propose their final regional city near
+an actual pinned shoreline. Capitals, other cities, country polygons, identities,
+names, radii and the 1-32 country limit remain intact. The proposal uses the EXISTING
+24 harbor candidate envelopes and same-landmass/foreign-land exclusion; no parallel
+port planner or new readiness owner exists. Geometry work is bounded to 64 nearest
+shore points, 256 proposals and 16,384 blocks from the original regional site.
+Antimeridian midpoints use the short arc. Landlocked/unsupported placements retain
+their original valid layout. Existing saves are never regenerated; the opt-in
+native policy fingerprint now binds this fresh-layout policy.
+
+This is land-site selection, not a promise of a usable seaport. Original terrain,
+road/facility reservations, complete water depth/air clearance, physical builders,
+waterways and readiness still decide admission. A new dry-terrain negative proves
+that geographic eligibility cannot grant a harbor. Twenty-nine focused JVM cases
+pass (six new plus the original coastal and geographic cases), including actual
+pinned Korean coast geometry in both native projections, landlocked Mongolia,
+identity preservation, deterministic/idempotent proposals and unchanged legacy
+harbor search ordering. Both local diagnostic runs and raw XML/source hashes are
+preserved; neither launched Minecraft. Optional/native CI remains required.
+
+To avoid multiplying full addon runs through feature-branch aliases for every
+increment, subsequent source trials use the existing ci/tellus-cityworld-construction-
+20261209 route (which includes startup) plus the infrastructure route and canonical
+PR checks. Requested feature aliases remain preserved at their published checkpoint
+until the final accepted candidate is pinned. No required test is removed.

@@ -77,7 +77,8 @@
     "TournamentRelationMixin",
     "TournamentNpcSkillsMixin",
     "MonsterGateIncidentAccessor",
-    "MonsterGateBreakMixin"
+    "MonsterGateBreakMixin",
+    "CityDevelopmentNavigationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

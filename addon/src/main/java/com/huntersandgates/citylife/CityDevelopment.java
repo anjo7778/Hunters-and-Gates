@@ -153,6 +153,28 @@ public final class CityDevelopment {
         }
         state.changed();return true;
     }
+    /** The original work intent already restricts native route selection.
+     * Check replacements at the native navigation boundary too: another
+     * native behavior may replace a path between ordinary work updates. */
+    public static boolean permitsNativeNavigation(Villager body,net.minecraft.world.level.pathfinder.Path path){
+        var intent=DevelopmentFloorApproach.active(body);
+        if(intent==null||path==null)return true;
+        if(!(body.level() instanceof ServerLevel level)||body.level()!=intent.level){
+            DevelopmentFloorApproach.clear(body);return true;
+        }
+        var state=CityLifeService.state(level.getServer());var project=state==null?null:state.development;
+        var worker=state==null?null:state.civilian(body.getUUID());
+        if(project==null||project!=intent.project||project.cursor!=intent.projectCursor
+                ||project.repairIndex!=intent.projectRepairIndex||worker==null||!assigned(state,worker)
+                ||worker.trip!=null||!worker.destination.isEmpty()||body.isPassenger()||!body.isAlive()
+                ||level.getEntity(worker.id)!=body||!eligible(state,worker,state.business(project.supplier))){
+            DevelopmentFloorApproach.clear(body);return true;
+        }
+        // Supplier/entrance travel retains its original owner. This boundary
+        // covers only the current paid cell at its original worksite floor.
+        if(!intent.facility.id().equals(project.anchor)||!worker.location.equals(project.anchor))return true;
+        return supportedPath(level,body,path);
+    }
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
         if(state.reconstructionCommit)return assigned(state,worker);
         if(!assigned(state,worker)||worker.trip!=null||body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body){DevelopmentFloorApproach.clear(body);return false;}
@@ -558,7 +580,7 @@ public final class CityDevelopment {
         var current=DevelopmentBlueprint.steps(target);
         if(loaded(level,target)&&!InfrastructureGeneration.developmentClear(level,target,current,p.cursor,p.repairIndex))
             rows.add("Construction held: changed or partially destroyed cells require inspection; no replacement block is overwritten.");
-        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" × "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
+        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" Ã— "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
         if(!spareUtilities(level,state,plan,target))rows.add("Construction paused: existing utilities cannot admit the new shop.");
         return List.copyOf(rows);
     }

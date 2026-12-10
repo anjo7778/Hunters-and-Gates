@@ -29,6 +29,7 @@ final class DevelopmentFloorApproach {
     private DevelopmentFloorApproach(){}
 
     static void clear(Villager body){INTENTS.remove(body);}
+    static Intent active(Villager body){return INTENTS.get(body);}
     static Intent current(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work){
         var intent=INTENTS.get(body);
         if(intent!=null&&(intent.project!=project||!intent.facility.equals(facility)||!intent.work.equals(work))){
@@ -37,7 +38,7 @@ final class DevelopmentFloorApproach {
         return intent;
     }
     static Intent create(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work,double arrivalRadius){
-        var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
+        var intent=new Intent(body.level(),project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
     }
 
     /** The existing construction envelope swept through one flat cardinal
@@ -54,6 +55,8 @@ final class DevelopmentFloorApproach {
 
     static final class Intent {
         final Object project;
+        final net.minecraft.world.level.Level level;
+        final int projectCursor,projectRepairIndex;
         final InfrastructurePlan.Facility facility;
         final BlockPos work;
         final Set<BlockPos> retiredEndpoints=new HashSet<>();
@@ -64,7 +67,10 @@ final class DevelopmentFloorApproach {
         Path installedPath;
         BlockPos installedDestination;
         boolean rebuild=true;
-        Intent(Object project,InfrastructurePlan.Facility facility,BlockPos work,double radius){
+        Intent(net.minecraft.world.level.Level level,Object project,InfrastructurePlan.Facility facility,BlockPos work,double radius){
+            this.level=level;
+            var owner=project instanceof CityLifeState.DevelopmentProject p?p:null;
+            projectCursor=owner==null?-1:owner.cursor;projectRepairIndex=owner==null?-1:owner.repairIndex;
             this.project=project;this.facility=facility;this.work=work.immutable();arrivalSquared=radius*radius;
         }
         BlockPos destination(){return finalDestination!=null?finalDestination:selected<0?null:route.get(selected);}

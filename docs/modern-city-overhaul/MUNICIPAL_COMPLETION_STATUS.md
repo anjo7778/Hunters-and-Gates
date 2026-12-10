@@ -1,3 +1,66 @@
+# Receiving qualification: loaded municipal cargo transit
+
+Municipal Services remains **incomplete and unsafe to merge**. No main merge,
+release or Test Studio activation is authorized by the component results below.
+The full generated lifecycle, paid services, recurring autonomy, conservation,
+performance and required receiving-source CI must still pass.
+
+The current production fix is `cffd4d75c45e91351b2d14affc873439b7813b23`.
+Loaded repair transit previously called a physical approach selector that required
+its worker to be already settled at the destination. The original finite cargo
+now supplies its intended endpoint before arrival. Physical approach and actual
+inventory handoff still require the unchanged settled worker and native attendance.
+The original live customer, exact paid ticket, public owners, saved worker/cargo,
+lease freshness, density, health, identity and native road gates remain mandatory.
+No extra loading budget, movement, resource, free payment or clock is introduced.
+
+Exact-source validation:
+
+- Native red control `a678273e3e4dc26c4d70b83f30ee19bd32f19269` fails the new
+  paid finite-cargo physical-transit assertion; the one declared item is removed
+  from its original native barrel and no delivery is claimed. Original XML
+  SHA-256 `ff5d3b91adda790eb274b50aeb59da781005cc42387795f7e4e7ea8032ba03e2`.
+- All 19 affected native cases pass at exact `cffd4d75`, including the original
+  17 controls and the new loaded-cargo and actual terminal-yield controls. Native
+  exit 0, 14,506 input files unchanged, 108.969 seconds including ordinary save,
+  peak working set 3,166,543,872 bytes. XML SHA-256
+  `2d6a63176e131529d694385fac5cf787673dedb0e5bc32e2b734030272134311`.
+- Fixture-only `705f70b5` passes all 12 plant/generation controls after a native
+  red reproduction of reused stock at `b933c669`. Fresh plant scenes receive a
+  bounded distinct namespace; a prior finite item remains in its original native
+  barrel. The deliberate same-coordinate furnace replacement control remains
+  unchanged and passes. Original XML SHA-256
+  `60a2892d95839b85b43ea78113450a8318738d962d44a5110dfd670ba37be5db`.
+- Optional provider package diagnostic `aaa1f456` passes the original packaged
+  native fresh/cut/paid-custody/reopen qualification in run 48544934699. Its closed
+  inventory contains the accepted metadata provider's twelve compiled classes
+  and two existing production frontage mixins. Source binding, original pins,
+  artifact bounds, repeat-byte comparison and all parking assertions remain.
+  The publish and activation jobs are skipped; this is not a release.
+
+The prior candidate `cf4665fb` completes its three-process authored utility restart
+and ordinary 1,474/810 city/transport native suites, but both full generated
+rendered lifecycles fail their original readiness deadlines. Staged native
+qualification separately fails the original work-preparation financial invariant
+at a one-gold external inflow. Test-only bounded original mutation observation is
+retained; that financial failure is unresolved, with no baseline reset or waiver.
+The PR baseline also records an original supported engineer-walk failure. Original
+failures and source-specific evidence remain retained.
+
+Bank diagnostic 48530325833 no longer records heap exhaustion after fixture
+batch isolation, but still fails the unchanged twenty-minute command and reused
+plant stock guard. Source `947d82b5` retains the entire original native command,
+4-GiB/4-CPU/256-MiB bounds and deadline while caching only dependency/wrapper
+preparation. The full bank inventory still needs an actual pass. Native terminal
+CI at `d04483c8` passes all five selected gameplay cases; its diagnostic reader
+correctly rejects a four-case manifest. The manifest now requires the fifth
+original case with an exact Counter. No selected case or assertion is removed.
+
+Older sections below are immutable historical source records, not receiving-source
+completion claims. Follow the current source and CI in draft PR 327.
+
+---
+
 ## Current terminal and physical-arrival follow-up — acceptance remains NO
 
 The published `b4ca9422` candidate's two unchanged full rendered lifecycle attempts fail, with original artifacts retained. PR run 48505582207 stops at the original utility-readiness deadline with two exact original taxis braking against each other near the government terminal. Incoming taxi is6.8175 metres from its endpoint; a later opposed departure occupies the existing8 block endpoint taper. Native registration, generations, actual passengers, ticking, pavement and signals are valid. No collision or arrival threshold is bypassed. The separate push run 48505566813 stops at the original refill-carry deadline with a living engineer unable to walk from its saved stance to its waiting taxi. These failures and six earlier finite-work witnesses are diagnostics, not lifecycle acceptance.

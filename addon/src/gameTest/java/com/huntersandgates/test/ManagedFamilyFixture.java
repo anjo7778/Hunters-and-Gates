@@ -118,10 +118,14 @@ final class ManagedFamilyFixture implements AutoCloseable {
     }
     void qualifyMonarch(com.huntersandgates.platform.PowerCatalog.Ability ability){
         var required=com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(ability.id());
+        if(required.isEmpty()&&com.huntersandgates.classes.HunterRole.forSkill(ability.id()).isEmpty())
+            required=com.huntersandgates.monarch.MonarchRoster.definitions().stream()
+                    .filter(job->com.huntersandgates.classes.HunterAdvancements.supports(job,ability))
+                    .map(com.huntersandgates.monarch.MonarchRoster.Definition::id).findFirst();
         if(required.isEmpty()||required.get().equals(qualifiedMonarch))return;
         try{
             Class.forName("com.huntersandgates.test.NativeSocietyMonarchFixtures")
-                    .getMethod("qualify",GameTestHelper.class,HunterEntity.class,String.class)
+                    .getMethod("qualifyWithExplicitNpcOptIn",GameTestHelper.class,HunterEntity.class,String.class)
                     .invoke(null,helper,hunter,required.get());
             qualifiedMonarch=required.get();
         }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot qualify the real native Monarch fixture",error);}

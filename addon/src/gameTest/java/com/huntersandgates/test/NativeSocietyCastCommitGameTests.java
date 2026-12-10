@@ -19,8 +19,8 @@ import net.neoforged.neoforge.gametest.*;
 public final class NativeSocietyCastCommitGameTests {
     @GameTest(template="empty",timeoutTicks=60)
     public static void managedReceiptFollowsFatigueCadenceCountersAndNativeStorage(GameTestHelper h){
-        try(var f=NativeSocietyCombatGameTests.fixture(h,PowerFamily.SANS)){
-            var actor=f.hunter();var ability=PowerCatalog.get().abilities().get("bone_barrage");var receipts=new ArrayList<NativeCastCommits.Receipt>();boolean[] committed={false};
+        try(var f=NativeSocietyCombatGameTests.fixture(h,PowerFamily.fromId("fire").orElseThrow())){
+            var actor=f.hunter();var ability=PowerCatalog.get().abilities().get("fire_1");var receipts=new ArrayList<NativeCastCommits.Receipt>();boolean[] committed={false};
             long count=f.profile().combatSkillsUsed;
             var deferred=new ArrayList<NativeCastCommits.Receipt>();boolean[] staged={false};
             Consumer<EntityJoinLevelEvent> stage=event->{if(!staged[0]&&event.getEntity()instanceof PowerConstructEntity p&&p.ownedBy(actor))
@@ -41,8 +41,8 @@ public final class NativeSocietyCastCommitGameTests {
     }
     @GameTest(template="empty",timeoutTicks=60)
     public static void replacedOwnerCompletionBranchCannotPublishOrRecreateTheOriginalOwner(GameTestHelper h){
-        try(var f=NativeSocietyCombatGameTests.fixture(h,PowerFamily.SANS)){
-            var actor=f.hunter();var ability=PowerCatalog.get().abilities().get("bone_barrage");var receipts=new ArrayList<NativeCastCommits.Receipt>();boolean[] replaced={false};
+        try(var f=NativeSocietyCombatGameTests.fixture(h,PowerFamily.fromId("fire").orElseThrow())){
+            var actor=f.hunter();var ability=PowerCatalog.get().abilities().get("fire_1");var receipts=new ArrayList<NativeCastCommits.Receipt>();boolean[] replaced={false};
             var replacement=new SocietyHunterProfile(f.profile().hunterId,null,"HG replacement fixture","E","Fighter");
             Consumer<EntityJoinLevelEvent> replace=event->{if(!replaced[0]&&event.getEntity()instanceof PowerConstructEntity p&&p.ownedBy(actor)){
                 replaced[0]=true;f.data().allHunterProfiles().remove(f.profile());f.data().putHunterProfile(replacement);

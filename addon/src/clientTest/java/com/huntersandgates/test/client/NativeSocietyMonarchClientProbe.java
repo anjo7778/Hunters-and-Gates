@@ -82,19 +82,15 @@ public final class NativeSocietyMonarchClientProbe {
             profile.presenceX=hunter.getX();profile.presenceY=hunter.getY();profile.presenceZ=hunter.getZ();
             profile.presenceLastSeenTick=level.getGameTime();
             HunterPresenceManager.syncIdentity(profile,hunter,level.getGameTime());
-            hunter.getPersistentData().putString("huntersgates_family_v1","necromancy");
             require(level.addFreshEntity(hunter),"The saved native Hunter body joins the integrated server");
-            actorId=hunter.getUUID();NativePowerStorage.ensure(hunter);SocietyPowerAccess.portfolio(hunter);
-            var old=NativePowerStorage.state(hunter).orElseThrow();var portfolio=old.portfolio();
-            var progress=portfolio.families().get("necromancy");
-            require(progress!=null,"The native fixture owns its declared primary Necromancy family");
-            portfolio=portfolio.progress("necromancy",progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
-            NativePowerStorage.setState(hunter,new NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),PowerMastery.TRANSCENDENT,portfolio));
+            actorId=hunter.getUUID();NativePowerStorage.ensure(hunter);
             hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION,Long.MAX_VALUE);
             hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY,0);
             hunter.getPersistentData().putInt(HunterCombatAIManager.TAG_FATIGUE,0);profile.combatFatigue=0;
             QUALIFICATIONS.put(abilityId,NativeSocietyMonarchQualificationFixture.qualify(hunter,"shadow"));
             require(MonarchNativeAccess.identity(hunter).filter("shadow"::equals).isPresent(),"The real saved NPC must own its native Shadow claim");
+            require(com.huntersandgates.progression.PowerProgression.earned(hunter,"necromancy")==PowerMastery.MASTER,
+                    "The actual earned job supplies its advanced class baseline without a separate family grant");
             target=EntityType.HUSK.create(level);require(target!=null,"The hostile render target exists");
             target.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+5);target.setNoAi(true);target.setNoGravity(true);target.setPersistenceRequired();
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);target.setHealth(500);

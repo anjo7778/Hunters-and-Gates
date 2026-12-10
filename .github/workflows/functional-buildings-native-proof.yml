@@ -1,6 +1,7 @@
 name: Functional generated buildings final native proof
 
 on:
+  workflow_dispatch:
   push:
     branches: [feature/functional-generated-buildings-passenger-desks-20261208, proof/functional-buildings-warm-cache-20261209, ci/functional-final-candidate-cold-20261210, proof/functional-final-candidate-warm-20261210]
     paths: ['.github/workflows/functional-buildings-native-proof.yml']

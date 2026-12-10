@@ -9,6 +9,7 @@ on:
       - 'addon/src/gameTest/java/com/huntersandgates/test/CityFacilityNativeProbe.java'
       - 'addon/src/gameTest/java/com/huntersandgates/test/mixin/CityFacilityPreparationTestMixin.java'
       - 'addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json'
+      - 'addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDriverVisibilityGameTests.java'
       - 'tools/verify_native_street_navigation.py'
       - 'tools/verify_native_parking_transport.py'
       - 'tools/packaged_parking_runtime.py'
@@ -23,6 +24,57 @@ concurrency:
 # Focused diagnostics of retained integration failures. These jobs never
 # replace the complete native, generated lifecycle or rendered acceptance.
 jobs:
+  terminal-native-component:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      JAVA_TOOL_OPTIONS: -Xmx4096m -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -XX:+ExitOnOutOfMemoryError
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch the original native city and transport runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise original terminal ownership and actual native yielding
+        working-directory: addon
+        # Explicit component diagnostic; complete acceptance stays unfiltered.
+        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true '-PgameTestFilter=nativeterminal|nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation' runGameTestServer --max-workers=2
+      - name: Require every original component case and retain exact source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          import hashlib,json,os,xml.etree.ElementTree as E
+          raw=Path('addon/build/gametest-world/gametest-results.xml').read_bytes()
+          cases=list(E.fromstring(raw).iter('testcase'))
+          expected=Counter(['nativeterminaldeparturewaitsfororiginalincomingtaxibeforeledgermutation',
+                            'nativeterminaldeparturepublisheswhenitsoriginalapproachisunoccupied',
+                            'nativeterminalapproachyieldsuntilitsoriginaloutgoingtaxiphysicallyclears',
+                            'nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation'])
+          assert Counter(c.get('name') for c in cases)==expected
+          assert not any(x.tag in ('failure','error','skipped') for c in cases for x in c)
+          Path('addon/build/gametest-world/terminal-component-source.json').write_text(json.dumps(
+              {'source':os.environ['GITHUB_SHA'],'scope':'Four native component controls only; never full acceptance',
+               'xml_sha256':hashlib.sha256(raw).hexdigest(),'actual_count':len(cases)},indent=2)+'\n')
+          PY
+      - name: Preserve original success and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: municipal-native-terminal-${{ github.sha }}
+          path: |
+            addon/build/gametest-world/gametest-results*.xml
+            addon/build/gametest-world/terminal-component-source.json
+            addon/build/gametest-world/logs/
+            addon/build/gametest-world/crash-reports/
+          retention-days: 14
   original-street-and-parking:
     runs-on: ubuntu-latest
     timeout-minutes: 35

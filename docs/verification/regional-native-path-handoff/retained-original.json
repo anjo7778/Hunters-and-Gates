@@ -1,0 +1,11 @@
+{
+  "source": "71c249d985ddab8b82bdc8f469e4ad38e8e4f605",
+  "run": 48525106081,
+  "job": 149077666937,
+  "original_console_bytes": 56051322,
+  "original_console_sha256": "b20d068e79204b52b6b684394199623b2e57abbb94a430dc8f213e848ff1cd65",
+  "original_selected_lines": 77,
+  "selected_bytes": 84430,
+  "selected_sha256": "18da5fb754bfa07814634d7483717a3a2063296862df78c0647052bc77c7fb2b",
+  "scope": "Byte-exact bounded original native navigation log lines only; complete original console remains on GitHub pending E bulk reserve."
+}

@@ -51,7 +51,18 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
         new Work(helper,Mode.AIRBORNE).start();
     }
 
-    private enum Mode { WORK,OBSTRUCTED,AIRBORNE }
+    @GameTest(template="empty",batch="huntersgates_development_lectern_unretired",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void unfinishedNativePathCannotAuthorizeLecternDescent(GameTestHelper helper)throws Exception{
+        new Work(helper,Mode.UNRETIRED).start();
+    }
+    @GameTest(template="empty",batch="huntersgates_development_lectern_changed_goal",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+601)
+    public static void changedEndpointCannotReuseOriginalNativePathCompletion(GameTestHelper helper)throws Exception{
+        new Work(helper,Mode.CHANGED_GOAL).start();
+    }
+
+    private enum Mode { WORK,OBSTRUCTED,AIRBORNE,UNRETIRED,CHANGED_GOAL }
     private enum Phase { GROUND,PATH,FINISH,WORK,AIRBORNE }
     private static final class Work implements AutoCloseable {
         static final int PREFIX=178;
@@ -149,10 +160,19 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                 admittedNativePath=path;observe("native_admission");
                 helper.assertTrue(exact(path,endpoint)&&!path.isDone()&&body.position().equals(before),
                         "The original movement owner installs a genuine unfinished exact endpoint path without moving the body synchronously");
-                admittedTick=level.getGameTime();phase=Phase.PATH;return;
+                admittedTick=level.getGameTime();
+                if(mode==Mode.UNRETIRED){
+                    travel.invoke(null,level,body,endpoint,.25);
+                    helper.assertTrue(!admittedNativePath.isDone()&&body.position().equals(before)&&!body.getMoveControl().hasWanted(),
+                            "An actual unfinished native path cannot authorize precise finishing in its admission tick");
+                    unchanged();finish();return;
+                }
+                phase=Phase.PATH;return;
             }
             if(phase==Phase.PATH){
-                var path=body.getNavigation().getPath();
+                // Observe the same actual Path supplied by the production
+                // owner, even if Brain has since replaced its active pointer.
+                var path=admittedNativePath;
                 if(path==null||!path.isDone())return;
                 helper.assertTrue(exact(path,endpoint)&&body.onGround()&&level.getGameTime()>admittedTick
                         &&Math.abs(body.getY()-endpoint.getY()-.125)<1e-8&&body.position().distanceToSqr(initial)<1e-8,
@@ -165,6 +185,12 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                         &&level.noCollision(body,body.getBoundingBox().expandTowards(to.x,0,to.z))
                         &&level.noCollision(body,body.getBoundingBox().move(to.x,0,to.z).expandTowards(0,to.y,0)),
                         "Actual native collision queries distinguish starting support from the clear horizontal and endpoint-descent spaces");
+                if(mode==Mode.CHANGED_GOAL){
+                    Vec3 before=body.position();travel.invoke(null,level,body,endpoint.east(),.25);
+                    helper.assertTrue(body.position().equals(before)&&!body.getMoveControl().hasWanted(),
+                            "A different requested endpoint cannot borrow the original retired native node");
+                    unchanged();finish();return;
+                }
                 if(mode==Mode.OBSTRUCTED){
                     replaceForControl(endpoint,Blocks.IRON_BARS.defaultBlockState());
                     helper.assertTrue(level.noCollision(body,body.getBoundingBox())
@@ -186,8 +212,8 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             if(phase==Phase.AIRBORNE){
                 if(body.onGround())return;
                 helper.assertTrue(completedNativeEndpoint&&body.blockPosition().equals(endpoint)&&body.getY()>endpoint.getY()
-                        &&body.getY()-endpoint.getY()<=body.maxUpStep()&&exact(body.getNavigation().getPath(),endpoint)
-                        &&body.getNavigation().isDone(),
+                        &&body.getY()-endpoint.getY()<=body.maxUpStep()&&exact(admittedNativePath,endpoint)
+                        &&admittedNativePath.isDone(),
                         "Native gravity makes the body airborne above the same admitted endpoint after only the declared support is removed");
                 Vec3 before=body.position();travel.invoke(null,level,body,endpoint,.25);
                 helper.assertTrue(body.position().equals(before)&&!body.getMoveControl().hasWanted(),

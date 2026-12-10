@@ -35,6 +35,30 @@ public final class HunterCityTravel {
     private static final String RAID_WALKING="huntersgates:raid_travel";
     private static final String RAID_DURATION="huntersgates:raid_duration";
     private static final ThreadLocal<UUID> SPAWNING=new ThreadLocal<>();
+    /** Actual Path objects only, for the existing ten-tick precise-work cadence.
+     * Per-level weak body identities; at most the original64 civilian views.
+     * This neither advances a Path nor owns any position or durable journey. */
+    static final int ENDPOINT_HANDOFF_TICKS=10;
+    static record EndpointPath(net.minecraft.world.level.pathfinder.Path path,BlockPos target,long tick){
+        EndpointPath{
+            if(!exactEndpoint(path,target)||path.isDone())throw new IllegalArgumentException("Require a genuine unfinished exact native endpoint path");
+            target=target.immutable();
+        }
+        boolean completed(BlockPos requested,long now){
+            long elapsed=now-tick;
+            return target.equals(requested)&&now>tick&&elapsed>0&&elapsed<=ENDPOINT_HANDOFF_TICKS
+                    &&exactEndpoint(path,requested)&&path.isDone();
+        }
+    }
+    private static final java.util.Map<ServerLevel,java.util.WeakHashMap<net.minecraft.world.entity.Mob,EndpointPath>> ENDPOINT_PATHS=new java.util.WeakHashMap<>();
+    private static boolean exactEndpoint(net.minecraft.world.level.pathfinder.Path path,BlockPos target){
+        return path!=null&&path.canReach()&&path.getTarget().equals(target)&&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(target);
+    }
+    private static void forgetEndpoint(ServerLevel level,net.minecraft.world.entity.Mob actor){
+        var paths=ENDPOINT_PATHS.get(level);if(paths!=null)paths.remove(actor);
+    }
+    static void stopped(MinecraftServer server){ENDPOINT_PATHS.keySet().removeIf(level->level.getServer()==server);}
+
     private HunterCityTravel() {}
 
     /** Null preserves native behavior in worlds without modern infrastructure; false means actually travelling. */
@@ -225,13 +249,20 @@ public final class HunterCityTravel {
      * platform arrival. The ordinary overload keeps its original tolerance. */
     static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding,double arrivalRadius){
         if(!Double.isFinite(arrivalRadius)||arrivalRadius<=0||arrivalRadius>1.5)throw new IllegalArgumentException("Invalid native arrival radius");
-        if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding))return;
+        if(!level.getServer().isSameThread()||actor.level()!=level)throw new IllegalArgumentException("Native transit must use its actual server-thread body");
+        var paths=ENDPOINT_PATHS.get(level);long now=level.getGameTime();
+        var admitted=paths==null?null:paths.get(actor);
+        if(admitted!=null&&(!admitted.target().equals(boarding)||now<admitted.tick()||now-admitted.tick()>ENDPOINT_HANDOFF_TICKS)){
+            forgetEndpoint(level,actor);admitted=null;
+        }
+        if(arrivalRadius==1.5){forgetEndpoint(level,actor);admitted=null;}
+        if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding)){forgetEndpoint(level,actor);return;}
         Vec3 destination=Vec3.atBottomCenterOf(boarding);
         if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor.position(),destination)){
-            actor.getNavigation().stop();return;
+            forgetEndpoint(level,actor);actor.getNavigation().stop();return;
         }
         actor.setNoAi(false);actor.setTarget(null);
-        if(actor.distanceToSqr(destination)<=arrivalRadius*arrivalRadius){actor.getNavigation().stop();return;}
+        if(actor.distanceToSqr(destination)<=arrivalRadius*arrivalRadius){forgetEndpoint(level,actor);actor.getNavigation().stop();return;}
         // A path search may inspect neighbouring chunks, but may never request a missing chunk.
         int minX=Math.min(actor.getBlockX(),boarding.getX())-8,maxX=Math.max(actor.getBlockX(),boarding.getX())+8;
         int minZ=Math.min(actor.getBlockZ(),boarding.getZ())-8,maxZ=Math.max(actor.getBlockZ(),boarding.getZ())+8;
@@ -243,15 +274,26 @@ public final class HunterCityTravel {
         // Native path following retires a villager's last node within 0.45
         // on each horizontal axis. Finish only that already-reached exact
         // node through ordinary MoveControl and native collision physics.
-        if(precise&&navigation.isDone()&&path!=null&&path.canReach()&&path.getTarget().equals(boarding)
-                &&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(boarding)
-                &&actor.onGround()&&actor.distanceToSqr(destination)<=1
+        // Brain may replace its active path after native following retires
+        // our exact original node in the same tick. Preserve that actual
+        // completion for this body/goal only, within the normal control cadence.
+        boolean completed=exactEndpoint(path,boarding)&&path.isDone()
+                ||admitted!=null&&admitted.completed(boarding,now);
+        if(precise&&completed&&actor.onGround()&&actor.distanceToSqr(destination)<=1
                 &&preciseFinishingClear(level,actor,boarding,destination)){
+            navigation.stop();
             actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,1.05);return;
         }
         if(navigation.isDone()||level.getGameTime()%10==0){
-            if(precise)navigation.moveTo(destination.x,destination.y,destination.z,0,1.05);
-            else navigation.moveTo(destination.x,destination.y,destination.z,1.05);
+            if(precise){
+                navigation.moveTo(destination.x,destination.y,destination.z,0,1.05);
+                var requested=navigation.getPath();
+                if(exactEndpoint(requested,boarding)&&!requested.isDone()){
+                    paths=ENDPOINT_PATHS.computeIfAbsent(level,ignored->new java.util.WeakHashMap<>());
+                    if(paths.size()>=64)paths.entrySet().removeIf(entry->entry.getKey().isRemoved()||now<entry.getValue().tick()||now-entry.getValue().tick()>ENDPOINT_HANDOFF_TICKS);
+                    if(paths.containsKey(actor)||paths.size()<64)paths.put(actor,new EndpointPath(requested,boarding,now));
+                }else forgetEndpoint(level,actor);
+            }else navigation.moveTo(destination.x,destination.y,destination.z,1.05);
         }
     }
     /** Preserve the original same-height centering. A construction villager

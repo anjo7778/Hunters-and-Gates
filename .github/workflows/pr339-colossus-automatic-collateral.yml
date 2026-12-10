@@ -1,0 +1,192 @@
+name: PR339 automatic Colossus collateral diagnostic
+
+on:
+  push:
+    branches: [diagnostic/pr339-colossus-automatic-collateral-5e]
+
+permissions:
+  contents: read
+
+jobs:
+  automatic-collateral:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HG_BASE: 5e2920ec12ed7af26be3f353099126ca0fbc9cbb
+      HG_PRODUCTION_SHA256: 3ecc60d2bfd5f2955003c0796ac06a7ea26438cb17a4bf0d572eedeb0f96e4cb
+      HG_DIAGNOSTIC_SHA256: 79f6f37f233a6f7c972872fdc0ecafe30c37e2c574b542dcc5d2c53e24951f3d
+      HG_CASE_FILTER: '(automaticGuardRejectsNeutralCollateral|automaticFollowRejectsNeutralCollateral|automaticImpactRechecksAggressionAfterEarlierNativeDamage|manualStrikeRetainsExplicitNeutralTarget|explicitAttackOrderRetainsNeutralTarget|firstCertificateRequiresRealPaidCombatAndPersistsAfterDismissal)$'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind the reviewed production correction and unchanged original cases
+        shell: python
+        run: |
+          from pathlib import Path
+          import hashlib, json, os, subprocess
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          base = os.environ['HG_BASE']; source = git('rev-parse', 'HEAD')
+          assert source == os.environ['GITHUB_SHA'] and git('rev-parse', 'HEAD^') == base
+          assert not git('status', '--porcelain=v1')
+          production = 'addon/src/main/java/com/huntersandgates/families/sans/ColossusBody.java'
+          holder = 'addon/src/gameTest/java/com/huntersandgates/test/ColossusAutomaticCollateralDiagnosticGameTests.java'
+          workflow = '.github/workflows/pr339-colossus-automatic-collateral.yml'
+          assert set(git('diff', '--name-status', base, 'HEAD').splitlines()) == {'M\t'+production, 'A\t'+holder, 'A\t'+workflow}
+          assert hashlib.sha256(Path(production).read_bytes()).hexdigest() == os.environ['HG_PRODUCTION_SHA256']
+          assert hashlib.sha256(Path(holder).read_bytes()).hexdigest() == os.environ['HG_DIAGNOSTIC_SHA256']
+          assert Path(holder).read_text().count('@GameTest(') == 5
+          existing = git('ls-tree', '-r', '--name-only', base, 'addon/src/gameTest').splitlines()
+          assert existing
+          for path in existing:
+              assert git('rev-parse', base+':'+path) == git('rev-parse', 'HEAD:'+path), path
+          unchanged = {}
+          for folder in ('addon/src/test', 'addon/src/testSupport', 'addon/src/clientTest'):
+              before = git('rev-parse', base+':'+folder); after = git('rev-parse', 'HEAD:'+folder)
+              assert before == after; unchanged[folder] = after
+          out = Path('test-results/pr339-colossus-automatic-collateral'); out.mkdir(parents=True)
+          record = {
+              'scope': 'Separate native collateral diagnostic plus one unchanged original certificate case. No complete profile or final 1261-case acceptance credit.',
+              'source': source, 'tree': git('rev-parse', 'HEAD^{tree}'), 'base': base,
+              'profile': 'fullPackRuntime=true,cityRuntime=true,transportRuntime=true',
+              'production_sha256': os.environ['HG_PRODUCTION_SHA256'], 'temporary_holder_sha256': os.environ['HG_DIAGNOSTIC_SHA256'],
+              'unchanged_source_trees': unchanged, 'unchanged_existing_game_test_files': len(existing),
+              'original_certificate_holder_sha256': hashlib.sha256(Path('addon/src/gameTest/java/com/huntersandgates/test/ColossusMasteryNativeGameTests.java').read_bytes()).hexdigest(),
+              'filter': os.environ['HG_CASE_FILTER'], 'new_temporary_native_cases': 5,
+              'original_cases_modified': 0, 'expected_completed_rows': 6, 'full_acceptance_credit': False,
+          }
+          (out/'source.json').write_text(json.dumps(record,indent=2)+'\n')
+      - name: Fetch the original pinned complete runtime dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute native collateral controls and the unchanged original certificate
+        id: native
+        working-directory: addon
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon --max-workers=2 --no-parallel \
+            -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
+            "-PgameTestFilter=$HG_CASE_FILTER" :verifyGameTestRuntimeIsolation :runGameTestServer
+      - name: Require the exact six completed native cases and original receipts
+        shell: python
+        run: |
+          from pathlib import Path
+          from collections import Counter
+          import hashlib, json, os, xml.etree.ElementTree as ET
+          world = Path('addon/build/gametest-world'); xml = world/'gametest-results.xml'
+          expected = Counter({
+              'automaticguardrejectsneutralcollateral': 1,
+              'automaticfollowrejectsneutralcollateral': 1,
+              'automaticimpactrechecksaggressionafterearliernativedamage': 1,
+              'manualstrikeretainsexplicitneutraltarget': 1,
+              'explicitattackorderretainsneutraltarget': 1,
+              'firstcertificaterequiresrealpaidcombatandpersistsafterdismissal': 1,
+          })
+          cases = list(ET.parse(xml).getroot().iter('testcase')); actual = Counter(c.attrib['name'] for c in cases)
+          assert actual == expected, {'expected':dict(expected),'actual':dict(actual)}
+          assert all(c.find(k) is None for c in cases for k in ('failure','error','skipped'))
+          directory = world/'world/colossus-collateral-diagnostic-evidence'
+          scenarios = ('guard','follow','reentrant','manual','attack')
+          assert {p.name for p in directory.glob('*.json')} == {name+'.json' for name in scenarios}
+          receipts = []
+          for name in scenarios:
+              path = directory/(name+'.json'); assert path.is_file() and not path.is_symlink()
+              assert 0 < path.stat().st_size <= 256*1024
+              proof = json.loads(path.read_text())
+              assert proof['schema'] == 1 and proof['source_commit'] == os.environ['GITHUB_SHA']
+              assert proof['scenario'] == name and proof['passed'] is True
+              assert proof['terminal_stage'] == 'observed_original_native_impact'
+              assert proof['original_paid_cast_count'] == 1 and proof['expected_summon_cost'] > 0
+              assert proof['original_paid_cast_amount'] == proof['expected_summon_cost']
+              assert proof['source_uuid'] and proof['body_uuid'] and proof['source_uuid'] != proof['body_uuid']
+              assert proof['original_registered_body'] is True and proof['owner_alive'] is True
+              assert proof['owner_initial_health'] > 0 and proof['owner_final_health'] == proof['owner_initial_health']
+              assert proof['neutral_initial_target_absent'] is True and proof['capture_failure'] == ''
+              ticket = proof['native_ticket']; assert ticket['attack'] == 'CLAW'
+              assert ticket['manual'] is (name == 'manual')
+              assert proof['damage_event_limit'] == 32 and 0 < len(proof['damage_events']) <= 32
+              assert len(proof['damage_events']) == sum(proof[k] for k in ('primary_damage_events','secondary_damage_events','neutral_damage_events'))
+              assert all(event['direct_body'] == proof['body_uuid'] and event['amount'] > 0
+                         and event['native_tick'] == ticket['strike_tick'] for event in proof['damage_events'])
+              if name in ('guard','follow','reentrant'):
+                  assert proof['primary_damage_events'] == 1 and proof['neutral_damage_events'] == 0
+                  assert proof['neutral_native_legal_at_impact'] is True and proof['neutral_in_original_reach_at_impact'] is True
+              else:
+                  assert proof['neutral_damage_events'] == 1 and proof['primary_damage_events'] == 0
+              if name == 'reentrant':
+                  assert proof['secondary_initially_attacked_body'] is True and proof['secondary_in_reach_before_clear'] is True
+                  assert proof['secondary_cleared_inside_primary_damage'] is True and proof['secondary_damage_events'] == 0
+              receipts.append({'scenario':name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+                               'primary_damage_events':proof['primary_damage_events'],'neutral_damage_events':proof['neutral_damage_events']})
+          original = world/'world/colossus-mastery-evidence/first-certificate.json'
+          assert original.is_file() and not original.is_symlink() and 0 < original.stat().st_size <= 1024*1024
+          original_proof = json.loads(original.read_text())
+          assert original_proof['source_commit'] == os.environ['GITHUB_SHA']
+          assert original_proof['case'] == 'firstCertificateRequiresRealPaidCombatAndPersistsAfterDismissal'
+          assert original_proof['original_timeout_ticks'] == 1600 and original_proof['original_assertion_tick'] == 1530
+          assert original_proof['terminal_stage'] == 'before_original_cleanup'
+          record = {'scope':'Five temporary actual physical-impact controls plus one unchanged original certificate case; full profiles still required.',
+                    'cases':dict(actual),'failures':0,'errors':0,'skips':0,'full_acceptance_credit':False,
+                    'xml_sha256':hashlib.sha256(xml.read_bytes()).hexdigest(),'temporary_receipts':receipts,
+                    'original_certificate_receipt_sha256':hashlib.sha256(original.read_bytes()).hexdigest(),
+                    'beam_collateral_native_control_executed':False}
+          Path('test-results/pr339-colossus-automatic-collateral/verification.json').write_text(json.dumps(record,indent=2)+'\n')
+      - name: Preserve original XML and bounded native evidence on every outcome
+        if: always()
+        shell: python
+        env:
+          HG_NATIVE_OUTCOME: ${{ steps.native.outcome }}
+        run: |
+          from pathlib import Path
+          import hashlib, json, os, shutil, subprocess, sys
+          sys.path.insert(0,str(Path('tools').resolve()))
+          from compatibility import scrub
+          from retain_native_fixture_evidence import retain
+          out = Path('test-results/pr339-colossus-automatic-collateral'); out.mkdir(parents=True,exist_ok=True)
+          world = Path('addon/build/gametest-world')
+          record = {'scope':'Focused diagnostic preservation only; original complete profiles remain required.',
+                    'native_outcome':os.environ['HG_NATIVE_OUTCOME']}
+          xml = world/'gametest-results.xml'
+          if xml.is_file():
+              assert xml.stat().st_size <= 4*1024*1024
+              shutil.copyfile(xml,out/'native.xml'); record['original_xml_sha256'] = hashlib.sha256(xml.read_bytes()).hexdigest()
+          log = world/'logs/latest.log'
+          if log.is_file():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0,size-1024*1024)); raw = stream.read(1024*1024)
+              (out/'native.scrubbed.log').write_text(scrub(raw.decode('utf-8',errors='replace')))
+              record['log'] = {'original_bytes':size,'raw_tail_bytes':len(raw),'raw_prefix_omitted_bytes':max(0,size-len(raw)),'scrubbed':True}
+          retained = retain(world,out/'native-fixtures'); record['retained_fixture_files'] = retained['retained_files']
+          receipt_source = world/'world/colossus-collateral-diagnostic-evidence'
+          receipt_target = out/'temporary-original-receipts'; receipt_target.mkdir(exist_ok=True)
+          temporary = []
+          for name in ('guard','follow','reentrant','manual','attack'):
+              path = receipt_source/(name+'.json')
+              item = {'scenario':name,'source_path':str(path),'missing':not path.is_file()}
+              if path.is_file():
+                  assert not path.is_symlink() and path.stat().st_size <= 256*1024
+                  shutil.copyfile(path,receipt_target/path.name)
+                  item.update({'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+              temporary.append(item)
+          record['temporary_original_receipts'] = temporary
+          status = subprocess.run(['git','status','--porcelain=v1'],capture_output=True,text=True)
+          record['source_clean_after'] = status.returncode == 0 and not status.stdout.strip()
+          (out/'preservation.json').write_text(json.dumps(record,indent=2)+'\n')
+          assert record['source_clean_after']
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: pr339-colossus-automatic-collateral-${{ github.sha }}
+          path: test-results/pr339-colossus-automatic-collateral/
+          if-no-files-found: error
+          retention-days: 7

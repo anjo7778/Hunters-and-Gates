@@ -155,6 +155,17 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         return target!=null&&target!=this&&target.isAlive()&&!target.isRemoved()&&target.level()==level()
                 &&target.distanceToSqr(owner)<=36*36&&NativeHunterAccess.isValidTarget(owner,target)&&!PowerTargets.ally(owner,target);
     }
+    private boolean aggressor(LivingEntity target){
+        return target instanceof Mob mob&&(mob.getTarget()==owner||mob.getTarget()==this);
+    }
+    /** Automatic defense retains its original attacker-only admission through
+     * impact, including nearby bodies caught by an area or beam. An explicit
+     * attack order or manual strike keeps the ordinary native target policy. */
+    private boolean strikeTarget(LivingEntity target,ColossusCombatController.Ticket ticket){
+        return ticket!=null&&(ticket.manual||command==ColossusCombatController.Command.ATTACK
+                ||((command==ColossusCombatController.Command.GUARD||command==ColossusCombatController.Command.FOLLOW)&&aggressor(target)))
+                &&hostile(target);
+    }
     private LivingEntity enemy(FamilyExecution e){
         if(command==ColossusCombatController.Command.ATTACK){
             var target=e.level().getEntity(markedTarget);
@@ -162,7 +173,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         }
         if(command!=ColossusCombatController.Command.GUARD&&command!=ColossusCombatController.Command.FOLLOW)return null;
         return e.hostiles(28,16).stream().filter(this::hostile)
-                .filter(t->t instanceof Mob m&&(m.getTarget()==owner||m.getTarget()==this))
+                .filter(this::aggressor)
                 .min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
     }
     private void face(Vec3 direction){
@@ -317,18 +328,19 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
         if(kind==ColossusCombatController.Attack.GASTER_BEAM){
             var shot=fixedRay==null?null:clipped(fixedRay);
             var observed=admittedTarget==null?null:e.level().getEntity(admittedTarget);
-            boolean current=observed instanceof LivingEntity target&&hostile(target)&&distanceToSqr(target)<=28*28
+            boolean current=observed instanceof LivingEntity target&&strikeTarget(target,ticket)&&distanceToSqr(target)<=28*28
                     &&e.loaded(target.getBoundingBox())&&PowerCombat.hasLoadedLineOfSight(this,target);
             // The original target must still authorize this queued shot before its
             // debit. The admitted ray stays fixed: a real dodge may miss a paid beam.
             if(!runtime.resolve(ticket,current&&shot!=null&&shot.length()>=.1)){publish("idle",-1,null);return;}
             showUntil=e.level().getGameTime()+6;publish("beam_fire",showUntil,shot);
-            for(var target:e.level().getEntitiesOfClass(LivingEntity.class,new AABB(vec(shot.mouth()),vec(shot.end())).inflate(.1),this::hostile).stream().limit(16).toList()){
+            for(var target:e.level().getEntitiesOfClass(LivingEntity.class,new AABB(vec(shot.mouth()),vec(shot.end())).inflate(.1),t->strikeTarget(t,ticket)).stream().limit(16).toList()){
                 if(!live()||!e.valid())break;AABB b=target.getBoundingBox();
                 float before=target.getHealth()+target.getAbsorptionAmount();
                 boolean witness=masteryTarget(target);
                 if(shot.hits(new ColossusBeamGeometry.Box(vec(new Vec3(b.minX,b.minY,b.minZ)),vec(new Vec3(b.maxX,b.maxY,b.maxZ))))
                         &&FormationCombatBudget.mayHit(owner,target.getUUID())
+                        &&strikeTarget(target,ticket)
                         &&PowerTargets.hit(owner,target,PowerEngine.damage(owner,e.step().number("damage",0)),e.step(),e.lease())){
                     FormationCombatBudget.hit(owner,target.getUUID());
                     if(live()&&e.valid()){
@@ -340,7 +352,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
             }
             return;
         }
-        var candidates=e.level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5),t->physicalReach(t,kind)).stream()
+        var candidates=e.level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5),t->strikeTarget(t,ticket)&&physicalReach(t,kind)).stream()
                 .sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(kind==ColossusCombatController.Attack.BITE?1:4).toList();
         if(!runtime.resolve(ticket,!candidates.isEmpty())){publish("idle",-1,null);return;}
         publish(kind.name().toLowerCase(Locale.ROOT)+"_impact",e.level().getGameTime()+6,null);showUntil=e.level().getGameTime()+6;
@@ -355,7 +367,7 @@ public final class ColossusBody extends PathfinderMob implements ColossusVisual 
             float before=target.getHealth()+target.getAbsorptionAmount();
             boolean witness=masteryTarget(target);
             var type=e.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK);
-            if(target.hurt(new DamageSource(type,this,owner),damage)){
+            if(strikeTarget(target,ticket)&&target.hurt(new DamageSource(type,this,owner),damage)){
                 FormationCombatBudget.hit(owner,target.getUUID());
                 if(live()&&e.valid()){
                     double actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());

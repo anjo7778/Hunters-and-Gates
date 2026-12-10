@@ -66,9 +66,22 @@ public final class TransportService {
                 ||!NativeParkingAccess.ready(server.overworld(),from)||!NativeParkingAccess.ready(server.overworld(),to)))
             return unavailable("Native public parking supports taxi and road freight only while both original endpoints are loaded and usable.");
         if (!state.options().internationalTravel() && from.countryId() != to.countryId()) return unavailable("International public travel is currently closed by the world policy.");
-        ensureRoadServices(server.overworld(), state, from, to);
+        var worksitePolicy=worksitePolicy(server.overworld());
+        ensureRoadServices(server.overworld(), state, from, to,worksitePolicy);
         long cycle = clock(server);
-        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes);
+        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes,r->worksitePermits(server.overworld(),r,worksitePolicy),TransportState.MAX_LEGS);
+        if(routes.isEmpty()&&!facilities.nativePlan()&&modes.contains(Mode.WALK)&&ModList.get().isLoaded("hunter_society")){
+            // Real public transfer stops may connect two ordinary short walks
+            // while an open local worksite blocks the direct vehicle span.
+            // No stop, road, trip, fare or completed arrival is fabricated.
+            var stops=facilities.facilities().stream().filter(f->!f.id().equals(origin)&&!f.id().equals(destination)
+                    &&f.countryId()==from.countryId()&&f.cityId()==from.cityId()
+                    &&Set.of(FacilityKind.BUS_STOP,FacilityKind.BUS_TERMINAL).contains(f.kind()))
+                    .filter(f->com.huntersandgates.citylife.CityLifeService.usablePublicTransferStop(server.overworld(),f.id()))
+                    .sorted(java.util.Comparator.comparingDouble((InfrastructurePlan.Facility f)->f.entrance().distSqr(from.entrance())+f.entrance().distSqr(to.entrance())).thenComparing(InfrastructurePlan.Facility::id)).limit(4).toList();
+            for(var stop:stops){ensureRoadServices(server.overworld(),state,from,stop,worksitePolicy);ensureRoadServices(server.overworld(),state,stop,to,worksitePolicy);}
+            routes=state.itinerary(origin,destination,cycle,Math.clamp(budget,0,TransportState.MAX_MONEY),modes,r->worksitePermits(server.overworld(),r,worksitePolicy),TransportState.MAX_LEGS);
+        }
         if (routes.isEmpty()) return unavailable("No verified operational service connects those entrances yet.");
         if(facilities.nativePlan()&&routes.stream().anyMatch(r->!nativeRoadService(r)||!TransportReadiness.roadCommissioned(server.overworld(),r)))
             return unavailable("A native endpoint, permission or exact original road is unavailable; no fare is reserved.");
@@ -574,17 +587,42 @@ public final class TransportService {
         return NativeRoadNavigation.discover(level, from, to, halfWidth);
     }
 
+    /** Pure bounded geometry for a displaced at-work actor to reapproach
+     * its original facility. This books no trip and advances no arrival. */
+    public static java.util.Optional<RoadVehicleRoute.Path> existingRoadApproach(ServerLevel level,Point position,String facility){
+        CountryServer.requireThread(level.getServer());
+        var geometry=geometry(level);var transport=state(level.getServer());
+        var target=InfrastructureServer.facility(level,facility).orElse(null);
+        if(geometry==null||transport==null||target==null||!InfrastructureServer.isReady(level,facility))return java.util.Optional.empty();
+        return geometry.router.walkingApproach(position,point(target),transport.closedRoadEdges())
+                .filter(path->path.distance()<=512&&path.points().size()<=512);
+    }
+    private static java.util.function.BiPredicate<Point,Point> worksitePolicy(ServerLevel level){
+        return !ModList.get().isLoaded("hunter_society")?(a,b)->true:com.huntersandgates.citylife.CityLifeService.roadWorkPlanningPolicy(level);
+    }
+    private static boolean worksitePermits(ServerLevel level,Route route,java.util.function.BiPredicate<Point,Point> policy){
+        if(!ModList.get().isLoaded("hunter_society")||route.roadEdges().isEmpty()
+                ||!Set.of(Mode.TAXI,Mode.CAR,Mode.BUS,Mode.FREIGHT_ROAD).contains(route.mode()))return true;
+        var path=roadPath(level,route);if(path==null)return false;
+        var points=path.points();for(int i=1;i<points.size();i++)if(!policy.test(points.get(i-1),points.get(i)))return false;
+        return true;
+    }
     private static void ensureRoadServices(ServerLevel level, TransportState state, InfrastructurePlan.Facility from, InfrastructurePlan.Facility to) {
+        ensureRoadServices(level,state,from,to,worksitePolicy(level));
+    }
+    private static void ensureRoadServices(ServerLevel level,TransportState state,InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,java.util.function.BiPredicate<Point,Point> policy){
         if(from.nativeParking()||to.nativeParking()){ensureNativeRoadServices(level,state,from,to);return;}
         var geometry = geometry(level); if (geometry == null) return;
         state.trimUnusedRoadServices();
-        var path = geometry.router.route(point(from), point(to), state.closedRoadEdges()).orElse(null);
-        if (path == null || path.references().size() > 512) return;
+        var vehiclePath=geometry.router.route(point(from),point(to),state.closedRoadEdges(),policy).orElse(null);
+        var walkingPath=geometry.router.route(point(from),point(to),state.closedRoadEdges()).orElse(null);
+        if(vehiclePath==null&&walkingPath==null)return;
         List<Mode> modes = new ArrayList<>(List.of(Mode.TAXI, Mode.FREIGHT_ROAD));
-        if (path.distance() <= 192) modes.add(Mode.WALK);
+        if (walkingPath!=null&&walkingPath.distance() <= 192) modes.add(Mode.WALK);
         if ((from.kind() == FacilityKind.BUS_STOP || from.kind() == FacilityKind.BUS_TERMINAL)
                 && (to.kind() == FacilityKind.BUS_STOP || to.kind() == FacilityKind.BUS_TERMINAL)) modes.add(Mode.BUS);
         for (Mode mode : modes) {
+            var path=mode==Mode.WALK?walkingPath:vehiclePath;if(path==null||path.references().size()>512)continue;
             if (mode != Mode.WALK && !ModList.get().isLoaded("automobility")) continue;
             String id = "road/" + UUID.nameUUIDFromBytes((from.id() + ">" + to.id() + ":" + mode + ":" + path.fingerprint()).getBytes(StandardCharsets.UTF_8));
             long fare = mode == Mode.WALK ? 0 : Math.max(1, 1 + path.distance() / (mode == Mode.TAXI ? 128 : 512));

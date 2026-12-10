@@ -220,7 +220,7 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","conduitSite","roadHeldCargo","roadAccess"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","conduitSite","roadHeldCargo","roadAccess","roadDeferred"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
@@ -236,6 +236,10 @@ public final class CityLifeCodec {
                         position(object(site.get("position"))),text(site,"channel",16,false));
             }
             RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE),row.has("work")?enumeration(row,"work",RepairWork.class):RepairWork.RESTORE_BLOCK,conduitSite);
+            if(row.has("roadDeferred")){
+                if(schema!=5||conduitSite==null)throw invalid();var deferred=object(row.get("roadDeferred"));
+                optionalFields(deferred,Set.of("predecessor"));job.roadDeferred=new RoadDeferred(deferred.has("predecessor")?uuid(deferred,"predecessor"):null);
+            }
             if(row.has("roadAccess")){
                 if(conduitSite==null)throw invalid();var access=object(row.get("roadAccess"));
                 optionalFields(access,Set.of("carrier","tool","settledMaterial","uncertain","pendingBackfill","coverCargo","coverUnsettled"),"plan","direction","parts","excavation","harvested","backfill","placed","supplyIndex","pendingPart","pendingCount");
@@ -524,8 +528,21 @@ public final class CityLifeCodec {
         }
         Set<UUID> repairCrew=new HashSet<>();
         Set<Position> roadRepairCells=new HashSet<>();
+        Set<Position> deferredRoadCells=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             if(!s.properties.containsKey(job.facility))throw invalid();
+            if(job.roadDeferred!=null){
+                if(job.conduitSite==null||job.complete()||job.cursor!=0||job.restored!=0||job.roadAccess!=null
+                        ||job.repairWorker!=null||job.repairCargo!=null||job.roadHeldCargo!=null||job.bucketReturn||job.supportState())throw invalid();
+                var predecessor=job.roadDeferred.predecessor();
+                if(predecessor!=null){
+                    var prior=s.repairs.get(predecessor);
+                    if(prior==null||prior==job||prior.conduitSite==null||prior.roadDeferred!=null
+                            ||!prior.conduitSite.roads().equals(job.conduitSite.roads())
+                            ||prior.conduitSite.position().equals(job.conduitSite.position())&&!prior.complete()
+                                &&(prior.roadAccess==null||!prior.roadAccess.placed))throw invalid();
+                }
+            }
             if(job.roadAccess!=null){
                 var access=job.roadAccess;access.validate();var site=s.property(job.facility);
                 if(job.conduitSite==null||access.parts.stream().anyMatch(p->p.before().position().equals(job.conduitSite.position()))
@@ -561,7 +578,7 @@ public final class CityLifeCodec {
                         ||!site.infrastructure().equals(s.infrastructureFingerprint)||!site.geometry().equals(claim.fingerprint())
                         ||site.fragment()%MunicipalConduitState.MAX_FRAGMENTS>=claim.fragments()
                         ||property.country!=site.country()||!property.kind.equals("GOVERNMENT")
-                        ||!job.complete()&&!roadRepairCells.add(site.position()))throw invalid();
+                        ||!job.complete()&&!(job.roadDeferred==null?roadRepairCells:deferredRoadCells).add(site.position()))throw invalid();
             }
             if(job.bucketReturn&&!s.property(job.facility).kind.equals("GOVERNMENT"))throw invalid();
             if(job.repairWorker!=null&&(job.complete()&&!job.bucketReturn||!s.civilians.containsKey(job.repairWorker)||!repairCrew.add(job.repairWorker)))throw invalid();

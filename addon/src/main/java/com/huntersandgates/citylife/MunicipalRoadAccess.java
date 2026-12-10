@@ -37,6 +37,20 @@ final class MunicipalRoadAccess {
     }
     static MunicipalRoadAccessState capture(ServerLevel level,CityLifeState state,MunicipalRoadWorkAuthority.Permit permit){
         if(!level.getServer().isSameThread()||MunicipalDistributionServer.roadWorkPermit(level,state,permit.position()).filter(permit::equals).isEmpty())return null;
+        return captureCurrentCover(level,state,permit);
+    }
+    /** Existing recorded original target authority survives the fault; only
+     * the now-loaded cover/floor are inspected here, without generating any
+     * missing before-image or requiring the target to be intact again. */
+    static MunicipalRoadAccessState captureRecorded(ServerLevel level,CityLifeState state,RepairJob job){
+        if(!level.getServer().isSameThread()||CityLifeService.state(level.getServer())!=state||state.repairs.get(job.id)!=job
+                ||job.roadDeferred==null||job.conduitSite==null||!MunicipalDistributionServer.matchesRoadWorksite(level,state,job.conduitSite))return null;
+        var target=MunicipalRoadRepair.point(job);if(!proved(level,job.conduitSite.roads(),target)||level.getBlockEntity(target)!=null)return null;
+        var original=CityReconstruction.restore(job.blocks.getFirst());var actual=level.getBlockState(target);
+        if(original==null||!actual.isAir()&&!actual.equals(original))return null;
+        return captureCurrentCover(level,state,permit(job.conduitSite));
+    }
+    private static MunicipalRoadAccessState captureCurrentCover(ServerLevel level,CityLifeState state,MunicipalRoadWorkAuthority.Permit permit){
         var infrastructure=InfrastructureServer.planFor(level).orElse(null);var roads=MunicipalDistributionServer.roadPlanFor(level,state).orElse(null);
         if(infrastructure==null||roads==null)return null;
         for(var plan:MunicipalRoadAccessPlan.repairCandidates(permit,infrastructure,roads)){
@@ -51,7 +65,14 @@ final class MunicipalRoadAccess {
                         ||TrainingService.blocksAt(level,position)||com.huntersandgates.tournament.TournamentService.protectedBlock(level,position)
                         ||level.getBlockEntity(position)!=null){allowed=false;break;}
                 var before=level.getBlockState(position);
-                if(before.isAir()){var empty=record(position,before);parts.add(new MunicipalRoadAccessState.Part(empty,empty,"",0));continue;}
+                if(before.isAir()){
+                    var column=roads.surface(position.getX(),position.getZ()).orElse(null);
+                    // A current road gap is not an original air-valued cover
+                    // obligation. Retain the target claim until native cover
+                    // can actually be inspected; never infer future pavement.
+                    if(column!=null&&position.getY()==column.floorY()){allowed=false;break;}
+                    var empty=record(position,before);parts.add(new MunicipalRoadAccessState.Part(empty,empty,"",0));continue;
+                }
                 var cover=MunicipalRoadCoverPolicy.expected(before);
                 if(cover==null||!before.isCollisionShapeFullBlock(level,position)){allowed=false;break;}
                 parts.add(new MunicipalRoadAccessState.Part(record(position,before),record(position,cover.replacement()),

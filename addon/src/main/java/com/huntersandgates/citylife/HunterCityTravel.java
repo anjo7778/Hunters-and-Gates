@@ -223,6 +223,12 @@ public final class HunterCityTravel {
     /** Work at the edge of native reach needs a closer final stance than a
      * platform arrival. The ordinary overload keeps its original tolerance. */
     static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding,double arrivalRadius){
+        navigateTransit(level,actor,boarding,arrivalRadius,1.05);
+    }
+    /** Keep the caller's original ordinary walking pace while precisely
+     * finishing its already admitted stance; no movement attribute changes. */
+    static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding,double arrivalRadius,double walkingSpeed){
+        if(!Double.isFinite(walkingSpeed)||walkingSpeed<=0||walkingSpeed>1.05)throw new IllegalArgumentException("Invalid native walking pace");
         if(!Double.isFinite(arrivalRadius)||arrivalRadius<=0||arrivalRadius>1.5)throw new IllegalArgumentException("Invalid native arrival radius");
         if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding))return;
         Vec3 destination=Vec3.atBottomCenterOf(boarding);
@@ -246,11 +252,11 @@ public final class HunterCityTravel {
                 &&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(boarding)
                 &&actor.onGround()&&actor.distanceToSqr(destination)<=1
                 &&preciseFinishingClear(level,actor,boarding,destination)){
-            actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,1.05);return;
+            actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,walkingSpeed);return;
         }
         if(navigation.isDone()||level.getGameTime()%10==0){
-            boolean admitted=precise?navigation.moveTo(destination.x,destination.y,destination.z,0,1.05)
-                    :navigation.moveTo(destination.x,destination.y,destination.z,1.05);
+            boolean admitted=precise?navigation.moveTo(destination.x,destination.y,destination.z,0,walkingSpeed)
+                    :navigation.moveTo(destination.x,destination.y,destination.z,walkingSpeed);
             if(admitted&&precise&&actor instanceof net.minecraft.world.entity.npc.Villager villager
                     &&!villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)){
                 var brain=villager.getBrain();var intent=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);

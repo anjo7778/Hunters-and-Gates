@@ -11,6 +11,28 @@ import static org.junit.jupiter.api.Assertions.*;
 final class RoadVehicleRouteTest {
     private static final Point ORIGIN = new Point(0, 0), DESTINATION = new Point(1024, 0);
 
+    @Test void pedestrianApproachUsesOnlyActualOriginalShoulderWithoutChangingCarAdmission()throws Exception{
+        var plan=rectangle();var router=new RoadVehicleRoute(plan);var before=plan.snapshot();
+        var shoulder=java.util.stream.IntStream.rangeClosed(1,RoadConstructionPlan.HALF_WIDTH+2).mapToObj(z->new Point(128,z))
+                .filter(p->plan.surface(p.x(),p.z()).map(RoadConstructionPlan.Column::shoulder).orElse(false)).findFirst().orElseThrow();
+        assertTrue(router.routeFromRoad(shoulder,DESTINATION,Set.of()).isEmpty());
+        var walk=router.walkingApproach(shoulder,DESTINATION,Set.of()).orElseThrow();
+        assertEquals(new Point(128,0),walk.points().getFirst());assertEquals(DESTINATION,walk.points().getLast());
+        assertEquals(896,walk.distance());
+        assertTrue(router.walkingApproach(new Point(128,64),DESTINATION,Set.of()).isEmpty());
+        assertTrue(router.walkingApproach(shoulder,DESTINATION,Set.of(RoadVehicleRoute.cell(shoulder.x(),shoulder.z()))).isEmpty());
+        assertEquals(before,plan.snapshot());
+    }
+    @Test void localSpanRefusalSelectsOriginalDetourWithoutClosingItsWholeCell()throws Exception{
+        var plan=rectangle();var router=new RoadVehicleRoute(plan);var before=plan.snapshot();
+        var direct=router.route(ORIGIN,DESTINATION).orElseThrow();
+        var detour=router.route(ORIGIN,DESTINATION,Set.of(),(a,b)->!(a.z()==0&&b.z()==0)).orElseThrow();
+        assertEquals(1024,direct.distance());assertEquals(2048,detour.distance());
+        assertEquals(direct.fingerprint(),router.route(ORIGIN,DESTINATION,Set.of(),(a,b)->true).orElseThrow().fingerprint());
+        assertEquals(detour.references(),router.restore(detour.references()).orElseThrow().references());
+        assertTrue(router.route(ORIGIN,DESTINATION,Set.of(),(a,b)->false).isEmpty());
+        assertEquals(before,plan.snapshot());
+    }
     @Test void existingClosuresSelectAnActualConnectedDetourAndPreserveFrozenGeometry() throws Exception {
         var plan = rectangle(); var router = new RoadVehicleRoute(plan); var snapshot = plan.snapshot();
         var direct = router.route(ORIGIN, DESTINATION).orElseThrow();

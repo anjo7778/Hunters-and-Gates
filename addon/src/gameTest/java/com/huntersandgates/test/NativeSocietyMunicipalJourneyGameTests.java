@@ -51,7 +51,8 @@ public final class NativeSocietyMunicipalJourneyGameTests {
     }
 
     static final class Journey implements AutoCloseable {
-        final boolean repairRestart,roadMaintenance;
+        final boolean repairRestart,roadMaintenance,ordinaryTravelScene,longWorkRoute;
+        final com.huntersandgates.transport.RoadNetworkPlan.Point declaredSceneOrigin;
         com.huntersandgates.city.infrastructure.MunicipalConduitNetworkLayout roadConduits;
         RoadNetworkPlan workGraph;CitySitePlan workCities;CityTerrainSurvey.Result workTerrain;java.util.List<Country> workCountries;
         final boolean bucketReturnJourney;
@@ -68,6 +69,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         InfrastructurePlan plan;
         RoadConstructionPlan road;
         RoadVehicleRoute.Path path;
+        final List<RoadVehicleRoute.Path> declaredTravelPaths=new ArrayList<>();
         InfrastructurePlan.Facility source, civic, shop;
         CityLifeState.Civilian worker;
         CityLifeState.RepairJob job;
@@ -108,6 +110,21 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             this(helper,repairRestart,bucketReturnJourney,receiptFilename,false);
         }
         Journey(GameTestHelper helper,boolean repairRestart,boolean bucketReturnJourney,String receiptFilename,boolean roadMaintenance)throws Exception{
+            this(helper,repairRestart,bucketReturnJourney,receiptFilename,roadMaintenance,false);
+        }
+        Journey(GameTestHelper helper,boolean repairRestart,boolean bucketReturnJourney,String receiptFilename,boolean roadMaintenance,boolean ordinaryTravelScene)throws Exception{
+            this(helper,repairRestart,bucketReturnJourney,receiptFilename,roadMaintenance,ordinaryTravelScene,false);
+        }
+        Journey(GameTestHelper helper,boolean repairRestart,boolean bucketReturnJourney,String receiptFilename,boolean roadMaintenance,boolean ordinaryTravelScene,boolean longWorkRoute)throws Exception{
+            this(helper,repairRestart,bucketReturnJourney,receiptFilename,roadMaintenance,ordinaryTravelScene,longWorkRoute,null);
+        }
+        Journey(GameTestHelper helper,boolean repairRestart,boolean bucketReturnJourney,String receiptFilename,boolean roadMaintenance,boolean ordinaryTravelScene,boolean longWorkRoute,com.huntersandgates.transport.RoadNetworkPlan.Point declaredSceneOrigin)throws Exception{
+            if(declaredSceneOrigin!=null&&!longWorkRoute)throw new IllegalArgumentException("Explicit replay geometry belongs only to the separate fresh long-road scene");
+            this.declaredSceneOrigin=declaredSceneOrigin;
+            if(longWorkRoute&&(!roadMaintenance||!ordinaryTravelScene))throw new IllegalArgumentException("Separate long physically observed road scene required");
+            this.longWorkRoute=longWorkRoute;
+            if(ordinaryTravelScene&&!roadMaintenance)throw new IllegalArgumentException("Ordinary travel qualification belongs to the separate road scene");
+            this.ordinaryTravelScene=ordinaryTravelScene;
             if(roadMaintenance&&(repairRestart||bucketReturnJourney))throw new IllegalArgumentException("Separate native work contracts");
             this.roadMaintenance=roadMaintenance;
             if(repairRestart&&bucketReturnJourney)throw new IllegalArgumentException("Separate native observers cannot share one fixture run");
@@ -169,6 +186,10 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 customer = addViewer(shop.entrance().offset(-2, 0, 0));
                 customer.state().golds = 100;
                 customerWallet = PlayerGuildFunds.balance(customer.player);
+                if(ordinaryTravelScene)for(var facility:plan.facilities())
+                    if(!facility.id().equals(source.id())&&!facility.id().equals(civic.id())&&!facility.municipalDevelopmentLot()&&facility.kind()!=FacilityKind.BUS_STOP)
+                        addViewer(roof(facility));
+                if(ordinaryTravelScene)coverOrdinaryTravel();
                 capture("prepared");
             } catch (Exception | Error failure) { close(); throw failure; }
         }
@@ -176,6 +197,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         private void createPlans() throws ReflectiveOperationException {
             int x = 1_100_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(), 128) * 1_024;
             int z = 600_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(), 128) * 1_024;
+            if(declaredSceneOrigin!=null){x=declaredSceneOrigin.x();z=declaredSceneOrigin.z();}
             var countries = List.of(new Country(0, "Municipal journey fixture", "Council", "Association",
                     new Bounds(x - 1_024, z - 1_024, x + 1_024, z + 1_024),
                     List.of(new City(0, "Declared component street", x + 8, z + 8, 64, true)), Policy.defaults()));
@@ -188,12 +210,13 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             // These two original templates face the same existing east-west
             // arm. The unchanged access planner admits a 108-block route;
             // nearby buildings on separate outer spurs need not be walkable.
-            facilities.add(facility(FacilityKind.GOVERNMENT, x + 24, z + 24, grade));
+            facilities.add(facility(FacilityKind.GOVERNMENT, x + (longWorkRoute?200:24), z + 24, grade));
             facilities.add(facility(FacilityKind.WORKSHOP, x - 48, z + 24, grade));
             facilities.add(facility(FacilityKind.SHOP, x - 64, front, grade));
             facilities.add(facility(FacilityKind.SUPERMARKET, x - 128, front, grade));
             facilities.add(facility(FacilityKind.RESTAURANT, x + 128, front, grade));
             facilities.add(facility(FacilityKind.APARTMENT, x + 192, front, grade));
+            if(longWorkRoute)facilities.add(facility(FacilityKind.BUS_STOP,x+80,z+24,grade));
             if(roadMaintenance)facilities.add(facility(FacilityKind.HOUSE,x+256,front+64,grade));
             facilities.sort(Comparator.comparing(InfrastructurePlan.Facility::id));
             var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class);
@@ -211,13 +234,35 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             civic = plan.facilities().stream().filter(f -> f.kind() == FacilityKind.GOVERNMENT).findFirst().orElseThrow();
             shop = plan.facilities().stream().filter(f -> f.kind() == FacilityKind.SHOP).findFirst().orElseThrow();
             path = new RoadVehicleRoute(road).route(point(source), point(civic)).orElseThrow();
-            helper.assertTrue(path.distance() > 32 && path.distance() <= 192,
-                    "Original road admission produces a nontrivial route within the existing WALK service limit: distance="
+            helper.assertTrue(longWorkRoute?path.distance()>192&&path.distance()<=512:path.distance() > 32 && path.distance() <= 192,
+                    "The declared original route preserves its separate short-WALK or long-paid-service admission: distance="
                             + path.distance() + "/points=" + path.points());
         }
 
         @SuppressWarnings("unchecked") private void buildOriginalGeometry() throws ReflectiveOperationException {
             chunks.addAll(RoadConstructionServer.requiredChunks(path.points()));
+            // A second fault waits through normal work/home slots. Construct
+            // every admitted ordinary route before native publication; the
+            // short single-worksite scene alone cannot qualify that journey.
+            if(ordinaryTravelScene)for(var from:plan.facilities())for(var to:plan.facilities()){
+                if(from.id().equals(to.id())||from.municipalDevelopmentLot()||to.municipalDevelopmentLot())continue;
+                new RoadVehicleRoute(road).route(point(from),point(to)).ifPresent(this::declareTravelPath);
+            }
+            if(longWorkRoute){
+                // Build only actual alternate graph paths around individual
+                // spans near this declared worksite, before native publication.
+                // No later repair callback is allowed to create a detour road.
+                var router=new RoadVehicleRoute(road);var center=civic.entrance();
+                for(var span:road.spans()){
+                    var a=road.vertices().get(span.from()).point();var b=road.vertices().get(span.to()).point();
+                    if(Math.max(a.x(),b.x())<center.getX()-48||Math.min(a.x(),b.x())>center.getX()+48
+                            ||Math.max(a.z(),b.z())<center.getZ()-48||Math.min(a.z(),b.z())>center.getZ()+48)continue;
+                    router.route(point(source),point(civic),Set.of(),(first,last)->
+                            !(first.equals(a)&&last.equals(b)||first.equals(b)&&last.equals(a))).ifPresent(this::declareTravelPath);
+                    router.route(point(civic),point(source),Set.of(),(first,last)->
+                            !(first.equals(a)&&last.equals(b)||first.equals(b)&&last.equals(a))).ifPresent(this::declareTravelPath);
+                }
+            }
             for (var facility : plan.facilities()) {
                 var box = facility.footprint();
                 for (int x = Math.floorDiv(box.minX(), 16); x <= Math.floorDiv(box.maxX(), 16); x++)
@@ -266,6 +311,27 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             helper.assertTrue(RoadConstructionServer.isReady(level, path.points()), "Original physical road writes and exact chunk proofs satisfy ordinary route readiness");
         }
 
+        private void declareTravelPath(RoadVehicleRoute.Path route){
+            if(declaredTravelPaths.stream().noneMatch(p->p.fingerprint().equals(route.fingerprint())))declaredTravelPaths.add(route);
+            chunks.addAll(RoadConstructionServer.requiredChunks(route.points()));
+        }
+        /** Stationary observers occupy existing supported sidewalk cells.
+         * All declared original alternate routes are observed as well. */
+        private void coverOrdinaryTravel()throws Exception{
+            for(var route:declaredTravelPaths)for(double distance=0;distance<=route.distance();distance+=32){
+                var sample=route.sample(distance,0);var center=new Vec3(sample.x(),sample.y(),sample.z());
+                if(viewers.stream().anyMatch(v->v.player.position().distanceToSqr(center)<80*80))continue;
+                BlockPos support=null;
+                for(double side:new double[]{7,6,5.5,-7,-6,-5.5}){
+                    var lateral=route.sample(distance,side);var feet=BlockPos.containing(lateral.x(),lateral.y(),lateral.z());
+                    var box=new net.minecraft.world.phys.AABB(feet.getX()+.2,feet.getY(),feet.getZ()+.2,feet.getX()+.8,feet.getY()+1.9,feet.getZ()+.8);
+                    if(level.hasChunkAt(feet)&&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP)
+                            &&level.noCollision(box)&&!level.containsAnyLiquid(box)){support=feet;break;}
+                }
+                helper.assertTrue(support!=null,"An ordinary travel observer requires existing supported original sidewalk");
+                addViewer(support);
+            }
+        }
         private BlockPos roof(InfrastructurePlan.Facility facility){
             var point=facility.entrance().relative(facility.facing().getOpposite(),3).atY(facility.groundY()+facility.kind().floors()*5+1);
             helper.assertTrue(level.getBlockState(point.below()).isFaceSturdy(level,point.below(),Direction.UP)
@@ -620,6 +686,9 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 evidence.put("original_city_external_inflow", originalExternalInflow);
                 evidence.put("original_city_external_outflow", originalExternalOutflow);
                 evidence.put("original_transport_settlement", originalTransportSettlement);
+                evidence.put("ordinary_travel_scene",ordinaryTravelScene);
+                evidence.put("declared_constructed_chunks",chunks.size());
+                evidence.put("declared_original_travel_paths",declaredTravelPaths.stream().map(p->Map.of("fingerprint",p.fingerprint(),"distance",p.distance(),"points",p.points())).toList());
                 evidence.put("city_checkpoint_before_cleanup", com.google.gson.JsonParser.parseString(CityLifeCodec.encode(state)));
                 evidence.put("accounting_observation_scope", "Actual owner counters and accounts at each existing trace tick; native wallet changes are observations, not attributed transfers; transport revenue is unsettled balance");
                 evidence.put("diagnostic", diagnostics()); evidence.put("trace", trace);

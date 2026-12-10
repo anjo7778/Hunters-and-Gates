@@ -286,6 +286,10 @@ public final class CityLifeState {
                     "minecraft:waxed_copper_block","minecraft:waxed_exposed_copper","minecraft:waxed_weathered_copper","minecraft:waxed_oxidized_copper").contains(block);
         }
     }
+    /** A pre-damage claim waits for older actual road work. An empty
+     * predecessor means ready for a new native cover inspection, never an
+     * exposed legacy write permission. */
+    record RoadDeferred(UUID predecessor){}
     public static final class RepairJob {
         final UUID id;
         final String facility;
@@ -295,6 +299,7 @@ public final class CityLifeState {
         final ConduitRepairSite conduitSite;
         RepairCargo roadHeldCargo;
         MunicipalRoadAccessState roadAccess;
+        RoadDeferred roadDeferred;
         int cursor, restored;
         // The ordered prefix remains authoritative. A missing recorded door
         // may temporarily select its exact later recorded supporting floor.

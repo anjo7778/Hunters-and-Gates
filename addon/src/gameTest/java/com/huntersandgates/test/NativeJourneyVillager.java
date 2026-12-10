@@ -22,6 +22,9 @@ import net.neoforged.neoforge.event.entity.EntityMountEvent;
  * one successful owned mount to its actual native passenger-tick position
  * write; native exit still requires its newly completed original receipt. */
 final class NativeJourneyVillager extends Villager {
+    private boolean observeWorkTransfers;
+    void observeWorkTransfers(){observeWorkTransfers=true;}
+
     private static final int LIMIT=64;
     private final ServerLevel serverLevel;
     private final CityLifeState city;
@@ -331,10 +334,10 @@ final class NativeJourneyVillager extends Villager {
             primary=vehicle.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)?vehicle.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG):null;
             beforeOwned=owners()&&isPassenger()&&getVehicle()==vehicle&&vehicle.getPassengers().contains(NativeJourneyVillager.this)
                     &&ticket!=null&&ticket.status()==Status.TRAVELLING&&ticket.materialized()&&ticket.vehicle()!=null
-                    &&ticket.leg()+1==ticket.routes().size()&&ticket.actor().equals(new Actor(ActorKind.CIVILIAN,getUUID()))
+                    &&(ticket.leg()+1==ticket.routes().size()||observeWorkTransfers&&CityLifeService.persistedNativeView(NativeJourneyVillager.this))&&ticket.actor().equals(new Actor(ActorKind.CIVILIAN,getUUID()))
                     &&ticket.id().equals(person.trip())&&person.destination().equals(ticket.destination())
                     &&route!=null&&Set.of(Mode.TAXI,Mode.BUS,Mode.CAR).contains(route.mode())&&route.status()==ServiceStatus.READY
-                    &&route.destination().equals(ticket.destination())&&ticket.paid()>=route.fare()&&ticket.refundable()>=route.fare()
+                    &&(route.destination().equals(ticket.destination())||observeWorkTransfers&&ticket.leg()+1<ticket.routes().size())&&ticket.paid()>=route.fare()&&ticket.refundable()>=route.fare()
                     &&registration!=null&&registration.status()==VehicleStatus.TRAVELLING&&registration.id().equals(ticket.vehicle())
                     &&registration.entityId().equals(vehicle.getUUID())&&nativeVehicle()
                     &&getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)&&ticket.id().equals(getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG))
@@ -372,6 +375,21 @@ final class NativeJourneyVillager extends Villager {
         boolean qualified(long previousTick,long now){
             if(!error.isEmpty()||!afterOwned||after==null||now<previousTick||now-previousTick>1||tick<previousTick||tick>now||!owners())return false;
             Trip current=transport.trip(ticket.id());completedReceipt=current;
+            if(observeWorkTransfers&&ticket.leg()+1<ticket.routes().size()){
+                var next=transport.route(ticket.routes().get(ticket.leg()+1));if(next==null||exitCycle<ticket.lastCycle())return false;
+                var expected=new Trip(ticket.id(),ticket.actor(),ticket.purpose(),ticket.origin(),ticket.destination(),ticket.routes(),ticket.leg()+1,
+                        Status.TRANSFER,ticket.createdCycle(),TransportState.departure(exitCycle,next.interval()),exitCycle,0,ticket.paid(),
+                        ticket.refundable()-Math.min(ticket.refundable(),route.fare()),null,ticket.cargo(),false,-1);
+                var stop=com.huntersandgates.city.infrastructure.InfrastructureServer.facility(serverLevel,route.destination()).orElse(null);
+                var property=city.property(route.destination());
+                return expected.equals(current)&&stop!=null&&property!=null
+                        &&Set.of("BUS_STOP","BUS_TERMINAL").contains(property.kind())&&!property.locked()&&property.renter()==null
+                        &&property.owner().equals(CityLifeState.Owner.publicOwner(property.country()))
+                        &&com.huntersandgates.city.infrastructure.InfrastructureServer.isReady(serverLevel,stop.id())
+                        &&after.distanceToSqr(Vec3.atBottomCenterOf(stop.entrance()))<=16
+                        &&person.location().equals(originLocation)&&person.destination().equals(ticket.destination())&&ticket.id().equals(person.trip())
+                        &&getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)&&ticket.id().equals(getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG));
+            }
             if(current==null||current.status()!=Status.ARRIVED||current.completedCycle()!=exitCycle||exitCycle<ticket.lastCycle())return false;
             long cycle=current.completedCycle();
             Trip expected=new Trip(ticket.id(),ticket.actor(),ticket.purpose(),ticket.origin(),ticket.destination(),ticket.routes(),ticket.leg(),
@@ -390,7 +408,7 @@ final class NativeJourneyVillager extends Villager {
                     "model",registration.model(),"status",registration.status(),"trip",registration.trip()==null?"":registration.trip(),"owner",registration.owner()));row.put("primary_marker",primary);
             row.put("event_tick",eventTick);row.put("event_position",eventPosition==null?List.of():vector(eventPosition));row.put("event_passenger_edge",eventPassengerEdge);row.put("completed_receipt",completedReceipt);
             row.put("native_events",events);row.put("event_cancelled",event!=null&&event.isCanceled());row.put("native_detached",detached);
-            row.put("before_owned",beforeOwned);row.put("after_owned_before_settlement",afterOwned);row.put("accepted_completed_join",accepted);row.put("error",error);return row;
+            row.put("before_owned",beforeOwned);row.put("after_owned_before_settlement",afterOwned);row.put("accepted_completed_join",accepted&&ticket.leg()+1==ticket.routes().size());row.put("accepted_transfer_join",accepted&&ticket.leg()+1<ticket.routes().size());row.put("error",error);return row;
         }
     }
     private static List<Double> vector(Vec3 point){return List.of(point.x,point.y,point.z);}

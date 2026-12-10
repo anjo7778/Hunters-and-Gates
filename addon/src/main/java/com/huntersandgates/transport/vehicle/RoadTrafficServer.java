@@ -336,7 +336,7 @@ public final class RoadTrafficServer {
                         < Math.pow(AutomobilityAdapter.parkingApproach(auto) + 2, 2);
             boolean finalTaxiApproach = brakingWindow && route.mode() == Mode.TAXI
                     && state.passengers(registration.id()).stream().anyMatch(passenger ->
-                        passenger.actor().kind() == ActorKind.CIVILIAN && passenger.leg() + 1 == passenger.routes().size());
+                        passenger.actor().kind() == ActorKind.CIVILIAN && (passenger.leg() + 1 == passenger.routes().size()||CityLifeService.retainsNativeCustody(level.getServer(),passenger.actor().id())));
             if (brakingWindow && !finalTaxiApproach) {
                 AutomobilityAdapter.halt(auto);
                 if (drive.path.nativeObserved() && (!pavementAhead(level, drive.path, progress,
@@ -776,8 +776,11 @@ public final class RoadTrafficServer {
         var civilianArrivals=new java.util.LinkedHashMap<Entity,CityLifeService.NativeRoadArrival>();
         for(Entity passenger:originalPassengers){
             Trip ticket=ticketForPassenger(level,tickets,passenger);
-            if(ticket==null||ticket.actor().kind()!=ActorKind.CIVILIAN||ticket.leg()+1!=ticket.routes().size())continue;
-            var handoff=CityLifeService.prepareRoadArrival(level,state,ticket,auto,passenger);
+            if(ticket==null||ticket.actor().kind()!=ActorKind.CIVILIAN)continue;
+            boolean transfer=ticket.leg()+1!=ticket.routes().size();
+            if(transfer&&!CityLifeService.persistedNativeView(passenger))continue;
+            var handoff=transfer?CityLifeService.prepareRoadTransfer(level,state,ticket,auto,passenger)
+                    :CityLifeService.prepareRoadArrival(level,state,ticket,auto,passenger);
             if(handoff==null)return;
             civilianArrivals.put(passenger,handoff);
         }

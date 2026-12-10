@@ -65,6 +65,15 @@ public final class CityLifeService {
     private static final Map<MinecraftServer, Set<UUID>> MATERIALIZED = new WeakHashMap<>();
     private CityLifeService() {}
 
+    public static boolean usablePublicTransferStop(ServerLevel level,String id){
+        var state=state(level.getServer());var property=state==null?null:state.property(id);
+        return property!=null&&Set.of("BUS_STOP","BUS_TERMINAL").contains(property.kind)
+                &&property.owner.equals(Owner.publicOwner(property.country))&&!property.locked&&property.renter==null
+                &&InfrastructureServer.isReady(level,id);
+    }
+    public static java.util.function.BiPredicate<com.huntersandgates.transport.RoadNetworkPlan.Point,com.huntersandgates.transport.RoadNetworkPlan.Point> roadWorkPlanningPolicy(ServerLevel level){
+        return MunicipalRoadWork.planningPolicy(level,state(level.getServer()));
+    }
     public static boolean mayDriveRoadWork(ServerLevel level,Vec3 from,Vec3 direction,List<AABB> nativeBodies){
         return MunicipalRoadWork.mayDrive(level,state(level.getServer()),from,direction,nativeBodies);
     }
@@ -542,8 +551,10 @@ public final class CityLifeService {
         return level.addFreshEntity(villager)?villager:null;
     }
     public static void tickPhysical(Entity entity){
-        if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
+        if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
+        MunicipalRoadWork.keepIntent(level,villager);
+        if(entity.tickCount%10!=0)return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
@@ -657,10 +668,17 @@ public final class CityLifeService {
         private final String location;
         private Vec3 nativeExit;
         private boolean completed;
+        private final boolean transfer;
 
         private NativeRoadArrival(ServerLevel level,CityLifeState city,Civilian person,TransportState transport,
                                   TransportState.Trip ticket,TransportState.Route route,TransportState.Vehicle registration,
                                   Entity vehicle,Villager body,UUID primary){
+            this(level,city,person,transport,ticket,route,registration,vehicle,body,primary,false);
+        }
+        private NativeRoadArrival(ServerLevel level,CityLifeState city,Civilian person,TransportState transport,
+                                  TransportState.Trip ticket,TransportState.Route route,TransportState.Vehicle registration,
+                                  Entity vehicle,Villager body,UUID primary,boolean transfer){
+            this.transfer=transfer;
             this.level=level;this.city=city;this.person=person;this.transport=transport;this.ticket=ticket;
             this.route=route;this.registration=registration;this.vehicle=vehicle;this.body=body;
             this.primary=primary;this.location=person.location;
@@ -668,7 +686,7 @@ public final class CityLifeService {
         private boolean owners(){
             return !completed&&state(level.getServer())==city&&TransportService.state(level.getServer())==transport
                     &&city.civilian(person.id)==person&&person.health>0&&ticket.id().equals(person.trip)
-                    &&route.destination().equals(person.destination)&&location.equals(person.location)
+                    &&ticket.destination().equals(person.destination)&&location.equals(person.location)
                     &&body.level()==level&&vehicle.level()==level&&body.isAlive()&&!body.isRemoved()&&!vehicle.isRemoved()
                     &&level.getEntity(person.id)==body&&level.getEntity(registration.entityId())==vehicle
                     &&body.getPersistentData().getBoolean(CIVILIAN_TAG)
@@ -716,14 +734,22 @@ public final class CityLifeService {
                     ticket.routes(),ticket.leg(),TransportState.Status.ARRIVED,ticket.createdCycle(),ticket.departureCycle(),cycle,
                     route.duration(),ticket.paid(),ticket.refundable()-Math.min(ticket.refundable(),route.fare()),null,
                     ticket.cargo(),false,cycle);
+            if(transfer){
+                var next=transport.route(ticket.routes().get(ticket.leg()+1));if(next==null)return false;
+                expected=new TransportState.Trip(ticket.id(),ticket.actor(),ticket.purpose(),ticket.origin(),ticket.destination(),
+                    ticket.routes(),ticket.leg()+1,TransportState.Status.TRANSFER,ticket.createdCycle(),TransportState.departure(cycle,next.interval()),cycle,
+                    0,ticket.paid(),ticket.refundable()-Math.min(ticket.refundable(),route.fare()),null,ticket.cargo(),false,-1);
+            }
             var currentVehicle=transport.vehicle(registration.id());
             if(!owners()||!detached()||!attendedTaxiEntrance()||!expected.equals(transport.trip(ticket.id()))||!route.equals(transport.route(ticket.currentRoute()))
                     ||currentVehicle==null||!registration.entityId().equals(currentVehicle.entityId())
                     ||!registration.model().equals(currentVehicle.model()))return false;
             completed=true;
             body.setNoAi(false);
-            body.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
-            person.location=route.destination();person.destination="";person.trip=null;
+            if(!transfer){
+                body.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
+                person.location=route.destination();person.destination="";person.trip=null;
+            }
             person.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(body.getHealth()),1,20);
             if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED;
@@ -737,15 +763,27 @@ public final class CityLifeService {
      * assignments and transfer legs cannot manufacture one. */
     public static NativeRoadArrival prepareRoadArrival(ServerLevel level,TransportState transport,TransportState.Trip ticket,
                                                        Entity vehicle,Entity passenger){
+        return prepareRoadHandoff(level,transport,ticket,vehicle,passenger,false);
+    }
+    /** A separate non-final proof retains an actual original work body at a
+     * usable public transfer stop. It cannot complete its whole itinerary. */
+    public static NativeRoadArrival prepareRoadTransfer(ServerLevel level,TransportState transport,TransportState.Trip ticket,Entity vehicle,Entity passenger){
+        return prepareRoadHandoff(level,transport,ticket,vehicle,passenger,true);
+    }
+    private static NativeRoadArrival prepareRoadHandoff(ServerLevel level,TransportState transport,TransportState.Trip ticket,Entity vehicle,Entity passenger,boolean transfer){
         CountryServer.requireThread(level.getServer());
         if(!level.dimension().equals(Level.OVERWORLD)||transport==null||TransportService.state(level.getServer())!=transport
                 ||ticket==null||!ticket.equals(transport.trip(ticket.id()))||ticket.actor().kind()!=TransportState.ActorKind.CIVILIAN
-                ||ticket.terminal()||!ticket.materialized()||ticket.leg()+1!=ticket.routes().size()
+                ||ticket.terminal()||!ticket.materialized()||(transfer?ticket.leg()+1>=ticket.routes().size():ticket.leg()+1!=ticket.routes().size())
                 ||!(passenger instanceof Villager body)||vehicle==null
                 ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return null;
         var city=state(level.getServer());var person=city==null?null:city.civilian(ticket.actor().id());
         var route=transport.route(ticket.currentRoute());var registration=transport.vehicle(ticket.vehicle());
-        if(person==null||route==null||registration==null||!route.destination().equals(ticket.destination())
+        if(person==null||route==null||registration==null||!transfer&&!route.destination().equals(ticket.destination())
+                ||transfer&&(!persistedNativeView(body)||!retainsNativeCustody(level.getServer(),person.id)
+                    ||!usablePublicTransferStop(level,route.destination())
+                    ||transport.route(ticket.routes().get(ticket.leg()+1))==null
+                    ||!transport.route(ticket.routes().get(ticket.leg()+1)).origin().equals(route.destination()))
                 ||!ticket.actor().id().equals(body.getUUID())||!registration.entityId().equals(vehicle.getUUID())
                 ||!roadSeat(transport,ticket,registration)||body.getVehicle()!=vehicle||!vehicle.getPassengers().contains(body)
                 ||!vehicle.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG))return null;
@@ -755,7 +793,7 @@ public final class CityLifeService {
             if(first==null||!roadSeat(transport,first,registration)||!first.currentRoute().equals(ticket.currentRoute())
                     ||first.departureCycle()!=ticket.departureCycle())return null;
         }else if(!primary.equals(ticket.id()))return null;
-        var handoff=new NativeRoadArrival(level,city,person,transport,ticket,route,registration,vehicle,body,primary);
+        var handoff=new NativeRoadArrival(level,city,person,transport,ticket,route,registration,vehicle,body,primary,transfer);
         return handoff.pending()?handoff:null;
     }
 

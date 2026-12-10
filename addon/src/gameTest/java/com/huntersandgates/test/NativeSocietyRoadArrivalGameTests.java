@@ -374,6 +374,12 @@ public final class NativeSocietyRoadArrivalGameTests {
             Trip before=transport.trip(booked.getFirst().id());
             h.assertTrue(before.leg()==0&&before.routes().size()==2&&CityLifeService.prepareRoadArrival(j.level,transport,before,auto,body)==null,
                     "An original materialized intermediate leg cannot acquire final same-body handoff authority");
+            body.getPersistentData().putUUID(CityLifeService.ROAD_WORK_BODY,job.id());
+            try{
+                h.assertTrue(CityLifeService.prepareRoadTransfer(j.level,transport,before,auto,body)==null
+                                &&before.equals(transport.trip(before.id()))&&originalCargo.equals(job.repairCargo())&&body.getVehicle()==auto,
+                        "A forged road-body marker on an unrelated actual repair grants no municipal transfer authority or custody change");
+            }finally{body.getPersistentData().remove(CityLifeService.ROAD_WORK_BODY);}
             arriveNow();Trip after=transport.trip(before.id());
             h.assertTrue(after.status()==Status.TRANSFER&&after.leg()==1&&!after.materialized()&&body.isRemoved()
                             &&j.worker.trip().equals(before.id())&&j.worker.location().equals(j.civic.id())&&originalCargo.equals(job.repairCargo()),

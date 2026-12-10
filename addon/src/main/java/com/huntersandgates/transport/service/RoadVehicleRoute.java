@@ -276,17 +276,31 @@ public final class RoadVehicleRoute {
     }
     public Optional<Path> route(Point origin, Point destination) { return route(origin,destination,Set.of()); }
     public Optional<Path> route(Point origin, Point destination, Set<String> closed) {
+        return route(origin,destination,closed,(a,b)->true);
+    }
+    /** A local physical obstruction excludes only its intersecting original
+     * spans. Coarse incident cells and every saved path identity stay intact. */
+    public Optional<Path> route(Point origin,Point destination,Set<String> closed,java.util.function.BiPredicate<Point,Point> permitted){
+        java.util.Objects.requireNonNull(permitted);
         Integer start = indices.get(origin), finish = indices.get(destination);
         if (start == null || finish == null || start.equals(finish)) return Optional.empty();
-        return route(origin, finish, List.of(new Visit(start, 0)), closed);
+        return route(origin, finish, List.of(new Visit(start, 0)), closed,permitted);
     }
     /** Rejoin only the paved span beneath the traveler, including a mid-span
      * start. The short lane-width projection cannot select a distant road or
      * cut across a closed part of the current span to reach its next vertex. */
     public Optional<Path> routeFromRoad(Point position, Point destination, Set<String> closed) {
+        return fromPavedSpan(position,destination,closed,false);
+    }
+    /** Pedestrians may rejoin from an original surveyed sidewalk/shoulder;
+     * the car API keeps its original refusal. No off-road connection exists. */
+    public Optional<Path> walkingApproach(Point position,Point destination,Set<String> closed){
+        return fromPavedSpan(position,destination,closed,true);
+    }
+    private Optional<Path> fromPavedSpan(Point position,Point destination,Set<String> closed,boolean pedestrian){
         Integer finish = indices.get(destination);
         if (finish == null || closed.contains(cell(position.x(), position.z()))
-                || plan.surface(position.x(), position.z()).filter(column -> !column.shoulder()).isEmpty()) return Optional.empty();
+                || plan.surface(position.x(), position.z()).filter(column -> pedestrian||!column.shoulder()).isEmpty()) return Optional.empty();
         RoadConstructionPlan.Span selected = null; Point origin = null; long nearest = Long.MAX_VALUE;
         for (var span : plan.spans()) {
             Point a = plan.vertices().get(span.from()).point(), b = plan.vertices().get(span.to()).point();
@@ -306,6 +320,9 @@ public final class RoadVehicleRoute {
         return route(origin, finish, starts, closed);
     }
     private Optional<Path> route(Point origin, int finish, List<Visit> starts, Set<String> closed) {
+        return route(origin,finish,starts,closed,(a,b)->true);
+    }
+    private Optional<Path> route(Point origin,int finish,List<Visit> starts,Set<String> closed,java.util.function.BiPredicate<Point,Point> permitted){
         long[] distance = new long[adjacent.size()]; Arrays.fill(distance, Long.MAX_VALUE);
         int[] previous = new int[adjacent.size()]; Arrays.fill(previous, -1);
         var pending = new PriorityQueue<Visit>(Comparator.comparingLong(Visit::distance).thenComparingInt(Visit::vertex));
@@ -314,6 +331,7 @@ public final class RoadVehicleRoute {
             Visit current = pending.remove(); if (current.distance != distance[current.vertex]) continue;
             if (current.vertex == finish) break;
             for (Edge edge : adjacent.get(current.vertex)) {
+                if(!permitted.test(plan.vertices().get(current.vertex).point(),plan.vertices().get(edge.to).point()))continue;
                 if (!closed.isEmpty() && cells(plan.vertices().get(current.vertex).point(),plan.vertices().get(edge.to).point()).stream().anyMatch(closed::contains)) continue;
                 long next = current.distance + edge.distance;
                 if (next < distance[edge.to]) { distance[edge.to] = next; previous[edge.to] = current.vertex; pending.add(new Visit(edge.to, next)); }

@@ -28,20 +28,55 @@ final class MunicipalRoadRepair {
         if(state==null||state.reconstructionCommit||state.repairs.size()>=256||!level.getServer().isSameThread()
                 ||CityLifeService.state(level.getServer())!=state)return null;
         var permit=MunicipalDistributionServer.roadWorkPermit(level,state,target).orElse(null);if(permit==null)return null;
-        var access=MunicipalRoadAccess.capture(level,state,permit);if(access==null)return null;
-        var positions=new HashSet<Position>();access.parts.forEach(p->positions.add(p.before().position()));
-        positions.add(new Position(target.getX(),target.getY(),target.getZ()));
-        for(var old:state.repairs.values())if(!old.complete()&&old.conduitSite!=null){
-            if(positions.contains(old.conduitSite.position())||old.roadAccess!=null
-                    &&old.roadAccess.parts.stream().anyMatch(p->positions.contains(p.before().position())))return null;
-        }
+        var positions=new HashSet<Position>();positions.add(new Position(target.getX(),target.getY(),target.getZ()));
+        var infrastructure=InfrastructureServer.planFor(level).orElse(null);var roads=MunicipalDistributionServer.roadPlanFor(level,state).orElse(null);
+        if(infrastructure==null||roads==null)return null;
+        for(var plan:MunicipalRoadAccessPlan.repairCandidates(permit,infrastructure,roads))for(var p:plan.excavation())positions.add(new Position(p.getX(),p.getY(),p.getZ()));
+        for(var old:state.repairs.values())if(!old.complete()&&old.conduitSite!=null&&old.conduitSite.position().equals(new Position(target.getX(),target.getY(),target.getZ()))
+                &&(old.roadDeferred!=null||old.roadAccess==null||!old.roadAccess.placed))return null;
+        var blocker=blocker(state,null,positions);var access=blocker==null?MunicipalRoadAccess.capture(level,state,permit):null;
+        // The genuine intact original target survives unavailable current access as an unpaid inspection hold.
         var job=new RepairJob(UUID.randomUUID(),permit.source(),List.of(MunicipalRoadAccess.record(target,level.getBlockState(target))),
                 CityLifeService.cycle(level.getServer()),RepairWork.ROAD_CONDUIT_RESTORE,MunicipalRoadAccess.site(permit));
-        job.roadAccess=access;state.repairs.put(job.id,job);changed(level,state);return job;
+        if(blocker==null&&access!=null)job.roadAccess=access;else job.roadDeferred=new RoadDeferred(blocker==null?null:blocker.id);
+        state.repairs.put(job.id,job);changed(level,state);return job;
+    }
+    private static RepairJob blocker(CityLifeState state,RepairJob waiting,Set<Position> positions){
+        for(var old:state.repairs.values())if(old!=waiting&&!old.complete()&&old.conduitSite!=null&&old.roadDeferred==null
+                &&(positions.contains(old.conduitSite.position())||old.roadAccess!=null
+                    &&old.roadAccess.parts.stream().anyMatch(p->positions.contains(p.before().position()))))return old;
+        return null;
+    }
+    /** Releasing an older receipt never grants access. It only makes its
+     * dependents eligible for their separate current native inspection. */
+    static void releaseDeferred(CityLifeState state,RepairJob finished){
+        if(state.repairs.get(finished.id)!=finished||!finished.complete())return;
+        for(var waiting:state.repairs.values())if(waiting.roadDeferred!=null&&finished.id.equals(waiting.roadDeferred.predecessor()))waiting.roadDeferred=new RoadDeferred(null);
+    }
+    private static boolean prepareDeferred(ServerLevel level,CityLifeState state,RepairJob job){
+        if(job.roadDeferred==null)return true;
+        if(!siteValid(level,state,job)||job.repairWorker!=null||job.repairCargo!=null||job.roadAccess!=null)return false;
+        var predecessor=job.roadDeferred.predecessor();
+        if(predecessor!=null){var older=state.repairs.get(predecessor);if(older==null||!older.complete())return false;job.roadDeferred=new RoadDeferred(null);changed(level,state);}
+        var access=MunicipalRoadAccess.captureRecorded(level,state,job);if(access==null)return false;
+        var positions=new HashSet<Position>();access.parts.forEach(p->positions.add(p.before().position()));positions.add(job.conduitSite.position());
+        var blocker=blocker(state,job,positions);
+        if(blocker!=null){job.roadDeferred=new RoadDeferred(blocker.id);changed(level,state);return false;}
+        job.roadAccess=access;job.roadDeferred=null;
+        if(level.getBlockState(point(job)).equals(CityReconstruction.restore(job.blocks.getFirst()))){
+            // A deferred request has never acquired material or a worker. An
+            // actually intact original cell and all freshly inspected cover
+            // finish as an external inspection with no payment or harvest.
+            access.placed=true;access.excavation=access.parts.size();access.backfill=access.parts.size();job.cursor=1;releaseDeferred(state,job);
+        }
+        changed(level,state);return !job.complete();
     }
     static boolean work(RepairJob job){return job!=null&&job.work==RepairWork.ROAD_CONDUIT_RESTORE;}
     static BlockPos point(RepairJob job){var p=job.conduitSite.position();return new BlockPos(p.x(),p.y(),p.z());}
     static boolean valid(ServerLevel level,CityLifeState state,RepairJob job){
+        return job!=null&&job.roadDeferred==null&&siteValid(level,state,job);
+    }
+    private static boolean siteValid(ServerLevel level,CityLifeState state,RepairJob job){
         if(!work(job)||job.complete()||job.writing||state.repairs.get(job.id)!=job||job.conduitSite==null
                 ||job.roadHeldCargo!=null||!MunicipalDistributionServer.matchesRoadWorksite(level,state,job.conduitSite))return false;
         var source=InfrastructureServer.facility(level,job.facility).orElse(null);var property=state.property(job.facility);
@@ -98,6 +133,7 @@ final class MunicipalRoadRepair {
         body.getNavigation().stop();return true;
     }
     static int advance(ServerLevel level,CityLifeState state,RepairJob job){
+        if(job.roadDeferred!=null&&!prepareDeferred(level,state,job))return 0;
         if(!valid(level,state,job))return 0;
         return job.roadAccess==null?advanceExposed(level,state,job):MunicipalRoadWork.advance(level,state,job);
     }
@@ -107,7 +143,7 @@ final class MunicipalRoadRepair {
         var original=CityReconstruction.restore(job.blocks.getFirst());if(original==null)return 0;
         if(level.getBlockState(pos).equals(original)&&level.getBlockEntity(pos)==null){
             if(job.repairCargo!=null)return 0; // Return the unpaid original cargo before retiring external work.
-            job.cursor=1;CityRepairCrew.release(level,state,job);changed(level,state);return 0;
+            job.cursor=1;releaseDeferred(state,job);CityRepairCrew.release(level,state,job);changed(level,state);return 0;
         }
         if(!needsWork(level,job))return 0;
         var property=state.property(job.facility);var company=CityRepairCrew.provider(level,state,job,property);
@@ -141,7 +177,7 @@ final class MunicipalRoadRepair {
                 else{job.roadAccess.placed=true;job.roadAccess.settledMaterial=cargo;}
             }else if(!refund){job.repairCargo=null;job.roadHeldCargo=cargo;}
         }finally{job.writing=false;changed(level,state);}
-        if(completed&&job.roadAccess==null)CityRepairCrew.release(level,state,job);
+        if(completed&&job.roadAccess==null){releaseDeferred(state,job);CityRepairCrew.release(level,state,job);}
         return completed?1:0;
     }
     private static boolean safe(ServerLevel level,BlockPos pos){

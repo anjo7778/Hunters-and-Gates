@@ -28,8 +28,64 @@ import net.minecraft.world.phys.Vec3;
 final class MunicipalRoadWork {
     private record Work(CityLifeState state,RepairJob job,int index,MunicipalOrePolicy.Work ticks){}
     private static final Map<ServerLevel,Map<UUID,Work>> WORK=new WeakHashMap<>();
+    private record WalkIntent(CityLifeState owner,RepairJob job,Civilian worker,BlockPos feet,net.minecraft.world.entity.ai.memory.WalkTarget target){}
+    private static final Map<Villager,WalkIntent> WALK_INTENTS=new WeakHashMap<>();
     private MunicipalRoadWork(){}
-    static void stopped(ServerLevel level){WORK.remove(level);}
+    static void stopped(ServerLevel level){WORK.remove(level);WALK_INTENTS.keySet().removeIf(body->body.level()==level);}
+    static void releaseIntent(Villager body){
+        var intent=WALK_INTENTS.remove(body);if(intent==null)return;
+        var brain=body.getBrain();
+        if(brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null)==intent.target()){
+            brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+            var path=body.getNavigation().getPath();
+            if(path!=null&&path.getTarget().equals(intent.feet()))body.getNavigation().stop();
+        }
+    }
+    /** Keep an already-admitted work intent in the original vanilla Brain.
+     * A workshop POI cannot replace it between bounded physical callbacks.
+     * This performs no path search, movement, work or receipt advancement. */
+    static void keepIntent(ServerLevel level,Villager body){
+        var intent=WALK_INTENTS.get(body);if(intent==null)return;
+        var state=CityLifeService.state(level.getServer());
+        if(state==intent.owner()&&(state.reconstructionCommit||intent.job().writing))return;
+        var worker=intent.worker();var job=intent.job();
+        if(state!=intent.owner()||body.isPassenger()||!body.isAlive()||body.isRemoved()||level.getEntity(body.getUUID())!=body
+                ||state.civilian(body.getUUID())!=worker||worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility)
+                ||!CityRepairCrew.ownsRoadIntent(level,state,job,worker)
+                ||body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)){
+            releaseIntent(body);return;
+        }
+        var brain=body.getBrain();var old=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+        if(old!=intent.target()){
+            var path=body.getNavigation().getPath();
+            if(path!=null&&!path.getTarget().equals(intent.feet())){
+                body.getNavigation().stop();
+                if(brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).orElse(null)==path)
+                    brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH);
+            }
+            brain.setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,intent.target());
+        }
+    }
+    private static boolean loadedApproach(ServerLevel level,Villager body,BlockPos feet){
+        int minX=Math.min(body.getBlockX(),feet.getX())-8,maxX=Math.max(body.getBlockX(),feet.getX())+8;
+        int minZ=Math.min(body.getBlockZ(),feet.getZ())-8,maxZ=Math.max(body.getBlockZ(),feet.getZ())+8;
+        if(maxX-minX>256||maxZ-minZ>256)return false;
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)if(!level.hasChunk(x,z))return false;
+        return true;
+    }
+    private static void followStance(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body,BlockPos feet){
+        if(!loadedApproach(level,body,feet))return;
+        // A villager is .6 blocks wide. The ordinary .25 arrival
+        // radius can leave its body intersecting the neighbouring one-block
+        // backfill cell. Center within .1 through native movement instead
+        // of weakening the actual placement occupancy guard.
+        HunterCityTravel.navigateTransit(level,body,feet,.1,.8);
+        var path=body.getNavigation().getPath();
+        if(path==null||!path.canReach()||!path.getTarget().equals(feet)||path.getEndNode()==null||!path.getEndNode().asBlockPos().equals(feet)
+                ||body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC))return;
+        var target=new net.minecraft.world.entity.ai.memory.WalkTarget(feet,.8f,0);
+        WALK_INTENTS.put(body,new WalkIntent(state,job,worker,feet.immutable(),target));keepIntent(level,body);
+    }
     /** The existing signal/physical road owner derives this local closure
      * directly from saved work progress. Coarse incident closures stay owned
      * by their existing incidents; a one-cell trench never closes an entire
@@ -44,6 +100,19 @@ final class MunicipalRoadWork {
             for(var box:bodies)if(box.inflate(.15,.1,.15).expandTowards(movement).intersects(area))return false;
         }
         return true;
+    }
+    /** One loaded-only synchronous booking snapshot. Repeated graph edge
+     * queries use immutable rectangles, never repeated native block scans. */
+    static java.util.function.BiPredicate<com.huntersandgates.transport.RoadNetworkPlan.Point,com.huntersandgates.transport.RoadNetworkPlan.Point> planningPolicy(ServerLevel level,CityLifeState state){
+        List<AABB> obstacles=new ArrayList<>();
+        if(state!=null)for(var job:state.repairs.values()){
+            var a=job.roadAccess;if(a==null||job.complete()||a.excavation==0||surfaceRestored(level,a))continue;
+            var area=new AABB(pos(a.parts.getFirst()));for(var part:a.parts)area=area.minmax(new AABB(pos(part)));
+            obstacles.add(area.inflate(4,0,4));
+        }
+        var frozen=List.copyOf(obstacles);
+        return (from,to)->frozen.stream().noneMatch(area->Math.max(from.x(),to.x())>=area.minX&&Math.min(from.x(),to.x())<=area.maxX
+                &&Math.max(from.z(),to.z())>=area.minZ&&Math.min(from.z(),to.z())<=area.maxZ);
     }
     static boolean mayCross(ServerLevel level,CityLifeState state,Entity body,Vec3 from,Vec3 target){
         if(state==null)return true;
@@ -68,10 +137,13 @@ final class MunicipalRoadWork {
      * An unloaded or newly damaged cover keeps the actual work zone closed. */
     private static boolean surfaceRestored(ServerLevel level,MunicipalRoadAccessState a){
         if(!a.backfilled())return false;
+        var roads=MunicipalDistributionServer.roadPlanFor(level,CityLifeService.state(level.getServer())).orElse(null);
+        if(roads==null)return false;
         for(int index=0;index<a.parts.size();index++){
             var part=a.parts.get(index);var target=pos(part);
             if(!level.hasChunkAt(target))return false;
-            var actual=level.getBlockState(target);
+            var actual=level.getBlockState(target);var column=roads.surface(target.getX(),target.getZ()).orElse(null);
+            if(column!=null&&target.getY()==column.floorY()&&actual.isAir())return false;
             if(!actual.equals(CityReconstruction.restore(part.after()))
                     &&!((a.harvested&(1L<<index))==0&&actual.equals(CityReconstruction.restore(part.before()))))return false;
         }
@@ -206,6 +278,7 @@ final class MunicipalRoadWork {
     }
     static boolean navigate(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){
         var a=job.roadAccess;if(a==null||!current(level,state,job)||!worker.id.equals(a.carrier))return false;
+        if(worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility))releaseIntent(body);
         var toolingSource=CityRepairProcurement.supplier(level,state,job.facility);
         var tooling=toolingSource==null?null:MunicipalToolProduction.approach(level,state,job,toolingSource,worker);
         if(tooling!=null)return CityRepairCrew.navigate(level,worker,body,toolingSource,tooling);
@@ -220,12 +293,30 @@ final class MunicipalRoadWork {
                 :a.excavation<a.parts.size()?pos(a.parts.get(a.excavation)):MunicipalRoadRepair.point(job);
         if(attended(level,body,target)&&!protectedOrOccupied(level,target)){
             body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);
-            if(!a.placed&&a.excavation<a.parts.size()
+            if(!a.placed&&a.tool!=null&&a.excavation<a.parts.size()
                     &&MunicipalRoadTool.ownership(body.getMainHandItem()).filter(a.tool::equals).isPresent()
                     &&level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                     &&level.getBlockState(target).equals(CityReconstruction.restore(a.parts.get(a.excavation).before())))
                 observe(level,state,job,a.excavation);
             return true;
+        }
+        // A disturbed native worker can be outside its direct path range.
+        // Reapproach only through short, actually supported original road
+        // cells. No logical arrival, chunk loading or work progress is granted.
+        if(body.position().subtract(Vec3.atCenterOf(target)).multiply(1,0,1).lengthSqr()>40*40){
+            var roads=MunicipalDistributionServer.roadPlanFor(level,state).orElse(null);
+            var approach=TransportService.existingRoadApproach(level,new com.huntersandgates.transport.RoadNetworkPlan.Point(body.getBlockX(),body.getBlockZ()),job.facility).orElse(null);
+            if(roads!=null&&approach!=null)for(int length:new int[]{16,12,8}){
+                var point=approach.sample(Math.min(length,approach.distance()),5.5);int x=(int)Math.floor(point.x()),z=(int)Math.floor(point.z());
+                var column=roads.surface(x,z).orElse(null);if(column==null)continue;
+                var feet=new BlockPos(x,column.floorY()+1,z);
+                if(!MunicipalRoadAccess.proved(level,roads.fingerprint(),feet)||!CityLifeService.safeSpawn(level,feet,body)
+                        ||!loadedApproach(level,body,feet)||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body,Vec3.atBottomCenterOf(feet)))continue;
+                var path=body.getNavigation().createPath(feet,0);
+                if(path==null||!path.canReach()||path.getEndNode()==null||!path.getEndNode().asBlockPos().equals(feet))continue;
+                followStance(level,state,job,worker,body,feet);return true;
+            }
+            body.getNavigation().stop();return true;
         }
         for(int rise=-2;rise<=6;rise++)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=1;distance<=3;distance++){
             var feet=target.relative(direction,distance).above(rise);var point=Vec3.atBottomCenterOf(feet);
@@ -238,7 +329,11 @@ final class MunicipalRoadWork {
             if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,body,point)){
                 body.getNavigation().stop();return true;
             }
-            body.getNavigation().moveTo(path,.8);return true;
+            // A retired native path node can still leave its actual stance
+            // at an edge obscured by a filled step. Finish the same approved
+            // node using the existing precise native approach; it preserves
+            // collision physics, panic and the original worksite guards.
+            followStance(level,state,job,worker,body,feet);return true;
         }
         body.getNavigation().stop();return true;
     }
@@ -317,6 +412,7 @@ final class MunicipalRoadWork {
                 &&job.id.equals(body.getPersistentData().getUUID(CityLifeService.ROAD_WORK_BODY)))
             body.getPersistentData().remove(CityLifeService.ROAD_WORK_BODY);
         job.cursor=1;job.restored=a.settledMaterial==null?0:1;
+        MunicipalRoadRepair.releaseDeferred(state,job);
         CityRepairCrew.release(level,state,job);changed(level,state);return true;
     }
 }

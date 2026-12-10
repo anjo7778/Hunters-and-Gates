@@ -44,9 +44,14 @@ final class CityRepairCrew {
                 &&company.employees.contains(worker.id)&&company.facility.equals(worker.workplace)
                 &&(worker.routine==Routine.WORKING||worker.routine==Routine.COMMUTING)&&incidentFree(state,worker);
     }
+    static boolean ownsRoadIntent(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker){
+        return MunicipalRoadRepair.work(job)&&job.roadAccess!=null&&worker!=null&&worker.id.equals(job.roadAccess.carrier)
+                &&valid(level,state,job,worker,state.business(worker.workplace));
+    }
     static void release(ServerLevel level,CityLifeState state,RepairJob job){
         if(job.repairWorker==null)return;
         var person=state.civilian(job.repairWorker);job.repairWorker=null;
+        var body=person==null?null:CityLifeService.transitBody(level,person.id);if(body!=null)MunicipalRoadWork.releaseIntent(body);
         if(person!=null&&(person.routine==Routine.WORKING||person.routine==Routine.COMMUTING)){
             // Do not cancel, refund, move or erase an active native trip.
             if(person.trip==null&&person.destination.equals(job.facility))person.destination="";

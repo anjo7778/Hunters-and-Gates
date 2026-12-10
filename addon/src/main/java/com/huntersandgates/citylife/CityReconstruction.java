@@ -221,6 +221,7 @@ public final class CityReconstruction {
             if(job.restored>restoredBefore||job.complete())
                 CityHistoryEvents.repair(level.getServer(),property,job,cycle);
         }
+        for(var job:state.repairs.values())if(job.complete())MunicipalRoadRepair.releaseDeferred(state,job);
         state.repairs.entrySet().removeIf(e->e.getValue().complete()&&!e.getValue().bucketReturn&&e.getValue().repairCargo==null&&cycle-e.getValue().observedCycle>30);
         return written;
     }

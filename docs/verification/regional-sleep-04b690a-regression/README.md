@@ -27,3 +27,18 @@ the four existing hosted regressions. Original broad-suite and separate
 process daily/generated-world qualification remain required. The source
 repair has not yet passed those runs. The six other original failures remain
 separate open checks; they are not attributed to sleep without evidence.
+
+
+The original console log is 52,127,086 bytes, SHA256
+b9bb7efd8ceaddd9209276d2336cff158cd30aa150d36e3c2d642ea5e5e52f21.
+Bounded original cause excerpts are retained here; the full log remains on
+GitHub pending the unchanged evidence-transfer reserve. The hidden-bus case
+fails during setup in BeginFixture.completeRoute: a singleton destination
+plan violates the existing municipal-power cohort invariant. Setup now uses
+the already-authoritative complete infrastructure plan for the existing
+generation kernel, while the live copy still writes only the same selected
+destination and road cells. It does not weaken the production cohort guard,
+change the route, extend the 64-chunk cap or alter hidden-body assertions.
+The same hosted run must execute that original control and the original
+public-leather journey, whose custody assertion now reports each unchanged
+owner predicate on failure. Neither is a generated Food/recovery acceptance.

@@ -151,7 +151,7 @@ jobs:
           timeout --signal=TERM --kill-after=30s 25m ./gradlew --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true \
             "-PgameTestRun=$REGRESSION_LABEL" \
-            '-PgameTestFilter=airborneBodyCannotAuthorizeLecternDescent|craftingTableWorkerReturnsForOriginalStockAfterPrefix378|deniedConfirmedRepairCargoSurvivesNativeCheckpointWithoutBodyHydration|deferredCivilianDeparturePreservesRoutineAndLedger|nativeJoinedCityLifeViewRetainsItsOriginalScheduleAndBrain|originalEngineerCannotSleepInItsPaidUncommissionedWorksiteBed|anotherOriginalCivilianRetainsItsOwnNativeHomeAndSleep|unmanagedVillagerRetainsNativeWorksiteBedAdmission|originalEngineerRetainsNativeSleepOutsideItsWorksite|commissionedHouseRetainsOrdinaryNativeBedAdmission|registeredNativeHomeBindsOnlyItsOriginalCommuterBrain' \
+            '-PgameTestFilter=airborneBodyCannotAuthorizeLecternDescent|craftingTableWorkerReturnsForOriginalStockAfterPrefix378|deniedConfirmedRepairCargoSurvivesNativeCheckpointWithoutBodyHydration|deferredCivilianDeparturePreservesRoutineAndLedger|nativeJoinedCityLifeViewRetainsItsOriginalScheduleAndBrain|originalEngineerCannotSleepInItsPaidUncommissionedWorksiteBed|anotherOriginalCivilianRetainsItsOwnNativeHomeAndSleep|unmanagedVillagerRetainsNativeWorksiteBedAdmission|originalEngineerRetainsNativeSleepOutsideItsWorksite|commissionedHouseRetainsOrdinaryNativeBedAdmission|registeredNativeHomeBindsOnlyItsOriginalCommuterBrain|nativeRoadBeginRejectsARegisteredHiddenBusBeforeLedgerMutation|originalPublicLeatherTravelsBetweenCitiesInTheSameNativeVan' \
             :runGameTestServer 2>&1 | tee ../regional-regressions-native.log
       - name: Require original regressions and the new publication control to execute
         shell: python
@@ -169,12 +169,14 @@ jobs:
                       'unmanagedvillagerretainsnativeworksitebedadmission',
                       'originalengineerretainsnativesleepoutsideitsworksite',
                       'commissionedhouseretainsordinarynativebedadmission',
-                      'registerednativehomebindsonlyitsoriginalcommuterbrain'}
+                      'registerednativehomebindsonlyitsoriginalcommuterbrain',
+                      'nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation',
+                      'originalpublicleathertravelsbetweencitiesinthesamenativevan'}
           assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
           assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
           pathlib.Path('regional-regressions-executed.json').write_text(json.dumps({
               'source': os.environ['GITHUB_SHA'], 'native_cases': len(cases),
-              'scope': 'Four unchanged hosted native cases, original-biography and registered-native binding controls, and five unchanged ordinary sleep controls; broad-suite interaction, generated production and combined acceptance remain required.'},indent=2) + '\n')
+              'scope': 'Four unchanged hosted native cases, original-biography and registered-native binding controls, five unchanged ordinary sleep controls, the original hidden-bus publication control and public-leather journey; broad-suite interaction, generated production and combined acceptance remain required.'},indent=2) + '\n')
       - name: Retain every original native result and failed-world diagnostic
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

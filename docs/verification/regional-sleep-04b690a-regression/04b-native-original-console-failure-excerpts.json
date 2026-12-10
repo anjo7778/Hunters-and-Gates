@@ -1,0 +1,386 @@
+{
+  "source": "04b690aee6206cee092a9ba254fbc3528b4be8ea",
+  "run": 48505513589,
+  "job": 149010266542,
+  "original_log_bytes": 52127086,
+  "original_log_sha256": "b9bb7efd8ceaddd9209276d2336cff158cd30aa150d36e3c2d642ea5e5e52f21",
+  "scope": "Bounded original log excerpts only; complete original log remains on GitHub pending bulk-evidence reserve. Complete original report ZIP already retained.",
+  "excerpts": [
+    {
+      "line": 10192,
+      "text": "2026-12-10T09:41:15.7694972Z [09:41:15] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ]"
+    },
+    {
+      "line": 10193,
+      "text": "2026-12-10T09:41:15.8669892Z [09:41:15] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ]"
+    },
+    {
+      "line": 10194,
+      "text": "2026-12-10T09:41:15.9666753Z [09:41:15] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE originalpublicleathertravelsbetweencitiesinthesamenativevan"
+    },
+    {
+      "line": 10195,
+      "text": "2026-12-10T09:41:15.9669245Z net.minecraft.gametest.framework.GameTestAssertException: Exact original parcel, public ticket, registration, native body and driver retain uninterrupted custody"
+    },
+    {
+      "line": 10196,
+      "text": "2026-12-10T09:41:15.9671036Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}"
+    },
+    {
+      "line": 10197,
+      "text": "2026-12-10T09:41:15.9672898Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeSocietyRegionalFreightJourneyGameTests$Journey.assertCustody(NativeSocietyRegionalFreightJourneyGameTests.java:426) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 10198,
+      "text": "2026-12-10T09:41:15.9674993Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeSocietyRegionalFreightJourneyGameTests$Journey.beforeRoad(NativeSocietyRegionalFreightJourneyGameTests.java:285) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 10199,
+      "text": "2026-12-10T09:41:15.9676884Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.ConsumerEventHandler.invoke(ConsumerEventHandler.java:27) ~[bus-8.0.5.jar%23106!/:?] {}"
+    },
+    {
+      "line": 10200,
+      "text": "2026-12-10T09:41:15.9677994Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23106!/:?] {}"
+    },
+    {
+      "line": 10201,
+      "text": "2026-12-10T09:41:15.9678998Z \tat MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23106!/:?] {}"
+    },
+    {
+      "line": 10202,
+      "text": "2026-12-10T09:41:15.9680274Z \tat TRANSFORMER/neoforge@21.1.259/net.neoforged.neoforge.event.EventHooks.fireLevelTickPost(EventHooks.java:1000) ~[neoforge-21.1.259.jar%23127!/:?] {re:mixin,re:classloading}"
+    },
+    {
+      "line": 10203,
+      "text": "2026-12-10T09:41:15.9682809Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1043) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 10204,
+      "text": "2026-12-10T09:41:15.9686669Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 10205,
+      "text": "2026-12-10T09:41:15.9689209Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}"
+    },
+    {
+      "line": 10206,
+      "text": "2026-12-10T09:41:15.9691864Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 10207,
+      "text": "2026-12-10T09:41:15.9695602Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 10208,
+      "text": "2026-12-10T09:41:15.9697785Z \tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+    },
+    {
+      "line": 10209,
+      "text": "2026-12-10T09:41:15.9698598Z [09:41:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_corner_traffic:0' (4 tests)..."
+    },
+    {
+      "line": 10210,
+      "text": "2026-12-10T09:41:16.1668484Z [09:41:16] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ]"
+    },
+    {
+      "line": 11199,
+      "text": "2026-12-10T09:41:28.0717134Z [09:41:28] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]"
+    },
+    {
+      "line": 11200,
+      "text": "2026-12-10T09:41:28.1669632Z [09:41:28] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]"
+    },
+    {
+      "line": 11201,
+      "text": "2026-12-10T09:41:28.1676930Z [09:41:28] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]"
+    },
+    {
+      "line": 11202,
+      "text": "2026-12-10T09:41:28.2676679Z [09:41:28] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation"
+    },
+    {
+      "line": 11203,
+      "text": "2026-12-10T09:41:28.2678193Z java.lang.RuntimeException: java.lang.reflect.InvocationTargetException"
+    },
+    {
+      "line": 11204,
+      "text": "2026-12-10T09:41:28.2680127Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:162) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:DiagnosticGameTestFilterMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11205,
+      "text": "2026-12-10T09:41:28.2682590Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,re:classloading}"
+    },
+    {
+      "line": 11206,
+      "text": "2026-12-10T09:41:28.2684842Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11207,
+      "text": "2026-12-10T09:41:28.2688080Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11208,
+      "text": "2026-12-10T09:41:28.2691209Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11209,
+      "text": "2026-12-10T09:41:28.2693439Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}"
+    },
+    {
+      "line": 11210,
+      "text": "2026-12-10T09:41:28.2694787Z \tat java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?] {}"
+    },
+    {
+      "line": 11211,
+      "text": "2026-12-10T09:41:28.2696335Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}"
+    },
+    {
+      "line": 11212,
+      "text": "2026-12-10T09:41:28.2699030Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11213,
+      "text": "2026-12-10T09:41:28.2703181Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11214,
+      "text": "2026-12-10T09:41:28.2706414Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}"
+    },
+    {
+      "line": 11215,
+      "text": "2026-12-10T09:41:28.2709036Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11216,
+      "text": "2026-12-10T09:41:28.2712803Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:NativeStopEvidenceMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11217,
+      "text": "2026-12-10T09:41:28.2714992Z \tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}"
+    },
+    {
+      "line": 11218,
+      "text": "2026-12-10T09:41:28.2715801Z Caused by: java.lang.reflect.InvocationTargetException"
+    },
+    {
+      "line": 11219,
+      "text": "2026-12-10T09:41:28.2716661Z \tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) ~[?:?] {}"
+    },
+    {
+      "line": 11220,
+      "text": "2026-12-10T09:41:28.2717559Z \tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) ~[?:?] {}"
+    },
+    {
+      "line": 11221,
+      "text": "2026-12-10T09:41:28.2718290Z \tat java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) ~[?:?] {}"
+    },
+    {
+      "line": 11222,
+      "text": "2026-12-10T09:41:28.2719535Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeTransportDriverVisibilityGameTests$BeginFixture.completeRoute(NativeTransportDriverVisibilityGameTests.java:325) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 11223,
+      "text": "2026-12-10T09:41:28.2721402Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeTransportDriverVisibilityGameTests$BeginFixture.<init>(NativeTransportDriverVisibilityGameTests.java:305) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 11224,
+      "text": "2026-12-10T09:41:28.2723697Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeTransportDriverVisibilityGameTests.nativeRoadBeginRejectsARegisteredHiddenBusBeforeLedgerMutation(NativeTransportDriverVisibilityGameTests.java:277) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 11225,
+      "text": "2026-12-10T09:41:28.2725742Z \tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}"
+    },
+    {
+      "line": 11226,
+      "text": "2026-12-10T09:41:28.2726614Z \tat java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}"
+    },
+    {
+      "line": 11227,
+      "text": "2026-12-10T09:41:28.2728262Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:DiagnosticGameTestFilterMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11228,
+      "text": "2026-12-10T09:41:28.2729733Z \t... 13 more"
+    },
+    {
+      "line": 11229,
+      "text": "2026-12-10T09:41:28.2730187Z Caused by: java.lang.IllegalArgumentException: Invalid municipal power cohort"
+    },
+    {
+      "line": 11230,
+      "text": "2026-12-10T09:41:28.2731383Z \tat TRANSFORMER/huntersgates@0.6.0-alpha.5/com.huntersandgates.city.infrastructure.InfrastructurePlan.<init>(InfrastructurePlan.java:296) ~[%23128!/:?] {re:mixin,re:classloading}"
+    },
+    {
+      "line": 11231,
+      "text": "2026-12-10T09:41:28.2732940Z \tat TRANSFORMER/huntersgates@0.6.0-alpha.5/com.huntersandgates.city.infrastructure.InfrastructurePlan.<init>(InfrastructurePlan.java:256) ~[%23128!/:?] {re:mixin,re:classloading}"
+    },
+    {
+      "line": 11232,
+      "text": "2026-12-10T09:41:28.2734423Z \tat TRANSFORMER/huntersgates@0.6.0-alpha.5/com.huntersandgates.city.infrastructure.InfrastructurePlan.<init>(InfrastructurePlan.java:253) ~[%23128!/:?] {re:mixin,re:classloading}"
+    },
+    {
+      "line": 11233,
+      "text": "2026-12-10T09:41:28.2735861Z \tat TRANSFORMER/huntersgates@0.6.0-alpha.5/com.huntersandgates.city.infrastructure.InfrastructurePlan.<init>(InfrastructurePlan.java:250) ~[%23128!/:?] {re:mixin,re:classloading}"
+    },
+    {
+      "line": 11234,
+      "text": "2026-12-10T09:41:28.2737050Z \tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) ~[?:?] {}"
+    },
+    {
+      "line": 11235,
+      "text": "2026-12-10T09:41:28.2738017Z \tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) ~[?:?] {}"
+    },
+    {
+      "line": 11236,
+      "text": "2026-12-10T09:41:28.2738766Z \tat java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) ~[?:?] {}"
+    },
+    {
+      "line": 11237,
+      "text": "2026-12-10T09:41:28.2740221Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeTransportDriverVisibilityGameTests$BeginFixture.completeRoute(NativeTransportDriverVisibilityGameTests.java:325) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 11238,
+      "text": "2026-12-10T09:41:28.2742114Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeTransportDriverVisibilityGameTests$BeginFixture.<init>(NativeTransportDriverVisibilityGameTests.java:305) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 11239,
+      "text": "2026-12-10T09:41:28.2744439Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.5/com.huntersandgates.test.NativeTransportDriverVisibilityGameTests.nativeRoadBeginRejectsARegisteredHiddenBusBeforeLedgerMutation(NativeTransportDriverVisibilityGameTests.java:277) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "line": 11240,
+      "text": "2026-12-10T09:41:28.2746674Z \tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}"
+    },
+    {
+      "line": 11241,
+      "text": "2026-12-10T09:41:28.2747576Z \tat java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}"
+    },
+    {
+      "line": 11242,
+      "text": "2026-12-10T09:41:28.2749302Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,re:classloading,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:DiagnosticGameTestFilterMixin from mod huntersgates_test,pl:mixin:A}"
+    },
+    {
+      "line": 11243,
+      "text": "2026-12-10T09:41:28.2750885Z \t... 13 more"
+    },
+    {
+      "line": 11244,
+      "text": "2026-12-10T09:41:28.2751583Z [09:41:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'monarch_family_npc_necromancy:0' (1 tests)..."
+    },
+    {
+      "line": 11245,
+      "text": "2026-12-10T09:41:28.3669132Z [09:41:28] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++X                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ]"
+    },
+    {
+      "line": 11246,
+      "text": "2026-12-10T09:41:28.3673027Z [09:41:28] [Server thread/INFO] [minecraft/PlayerList]: HG_Test[embedded] logged in with entity id 2100 at (4117295.5, -59.0, 1.19722845E7)"
+    },
+    {
+      "line": 11247,
+      "text": "2026-12-10T09:41:28.4666474Z [09:41:28] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test joined the game"
+    },
+    {
+      "line": 11248,
+      "text": "2026-12-10T09:41:28.4667278Z [09:41:28] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Hunter Awakening]"
+    },
+    {
+      "line": 11249,
+      "text": "2026-12-10T09:41:28.4667946Z [09:41:28] [Server thread/INFO] [minecraft/PlayerList]: HG_Test[embedded] logged in with entity id 2101 at (4117295.5, -59.0, 1.19722845E7)"
+    },
+    {
+      "line": 11250,
+      "text": "2026-12-10T09:41:28.4668496Z [09:41:28] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test joined the game"
+    },
+    {
+      "line": 11251,
+      "text": "2026-12-10T09:41:28.4668961Z [09:41:28] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Hunter Awakening]"
+    },
+    {
+      "line": 11252,
+      "text": "2026-12-10T09:41:28.4672355Z [09:41:28] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++X+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X+++++++++++++X_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ]"
+    },
+    {
+      "line": 11253,
+      "text": "2026-12-10T09:41:28.4675405Z [09:41:28] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]"
+    },
+    {
+      "line": 11254,
+      "text": "2026-12-10T09:41:28.4676304Z [09:41:28] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]"
+    },
+    {
+      "line": 36389,
+      "text": "2026-12-10T09:55:20.9683120Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - commissionedhouseretainsordinarynativebedadmission"
+    },
+    {
+      "line": 36390,
+      "text": "2026-12-10T09:55:20.9683829Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - anotheroriginalcivilianretainsitsownnativehomeandsleep"
+    },
+    {
+      "line": 36391,
+      "text": "2026-12-10T09:55:20.9684459Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - originalpublicleathertravelsbetweencitiesinthesamenativevan"
+    },
+    {
+      "line": 36392,
+      "text": "2026-12-10T09:55:20.9685352Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation"
+    },
+    {
+      "line": 36393,
+      "text": "2026-12-10T09:55:20.9686175Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn"
+    },
+    {
+      "line": 36394,
+      "text": "2026-12-10T09:55:20.9686754Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - nativerecallpreservesactualinjuryandhistoricalsettlement"
+    },
+    {
+      "line": 36395,
+      "text": "2026-12-10T09:55:20.9687427Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - nativesurvivorsbuildonenestandrealcoredeathallowsonenativeclear"
+    },
+    {
+      "line": 36396,
+      "text": "2026-12-10T09:55:20.9687984Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - obstructedendpointcannotauthorizelecterndescent"
+    },
+    {
+      "line": 36397,
+      "text": "2026-12-10T09:55:20.9688747Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]:    - originalengineerretainsnativesleepoutsideitsworksite"
+    },
+    {
+      "line": 36398,
+      "text": "2026-12-10T09:55:20.9689324Z [09:55:20] [Server thread/INFO] [minecraft/GameTestServer]: ===================================================="
+    },
+    {
+      "line": 36399,
+      "text": "2026-12-10T09:55:20.9689813Z [09:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+    },
+    {
+      "line": 36400,
+      "text": "2026-12-10T09:55:20.9690190Z [09:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players"
+    },
+    {
+      "line": 36401,
+      "text": "2026-12-10T09:55:20.9690573Z [09:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds"
+    },
+    {
+      "line": 36402,
+      "text": "2026-12-10T09:55:21.1666964Z [09:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld"
+    },
+    {
+      "line": 36403,
+      "text": "2026-12-10T09:55:21.4666654Z [09:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end"
+    },
+    {
+      "line": 36404,
+      "text": "2026-12-10T09:55:21.4667333Z [09:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether"
+    },
+    {
+      "line": 36405,
+      "text": "2026-12-10T09:55:21.4667962Z [09:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/huntersgates:judgment_hall"
+    },
+    {
+      "line": 36406,
+      "text": "2026-12-10T09:55:21.4668561Z [09:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved"
+    },
+    {
+      "line": 36407,
+      "text": "2026-12-10T09:55:21.4669091Z [09:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved"
+    }
+  ]
+}

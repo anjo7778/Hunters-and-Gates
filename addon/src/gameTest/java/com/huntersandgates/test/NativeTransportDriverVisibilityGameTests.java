@@ -320,10 +320,9 @@ public final class NativeTransportDriverVisibilityGameTests {
                 for(int z=destination.footprint().minZ()>>4;z<=destination.footprint().maxZ()>>4;z++)chunks.add(ChunkPos.asLong(x,z));
             var all=new java.util.TreeSet<Long>(road.chunks);all.addAll(chunks);
             helper.assertTrue(all.size()<=64,"The explicit publication scene owns at most64 constructed native chunks");
-            var constructor=com.huntersandgates.city.infrastructure.InfrastructurePlan.class.getDeclaredConstructor(
-                    long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
-            var only=(com.huntersandgates.city.infrastructure.InfrastructurePlan)constructor.newInstance(infrastructure.seed(),
-                    infrastructure.geometryFingerprint(),infrastructure.roadFingerprint(),List.of(destination),List.of(),List.of());
+            // Keep the existing complete municipal cohort. A singleton view
+            // of its destination is not a valid infrastructure plan. The
+            // live copy below still writes only this destination and road.
             var active=road.roads.get(level);var accessor=active.getClass().getDeclaredMethod("data");accessor.setAccessible(true);
             var receipt=(com.huntersandgates.transport.roads.RoadConstructionSavedData)accessor.invoke(active);
             for(long key:chunks){
@@ -332,7 +331,7 @@ public final class NativeTransportDriverVisibilityGameTests {
                 for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)
                     for(int y=64;y<70;y++)chunk.setBlockState(new BlockPos(x,y,z),Blocks.STONE.defaultBlockState(),false);
                 com.huntersandgates.transport.roads.RoadConstruction.build(chunk,roads);
-                com.huntersandgates.city.infrastructure.InfrastructureGeneration.build(chunk,only);
+                com.huntersandgates.city.infrastructure.InfrastructureGeneration.build(chunk,infrastructure);
                 for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)
                     if(roads.surface(x,z).isPresent()||destination.footprint().contains(x,z))for(int y=64;y<=Math.max(road.garage.maximumY(),destination.maximumY());y++){
                         var at=new BlockPos(x,y,z);level.setBlock(at,chunk.getBlockState(at),2);
@@ -343,7 +342,7 @@ public final class NativeTransportDriverVisibilityGameTests {
                     receipt.markComplete(position.x,position.z,roads);
                     level.getChunk(position.x,position.z).setData(com.huntersandgates.transport.roads.RoadConstructionServer.CHUNK_PROOF,roads.fingerprint());
                 }
-                if(only.reservesChunk(position.x,position.z))road.society.active.get(level).markComplete(position.x,position.z);
+                if(infrastructure.atChunk(position.x,position.z).stream().anyMatch(f->f.id().equals(destination.id())))road.society.active.get(level).markComplete(position.x,position.z);
             }
         }
 

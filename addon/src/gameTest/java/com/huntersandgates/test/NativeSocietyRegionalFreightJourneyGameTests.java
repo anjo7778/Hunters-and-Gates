@@ -433,7 +433,17 @@ public final class NativeSocietyRegionalFreightJourneyGameTests {
                             && body.getPersistentData().getLong("huntersgates_generation") == 1
                             && CityFreightService.carriesParcel(level.getServer(), ticket)
                             && parcelItem(parcel).equals(cargo) && parcel.recovery() == null,
-                    "Exact original parcel, public ticket, registration, native body and driver retain uninterrupted custody");
+                    "Exact original parcel, public ticket, registration, native body and driver retain uninterrupted custody"
+                            +"; materialized="+ticket.materialized()+" ticket_vehicle="+ticket.vehicle()+" expected_vehicle="+vehicleId
+                            +" vehicle_entity="+(vehicle==null?null:vehicle.entityId())+" vehicle_owner="+(vehicle==null?null:vehicle.owner())
+                            +" vehicle_trip="+(vehicle==null?null:vehicle.trip())+" vehicle_status="+(vehicle==null?null:vehicle.status())
+                            +" vehicle_model="+(vehicle==null?null:vehicle.model())+" expected_entity="+entityId+" public_actor="+publicActor+" expected_trip="+tripId
+                            +" same_driver="+(body.getFrontAttachment()==driver)+" same_frame="+(body.getFrame()==frame)
+                            +" passengers="+body.getPassengers().size()+" vehicle_tag="+body.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG)
+                            +" trip_tag="+body.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG)
+                            +" generation="+body.getPersistentData().getLong("huntersgates_generation")
+                            +" carries_parcel="+CityFreightService.carriesParcel(level.getServer(),ticket)
+                            +" same_cargo="+parcelItem(parcel).equals(cargo)+" recovery="+parcel.recovery());
             assertInventory(sourceStock, dispatchedSource, sourceMetadata); assertInventory(receivingStock, initialReceiver, receiverMetadata);
             helper.assertTrue(city.externalOutflow() == outflow + 2 * fare && city.externalInflow() == inflow + fare,
                     "Transit neither debits a second fare nor credits an early public receipt");

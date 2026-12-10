@@ -265,7 +265,7 @@ public final class NativeSocietyMasteryGameTests {
         policy.set(definition.npcFamilyId(),PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
         fixture.profile().level=100;
         NativeSocietyPowerBridge.observeMastery(fixture.profile());
-        NativeSocietyMonarchFixtures.qualify(helper,fixture.hunter(),job);
+        NativeSocietyMonarchFixtures.qualifyWithExplicitNpcOptIn(helper,fixture.hunter(),job);
         helper.assertTrue(PowerProgression.get(fixture.hunter()).isPresent(),"Actual earlier job owns its class research checkpoint");
     }
 

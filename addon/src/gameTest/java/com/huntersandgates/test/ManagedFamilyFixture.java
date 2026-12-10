@@ -45,9 +45,14 @@ final class ManagedFamilyFixture implements AutoCloseable {
         var old=NativePowerStorage.state(hunter).orElseThrow();
         var portfolio=old.portfolio();
         if(!portfolio.families().isEmpty()){
-            var progress=portfolio.families().get(old.familyId());
-            if(progress==null)throw new AssertionError("Existing archived native portfolio lost its own primary key");
-            portfolio=portfolio.progress(old.familyId(),progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+            if(!portfolio.owns(old.familyId()))throw new AssertionError("Existing archived native portfolio lost its own primary key");
+            // This explicit mechanics matrix supplies already-earned research
+            // for EVERY actual job group, not only the old class-derived cache
+            // key. No production entitlement, native class or claim is granted.
+            for(String family:new java.util.TreeSet<>(portfolio.families().keySet())){
+                var progress=portfolio.families().get(family);
+                portfolio=portfolio.progress(family,progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+            }
         }
         // An ordinary class intentionally has no portfolio. Reset only declared
         // fixture cooldowns/resources; do not manufacture another power owner.

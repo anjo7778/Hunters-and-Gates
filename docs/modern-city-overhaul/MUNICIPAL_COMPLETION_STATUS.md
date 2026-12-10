@@ -8,7 +8,7 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
-## Windows continuation on December 9, 2026 — acceptance remains open
+## Windows continuation on December 9, 2026 â€” acceptance remains open
 
 The active municipal implementation is draft PR #327 on
 `feature/municipal-services-essential-power-20261208`. PR #332 is an older,

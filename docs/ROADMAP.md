@@ -23,6 +23,12 @@ Later infrastructure retains the subphases below. This optional city foundation
 does not add Lost Cities to the managed pack.
 A published addon tag does not itself change the installed pack pin.
 
+Municipal operating services remain in draft PR #327. The December 9 Windows
+continuation verifies component checks and an authored three-process restart;
+generated-city operation, native transportation, autonomous recurring cycles,
+the complete native/rendered/hosted gates and a qualified combined baseline
+remain required. See the source-specific [municipal acceptance record](modern-city-overhaul/MUNICIPAL_COMPLETION_STATUS.md).
+
 ## Project boundaries
 
 - Minecraft 1.21.1 / NeoForge; singleplayer first.

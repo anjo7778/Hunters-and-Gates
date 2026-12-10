@@ -50,6 +50,49 @@ jobs:
           if test -f addon/build/gametest-world/terrain-evidence/terrain-calibration.json; then
             cp addon/build/gametest-world/terrain-evidence/terrain-calibration.json addon/build/city-test-world/city-evidence/terrain-calibration.json
           fi
+      - name: Preserve complete native logs and original world-root observations
+        if: always()
+        shell: python
+        run: |
+          import gzip,hashlib,json,os,shutil
+          from pathlib import Path
+          root=Path.cwd()
+          profiles=(('full',root/'addon/build/gametest-world'),('without-society',root/'addon/build/gametest-without-society'))
+          observations=root/'addon/build/modern-native-evidence'
+          destination=root/'addon/build/city-test-world/city-evidence'
+          destination.mkdir(parents=True,exist_ok=True)
+          records=[]
+          for profile,game in profiles:
+              target=destination/'native-original-observations'/profile
+              target.mkdir(parents=True,exist_ok=False)
+              row={'profile':profile,'scope':'Original native diagnostics only; XML/native readers remain authoritative','world_reports':[]}
+              for name in ('housing-journey-evidence','development-journey-evidence','work-cargo-recovery-evidence','native-arrival-evidence'):
+                  source=game/'world'/name
+                  if source.is_dir():
+                      assert not source.is_symlink()
+                      for child in source.rglob('*'):
+                          assert not child.is_symlink()
+                      shutil.copytree(source,target/'world'/name)
+                      row['world_reports'].append(name)
+              observer=observations/(profile+'-arsenal-cast-observation.json')
+              if observer.is_file():
+                  assert not observer.is_symlink()
+                  if not observer.resolve().is_relative_to(destination.resolve()):
+                      shutil.copyfile(observer,target/observer.name)
+                  row['arsenal_observation']={'bytes':observer.stat().st_size,'sha256':hashlib.sha256(observer.read_bytes()).hexdigest()}
+              log=game/'logs/latest.log'
+              if log.is_file():
+                  assert not log.is_symlink()
+                  before=log.stat();digest=hashlib.sha256()
+                  with log.open('rb') as source,gzip.open(target/'native-latest.log.gz','xb') as archive:
+                      for block in iter(lambda:source.read(1024*1024),b''):
+                          digest.update(block);archive.write(block)
+                  after=log.stat();assert (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns)
+                  row['complete_native_log']={'bytes':before.st_size,'sha256':digest.hexdigest(),'compressed_bytes':(target/'native-latest.log.gz').stat().st_size}
+              records.append(row)
+          receipt=destination/'native-original-observation-retention.json'
+          assert not receipt.exists()
+          receipt.write_text(json.dumps({'source_commit':os.environ.get('GITHUB_SHA','unattributed-local'),'scope':'Evidence preservation only; no native pass is inferred','profiles':records},indent=2)+'\n')
       - name: Upload bounded client evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

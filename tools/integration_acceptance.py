@@ -26,6 +26,7 @@ REQUIRED = {
             "Compile and prepare the normal dedicated native launcher",
             "Qualify native checkpoints through offline adoption and two process reopens",
             "Independently require all eight checkpoints and three native process receipts",
+            "Preserve complete native evidence including empty backup directories",
         ) for runner, provider in (("ubuntu-latest", "Linux"), ("windows-latest", "Windows"))
     },
     "build-and-test": (

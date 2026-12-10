@@ -3,6 +3,9 @@ Controlled XP fixtures qualify persistence/adoption/login/death, not earned comb
 """
 from pathlib import Path
 import argparse,hashlib,json,math,re,uuid
+from copy import deepcopy
+import world_backup
+from verify_native_parking_commission import read_nbt,tag
 from verify_workshop_restart import bounded,digest,require,verify_manifest
 
 LEVELS=(10,50,100,250,1000,10000,100000,1000000)
@@ -63,6 +66,34 @@ def validate(host,reports,source,required_os=None):
     require(len(identities)==3,'A single JVM cannot substitute for process restart')
     return {'status':'passed','source':source,'processes':3,'checkpoints':8,'scope':SCOPE}
 
+def verify_adoption_backup(root,host,migration):
+    require(migration.get('schema')==1 and migration.get('status')=='ADOPTED_FOR_NEXT_START'
+            and migration.get('previous_version')==0 and migration.get('target_version')==1
+            and migration.get('raw_player_or_npc_files_modified') is False,'No metadata-only original offline adoption')
+    backup=root/'verified-backup'
+    require(digest(backup/'manifest.json')==migration.get('backup_manifest_sha256'),'Original backup manifest changed')
+    inventory=world_backup.verify(backup)
+    before=backup/'world/data/huntersgates_world_powers.dat';after=root/'adopted-policy.dat'
+    require(digest(before)==migration.get('policy_before_sha256')
+            and digest(after)==migration.get('policy_after_sha256'),'Original pre/post adoption policy bytes changed')
+    before_name,before_root=read_nbt(before,limit=16*1024*1024,exact_types=True)
+    after_name,after_root=read_nbt(after,limit=16*1024*1024,exact_types=True)
+    before_data=tag(before_root,'data',10);after_data=tag(after_root,'data',10)
+    version='shared_progression_version'
+    require(version not in before_data or tag(before_data,version,3)==0,'Original world was already adopted')
+    require(tag(after_data,version,3)==1 and tag(after_data,'revision',4)==tag(before_data,'revision',4)+1,
+            'Adoption must change only version and one policy revision')
+    restored=deepcopy(after_root);restored_data=tag(restored,'data',10)
+    if version in before_data:restored_data[version]=before_data[version]
+    else:restored_data.pop(version)
+    restored_data['revision']=before_data['revision']
+    require(after_name==before_name and restored==before_root,'Adoption altered unrelated original policy data')
+    seed=host.get('native_player_files',{}).get('seed',{})
+    require(set(seed)=={identity(n)+'.dat' for n in LEVELS},'Original seed player files required in backup')
+    for name,sha in seed.items():
+        require(inventory['files'].get('playerdata/'+name,{}).get('sha256')==sha,'Offline backup changed original native playerdata')
+
+
 def verify(path,source,required_os=None):
     root=Path(path).resolve().parent;host=json.loads(bounded(path));reports={}
     prepared=root/'prepared-source.json';verify_manifest(prepared)
@@ -75,7 +106,11 @@ def verify(path,source,required_os=None):
         require(set(files)=={identity(n)+'.dat' for n in LEVELS},'Missing original playerdata files')
         for name,sha in files.items():require(digest(root/'player-files'/stage/name)==sha,'Original native playerdata bytes changed')
     migration=json.loads(bounded(root/'adoption.json'))
-    require(migration.get('status')=='ADOPTED_FOR_NEXT_START','No actual offline native adoption')
+    verify_adoption_backup(root,host,migration)
+    for name,sha in host['native_player_files']['reopened'].items():
+        require(digest(root/'native-world/playerdata'/name)==sha,'Final retained world playerdata changed')
+    level=tag(read_nbt(root/'native-world/level.dat',limit=16*1024*1024),'Data',10)
+    require(tag(level,'Time',4)==reports['reopened']['finished_tick'],'Final native saved world clock differs')
     return validate(host,reports,source,required_os)
 
 if __name__=='__main__':

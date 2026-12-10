@@ -1,0 +1,10 @@
+{
+  "artifact_id": 16372540607,
+  "run_id": 48477764773,
+  "job_id": 148917459250,
+  "source": "92b61805872984dcef558430a1dafe6bc8af9694",
+  "archive_bytes": 1875825,
+  "archive_sha256": "2e2113458ea0548ba69685ae1d8c8c571484c4ae3346d409941c47099d080a9e",
+  "independent_verifier_exit": 1,
+  "scope": "original actual Windows legacy monster-save migration; three native processes. Not current-source full acceptance."
+}

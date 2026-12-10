@@ -306,7 +306,7 @@ class AcceptanceTests(unittest.TestCase):
     def test_each_legacy_migration_leaf_and_native_step_requires_current_success(self):
         self.assertEqual(len(REQUIRED), 37)
         self.assertEqual(len(REQUIRED_GROUPS), 13)
-        self.assertEqual(sum(map(len, REQUIRED.values())), 151)
+        self.assertEqual(sum(map(len, REQUIRED.values())), 153)
         expected_steps = (
             "Verify exact source and migration evidence controls",
             "Fetch hash-verified original native runtime",

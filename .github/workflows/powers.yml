@@ -33,6 +33,7 @@ on:
       - '.github/workflows/shared-progression.yml'
       - 'tools/run_shared_progression_journey.py'
       - 'tools/verify_shared_progression_journey.py'
+      - 'tools/archive_progression_evidence.py'
       - 'tools/adopt_shared_progression.py'
       - 'tools/run_monster_save_migration.py'
       - 'tools/verify_monster_save_migration.py'

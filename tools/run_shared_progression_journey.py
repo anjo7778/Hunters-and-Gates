@@ -39,6 +39,7 @@ def main():
                         gradle_args=('-PfullPackRuntime=true','-PcityRuntime=true','-PtransportRuntime=true')))
                 atomic_json(root/'adoption.json',receipt)
                 require(receipt.get('status')=='ADOPTED_FOR_NEXT_START','Offline adoption did not run')
+                shutil.copyfile(root/'native-world/data/huntersgates_world_powers.dat',root/'adopted-policy.dat')
             command=[str(java),f'-Xmx{a.heap_mib}m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m',
                      '@'+str(cp),'@'+str(vm),*config['jvm_provider_arguments'],'-Dhuntersgates.workshopRestart=false',
                      '-Dhuntersgates.progressionJourney=true','-Dhuntersgates.progressionJourneyStage='+stage,

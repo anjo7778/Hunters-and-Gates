@@ -1,0 +1,20 @@
+{
+  "source_head": "8042d2fa97b8ca0ad751deca1a2d44e5dcc6d8ca",
+  "working_diff_sha256": "cb0c6f2911768d5804c28d115002bfa51e7e28a970757f8c86372baa445f98af",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_progression_backup_evidence",
+    "tests.test_shared_progression_journey"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.0320000000065193,
+  "summary": [
+    "Ran 13 tests in 0.609s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\progression-complete-backup-controls.log"
+}

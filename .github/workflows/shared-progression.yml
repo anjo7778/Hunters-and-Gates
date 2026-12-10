@@ -47,6 +47,8 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $env:EXACT_SOURCE) { throw 'Wrong source checkout.' }
           python -B -m unittest discover -s tests -p test_shared_progression_journey.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -m unittest discover -s tests -p test_progression_backup_evidence.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -m unittest discover -s tests -p test_world_backup.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Fetch hash-verified original native runtime
@@ -69,11 +71,19 @@ jobs:
           --require-os '${{ matrix.provider }}'
           --report test-results/shared-progression/host-result.json
           --output test-results/shared-progression/verified-provider.json
+      - name: Preserve complete native evidence including empty backup directories
+        if: always()
+        run: >-
+          python -B tools/archive_progression_evidence.py
+          --directory test-results/shared-progression
+          --output test-results/shared-progression-complete.zip
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: shared-progression-${{ matrix.provider }}-${{ env.EXACT_SOURCE }}
-          path: test-results/shared-progression/
+          path: |
+            test-results/shared-progression/
+            test-results/shared-progression-complete.zip
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7

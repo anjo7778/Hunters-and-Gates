@@ -104,3 +104,19 @@ This does not qualify the Sans ranged redesign, soundtrack, new wheels, trials,
 71-root migration, extreme-level combat balance or large-battle performance.
 No main merge, remote push, release, production-save change or managed-pack
 activation is performed by the adoption tool.
+
+## Transferable native qualification evidence
+
+The native numerical journey now retains an immediate post-adoption policy file.
+Its independent gate verifies the complete original backup inventory, including
+empty directories, exact seed player bytes, the manifest SHA, and a typed NBT
+comparison permitting only the adoption version and one revision increment.
+It also checks actual final player files and the final saved native world clock.
+
+CI preserves a complete ZIP alongside readable reports because directory artifact
+uploads omit empty directories. Extract the retained complete ZIP before rerunning
+the independent gate. A successful original CI process alone does not certify a
+downloaded artifact with missing backup directories. The older92b Windows native
+journey passed its then-current process/player gate, but its original downloaded
+artifact correctly fails the stronger complete-backup gate. That original archive
+and rejection evidence are retained; no missing evidence was manufactured.

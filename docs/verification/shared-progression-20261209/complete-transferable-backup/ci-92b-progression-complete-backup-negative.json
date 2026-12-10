@@ -1,0 +1,7 @@
+{
+  "artifact_id": 16372286302,
+  "source": "92b61805872984dcef558430a1dafe6bc8af9694",
+  "gate_exit": 1,
+  "expected_stronger_gate_rejection": true,
+  "scope": "Original native checkpoint processes passed their old gate. Downloaded artifact lacks original empty backup directories and an immediately-adopted policy snapshot; it cannot pass the new complete transferable-backup gate. Original ZIP/extraction/logs retained unchanged."
+}

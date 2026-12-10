@@ -68,6 +68,23 @@ class GeographicCoastalPlacementTest {
         assertTrue(candidates.stream().allMatch(b->b.width()==64&&b.depth()==32));
         assertThrows(UnsupportedOperationException.class,()->candidates.clear());
     }
+    @Test void geographicHarborSearchStaysOutsideEverySizedProtectedCityWithoutChangingLegacyGeometry(){
+        for(int radius:List.of(64,160,320,640)){
+            var country=new CountryModel.Country(0,"Test","Assembly","Association",new CountryModel.Bounds(-4096,-4096,4096,4096),
+                    List.of(new CountryModel.City(0,"Capital",8,8,radius,true)),CountryModel.Policy.defaults());
+            var site=CitySitePlan.of(1,List.of(country)).sites().getFirst();
+            var boxes=CoastalSurvey.candidates(site,true);
+            assertEquals(24,boxes.size());
+            for(var box:boxes){
+                assertEquals(64,box.width());assertEquals(32,box.depth());
+                boolean intersects=box.minX()<=site.maxChunkX()*16+31&&box.maxX()>=site.minChunkX()*16-16
+                        &&box.minZ()<=site.maxChunkZ()*16+31&&box.maxZ()>=site.minChunkZ()*16-16;
+                assertFalse(intersects,"Geographic harbor proposals must clear the entire protected city, including its buffer");
+            }
+            assertEquals(CoastalSurvey.candidates(site,false),CoastalSurvey.candidates(site));
+            assertThrows(UnsupportedOperationException.class,()->boxes.clear());
+        }
+    }
     @Test void freshGeneratedCountryLayoutKeepsItsCapitalsAndCompleteFootprints(){
         for(var mode:List.of("legacy","mercator")){
             var projection=new CountryGeography.Projection(mode,30);

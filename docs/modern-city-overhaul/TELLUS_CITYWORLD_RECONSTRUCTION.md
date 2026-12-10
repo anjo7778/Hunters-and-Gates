@@ -766,3 +766,25 @@ layouts and native terrain/civilization-v1 profiles are unchanged. All52
 focused geography/coastal/survey/full-water JVM controls pass. Actual fresh
 native suitability and complete water input execution for this follow-up are
 still pending; no positive harbor or full candidate acceptance is claimed.
+
+
+The private3a7c9520 reduced-setback experiment completed its bounded native
+input survey:603actual height coordinates,9admitted land sites,0harbors,
+0coastal sample calls and0full-envelope columns. All216candidate boxes at
+the final admitted sites failed geographic attachment. Its native observation
+was successful as a diagnostic, not as a functional improvement or acceptance.
+The prior256-block setback is restored. Source and complete raw failed-goal
+input evidence remain at work/evidence/coastal-fresh-3a7c9520-v1.
+
+The next fresh-only geographic policyv3 instead anchors the same finite
+harbor search outside the complete city perimeter. It keeps all24original
+direction/distance combinations,64x32footprints,24sample budget,3complete
+attempts, world guard, native water/depth/air checks, road/protected-city
+reservations and same-landmass attachment. Legacy/default candidate geometry
+is unchanged. The initial pure geographic proposal uses the same explicit
+perimeter mode; its complete land-footprint and native terrain checks remain
+mandatory. Frozen provider identity already includes the versioned geographic
+placement policy. The passive test hook follows this exact updated call and
+adds no terrain query. All53focused JVM controls pass, including a protected-
+core separation regression for64/160/320/640radii and unchanged legacy
+geometry. Actual native input/physical construction acceptance remains pending.

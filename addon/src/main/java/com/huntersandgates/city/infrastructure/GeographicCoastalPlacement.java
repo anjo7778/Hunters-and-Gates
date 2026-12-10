@@ -8,7 +8,7 @@ import java.util.*;
 /** Fresh geographic land-site proposals only. Real water, terrain, roads and
  * commissioned infrastructure remain with their existing admission owners. */
 public final class GeographicCoastalPlacement {
-    public static final String POLICY="geographic_coastal_regional_site_v2";
+    public static final String POLICY="geographic_coastal_regional_site_v3";
     private static final int MAX_SHORE_POINTS=64,MAX_PROPOSALS=256,MAX_DISTANCE=16_384;
     private static final int[][] DIRECTIONS={{0,-1},{1,0},{0,1},{-1,0},{-1,-1},{1,1},{1,-1},{-1,1}};
     private GeographicCoastalPlacement(){}
@@ -42,10 +42,7 @@ public final class GeographicCoastalPlacement {
             if(++proposals>MAX_PROPOSALS)return original;
             // Put the complete city on land and leave its original harbor search
             // outside the protected core. Native depth/clearance is still unproven.
-            // Keep the complete land core inland by one harbor width. A fixed
-            // 256-block setback can place a 320-radius core beyond every
-            // original center-based harbor candidate, before water is queried.
-            int reach=target.radius()+64;
+            int reach=target.radius()+256;
             int x=Math.floorDiv(coast.x()-direction[0]*reach,16)*16+8;
             int z=Math.floorDiv(coast.z()-direction[1]*reach,16)*16+8;
             if(!seen.add(new Point(x,z))||distance(x,z,target.x(),target.z())>MAX_DISTANCE)continue;
@@ -64,6 +61,6 @@ public final class GeographicCoastalPlacement {
     private static double distance(int x,int z,int otherX,int otherZ){return Math.hypot((double)x-otherX,(double)z-otherZ);}
     static boolean hasCandidate(long seed,CountryModel.Country country,int city){
         var site=CitySitePlan.of(seed,List.of(country)).sites().stream().filter(s->s.cityId()==city).findFirst().orElseThrow();
-        return CoastalSurvey.candidates(site).stream().anyMatch(box->GeographicCoastAdmission.allows(country,site,box));
+        return CoastalSurvey.candidates(site,true).stream().anyMatch(box->GeographicCoastAdmission.allows(country,site,box));
     }
 }

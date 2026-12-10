@@ -22,9 +22,9 @@ public abstract class NativeGeographicCoastalTraceMixin {
         catch(RuntimeException|Error problem){failure=problem;throw problem;}
         finally{if(trace!=null)try{trace.finish(result,failure);}finally{trace.close();}}
     }
-    @WrapOperation(method=SURVEY,at=@At(value="INVOKE",target="Lcom/huntersandgates/city/infrastructure/CoastalSurvey;candidates(Lcom/huntersandgates/worldgen/CitySitePlan$Site;)Ljava/util/List;"),require=1)
-    private static List<InfrastructurePlan.Footprint> hg$observeCandidates(CitySitePlan.Site site,Operation<List<InfrastructurePlan.Footprint>> original){
-        var result=original.call(site);NativeGeographicCoastalTrace.candidates(site,result);return result;
+    @WrapOperation(method=SURVEY,at=@At(value="INVOKE",target="Lcom/huntersandgates/city/infrastructure/CoastalSurvey;candidates(Lcom/huntersandgates/worldgen/CitySitePlan$Site;Z)Ljava/util/List;"),require=1)
+    private static List<InfrastructurePlan.Footprint> hg$observeCandidates(CitySitePlan.Site site,boolean geographic,Operation<List<InfrastructurePlan.Footprint>> original){
+        var result=original.call(site,geographic);NativeGeographicCoastalTrace.candidates(site,result);return result;
     }
     @WrapOperation(method=SURVEY,at=@At(value="INVOKE",target="Lcom/huntersandgates/city/infrastructure/GeographicCoastAdmission;allows(Lcom/huntersandgates/country/CountryModel$Country;Lcom/huntersandgates/worldgen/CitySitePlan$Site;Lcom/huntersandgates/city/infrastructure/InfrastructurePlan$Footprint;)Z"),require=1)
     private static boolean hg$observeGeography(Country owner,CitySitePlan.Site site,InfrastructurePlan.Footprint box,Operation<Boolean> original){

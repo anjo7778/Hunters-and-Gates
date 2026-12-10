@@ -35,7 +35,7 @@ public final class CoastalSurvey {
             if(!terrain.admitted(city.countryId(),city.cityId()))continue;
             var owner=owners.get(city.countryId());Map<Long,CityTerrainSurvey.Sample> cache=new LinkedHashMap<>();
             Site found=null;int completeAttempts=0;
-            outer:for(var box:candidates(city)){
+            outer:for(var box:candidates(city,owner.geography()!=null)){
                 int x=box.minX(),z=box.minZ();
                 if(owner.geography()==null&&(!owner.bounds().contains(x-16,z-16)||!owner.bounds().contains(x+79,z+47)))continue;
                 if(owner.geography()!=null&&(water==null||!GeographicCoastAdmission.allows(owner,city,box)))continue;
@@ -60,10 +60,14 @@ public final class CoastalSurvey {
     }
     /** The original finite geometry, also usable before a fresh geographic layout
      * publishes. Candidates confer no water, infrastructure or route admission. */
-    public static List<InfrastructurePlan.Footprint> candidates(CitySitePlan.Site city){
+    public static List<InfrastructurePlan.Footprint> candidates(CitySitePlan.Site city){return candidates(city,false);}
+    /** Explicit geographic cities search outside their complete protected core.
+     * Legacy callers retain the original center/fallback geometry. Both use
+     * exactly the original directions/distances, footprints and world guard. */
+    public static List<InfrastructurePlan.Footprint> candidates(CitySitePlan.Site city,boolean geographic){
         Objects.requireNonNull(city);
         int[][] directions={{0,-1},{1,0},{0,1},{-1,0},{-1,-1},{1,1},{1,-1},{-1,1}};
-        boolean fromPerimeter=searchTrappedByCity(city,directions);
+        boolean fromPerimeter=geographic||searchTrappedByCity(city,directions);
         var result=new ArrayList<InfrastructurePlan.Footprint>();
         for(int distance:new int[]{192,320,448})for(int[] direction:directions){
             var corner=candidateCorner(city,direction,distance,fromPerimeter);

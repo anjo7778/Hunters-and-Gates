@@ -35,9 +35,15 @@ public final class RangedCombatRuntime {
     private final RangedOwnerMotion motion=new RangedOwnerMotion();
     private int rejectedEvasionTick=-1,rejectedEvasionWork;
     private String lastEvasionOutcome="UNOBSERVED";
-    public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome){}
+    public record MovementObservation(int nativeTick,String kind,String result,int workBefore,int workAfter,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,net.minecraft.world.phys.Vec3 positionAfter,boolean moved){}
+    private MovementObservation lastMovement;
+    public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome,MovementObservation lastMovement){}
     /** Read-only original owner diagnostics, no plan/source/funding or rights. */
-    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome);}
+    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement);}
+    void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved){
+        if(!live()||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original tracked paid source required for movement observation");
+        lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved);
+    }
     private java.lang.ref.WeakReference<net.minecraft.world.entity.LivingEntity> focused=new java.lang.ref.WeakReference<>(null);
     private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
         owner=p;this.readiness=readiness;capacity=new RangedCapacityLedger(p.getUUID(),PowerCombat.castSession(p));

@@ -8,6 +8,7 @@ import net.minecraft.world.phys.*;
  * No health/hurt hook, movement, cooldown, funding or debit is issued here. */
 public final class RangedEvasionPlanning {
     public enum Kind { STEP,SHORTCUT }
+    public enum Activation { CURRENT,OBSERVATION,ROUTE,FORECAST }
     public enum Denial { NONE,CONTEXT,NO_PERCEIVED_THREAT,ACTION_LOCK,WORK_BUDGET,NO_JOINT_ROUTE,RESOURCE }
     public record Result(Denial denial,Optional<Prepared> prepared){}
     private record Candidate(Kind kind,Vec3 destination,int work,List<AABB> envelopes){}
@@ -26,7 +27,12 @@ public final class RangedEvasionPlanning {
         /** Full current-world forecast at the original final pre-debit boundary
          * and again after native commit observers, immediately before motion.
          * Repeated bookkeeping checks retain original observation/route vetoes. */
-        public boolean currentActivation(ServerPlayer p){return currentObservation(p)&&futureClear(p,envelopes);}
+        public Activation activationStatus(ServerPlayer p){
+            if(p!=owner||!RangedShortcutPlanning.motionReady(p)||!observed.current(p))return Activation.OBSERVATION;
+            if(!route.current())return Activation.ROUTE;
+            return futureClear(p,envelopes)?Activation.CURRENT:Activation.FORECAST;
+        }
+        public boolean currentActivation(ServerPlayer p){return activationStatus(p)==Activation.CURRENT;}
     }
     private RangedEvasionPlanning(){}
     private static Result deny(Denial reason){return new Result(reason,Optional.empty());}
@@ -73,7 +79,6 @@ public final class RangedEvasionPlanning {
             var mode=candidate.kind()==Kind.STEP?RangedMobilityRoute.Mode.GROUND_STEP:RangedMobilityRoute.Mode.SHORTCUT;
             var route=RangedMobilityRoute.prepare(owner,candidate.destination(),mode,maximum,box->owner.serverLevel().getWorldBorder().isWithinBounds(box)).plan().orElse(null);
             if(route==null)continue;clear=true;
-            if(!futureClear(owner,candidate.envelopes()))continue;
             var resource=RangedManaPlanner.emergencyMotion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending()).quote().orElse(null);
             if(resource==null)continue;
             var prepared=new Prepared(owner,observed,route,resource,candidate.kind(),candidate.envelopes());

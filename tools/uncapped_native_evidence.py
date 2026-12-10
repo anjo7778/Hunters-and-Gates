@@ -6,7 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 
 SOURCES = ('NativeUncappedLevelBatchGameTests', 'NativeUncappedStatChannelGameTests',
-           'NativeCheckedManaGameTests', 'NativeUncappedIntegrationGameTests', 'NativeUncappedAdoptionGameTests')
+           'NativeCheckedManaGameTests', 'NativeUncappedIntegrationGameTests', 'NativeUncappedAdoptionGameTests', 'NativeUncappedEquipmentGameTests')
 MARKER = Path('addon/src/main/java/com/huntersandgates/progression/NativeLevelBatchPlan.java')
 COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 METHODS = re.compile(r'@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(')

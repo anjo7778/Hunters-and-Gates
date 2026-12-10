@@ -1,0 +1,28 @@
+{
+  "source_head": "87bae4ad1e31ea104e9c8434c650d855c4fcfa37",
+  "working_diff_sha256": "3e562ef9c282513624f3045545f9e8c415e364873c4b403dcb4a91116dc7e194",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_city_provider_release",
+    "tests.test_native_city_definition",
+    "tests.test_native_city_delivery",
+    "tests.test_native_parking_commission",
+    "tests.test_native_parking_reopen",
+    "tests.test_npc_altar_defense",
+    "tests.test_npc_ground_columns",
+    "tests.test_packaged_parking_runtime",
+    "tests.test_adopt_shared_progression",
+    "tests.test_uncapped_native_evidence"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 443.51500000001397,
+  "summary": [
+    "Ran 103 tests in 442.167s",
+    "OK (skipped=2)"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\python-environment-recheck-fixed.log"
+}

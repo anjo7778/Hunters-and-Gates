@@ -50,16 +50,31 @@ corrected rendered run remains required.
 
 The subsequent adoption implementation passed 1,513 JVM tests, including five
 actual compressed-NBT/filesystem migration tests, and both native/client source
-compilation tasks. These controlled tests do not qualify a natural progression
-journey. A separate disposable-world profile must still seed a legacy world,
-adopt it offline with a complete backup, reopen it, and reopen it again to verify
-the saved policy. The new malformed-stat native guard also requires execution.
+compilation tasks. All 19 focused native progression tests passed at
+`5ca731d65dcec31315406ba0e035981f39a469f9`. A separate actual disposable native
+world was seeded with legacy policy, closed, backed up, adopted offline, and
+successfully reopened twice in distinct server processes with version 1 active.
+The migration preserved all raw player/NPC files. The verified backup manifest
+SHA-256 was `c0f49f8788d7e32678692fb0b77b7a944e6ddc1e4f4c4a1ec1f579f076074503`.
+
+Four additional installed-native compatibility cases then passed along with the
+previous 19. These exercised all eight stat checkpoints with the native daggers,
+Kamish fangs, sword, Orb, Grimoire, Physical Buff and Haste; native attribute
+modifiers; actual enchantment/item serialization; and real Curios necklace-slot
+activation with a paid finite Mana Heart charge and persistent cooldown. They
+also verified equipped/cross-stat malformed-state quarantine before native
+percentage-source construction. These are controlled component and save-policy
+journeys, not naturally earned item or trial qualification. The complete original
+integration profiles and the corrected rendered appearance run remain required
+for the resulting source.
 
 The original full Python run exercised privileged symlink controls but failed
 eight modules because of local test-package resolution and the missing Java 21
 PATH. Subsequent focused runs exposed and corrected Windows fixture newline and
-temporary-Git byte conversions. Keep all failed logs; do not count these as a
-single successful full regression run.
+temporary-Git byte conversions. The corrected focused rerun passed 103 tests
+with two original skips (a non-Windows-only control and a symlink-privilege
+control). Keep all failed logs; do not count these as a single successful full
+regression run.
 
 This does not qualify the Sans ranged redesign, soundtrack, new wheels, trials,
 71-root migration, extreme-level combat balance or large-battle performance.

@@ -20,6 +20,7 @@
     "NativeLevelBatchMixin",
     "NativeProjectedManaBasisMixin",
     "NativeCheckedManaMixin",
+    "NativeInvalidStatSourcesMixin",
     "NativeProjectedRegenMixin",
     "NativeProjectedStrengthMixin",
     "NativeProjectedVitalsMixin",

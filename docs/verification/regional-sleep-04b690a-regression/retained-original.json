@@ -1,0 +1,110 @@
+{
+  "source": "04b690aee6206cee092a9ba254fbc3528b4be8ea",
+  "run": "48505513589",
+  "artifact": "16391643159",
+  "bytes": 70624,
+  "sha256": "137da3400684a109e91bd2a4b3478ad8a71e8c1e3589a272d3d07bd76df14112",
+  "native_case_count": 1575,
+  "failures": [
+    {
+      "test": "commissionedhouseretainsordinarynativebedadmission",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117181, -60, 11971729) Native fixture exceeded its original gameplay tick budget: worksite_sleep_COMMISSIONED/mode=COMMISSIONED/body=(1306400.534662222, 81.0, 1446672.4978217387)/sleep_calls=0/chunks=9/io=9/ticking=9/distance=9/wall_ms=1095/game_tick=87090"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "anotheroriginalcivilianretainsitsownnativehomeandsleep",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117229, -60, 11971881) Native fixture exceeded its original gameplay tick budget: worksite_sleep_OTHER_CIVILIAN/mode=OTHER_CIVILIAN/body=(1318688.5363656867, 81.0, 1485584.497821194)/sleep_calls=0/chunks=9/io=9/ticking=9/distance=9/wall_ms=870/game_tick=96497"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "originalpublicleathertravelsbetweencitiesinthesamenativevan",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117155, -60, 11972269) Exact original parcel, public ticket, registration, native body and driver retain uninterrupted custody"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117281, -60, 11972283) java.lang.reflect.InvocationTargetException"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117155, -60, 11972995) The paid field turns the second genuine damage receipt into one real hostile discharge [test=61 world=364994 age=61 removed=false lease=true hits=0 returned=0.00 quote=6.00 harm=12.00 distance=1.85 allyDistance=0.98 los=true allyLos=true valid=true invulnerability=13 speed=0.254/0.254 owner=(4117158.89,-58.00,11972999.28) target=(4117157.50,-58.00,11973000.50) ally=(4117158.30,-58.00,11972998.50)]"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "nativerecallpreservesactualinjuryandhistoricalsettlement",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117155, -60, 11973061) Actual native roster has loaded responders to withdraw"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "nativesurvivorsbuildonenestandrealcoredeathallowsonenativeclear",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117194, -60, 11973061) The native responders materialize as their actual registered Hunter entities near the live observer"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "obstructedendpointcannotauthorizelecterndescent",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117268, -60, 11976127) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_obstructed/chunks=17/io=17/ticking=17/distance=17/wall_ms=1050/game_tick=532182/mode=OBSTRUCTED/phase=PATH/body=(1488719.2351323, 81.0, 1452521.1421540151)/onGround=true/path=none/moveWanted=false/endpoint=BlockPos{x=1488709, y=81, z=1452522}/admitted=target=BlockPos{x=1488709, y=81, z=1452522}/end=Node{x=1488709, y=81, z=1452522}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1488709, y=81, z=1452522}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1488717, y=86, z=1452521}/walked=27.420869315773245/largestStep=0.423039780308202/minimumY=81.0"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "originalengineerretainsnativesleepoutsideitsworksite",
+      "failure": [
+        {
+          "attributes": {
+            "message": "(4117290, -60, 11976203) Native fixture exceeded its original gameplay tick budget: worksite_sleep_OTHER_BED/mode=OTHER_BED/body=(1334297.5, 81.0, 1312020.5)/sleep_calls=0/chunks=9/io=9/ticking=9/distance=9/wall_ms=915/game_tick=567111"
+          },
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "scope": "Complete tiny original failure ZIP retained in chat scratch (one-MiB cap) while E is below its four-GiB large-transfer reserve; no bulk download/build/world/cache placed on C."
+}

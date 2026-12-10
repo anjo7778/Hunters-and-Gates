@@ -507,6 +507,23 @@ public final class CityLifeService {
     private static boolean nativeLocalPending(Civilian person,InfrastructurePlan plan){
         return plan!=null&&plan.nativePlan()&&person.trip==null&&!person.destination.isEmpty();
     }
+    /** Bind the shared locomotion policy only to a registered native home
+     * profile. This is an ownership check, independent of the current body
+     * position, loaded terrain and transient destination/readiness. */
+    private static void configureNativeRoutine(ServerLevel level,CityLifeState state,Civilian person,
+            Villager body,InfrastructurePlan plan){
+        if(plan==null||!plan.nativePlan()||!plan.fingerprint().equals(state.infrastructureFingerprint()))return;
+        var home=plan.facility(person.home).orElse(null);
+        if(home==null||!home.nativeStorefront()||home.kind()!=FacilityKind.HOUSE
+                ||!state.nativeHomeFounded(home.id()))return;
+        if(!person.workplace.isEmpty()){
+            var employer=plan.facility(person.workplace).orElse(null);
+            if(employer==null||!employer.nativeStorefront()||state.business(employer.id())==null
+                    ||!home.site().equals(employer.site())
+                    ||home.entrance().distSqr(employer.entrance())>NATIVE_LOCAL_WALK*NATIVE_LOCAL_WALK)return;
+        }
+        com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,body);
+    }
     private static boolean nativeLocalPair(ServerLevel level,CityLifeState state,Civilian person,
             InfrastructurePlan plan,String source,String destination){
         if(plan==null||!plan.nativePlan()||!plan.fingerprint().equals(state.infrastructureFingerprint()))return false;
@@ -732,7 +749,7 @@ public final class CityLifeService {
         // owner as a commuter. Rebind only the actual loaded original view
         // if vanilla replaced its brain; configure is cached per brain.
         if(person!=null&&person.health>0&&transitBody(level,person.id)==villager)
-            com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,villager);
+            configureNativeRoutine(level,state,person,villager,InfrastructureServer.planFor(level).orElse(null));
         if(person!=null&&NativeRegionalFoodFreight.receiverReserved(level.getServer(),person.id)){
             retainRegionalFreightBody(level.getServer(),state,person);return;
         }
@@ -865,11 +882,10 @@ public final class CityLifeService {
         if (person == null || person.health <= 0 || person.trip != null&&!validPassenger(level,entity,person) || !level.dimension().equals(Level.OVERWORLD)) { entity.discard(); return; }
         if(entity instanceof Villager villager){villager.setHealth(person.health);villager.setCustomName(Component.literal(person.name+" · "+person.job.name().toLowerCase(Locale.ROOT)));
             villager.setVillagerData(villager.getVillagerData().setProfession(profession(person.job)).setLevel(1));villager.setCanPickUpLoot(false);
-            // Apply the already shared Food/CityLife locomotion policy only
-            // after this original biography, UUID, health, trip and dimension
-            // have passed the existing publication checks. Vanilla job-site
-            // goals must not replace CityLife work, rest or return navigation.
-            com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,villager);}
+            // Native storefront commuters use the original CityLife schedule.
+            // Legacy city residents retain ordinary vanilla sleep and jobs;
+            // their worksite-specific behavior remains owned by its service.
+            configureNativeRoutine(level,state,person,villager,InfrastructureServer.planFor(level).orElse(null));}
         MATERIALIZED.computeIfAbsent(level.getServer(), ignored -> new java.util.LinkedHashSet<>()).add(person.id);
     }
     public static void leaving(ServerLevel level,Entity entity){

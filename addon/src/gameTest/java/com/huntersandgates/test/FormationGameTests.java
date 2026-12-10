@@ -182,6 +182,7 @@ public final class FormationGameTests {
         if(mastery!=PowerMastery.BEGINNER){
             try{
                 fixture.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+                fixture.loadEmptyArchivedJobResearch(h);
                 grant(player,mastery);
             }catch(RuntimeException|Error failure){
                 try{fixture.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}

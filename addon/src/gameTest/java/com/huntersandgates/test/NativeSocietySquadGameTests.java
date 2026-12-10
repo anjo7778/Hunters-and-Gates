@@ -39,7 +39,7 @@ import net.solocraft.entity.HunterEntity;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietySquadGameTests {
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_nativehealerrepairsweakestteammatebeforereadycustomoffense", timeoutTicks = 40)
     public static void nativeHealerRepairsWeakestTeammateBeforeReadyCustomOffense(GameTestHelper helper) {
         try (var healer = fixture(helper, "Healer"); var ally = fixture(helper, "Fighter")) {
             team(healer, ally);
@@ -58,7 +58,7 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_nativetanktauntsthreatawayfrombacklinerbeforecustomoffense", timeoutTicks = 40)
     public static void nativeTankTauntsThreatAwayFromBacklinerBeforeCustomOffense(GameTestHelper helper) {
         try (var tank = fixture(helper, "Tanker"); var healer = fixture(helper, "Healer")) {
             team(tank, healer);
@@ -78,7 +78,7 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_nativedefensekeepsitsselectedactionandownresourcepayment", timeoutTicks = 40)
     public static void nativeDefenseKeepsItsSelectedActionAndOwnResourcePayment(GameTestHelper helper) {
         try (var tank = fixture(helper, "Tanker")) {
             tank.hunter().setHealth(tank.hunter().getMaxHealth() * .15f);
@@ -95,7 +95,7 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_nativeescapekeepsretreatimpulseandmovementaftermath", timeoutTicks = 40)
     public static void nativeEscapeKeepsRetreatImpulseAndMovementAftermath(GameTestHelper helper) {
         try (var ranger = fixture(helper, "Ranger")) {
             ranger.hunter().setHealth(ranger.hunter().getMaxHealth() * .15f);
@@ -113,9 +113,10 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_nativeteamtargetadoptionfeedscustomoffense", timeoutTicks = 40)
     public static void nativeTeamTargetAdoptionFeedsCustomOffense(GameTestHelper helper) {
         try (var hunter = fixture(helper, "Fighter"); var teammate = fixture(helper, "Fighter")) {
+            earnedJudgmentKit(helper,hunter);
             team(hunter, teammate);
             teammate.hunter().setPos(hunter.hunter().position().add(2, 0, 0));
             teammate.hunter().setTarget(hunter.target());
@@ -134,9 +135,10 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_offensivereplacementpaysonceandsharesnativeglobalpacing", timeoutTicks = 40)
     public static void offensiveReplacementPaysOnceAndSharesNativeGlobalPacing(GameTestHelper helper) {
         try (var hunter = fixture(helper, "Fighter")) {
+            earnedJudgmentKit(helper,hunter);
             var nativeSkill = readyOnly(helper, hunter, HunterSkillLibrary.Kind.STRIKE);
             HunterCombatAIManager.tickEntity(hunter.hunter());
             var state = NativePowerStorage.state(hunter.hunter()).orElseThrow();
@@ -160,9 +162,10 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_noreadynativedecisionstillofferscustomfallback", timeoutTicks = 40)
     public static void noReadyNativeDecisionStillOffersCustomFallback(GameTestHelper helper) {
         try (var hunter = fixture(helper, "Fighter")) {
+            earnedJudgmentKit(helper,hunter);
             for (var skill : HunterSkillLibrary.skillsFor(hunter.profile())) {
                 hunter.hunter().getPersistentData().putLong(cooldownKey(skill), Long.MAX_VALUE);
             }
@@ -177,9 +180,10 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_emptynativeloadoutstillofferscustomfallback", timeoutTicks = 40)
     public static void emptyNativeLoadoutStillOffersCustomFallback(GameTestHelper helper) throws ReflectiveOperationException {
         try (var hunter = fixture(helper, "Fighter")) {
+            earnedJudgmentKit(helper,hunter);
             // The pinned stock pools are nonempty. Scope this compatibility edge to a single
             // synchronous call, restoring the native table before another entity can tick.
             Field field = HunterSkillLibrary.class.getDeclaredField("CLASS_POOLS");
@@ -201,7 +205,7 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_missingorneutraltargetcannotopenthefallbackwindow", timeoutTicks = 40)
     public static void missingOrNeutralTargetCannotOpenTheFallbackWindow(GameTestHelper helper) {
         try (var hunter = fixture(helper, "Fighter")) {
             var sheep = EntityType.SHEEP.create(helper.getLevel());
@@ -228,7 +232,7 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "retreat_lane", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "retreat_lane", batch = "class_job_squad_retreatkeepsnativecoverpositionwhileallowingrangedpower", timeoutTicks = 40)
     public static void retreatKeepsNativeCoverPositionWhileAllowingRangedPower(GameTestHelper helper) {
         // The dedicated template covers the unchanged sixteen-block combat lane.
         // Native GameTest preparation now owns every lane chunk before its forty-
@@ -344,7 +348,7 @@ public final class NativeSocietySquadGameTests {
         originalTickets.clear();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_tankprotectionandbacklinespacingrejectoffensiveshortcut", timeoutTicks = 40)
     public static void tankProtectionAndBacklineSpacingRejectOffensiveShortcut(GameTestHelper helper) {
         try (var tank = fixture(helper, "Tanker"); var healer = fixture(helper, "Healer")) {
             team(tank, healer);
@@ -375,7 +379,7 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "empty", batch = "class_job_squad_freshnativefrontlineapproachcanuseshortcut", timeoutTicks = 40)
     public static void freshNativeFrontlineApproachCanUseShortcut(GameTestHelper helper) {
         try (var hunter = fixture(helper, "Fighter"); var lane = longRangeLane(helper, hunter)) {
             HunterCombatMovementManager.tick(hunter.hunter());
@@ -497,8 +501,24 @@ public final class NativeSocietySquadGameTests {
                         && intent(fixture).equals(intent) && destination(fixture).equals(destination), message);
     }
 
+    /** The real native class alone cannot grant a former Sans kit.
+     * Isolate the actual earned job and only the two techniques under test. */
+    private static void earnedJudgmentKit(GameTestHelper helper,NativeSocietyCombatGameTests.Fixture fixture){
+        if(com.huntersandgates.monarch.MonarchNativeAccess.identity(fixture.hunter()).filter("judgment"::equals).isPresent())return;
+        NativeSocietyMonarchFixtures.qualifyWithExplicitNpcOptIn(helper,fixture.hunter(),"judgment");
+        com.huntersandgates.society.SocietyPowerAccess.portfolio(fixture.hunter());
+        var old=NativePowerStorage.state(fixture.hunter()).orElseThrow();
+        var ready=new LinkedHashMap<>(old.readyAt());
+        for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(fixture.hunter()))
+            if(!ability.id().equals("bone_barrage")&&!ability.id().equals("shortcut"))ready.put(ability.id(),Long.MAX_VALUE);
+        NativePowerStorage.setState(fixture.hunter(),new NativePowerState(old.hunterId(),old.familyId(),old.globalReadyAt(),ready,old.earnedMastery(),old.portfolio()));
+        helper.assertTrue(PowerCombat.canUseAbility(fixture.hunter(),"bone_barrage")&&PowerCombat.canUseAbility(fixture.hunter(),"shortcut"),
+                "Actual earned native Soul Warden and unique claim, not a family tag, authorize the isolated original kit");
+    }
+
     private static void assertCastReady(GameTestHelper helper,
             NativeSocietyCombatGameTests.Fixture fixture, String abilityId) {
+        earnedJudgmentKit(helper,fixture);
         var hunter = fixture.hunter();
         var state = NativePowerStorage.state(hunter).orElseThrow();
         long now = helper.getLevel().getGameTime();

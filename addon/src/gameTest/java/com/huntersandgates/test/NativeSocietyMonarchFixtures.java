@@ -30,7 +30,8 @@ public final class NativeSocietyMonarchFixtures {
         var old=original.family(family);helper.assertTrue(!old.reservePlayer(),"Positive fixture must not replace a player reservation");
         var rules=new java.util.LinkedHashMap<>(original.families());
         rules.put(family,new com.huntersandgates.policy.PowerPolicy.FamilyRule(
-                com.huntersandgates.policy.PowerPolicy.Availability.SHARED,old.rarity(),old.playerWeight(),old.npcWeight(),true,false,old.npcMastery()));
+                com.huntersandgates.policy.PowerPolicy.Availability.SHARED,old.rarity(),old.playerWeight(),old.npcWeight(),true,false,
+                new com.huntersandgates.policy.PowerPolicy.MasteryRule(com.huntersandgates.policy.PowerPolicy.MasteryMode.UNRESTRICTED,com.huntersandgates.policy.PowerMastery.MASTER)));
         var temporary=new com.huntersandgates.policy.PowerPolicy(rules,original.playerPools(),original.npcPools(),original.npcMastery(),original.playerStart(),original.monarchs());
         try{
             com.huntersandgates.policy.PowerPolicyServer.update(server,com.huntersandgates.policy.PowerPolicyServer.revision(server),temporary);

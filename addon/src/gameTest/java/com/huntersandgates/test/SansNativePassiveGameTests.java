@@ -56,7 +56,9 @@ public final class SansNativePassiveGameTests {
             var player=f.player;player.setHealth(Math.min(10,player.getMaxHealth()/2));float before=player.getHealth();
             var food=new net.minecraft.world.food.FoodData();food.setFoodLevel(20);food.setSaturation(6);
             for(int i=0;i<10;i++)food.tick(player);
-            h.assertTrue(Math.abs(player.getHealth()-before-1.1f)<.001,"Original saturation regen receives exactly the learned10% modifier");
+            h.assertTrue(SansQualification.stage(player)==JudgmentTrialRules.Stage.SOUL_WARDEN,
+                    "The actual earned native Soul Warden, without a later certificate, owns this regeneration fixture");
+            h.assertTrue(Math.abs(player.getHealth()-before-1.2f)<.001,"Original saturation regen receives exactly its10% learned modifier plus the actual Soul Warden's10% stage modifier once");
             before=player.getHealth();player.heal(1);
             h.assertTrue(Math.abs(player.getHealth()-before-1)<.001,"An ordinary heal is not amplified as natural regeneration");
             PowerCombat.clear(player);

@@ -49,7 +49,7 @@ public final class SansRefinementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansrefinementgametests_57dec34ba9dd")
     public static void refinementAdmissionPreservesOriginalGateAndCanceledAllocationCostsNothing(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.MASTER)){
-            f.state().Level=1;f.state().prevLevel=1;
+            f.state().Level=40;f.state().prevLevel=40;
             h.assertTrue(!SansSustainedProfiles.select(f.player,Mode.ARMOR,true),"Earned legacy mastery alone does not acquire the new level45 profile");
             HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(Mode.ARMOR.root).name());
             var original=FormationGameTests.only(h,f.player);h.assertTrue(original.refinementMode()==Mode.NONE,"The original finite earned root remains usable at its unchanged gate");

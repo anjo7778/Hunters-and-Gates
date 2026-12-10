@@ -51,7 +51,7 @@ import net.solocraft.init.SololevelingModItems;
 public final class ColossusDualMasteryNativeGameTests {
     private static final int SECOND_CAST=620,COMBAT_START=660,FINAL_TICK=3260;
 
-    @GameTest(template="formation_arena",batch="sans_colossus_dual_mastery",setupTicks=4,timeoutTicks=3340)
+    @GameTest(template="formation_arena",batch="class_job_thirdslotrequirestworealpaidcombatsourcesandnativeconsumedmanapotions",setupTicks=4,timeoutTicks=3340)
     public static void thirdSlotRequiresTwoRealPaidCombatSourcesAndNativeConsumedManaPotions(GameTestHelper h){
         var encounter=new Encounter(h);
         try{
@@ -100,10 +100,10 @@ public final class ColossusDualMasteryNativeGameTests {
         }catch(RuntimeException|Error failure){encounter.close();throw failure;}
     }
 
-    @GameTest(template="formation_arena",batch="sans_colossus_dual_mastery",setupTicks=4,timeoutTicks=940)
+    @GameTest(template="formation_arena",batch="class_job_losingfirstpaidsourceresetsunfinisheddualcertificate",setupTicks=4,timeoutTicks=940)
     public static void losingFirstPaidSourceResetsUnfinishedDualCertificate(GameTestHelper h){resetAfterLoss(h,1);}
 
-    @GameTest(template="formation_arena",batch="sans_colossus_dual_mastery",setupTicks=4,timeoutTicks=940)
+    @GameTest(template="formation_arena",batch="class_job_losingsecondpaidsourceresetsunfinisheddualcertificate",setupTicks=4,timeoutTicks=940)
     public static void losingSecondPaidSourceResetsUnfinishedDualCertificate(GameTestHelper h){resetAfterLoss(h,2);}
 
     private static void resetAfterLoss(GameTestHelper h,int lost){

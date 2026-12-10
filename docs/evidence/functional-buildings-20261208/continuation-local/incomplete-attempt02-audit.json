@@ -1,0 +1,63 @@
+{
+  "status": "FAILED_INCOMPLETE",
+  "gradle_exit": 1,
+  "native_exit": 137,
+  "source_unchanged_during_run": true,
+  "source_sha256": "c4463762fcfa7c78694b5a1f49674d56871abe79158dd69238cefc7ffb69a04e",
+  "expected_tests": 25,
+  "final_xml_present": false,
+  "xml_reports": {
+    "gametest-results.partial.xml": {
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "originalintermediatelegkeepsitsexistingtransferlifecycle",
+        "capabilitychangesneverrewritesavedfiniteorrainpolicies",
+        "freshrainrequiresexplicitownercapabilityandpreservesreservations",
+        "loadedheadwithunavailablenativeneighborswakeswithoutloadingorrelocation"
+      ],
+      "failure_details": [
+        {
+          "name": "loadedheadwithunavailablenativeneighborswakeswithoutloadingorrelocation",
+          "tag": "failure",
+          "message": "(-11589798, -60, -10463334) net.minecraft.gametest.framework.GameTestAssertException: A real FULL-only native ticket retains the original sleeping head while neighboring FULL terrain becomes unavailable",
+          "text": null
+        }
+      ],
+      "sha256": "f353ee3d809f5cf042ada6436644eef67b19541e5954fea13b28b79e77289d13",
+      "missing_expected": [
+        "actualticketretirementclearsanunavailableheadandbothsavedbedhalves",
+        "airportdeskclicksendstravelonlyfortheexactnearbyauthoreddesk",
+        "apartmentbedsandemptystoragehavenativeroutesthrougheveryfloor",
+        "deferredciviliandeparturepreservesroutineandledger",
+        "indoorcountersuseoriginalfacilityandconservebulkretailandcare",
+        "indoorferryticketpaysoncekeepsnativecustodyandrefundsaftersaveload",
+        "indoorinstitutioncountersuseexactreceptionandexistingpages",
+        "indoorpassengerdesksrequirereallocalauthoredcounters",
+        "legacyhomeskeeponlytheirrealbedsandfreshpolicysurvivesnativesave",
+        "missingoccupiedandunauthorizedbedscannotbecomehomeorevicttheirsleeper",
+        "nativedismountownerchangecannotcommitastalearrival",
+        "observationconsoleopenstrainingandusestheoriginalpaidpracticeowner",
+        "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+        "originalcounterrolesadmitonlypresentassignedemployees",
+        "originalhouseholdskeepdistinctbedsstorageandnativesleepacrosssocietyreload",
+        "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+        "originalresidentwalkstoitsbedandwakesonordinaryentityticks",
+        "physicalacademykeepspersonalcoursesandoriginaleligibilitychecks",
+        "residentwalksoffthenativebededgebeforeitsstrictsleepadmission",
+        "sleepinghiddensectionreusesitsbodythennativeretirementwritesnociviliancopy",
+        "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff"
+      ],
+      "unexpected": []
+    }
+  },
+  "world_preserved": "/workspace/scratch/665083a52b2b/Hunters-and-Gates/work/functional-buildings-ci-acceptance-20261208/native25-frozen-02-world",
+  "observed_utc": "2026-12-09T00:33:40.296435+00:00",
+  "disk": {
+    "total": 20957446144,
+    "used": 17106657280,
+    "free": 2760269824
+  }
+}

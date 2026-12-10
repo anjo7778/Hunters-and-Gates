@@ -21,6 +21,7 @@ OBSERVER_PROPERTIES = ["-Dhuntersgates.developmentRestart=false", "-Dhuntersgate
                        "-Dhuntersgates.repairRestart=false", "-Dhuntersgates.confirmedCargoRestart=true"]
 PHASE_TICKS = 160
 DEATH_TICKS = 30
+NATIVE_SCHEMA = 2
 NBT_LIMIT = 64 * 1024 * 1024
 REGION_LIMIT = 64 * 1024 * 1024
 OWNER_FILES = {"society_file": "data/hunter_society.dat", "infrastructure_file": "data/huntersgates_infrastructure.dat"}
@@ -121,8 +122,49 @@ def state(value: object, base: dict, cut: str) -> dict:
     return value
 
 
+def verify_publication_ownership(resume: dict, event: dict) -> dict:
+    """Every post-publication tick must retain the exact installed item.
+
+    HIDDEN is a valid native section state, not proof of an uninstalled item.
+    The final state still requires actual visible, loaded, ticking ownership.
+    """
+    rows = resume.get("publication_ownership")
+    require(type(rows) is list and 1 <= len(rows) < PHASE_TICKS, "Missing bounded native publication ownership")
+    fields = {"tick", "uuid", "item", "count", "position", "level_matches", "alive", "removed", "added", "always_ticking",
+              "known_uuid", "section_count", "exact_section_member", "section_status", "section_accessible", "visible_same",
+              "visible_absent", "entities_loaded", "position_ticking", "event_canceled"}
+    previous = None
+    for row in rows:
+        require(type(row) is dict and set(row) == fields, "Incomplete native publication ownership operands")
+        tick = integer(row, "tick", event["tick"], resume["saved_time"])
+        require(event["tick"] <= tick <= event["tick"] + 1 if previous is None else tick == previous + 1,
+                "Native publication ownership observations omit or repeat an ordinary tick")
+        previous = tick
+        require(exact_uuid(row["uuid"]) == event["uuid"] and row["item"] == event["item"], "Original native publication identity changed")
+        integer(row, "count", 1, 1); integer(row, "section_count", 1, 1); vector(row["position"])
+        for key in ("level_matches", "alive", "added", "known_uuid", "exact_section_member"):
+            require(row[key] is True, "The released item is no longer installed in its actual native section: " + key)
+        for key in ("removed", "always_ticking", "event_canceled"):
+            require(row[key] is False, "Invalid native publication state: " + key)
+        require(row["section_status"] in ("HIDDEN", "TRACKED", "TICKING"), "Missing actual native section visibility")
+        accessible = row["section_status"] != "HIDDEN"
+        require(row["section_accessible"] is accessible and row["visible_same"] is accessible
+                and row["visible_absent"] is (not accessible), "Native UUID lookup disagrees with section visibility")
+        for key in ("entities_loaded", "position_ticking"):
+            require(type(row[key]) is bool, "Native chunk readiness must be an actual boolean: " + key)
+    final = rows[-1]
+    require(final["tick"] == resume["saved_time"] and final["section_status"] == "TICKING"
+            and final["entities_loaded"] is True and final["position_ticking"] is True,
+            "Normal saved stop requires the same visible item in its loaded ticking native section")
+    require(final["position"] == resume["stopped_state"]["native_items"][0]["position"], "Saved item pose differs from its final native ownership observation")
+    return {"observed_ticks": len(rows), "hidden_ticks": sum(row["section_status"] == "HIDDEN" for row in rows)}
+
+
 def verify_pair(checkpoint: dict, resume: dict, host: dict) -> dict:
     require(type(checkpoint) is dict and type(resume) is dict and type(host) is dict, "Missing both normal process receipts")
+    schema = checkpoint.get("schema")
+    require(type(schema) is int and schema in (1, NATIVE_SCHEMA) and type(resume.get("schema")) is int and resume.get("schema") == schema,
+            "Both native phases must use the same supported evidence schema")
     run = exact_uuid(host.get("run")); base = checkpoint.get("baseline")
     require(type(base) is dict and set(base) == {"job", "worker", "supplier", "item", "cargo_index", "pose", "dimension", "finances", "money", "records", "plan", "work_cycle"}, "Malformed original finite baseline")
     exact_uuid(base["job"]); exact_uuid(base["worker"]); vector(base["pose"]); finance(base["finances"]); records(base["records"])
@@ -136,7 +178,7 @@ def verify_pair(checkpoint: dict, resume: dict, host: dict) -> dict:
             and len(host["source"]) == 40 and all(c in "0123456789abcdef" for c in host["source"]), "Missing frozen committed source")
     paths = []
     for stage, row, status in (("checkpoint", checkpoint, "checkpoint_saved"), ("resume", resume, "passed")):
-        require(row.get("schema") == 1 and row.get("stage") == stage and row.get("run") == run and row.get("status") == status
+        require(row.get("schema") == schema and row.get("stage") == stage and row.get("run") == run and row.get("status") == status
                 and row.get("native_stop_returned") is True, "Missing successful ordinary saved stop: " + stage)
         integer(row, "pid", 1, 2**63 - 1); integer(row, "tick_rate", 20, 20); integer(row, "native_seed", 606, 606)
         integer(row, "phase_tick_limit", PHASE_TICKS, PHASE_TICKS); integer(row, "death_interval", DEATH_TICKS, DEATH_TICKS)
@@ -184,6 +226,9 @@ def verify_pair(checkpoint: dict, resume: dict, host: dict) -> dict:
     integer(resume, "accepted_tick", event["tick"], event["tick"])
     integer(resume, "no_replay_ticks", DEATH_TICKS, PHASE_TICKS - 1)
     require(resume["saved_time"] - resume["accepted_tick"] == resume["no_replay_ticks"], "No ordinary replay observation after successful publication")
+    if schema == NATIVE_SCHEMA:
+        require(checkpoint.get("publication_ownership") == [], "Denied checkpoint cannot claim a released native item")
+        verify_publication_ownership(resume, event)
     return {"run": run, "source": host["source"], "new_jvm": True, "same_world": True, "confirmed_original_input": base["item"],
             "denied_attempts": checkpoint["denied_publications"], "accepted_items": 1, "normal_saved_stop": True,
             "money": base["money"], "repair_progress": 0, "crash_atomicity": False, "walking": False}

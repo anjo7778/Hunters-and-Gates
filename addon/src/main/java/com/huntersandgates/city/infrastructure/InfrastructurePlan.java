@@ -24,11 +24,13 @@ public final class InfrastructurePlan {
     public static final String PROCUREMENT_TEMPLATE_POLICY="modern_furnished_v4_repair_procurement";
     public static final String DEVELOPMENT_TEMPLATE_POLICY="modern_furnished_v4_development";
     public static final String HOUSING_TEMPLATE_POLICY="modern_furnished_v5_housing_infill";
+    public static final String RESIDENTIAL_TEMPLATE_POLICY="modern_furnished_v6_households";
     public static final String STRUCTURAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_structural_repair";
     public static final String REPAIR_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_repair_supplier";
     public static final String ORE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_ore_supplier";
     public static final String WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_water_supplier";
     public static final String RAIN_WATER_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_rain_water_supplier";
+    public static final String WORKSHOP_ASSET_TEMPLATE_POLICY="modern_furnished_v5_workshop_assets";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -63,8 +65,11 @@ public final class InfrastructurePlan {
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||HOUSING_TEMPLATE_POLICY.equals(templateId)&&(MunicipalPowerFixtures.supported(kind)||kind==FacilityKind.HOUSE&&id.endsWith("/0"))
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
+                        ||RESIDENTIAL_TEMPLATE_POLICY.equals(templateId)&&(kind==FacilityKind.APARTMENT||kind==FacilityKind.HOUSE)
+                        &&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
-                            ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
+                            ||WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
+                            ||WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
                     ||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
@@ -83,7 +88,8 @@ public final class InfrastructurePlan {
         public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
         public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalRainWaterSupplier();}
-        public boolean municipalRainWaterSupplier(){return RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalRainWaterSupplier(){return RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWorkshopAssetRepair();}
+        public boolean municipalWorkshopAssetRepair(){return WORKSHOP_ASSET_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -230,18 +236,34 @@ public final class InfrastructurePlan {
     public boolean reservesChunk(int x,int z){return !atChunk(x,z).isEmpty();}
     public static long chunkKey(int x,int z){return ((long)z<<32)|(x&0xffffffffL);}
 
+    /** New authorized worlds may repair the original supplier's two production
+     * assets. Existing planner overloads and saved template policies retain
+     * their contracts; no land, native cell or inventory is added here. */
+    public InfrastructurePlan withWorkshopAssetRepair(){
+        var supplier=repairSupplier().filter(f->RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(f.templateId())).orElse(null);
+        if(supplier==null)return this;
+        var enrolled=facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
+                f.groundY(),f.facing(),WORKSHOP_ASSET_TEMPLATE_POLICY,f.rooms())).toList();
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
+    }
+
     /** Explicit fresh-only capability selection. Legacy planner overloads
      * retain their finite WATER supplier; reopening still restores the saved
      * policy verbatim. This never changes a reservation or an existing plan. */
     public static InfrastructurePlan createFresh(long seed,List<Country> countries,CitySitePlan cities,
                                                   CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
                                                   boolean developmentAvailable,boolean rainAvailable){
-        var plan=create(seed,countries,cities,terrain,roads,coasts,developmentAvailable);
-        if(!developmentAvailable||!rainAvailable)return plan;
-        var supplier=plan.repairSupplier().filter(f->WATER_SUPPLIER_TEMPLATE_POLICY.equals(f.templateId())).orElse(null);
-        if(supplier==null)return plan;
-        var facilities=plan.facilities.stream().map(f->!f.equals(supplier)?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
-                f.groundY(),f.facing(),RAIN_WATER_SUPPLIER_TEMPLATE_POLICY,f.rooms())).toList();
+        return createFresh(seed,countries,cities,terrain,roads,coasts,developmentAvailable,false,rainAvailable);
+    }
+    /** Ordinary fresh homes have enough authored beds for their existing
+     * household cohort. The separately owned municipal infill stays on v5. */
+    public static InfrastructurePlan createFresh(long seed,List<Country> countries,CitySitePlan cities,
+                                                  CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                                  boolean developmentAvailable,boolean housingAvailable,boolean rainAvailable){
+        var plan=create(seed,countries,cities,terrain,roads,coasts,developmentAvailable,housingAvailable,rainAvailable);
+        var facilities=plan.facilities.stream().map(f->!TEMPLATE_POLICY.equals(f.templateId())
+                ||f.kind()!=FacilityKind.APARTMENT&&f.kind()!=FacilityKind.HOUSE?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),
+                f.groundY(),f.facing(),RESIDENTIAL_TEMPLATE_POLICY,f.rooms())).toList();
         return new InfrastructurePlan(plan.seed,plan.geometryFingerprint,plan.roadFingerprint,facilities,plan.omissions,plan.coasts,plan.islands);
     }
 

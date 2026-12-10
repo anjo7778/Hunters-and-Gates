@@ -144,6 +144,10 @@ public final class CityLifeEvents {
         if(available()&&event.getLevel() instanceof ServerLevel level)CityLifeService.leaving(level,event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void beforeEntityTick(EntityTickEvent.Pre event){
+        if(available())CityWorksiteSleep.beforeTick(event.getEntity());
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void entityTick(EntityTickEvent.Post event){
         if(available()&&!event.getEntity().level().isClientSide){
             if(event.getEntity().level() instanceof ServerLevel level)

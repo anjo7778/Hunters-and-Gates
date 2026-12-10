@@ -28,16 +28,43 @@ final class DevelopmentFloorApproach {
     private static final Map<Villager,Intent> INTENTS=new WeakHashMap<>();
     private DevelopmentFloorApproach(){}
 
-    static void clear(Villager body){INTENTS.remove(body);}
+    private static final class WorkTarget extends net.minecraft.world.entity.ai.memory.WalkTarget {
+        final Path path;
+        WorkTarget(Path path){super(path.getTarget(),1.05F,0);this.path=path;}
+    }
+    /** Only the current paid-work owner publishes an already validated native
+     * path. An idle Brain walk must not replace it between work updates. */
+    static void retainPath(Villager body,Path path){
+        if(!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        if(body.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)){releasePath(body);return;}
+        var brain=body.getBrain();
+        var current=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+        if(current instanceof WorkTarget owned&&owned.path==path)return;
+        brain.setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new WorkTarget(path));
+        brain.setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH,path);
+        brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
+    }
+    /** Retire only this owner's intent; later native panic/home walks survive. */
+    static void releasePath(Villager body){
+        if(!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        var brain=body.getBrain();
+        var current=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).orElse(null);
+        if(!(current instanceof WorkTarget owned))return;
+        brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET);
+        if(brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).orElse(null)==owned.path)
+            brain.eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH);
+        if(body.getNavigation().getPath()==owned.path)body.getNavigation().stop();
+    }
+    static void clear(Villager body){INTENTS.remove(body);releasePath(body);}
     static Intent current(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work){
         var intent=INTENTS.get(body);
         if(intent!=null&&(intent.project!=project||!intent.facility.equals(facility)||!intent.work.equals(work))){
-            INTENTS.remove(body);return null;
+            clear(body);return null;
         }
         return intent;
     }
     static Intent create(Villager body,Object project,InfrastructurePlan.Facility facility,BlockPos work,double arrivalRadius){
-        var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
+        releasePath(body);var intent=new Intent(project,facility,work,arrivalRadius);INTENTS.put(body,intent);return intent;
     }
 
     static final class Intent {
@@ -91,6 +118,33 @@ final class DevelopmentFloorApproach {
             }
             return admit(body,available.getFirst(),supported)?destination():null;
         }
+        /** The caller has verified this body's actual current contact.
+         * Connectivity here only selects a landing endpoint; the original
+         * native path and travel owner still perform every movement. */
+        BlockPos landing(ServerLevel level,Villager body,List<BlockPos> goals,Predicate<Path> supported){
+            double drop=body.getY()-(facility.groundY()+1);
+            if(!body.onGround()||drop<=.01||drop>1)return null;
+            var floor=Floor.capture(level,body,facility);
+            if(floor==null)return null;
+            var candidates=new ArrayList<BlockPos>();
+            for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)if(dx!=0||dz!=0){
+                var at=new BlockPos(body.getBlockX()+dx,floor.y,body.getBlockZ()+dz);
+                int index=floor.index(at);
+                if(index>=0&&floor.clear[index]&&!floor.route(index,goals).isEmpty())candidates.add(at);
+            }
+            candidates.sort(java.util.Comparator.comparingDouble(at->goals.stream()
+                    .mapToDouble(goal->goal.distSqr(at)).min().orElse(Double.POSITIVE_INFINITY)));
+            for(var at:candidates){
+                var path=body.getNavigation().createPath(at,0);
+                if(path==null||!path.canReach()||!path.getTarget().equals(at)||path.getEndNode()==null
+                        ||!path.getEndNode().asBlockPos().equals(at)||!supported.test(path))continue;
+                boolean down=true;
+                for(int i=0;i<path.getNodeCount();i++)
+                    if(path.getNode(i).y>body.getY()+.01||i>0&&path.getNode(i).y!=floor.y){down=false;break;}
+                if(down)return at;
+            }
+            return null;
+        }
         private boolean admit(Villager body,int index,Predicate<Path> supported){
             var point=route.get(index);var path=body.getNavigation().createPath(point,0);
             if(path==null||!path.canReach()||!path.getTarget().equals(point)||path.getEndNode()==null
@@ -140,6 +194,10 @@ final class DevelopmentFloorApproach {
         List<BlockPos> route(Villager body,List<BlockPos> goals){
             int start=index(body.blockPosition());
             if(start<0||!clear[start]||Math.abs(body.getY()-y)>=.01)return List.of();
+            return route(start,goals);
+        }
+        private List<BlockPos> route(int start,List<BlockPos> goals){
+            if(start<0||start>=clear.length||!clear[start])return List.of();
             boolean[] goal=new boolean[clear.length];
             for(var point:goals){int at=index(point);if(at>=0&&clear[at])goal[at]=true;}
             int[] previous=new int[clear.length];Arrays.fill(previous,-2);previous[start]=-1;

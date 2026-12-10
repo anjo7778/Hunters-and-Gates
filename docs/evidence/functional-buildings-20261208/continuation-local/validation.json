@@ -1,0 +1,158 @@
+{
+  "status": "LOCAL_GATES_PASSED_RESTART_AND_NATURAL_PENDING",
+  "source_sha256": "e44fc2334cb380ba29287bfbc5d8c144a1febef5c94562adff468f447a2b3859",
+  "source_file_count": 3918,
+  "base_head": "a73d90bd3fac18996d3b76f038113326a97ee439",
+  "gates": {
+    "compile-frozen-03": {
+      "source_manifest": "work/functional-buildings-ci-acceptance-20261208/compile-frozen-03.source.json",
+      "source_manifest_sha256": "61426818fdadd53cc5a204042719a9ad6f7ab336afe6acc757e0f8d80851770d",
+      "log": "work/functional-buildings-ci-acceptance-20261208/compile-frozen-03.log",
+      "log_sha256": "c7feec591683464289ddc09eb6e824c4929b17b47f3eef37d6e68f830bab9463",
+      "exit_code": 0
+    },
+    "construction-compile-frozen-03": {
+      "source_manifest": "work/functional-buildings-ci-acceptance-20261208/construction-compile-frozen-03.source.json",
+      "source_manifest_sha256": "d5728aac57bd762ca286dfa116f3c3adac3a7839b8f992649f6c8911420d6fb9",
+      "log": "work/functional-buildings-ci-acceptance-20261208/construction-compile-frozen-03.log",
+      "log_sha256": "1b67475ab8391b2a4ab855f1c89fe682b40e1623145399faacdd2de0ac220b55",
+      "exit_code": 0
+    },
+    "python-controls-frozen-03": {
+      "source_manifest": "work/functional-buildings-ci-acceptance-20261208/python-controls-frozen-03.source.json",
+      "source_manifest_sha256": "feda8236268ab6ed5f2c38eed9ad0c4b931e2aadaa785ad95d695a448efdfb94",
+      "log": "work/functional-buildings-ci-acceptance-20261208/python-controls-frozen-03.log",
+      "log_sha256": "d150251908664cb254ba50c84bda548fcb7f496ce19273a3e349c28d14e0b1be",
+      "exit_code": 0
+    },
+    "native25-frozen-03": {
+      "source_manifest": "work/functional-buildings-ci-acceptance-20261208/native25-frozen-03.source.json",
+      "source_manifest_sha256": "50146500deeb2da227129b7148492e00bf8e283d68c62ba91a59a15d7efeed38",
+      "log": "work/functional-buildings-ci-acceptance-20261208/native25-frozen-03.log",
+      "log_sha256": "8fd6e8598aa6ccf0d1f9bd963d20ab9dd0a5a12ef43544c680443a4c215d425b",
+      "exit_code": 0
+    },
+    "no-transport-frozen-03": {
+      "source_manifest": "work/functional-buildings-ci-acceptance-20261208/no-transport-frozen-03.source.json",
+      "source_manifest_sha256": "c5ad5c35a5298fa7db33227c8177c76d85615bd6281149b926e75408424611bf",
+      "log": "work/functional-buildings-ci-acceptance-20261208/no-transport-frozen-03.log",
+      "log_sha256": "90994929241ce935c246a1d999c705374311fed6a03455ad773addf0e212a6bc",
+      "exit_code": 0
+    },
+    "full-build-frozen-03": {
+      "source_manifest": "work/functional-buildings-ci-acceptance-20261208/full-build-frozen-03.source.json",
+      "source_manifest_sha256": "b9845cc4cbb4cc29cfe0b50f46736853ab480e746659c983487c7bf88a276a06",
+      "log": "work/functional-buildings-ci-acceptance-20261208/full-build-frozen-03.log",
+      "log_sha256": "d2249168b51e8508e04f4dae546f35d5fa2347e489bb463a23c0837bd0dbac16",
+      "exit_code": 0
+    }
+  },
+  "normal_full_build_junit": {
+    "suites": 254,
+    "tests": 1067,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native25": {
+    "status": "PASSED",
+    "gradle_exit": 0,
+    "native_exit": 0,
+    "source_unchanged_during_run": true,
+    "source_sha256": "e44fc2334cb380ba29287bfbc5d8c144a1febef5c94562adff468f447a2b3859",
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exact_case_names_match": true,
+    "xml_sha256": "228d13e3418abf7b7d8239fc294d34b04391ca0531f30095cd42086197c07333",
+    "cases": [
+      "originalintermediatelegkeepsitsexistingtransferlifecycle",
+      "capabilitychangesneverrewritesavedfiniteorrainpolicies",
+      "freshrainrequiresexplicitownercapabilityandpreservesreservations",
+      "loadedheadwithunavailablenativeneighborswakeswithoutloadingorrelocation",
+      "originalhouseholdskeepdistinctbedsstorageandnativesleepacrosssocietyreload",
+      "actualticketretirementclearsanunavailableheadandbothsavedbedhalves",
+      "originalnativearrivalkeepstheengineerforrealbucketdeposit",
+      "nativedismountownerchangecannotcommitastalearrival",
+      "residentwalksoffthenativebededgebeforeitsstrictsleepadmission",
+      "indoorferryticketpaysoncekeepsnativecustodyandrefundsaftersaveload",
+      "indoorpassengerdesksrequirereallocalauthoredcounters",
+      "observationconsoleopenstrainingandusestheoriginalpaidpracticeowner",
+      "originalcounterrolesadmitonlypresentassignedemployees",
+      "airportdeskclicksendstravelonlyfortheexactnearbyauthoreddesk",
+      "physicalacademykeepspersonalcoursesandoriginaleligibilitychecks",
+      "deferredciviliandeparturepreservesroutineandledger",
+      "legacyhomeskeeponlytheirrealbedsandfreshpolicysurvivesnativesave",
+      "apartmentbedsandemptystoragehavenativeroutesthrougheveryfloor",
+      "indoorinstitutioncountersuseexactreceptionandexistingpages",
+      "indoorcountersuseoriginalfacilityandconservebulkretailandcare",
+      "wrongbodyvehicleandterminalreceiptcannotmanufacturenativehandoff",
+      "originalresidentwalkstoitsbedandwakesonordinaryentityticks",
+      "sleepinghiddensectionreusesitsbodythennativeretirementwritesnociviliancopy",
+      "onecancelledshareddismountkeepseveryfareandretriesoriginalbodies",
+      "missingoccupiedandunauthorizedbedscannotbecomehomeorevicttheirsleeper"
+    ],
+    "world_preserved": "/workspace/scratch/665083a52b2b/Hunters-and-Gates/work/functional-buildings-ci-acceptance-20261208/native25-frozen-03-world",
+    "normal_stop_observed": true,
+    "host_heap_mib": 2048,
+    "cpu_override": null,
+    "gameplay_budget_changes": false,
+    "host_oom_kill_delta": 1,
+    "resource_note": "Host-wide counter increased while this native/Gradle chain survived and completed. Attribution is unavailable.",
+    "observed_utc": "2026-12-09T00:40:58.184370+00:00",
+    "disk_free_bytes": 2243919872
+  },
+  "no_transport": {
+    "status": "PASSED",
+    "profile": "pack-cities-no-transport-society-legacy-city-provider-no-tacz",
+    "linked_holders": 267,
+    "source_sha256": "e44fc2334cb380ba29287bfbc5d8c144a1febef5c94562adff468f447a2b3859",
+    "source_unchanged_during_run": true,
+    "road_arrival_holder_absent": true,
+    "compiled_class_count": 630,
+    "compiled_class_list_sha256": "1dbfc2657d0b42ec50d5ab42fa65cee7cc0332e4176b1727b6527359eb3bbf7f",
+    "classes_directory": "/workspace/scratch/665083a52b2b/Hunters-and-Gates/addon/build/classes/java/gameTest-pack-cities-no-transport-society-legacy-city-provider-no-tacz"
+  },
+  "prior_attempts_preserved": [
+    "native22-frozen-01-world",
+    "native25-frozen-02-world"
+  ],
+  "disk_free_bytes": 2202832896,
+  "recorded_utc": "2026-12-09T00:43:12.302192+00:00",
+  "scope": "Declared native building fixtures and lifecycle; separate real-process residence and natural construction gates remain pending.",
+  "changed_software_sha256": {
+    "addon/build.gradle": "fd92b13de427dba08b626b0a627d8c6538e2fc6b1cadf0212de00bf96fab0b1e",
+    "addon/src/cityConstructionTest/java/com/huntersandgates/test/CityConstructionNativeProbe.java": "701e87779fcf9e9480a285942d4b8a1000b3efba7dcf9773b7f780cd93059dab",
+    "addon/src/cityConstructionTest/java/com/huntersandgates/test/NativeFunctionalBuildingTrial.java": "9384e1f1a55953694ca2a71e55a9804498d6295dc512dda42ccef092b1fa502c",
+    "addon/src/gameTest/java/com/huntersandgates/test/InfrastructureFreshWaterPolicyGameTests.java": "9d6194ded2df51f507e9011340ea1118c2b2e7f1368981d13866bb3ed974204d",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyFunctionalBuildingGameTests.java": "246d6ea0f8a068ba27d5061a1b45bb300de464a5d559441bc3167b2c990f0749",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyResidenceGameTests.java": "93348eb61aa5bc3b4cdad6a6bbb88b93411734ee83cf51f345763f28837311d5",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyResidenceLifecycleGameTests.java": "49fbc3e1970c945e084ed93605fcff098510f6715edd1850ce973711b202d229",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyResidenceRestartGameTests.java": "ae7369654860e01cf6385a3738b3f6e678eadef66ea7e6d844d456a597066b0e",
+    "addon/src/gameTest/java/com/huntersandgates/test/ResidenceRestartServer.java": "60713c4cb03b5c53cfe4cb27b7cbfdd1e47f3feb00fd6ae87cf2d10e5ed88e49",
+    "addon/src/main/java/com/huntersandgates/city/ui/CityTerminalPortal.java": "640f906401d8499881aa22db5861d83128dd0e34533e388b171c094c32b8d409",
+    "addon/src/main/java/com/huntersandgates/citylife/CityResidenceActivity.java": "698e26e653217e1b04cb29174c1b3459d179b6313ad384316eb8be5260c0bf50",
+    "addon/src/main/java/com/huntersandgates/society/mixin/CityResidenceChunkAccessor.java": "6f5f6edd246d8da56e5056629bb38eeeb88b34c7340b48cd41d0f441d1ed2198",
+    "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java": "218997298248b11b171a9561bf017798f915a1d066aef6593bed748745f85434",
+    "addon/src/main/resources/huntersgates.society.mixins.json": "dca1f08068af471044a27ea28a8e78434d703b18c09eb02715c87b7f6f517699",
+    "tests/test_functional_buildings_native_evidence.py": "b45211e943920731eb46a57f2a53248a8330d6bccad597d7dd91f5d22925680d",
+    "tests/test_residence_restart_evidence.py": "5d08793f42ec79eabe70331d5c1a5b9f3dc404b1329c46c1e1e7883e6a4a34d0",
+    "tools/run_residence_restart.py": "511e609b6209798fd68bc10fd8baddab7138abc44546625baa6da26024d26784",
+    "tools/verify_functional_buildings_native.py": "731dd2021d5447adb37d200a0f7b18bfd498dd05f51eef2eb6a9d5ba4d3639a8",
+    "tools/verify_residence_restart.py": "fbec12a60a394ddfeed977e795995eabba1f9ac08dd49b4eaa744377411e967c"
+  },
+  "python_controls": {
+    "groups": {
+      "test_functional_buildings_native_evidence.py": 12,
+      "test_residence_restart_evidence.py": 16,
+      "test_city_construction_evidence.py": 13
+    },
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "publication_note": "The unchanged software snapshot was tested as working-tree changes on base_head; a later exact-tree publication record binds the source commit."
+}

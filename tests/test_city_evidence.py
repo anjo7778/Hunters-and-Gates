@@ -39,6 +39,10 @@ def framebuffer_png(channels=3, filtered=False, blank=False, flat=None):
             if flat:
                 palette = ((10, 20, 30), (30, 45, 60), (50, 80, 100), (170, 200, 220), (240, 240, 240))
                 pixel = palette[(x // 8 + y // 8) % 5] if flat == "distributed" or (x < 60 and y < 40) else palette[0]
+            if flat == "fog":
+                # A real-looking sky/fog gradient has more than32 sampled colors,
+                # including variation in both axes, but no local geometry edges.
+                pixel = (min(255, 120 + y // 3 + x // 32), min(255, 130 + y // 3 + x // 32), min(255, 140 + y // 3 + x // 32))
             if blank:
                 pixel = (10, 20, 30)
             if channels == 4:
@@ -731,6 +735,14 @@ class CityEvidenceTests(unittest.TestCase):
         self.replace_image(blank)
         with self.assertRaisesRegex(ValueError, "Blank PNG"):
             city.verify(self.evidence, "abc123")
+
+    def test_multicolor_fog_is_not_a_rendered_world_scene(self):
+        for channels, filtered in ((3, False), (4, True)):
+            with self.subTest(channels=channels, filtered=filtered):
+                fog, count = framebuffer_png(channels=channels, filtered=filtered, flat="fog")
+                self.assertGreater(count, 32)
+                with self.assertRaisesRegex(ValueError, "fog|horizontal scene structure"):
+                    city.png_measurements(fog)
 
     def test_creation_dashboard_requires_real_distributed_contrast_only_for_creation(self):
         flat, count = framebuffer_png(flat="distributed")

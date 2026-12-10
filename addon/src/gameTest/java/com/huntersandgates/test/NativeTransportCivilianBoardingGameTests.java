@@ -201,9 +201,15 @@ public final class NativeTransportCivilianBoardingGameTests {
             var mob=EntityType.VILLAGER.create(level);h.assertTrue(mob!=null,"Native unrelated villager is available");bodies.add(mob);mob.setPos(managed.position().add(1,0,0));h.assertTrue(level.addFreshEntity(mob),"The unrelated ordinary mob is published");
             h.assertTrue(mob.startRiding(managed,true),"Untagged ordinary mobs retain native mounting behavior");mob.stopRiding();
             var hunter=net.solocraft.init.SololevelingModEntities.HUNTER.get().create(level);h.assertTrue(hunter!=null,"Native Hunter is available");bodies.add(hunter);hunter.setPos(managed.position().add(-1,0,0));h.assertTrue(level.addFreshEntity(hunter),"The native unrelated Hunter is published");
-            h.assertTrue(hunter.startRiding(managed,true),"Native Hunters retain their separate passenger owner");hunter.stopRiding();
+            var hunterPose=hunter.position();var hunterId=hunter.getUUID();
+            h.assertTrue(!hunter.startRiding(managed,true)&&!hunter.isPassenger()&&!managed.getPassengers().contains(hunter)
+                            &&hunter.position().equals(hunterPose)&&level.getEntity(hunterId)==hunter&&hunter.isAlive()
+                            &&!hunter.isNoAi()&&!hunter.isNoGravity(),
+                    "An unassigned Hunter cannot borrow a registered city seat or be moved by a denied mount");
             person=city.state.civilians().iterator().next();resident=civilian(person,managed.position().add(0,0,1),city.apartment.id());
             var unmanaged=vehicle("huntersgates:city_taxi",city.apartment.id(),managed.position().add(0,0,3),false);
+            h.assertTrue(hunter.startRiding(unmanaged,true)&&hunter.getVehicle()==unmanaged&&unmanaged.getPassengers().contains(hunter)
+                            &&level.getEntity(hunterId)==hunter,"Native Hunters retain their separate passenger owner on an unmanaged vehicle");hunter.stopRiding();
             h.assertTrue(resident.startRiding(unmanaged,true),"Unregistered native vehicles retain their own mounting rules");resident.stopRiding();
             h.assertTrue(!resident.startRiding(managed,true)&&transport.trips().isEmpty(),"The same city civilian is denied only at the registered unbooked vehicle boundary");
         }

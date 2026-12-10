@@ -4,11 +4,25 @@ import com.mojang.blaze3d.platform.NativeImage;
 import java.util.Arrays;
 import java.util.HashSet;
 
-/** Creation-screen-only contrast check, matching the opaque civic dashboard standard.
- * World framebuffers retain the existing greater-than-32 sampled colors rule.
- */
+/** Native framebuffer detail checks; a multicolor fog gradient is not a rendered scene. */
 final class CityFramebufferDetail {
     private CityFramebufferDetail() {}
+
+    static boolean hasWorldDetail(NativeImage image) {
+        int sampledRows=0,structuredRows=0;
+        for(int y=0;y<image.getHeight();y+=11){
+            int previous=0;boolean seen=false,edge=false;sampledRows++;
+            for(int x=0;x<image.getWidth();x+=11){
+                int pixel=image.getPixelRGBA(x,y);
+                if(seen)for(int channel=0;channel<3;channel++)
+                    edge|=Math.abs(((pixel>>>(channel*8))&255)-((previous>>>(channel*8))&255))>=16;
+                previous=pixel;seen=true;
+            }
+            // Local edges distinguish geometry from a smooth two-axis fog gradient.
+            if(edge)structuredRows++;
+        }
+        return structuredRows>=Math.max(2,(sampledRows+11)/12);
+    }
 
     static boolean hasDashboardDetail(NativeImage image) {
         int[] minimum = new int[48], maximum = new int[48];

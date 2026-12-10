@@ -331,6 +331,7 @@ public final class CityLifeService {
         // A hidden section is still the native owner. Do not allocate a speculative second body.
         if(existing==null&&knownView(level,person.id)){active.add(person.id);return;}
         if (existing != null && (!(existing instanceof Villager) || !existing.getPersistentData().getBoolean(CIVILIAN_TAG))) return;
+        if(person.trip==null&&existing instanceof Villager body)CityInteriorNavigation.release(body);
         var location = plan.facility(person.location).orElse(null);
         if(person.trip!=null&&existing==null&&state.density>0){
             var transport=com.huntersandgates.transport.service.TransportService.state(server);
@@ -349,6 +350,7 @@ public final class CityLifeService {
             }
         }
         if(person.trip!=null&&existing instanceof Villager traveler&&validPassenger(level,existing,person)){
+            CityResidenceActivity.release(traveler);
             person.position=new Position(existing.getBlockX(),existing.getBlockY(),existing.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(traveler.getHealth()),1,20);
             if(existing.isPassenger()){active.add(person.id);return;}
@@ -367,6 +369,8 @@ public final class CityLifeService {
                 }
                 var origin=service==null?null:plan.facility(service.origin()).orElse(null);
                 if(origin!=null&&level.hasChunkAt(origin.entrance())){
+                    if(CityInteriorNavigation.towards(level,traveler,origin,origin.entrance()))return;
+                    if(CityRoadWaiting.navigate(level,traveler,origin,service))return;
                     Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
                     if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
                     else if(traveler.distanceToSqr(point)>4){traveler.setNoAi(false);traveler.getNavigation().moveTo(point.x,point.y,point.z,.8);}
@@ -395,6 +399,7 @@ public final class CityLifeService {
             active.add(person.id);
             person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
             person.health = Math.clamp((int)Math.ceil(villager.getHealth()), 1, 20);
+            if(CityResidenceActivity.tick(level,state,person,villager))return;
             BlockPos counterPoint=CityCounterActivity.destination(level,state,location,person,villager);
             BlockPos workplacePoint=counterPoint==null?activityPoint(level,location,person.id,villager):counterPoint;
             double arrivalDistance=counterPoint==null?4:1;
@@ -406,7 +411,10 @@ public final class CityLifeService {
         active.removeIf(id -> !knownView(level,id));
         if (active.size() >= state.density) return;
         BlockPos spawn=person.position==null?null:new BlockPos(person.position.x(),person.position.y(),person.position.z());
-        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null))spawn=activityPoint(level,location,person.id,null);
+        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null)){
+            spawn=CityResidenceActivity.destination(level,state,person,null);
+            if(spawn==null)spawn=activityPoint(level,location,person.id,null);
+        }
         if(spawn==null)return;
         Villager villager=createView(level,person,spawn,null);
         if(villager!=null){active.add(person.id);person.position=new Position(spawn.getX(),spawn.getY(),spawn.getZ());}
@@ -426,6 +434,7 @@ public final class CityLifeService {
         if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
+        if(CityResidenceActivity.tick(level,state,person,villager))return;
         if(person!=null&&CityMedicalResponse.tickDispatchCrew(level,state,person,villager))return;
         if(person!=null&&(CityDisasterService.physicalResponse(level,state,person,villager)
                 ||CityRepairCrew.physicalResponse(level,state,person,villager)
@@ -484,6 +493,7 @@ public final class CityLifeService {
     static void discardView(MinecraftServer server, Civilian person) {
         Entity view = server.overworld().getEntity(person.id);
         if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
+            if(view instanceof Villager villager)CityResidenceActivity.release(villager);
             if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
             person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ());
             com.huntersandgates.society.commerce.DutyArmamentService.release(view);
@@ -506,6 +516,7 @@ public final class CityLifeService {
     }
     public static void leaving(ServerLevel level,Entity entity){
         if(!(entity instanceof Villager civilian)||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
+        CityResidenceActivity.release(civilian);
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
         if(person!=null){person.position=new Position(entity.getBlockX(),entity.getBlockY(),entity.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(civilian.getHealth()),0,20);
@@ -562,6 +573,12 @@ public final class CityLifeService {
             return nativeExit!=null&&!body.isPassenger()&&!vehicle.getPassengers().contains(body)
                     &&body.position().equals(nativeExit)&&level.hasChunkAt(body.blockPosition());
         }
+        private boolean attendedTaxiEntrance(){
+            if(route.mode()!=TransportState.Mode.TAXI)return true;
+            var destination=InfrastructureServer.facility(level,route.destination()).orElse(null);
+            return destination!=null&&nativeExit!=null
+                    &&nativeExit.distanceToSqr(Vec3.atBottomCenterOf(destination.entrance()))<=16;
+        }
         /** An actual cancelled EntityMountEvent leaves the original ticket,
          * passenger marker and vehicle available to the existing boarding retry. */
         public boolean dismount(){
@@ -574,7 +591,7 @@ public final class CityLifeService {
         }
         public boolean readyToComplete(){
             CountryServer.requireThread(level.getServer());
-            return pending()&&detached();
+            return pending()&&detached()&&attendedTaxiEntrance();
         }
         /** Called immediately after the original pure complete-all loop, before
          * any other native passenger callback. Only its exact new final receipt
@@ -586,7 +603,7 @@ public final class CityLifeService {
                     route.duration(),ticket.paid(),ticket.refundable()-Math.min(ticket.refundable(),route.fare()),null,
                     ticket.cargo(),false,cycle);
             var currentVehicle=transport.vehicle(registration.id());
-            if(!owners()||!detached()||!expected.equals(transport.trip(ticket.id()))||!route.equals(transport.route(ticket.currentRoute()))
+            if(!owners()||!detached()||!attendedTaxiEntrance()||!expected.equals(transport.trip(ticket.id()))||!route.equals(transport.route(ticket.currentRoute()))
                     ||currentVehicle==null||!registration.entityId().equals(currentVehicle.entityId())
                     ||!registration.model().equals(currentVehicle.model()))return false;
             completed=true;
@@ -629,9 +646,11 @@ public final class CityLifeService {
     }
 
     /** Native automobiles may collect nearby mobs themselves. A registered city vehicle
-     * may collect this original civilian only for its current authoritative seat or crew duty. */
+     * may collect an original civilian or Hunter only for its current authoritative seat or crew duty. */
     static boolean mayBoardRoadVehicle(ServerLevel level,Entity rider,Entity vehicle){
-        if(!(rider instanceof Villager body)||!body.getPersistentData().getBoolean(CIVILIAN_TAG)||vehicle==null
+        boolean civilian=rider instanceof Villager&&rider.getPersistentData().getBoolean(CIVILIAN_TAG);
+        boolean hunter=rider instanceof net.solocraft.entity.HunterEntity;
+        if((!civilian&&!hunter)||vehicle==null
                 ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return true;
         var transport=TransportService.state(level.getServer());
         var tag=vehicle.getPersistentData();
@@ -645,6 +664,8 @@ public final class CityLifeService {
                     .filter(v->v.entityId().equals(vehicle.getUUID())).findFirst().orElse(null);
             if(registration==null)return true; // Unmanaged native vehicles retain their own rules.
         }
+        if(hunter)return TransportHunterBridge.mayBoardRoadVehicle(level,(net.solocraft.entity.HunterEntity)rider,vehicle,registration);
+        var body=(Villager)rider;
         var city=state(level.getServer());var person=city==null?null:city.civilian(body.getUUID());
         if(person==null||person.health()<=0||!body.isAlive()||body.isRemoved()||vehicle.isRemoved()
                 ||body.level()!=level||vehicle.level()!=level||level.getEntity(body.getUUID())!=body

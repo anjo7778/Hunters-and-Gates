@@ -1,0 +1,44 @@
+{
+  "run": "d88ae559-2d81-488e-bc3c-f58616231a99",
+  "source": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+  "new_jvm": true,
+  "same_world": true,
+  "normal_saved_stop": true,
+  "automatic_shutdown_of_sleepers": true,
+  "households": 12,
+  "canonical_people": 24,
+  "native_beds": 24,
+  "native_barrels": 12,
+  "money": 1000000,
+  "transient_views_retired_each_phase": 24,
+  "stable_native_sleep_ticks_each_phase": 20,
+  "natural_generation": false,
+  "walking_journey": false,
+  "crash_atomicity": false,
+  "checkpoint": {
+    "native_owner_files": 20,
+    "native_barrels": 12,
+    "native_component_papers": 3,
+    "native_released_bed_halves": 48,
+    "native_released_home_tickets": 24,
+    "native_saved_civilian_bodies": 0,
+    "native_playerdata": true,
+    "native_v6_rooms": true
+  },
+  "resume": {
+    "native_owner_files": 20,
+    "native_barrels": 12,
+    "native_component_papers": 3,
+    "native_released_bed_halves": 48,
+    "native_released_home_tickets": 24,
+    "native_saved_civilian_bodies": 0,
+    "native_playerdata": true,
+    "native_v6_rooms": true
+  },
+  "prepared": {
+    "sha256": "9d7940156dff8d74721630853ed6cdfcad85c8099d5eb3e4a4266fdae7e527a8",
+    "source_files": 3090,
+    "compiled_files": 5079,
+    "native_jars": 15
+  }
+}

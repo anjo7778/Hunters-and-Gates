@@ -1144,6 +1144,141 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Explicit component desks, not natural generation or physical passenger journeys. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void indoorPassengerDesksRequireRealLocalAuthoredCounters(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.RAIL_STATION,FacilityKind.PORT);
+                var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;
+            var flag=ModernWorldServer.class.getDeclaredField("ACTIVE");flag.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)flag.get(null);
+            var old=active.put(level,true);
+            try{
+                var kinds=List.of(FacilityKind.BUS_TERMINAL,FacilityKind.RAIL_STATION,FacilityKind.METRO_STATION,
+                        FacilityKind.PORT,FacilityKind.AIRPORT,FacilityKind.RAIL_DEPOT,FacilityKind.BUS_STOP,
+                        FacilityKind.SHOP,FacilityKind.PENTHOUSE,FacilityKind.HANGAR);
+                for(var kind:kinds)for(var facing:List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)){
+                    var box=new InfrastructurePlan.Footprint(-96,-64,-96+kind.width()-1,-64+kind.depth()-1);
+                    var f=new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",
+                            new SiteKey(0,0),kind,box,80,facing,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,box,80));
+                    var desks=com.huntersandgates.city.ui.CityTerminalAccess.travelCounterPositions(f);
+                    int expected=switch(kind){case AIRPORT->7;case BUS_TERMINAL,RAIL_STATION,METRO_STATION,PORT->1;default->0;};
+                    helper.assertTrue(desks.size()==expected&&desks.stream().distinct().count()==expected,
+                            "Only authored passenger desks for the correct kind: "+kind+" "+facing);
+                    for(var pos:desks){
+                        var authored=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+                        helper.assertTrue(authored!=null&&authored.is(Blocks.LECTERN)&&!pos.equals(f.terminal()),
+                                "Each indoor desk is an actual original template lectern, not the exterior terminal");
+                    }
+                    if(kind==FacilityKind.AIRPORT)helper.assertTrue(desks.stream().allMatch(pos->pos.getY()==81&&pos.getZ()==box.minZ()+10
+                            &&pos.getX()>=box.minX()+16&&pos.getX()<=box.minX()+64),"No tower or runway fixture is a passenger desk");
+                }
+                var plan=InfrastructureServer.planFor(level).orElseThrow();
+                var station=plan.facility("f/0/0/rail_station/0").orElseThrow();
+                var port=plan.facility("f/0/0/port/0").orElseThrow();
+                for(var f:List.of(station,port)){
+                    var pos=com.huntersandgates.city.ui.CityTerminalAccess.travelCounterPositions(f).getFirst();
+                    var approach=pos.offset(1,0,0);
+                    var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+                    level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(pos,expected,3);
+                    level.setBlock(approach.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(approach,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(approach.above(),Blocks.AIR.defaultBlockState(),3);
+                    customer.player.setPos(Vec3.atBottomCenterOf(approach));
+                    if(f==port)helper.assertTrue(customer.player.distanceToSqr(Vec3.atCenterOf(f.entrance()))>24*24
+                            &&customer.player.blockPosition().distSqr(f.terminal())>24*24,"The ferry desk exercises admission outside the old exterior radius");
+                    helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.permittedTravelInterior(customer.player,f.id(),pos)
+                            &&com.huntersandgates.city.ui.CityTerminalAccess.permittedTravelCounter(customer.player,f.id())
+                            &&com.huntersandgates.city.ui.CityTerminalAccess.permitted(customer.player,f.id()),
+                            "A real nearby authored passenger desk is a local booking/menu endpoint");
+                    helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(f).isEmpty(),
+                            "Passenger desks must not redirect ordinary employees or retail shoppers");
+                    var unrelated=pos.offset(2,0,0);level.setBlock(unrelated,Blocks.LECTERN.defaultBlockState(),3);
+                    helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedTravelInterior(customer.player,f.id(),unrelated),
+                            "An arbitrary nearby lectern cannot authorize passenger interaction");
+                    level.setBlock(unrelated,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+                    helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedTravelCounter(customer.player,f.id()),
+                            "Removing the desk revokes the extra booking admission");
+                    if(f==port)helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permitted(customer.player,f.id()),
+                            "A missing desk cannot keep a distant terminal session open");
+                    level.setBlock(pos,expected,3);
+                    customer.player.setPos(Vec3.atBottomCenterOf(pos.offset(0,0,10)));
+                    helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedTravelInterior(customer.player,f.id(),pos),
+                            "Passenger desk admission is local");
+                }
+                InfrastructureServer.clear(level);
+                helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedTravelCounter(customer.player,port.id()),
+                        "A real desk cannot replace the authoritative construction checkpoint");
+            }finally{if(old==null)active.remove(level);else active.put(level,old);}
+        }helper.succeed();
+    }
+
+    /** Component evidence only: original template reception and existing institution
+     * page scope, not a naturally generated building or paid-service journey. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void indoorInstitutionCountersUseExactReceptionAndExistingPages(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.GUILD_HQ,FacilityKind.ASSOCIATION);
+                var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;
+            var flag=ModernWorldServer.class.getDeclaredField("ACTIVE");flag.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)flag.get(null);
+            var old=active.put(level,true);
+            try{
+                var supported=List.of(FacilityKind.GUILD_HQ,FacilityKind.ASSOCIATION,FacilityKind.GOVERNMENT,
+                        FacilityKind.POLICE,FacilityKind.CONTAINMENT,FacilityKind.WORKSHOP,FacilityKind.AUCTION_HOUSE,
+                        FacilityKind.BANK,FacilityKind.INSURANCE,FacilityKind.NEWSROOM,FacilityKind.UNIVERSITY,FacilityKind.FREIGHT_TERMINAL);
+                for(var kind:supported)for(var facing:List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)){
+                    var box=new InfrastructurePlan.Footprint(-64,-96,-64+kind.width()-1,-96+kind.depth()-1);
+                    var f=new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",
+                            new SiteKey(0,0),kind,box,80,facing,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,box,80));
+                    var pos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(f).orElseThrow();
+                    helper.assertTrue(pos.equals(new BlockPos(box.minX()+5,81,box.minZ()+9))
+                            &&com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ()).is(Blocks.LECTERN)
+                            &&!com.huntersandgates.city.ui.CityInstitutionService.pages(kind).isEmpty(),
+                            "Each admitted institutional reception has an authored lectern and an existing service page: "+kind+" "+facing);
+                }
+                for(var f:List.of(fixture.home,fixture.training,fixture.apartment,fixture.school))
+                    helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(f).isEmpty(),
+                            "Private homes, classrooms and training equipment are not institutional counters");
+                var plan=InfrastructureServer.planFor(level).orElseThrow();
+                var section=com.huntersandgates.city.ui.CityTerminalNetwork.Section.SERVICES;
+                for(var f:List.of(fixture.workshop,fixture.police,plan.facility("f/0/0/guild_hq/0").orElseThrow(),
+                        plan.facility("f/0/0/association/0").orElseThrow())){
+                    var pos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(f).orElseThrow();
+                    var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+                    var approach=pos.offset(1,0,0);
+                    level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(pos,expected,3);
+                    level.setBlock(approach.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(approach,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(approach.above(),Blocks.AIR.defaultBlockState(),3);
+                    customer.player.setPos(Vec3.atBottomCenterOf(approach));
+                    helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,f.id(),pos),
+                            "The exact loaded institution counter admits a nearby visitor: "+f.kind());
+                    var snapshot=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,
+                            new com.huntersandgates.city.ui.CityTerminalNetwork.Request(0,f.id(),section,0,"read","","",0));
+                    var pages=com.huntersandgates.city.ui.CityInstitutionService.pages(f.kind()).stream().map(Enum::name).collect(java.util.stream.Collectors.toSet());
+                    var offered=snapshot.rows().stream().flatMap(row->row.actions().stream())
+                            .filter(a->a.verb().equals("institution_open")).map(a->a.target()).collect(java.util.stream.Collectors.toSet());
+                    helper.assertTrue(offered.equals(pages),"The physical counter presents exactly the existing institution page scope: "+f.kind());
+                    var unrelated=pos.offset(2,0,0);level.setBlock(unrelated,Blocks.LECTERN.defaultBlockState(),3);
+                    helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,f.id(),unrelated),
+                            "An unrelated nearby lectern cannot become a counter");
+                    level.setBlock(unrelated,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+                    helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,f.id(),pos),
+                            "A missing reception lectern cannot admit indoor access");
+                    level.setBlock(pos,expected,3);
+                    customer.player.setPos(Vec3.atBottomCenterOf(pos.offset(0,0,10)));
+                    helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,f.id(),pos),
+                            "Indoor access retains its existing local range");
+                }
+            }finally{if(old==null)active.remove(level);else active.put(level,old);}
+        }helper.succeed();
+    }
+
     /** A disposable component fixture: original template cells and real native settlement,
      * not a claim about a naturally generated CityWorld shop or physical walking. */
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)

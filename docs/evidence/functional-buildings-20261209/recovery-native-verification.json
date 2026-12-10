@@ -1,0 +1,415 @@
+{
+  "acceptance": {
+    "complete_independent_fresh_world_copy_created": false,
+    "natural_fresh_gate": "failed_at_original_reservation_reader",
+    "natural_reopen_execution": "skipped",
+    "natural_reopen_readers": "skipped",
+    "prior_cold_failure_record": "original-native-verification.json",
+    "residence_pair": "passed_hosted_and_independently_replayed",
+    "selected_natural_fresh_reopen_acceptance_complete": false,
+    "whole_city_acceptance": false
+  },
+  "artifact": {
+    "bytes": 331190299,
+    "id": 16317394747,
+    "name": "functional-buildings-native-aeb5d8cedfd6526d43c76313885fd7a543e037c6-48368346990-1",
+    "sha256": "c1eb9373201dd3d8a97e2d30554e1ccbd69be8a85dc57483f05b45fcfb538ad5",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48368346990/artifacts/16317394747"
+  },
+  "fresh_native_receipt": {
+    "construction_checks": 6,
+    "elapsed_ms": 300737,
+    "mode": "fresh",
+    "native_stop_completed": true,
+    "original_limit_ms": 1200000,
+    "pid": 4930,
+    "process_started": "2026-12-09T18:26:38.240Z",
+    "sha256": "d0c9ab9064f8ec24ff610e3d0b769d209b6b4a3d512287bfe2a5400a8fdc2b30",
+    "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+    "status": "passed"
+  },
+  "independent_functional_saved_world": {
+    "aggregate_selected": {
+      "empty_barrels": 13,
+      "facilities": 4,
+      "fixture_cells": 67,
+      "households": 13,
+      "lecterns": 2,
+      "native_full_chunks": 20,
+      "people": 26,
+      "physical_beds": 26
+    },
+    "matches_primary_offline_reader_output_bytes": true,
+    "planned_facilities_are_not_completed_buildings": true,
+    "reader_import_closure": {
+      "verify_city_construction_native": "19fb4f7ee187b086021a92edcccd33be1df91ecdfdf15e3199a50c683aa81391",
+      "verify_confirmed_cargo_restart": "a7af18512342b9267187c6b2daa3e80b9bb9e7177326782226b2cd896c4fb55a",
+      "verify_development_restart": "f63ccfe79a267c0355ae7a69533998365764d088c9e441b96df08106b55358b6",
+      "verify_functional_buildings_native": "731dd2021d5447adb37d200a0f7b18bfd498dd05f51eef2eb6a9d5ba4d3639a8",
+      "verify_residence_restart": "5d40a20435ad962527a93c7dbeeac42ce8f7a11fed27b7136b42758e3fed5a62"
+    },
+    "reader_result": {
+      "civilians": 26,
+      "facilities": 4,
+      "fixtures": 67,
+      "households": 13,
+      "mode": "fresh",
+      "native_chunks": 20,
+      "scope": "Actual generated fixtures and original Society ownership; no paid-action or physical-journey claim",
+      "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+      "status": "passed"
+    },
+    "saved_world_daytime": 156,
+    "saved_world_time": 156,
+    "selected_facilities": [
+      {
+        "completed_chunk_receipts": 4,
+        "empty_native_barrels": 12,
+        "facility": "f/0/2/apartment/0",
+        "households": 12,
+        "kind": "APARTMENT",
+        "native_lecterns": 0,
+        "people": 24,
+        "physical_beds": 24,
+        "template": "modern_furnished_v6_households"
+      },
+      {
+        "completed_chunk_receipts": 1,
+        "empty_native_barrels": 1,
+        "facility": "f/0/2/house/1",
+        "households": 1,
+        "kind": "HOUSE",
+        "native_lecterns": 0,
+        "people": 2,
+        "physical_beds": 2,
+        "template": "modern_furnished_v6_households"
+      },
+      {
+        "completed_chunk_receipts": 6,
+        "empty_native_barrels": 0,
+        "facility": "f/0/2/bus_terminal/0",
+        "households": 0,
+        "kind": "BUS_TERMINAL",
+        "native_lecterns": 1,
+        "people": 0,
+        "physical_beds": 0,
+        "template": "modern_furnished_v4"
+      },
+      {
+        "completed_chunk_receipts": 9,
+        "empty_native_barrels": 0,
+        "facility": "f/0/2/training_center/0",
+        "households": 0,
+        "kind": "TRAINING_CENTER",
+        "native_lecterns": 1,
+        "people": 0,
+        "physical_beds": 0,
+        "template": "modern_furnished_v4"
+      }
+    ],
+    "whole_saved_owner_counts": {
+      "businesses": 2,
+      "civilians": 26,
+      "completed_chunk_receipts": 27,
+      "households": 13,
+      "planned_facilities": 210,
+      "registered_properties": 5
+    },
+    "world_files": 375,
+    "world_files_and_metadata_unchanged": true
+  },
+  "integrity": {
+    "archives": {
+      "complete-natural-run": {
+        "archive": "complete-natural-run.tar.gz",
+        "archive_bytes": 318564881,
+        "archive_sha256": "511d341db82fdadb4b2eaad9369bd238c773cbde4d1703ba364071cc4029a1a1",
+        "cache_bytes_verified_not_materialized": 332126561,
+        "cache_elevation_missing_markers": 56,
+        "cache_files_verified_not_materialized": 28361,
+        "cache_worldcover_missing_markers": 14,
+        "every_file_byte_hash_mode_nanosecond_timestamp_verified": true,
+        "retained_file_bytes": 53711819,
+        "retained_files": 406,
+        "verified_file_bytes": 385838380,
+        "verified_files": 28767
+      },
+      "residence-native-pair": {
+        "archive": "residence-native-pair.tar.gz",
+        "archive_bytes": 3731084,
+        "archive_sha256": "34bf6ec63f9d8a78b7fb8de29309f27a7c95bd1d4a83d54eb4e55066670cabb6",
+        "cache_bytes_verified_not_materialized": 0,
+        "cache_elevation_missing_markers": 0,
+        "cache_files_verified_not_materialized": 0,
+        "cache_worldcover_missing_markers": 0,
+        "every_file_byte_hash_mode_nanosecond_timestamp_verified": true,
+        "retained_file_bytes": 14148977,
+        "retained_files": 171,
+        "verified_file_bytes": 14148977,
+        "verified_files": 171
+      }
+    },
+    "external_cache_materialized_during_offline_audit": false,
+    "new_native_execution_during_offline_audit": false,
+    "offline_audit_status": "READER_CONTRADICTION",
+    "offline_audit_status_explanation": "The native receipt declares passed while the original reservation reader rejects its template. This is a reader-contract contradiction, not an archive integrity failure.",
+    "original_zip_and_retained_evidence_unchanged": true,
+    "software_and_readers_unchanged_during_original_replay": true,
+    "verified": true
+  },
+  "projection": {
+    "inputs": [
+      {
+        "bytes": 46164,
+        "report": "audit/artifact-native-verification.json",
+        "sha256": "1d0ee5d346a7cf8f63ff901b051f892a3efead3137835660503360572d594e00"
+      },
+      {
+        "bytes": 589,
+        "report": "audit/summary.json",
+        "sha256": "78c9d572841a553be7df1df00f47bd9bbe22d5301001cd58851c993268bf67b3"
+      },
+      {
+        "bytes": 31188,
+        "report": "audit/secondary-functional-inspection/functional-saved-world-review.json",
+        "sha256": "27637b76fa073595c97f0f5abeb89d9b39a26824bf54ffc60a52b3844b9bfbf9"
+      },
+      {
+        "bytes": 1157,
+        "report": "download-verification.json",
+        "sha256": "58cd789411e14faa65cad403c9808c6e08d840771ca619aab1a8d117cf903596"
+      }
+    ],
+    "normalization": [
+      "Omitted host-specific absolute paths, executable paths, reader command arrays and temporary residence alias endpoints.",
+      "Omitted repeated file maps and individual fixture/household/property payloads; complete originals remain in the pinned artifact and hashed source reports.",
+      "Preserved original artifact/source identities, archive integrity totals, native receipt identity, reader outcomes and runtime bounds.",
+      "Reader failure traceback output hashes differ because absolute script paths differ; the terminal exception matches."
+    ]
+  },
+  "readers": {
+    "fresh_construction": {
+      "accepted": true,
+      "exit": 0,
+      "hosted_output_sha256": "8a599f01f7f72401ad31cb28bb7a08c3bc67d7ce0b0d7b37caa5e5c55be551c9",
+      "hosted_status": "passed",
+      "matches_hosted_last_line": true,
+      "matches_hosted_output_bytes": true,
+      "new_native_execution": false,
+      "output_sha256": "8a599f01f7f72401ad31cb28bb7a08c3bc67d7ce0b0d7b37caa5e5c55be551c9",
+      "reader": "tools/verify_city_construction_native.py",
+      "reader_contradiction": false,
+      "receipt_declares_passed": true
+    },
+    "fresh_functional": {
+      "accepted": true,
+      "exit": 0,
+      "hosted_status": "skipped_after_reservation_failure",
+      "new_native_execution": false,
+      "output_sha256": "e41dc887216b75c96cb5414b6eb9253c22fb3cc8eedd8c177f600a893c495a75",
+      "parsed_output": {
+        "civilians": 26,
+        "facilities": 4,
+        "fixtures": 67,
+        "households": 13,
+        "mode": "fresh",
+        "native_chunks": 20,
+        "scope": "Actual generated fixtures and original Society ownership; no paid-action or physical-journey claim",
+        "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+        "status": "passed"
+      },
+      "reader": "tools/verify_functional_buildings_native.py",
+      "reader_contradiction": false,
+      "receipt_declares_passed": true
+    },
+    "fresh_reservation": {
+      "accepted": false,
+      "exit": 1,
+      "hosted_output_sha256": "61f82da93f3da0dd4c4813f2f5df2edb80e447587bea8e9ea41986c685d910f3",
+      "hosted_status": "failed",
+      "last_error": "ValueError: Native reservation cannot grant unfunded property or retail",
+      "matches_hosted_last_line": true,
+      "matches_hosted_output_bytes": false,
+      "new_native_execution": false,
+      "output_sha256": "0d2ce7645068cbe390b6f0878e3a5cf9e2377f639df482ae644f38fc8c15b7de",
+      "reader": "tools/verify_city_development_reservation.py",
+      "reader_contradiction": true,
+      "receipt_declares_passed": true
+    },
+    "residence": {
+      "accepted": true,
+      "exit": 0,
+      "hosted_output_sha256": "a52113838ae90dc93a484458a2a48626662eb930aa509d97bb91c0d33d3f6ae3",
+      "hosted_status": "passed",
+      "matches_hosted_last_line": true,
+      "matches_hosted_output_bytes": true,
+      "new_native_execution": false,
+      "output_sha256": "a52113838ae90dc93a484458a2a48626662eb930aa509d97bb91c0d33d3f6ae3",
+      "parsed_output": {
+        "automatic_shutdown_of_sleepers": true,
+        "canonical_people": 24,
+        "checkpoint": {
+          "native_barrels": 12,
+          "native_component_papers": 3,
+          "native_owner_files": 20,
+          "native_playerdata": true,
+          "native_released_bed_halves": 48,
+          "native_released_home_tickets": 24,
+          "native_saved_civilian_bodies": 0,
+          "native_v6_rooms": true
+        },
+        "crash_atomicity": false,
+        "households": 12,
+        "money": 1000000,
+        "native_barrels": 12,
+        "native_beds": 24,
+        "natural_generation": false,
+        "new_jvm": true,
+        "normal_saved_stop": true,
+        "prepared": {
+          "compiled_files": 5079,
+          "native_jars": 15,
+          "sha256": "9d7940156dff8d74721630853ed6cdfcad85c8099d5eb3e4a4266fdae7e527a8",
+          "source_files": 3090
+        },
+        "resume": {
+          "native_barrels": 12,
+          "native_component_papers": 3,
+          "native_owner_files": 20,
+          "native_playerdata": true,
+          "native_released_bed_halves": 48,
+          "native_released_home_tickets": 24,
+          "native_saved_civilian_bodies": 0,
+          "native_v6_rooms": true
+        },
+        "run": "5ff411b8-82b5-4214-bbc1-2c0d8f3c7e59",
+        "same_world": true,
+        "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+        "stable_native_sleep_ticks_each_phase": 20,
+        "transient_views_retired_each_phase": 24,
+        "walking_journey": false
+      },
+      "reader": "tools/verify_residence_restart.py",
+      "reader_contradiction": false,
+      "receipt_declares_passed": true
+    }
+  },
+  "reservation_failure": {
+    "actual_template": "modern_furnished_v5_housing_infill",
+    "cause": "The original reader predates the production-supported municipal housing template. All observed owner/readiness/exclusion flags and zero-superstructure condition satisfy the existing reservation contract.",
+    "corrected_reader_evidence": "reservation-reader-fix-validation.json",
+    "observation": {
+      "block_sha256": "9554f365e15144416ba4ec3dd244faf1b4a6d3833d2160d46c419b6b2f01709c",
+      "business_registered": false,
+      "deferred": true,
+      "facility": "f/0/2/shop/0",
+      "initial_cells": 1282,
+      "land_ready": true,
+      "native_chunks": [
+        [
+          29256,
+          -9591
+        ]
+      ],
+      "plan_sha256": "c6eae899369f27d4f8f15ddfd609f7255bf4b8b509059b63506e21ece9566504",
+      "property_registered": false,
+      "schema": 1,
+      "service_ready": false,
+      "society_present": true,
+      "superstructure_cells": 0,
+      "template": "modern_furnished_v5_housing_infill"
+    },
+    "old_exception": "Native reservation cannot grant unfunded property or retail",
+    "old_expected_template": "modern_furnished_v4_development",
+    "only_failed_contract_field": "template",
+    "production_authority": "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructurePlan.java: Facility.municipalDevelopmentLot() and enrollPowerPilot()"
+  },
+  "run": {
+    "attempt": 1,
+    "conclusion": "failure",
+    "failed_step": 15,
+    "failed_step_name": "Require all original fresh readers and preserve the complete stopped world",
+    "id": 48368346990,
+    "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+    "tree": "4e9d9efc8bae90e17ae5ed606a98f12d110730ba",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48368346990"
+  },
+  "runtime": {
+    "cold_start_performance_evidence": false,
+    "cpu_override_present": false,
+    "external_input_mode": "verified-warm-external-cache",
+    "fresh_preflight": {
+      "command_scoped_java_tool_options": "-Dtellus.preload.downloadThreads=1 -Dtellus.preload.downloadInFlight=1",
+      "disk_free_bytes": 89062584320,
+      "effective_available_bytes": 15746039808,
+      "external_input_mode": "verified-warm-external-cache",
+      "gradle_heap_mib": 2048,
+      "java_processes": [],
+      "native_heap_mib": 6144,
+      "original_level_load_clock_ms": 1200000,
+      "phase": "fresh",
+      "required_effective_available_bytes": 12884901888,
+      "required_free_disk_bytes": 4294967296
+    },
+    "launches": {
+      "fresh": {
+        "gradle_exit": 0,
+        "launch_sha256": "5028718a4734a5775eb18858d80d6483e2f22a94ec84c1e9f851e7fe297aed35",
+        "original_level_load_clock_ms": 1200000,
+        "original_native_heap_mib": 6144,
+        "preflight_sha256": "5468879861eced1c118bdb6481a26c2be26a2a58a2acf5b2b61d81c5eeacc333",
+        "tee_exit": 0,
+        "verified": true
+      },
+      "reopen": {
+        "reason": "Original launch or preflight absent",
+        "verified": false
+      }
+    }
+  },
+  "schema": 1,
+  "scope": "Projection of immutable native evidence and offline reader replays; the hosted fresh validation failed and no natural reopen ran.",
+  "source_binding": {
+    "external_input_mode": "verified-warm-external-cache",
+    "software_count": 3918,
+    "software_sha256": "47f8b05dabaf07e3ec0436e9f947f7717dec7cd6af3f37399506c6dfa02053c6",
+    "source_maps": [
+      {
+        "file": "work/evidence/functional-buildings-native-proof/after-residence-source.json",
+        "run_id": "48368346990",
+        "sha256": "1f1e8d10f08f892a588f90c89f0cd0ae61c597c9b0a5b6d2354ab23b5683ac14",
+        "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+        "tree": "4e9d9efc8bae90e17ae5ed606a98f12d110730ba"
+      },
+      {
+        "file": "work/evidence/functional-buildings-native-proof/before-natural-fresh-source.json",
+        "run_id": "48368346990",
+        "sha256": "830f10fd476bb6dd61b18d1a663702904c2fcfd9510da84c9287b7685a55319b",
+        "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+        "tree": "4e9d9efc8bae90e17ae5ed606a98f12d110730ba"
+      },
+      {
+        "file": "work/evidence/functional-buildings-native-proof/before-residence-source.json",
+        "run_id": "48368346990",
+        "sha256": "9a7eb1588bd382585842d417d12b4b59311666fe6eae587387ef5cccf45b18fc",
+        "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+        "tree": "4e9d9efc8bae90e17ae5ed606a98f12d110730ba"
+      },
+      {
+        "file": "work/evidence/functional-buildings-native-proof/final-source.json",
+        "run_id": "48368346990",
+        "sha256": "151d2a94cddda39179736725394bcbbed1976ce700c2df9a0a4a045bf342ddb8",
+        "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+        "tree": "4e9d9efc8bae90e17ae5ed606a98f12d110730ba"
+      },
+      {
+        "file": "work/evidence/functional-buildings-native-proof/initial-source.json",
+        "run_id": "48368346990",
+        "sha256": "163f3a432175f396eb424320115f0d2d365797a13a5bf650e0321a0002a38968",
+        "source": "aeb5d8cedfd6526d43c76313885fd7a543e037c6",
+        "tree": "4e9d9efc8bae90e17ae5ed606a98f12d110730ba"
+      }
+    ],
+    "workflow_sha256": "868a631c67216a8c7e5ffc97a6a3f0637e5ae9fc81ae1c838904bed0ccd957f1"
+  }
+}

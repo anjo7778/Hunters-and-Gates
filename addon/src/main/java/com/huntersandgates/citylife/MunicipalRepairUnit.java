@@ -31,7 +31,8 @@ final class MunicipalRepairUnit {
     private MunicipalRepairUnit(){}
 
     static Unit resolve(InfrastructurePlan.Facility facility,BlockPos position,BlockState state){
-        if(state==null||state.isAir()||state.hasBlockEntity()||!state.getFluidState().isEmpty())return null;
+        if(state==null||state.isAir()||state.hasBlockEntity()&&!MunicipalWorkshopAssets.machine(facility,position,state)
+                ||!state.getFluidState().isEmpty())return null;
         if(state.getBlock() instanceof DoorBlock){
             var lower=state.getValue(DoorBlock.HALF)==DoubleBlockHalf.LOWER?position:position.below();
             if(!inside(facility,lower)||!inside(facility,lower.above()))return null;
@@ -53,6 +54,14 @@ final class MunicipalRepairUnit {
             if(!actual.getValue(property).equals(expected.getValue(property)))return false;
         }
         return true;
+    }
+    private static boolean matches(InfrastructurePlan.Facility facility,Cell cell,BlockState actual){
+        return MunicipalWorkshopAssets.machine(facility,cell.position(),cell.state())
+                ?actual.equals(cell.state()):matches(actual,cell.state());
+    }
+    private static boolean nativeContents(ServerLevel level,InfrastructurePlan.Facility facility,Cell cell){
+        return MunicipalWorkshopAssets.machine(facility,cell.position(),cell.state())
+                ?MunicipalWorkshopAssets.pristine(level,cell.position(),cell.state()):level.getBlockEntity(cell.position())==null;
     }
     private static boolean loadedNeighbors(ServerLevel level,BlockPos position){
         // Native stair/fence shape resolution can inspect an adjacent corner.
@@ -99,9 +108,9 @@ final class MunicipalRepairUnit {
         for(var cell:unit.cells()){
             var pos=cell.position();
             if(!inside(facility,pos)||!level.getWorldBorder().isWithinBounds(pos)||level.isOutsideBuildHeight(pos)
-                    ||!loadedNeighbors(level,pos)||level.getBlockEntity(pos)!=null)return false;
+                    ||!loadedNeighbors(level,pos)||!nativeContents(level,facility,cell))return false;
             var actual=level.getBlockState(pos);
-            if(!matches(actual,cell.state())||!actual.canSurvive(level,pos))return false;
+            if(!matches(facility,cell,actual)||!actual.canSurvive(level,pos))return false;
         }
         return true;
     }
@@ -165,20 +174,20 @@ final class MunicipalRepairUnit {
             }
             for(var cell:written){
                 var actual=level.getBlockState(cell.position());
-                if(!matches(actual,cell.state()))return false;
+                if(!matches(facility,cell,actual))return false;
                 var shaped=Block.updateFromNeighbourShapes(actual,level,cell.position());
-                if(!matches(shaped,cell.state())||!shaped.canSurvive(level,cell.position()))return false;
+                if(!matches(facility,cell,shaped)||!shaped.canSurvive(level,cell.position()))return false;
                 if(!actual.equals(shaped)&&!level.setBlock(cell.position(),shaped,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))return false;
             }
             for(var cell:written){
                 var actual=level.getBlockState(cell.position());
-                if(!matches(actual,cell.state()))return false;
+                if(!matches(facility,cell,actual))return false;
                 actual.updateNeighbourShapes(level,cell.position(),Block.UPDATE_ALL);
                 level.updateNeighborsAt(cell.position(),actual.getBlock());
             }
             for(var cell:unit.cells()){
                 var actual=level.getBlockState(cell.position());
-                if(!matches(actual,cell.state())||!actual.canSurvive(level,cell.position())||level.getBlockEntity(cell.position())!=null)return false;
+                if(!matches(facility,cell,actual)||!actual.canSurvive(level,cell.position())||!nativeContents(level,facility,cell))return false;
             }
             return true;
         }

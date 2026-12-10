@@ -17,7 +17,7 @@ import subprocess
 import time
 import uuid
 from run_development_restart import atomic_json, committed_source
-from verify_confirmed_cargo_restart import (ROOT, STAGES, OBSERVER_PROPERTIES, PHASE_TICKS,
+from verify_confirmed_cargo_restart import (ROOT, STAGES, OBSERVER_PROPERTIES, PHASE_TICKS, NATIVE_SCHEMA,
     bounded, digest, hashes, require, verify_manifest, verify_pair, verify_run)
 
 
@@ -80,7 +80,7 @@ def main() -> None:
     root = ROOT / "addon/build/confirmed-cargo-restart/runs" / str(uuid.uuid4()); root.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(manifest_path, root / "prepared-source.json"); shutil.copyfile(vm, root / "launch-vm-args.txt"); shutil.copyfile(program, root / "launch-program-args.txt")
     classpath = os.pathsep.join(config["classpath"]); require("\n" not in classpath and "\r" not in classpath, "Invalid native classpath newline")
-    cp = root / "launch-classpath-args.txt"; cp.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8")
+    cp = root / "launch-classpath-args.txt"; cp.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8", newline='\n')
     case = root / "native-case"; shutil.copytree(template, case, symlinks=False)
     run = str(uuid.uuid4()); (case / "confirmed-cargo-restart-run.marker").write_text(run + "\n", encoding="ascii")
     host = {"schema": 1, "status": "running", "run": run, "source": source, "source_mode": "exact_committed",
@@ -97,7 +97,7 @@ def main() -> None:
             host.update(launch(java, vm, program, config, cp, case, run, stage, timeout, args.heap_mib)); atomic_json(report, host)
             require(host[stage + "_exit"] == 0 and host[stage + "_timed_out"] is False, "Native phase failed before normal stop: " + stage)
             receipt = json.loads(bounded(case / (stage + "-result.json")))
-            require(receipt.get("stage") == stage and receipt.get("run") == run and receipt.get("native_stop_returned") is True
+            require(receipt.get("schema") == NATIVE_SCHEMA and receipt.get("stage") == stage and receipt.get("run") == run and receipt.get("native_stop_returned") is True
                     and receipt.get("status") == ("checkpoint_saved" if stage == "checkpoint" else "passed"), "Missing actual successful native stop receipt")
             require(digest(case / (stage + ".nbt")) == receipt.get("witness_sha256"), "Native witness changed")
             receipts.append(receipt)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.city.infrastructure.ResidentialTemplatePolicyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-08T23:06:43.603Z" hostname="0b90cb3e02d9" time="0.251">
+  <properties/>
+  <testcase name="onlyFreshOrdinaryHomesOptInAndAllReservationsKeepTheirIdentity()" classname="com.huntersandgates.city.infrastructure.ResidentialTemplatePolicyTest" time="0.209"/>
+  <testcase name="householdPolicyCannotAdmitAnUnrelatedKindOrDifferentSize()" classname="com.huntersandgates.city.infrastructure.ResidentialTemplatePolicyTest" time="0.002"/>
+  <testcase name="restorationRetainsEitherExactLineageWithoutMigratingSavedRooms()" classname="com.huntersandgates.city.infrastructure.ResidentialTemplatePolicyTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

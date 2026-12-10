@@ -99,7 +99,7 @@ def main() -> None:
     classpath = os.pathsep.join(config["classpath"])
     require("\n" not in classpath and "\r" not in classpath, "Invalid classpath newline")
     cp = root / "launch-classpath-args.txt"
-    cp.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8")
+    cp.write_text('-cp\n"' + classpath.replace('\\', '\\\\').replace('"', '\\"') + '"\n', encoding="utf-8", newline='\n')
     case = root / "native-case"; shutil.copytree(template, case, symlinks=False)
     run = str(uuid.uuid4()); (case / "development-restart-run.marker").write_text(run + "\n", encoding="ascii")
     host = {"schema": 1, "status": "running", "run": run, "source": source, "source_mode": "exact_committed",

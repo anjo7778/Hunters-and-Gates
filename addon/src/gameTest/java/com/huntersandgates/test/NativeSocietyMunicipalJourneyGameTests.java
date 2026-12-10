@@ -563,7 +563,10 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 var evidence = new LinkedHashMap<String, Object>();
                 evidence.put("passed", passed); evidence.put("scope", repairRestart ? "Fresh-only original-template repair street; a failed constructor is not restart evidence" : "Authored original-template street; actual native walking, custody and payments; no natural generation or upstream bucket production claim");
                 if(bucketReturnJourney){evidence.put("bucket_return_journey",true);evidence.put("original_outbound_assertions_passed",outboundPassed);}
-                if(body instanceof NativeJourneyVillager observed)evidence.put("actual_native_dismount_calls",observed.history());
+                if(body instanceof NativeJourneyVillager observed){
+                    evidence.put("actual_native_dismount_calls",observed.history());
+                    evidence.put("actual_native_movement_before_cleanup",observed.observation());
+                }
                 evidence.put("infrastructure", plan == null ? "" : plan.fingerprint()); evidence.put("roads", road == null ? "" : road.fingerprint());
                 evidence.put("route", path == null ? "" : path.fingerprint()); evidence.put("route_distance", path == null ? 0 : path.distance());
                 evidence.put("route_points", path == null ? List.of() : path.points().stream().map(p -> List.of(p.x(), p.z())).toList());

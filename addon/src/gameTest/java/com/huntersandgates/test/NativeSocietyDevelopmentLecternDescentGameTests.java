@@ -52,7 +52,65 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
     }
 
     private enum Mode { WORK,OBSTRUCTED,AIRBORNE }
+    @GameTest(template="empty",batch="huntersgates_development_precise_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void preciseWorkAdmissionSupersedesOnlyEarlierWalkIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,0);
+    }
+    @GameTest(template="empty",batch="huntersgates_development_matching_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void preciseWorkAdmissionPreservesMatchingBrainIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,1);
+    }
+    @GameTest(template="empty",batch="huntersgates_development_ordinary_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void ordinaryTransitPreservesEarlierBrainIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,2);
+    }
+    @GameTest(template="empty",batch="huntersgates_development_refused_intent",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+101)
+    public static void refusedPreciseWorkPreservesEarlierBrainIntent(GameTestHelper helper)throws Exception{
+        intentAdmission(helper,3);
+    }
+    private static void intentAdmission(GameTestHelper helper,int mode)throws Exception{
+        var work=new Work(helper,Mode.WORK);
+        NativeFixtureReadiness.run(helper,"precise_intent_"+mode,
+                ()->NativeFixtureReadiness.ready(work.level,work.readiness,work.target.groundY()+1),100,()->{
+            if(work.body==null){
+                var initial=new Villager(EntityType.VILLAGER,work.level);work.body=initial;
+                initial.setPos(work.endpoint.getX()+.9275028568,work.endpoint.getY()+.125,work.endpoint.getZ()+.121599719);
+                initial.setPersistenceRequired();helper.assertTrue(work.level.addFreshEntity(initial),"The declared ordinary villager is published once");return;
+            }
+            var body=work.body;if(!body.onGround())return;
+            // These are declared intent inputs at the admission boundary.
+            // Native gravity first establishes support without an override.
+            var home=net.minecraft.core.GlobalPos.of(work.level.dimension(),work.lectern);
+            var walk=new net.minecraft.world.entity.ai.memory.WalkTarget(mode==1?work.endpoint:work.endpoint.north(3),.5F,0);
+            var brain=body.getBrain();brain.setMemory(MemoryModuleType.HOME,home);brain.setMemory(MemoryModuleType.WALK_TARGET,walk);
+            var schedule=brain.getSchedule();var activities=java.util.Set.copyOf(brain.getActiveActivities());
+            var before=body.position();
+            try{work.travel.invoke(null,work.level,body,mode==3?work.endpoint.offset(512,0,0):work.endpoint,mode==2?1.5:.25);}
+            catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+            if(mode==0){
+                helper.assertTrue(exact(body.getNavigation().getPath(),work.endpoint)
+                        &&!body.getNavigation().getPath().isDone(),"The original native navigation admits an unfinished exact work path");
+                helper.assertTrue(brain.getMemory(MemoryModuleType.WALK_TARGET).isEmpty(),"Successful precise work supersedes only the earlier conflicting walk intent");
+            }else helper.assertTrue(brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null)==walk,
+                    "Matching intent, ordinary transit and refused precise work preserve the original walk memory");
+            helper.assertTrue(brain.getMemory(MemoryModuleType.HOME).orElse(null)==home&&brain.getSchedule()==schedule
+                    &&brain.getActiveActivities().equals(activities)&&!body.isNoAi()&&body.position().equals(before),
+                    "Admission preserves native home, schedule, active activities, Brain and exact body pose");
+            work.close();helper.succeed();
+        },work::close,work::diagnostics);
+    }
     private enum Phase { GROUND,PATH,FINISH,WORK,AIRBORNE }
+    /** Mob ticks native navigation before this hook and native Brain inside
+     * super. Observe the original path while its actual retirement is still
+     * current, without suppressing the Brain that may replace it afterward. */
+    private static final class EndpointVillager extends Villager {
+        private final Work owner;
+        EndpointVillager(Work owner){super(EntityType.VILLAGER,owner.level);this.owner=owner;}
+        @Override protected void customServerAiStep(){
+            owner.afterNativeNavigation();
+            super.customServerAiStep();
+        }
+    }
     private static final class Work implements AutoCloseable {
         static final int PREFIX=178;
         final GameTestHelper helper;
@@ -81,6 +139,8 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
         String admittedPath="none";
         Path admittedNativePath;
         int observedTicks;
+        boolean boundarySucceeded;
+        RuntimeException boundaryFailure;
 
         @SuppressWarnings("unchecked")
         Work(GameTestHelper helper,Mode mode)throws Exception{
@@ -124,8 +184,14 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
         }
         private void step()throws ReflectiveOperationException{
             if(closed)return;
+            if(boundaryFailure!=null)throw boundaryFailure;
             if(body==null){
-                body=EntityType.VILLAGER.create(level);helper.assertTrue(body!=null,"One ordinary native body represents the original worker");
+                body=new EndpointVillager(this);helper.assertTrue(body!=null,"One ordinary native body represents the original worker");
+                // This finite endpoint component has a declared initial pose
+                // and intent. Give its native AI one reproducible initial
+                // random stream as well; never reseed, stop Brain or change
+                // a path/body after publication to manufacture the boundary.
+                body.getRandom().setSeed(0L);
                 body.setUUID(worker.id());body.setPersistenceRequired();
                 initial=new Vec3(endpoint.getX()+.9275028568,endpoint.getY()+.125,endpoint.getZ()+.121599719);
                 body.setPos(initial);body.setYRot(181.66803F);previous=initial;
@@ -140,6 +206,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             minimumY=Math.min(minimumY,body.getY());
             helper.assertTrue(delta<=1.5,"Every subsequent observed position is bounded ordinary native movement");
             helper.assertTrue(body.getY()>=target.groundY()+1-.001,"Native movement does not fall below the original full floor");
+            if(boundarySucceeded){unchanged();finish();return;}
             if(phase==Phase.GROUND){
                 if(!body.onGround())return;
                 helper.assertTrue(body.position().distanceToSqr(initial)<1e-8&&Math.abs(body.getY()-endpoint.getY()-.125)<1e-8,
@@ -151,38 +218,11 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                         "The original movement owner installs a genuine unfinished exact endpoint path without moving the body synchronously");
                 admittedTick=level.getGameTime();phase=Phase.PATH;return;
             }
-            if(phase==Phase.PATH){
-                var path=body.getNavigation().getPath();
-                if(path==null||!path.isDone())return;
-                helper.assertTrue(exact(path,endpoint)&&body.onGround()&&level.getGameTime()>admittedTick
-                        &&Math.abs(body.getY()-endpoint.getY()-.125)<1e-8&&body.position().distanceToSqr(initial)<1e-8,
-                        "Native path following itself retires the floor endpoint while the body remains on the adjacent low base");
-                completedNativeEndpoint=true;
-                helper.assertTrue(!body.getMoveControl().hasWanted()&&body.distanceToSqr(Vec3.atBottomCenterOf(endpoint))>.25*.25,
-                        "The retired native node has not yet satisfied precise work arrival or issued a further movement command");
-                var to=Vec3.atBottomCenterOf(endpoint).subtract(body.position());
-                helper.assertTrue(!level.noCollision(body,body.getBoundingBox().expandTowards(to))
-                        &&level.noCollision(body,body.getBoundingBox().expandTowards(to.x,0,to.z))
-                        &&level.noCollision(body,body.getBoundingBox().move(to.x,0,to.z).expandTowards(0,to.y,0)),
-                        "Actual native collision queries distinguish starting support from the clear horizontal and endpoint-descent spaces");
-                if(mode==Mode.OBSTRUCTED){
-                    replaceForControl(endpoint,Blocks.IRON_BARS.defaultBlockState());
-                    helper.assertTrue(level.noCollision(body,body.getBoundingBox())
-                            &&!level.noCollision(body,body.getBoundingBox().move(to.x,0,to.z).expandTowards(0,to.y,0)),
-                            "The finite obstruction blocks the destination column without embedding the current body");
-                    Vec3 before=body.position();travel.invoke(null,level,body,endpoint,.25);
-                    helper.assertTrue(body.position().equals(before)&&!body.getMoveControl().hasWanted(),
-                            "An obstructed completed endpoint cannot authorize the precise descent command");
-                    unchanged();finish();return;
-                }
-                if(mode==Mode.AIRBORNE){
-                    replaceForControl(lectern,Blocks.AIR.defaultBlockState());phase=Phase.AIRBORNE;return;
-                }
-                Vec3 before=body.position();travel.invoke(null,level,body,endpoint,.25);
-                helper.assertTrue(body.position().equals(before)&&body.getMoveControl().hasWanted(),
-                        "The clear grounded descent only requests ordinary MoveControl and performs no synchronous relocation");
-                unchanged();phase=Phase.FINISH;return;
-            }
+            // All three controls observe the genuine retired route at the
+            // same native navigation boundary, before Brain can replace it.
+            // AIRBORNE still needs subsequent ordinary gravity before the
+            // unchanged negative movement assertion can run.
+            if(phase==Phase.PATH)return;
             if(phase==Phase.AIRBORNE){
                 if(body.onGround())return;
                 helper.assertTrue(completedNativeEndpoint&&body.blockPosition().equals(endpoint)&&body.getY()>endpoint.getY()
@@ -219,6 +259,47 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
                     "One successful local descent and work step do not commission the incomplete shop");
             finish();
         }
+        private void afterNativeNavigation(){
+            if(closed||boundaryFailure!=null||boundarySucceeded||phase!=Phase.PATH||admittedNativePath==null
+                    ||body.getNavigation().getPath()!=admittedNativePath||!admittedNativePath.isDone())return;
+            observe("native_endpoint_retired_before_brain");
+            try{finishNativeEndpoint();}
+            catch(ReflectiveOperationException failure){boundaryFailure=new IllegalStateException(failure);}
+            catch(RuntimeException failure){boundaryFailure=failure;}
+            // GameTest owns reporting/cleanup after this real entity tick.
+            // Always return to the original native Brain and movement inputs.
+        }
+        private void finishNativeEndpoint()throws ReflectiveOperationException{
+            var path=body.getNavigation().getPath();
+            helper.assertTrue(path==admittedNativePath&&exact(path,endpoint)&&body.onGround()&&level.getGameTime()>admittedTick
+                    &&Math.abs(body.getY()-endpoint.getY()-.125)<1e-8&&body.position().distanceToSqr(initial)<1e-8,
+                    "Native path following itself retires the floor endpoint while the body remains on the adjacent low base");
+            completedNativeEndpoint=true;
+            helper.assertTrue(!body.getMoveControl().hasWanted()&&body.distanceToSqr(Vec3.atBottomCenterOf(endpoint))>.25*.25,
+                    "The retired native node has not yet satisfied precise work arrival or issued a further movement command");
+            var to=Vec3.atBottomCenterOf(endpoint).subtract(body.position());
+            helper.assertTrue(!level.noCollision(body,body.getBoundingBox().expandTowards(to))
+                    &&level.noCollision(body,body.getBoundingBox().expandTowards(to.x,0,to.z))
+                    &&level.noCollision(body,body.getBoundingBox().move(to.x,0,to.z).expandTowards(0,to.y,0)),
+                    "Actual native collision queries distinguish starting support from the clear horizontal and endpoint-descent spaces");
+            if(mode==Mode.OBSTRUCTED){
+                replaceForControl(endpoint,Blocks.IRON_BARS.defaultBlockState());
+                helper.assertTrue(level.noCollision(body,body.getBoundingBox())
+                        &&!level.noCollision(body,body.getBoundingBox().move(to.x,0,to.z).expandTowards(0,to.y,0)),
+                        "The finite obstruction blocks the destination column without embedding the current body");
+                Vec3 before=body.position();travel.invoke(null,level,body,endpoint,.25);
+                helper.assertTrue(body.position().equals(before)&&!body.getMoveControl().hasWanted(),
+                        "An obstructed completed endpoint cannot authorize the precise descent command");
+                unchanged();boundarySucceeded=true;return;
+            }
+            if(mode==Mode.AIRBORNE){
+                replaceForControl(lectern,Blocks.AIR.defaultBlockState());phase=Phase.AIRBORNE;return;
+            }
+            Vec3 before=body.position();travel.invoke(null,level,body,endpoint,.25);
+            helper.assertTrue(body.position().equals(before)&&body.getMoveControl().hasWanted(),
+                    "The clear grounded descent only requests ordinary MoveControl and performs no synchronous relocation");
+            unchanged();phase=Phase.FINISH;return;
+        }
         /** Observe the retained original Path even if native Brain replaces
          * the active path between navigation.tick and the GameTest callback.
          * These reads neither install nor query a path or alter Brain memory. */
@@ -231,6 +312,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             var row=new LinkedHashMap<String,Object>();
             row.put("stage",stage);row.put("tick",level.getGameTime());row.put("entity_tick",body.tickCount);
             row.put("mode",mode.name());row.put("phase",phase.name());
+            row.put("native_activities",body.getBrain().getActiveActivities().stream().map(Object::toString).sorted().toList());
             row.put("position",List.of(body.getX(),body.getY(),body.getZ()));row.put("on_ground",body.onGround());
             row.put("delta",List.of(body.getDeltaMovement().x,body.getDeltaMovement().y,body.getDeltaMovement().z));
             var active=body.getNavigation().getPath();

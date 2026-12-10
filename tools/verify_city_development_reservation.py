@@ -28,8 +28,14 @@ def reservation(data: dict, society: bool) -> dict:
         raise ValueError('Missing explicit native owner/admission observations')
     if row['society_present'] is not society or row['deferred'] is not society or row['service_ready'] is society:
         raise ValueError('Fresh shop policy or readiness disagrees with its actual optional owner')
-    expected = 'modern_furnished_v4_development' if society else 'modern_furnished_v4_structural_repair'
-    if row['template'] != expected or not row['land_ready'] or row['property_registered'] or row['business_registered']:
+    # InfrastructurePlan.Facility.municipalDevelopmentLot() admits both the
+    # original development shop and its housing-infill successor. Frozen plans
+    # retain their exact policy across reopen; neither policy grants a service.
+    expected = ('modern_furnished_v4_development', 'modern_furnished_v5_housing_infill') if society else (
+        'modern_furnished_v4_structural_repair',)
+    if row['template'] not in expected:
+        raise ValueError('Native shop template does not match its supported owner policy')
+    if not row['land_ready'] or row['property_registered'] or row['business_registered']:
         raise ValueError('Native reservation cannot grant unfunded property or retail')
     if type(row['initial_cells']) is not int or not 1 <= row['initial_cells'] <= 8192:
         raise ValueError('Missing finite native foundation and access blocks')

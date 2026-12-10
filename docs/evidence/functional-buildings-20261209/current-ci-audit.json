@@ -1,0 +1,432 @@
+{
+  "acquisition_reader_finding": {
+    "actual_evidence_sha256": "1aa184cbb0c000c228858c430dedf990c73cacceec84746bd0b793971692f7d5",
+    "actual_native_xml_sha256": "ce5d85dd425b5c307d2273e1218aa0121ebf82c2a7404efc661fc620e9b3af5a",
+    "actual_runtime_profile": "pack-no-cities-no-transport-society-legacy-city-provider-no-tacz",
+    "actual_source_manifest_sha256": "c5f32df2f26719aba7c86e8d76c1bc6ac7d0e048bed877a091d5cda8230dd26e",
+    "assessment": "The native acquisition case passed, but the shared strict source-profile reader rejects its actual legacy-city-provider profile. This is directly demonstrated by the saved profile and unchanged reader predicate; the original CI traceback is unavailable. It does not qualify the original failed CI reader or claim all later reader clauses passed.",
+    "god_stage": "Native God acquisition was skipped after the primary native failure; its always() reader failed and the artifact contains no God acceptance export.",
+    "native_cases": 1,
+    "native_failures": 0,
+    "native_receipt_status": "pass",
+    "npc_reader_source": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/tools/verify_npc_aegis_acquisition.py",
+    "owner_domain": "Shared God/NPC acquisition evidence and integration",
+    "profile_matches_reader": false,
+    "reader_profile_pattern": "pack-(?:cities|no-cities)-(?:transport|no-transport)-society-no-tacz",
+    "reader_source": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/tools/verify_god_acquisition.py",
+    "source_files_match_current_head": true
+  },
+  "completion_boundary": {
+    "functional_specific": "Original natural generated construction/registration and genuine fresh-world/reopen acceptance still failed or skipped in dedicated run 48232256775. Existing new residence/indoor component cases pass in the three audited full cohorts; that does not substitute for natural generation.",
+    "next_actions": [
+      "Finish declared natural fresh/reopen functional proof with original limits.",
+      "Give original current-source artifacts and this audit to citylife/municipal owners; inspect the async custody batch collision first.",
+      "Investigate lectern PATH prerequisites using original path-identity observations, without relabeling those negative guard tests as passes.",
+      "Diagnose full SHOP door-path stall, HOUSE premature construction stall, and bucket movement boundary under their existing owners.",
+      "Repair the shared acquisition profile reader in its owning integration lane while retaining exact source/compiled/dependency validation."
+    ],
+    "separate_integration": "God/NPC acquisition reader failures belong to shared acquisition/integration. PR218 ownership boundary remains; no merges, activation, or other-lane changes are performed.",
+    "shared_city_regressions": "Inherited autonomous construction/housing and municipal movement/readiness failures block full combined city acceptance. Preserve existing clocks/assertions and route diagnosis to those owners; coordinate any shared lifecycle fix."
+  },
+  "fixture_interference": {
+    "affected_tests": [
+      "realDemandFundsAttendedConstructionAndCannotReplayOrOverwrite",
+      "callbackCannotChangeTheSameProjectsPendingWork"
+    ],
+    "assessment": "Source shows an asynchronous fixture overlapping a same-batch synchronous fixture that shares these owners. This is a specific interference mechanism matching the missing-body result; exact invocation-cause attribution still requires fuller original logs or a scoped reproduction.",
+    "asynchronous_delay_ticks": 21,
+    "shared_batch": "huntersgates_city_development_custody",
+    "shared_owners": "NativeSocietyCityLifeGameTests.Fixture replaces global SocietyServicesCarrier services and InfrastructureServer.ACTIVE. close() discards loaded civilians by the fixture state deterministic IDs and restores the saved owners.",
+    "source_urls": [
+      "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityDevelopmentGameTests.java",
+      "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentCustodyGameTests.java",
+      "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java"
+    ]
+  },
+  "functional_case_names": [
+    "residencereleaseretiresonlyitsownnativewalkingpath",
+    "replacementnativewalkinggoalsurvivesresidencedepartureonordinaryticks",
+    "sleepinghiddensectionreusesitsbodythennativeretirementwritesnociviliancopy",
+    "residentwalksoffthenativebededgebeforeitsstrictsleepadmission",
+    "originalresidentwalkstoitsbedandwakesonordinaryentityticks",
+    "missingoccupiedandunauthorizedbedscannotbecomehomeorevicttheirsleeper",
+    "loadedheadwithunavailablenativeneighborswakeswithoutloadingorrelocation",
+    "originalhouseholdskeepdistinctbedsstorageandnativesleepacrosssocietyreload",
+    "residentreplacestheobservedroofpathandwalkstoitsownbedonnativeticks",
+    "actualticketretirementclearsanunavailableheadandbothsavedbedhalves",
+    "observationconsoleopenstrainingandusestheoriginalpaidpracticeowner",
+    "airportdeskclicksendstravelonlyfortheexactnearbyauthoreddesk",
+    "physicalacademykeepspersonalcoursesandoriginaleligibilitychecks",
+    "legacyhomeskeeponlytheirrealbedsandfreshpolicysurvivesnativesave",
+    "indoorferryticketpaysoncekeepsnativecustodyandrefundsaftersaveload",
+    "apartmentbedsandemptystoragehavenativeroutesthrougheveryfloor"
+  ],
+  "functional_cohorts": [
+    {
+      "failed_cases": [],
+      "job": "build",
+      "observed_cases": 16
+    },
+    {
+      "failed_cases": [],
+      "job": "rendered-cities",
+      "observed_cases": 16
+    },
+    {
+      "failed_cases": [],
+      "job": "native-modern",
+      "observed_cases": 16
+    }
+  ],
+  "functional_holders": [
+    "NativeSocietyFunctionalBuildingGameTests.java",
+    "NativeSocietyResidenceGameTests.java",
+    "NativeSocietyResidenceLifecycleGameTests.java",
+    "NativeSocietyResidenceRestartGameTests.java",
+    "NativeSocietyResidentialTemplateGameTests.java"
+  ],
+  "job_metadata_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/48232262167/jobs?per_page=100",
+  "jobs": [
+    {
+      "artifact": {
+        "artifact_id": 16256267416,
+        "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/artifacts/16256267416",
+        "bytes": 39558,
+        "file_name": "pr326-native-modern-original.zip",
+        "sha256": "7ef62aad14492888cffa020aee4f3aee897d306cc7b4b66f37edf40b829d823a",
+        "verified_sha256": "7ef62aad14492888cffa020aee4f3aee897d306cc7b4b66f37edf40b829d823a"
+      },
+      "cases": 1285,
+      "completed_at": "2026-12-09T06:28:50Z",
+      "conclusion": "failure",
+      "errors": 0,
+      "failed_cases": [
+        {
+          "assessment": "Failed in PATH before nativeEndpointCompleted or the declared airborne guard phase. The original body is not tagged as a city civilian until FINISH, later than this failure; direct residence steering is excluded for that pre-descent body. Native path/Brain timing still needs the original observer evidence.",
+          "name": "airbornebodycannotauthorizelecterndescent",
+          "original_message": "(12119225, -60, 12728082) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_airborne/chunks=17/io=17/ticking=17/distance=17/wall_ms=1528/game_tick=86066/mode=AIRBORNE/phase=PATH/body=(1477701.4545679155, 81.875, 1441001.4709364043)/onGround=true/path=none/moveWanted=false/endpoint=BlockPos{x=1477701, y=81, z=1441002}/admitted=target=BlockPos{x=1477701, y=81, z=1441002}/end=Node{x=1477701, y=81, z=1441002}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1477701, y=81, z=1441002}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1477709, y=86, z=1441001}/walked=2.2187608758876154/largestStep=0.42444263654224135/minimumY=81.125",
+          "owner_domain": "Citylife development locomotion fixture",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java"
+            }
+          ],
+          "time_seconds": "1.533",
+          "type": "failure"
+        },
+        {
+          "assessment": "Failed in PATH before nativeEndpointCompleted or actual descent. The original body receives the city-civilian marker only after FINISH, so direct residence steering does not act on this failed pre-descent body.",
+          "name": "nativecompletedendpointdescendslecternedgeandresumespaidwork",
+          "original_message": "(12119227, -60, 12728256) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_work/chunks=17/io=17/ticking=17/distance=17/wall_ms=2521/game_tick=114373/mode=WORK/phase=PATH/body=(1478213.5255234288, 81.875, 1485545.2981517306)/onGround=true/path=none/moveWanted=false/endpoint=BlockPos{x=1478213, y=81, z=1485546}/admitted=target=BlockPos{x=1478213, y=81, z=1485546}/end=Node{x=1478213, y=81, z=1485546}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1478213, y=81, z=1485546}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1478221, y=86, z=1485545}/walked=2.346365500625605/largestStep=0.42444263654224135/minimumY=81.125",
+          "owner_domain": "Citylife development locomotion fixture",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java"
+            }
+          ],
+          "time_seconds": "2.522",
+          "type": "failure"
+        },
+        {
+          "assessment": "Failed required native chunk/entity readiness before the intended death boundary. The original body was still the same and stock was settled; only 5/10 I/O and 1/10 ticking sections were ready. Does not establish a duplicate-cargo defect.",
+          "name": "actualreturnedbucketsurvivescarrierdeathwithoutasecondsavedreceipt",
+          "original_message": "(12119262, -60, 12728690) Original body/drop area must become native entity-ready inside the unchanged 160-tick test: chunks=10/io=5/ticking=1/distance=10/wall_ms=639/game_tick=248517/same_body=true/removed=false/stock_settled=true",
+          "owner_domain": "Municipal water/cargo recovery",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMunicipalBucketDeathGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMunicipalBucketDeathGameTests.java"
+            }
+          ],
+          "time_seconds": "1.31",
+          "type": "failure"
+        },
+        {
+          "assessment": "Actual observed return movement was 4.00373941173301, violating its original movement bound. XML alone does not attribute the move to ordinary motion, dismount, relocation, or stale observation; retain the failed journey and inspect original movement/dismount evidence before a fix.",
+          "name": "originalengineerreturnsitsemptybucketafterrealrefillandreopening",
+          "original_message": "(12119175, -60, 12731630) Every native return tick rejects a relocated or synthetic-arrival body: 4.00373941173301",
+          "owner_domain": "Municipal water with transport integration",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMunicipalBucketJourneyGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMunicipalBucketJourneyGameTests.java"
+            }
+          ],
+          "time_seconds": "13.363",
+          "type": "failure"
+        },
+        {
+          "assessment": "Failed in PATH before nativeEndpointCompleted. The fixture never reached its declared obstruction assertion; this is no evidence that an obstruction guard allowed an invalid descent. The untagged pre-descent body excludes direct residence steering.",
+          "name": "obstructedendpointcannotauthorizelecterndescent",
+          "original_message": "(12119188, -60, 12731668) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_obstructed/chunks=17/io=17/ticking=17/distance=17/wall_ms=1380/game_tick=412431/mode=OBSTRUCTED/phase=PATH/body=(1468229.1783123186, 81.875, 1591017.6900227815)/onGround=true/path=target=BlockPos{x=1468225, y=81, z=1591021}/end=Node{x=1468227, y=81, z=1591020}/canReach=false/done=false/index=2/count=5/nodes=[BlockPos{x=1468229, y=81, z=1591016}, BlockPos{x=1468229, y=82, z=1591017}, BlockPos{x=1468228, y=81, z=1591018}, BlockPos{x=1468227, y=81, z=1591019}, BlockPos{x=1468227, y=81, z=1591020}]/moveWanted=false/endpoint=BlockPos{x=1468229, y=81, z=1591018}/admitted=target=BlockPos{x=1468229, y=81, z=1591018}/end=Node{x=1468229, y=81, z=1591018}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1468229, y=81, z=1591018}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1468237, y=86, z=1591017}/walked=34.95815551422652/largestStep=0.4287812361219884/minimumY=81.0",
+          "owner_domain": "Citylife development locomotion fixture",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java"
+            }
+          ],
+          "time_seconds": "1.381",
+          "type": "failure"
+        },
+        {
+          "assessment": "Original 23,999-tick construction window expired before commissioning or occupancy. Legacy v5/v4 template policies and a WORKING original engineer are observed in the retained build receipt. This is a construction/regression blocker, not a new v6 bedroom-capacity failure. Shared lifecycle changes still require causal regression review.",
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "original_message": "(12119290, -60, 12732124) All original house steps and deed settlement must fit the new unchanged23,999-tick single-cycle construction window: chunks=98/io=98/ticking=98/distance=98/wall_ms=79190/game_tick=581741/stage=native_paid_house_placement/demand_cycle=25/build_cycle=26/native_cycle=26/last_simulation_tick=557741/cursor=55/pickups=21/target=BlockPos{x=1524924, y=72, z=1494221}/body=(1524923.172322231, 73.0, 1494219.7963512996)/lookup=true/on_ground=true/distance_squared=4.915147152301785/path_target=none/path_end=none/path_done=true/build_elapsed=23999/last_placement=581732/walked=1770.2914488855045/occupancy_elapsed=-1",
+          "owner_domain": "Citylife autonomous construction and housing",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java"
+            }
+          ],
+          "time_seconds": "79.397",
+          "type": "failure"
+        }
+      ],
+      "failures": 6,
+      "github_head_sha": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+      "job": "native-modern",
+      "job_id": 148058902524,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/job/148058902524",
+      "native_xml_member": "full-native.xml",
+      "native_xml_sha256": "da7a1a871db326427149beb3e7b106c95e480216593091da9bdc1d595d35e321",
+      "native_xml_suites": [
+        {
+          "time": "1011.906",
+          "timestamp": "2026-12-09T06:11:51.959460734Z"
+        }
+      ],
+      "skips": 0,
+      "started_at": "2026-12-09T06:09:05Z"
+    },
+    {
+      "artifact": {
+        "artifact_id": 16254459852,
+        "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/artifacts/16254459852",
+        "bytes": 40532,
+        "file_name": "pr326-rendered-cities-original.zip",
+        "sha256": "239c803a185ade1f335b9c1d0f55d18398d02797c0ea0fe4c1f8b8e2f94a79a2",
+        "verified_sha256": "239c803a185ade1f335b9c1d0f55d18398d02797c0ea0fe4c1f8b8e2f94a79a2"
+      },
+      "cases": 1210,
+      "completed_at": "2026-12-09T06:14:19Z",
+      "conclusion": "failure",
+      "errors": 0,
+      "failed_cases": [
+        {
+          "assessment": "XML contains only InvocationTargetException; no nested cause is retained here. Its synchronous fixture shares a batch and singleton Society/Infrastructure owners with a 21-tick asynchronous fixture. This is a concrete interference mechanism to investigate, not a proved historical exception cause.",
+          "name": "callbackcannotchangethesameprojectspendingwork",
+          "original_message": "(-2853635, -60, 10879712) java.lang.reflect.InvocationTargetException",
+          "owner_domain": "Citylife construction custody fixture",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentCustodyGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentCustodyGameTests.java"
+            }
+          ],
+          "time_seconds": "0.888",
+          "type": "failure"
+        },
+        {
+          "assessment": "After the original 21-tick delay, all 15 required chunks are ready but the original engineer is removed. It shares its batch with synchronous custody fixtures whose cleanup discards matching deterministic civilian IDs. Source establishes possible fixture interference; no unsupported production-custody diagnosis is made.",
+          "name": "realdemandfundsattendedconstructionandcannotreplayoroverwrite",
+          "original_message": "(-2853713, -60, 10879726) Delayed component work retains actual native chunks and the original engineer body/chunks=15/io=15/ticking=15/distance=15/wall_ms=3171/game_tick=112049/tick=112049/lastBuild=112028/cursor=1/repair=0/cargo=minecraft:iron_bars:1/return=false/public=969991/escrow=5392/total=1000000/assigned=01ba16b2-c149-39d6-ad94-12eb4836d244/routine=WORKING/location=f/0/0/supermarket/0/destination=/trip=null/nativeBody=false/alive=false/removed=true/body=(873571.5, 81.0, 985857.5)/targetLoaded=true/targetState=Block{minecraft:air}/sourceLoaded=true/sourceReady=true/eligible=true/attended=true/clear=true/utilities=[f/0/0/government/0:7:6, f/0/0/shop/0:-1:-1, f/0/0/supermarket/0:1:1, f/0/0/restaurant/0:1:1]",
+          "owner_domain": "Citylife construction custody fixture",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityDevelopmentGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityDevelopmentGameTests.java"
+            }
+          ],
+          "time_seconds": "3.171",
+          "type": "failure"
+        },
+        {
+          "assessment": "Required ticking entity sections were not obtained. The intended funded dispatch/property-protection assertion was not reached; XML does not identify the underlying readiness cause.",
+          "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+          "original_message": "(-2853689, -60, 10882458) Native fire fixture did not obtain ticking entity sections",
+          "owner_domain": "Municipal fire response readiness",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java"
+            }
+          ],
+          "time_seconds": "2.844",
+          "type": "failure"
+        },
+        {
+          "assessment": "Failed in PATH before nativeEndpointCompleted. The fixture never reached its declared obstruction assertion; this is no evidence that an obstruction guard allowed an invalid descent. The untagged pre-descent body excludes direct residence steering.",
+          "name": "obstructedendpointcannotauthorizelecterndescent",
+          "original_message": "(-2853674, -60, 10882600) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_obstructed/chunks=17/io=17/ticking=17/distance=17/wall_ms=1387/game_tick=275493/mode=OBSTRUCTED/phase=PATH/body=(1503560.7509454263, 81.0, 1573610.4980268849)/onGround=true/path=target=BlockPos{x=1503562, y=81, z=1573612}/end=Node{x=1503562, y=81, z=1573612}/canReach=true/done=false/index=6/count=9/nodes=[BlockPos{x=1503555, y=81, z=1573610}, BlockPos{x=1503556, y=81, z=1573610}, BlockPos{x=1503557, y=81, z=1573610}, BlockPos{x=1503558, y=81, z=1573610}, BlockPos{x=1503559, y=81, z=1573610}, BlockPos{x=1503560, y=81, z=1573610}, BlockPos{x=1503561, y=81, z=1573610}, BlockPos{x=1503562, y=81, z=1573611}, BlockPos{x=1503562, y=81, z=1573612}]/moveWanted=false/endpoint=BlockPos{x=1503557, y=81, z=1573610}/admitted=target=BlockPos{x=1503557, y=81, z=1573610}/end=Node{x=1503557, y=81, z=1573610}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1503557, y=81, z=1573610}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1503565, y=86, z=1573609}/walked=39.959201551286355/largestStep=0.4411357584364457/minimumY=81.0",
+          "owner_domain": "Citylife development locomotion fixture",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java"
+            }
+          ],
+          "time_seconds": "1.388",
+          "type": "failure"
+        },
+        {
+          "assessment": "Original 23,999-tick construction window expired before commissioning or occupancy. Legacy v5/v4 template policies and a WORKING original engineer are observed in the retained build receipt. This is a construction/regression blocker, not a new v6 bedroom-capacity failure. Shared lifecycle changes still require causal regression review.",
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "original_message": "(-2853650, -60, 10883018) All original house steps and deed settlement must fit the new unchanged23,999-tick single-cycle construction window: chunks=98/io=98/ticking=98/distance=98/wall_ms=143657/game_tick=420541/stage=building_house/demand_cycle=18/build_cycle=19/native_cycle=19/last_simulation_tick=396541/cursor=129/pickups=43/target=BlockPos{x=1512637, y=74, z=1475785}/body=(1512630.0623486321, 72.5625, 1475783.971409878)/lookup=true/on_ground=true/distance_squared=61.409151880891926/path_target=none/path_end=none/path_done=true/build_elapsed=23999/last_placement=414182/walked=3103.9543002051864/occupancy_elapsed=-1",
+          "owner_domain": "Citylife autonomous construction and housing",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java"
+            }
+          ],
+          "time_seconds": "143.837",
+          "type": "failure"
+        }
+      ],
+      "failures": 5,
+      "github_head_sha": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+      "job": "rendered-cities",
+      "job_id": 148058902499,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/job/148058902499",
+      "native_xml_member": "native-city-tests.xml",
+      "native_xml_sha256": "70816545ff200850402bbc8a318f9362ef3252e0b274aefc57498ba455fc8684",
+      "native_xml_suites": [
+        {
+          "time": "1124.288",
+          "timestamp": "2026-12-09T05:55:26.864691806Z"
+        }
+      ],
+      "skips": 0,
+      "started_at": "2026-12-09T05:52:20Z"
+    },
+    {
+      "artifact": {
+        "artifact_id": 16254593895,
+        "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/artifacts/16254593895",
+        "bytes": 3736680,
+        "file_name": "pr326-build-original.zip",
+        "sha256": "43b6f1a4c872fefccd16e6275cbef6e5b9adeb46e6751297e73971b447e5b1fe",
+        "verified_sha256": "43b6f1a4c872fefccd16e6275cbef6e5b9adeb46e6751297e73971b447e5b1fe"
+      },
+      "cases": 1169,
+      "completed_at": "2026-12-09T06:11:58Z",
+      "conclusion": "failure",
+      "errors": 0,
+      "failed_cases": [
+        {
+          "assessment": "Retained receipt records actual descent, a four-item pickup and cursor 60 to 61, but the final body is airborne at y=72.9216 and the required grounded attendance conjunction failed. It remains failed despite real partial progress; do not relax the attendance guard.",
+          "name": "raisedgroundedworkerreturnsforrealstockandpaysonecell",
+          "original_message": "(8922931, -60, 3957082) net.minecraft.gametest.framework.GameTestAssertException: Normal original hooks return for real stock and walk back to stable work attendance after actual descent before one funded native placement",
+          "owner_domain": "Citylife development movement/attendance",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentRaisedReturnGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentRaisedReturnGameTests.java"
+            }
+          ],
+          "time_seconds": "2.14",
+          "type": "failure"
+        },
+        {
+          "assessment": "Failed in PATH before nativeEndpointCompleted. The fixture never reached its declared obstruction assertion; this is no evidence that an obstruction guard allowed an invalid descent. The untagged pre-descent body excludes direct residence steering.",
+          "name": "obstructedendpointcannotauthorizelecterndescent",
+          "original_message": "(8922879, -60, 3957418) Native fixture exceeded its original gameplay tick budget: development_lectern_descent_obstructed/chunks=17/io=17/ticking=17/distance=17/wall_ms=1539/game_tick=272219/mode=OBSTRUCTED/phase=PATH/body=(1645129.0408700295, 81.0, 1527014.9588640195)/onGround=true/path=target=BlockPos{x=1645134, y=81, z=1527013}/end=Node{x=1645134, y=81, z=1527013}/canReach=true/done=false/index=3/count=10/nodes=[BlockPos{x=1645126, y=81, z=1527017}, BlockPos{x=1645127, y=81, z=1527016}, BlockPos{x=1645128, y=81, z=1527015}, BlockPos{x=1645129, y=81, z=1527014}, BlockPos{x=1645130, y=81, z=1527014}, BlockPos{x=1645131, y=81, z=1527014}, BlockPos{x=1645132, y=81, z=1527014}, BlockPos{x=1645133, y=81, z=1527014}, BlockPos{x=1645134, y=81, z=1527014}, BlockPos{x=1645134, y=81, z=1527013}]/moveWanted=false/endpoint=BlockPos{x=1645125, y=81, z=1527018}/admitted=target=BlockPos{x=1645125, y=81, z=1527018}/end=Node{x=1645125, y=81, z=1527018}/canReach=true/done=false/index=0/count=1/nodes=[BlockPos{x=1645125, y=81, z=1527018}]/nativeEndpointCompleted=false/descended=false/cursor=178/escrow=5215/work=BlockPos{x=1645133, y=86, z=1527017}/walked=16.428480884171975/largestStep=0.42878315420271973/minimumY=81.0",
+          "owner_domain": "Citylife development locomotion fixture",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentLecternDescentGameTests.java"
+            }
+          ],
+          "time_seconds": "1.54",
+          "type": "failure"
+        },
+        {
+          "assessment": "Original 23,999-tick build window expired at cursor 0/pickups 0. The retained last worker sample is WORKING at the legacy supplier, horizontal collision true, with an unfinished door path and ordinary BlockPosTracker. Source does not justify blaming the new residence controller or claiming a root cause beyond the observed obstruction/stall.",
+          "name": "originalengineerbuildsandopensentireshopfromrealdemandandfinitestock",
+          "original_message": "(8922918, -60, 3957728) All physical construction and actual shop use must finish inside the new 23,999-tick single-cycle window: chunks=95/io=95/ticking=95/distance=95/wall_ms=153055/game_tick=369341/stage=building/demand_cycle=16/build_cycle=17/native_cycle=17/last_simulation_tick=345341/cursor=0/pickups=0/target=BlockPos{x=1838897, y=72, z=1898305}/body=(1838938.4992593513, 72.0, 1898312.300000012)/lookup=true/on_ground=true/distance_squared=1727.4292675162224/path_target=BlockPos{x=1838939, y=72, z=1898308}/path_end=Node{x=1838939, y=72, z=1898308}/path_done=false/build_elapsed=23999/last_placement=-1/walked=26.650045679998097",
+          "owner_domain": "Citylife autonomous construction and native navigation",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentJourneyGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyDevelopmentJourneyGameTests.java"
+            }
+          ],
+          "time_seconds": "153.158",
+          "type": "failure"
+        },
+        {
+          "assessment": "Original 23,999-tick construction window expired before commissioning or occupancy. Legacy v5/v4 template policies and a WORKING original engineer are observed in the retained build receipt. This is a construction/regression blocker, not a new v6 bedroom-capacity failure. Shared lifecycle changes still require causal regression review.",
+          "name": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+          "original_message": "(8922903, -60, 3957860) All original house steps and deed settlement must fit the new unchanged23,999-tick single-cycle construction window: chunks=98/io=98/ticking=98/distance=98/wall_ms=99371/game_tick=417341/stage=building_house/demand_cycle=18/build_cycle=19/native_cycle=19/last_simulation_tick=393341/cursor=38/pickups=15/target=BlockPos{x=1423545, y=72, z=1502411}/body=(1423541.9752816854, 72.5625, 1502408.070686524)/lookup=true/on_ground=true/distance_squared=24.187736364005694/path_target=none/path_end=none/path_done=true/build_elapsed=23999/last_placement=409920/walked=1149.9080013453647/occupancy_elapsed=-1",
+          "owner_domain": "Citylife autonomous construction and housing",
+          "source_files": [
+            {
+              "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java",
+              "unchanged_from_base": true,
+              "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/87f78ac512ac81edf79f664da4c58b2450a2c140/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java"
+            }
+          ],
+          "time_seconds": "99.547",
+          "type": "failure"
+        }
+      ],
+      "failures": 4,
+      "github_head_sha": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+      "job": "build",
+      "job_id": 148058902410,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167/job/148058902410",
+      "native_xml_member": "gametest-world/gametest-results.xml",
+      "native_xml_sha256": "19c21c8f05696fdc8b7374c5a0f65af96c1d037ed61d7efe9e548313af6b7a14",
+      "native_xml_suites": [
+        {
+          "time": "812.69",
+          "timestamp": "2026-12-09T05:57:13.395487967Z"
+        }
+      ],
+      "skips": 0,
+      "started_at": "2026-12-09T05:50:00Z"
+    }
+  ],
+  "limitations": [
+    "Full workflow-job log endpoint returned Transport closed. Original digest-verified XML, retained diagnostic JSON/logs, and raw GitHub job metadata are used instead. XML does not expose the nested InvocationTargetException cause.",
+    "Unchanged inherited test sources do not exonerate changed shared CityLifeService lifecycle code. Direct scope exclusions are stated only where the actual fixture/code establishes them.",
+    "No tests or independent acceptance readers were rerun. Saved evidence parsing and source inspection are read-only."
+  ],
+  "projection": {
+    "omitted": "Repeated case-name lists, detailed movement snapshots, complete job-step inventories and repeated source blob hashes. Original artifact member hashes and exact failure messages remain below.",
+    "original_full_audit_sha256": "30db3a126972a472cf1a5b79c68f39c578fb5d97411baa3db8f9c835e9ca8e77"
+  },
+  "run_id": 48232262167,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48232262167",
+  "schema": 1,
+  "scope": "Read-only audit of original current-source CI artifacts; no new native/JVM tests or application changes.",
+  "source": {
+    "base": "63f0eea8932fe1deea49540da3be3ca94ce022a8",
+    "branch": "feature/functional-generated-buildings-passenger-desks-20261208",
+    "ci_checkout": "4e3925a1b733a0aa2f6836f2a3deee2d35e49269",
+    "content_equivalence": "GitHub compare of head to CI merge returned one merge commit and zero changed files. The native artifact source.json binds CI checkout to the merge SHA.",
+    "head": "87f78ac512ac81edf79f664da4c58b2450a2c140",
+    "pr": 326,
+    "pr_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/326",
+    "repository": "anjo7778/Hunters-and-Gates"
+  }
+}

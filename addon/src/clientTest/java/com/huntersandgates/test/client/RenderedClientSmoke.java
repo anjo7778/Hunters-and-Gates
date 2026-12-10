@@ -237,6 +237,7 @@ public final class RenderedClientSmoke {
     private net.minecraft.world.entity.Entity effectGalleryObserver;
     private VisualQuality qualityBeforeEffectGallery;
     private CameraType cameraBeforeEquipmentGallery;
+    private net.minecraft.world.entity.Entity cameraEntityBeforeEquipmentGallery,equipmentGalleryObserver;
     private boolean hudBeforeEquipmentGallery;
     private VisualQuality qualityBeforeEquipmentGallery;
     private Map<String,Object> equipmentGalleryEvidence=Map.of();
@@ -6031,30 +6032,48 @@ public final class RenderedClientSmoke {
     }
 
     private void prepareEquipmentGallery(){
-        check(cameraBeforeEquipmentGallery==null&&equipmentGallery<0&&mc.options.getCameraType()!=null,
+        check(cameraBeforeEquipmentGallery==null&&equipmentGalleryObserver==null&&equipmentGallery<0&&mc.options.getCameraType()!=null
+                        &&mc.player!=null&&mc.level!=null,
                 "Equipment gallery must retain its own live camera snapshot");
         // The earlier cosmetic observer has already restored and released its
         // snapshot. Equipment owns a separate snapshot for its later captures.
         cameraBeforeEquipmentGallery=mc.options.getCameraType();hudBeforeEquipmentGallery=mc.options.hideGui;
+        cameraEntityBeforeEquipmentGallery=mc.getCameraEntity();
+        check(cameraEntityBeforeEquipmentGallery!=null,"Equipment fixture must retain its original camera entity");
         qualityBeforeEquipmentGallery=ClientVisualSettings.quality();
         equipmentGalleryEvidence=Map.of("original_camera_type",cameraBeforeEquipmentGallery.name(),
                 "original_hide_gui",hudBeforeEquipmentGallery,"original_quality",qualityBeforeEquipmentGallery.name(),
                 "scope","independent equipment gallery camera, HUD and visual-quality restoration");
+        // Reuse the earlier cosmetic gallery's neutral observer pose. This
+        // unregistered, unticked marker moves only the display viewpoint;
+        // native effects and particles on the real player continue unchanged.
+        var observer=EntityType.ARMOR_STAND.create(mc.level);
+        check(observer!=null,"Cannot create the unregistered equipment camera marker");
+        observer.moveTo(.5,mc.player.getEyeY()-observer.getEyeHeight(),-7.5,0,0);
+        equipmentGalleryObserver=observer;mc.setCameraEntity(observer);
+        mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        var observed=new LinkedHashMap<>(equipmentGalleryEvidence);
+        observed.put("observer_kind","unregistered unticked client camera marker, eight blocks behind the real actor");
+        observed.put("original_camera_uuid",cameraEntityBeforeEquipmentGallery.getUUID().toString());
+        equipmentGalleryEvidence=Map.copyOf(observed);
         equipmentGallery=0;
     }
 
     private void restoreEquipmentGallery(){
         equipmentGallery=-1;
         if(cameraBeforeEquipmentGallery==null)return;
+        mc.setCameraEntity(cameraEntityBeforeEquipmentGallery);
         mc.options.setCameraType(cameraBeforeEquipmentGallery);mc.options.hideGui=hudBeforeEquipmentGallery;
         check(ClientVisualSettings.set(qualityBeforeEquipmentGallery),"Could not restore original equipment gallery quality");
-        check(mc.options.getCameraType()==cameraBeforeEquipmentGallery&&mc.options.hideGui==hudBeforeEquipmentGallery
+        check(mc.getCameraEntity()==cameraEntityBeforeEquipmentGallery
+                &&mc.options.getCameraType()==cameraBeforeEquipmentGallery&&mc.options.hideGui==hudBeforeEquipmentGallery
                 &&ClientVisualSettings.quality()==qualityBeforeEquipmentGallery,"Equipment gallery state did not restore exactly");
         var restored=new LinkedHashMap<>(equipmentGalleryEvidence);
-        restored.put("client_state_restored",true);restored.put("restored_camera_type",mc.options.getCameraType().name());
+        restored.put("client_state_restored",true);restored.put("restored_camera_uuid",mc.getCameraEntity().getUUID().toString());
+        restored.put("restored_camera_type",mc.options.getCameraType().name());
         restored.put("restored_hide_gui",mc.options.hideGui);restored.put("restored_quality",ClientVisualSettings.quality().name());
         equipmentGalleryEvidence=Map.copyOf(restored);
-        cameraBeforeEquipmentGallery=null;qualityBeforeEquipmentGallery=null;
+        cameraBeforeEquipmentGallery=null;cameraEntityBeforeEquipmentGallery=null;equipmentGalleryObserver=null;qualityBeforeEquipmentGallery=null;
     }
 
     /** A physical, reversible shelter for cosmetic samples, not a weather/effect override. */

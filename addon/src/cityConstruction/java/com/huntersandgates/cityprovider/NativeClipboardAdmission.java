@@ -1,0 +1,65 @@
+package com.huntersandgates.cityprovider;
+
+import com.huntersandgates.cityprovider.mixin.CityWorldConstructionMaskAccess;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.BooleanSupplier;
+import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
+import me.daddychurchill.CityWorld.worldgen.ExternalConstructionMask;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+
+/** Exact-call native structure preflight. No writer, cache, completion receipt or world owner. */
+public final class NativeClipboardAdmission {
+    public static final String POLICY="complete_post_palette_rotated_clipboard_v1";
+    private static final ThreadLocal<Scope> CURRENT=new ThreadLocal<>();
+    private record Scope(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY){}
+    private NativeClipboardAdmission(){}
+    public static boolean place(StructureTemplate template,ServerLevelAccessor world,BlockPos origin,StructurePlaceSettings settings,BooleanSupplier original){
+        var server=world.getLevel();
+        if(!(server.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator city)||!city.externalConstruction())return original.getAsBoolean();
+        var mask=((CityWorldConstructionMaskAccess)(Object)city.getContext(server)).hg$constructionMask();
+        if(!(mask instanceof GeographicConstructionPolicy geographic)||!geographic.geographic()){
+            boolean requires=com.huntersandgates.worldgen.WorldCityServer.terrainFor(server).map(t->t.countries().stream().anyMatch(c->c.geography()!=null)).orElse(false);
+            if(requires)throw new IllegalStateException("Geographic native building lacks its original bound construction mask");
+            return original.getAsBoolean();
+        }
+        var size=template.getSize();if(size.getX()<1||size.getY()<1||size.getZ()<1)return original.getAsBoolean();
+        var bounds=template.getBoundingBox(settings,origin);
+        requireFootprint(mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight());
+        var previous=CURRENT.get();CURRENT.set(new Scope(template,mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight()));
+        try{return original.getAsBoolean();}finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
+    }
+    public static void requireFootprint(ExternalConstructionMask mask,BoundingBox box,int minY,int maxY){
+        Objects.requireNonNull(mask);Objects.requireNonNull(box);
+        if(box.getXSpan()<1||box.getXSpan()>512||box.getZSpan()<1||box.getZSpan()>512||box.getYSpan()<1||box.getYSpan()>384
+                ||box.minY()<minY||box.maxY()>=maxY||Math.abs((long)box.minX())>2_000_000||Math.abs((long)box.maxX())>2_000_000
+                ||Math.abs((long)box.minZ())>2_000_000||Math.abs((long)box.maxZ())>2_000_000)throw new IllegalStateException("Native building exceeds its complete admitted envelope");
+        for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)
+            if(mask.blocksBuildings(x,z))throw new IllegalStateException("Complete native building footprint overlaps a road, rail, facility or unadmitted city chunk");
+    }
+    public static List<StructureTemplate.StructureBlockInfo> processed(StructureTemplate template,StructurePlaceSettings settings,List<StructureTemplate.StructureBlockInfo> rows){
+        var scope=CURRENT.get();if(scope==null||scope.template()!=template)return rows;
+        validateProcessed(scope.mask(),scope.bounds(),scope.minY(),scope.maxY(),settings,rows);return rows;
+    }
+    /** Read the final original processor result and actual native mirror/rotation before the first write. */
+    public static int validateProcessed(ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,StructurePlaceSettings settings,List<StructureTemplate.StructureBlockInfo> rows){
+        requireFootprint(mask,bounds,minY,maxY);Objects.requireNonNull(settings);Objects.requireNonNull(rows);
+        if(rows.size()>1_048_576)throw new IllegalStateException("Native building exceeds its bounded processed block count");
+        // The complete envelope above has already checked every intersecting chunk.
+        // Inspect each final native row without repeating the same reservation query per block.
+        int structural=0;
+        for(var row:rows){
+            Objects.requireNonNull(row);var at=row.pos();
+            if(!bounds.isInside(at)||at.getY()<minY||at.getY()>=maxY)
+                throw new IllegalStateException("Final native palette/rotation escaped the complete admitted building footprint");
+            var state=row.state().mirror(settings.getMirror()).rotate(settings.getRotation());
+            if(!state.isAir()&&!state.is(Blocks.STRUCTURE_VOID))structural++;
+        }
+        return structural;
+    }
+}

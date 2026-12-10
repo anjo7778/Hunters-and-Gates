@@ -190,3 +190,25 @@ production package for package-local sampler access. The failed log is retained.
 The native test now uses the normal test namespace and an explicit detached-input
 sampler factory, analogous to the existing vanilla input factory. Isolation
 verification and both real native projection cases must pass before acceptance.
+
+## Complete original clipboard admission (verification pending)
+
+The corrected isolated native road-pair test passes once in each original
+projection mode at 67b65fe9, without chunk requests. Module isolation remains
+unchanged. The first package-isolation failure is retained separately.
+
+Original CityWorld clipboard placements now establish a bounded exact-template
+call scope through the existing immutable construction mask. The complete native
+transformed footprint is checked against all reserved chunks before the original
+placement; each row returned by the original palette/processors is checked before
+the first native write, including its actual native mirror/rotation. Unrelated
+templates and nongeographic worlds retain the original path. Geographic building
+chunks must belong to a city with an actual admitted construction grade. There is
+no alternate structure writer, terrain sampler, readiness owner or shared cache.
+
+Three native controls cover actual rule-processor palette substitution/rotation,
+a reservation hidden between footprint corners and a final processed row outside
+the original envelope. Compilation, required mixin linkage and native controls
+are pending. The separate full-world original building and elevated crossing
+proofs, procedural-building audit, saved-world reopening and startup gates remain
+required. This component cannot complete geographic acceptance by itself.

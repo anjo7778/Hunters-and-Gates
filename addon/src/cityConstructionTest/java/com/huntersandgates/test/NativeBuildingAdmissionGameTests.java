@@ -1,0 +1,53 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.cityprovider.NativeClipboardAdmission;
+import java.util.List;
+import me.daddychurchill.CityWorld.worldgen.ExternalConstructionMask;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.*;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Native block-state/rotation policy controls; physical original-building proof is separate. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeBuildingAdmissionGameTests {
+    private static ExternalConstructionMask mask(int rejectedX,int rejectedZ){return new ExternalConstructionMask(){
+        public String fingerprint(){return "0".repeat(64);}public boolean blocksBuildings(int x,int z){return x==rejectedX&&z==rejectedZ;}
+        public boolean blocksRoads(int x,int z){return false;}public boolean forcedRoad(int x,int z){return false;}
+    };}
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void geographicBuildingPreflightReadsActualNativePaletteAndRotation(GameTestHelper h){
+        var settings=new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90).setMirror(Mirror.LEFT_RIGHT)
+                .addProcessor(new RuleProcessor(List.of(new ProcessorRule(new BlockMatchTest(Blocks.STONE),AlwaysTrueTest.INSTANCE,Blocks.DIAMOND_BLOCK.defaultBlockState()))));
+        var origin=h.absolutePos(new BlockPos(4,8,4));
+        var raw=List.of(new StructureTemplate.StructureBlockInfo(new BlockPos(1,0,2),Blocks.STONE.defaultBlockState(),null),
+                new StructureTemplate.StructureBlockInfo(new BlockPos(2,0,3),Blocks.OAK_STAIRS.defaultBlockState(),null));
+        var processed=StructureTemplate.processBlockInfos(h.getLevel(),origin,origin,settings,raw,new StructureTemplate());
+        h.assertTrue(processed.size()==2&&processed.getFirst().state().is(Blocks.DIAMOND_BLOCK),"Use actual original native processor substitution");
+        for(int i=0;i<raw.size();i++)h.assertTrue(processed.get(i).pos().equals(StructureTemplate.calculateRelativePosition(settings,raw.get(i).pos()).offset(origin)),"Actual native transformed world coordinates");
+        var box=new BoundingBox(origin.getX()-8,origin.getY()-1,origin.getZ()-8,origin.getX()+8,origin.getY()+4,origin.getZ()+8);
+        h.assertTrue(NativeClipboardAdmission.validateProcessed(mask(100,100),box,-64,320,settings,processed)==2,"Every actual substituted/rotated structural block is inspected");
+        h.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void geographicBuildingWholeFootprintRejectsAReservationBetweenItsCorners(GameTestHelper h){
+        var box=new BoundingBox(0,70,0,47,90,47);boolean denied=false;
+        try{NativeClipboardAdmission.requireFootprint(mask(1,1),box,-64,320);}catch(IllegalStateException expected){denied=true;}
+        h.assertTrue(denied,"A reserved middle road/rail/facility chunk cannot hide between four unreserved corners");
+        NativeClipboardAdmission.requireFootprint(mask(100,100),box,-64,320);h.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void geographicBuildingRejectsALateProcessedBlockOutsideItsNativeEnvelope(GameTestHelper h){
+        var box=new BoundingBox(0,70,0,15,90,15);var first=new StructureTemplate.StructureBlockInfo(new BlockPos(1,80,1),Blocks.STONE.defaultBlockState(),null);
+        var escaped=new StructureTemplate.StructureBlockInfo(new BlockPos(16,80,1),Blocks.OAK_STAIRS.defaultBlockState(),null);boolean denied=false;
+        try{NativeClipboardAdmission.validateProcessed(mask(100,100),box,-64,320,new StructurePlaceSettings(),List.of(first,escaped));}catch(IllegalStateException expected){denied=true;}
+        h.assertTrue(denied,"Complete final processor output is checked before any native placement write");h.succeed();
+    }
+}

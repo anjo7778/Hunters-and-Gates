@@ -11,7 +11,9 @@
     "TellusRefinementStampAccess",
     "TellusOwnedChunkGuardMixin",
     "GeographicDistrictMixin",
-    "CityWorldConstructionMaskAccess"
+    "CityWorldConstructionMaskAccess",
+    "NativeClipboardAdmissionMixin",
+    "NativeProcessedStructureAdmissionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

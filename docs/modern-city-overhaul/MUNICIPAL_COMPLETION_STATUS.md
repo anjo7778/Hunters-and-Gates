@@ -8,6 +8,63 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Focused corrections qualified on the reconciled candidate
+
+Exact source `a62b4021694c3b961c48cd032944103f2670cff7` passes **9/9**
+focused native cases, each exactly once, zero failures/errors/skips, actual
+exit zero and all **14,459 inputs unchanged**. Original XML SHA-256:
+`757cc0c7e0e6d77573287aeb2b73d113491b71160084fec8be2822a2254fc7b2`.
+Native execution takes 88.422 seconds at the original focused 4-GiB/four-CPU/
+256-MiB-direct-memory profile. Peak working set is 2,160,545,792 bytes and
+peak private commit is 2,185,248,768 bytes. This is a focused result, not a
+complete native inventory, generated lifecycle or performance qualification.
+
+The selection includes the passive observer boundary; exhausted native taxi
+generation; all five accepted native driver visibility/removal/duplicate/begin
+cases; and two new municipal operator-death/custody controls. The original
+deceased, unladen reservation assertion fails before the production correction
+on `e0751bf0` and passes afterward. Original before XML SHA-256:
+`4c201c81067d7b3afe3d2a9c48bf5ce343afc126e8d991d98370dd6240cd339c`.
+That two-case attempt also has a separate cargo fixture precondition failure;
+it is not reported as two demonstrated production defects.
+
+The ordinary civilian scheduler returns before duty for deceased employees.
+The existing bounded plant pass now releases only an exact deceased operator's
+empty, non-writing PICKUP reservation, admitting another existing eligible
+engineer normally. It never refunds or transfers carried material, changes
+employment, moves a body, pays a wage or manufactures a worker. The companion
+native death control preserves the exact original eight-item CARRY payload,
+remaining physical stock, employee identities, treasury, sales and wages through
+the original codec. This does not claim autonomous retrieval of a deceased
+carrier's retained cargo.
+
+The initial `ac3e22a2` rerun passes seven of nine. Its two remaining fixture
+failures are corrected without relaxing assertions: the bus-publication control
+uses its healthy complete municipal plan instead of constructing an invalid
+singleton v5 endpoint; the cargo control declares 24 finite component logs so
+the existing three-bank policy produces the unchanged eight-item tested batch.
+It also waits for real native body ticks within its original 40-tick window.
+These authored component inputs are not generated supplier acquisition proof.
+The original failed worlds and both failed XML/log sets remain retained.
+
+CI on `8261507d` catches conflicting integration control assumptions before its
+native acquisition steps execute. The strict retirement reader now excludes
+the retired player Colossus from positive cast coverage while retaining its
+complete mandatory refusal proof. The synthetic menu includes both accepted
+Judgment roots. The complete synthetic client receipt passes. Package controls
+exercise the stricter accepted 21-MiB edge and rejection one byte beyond it.
+The original municipal 35-minute native-host bound is restored; no native case,
+filter, full lifecycle deadline or renderer requirement is relaxed. Diagnostic
+retention checks assert the enriched original failure details as well as
+unchanged XML and acceptance results.
+
+Of 86 selected local reader controls, 84 pass; two cannot create Windows
+symlinks (WinError 1314). They remain required on the ordinary Linux CI runner.
+No privilege/security setting is changed and neither case is skipped. The
+full 1,933-or-newer Python inventory and all current-source hosted, restart,
+generated/rendered, recurring-autonomy and combined gates remain required.
+Follow the actual latest results in [PR #327](https://github.com/anjo7778/Hunters-and-Gates/pull/327).
+
 ## Accepted-main reconciliation in progress
 
 The fresh `a005a83e5cfde262b2daa1aa6e7dd710a53e1841` generated run corrects

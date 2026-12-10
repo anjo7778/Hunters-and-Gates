@@ -119,6 +119,9 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                                 &&f.job()==job&&job.count()==0&&originalStock.equals(f.nativeOwners())&&f.state.totalGold()==total
                                 &&supplierStock.getItem(0).getCount()==1,
                         "Repeated boarding retains one native identity and the untouched finite cargo owners and money");
+                f.materialize(f.state,f.worker,f.plan);
+                helper.assertTrue(f.level.getEntity(f.worker.id())==body&&!body.isRemoved()&&body.isAlive(),
+                        "Ordinary presence advancement retains the same distant paid duty passenger while it walks to board");
                 f.close();helper.succeed();
             } catch(ReflectiveOperationException failure) { throw new IllegalStateException(failure); }
         },f::close,f::diagnostic);

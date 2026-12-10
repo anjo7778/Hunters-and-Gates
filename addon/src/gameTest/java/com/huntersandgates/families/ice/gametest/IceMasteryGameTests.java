@@ -16,7 +16,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class IceMasteryGameTests {
-    @GameTest(template="empty",timeoutTicks=600)
+    @GameTest(template="empty",timeoutTicks=600,batch="class_job_frost_historical_research")
     public static void nativeFrostLanceHitsEarnControlWhileMissesAndTemporaryVictimsDoNot(GameTestHelper helper) {
         new FrostLanceTrial(helper).start();
     }
@@ -26,27 +26,29 @@ public final class IceMasteryGameTests {
         new Journey(helper).start();
     }
 
-    /** Uses the real encounter clock and native casts. No receipt injection, mastery
+    /** Historical empty research checkpoint of a genuinely selected earlier Frost job; not native job acquisition.
+     * Uses the real encounter clock and native casts. No receipt injection, earned-mastery
      * seed, world-clock manipulation or training completion is used in this journey.
      * Resource refill/cooldown clear are explicit test setup between real casts. */
     private static final class Journey {
         final GameTestHelper h;
         final FamilyTestFixture fixture;
         final double level;
-        final String rank;
+        final String rank;final boolean system;
         LivingEntity target;
         int stage=1,index;
         float beforeDomain;
         Journey(GameTestHelper h) {
             this.h=h; fixture=FamilyTestFixture.awakened(h);
-            level=fixture.state().Level; rank=NativeHunterAccess.rank(fixture.player);
+            fixture.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.FROST_MANIFESTATION);fixture.loadEmptyArchivedJobResearch(h);
+            level=fixture.state().Level; rank=NativeHunterAccess.rank(fixture.player);system=fixture.state().Player;
         }
         void start() { guard(() -> {
             var actor=fixture.player; var pos=h.absolutePos(new BlockPos(3,2,1));
             actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
             actor.setYRot(0); actor.setXRot(0); actor.setNoGravity(true);
             h.getLevel().addNewPlayer(actor); fixture.state().Intelligence=100;
-            PowerProfiles.assignForTest(actor,PowerFamily.fromId("ice").orElseThrow());
+            PowerProfiles.ensureAwakening(actor);
             h.assertTrue(progress().earned()==PowerMastery.BEGINNER,"The native Ice journey begins at Beginner");
             hit();
         }); }
@@ -99,7 +101,7 @@ public final class IceMasteryGameTests {
             h.assertTrue(saved.families().get("ice").equals(progress()),"Each earned transition survives the native codec");
             if(++stage<PowerMastery.values().length) { index=0; h.runAfterDelay(650,() -> hit()); return; }
             h.assertTrue(fixture.state().Level==level && NativeHunterAccess.rank(fixture.player).equals(rank)
-                    && !NativeHunterAccess.isSystemPlayer(fixture.player),"Transcendent Ice grants no native rank, level or System");
+                    && NativeHunterAccess.isSystemPlayer(fixture.player)==system,"Transcendent Ice grants no native rank, level or System");
             h.assertTrue(PowerProgression.get(fixture.player).orElseThrow().families().get("ice").completed().size()==5,
                     "All five stable Ice milestone IDs are earned through useful native outcomes");
             close(); h.succeed();
@@ -112,11 +114,12 @@ public final class IceMasteryGameTests {
         final GameTestHelper h;
         final FamilyTestFixture fixture;
         final double level;
-        final String rank;
+        final String rank;final boolean system;
         LivingEntity target;
         FrostLanceTrial(GameTestHelper h) {
             this.h=h; fixture=FamilyTestFixture.awakened(h);
-            level=fixture.state().Level; rank=NativeHunterAccess.rank(fixture.player);
+            fixture.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.FROST_MANIFESTATION);fixture.loadEmptyArchivedJobResearch(h);
+            level=fixture.state().Level; rank=NativeHunterAccess.rank(fixture.player);system=fixture.state().Player;
         }
         void start() { guard(() -> {
             var actor=fixture.player;
@@ -125,7 +128,7 @@ public final class IceMasteryGameTests {
             actor.setYRot(0); actor.setXRot(0); actor.setNoGravity(true);
             h.getLevel().addNewPlayer(actor);
             fixture.state().Intelligence=100;
-            PowerProfiles.assignForTest(actor,PowerFamily.fromId("ice").orElseThrow());
+            PowerProfiles.ensureAwakening(actor);
             cast();
             h.runAfterDelay(75,() -> guard(() -> {
                 h.assertTrue(progress().evidence().isEmpty() && progress().earned()==PowerMastery.BEGINNER,
@@ -148,7 +151,7 @@ public final class IceMasteryGameTests {
                 h.assertTrue(progress().earned()==PowerMastery.INTERMEDIATE && progress().completed().contains("ice_intermediate"),
                         "Three distinct, spaced native hits earn the authored Intermediate transition");
                 h.assertTrue(fixture.state().Level==level && NativeHunterAccess.rank(fixture.player).equals(rank)
-                        && !NativeHunterAccess.isSystemPlayer(fixture.player),"Ice mastery does not grant native level, rank or the System");
+                        && NativeHunterAccess.isSystemPlayer(fixture.player)==system,"Ice mastery does not grant native level, rank or the System");
                 var restored=PowerPortfolioNbt.read(PowerPortfolioNbt.write(PowerProgression.get(fixture.player).orElseThrow()));
                 h.assertTrue(restored.families().get("ice").equals(progress()),"The earned Ice challenge survives its native save codec");
                 close(); h.succeed();

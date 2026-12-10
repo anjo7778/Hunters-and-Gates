@@ -16,7 +16,8 @@ import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
-/** Authored darkness progression exercised through paid native techniques and real
+/** Historical empty research checkpoint of a genuinely selected earlier Shadow job; this is not a new-job starting-state or acquisition claim.
+ * Authored darkness progression exercised through paid native techniques and real
  * useful outcomes. Test setup refills resources and restores fixture positions;
  * it does not prove natural balance or physical keyboard/combat animations. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
@@ -29,21 +30,22 @@ public final class DarknessMasteryGameTests {
         final GameTestHelper h;
         final FamilyTestFixture fixture;
         final double level;
-        final String rank;
+        final String rank;final boolean system;
         final List<FamilyTestFixture> patients=new ArrayList<>();
         LivingEntity target;
         Vec3 origin;
         int stage=1,index;
         Journey(GameTestHelper h) {
             this.h=h;fixture=FamilyTestFixture.awakened(h);
-            level=fixture.state().Level;rank=NativeHunterAccess.rank(fixture.player);
+            fixture.qualifyNativeJobIdentity(h,"shadow");fixture.loadEmptyArchivedJobResearch(h);
+            level=fixture.state().Level;rank=NativeHunterAccess.rank(fixture.player);system=fixture.state().Player;
         }
         void start() { guard(() -> {
             var actor=fixture.player;var pos=h.absolutePos(new BlockPos(3,2,1));
             origin=new Vec3(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
             actor.setPos(origin);actor.setYRot(0);actor.setXRot(0);actor.setNoGravity(true);
             h.getLevel().addNewPlayer(actor);fixture.state().Intelligence=100;
-            PowerProfiles.assignForTest(actor,PowerFamily.fromId("darkness").orElseThrow());
+            PowerProfiles.ensureAwakening(actor);
             actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);actor.setHealth(500);
 
             h.assertTrue(progress().earned()==PowerMastery.BEGINNER,"Darkness starts at Beginner without seeded mastery");
@@ -98,7 +100,7 @@ public final class DarknessMasteryGameTests {
             if(++stage<PowerMastery.values().length) {index=0;h.runAfterDelay(650,this::nextOutcome);return;}
             h.assertTrue(progress().completed().size()==5,"All five stable Darkness challenges are earned");
             h.assertTrue(fixture.state().Level==level&&NativeHunterAccess.rank(fixture.player).equals(rank)
-                    &&!NativeHunterAccess.isSystemPlayer(fixture.player),"Darkness mastery grants no native rank, level or System");
+                    &&NativeHunterAccess.isSystemPlayer(fixture.player)==system,"Darkness mastery grants no native rank, level or System");
             close();h.succeed();
         }); }
         void guard(Runnable action) {try{action.run();}catch(Throwable failure){close();throw failure;}}

@@ -29,6 +29,8 @@ public final class FamilyTestFixture implements AutoCloseable {
     public void qualifyNativeJob(GameTestHelper helper,String signature){fixture.qualifyJob(helper,signature);}
     /** Native player Shadow qualification never authorizes its NPC-only addon signatures. */
     public void qualifyNativeJobIdentity(GameTestHelper helper,String identity){fixture.qualifyJobIdentity(helper,identity);}
+    /** Historical empty research checkpoint for an already genuinely selected disposable native job; never an acquisition claim. */
+    public void loadEmptyArchivedJobResearch(GameTestHelper helper){fixture.loadEmptyArchivedJobResearch(helper);}
     public void observeNativePresences(){fixture.observeNativePresences();}
     public void acknowledgeNativeTeleports(){fixture.acknowledgeNativeTeleports();}
     @Override public void close(){fixture.close();}

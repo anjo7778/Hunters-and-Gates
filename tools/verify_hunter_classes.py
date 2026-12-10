@@ -7,6 +7,8 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'realnativebonehitsearnindividualmasterybutmissesandtemporaryvictimsdonot',
+    'nativefrostlancehitsearncontrolwhilemissesandtemporaryvictimsdonot',
     'freshnativeclassstoragenevercreatesindependentprogressionorclaims',
     'nativenpcsteplookupusesthewholeclassandrejectsretiredorcopiedsteps',
     'survivalcosmeticsareownedanddonotchangenativeprogress',

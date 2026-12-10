@@ -57,11 +57,12 @@ jobs:
           expected=Counter(['nativeterminaldeparturewaitsfororiginalincomingtaxibeforeledgermutation',
                             'nativeterminaldeparturepublisheswhenitsoriginalapproachisunoccupied',
                             'nativeterminalapproachyieldsuntilitsoriginaloutgoingtaxiphysicallyclears',
-                            'nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation'])
+                            'nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation',
+                            'nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler'])
           assert Counter(c.get('name') for c in cases)==expected
           assert not any(x.tag in ('failure','error','skipped') for c in cases for x in c)
           Path('addon/build/gametest-world/terminal-component-source.json').write_text(json.dumps(
-              {'source':os.environ['GITHUB_SHA'],'scope':'Four native component controls only; never full acceptance',
+              {'source':os.environ['GITHUB_SHA'],'scope':'Five native component controls only; never full acceptance',
                'xml_sha256':hashlib.sha256(raw).hexdigest(),'actual_count':len(cases)},indent=2)+'\n')
           PY
       - name: Preserve original success and failure evidence

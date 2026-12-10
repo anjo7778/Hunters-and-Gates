@@ -38,6 +38,24 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyMunicipalPlantOperationsGameTests {
     private NativeSocietyMunicipalPlantOperationsGameTests(){}
 
+    /** Declared fixture input only. Repeated helper coordinates must not reuse
+     * or erase a prior scene's finite native stock. No gameplay delivery claim. */
+    @GameTest(template="empty",batch="huntersgates_plant_fresh_stock_ownership",timeoutTicks=80)
+    public static void freshPlantFixturesKeepPriorFiniteNativeStockInItsOriginalBarrel(GameTestHelper h)throws Exception{
+        try(var first=new PlantFixture(h)){
+            first.stock.setItem(0,new ItemStack(Items.COAL,1));first.stock.setChanged();
+            var original=first.stock;var position=original.getBlockPos();
+            try(var second=new PlantFixture(h)){
+                h.assertTrue(!position.equals(second.stock.getBlockPos())&&second.stock.isEmpty(),
+                        "The next authored plant owns distinct initially empty native stock even for the same helper coordinates");
+                h.assertTrue(first.level.getBlockEntity(position)==original&&original.getItem(0).is(Items.COAL)
+                                &&original.getItem(0).getCount()==1,
+                        "The first scene's one declared finite item remains in its exact original native barrel, without deletion or copying");
+            }
+        }
+        h.succeed();
+    }
+
     @GameTest(template="empty",batch="huntersgates_plant_operation_journey",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+1201)
     public static void engineerWalksRealFuelInputOutputAndFilterStockThroughNativeOwners(GameTestHelper helper)throws Exception{
         new Journey(helper).start();

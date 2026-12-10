@@ -402,6 +402,57 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="retreat_lane",batch="class_ranger_slipstream_paid",timeoutTicks=40)
+    public static void rangerClassSlipstreamFollowsFreshNativeMovementAndPaysOnce(GameTestHelper h){
+        rangerMotionCase(h,false);
+    }
+    @GameTest(template="retreat_lane",batch="class_ranger_slipstream_refusal",timeoutTicks=40)
+    public static void rangerSlipstreamRejectsStaleOrForeignNativeIntentWithoutPayment(GameTestHelper h){
+        rangerMotionCase(h,true);
+    }
+    private static void rangerMotionCase(GameTestHelper h,boolean refusal){
+        var f=fixture(h,"Ranger");var lane=longRangeLane(h,f);
+        PvpBatchFixture.observe(h,false,()->{try{lane.close();}finally{f.close();}});
+        HunterCombatMovementManager.begin(f.hunter());boolean[] checked={false};
+        h.onEachTick(()->{
+            if(checked[0]||h.testInfo.isDone())return;
+            HunterCombatMovementManager.tick(f.hunter());
+            var motion=com.huntersandgates.society.SocietyPowerAccess.classDashMotion(f.hunter(),"wind_2");
+            if(motion.isEmpty())return;
+            checked[0]=true;var actor=f.hunter();var ability=PowerCatalog.get().abilities().get("wind_2");
+            var saved=NativePowerStorage.state(actor).orElseThrow();int fatigue=f.profile().combatFatigue;long count=f.profile().combatSkillsUsed;
+            var before=actor.position();var nativePlan=actor.getPersistentData().copy();
+            if(refusal){
+                var tag=actor.getPersistentData();long until=tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL);
+                String target=tag.getString(HunterCombatMovementManager.TAG_TARGET_ID);
+                try{
+                    tag.putLong(HunterCombatMovementManager.TAG_INTENT_UNTIL,h.getLevel().getGameTime());
+                    h.assertTrue(!PowerEngine.castNpc(actor,ability),"A stale native movement token cannot fund Ranger Slipstream");
+                    tag.putLong(HunterCombatMovementManager.TAG_INTENT_UNTIL,until);
+                    tag.putString(HunterCombatMovementManager.TAG_TARGET_ID,UUID.randomUUID().toString());
+                    h.assertTrue(!PowerEngine.castNpc(actor,ability),"Another target's native movement token cannot fund Ranger Slipstream");
+                }finally{tag.putLong(HunterCombatMovementManager.TAG_INTENT_UNTIL,until);tag.putString(HunterCombatMovementManager.TAG_TARGET_ID,target);}
+                h.assertTrue(saved.equals(NativePowerStorage.state(actor).orElseThrow())&&f.profile().combatFatigue==fatigue
+                                &&f.profile().combatSkillsUsed==count&&actor.position().equals(before)
+                                &&com.huntersandgates.platform.PowerOperations.activeCount(actor)==0,
+                        "Refused native contexts change no position, active dash, resource, cooldown or counter");
+            }else{
+                h.assertTrue(PowerEngine.castNpc(actor,ability)&&f.profile().combatFatigue>fatigue&&f.profile().combatSkillsUsed==count+1
+                                &&!NativePowerStorage.state(actor).orElseThrow().ready(ability.id(),actor.getServer().overworld().getGameTime()),
+                        "The actual native Ranger funds its canonical class dash once through its own fatigue/cadence owner");
+                com.huntersandgates.platform.PowerOperations.tick(new net.neoforged.neoforge.event.tick.ServerTickEvent.Post(()->true,actor.getServer()));
+                h.assertTrue(actor.position().subtract(before).dot(motion.get())>0
+                                &&actor.position().distanceTo(before)<=1.40001
+                                &&actor.getPersistentData().getString(HunterCombatMovementManager.TAG_INTENT).equals(nativePlan.getString(HunterCombatMovementManager.TAG_INTENT))
+                                &&actor.getPersistentData().getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL)==nativePlan.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL),
+                        "The real collision-checked class step follows native tactical direction within its authored speed and does not replace that intent");
+                h.assertTrue(!PowerEngine.castNpc(actor,ability)&&f.profile().combatSkillsUsed==count+1,
+                        "Native pacing prevents a duplicate paid Slipstream");
+            }
+            PowerCombat.clear(actor);h.succeed();
+        });
+    }
+
     private static NativeSocietyCombatGameTests.Fixture fixture(GameTestHelper helper, String role) {
         var fixture = NativeSocietyCombatGameTests.fixture(helper, PowerFamily.SANS);
         fixture.profile().hunterClass = role;
@@ -510,7 +561,8 @@ public final class NativeSocietySquadGameTests {
         var old=NativePowerStorage.state(fixture.hunter()).orElseThrow();
         var ready=new LinkedHashMap<>(old.readyAt());
         for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(fixture.hunter()))
-            if(!ability.id().equals("bone_barrage")&&!ability.id().equals("shortcut"))ready.put(ability.id(),Long.MAX_VALUE);
+            if(!com.huntersandgates.platform.PowerEvolution.playerOnly(ability)&&!ability.tier().equals("authority")
+                    &&!ability.id().equals("bone_barrage")&&!ability.id().equals("shortcut"))ready.put(ability.id(),Long.MAX_VALUE);
         NativePowerStorage.setState(fixture.hunter(),new NativePowerState(old.hunterId(),old.familyId(),old.globalReadyAt(),ready,old.earnedMastery(),old.portfolio()));
         helper.assertTrue(PowerCombat.canUseAbility(fixture.hunter(),"bone_barrage")&&PowerCombat.canUseAbility(fixture.hunter(),"shortcut"),
                 "Actual earned native Soul Warden and unique claim, not a family tag, authorize the isolated original kit");

@@ -7,6 +7,8 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'rangerclassslipstreamfollowsfreshnativemovementandpaysonce',
+    'rangerslipstreamrejectsstaleorforeignnativeintentwithoutpayment',
     'actualmageareadamageneedsnoretiredkindleorchainedcolumngrant',
     'actualmagecinderhitswithoutrevivingretiredpillarsorchangingterrain',
     'actualmagefrozengroundownsitsrootandretiredterracescannotreplaceit',

@@ -84,7 +84,9 @@ final class ManagedFamilyFixture implements AutoCloseable {
             // Native tactics can legitimately choose a strafe or evasion even for
             // an aggressive Fighter. Observe a later decision window instead of
             // overwriting its intent or assuming a random seed means CHASE.
-            return SocietyPowerAccess.mayAdvance(hunter);
+            return "wind_2".equals(ability.id())&&com.huntersandgates.classes.HunterClassAccess.role(hunter)
+                    .filter(r->r==com.huntersandgates.classes.HunterRole.RANGER).isPresent()
+                    ?SocietyPowerAccess.classDashMotion(hunter,ability.id()).isPresent():SocietyPowerAccess.mayAdvance(hunter);
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot prepare the native movement fixture",e);}
     }
     /** Ordinary AI may clear its opponent between scheduled native windows,

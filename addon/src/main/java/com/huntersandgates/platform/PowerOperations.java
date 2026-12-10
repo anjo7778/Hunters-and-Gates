@@ -83,7 +83,8 @@ public final class PowerOperations {
     }
     private static boolean add(LivingEntity actor,String id,PowerCatalog.Step spec){
         var lease=PowerEngine.lease(actor,id,spec);if(lease==null||STATES.size()>=256)return false;
-        if((spec.type()==PowerCatalog.Operator.DASH||spec.type()==PowerCatalog.Operator.PORTAL)&&!mayAdvance(actor))return false;
+        if(spec.type()==PowerCatalog.Operator.DASH&&dashDirection(actor,lease.abilityId()).isEmpty()
+                ||spec.type()==PowerCatalog.Operator.PORTAL&&!mayAdvance(actor))return false;
         var states=STATES.computeIfAbsent(actor,k->new ArrayList<>());if(states.size()+PowerRuntime.activeCount(actor)>=4||states.stream().anyMatch(s->s.id.equals(id)))return false;
         var state=new State(actor,id,spec,lease);states.add(state);
         int style=spec.type()==PowerCatalog.Operator.PHASE?PowerEffectEntity.FORM:PowerEffectEntity.SIGIL;
@@ -483,10 +484,11 @@ public final class PowerOperations {
                     cleanup(actor,state);return true;
                 }
                 if(state.spec.type()==PowerCatalog.Operator.DASH){
-                    if(!mayAdvance(actor)){cleanup(actor,state);return true;}
+                    var direction=dashDirection(actor,state.lease.abilityId());
+                    if(direction.isEmpty()){cleanup(actor,state);return true;}
                     double remaining=Math.max(0,Math.min(64,state.spec.number("range",7))-state.travelled);
                     if(remaining<.01){finishDash(actor,state);return false;}
-                    Vec3 delta=PowerTargets.aim(actor).multiply(1,0,1).normalize().scale(Math.min(remaining,Math.min(1.5,state.spec.number("speed",1.2))));
+                    Vec3 delta=direction.get().scale(Math.min(remaining,Math.min(1.5,state.spec.number("speed",1.2))));
                     if(PowerCombat.isLoadedAndUnobstructed(state.level,actor,actor.getBoundingBox().move(delta))){
                         if(actor instanceof ServerPlayer player)player.connection.teleport(actor.getX()+delta.x,actor.getY(),actor.getZ()+delta.z,actor.getYRot(),actor.getXRot());else actor.move(MoverType.SELF,delta);
                         actor.fallDistance=0;
@@ -514,6 +516,13 @@ public final class PowerOperations {
                     }
                 }
                 return false;
+    }
+    private static Optional<Vec3> dashDirection(LivingEntity actor,String ability){
+        if(actor instanceof net.solocraft.entity.HunterEntity hunter&&"wind_2".equals(ability)
+                &&com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
+                &&com.huntersandgates.classes.HunterClassAccess.role(hunter).filter(r->r==com.huntersandgates.classes.HunterRole.RANGER).isPresent())
+            return com.huntersandgates.society.SocietyPowerAccess.classDashMotion(hunter,ability);
+        return mayAdvance(actor)?Optional.of(PowerTargets.aim(actor).multiply(1,0,1).normalize()):Optional.empty();
     }
     private static boolean mayAdvance(LivingEntity actor){
         return !(actor instanceof net.solocraft.entity.HunterEntity hunter)||!com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)

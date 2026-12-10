@@ -37,6 +37,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.util.MageCombatHelper;
@@ -505,7 +506,9 @@ public final class NativeSocietyPowerBridge {
             if (step.type() == PowerCatalog.Operator.TELEPORT
                     && (hunter.isPassenger() || distance <= step.number("range", 6) + 2
                     || !nativeIntentAllowsAdvance(hunter))) return false;
-            if((step.type()==PowerCatalog.Operator.DASH||step.type()==PowerCatalog.Operator.PORTAL
+            if(step.type()==PowerCatalog.Operator.DASH&&(hunter.isPassenger()
+                    ||(rangerSlipstream(hunter,ability.id())?classDashMotion(hunter,ability.id()).isEmpty():!nativeIntentAllowsAdvance(hunter))))return false;
+            if((step.type()==PowerCatalog.Operator.PORTAL
                     ||step.type()==PowerCatalog.Operator.CONTROL&&step.text("mode","").equals("blink_strike"))
                     &&(hunter.isPassenger()||!nativeIntentAllowsAdvance(hunter)))return false;
             if(step.type()==PowerCatalog.Operator.DASH)dashReach+=Math.min(step.number("range",7),step.number("duration_ticks",6)*Math.min(1.5,step.number("speed",1.2)));
@@ -530,6 +533,29 @@ public final class NativeSocietyPowerBridge {
         String intent = tag.getString(HunterCombatMovementManager.TAG_INTENT);
         return intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
                 || intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name());
+    }
+    private static boolean rangerSlipstream(HunterEntity hunter,String ability){
+        return "wind_2".equals(ability)&&com.huntersandgates.classes.HunterClassAccess.role(hunter)
+                .filter(role->role==com.huntersandgates.classes.HunterRole.RANGER).isPresent();
+    }
+    /** Slipstream follows the native Ranger's CURRENT movement decision. It
+     * cannot turn cover/observation into a forward blink or invent a destination. */
+    public static Optional<Vec3> classDashMotion(HunterEntity hunter,String ability){
+        if(!rangerSlipstream(hunter,ability)||!eligible(hunter)||hunter.isPassenger()
+                ||hunter.getTarget()==null||!validTarget(hunter,hunter.getTarget()))return Optional.empty();
+        var tag=hunter.getPersistentData();
+        if(!tag.getString(HunterCombatMovementManager.TAG_TARGET_ID).equals(hunter.getTarget().getUUID().toString())
+                ||!tag.contains(HunterCombatMovementManager.TAG_INTENT_UNTIL,Tag.TAG_LONG)
+                ||tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL)<=hunter.level().getGameTime()
+                ||!java.util.Set.of("CHASE","ENGAGE","STRAFE","FLANK","REPOSITION","RETREAT","DODGE_LEFT","DODGE_RIGHT","BACKSTEP")
+                    .contains(tag.getString(HunterCombatMovementManager.TAG_INTENT))
+                ||!tag.contains(HunterCombatMovementManager.TAG_DEST_X,Tag.TAG_DOUBLE)
+                ||!tag.contains(HunterCombatMovementManager.TAG_DEST_Y,Tag.TAG_DOUBLE)
+                ||!tag.contains(HunterCombatMovementManager.TAG_DEST_Z,Tag.TAG_DOUBLE))return Optional.empty();
+        double x=tag.getDouble(HunterCombatMovementManager.TAG_DEST_X),y=tag.getDouble(HunterCombatMovementManager.TAG_DEST_Y),z=tag.getDouble(HunterCombatMovementManager.TAG_DEST_Z);
+        if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z)||Math.abs(y-hunter.getY())>4)return Optional.empty();
+        Vec3 delta=new Vec3(x-hunter.getX(),0,z-hunter.getZ());
+        return delta.lengthSqr()<.01||delta.lengthSqr()>4096?Optional.empty():Optional.of(delta.normalize());
     }
     public static boolean mayAdvance(HunterEntity hunter){return eligible(hunter)&&nativeIntentAllowsAdvance(hunter);}
 

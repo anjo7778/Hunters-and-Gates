@@ -1,0 +1,8 @@
+{
+  "source_head": "ede5e5d11ad106e86a600de28a2e0d46668a7679",
+  "gameplay_sha256": "f6e8c4a094d9b6cb5b0f55446e5644e1b74245607edb78b2d4af8242810a68cb",
+  "gameplay_unchanged": true,
+  "original_gameplay_tick_budget": 350,
+  "preparation_wall_seconds": 30,
+  "note": "Read-only native generation/save readiness; no original claim/future/ticket/callback mutation."
+}

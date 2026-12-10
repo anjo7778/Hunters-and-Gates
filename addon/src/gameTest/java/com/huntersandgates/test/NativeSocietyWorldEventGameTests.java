@@ -133,7 +133,8 @@ public final class NativeSocietyWorldEventGameTests {
         // using the same bounded preparation owner as the other native fixtures.
         // All gameplay assertions and their original tick budget remain unchanged.
         NativeFixtureReadiness.run(helper, "native_ecology_fire_dispatch",
-                () -> chunks.stream().allMatch(level::areEntitiesLoaded) && level.isPositionEntityTicking(fire), 350, () -> {
+                () -> chunks.stream().allMatch(level::areEntitiesLoaded) && level.isPositionEntityTicking(fire)
+                        && NativeFixtureReadiness.generationQuiet(level), 350, () -> {
             if (done[0]) return;
             try {
                 level.setBlock(fire.below(), Blocks.OAK_PLANKS.defaultBlockState(), 3); level.setBlock(fire, Blocks.FIRE.defaultBlockState(), 3);

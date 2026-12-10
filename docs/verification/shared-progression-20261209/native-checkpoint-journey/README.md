@@ -27,3 +27,8 @@ other compatibility gates remain required. The focused evidence controls pass
 has not yet compiled or executed; compilation and runtime qualification are
 assigned to CI per the user's preference. All failures must be retained/fixed
 before this lane or the progression foundation is reported as qualified.
+
+
+Follow-up: the new native server class compiled successfully during necessary
+focused fire-fixture diagnosis (see ../fire-generation-readiness). The three
+actual disk/rejoin/death processes remain unexecuted pending hosted CI.

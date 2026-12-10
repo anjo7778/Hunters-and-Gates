@@ -1,0 +1,151 @@
+"""Sans-only ordinary native save/adopt/reopen/death and paid-source proof.
+Never selects a user save, earns a trial, or runs city/transport fixtures.
+"""
+from pathlib import Path
+import argparse,hashlib,json,os,re,shutil,subprocess,time,uuid
+import world_backup
+
+ROOT=Path(__file__).resolve().parents[1]
+STAGES=('seed','adopted','reopened')
+
+def require(value,reason):
+    if not value:raise ValueError(reason)
+
+def digest(path):
+    require(path.is_file() and not path.is_symlink(),'Missing or linked evidence '+str(path))
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+def read_json(path):
+    require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=16*1024*1024,'Bounded original JSON required '+str(path))
+    return json.loads(path.read_text(encoding='utf-8'))
+
+def write(path,data):
+    path.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
+
+def git(*args):
+    env=os.environ.copy()
+    for key in ('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE'):env.pop(key,None)
+    return subprocess.check_output(['git',*args],cwd=ROOT,env=env)
+
+def exact_source(source):
+    require(re.fullmatch('[0-9a-f]{40}',source) and git('rev-parse','HEAD').decode().strip()==source,'Exact immutable committed Sans source required')
+    require(not git('diff','--name-only') and not git('diff','--cached','--name-only'),'Tracked source changed during native qualification')
+
+def verify_manifest(path,source):
+    exact_source(source);m=read_json(path)
+    require(m['schema']==1 and 'no-cities-no-transport' in m['runtime_profile'],'Sans-only prepared profile required')
+    require(len(m['source_files'])>100 and len(m['compiled_files'])>100,'Full prepared source/bytecode inventory required')
+    for field in ('source_files','compiled_files'):
+        for name,expected in m[field].items():
+            relative=Path(name);require(not relative.is_absolute() and '..' not in relative.parts,'Invalid native manifest path')
+            require(digest(ROOT/relative)==expected,'Changed native manifest input '+name)
+            if field=='source_files':
+                require(hashlib.sha256(git('show',source+':'+name)).hexdigest()==expected,'Prepared source differs from its exact Git blob '+name)
+    for name,expected in m['launch']['argument_files_sha256'].items():require(digest(ROOT/name)==expected,'Changed ModDev launch arguments')
+    for mod in m['runtime_mods']:require(digest(ROOT/'addon/.runtime-libs'/mod['name'])==mod['sha256'],'Changed pinned native runtime')
+    require(any(name.endswith('/NativeSansRangedJourneyServer.class') for name in m['compiled_files']),'Actual Sans native server was not compiled')
+    return m
+
+def tree_hashes(world):
+    result={}
+    for path in sorted(world.rglob('*')):
+        require(not path.is_symlink(),'Linked native world input')
+        if path.is_file() and path.name!='session.lock':result[path.relative_to(world).as_posix()]=digest(path)
+    return result
+
+def reserve(directory):
+    require(shutil.disk_usage(directory).free>=4*1024**3,'Unchanged 4GiB native disk reserve required')
+
+def native_adopt(kind,world,backup,java,launch,output):
+    helper,marker=(('com.huntersandgates.progression.SharedProgressionAdoption','HG_SHARED_PROGRESSION_ADOPTION ')
+                   if kind=='shared' else ('com.huntersandgates.families.sans.ranged.RangedKitAdoption','HG_SANS_RANGED_WORLD_ADOPTION '))
+    cp=output/(kind+'-offline-classpath.args')
+    cp.write_text('-classpath\n"'+os.pathsep.join(launch['offline_classpath']).replace('\\','/')+'"\n',encoding='utf-8')
+    def invoke(apply):
+        command=[str(java),'@'+str(cp),helper,'--world',str(world)]
+        if apply:command+=['--backup',str(backup),'--apply']
+        result=subprocess.run(command,cwd=ROOT/'addon',capture_output=True,text=True,timeout=120)
+        (output/(kind+('-apply.log' if apply else '-preflight.log'))).write_text(result.stdout+result.stderr,encoding='utf-8')
+        require(result.returncode==0,'Original offline '+kind+' adoption helper failed')
+        rows=[line[len(marker):] for line in result.stdout.splitlines() if line.startswith(marker)]
+        require(len(rows)==1,'Exactly one original native adoption receipt required');return json.loads(rows[0])
+    require(invoke(False).get('status')=='PREFLIGHT_ONLY','Fresh native adoption preflight required')
+    reserve(output);world_backup.create(world,backup);world_backup.verify(backup)
+    before=tree_hashes(world);receipt=invoke(True);after=tree_hashes(world)
+    require(receipt.get('status')=='ADOPTED_FOR_NEXT_START','Original offline metadata adoption did not commit')
+    policy='data/huntersgates_world_powers.dat'
+    require(before.keys()==after.keys() and before[policy]!=after[policy]
+            and all(before[name]==after[name] for name in before if name!=policy),'Offline adoption changed an original player, region or other world file')
+    write(output/(kind+'-adoption.json'),{'native_receipt':receipt,'before':before,'after':after})
+
+def verify_results(output,host):
+    rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
+    require(host['status']=='passed' and len(host['processes'])==3,'All three native processes must complete')
+    identities=set();archive=None;learned=None
+    for stage,row,process in zip(STAGES,rows,host['processes']):
+        require(row['schema']==1 and row['status']=='passed' and row['stage']==stage and row['source']==host['source'] and row['run']==host['run'],'Wrong or failed native process evidence')
+        require(process['stage']==stage and row['pid']==process['pid'] and process['exit_code']==0 and not process['timed_out'],'Host/native process identities or exit outcomes disagree')
+        identity=(row['pid'],row['process_started']);require(identity not in identities,'Must use distinct native JVMs');identities.add(identity)
+        require(row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'] and str(uuid.UUID(row['owner']))==row['owner'],'Native world and original owner must persist')
+        if learned is None:learned=row['learned']
+        require(row['learned']==learned,'Original native learned list changed across save/adoption/reopen')
+        player=output/'player-files'/stage/(row['owner']+'.dat');require(digest(player)==process['native_player_sha256'],'Retained original native player file changed')
+        if stage!='seed':
+            require(row['initial_ready_tick']>0 and row['paid_native_mana']>0 and row['paid_native_debit']==row['paid_native_mana']
+                    and row['native_cooldown_at_commit']>0 and row['paid_damage_facts']>0 and row['actual_health_lost']>0
+                    and row['earliest_damage_after_native_ticks']>=8,'Missing native custody/payment/charge/damage proof')
+            if archive is None:archive=row['archive_sha256']
+            require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
+        if stage=='reopened':require(row['replacement_ready_tick']>row['initial_ready_tick'],'Actual native death/new-body custody proof required')
+    require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==archive,'Original historical archive bytes must match native saved proof')
+    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,
+            'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);args=parser.parse_args()
+    exact_source(args.source);output=ROOT/'addon/build/sans-ranged-journey';output.mkdir(parents=True,exist_ok=False)
+    host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[]};failure=None
+    try:
+        reserve(output)
+        gradle=['./gradlew' if os.name!='nt' else 'gradlew.bat','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',':prepareSansRangedJourneyEnvironment']
+        with (output/'prepare.log').open('wb') as log:subprocess.run(gradle,cwd=ROOT/'addon',stdout=log,stderr=subprocess.STDOUT,check=True,timeout=900)
+        prepared=ROOT/'addon/build/sans-ranged-prepared/prepared-source.json';manifest=verify_manifest(prepared,args.source);launch=manifest['launch'];shutil.copy2(prepared,output/'prepared-source.json')
+        require('forgeserverdev' in Path(launch['program_file']).read_text() and 'neoforge.gameTestServer' not in Path(launch['vm_file']).read_text(),'Ordinary dedicated Main required')
+        java=Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name=='nt' else 'java');require(java.is_file(),'Pinned Java required')
+        (output/'sans-ranged-journey.marker').write_text(host['run']+'\n',encoding='ascii')
+        (output/'eula.txt').write_text('eula=true\n',encoding='ascii')
+        (output/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\nlevel-name=native-world\nlevel-seed=606\nlevel-type=minecraft:flat\ngenerate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\nspawn-monsters=false\nspawn-animals=true\nspawn-npcs=true\n',encoding='ascii')
+        for name,expected in read_json(ROOT/'pack.lock.json')['overrides'].items():
+            relative=Path(name);require(name.startswith('overrides/') and '..' not in relative.parts and digest(ROOT/relative)==expected,'Changed original pack override')
+            target=output/Path(*relative.parts[1:]);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,target)
+        cp=output/'classpath.args';cp.write_text('-classpath\n"'+os.pathsep.join(launch['classpath']).replace('\\','/')+'"\n',encoding='utf-8')
+        for stage in STAGES:
+            verify_manifest(prepared,args.source);reserve(output)
+            if stage=='adopted':
+                native_adopt('shared',output/'native-world',output/'shared-backup',java,launch,output)
+                native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
+            command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
+                     '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
+                     '-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     launch['main_class'],'@'+launch['program_file']]
+            env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
+            began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)
+            with (output/(stage+'-console.log')).open('wb') as stream:
+                process=subprocess.Popen(command,cwd=output,env=env,stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT);row['pid']=process.pid
+                try:row['exit_code']=process.wait(timeout=300)
+                except BaseException as error:
+                    row['timed_out']=isinstance(error,subprocess.TimeoutExpired)
+                    if process.poll() is None:process.kill()
+                    row['exit_code']=process.wait(timeout=30);raise
+                finally:row['wall_seconds']=time.monotonic()-began
+            row['log_sha256']=digest(output/(stage+'-console.log'));require(row['exit_code']==0,'Native Sans process failed '+stage)
+            result=read_json(output/(stage+'-result.json'));require(result['status']=='passed','Actual native Sans assertions failed '+stage)
+            native=output/'native-world/playerdata'/(result['owner']+'.dat');retained=output/'player-files'/stage/native.name;retained.parent.mkdir(parents=True);shutil.copy2(native,retained);row['native_player_sha256']=digest(native)
+            write(output/'host-result.json',host)
+        host['status']='passed';write(output/'qualification.json',verify_results(output,host))
+    except BaseException as error:
+        failure=error;host.update(status='failed',failure=str(error))
+    finally:write(output/'host-result.json',host);print('Sans native evidence: '+str(output),flush=True)
+    if failure:raise failure
+
+if __name__=='__main__':main()

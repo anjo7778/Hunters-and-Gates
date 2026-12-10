@@ -16,7 +16,7 @@ def main():
         assert len(required)>=27,'The reviewed native component set must remain present'
     command=['./gradlew' if os.name!='nt' else 'gradlew.bat','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true']
     if args.mode=='native':command+=['-PgameTestFilter=^(?:'+'|'.join(sorted(required))+')$',':runGameTestServer']
-    else:command+=[':test','--tests','com.huntersandgates.families.sans.ranged.*',
+    else:command+=[':test','--tests','com.huntersandgates.families.sans.*',
                    '--tests','com.huntersandgates.families.sans.client.music.*',
                    '--tests','com.huntersandgates.policy.Ranged*',
                    '--tests','com.huntersandgates.monarch.input.*','--tests','*SansEye*']

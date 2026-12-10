@@ -59,3 +59,20 @@ XML/logs and ZIPs are retained externally. Native artifact16434890265 SHA256
 2a36962191f0949d282515553d67aea8b555a64e53147140307401e074e99129.
 The new native denial control checks that caller-created geometry cannot mint
 funding, effects or payment. API compilation alone does not prove it passes.
+
+
+A separate Sans-only ordinary Main runner is prepared for three real JVMs:
+legacy seed, offline-adopted actor, same-world reopen plus native death/respawn.
+The original workshop/full geographic guards are unchanged. This runner uses
+the pinned player profile without city/transport, complete verified offline
+backups and the original native adoption helpers. It compares all original
+world files around each adoption, requires actual native saved journal custody,
+then checks original MP debit/cooldown, charge, native damage facts, source exit
+and replacement-body revalidation. It retains the complete disposable world,
+backups, native player files, logs, source/bytecode manifest and failed outcomes.
+Eleven synthetic negative evidence controls passed locally; those are not a
+native journey result. The prepared Java fixture passed pinned API compilation.
+The three-process runner has not yet executed successfully. CI now retains this
+separate journey evidence and runs all Sans JVM tests, including legacy rules.
+All actual earned trials, native Job Change and remaining mechanics/UI/audio/
+render/performance acceptance remain required before completion/activation.

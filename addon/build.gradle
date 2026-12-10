@@ -2120,3 +2120,58 @@ tasks.named('runProgressionAdoptionGameTest').configure {
         prepareCurrencyEnvironment(directory)
     }
 }
+
+
+// Separate Sans-only ordinary Main environment. The original workshop profile
+// and its full city/transport guard stay unchanged and are never run here.
+tasks.register('prepareSansRangedJourneyEnvironment') {
+    group = 'verification'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes'),
+              tasks.named('prepareWorkshopRestartRun')
+    doLast {
+        if (!fullPackRuntime || cityRuntime || transportRuntime || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Sans journey requires the pinned player profile without cities/transport/candidates.')
+        def directory = layout.buildDirectory.dir('sans-ranged-prepared').get().asFile
+        if (directory.exists()) throw new GradleException('Preserve the original Sans prepared source; use a fresh CI checkout.')
+        directory.mkdirs()
+        def root = projectDir.parentFile.toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String,String>()
+            inputs.findAll { it.isFile() }.each { input ->
+                def path = input.toPath().toAbsolutePath().normalize()
+                if (!path.startsWith(root)) throw new GradleException('Sans source input escaped repository.')
+                result[root.relativize(path).toString().replace(File.separatorChar,'/' as char)] = MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            result
+        }
+        def sources = new LinkedHashSet<File>()
+        sources.addAll(sourceSets.main.allSource.files);sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'),file('dependencies.lock.json'),file('../pack.lock.json'),
+                       file('../tools/run_sans_native_journey.py'),file('../tools/world_backup.py'),file('../tests/test_sans_native_journey.py'),
+                       file('../.github/workflows/sans-ranged-components.yml')])
+        def compiled = new LinkedHashSet<File>()
+        [sourceSets.main.output,sourceSets.gameTest.output].each { output ->
+            output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
+        }
+        def nativeRun = tasks.named('runWorkshopRestart').get()
+        def runClasspath = new LinkedHashSet<File>(nativeRun.classpath.files);runClasspath.addAll(nativeRun.classpathProvider.files)
+        def providerArguments = nativeRun.jvmArgumentProviders.collectMany { provider -> provider.asArguments().toList() }
+        def modFolders = providerArguments.findAll { it.startsWith('-Dfml.modFolders=') }
+        if (modFolders.size()!=1 || runClasspath.isEmpty()) throw new GradleException('One native run classpath and mod-folder authority required.')
+        def nativeVm=layout.buildDirectory.file('moddev/workshopRestartRunVmArgs.txt').get().asFile
+        def nativeProgram=layout.buildDirectory.file('moddev/workshopRestartRunProgramArgs.txt').get().asFile
+        def launch=[main_class:nativeRun.mainClass.get(),classpath:runClasspath.collect { it.absolutePath },
+                    jvm_provider_arguments:providerArguments,mod_classes:modFolders.first().substring('-Dfml.modFolders='.length()),
+                    vm_file:nativeVm.absolutePath,program_file:nativeProgram.absolutePath,
+                    offline_classpath:sourceSets.main.runtimeClasspath.files.collect { it.absolutePath },
+                    argument_files_sha256:hashes([nativeVm,nativeProgram])]
+        def natives=runtimeMods.collect { mod ->
+            def path=file(".runtime-libs/${mod.filename}")
+            if (!path.isFile() || MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString()!=mod.sha256)
+                throw new GradleException("Changed pinned Sans dependency: ${mod.filename}")
+            [name:mod.filename,sha256:mod.sha256]
+        }
+        new File(directory,'prepared-source.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
+                [schema:1,runtime_profile:gameTestProfile,runtime_mods:natives,source_files:hashes(sources),compiled_files:hashes(compiled),launch:launch]))+'\n'
+    }
+}

@@ -1,0 +1,51 @@
+"""Synthetic verifier controls only; these never create native qualification."""
+from pathlib import Path
+from copy import deepcopy
+import hashlib,importlib.util,json,sys,tempfile,unittest
+
+TOOLS=Path(__file__).resolve().parents[1]/'tools'
+sys.path.insert(0,str(TOOLS))
+import run_sans_native_journey as gate
+
+class SansNativeJourneyEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        temporary=Path.cwd()/'work';temporary.mkdir(exist_ok=True)
+        self.temp=tempfile.TemporaryDirectory(dir=temporary);self.addCleanup(self.temp.cleanup);self.output=Path(self.temp.name).resolve()
+        self.owner='ce45d197-8531-4895-92ef-8155d541464b';self.source='a'*40
+        self.host={'status':'passed','source':self.source,'run':'a9681f73-1270-41e5-a4c6-af49234bf2da','processes':[]};self.rows={}
+        original=b'synthetic historical archive';archive=hashlib.sha256(original).hexdigest()
+        path=self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat');path.parent.mkdir(parents=True);path.write_bytes(original)
+        for i,stage in enumerate(gate.STAGES):
+            player=self.output/'player-files'/stage/(self.owner+'.dat');player.parent.mkdir(parents=True);player.write_bytes(('synthetic-player-'+stage).encode())
+            row={'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
+                 'pid':i+1,'process_started':f'2026-12-10T20:00:0{i}Z','world':str(self.output/'native-world'),'learned':'original-native-skill',
+                 'initial_ready_tick':12,'replacement_ready_tick':90,'archive_sha256':archive,'paid_native_mana':20,'paid_native_debit':20,
+                 'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8}
+            self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
+        self.save()
+    def save(self):
+        for stage,row in self.rows.items():gate.write(self.output/(stage+'-result.json'),row)
+    def rejected(self):
+        self.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_control_only(self):self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)
+    def test_failed_or_timed_out_native_process_cannot_pass(self):
+        self.host['processes'][1]['timed_out']=True;self.rejected()
+    def test_reordered_processes_cannot_pass(self):self.host['processes'].reverse();self.rejected()
+    def test_different_source_cannot_pass(self):self.rows['reopened']['source']='b'*40;self.rejected()
+    def test_same_jvm_cannot_be_called_a_restart(self):
+        for stage in gate.STAGES:self.rows[stage].update(pid=1,process_started='2026-12-10T20:00:00Z')
+        for p in self.host['processes']:p['pid']=1
+        self.rejected()
+    def test_ready_metadata_without_actual_new_body_proof_cannot_pass(self):
+        self.rows['reopened']['replacement_ready_tick']=self.rows['reopened']['initial_ready_tick'];self.rejected()
+    def test_unpaid_or_early_effect_cannot_pass(self):
+        self.rows['adopted']['earliest_damage_after_native_ticks']=7;self.rejected()
+    def test_debit_must_equal_the_native_receipt(self):self.rows['adopted']['paid_native_debit']=19;self.rejected()
+    def test_native_learned_history_cannot_change(self):self.rows['reopened']['learned']='substituted-native-skill';self.rejected()
+    def test_changed_native_player_file_cannot_pass(self):
+        (self.output/'player-files/reopened'/(self.owner+'.dat')).write_bytes(b'changed');self.rejected()
+    def test_changed_original_archive_cannot_pass(self):
+        (self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat')).write_bytes(b'changed');self.rejected()
+
+if __name__=='__main__':unittest.main()

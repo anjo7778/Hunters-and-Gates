@@ -1,0 +1,198 @@
+package com.huntersandgates.test;
+
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.families.sans.ranged.*;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.extensions.*;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.power.*;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.UnconfiguredPipelineHandler;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.common.IOUtilities;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import net.solocraft.api.*;
+import net.solocraft.api.hunter.HunterClassRegistry;
+import net.solocraft.api.skill.*;
+import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.util.CooldownManager;
+
+/** Ordinary native Main, actual disk and PlayerList bodies. Controlled seed
+ * proves custody/payment only; never an earned trial, boss or Authority grant. */
+@EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
+public final class NativeSansRangedJourneyServer {
+    private static Scenario active;
+    private NativeSansRangedJourneyServer(){}
+    private static void check(boolean condition,String reason){if(!condition)throw new AssertionError(reason);}
+    @SubscribeEvent public static void started(ServerStartedEvent e){
+        if(!Boolean.getBoolean("huntersgates.sansRangedJourney"))return;
+        try{active=new Scenario(e.getServer());}catch(Throwable t){fail(e.getServer(),t);}
+    }
+    @SubscribeEvent public static void tick(ServerTickEvent.Post e){
+        if(active==null||active.finished||active.server!=e.getServer())return;
+        try{active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+    }
+    private static void fail(MinecraftServer server,Throwable t){
+        t.printStackTrace();
+        try{
+            var report=active==null?new LinkedHashMap<String,Object>():active.report;
+            report.put("status","failed");report.put("failure",t.toString());
+            if(active!=null)report.put("pending_reason",active.player==null?"no player":RangedPlayerSessions.pendingReason(active.player.p));
+            Files.writeString(FMLPaths.GAMEDIR.get().resolve(System.getProperty("huntersgates.sansRangedJourneyStage","startup")+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+        }catch(Exception secondary){t.addSuppressed(secondary);}
+        if(active!=null)active.finished=true;server.halt(false);
+    }
+    private static SololevelingModVariables.PlayerVariables state(ServerPlayer p){return p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();}
+    private static PlayerDataStorage storage(MinecraftServer server)throws Exception{
+        var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playerIo");field.setAccessible(true);return (PlayerDataStorage)field.get(server.getPlayerList());
+    }
+    private static CompoundTag journal(ServerPlayer p){return p.saveWithoutId(new CompoundTag()).getCompound("neoforge:attachments").getCompound(RangedActorJournal.SERIALIZED_KEY);}
+    private static final class Player implements AutoCloseable {
+        ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;
+        Player(MinecraftServer server,UUID id){
+            var profile=new GameProfile(id,"HG_Sans_Disk");var initial=CommonListenerCookie.createInitial(profile,false);
+            cookie=new CommonListenerCookie(profile,0,initial.clientInformation(),false,ConnectionType.NEOFORGE);
+            p=new ServerPlayer(server,server.overworld(),profile,cookie.clientInformation());transport=new Connection(PacketFlow.SERVERBOUND);
+            channel=new EmbeddedChannel(new UnconfiguredPipelineHandler.Inbound(),transport);NetworkRegistry.configureMockConnection(transport);
+            p.connection=new ServerGamePacketListenerImpl(server,transport,p,cookie);survival();p.setPos(.5,-59,.5);
+        }
+        void survival(){p.setGameMode(GameType.SURVIVAL);p.getAbilities().instabuild=false;p.getAbilities().invulnerable=false;}
+        void join(){p.server.getPlayerList().placeNewPlayer(transport,p,cookie);joined=true;survival();acknowledge();}
+        void acknowledge(){
+            channel.runPendingTasks();channel.checkException();Object next;
+            while((next=channel.readOutbound())!=null){
+                if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+                if(next instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keep)p.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keep.getId()));
+            }
+        }
+        @Override public void close(){if(joined){p.server.getPlayerList().remove(p);joined=false;}p.discard();channel.finishAndReleaseAll();}
+    }
+    private static final class Scenario {
+        final MinecraftServer server;final Path directory,world;final String run,source,stage;final UUID owner;
+        final Map<String,Object> report=new LinkedHashMap<>();
+        Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
+        FamilyDamageObservations.Subscription damageWatch;
+        final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
+        final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
+        Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick;float originalHealth;double beforeMana;
+        String learned,archive;boolean pendingObserved,finished;
+        Scenario(MinecraftServer server)throws Exception{
+            this.server=server;directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
+            run=System.getProperty("huntersgates.sansRangedJourneyRun","");source=System.getProperty("huntersgates.sansRangedJourneySource","");stage=System.getProperty("huntersgates.sansRangedJourneyStage","");
+            check(UUID.fromString(run).toString().equals(run)&&source.matches("[0-9a-f]{40}")&&List.of("seed","adopted","reopened").contains(stage),"Exact native Sans run/source/stage required");
+            check(world.getParent().equals(directory)&&world.getFileName().toString().equals("native-world")&&Files.readString(directory.resolve("sans-ranged-journey.marker")).trim().equals(run),"Only this explicitly marked new disposable world is in scope");
+            check(!Boolean.getBoolean("huntersgates.workshopRestart")&&!Boolean.getBoolean("huntersgates.progressionJourney"),"Other native scenarios must remain inactive");
+            owner=UUID.nameUUIDFromBytes(("HG-Sans-disk-"+run).getBytes(StandardCharsets.UTF_8));
+            report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
+            report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
+            report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));
+            report.put("scope","controlled native Sans migration, original saved custody, paid Gaster and actual body/reopen proof; not an earned trial or complete redesign acceptance");
+            check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
+            server.overworld().getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
+            server.overworld().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true,server);
+            server.overworld().getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false,server);server.overworld().setDayTime(18000);
+        }
+        void custody(){
+            var p=player.p;var item=p.getInventory().getItem(0);var marker=item.get(DataComponents.CUSTOM_DATA);
+            check(item.is(Items.IRON_SWORD)&&item.getDamageValue()==37&&marker!=null&&marker.copyTag().getUUID("original").equals(owner),"Exact original native item custody must survive");
+            check(state(p).JOB==0&&state(p).SkillPoints==7&&state(p).HunterRank==0,"No native job, rank or skill points are granted by migration");
+            check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
+        }
+        void tick()throws Exception{
+            ticks++;check(ticks<600,"Bounded actual native Sans journey timed out");
+            if(ticks==1){
+                player=new Player(server,owner);var p=player.p;var file=world.resolve("playerdata").resolve(owner+".dat");
+                if(stage.equals("seed")){
+                    check(!Files.exists(file),"Never seed an existing actor");check(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Controlled native class fixture");PowerProfiles.assignForTest(p,PowerFamily.SANS);
+                    var s=state(p);s.Player=true;s.Level=10;s.prevLevel=10;s.Intelligence=100;s.Mana=1000;s.MP=800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
+                    HunterSkills.learn(p,PowerCatalog.get().abilities().get("gaster_blaster").name());
+                    var item=new ItemStack(Items.IRON_SWORD);item.setDamageValue(37);var marker=new CompoundTag();marker.putUUID("original",owner);item.set(DataComponents.CUSTOM_DATA,CustomData.of(marker));p.getInventory().setItem(0,item);
+                    CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
+                }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
+                learned=state(p).Plist;report.put("raw_loaded_mana",state(p).MP);report.put("raw_loaded_journal",journal(p).toString());
+                custody();player.join();player.p.setNoGravity(true);
+                if(stage.equals("seed"))learned=state(player.p).Plist;
+                if(stage.equals("seed")){
+                    check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");finish();return;
+                }
+                check(RangedPlayerSessions.ready(player.p).isEmpty(),"Saved metadata must not immediately grant fresh body readiness");pendingObserved=true;
+                check(!PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"Native Sans admission stays paused during original custody settlement");
+                double before=HunterMana.current(player.p);check(!HunterAbilityRegistry.cast(player.p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&HunterMana.current(player.p)==before,"A pending actor cannot execute or pay for old/new Sans");
+            }
+            player.acknowledge();
+            if(ready==null){
+                var found=RangedPlayerSessions.ready(player.p);
+                if(found.isEmpty())return;
+                ready=found.get();check(ready.current(player.p)&&pendingObserved,"Readiness is current physical-body proof after pending custody");custody();
+                var saved=journal(player.p);check(saved.getString("phase").equals("READY")&&saved.getLong("revision")>=1,"Original actor save journal must be ready");
+                String hash=saved.getString("archive_sha256");check(hash.matches("[0-9a-f]{64}"),"Historical archive digest required");
+                if(archive!=null)check(archive.equals(hash),"Death must reopen the same historical archive");archive=hash;readyAt=ticks;
+                report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
+                if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
+            }
+            if(castAt==0&&ticks>=readyAt+2&&AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")==0){cast();return;}
+            if(castAt>0&&ticks-castAt<8)check(target.getHealth()==originalHealth,"A paid skull must finish its charge before hitting");
+            if(castAt>0&&ticks-castAt>=40){
+                check(!facts.isEmpty()&&target.getHealth()<originalHealth,"The real paid native beam must produce attributable damage");
+                check(receipts.size()==1&&receipts.getFirst().paidAmount()>0&&beforeMana-HunterMana.current(player.p)==receipts.getFirst().paidAmount(),"Exactly one native debit must match its committed receipt");
+                check(facts.stream().allMatch(f->f.actor()==player.p&&f.originalTarget()==target&&f.nativeInvocation().equals(receipts.getFirst().eventId())&&f.entryManaPaid()==receipts.getFirst().paidAmount()),"Every damage fact must bind the actual paid invocation and original target");
+                check(FamilyConstructs.count(player.p)==0,"Finite paid group must release its original controller/capacity");
+                report.put("paid_native_mana",receipts.getFirst().paidAmount());report.put("paid_damage_facts",facts.size());report.put("actual_health_lost",originalHealth-target.getHealth());
+                report.put("paid_native_debit",beforeMana-HunterMana.current(player.p));
+                report.put("earliest_damage_after_native_ticks",facts.stream().mapToInt(f->f.nativeServerTick()-castServerTick).min().orElseThrow());
+                castWatch.close();damageWatch.close();target.discard();
+                if(stage.equals("adopted")){finish();return;}
+                priorBodyReady=ready;ready=null;var old=player.p;
+                old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Actual native death is required");
+                player.p=server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);player.survival();player.acknowledge();
+                check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
+                respawnAt=ticks;castAt=0;
+            }
+        }
+        void cast(){
+            var p=player.p;custody();
+            for(int x=-4;x<=4;x++)for(int z=-2;z<=16;z++)server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
+            p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
+            target=new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(true);target.setNoGravity(true);
+            target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();
+            castWatch=NativeCastCommits.observe(p,100,receipts::add).orElseThrow();damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,facts::add).orElseThrow();
+            beforeMana=HunterMana.current(p);
+            check(HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Actual native registry must admit the prepared paid ranged source");
+            var sources=server.overworld().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p));
+            check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"Exactly one original paid ranged controller must be active");
+            int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");check(cooldown>0,"Actual native root cooldown must commit");report.put("native_cooldown_at_commit",cooldown);
+            check(HunterMana.current(p)<beforeMana&&target.getHealth()==originalHealth,"Native debit precedes charging and damage");castAt=ticks;castServerTick=server.getTickCount();
+        }
+        void finish()throws Exception{
+            custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
+            report.put("status","passed");report.put("learned",learned);report.put("finished_tick",server.overworld().getGameTime());
+            Files.writeString(directory.resolve(stage+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");finished=true;server.halt(false);
+        }
+    }
+}

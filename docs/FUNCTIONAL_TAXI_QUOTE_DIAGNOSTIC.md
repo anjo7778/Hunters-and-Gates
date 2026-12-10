@@ -1,0 +1,9 @@
+# Actual cross-country taxi quote diagnostic
+
+The original full journey at source55055de3/run48547931481/job149156963907 fails after279checks/18frames at `record the actual border_taxi fare and wallet`. The real preceding paid bus completed. The quote reports `No verified operational service connects those entrances yet` before any taxi purchase. Artifact16424801111 is retained with SHA25627002d22e9f58827eaad454a42978ae791cb3433c20480f8309990864b572b04. This is an additional actual integration failure, not a timeout or a native-input pass.
+
+The selected geometry comes from the frozen graph without closure exclusions; the transport owner separately admits a current path against actual closures, reference and route budgets and service state. The old failure has no exact closure or selected-route receipt; no cause is inferred from that source distinction alone.
+
+Add only a bounded passive receipt immediately after the original quote, before its unchanged assertion. Record the selected geometry and reference count, current original closure intersections, relevant actual registered routes, actual transport options, original endpoints and native tick. No solver rerun, alternative selection, new chunk request, road write, ticket, payment, gameplay change or timeout extension is authorized by this diagnostic. Preserve the original assertion and route selection.
+
+Use the existing original bus-then-border-taxi diagnostic route, native runtime, seed24 and original native controls. The source-specific construction identity096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0 is already captured in the failed original full world; original endpoints, actual1743-block taxi route,14goldfare and real native movement assertions remain required. This component cannot grant complete journey, reopen or combined acceptance. The full339source gates continue unchanged, with all old failures preserved. No merge or release.

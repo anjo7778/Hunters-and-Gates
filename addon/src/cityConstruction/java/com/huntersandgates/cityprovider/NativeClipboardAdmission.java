@@ -36,9 +36,11 @@ public final class NativeClipboardAdmission {
     }
     public static void requireFootprint(ExternalConstructionMask mask,BoundingBox box,int minY,int maxY){
         Objects.requireNonNull(mask);Objects.requireNonNull(box);
+        // Native placement bounds are Minecraft bounds. Actual geographic admission
+        // remains the original mask/country owner, whose projection has its own stricter bound.
         if(box.getXSpan()<1||box.getXSpan()>512||box.getZSpan()<1||box.getZSpan()>512||box.getYSpan()<1||box.getYSpan()>384
-                ||box.minY()<minY||box.maxY()>=maxY||Math.abs((long)box.minX())>2_000_000||Math.abs((long)box.maxX())>2_000_000
-                ||Math.abs((long)box.minZ())>2_000_000||Math.abs((long)box.maxZ())>2_000_000)throw new IllegalStateException("Native building exceeds its complete admitted envelope");
+                ||box.minY()<minY||box.maxY()>=maxY||Math.abs((long)box.minX())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE||Math.abs((long)box.maxX())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE
+                ||Math.abs((long)box.minZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE||Math.abs((long)box.maxZ())>net.minecraft.world.level.Level.MAX_LEVEL_SIZE)throw new IllegalStateException("Native building exceeds its complete admitted envelope");
         for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)
             if(mask.blocksBuildings(x,z))throw new IllegalStateException("Complete native building footprint overlaps a road, rail, facility or unadmitted city chunk");
     }

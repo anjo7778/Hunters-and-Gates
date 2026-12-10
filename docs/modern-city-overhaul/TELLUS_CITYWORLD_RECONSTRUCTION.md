@@ -212,3 +212,12 @@ the original envelope. Compilation, required mixin linkage and native controls
 are pending. The separate full-world original building and elevated crossing
 proofs, procedural-building audit, saved-world reopening and startup gates remain
 required. This component cannot complete geographic acceptance by itself.
+
+The first installed structural native run passed two controls and failed the
+processor control because the native GameTest fixture is at roughly 12 million
+blocks, beyond the separate two-million-block geographic projection support. The
+raw native placement guard now uses Minecraft's own world coordinate bound; the
+original geographic mask, country bounds, admitted grades and projection limit
+remain mandatory and unchanged. The native control also explicitly loads the
+original Clipboard class so its required placement hook must link. Failed source
+d4067ef0, XML and logs are retained; corrected native verification is pending.

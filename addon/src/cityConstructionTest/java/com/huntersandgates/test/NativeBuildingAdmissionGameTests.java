@@ -24,6 +24,7 @@ public final class NativeBuildingAdmissionGameTests {
     };}
     @GameTest(template="empty",timeoutTicks=200)
     public static void geographicBuildingPreflightReadsActualNativePaletteAndRotation(GameTestHelper h){
+        h.assertTrue(me.daddychurchill.CityWorld.Clipboard.Clipboard.class.getName().equals("me.daddychurchill.CityWorld.Clipboard.Clipboard"),"The actual native clipboard class and its required placement mixin must link");
         var settings=new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90).setMirror(Mirror.LEFT_RIGHT)
                 .addProcessor(new RuleProcessor(List.of(new ProcessorRule(new BlockMatchTest(Blocks.STONE),AlwaysTrueTest.INSTANCE,Blocks.DIAMOND_BLOCK.defaultBlockState()))));
         var origin=h.absolutePos(new BlockPos(4,8,4));

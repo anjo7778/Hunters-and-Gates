@@ -59,6 +59,7 @@ GROWTH_NATIVE = (
     "constructioncaneharvestusesrealstockandretainsseedreserve",
     "constructionorekeepsfinitecellstoolsandhardwarereserves",
     "simultaneousdistrictdamageretainsbothoriginalcustodiesandpaysonlyactualrepair",
+    "paidshoplightingusesoriginalworkermaterialandunchangeddeed",
 )
 GROWTH_JOURNEY = (
     "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",
@@ -72,6 +73,10 @@ NATIVE_GROUPS = {
     "growth_journey": GROWTH_JOURNEY,
 }
 JVM_REQUIRED = {
+    "CityBuildingUpgradeStateTest": (
+        "plannedLightingKeepsRetailOpenAndSettlesExistingInvoiceOnlyOnce",
+        "changedDeedAndMalformedOrDuplicateUpgradeNeverAuthorizeNewSpend",
+    ),
     "MunicipalConstructionOrePolicyTest": (
         "constructionOreCannotExportHardwareInputs",
         "remainingToolUsesProtectExistingRecoveryWithoutGrantingOre",

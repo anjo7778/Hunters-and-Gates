@@ -103,6 +103,7 @@ public final class CityDevelopment {
         // force a chunk and never prevent another loaded city's progress.
         // The saved cursor resumes fair inspection after an ordinary reload.
         int start=Math.floorMod(state.developmentCursor,lots.size()),examined=0,visited=0;
+        boolean upgradeAdmitted=false;
         while(examined<lots.size()&&visited<PROJECT_VISITS){
             var target=lots.get((start+examined++)%lots.size());
             if(!loaded(level,target))continue;
@@ -112,6 +113,7 @@ public final class CityDevelopment {
                 CityHousingDemand.advance(level,state,plan,target,cycle);
             }
             advanceProject(level,state,cycle,plan,target,state.development(target.id()));
+            if(!upgradeAdmitted)upgradeAdmitted=CityBuildingUpgrade.admit(level,state,plan,target,cycle);
         }
         int next=(start+examined)%lots.size();
         if(state.developmentCursor!=next){state.developmentCursor=next;changed(level,state);}
@@ -824,6 +826,7 @@ public final class CityDevelopment {
             if(plan.repairSupplier(viewed.site()).filter(InfrastructurePlan.Facility::municipalConstructionWorkshop).isPresent())
                 rows.add("Further growth requires new paid demand or household savings, clear land beside a usable road, an available engineer and spare power and water.");
         }
+        rows.addAll(CityBuildingUpgrade.status(level,state,viewed));
         return List.copyOf(rows);
     }
     private static List<String> shopStatus(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility viewed){

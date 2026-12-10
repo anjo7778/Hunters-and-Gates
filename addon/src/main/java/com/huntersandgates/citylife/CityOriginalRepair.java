@@ -140,6 +140,7 @@ final class CityOriginalRepair {
             return new Target(facility,position,original,required,List.of(new Cell(position,required.replacement())));
         }
         if(job.funding==null||!commissioned(state,facility)||!inside(facility,position))return null;
+        if(job.upgradePolicy!=null)return CityBuildingUpgrade.target(level,state,facility,job,position,original);
         var expected=ModernFacilityTemplates.block(facility,position.getX(),position.getY(),position.getZ());
         if(expected==null||expected.isAir()||!DevelopmentBlueprint.matchesInstalled(original,expected)
                 ||!canonical(position,original).equals(position))return null;
@@ -192,7 +193,8 @@ final class CityOriginalRepair {
             CityPropertyRepairFunding.settle(state,job,false);return new Progress(1,0);
         }
         if(!authorized(level,state,job)){
-            CityPropertyRepairFunding.refundHeld(state,job);CityRepairCrew.release(level,state,job);return new Progress(1,0);
+            CityPropertyRepairFunding.refundHeld(state,job);CityRepairCrew.release(level,state,job);
+            CityBuildingUpgrade.retireIfEmpty(state,job);return new Progress(1,0);
         }
         var target=at(level,state,job);var check=inspect(level,target);
         if(check==Check.COMPLETE){
@@ -201,7 +203,10 @@ final class CityOriginalRepair {
             return new Progress(1,0);
         }
         if(check!=Check.READY){
-            if(check==Check.FOREIGN||check==Check.UNSAFE){CityPropertyRepairFunding.refundHeld(state,job);CityRepairCrew.release(level,state,job);}
+            if(check==Check.FOREIGN||check==Check.UNSAFE){
+                CityPropertyRepairFunding.refundHeld(state,job);CityRepairCrew.release(level,state,job);
+                CityBuildingUpgrade.retireIfEmpty(state,job);
+            }
             return new Progress(1,0);
         }
         int missing=(int)target.cells().stream().filter(c->level.getBlockState(c.position()).isAir()).count();

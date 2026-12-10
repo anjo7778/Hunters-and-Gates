@@ -203,7 +203,7 @@ public final class CityReconstruction {
             if(CityOriginalRepair.managed(job)){
                 int before=job.restored;var progress=CityOriginalRepair.advance(level,state,job,cycle,budget-inspected);
                 inspected+=progress.inspected();written+=progress.written();
-                if(job.restored>before||job.complete())CityHistoryRuntime.repair(level,state.property(job.facility),job,cycle);
+                if(job.upgradePolicy==null&&(job.restored>before||job.complete()))CityHistoryRuntime.repair(level,state.property(job.facility),job,cycle);
                 continue;
             }
             if(CityRepairProcurement.hasConstructionWork(state,job)){inspected++;continue;}

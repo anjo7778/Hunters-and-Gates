@@ -189,7 +189,7 @@ public final class CityLifeCodec {
             put(s.trainingSessions,reservation.actor(),reservation);
         }
         for(JsonElement raw:array(root,"repairs",256)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","funding","roadTarget","repairEscrow","repairPayment"),"id","facility","blocks","observedCycle","cursor","restored");
+            JsonObject row=object(raw);optionalFields(row,Set.of("repairWorker","repairCargo","work","supportIndex","paidAhead","bucketReturn","funding","roadTarget","repairEscrow","repairPayment","upgradePolicy"),"id","facility","blocks","observedCycle","cursor","restored");
             java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
             for(JsonElement value:array(row,"blocks",128)){
                 JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
@@ -209,6 +209,7 @@ public final class CityLifeCodec {
                 var road=object(row.get("roadTarget"));fields(road,"fingerprint","palette","country","city");
                 job.roadTarget=new RoadRepairTarget(text(road,"fingerprint",64,false),text(road,"palette",128,false),integer(road,"country",0,31),integer(road,"city",0,8));
             }
+            if(row.has("upgradePolicy"))job.upgradePolicy=text(row,"upgradePolicy",64,false);
             if(job.bucketReturn&&(job.work!=RepairWork.WATER_REFILL||!job.complete()))throw invalid();
             job.supportIndex=row.has("supportIndex")?integer(row,"supportIndex",-1,blocks.size()-1):-1;
             if(row.has("paidAhead"))for(var value:array(row,"paidAhead",128)){
@@ -403,6 +404,7 @@ public final class CityLifeCodec {
                     ||!MunicipalOrePolicy.validMask(entry.getValue())||!oreSites.add(source.country+":"+source.city))throw invalid();
         }
         Set<UUID> repairCrew=new HashSet<>();
+        Set<String> activeUpgrades=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             var property=s.property(job.facility);
             if(property==null||job.repairEscrow<0||job.repairEscrow>CityLifeState.MAX_MONEY
@@ -416,6 +418,8 @@ public final class CityLifeCodec {
             if(job.roadTarget!=null&&(!property.kind.equals("WORKSHOP")||s.business(property.id)==null
                     ||job.roadTarget.country()!=property.country||job.roadTarget.city()!=property.city
                     ||job.work!=RepairWork.RESTORE_BLOCK||job.bucketReturn||job.supportState()))throw invalid();
+            if(job.upgradePolicy!=null&&(!CityBuildingUpgrade.validSaved(s,job)
+                    ||!job.complete()&&!activeUpgrades.add(job.facility)))throw invalid();
             if(job.repairPayment!=null&&(job.repairEscrow==0||job.repairCargo!=null))throw invalid();
             if(job.repairEscrow>0){
                 var payment=job.repairPayment!=null?job.repairPayment:job.repairCargo;

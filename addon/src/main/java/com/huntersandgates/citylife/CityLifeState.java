@@ -320,6 +320,8 @@ public final class CityLifeState {
         boolean bucketReturn;
         RepairFunding funding;
         RoadRepairTarget roadTarget;
+        // Optional versioned improvement, not an original damaged cell.
+        String upgradePolicy;
         long repairEscrow;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){this(id,facility,blocks,cycle,RepairWork.RESTORE_BLOCK);}
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle,RepairWork work){
@@ -338,6 +340,7 @@ public final class CityLifeState {
         public boolean bucketReturn(){return bucketReturn;}
         public RepairFunding funding(){return funding;}
         public RoadRepairTarget roadTarget(){return roadTarget;}
+        public String upgradePolicy(){return upgradePolicy;}
         public long repairEscrow(){return repairEscrow;}
         public RepairWork work(){return work;}
         public int supportIndex(){return supportIndex;}
@@ -720,7 +723,7 @@ public final class CityLifeState {
         Property p=properties.get(facility);
         return p!=null&&p.owner.kind()==OwnerKind.PUBLIC&&p.renter==null
                 &&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
-                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete());
+                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete()&&job.upgradePolicy==null);
     }
     public Collection<Parcel> parcels(){return List.copyOf(parcels.values());}
     public Parcel parcel(UUID id){return parcels.get(id);}

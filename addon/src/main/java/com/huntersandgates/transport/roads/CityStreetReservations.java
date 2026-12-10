@@ -16,8 +16,6 @@ public final class CityStreetReservations {
             if(!adapter.fullInfrastructure(level))throw new IllegalStateException("Selected native city profile does not admit physical infrastructure");
             return ProviderStreetLayout.streets(cities,terrain);
         }
-        if(!com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.available())throw new IllegalStateException("Saved street provider is unavailable");
-        return LostCitiesStreetReservations.create(level.getSeed(),level.dimension().location().toString(),
-                com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.selectedProfile(level),cities,terrain,roads);
+        return com.huntersandgates.worldgen.CityStreetProviders.selected(level).localStreets(level.getSeed(),cities,terrain,roads);
     }
 }

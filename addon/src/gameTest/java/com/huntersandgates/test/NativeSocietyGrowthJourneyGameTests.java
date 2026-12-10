@@ -352,7 +352,7 @@ public final class NativeSocietyGrowthJourneyGameTests {
                 capacityHold.put("sales_before",before);capacityHold.put("sales_after",realizedSales());capacityHold.put("incremental_paid_sales",128L);capacityHold.put("required_watermark",project.observedSales()+128);
                 capacityHold.put("reservations_before",infrastructure.plan().growthReservations().size());capacityHold.put("growth_fingerprint_before",infrastructure.plan().growthFingerprint());useStarted=now;beginResident();rememberEconomy();
             }
-            observeResident();if(!residentArrived||now-useStarted<100)return;verifyCapacityHold();observedMoney=moneyBoundary();verifyEconomy();
+            observeResident();if(!residentArrived||now-useStarted<100||!verifyCapacityHold())return;observedMoney=moneyBoundary();verifyEconomy();
             passed=true;capture("automatic_annex_commissioned_used_and_capacity_held");close();helper.succeed();
         }
         private void observeReservation() throws ReflectiveOperationException {
@@ -436,7 +436,7 @@ public final class NativeSocietyGrowthJourneyGameTests {
             residentReceipt.put("walked",residentWalked);residentReceipt.put("largest_tick_step",residentLargest);residentReceipt.put("final_wallet",resident.gold());residentReceipt.put("people_after",state.civilians().size());
             residentReceipt.put("elapsed",ticket.elapsed());residentReceipt.put("duration",residentRoute.duration());
         }
-        private void verifyCapacityHold() throws ReflectiveOperationException {
+        private boolean verifyCapacityHold() throws ReflectiveOperationException {
             var current=infrastructure.plan();var power=MunicipalPowerService.reading(level.getServer(),target.id());var water=MunicipalWaterService.reading(level.getServer(),target.id());
             var land=secondLandObservation(current);boolean admissible=Boolean.TRUE.equals(land.get("admissible"));
             capacityHold.put("tick",level.getGameTime());capacityHold.put("held_ticks",level.getGameTime()-useStarted);
@@ -445,8 +445,11 @@ public final class NativeSocietyGrowthJourneyGameTests {
             capacityHold.put("water_status",water.status().name());capacityHold.put("water_available",water.available());
             capacityHold.put("water_capacity",water.capacity());capacityHold.put("water_allocated",water.allocated());
             capacityHold.put("land_admissible",admissible);capacityHold.put("final_land_observation",land);
-            helper.assertTrue(power.available()&&power.capacity()==6&&power.allocated()==6&&water.available()&&admissible,
-                    "The intact six-unit service is fully allocated while another actual supported original-road site remains admissible");
+            helper.assertTrue(power.available()&&power.capacity()==6&&power.allocated()==6&&water.available(),
+                    "The intact six-unit service remains fully allocated during every capacity observation");
+            helper.assertTrue(current.growthReservations().equals(List.of(fixture.proposal))&&state.development(secondProposal.facility().id())==null&&state.property(secondProposal.facility().id())==null
+                    &&current.growthFingerprint().equals(capacityHold.get("growth_fingerprint_before"))&&realizedSales()>=project.observedSales()+128,
+                    "Waiting for an unoccupied site cannot reserve land, create another project or property, or lose the actual paid demand");
             var check=CityDevelopment.class.getDeclaredMethod("spareUtilities",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,InfrastructurePlan.Facility.class);check.setAccessible(true);
             boolean spare=(Boolean)check.invoke(null,level,state,current.withGrowthReservation(secondProposal),secondProposal.facility());
             helper.assertTrue(!spare&&current.growthReservations().equals(List.of(fixture.proposal))&&state.development(secondProposal.facility().id())==null&&state.property(secondProposal.facility().id())==null
@@ -454,6 +457,25 @@ public final class NativeSocietyGrowthJourneyGameTests {
                     "Real subsequent paid demand cannot fund or reserve a seventh utility unit from the same six physical units");
             capacityHold.put("spare_utilities",spare);capacityHold.put("reservations_after",current.growthReservations().size());
             capacityHold.put("growth_fingerprint_after",current.growthFingerprint());capacityHold.put("next_project",false);capacityHold.put("next_property",false);
+            if(!admissible) {
+                helper.assertTrue(((Number)land.get("occupant_count")).intValue()>0
+                        &&Boolean.TRUE.equals(land.get("same_city_state"))&&Boolean.TRUE.equals(land.get("bound_infrastructure"))&&Boolean.TRUE.equals(land.get("same_road"))
+                        &&Boolean.TRUE.equals(land.get("geometry_available"))&&Boolean.TRUE.equals(land.get("source_public_ready"))&&Boolean.TRUE.equals(land.get("road_reached"))
+                        &&((Number)land.get("invalid_support_count")).intValue()==0&&((Number)land.get("invalid_cell_count")).intValue()==0
+                        &&((Number)land.get("road_cells_inside_footprint")).intValue()==0,
+                        "Only an observed native occupant may defer the unchanged capacity proof; all other original land conditions must remain intact");
+                // Wait for native occupancy to clear without changing any body. The existing
+                // per-step build and overall gameplay deadlines still apply.
+                capacityHold.putIfAbsent("occupancy_wait_started_tick",level.getGameTime());
+                capacityHold.putIfAbsent("first_occupied_land_observation",land);capacityHold.put("last_occupied_land_observation",land);
+                capacityHold.put("occupied_checks",((Number)capacityHold.getOrDefault("occupied_checks",0)).intValue()+1);
+                capacityHold.put("occupancy_wait_ticks",level.getGameTime()-((Number)capacityHold.get("occupancy_wait_started_tick")).longValue());return false;
+            }
+            if(capacityHold.containsKey("occupancy_wait_started_tick"))
+                capacityHold.put("occupancy_wait_ticks",level.getGameTime()-((Number)capacityHold.get("occupancy_wait_started_tick")).longValue());
+            helper.assertTrue(power.available()&&power.capacity()==6&&power.allocated()==6&&water.available()&&admissible,
+                    "The intact six-unit service is fully allocated while another actual supported original-road site remains admissible");
+            return true;
         }
         /** Bounded observations of the unchanged original admission checks.
          * No block, entity, chunk ticket, policy or scheduler state is changed. */

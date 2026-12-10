@@ -58,12 +58,31 @@ public final class NativeSocietyGrowthAdmissionGameTests {
                     &&f.level.getBlockEntity(obstacle)==chest&&chest.getItem(0).getCount()==3,
                     "An occupied site and its real inventory survive failed land admission without any reservation");
             chest.clearContent();f.level.setBlock(obstacle,Blocks.AIR.defaultBlockState(),18);
+            var lot=f.proposal.facility();var box=lot.footprint();
+            var volume=new net.minecraft.world.phys.AABB(box.minX(),lot.minimumY(),box.minZ(),box.maxX()+1,lot.maximumY()+1,box.maxZ()+1);
+            // This owned body is component setup, not evidence that a journey
+            // occupant was moved or removed to make its site available.
+            try(var occupant=TestHunters.unawakened(h)) {
+                occupant.player.setPos(box.minX()+4.5,lot.groundY(),box.maxZ()+1+occupant.player.getBbWidth()/2.0-.05);
+                f.level.addNewPlayer(occupant.player);
+                h.assertTrue(f.level.getEntity(occupant.player.getUUID())==occupant.player&&occupant.player.isAlive()
+                        &&!volume.contains(occupant.player.position())&&volume.intersects(occupant.player.getBoundingBox())
+                        &&f.level.getEntities((net.minecraft.world.entity.Entity)null,volume,
+                                entity->entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).contains(occupant.player),
+                        "The original native query observes the exact living control body whose center is outside but bounding box intersects the lot");
+                h.assertTrue(!InfrastructureGrowthPlanner.admissible(f.level,f.plan,f.proposal)
+                        &&InfrastructureServer.reserveLoaded(f.level,f.proposal).isEmpty()&&f.saved.plan().growthReservations().isEmpty()
+                        &&f.state.totalGold()==gold&&f.state.civilians().size()==people,
+                        "An actual living body holds the original land guard without reserving land or changing city money or population");
+            }
+            h.assertTrue(InfrastructureGrowthPlanner.admissible(f.level,f.plan,f.proposal),
+                    "Removing only the owned component body restores original land admissibility with the same geometry and road proof");
             var committed=InfrastructureServer.reserveLoaded(f.level,f.proposal);
             h.assertTrue(committed.filter(f.proposal::equals).isPresent()&&f.saved.plan().generationPlan().fingerprint().equals(f.plan.fingerprint())
                     &&f.saved.plan().growthReservations().equals(List.of(f.proposal))
                     &&f.state.totalGold()==gold&&f.state.civilians().size()==people&&f.state.property(f.proposal.facility().id())==null,
                     "The exact reservation adds only durable land identity; economy, population and property retain their original owners");
-            var lot=f.proposal.facility();var steps=DevelopmentBlueprint.steps(lot);
+            var steps=DevelopmentBlueprint.steps(lot);
             h.assertTrue(!f.saved.ready(lot.id())&&f.level.getBlockState(steps.getFirst().position()).isAir()
                     &&InfrastructureGeneration.developmentClear(f.level,lot,steps,0)
                     &&InfrastructureServer.reserveLoaded(f.level,f.proposal).isEmpty(),

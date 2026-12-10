@@ -822,3 +822,17 @@ server ticks advance to401and entity_ticking=false. Original failed archive,
 logs and observations remain retained; no architecture defect or fix is yet
 claimed. These older component results do not certify the current geographic
 full-world candidate. Full schema-four admission remains CLOSED.
+
+
+## Passive street-scene ticking observation
+
+The retainedc917present market-home failure has actorTicks46while the
+server reaches401ticks and entity_ticking=false. The original street test
+now also observes the actor's forced/scene-owned chunk and entity-loaded
+flags, plus its existing logged-in observer's identity, live level, position,
+ticks, spectator and dimension-transfer flags. These are reads only at the
+original trace cadence. No ticket, actor/body tick, observer motion, native
+teleport acknowledgement, AI, navigation, deadline, clock or gameplay state
+is changed. Original400-tick qualification and independent reader remain
+unchanged. Actual focused original-component execution is pending; this is
+not an architectural or fixture fix claim.

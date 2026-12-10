@@ -146,6 +146,22 @@ public final class CityProviderNativeProbe {
                     var current=walker.getNavigation().getPath();
                     var diagnostic=new java.util.LinkedHashMap<String,Object>(Map.of("tick",walkTicks,"issued_target",lastIssuedWalkTarget==null?"none":lastIssuedWalkTarget.toString(),"walk_cursor",walkCursor,"walk_leg",walkLeg,"position",walker.position().toString(),"on_ground",walker.onGround(),"velocity",walker.getDeltaMovement().toString(),"wanted_y",walker.getMoveControl().getWantedY(),"brain_goal",walker.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).map(value->value.getTarget().currentBlockPosition().toString()).orElse("none"),"path",current==null?"none":current.canReach()+" index="+current.getNextNodeIndex()+"/"+current.getNodeCount()+" target="+current.getTarget()+" end="+current.getEndNode()));
                     diagnostic.put("actor_ticks",walker.tickCount);diagnostic.put("entity_ticking",city.isPositionEntityTicking(walker.blockPosition()));
+                    // Passive scene lifecycle observations only: no loading, tickets,
+                    // observer movement, acknowledgement or actor driving here.
+                    diagnostic.put("actor_chunk",walker.chunkPosition().toString());
+                    diagnostic.put("actor_chunk_forced",city.getForcedChunks().contains(walker.chunkPosition().toLong()));
+                    diagnostic.put("actor_chunk_owned_by_scene",architectureTickets.contains(walker.chunkPosition()));
+                    diagnostic.put("actor_entities_loaded",city.areEntitiesLoaded(walker.chunkPosition().toLong()));
+                    if(architectureObserver!=null){
+                        var observer=architectureObserver.player;
+                        diagnostic.put("observer_online",server.getPlayerList().getPlayer(observer.getUUID())==observer);
+                        diagnostic.put("observer_alive",observer.isAlive());diagnostic.put("observer_ticks",observer.tickCount);
+                        diagnostic.put("observer_world",observer.level().dimension().location().toString());
+                        diagnostic.put("observer_position",observer.position().toString());
+                        diagnostic.put("observer_changing_dimension",observer.isChangingDimension());
+                        diagnostic.put("observer_spectator",observer.isSpectator());
+                        diagnostic.put("observer_same_level",observer.level()==city);
+                    }
                     diagnostic.put("health",walker.getHealth());diagnostic.put("hurt_time",walker.hurtTime);diagnostic.put("day_time",city.getDayTime());
                     diagnostic.put("activities",walker.getBrain().getActiveActivities().toString());
                     diagnostic.put("brain_path",walker.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.PATH).map(value->value.getTarget().toString()).orElse("none"));

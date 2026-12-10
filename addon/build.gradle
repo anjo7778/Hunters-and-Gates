@@ -1440,6 +1440,7 @@ tasks.withType(JavaCompile).configureEach {
 // local-variable debug tables so the complete addon and its corresponding
 // native staff sources fit the existing 20 MiB release limit.
 tasks.named('compileJava', JavaCompile) {
+    options.debug = true
     options.debugOptions.debugLevel = 'source,lines'
 }
 

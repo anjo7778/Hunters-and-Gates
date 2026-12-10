@@ -620,9 +620,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
         boolean observedMissingReturn,observedUncollectedCore,observedMissingCoreWaitingGeometry;
+        boolean observedCoreWaitingRejection,observedCoreWaitingSelection;
         int coreWaitingMoves,coreOutsidePlayerPickupChecks;
         final List<java.util.Map<String,Object>> postDiscoveryObservations=new ArrayList<>();
         final List<java.util.Map<String,Object>> originalCustodyObservations=new ArrayList<>();
+        final List<java.util.Map<String,Object>> coreWaitingObservations=new ArrayList<>();
         int omittedOriginalCustodyObservations;
 
         /** Only actual original-core events are retained, including collection
@@ -681,21 +683,20 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
          * unchanged four-block party-navigation steps; never move the item. */
         boolean keepPlayerOutsideCorePickup(ItemEntity drop)throws Exception{
             helper.assertTrue(!hunter.player.isPassenger(),"The original survival entrant waits on foot for native NPC core pickup");
-            var coreBounds=drop.getBoundingBox().inflate(.5,0,.5);
-            if(!hunter.player.getBoundingBox().inflate(1,.5,1).intersects(coreBounds)){
+            if(coreWaitingGeometry(hunter.player.position(),hunter.player.getBoundingBox())
+                    &&outsideHorizontalCorePickup(hunter.player.getBoundingBox(),drop)){
                 coreOutsidePlayerPickupChecks++;return true;
             }
+            if(!observedCoreWaitingRejection){observedCoreWaitingRejection=true;observeCoreWaiting("first_rejected_waiting_stance",drop);}
             var candidates=new ArrayList<Vec3>();double floor=Math.floor(drop.getY());
             for(double y:new double[]{hunter.player.getY(),floor-1,floor,floor+1,floor+2})for(var offset:List.of(
                     new Vec3(2.5,0,0),new Vec3(-2.5,0,0),new Vec3(0,0,2.5),new Vec3(0,0,-2.5),
                     new Vec3(2,0,2),new Vec3(-2,0,2),new Vec3(2,0,-2),new Vec3(-2,0,-2),
                     new Vec3(3.5,0,0),new Vec3(-3.5,0,0),new Vec3(0,0,3.5),new Vec3(0,0,-3.5))){
                 var position=new Vec3(drop.getX()+offset.x,y,drop.getZ()+offset.z);
-                var block=BlockPos.containing(position);
                 var box=hunter.player.getBoundingBox().move(position.subtract(hunter.player.position()));
-                if(position.distanceToSqr(hunter.player.position())>16||!lair.bounds().contains(block)||!dungeon.hasChunkAt(block)
-                        ||box.inflate(1,.5,1).intersects(coreBounds)||!dungeon.noCollision(hunter.player,box)
-                        ||!dungeon.getBlockCollisions(hunter.player,box.move(0,-.05,0)).iterator().hasNext())continue;
+                if(position.distanceToSqr(hunter.player.position())>16||!coreWaitingGeometry(position,box)
+                        ||!outsideHorizontalCorePickup(box,drop))continue;
                 candidates.add(position);
             }
             var position=candidates.stream().min(java.util.Comparator.comparingDouble(value->value.distanceToSqr(hunter.player.position()))).orElse(null);
@@ -704,12 +705,53 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 return false;
             }
             if(!moveWithinOriginalParty(position))return false;
-            helper.assertTrue(lair.bounds().contains(hunter.player.blockPosition())
-                    &&!hunter.player.getBoundingBox().inflate(1,.5,1).intersects(drop.getBoundingBox())
-                    &&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox())
-                    &&dungeon.getBlockCollisions(hunter.player,hunter.player.getBoundingBox().move(0,-.05,0)).iterator().hasNext(),
-                "The same original player waits on native room support outside the original core's actual pickup reach");
-            coreWaitingMoves++;coreOutsidePlayerPickupChecks++;return true;
+            helper.assertTrue(coreWaitingGeometry(hunter.player.position(),hunter.player.getBoundingBox())
+                    &&outsideHorizontalCorePickup(hunter.player.getBoundingBox(),drop),
+                "The same original player waits on loaded native room support horizontally outside the original core's pickup sweep");
+            coreWaitingMoves++;coreOutsidePlayerPickupChecks++;
+            if(!observedCoreWaitingSelection){observedCoreWaitingSelection=true;observeCoreWaiting("first_selected_waiting_stance",drop);}
+            return true;
+        }
+        boolean coreWaitingChunksLoaded(AABB box){
+            // Collision and support probes may inspect neighbouring block cells;
+            // admit only their already-loaded footprint, without requesting IO.
+            return dungeon.hasChunksAt(BlockPos.containing(box.minX-1,box.minY-1,box.minZ-1),
+                    BlockPos.containing(box.maxX+1,box.maxY+1,box.maxZ+1));
+        }
+        boolean coreWaitingGeometry(Vec3 position,AABB box){
+            return lair.bounds().contains(BlockPos.containing(position))&&coreWaitingChunksLoaded(box)
+                    &&dungeon.noCollision(hunter.player,box)
+                    &&dungeon.getBlockCollisions(hunter.player,box.move(0,-.05,0)).iterator().hasNext();
+        }
+        boolean outsideHorizontalCorePickup(AABB box,ItemEntity drop){
+            return horizontalCorePickupClear(box,hunter.player.getDeltaMovement(),drop.getBoundingBox(),drop.getDeltaMovement());
+        }
+        static boolean horizontalCorePickupClear(AABB box,Vec3 motion,AABB itemBounds,Vec3 itemMotion){
+            // ServerGamePacketListenerImpl restores the observed position after
+            // doTick; native movement and pickup happen at the transient pose.
+            // Vertical separation alone cannot establish a safe waiting stance.
+            var pickup=box.expandTowards(motion.x,0,motion.z).inflate(1,0,1);
+            var core=itemBounds.expandTowards(itemMotion.x,0,itemMotion.z).inflate(.5,0,.5);
+            return pickup.maxX<=core.minX||pickup.minX>=core.maxX||pickup.maxZ<=core.minZ||pickup.minZ>=core.maxZ;
+        }
+        void observeCoreWaiting(String trigger,ItemEntity drop){
+            try{
+                if(coreWaitingObservations.size()>=2)return;
+                var box=hunter.player.getBoundingBox();boolean loaded=coreWaitingChunksLoaded(box);
+                var row=new LinkedHashMap<String,Object>();row.put("trigger",trigger);
+                row.put("world_tick",home.getGameTime());row.put("elapsed_native_ticks",home.getGameTime()-stageTick);
+                row.put("player",hunter.player.getUUID());row.put("player_position",coordinates(hunter.player.position()));
+                row.put("player_velocity",coordinates(hunter.player.getDeltaMovement()));row.put("player_bounds",boxCoordinates(box));
+                row.put("original_core",drop.getUUID());row.put("core_position",coordinates(drop.position()));
+                row.put("core_velocity",coordinates(drop.getDeltaMovement()));row.put("core_bounds",boxCoordinates(drop.getBoundingBox()));
+                row.put("native_pickup_delay",drop.hasPickUpDelay());row.put("inside_original_lair",lair.bounds().contains(hunter.player.blockPosition()));
+                row.put("loaded_collision_footprint",loaded);row.put("no_collision",loaded&&dungeon.noCollision(hunter.player,box));
+                row.put("native_support",loaded&&dungeon.getBlockCollisions(hunter.player,box.move(0,-.05,0)).iterator().hasNext());
+                row.put("old_vertical_separation_accepted",!box.inflate(1,.5,1).intersects(drop.getBoundingBox().inflate(.5,0,.5)));
+                row.put("horizontal_sweep_clear",outsideHorizontalCorePickup(box,drop));row.put("waiting_moves",coreWaitingMoves);
+                coreWaitingObservations.add(row);writePostDiscoveryObservations();
+                LogUtils.getLogger().info("HG_NPC_CORE_WAITING_OBSERVATION {}",new GsonBuilder().create().toJson(row));
+            }catch(Exception failure){LogUtils.getLogger().error("Could not observe original core waiting geometry",failure);}
         }
         /** A controlled approach to the original delayed entity, never a direct
          * collection call. Preserve native distance/LOS/AI/ownership admission. */
@@ -802,7 +844,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     new GsonBuilder().setPrettyPrinting().create().toJson(java.util.Map.of(
                         "schema",1,"scope","OBSERVATION_ONLY_NO_ACCEPTANCE","observations",postDiscoveryObservations,
                         "original_item_event_limit",16,"helper_equipment_limit",8,
-                        "original_item_events",originalCustodyObservations,"omitted_original_item_events",omittedOriginalCustodyObservations))+"\n");
+                        "original_item_events",originalCustodyObservations,"omitted_original_item_events",omittedOriginalCustodyObservations,
+                        "core_waiting_observation_limit",2,"core_waiting_observations",coreWaitingObservations))+"\n");
             }catch(java.io.IOException failure){
                 LogUtils.getLogger().error("Could not retain original post-discovery observations",failure);
             }

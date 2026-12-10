@@ -179,7 +179,15 @@ public final class AppearanceGameTests {
             Vec3 departure=player.position().add(0,1,0);
             Vec3 expected=PowerCombat.shortcutDestination(player);
             helper.assertTrue(expected!=null,"Shortcut fixture has no valid destination");
-            helper.assertTrue(PowerCombat.shortcut(player),"Validated shortcut must succeed");
+            fixture.state().MP=net.solocraft.api.HunterMana.maximum(player);
+            double before=net.solocraft.api.HunterMana.current(player);
+            var ability=com.huntersandgates.power.PowerAbilities.byId("shortcut");
+            int cost=net.solocraft.api.HunterMana.cost(player,ability.cost());
+            net.solocraft.api.AbilityCooldowns.clear(player,"huntersgates","shortcut");
+            net.solocraft.api.skill.HunterAbilityRegistry.cast(player,ability.name());
+            helper.assertTrue(cost>0&&net.solocraft.api.HunterMana.current(player)==before-cost
+                            &&net.solocraft.api.AbilityCooldowns.isOnCooldown(player,"huntersgates","shortcut"),
+                    "Validated native shortcut must pay exactly once and commit its cooldown");
             var effects=helper.getLevel().getEntitiesOfClass(PowerEffectEntity.class,
                     player.getBoundingBox().inflate(16),e->e.ownedBy(player)&&e.style()==PowerEffectEntity.SHORTCUT);
             try {

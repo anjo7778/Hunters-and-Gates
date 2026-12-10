@@ -20,7 +20,8 @@ public final class ClassAdvancementsScreen extends Screen {
     private final Consumer<PowerPolicy> creationCommit;
     private PowerPolicy baseline,draft;
     private long revision=-1,request,started;
-    private boolean editable,pending;
+    private boolean editable,pending,conflict;
+    private String resultStatus="loading",chanceText;
     private String message="Loading current world rules...";
     private Button mode,apply,reload;
     private EditBox chance;
@@ -28,10 +29,14 @@ public final class ClassAdvancementsScreen extends Screen {
     public ClassAdvancementsScreen(Screen parent,PowerPolicy initial,Consumer<PowerPolicy> creationCommit){
         super(Component.literal("Class Advancements"));this.parent=parent;this.creationCommit=creationCommit;
         baseline=initial;draft=initial;editable=creationCommit!=null;
-        if(editable)message="Apply these rules to the new world.";
+        if(initial!=null)chanceText=Integer.toString(initial.monarchs().candidateChancePerMillion());
+        if(editable){message="Apply these rules to the new world.";resultStatus="draft";}
     }
 
     public boolean readyForEditing(){return editable&&!pending&&baseline!=null;}
+    public String resultStatus(){return resultStatus;}
+    public long revision(){return revision;}
+    public PowerPolicy draft(){return draft;}
 
     @Override protected void init(){
         int span=Math.min(460,width-32),left=(width-span)/2;
@@ -41,8 +46,13 @@ public final class ClassAdvancementsScreen extends Screen {
         }).bounds(left,47,span,20).build());
         chance=addRenderableWidget(new EditBox(font,left,91,span,20,Component.literal("NPC candidates per million")));
         chance.setMaxLength(7);chance.setFilter(s->s.matches("[0-9]{0,7}"));
-        chance.setResponder(s->refresh());
-        if(draft!=null)chance.setValue(Integer.toString(draft.monarchs().candidateChancePerMillion()));
+        if(chanceText!=null)chance.setValue(chanceText);
+        chance.setResponder(s->{
+            chanceText=s;
+            int value=chance();
+            if(draft!=null&&value>=0&&value<=1_000_000)draft=draft.withMonarchs(draft.monarchs().withCandidateChance(value));
+            refresh();
+        });
         int y=height-52;
         apply=addRenderableWidget(Button.builder(Component.literal(creationCommit!=null?"Use for this world":"Apply"),b->apply())
                 .bounds(left,y,(span-6)/2,20).build());
@@ -56,15 +66,22 @@ public final class ClassAdvancementsScreen extends Screen {
     private void load(){
         if(creationCommit!=null)return;
         request=REQUESTS.incrementAndGet();started=System.nanoTime();pending=true;editable=false;
-        message="Loading current world rules...";
+        message="Loading current world rules...";resultStatus="loading";
         PowerPolicyNetwork.setClientReceiver(this::received);
         PacketDistributor.sendToServer(new PowerPolicyNetwork.Read(request));refresh();
     }
 
     private void received(PowerPolicyNetwork.Reply reply){
         if(minecraft.screen!=this||reply.requestId()!=request)return;
-        pending=false;baseline=reply.policy();draft=baseline;revision=reply.revision();editable=reply.canEdit();
-        message=reply.message();chance.setValue(Integer.toString(draft.monarchs().candidateChancePerMillion()));refresh();
+        pending=false;editable=reply.canEdit();resultStatus=reply.status();message=reply.message();
+        if(resultStatus.equals("loaded")||resultStatus.equals("applied")){
+            baseline=reply.policy();draft=baseline;revision=reply.revision();conflict=false;
+            chanceText=Integer.toString(draft.monarchs().candidateChancePerMillion());chance.setValue(chanceText);
+        }else if(resultStatus.equals("conflict")){
+            conflict=true;
+            message="World rules changed. Your draft is kept; reload before applying.";
+        }
+        refresh();
     }
 
     private int chance(){
@@ -75,20 +92,20 @@ public final class ClassAdvancementsScreen extends Screen {
         if(mode==null||chance==null||apply==null)return;
         mode.setMessage(Component.literal(draft==null?"Loading...":"Monarch jobs: "+draft.monarchs().mode().label()));
         mode.active=editable&&!pending;chance.setEditable(editable&&!pending);
-        apply.active=editable&&!pending&&draft!=null&&chance()>=0&&chance()<=1_000_000;
+        apply.active=editable&&!pending&&!conflict&&draft!=null&&chance()>=0&&chance()<=1_000_000;
         reload.active=creationCommit==null&&!pending;
     }
 
     private void apply(){
         if(!apply.active)return;
         var next=draft.withMonarchs(draft.monarchs().withCandidateChance(chance()));
-        if(creationCommit!=null){creationCommit.accept(next);baseline=next;draft=next;message="Rules saved for this new world.";return;}
-        request=REQUESTS.incrementAndGet();started=System.nanoTime();pending=true;message="Applying world rules...";
+        if(creationCommit!=null){creationCommit.accept(next);baseline=next;draft=next;resultStatus="draft_applied";message="Rules saved for this new world.";return;}
+        request=REQUESTS.incrementAndGet();started=System.nanoTime();pending=true;resultStatus="applying";message="Applying world rules...";
         PacketDistributor.sendToServer(new PowerPolicyNetwork.Apply(request,revision,next));refresh();
     }
 
     @Override public void tick(){
-        if(pending&&System.nanoTime()-started>10_000_000_000L){pending=false;editable=false;message="No response. Reload the current world rules.";refresh();}
+        if(pending&&System.nanoTime()-started>10_000_000_000L){pending=false;editable=false;conflict=true;resultStatus="timeout";message="No response. Reload the current world rules.";refresh();}
     }
 
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){

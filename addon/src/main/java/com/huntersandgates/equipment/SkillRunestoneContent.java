@@ -202,7 +202,7 @@ public final class SkillRunestoneContent {
         new Definition(Family.CLEANSING_WAVE,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_cleansing_wave_god","skill_runestone_cleansing_wave_god","HG Cleansing Wave GOD",0,0,0,480,5,"technique_cleansing_wave_omega"),
         new Definition(Family.SHIELD_PULSE,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_shield_pulse_omega","skill_runestone_shield_pulse_omega","HG Shield Pulse OMEGA",100,0,0,320,3,"technique_mana_ward_x"),
         new Definition(Family.SHIELD_PULSE,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_shield_pulse_god","skill_runestone_shield_pulse_god","HG Shield Pulse GOD",160,0,1,440,5,"technique_shield_pulse_omega"),
-        new Definition(Family.STASIS_FIELD,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_stasis_field_omega","skill_runestone_stasis_field_omega","HG Stasis Field OMEGA",60,0,1,300,3,"technique_repulse_x"),
+        new Definition(Family.STASIS_FIELD,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_stasis_field_omega","skill_runestone_stasis_field_omega","HG Stasis Field OMEGA",60,0,1,300,3,"technique_mana_dart_x"),
         new Definition(Family.STASIS_FIELD,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_stasis_field_god","skill_runestone_stasis_field_god","HG Stasis Field GOD",100,0,2,420,5,"technique_stasis_field_omega")
     );
     private static final Map<String,Definition> BY_ID=DEFINITIONS.stream()

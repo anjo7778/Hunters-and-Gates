@@ -441,74 +441,20 @@ public final class RenderedClientSmoke {
             state.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, null);
             configureNativeEmergencyQuestFixture(state.getGameRules());
         });
-        if(Boolean.getBoolean("huntersgates.hunterClassesOnly")){
+        if(!SlrSystemRoutingProbe.requested()&&!MonarchAuraClientProbe.requested()){
             action("open native class creation tab",()->clickWidget("Hunters & Gates"));
             action("open read-only creation class browser",()->clickWidget(PowerSettingsClient.ENTRY_LABEL));
             waitFor("native creation class browser ready",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen s&&s.isCreationDraft());
             action("creation class browser keeps every widget on screen",this::verifyClassBrowserBounds);
             screenCapture("class_creation");
             action("open native class advancement creation controls",()->clickWidget("Class advancements"));
-            waitFor("class advancement creation draft is editable",()->mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen s&&s.readyForEditing());
-            action("save a rare class advancement creation rule through its native control",()->{
-                editWidget("NPC candidates per million").setValue("1001");clickWidget("Use for this world");clickWidget("Done");
+            waitFor("class advancement creation draft is editable",()->classAdvancementsScreen().readyForEditing());
+            action("save rare class advancement creation rules through native controls",()->{
+                editWidget("NPC candidates per million").setValue("1001");clickWidget("Use for this world");
+                check(classAdvancementsScreen().resultStatus().equals("draft_applied"),"Native class advancement creation controls did not apply");
+                createdPolicy=classAdvancementsScreen().draft();clickWidget("Done");
             });
-            action("return to native creation without assigning a class",()->clickWidget("Done"));
-        }
-        if (!SlrSystemRoutingProbe.requested() && !MonarchAuraClientProbe.requested()
-                &&!Boolean.getBoolean("huntersgates.hunterClassesOnly")) {
-        action("open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
-        action("open new world settings editor", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("new world settings use a local draft", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
-        action("choose owner initial family page", () -> clickWidget("Awakening odds"));
-        action("open first awakening choices", () -> clickWidget("Random family"));
-        action("choose owner initial rarity mode", () -> clickWidget("Choose rarity"));
-        action("open first awakening choices again", () -> clickWidget("Choose rarity"));
-        action("choose owner initial family mode", () -> clickWidget("Choose family"));
-        action("open searchable starting-power picker", () -> clickWidget("Sans"));
-        action("picker search preserves its native field and handles empty results", () -> {
-            var search = editWidget("Search choices");
-            var picker = mc.screen;
-            search.setValue("NoSuchPowerFamily123");
-            check(mc.screen == picker && editWidget("Search choices") == search,
-                    "Search rebuilt or replaced the native field");
-            check(widgets(mc.screen.children()).stream().noneMatch(widget -> widget.active && widget.visible
-                    && widget.getMessage().getString().equals("Saiyan")), "Unmatched choice remains active");
-            search.setValue("");
-            check(editWidget("Search choices") == search, "Clearing search replaced the input field");
-            clickWidget(">");
-            clickWidget("<");
-            check(mc.screen == picker && editWidget("Search choices") == search, "Paging rebuilt the picker");
-            for (String query : List.of("S", "Sa", "Sai", "Saiy", "Saiya", "Saiyan")) {
-                search.setValue(query);
-                check(editWidget("Search choices") == search, "Typing lost the native input field");
-            }
-        });
-        action("select different starting power directly", () -> clickWidget("Saiyan"));
-        action("confirm direct starting-power selection", () -> check(settingsScreen().draft().playerStart().familyId().equals("saiyan"),
-                "Searchable chooser did not bind the selected family"));
-        action("open starting-power picker to test cancel", () -> clickWidget("Saiyan"));
-        action("cancel starting-power picker", () -> clickWidget("Cancel"));
-        action("cancel preserves selected starting power", () -> check(settingsScreen().draft().playerStart().familyId().equals("saiyan"),
-                "Cancel changed the owner's first awakening"));
-        action("reopen starting-power picker for Sans", () -> clickWidget("Saiyan"));
-        action("filter starting-power choices to Sans", () -> editWidget("Search choices").setValue("Sans"));
-        action("select Sans directly", () -> clickWidget("Sans"));
-        action("verify owner initial Sans choice", () -> check(settingsScreen().draft().playerStart().mode() == PowerPolicy.StartMode.FAMILY
-                && settingsScreen().draft().playerStart().familyId().equals("sans"), "Creation editor did not retain the selected initial family"));
-        action("open creation NPC mastery page", () -> { clickWidget("NPC mastery"); settingsRuleList().setScrollAmount(0); });
-        waitFor("scroll creation world mastery into the native list viewport", () -> revealSettingsWidget("Balanced"));
-        action("open world mastery choices", () -> clickWidget("Balanced"));
-        action("select unrestricted draft mode", () -> clickWidget("Unrestricted"));
-        action("open world mastery choices again", () -> clickWidget("Unrestricted"));
-        action("select restricted draft mode", () -> clickWidget("Restricted"));
-        action("apply new world power draft", () -> {
-            clickWidget("Use for this world");
-            createdPolicy = settingsScreen().draft();
-            check(settingsScreen().resultStatus().equals("draft_applied")
-                    && createdPolicy.npcMastery().mode() == PowerPolicy.MasteryMode.RESTRICTED,
-                    "Native creation editor did not commit its local draft");
-        });
-        screenCapture("settings_creation");
+            if(!Boolean.getBoolean("huntersgates.hunterClassesOnly")){
         action("open country creation draft from world settings", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor("country creation uses native draft controls", () -> mc.screen instanceof CountryScreen screen && screen.isCreationDraft());
         action("edit country creation geometry through native fields", () -> {
@@ -523,8 +469,9 @@ public final class RenderedClientSmoke {
                     && createdCountries.equals(new CountryConfig(7, 2048, 2)), "Country geometry draft was not committed");
         });
         screenCapture("countries_creation");
-        action("return from countries to creation power settings", () -> clickWidget("Done"));
-        action("return to native world creation", () -> clickWidget("Done"));
+                action("return from countries to native class browser",()->clickWidget("Done"));
+            }
+            action("return to native creation without assigning a class",()->clickWidget("Done"));
         }
         action("create configured disposable world", () -> {
             creating = true;
@@ -1844,14 +1791,7 @@ public final class RenderedClientSmoke {
             if(role==com.huntersandgates.classes.HunterRole.FIGHTER){
                 action("open actual world class advancement rules",()->clickWidget("Class advancements"));
                 waitFor("class rules loaded through the native owner protocol",()->mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen s&&s.readyForEditing());
-                action("edit rare class candidacy through actual world controls",()->{
-                    for(var widget:widgets(mc.screen.children()))if(widget.visible)
-                        check(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=mc.screen.width
-                                        &&widget.getY()+widget.getHeight()<=mc.screen.height,"Class advancement widget leaves the native viewport");
-                    editWidget("NPC candidates per million").setValue("1002");clickWidget("Apply");
-                });
-                serverAwait("original policy owner commits class advancement settings",p->PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1002);
-                waitFor("class world settings receive their actual owner reply",()->mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen s&&s.readyForEditing());
+                classSettingsConcurrencyPlan(hunterClassEvidence);
                 action("return from class advancement settings",()->{hunterClassEvidence.put("advancement_world_rules_applied",true);clickWidget("Done");});
             }
             action("close class browser and native pause menu "+role,()->{clickWidget("Done");check(mc.screen instanceof PauseScreen,"Class browser lost its native parent");mc.screen.onClose();});
@@ -1885,6 +1825,67 @@ public final class RenderedClientSmoke {
             hunterClassEvidence.put("original_native_state_restored",true);
         });
         action("clean focused class component shutdown",this::disconnectTestWorld);
+    }
+
+    private com.huntersandgates.client.settings.ClassAdvancementsScreen classAdvancementsScreen(){
+        check(mc.screen instanceof com.huntersandgates.client.settings.ClassAdvancementsScreen,"Expected actual class advancement owner controls");
+        return (com.huntersandgates.client.settings.ClassAdvancementsScreen)mc.screen;
+    }
+
+    /** Actual packet conflict, local draft, reload and resize checks. No direct UI reply injection. */
+    private void classSettingsConcurrencyPlan(Map<String,Object> evidence){
+        final long[] revisions={-1,-1};
+        final PowerPolicy[] unsaved={null};
+        action("edit native class advancement local draft",()->{
+            for(var widget:widgets(mc.screen.children()))if(widget.visible)
+                check(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=mc.screen.width
+                                &&widget.getY()+widget.getHeight()<=mc.screen.height,"Class advancement widget leaves the native viewport");
+            editWidget("NPC candidates per million").setValue("1002");
+            unsaved[0]=classAdvancementsScreen().draft();revisions[0]=classAdvancementsScreen().revision();
+        });
+        serverAction("unapplied class advancement draft preserves server rules",p->check(PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1001,
+                "Local class rules changed the server before Apply"));
+        action("native class advancement draft survives desktop and normal resize",()->{
+            int scale=mc.options.guiScale().get();
+            for(int next:new int[]{1,2,scale}){
+                mc.options.guiScale().set(next);mc.resizeDisplay();
+                check(classAdvancementsScreen().draft().equals(unsaved[0])&&editWidget("NPC candidates per million").getValue().equals("1002"),
+                        "Native GUI resize lost the unsaved class advancement draft");
+            }
+            evidence.put("advancement_resize_preserved",true);
+        });
+        serverAction("prepare real concurrent class advancement revision",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);
+            var changed=snapshot.policy().withMonarchs(snapshot.policy().monarchs().withCandidateChance(1003));
+            var reply=PowerPolicyServer.update(p.server,snapshot.revision(),changed);
+            check(reply.status().equals("applied"),"Concurrent class rule update failed");revisions[1]=reply.snapshot().revision();
+        });
+        action("submit stale class advancement draft through actual owner packet",()->clickWidget("Apply"));
+        waitFor("class advancement conflict keeps the unsaved draft and base revision",()->{
+            var screen=classAdvancementsScreen();
+            if(!screen.readyForEditing()||!screen.resultStatus().equals("conflict"))return false;
+            check(screen.draft().equals(unsaved[0])&&screen.revision()==revisions[0]
+                            &&editWidget("NPC candidates per million").getValue().equals("1002"),
+                    "Conflict discarded the class advancement draft or silently advanced its base");
+            check(widgets(screen.children()).stream().anyMatch(w->w.getMessage().getString().equals("Apply")&&!w.active),
+                    "Conflicting class rules remain submittable before explicit reload");
+            evidence.put("advancement_stale_rejected",true);evidence.put("advancement_draft_preserved",true);return true;
+        });
+        serverAction("stale class advancement payload preserves concurrent server rules",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);
+            check(snapshot.revision()==revisions[1]&&snapshot.policy().monarchs().candidateChancePerMillion()==1003,
+                    "Stale class advancement packet overwrote current world rules");
+        });
+        action("explicitly reload current class advancement rules",()->clickWidget("Reload"));
+        waitFor("class advancement reload adopts current server revision",()->classAdvancementsScreen().readyForEditing()
+                &&classAdvancementsScreen().resultStatus().equals("loaded")&&classAdvancementsScreen().revision()==revisions[1]
+                &&classAdvancementsScreen().draft().monarchs().candidateChancePerMillion()==1003
+                &&editWidget("NPC candidates per million").getValue().equals("1003"));
+        action("apply reviewed class rules through native owner control",()->{editWidget("NPC candidates per million").setValue("1002");clickWidget("Apply");});
+        serverAwait("actual owner commits reviewed class advancement rules",p->PowerPolicyServer.policy(p.server).monarchs().candidateChancePerMillion()==1002);
+        waitFor("class advancement owner receives applied reply",()->classAdvancementsScreen().readyForEditing()
+                &&classAdvancementsScreen().resultStatus().equals("applied")&&classAdvancementsScreen().draft().monarchs().candidateChancePerMillion()==1002);
+        action("retain actual class rule reload observation",()->evidence.put("advancement_explicit_reload",true));
     }
 
     private void verifyClassBrowserBounds(){
@@ -3284,7 +3285,7 @@ public final class RenderedClientSmoke {
                     + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
             clickWidget(PowerSettingsClient.ENTRY_LABEL);
         });
-        waitFor(label + " shared settings loaded", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        waitFor(label + " native class browser loaded", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("open society through shared native settings", () -> clickWidget("Hunter society"));
         waitFor(label + " society receives public server snapshot", () -> societyReady(SocietyView.Page.OVERVIEW)
                 && societyScreen().snapshot().canEdit());
@@ -3472,202 +3473,36 @@ public final class RenderedClientSmoke {
     }
 
     private void settingsPlan() {
-        serverAction("creation power draft reaches the real server", p -> {
-            var snapshot = PowerPolicyServer.snapshot(p);
-            check(snapshot.policy().equals(createdPolicy) && snapshot.canEdit() && !snapshot.legacyUniqueBlocked(),
-                    "The exact creation draft was not initialized in its new world");
-            settingsEvidence.put("creation_handoff", true);
-            settingsEvidence.put("owner_authorized", true);
-            settingsEvidence.put("creation_mastery_mode", snapshot.policy().npcMastery().mode().name());
-            settingsEvidence.put("creation_start_family", snapshot.policy().playerStart().familyId());
+        serverAction("creation class draft reaches the real server",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);
+            check(snapshot.policy().equals(createdPolicy)&&snapshot.canEdit()&&!snapshot.legacyUniqueBlocked(),
+                    "The exact class advancement creation draft did not initialize its new world");
+            check(!NativeHunterAccess.isAwakened(p)&&!p.hasData(PowerProfiles.FAMILY),
+                    "Browsing the creation classes assigned an awakening or independent family");
+            settingsEvidence.put("creation_handoff",true);settingsEvidence.put("owner_authorized",true);
         });
-        action("open native pause menu for world settings", () -> mc.setScreen(new PauseScreen(true)));
-        action("open world settings through pause entry", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("world settings receive server snapshot", () -> mc.screen instanceof PowerSettingsScreen screen
-                && !screen.pending() && screen.resultStatus().equals("loaded") && screen.revision() >= 0);
-        screenCapture("settings_availability");
-        action("family search filters live settings without changing the policy", () -> {
-            var screen = settingsScreen();
-            var original = screen.draft();
-            int all = screen.visibleFamilyCount();
-            check(all > 0, "The redesigned catalogue has no visible family rows");
-            var search = editWidget("Find family or category");
-            search.setValue("no_such_power_family_abcdef");
-            check(screen.visibleFamilyCount() == 0 && screen.selectedFamily().isEmpty(), "Empty search retained a stale inspector selection");
-            search.setValue("Sans");
-            check(screen.visibleFamilyCount() == 1 && screen.selectedFamily().equals("sans"), "Search did not bind the Sans inspector");
-            search.setValue("");
-            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Search altered the draft or failed to restore the catalogue");
+        action("open native pause menu for class settings",()->mc.pauseGame(false));
+        waitFor("native pause menu ready for class settings",()->mc.screen instanceof PauseScreen);
+        action("open class settings through actual pause entry",()->clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("live native class browser ready",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
+        for(var role:com.huntersandgates.classes.HunterRole.values()){
+            action("browse class without acquiring it "+role,()->{clickWidget("View "+role.displayName());verifyClassBrowserBounds();});
+            screenCapture("settings_class_"+role.name().toLowerCase(java.util.Locale.ROOT));
+            serverAction("class card keeps the unawakened native owner "+role,p->check(!NativeHunterAccess.isAwakened(p)
+                    &&!p.hasData(PowerProfiles.FAMILY),"Class preview changed native awakening or granted a power family"));
+        }
+        action("open real class advancement owner controls",()->clickWidget("Class advancements"));
+        waitFor("class advancement owner snapshot loads",()->classAdvancementsScreen().readyForEditing());
+        classSettingsConcurrencyPlan(settingsEvidence);
+        serverAction("retain exact committed class world rules",p->{
+            var snapshot=PowerPolicyServer.snapshot(p);savedPolicy=snapshot.policy();savedPolicyRevision=snapshot.revision();
+            settingsEvidence.put("owner_packet_apply",true);settingsEvidence.put("applied_revision",savedPolicyRevision);
+            settingsEvidence.put("character_system","native_hunter_classes_v1");
         });
-        action("family category filter narrows the catalogue and preserves the draft", () -> {
-            var screen = settingsScreen();
-            var original = screen.draft();
-            int all = screen.visibleFamilyCount();
-            clickWidget("All categories");
-            clickWidget("Elemental");
-            check(mc.screen == screen && screen.visibleFamilyCount() > 0 && screen.visibleFamilyCount() < all,
-                    "Direct category selection failed to narrow the catalogue");
-            clickWidget("NPC mastery");
-            clickWidget("Power availability");
-            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Changing categories or pages mutated the settings draft");
-        });
-        PowerPolicy[] implementedDraft = {null};
-        String[] implementedAvailability = {null};
-        action("focus implemented Fire availability controls", () -> {
-            editWidget("Find family or category").setValue("Fire");
-            var screen = settingsScreen();
-            check(screen.selectedFamily().equals("fire") && screen.visibleFamilyCount() == 1,
-                    "The implemented Fire fixture did not select its exact native family row");
-            implementedDraft[0] = screen.draft();
-            implementedAvailability[0] = switch (screen.draft().family("fire").availability()) {
-                case SHARED -> "Shared";
-                case UNIQUE -> "Worldwide unique";
-                case PLAYER_EXCLUSIVE -> "Player exclusive";
-                case DISABLED -> "Disabled";
-            };
-        });
-        action("implemented power settings are editable", () -> {
-            var screen = settingsScreen();
-            // Compact layouts expose the same native choice menu in the row.
-            // Desktop layouts additionally own the inspector. Let the prior
-            // action render the filtered row before routing a real mouse click.
-            String label = (screen.hasDesktopInspector() ? "Access: " : "") + implementedAvailability[0];
-            check(widgets(screen.children()).stream().filter(Button.class::isInstance)
-                            .anyMatch(button -> button.active && button.visible && button.getMessage().getString().equals(label)),
-                    "Implemented Fire must expose its editable native availability control for the current layout");
-            clickWidget(label);
-            check(mc.screen != screen && mc.screen.getTitle().getString().equals("Fire • Availability"),
-                    "The implemented Fire control did not open its native availability choices");
-            var choices = widgets(mc.screen.children()).stream().filter(Button.class::isInstance)
-                    .filter(button -> button.active && button.visible).map(button -> button.getMessage().getString()).toList();
-            check(choices.containsAll(List.of("Shared", "Worldwide unique", "Player exclusive", "Disabled")),
-                    "Implemented Fire must retain all editable native availability choices");
-            settingsEvidence.put("implemented_control", screen.hasDesktopInspector() ? "desktop_inspector" : "family_row");
-        });
-        action("implemented Fire native choices preserve the local draft", () -> {
-            clickWidget(implementedAvailability[0]);
-            check(settingsScreen().selectedFamily().equals("fire") && settingsScreen().draft().equals(implementedDraft[0]),
-                    "Selecting the current Fire availability altered the local settings draft");
-            settingsEvidence.put("implemented_editable",true);
-        });
-        action("planned power settings remain locked", () -> {
-            var catalog = PowerCatalog.get();
-            var planned = catalog.families().values().stream().filter(family -> !family.enabled()).toList();
-            if (!planned.isEmpty()) {
-                editWidget("Find family or category").setValue(planned.getFirst().name());
-                var ruleList = mc.screen.children().stream().filter(AbstractSelectionList.class::isInstance).findFirst().orElseThrow();
-                var controls = widgets(((ContainerEventHandler) ruleList).children()).stream().filter(Button.class::isInstance).toList();
-                check(!controls.isEmpty() && controls.stream().noneMatch(control -> control.active),
-                        "A planned family must not expose active gameplay controls");
-            } else {
-                check(!catalog.families().isEmpty() && catalog.families().values().stream().allMatch(family ->
-                                catalog.abilities().values().stream().anyMatch(ability -> ability.family().equals(family.id()))),
-                        "Every implemented catalog family must have its real kit");
-            }
-            settingsEvidence.put("planned_locked", true);
-            settingsEvidence.put("catalog_family_count", catalog.families().size());
-            settingsEvidence.put("planned_family_count", planned.size());
-            settingsEvidence.put("planned_rows_checked", planned.isEmpty() ? 0 : 1);
-            editWidget("Find family or category").setValue("");
-        });
-        action("edit availability only in the local draft", () -> {
-            clickWidget("Player exclusive");
-            clickWidget("Disabled");
-            check(settingsScreen().draft().family("sans").availability() == PowerPolicy.Availability.DISABLED,
-                    "Availability control did not change the local draft");
-        });
-        serverAction("unapplied settings never change the server", p -> check(PowerPolicyServer.snapshot(p).policy().equals(createdPolicy),
-                "Local availability edits mutated the running server before Apply"));
-        action("reload discards an unapplied availability edit", () -> clickWidget("Reload current"));
-        waitFor("availability reload restores the server value", () -> !settingsScreen().pending()
-                && settingsScreen().draft().family("sans").availability() == PowerPolicy.Availability.PLAYER_EXCLUSIVE);
-        action("open awakening settings page", () -> clickWidget("Awakening odds"));
-        action("open individual family weight controls", () -> clickWidget("Rarity pools"));
-        action("edit a family awakening weight", () -> {
-            editWidget("Find family or category").setValue("Lightning");
-            editWidget("Lightning player weight").setValue("5");
-            settingsDraft = settingsScreen().draft();
-            settingsBaseRevision = settingsScreen().revision();
-            check(settingsDraft.family("lightning").playerWeight() == 5, "Weight field did not update its draft");
-        });
-        screenCapture("settings_awakening");
-        serverAction("prepare concurrent authoritative settings revision", p -> {
-            var current = PowerPolicyServer.snapshot(p);
-            var pools = new java.util.EnumMap<PowerPolicy.Rarity, Integer>(PowerPolicy.Rarity.class);
-            pools.putAll(current.policy().npcPools());
-            pools.put(PowerPolicy.Rarity.COMMON, pools.get(PowerPolicy.Rarity.COMMON) + 1);
-            var changed = new PowerPolicy(current.policy().families(), current.policy().playerPools(), pools,
-                    current.policy().npcMastery(), current.policy().playerStart());
-            var result = PowerPolicyServer.update(p.server, current.revision(), changed);
-            check(result.status().equals("applied"), "Concurrent fixture update was rejected");
-            settingsConflictRevision = result.snapshot().revision();
-        });
-        action("submit stale editor revision through actual payload", () -> clickWidget("Apply changes"));
-        waitFor("stale settings response preserves the unsaved draft", () -> {
-            var screen = settingsScreen();
-            if (screen.pending() || !screen.resultStatus().equals("conflict")) return false;
-            check(screen.revision() == settingsBaseRevision && screen.draft().equals(settingsDraft),
-                    "Conflict response overwrote the user's draft or silently advanced its base revision");
-            settingsEvidence.put("stale_rejected", true);
-            settingsEvidence.put("draft_preserved", true);
-            settingsEvidence.put("base_revision", settingsBaseRevision);
-            settingsEvidence.put("conflict_revision", settingsConflictRevision);
-            return true;
-        });
-        serverAction("stale payload cannot overwrite current world settings", p -> {
-            var snapshot = PowerPolicyServer.snapshot(p);
-            check(snapshot.revision() == settingsConflictRevision && snapshot.policy().family("lightning").playerWeight() == 4
-                    && snapshot.policy().npcPools().get(PowerPolicy.Rarity.COMMON) == createdPolicy.npcPools().get(PowerPolicy.Rarity.COMMON) + 1,
-                    "A stale payload changed the server's committed policy");
-        });
-        screenCapture("settings_conflict");
-        action("explicitly reload after settings conflict", () -> clickWidget("Reload current"));
-        waitFor("explicit settings reload adopts current revision", () -> !settingsScreen().pending()
-                && settingsScreen().resultStatus().equals("loaded") && settingsScreen().revision() == settingsConflictRevision
-                && settingsScreen().draft().family("lightning").playerWeight() == 4);
-        action("open in-game NPC mastery settings", () -> { clickWidget("NPC mastery"); settingsRuleList().setScrollAmount(0); });
-        waitFor("scroll live world mastery into the native list viewport", () -> revealSettingsWidget("Restricted"));
-        action("open live world mastery choices", () -> clickWidget("Restricted"));
-        action("choose balanced NPC mastery through native control", () -> clickWidget("Balanced"));
-        screenCapture("settings_mastery");
-        action("switch settings to desktop GUI scale without changing the draft", () -> {
-            var before = settingsScreen().draft();
-            mc.options.guiScale().set(1);
-            mc.resizeDisplay();
-            check(settingsScreen().hasDesktopInspector() && settingsScreen().usesDenseRows()
-                    && settingsScreen().draft().equals(before), "Desktop layout lost its inspector, compact rows or draft");
-        });
-        action("select Sans in the desktop inspector", () -> {
-            editWidget("Find family or category").setValue("Sans");
-            check(settingsScreen().selectedFamily().equals("sans"), "Desktop inspector is not bound to Sans");
-            editWidget("Find family or category").setValue("");
-        });
-        screenCapture("settings_mastery_wide");
-        action("restore ordinary GUI scale and preserve pending settings", () -> {
-            var before = settingsScreen().draft();
-            mc.options.guiScale().set(2);
-            mc.resizeDisplay();
-            check(settingsScreen().draft().equals(before), "GUI scaling changed the settings draft");
-        });
-        action("owner applies world settings through actual payload", () -> clickWidget("Apply changes"));
-        waitFor("owner settings apply is acknowledged", () -> !settingsScreen().pending()
-                && settingsScreen().resultStatus().equals("applied")
-                && settingsScreen().draft().npcMastery().mode() == PowerPolicy.MasteryMode.BALANCED);
-        serverAction("owner payload commits the displayed world settings", p -> {
-            var snapshot = PowerPolicyServer.snapshot(p);
-            check(snapshot.canEdit() && snapshot.policy().npcMastery().mode() == PowerPolicy.MasteryMode.BALANCED
-                    && snapshot.policy().npcPools().get(PowerPolicy.Rarity.COMMON) == createdPolicy.npcPools().get(PowerPolicy.Rarity.COMMON) + 1,
-                    "The owner's editor payload did not commit its exact draft");
-            savedPolicy = snapshot.policy();
-            savedPolicyRevision = snapshot.revision();
-            settingsEvidence.put("owner_packet_apply", true);
-            settingsEvidence.put("applied_revision", snapshot.revision());
-            settingsEvidence.put("applied_mastery_mode", snapshot.policy().npcMastery().mode().name());
-            settingsEvidence.put("pages", List.of("AVAILABILITY", "AWAKENING", "MASTERY"));
-        });
-        action("return from world settings to pause menu", () -> clickWidget("Done"));
-        action("resume from native pause menu", () -> clickWidget(Component.translatable("menu.returnToGame").getString()));
-        waitFor("world resumed after policy editor", () -> mc.screen == null);
+        action("return from advancement rules to class browser",()->clickWidget("Done"));
+        action("return from class browser to native pause",()->clickWidget("Done"));
+        action("resume native gameplay after class settings",()->mc.screen.onClose());
+        waitFor("world resumed after class settings",()->mc.screen==null);
     }
 
     private void countryPlan() {
@@ -3686,7 +3521,7 @@ public final class RenderedClientSmoke {
         });
         action("open pause menu for country records", () -> mc.setScreen(new PauseScreen(true)));
         action("open world settings for country records", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("power settings ready for country entry", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        waitFor("native class browser ready for country entry", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("open country records through native settings entry", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor("country records receive authenticated snapshot", () -> mc.screen instanceof CountryScreen screen
                 && !screen.pending() && screen.resultStatus().equals("loaded") && screen.snapshot().healthy());
@@ -3811,7 +3646,7 @@ public final class RenderedClientSmoke {
     private void registeredCountryPlan() {
         action("open pause menu for registered national ranking", () -> mc.setScreen(new PauseScreen(true)));
         action("open settings for registered national ranking", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("settings ready for registered country ranking", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        waitFor("native class browser ready for registered country ranking", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("open countries for registered national ranking", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor("country ranking snapshot arrives", () -> mc.screen instanceof CountryScreen screen && !screen.pending()
                 && screen.snapshot() != null && screen.snapshot().healthy());
@@ -4396,8 +4231,7 @@ public final class RenderedClientSmoke {
 
     private void controlReviewPlan(){
         action("open settings for native control review",()->ControlReviewProbe.begin(mc));
-        waitFor("control review settings receive native world snapshot",()->mc.screen instanceof PowerSettingsScreen screen
-                &&!screen.pending()&&screen.resultStatus().equals("loaded"));
+        waitFor("native class browser ready for control review",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen);
         action("enter control review through native settings button",()->ControlReviewProbe.enter(mc));
         action("keep native control editors usable with duplicate mod bindings",()->ControlReviewProbe.duplicateInventory(mc));
         action("show control review at desktop GUI scale",()->ControlReviewProbe.scale(mc,1));

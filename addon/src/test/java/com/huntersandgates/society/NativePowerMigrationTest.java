@@ -45,6 +45,11 @@ final class NativePowerMigrationTest {
         assertEquals("lightning", assigned.powers().familyId());
         assertEquals(9300L, assigned.powers().readyAt().get("gaster_blaster"));
         assertEquals(PowerMastery.BEGINNER, assigned.powers().earnedMastery());
+        assertTrue(assigned.powers().portfolio().families().isEmpty());
+        var observed=assigned.powers().observeMastery(85);
+        assertEquals(PowerMastery.MASTER,observed.earnedMastery());
+        assertEquals(assigned.powers().readyAt(),observed.readyAt());
+        assertTrue(observed.portfolio().families().isEmpty());
         assertThrows(IllegalStateException.class, () -> assigned.withFamily("sans"));
     }
 

@@ -12,6 +12,15 @@ ROLES = {
     'RANGER': 'sololeveling:ranger', 'HEALER': 'sololeveling:support_mage',
 }
 
+ADVANCEMENT_CONTROLS = ('advancement_stale_rejected', 'advancement_draft_preserved',
+                        'advancement_explicit_reload', 'advancement_resize_preserved')
+
+
+def verify_advancement_controls(proof):
+    if not isinstance(proof, dict) or any(proof.get(key) is not True for key in ADVANCEMENT_CONTROLS):
+        raise ValueError('Actual owner conflict, draft preservation, explicit reload and resize evidence is required')
+
+
 def verify(directory, source):
     directory = Path(directory)
     raw = (directory / 'result.json').read_bytes()
@@ -19,6 +28,7 @@ def verify(directory, source):
     if report.get('status') != 'passed' or report.get('verification_scope') != 'focused_hunter_classes' or report.get('source_commit') != source:
         raise ValueError('Expected a passed focused class result from the exact source')
     proof = report.get('native_hunter_classes', {})
+    verify_advancement_controls(proof)
     if set(proof.get('roles', {})) != set(ROLES):
         raise ValueError('Missing native class observation')
     for role, native in ROLES.items():

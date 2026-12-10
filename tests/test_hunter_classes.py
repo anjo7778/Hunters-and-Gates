@@ -6,9 +6,21 @@ import json
 
 from tools.verify_hunter_classes import EXPECTED, verify
 from tools.verify_hunter_class_rendered import verify as verify_rendered
+from tools.verify_hunter_class_rendered import ADVANCEMENT_CONTROLS, verify_advancement_controls
 
 
 class NativeClassReceiptTests(unittest.TestCase):
+    def test_class_owner_controls_require_all_real_observations(self):
+        proof={key:True for key in ADVANCEMENT_CONTROLS}
+        verify_advancement_controls(proof)
+        for key in ADVANCEMENT_CONTROLS:
+            for invalid in (False, 1, 'true', None):
+                with self.subTest(key=key,invalid=invalid), self.assertRaises(ValueError):
+                    verify_advancement_controls(dict(proof,**{key:invalid}))
+            missing=dict(proof);missing.pop(key)
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                verify_advancement_controls(missing)
+
     def read(self, names, failure=None, summary=None):
         root = ET.Element('testsuite', summary or {})
         for i, name in enumerate(names):

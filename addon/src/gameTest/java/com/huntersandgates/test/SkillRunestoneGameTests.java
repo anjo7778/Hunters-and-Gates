@@ -109,12 +109,15 @@ public final class SkillRunestoneGameTests{
                 var variants=exceptional.stream().filter(d->d.family()==family).toList();
                 var omega=variants.getFirst();
                 var base=SkillRunestoneContent.find(omega.previous()).orElseThrow();
+                helper.assertTrue(SkillRunestoneContent.requiredRole(base.family()).isEmpty()
+                                ||SkillRunestoneContent.requiredRole(base.family()).equals(SkillRunestoneContent.requiredRole(family)),
+                        "Exceptional technique prerequisite must be learnable by its native class: "+omega.id());
                 player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(omega)));
                 helper.assertTrue(!SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,omega)
                     &&player.getMainHandItem().getCount()==1,"Missing ordinary prerequisite chain denies exceptional learning");
                 for(var d:SkillRunestoneContent.ordinary().stream().filter(d->d.family()==base.family()).toList()){
                     player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(d)));
-                    helper.assertTrue(SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,d),"Actual paid native prerequisite chain");
+                    helper.assertTrue(SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,d),"Actual paid native prerequisite chain: "+d.id());
                 }
                 for(var d:variants){
                     helper.assertTrue(HunterAbilityRegistry.isContributed(d.name())&&helper.getLevel().getRecipeManager()

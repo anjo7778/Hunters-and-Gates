@@ -30,9 +30,10 @@ public record NativePowerMigration(NativePowerState powers, HumanRank previousPo
 
     public NativePowerMigration withFamily(String familyId) {
         if (hasFamily()) throw new IllegalStateException("A captured family cannot be replaced");
+        // This key indexes class-compatible cooldown storage. Binding a native
+        // class must not create an independently earned family portfolio.
         return new NativePowerMigration(new NativePowerState(unassigned.hunterId(), familyId,
-                0, unassigned.readyAt(),com.huntersandgates.policy.PowerMastery.BEGINNER,
-                com.huntersandgates.progression.PowerPortfolio.EMPTY.acquire(familyId)), previousPotential);
+                0, unassigned.readyAt(),com.huntersandgates.policy.PowerMastery.BEGINNER), previousPotential);
     }
 
     public NativePowerMigration withoutPreviousPotential() {

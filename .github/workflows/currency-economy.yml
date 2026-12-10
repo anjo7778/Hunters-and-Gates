@@ -145,6 +145,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          # Dependency/wrapper caches only; build outputs and native worlds
+          # remain fresh. The original complete command and all resource and
+          # execution bounds below remain unchanged.
+          cache: gradle
+          cache-dependency-path: |
+            addon/**/*.gradle
+            addon/gradle.properties
+            addon/gradle/wrapper/gradle-wrapper.properties
+            addon/*dependencies.lock.json
+            wukong-port-compile/**/*.gradle
+            pack.lock.json
       - name: Prepare the actual bank, all nine food mods and original Phase 4 dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Run unchanged Phase 4 native payments with the bank and all nine food mods installed

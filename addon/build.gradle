@@ -1536,7 +1536,7 @@ tasks.register('prepareDevelopmentRestartEnvironment') {
     doLast {
         if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null
                 || cityProviderPreviewEnabled || cityTerrainCandidate != null || cityCivilizationEnabled || cityConstructionEnabled
-                || gameTestProfile != 'pack-cities-transport-society-legacy-city-provider-no-tacz')
+                || gameTestProfile != 'pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz')
             throw new GradleException('Development restart requires the pinned legacy-provider Society, city and transport profile without preview, terrain or construction overrides.')
         def directory = layout.buildDirectory.dir('development-restart').get().asFile
         def template = new File(directory, 'template')
@@ -1625,7 +1625,7 @@ tasks.register('prepareMunicipalRestartEnvironment') {
     doLast {
         if (!fullPackRuntime || cityRuntime || transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null
                 || cityProviderPreviewEnabled || cityTerrainCandidate != null || cityCivilizationEnabled || cityConstructionEnabled
-                || gameTestProfile != 'pack-no-cities-no-transport-society-legacy-city-provider-no-tacz')
+                || gameTestProfile != 'pack-no-cities-no-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz')
             throw new GradleException('Municipal restart requires the pinned Society component profile without city, transport, preview, terrain or construction overrides.')
         def directory = layout.buildDirectory.dir('municipal-restart').get().asFile
         def template = new File(directory, 'template')

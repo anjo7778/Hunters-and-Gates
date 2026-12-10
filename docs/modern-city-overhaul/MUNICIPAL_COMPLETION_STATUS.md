@@ -8,6 +8,42 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Source-specific CI record and restart setup correction (2026-12-10 UTC)
+
+Candidate `9f2b0396141c953e6d986053f9f140fa7fdba385` and PR test merge
+`d49e53b0a5657edcf1e02978887b2b90b84b6df3` have the identical tracked tree
+`8c6369bf977d60cdc07d03b6ed306bd284e3b580`. Their receipt source IDs remain
+separate. PR run [48474921932](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48474921932)
+passes its build-and-test job: 1,607 unit cases in 346 suites, 1,350/717 baseline
+native cases with/without Society, and both independent one-case acquisition
+worlds, all with zero failures/errors/skips. Pack validation runs 1,933 Python
+cases successfully, including the Linux symlink controls that Windows could not
+create. These baseline native cases do not replace the full city/transport gate.
+
+The original production JAR is 21,841,795 bytes, SHA-256
+`5837dfa6e1586e00f88c9898394fce189ae47f6ee82f245872b36ac3dcdc4ebe`.
+It passes the unchanged 21-MiB package bound and contains no observer-protection
+fixture. Both candidate and PR rendered-client jobs pass. The unchanged client
+reader independently accepts the authenticated exact-candidate artifact; this
+does not qualify the municipal lifecycle or passenger reopen.
+
+Municipal restart run [48474921679](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48474921679)
+fails during launcher preparation, before any lifecycle process starts. Two
+Gradle restart guards still name the old profile without the accepted baseline's
+explicit food/currency/baseline-preservation suffixes. Their exact expected names
+are corrected to match the existing strict readers. All surrounding isolation
+conditions remain unchanged. Focused component-launcher preparation exits zero;
+a city-enabled component profile is still rejected; all 21 municipal restart
+reader controls pass. These checks launch no Minecraft process and do not turn
+the failed original run into a pass. The original failed log and archive remain
+retained.
+
+Full current-source city/transport inventories, generated municipal production,
+water refill, paid services, recurring autonomy and independent restart remain
+required. This dated section records immutable source-specific evidence, not a
+rolling acceptance claim. Follow the latest qualification in
+[PR #327](https://github.com/anjo7778/Hunters-and-Gates/pull/327).
+
 ## Focused corrections qualified on the reconciled candidate
 
 Exact source `a62b4021694c3b961c48cd032944103f2670cff7` passes **9/9**
@@ -65,7 +101,7 @@ full 1,933-or-newer Python inventory and all current-source hosted, restart,
 generated/rendered, recurring-autonomy and combined gates remain required.
 Follow the actual latest results in [PR #327](https://github.com/anjo7778/Hunters-and-Gates/pull/327).
 
-## Accepted-main reconciliation in progress
+## Accepted-main reconciliation record
 
 The fresh `a005a83e5cfde262b2daa1aa6e7dd710a53e1841` generated run corrects
 the observer-death blocker: the isolated observer survives 206 actual Mob

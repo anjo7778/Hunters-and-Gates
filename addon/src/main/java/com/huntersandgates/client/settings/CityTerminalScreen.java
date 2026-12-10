@@ -6,6 +6,7 @@ import com.huntersandgates.city.ui.CityTerminalNetwork.*;
 import com.huntersandgates.society.network.SocietyView.Page;
 import java.util.Arrays;
 import java.util.Locale;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -21,6 +22,9 @@ public final class CityTerminalScreen extends Screen {
     private int left,top,panelWidth,panelHeight,rowHeight,rowsTop,visibleRows;
     public CityTerminalScreen(Snapshot snapshot){super(Component.literal(snapshot.title()));this.snapshot=snapshot;}
     public Snapshot snapshot(){return snapshot;}
+    /** Exact rows currently painted and backed by native widgets. The server
+     * page can be larger than a small client's visible panel. */
+    public List<Row> visibleRows(){return snapshot.rows().subList(0,visibleRows);}
     public void receive(Reply reply){
         if(!reply.snapshot().facility().equals(snapshot.facility())||reply.request()<awaiting)return;
         awaiting=-1;snapshot=reply.snapshot();rebuildWidgets();

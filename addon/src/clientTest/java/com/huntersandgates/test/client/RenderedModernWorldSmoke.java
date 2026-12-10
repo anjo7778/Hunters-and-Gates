@@ -245,7 +245,7 @@ public final class RenderedModernWorldSmoke {
         waitFor("property page received",()->section(CityTerminalNetwork.Section.PROPERTY));
         capture("property_offer",true);
         serverAction("record the native wallet before purchase",p->walletBefore=PlayerGuildFunds.balance(p));
-        action("buy the generated furnished penthouse",()->clickAction("buy_property"));
+        terminalAction("buy the generated furnished penthouse","buy_property");
         waitFor("purchase reply received",()->terminalMessage().toLowerCase(Locale.ROOT).contains("purchased"));
         serverAction("verify deed and exact shared-wallet debit",p->{
             var f=selected.get(FacilityKind.PENTHOUSE);var property=CityLifeService.state(p.server).property(f.id());
@@ -283,7 +283,7 @@ public final class RenderedModernWorldSmoke {
         openTerminal(FacilityKind.SUPERMARKET);
         action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
         serverAction("record original customer inventory and wallet",p->{walletBefore=PlayerGuildFunds.balance(p);breadBefore=p.getInventory().countItem(Items.BREAD);});
-        action("buy one actual grocery item",()->clickAction("shop_buy"));
+        terminalAction("buy one actual grocery item","shop_buy");
         waitFor("goods purchase reply received",()->!terminalMessage().isBlank());
         serverAction("verify real goods and debit",p->{check(PlayerGuildFunds.balance(p)<walletBefore,"Shop did not debit native gold");check(p.getInventory().countItem(Items.BREAD)>breadBefore,"Shop did not deliver its advertised bread");});
         capture("shop_purchase",true);action("close shop terminal",()->click("Close"));
@@ -292,7 +292,7 @@ public final class RenderedModernWorldSmoke {
         serverAction("give disposable patient a bounded injury",p->p.setHealth(Math.max(1,p.getMaxHealth()-8)));
         action("open medical services",()->click("Services"));waitFor("medical services received",()->section(CityTerminalNetwork.Section.SERVICES));
         serverAction("record native treatment balance",p->walletBefore=PlayerGuildFunds.balance(p));
-        action("request actual funded recovery",()->clickAction("medical_care"));
+        terminalAction("request actual funded recovery","medical_care");
         waitFor("medical reply received",()->!terminalMessage().isBlank());
         serverAction("verify physical healing and payment",p->check(p.getHealth()==p.getMaxHealth()&&PlayerGuildFunds.balance(p)==walletBefore-40,"Medical care did not apply its exact funded treatment"));
         capture("hospital_treatment",true);action("close medical terminal",()->click("Close"));
@@ -300,7 +300,7 @@ public final class RenderedModernWorldSmoke {
         openTerminal(FacilityKind.TRAINING_CENTER);
         action("open native training menu",()->click("Training"));waitFor("training menu received",()->section(CityTerminalNetwork.Section.TRAINING));
         capture("training_systems",true);
-        action("start the real bounded training session",()->clickAction("train"));
+        terminalAction("start the real bounded training session","train");
         serverAwait("native session is active",TrainingService::active);
         action("leave training menu",()->click("Close"));waitTicks("physical training runs",60);
         serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));
@@ -500,8 +500,36 @@ public final class RenderedModernWorldSmoke {
     private boolean viewReady(){return joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
     private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}
     private String terminalMessage(){return mc.screen instanceof CityTerminalScreen s?s.snapshot().message():"";}
+    private Optional<CityTerminalNetwork.Action> visibleTerminalAction(CityTerminalScreen screen,String verb){
+        var controls=widgets(screen.children());
+        return screen.visibleRows().stream().flatMap(row->row.actions().stream()).filter(a->a.verb().equals(verb))
+                .filter(a->controls.stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals(a.label())))
+                .findFirst();
+    }
+    private void terminalAction(String name,String verb){
+        Set<Integer> requestedPages=new HashSet<>();
+        waitFor(name+" native visible action",()->{
+            if(!(mc.screen instanceof CityTerminalScreen screen))return false;
+            var snapshot=screen.snapshot();var controls=widgets(screen.children());
+            var detail=new LinkedHashMap<String,Object>(serviceEvidence);
+            detail.put("terminal_action_page",Map.of("verb",verb,"offset",snapshot.offset(),"total",snapshot.total(),
+                    "visible_rows",screen.visibleRows().stream().map(CityTerminalNetwork.Row::title).toList(),
+                    "active_widgets",controls.stream().filter(w->w.active&&w.visible).limit(32).map(w->w.getMessage().getString()).toList()));
+            serviceEvidence=Map.copyOf(detail);
+            if(visibleTerminalAction(screen,verb).isPresent())return true;
+            // Native Next sends the ordinary authenticated read request.
+            // Its widgets disable while awaiting the reply, so no duplicate
+            // page request or synthetic snapshot is issued by this poll.
+            boolean next=controls.stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals("Next"));
+            if(!next||requestedPages.contains(snapshot.offset()))return false;
+            check(requestedPages.size()<CityTerminalNetwork.PAGE_SIZE,"Terminal action exceeded its five native page-read budget: "+verb);
+            requestedPages.add(snapshot.offset());click("Next");return false;
+        });
+        action(name,()->clickAction(verb));
+    }
     private void clickAction(String verb){
-        var s=(CityTerminalScreen)mc.screen;var action=s.snapshot().rows().stream().flatMap(r->r.actions().stream()).filter(a->a.verb().equals(verb)).findFirst().orElseThrow(()->new IllegalStateException("Missing actual terminal action "+verb));click(action.label());
+        var s=(CityTerminalScreen)mc.screen;var action=visibleTerminalAction(s,verb)
+                .orElseThrow(()->new IllegalStateException("Missing actual visible terminal action "+verb));click(action.label());
     }
     private CountryScreen country(){return (CountryScreen)mc.screen;}
     private AbstractSelectionList<?> countryList(){return country().children().stream().filter(AbstractSelectionList.class::isInstance).map(AbstractSelectionList.class::cast).findFirst().orElseThrow();}

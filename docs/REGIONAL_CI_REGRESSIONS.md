@@ -44,3 +44,6 @@ The uninterrupted original4abe run subsequently completed native-modern with sev
 
 
 The original4abe CI run completed37jobs:24success,8failure,5skipped. Its final fully paginated32-artifact inventory and all original ZIPs are retained; the earlier30-item page snapshots remain unchanged and their previously retained oldest compatibility artifact was not lost. The original04b rendered retry then failed the240-second civic-utility observation, before grocery purchase. [Original failure, complete final4abe metadata and next observer/readings correction](verification/regional-rendered-04b690a-civic-failed/README.md) preserve exact evidence and limits. Current-source focused rendered CI remains required.
+
+
+Exact4450e22cf completed its full scoped CI:1,978Python tests,1,871ordinary Java tests and ten actual native compatibility/regression cases all passed. [Original complete reports and source scope](verification/regional-worker-brain-4450e22/README.md) retain these separately from later funded-worker changes and original broad failures. The6ea civic observer retry then reached actual supplied power/water but failed on an offscreen grocery action; [original result and bounded native pagination correction](verification/regional-rendered-6ea174e-page-failed/README.md) preserve the real failure. Full rendered purchase/journey acceptance remains pending.

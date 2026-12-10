@@ -1,0 +1,27 @@
+[
+  {
+    "member": "diagnostic-latest.log.txt",
+    "bytes": 262084,
+    "sha256": "d433b3c66af194ccfd60d8d251eb040a348adafc4d0fd7c8b153c03167dfe4cf"
+  },
+  {
+    "member": "diagnostic-runner-pressure.txt",
+    "bytes": 49270,
+    "sha256": "1eb09847ecd7d2d86379621bc8d8174e7dcaba5fa91fa181c0b4a86683308073"
+  },
+  {
+    "member": "rendered-journeys-native-observations-retention.json",
+    "bytes": 1171,
+    "sha256": "9273b102fef9ea22d9553c7d9d3f873de03e54cdb39fafa9093a59d3ceb12525"
+  },
+  {
+    "member": "rendered-journeys-native-observations.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "member": "result.json",
+    "bytes": 43608,
+    "sha256": "6493d9dec57191905785ff5e4671ac792fbd6d2b803d65877888ab006c49fb03"
+  }
+]

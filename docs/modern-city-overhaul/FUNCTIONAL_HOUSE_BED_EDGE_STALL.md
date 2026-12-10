@@ -1,0 +1,9 @@
+# Original whole-house bed-edge stall
+
+The exact ace4b30e push full-native run48537951861/job149135099047 fails1326/1327 at existingHouseholdFundsEntireHouseAndActuallyMovesIntoIt. Its unmodified full-house receipt stops at paid cursor261,62real pickups,130escrow and23999construction ticks. Source-equivalent PR independently passes the same whole cohort; neither result replaces the other.
+
+The same original awake living AI-enabled villager remains grounded at relative bed-head position(1.1676949388,0.5625,-1.090244173). Its exact native path to relative floor(1,0,-1) has retired both nodes, while the endpoint is not physically reached. Native Brain and navigation retain the same actual Path; MoveControl is WAIT. This is not lost work intent or stopped entity ticking. The actual body overlaps the bed collision top; the endpoint's nominal block is across the Z boundary.
+
+Read-only CityLife owner inspection still finds committed e839c97c, travel file last changed at192708d68420bd1f863f89cd0ae99f8ba9d6acf9; its WORK_CONTINUATION.md WIP remains untouched. The current precise finish helper requires the actual nominal body block to equal the exact destination. The retained failure crosses that boundary despite being within the existing one-block finishing distance. A focused native reproduction will distinguish that predicate from other collision/support guards before any production correction. No owner source/WIP, native clocks, physics, path, money, materials, placement or original23999tick bounds are changed by this provenance record.
+
+Any correction will remain confined to this reviewed travel boundary and must retain exact native path admission, one-block finishing distance, native step-height bound, clear horizontal/descent swept volumes, safe destination, liquid/entity exclusions and ordinary MoveControl/gravity. Actual full-house completion and original broader cohorts remain mandatory.

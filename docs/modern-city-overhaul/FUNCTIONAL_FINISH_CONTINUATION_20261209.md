@@ -1,4 +1,4 @@
-# Functional Building finish continuation â€” 2026-12-09
+# Functional Building finish continuation — 2026-12-09
 
 Status: baseline recovery in progress; not accepted, not merge ready.
 

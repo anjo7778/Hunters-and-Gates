@@ -91,6 +91,9 @@ public final class PowerTargets {
     }
     public static boolean hit(LivingEntity actor,LivingEntity target,float damage,PowerCatalog.Step spec,PowerEngine.StepLease lease){
         if(lease==null||!lease.permits(actor,spec)||!NativeHunterAccess.isValidTarget(actor,target))return false;
+        // The retained ordinary Mage fire spells keep native fire immunity,
+        // including their immediate magic hit rather than only their burn status.
+        if(target.fireImmune()&&("fire_1".equals(lease.abilityId())||"fire_2".equals(lease.abilityId())))return false;
         double bonus=spec.number("execute_bonus",0)*(1-target.getHealth()/Math.max(1,target.getMaxHealth()));
         if(target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))bonus+=spec.number("undead_bonus",0);
         float before=target.getHealth()+target.getAbsorptionAmount();

@@ -31,9 +31,15 @@ public final class MonarchQualificationFixture {
     }
 
     public static Scope prepare(ServerPlayer player, String abilityId) {
-        if (player == null || !player.server.isSameThread()) throw new IllegalStateException("Native fixture requires the server thread");
         String identity = MonarchTechniques.requiredIdentity(abilityId).orElseThrow();
         if (!supports(abilityId)) throw new AssertionError("This player fixture cannot replace an NPC adapter");
+        return prepareJob(player,identity);
+    }
+
+    /** A basic advanced-class technique may need a native job whose signature is NPC-only.
+     * Selecting the native player job never authorizes that NPC-only signature. */
+    public static Scope prepareJob(ServerPlayer player,String identity){
+        if (player == null || !player.server.isSameThread()) throw new IllegalStateException("Native fixture requires the server thread");
         var definition = MonarchRoster.byId(identity).orElseThrow();
         if (com.huntersandgates.classes.HunterClassAccess.role(player).isEmpty())
             throw new AssertionError("The existing fixture must supply an actual native hunter class");

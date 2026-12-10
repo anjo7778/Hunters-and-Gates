@@ -12,6 +12,9 @@ from monarch_evidence_fixtures import lineages,materials,routes
 class FamilyEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.catalog=catalog_at(Path(__file__).resolve().parents[1])
+        # Retain the historical schema-one rejection/upgrade contract. Current
+        # class receipts have a separate strict schema-two test inventory.
+        self.catalog.pop('character_system',None)
         families=[f["id"] for f in self.catalog["families"] if f["enabled"]]
         eligible=[f['id'] for f in self.catalog['families'] if f['enabled'] and f.get('authority_eligible',False)]
         self.evidence={"schema":1,"source_commit":"test","players":{},"npcs":{},"npc_authority_denied":eligible}

@@ -4,6 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class HunterRoleTest {
+    @Test void catalogueDeclaresTheNativeClassEvidenceContract() throws Exception{
+        try(var stream=HunterRoleTest.class.getResourceAsStream("/data/huntersgates/powers/catalog.json")){
+            assertNotNull(stream);
+            var root=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            assertEquals("native_hunter_classes_v1",root.get("character_system").getAsString(),
+                    "A current class source cannot fall back to the historical independent-family acceptance contract");
+        }
+    }
     @Test void curatedClassSkillsExistAndHaveNoIndependentMasteryRequirement() {
         var catalog=com.huntersandgates.platform.PowerCatalog.get();
         var assigned=new java.util.HashSet<String>();

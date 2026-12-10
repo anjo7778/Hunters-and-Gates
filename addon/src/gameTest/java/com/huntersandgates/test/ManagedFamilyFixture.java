@@ -86,6 +86,26 @@ final class ManagedFamilyFixture implements AutoCloseable {
         return true;
     }
     boolean cooldown(String id){return !NativePowerStorage.state(hunter).orElseThrow().ready(id,hunter.getServer().overworld().getGameTime());}
+    void nativeClass(com.huntersandgates.classes.HunterRole role){
+        String name=role==com.huntersandgates.classes.HunterRole.TANKER?"Tanker":role.displayName();
+        try{profile.getClass().getField("hunterClass").set(profile,name);hunter.getEntityData().set(HunterEntity.DATA_HunterClass,name);}
+        catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot prepare the actual native class fixture",error);}
+    }
+    void deniedWithoutPayment(Runnable action){
+        var old=NativePowerStorage.state(hunter).orElseThrow();int before=fatigue();
+        try{
+            long uses=profile.getClass().getField("combatSkillsUsed").getLong(profile);
+            int level=profile.getClass().getField("level").getInt(profile);
+            Object rank=profile.getClass().getField("rank").get(profile),role=profile.getClass().getField("hunterClass").get(profile);
+            action.run();
+            helper.assertTrue(old.equals(NativePowerStorage.state(hunter).orElseThrow())&&fatigue()==before
+                            &&uses==profile.getClass().getField("combatSkillsUsed").getLong(profile)
+                            &&level==profile.getClass().getField("level").getInt(profile)
+                            &&java.util.Objects.equals(rank,profile.getClass().getField("rank").get(profile))
+                            &&java.util.Objects.equals(role,profile.getClass().getField("hunterClass").get(profile)),
+                    "A denied class technique preserves actual native fatigue, counters, cooldown state, level, rank and class");
+        }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot inspect the native denied-cast fixture",error);}
+    }
     void qualifyMonarch(com.huntersandgates.platform.PowerCatalog.Ability ability){
         var required=com.huntersandgates.monarch.MonarchTechniques.requiredIdentity(ability.id());
         if(required.isEmpty()||required.get().equals(qualifiedMonarch))return;

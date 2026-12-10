@@ -168,10 +168,18 @@ public final class NativeSocietyMonarchSoloGameTests {
                         .map(e->(net.minecraft.world.entity.monster.Vindicator)e).toList();
                 if(enemies.isEmpty()){if(helper.getTick()-started>40)helper.fail("A living original native trial opponent must join the loaded UUID index");return;}
                 enemies.forEach(e->e.setNoAi(true));
+                // Observe the Tanker's ordinary native absorption, never remove
+                // its defenses to manufacture an equipment-damage target.
+                if(actor.getAbsorptionAmount()<=0){
+                    if(helper.getTick()-started>300)helper.fail("The native Tanker's own absorption must activate before the wear control");
+                    return;
+                }
                 long now=realm.getGameTime();if(now<nextHit[0])return;nextHit[0]=now+20;
                 int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();
                 float health=actor.getHealth(),absorption=actor.getAbsorptionAmount();
                 boolean accepted=actor.hurt(actor.damageSources().mobAttack(enemies.getFirst()),40);
+                if(!accepted)helper.assertTrue(slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum()==before,
+                        "A refused original hit cannot debit owned armor");
                 // Native Tanker defenses may absorb real harm before health falls.
                 // Observe that actual resource loss without changing the defenses.
                 if(actor.getHealth()+actor.getAbsorptionAmount()>=health+absorption){if(helper.getTick()-started>300)helper.fail("An original guardian must actually harm the controlled native candidate"
@@ -186,7 +194,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                 var worn=new java.util.EnumMap<net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack>(net.minecraft.world.entity.EquipmentSlot.class);
                 for(var slot:slots)worn.put(slot,actor.getItemBySlot(slot).copy());
                 MonarchAuthorityTrials.abandon(actor);var returned=(HunterEntity)helper.getLevel().getEntity(probe.body);
-                helper.assertTrue(returned!=null,"The original actually wounded body returns");probe.actor=returned;
+                helper.assertTrue(returned!=null,"The original actually harmed body returns");probe.actor=returned;
                 for(var slot:slots)helper.assertTrue(net.minecraft.world.item.ItemStack.matches(worn.get(slot),returned.getItemBySlot(slot)),
                         "Return preserves the native combat wear and original owned token in "+slot);
                 helper.assertTrue(!MonarchAuthorityTrials.partialQualified(returned),"Armor wear alone grants no Authority award");

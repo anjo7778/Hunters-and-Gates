@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.solocraft.entity.HunterEntity;
 
-/** Mob armor has no player durability owner. Actual personal guardian wounds
+/** Mob armor has no player durability owner. Actual personal guardian hits
  * wear authenticated owned NPC armor; canceled hits and existing native wear
  * do not receive a second debit. No repair or Authority evidence is granted. */
 @EventBusSubscriber(modid=HuntersGates.ID)
@@ -36,12 +36,16 @@ public final class MonarchSoloArmorWear {
         if(!armor.isEmpty())HITS.put(hunter,new Hit(event.getSource(),hunter.level().getGameTime(),armor));
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
-    public static void damaged(LivingDamageEvent.Post event){
+    public static void damaged(LivingDamageEvent.Pre event){
         if(!(event.getEntity() instanceof HunterEntity hunter))return;
         var hit=HITS.remove(hunter);
         if(hit==null||hit.source()!=event.getSource()||hit.tick()!=hunter.level().getGameTime()
                 ||!Float.isFinite(event.getNewDamage())||event.getNewDamage()<=0
                 ||!MonarchSoloTrials.originalOpponentDamage(hunter,event.getSource()))return;
+        // Native armor and magic reductions have already resolved here, while
+        // absorption is consumed afterward. Vanilla armor durability is also
+        // spent before absorption: an absorbed hit must not make an owned mob
+        // armor view immune to wear. Canceled/zero hits never reach this debit.
         int wear=Math.max(1,(int)(Math.min(1024,event.getNewDamage())/4));
         for(var entry:hit.armor().entrySet()){
             var stack=hunter.getItemBySlot(entry.getKey());var original=entry.getValue();

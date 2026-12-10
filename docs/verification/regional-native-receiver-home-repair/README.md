@@ -68,3 +68,23 @@ ones remain on E. Disk reserve guards were preserved; only bounded original
 report subsets were copied to local scratch while E had less than its 4-GiB
 reserve. No source, save, unique evidence or active shared cache was removed.
 Both PRs remain draft. Full regional economy acceptance remains incomplete.
+
+
+## Household failure evidence collection follow-up
+
+The modern native artifact for exact71c249d did not collect the fixture's
+`housing-journey-evidence/full-house-occupancy.json`. Its original failing XML
+is available, but the member/path ring cannot be recovered from that artifact.
+The existing bounded original workforce collector now includes this exact file
+under its unchanged 16-MiB per-report ceiling, and modern CI invokes that
+collector in an always step. Read-only resident observations also retain each
+original Brain's current walk target, path, home memory and active activities.
+No controller, property, body or movement is changed by these reads.
+
+The modern failure-control job now executes all seven unchanged cases: the
+original four, lectern completion, airborne rejection and actual household
+move-in. It requires every exact name once with zero skips/failures and retains
+the complete original world and logs. The original 2,400-tick simultaneous
+household occupancy window and 600-tick lectern window remain unchanged.
+This follow-up provides evidence collection and reproduction, not a production
+navigation repair or a passing result. All earlier active CI is preserved.

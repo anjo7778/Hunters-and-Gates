@@ -10,6 +10,7 @@ import re
 MAX_REPORT_BYTES=16*1024*1024
 REPORTS=("gametest-results.xml","logs/latest.log",
     "growth-journey-evidence/automatic-annex-development.json",
+    "housing-journey-evidence/full-house-occupancy.json",
     "world/development-journey-evidence/bed-edge-native-movement.json",
     "world/development-journey-evidence/bed-edge-airborne.json")
 

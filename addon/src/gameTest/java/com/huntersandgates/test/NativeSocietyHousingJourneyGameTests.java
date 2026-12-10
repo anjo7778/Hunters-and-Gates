@@ -1014,7 +1014,16 @@ public final class NativeSocietyHousingJourneyGameTests {
             if(entity instanceof net.minecraft.world.entity.LivingEntity living)row.put("health",living.getHealth());
             row.put("civilian_marker",entity.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG));
             row.put("trip_marker",uuidMarker(entity,com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG));
-            if(entity instanceof Villager villager)row.put("no_ai",villager.isNoAi());
+            if(entity instanceof Villager villager){
+                row.put("no_ai",villager.isNoAi());row.put("sleeping",villager.isSleeping());
+                var brain=villager.getBrain();var walk=brain.getMemory(MemoryModuleType.WALK_TARGET).orElse(null);
+                row.put("brain_walk_target",walk==null?Map.of("present",false):Map.of("present",true,
+                        "position",vector(walk.getTarget().currentPosition()),"close_enough",walk.getCloseEnoughDist(),"speed",walk.getSpeedModifier()));
+                row.put("brain_path",pathObservation(brain.getMemory(MemoryModuleType.PATH).orElse(null)));
+                row.put("brain_activities",brain.getActiveActivities().stream().map(Object::toString).sorted().toList());
+                row.put("brain_home",brain.getMemory(MemoryModuleType.HOME).map(home->Map.of("dimension",home.dimension().location().toString(),
+                        "position",position(home.pos()))).orElse(Map.of()));
+            }
             return row;
         }
         private Object uuidMarker(net.minecraft.world.entity.Entity entity,String key){

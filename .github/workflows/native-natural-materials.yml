@@ -233,7 +233,7 @@ jobs:
           timeout --signal=TERM --kill-after=30s 25m ./gradlew --no-daemon --max-workers=2 \
             -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
             "-PgameTestRun=$MODERN_FAILURE_LABEL" \
-            '-PgameTestFilter=nativeRecallPreservesActualInjuryAndHistoricalSettlement|nativeSurvivorsBuildOneNestAndRealCoreDeathAllowsOneNativeClear|judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn|obstructedEndpointCannotAuthorizeLecternDescent' \
+            '-PgameTestFilter=nativeRecallPreservesActualInjuryAndHistoricalSettlement|nativeSurvivorsBuildOneNestAndRealCoreDeathAllowsOneNativeClear|judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn|obstructedEndpointCannotAuthorizeLecternDescent|nativeCompletedEndpointDescendsLecternEdgeAndResumesPaidWork|airborneBodyCannotAuthorizeLecternDescent|existingHouseholdFundsEntireHouseAndActuallyMovesIntoIt' \
             :runGameTestServer 2>&1 | tee ../modern-failure-controls-native.log
       - name: Require all unchanged failing cases to execute without skips
         shell: python
@@ -244,12 +244,15 @@ jobs:
           expected = {'nativerecallpreservesactualinjuryandhistoricalsettlement',
                       'nativesurvivorsbuildonenestandrealcoredeathallowsonenativeclear',
                       'judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn',
-                      'obstructedendpointcannotauthorizelecterndescent'}
+                      'obstructedendpointcannotauthorizelecterndescent',
+                      'nativecompletedendpointdescendslecternedgeandresumespaidwork',
+                      'airbornebodycannotauthorizelecterndescent',
+                      'existinghouseholdfundsentirehouseandactuallymovesintoit'}
           assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
           assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
           pathlib.Path('modern-failure-controls-executed.json').write_text(json.dumps({
               'source': os.environ['GITHUB_SHA'], 'native_cases': len(cases),
-              'scope': 'Four unchanged original modern native failure controls with original city/transport mods; complete modern and regional qualification remain separate.'}, indent=2) + '\n')
+              'scope': 'Seven unchanged original modern native failure controls with original city/transport mods; complete modern and regional qualification remain separate.'}, indent=2) + '\n')
       - name: Retain every original failure, native world and source
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

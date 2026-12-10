@@ -139,6 +139,9 @@ jobs:
           PY
           python tools/retain_native_observations.py --source addon/build/gametest-world/logs/latest.log --output addon/build/modern-native-evidence --profile full
           python tools/retain_native_observations.py --source addon/build/gametest-without-society/logs/latest.log --output addon/build/modern-native-evidence --profile without-society
+      - name: Retain original regional household and walking failure reports
+        if: always()
+        run: python tools/retain_regional_workforce_evidence.py --directory addon/build/gametest-world --output addon/build/modern-native-evidence/regional-originals --source "$GITHUB_SHA"
       - name: Inventory pinned native wallet writers and rail movement symbols
         # Diagnostic only; no native test result, assertion or deadline is replaced.
         if: always()

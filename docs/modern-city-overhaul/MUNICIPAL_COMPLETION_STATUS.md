@@ -8,6 +8,91 @@ priority power allocation, residential lamps, water and sewage settlement, atten
 supplier work, payment, and material-backed machinery recovery. This document
 records outstanding qualification; implementation and release acceptance are separate.
 
+## Source-bound qualification checkpoint — December 9, 2026
+
+Gameplay source `379544b24567119fa834d6009c4044188ef433f9` now passes the
+complete Society-present native gate: **1,292/1,292**, exact name multiplicities,
+zero failures/errors/skips, canonical 4-GiB/four-CPU/256-MiB profile, preparation
+and native exits zero. [Original hosted job](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48449692046/job/148824605178).
+Original artifact `16357448684` SHA-256:
+`2bf0634c0aadb123c43f3b7338c335fef0cd5c0275990dc52b04029f5c1a4af6`.
+XML SHA-256 `c096683a122c3330f772f42f6f8f95623488ff33b4179232c3f30a6a9f2eea80`.
+Local independent checking verifies the authenticated original archive, all 294
+committed holder sources, five input hashes, retained launch hashes, original
+process receipts and both identical XML copies. Two Windows CRLF checkouts are
+checked against their exact Git blobs. The full live-filesystem verifier also
+passed on the original Linux host; extracted files are not that original live
+filesystem. Native execution took 1,241.918 seconds. This complete selection
+includes the Society certificate and retired-Colossus cases and the new native
+taxi regression; an isolated component pass is no longer the only present proof.
+
+The same source's focused exhausted-taxi and original barrel-capacity pair passes
+2/2 in 123.515 seconds with all 11,627 inputs unchanged. Original XML SHA-256:
+`fd5ef6f5cc111ca306dfb490c8e4cad1932de8ebdf22cf50cfdbb26600bdd2ef`.
+Its strict ordinary three-JVM restart also passes: saved ticks 309 → 1770 → 1990,
+24 native stone, two charcoal, four finite clean settlements, cargo delivered
+once and 45 wages. Qualification SHA-256:
+`92b0133245e82722107b129d194b81e2cce894ae18a79070caef9e905a316a78`.
+This authored no-city/no-transport profile does not qualify generated-city
+restart or crash atomicity. The stale earlier preparation was refused before
+native launch; it was regenerated without bypassing the strict source guard.
+
+The fresh generated/rendered `379544b2` attempt earns original finite extraction
+at tick 784, input carry at 805, fuel carry at 2657 and **native burn at 4302**.
+The original mined log physically reaches the original government furnace with
+carried real fuel. These witnesses were not injected. The original 24,000-tick
+Society refill schedule is unchanged: entry 785, deadline 24785, last progress
+12783, eligible -1. At 21:16:15 Toronto a native Serpent Cultist [Lv. 12] kills
+the disposable observer. The fixture reports unavailable observer/DeathScreen;
+the independent reader rejects the journey despite normal saved shutdown and
+native exit zero. Overall result is **FAILED**, 1,078.375 seconds, all 12,386
+recorded inputs unchanged. No revival, death suppression, hostile removal,
+worker movement, supplied resource, free fare or clock/deadline change was added.
+The handoff prohibits suppressing deaths to pass a fixture. Full-cycle native
+PvE observation is an unresolved integration boundary, not municipal refill or
+paid-service acceptance. Original raw checkpoint SHA-256 for native burn:
+`7dfb30a6d04b0736ab40ad62bf957289ff093fd3339c0f868c7fdd1a5196cadd`.
+
+This run uses the original 4-GiB heap, four processors, 30-FPS cap and five-chunk
+view/simulation. Peak working set is 5,995,700,224 bytes; private commit is
+6,792,286,208 bytes. Across 12,800 recorded server ticks, mean cost is 26.155 ms,
+p95 histogram upper bound 67.109 ms, p99 upper bound 134.218 ms and maximum
+55,982.111 ms including startup/generation. Transport budget violations are zero.
+These partial-run measurements do not close performance acceptance. An actual
+1280x720 framebuffer shows the native taxi and generated scene; SHA-256:
+`6c23860e82a2c7b98c51a6adb34cce11c819d5b3f0788a0827b65b62c78b15e9`.
+
+The `104a1d52` local complete absent attempt at the canonical 2-GiB profile fails
+its original outer 27-minute deadline from preparation start, with no final XML,
+1,353.234 native seconds and all 10,917 inputs unchanged. No OOM is established.
+Passive samples show active maximum-road terrain sampling, not a proven deadlock.
+The earlier 702-case 4-GiB diagnostic remains separately scoped. Hosted current
+absent and restart jobs have started; their pending outcomes are not passes.
+
+Broader hosted rendered failures remain separate. The `379544b2` push journey
+hits the original 240,000-ms first-extraction deadline; its watchdog catches
+native OpenGL/MTR rendering and a waiting server. The PR merge-source coastal
+fixture `705b2b5c` hits the same endpoint-exploration step limit with an ordinary
+chunk request in flight. Those samples do not prove a deadlock, OOM or complete
+causal chain; no render integration or original deadline is removed. Another
+city job fails before Minecraft: runner image `ubuntu-26.04/20261207.23` cannot
+install `libopenal1`. The rendered reusable jobs now explicitly use
+`ubuntu-24.04`, preserving the exact package list, game inputs, assertions and
+budgets. [Supported runner image](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md).
+That host correction needs its own new-source CI result; it does not convert
+the failed earlier job into a pass. The current-source compatibility and
+rendered-client jobs report success, independently of incomplete city journeys.
+
+**Keep PR #327 draft. Safe to merge: no. Fully complete: no.** Refill and paid
+grocery/medical services, recurring autonomous operation, generated-city restart,
+complete performance/rendered/remaining hosted acceptance and an accepted combined
+baseline remain open. Regional Economy #322, Functional Buildings #326 and
+Autonomous Development #328 are open drafts. The later building head is
+`661da5cbbb685563209382bbb9b4c9e25b45a1e9`; its improved focused/cold proofs do
+not qualify a combined tree. No unfinished branch was merged, released or
+activated. Original worlds, failed/successful evidence and hashes remain on
+E:/J: under `CodexWork/Municipal-Final-20261209`; new bulk runs use J:.
+
 ## Native taxi restore correction — December 9, 2026
 
 Actual saved-world evidence identifies a pre-existing restore loop. The original

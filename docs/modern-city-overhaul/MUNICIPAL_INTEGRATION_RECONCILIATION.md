@@ -5,9 +5,9 @@
 PR #305 is merged at `ee13210d656f82c4aaf4719af3be09ceed06cadc`.
 The later required lanes remain open drafts: Regional Economy #322 at
 `70161af30b4ebb9625fa8e7a805ed1cf1969750f`, Functional Buildings #326 at
-`6f731ee3c66ba40a60561150666c36d476cf24b5`, and Autonomous Development #328
-at `ba5221a0d0c8d078337af53246e690fe3af16a08`. Functional Buildings explicitly
-does not claim readiness for combined acceptance. Older draft/integration
+`661da5cbbb685563209382bbb9b4c9e25b45a1e9`, and Autonomous Development #328
+at `ba5221a0d0c8d078337af53246e690fe3af16a08`. Functional Buildings reports improved focused and cold-world proofs, but remains
+draft pending full rendered and complete combined cohorts. Older draft/integration
 descriptions below are historical. No unfinished lane was merged into the
 municipal branch. The Windows component and authored restart results in
 [municipal status](MUNICIPAL_COMPLETION_STATUS.md) do not close these integration

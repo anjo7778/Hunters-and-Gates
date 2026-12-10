@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   rendered-cities:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
@@ -68,7 +68,7 @@ jobs:
           retention-days: 7
 
   independent-city-orders:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false

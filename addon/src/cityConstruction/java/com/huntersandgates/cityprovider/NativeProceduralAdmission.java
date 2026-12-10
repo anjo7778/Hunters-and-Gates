@@ -60,6 +60,6 @@ public final class NativeProceduralAdmission {
         // A native out-of-height air clear writes no structural block. Preserve that original ignored operation.
         if(state.isAir()&&(actual.getY()<minY||actual.getY()>=maxY))return;
         if(actual.getY()<minY||actual.getY()>=maxY||!bounds.isInside(actual))
-            throw new IllegalStateException("Final native procedural building block escaped its complete admitted world footprint");
+            throw new IllegalStateException("Final native procedural building block escaped its complete admitted world footprint: actual="+actual+" state="+state+" bounds="+bounds+" height=["+minY+","+maxY+")");
     }
 }

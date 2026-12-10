@@ -461,15 +461,40 @@ public final class RenderedModernWorldSmoke {
         facilityScans.put(f.id(),Map.of("kind",kind.name(),"entrance",List.of(f.entrance().getX(),f.entrance().getY(),f.entrance().getZ()),"bounds",List.of(b.minX(),f.minimumY(),b.minZ(),b.maxX(),f.maximumY(),b.maxZ()),"block_count",blocks,"sha256",digest,"chunks",b.chunks(),"palette",palette,"complete",true,"entrance_clear",true));facilityEvidence=Map.copyOf(facilityScans);return true;
     }
     private void observe(ServerPlayer p,FacilityKind kind){
-        observed=selected.get(kind);var b=observed.footprint();double cx=(b.minX()+b.maxX())/2.0,cz=(b.minZ()+b.maxZ())/2.0;
-        viewpoint=new Vec3(cx,observed.groundY()+Math.max(24,observed.kind().floors()*5+12),b.minZ()-26);
-        p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,28);
+        observed=selected.get(kind);
+        var outward=observed.facing();var side=outward.getClockWise();var entry=observed.entrance();
+        int x=entry.getX()+outward.getStepX()*26+side.getStepX()*8;
+        int z=entry.getZ()+outward.getStepZ()*26+side.getStepZ()*8;
+        var level=p.serverLevel();
+        if(!level.hasChunk(x>>4,z>>4)){
+            check(++chunkRequests<=2048,"Observer exploration exceeded the original fixed fixture budget");
+            level.getChunk(x>>4,z>>4);
+        }
+        // Only the initial spectator camera changes. Read the existing terrain;
+        // never clear surrounding blocks or move any gameplay actor for a frame.
+        int terrain=level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
+        viewpoint=new Vec3(x+.5,Math.max(observed.maximumY()+12,terrain+6),z+.5);
+        Vec3 target=Vec3.atCenterOf(entry).add(0,Math.min(8,observed.kind().floors()*2),0);
+        double dx=target.x-viewpoint.x,dz=target.z-viewpoint.z;
+        float yaw=(float)Math.toDegrees(Math.atan2(-dx,dz));
+        float pitch=(float)-Math.toDegrees(Math.atan2(target.y-(viewpoint.y+p.getEyeHeight()),Math.hypot(dx,dz)));
+        p.setGameMode(GameType.SPECTATOR);
+        p.teleportTo(level,viewpoint.x,viewpoint.y,viewpoint.z,yaw,pitch);
     }
     private void openTerminal(FacilityKind kind){
         action("select the physical "+kind+" counter",()->observed=selected.get(kind));
         roadJourneys.openTerminal(()->selected.get(kind),kind.name());
     }
-    private boolean viewReady(){return joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
+    private boolean viewReady(){
+        if(!joined()||viewpoint==null||observed==null||mc.player.position().distanceToSqr(viewpoint)>=4)return false;
+        var entry=observed.entrance();var terminal=observed.terminal();
+        // A client chunk may exist before its blocks arrive or its geometry is
+        // compiled. The actual facade and counter must be native rendered sections.
+        return mc.level.hasChunkAt(entry)&&mc.level.hasChunkAt(terminal)
+                &&mc.level.getBlockState(terminal).is(Blocks.LECTERN)
+                &&!mc.level.getBlockState(entry.below()).getCollisionShape(mc.level,entry.below()).isEmpty()
+                &&mc.levelRenderer.isSectionCompiled(entry)&&mc.levelRenderer.isSectionCompiled(terminal);
+    }
     private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}
     private String terminalMessage(){return mc.screen instanceof CityTerminalScreen s?s.snapshot().message():"";}
     private void clickAction(String verb){
@@ -531,7 +556,7 @@ public final class RenderedModernWorldSmoke {
             // The actual opaque creation dashboard uses a deliberately small palette.
             // Generated scenes, terminals and native journeys keep their rich-scene guard.
             check(image.getWidth()>=960&&image.getHeight()>=540
-                            &&(creation?CityFramebufferDetail.hasDashboardDetail(image):colors.size()>32),
+                            &&(creation?CityFramebufferDetail.hasDashboardDetail(image):colors.size()>32&&CityFramebufferDetail.hasWorldDetail(image)),
                     "Framebuffer lacks the expected real rendered detail: "+name+", "+image.getWidth()+"x"+image.getHeight()+", sampled colors="+colors.size());
             screenshots.put(name,Map.copyOf(record));captureName=null;captureDiagnostic=Map.of();
         }catch(Throwable error){fail(error);}

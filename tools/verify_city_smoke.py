@@ -188,6 +188,7 @@ def png_measurements(data, *, dashboard=False):
     require(len(pixels) == expected and inflater.eof and not inflater.unused_data and not inflater.unconsumed_tail,
             "PNG pixel data does not match its bounded dimensions.")
     previous, colors = bytearray(stride), set()
+    sampled_rows = structured_rows = 0
     minimum, maximum, palette = [255] * 48, [0] * 48, set()
     for y in range(height):
         start = y * (stride + 1)
@@ -202,8 +203,15 @@ def png_measurements(data, *, dashboard=False):
                 predictor = left if mode == 1 else up if mode == 2 else (left + up) // 2 if mode == 3 else _paeth(left, up, upper_left)
                 row[index] = (row[index] + predictor) & 255
         if y % 11 == 0:
+            sampled_rows += 1
+            previous_sample, horizontal_edge = None, False
             for x in range(0, width, 11):
-                colors.add(bytes(row[x * channels:(x + 1) * channels]))
+                sample = bytes(row[x * channels:(x + 1) * channels])
+                colors.add(sample)
+                if previous_sample is not None:
+                    horizontal_edge |= any(abs(sample[c] - previous_sample[c]) >= 16 for c in range(3))
+                previous_sample = sample
+            structured_rows += horizontal_edge
         if dashboard and y % 2 == 0:
             for x in range(0, width, 2):
                 r, g, b = row[x * channels:x * channels + 3]
@@ -221,6 +229,8 @@ def png_measurements(data, *, dashboard=False):
                 "Blank PNG dashboard lacks distributed actual pixel contrast.")
     else:
         require(len(colors) > 32, "Blank PNG framebuffer lacks actual sampled colors.")
+        require(structured_rows >= max(2, (sampled_rows + 11) // 12),
+                "PNG framebuffer contains only fog or lacks distributed horizontal scene structure.")
     return width, height, len(colors)
 
 

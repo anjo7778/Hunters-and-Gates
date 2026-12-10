@@ -15,7 +15,7 @@ import net.solocraft.util.CooldownManager;
 /** Genuine survival login/native targeting. No retaliation damage, target override or private PvP tag. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OpposingPlayerGameTests {
-    private static final String TETHER="soul_manipulation_1";
+    private static final String TETHER="super_strength_1"; // retained PvP contract now exercises the ordinary Fighter strike
 
     @GameTest(template="formation_arena",batch=PvpBatchFixture.ENABLED_BATCH,setupTicks=4,timeoutTicks=130)
     public static void enabledBatchAllowsRealPaidOpponentTetherAfterLogin(GameTestHelper h){new Pair(h,true).start();}
@@ -44,8 +44,13 @@ public final class OpposingPlayerGameTests {
                 h.assertTrue(caster.player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&patient.player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL
                         &&NativeHunterAccess.isAwakened(caster.player)&&NativeHunterAccess.isAwakened(patient.player),
                         "Both real logged-in players are natively awakened survival participants");
-                PowerProfiles.assignForTest(caster.player,PowerFamily.fromId("soul_manipulation").orElseThrow());
-                PowerProfiles.assignForTest(patient.player,PowerFamily.fromId("fire").orElseThrow());
+                h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(patient.player,
+                        net.solocraft.api.hunter.HunterClassRegistry.COMBAT_MAGE),"Opposing patient uses its actual native Mage class");
+                caster.state().Level=1;caster.state().prevLevel=1;patient.state().Level=1;patient.state().prevLevel=1;
+                PowerProfiles.ensureAwakening(caster.player);PowerProfiles.ensureAwakening(patient.player);
+                h.assertTrue(!caster.state().Player&&!patient.state().Player&&!caster.player.hasData(PowerProfiles.FAMILY)
+                                &&!patient.player.hasData(PowerProfiles.FAMILY),
+                        "Native class PvP requires no independent family, System or earlier job grant");
                 CooldownManager.set(caster.player,"mana_refresh",12000);CooldownManager.set(patient.player,"mana_refresh",12000);
                 var at=h.absolutePos(new BlockPos(8,2,6));caster.player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);
                 patient.player.setPos(caster.player.position().add(0,0,3));caster.player.setYRot(0);caster.player.setXRot(0);
@@ -74,7 +79,7 @@ public final class OpposingPlayerGameTests {
                     h.assertTrue(FamilyPrerequisiteRunner.nativeReady(opponentContext,ability)&&NativeHunterAccess.hasLearned(caster.player,PowerAbilities.byId(TETHER).name()),"The real opponent enters a learned native-ready action");
                     boolean cast=HunterAbilityRegistry.cast(caster.player,PowerAbilities.byId(TETHER).name());
                     h.assertTrue(HunterMana.current(caster.player)<before&&AbilityCooldowns.isOnCooldown(caster.player,"huntersgates",TETHER),
-                            "Real PvP tether paid once: returned="+cast+" hp="+health+"->"+patient.player.getHealth()+" mana="+before+"->"+HunterMana.current(caster.player)
+                            "Real native Fighter PvP strike paid once: returned="+cast+" hp="+health+"->"+patient.player.getHealth()+" mana="+before+"->"+HunterMana.current(caster.player)
                             +" cooldown="+AbilityCooldowns.remainingTicks(caster.player,"huntersgates",TETHER)+" target="+NativeHunterAccess.isValidTarget(caster.player,patient.player)
                             +" range="+caster.player.distanceTo(patient.player)+" los="+PowerCombat.hasLoadedLineOfSight(caster.player,patient.player));
                     h.assertTrue(patient.player.getHealth()<health&&HunterMana.current(caster.player)==before-HunterMana.cost(caster.player,PowerAbilities.byId(TETHER).cost())

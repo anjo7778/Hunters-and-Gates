@@ -220,6 +220,45 @@ public final class NativeSocietyHousingJourneyGameTests {
         Map<String, Object> commissioningWorkerBoundary = Map.of();
         boolean closed, passed, roadsInstalled, demandCreated;
         String lastStage = "preparation";
+        final List<Map<String,Object>> engineerRemovalObservations = new ArrayList<>();
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent> engineerRemovalObserver;
+        String engineerRemovalObservationError = "";
+
+        private void observeEngineerRemoval() {
+            engineerRemovalObserver=event->{
+                if(closed||body==null||event.getLevel()!=level||event.getEntity()!=body||engineerRemovalObservations.size()>=4)return;
+                try {
+                    var row=new LinkedHashMap<String,Object>();
+                    row.put("scope","PASSIVE_REMOVAL_OBSERVATION_NO_ACCEPTANCE");
+                    row.put("tick",level.getGameTime());row.put("stage",lastStage);
+                    row.put("original_body",residentBodyObservation(body));
+                    row.put("registered_body",residentBodyObservation(level.getEntity(body.getUUID())));
+                    row.put("cursor",project==null?-1:project.cursor());row.put("commissioned",project!=null&&project.commissioned());
+                    row.put("worker_trip",worker==null||worker.trip()==null?"":worker.trip().toString());
+                    row.put("worker_location",worker==null?"":worker.location());
+                    row.put("worker_destination",worker==null?"":worker.destination());
+                    row.put("players",level.players().stream().limit(32).map(player->{
+                        var observed=new LinkedHashMap<String,Object>();
+                        observed.put("uuid",player.getStringUUID());observed.put("position",vector(player.position()));
+                        observed.put("distance_squared",player.distanceToSqr(body));observed.put("spectator",player.isSpectator());
+                        observed.put("alive",player.isAlive());observed.put("removed",player.isRemoved());
+                        observed.put("fixture_observer",viewers.stream().anyMatch(viewer->viewer.player==player));
+                        return observed;
+                    }).toList());
+                    row.put("player_count",level.players().size());
+                    row.put("caller",StackWalker.getInstance().walk(frames->frames.limit(24)
+                            .map(frame->frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber()).toList()));
+                    engineerRemovalObservations.add(row);
+                    com.mojang.logging.LogUtils.getLogger().info("HG_HOUSE_ORIGINAL_ENGINEER_REMOVAL {}",new GsonBuilder().create().toJson(row));
+                } catch(RuntimeException observationFailure) {
+                    engineerRemovalObservationError=observationFailure.getClass().getName();
+                }
+            };
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                    net.neoforged.bus.api.EventPriority.LOWEST,false,
+                    net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class,engineerRemovalObserver);
+        }
+
 
         Journey(GameTestHelper helper) throws Exception {this(helper,"full-house-occupancy.json");}
         Journey(GameTestHelper helper,String receiptName) throws Exception {
@@ -290,6 +329,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                         "The worksite observer starts once on the original supported clear workshop roof above native traffic: floor="
                                 +level.getBlockState(roof.below())+"/feet="+level.getBlockState(roof)+"/position="+workshopObserver.player.position());
                 for (var viewer : viewers) viewer.state().golds = 100;
+                observeEngineerRemoval();
                 capture("prepared_original_geometry");
             } catch (Exception | Error failure) { close(); throw failure; }
         }
@@ -1342,11 +1382,15 @@ public final class NativeSocietyHousingJourneyGameTests {
 
         @Override public void close() {
             if (closed) return; closed = true;
+            if(engineerRemovalObserver!=null)net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(engineerRemovalObserver);
             RuntimeException receiptFailure = null; var cleanupFailures = new ArrayList<Throwable>();
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();
                 evidence.put("passed", passed);
+                evidence.put("engineer_removal_observations",engineerRemovalObservations);
+                evidence.put("engineer_removal_observation_error",engineerRemovalObservationError);
+                evidence.put("engineer_removal_observation_limits",Map.of("events",4,"caller_frames",24,"players",32));
                 evidence.put("whole_house_journey_entrypoint",receiptName.equals("full-house-occupancy.json"));
                 evidence.put("scope", "Authored seven-template street, finite completed prior SHOP receipt, exact finite HOUSE inputs and existing household savings. HOUSE begins at zero paid prefix; all later construction, deed, travel and occupancy are original-owner work. No natural generation, upstream production, regional expansion or restart claim.");
                 evidence.put("infrastructure", plan == null ? "" : plan.fingerprint()); evidence.put("roads", road == null ? "" : road.fingerprint());

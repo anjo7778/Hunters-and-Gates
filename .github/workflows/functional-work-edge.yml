@@ -1,20 +1,20 @@
-name: Functional actual native bed-edge and whole-house acceptance
+name: Functional original house engineer removal observation
 'on':
   push:
     branches:
-    - ci/functional-bed-edge-finish-20261210
+    - diagnostic/functional-house-removal-20261210
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: functional-bed-edge-${{ github.ref }}
+  group: functional-house-removal-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   original-native-work-and-house:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      PROOF_ROOT: work/evidence/functional-bed-edge-and-house
+      PROOF_ROOT: work/evidence/functional-house-removal
       PYTHONDONTWRITEBYTECODE: '1'
     defaults:
       run:
@@ -102,11 +102,11 @@ jobs:
 
         actual=[case.get("name","").rsplit(".",1)[-1].lower() for case in cases]
 
-        failures=[{"name":c.get("name"),"tag":e.tag,"message":e.get("message") or e.text} for c in cases for e in c if e.tag
-        in ("failure","error","skipped")]
+        failures=[{"name":c.get("name"),"tag":e.tag,"message":e.get("message") or e.text} for c in cases for e in
+        c if e.tag in ("failure","error","skipped")]
 
-        record={"source":os.environ["GITHUB_SHA"],"scope":"Original selected native gameplay controls and actual whole-house
-        case; full cohorts remain separate","expected":expected,"actual":actual,"failures":failures,"exact_set_matches":collections.Counter(expected)==collections.Counter(actual)}
+        record={"source":os.environ["GITHUB_SHA"],"scope":"Original selected native gameplay controls and actual
+        whole-house case; full cohorts remain separate","expected":expected,"actual":actual,"failures":failures,"exact_set_matches":collections.Counter(expected)==collections.Counter(actual)}
 
         (root/"original-native-result.json").write_text(json.dumps(record,indent=2)+"\n")
 
@@ -117,23 +117,26 @@ jobs:
     - name: Preserve complete original stopped native world and compiled evidence
       if: always()
       shell: python
-      run: "import hashlib,json,os,stat,tarfile\nfrom pathlib import Path\nroot=Path.cwd().resolve();out=root/os.environ[\"\
-        PROOF_ROOT\"];out.mkdir(parents=True,exist_ok=True)\ngame=root/\"addon/build/gametest-world\"\nfor process in Path(\"\
-        /proc\").iterdir():\n    if not process.name.isdecimal():continue\n    try:\n        same_game=(process/\"cwd\").resolve()==game.resolve()\n\
-        \        executable=(process/\"exe\").resolve().name\n    except (OSError,RuntimeError):continue\n    assert not (same_game\
-        \ and executable==\"java\"), \"Original owned native process is still active; do not archive a changing world\"\n\
-        inputs=[game,root/\"addon/build/classes\",root/\"addon/build/resources\",root/\"addon/build/modern-native-evidence\"\
-        ]\npaths=[]\nfor base in inputs:\n    if not base.exists():continue\n    assert base.resolve().is_relative_to(root)\
-        \ and not base.is_symlink()\n    for path in sorted(base.rglob(\"*\")):\n        assert not path.is_symlink()\n  \
-        \      if path.is_file():paths.append(path)\nmanifest={}\ndef digest(path):\n    h=hashlib.sha256()\n    with path.open(\"\
-        rb\") as source:\n        for block in iter(lambda:source.read(1024*1024),b\"\"):h.update(block)\n    return h.hexdigest()\n\
-        archive=out/\"complete-stopped-native-inputs.tar.gz\"\nassert not archive.exists()\nwith tarfile.open(archive,\"x:gz\"\
-        ) as target:\n    for path in paths:\n        before=path.stat();sha=digest(path);name=path.relative_to(root).as_posix()\n\
-        \        target.add(path,arcname=name,recursive=False)\n        after=path.stat()\n        assert (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns)\
-        \ and sha==digest(path)\n        manifest[name]={\"bytes\":before.st_size,\"sha256\":sha,\"mode\":stat.S_IMODE(before.st_mode),\"\
-        mtime_ns\":before.st_mtime_ns}\nreceipt={\"source\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Original stopped native\
-        \ work/whole-house world and actual compiled inputs, no native pass inferred\",\"archive\":archive.name,\"bytes\"\
-        :archive.stat().st_size,\"sha256\":digest(archive),\"files\":manifest}\n(out/\"complete-stopped-native-inputs.json\"\
+      run: "import decimal,hashlib,json,os,stat,tarfile\nfrom pathlib import Path\nroot=Path.cwd().resolve();out=root/os.environ[\"\
+        PROOF_ROOT\"];out.mkdir(parents=True,exist_ok=True)\ngame=root/\"addon/build/gametest-world\"\nfor process\
+        \ in Path(\"/proc\").iterdir():\n    if not process.name.isdecimal():continue\n    try:\n        same_game=(process/\"\
+        cwd\").resolve()==game.resolve()\n        executable=(process/\"exe\").resolve().name\n    except (OSError,RuntimeError):continue\n\
+        \    assert not (same_game and executable==\"java\"), \"Original owned native process is still active; do\
+        \ not archive a changing world\"\ninputs=[game,root/\"addon/build/classes\",root/\"addon/build/resources\"\
+        ,root/\"addon/build/modern-native-evidence\"]\npaths=[]\nfor base in inputs:\n    if not base.exists():continue\n\
+        \    assert base.resolve().is_relative_to(root) and not base.is_symlink()\n    for path in sorted(base.rglob(\"\
+        *\")):\n        assert not path.is_symlink()\n        if path.is_file():paths.append(path)\nmanifest={}\n\
+        def digest(path):\n    h=hashlib.sha256()\n    with path.open(\"rb\") as source:\n        for block in iter(lambda:source.read(1024*1024),b\"\
+        \"):h.update(block)\n    return h.hexdigest()\narchive=out/\"complete-stopped-native-inputs.tar.gz\"\nassert\
+        \ not archive.exists()\nwith tarfile.open(archive,\"x:gz\") as target:\n    for path in paths:\n       \
+        \ before=path.stat();sha=digest(path);name=path.relative_to(root).as_posix()\n        info=target.gettarinfo(str(path),arcname=name)\n\
+        \        info.pax_headers[\"mtime\"]=str(decimal.Decimal(before.st_mtime_ns)/decimal.Decimal(1_000_000_000))\n\
+        \        with path.open(\"rb\") as source:target.addfile(info,source)\n        after=path.stat()\n     \
+        \   assert (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns) and sha==digest(path)\n\
+        \        manifest[name]={\"bytes\":before.st_size,\"sha256\":sha,\"mode\":stat.S_IMODE(before.st_mode),\"\
+        mtime_ns\":before.st_mtime_ns}\nreceipt={\"source\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Original stopped\
+        \ native work/whole-house world and actual compiled inputs, no native pass inferred\",\"archive\":archive.name,\"\
+        bytes\":archive.stat().st_size,\"sha256\":digest(archive),\"files\":manifest}\n(out/\"complete-stopped-native-inputs.json\"\
         ).write_text(json.dumps(receipt,indent=2)+\"\\n\")\n"
     - name: Require source to remain unchanged
       if: always()
@@ -143,7 +146,7 @@ jobs:
     - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
       if: always()
       with:
-        name: functional-native-bed-edge-and-house-${{ github.sha }}
-        path: work/evidence/functional-bed-edge-and-house/
+        name: functional-original-house-removal-${{ github.sha }}
+        path: work/evidence/functional-house-removal/
         if-no-files-found: error
         retention-days: 14

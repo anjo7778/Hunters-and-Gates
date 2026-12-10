@@ -94,6 +94,8 @@ public final class RenderedModernWorldSmoke {
     private final Map<String,Object> nativeJourneyObservations=new java.util.concurrent.ConcurrentHashMap<>();
     private final List<Map<String,Object>> memorySamples=new ArrayList<>();
     private long memorySampleAt;
+    private int deferredFlightReports,capturePolls;
+    private long captureObservationAt;
     private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
     private final Map<String,Object> facilityScans=new LinkedHashMap<>();
     private final Map<String,String> identities=new TreeMap<>();
@@ -509,7 +511,7 @@ public final class RenderedModernWorldSmoke {
     private void capture(String name,boolean gui){capture(name,gui,gui?()->mc.screen!=null:this::viewReady,true);}
     private void capture(String name,boolean gui,BooleanSupplier ready){capture(name,gui,ready,false);}
     private void capture(String name,boolean gui,BooleanSupplier ready,boolean facility){
-        action("request "+name+" screenshot",()->{captureName=name;captureGui=gui;captureReady=ready;captureFacility=facility;captureAfter=(gui?frames:worldFrames)+(gui?3:20);mc.options.hideGui=!gui;});
+        action("request "+name+" screenshot",()->{captureName=name;captureGui=gui;captureReady=ready;captureFacility=facility;capturePolls=0;captureObservationAt=0;captureAfter=(gui?frames:worldFrames)+(gui?3:20);mc.options.hideGui=!gui;});
         waitFor(name+" screenshot captured",()->screenshots.containsKey(name));
     }
     private void receipt(String name,Map<String,Object> values){
@@ -525,7 +527,14 @@ public final class RenderedModernWorldSmoke {
             try{transitJourneys.tickBoardingAfterRender();}catch(Throwable error){fail(error);}
         }
         frames++;if(finished||!watchdog.active()||captureName==null||(captureGui?frames:worldFrames)<captureAfter)return;
-        if(captureReady==null||!captureReady.getAsBoolean()||captureGui&&mc.screen==null)return;
+        boolean ready=captureReady!=null&&captureReady.getAsBoolean()&&(!captureGui||mc.screen!=null);
+        if(captureName.startsWith("private_")&&capturePolls<16&&System.nanoTime()-captureObservationAt>=15_000_000_000L){
+            captureObservationAt=System.nanoTime();capturePolls++;
+            LOG.info("HG_PRIVATE_CAPTURE_POLL name={} frame={} worldFrame={} minimumFrame={} ready={} nativeControlsActive={} screen={}",
+                    captureName,frames,worldFrames,captureAfter,ready,
+                    privateAircraftJourneys!=null&&privateAircraftJourneys.controlsActive(),mc.screen==null?"none":mc.screen.getClass().getSimpleName());
+        }
+        if(!ready)return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             Set<Integer> colors=new HashSet<>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
             Files.createDirectories(output);String name=captureName;Path file=output.resolve(name+".png");
@@ -602,7 +611,13 @@ public final class RenderedModernWorldSmoke {
                 "gc_collections",collections,"gc_millis",collectionMillis,"step",step==null?"startup":step.name));
     }
     private void report(String status,String error){try{
-        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
+        // The native keyboard trial and its finite airborne window continue on
+        // ordinary client ticks. Defer only large running JSON/IO work during
+        // that interval; terminal evidence and the original watchdog stay live.
+        if(status.equals("running")&&privateAircraftJourneys!=null&&privateAircraftJourneys.controlsActive()){
+            deferredFlightReports++;return;
+        }
+        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("deferred_native_flight_running_reports",deferredFlightReports);evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));

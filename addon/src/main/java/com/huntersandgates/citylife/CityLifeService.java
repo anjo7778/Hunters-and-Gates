@@ -689,7 +689,14 @@ public final class CityLifeService {
         active.removeIf(id -> !knownView(level,id));
         if (active.size() >= state.density) return;
         BlockPos spawn=person.position==null?null:new BlockPos(person.position.x(),person.position.y(),person.position.z());
-        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null))spawn=activityPoint(level,location,person.id,null);
+        if(spawn!=null&&nativePedestrianPremises(level,state,person.location)){
+            // A working/resting native resident retains the same observed
+            // cell as an in-flight commuter. Canonical upper stair support
+            // is legitimate; an unavailable saved cell holds publication
+            // instead of substituting another point in the premises.
+            if(spawn.distSqr(destination)>128*128||!safeNativeSavedCell(level,spawn))return;
+        }else if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null))
+            spawn=activityPoint(level,location,person.id,null);
         if(spawn==null)return;
         Villager villager=createView(level,person,spawn,null);
         if(villager!=null){active.add(person.id);person.position=new Position(spawn.getX(),spawn.getY(),spawn.getZ());}

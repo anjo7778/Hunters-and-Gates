@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
+from retain_native_fixture_evidence import retain as retain_native_fixture_evidence
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
@@ -284,6 +285,16 @@ def collect(root: Path) -> dict:
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    result["native_fixture_diagnostics"] = {}
+    for profile in ("gametest-world", "gametest-without-society"):
+        retained = retain_native_fixture_evidence(build / profile, output / profile / "original-fixtures")
+        result["native_fixture_diagnostics"][profile] = {
+            "status": "diagnostic_only", "retained_files": retained["retained_files"],
+            "retained_bytes": retained["retained_bytes"],
+            "omitted_files": sum(row["status"] != "retained" for row in retained["files"]),
+            "undiscovered_files_unknown": retained["undiscovered_files_unknown"],
+            "manifest": profile + "/original-fixtures/retention.json",
+        }
     result["gate_lifecycle_diagnostics"] = {}
     for profile in ("gametest-world", "gametest-without-society"):
         observations = gate_lifecycle_observations(build / profile / "logs/latest.log")

@@ -1480,6 +1480,12 @@ public final class NativeSocietyCommerceGameTests {
         Runnable cleanup=()->{if(!closed[0]){closed[0]=true;if(foe!=null)foe.discard();
             if(level.players().contains(seller.player))level.removePlayerImmediately(seller.player,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
             seller.close();f.close();}};
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
+            @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test){}
+            @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
+            @Override public void testFailed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
+            @Override public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo oldTest,net.minecraft.gametest.framework.GameTestInfo newTest,net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
+        });
         try{
             helper.assertTrue(foe!=null,"Real native threatening monster");
             var buyer=f.hunter("Night awareness owner",1000,"Fighter");
@@ -1516,7 +1522,14 @@ public final class NativeSocietyCommerceGameTests {
             var lamp=new BlockPos(3,3,3);
             helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.GLOWSTONE);
             var night=net.minecraft.world.effect.MobEffects.NIGHT_VISION;
-            helper.startSequence().thenIdle(25).thenExecute(()->{
+            // Native light work is asynchronous. Keep the original 25-tick
+            // minimum and 160-tick whole-test bound, but observe completion
+            // instead of treating the minimum delay as a light-engine receipt.
+            helper.startSequence().thenIdle(25).thenWaitUntil(()->
+                helper.assertTrue(level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))>7,
+                    "Await original native bright propagation within the unchanged test bound: hunter="+hunter.position()
+                        +"/light="+level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))))
+            .thenExecute(()->{
                 try{
                     helper.assertTrue(level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))>7,
                         "Real native light engine establishes bright negative control");
@@ -1527,7 +1540,13 @@ public final class NativeSocietyCommerceGameTests {
                     hunter.setNoAi(true);
                     helper.setBlock(lamp,net.minecraft.world.level.block.Blocks.AIR);
                 }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
-            }).thenIdle(25).thenExecute(()->{
+            }).thenIdle(25).thenWaitUntil(()->
+                helper.assertTrue(level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))<=7
+                        &&level.getMaxLocalRawBrightness(BlockPos.containing(foe.getEyePosition()))<=7,
+                    "Await original native dark propagation within the unchanged test bound: hunter="+hunter.position()
+                        +"/hunterLight="+level.getMaxLocalRawBrightness(BlockPos.containing(hunter.getEyePosition()))
+                        +"/threat="+foe.position()+"/threatLight="+level.getMaxLocalRawBrightness(BlockPos.containing(foe.getEyePosition()))))
+            .thenExecute(()->{
                 try{
                     helper.assertTrue(hunter.isAlive()&&!hunter.isRemoved()
                         &&level.getEntity(hunter.getUUID())==hunter&&hunter.getUUID().equals(buyer.presenceEntityId),

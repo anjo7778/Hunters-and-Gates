@@ -112,8 +112,18 @@ final class DevelopmentFloorApproach {
                 if(path==null||!path.canReach()||!path.getTarget().equals(at)||path.getEndNode()==null
                         ||!path.getEndNode().asBlockPos().equals(at)||!supported.test(path))continue;
                 boolean down=true;
-                for(int i=0;i<path.getNodeCount();i++)
-                    if(path.getNode(i).y>body.getY()+.01||i>0&&path.getNode(i).y!=floor.y){down=false;break;}
+                for(int i=0;i<path.getNodeCount();i++){
+                    var node=path.getNode(i).asBlockPos();
+                    // Native navigation rounds its occupied start height.
+                    // A fractional support can therefore have a first node
+                    // above the feet. Only the unchanged supported predicate's
+                    // actual occupied-contact exception may admit that origin;
+                    // every later node must still be on the original floor.
+                    boolean roundedOrigin=i==0&&path.getNextNodeIndex()<=1&&path.getNodeCount()>=2
+                            &&node.getY()==(int)Math.ceil(body.getY())
+                            &&!CityLifeService.safeSpawn(level,node,body);
+                    if(node.getY()>body.getY()+.01&&!roundedOrigin||i>0&&node.getY()!=floor.y){down=false;break;}
+                }
                 if(down)return at;
             }
             return null;

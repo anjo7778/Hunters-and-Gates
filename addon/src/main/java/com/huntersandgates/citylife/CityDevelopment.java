@@ -498,7 +498,23 @@ public final class CityDevelopment {
             }
             body.getNavigation().stop();return;
         }
-        BlockPos best=approach.select(level,body,workCandidates(level,body,target,block,false,step),path->supportedPath(level,body,path));
+        var candidates=workCandidates(level,body,target,block,false,step);
+        // Paid work can leave the actual body on a stair or furniture edge
+        // above the floor graph, just as a return to the supplier can. Only
+        // after its retained and direct work routes fail, select an adjacent
+        // clear floor landing connected to a valid work stance. The same
+        // contact, native path and travel owner still perform the descent.
+        double drop=body.getY()-(target.groundY()+1);
+        if(drop>.01&&drop<=1&&actualFootContact(level,body)){
+            var landing=approach.landing(level,body,candidates,path->supportedPath(level,body,path)
+                    &&clearsWork(bodyBoxAt(body,path.getTarget()),step));
+            if(landing!=null){
+                approach.finishAt(landing);
+                if(travelToWork(level,body,landing))return;
+                approach.invalidate();
+            }
+        }
+        BlockPos best=approach.select(level,body,candidates,path->supportedPath(level,body,path));
         if(best==null){body.getNavigation().stop();return;}
         if(!travelToWork(level,body,best))approach.invalidate();
     }

@@ -83,6 +83,7 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
         Villager body;
         Vec3 initial,previous;
         Phase phase=Phase.GROUND;
+        final List<Map<String,Object>> originalObservations=new java.util.ArrayList<>();
         boolean closed,completedNativeEndpoint,descended,declaredReplacementSelected;
         long admittedTick=-1,workStarted=-1;
         double walked,largestStep,minimumY=Double.POSITIVE_INFINITY;
@@ -199,10 +200,22 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             }
             if(phase==Phase.AIRBORNE){
                 if(body.onGround())return;
+                helper.assertTrue(completedNativeEndpoint&&exact(admittedNativePath,endpoint)&&admittedNativePath.isDone()
+                        &&!body.getMoveControl().hasWanted(),
+                        "The airborne control retains the original witnessed native completion without a movement command");
+                // Native gravity supplies the airborne input. Retain only the
+                // same explicit completed-endpoint input if ordinary AI changed
+                // its selection during that tick; the helper proves no movement,
+                // node, velocity, ground or MoveControl field changed.
+                if(body.getNavigation().getPath()!=admittedNativePath){
+                    observe("airborne_component_endpoint_handoff");
+                    reselectRetiredEndpoint(admittedNativePath);
+                }
                 helper.assertTrue(completedNativeEndpoint&&body.blockPosition().equals(endpoint)&&body.getY()>endpoint.getY()
                         &&body.getY()-endpoint.getY()<=body.maxUpStep()&&exact(body.getNavigation().getPath(),endpoint)
                         &&body.getNavigation().isDone(),
-                        "Native gravity makes the body airborne above the same admitted endpoint after only the declared support is removed");
+                        "Native gravity makes the body airborne above the same admitted endpoint after only the declared support is removed/"
+                            +diagnostics()+"/originalPath="+pathSummary(admittedNativePath));
                 Vec3 before=body.position();travel.invoke(null,level,body,endpoint,.25);
                 helper.assertTrue(body.position().equals(before)&&!body.getMoveControl().hasWanted(),
                         "An airborne body receives no precise grounded descent command");
@@ -312,6 +325,17 @@ public final class NativeSocietyDevelopmentLecternDescentGameTests {
             row.put("move_control",Map.of("has_wanted",move.hasWanted(),"operation",diagnosticField(move,"operation"),
                     "wanted",List.of(move.getWantedX(),move.getWantedY(),move.getWantedZ()),"speed",move.getSpeedModifier()));
             com.mojang.logging.LogUtils.getLogger().info("HG_DEVELOPMENT_LECTERN_PATH_OBSERVATION {}",new Gson().toJson(row));
+            // Keep the first eight and latest fifty-six original observations.
+            // One bounded write at cleanup survives a large omitted native log.
+            if(originalObservations.size()==64)originalObservations.remove(8);
+            originalObservations.add(Map.copyOf(row));
+            if(stage.equals("before_cleanup"))try{
+                var folder=java.nio.file.Path.of("development-lectern-evidence");
+                java.nio.file.Files.createDirectories(folder);
+                java.nio.file.Files.writeString(folder.resolve(mode.name().toLowerCase(java.util.Locale.ROOT)+".json"),
+                        new Gson().toJson(Map.of("schema",1,"scope","Original read-only native observations; not acceptance",
+                                "mode",mode.name(),"retained_limit",64,"observations",List.copyOf(originalObservations)))+"\n");
+            }catch(java.io.IOException failure){com.mojang.logging.LogUtils.getLogger().error("Could not retain original lectern observations",failure);}
         }
         private static Map<String,Object> pathObservation(Path path){
             if(path==null)return Map.of("present",false);

@@ -25,6 +25,7 @@ on:
       - 'tools/verify_modern_ferry.py'
       - 'tools/compare_modern_generation_order.py'
       - 'tools/collect_addon_results.py'
+      - 'tools/retain_native_fixture_evidence.py'
       - 'tools/publish_power_release.py'
       - 'tools/wukong_provider.py'
       - 'tools/prepare_wukong_provider.py'

@@ -489,7 +489,8 @@ public final class NativeSocietyHousingJourneyGameTests {
                         "Original completed-blueprint and property owners commission empty HOUSE/0 with the same existing people and no business money");
                 capture("native_house_commissioned_and_deed_settled");
             }
-            helper.assertTrue(now-commissionedTick<OCCUPANCY_TICKS,"Both original residents must physically arrive within the independent2,400-tick occupancy window: "+diagnostics());
+            helper.assertTrue(now-commissionedTick<OCCUPANCY_TICKS,"Both original residents must physically arrive within the independent2,400-tick occupancy window: "+diagnostics()
+                    +(now-commissionedTick>=OCCUPANCY_TICKS?"/resident_entries="+residentEntryOperands():""));
             if(!state.housing().occupied()){
                 helper.assertTrue(state.households().stream().filter(f->f.id().equals(household.id())).findFirst().orElseThrow().equals(household)
                         &&household.members().stream().allMatch(id->state.civilian(id).home().equals(apartment.id()))
@@ -900,14 +901,33 @@ public final class NativeSocietyHousingJourneyGameTests {
             return row;
         }
         private Map<String, Object> activityObservation() {
-            if (body == null) return Map.of();
+            return activityObservation(body);
+        }
+        private Map<String, Object> activityObservation(Villager original) {
+            if (original == null) return Map.of();
             var row = new LinkedHashMap<String, Object>();
-            row.put("sleeping", body.isSleeping()); row.put("pose", body.getPose().name());
-            row.put("sleeping_position", body.getSleepingPos().map(NativeSocietyHousingJourneyGameTests.Journey::position).orElse(List.of()));
-            var brain = body.getBrain(); var home = brain.getMemory(MemoryModuleType.HOME).orElse(null);
+            row.put("sleeping", original.isSleeping()); row.put("pose", original.getPose().name());
+            row.put("sleeping_position", original.getSleepingPos().map(NativeSocietyHousingJourneyGameTests.Journey::position).orElse(List.of()));
+            var brain = original.getBrain(); var home = brain.getMemory(MemoryModuleType.HOME).orElse(null);
             row.put("brain_home", home == null ? Map.of("present", false) : Map.of("present", true,
                     "dimension", home.dimension().location().toString(), "block", position(home.pos())));
-            row.put("brain_activities", brain.getActiveActivities().stream().map(Object::toString).sorted().toList());
+            row.put("brain_activities", brain.getActiveActivities().stream().map(Object::toString).sorted().limit(16).toList());
+            row.put("brain_walk_target", brain.getMemory(MemoryModuleType.WALK_TARGET)
+                    .map(walk -> vector(walk.getTarget().currentPosition())).orElse(List.of()));
+            row.put("brain_path", compactPathObservation(brain.getMemory(MemoryModuleType.PATH).orElse(null)));
+            row.put("brain_hurt_by", brain.hasMemoryValue(MemoryModuleType.HURT_BY));
+            row.put("brain_nearest_hostile", brain.hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE));
+            var move = original.getMoveControl();
+            row.put("move_control", Map.of("wanted", move.hasWanted(), "target",
+                    List.of(move.getWantedX(), move.getWantedY(), move.getWantedZ()), "speed", move.getSpeedModifier()));
+            return row;
+        }
+        private static Map<String, Object> compactPathObservation(net.minecraft.world.level.pathfinder.Path path) {
+            var row = new LinkedHashMap<String, Object>(); row.put("present", path != null); if (path == null) return row;
+            row.put("identity", System.identityHashCode(path)); row.put("target", position(path.getTarget()));
+            row.put("can_reach", path.canReach()); row.put("done", path.isDone()); row.put("node_count", path.getNodeCount());
+            row.put("next_node_index", path.getNextNodeIndex());
+            row.put("end", path.getEndNode() == null ? List.of() : position(path.getEndNode().asBlockPos()));
             return row;
         }
         private static Map<String, Object> pathObservation(net.minecraft.world.level.pathfinder.Path path) {
@@ -992,7 +1012,7 @@ public final class NativeSocietyHousingJourneyGameTests {
                 row.put("body_lookup_matches",resident!=null&&level.getEntity(id)==resident);row.put("position",resident==null?List.of():vector(resident.position()));
                 row.put("actual_native_exit_distance",residentNativeExitDistance.getOrDefault(id,0D));row.put("actual_foot_entry_tick",residentFootEntryTick.getOrDefault(id,-1L));
                 if(resident instanceof NativeJourneyVillager observed)row.put("native_dismount",observed.observation());
-                if(resident!=null){row.put("on_ground",resident.onGround());row.put("passenger",resident.isPassenger());row.put("path",pathObservation(resident.getNavigation().getPath()));row.put("inside_house",target.usableBounds().contains(resident.position()));}
+                if(resident!=null){row.put("on_ground",resident.onGround());row.put("passenger",resident.isPassenger());row.put("path",pathObservation(resident.getNavigation().getPath()));row.put("inside_house",target.usableBounds().contains(resident.position()));row.put("native_activity",activityObservation(resident));}
                 // Read the original and currently registered objects separately;
                 // this does not accept a replacement or count a publication gap.
                 row.put("original_body",residentBodyObservation(resident));
@@ -1000,6 +1020,83 @@ public final class NativeSocietyHousingJourneyGameTests {
                 row.put("native_ride",residentRideObservation(resident,person));
                 rows.add(row);
             }return rows;
+        }
+
+        /** Current original resident operands, separately bounded from the full
+         * movement receipt. These reads do not call an admission/movement owner,
+         * create a path, inspect a block entity or change a Brain memory. */
+        private List<Map<String,Object>> residentEntryOperands(){
+            try{return readResidentEntryOperands();}
+            catch(RuntimeException failure){var message=failure.toString();return List.of(Map.of("observation_error",message.substring(0,Math.min(512,message.length()))));}
+        }
+        private List<Map<String,Object>> readResidentEntryOperands(){
+            var rows=new ArrayList<Map<String,Object>>();if(household==null)return rows;
+            var transport=TransportService.state(level.getServer());
+            for(var id:household.members().stream().limit(4).toList()){
+                var row=new LinkedHashMap<String,Object>();var original=residentBodies.get(id);var person=state.civilian(id);
+                row.put("id",id);row.put("person_present",person!=null);
+                if(person!=null){
+                    row.put("home",person.home());row.put("location",person.location());row.put("destination",person.destination());
+                    row.put("routine",person.routine());row.put("job",person.job());row.put("health",person.health());
+                    row.put("recovery_until",diagnosticField(person,"recoveryUntil"));
+                    row.put("trip",person.trip());row.put("position",person.position());
+                    row.put("current_ticket",residentTicketObservation(transport,transport==null||person.trip()==null?null:transport.trip(person.trip())));
+                }
+                row.put("original_body",residentBodyObservation(original));row.put("registered_body",residentBodyObservation(level.getEntity(id)));
+                if(original!=null){
+                    row.put("inside_house",target!=null&&target.usableBounds().contains(original.position()));
+                    row.put("path",compactPathObservation(original.getNavigation().getPath()));
+                    row.put("native_activity",activityObservation(original));
+                }
+                var tickets=residentTickets.getOrDefault(id,Set.of());row.put("observed_ticket_count",tickets.size());
+                row.put("observed_tickets",tickets.stream().sorted().limit(4)
+                        .map(t->residentTicketObservation(transport,transport==null?null:transport.trip(t))).toList());
+                row.put("actual_foot_entry_tick",residentFootEntryTick.getOrDefault(id,-1L));
+                row.put("last_observed_grounded_arrival_inside_house",residentInsideTick.getOrDefault(id,-1L));
+                row.put("origin_property",propertyEntryOperands(state.property(household.home()),id));
+                row.put("target_property",propertyEntryOperands(target==null?null:state.property(target.id()),id));
+                var construction=state.developments().stream().filter(p->id.equals(p.worker())).toList();
+                row.put("construction_duty_count",construction.size());row.put("construction_facilities",construction.stream().limit(4).map(CityLifeState.DevelopmentProject::facility).toList());
+                var repair=state.repairs().stream().filter(p->id.equals(p.repairWorker())
+                        ||p.repairCargo()!=null&&id.equals(p.repairCargo().carrier())
+                        ||p.repairPayment()!=null&&id.equals(p.repairPayment().carrier())).toList();
+                row.put("repair_duty_count",repair.size());row.put("repair_jobs",repair.stream().limit(4).map(p->Map.of(
+                        "id",p.id(),"facility",p.facility(),"worker",String.valueOf(p.repairWorker()),
+                        "cargo",String.valueOf(p.repairCargo()),"payment",String.valueOf(p.repairPayment()))).toList());
+                rows.add(row);
+            }
+            return rows;
+        }
+        private Map<String,Object> propertyEntryOperands(CityLifeState.Property property,UUID person){
+            if(property==null)return Map.of("present",false);
+            var row=new LinkedHashMap<String,Object>();row.put("present",true);row.put("id",property.id());
+            row.put("version",property.version());row.put("owner",property.owner());row.put("renter",property.renter());
+            row.put("locked",property.locked());row.put("original_member_is_guest",property.guests().contains(person));
+            row.put("may_enter",property.mayEnter(person,CityLifeService.cycle(level.getServer())));return row;
+        }
+        private void retainResidentEntryOperands(){
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
+                row.put("scope","Read-only original household entry operands before fixture cleanup; not an arrival or acceptance receipt.");
+                row.put("source",System.getProperty("huntersgates.roadHandlingSource","local"));row.put("passed",passed);
+                row.put("tick",level.getGameTime());row.put("stage",lastStage);row.put("original_household",household);
+                row.put("current_household",household==null?null:state.households().stream().filter(h->h.id().equals(household.id())).findFirst().orElse(null));
+                row.put("bound_city_state_matches",CityLifeService.state(level.getServer())==state);
+                var activePlan=InfrastructureServer.planFor(level).orElse(null);
+                row.put("bound_plan_matches",activePlan==plan);row.put("state_infrastructure",state.infrastructureFingerprint());
+                row.put("declared_infrastructure",plan==null?"":plan.fingerprint());row.put("active_infrastructure",activePlan==null?"":activePlan.fingerprint());
+                row.put("cursor",project==null?-1:project.cursor());row.put("pickups",pickups);
+                row.put("occupancy_elapsed",commissionedTick<0?-1:level.getGameTime()-commissionedTick);
+                row.put("occupancy_tick_limit",OCCUPANCY_TICKS);row.put("reconstruction_commit",diagnosticField(state,"reconstructionCommit"));
+                var demand=target==null?null:state.housing(target.id());
+                if(demand!=null){row.put("reservation_household",demand.household());row.put("reservation_members",demand.members());
+                    row.put("reservation_origin",demand.origin());row.put("reservation_target",demand.facility());
+                    row.put("purchased",demand.purchased());row.put("occupied",demand.occupied());
+                    row.put("expected_origin_version",diagnosticField(demand,"originVersion"));row.put("expected_deed_version",diagnosticField(demand,"deedVersion"));}
+                row.put("residents",residentEntryOperands());row.put("limits",Map.of("residents",4,"tickets_per_resident",4,"duties_per_kind",4,"path_nodes",0,"brain_activities",16));
+                var folder=Path.of("housing-journey-evidence");Files.createDirectories(folder);
+                Files.writeString(folder.resolve("household-entry-observations.json"),new GsonBuilder().setPrettyPrinting().create().toJson(row));
+            }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve bounded household entry operands",failure);}
         }
 
         /** Bounded read-only identity/seat evidence for the existing resident
@@ -1195,6 +1292,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         @Override public void close() {
             if (closed) return; closed = true;
             RuntimeException receiptFailure = null; var cleanupFailures = new ArrayList<Throwable>();
+            retainResidentEntryOperands();
             try {
                 capture(passed ? "passed_before_cleanup" : "stopped_before_cleanup");
                 var evidence = new LinkedHashMap<String, Object>();

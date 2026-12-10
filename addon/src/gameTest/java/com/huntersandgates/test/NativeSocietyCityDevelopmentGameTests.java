@@ -57,7 +57,10 @@ public final class NativeSocietyCityDevelopmentGameTests {
         boolean rejected=false;try{plan(16,0,InfrastructurePlan.DEVELOPMENT_TEMPLATE_POLICY).withSavedTemplatePolicies(legacy);}catch(IllegalArgumentException expected){rejected=true;}
         helper.assertTrue(rejected,"Preserving template lineage must not hide moved land");helper.succeed();
     }
-    @GameTest(template="empty",batch="huntersgates_city_development_custody",timeoutTicks=600)
+    // This fixture owns the Society service and its original engineer across
+    // 21 live ticks. The synchronous custody fixtures reuse those civilian
+    // UUIDs and discard their views on close, so they cannot share this batch.
+    @GameTest(template="empty",batch="huntersgates_city_development_demand_recovery",timeoutTicks=600)
     public static void realDemandFundsAttendedConstructionAndCannotReplayOrOverwrite(GameTestHelper helper)throws Exception{
         var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);var retained=new RetainedConstructionFixture(fixture);boolean scheduled=false;
         try{
@@ -101,7 +104,9 @@ public final class NativeSocietyCityDevelopmentGameTests {
             stock.setItem(0,new ItemStack(first.item(),2));
             Villager body=EntityType.VILLAGER.create(level);body.setUUID(worker.id());body.setNoAi(true);
             retained.body=body;
-            var locker=MunicipalRepairSupply.locker(supplier);body.moveTo(locker.getX()+2.5,locker.getY(),locker.getZ()+.5,0,0);level.addFreshEntity(body);
+            var locker=MunicipalRepairSupply.locker(supplier);body.moveTo(locker.getX()+2.5,locker.getY(),locker.getZ()+.5,0,0);
+            helper.assertTrue(level.addFreshEntity(body)&&level.getEntity(worker.id())==body,
+                    "The retained construction engineer must be admitted with the original worker identity");
             Method physical=CityDevelopment.class.getDeclaredMethod("physicalResponse",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);physical.setAccessible(true);
             physical.invoke(null,level,state,worker,body);
             helper.assertTrue(stock.getItem(0).isEmpty(),"Actual native source stock enters the engineer's bounded project custody");

@@ -130,6 +130,11 @@ jobs:
               'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
               'profiles': funds_retention}, indent=2) + '\n')
           PY
+      - name: Retain original native fixture observations and explicit omissions
+        if: always()
+        run: |
+          python tools/retain_native_fixture_evidence.py --source addon/build/gametest-world --destination addon/build/modern-native-evidence/native-fixtures/full
+          python tools/retain_native_fixture_evidence.py --source addon/build/gametest-without-society --destination addon/build/modern-native-evidence/native-fixtures/without-society
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:

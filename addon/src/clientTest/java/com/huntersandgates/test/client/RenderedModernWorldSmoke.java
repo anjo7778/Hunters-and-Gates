@@ -4,6 +4,8 @@ import com.google.gson.GsonBuilder;
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.MunicipalPowerService;
+import com.huntersandgates.citylife.MunicipalWaterService;
 import com.huntersandgates.citylife.TrainingService;
 import com.huntersandgates.client.settings.*;
 import com.huntersandgates.country.CountryConfig;
@@ -109,6 +111,9 @@ public final class RenderedModernWorldSmoke {
     private UUID playerId;
     private InfrastructurePlan infrastructure;
     private InfrastructurePlan.Facility observed;
+    private InfrastructurePlan.Facility shopUtilitySource;
+    private int shopUtilityChunkStart;
+    private volatile Map<String,Object> shopUtilityEvidence=Map.of();
     private volatile Vec3 viewpoint;
     private long walletBefore,walletSaved,betaWarningSeen;
     private long savedGameTime,savedNativeClock;
@@ -253,6 +258,9 @@ public final class RenderedModernWorldSmoke {
         });
         capture("property_owned",true);action("close property terminal",()->click("Close"));
 
+        serverAction("select the existing same-site civic source for shop utilities",this::prepareShopUtilities);
+        serverAwait("explore the original civic source within the shared chunk budget",this::explore);
+        serverAwait("observe commissioned native shop power and water",this::shopUtilitiesReady);
         openTerminal(FacilityKind.SUPERMARKET);
         action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
         serverAction("record original customer inventory and wallet",p->{walletBefore=PlayerGuildFunds.balance(p);breadBefore=p.getInventory().countItem(Items.BREAD);});
@@ -437,6 +445,29 @@ public final class RenderedModernWorldSmoke {
         observed=Optional.ofNullable(selected.get(kind)).orElseThrow(()->new IllegalStateException("No capital facility: "+kind));exploration.clear();var b=observed.footprint();
         for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)exploration.add(new ChunkPos(x,z));
     }
+    private void prepareShopUtilities(ServerPlayer p){
+        var shop=selected.get(FacilityKind.SUPERMARKET);exploration.clear();shopUtilitySource=null;shopUtilityChunkStart=chunkRequests;
+        if(!shop.municipalPowerPilot()&&!shop.municipalWaterPilot())return;
+        shopUtilitySource=infrastructure.powerFacilities(shop.site()).stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst()
+                .orElseThrow(()->new IllegalStateException("The enrolled shop has no original same-site civic utility source"));
+        check(shopUtilitySource.equals(selected.get(FacilityKind.GOVERNMENT)),"Shop utilities must use the original planned same-site government");
+        // Ordinary exploration generates the original civic source. It does not
+        // commission a property, seed stock, or write any utility observation.
+        select(p,FacilityKind.GOVERNMENT);
+    }
+    private boolean shopUtilitiesReady(ServerPlayer p){
+        var shop=selected.get(FacilityKind.SUPERMARKET);var state=CityLifeService.state(p.server);
+        boolean sourceReady=shopUtilitySource==null||InfrastructureServer.isReady(p.serverLevel(),shopUtilitySource.id());
+        boolean sourceRegistered=shopUtilitySource==null||state!=null&&state.property(shopUtilitySource.id())!=null;
+        var power=MunicipalPowerService.reading(p.server,shop.id());var water=MunicipalWaterService.reading(p.server,shop.id());
+        shopUtilityEvidence=Map.of("facility",shop.id(),"source",shopUtilitySource==null?"":shopUtilitySource.id(),
+                "source_template",shopUtilitySource==null?"":shopUtilitySource.templateId(),
+                "source_ready",sourceReady,"source_registered",sourceRegistered,
+                "explicit_chunk_requests",chunkRequests-shopUtilityChunkStart,
+                "power",Map.of("status",power.status().name(),"capacity",power.capacity(),"allocated",power.allocated(),"demand",power.demand()),
+                "water",Map.of("status",water.status().name(),"capacity",water.capacity(),"allocated",water.allocated(),"demand",water.demand()));
+        return sourceReady&&sourceRegistered&&power.available()&&water.available();
+    }
     private boolean explore(ServerPlayer p){
         ChunkPos next=exploration.poll();if(next==null)return true;
         check(++chunkRequests<=2048,"Explicit exploration exceeded the fixed fixture budget");p.serverLevel().getChunk(next.x,next.z);return exploration.isEmpty();
@@ -591,6 +622,8 @@ public final class RenderedModernWorldSmoke {
         Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
+        if(roadJourneys!=null&&!roadJourneys.terminalSearchEvidence().isEmpty())evidence.put("terminal_search",roadJourneys.terminalSearchEvidence());
+        if(!shopUtilityEvidence.isEmpty())evidence.put("shop_utilities",shopUtilityEvidence);
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
         evidence.put("fixture",TAXI_DIAGNOSTIC?(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation")?"modern_taxi_after_bus_diagnostic":"modern_taxi_diagnostic"):FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));

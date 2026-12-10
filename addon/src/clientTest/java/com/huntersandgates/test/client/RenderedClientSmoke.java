@@ -526,6 +526,7 @@ public final class RenderedClientSmoke {
             serverAction("prepare disclosed diagnostic native class fixture",p->check(
                     net.solocraft.api.hunter.HunterClassRegistry.assign(p,net.solocraft.api.hunter.HunterClassRegistry.FIGHTER),
                     "Native diagnostic class assignment"));
+            waitFor("native diagnostic class and gameplay synchronize",()->mc.player!=null&&mc.screen==null&&NativeHunterAccess.isAwakened(mc.player));
             if(!progressionDiagnostic.equals("hud")){
                 serverAction("diagnostic native D trial begins",NativeOreTrialLiveProbe::begin);
                 serverAwait("diagnostic native D normal wave",NativeOreTrialLiveProbe::awaitNormals);
@@ -540,6 +541,8 @@ public final class RenderedClientSmoke {
                     serverAwait("diagnostic ranked "+rank+" completion",NativeOreTrialLiveProbe::finishWhenPortalReady);
                 }
             }
+            waitFor("diagnostic native return reaches actual gameplay",()->mc.player!=null&&mc.level!=null
+                    &&mc.level.dimension()==net.minecraft.world.level.Level.OVERWORLD&&mc.screen==null);
             if(!progressionDiagnostic.equals("ore"))sharedProgressionHudPlan();
             action("clean diagnostic shutdown",this::disconnectTestWorld);
             return;
@@ -5717,6 +5720,9 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("render_frame", renderedFrames);
                 capture.put("gui_hidden",mc.options.hideGui);
+                capture.put("gui_width",mc.getWindow().getGuiScaledWidth());
+                capture.put("gui_height",mc.getWindow().getGuiScaledHeight());
+                capture.put("gui_scale",mc.getWindow().getGuiScale());
                 if(!focusedGallery.isEmpty())capture.put("focused_camera_type",mc.options.getCameraType().name());
                 if(!monarchForm.isEmpty()){
                     capture.put("monarch_form_mode",monarchForm);capture.put("monarch_form_in_frame",true);

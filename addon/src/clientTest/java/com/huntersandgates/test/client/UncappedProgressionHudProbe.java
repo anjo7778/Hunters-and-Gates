@@ -87,7 +87,7 @@ public final class UncappedProgressionHudProbe {
         PacketDistributor.sendToPlayer(p,new SharedProgressionWorldPolicy.Sync(1));
     }
     void prepareClient(){
-        require(snapshot!=null&&mc.screen==null,"Progression HUD requires gameplay focus");
+        require(snapshot!=null&&mc.screen==null,"Progression HUD requires gameplay focus; screen="+(mc.screen==null?"none":mc.screen.getClass().getName()));
         priorGuiScale=mc.options.guiScale().get();mc.options.guiScale().set(2);mc.resizeDisplay();
         priorCamera=mc.options.getCameraType();mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         routing.close();active=true;
@@ -109,6 +109,9 @@ public final class UncappedProgressionHudProbe {
     }
     void beginWindow(){
         require(synchronizedCheckpoint()&&mc.options.guiScale().get()==2,"Native HUD checkpoint and GUI scale 2 must synchronize");
+        // Clear only fixture-generated presentation noise before observing the
+        // actual native window; all normal HUD owners remain enabled.
+        mc.gui.getChat().clearMessages(true);mc.getToasts().clear();
         routing.beginKey();DRAWN.clear();FITTED.clear();rendered=null;draws=0;
     }
     boolean drawn(){

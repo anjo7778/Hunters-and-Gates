@@ -10,6 +10,10 @@ on:
         description: 'Only inspect a new bounded Food metadata scene; never gameplay acceptance'
         type: boolean
         default: false
+      material_controls:
+        description: 'Run complete ordinary and fixed native material/regression controls'
+        type: boolean
+        default: false
       discovery_anchor:
         description: 'Declared X,Z discovery anchor; existing radius, budgets and scene gates apply'
         type: string
@@ -42,6 +46,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Reject conflicting diagnostic modes
+        env:
+          SCENE_DIAGNOSTIC: ${{ inputs.scene_diagnostic }}
+          MATERIAL_CONTROLS: ${{ inputs.material_controls }}
+        shell: python
+        run: |
+          import os
+          assert not (os.environ['SCENE_DIAGNOSTIC'] == 'true' and os.environ['MATERIAL_CONTROLS'] == 'true'), 'Choose one diagnostic mode'
       - name: Require the complete original Python regression suite
         shell: bash
         run: |
@@ -57,7 +69,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   native-regional:
-    if: ${{ !inputs.scene_diagnostic }}
+    if: ${{ !inputs.scene_diagnostic && !inputs.material_controls }}
     needs: regression-controls
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -169,7 +181,7 @@ jobs:
           retention-days: 14
 
   scene-diagnostic:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.scene_diagnostic }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.scene_diagnostic && !inputs.material_controls }}
     needs: regression-controls
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -231,3 +243,8 @@ jobs:
             ${{ env.FIXTURE_DIRECTORY }}/crash-reports/
           if-no-files-found: error
           retention-days: 14
+
+  material-controls:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.material_controls && !inputs.scene_diagnostic }}
+    needs: regression-controls
+    uses: ./.github/workflows/native-natural-materials.yml

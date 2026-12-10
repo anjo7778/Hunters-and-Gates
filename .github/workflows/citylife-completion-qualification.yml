@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2 -Xmx3G'
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2 -Xmx4G -Xlog:gc*:file=native-ci-gc.log:time,level,tags:filecount=3,filesize=8M'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -96,6 +96,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Record actual native runner resources
+        run: |
+          free -m
+          java -XshowSettings:vm -version
       - name: Fetch the pinned full native runtime and city provider
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
@@ -107,7 +111,7 @@ jobs:
           set -o pipefail
           ABSENT=false
           if [ '${{ matrix.society }}' = absent ]; then ABSENT=true; fi
-          ./gradlew --no-daemon --no-parallel --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -PfullPackRuntime=true -PcityRuntime=true -PcityProviderPreview=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :runGameTestServer 2>&1 | tee ../citylife-native.log
+          ./gradlew --no-daemon --no-parallel --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1024m -PfullPackRuntime=true -PcityRuntime=true -PcityProviderPreview=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :runGameTestServer 2>&1 | tee ../citylife-native.log
       - name: Preserve every native success and failure world
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -115,6 +119,8 @@ jobs:
           name: citylife-native-${{ matrix.society }}-${{ github.sha }}
           path: |
             citylife-native.log
+            native-ci-gc.log*
+            addon/native-ci-gc.log*
             addon/build/gametest-world/
             addon/build/gametest-without-society/
             addon/build/test-results/

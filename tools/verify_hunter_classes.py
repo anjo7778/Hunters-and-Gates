@@ -7,6 +7,9 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'pendingmetadatawaitsforanativeclassratherthananindependentnpcdraw',
+    'unknownstagedfamilyremainsarchivedwithoutreplacingthenativeclass',
+    'legacyfamilypotentialandnativecooldownmigrateonlyonce',
     'everyordinaryrunestonehasnativereciperegistryandpaidlearning',
     'learnedtechniqueusesnativemanaandsharedcooldownacrossgrades',
     'exceptionalskillsrequirepaidprerequisitechainandhavenorecipe',

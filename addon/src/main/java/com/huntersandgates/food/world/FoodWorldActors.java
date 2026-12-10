@@ -43,7 +43,6 @@ public final class FoodWorldActors {
     private static final String LAST_REQUEST = "huntersgates_food_last_path";
     private static final String LAST_PROGRESS = "huntersgates_food_last_progress";
     private static final String LAST_POSITION = "huntersgates_food_last_pos";
-    private static final Map<Villager,Brain<?>> MANAGED_BRAINS = new WeakHashMap<>();
     public enum Status { ARRIVED, MOVING, BLOCKED, UNLOADED, MISSING, FOREIGN, DEAD }
     public record EnsureResult(Status status, Villager actor, boolean created) {}
     private FoodWorldActors() {}
@@ -270,39 +269,7 @@ public final class FoodWorldActors {
      * A reloaded/refreshed Brain is configured once on its next materialization or movement request.
      */
     private static void configureFoodBrain(ServerLevel level,Villager actor) {
-        Brain<Villager> brain=actor.getBrain();
-        if(MANAGED_BRAINS.get(actor)==brain)return;
-        brain.stopAll(level,actor);
-        actor.getNavigation().stop();
-        releaseJobPoi(level,brain,MemoryModuleType.POTENTIAL_JOB_SITE);
-        releaseJobPoi(level,brain,MemoryModuleType.JOB_SITE);
-        brain.eraseMemory(MemoryModuleType.WALK_TARGET);
-        brain.eraseMemory(MemoryModuleType.PATH);
-        brain.eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
-        brain.removeAllBehaviors();
-        brain.setSchedule(Schedule.EMPTY);
-        brain.addActivity(Activity.CORE,ImmutableList.of(
-                Pair.of(0,new Swim(.8f)),
-                Pair.of(0,InteractWithDoor.create()),
-                Pair.of(0,new LookAtTargetSink(45,90)),
-                Pair.of(0,new VillagerPanicTrigger()),
-                Pair.of(0,WakeUp.create()),
-                Pair.of(1,new MoveToTargetSink())));
-        brain.addActivity(Activity.IDLE,ImmutableList.of(Pair.of(0,new DoNothing(20,40))));
-        brain.addActivity(Activity.PANIC,VillagerGoalPackages.getPanicPackage(actor.getVillagerData().getProfession(),.65f));
-        brain.setCoreActivities(Set.of(Activity.CORE));
-        brain.setDefaultActivity(Activity.IDLE);
-        brain.useDefaultActivity();
-        actor.setCanPickUpLoot(false);
-        MANAGED_BRAINS.put(actor,brain);
-    }
-    private static void releaseJobPoi(ServerLevel level,Brain<Villager> brain,MemoryModuleType<GlobalPos> key) {
-        brain.getMemory(key).ifPresent(poi->{
-            ServerLevel owner=level.getServer().getLevel(poi.dimension());
-            if(owner!=null&&owner.hasChunkAt(poi.pos())&&owner.getPoiManager().exists(poi.pos(),ignored->true))
-                owner.getPoiManager().release(poi.pos());
-        });
-        brain.eraseMemory(key);
+        com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,actor);
     }
 
     public static Villager loaded(ServerLevel level, UUID id) {

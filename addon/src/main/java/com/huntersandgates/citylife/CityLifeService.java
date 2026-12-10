@@ -164,6 +164,7 @@ public final class CityLifeService {
             return holdRegionalFreight(body,RegionalFreightMove.BLOCKED);
         if(body.distanceToSqr(point)<=REGIONAL_FREIGHT_ARRIVAL*REGIONAL_FREIGHT_ARRIVAL)
             return holdRegionalFreight(body,RegionalFreightMove.ARRIVED);
+        com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,body);
         body.getBrain().setActiveActivityIfPossible(Activity.IDLE);
         body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(target,.65f,0));
         if((body.getNavigation().isDone()||body.tickCount%10==0)
@@ -556,6 +557,7 @@ public final class CityLifeService {
             if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED;
             state.changed();SocietyServices.changed(level.getServer());return;
         }
+        com.huntersandgates.integration.ManagedWorkforceBrain.configure(level,body);
         body.getBrain().setActiveActivityIfPossible(Activity.IDLE);
         body.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(target,.65f,0));
         if((body.getNavigation().isDone()||body.tickCount%10==0)&&!body.getNavigation().moveTo(point.x,point.y,point.z,.65))
@@ -592,7 +594,13 @@ public final class CityLifeService {
                 // First publication is at the original premises; later
                 // publication uses only the last observed saved position.
                 // Never replace an unavailable position with the destination.
-                var at=person.position==null?activityPoint(level,location,person.id,null)
+                var employer=plan.facility(person.destination).orElse(null);
+                // The first body still starts at its original home. An
+                // arbitrary room point must not strand it outside the same
+                // 96-block body/target limit that owns the actual walk.
+                var at=person.position==null?activityPoint(level,location,person.id,null,
+                        candidate->employer!=null&&Vec3.atBottomCenterOf(candidate).distanceToSqr(Vec3.atBottomCenterOf(employer.entrance()))
+                            <=NATIVE_LOCAL_WALK*NATIVE_LOCAL_WALK)
                         :new BlockPos(person.position.x(),person.position.y(),person.position.z());
                 active.removeIf(id->!knownView(level,id));
                 if(at!=null&&active.size()<state.density
@@ -742,6 +750,10 @@ public final class CityLifeService {
         return true;
     }
     private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
+        return activityPoint(level,facility,identity,ignored,candidate->true);
+    }
+    private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored,
+            java.util.function.Predicate<BlockPos> eligible){
         List<InfrastructurePlan.Room> rooms=facility.rooms().stream().filter(r->!r.kind().equals("combat_arena")&&!r.kind().equals("runway")).toList();
         int seed=Math.floorMod(identity.hashCode(),10_000);
         for(int attempt=0;attempt<32;attempt++){
@@ -750,9 +762,9 @@ public final class CityLifeService {
                 int width=Math.max(1,room.maxX()-room.minX()-1),depth=Math.max(1,room.maxZ()-room.minZ()-1);
                 candidate=new BlockPos(room.minX()+1+Math.floorMod(seed*13+attempt*7,width),room.minY(),room.minZ()+1+Math.floorMod(seed*7+attempt*11,depth));
             }else candidate=facility.entrance().relative(facility.facing(),(attempt-24)/3).relative(facility.facing().getClockWise(),(attempt%3)-1);
-            if(safeSpawn(level,candidate,ignored))return candidate;
+            if(eligible.test(candidate)&&safeSpawn(level,candidate,ignored))return candidate;
         }
-        return safeSpawn(level,facility.entrance(),ignored)?facility.entrance():null;
+        return eligible.test(facility.entrance())&&safeSpawn(level,facility.entrance(),ignored)?facility.entrance():null;
     }
     static boolean safeSpawn(ServerLevel level, BlockPos pos,Entity ignored) {
         AABB body=new AABB(pos.getX()+.2,pos.getY(),pos.getZ()+.2,pos.getX()+.8,pos.getY()+1.95,pos.getZ()+.8);

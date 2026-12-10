@@ -177,6 +177,50 @@ public final class NativePedestrianStairGameTests {
         },scene::close,()->scene.diagnostic()+" leg="+leg[0]+" ticks="+ticks[0]+" body="+(scene.body==null?"absent":scene.body.position()));
     }
 
+    /** Component only: the actual profession-bearing original villager
+     * keeps vanilla locomotion while its ledger owns destination selection. */
+    @GameTest(template="empty",batch="huntersgates_managed_workforce_walk",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+400)
+    public static void ownedNativeWorkerWalksWithoutCompetingVanillaJobSite(GameTestHelper h){
+        var scene=new Scene(h,WALK_ORIGIN.offset(0,0,32));scene.course();
+        int[] ticks={0};Vec3[] previous={null};double[] distance={0},maximumStep={0};
+        NativeFixtureReadiness.run(h,"managed_native_workforce_walk",scene::ready,400,()->{
+            if(scene.body==null){
+                scene.publish();var body=scene.body;boolean refused=false;
+                try{com.huntersandgates.integration.ManagedWorkforceBrain.configure(scene.level,body);}
+                catch(IllegalArgumentException expected){refused=true;}
+                h.assertTrue(refused,"An ordinary unowned native villager cannot have its scheduler replaced");
+                body.getPersistentData().putBoolean(com.huntersandgates.citylife.CityLifeService.CIVILIAN_TAG,true);
+                body.setVillagerData(body.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.TOOLSMITH));
+                body.getBrain().setMemory(MemoryModuleType.POTENTIAL_JOB_SITE,
+                        net.minecraft.core.GlobalPos.of(scene.level.dimension(),BlockPos.containing(scene.low())));
+                com.huntersandgates.integration.ManagedWorkforceBrain.configure(scene.level,body);
+                h.assertTrue(body.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).isEmpty()
+                        &&body.getBrain().getMemory(MemoryModuleType.JOB_SITE).isEmpty(),
+                        "The original native job seeker releases its competing POI memories");
+                previous[0]=body.position();return;
+            }
+            var body=scene.body;var point=body.position();double moved=point.distanceTo(previous[0]);
+            h.assertTrue(scene.level.getEntity(body.getUUID())==body&&body.isAlive()&&!body.isNoAi()
+                    &&!body.isNoGravity()&&!body.noPhysics&&!body.isPassenger()&&moved<1.5,
+                    "The same original worker retains actual AI, gravity, collision and bounded physical movement");
+            distance[0]+=moved;maximumStep[0]=Math.max(maximumStep[0],moved);previous[0]=point;
+            if(ticks[0]++%10==0){
+                var brain=body.getBrain();com.huntersandgates.integration.ManagedWorkforceBrain.configure(scene.level,body);
+                h.assertTrue(body.getBrain()==brain,"Repeated service observations preserve the same configured native Brain");
+                brain.setActiveActivityIfPossible(Activity.IDLE);
+                brain.setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(scene.high(),.65f,0));
+                body.getNavigation().moveTo(scene.high().x,scene.high().y,scene.high().z,.65);
+            }
+            if(point.distanceTo(scene.high())<.65&&body.onGround()){
+                h.assertTrue(distance[0]>5&&body.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).isEmpty(),
+                        "The profession-bearing worker actually climbs the original stair course without a competing job destination");
+                report(scene.level,"managed-workforce",Map.of("body",body.getUUID().toString(),"ticks",ticks[0],
+                        "actual_distance",distance[0],"maximum_step",maximumStep[0],"scope","owned native locomotion component only"));
+                h.succeed();
+            }
+        },scene::close,scene::diagnostic);
+    }
+
     private static int standingControls(GameTestHelper h,Scene scene,BlockPos at){
         int checks=0;var feet=at.above();
         scene.clearColumn(at);scene.set(at,Blocks.STONE.defaultBlockState());

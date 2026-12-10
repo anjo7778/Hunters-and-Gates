@@ -189,3 +189,69 @@ jobs:
             addon/build/gametest-world-ci-regional-regressions-*/**
           if-no-files-found: error
           retention-days: 14
+
+
+  modern-native-failure-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preserve exact source and the original modern optional runtime
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git bundle create modern-failure-controls-source.bundle HEAD ^78e620a0f6b7907be6c14c0a37614961fd9c08f4
+          git bundle verify modern-failure-controls-source.bundle
+          echo "MODERN_FAILURE_LABEL=ci-modern-failures-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
+          python tools/fetch_addon_dependencies.py --full-pack
+      - name: Reproduce original modern failures with native city and transport installed
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          test ! -e "build/gametest-world-$MODERN_FAILURE_LABEL"
+          timeout --signal=TERM --kill-after=30s 25m ./gradlew --no-daemon --max-workers=2 \
+            -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true \
+            "-PgameTestRun=$MODERN_FAILURE_LABEL" \
+            '-PgameTestFilter=nativeRecallPreservesActualInjuryAndHistoricalSettlement|nativeSurvivorsBuildOneNestAndRealCoreDeathAllowsOneNativeClear|judgmentNeedsActualHarmLosesEscapedDebtAndExhaustsFiniteReturn|obstructedEndpointCannotAuthorizeLecternDescent' \
+            :runGameTestServer 2>&1 | tee ../modern-failure-controls-native.log
+      - name: Require all unchanged failing cases to execute without skips
+        shell: python
+        run: |
+          import json, os, pathlib, xml.etree.ElementTree as ET
+          path = pathlib.Path('addon/build/gametest-world-' + os.environ['MODERN_FAILURE_LABEL']) / 'gametest-results.xml'
+          cases = list(ET.parse(path).getroot().iter('testcase'))
+          expected = {'nativerecallpreservesactualinjuryandhistoricalsettlement',
+                      'nativesurvivorsbuildonenestandrealcoredeathallowsonenativeclear',
+                      'judgmentneedsactualharmlosesescapeddebtandexhaustsfinitereturn',
+                      'obstructedendpointcannotauthorizelecterndescent'}
+          assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
+          assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
+          pathlib.Path('modern-failure-controls-executed.json').write_text(json.dumps({
+              'source': os.environ['GITHUB_SHA'], 'native_cases': len(cases),
+              'scope': 'Four unchanged original modern native failure controls with original city/transport mods; complete modern and regional qualification remain separate.'}, indent=2) + '\n')
+      - name: Retain every original failure, native world and source
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: modern-failure-controls-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            modern-failure-controls-source.bundle
+            modern-failure-controls-native.log
+            modern-failure-controls-executed.json
+            addon/build/gametest-world-ci-modern-failures-*/**
+          if-no-files-found: error
+          retention-days: 14

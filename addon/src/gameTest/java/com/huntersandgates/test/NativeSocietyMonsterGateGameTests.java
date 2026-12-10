@@ -412,7 +412,7 @@ public final class NativeSocietyMonsterGateGameTests {
                 var eligible=com.huntersandgates.monster.NativeWithdrawalService.recallable(f.server,id,
                         NativeMonsterGateBridge.responseView(f.server,id).roster());
                 var wounded=team.getFirst();
-                helper.assertTrue(eligible.contains(wounded.hunterId)&&!eligible.isEmpty(),"Actual native roster has loaded responders to withdraw");
+                helper.assertTrue(eligible.contains(wounded.hunterId)&&!eligible.isEmpty(),"Actual native roster has loaded responders to withdraw; "+f.responderDiagnostic(id));
                 var body=(net.solocraft.entity.HunterEntity)f.level.getEntity(wounded.presenceEntityId);
                 helper.assertTrue(body!=null&&body.isAlive(),"Recall target is a real living native body");
                 body.setHealth(body.getMaxHealth()*.5f);UUID bodyId=body.getUUID();
@@ -578,7 +578,7 @@ public final class NativeSocietyMonsterGateGameTests {
                     "The actual native gate owner deploys its existing local Hunter profiles against the physical infestation");
             helper.assertTrue(responders.stream().allMatch(p->p.presenceEntityId!=null
                             && f.level.getEntity(p.presenceEntityId) instanceof net.solocraft.entity.HunterEntity),
-                    "The native responders materialize as their actual registered Hunter entities near the live observer");
+                    "The native responders materialize as their actual registered Hunter entities near the live observer; "+f.responderDiagnostic(id));
             var actualHunter=(net.solocraft.entity.HunterEntity)f.level.getEntity(responders.getFirst().presenceEntityId);
             var tracked=com.huntersandgates.monster.IncidentOperationsService.loadedResponders(f.level,f.society,id,
                     NativeMonsterGateBridge.responseView(f.server,id).roster());
@@ -753,6 +753,25 @@ public final class NativeSocietyMonsterGateGameTests {
                 guild.hunters.add(row);guild.teams.getFirst().memberIds.add(p.hunterId);result.add(p);hunters.add(p);
             }
             return result;
+        }
+        /** Read-only bounded owner observations at the unchanged assertion.
+         * No presence, travel, profile, readiness or terrain is created here. */
+        String responderDiagnostic(UUID incident){
+            var city=com.huntersandgates.society.SocietyServices.publishedCityState(server).orElse(null);
+            var plan=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElse(null);
+            var rows=new ArrayList<String>();
+            for(var p:hunters.stream().limit(16).toList()){
+                var body=p.presenceEntityId==null?null:level.getEntity(p.presenceEntityId);
+                var journey=city==null?null:city.hunterJourney(p.hunterId);
+                rows.add("hunter="+p.hunterId+",available="+p.isAvailable()+",status="+p.status+",operation="+p.operationalState
+                        +",group="+p.presenceGroupId+",anchored="+p.presenceAnchored
+                        +",anchor="+p.presenceX+","+p.presenceY+","+p.presenceZ+",entity="+p.presenceEntityId
+                        +",loaded_body="+(body==null?null:BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()))
+                        +",journey="+(journey==null?null:journey.stage())+",journey_operation="+(journey==null?null:journey.operation())
+                        +",journey_origin="+(journey==null?null:journey.origin())+",journey_destination="+(journey==null?null:journey.destination()));
+            }
+            return "incident="+incident+" origin="+origin+" plan="+(plan==null?null:plan.fingerprint())
+                    +" city="+(city==null?null:city.infrastructureFingerprint())+" roster="+rows;
         }
         void configureAid(int origin,int aid,int closed){
             var state=CountryServer.data(server).state();

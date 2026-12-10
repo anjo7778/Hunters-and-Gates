@@ -47,3 +47,29 @@ The original4abe CI run completed37jobs:24success,8failure,5skipped. Its final f
 
 
 Exact4450e22cf completed its full scoped CI:1,978Python tests,1,871ordinary Java tests and ten actual native compatibility/regression cases all passed. [Original complete reports and source scope](verification/regional-worker-brain-4450e22/README.md) retain these separately from later funded-worker changes and original broad failures. The6ea civic observer retry then reached actual supplied power/water but failed on an offscreen grocery action; [original result and bounded native pagination correction](verification/regional-rendered-6ea174e-page-failed/README.md) preserve the real failure. Full rendered purchase/journey acceptance remains pending.
+
+
+## Original broad sleep regression and remaining native diagnostics
+
+The full04b690a modern run48505513589 finished with1,575native cases and nine
+failures. Its coastal ferry and independent generation orders24/29 passed;
+rendered journeys and native-modern failed. The [original failure archive and
+bounded cause traces](verification/regional-sleep-04b690a-regression/README.md)
+retain the exact reports. Isolated4450e22 passes did not establish broad native
+compatibility. Registered native-home profiles now own the join/tick brain
+binding; ordinary city residents retain their native sleep. Five unchanged
+sleep controls and an actual native-profile guard control are required on CI.
+
+The original hidden-bus setup failed the existing municipal-power cohort
+invariant before reaching publication. Its generation kernel now uses the
+existing complete plan while copying the same selected road/destination cells.
+Hidden-body assertions and limits are unchanged. Public-leather custody
+assertions now record bounded original owner fields on failure.
+
+The two original responder cases already wait for loaded terrain and ticking
+entity sections. Their unchanged assertions now record original native
+presence, roster and City journey owners read-only. A separate CI job reproduces
+those two cases, the original Iron judgment damage-receipt case and obstructed
+lectern endpoint case with the original full-pack/city/transport mods. The
+existing baseline and complete material/native controls remain required. These
+source changes and queued runs do not constitute passing qualifications.

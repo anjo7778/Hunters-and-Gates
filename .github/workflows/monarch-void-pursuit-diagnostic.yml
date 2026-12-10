@@ -149,15 +149,21 @@ jobs:
       - name: Verify the exact new-process result without a fabricated award
         run: |
           python - <<'PY'
-          import json,os,xml.etree.ElementTree as E
+          import json,os,uuid,xml.etree.ElementTree as E
           from pathlib import Path
           root=Path('addon/build/gametest-world')
           report=E.parse(root/'gametest-results.xml')
           assert [c.get('name') for c in report.iter('testcase')]==['huntersgates:monarch_solo_recovery_verify']
           assert not any(list(report.iter(k)) for k in ('failure','error','skipped','disabled'))
           row=json.loads((root/'monarch-solo-recovery-verified.json').read_text())
+          prepared=json.loads((root/'monarch-solo-recovery-prepared.json').read_text())
           assert row['source']==os.environ['GITHUB_SHA'] and row['award_granted'] is False
           assert row['original_instance']!=row['fresh_instance']
+          assert row['original_return_observed'] is True and row['original_return_tick']>=0
+          assert row['original_body']==prepared['body'] and row['holder']==prepared['holder']
+          assert row['original_instance']==prepared['instance']
+          assert str(uuid.UUID(row['fresh_body']))==row['fresh_body']
+          assert row['native_presence_replaced']==(row['fresh_body']!=row['original_body'])
           print('Verified actual saved NPC recovery, retained disclosure choice and fresh trial ownership')
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

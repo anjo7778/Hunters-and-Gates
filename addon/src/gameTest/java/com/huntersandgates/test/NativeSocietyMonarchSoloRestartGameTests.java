@@ -20,13 +20,22 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
     private static final Path PREPARED=Path.of("monarch-solo-recovery-prepared.json");
     private static final ArrayDeque<String> BODY_TRACE=new ArrayDeque<>();
     private static boolean watchingBody;
+    private record OriginalReturn(long tick,String dimension,net.minecraft.world.phys.Vec3 position,
+            net.minecraft.nbt.CompoundTag power,boolean profileReleased,boolean noAuthority,boolean displayed,boolean victory){}
+    private static OriginalReturn originalReturn;
+    private static String originalObservationFailure;
     @GameTestGenerator public static Collection<TestFunction> restart(){
         String phase=System.getProperty("huntersgates.monarchSoloRecoveryPhase","");
         if(phase.isEmpty())return List.of();
         if(!Set.of("prepare","verify").contains(phase))throw new IllegalArgumentException("Unknown recovery diagnostic phase");
         if(phase.equals("verify")&&!watchingBody){
-            final UUID originalBody;
-            try{originalBody=UUID.fromString(JsonParser.parseString(Files.readString(PREPARED)).getAsJsonObject().get("body").getAsString());}
+            final UUID originalBody,originalInstance;final PowerHolder originalHolder;
+            try{
+                var metadata=JsonParser.parseString(Files.readString(PREPARED)).getAsJsonObject();
+                originalBody=UUID.fromString(metadata.get("body").getAsString());
+                originalInstance=UUID.fromString(metadata.get("instance").getAsString());
+                originalHolder=PowerHolder.parse(metadata.get("holder").getAsString());
+            }
             catch(java.io.IOException error){throw new IllegalStateException("Original restart metadata is required",error);}
             watchingBody=true;
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.NORMAL,false,
@@ -37,9 +46,33 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
                     net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class,event->{
                         if(event.getEntity().getUUID().equals(originalBody))traceBody("leave",event.getEntity());
                     });
+            // Recovery runs before the GameTest callback starts. Observe the
+            // original living return before the native presence owner can
+            // normally dematerialize a body with no logged-in observer nearby.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST,false,
+                    net.neoforged.neoforge.event.tick.ServerTickEvent.Pre.class,event->
+                            observeOriginalReturn(event.getServer(),originalBody,originalInstance,originalHolder));
         }
         return List.of(new TestFunction("monarch_solo_restart","huntersgates:monarch_solo_recovery_"+phase,
                 "huntersgates:empty",700,0,true,phase.equals("prepare")?NativeSocietyMonarchSoloRestartGameTests::prepare:NativeSocietyMonarchSoloRestartGameTests::verify));
+    }
+    private static void observeOriginalReturn(net.minecraft.server.MinecraftServer server,UUID body,UUID instance,PowerHolder holder){
+        if(originalReturn!=null||originalObservationFailure!=null)return;
+        try{
+            var visit=MonarchSoloTrialSavedData.get(server).state().visits().get(instance);
+            if(visit==null||visit.status()!=MonarchSoloTrialState.Status.CLOSED
+                    ||!(server.overworld().getEntity(body) instanceof HunterEntity actor)||!actor.isAlive()||actor.isRemoved())return;
+            var saved=com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld());
+            var profile=saved.getHunterProfile(holder.id());
+            originalReturn=new OriginalReturn(server.overworld().getGameTime(),actor.level().dimension().location().toString(),actor.position(),
+                    NativePowerCodec.write(NativePowerStorage.state(actor).orElseThrow()),
+                    profile!=null&&!NativeSocietyMonarchAccess.soloHeld(profile)
+                            &&com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(saved,actor)==profile,
+                    !MonarchAuthorityTrials.observing(actor)&&!MonarchAuthorityTrials.partialQualified(actor),
+                    MonarchDisclosure.displayed(server,holder,"evolution"),visit.victory());
+            com.mojang.logging.LogUtils.getLogger().info("HG_MONARCH_RESTART_ORIGINAL_RETURN body={} instance={} tick={} position={} released={} noAuthority={}",
+                    body,instance,originalReturn.tick(),originalReturn.position(),originalReturn.profileReleased(),originalReturn.noAuthority());
+        }catch(RuntimeException failure){originalObservationFailure=failure.toString();}
     }
     private static void traceBody(String phase,net.minecraft.world.entity.Entity body){
         if(BODY_TRACE.size()==12)BODY_TRACE.removeFirst();
@@ -109,27 +142,36 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
         final net.minecraft.nbt.CompoundTag powerBefore;
         try{powerBefore=net.minecraft.nbt.TagParser.parseTag(original.get("native_power").getAsString());}
         catch(com.mojang.brigadier.exceptions.CommandSyntaxException error){throw new IllegalStateException("Invalid original native power snapshot",error);}
-        boolean[] reentered={false};long[] returned={-1};UUID[] fresh={null};
+        boolean[] reentered={false};long[] returned={-1};UUID[] fresh={null},freshBody={null};
         helper.onEachTick(()->{
             try{
                 observer.acknowledgeNativeTeleports();observer.acknowledgeNativeKeepAlives();
-                HunterEntity actor=null;for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity candidate){actor=candidate;break;}
+                var current=data.state().visits().get(instance);
+                if(current.status()!=MonarchSoloTrialState.Status.CLOSED)return;
+                helper.assertTrue(originalObservationFailure==null,"Early original-return observation failed: "+originalObservationFailure);
+                if(originalReturn==null){if(helper.getTick()>600)helper.fail("Original living return was not observed: "+BODY_TRACE);return;}
+                helper.assertTrue(!originalReturn.victory()&&originalReturn.noAuthority()&&originalReturn.power().equals(powerBefore),
+                        "The original living body returned without an award, resumed attempt or changed powers/resources");
+                helper.assertTrue(originalReturn.dimension().equals(visit.home().dimension())
+                                &&originalReturn.position().distanceToSqr(new net.minecraft.world.phys.Vec3(visit.home().x(),visit.home().y(),visit.home().z()))<.01,
+                        "The original body physically returned to its recorded supported home before ordinary presence management");
+                helper.assertTrue(originalReturn.profileReleased()&&originalReturn.displayed(),
+                        "The original canonical presence reservation released and voluntary disclosure survived actual restart");
+                var saved=com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld());
+                var profile=saved.getHunterProfile(holder.id());
+                UUID activeBody=reentered[0]?freshBody[0]:profile==null?null:profile.presenceEntityId;
+                HunterEntity actor=null;for(var level:server.getAllLevels())if(activeBody!=null&&level.getEntity(activeBody) instanceof HunterEntity candidate){actor=candidate;break;}
                 if(actor==null){if(helper.getTick()>600){
-                    var profile=com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld()).getHunterProfile(holder.id());
-                    helper.fail("Original saved NPC body did not recover"
+                    helper.fail("Native presence owner did not supply the same recovered character's current body"
                         +" visit="+data.state().visits().get(instance).status()+" nativeTime="+server.overworld().getGameTime()
                         +" observer="+observer.player.position()+" originalHome="+visit.home()
                         +" profile="+(profile==null?"missing":profile.status+":"+profile.presenceEntityId)+" bodyTrace="+BODY_TRACE);
                 }return;}
-                var current=data.state().visits().get(instance);
-                if(current.status()!=MonarchSoloTrialState.Status.CLOSED)return;
+                helper.assertTrue(profile!=null&&com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(saved,actor)==profile,
+                        "Only the native owner's authenticated body for the original canonical character can continue");
                 helper.assertTrue(!current.victory(),"An unfinished interrupted trial cannot become a victory on restart");
                 if(!reentered[0]){
-                    helper.assertTrue(actor.level()==server.overworld()&&actor.position().distanceToSqr(new net.minecraft.world.phys.Vec3(visit.home().x(),visit.home().y(),visit.home().z()))<.01,
-                            "The original body physically returns to its recorded supported home");
-                    var saved=com.nexshey.huntersociety.data.HunterSocietySavedData.get(server.overworld());var profile=saved.getHunterProfile(holder.id());
-                    helper.assertTrue(profile!=null&&!NativeSocietyMonarchAccess.soloHeld(profile)
-                            &&com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(saved,actor)==profile,
+                    helper.assertTrue(actor.level()==server.overworld()&&!NativeSocietyMonarchAccess.soloHeld(profile),
                             "The actual canonical profile releases its original presence reservation");
                     helper.assertTrue(!MonarchAuthorityTrials.observing(actor)&&!MonarchAuthorityTrials.partialQualified(actor)
                             &&NativePowerCodec.write(NativePowerStorage.state(actor).orElseThrow()).equals(powerBefore),
@@ -139,9 +181,11 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
                     if(returned[0]<0)returned[0]=helper.getTick();if(helper.getTick()-returned[0]<20)return;
                     if(!MonarchSoloTrials.prepareAvailableRoom(server))return;
                     String message=MonarchAuthorityTrials.begin(actor,AuthorityLedger.Stage.PARTIAL);
-                    var realm=server.getLevel(MonarchSoloTrials.DIMENSION);var moved=(HunterEntity)realm.getEntity(body);
+                    var realm=server.getLevel(MonarchSoloTrials.DIMENSION);var moved=(HunterEntity)realm.getEntity(actor.getUUID());
                     helper.assertTrue(moved!=null&&MonarchSoloTrials.active(moved),"The same recovered character can open a distinct real trial: "+message);
-                    fresh[0]=MonarchSoloTrials.instance(moved);reentered[0]=true;returned[0]=helper.getTick();return;
+                    fresh[0]=MonarchSoloTrials.instance(moved);freshBody[0]=moved.getUUID();
+                    helper.assertTrue(data.state().visits().get(fresh[0]).holder().equals(holder),"Fresh native body retains the original character's trial ownership");
+                    reentered[0]=true;returned[0]=helper.getTick();return;
                 }
                 if(helper.getTick()-returned[0]<5)return;
                 helper.assertTrue(MonarchSoloTrials.active(actor)&&MonarchAuthorityTrials.observing(actor)&&!fresh[0].equals(instance),
@@ -150,6 +194,8 @@ public final class NativeSocietyMonarchSoloRestartGameTests {
                 var result=new JsonObject();result.addProperty("source",System.getenv("GITHUB_SHA"));result.addProperty("phase","verified_actual_process_restart");
                 result.addProperty("holder",holder.key());result.addProperty("original_instance",instance.toString());result.addProperty("fresh_instance",fresh[0].toString());
                 result.addProperty("original_body",body.toString());result.addProperty("award_granted",false);
+                result.addProperty("original_return_observed",true);result.addProperty("original_return_tick",originalReturn.tick());
+                result.addProperty("fresh_body",freshBody[0].toString());result.addProperty("native_presence_replaced",!body.equals(freshBody[0]));
                 Files.writeString(Path.of("monarch-solo-recovery-verified.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));
                 observer.close();helper.succeed();
             }catch(Throwable failure){observer.close();throw failure instanceof RuntimeException r?r:new IllegalStateException(failure);}

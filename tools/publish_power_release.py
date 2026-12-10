@@ -64,7 +64,10 @@ REVIEWED_MIXIN_DECLARATIONS.update({
     "huntersgates.dungeons.mixins.json": {"config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
 })
 RECEIPT = "release.json"
-MAX_JAR = 20 * 1024 * 1024
+# The reviewed addon includes the native staff runtime and its complete source
+# companion. Its exact-source production build exceeds the old 20 MiB envelope;
+# entry, expanded-size, owned-namespace and provider checks remain independent.
+MAX_JAR = 24 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")

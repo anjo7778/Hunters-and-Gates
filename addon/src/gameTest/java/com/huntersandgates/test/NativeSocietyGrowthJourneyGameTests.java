@@ -584,10 +584,8 @@ public final class NativeSocietyGrowthJourneyGameTests {
             var occupants=level.getEntities((net.minecraft.world.entity.Entity)null,
                     new net.minecraft.world.phys.AABB(box.minX(),next.minimumY(),box.minZ(),box.maxX()+1,next.maximumY()+1,box.maxZ()+1),
                     entity->entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith());
-            row.put("occupant_count",occupants.size());row.put("occupants",occupants.stream().limit(16).map(entity->Map.of(
-                    "uuid",entity.getUUID(),"type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString(),
-                    "position",vector(entity.position()),"box",box(entity.getBoundingBox()),"alive",entity.isAlive(),
-                    "registered_civilian",state.civilian(entity.getUUID())!=null)).toList());
+            row.put("occupant_count",occupants.size());row.put("occupants",occupants.stream().limit(16).map(this::occupantObservation).toList());
+            row.put("occupant_snapshots_omitted",Math.max(0,occupants.size()-16));
             int invalidSupports=0,invalidCells=0,roadCells=0;var supports=new ArrayList<Map<String,Object>>();var cells=new ArrayList<Map<String,Object>>();
             for(int z=box.minZ();z<=box.maxZ();z++)for(int x=box.minX();x<=box.maxX();x++) {
                 var support=new BlockPos(x,next.groundY()-1,z);var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);
@@ -614,6 +612,86 @@ public final class NativeSocietyGrowthJourneyGameTests {
             row.put("invalid_support_count",invalidSupports);row.put("invalid_supports",supports);
             row.put("invalid_cell_count",invalidCells);row.put("invalid_cells",cells);row.put("road_cells_inside_footprint",roadCells);
             row.put("clear_loaded_land_observed",occupants.isEmpty()&&invalidSupports==0&&invalidCells==0);return row;
+        }
+        /** Enrich only bodies returned by the original land query. No extra
+         * entity search, native policy call, tag creation or movement occurs;
+         * the existing first/latest land receipts retain these bounded rows. */
+        private Map<String,Object> occupantObservation(net.minecraft.world.entity.Entity entity) {
+            var row=new LinkedHashMap<String,Object>();
+            row.put("uuid",entity.getUUID());row.put("type",BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
+            row.put("position",vector(entity.position()));row.put("box",box(entity.getBoundingBox()));row.put("alive",entity.isAlive());
+            row.put("registered_civilian",state.civilian(entity.getUUID())!=null);
+            try {
+                row.put("class",entity.getClass().getName());row.put("identity",System.identityHashCode(entity));
+                row.put("same_level",entity.level()==level);row.put("added_to_level",entity.isAddedToLevel());
+                row.put("observed_by_original_loaded_query",true);row.put("removed",entity.isRemoved());
+                row.put("removal_reason",String.valueOf(entity.getRemovalReason()));row.put("entity_tick",entity.tickCount);
+                row.put("grounded",entity.onGround());row.put("velocity",vector(entity.getDeltaMovement()));
+                row.put("passenger",entity.isPassenger());row.put("vehicle",entity.getVehicle()==null?"":entity.getVehicle().getUUID().toString());
+                var raw=diagnosticField(entity,"persistentData");
+                row.put("persistent_tag_state",raw instanceof net.minecraft.nbt.CompoundTag?"present":String.valueOf(raw));
+                if(raw instanceof net.minecraft.nbt.CompoundTag tag) {
+                    String id=tag.getString(com.nexshey.huntersociety.presence.HunterPresenceManager.TAG_PROFILE_ID);
+                    row.put("native_profile_tag",id.length()<=128?id:id.substring(0,128));
+                    row.put("native_profile_tag_truncated",id.length()>128);
+                    if(id.length()==36) {
+                      try {
+                        // This is the fixture's existing native data owner and
+                        // its pure profile-map getter, never enrollment/profileFor.
+                        var profile=society.data.getHunterProfile(UUID.fromString(id));
+                        var nativeRow=new LinkedHashMap<String,Object>();nativeRow.put("present",profile!=null);
+                        if(profile!=null) {
+                            nativeRow.put("id",profile.hunterId);nativeRow.put("status",String.valueOf(profile.status));
+                            nativeRow.put("operation",String.valueOf(profile.operationalState));
+                            nativeRow.put("view",String.valueOf(profile.presenceEntityId));nativeRow.put("view_is_occupant",entity.getUUID().equals(profile.presenceEntityId));
+                            nativeRow.put("anchored",profile.presenceAnchored);nativeRow.put("ambient",profile.presenceAmbient);
+                            nativeRow.put("anchor",List.of(profile.presenceX,profile.presenceY,profile.presenceZ));
+                            nativeRow.put("group",String.valueOf(profile.presenceGroupId));nativeRow.put("last_seen_tick",profile.presenceLastSeenTick);
+                            nativeRow.put("expires_tick",profile.presenceExpiresTick);
+                        }
+                        row.put("native_profile",nativeRow);
+                      }catch(IllegalArgumentException malformed){row.put("native_profile",Map.of("unavailable","invalid original profile tag"));}
+                    }else row.put("native_profile",Map.of("unavailable",id.isEmpty()?"no original profile tag":"noncanonical original profile tag"));
+                }else row.put("native_profile",Map.of("unavailable","no readable existing persistent tag"));
+                if(entity instanceof net.minecraft.world.entity.Mob mob) {
+                    row.put("no_ai",mob.isNoAi());row.put("spawn_type_raw",diagnosticField(mob,"spawnType"));
+                    row.put("no_action_time",diagnosticField(mob,"noActionTime"));row.put("persistence_required",diagnosticField(mob,"persistenceRequired"));
+                    var rawTarget=diagnosticField(mob,"target");row.put("attack_target",rawTarget instanceof net.minecraft.world.entity.LivingEntity target
+                            ?Map.of("present",true,"uuid",target.getUUID(),"type",BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString(),"position",vector(target.position()))
+                            :Map.of("present",false,"raw_state",String.valueOf(rawTarget)));
+                    // Native public navigation/control accessors may delegate to
+                    // a controlled mount. Record this exact queried body's fields.
+                    var rawNavigation=diagnosticField(mob,"navigation");row.put("navigation",rawNavigation instanceof net.minecraft.world.entity.ai.navigation.PathNavigation navigation
+                            ?occupantPath(navigation.getPath()):Map.of("unavailable",String.valueOf(rawNavigation)));
+                    var rawMove=diagnosticField(mob,"moveControl");row.put("move_control",rawMove instanceof net.minecraft.world.entity.ai.control.MoveControl move
+                            ?Map.of("wanted",move.hasWanted(),"target",List.of(move.getWantedX(),move.getWantedY(),move.getWantedZ()),"operation",diagnosticField(move,"operation"))
+                            :Map.of("unavailable",String.valueOf(rawMove)));
+                    for(String selector:List.of("goalSelector","targetSelector")) {
+                        var value=diagnosticField(mob,selector);
+                        if(value instanceof net.minecraft.world.entity.ai.goal.GoalSelector goals) {
+                            var available=goals.getAvailableGoals();
+                            row.put(selector,available.stream().limit(16).map(goal->Map.of("class",goal.getGoal().getClass().getName(),
+                                    "priority",goal.getPriority(),"running",goal.isRunning())).toList());
+                            row.put(selector+"_omitted",Math.max(0,available.size()-16));
+                        }else row.put(selector,String.valueOf(value));
+                    }
+                    var brain=mob.getBrain();var activities=brain.getActiveActivities();
+                    row.put("brain_activities",activities.stream().limit(8).map(Object::toString).sorted().toList());
+                    row.put("brain_activities_count",activities.size());row.put("brain_activities_omitted",Math.max(0,activities.size()-8));
+                    boolean walkRegistered=brain.checkMemory(MemoryModuleType.WALK_TARGET,net.minecraft.world.entity.ai.memory.MemoryStatus.REGISTERED);
+                    row.put("brain_walk_registered",walkRegistered);row.put("brain_walk_target",walkRegistered?brain.getMemory(MemoryModuleType.WALK_TARGET)
+                            .map(walk->vector(walk.getTarget().currentPosition())).orElse(List.of()):List.of());
+                    boolean pathRegistered=brain.checkMemory(MemoryModuleType.PATH,net.minecraft.world.entity.ai.memory.MemoryStatus.REGISTERED);
+                    row.put("brain_path_registered",pathRegistered);row.put("brain_path",occupantPath(pathRegistered?brain.getMemory(MemoryModuleType.PATH).orElse(null):null));
+                }
+            }catch(RuntimeException unavailable){row.put("observation_unavailable",unavailable.getClass().getName());}
+            return row;
+        }
+        private static Map<String,Object> occupantPath(net.minecraft.world.level.pathfinder.Path path) {
+            if(path==null)return Map.of("present",false);
+            return Map.of("present",true,"identity",System.identityHashCode(path),"target",position(path.getTarget()),
+                    "end",path.getEndNode()==null?List.of():position(path.getEndNode().asBlockPos()),"can_reach",path.canReach(),
+                    "done",path.isDone(),"node_count",path.getNodeCount(),"next_node_index",path.getNextNodeIndex());
         }
         private void observeWages() throws ReflectiveOperationException {
             long wages=company.totalWages(),paidCycle=number(worker,"lastPaidCycle");

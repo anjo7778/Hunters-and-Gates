@@ -677,7 +677,9 @@ public final class CityDevelopment {
         var installed=body.getNavigation().getPath();
         if(installed!=null&&exactPath(installed,installed.getTarget())&&supportedPath(level,body,installed)){
             if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
-            approach.finishAt(installed.getTarget());rememberNativePath(level,body,installed);return true;
+            approach.finishAt(installed.getTarget());
+            retireOccupiedRoundedStart(level,body,installed);
+            rememberNativePath(level,body,installed);return true;
         }
         body.getNavigation().stop();
         if(approach==null)approach=DevelopmentFloorApproach.create(body,project,site,point,WORK_ARRIVAL_RADIUS);
@@ -779,14 +781,16 @@ public final class CityDevelopment {
         if(first.getY()!=(int)Math.ceil(body.getY())||first.getY()<=body.getY()||next.getY()>=body.getY()
                 ||body.blockPosition().equals(support)||CityLifeService.safeSpawn(level,first,body)
                 ||!supportedPath(level,body,path)||!roundedStairOrigin(level,body,first,next,body.getBoundingBox()))return false;
+        var supports=occupiedStairSupports(level,body,body.getBoundingBox());
+        if(!supports.contains(support))return false;
         var destination=Vec3.atBottomCenterOf(next);
-        // Do not steer the center back through the stair cell whose native
-        // obstacle test caused the jump. This conservative horizontal envelope
-        // includes both the actual center and the next native floor center.
-        if(Math.max(body.getX(),destination.x)>support.getX()&&Math.min(body.getX(),destination.x)<support.getX()+1
-                &&Math.max(body.getZ(),destination.z)>support.getZ()&&Math.min(body.getZ(),destination.z)<support.getZ()+1)return false;
+        // Do not steer the center back through any stair already supporting
+        // this body. The body may straddle two adjacent original stair edges;
+        // the native start names only one of those occupied contacts.
+        for(var occupied:supports)if(Math.max(body.getX(),destination.x)>occupied.getX()&&Math.min(body.getX(),destination.x)<occupied.getX()+1
+                &&Math.max(body.getZ(),destination.z)>occupied.getZ()&&Math.min(body.getZ(),destination.z)<occupied.getZ()+1)return false;
         // Independently inspect the entire actual-body-to-next volume down to
-        // the lower floor. Only the same already-contacted stair may intersect
+        // the lower floor. Only these already-contacted stairs may intersect
         // it: horizontal clearance above that contact is still required by the
         // unchanged fractionalPathStart admission, so no upper obstacle is
         // waived. Fluids, other blocks, living bodies and the border stay out.
@@ -799,7 +803,7 @@ public final class CityDevelopment {
         var border=level.getWorldBorder();
         if(border.isInsideCloseToBorder(body,sweep)
                 &&Shapes.joinIsNotEmpty(border.getCollisionShape(),Shapes.create(sweep),BooleanOp.AND))return false;
-        var collisions=new BlockCollisions<Boolean>(level,body,sweep,false,(pos,collision)->pos.equals(support));
+        var collisions=new BlockCollisions<Boolean>(level,body,sweep,false,(pos,collision)->supports.contains(pos));
         while(collisions.hasNext())if(!collisions.next())return false;
         return true;
     }
@@ -991,22 +995,14 @@ public final class CityDevelopment {
         double rise=first.getY()-body.getY();
         if(first.getY()!=(int)Math.ceil(body.getY())||rise<=0||rise>body.maxUpStep())return false;
         var support=first.below();
-        if(!level.hasChunkAt(support))return false;
-        var state=level.getBlockState(support);
-        if(!(state.getBlock() instanceof net.minecraft.world.level.block.StairBlock))return false;
-        var shape=state.getCollisionShape(level,support,net.minecraft.world.phys.shapes.CollisionContext.of(body));
-        boolean touching=false;
-        for(var local:shape.toAabbs()){
-            var contact=local.move(support);
-            if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
-                    &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ){touching=true;break;}
-        }
-        if(!touching)return false;
+        var supports=occupiedStairSupports(level,body,actual);
+        if(!supports.contains(support))return false;
         // Native following can approach the first waypoint before retiring it.
         // Keep the entire lower turn toward the next node clear of hazards,
         // including the corner between the first and second approaches.
         // The caller's loaded union already covers this horizontal envelope;
-        // only this exact occupied stair may explain any block collision in it.
+        // only exact stairs currently contacting this body may explain a block
+        // collision in it. Adjacent stairs without actual contact remain hazards.
         var approach=actual.expandTowards(first.getX()+.5-body.getX(),0,first.getZ()+.5-body.getZ());
         approach=approach.minmax(actual.expandTowards(next.getX()+.5-body.getX(),0,next.getZ()+.5-body.getZ()));
         if(level.containsAnyLiquid(approach)||!level.getEntityCollisions(body,approach).isEmpty()
@@ -1014,9 +1010,31 @@ public final class CityDevelopment {
         var border=level.getWorldBorder();
         if(border.isInsideCloseToBorder(body,approach)
                 &&Shapes.joinIsNotEmpty(border.getCollisionShape(),Shapes.create(approach),BooleanOp.AND))return false;
-        var collisions=new BlockCollisions<Boolean>(level,body,approach,false,(pos,collision)->pos.equals(support));
+        var collisions=new BlockCollisions<Boolean>(level,body,approach,false,(pos,collision)->supports.contains(pos));
         while(collisions.hasNext())if(!collisions.next())return false;
         return true;
+    }
+    /** At most four loaded cells under this actual small footprint. A matching
+     * native collision top, not proximity or a stair label, admits each contact. */
+    private static Set<BlockPos> occupiedStairSupports(ServerLevel level,Villager body,AABB actual){
+        int minX=(int)Math.floor(actual.minX),maxX=(int)Math.floor(actual.maxX-1.0e-7);
+        int minZ=(int)Math.floor(actual.minZ),maxZ=(int)Math.floor(actual.maxZ-1.0e-7);
+        if(maxX-minX>1||maxZ-minZ>1)return Set.of();
+        int y=(int)Math.floor(body.getY()-1.0e-7);
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)
+            if(level.getChunkSource().getChunkNow(Math.floorDiv(x,16),Math.floorDiv(z,16))==null)return Set.of();
+        var supports=new java.util.HashSet<BlockPos>();
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            var at=new BlockPos(x,y,z);var state=level.getBlockState(at);
+            if(!(state.getBlock() instanceof net.minecraft.world.level.block.StairBlock))continue;
+            var shape=state.getCollisionShape(level,at,net.minecraft.world.phys.shapes.CollisionContext.of(body));
+            for(var local:shape.toAabbs()){
+                var contact=local.move(at);
+                if(Math.abs(contact.maxY-body.getY())<.01&&contact.maxX>actual.minX&&contact.minX<actual.maxX
+                        &&contact.maxZ>actual.minZ&&contact.minZ<actual.maxZ){supports.add(at);break;}
+            }
+        }
+        return Set.copyOf(supports);
     }
     /** Read only the loaded collision tops beneath this actual small body.
      * A stale native grounding flag cannot replace the missing surface. */

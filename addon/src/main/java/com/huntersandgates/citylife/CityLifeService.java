@@ -445,8 +445,10 @@ public final class CityLifeService {
         // while the original transport owner waits for a route or retry.
         // A failed trip can also invalidate this slot; let the next pass reschedule.
         boolean settled = person.trip == null && person.destination.isEmpty() && person.lastRoutineSlot == slot;
+        // Being at an employer does not replace a settled shopping/home
+        // purpose. Only an actual work routine can admit original payroll.
         if (settled && person.location.equals(person.workplace) && !person.workplace.isEmpty()
-                && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0
+                && (person.routine==Routine.COMMUTING||person.routine==Routine.WORKING) && person.recoveryUntil < 0
                 &&(!plan.nativePlan()||person.destination.isEmpty()&&nativeAtPremises(server.overworld(),state,person,plan,person.workplace))) {
             person.routine = Routine.WORKING;
             if(state.payWork(person.id, cycle)){

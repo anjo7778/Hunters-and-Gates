@@ -567,7 +567,7 @@ public final class NativePopulationProof {
                 &&city().businesses().stream().allMatch(b->b.employees().isEmpty()&&b.totalWages()==0),"Fixture assigned original jobs or paid wages before normal lifecycle ticks");
         infrastructure=InfrastructureServer.planFor(level).orElseThrow().fingerprint();rootHash=hash(world().resolve("data/"+InfrastructureSavedData.NAME+".dat"));registryHash=hash(world().resolve("data/"+NativeStorefrontSavedData.NAME+".dat"));
         String before=CityLifeCodec.encode(city());var receipt=registry();
-        require(receipt.getInt("schema")==3,"Nonretail uses did not retain their explicit physical schema");
+        require(receipt.getInt("schema")== (workshop.plaza()==null?3:4),"Premises did not retain their exact direct-road or plaza physical schema");
         for(var endpoint:List.of(home,police,workshop)){
             String command=endpoint==home?"nativebuilding register-home":endpoint==police?"nativebuilding register-police":"nativestorefront register-workshop";
             require(commands.execute(command+" "+endpoint.chunkX()+" "+endpoint.chunkZ(),owner)==1,"Original premise replay failed");

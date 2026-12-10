@@ -57,6 +57,11 @@ final class CityBuildingUpgrade {
             RepairJob job,BlockPos p,BlockState requested){
         if(!eligibleFacility(f)||!validSaved(state,job)||!f.id().equals(job.facility)||!p.equals(point(f))
                 ||requested==null||!requested.equals(Blocks.SEA_LANTERN.defaultBlockState()))return null;
+        var project=state.development(f.id());
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!MunicipalPowerService.bound(state,plan)||plan.growthReservation(f.id())
+                .filter(reservation->reservation.facility().equals(f)&&reservation.fingerprint().equals(project.reservationFingerprint)
+                        &&reservation.supplier().equals(project.supplier)).isEmpty())return null;
         var original=template(f,p);var roof=p.above();var expectedRoof=template(f,roof);
         if(original==null||!original.isAir()||expectedRoof==null||expectedRoof.isAir()
                 ||!level.hasChunkAt(roof)||!DevelopmentBlueprint.matchesInstalled(level.getBlockState(roof),expectedRoof)
@@ -69,7 +74,8 @@ final class CityBuildingUpgrade {
     /** Admission owns neither money nor items; the original reconstruction
      * queue, guarded invoice and actual worker handle every subsequent step. */
     static boolean admit(ServerLevel level,CityLifeState state,InfrastructurePlan plan,InfrastructurePlan.Facility f,long cycle){
-        if(state.reconstructionCommit||!level.getServer().isSameThread()||state.repairs.size()>=256
+        if(state==null||state.reconstructionCommit||!level.getServer().isSameThread()
+                ||!MunicipalPowerService.bound(state,plan)||state.repairs.size()>=256
                 ||!eligibleFacility(f)||!CityOriginalRepair.commissioned(state,f)||!InfrastructureServer.isReady(level,f.id()))return false;
         var property=state.property(f.id());var retail=state.business(f.id());
         if(property==null||retail==null||retail.totalSales<SALES_THRESHOLD
@@ -98,7 +104,7 @@ final class CityBuildingUpgrade {
     }
 
     static List<String> status(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f){
-        if(!eligibleFacility(f)||!CityOriginalRepair.commissioned(state,f))return List.of();
+        if(state==null||!eligibleFacility(f)||!CityOriginalRepair.commissioned(state,f))return List.of();
         if(state.repairs.values().stream().anyMatch(r->r.facility.equals(f.id())&&POLICY.equals(r.upgradePolicy)&&!r.complete()))
             return List.of("Shop lighting retrofit: awaiting funded native material and engineer.");
         var p=point(f);

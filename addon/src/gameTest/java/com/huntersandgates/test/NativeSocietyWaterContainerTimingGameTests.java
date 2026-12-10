@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.citylife.*;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -25,17 +26,53 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyWaterContainerTimingGameTests {
     private NativeSocietyWaterContainerTimingGameTests(){}
+    private static final int WORK_TICKS=1_200;
+    private static final int CYCLE_TICKS=NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS;
     @GameTest(template="empty",batch="huntersgates_water_container_timing",
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+1_201)
     public static void originalWaterDemandMinesItsMissingIronAndWaitsForNativeCooking(GameTestHelper h)throws Exception{
-        new Run(h).start();
+        // A daily retail restock legitimately moves treasury gold. Wait before
+        // installing any accounts, so that all four first receipts and the
+        // entire unchanged work budget fit in a single native Society cycle.
+        var level=h.getLevel();
+        var data=HunterSocietySavedData.get(level);
+        class Admission {
+            final long setup=System.nanoTime(),requested=level.getGameTime();
+            Run run;
+            long admitted=-1,cycle=-1;
+            long remaining(){return CYCLE_TICKS-(level.getGameTime()-data.getLastSimulationTick());}
+            boolean ready(){
+                if(run==null){
+                    // Reserve one extra work window for chunk IO and first receipts.
+                    // Waiting, fixture construction and IO share the same 30s limit.
+                    if(!data.isWorldAgeInitialized()||data.getLastSimulationTick()<0
+                            ||remaining()>CYCLE_TICKS||remaining()<2L*WORK_TICKS)return false;
+                    admitted=level.getGameTime();cycle=CityLifeService.cycle(level.getServer());
+                    try{run=new Run(h,setup);run.retain();}
+                    catch(Exception failure){throw new IllegalStateException(failure);}
+                }
+                return run.ready();
+            }
+            void step(){
+                if(cycle!=CityLifeService.cycle(level.getServer())||run.start<0&&remaining()<WORK_TICKS)
+                    h.fail("First receipts and the full native water work window must share one Society cycle: "+diagnostics());
+                try{run.step();}catch(Exception failure){throw new IllegalStateException(failure);}
+            }
+            void close(){if(run!=null)run.close();}
+            String diagnostics(){return "requested="+requested+"/admitted="+admitted+"/cycle="+cycle
+                    +"/last_simulation_tick="+data.getLastSimulationTick()+"/remaining="+remaining()
+                    +(run==null?"":"/"+run.diagnostics());}
+        }
+        var admission=new Admission();
+        NativeFixtureReadiness.run(h,"native_water_container_inputs",admission::ready,WORK_TICKS,
+                admission::step,admission::close,admission::diagnostics);
     }
     private static final class Run implements AutoCloseable{
         final GameTestHelper h;final NativeSocietyMunicipalWaterReturnGameTests.Fixture f;
         final CityLifeState.RepairJob job;final MunicipalOreYard.Cell ore;
         final BlockPos furnacePos,bench;final FurnaceBlockEntity furnace;
         final List<TestHunters> observers=new ArrayList<>();final LinkedHashSet<Long> chunks=new LinkedHashSet<>(),acquiredChunks=new LinkedHashSet<>();
-        final boolean originalGriefing;final long setup=System.nanoTime();
+        final boolean originalGriefing;final long setup;
         long money,treasury,wages,sales;boolean activeBaseline;
         com.google.gson.JsonObject declaredCity;
         net.minecraft.nbt.CompoundTag declaredSource,declaredFurnace;
@@ -45,7 +82,8 @@ public final class NativeSocietyWaterContainerTimingGameTests {
         final List<java.util.Map<String,Object>> readiness=new ArrayList<>();
         final List<java.util.Map<String,Object>> finances=new ArrayList<>();
         int readinessPolls;long nextReadinessSample;
-        Run(GameTestHelper helper)throws Exception{
+        Run(GameTestHelper helper,long setup)throws Exception{
+            this.setup=setup;
             h=helper;f=new NativeSocietyMunicipalWaterReturnGameTests.Fixture(h,InfrastructurePlan.RAIN_WATER_SUPPLIER_TEMPLATE_POLICY,false);
             originalGriefing=f.level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
             try{
@@ -76,20 +114,17 @@ public final class NativeSocietyWaterContainerTimingGameTests {
                 observeFinance("declared_baseline");
             }catch(Exception|Error failure){close();throw failure;}
         }
-        void start(){
+        void retain(){
             // The actual endpoint component requires native ticking in all
             // four declared work chunks, including its original furnace.
             // Retain only these existing inputs; the same real 30-second
-            // readiness and1,200-tick mining/cooking limits still apply.
+            // readiness and 1,200-tick mining/cooking limits still apply.
             try{
                 observeReadiness("before_retention");
                 for(long key:chunks)if(!f.level.getForcedChunks().contains(key)){
                     acquiredChunks.add(key);f.level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),true);
                 }
             }catch(RuntimeException|Error failure){close();throw failure;}
-            NativeFixtureReadiness.run(h,"native_water_container_inputs",
-                    this::ready,1_200,
-                    ()->{try{step();}catch(Exception failure){throw new IllegalStateException(failure);}},this::close,this::diagnostics);
         }
         /** Wait within the original setup deadline for the declared native
          * chunks and the existing ordinary current-cycle restock receipts.

@@ -24,7 +24,9 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
     public static final int MAX_BASE_HEIGHT_CALLS = MAX_SAMPLE_COORDINATES * 2;
 
     /** Timing is diagnostic only; it never determines admission or sampling limits. */
-    public record Diagnostics(long sampleRequests, int sampledCoordinates, long baseHeightCalls, long elapsedNanos) {}
+    public record Diagnostics(long sampleRequests, int sampledCoordinates, long baseHeightCalls, long elapsedNanos, long nativeColumnCalls) {
+        public Diagnostics(long sampleRequests,int sampledCoordinates,long baseHeightCalls,long elapsedNanos){this(sampleRequests,sampledCoordinates,baseHeightCalls,elapsedNanos,0);}
+    }
 
     private com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource nativeSource;
     private final Thread owner;
@@ -36,6 +38,7 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
     private long sampleRequests;
     private long baseHeightCalls;
     private long elapsedNanos;
+    private long nativeColumnCalls;
 
     private CityTerrainSampler(ChunkGenerator generator, RandomState randomState, int minBuildHeight, int height) {
         owner = Thread.currentThread();
@@ -53,6 +56,15 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
             this.randomState = null;
             heightAccessor = null;
         }
+    }
+
+    private CityTerrainSampler(com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource source){
+        owner=Thread.currentThread();nativeSource=Objects.requireNonNull(source);
+        generatorClassName=source.getClass().getName();generator=null;randomState=null;heightAccessor=null;
+    }
+    /** Detached inputs for the same native source contract; admits no world or chunks. */
+    public static CityTerrainSampler fromGenerationInputs(com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource source){
+        return new CityTerrainSampler(source);
     }
 
     /** Capture the actual world's generator/settings on its server thread. */
@@ -98,17 +110,42 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
 
         long started = System.nanoTime();
         try {
-            baseHeightCalls++;
-            int floor = firstFree(x,z,Heightmap.Types.OCEAN_FLOOR_WG);
-            baseHeightCalls++;
-            int surface = firstFree(x,z,Heightmap.Types.WORLD_SURFACE_WG);
-            var heights = new CityTerrainSurvey.Heights(floor, surface);
+            CityTerrainSurvey.Heights heights;
+            if(nativeSource!=null){
+                heights=nativeSource.pair(x,z);
+                baseHeightCalls+=nativeSource.baseHeightCallsPerPair();
+                nativeColumnCalls+=nativeSource.nativeColumnCallsPerPair();
+            }else{
+                baseHeightCalls++;
+                int floor = firstFree(x,z,Heightmap.Types.OCEAN_FLOOR_WG);
+                baseHeightCalls++;
+                int surface = firstFree(x,z,Heightmap.Types.WORLD_SURFACE_WG);
+                heights = new CityTerrainSurvey.Heights(floor, surface);
+            }
             samples.put(key, heights);
             return heights;
         } finally {
             elapsedNanos += System.nanoTime() - started;
         }
     }
+
+    @Override public void prefetch(java.util.List<CityTerrainSurvey.Point> coordinates){
+        requireOwner();
+        if(nativeSource==null||!nativeSource.supportsParallelPairs())return;
+        var missing=coordinates.stream().distinct().filter(at->!samples.containsKey(key(at.x(),at.z()))).toList();
+        if(samples.size()+missing.size()>MAX_SAMPLE_COORDINATES
+                ||baseHeightCalls+(long)missing.size()*nativeSource.baseHeightCallsPerPair()>MAX_BASE_HEIGHT_CALLS)
+            throw new IllegalStateException("City terrain survey exceeded its fixed coordinate budget");
+        if(missing.isEmpty())return;
+        long started=System.nanoTime();
+        try{
+            com.huntersandgates.worldgen.provider.NativeTerrainPairPreparation.prepare(nativeSource,missing,MAX_SAMPLE_COORDINATES,measured->{
+                samples.put(key(measured.at().x(),measured.at().z()),measured.heights());
+                baseHeightCalls+=nativeSource.baseHeightCallsPerPair();nativeColumnCalls+=nativeSource.nativeColumnCallsPerPair();
+            },"hg-native-city-input");
+        }finally{elapsedNanos+=System.nanoTime()-started;}
+    }
+    private static long key(int x,int z){return ((long)x<<32)|(z&0xffffffffL);}
 
     private int firstFree(int x,int z,Heightmap.Types type){
         return nativeSource!=null?nativeSource.firstFreeY(x,z,type):generator.getBaseHeight(x,z,type,heightAccessor,randomState);
@@ -117,7 +154,7 @@ public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
     /** Counts actual native work; the survey separately counts distinct pairs per site. */
     public Diagnostics diagnostics() {
         requireOwner();
-        return new Diagnostics(sampleRequests, samples.size(), baseHeightCalls, elapsedNanos);
+        return new Diagnostics(sampleRequests, samples.size(), baseHeightCalls, elapsedNanos,nativeColumnCalls);
     }
 
     private void requireOwner() {

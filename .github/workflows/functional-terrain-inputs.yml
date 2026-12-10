@@ -1,0 +1,143 @@
+name: Functional original terrain input comparison
+'on':
+  push:
+    branches:
+    - diagnostic/functional-terrain-pairs-20261210
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: functional-native-inputs-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-inputs:
+    strategy:
+      fail-fast: false
+      matrix:
+        projection:
+        - mercator
+        - legacy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROOF_ROOT: work/evidence/functional-native-inputs
+      INPUT_PROJECTION: ${{ matrix.projection }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        repository: Sablednah/CityWorld-ReForged
+        ref: 96353dc12247ed15cefcc4385f59e9b03e29149c
+        path: work/vendor-research/cityworld
+        persist-credentials: false
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: '3.12'
+    - name: Bind isolated consumer source before building
+      run: 'mkdir -p "$PROOF_ROOT"
+
+        git rev-parse HEAD > "$PROOF_ROOT/source.txt"
+
+        git show -s --format=%T HEAD > "$PROOF_ROOT/tree.txt"
+
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+        git diff --exit-code
+
+        cp .github/workflows/functional-terrain-inputs.yml "$PROOF_ROOT/workflow.yml"
+
+        df -h > "$PROOF_ROOT/disk-before.txt"
+
+        free -b > "$PROOF_ROOT/memory-before.txt"
+
+        python -B -m unittest discover -s tests -p test_native_terrain_inputs_evidence.py -v 2>&1 | tee "$PROOF_ROOT/reader-controls.log"
+
+        '
+    - name: Install the exact previously tested Temurin release
+      run: "python - <<'PY'\nimport hashlib,os,tarfile,urllib.request\nfrom pathlib import Path\nbase=Path(os.environ['RUNNER_TEMP']);\
+        \ archive=base/'hg-temurin-21.0.13.1_2.tar.gz'\nurl='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz'\n\
+        with urllib.request.urlopen(url,timeout=120) as response,archive.open('xb') as target:\n    while block:=response.read(1024*1024):target.write(block)\n\
+        assert archive.stat().st_size==207869899\nassert hashlib.sha256(archive.read_bytes()).hexdigest()=='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e'\n\
+        destination=base/'hg-temurin-exact';destination.mkdir()\nwith tarfile.open(archive) as compressed:compressed.extractall(destination,filter='data')\n\
+        home=destination/'jdk-21.0.13.1+2'; release=(home/'release').read_text()\nfor expected in ('IMPLEMENTOR=\"Eclipse\
+        \ Adoptium\"','IMPLEMENTOR_VERSION=\"Temurin-21.0.13.1+2\"',\n                 'JAVA_RUNTIME_VERSION=\"21.0.13.1+2-LTS\"\
+        ','JAVA_VERSION=\"21.0.13.1\"'):\n    assert expected in release,expected\n(Path(os.environ['PROOF_ROOT'])/'java-release.txt').write_text(release)\n\
+        with open(os.environ['GITHUB_ENV'],'a') as env:env.write('JAVA_HOME='+str(home)+'\\n')\nwith open(os.environ['GITHUB_PATH'],'a')\
+        \ as path:path.write(str(home/'bin')+'\\n')\nPY\n"
+    - name: Fetch original hash-locked dependencies
+      run: 'python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$PROOF_ROOT/fetch-runtime.log"
+
+        python tools/fetch_city_provider_dependencies.py 2>&1 | tee "$PROOF_ROOT/fetch-city-provider.log"
+
+        '
+    - name: Rebuild exact unchanged construction source
+      run: 'python tools/build_cityworld_terrain.py --profile construction --checkout work/vendor-research/cityworld --output
+        work/vendor-build/native-inputs --tellus addon/.runtime-libs/Tellus-neoforge-1.21.1-0.8.4.jar --build 2>&1 | tee "$PROOF_ROOT/vendor-build.log"
+
+        python - <<''PY''
+
+        import hashlib,json,os
+
+        from pathlib import Path
+
+        row=json.loads(Path(''work/vendor-build/native-inputs/hg-terrain-build.json'').read_text())
+
+        assert row[''status'']==''BUILT_NOT_GAMEPLAY_VERIFIED''
+
+        assert row[''revision'']==''96353dc12247ed15cefcc4385f59e9b03e29149c''
+
+        assert row[''patch_sha256'']==''5cca5deb339cc8cecd554fbbb6e126fd1a3af862f8159349adcc82c3d42c7759''
+
+        jar=Path(row[''jar'']);assert jar.stat().st_size==row[''jar_size'']==2864347
+
+        assert hashlib.sha256(jar.read_bytes()).hexdigest()==row[''jar_sha256'']==''45b5f1b60671f2ca9b9b709860ca7c2275c41970b235d456f20d66aa69707748''
+
+        with open(os.environ[''GITHUB_ENV''],''a'') as env:env.write(''CITY_NATIVE_JAR=''+str(jar.resolve())+''\n'')
+
+        PY
+
+        '
+    - name: Canonical compile and original geometry plus pairing JVM controls
+      working-directory: addon
+      run: './gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PcityConstruction=true -PcityTerrainJar="$CITY_NATIVE_JAR"
+        -PcityTerrainSha256=45b5f1b60671f2ca9b9b709860ca7c2275c41970b235d456f20d66aa69707748 -PfullPackRuntime=true -PtransportRuntime=true
+        :test --tests ''com.huntersandgates.worldgen.CityTerrainPairTest'' --tests ''com.huntersandgates.worldgen.CityTerrainSurveyTest''
+        --tests ''com.huntersandgates.transport.roads.RoadTerrainPairTest'' --tests ''com.huntersandgates.transport.roads.RoadConstructionPlanTest''
+        2>&1 | tee "../$PROOF_ROOT/jvm.log"
+
+        '
+    - name: Compare actual original wrapper and native columns
+      working-directory: addon
+      env:
+        JAVA_TOOL_OPTIONS: -Dtellus.projection.mode=${{ matrix.projection }} -Dtellus.preload.downloadThreads=1 -Dtellus.preload.downloadInFlight=1
+      run: './gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PcityConstruction=true -PcityTerrainJar="$CITY_NATIVE_JAR"
+        -PcityTerrainSha256=45b5f1b60671f2ca9b9b709860ca7c2275c41970b235d456f20d66aa69707748 -PfullPackRuntime=true -PtransportRuntime=true
+        -PgameTestFilter=nativeroadpair :runGameTestServer 2>&1 | tee "../$PROOF_ROOT/native.log"
+
+        python ../tools/verify_native_terrain_inputs.py build/gametest-world/gametest-results.xml build/gametest-world/native-terrain-input-result.json
+        --source "$GITHUB_SHA" --projection "$INPUT_PROJECTION" 2>&1 | tee "../$PROOF_ROOT/native-reader.log"
+
+        '
+    - name: Preserve complete successful or failed input evidence
+      if: always()
+      run: "python - <<'PY'\nimport hashlib,json,os,subprocess,tarfile\nfrom pathlib import Path\nout=Path(os.environ['PROOF_ROOT'])\n\
+        names=['addon/build/gametest-world','addon/build/classes','addon/build/resources','addon/build/test-results','work/vendor-build/native-inputs/hg-terrain-build.json']\n\
+        present=[Path(n) for n in names if Path(n).exists()]\npresent+=sorted(Path('addon/build/moddev').glob('*.txt'))\n\
+        with tarfile.open(out/'complete-input-evidence.tar.gz','x:gz') as tar:\n    for p in present:\n        assert not\
+        \ p.is_symlink()\n        tar.add(p,arcname=p.as_posix())\narchive=out/'complete-input-evidence.tar.gz'\n(out/'archive.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'projection':os.environ['INPUT_PROJECTION'],'scope':'four\
+        \ native input comparisons and original selected JVM controls only; not full startup or gameplay acceptance','paths':list(map(str,present)),'bytes':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest()},indent=2))\n\
+        subprocess.run(['git','diff','--exit-code'],check=True)\nassert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==os.environ['GITHUB_SHA']\n\
+        PY\n"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: functional-native-inputs-${{ matrix.projection }}-${{ github.sha }}
+        path: work/evidence/functional-native-inputs/
+        if-no-files-found: error
+        retention-days: 14

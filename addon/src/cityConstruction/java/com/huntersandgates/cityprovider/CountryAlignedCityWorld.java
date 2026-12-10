@@ -44,6 +44,11 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
         var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
         if(!generator.externalCities())throw new IllegalStateException("Explicit native civilization codec is required");
         var random=level.getChunkSource().randomState();var height=LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight());
+        // The construction patch's original height wrapper reads this exact
+        // validated Tellus column for each predicate. Share one column per pair.
+        var terrain=generator.terrainDelegate();
+        if(terrain.isPresent() && terrain.get() instanceof com.yucareux.tellus.worldgen.EarthChunkGenerator earth)
+            return new PairedTellusTerrain(earth,height,random);
         return (x,z,type)->generator.getBaseHeight(x,z,type,height,random);
     }
     @Override public Optional<ColumnSource> captureRawColumns(ServerLevel level){

@@ -7,6 +7,11 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'earnedevolutionwolvesdealattributeddamageandleavenopersistentpetsordrops',
+    'nativehealerrestoresthewoundedpartywithoutrevivingretireddeer',
+    'engineimagebodiessharecapacitywithoutgrantingretiredclassskills',
+    'cancelednativemageadmissionpaysnothingandretiredimagesneverjoin',
+    'actualmagedamageagainstengineimagescannotrevivearchivedresearch',
     'nativetankpreventioncannotrevivearchivedcrystalresearch',
     'nativetankpreventioncannotrevivearchivedearthresearch',
     'exactcontrollerdiscardduringdamagecannotcreatepostcleanupcontrol',

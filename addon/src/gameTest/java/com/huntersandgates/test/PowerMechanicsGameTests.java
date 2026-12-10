@@ -320,7 +320,11 @@ public final class PowerMechanicsGameTests {
     }
 
     private static PowerConstructEntity beam(GameTestHelper helper, ServerPlayer player) {
-        PowerConstructEntity beam = PowerConstructEntity.create(player, PowerConstructEntity.BLASTER,
+        // Direct physical source fixture: retain original eye origin, damage,
+        //24-tick charge and7-tick visual lifetime, with its real canonical job authority.
+        // A null current-registry source is deliberately rejected by class admission.
+        helper.assertTrue(PowerCombat.canUseAbility(player,"gaster_blaster"),"Actual earned native job owns this direct physics source");
+        PowerConstructEntity beam = PowerConstructEntity.create(player,PowerFamily.SANS,"gaster_blaster",PowerConstructEntity.BLASTER,
                 player.getEyePosition(), FORWARD, 4.0F, 0);
         helper.assertTrue(helper.getLevel().addFreshEntity(beam), "The charged beam must be added to the level");
         return beam;

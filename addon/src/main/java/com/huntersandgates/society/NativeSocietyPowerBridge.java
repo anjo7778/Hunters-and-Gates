@@ -131,6 +131,17 @@ public final class NativeSocietyPowerBridge {
                 .effective(PowerMastery.TRANSCENDENT,carrier.hg$getGrowth().nativeMasteryPotential()));
     }
     public static Optional<PowerMastery> effectiveMastery(HunterEntity hunter,String family){
+        if(com.huntersandgates.classes.HunterAdvancements.definition(hunter).isEmpty()){
+            // Ordinary native classes intentionally have no family portfolio.
+            // The decision adapter still needs a read-only native level/cap
+            // projection for their permitted class techniques.
+            var profile=profile(hunter);
+            boolean ownClass=com.huntersandgates.classes.HunterClassAccess.role(hunter).stream()
+                    .flatMap(role->role.skills().stream()).map(id->PowerCatalog.get().abilities().get(id))
+                    .anyMatch(ability->ability!=null&&ability.family().equals(family));
+            if(profile==null||!ownClass)return Optional.empty();
+            return maximumMastery(hunter,family).map(cap->PowerMastery.min(PowerMastery.fromNativeLevel(profile.level),cap));
+        }
         var progress=portfolio(hunter).map(p->p.families().get(family));
         return progress.flatMap(p->maximumMastery(hunter,family).map(cap->PowerMastery.min(p.earned(),cap)));
     }

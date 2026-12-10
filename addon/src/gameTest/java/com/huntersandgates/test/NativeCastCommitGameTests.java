@@ -19,12 +19,17 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 public final class NativeCastCommitGameTests {
     private static TestHunters prepare(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.BEGINNER);
+        // Native class assignment does not initialize the independent System level field.
+        // Declare the level-one test resource baseline explicitly, without granting System/job ownership.
+        fixture.state().Level=1;fixture.state().prevLevel=1;
         PowerProfiles.ensureAwakening(fixture.player);
         h.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(fixture.player)
                         .filter(role->role==com.huntersandgates.classes.HunterRole.FIGHTER).isPresent()
                         &&!fixture.player.hasData(PowerProfiles.FAMILY)&&!NativeHunterAccess.isSystemPlayer(fixture.player)
                         &&NativeHunterAccess.level(fixture.player)==1,
-                "Native commit fixtures use an ordinary level-one Fighter without family grants or System eligibility");
+                "Native commit fixtures use an ordinary level-one Fighter without family grants or System eligibility: class="
+                        +NativeHunterAccess.hunterClass(fixture.player)+", level="+NativeHunterAccess.level(fixture.player)
+                        +", system="+NativeHunterAccess.isSystemPlayer(fixture.player)+", family_attachment="+fixture.player.hasData(PowerProfiles.FAMILY));
         fixture.state().MP=HunterMana.maximum(fixture.player);
         net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",12000);return fixture;
     }

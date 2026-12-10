@@ -42,6 +42,10 @@ public final class NativeSocietyPowerStorageGameTests {
                             &&initial.earnedMastery()==PowerMastery.MASTER&&initial.portfolio().families().isEmpty(),
                     "Fresh class storage mirrors native progress without an independent family portfolio");
             NativeSocietyPowerBridge.portfolio(hunter);NativePowerStorage.ensure(hunter);
+            helper.assertTrue(NativeSocietyPowerBridge.mastery(hunter).isPresent()
+                            &&NativeSocietyPowerBridge.effectiveMastery(hunter,"reinforcement").isPresent()
+                            &&NativeSocietyPowerBridge.effectiveMastery(hunter,"fire").isEmpty(),
+                    "Ordinary native class decisions can read their actual native level/cap without inventing a family portfolio or off-class mastery");
             NativePowerStorage.observeExistingHoldings(helper.getLevel().getServer());
             helper.assertTrue(initial.equals(carrier(fixture.profile()).hg$getPowers())
                             &&before.equals(com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),holder)),

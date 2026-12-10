@@ -389,10 +389,18 @@ public final class RoadTrafficServer {
         Entity existing=level.getEntity(trip.actor().id());
         if(existing!=null){
             if(!(existing instanceof Villager civilian)||!civilian.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)||!civilian.isAlive())return false;
-            if(civilian.getVehicle()==auto)return true;
+            if(civilian.getVehicle()==auto){com.huntersandgates.citylife.CityInteriorNavigation.release(civilian);return true;}
             if(civilian.isPassenger())return false;
             civilian.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
-            if(civilian.distanceToSqr(auto)>16){civilian.setNoAi(false);civilian.getNavigation().moveTo(auto,1.0);return false;}
+            if(civilian.distanceToSqr(auto)>16){
+                var transport=TransportService.state(level.getServer());var route=transport==null?null:transport.route(trip.currentRoute());
+                var origin=route==null?null:com.huntersandgates.city.infrastructure.InfrastructureServer.facility(level,route.origin()).orElse(null);
+                if(!com.huntersandgates.citylife.CityInteriorNavigation.towards(level,civilian,origin,auto.blockPosition())){
+                    civilian.setNoAi(false);civilian.getNavigation().moveTo(auto,1.0);
+                }
+                return false;
+            }
+            com.huntersandgates.citylife.CityInteriorNavigation.release(civilian);
             civilian.getNavigation().stop();civilian.setNoAi(true);return civilian.startRiding(auto,true);
         }
         if(!CityLifeService.mayPublishView(level,trip.actor().id(),auto.blockPosition()))return false;

@@ -331,6 +331,7 @@ public final class CityLifeService {
         // A hidden section is still the native owner. Do not allocate a speculative second body.
         if(existing==null&&knownView(level,person.id)){active.add(person.id);return;}
         if (existing != null && (!(existing instanceof Villager) || !existing.getPersistentData().getBoolean(CIVILIAN_TAG))) return;
+        if(person.trip==null&&existing instanceof Villager body)CityInteriorNavigation.release(body);
         var location = plan.facility(person.location).orElse(null);
         if(person.trip!=null&&existing==null&&state.density>0){
             var transport=com.huntersandgates.transport.service.TransportService.state(server);
@@ -368,6 +369,8 @@ public final class CityLifeService {
                 }
                 var origin=service==null?null:plan.facility(service.origin()).orElse(null);
                 if(origin!=null&&level.hasChunkAt(origin.entrance())){
+                    if(CityInteriorNavigation.towards(level,traveler,origin,origin.entrance()))return;
+                    if(CityRoadWaiting.navigate(level,traveler,origin,service))return;
                     Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
                     if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
                     else if(traveler.distanceToSqr(point)>4){traveler.setNoAi(false);traveler.getNavigation().moveTo(point.x,point.y,point.z,.8);}

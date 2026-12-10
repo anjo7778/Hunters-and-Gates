@@ -1,0 +1,8 @@
+{
+  "source_commit": "89669e80826c5483d195636ed0805a5b546102d5",
+  "status": "failed",
+  "current_step": "ranked live S survival mining and normal deaths",
+  "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Exactly one actual raw material from mining ORICHALCUM",
+  "result_sha256": "7d106640340fe76b0263b86ef69af8d0231c6da111b4746086da381e21b87937",
+  "progression_hud_checkpoints": 0
+}

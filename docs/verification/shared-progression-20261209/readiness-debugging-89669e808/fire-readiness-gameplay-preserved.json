@@ -1,0 +1,7 @@
+{
+  "source_before": "89669e80826c5483d195636ed0805a5b546102d5",
+  "original_gameplay_body_sha256": "50d357d79b9f0569bd54e61741e56986684c0cc641fa27c28894ae8df4cdd4f8",
+  "gameplay_body_unchanged": true,
+  "old_setup_backstop": "300 unslept ticks",
+  "new_setup_owner": "existing NativeFixtureReadiness, actual IO/ticking condition and 30-second wall bound"
+}

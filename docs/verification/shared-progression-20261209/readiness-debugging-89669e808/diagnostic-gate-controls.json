@@ -1,0 +1,20 @@
+{
+  "source_head": "89669e80826c5483d195636ed0805a5b546102d5",
+  "working_diff_sha256": "6fe4a4a300396ca3ee69a6ce72ea970cb7753d13f73a59ae1ed7eafe83e6fa47",
+  "command": [
+    "C:\\Users\\jonat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_shared_progression_client",
+    "tests.test_uncapped_native_evidence"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 8.719000000011874,
+  "summary": [
+    "Ran 15 tests in 7.727s",
+    "OK"
+  ],
+  "failure_cases": [],
+  "log": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-continue\\work\\qualification\\diagnostic-gate-controls.log"
+}

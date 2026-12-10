@@ -246,6 +246,11 @@ public final class NativeOreTrialLiveProbe {
             if(entities.stream().anyMatch(Objects::isNull))return false;
             check(entities.stream().allMatch(e->e instanceof Mob&&f.trial.normalEntity().equals(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()))),
                 "Actual native normal pool resolved: "+f.trial.normalEntity());
+            // Block chunks alone do not establish native entity visibility for
+            // the ItemEntity drops. Wait for the actual ore sections before mining.
+            if(f.orePositions.values().stream().flatMap(Collection::stream).anyMatch(pos->
+                    !f.level.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(pos).toLong())
+                    ||!f.level.isPositionEntityTicking(pos)))return false;
             for(var entity:entities){
                 f.mobs.add(entity.getUUID());
                 ((Mob)entity).setNoAi(true); // acquisition fixture, not difficulty tuning
@@ -276,7 +281,10 @@ public final class NativeOreTrialLiveProbe {
                         metal==GateDepositPlan.Metal.ARGENTITE||metal==GateDepositPlan.Metal.MITHRIL?Items.IRON_PICKAXE:Items.DIAMOND_PICKAXE));
                     check(player.gameMode.destroyBlock(pos),"Actual survival-player block break: "+metal);
                     check(f.level.getBlockState(pos).isAir()&&f.acquired(player,raw(metal))==1,
-                        "Exactly one actual raw material from mining "+metal);
+                        "Exactly one actual raw material from mining "+metal+": acquired="+f.acquired(player,raw(metal))
+                                +", inventory="+player.getInventory().countItem(raw(metal))+", baseline="+f.originalInventory.get(raw(metal))
+                                +", entity_io="+f.level.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(pos).toLong())
+                                +", ticking="+f.level.isPositionEntityTicking(pos)+", position="+pos);
                 }finally{player.setItemInHand(InteractionHand.MAIN_HAND,held);}
                 f.mined.put(metal,pos);
             }

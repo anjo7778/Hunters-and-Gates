@@ -64,6 +64,15 @@ class SharedProgressionClientGateTests(unittest.TestCase):
                 value=deepcopy(self.result);value['shared_progression_hud']['checkpoints']['1000000'][field]=bad
                 with self.assertRaises(ValueError): self.verify(value)
 
+    def test_focused_diagnosis_requires_explicit_scope_and_never_becomes_full_acceptance(self):
+        value=deepcopy(self.result);value.update(status='focused_passed',verification_scope='focused_progression_hud')
+        (self.directory/'result.json').write_text(json.dumps(value),encoding='utf-8')
+        with self.assertRaises(ValueError): gate.verify(self.directory,self.source)
+        self.assertEqual(gate.verify(self.directory,self.source,allow_diagnostic=True)['status'],'focused_passed')
+        value['status']='passed'
+        (self.directory/'result.json').write_text(json.dumps(value),encoding='utf-8')
+        with self.assertRaises(ValueError): gate.verify(self.directory,self.source,allow_diagnostic=True)
+
     def test_actual_overflow_or_missing_glyph_observations_cannot_pass(self):
         for defect in ('missing','overflow','digits','nan'):
             with self.subTest(defect=defect):

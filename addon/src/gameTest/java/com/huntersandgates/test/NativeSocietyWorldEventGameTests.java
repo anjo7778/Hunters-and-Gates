@@ -99,7 +99,7 @@ public final class NativeSocietyWorldEventGameTests {
         }
     }
 
-    @GameTest(template = "empty", timeoutTicks = 350, batch = "huntersgates_native_ecology_fire")
+    @GameTest(template = "empty", timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 350, batch = "huntersgates_native_ecology_fire")
     public static void actualFireDispatchRequiresPresentFundedFirefighterAndPreservesPrivateProperty(GameTestHelper helper) throws Exception {
         var fixture = new NativeSocietyCityLifeGameTests.Fixture(helper, true, FacilityKind.FIRE_STATION);
         var owner = TestHunters.unawakened(helper); var level = fixture.level;
@@ -122,18 +122,20 @@ public final class NativeSocietyWorldEventGameTests {
         // is tested separately below, never inferred from a routine label.
         set(worker, "routine", Routine.WORKING);
         owner.player.setPos(Vec3.atCenterOf(fire).add(0, 0, -3)); level.addNewPlayer(owner.player);
-        boolean[] done = {false}; int[] ticks = {0};
+        boolean[] done = {false}; long readinessStarted = System.nanoTime();
         Runnable close = () -> {
             if (done[0]) return; done[0] = true;
             level.getGameRules().getRule(GameRules.RULE_DOFIRETICK).set(oldFire, level.getServer());
             for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);
             owner.close(); fixture.close();
         };
-        helper.onEachTick(() -> {
+        // Native GameTest ticks do not sleep. Await actual asynchronous entity IO
+        // using the same bounded preparation owner as the other native fixtures.
+        // All gameplay assertions and their original tick budget remain unchanged.
+        NativeFixtureReadiness.run(helper, "native_ecology_fire_dispatch",
+                () -> chunks.stream().allMatch(level::areEntitiesLoaded) && level.isPositionEntityTicking(fire), 350, () -> {
             if (done[0]) return;
             try {
-                if (++ticks[0] > 300) helper.fail("Native fire fixture did not obtain ticking entity sections");
-                if (chunks.stream().anyMatch(key -> !level.areEntitiesLoaded(key)) || !level.isPositionEntityTicking(fire)) return;
                 level.setBlock(fire.below(), Blocks.OAK_PLANKS.defaultBlockState(), 3); level.setBlock(fire, Blocks.FIRE.defaultBlockState(), 3);
                 level.setBlock(privateFire.below(), Blocks.OAK_PLANKS.defaultBlockState(), 3); level.setBlock(privateFire, Blocks.FIRE.defaultBlockState(), 3);
                 BlockPos chest = privateFire.offset(2, 0, 0); level.setBlock(chest, Blocks.CHEST.defaultBlockState(), 3);
@@ -170,7 +172,7 @@ public final class NativeSocietyWorldEventGameTests {
                         "Native Society save/load preserves the real incident outcome");
                 close.run(); helper.succeed();
             } catch (Exception | Error failure) { close.run(); rethrow(failure); }
-        });
+        }, close, () -> NativeFixtureReadiness.describe(level, chunks, fire.getY(), readinessStarted));
     }
 
     @GameTest(template = "empty", timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 800, batch = "huntersgates_native_ecology_annex")

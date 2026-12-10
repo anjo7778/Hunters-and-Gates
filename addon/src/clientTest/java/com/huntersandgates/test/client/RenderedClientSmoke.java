@@ -182,6 +182,7 @@ public final class RenderedClientSmoke {
     private Map<String,Object> operationsClickDiagnostic=Map.of();
     private final Queue<Step> steps = new ArrayDeque<>();
     private final Set<String> focusedGallery=focusedGallerySelection();
+    private final String progressionDiagnostic=System.getProperty("huntersgates.progressionDiagnostic","");
     private Boolean hudBeforeFocusedGallery;
     private CameraType cameraBeforeFocusedGallery;
     private final List<String> passed = new ArrayList<>();
@@ -520,6 +521,29 @@ public final class RenderedClientSmoke {
         action("retain client identity", () -> {playerId = mc.player.getUUID();creating=false;mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
         serverAction("native emergency quest rule is isolated before gameplay", p -> observeNativeEmergencyQuestFixture(p,"joined"));
         waitTicks("settle native startup and tutorial before short-lived casts",160);
+        if(!progressionDiagnostic.isEmpty()){
+            check(java.util.Set.of("hud","ore","both").contains(progressionDiagnostic),"Unknown isolated progression diagnosis");
+            serverAction("prepare disclosed diagnostic native class fixture",p->check(
+                    net.solocraft.api.hunter.HunterClassRegistry.assign(p,net.solocraft.api.hunter.HunterClassRegistry.FIGHTER),
+                    "Native diagnostic class assignment"));
+            if(!progressionDiagnostic.equals("hud")){
+                serverAction("diagnostic native D trial begins",NativeOreTrialLiveProbe::begin);
+                serverAwait("diagnostic native D normal wave",NativeOreTrialLiveProbe::awaitNormals);
+                serverAction("diagnostic D survival mining and normal deaths",NativeOreTrialLiveProbe::mineAndDefeatNormals);
+                serverAwait("diagnostic native D boss",NativeOreTrialLiveProbe::awaitBoss);
+                serverAwait("diagnostic native D completion",NativeOreTrialLiveProbe::finishWhenPortalReady);
+                for(String rank:List.of("C","B","A","S")){
+                    serverAction("diagnostic ranked "+rank+" begins",p->NativeOreTrialLiveProbe.beginRank(p,rank));
+                    serverAwait("diagnostic ranked "+rank+" normal wave",NativeOreTrialLiveProbe::awaitNormals);
+                    serverAction("diagnostic ranked "+rank+" mining and deaths",NativeOreTrialLiveProbe::mineAndDefeatNormals);
+                    serverAwait("diagnostic ranked "+rank+" boss",NativeOreTrialLiveProbe::awaitBoss);
+                    serverAwait("diagnostic ranked "+rank+" completion",NativeOreTrialLiveProbe::finishWhenPortalReady);
+                }
+            }
+            if(!progressionDiagnostic.equals("ore"))sharedProgressionHudPlan();
+            action("clean diagnostic shutdown",this::disconnectTestWorld);
+            return;
+        }
         if (SlrSystemRoutingProbe.requested()) {
             systemRoutingPlan();
             return;
@@ -4893,8 +4917,9 @@ public final class RenderedClientSmoke {
                     check(effectGalleryLevel==null&&effectGalleryObserver==null,"Cosmetic observer fixture was not restored");
                     check(cameraBeforeEquipmentGallery==null&&equipmentGallery<0,"Equipment gallery fixture was not restored");
                     finished = true;
-                    report(focusedGallery.isEmpty()&&!SlrSystemRoutingProbe.requested()&&!MonarchAuraClientProbe.requested()?"passed":"focused_passed", null);
-                    if(MonarchAuraClientProbe.requested())LOG.info("HUNTERS_GATES_MONARCH_AURA_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
+                    report(progressionDiagnostic.isEmpty()&&focusedGallery.isEmpty()&&!SlrSystemRoutingProbe.requested()&&!MonarchAuraClientProbe.requested()?"passed":"focused_passed", null);
+                    if(!progressionDiagnostic.isEmpty())LOG.info("HUNTERS_GATES_PROGRESSION_DIAGNOSTIC_PASSED mode={}; complete client acceptance not run",progressionDiagnostic);
+                    else if(MonarchAuraClientProbe.requested())LOG.info("HUNTERS_GATES_MONARCH_AURA_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
                     else if(SlrSystemRoutingProbe.requested())LOG.info("HUNTERS_GATES_SYSTEM_ROUTING_PASSED: {} checks, {} screenshots; complete client acceptance not run", passed.size(), screenshots.size());
                     else if(focusedGallery.isEmpty())LOG.info("HUNTERS_GATES_CLIENT_SMOKE_PASSED: {} checks, {} screenshots", passed.size(), screenshots.size());
                     else LOG.info("HUNTERS_GATES_CLIENT_GALLERY_PASSED: selected={}, {} checks, {} screenshots; complete client acceptance not run", focusedGallery, passed.size(), screenshots.size());
@@ -6478,7 +6503,7 @@ public final class RenderedClientSmoke {
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
             evidence.put("status", status);
-            evidence.put("verification_scope",MonarchAuraClientProbe.requested()?"focused_monarch_aura":SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
+            evidence.put("verification_scope",!progressionDiagnostic.isEmpty()?"focused_progression_"+progressionDiagnostic:MonarchAuraClientProbe.requested()?"focused_monarch_aura":SlrSystemRoutingProbe.requested()?"focused_system_routing":focusedGallery.isEmpty()?"full":"focused_gallery");
             if(SlrSystemRoutingProbe.requested())evidence.put("native_system_routing",systemRouting.evidence());
             if(MonarchAuraClientProbe.requested())evidence.put("native_monarch_aura",monarchAura.evidence());
             evidence.put("gallery_selection",focusedGallery.stream().sorted().toList());
@@ -6486,7 +6511,7 @@ public final class RenderedClientSmoke {
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", MonarchAuraClientProbe.requested()
+            evidence.put("fixture", !progressionDiagnostic.isEmpty()?"isolated controlled native "+progressionDiagnostic+" diagnosis; test-only native class/System/stat fixtures; not earned progression, full client or combat-difficulty acceptance":MonarchAuraClientProbe.requested()
                     ? monarchAura.fixtureScope() + "; isolated Aura render/save-rejoin and restoration; not full client acceptance"
                     : SlrSystemRoutingProbe.requested()
                     ? "isolated native System key/event/render/save-rejoin routing; test-only System eligibility and native Architect authority grant restored afterward; not an earned-unlock playthrough or full client acceptance"

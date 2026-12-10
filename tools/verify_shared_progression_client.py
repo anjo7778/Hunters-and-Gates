@@ -37,10 +37,13 @@ def read(path,limit):
 
 def digits(text): return re.sub(r'[^0-9]','',re.sub('§.','',text))
 
-def verify(evidence,expected):
+def verify(evidence,expected,*,allow_diagnostic=False):
     evidence=Path(evidence)
     result=json.loads(read(evidence/'result.json',32*1024*1024),object_pairs_hook=unique)
-    require(result.get('status')=='passed' and result.get('source_commit')==expected,'Unsuccessful or wrong-source native client')
+    diagnostic=result.get('status')=='focused_passed' and result.get('verification_scope') in {'focused_progression_hud','focused_progression_both'}
+    complete=result.get('status')=='passed' and result.get('verification_scope','full')=='full'
+    require(result.get('source_commit')==expected and (complete or allow_diagnostic is True and diagnostic),
+            'Unsuccessful, focused-instead-of-complete or wrong-source native client')
     probe=result.get('shared_progression_hud',{})
     require(probe.get('restored') is True,'Original state was not restored')
     rows=probe.get('checkpoints',{})
@@ -88,8 +91,13 @@ def verify(evidence,expected):
         require(len(colors)>64,'Blank or materially empty native capture')
         hashes.add(checksum)
     require(len(hashes)==len(LEVELS),'Reused framebuffer evidence for different stat checkpoints')
-    return {'status':'passed','source_commit':expected,'native_checkpoints':len(LEVELS),
+    return {'status':'focused_passed' if diagnostic else 'passed','source_commit':expected,'native_checkpoints':len(LEVELS),
             'scope':'actual controlled SLS render, native packet and stat allocation; no earned-level or raycast-input claim'}
 
 if __name__=='__main__':
-    print(json.dumps(verify(ROOT/'addon/build/client-test-world/client-evidence',os.environ.get('GITHUB_SHA','local')),indent=2))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--evidence',type=Path,default=ROOT/'addon/build/client-test-world/client-evidence')
+    parser.add_argument('--diagnostic',action='store_true',help='Validate only the explicitly focused HUD receipt; never a full-client pass')
+    args=parser.parse_args()
+    print(json.dumps(verify(args.evidence,os.environ.get('GITHUB_SHA','local'),allow_diagnostic=args.diagnostic),indent=2))

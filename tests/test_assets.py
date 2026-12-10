@@ -193,6 +193,7 @@ class AssetTests(unittest.TestCase):
             key_catalog.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / assets.PHASE6_LANGUAGE_KEYS, key_catalog)
             shutil.copyfile(ROOT / assets.FOOD_LANGUAGE_KEYS, root / assets.FOOD_LANGUAGE_KEYS)
+            shutil.copyfile(ROOT / assets.SANS_RANGED_LANGUAGE_KEYS, root / assets.SANS_RANGED_LANGUAGE_KEYS)
             source = ROOT / assets.OSTEOFORGE_LANG
             target = root / assets.OSTEOFORGE_LANG
             target.parent.mkdir(parents=True)
@@ -265,6 +266,7 @@ class AssetTests(unittest.TestCase):
             catalog.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / assets.PHASE6_LANGUAGE_KEYS, catalog)
             shutil.copyfile(ROOT / assets.FOOD_LANGUAGE_KEYS, root / assets.FOOD_LANGUAGE_KEYS)
+            shutil.copyfile(ROOT / assets.SANS_RANGED_LANGUAGE_KEYS, root / assets.SANS_RANGED_LANGUAGE_KEYS)
             target.write_bytes(original)
             self.assertEqual(assets.verify_osteoforge_language(root), original)
             phase6_key = next(key for key in json.loads(catalog.read_text())["keys"]
@@ -297,8 +299,12 @@ class AssetTests(unittest.TestCase):
         food = json.loads((ROOT / assets.FOOD_LANGUAGE_KEYS).read_bytes())
         phase6 = json.loads((ROOT / assets.PHASE6_LANGUAGE_KEYS).read_bytes())
         food_keys = set(food["keys"])
-        self.assertEqual(set(values), assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]))
-        self.assertEqual(len(values), 646)
+        ranged = json.loads((ROOT / assets.SANS_RANGED_LANGUAGE_KEYS).read_bytes())
+        ranged_keys = set(ranged["keys"])
+        self.assertEqual(len(ranged_keys), 14)
+        self.assertTrue(ranged_keys.isdisjoint(assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"])))
+        self.assertEqual(set(values), assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]) | ranged_keys)
+        self.assertEqual(len(values), 660)
         self.assertTrue(food_keys.isdisjoint(assets.OSTEOFORGE_KEYS))
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

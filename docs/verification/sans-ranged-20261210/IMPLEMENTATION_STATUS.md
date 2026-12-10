@@ -120,3 +120,17 @@ records and five localization controls passed in focused diagnosis. CI also
 retains the original asset regression checks. No combat/source authority guard
 was relaxed, and no previously successful native source is substituted for the
 still-required controls-source CI acceptance.
+
+
+Exact source991531 passed31 native components and its actual three-process
+native controls journey, including settings-only wheel CAS, original paid
+Gaster, ended-input replay rejection, disk reopen and actual new-body readiness.
+All148 Sans JVM tests passed without skips;13 synthetic journey controls and5
+localization controls also passed. Its unit job then failed3 older asset
+regression fixtures which had not included the new closed14-key catalog. Those
+fixtures now require the reviewed catalog and exact660-key combined table;
+standalone2048-byte, food4096-byte, combined65536-byte,128/256-character,
+duplicate, unknown-key and catalog-hash assertions remain intact. The exact3
+failed tests passed focused diagnosis. CI must still pass on the corrected
+commit. No complete ranged moveset, genuine four-trial/native job journey,
+rendered input, audio, comparison or performance acceptance is claimed.

@@ -14,6 +14,8 @@ import com.huntersandgates.citylife.MunicipalPlantOperations;
 import com.huntersandgates.citylife.MunicipalRepairSupply;
 import com.huntersandgates.citylife.MunicipalUtilityLoading;
 import com.huntersandgates.citylife.MunicipalWaterMaintenance;
+import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.transport.service.TransportState;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -70,6 +72,56 @@ public final class NativeSocietyMunicipalPresenceGameTests {
     @GameTest(template="empty",batch="huntersgates_distant_municipal_global_repair",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+121)
     public static void departedCustomerRetiresAssignedEngineerBeforeGlobalRepairOutsidePersonCursor(GameTestHelper helper)throws Exception {
         new RepairDeparture(helper).start();
+    }
+
+    /** Admission only: an actual paid original duty ticket may publish its
+     * original employee at a ticking leased endpoint, beyond the customer's
+     * ordinary view radius. This does not claim an authored road journey. */
+    @GameTest(template="empty",batch="huntersgates_distant_municipal_transit",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+61)
+    public static void distantPaidMunicipalDutyAdmitsOnlyItsOriginalTransitPassenger(GameTestHelper helper)throws Exception {
+        var f=new Fixture(helper);
+        NativeFixtureReadiness.run(helper,"distant_municipal_transit",()->f.ready(60),60,()->{
+            try {
+                f.requireCycle(60);f.declareDuty();f.state.density(1);
+                var supplierStock=(BarrelBlockEntity)f.level.getBlockEntity(MunicipalRepairSupply.locker(f.supplier));
+                supplierStock.setItem(0,new ItemStack(Items.CHARCOAL));supplierStock.setChanged();
+                MunicipalPlantOperations.advance(f.level,f.state,f.plan,CityLifeService.cycle(f.level.getServer()));
+                var job=f.job();
+                helper.assertTrue(job!=null&&job.worker().equals(f.worker.id())&&job.supplier().equals(f.supplier.id())
+                                &&job.phase()==MunicipalPlantCustody.Phase.PICKUP&&job.count()==0,
+                        "The original finite supplier creates only the original engineer's unladen procurement reservation");
+                var transport=TransportService.state(f.level.getServer());
+                transport.register(new TransportState.Route("municipal/transit/admission",f.source.id(),f.supplier.id(),
+                        TransportState.Mode.TAXI,0,256,1,64,1,TransportState.ServiceStatus.READY,"authored-admission-only",List.of()));
+                long before=f.worker.gold();
+                var purchase=TransportService.requestTrip(f.level.getServer(),f.worker.id(),TransportState.ActorKind.CIVILIAN,
+                        f.source.id(),f.supplier.id(),TransportState.Purpose.COMMUTE,1);
+                helper.assertTrue(purchase.ok()&&f.worker.gold()==before-1,"The original account actually pays the declared taxi fare");
+                field(f.worker,"trip",purchase.tripId());field(f.worker,"destination",f.supplier.id());field(f.worker,"routine",CityLifeState.Routine.COMMUTING);
+                var boarding=f.source.entrance();var originalStock=f.nativeOwners();long total=f.state.totalGold();
+                f.assertDistantCustomer();
+                f.state.density(0);
+                helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"Zero density cannot publish a remote duty passenger");
+                f.state.density(1);var jobs=plantJobs(f.state);jobs.remove(f.source.id());
+                helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"An unrelated paid commute cannot borrow public utility demand");
+                jobs.put(f.source.id(),job);
+                var owner=f.state.property(f.source.id()).owner();field(f.state.property(f.source.id()),"owner",CityLifeState.Owner.player(f.observer.player.getUUID()));
+                helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"A private property cannot borrow a stale public lease");
+                field(f.state.property(f.source.id()),"owner",owner);
+                f.observer.player.setGameMode(GameType.SPECTATOR);
+                helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"Spectator demand cannot publish an unattended duty passenger");
+                f.observer.player.setGameMode(GameType.SURVIVAL);
+                var body=CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding);
+                helper.assertTrue(body!=null&&body.getUUID().equals(f.worker.id())&&body.isAlive()
+                                &&f.level.getEntity(f.worker.id())==body&&f.level.isPositionEntityTicking(body.blockPosition()),
+                        "Real customer demand admits the exact paid original engineer at its original ticking endpoint beyond96 blocks");
+                helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==body
+                                &&f.job()==job&&job.count()==0&&originalStock.equals(f.nativeOwners())&&f.state.totalGold()==total
+                                &&supplierStock.getItem(0).getCount()==1,
+                        "Repeated boarding retains one native identity and the untouched finite cargo owners and money");
+                f.close();helper.succeed();
+            } catch(ReflectiveOperationException failure) { throw new IllegalStateException(failure); }
+        },f::close,f::diagnostic);
     }
 
     private static final class Journey {

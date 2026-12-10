@@ -33,6 +33,7 @@ public final class ModernFacilityTemplates {
             var ore=MunicipalOreYard.cell(f,new BlockPos(worldX,y,worldZ));
             if(ore!=null)return ore.resource().block.defaultBlockState();
         }
+        var forestry=MunicipalForestryYard.block(f,x,h,z);if(forestry!=null)return forestry;
         if(f.kind()==FacilityKind.ISLAND_ESTATE)return island(f,x,h,z);
         if(f.kind().training()&&(x==5||x==6)&&z>=4&&z<=14){
             int stairH=4-z;

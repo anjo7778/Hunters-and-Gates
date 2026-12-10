@@ -19,6 +19,34 @@ import java.util.UUID;
 
 /** Exact, bounded schema: unknown or malformed data is quarantined by the native save envelope. */
 public final class CityLifeCodec {
+    private static JsonObject forestry(MunicipalForestryState f){
+        f.validate();var row=new JsonObject();row.addProperty("infrastructure",f.infrastructure);row.addProperty("supplier",f.supplier);
+        row.add("bed",JSON.toJsonTree(f.bed));row.addProperty("phase",f.phase.name());row.addProperty("generation",f.generation);
+        if(f.worker!=null)row.addProperty("worker",f.worker.toString());
+        var cells=new JsonArray();
+        for(var b:f.standing.values()){
+            var cell=new JsonObject();cell.add("position",JSON.toJsonTree(b.position()));cell.addProperty("block",b.block());
+            var properties=new JsonObject();b.properties().entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e->properties.addProperty(e.getKey(),e.getValue()));
+            cell.add("properties",properties);cells.add(cell);
+        }
+        row.add("standing",cells);row.add("pending",JSON.toJsonTree(f.pending));var drops=new JsonArray();
+        f.published.forEach((id,output)->{var drop=new JsonObject();drop.addProperty("entity",id.toString());drop.add("output",JSON.toJsonTree(output));drops.add(drop);});
+        row.add("published",drops);return row;
+    }
+    private static MunicipalForestryState.Output forestryOutput(JsonObject row){
+        fields(row,"position","item","count");return new MunicipalForestryState.Output(position(object(row.get("position"))),text(row,"item",128,false),integer(row,"count",1,64));
+    }
+    private static MunicipalForestryState forestry(JsonObject row){
+        optionalFields(row,Set.of("worker"),"infrastructure","supplier","bed","phase","generation","standing","pending","published");
+        var f=new MunicipalForestryState(text(row,"infrastructure",64,false),text(row,"supplier",128,false),position(object(row.get("bed"))));
+        f.phase=enumeration(row,"phase",MunicipalForestryState.Phase.class);f.generation=number(row,"generation",0,MunicipalForestryState.MAX_GENERATIONS);f.worker=optionalUuid(row,"worker");
+        for(var raw:array(row,"standing",MunicipalForestryState.MAX_CELLS)){var b=accessBlock(object(raw));put(f.standing,b.position(),b);}
+        for(var raw:array(row,"pending",MunicipalForestryState.MAX_CELLS))f.pending.add(forestryOutput(object(raw)));
+        for(var raw:array(row,"published",MunicipalForestryState.MAX_CELLS)){
+            var drop=object(raw);fields(drop,"entity","output");put(f.published,uuid(drop,"entity"),forestryOutput(object(drop.get("output"))));
+        }
+        f.validate();return f;
+    }
     public static final int MAX_BYTES = 32 * 1024 * 1024;
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().create();
     private CityLifeCodec() {}
@@ -71,7 +99,8 @@ public final class CityLifeCodec {
                 if(d.services)row.addProperty("utilityPolicy",d.partitioned?MunicipalDistrict.COUNTRY_DISTRIBUTION_POLICY:d.distribution?MunicipalDistrict.DISTRIBUTION_POLICY:MunicipalDistrict.SERVICES_POLICY);
                 if(d.development!=null)row.add("development",JSON.toJsonTree(d.development));
                 if(d.housingDevelopment!=null)row.add("housingDevelopment",JSON.toJsonTree(d.housingDevelopment));
-                if(d.housing!=null)row.add("housing",housing(d.housing));districts.add(row);
+                if(d.housing!=null)row.add("housing",housing(d.housing));
+                if(d.forestry!=null)row.add("forestry",forestry(d.forestry));districts.add(row);
             }
             root.add("districts",districts);root.addProperty("districtCursor",s.municipalDistrictCursor);
         }
@@ -337,13 +366,14 @@ public final class CityLifeCodec {
             for(var raw:array(root,"districts",MunicipalDistrict.MAX_DISTRICTS)){
                 var row=object(raw);
                 if(schema>=3){
-                    optionalFields(row,Set.of("development","housingDevelopment","housing"),"supplier","oreMask","utilityPolicy");
+                    optionalFields(row,Set.of("development","housingDevelopment","housing","forestry"),"supplier","oreMask","utilityPolicy");
                     if(!(schema==5?MunicipalDistrict.COUNTRY_DISTRIBUTION_POLICY:schema==4?MunicipalDistrict.DISTRIBUTION_POLICY:MunicipalDistrict.SERVICES_POLICY).equals(text(row,"utilityPolicy",64,false)))throw invalid();
-                }else optionalFields(row,Set.of("development","housingDevelopment","housing"),"supplier","oreMask");
+                }else optionalFields(row,Set.of("development","housingDevelopment","housing","forestry"),"supplier","oreMask");
                 var d=new MunicipalDistrict(text(row,"supplier",128,false),schema>=3,schema>=4,schema==5);d.oreMask=number(row,"oreMask",0,MunicipalOrePolicy.MASK);
                 if(row.has("development"))d.development=development(object(row.get("development")),false);
                 if(row.has("housingDevelopment"))d.housingDevelopment=development(object(row.get("housingDevelopment")),true);
-                if(row.has("housing"))d.housing=housing(object(row.get("housing")));put(s.municipalDistricts,d.supplier,d);
+                if(row.has("housing"))d.housing=housing(object(row.get("housing")));
+                if(row.has("forestry"))d.forestry=forestry(object(row.get("forestry")));put(s.municipalDistricts,d.supplier,d);
             }
             if(s.municipalDistricts.isEmpty())throw invalid();
             s.municipalDistrictCursor=integer(root,"districtCursor",0,s.municipalDistricts.size()-1);
@@ -472,6 +502,13 @@ public final class CityLifeCodec {
                         ||d.development!=null&&(!d.development.facility.equals(d.prefix()+"shop/0")||!d.development.supplier.equals(d.supplier))
                         ||d.housingDevelopment!=null&&(!d.housingDevelopment.facility.equals(d.prefix()+"house/0")||!d.housingDevelopment.supplier.equals(d.supplier))
                         ||d.housing!=null&&!d.housing.facility.equals(d.prefix()+"house/0"))throw invalid();
+                if(d.forestry!=null){
+                    d.forestry.validate();
+                    if(!d.partitioned||!d.supplier.equals(d.forestry.supplier)||!s.infrastructureFingerprint.equals(d.forestry.infrastructure)
+                            ||(source==null||s.business(d.supplier)==null)
+                                &&!(d.forestry.phase==MunicipalForestryState.Phase.GROWING&&d.forestry.generation==0
+                                    &&d.forestry.standing.isEmpty()&&d.forestry.pending.isEmpty()&&d.forestry.published.isEmpty()))throw invalid();
+                }
                 validateHousing(s,d.development,d.housingDevelopment,d.housing);
             }
         }else if(s.municipalDistrictCursor!=0)throw invalid();

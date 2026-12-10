@@ -618,7 +618,17 @@ public final class CityLifeState {
                 ||development!=null||housingDevelopment!=null||housing!=null||!municipalOreSource.isEmpty()||municipalOreMask!=0
                 ||!powerObservations.isEmpty()||!waterObservations.isEmpty())return false;
         var prepared=new LinkedHashMap<String,MunicipalDistrict>();
-        for(var source:sources)prepared.put(source.id(),new MunicipalDistrict(source.id(),source.municipalServices(),source.municipalDistribution(),source.municipalCountryDistribution()));
+        for(var source:sources){
+            var d=new MunicipalDistrict(source.id(),source.municipalServices(),source.municipalDistribution(),source.municipalCountryDistribution());
+            if(source.municipalForestry()){
+                var bed=com.huntersandgates.city.infrastructure.MunicipalForestryYard.bed(source);
+                d.forestry=new MunicipalForestryState(infrastructureFingerprint,source.id(),new Position(bed.getX(),bed.getY(),bed.getZ()));
+                // The explicit new template owns one declared commissioning
+                // sapling. This is never repeated on reload or re-enrollment.
+                d.forestry.phase=MunicipalForestryState.Phase.GROWING;
+            }
+            prepared.put(source.id(),d);
+        }
         municipalDistricts.putAll(prepared);if(sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistribution))conduitNetwork=new MunicipalConduitState(partitioned?MunicipalConduitState.COUNTRY_POLICY:MunicipalConduitState.POLICY,"",Map.of());
         changed();return true;
     }
@@ -1055,6 +1065,8 @@ public final class CityLifeState {
         if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
+                ||district(facility)!=null&&district(facility).forestry!=null
+                    &&district(facility).forestry.phase!=MunicipalForestryState.Phase.UNSEEDED
                 ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility)
                     ||job.roadHeldCargo!=null&&job.roadHeldCargo.supplier().equals(facility)
                     ||job.roadAccess!=null&&job.roadAccess.recovery!=null

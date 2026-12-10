@@ -87,11 +87,11 @@ public final class InfrastructurePlan {
             boolean legacyValid=storefront==null&&nativeEndpoint==null&&id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
                     &&groundY>=0&&groundY<=255&&((TEMPLATE_POLICY.equals(templateId)&&kind!=FacilityKind.FOOD_DISTRICT)
                         ||(SERVICES_TEMPLATE_POLICY.equals(templateId)||SERVICES_SUPPLIER_TEMPLATE_POLICY.equals(templateId)
-                            ||DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId))
+                            ||DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||(COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||MunicipalForestryYard.SUPPLIER_POLICY.equals(templateId)))
                         &&kind!=FacilityKind.FOOD_DISTRICT&&id.endsWith("/0")
-                        &&(!(DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId))
+                        &&(!(DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||(COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||MunicipalForestryYard.SUPPLIER_POLICY.equals(templateId)))
                             ||id.equals("f/"+site.countryId()+"/"+site.cityId()+"/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0"))
-                        &&((SERVICES_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId))==(kind==FacilityKind.WORKSHOP))
+                        &&((SERVICES_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||(COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||MunicipalForestryYard.SUPPLIER_POLICY.equals(templateId)))==(kind==FacilityKind.WORKSHOP))
                         &&(footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                             ||kind==FacilityKind.PORT&&footprint.width()==kind.depth()&&footprint.depth()==kind.width())
                         ||FOOD_TEMPLATE_POLICY.equals(templateId)&&kind==FacilityKind.FOOD_DISTRICT&&footprint.width()==92&&footprint.depth()==114&&facing==Direction.NORTH&&rooms!=null&&rooms.isEmpty()
@@ -114,8 +114,9 @@ public final class InfrastructurePlan {
             for(Room room:rooms)if(!footprint.contains(room.minX,room.minZ)||!footprint.contains(room.maxX,room.maxZ)
                     ||room.minY<groundY-16||room.maxY>groundY+64)throw new IllegalArgumentException("Room escapes facility reservation");
         }
-        public boolean municipalDistribution(){return DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
-        public boolean municipalCountryDistribution(){return COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalForestry(){return MunicipalForestryYard.enabled(this);}
+        public boolean municipalDistribution(){return DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||(COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||MunicipalForestryYard.SUPPLIER_POLICY.equals(templateId));}
+        public boolean municipalCountryDistribution(){return COUNTRY_DISTRIBUTION_TEMPLATE_POLICY.equals(templateId)||(COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||MunicipalForestryYard.SUPPLIER_POLICY.equals(templateId));}
         public boolean municipalServices(){return municipalDistribution()||SERVICES_TEMPLATE_POLICY.equals(templateId)||SERVICES_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public boolean municipalPowerPilot(){return municipalServices()||POWER_TEMPLATE_POLICY.equals(templateId)||municipalWaterPilot();}
         public boolean municipalWaterPilot(){return municipalServices()||UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
@@ -129,7 +130,7 @@ public final class InfrastructurePlan {
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWaterSupplier();}
         public boolean municipalWaterSupplier(){return WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalRainWaterSupplier();}
         public boolean municipalRainWaterSupplier(){return RAIN_WATER_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalWorkshopAssetRepair();}
-        public boolean municipalDistrictSupplier(){return COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||SERVICES_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||DISTRICT_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalDistrictSupplier(){return (COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||MunicipalForestryYard.SUPPLIER_POLICY.equals(templateId))||DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||SERVICES_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||DISTRICT_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public boolean municipalRegionalFreight(){return REGIONAL_FREIGHT_TEMPLATE_POLICY.equals(templateId)||municipalDistrictSupplier();}
         public boolean municipalMaterialProcessing(){return MATERIAL_PROCESSING_TEMPLATE_POLICY.equals(templateId)||municipalRegionalFreight();}
         public boolean municipalStorageRecovery(){return STORAGE_RECOVERY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialProcessing();}
@@ -174,11 +175,11 @@ public final class InfrastructurePlan {
                     ||x>=29&&x<=53&&z>=56&&z<=57
                     ||x>=29&&x<=33&&z>=58&&z<=63;
         }
-        public AABB usableBounds(){if(nativeStorefront())return new AABB(footprint.minX,privateFloorY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);if(nativeParking())return new AABB(footprint.minX,minimumY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);return new AABB(footprint.minX+1,privateFloorY(),footprint.minZ+1,footprint.maxX,groundY+Math.max(5,kind.floors()*5),footprint.maxZ);}
+        public AABB usableBounds(){if(nativeStorefront())return new AABB(footprint.minX,privateFloorY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);if(nativeParking())return new AABB(footprint.minX,minimumY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);return new AABB(footprint.minX+1,privateFloorY(),footprint.minZ+1,footprint.maxX,groundY+(municipalForestry()?24:Math.max(5,kind.floors()*5)),footprint.maxZ);}
         /** Public-facing terminal stays accessible even when a private residence is locked. */
         public BlockPos terminal(){if(nativeParking()||nativeStorefront())return entrance();return entrance().offset(facing.getAxis()==Direction.Axis.Z?3:0,0,facing.getAxis()==Direction.Axis.X?3:0);}
         public int minimumY(){if(nativeStorefront())return groundY;if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)-1).min().orElseThrow();return groundY-(kind.training()?12:kind==FacilityKind.ISLAND_ESTATE?5:4);}
-        public int maximumY(){if(nativeStorefront())return groundY+4;if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)+2).max().orElseThrow();return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
+        public int maximumY(){if(municipalForestry())return groundY+24;if(nativeStorefront())return groundY+4;if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)+2).max().orElseThrow();return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
         public UUID identity(){return UUID.nameUUIDFromBytes(("huntersgates:"+id).getBytes(StandardCharsets.UTF_8));}
         public String address(){if(nativeStorefront())return storefront.retail().trade()+" storefront at "+storefront.chunkX()+", "+storefront.chunkZ()+", district "+cityId();if(nativeParking())return "Public native parking at "+nativeEndpoint.chunkX()+", "+nativeEndpoint.chunkZ()+", district "+cityId();return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
     }
@@ -506,6 +507,16 @@ public final class InfrastructurePlan {
         if(base.powerFacilities.stream().anyMatch(Facility::municipalCountryDistribution))return base;
         var enrolled=base.facilities.stream().map(f->!f.municipalDistribution()?f:new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),
                 f.kind()==FacilityKind.WORKSHOP?COUNTRY_DISTRIBUTION_SUPPLIER_TEMPLATE_POLICY:COUNTRY_DISTRIBUTION_TEMPLATE_POLICY,f.rooms())).toList();
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
+    }
+
+    /** Explicit fresh candidate only. No saved plan or ordinary generation
+     * changes policy, footprint, transport endpoint or declared stock. */
+    public InfrastructurePlan withMunicipalResourceYards(){
+        var base=withCountryMunicipalDistribution();
+        var enrolled=base.facilities.stream().map(f->!f.municipalDistrictSupplier()||f.municipalForestry()?f:
+                new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),
+                    MunicipalForestryYard.SUPPLIER_POLICY,f.rooms())).toList();
         return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,enrolled,omissions,coasts,islands);
     }
 

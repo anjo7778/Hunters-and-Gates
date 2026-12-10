@@ -17,6 +17,7 @@ final class MunicipalDistrict {
     DevelopmentProject development,housingDevelopment;
     HousingReservation housing;
     long oreMask;
+    MunicipalForestryState forestry;
 
     MunicipalDistrict(String supplier){this(supplier,false);}
     MunicipalDistrict(String supplier,boolean services){this(supplier,services,false);}

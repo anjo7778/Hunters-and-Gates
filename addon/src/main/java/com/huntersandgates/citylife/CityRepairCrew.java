@@ -207,6 +207,7 @@ final class CityRepairCrew {
     static boolean navigate(ServerLevel level,Civilian worker,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
         if(present(level,body,facility,target)){
+            if(facility.municipalForestry())MunicipalForestrySupply.holdAttendance(level,worker,body,facility,target);
             body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);return true;
         }
         // Material-backed floors and ceilings need an adjacent safe stance at
@@ -233,7 +234,9 @@ final class CityRepairCrew {
             if(active!=null&&!active.getTarget().equals(best))body.getNavigation().stop();
             // A broad transit radius can stop behind the valve that obscures
             // the cistern. The existing native worksite arrival remains exact.
-            HunterCityTravel.navigateTransit(level,body,best,.25);return true;
+            HunterCityTravel.navigateTransit(level,body,best,.25);
+            if(facility.municipalForestry())MunicipalForestrySupply.retainIntent(level,worker,body,facility,target,best);
+            return true;
         }
         body.getNavigation().stop();return true;
     }

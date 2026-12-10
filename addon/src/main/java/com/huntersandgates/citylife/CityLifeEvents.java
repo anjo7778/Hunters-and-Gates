@@ -162,6 +162,7 @@ public final class CityLifeEvents {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void joined(EntityJoinLevelEvent event){
+        if(available())MunicipalForestryNative.joined(event);
         if(!available()||!(event.getLevel() instanceof ServerLevel level))return;
         CityLifeService.joined(level,event.getEntity());
         if(event.getEntity() instanceof LivingEntity living)TrainingService.joined(living);

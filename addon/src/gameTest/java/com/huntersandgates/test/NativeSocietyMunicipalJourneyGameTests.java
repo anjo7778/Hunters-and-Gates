@@ -51,7 +51,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
     }
 
     static final class Journey implements AutoCloseable {
-        final boolean repairRestart,roadMaintenance,ordinaryTravelScene,longWorkRoute;
+        final boolean repairRestart,roadMaintenance,ordinaryTravelScene,longWorkRoute,resourceYard;
         final com.huntersandgates.transport.RoadNetworkPlan.Point declaredSceneOrigin;
         com.huntersandgates.city.infrastructure.MunicipalConduitNetworkLayout roadConduits;
         RoadNetworkPlan workGraph;CitySitePlan workCities;CityTerrainSurvey.Result workTerrain;java.util.List<Country> workCountries;
@@ -119,6 +119,11 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             this(helper,repairRestart,bucketReturnJourney,receiptFilename,roadMaintenance,ordinaryTravelScene,longWorkRoute,null);
         }
         Journey(GameTestHelper helper,boolean repairRestart,boolean bucketReturnJourney,String receiptFilename,boolean roadMaintenance,boolean ordinaryTravelScene,boolean longWorkRoute,com.huntersandgates.transport.RoadNetworkPlan.Point declaredSceneOrigin)throws Exception{
+            this(helper,repairRestart,bucketReturnJourney,receiptFilename,roadMaintenance,ordinaryTravelScene,longWorkRoute,declaredSceneOrigin,false);
+        }
+        Journey(GameTestHelper helper,boolean repairRestart,boolean bucketReturnJourney,String receiptFilename,boolean roadMaintenance,boolean ordinaryTravelScene,boolean longWorkRoute,com.huntersandgates.transport.RoadNetworkPlan.Point declaredSceneOrigin,boolean resourceYard)throws Exception{
+            this.resourceYard=resourceYard;
+            if(resourceYard&&!roadMaintenance)throw new IllegalArgumentException("Explicit original public country supplier fixture required");
             if(declaredSceneOrigin!=null&&!longWorkRoute)throw new IllegalArgumentException("Explicit replay geometry belongs only to the separate fresh long-road scene");
             this.declaredSceneOrigin=declaredSceneOrigin;
             if(longWorkRoute&&(!roadMaintenance||!ordinaryTravelScene))throw new IllegalArgumentException("Separate long physically observed road scene required");
@@ -222,7 +227,8 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class);
             constructor.setAccessible(true);
             plan = (InfrastructurePlan)constructor.newInstance(23L, cities.fingerprint(), graph.fingerprint(), facilities, List.of(), List.of());
-            if(roadMaintenance)plan=plan.withCountryMunicipalDistribution();
+            if(resourceYard)plan=plan.withMunicipalResourceYards();
+            else if(roadMaintenance)plan=plan.withCountryMunicipalDistribution();
             plan = RoadGradeAdmission.fit(plan, graph, cities, terrain, List.of(), terrain.countries());
             var access = RoadAccessPlanner.create(graph, List.of(), plan, terrain.countries(), terrain);
             road = RoadConstructionPlan.create(graph, cities, terrain, access, List.of(), (px, pz) -> new CityTerrainSurvey.Heights(70, 70));

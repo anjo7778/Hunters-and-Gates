@@ -16,7 +16,10 @@ public abstract class DestructionBlockMutationMixin {
     @Inject(method="setBlockState",at=@At("RETURN"))
     private void huntersgates$destructionEdit(BlockPos pos,BlockState replacement,boolean moving,CallbackInfoReturnable<BlockState> result) {
         BlockState previous=result.getReturnValue();
-        if(previous!=null&&previous!=replacement&&((LevelChunk)(Object)this).getLevel() instanceof ServerLevel level)
+        if(previous!=null&&previous!=replacement&&((LevelChunk)(Object)this).getLevel() instanceof ServerLevel level){
             DestructionService.externalMutation(level,pos);
+            if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
+                com.huntersandgates.citylife.MunicipalForestryNative.mutated(level,pos,previous,replacement);
+        }
     }
 }

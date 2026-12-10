@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
  * public ore stockpile has finite authored cells and one actual issued tool.
  * Native loot and native furnace ticking own the outputs, not a supplier timer. */
 final class MunicipalRawSupply {
-    enum Kind { MINE, FURNACE }
+    enum Kind { MINE, FURNACE, FORESTRY }
     record Task(Kind kind,BlockPos position,MunicipalOreYard.Cell cell,Item raw,int need){}
     private record Mining(Object demand,UUID worker,int cell,ItemStack tool,MunicipalOrePolicy.Work progress){}
     /** Transient attendance belongs to this exact saved project and work cell.
@@ -81,7 +81,7 @@ final class MunicipalRawSupply {
             barrel.setItem(i,after.get(i).copy());
         barrel.setChanged();
     }
-    private static int toolSlot(List<ItemStack> stock){
+    static int toolSlot(List<ItemStack> stock){
         for(int i=0;i<stock.size();i++){
             var tool=stock.get(i);
             if(!tool.is(Items.IRON_PICKAXE)||tool.getCount()!=1||tool.getDamageValue()<0||tool.getDamageValue()>=tool.getMaxDamage())continue;
@@ -170,7 +170,12 @@ final class MunicipalRawSupply {
         var barrel=MunicipalRepairSupply.storage(level,state,source);
         if(spec==null&&material==null||barrel==null)return null;
         var stock=snapshot(barrel);
-        if(material!=null&&count(stock,BuiltInRegistries.ITEM.get(ResourceLocation.parse(product)))>0)return null;
+        var finished=BuiltInRegistries.ITEM.get(ResourceLocation.parse(product));
+        if(count(stock,finished)==0&&MunicipalForestrySupply.needsWood(stock,product)){
+            var tree=MunicipalForestrySupply.target(level,state,source);
+            if(tree!=null)return new Task(Kind.FORESTRY,tree,null,Items.OAK_LOG,1);
+        }
+        if(material!=null&&count(stock,finished)>0)return null;
         Item required=material==null?BuiltInRegistries.ITEM.get(ResourceLocation.parse(spec.input)):material.result();
         int missing=(material==null?spec.inputCount:material.need())-count(stock,required);
         if(missing<=0)return null;
@@ -325,6 +330,7 @@ final class MunicipalRawSupply {
                                 Civilian worker,Object demand,Task task){
         var body=CityLifeService.transitBody(level,worker.id);
         if(task==null||!CityRepairCrew.present(level,body,source,task.position()))return false;
+        if(task.kind()==Kind.FORESTRY)return MunicipalForestrySupply.work(level,state,source,worker,demand,task.position());
         if(task.kind()==Kind.FURNACE){
             state.reconstructionCommit=true;
             try{return furnaceWork(level,state,source,task);}
@@ -345,7 +351,7 @@ final class MunicipalRawSupply {
     }
     static Task toolingTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
         var task=task(level,state,source,"minecraft:iron_pickaxe");
-        return task!=null&&task.kind()==Kind.FURNACE?task:null;
+        return task!=null&&(task.kind()==Kind.FURNACE||task.kind()==Kind.FORESTRY)?task:null;
     }
     static boolean toolingWork(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility source,Civilian worker){
         return MunicipalToolProduction.requested(level,state,job,source,worker)
@@ -354,5 +360,24 @@ final class MunicipalRawSupply {
     static int toolingInputTarget(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String offered){
         return materialInputTarget(level,state,source,"minecraft:iron_pickaxe",offered);
     }
-    static void stopped(ServerLevel level){WORK.remove(level);}
+    /** Native Brain may retain only an actual current original upstream
+     * request, never an arbitrary source coordinate or an idle employee. */
+    static boolean forestryRequested(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,Civilian worker,BlockPos position){
+        if(state==null||source==null||worker==null||!source.municipalForestry())return false;
+        for(var job:state.repairs.values())if(worker.id.equals(job.repairWorker)){
+            Task requested=null;
+            if(MunicipalToolProduction.requested(level,state,job,source,worker))requested=toolingTask(level,state,source);
+            else{
+                var d=CityRepairProcurement.destination(level,state,job);
+                if(assigned(level,state,d,source,worker))requested=task(level,state,source,d.item());
+            }
+            if(requested!=null&&requested.kind()==Kind.FORESTRY&&requested.position().equals(position))return true;
+        }
+        for(var project:state.developments())if(worker.id.equals(project.worker)){
+            var requested=developmentTask(level,state,project,source,worker);
+            if(requested!=null&&requested.kind()==Kind.FORESTRY&&requested.position().equals(position))return true;
+        }
+        return false;
+    }
+    static void stopped(ServerLevel level){WORK.remove(level);MunicipalForestryNative.stopped(level);MunicipalForestrySupply.stopped(level);}
 }

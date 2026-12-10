@@ -77,6 +77,7 @@ public final class RenderedModernTransitJourneys {
     private volatile boolean inJourney;
     private boolean railWaitingCrouch;
     private CompletableFuture<Boolean> unpaidArmPending;
+    private CompletableFuture<Boolean> geometryArrivalPending;
     private boolean unpaidClientBound,unpaidWireObserved;
     private java.util.function.BooleanSupplier boardingAfterRender;
     private boolean boardingAfterRenderComplete;
@@ -492,7 +493,7 @@ public final class RenderedModernTransitJourneys {
         for(int i=1;i<=MAX_CHECKPOINTS;i++){
             final int distance=i*CHECKPOINT_METRES;
             h.serverAwait(name+" native movement checkpoint "+distance+"m",p->observe(p,ride,index,distance));
-            if(airMode(ride))h.waitFor(name+" verify travelling native rider geometry after "+distance+"m checkpoint",()->ride.legs.get(index).arrived||nativeScene(ride.legs.get(index)));
+            if(airMode(ride))h.waitFor(name+" verify travelling native rider geometry after "+distance+"m checkpoint",()->nativeSceneOrObservedArrival(ride,index));
         }
         h.serverAwait("native doors and destination alighting for "+name,p->{observe(p,ride,index,Double.POSITIVE_INFINITY);return ride.legs.get(index).arrived;});
         h.waitFor(name+" native client disembarked",()->ride==train&&index==0
@@ -1376,6 +1377,43 @@ public final class RenderedModernTransitJourneys {
      * This permits a progressing scheduled wait to exceed 240s wall time. */
     private static boolean boundedNativeWait(Ride ride){return ride.filter.equals("FERRY")||ride.filter.equals("RAIL")||ride.filter.equals("METRO")||airMode(ride);}
     private void stopWalking(){mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);if(railWaitingCrouch)setRailWaitingCrouch(false);}
+    /**
+     * The native client can alight between a movement checkpoint and its
+     * geometry poll. The original arrival alternative must therefore still
+     * observe the server ticket while the client is no longer on the body.
+     * A missing client pose alone never counts as arrival.
+     */
+    private boolean nativeSceneOrObservedArrival(Ride ride,int index){
+        var leg=ride.legs.get(index);
+        if(geometryArrivalPending!=null){
+            if(!geometryArrivalPending.isDone())return false;
+            boolean arrived=geometryArrivalPending.join();geometryArrivalPending=null;
+            if(arrived)return true;
+        }
+        if(leg.arrived||nativeScene(leg))return true;
+        var server=mc.getSingleplayerServer();
+        require(server!=null&&mc.player!=null,"Original passenger disappeared during native geometry observation");
+        UUID owner=mc.player.getUUID();
+        geometryArrivalPending=server.submit(()->{
+            var player=server.getPlayerList().getPlayer(owner);
+            require(player!=null,"Original server passenger disappeared during native geometry observation");
+            observeMovement(player,ride,index,false);
+            var trip=TransportService.trip(server,ride.ticket);
+            require(trip!=null,"A native passenger ticket disappeared");
+            if(trip.status()==Status.ARRIVED||trip.leg()>index){
+                // Preserve the original arrival sampling and final native
+                // movement receipt; no movement or admission is performed.
+                observe(player,ride,index,Double.POSITIVE_INFINITY);
+                require(leg.arrived,"The original paid arrival observation did not complete");
+                return true;
+            }
+            require(!trip.terminal()&&trip.materialized()&&trip.leg()==index,
+                    "Physical native trip became a nonphysical or failed outcome");
+            return false;
+        });
+        return false;
+    }
+
     private boolean nativeScene(Leg leg){
         if(mc.player==null||mc.level==null||mc.screen!=null||leg.vehicle==0||!VehicleRidingMovement.isRiding(leg.vehicle))return false;
         var vehicle=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).findFirst().orElse(null);

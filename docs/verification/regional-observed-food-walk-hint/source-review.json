@@ -1,0 +1,21 @@
+{
+  "parent_source": "26048cb8b6c047159fe2c093aa92041d004eb6b3",
+  "utc": "2026-12-10T16:29:50.062181+00:00",
+  "focused_synthetic_reader_controls": {
+    "tests": 34,
+    "returncode": 0,
+    "seconds": 0.639,
+    "bytes": 6969,
+    "sha256": "783519a5d380145cd2bdc40dca3b07d620789d5f09fb350549f7be580efa43e7"
+  },
+  "status": "SOURCE_AND_SYNTHETIC_READER_REVIEWED_NATIVE_PENDING",
+  "new_metadata_API_calls": 0,
+  "existing_walk_lower_bound": 24,
+  "maximum_cached_survey_reads": 768,
+  "maximum_shared_metadata_queries": 1024,
+  "maximum_find_calls": {
+    "parking": 1,
+    "shop": 1
+  },
+  "scope": "In-memory nomination ordering and optional independently recomputed hints only. No new native find result, physical endpoint, road, house, workforce, commissioning, delivery or restart result."
+}

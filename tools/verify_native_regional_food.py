@@ -341,6 +341,19 @@ def verify_metadata_discovery(observation):
             and any(r.get("chunk")==list(store) and r.get("known") is True and r.get("native_type")=="StoreBuildingLot" and r.get("shop") is True for r in rows)
             and any(r.get("known") is True and r.get("road") is True and sum(abs(a-b) for a,b in zip(chunk(r.get("chunk")),source))==1 for r in rows),
             "Fallback nomination lacks an actually observed original source, adjacent road and SHOP")
+    # New ranking hints remain optional for original older receipts. If
+    # supplied, recompute them from actual observed chunks: no hint can claim
+    # physical approval or change the original pair/find/walk requirements.
+    hint_keys={"source_shop_walk_lower_bound_squared","source_shop_within_existing_walk_lower_bound"}
+    if hint_keys.intersection(nomination):
+        gap=[max(0,(abs(a-b)-1)*16) for a,b in zip(source,store)]
+        lower=sum(v*v for v in gap)
+        require(hint_keys.issubset(nomination)
+                and type(nomination["source_shop_walk_lower_bound_squared"]) is int
+                and nomination["source_shop_walk_lower_bound_squared"]==lower
+                and type(nomination["source_shop_within_existing_walk_lower_bound"]) is bool
+                and nomination["source_shop_within_existing_walk_lower_bound"]==(lower<=24*24),
+                "Original source/SHOP walking hint was invented or changed the existing lower bound")
 
 
 def verify_scene_admissions(observation: dict, final_chunks: list, allocation: dict) -> None:

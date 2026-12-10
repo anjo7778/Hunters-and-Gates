@@ -27,4 +27,19 @@ class OriginalBoundedFindNominationTests(unittest.TestCase):
         for key,value in [('cached_city_selection_mode','prepared_metadata'),('additional_metadata_queries',1025),('metadata_elapsed_ms',120001),('lot_search_radius',513),('nearest_city_radius',4097),('maximum_candidate_cases',65)]:
             meta=fallback();meta[key]=value
             with self.subTest(key=key),self.assertRaises(ValueError):gate.verify_metadata_discovery({'metadata_scene_selection':meta})
+    def test_original_observed_walk_hint_does_not_approve_a_pair_or_physical_scene(self):
+        for store,lower,near in (([3,0],1024,False),([2,0],256,True)):
+            meta=fallback();meta['cached_city_find_nomination'].update(store=store,
+                source_shop_walk_lower_bound_squared=lower,source_shop_within_existing_walk_lower_bound=near)
+            meta['original_lot_metadata_observations'][2]['chunk']=store
+            with self.subTest(store=store):gate.verify_metadata_discovery({'metadata_scene_selection':meta})
+            self.assertFalse(meta['cached_city_find_nomination']['distinct_parking_pair_observed'])
+            self.assertFalse(meta['cached_city_find_nomination']['physical_scene_approved'])
+    def test_forged_partial_or_mistyped_walk_hint_is_rejected(self):
+        for edits in ({'source_shop_walk_lower_bound_squared':1024},
+                      {'source_shop_walk_lower_bound_squared':256,'source_shop_within_existing_walk_lower_bound':True},
+                      {'source_shop_walk_lower_bound_squared':1024,'source_shop_within_existing_walk_lower_bound':True},
+                      {'source_shop_walk_lower_bound_squared':1024.0,'source_shop_within_existing_walk_lower_bound':False}):
+            meta=fallback();meta['cached_city_find_nomination'].update(edits)
+            with self.subTest(edits=edits),self.assertRaises(ValueError):gate.verify_metadata_discovery({'metadata_scene_selection':meta})
 if __name__=='__main__':unittest.main()

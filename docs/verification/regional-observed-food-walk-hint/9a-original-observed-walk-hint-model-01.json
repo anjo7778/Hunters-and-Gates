@@ -1,0 +1,47 @@
+{
+  "scope": "Read-only arithmetic model over the original9a inventory, not execution of changed Java or a new native find/physical result.",
+  "original_sha256": "b0970697809a367e5275aa9f4bcbc52fe56c1f129accceb64dea6a8b19d3165e",
+  "rows": [
+    {
+      "site_rank": 0,
+      "road_fronting_parking": [
+        [
+          358,
+          238
+        ]
+      ],
+      "minimum_observed_parking_shop_walk_lower_bound_squared": 10240
+    },
+    {
+      "site_rank": 1,
+      "road_fronting_parking": [
+        [
+          469,
+          208
+        ]
+      ],
+      "minimum_observed_parking_shop_walk_lower_bound_squared": 256
+    },
+    {
+      "site_rank": 2,
+      "road_fronting_parking": [
+        [
+          40,
+          198
+        ]
+      ],
+      "minimum_observed_parking_shop_walk_lower_bound_squared": 2048
+    },
+    {
+      "site_rank": 3,
+      "road_fronting_parking": [],
+      "minimum_observed_parking_shop_walk_lower_bound_squared": null
+    },
+    {
+      "site_rank": 4,
+      "road_fronting_parking": [],
+      "minimum_observed_parking_shop_walk_lower_bound_squared": null
+    }
+  ],
+  "existing_walk_limit_squared": 576
+}

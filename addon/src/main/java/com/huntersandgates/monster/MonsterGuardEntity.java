@@ -1,5 +1,8 @@
 package com.huntersandgates.monster;
 
+import com.huntersandgates.destruction.DestructionProfile;
+import com.huntersandgates.destruction.DestructionService;
+import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import java.util.UUID;
 import java.util.Optional;
@@ -182,6 +185,10 @@ public final class MonsterGuardEntity extends Monster {
             if (species()==MonsterSocietyState.Species.FUNGAL) living.addEffect(new MobEffectInstance(MobEffects.POISON,60,0),this);
             if (species()==MonsterSocietyState.Species.UNDEAD) living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,0),this);
             if (role()==MonsterPresences.Role.EXCEPTIONAL) living.knockback(.5F,getX()-living.getX(),getZ()-living.getZ());
+            boolean heavy=switch(species()){case ORC,BEAST,DRAGON,DEMON->true;default->false;};
+            DestructionService.impact(this,terrainId("melee:"+tickCount),living.position(),
+                    heavy?DestructionProfile.HEAVY_IMPACT:DestructionProfile.FRAIL_BREACH,heavy?1.2:.6,
+                    getAttributeValue(Attributes.ATTACK_DAMAGE));
         }
         return hit;
     }
@@ -208,12 +215,18 @@ public final class MonsterGuardEntity extends Monster {
                 && level.getGameTime()-lastAbility>=(role()==MonsterPresences.Role.EXCEPTIONAL?elitePosture.abilityCooldown:80)
                 && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(this,target)) {
             lastAbility=level.getGameTime();
-            if (target.hurt(level.damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE)*.6F))
+            if (target.hurt(level.damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE)*.6F)){
                 level.sendParticles(species()==MonsterSocietyState.Species.DRAGON ? ParticleTypes.FLAME : ParticleTypes.SOUL_FIRE_FLAME,
                         target.getX(),target.getY()+.6,target.getZ(),6,.25,.3,.25,.01);
+                DestructionService.impact(this,terrainId("ranged:"+lastAbility),target.position(),
+                        DestructionProfile.FIRE,1.2,getAttributeValue(Attributes.ATTACK_DAMAGE)*.6);
+            }
         }
         if(role()==MonsterPresences.Role.EXCEPTIONAL&&tickCount%20==0)
             level.sendParticles(ParticleTypes.ENCHANT,getX(),getY()+getBbHeight()*.6,getZ(),3,.35,.5,.35,.05);
+    }
+    private UUID terrainId(String phase){
+        return UUID.nameUUIDFromBytes((getUUID()+":"+phase).getBytes(StandardCharsets.UTF_8));
     }
     @Override protected boolean shouldDropLoot() { return false; }
     @Override public boolean shouldDropExperience() { return false; }

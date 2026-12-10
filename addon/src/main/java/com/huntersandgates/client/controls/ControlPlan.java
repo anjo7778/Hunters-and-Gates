@@ -33,6 +33,24 @@ public final class ControlPlan {
     public record Undo(List<Change> changes,int skipped) {
         public Undo { changes=List.copyOf(changes); }
     }
+    public record Conflict(Binding first, Binding second) {}
+    public record Conflicts(List<Conflict> pairs, boolean truncated) {
+        public Conflicts { pairs=List.copyOf(pairs); }
+    }
+
+    /** The same native context/modifier rules as review, without proposing or applying edits. */
+    public static Conflicts inspect(Snapshot snapshot, int maximum) {
+        if (maximum < 1 || maximum > 128 || snapshot.bindings.size() > 2048)
+            throw new IllegalArgumentException("Control inspection exceeds its observation bound");
+        var result=new ArrayList<Conflict>();
+        for(int a=0;a<snapshot.bindings.size();a++)for(int b=a+1;b<snapshot.bindings.size();b++) {
+            var first=snapshot.bindings.get(a);var second=snapshot.bindings.get(b);
+            if(!conflict(snapshot,first,first.chord,second,second.chord))continue;
+            if(result.size()==maximum)return new Conflicts(result,true);
+            result.add(new Conflict(first,second));
+        }
+        return new Conflicts(result,false);
+    }
 
     private static final Set<String> ATTACK=Set.of("key.attack","key.sololeveling.ddd","key.epicfight.attack","key.epicfight.weapon_innate_skill");
     private static final Set<String> USE=Set.of("key.use","key.sololeveling.d","key.epicfight.guard");

@@ -12,6 +12,13 @@ NOTICES = {"FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney
 ART_SUFFIXES = {".json", ".png", ".ogg", ".obj", ".mtl"}
 FAMILY_PATH = re.compile(r"(?:addon/src/main/resources/assets/huntersgates/families/|asset-library/families/)([a-z][a-z0-9_]*)/")
 
+# First-party destruction geometry references vanilla textures by identifier.
+# These exact JSONs still require source copies, commit provenance and hashes.
+DESTRUCTION_MODELS = frozenset({
+    "blockstates/disaster_rubble.json", "blockstates/scorched_masonry.json",
+    "models/block/disaster_rubble.json", "models/block/scorched_masonry.json",
+})
+
 # Text-only Minecraft localization is not third-party art. Admit the exact
 # reviewed control/item table, never arbitrary files under lang/.
 OSTEOFORGE_LANG = PREFIX + "assets/huntersgates/lang/en_us.json"
@@ -274,7 +281,7 @@ def verify(root=ROOT, jar=None):
                          and PurePosixPath(source_path).suffix.lower() in ART_SUFFIXES)
         else:
             permitted = (path.startswith(original_prefix)
-                and re.fullmatch(r"(?:appearance/[a-z0-9_]+\.json|textures/appearance/[a-z0-9_]+/[a-z0-9_]+\.png)", relative)
+                and (relative in DESTRUCTION_MODELS or re.fullmatch(r"(?:appearance/[a-z0-9_]+\.json|textures/appearance/[a-z0-9_]+/[a-z0-9_]+\.png)", relative))
                 and source_path == "visuals/resourcepack/assets/huntersgates/" + relative)
         if (not permitted or path.lower() in tracked
                 or not isinstance(item.get("source_commit"), str)

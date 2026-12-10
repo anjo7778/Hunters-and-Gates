@@ -123,6 +123,7 @@ public final class RenderedModernWorldSmoke {
         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
         ModernRuntimeCostProbe.arm();
         watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
+        ModernRuntimeCostProbe.observeTicks(watchdog);
         observerProtection=new ModernObserverProtection(watchdog::active);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::rendered);
@@ -170,6 +171,7 @@ public final class RenderedModernWorldSmoke {
                     check(nativeJourneyObservations.containsKey(name)||nativeJourneyObservations.size()<32,"Native journey diagnostic receipt bound exceeded");
                     nativeJourneyObservations.put(name,safe);
                 }
+                watchdog.flightContext(name,safe);
             }
             public void serverAction(String name,Consumer<ServerPlayer> action){RenderedModernWorldSmoke.this.serverAction(name,action);}
             public void serverAwait(String name,Function<ServerPlayer,Boolean> condition){RenderedModernWorldSmoke.this.serverAwait(name,condition);}
@@ -593,6 +595,7 @@ public final class RenderedModernWorldSmoke {
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
         evidence.put("fixture",TAXI_DIAGNOSTIC?(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation")?"modern_taxi_after_bus_diagnostic":"modern_taxi_diagnostic"):FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
+        evidence.put("flight_slowdown_observation",watchdog.flightSummary());
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));

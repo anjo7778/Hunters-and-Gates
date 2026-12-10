@@ -49,7 +49,7 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
             (data / (name + ".dat")).write_bytes(raw)
             self.row["saved_data_sha256"][name] = hashlib.sha256(raw).hexdigest()
         self.source_root = Path(self.temp.name) / "compiled-source"
-        profile = "pack-cities-transport-society-no-tacz"
+        profile = "pack-cities-transport-society-legacy-city-provider-no-tacz"
         compiled_prefix = "addon/build/classes/java/gameTest-" + profile + "/com/huntersandgates/test/"
         self.manifest = {"schema": 1, "fresh_world_run": self.row["fresh_world_run"], "runtime_profile": profile,
                          "source_files": {}, "compiled_files": {}}
@@ -204,6 +204,42 @@ class GodAcquisitionEvidenceTests(unittest.TestCase):
             self.manifest_path.write_text(json.dumps(value))
             with self.assertRaises(ValueError):
                 verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+
+    def manifest_with_profile(self, profile):
+        value = copy.deepcopy(self.manifest)
+        old = value["runtime_profile"]
+        value["runtime_profile"] = profile
+        value["compiled_files"] = {path.replace("gameTest-" + old + "/", "gameTest-" + profile + "/"): digest
+                                   for path, digest in value["compiled_files"].items()}
+        return value
+
+    def test_only_current_explicit_legacy_profiles_qualify_acquisition_sources(self):
+        for city in ("cities", "no-cities"):
+            for transport in ("transport", "no-transport"):
+                profile = f"pack-{city}-{transport}-society-legacy-city-provider-no-tacz"
+                with self.subTest(profile=profile):
+                    self.manifest_path.write_text(json.dumps(self.manifest_with_profile(profile)))
+                    result = verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
+                    self.assertEqual(result["runtime_profile"], profile)
+
+    def test_old_or_optional_provider_profiles_cannot_substitute_for_legacy_acquisition(self):
+        profiles = (
+            "pack-cities-transport-society-no-tacz",
+            "pack-cities-transport-society-city-provider-preview-no-tacz",
+            "pack-cities-transport-society-city-provider-preview-tellus-terrain-no-tacz",
+            "pack-cities-transport-society-legacy-city-provider-tellus-terrain-no-tacz",
+            "pack-cities-transport-society-legacy-city-provider-currency-candidate-no-tacz",
+            "pack-cities-transport-society-legacy-city-provider-tacz",
+            "pack-cities-transport-no-society-legacy-city-provider-no-tacz",
+            "minimal-cities-transport-society-legacy-city-provider-no-tacz",
+        )
+        for profile in profiles:
+            with self.subTest(profile=profile):
+                # Move the compiled directory together with the label so this
+                # proves profile exclusion, not merely a mismatched path.
+                self.manifest_path.write_text(json.dumps(self.manifest_with_profile(profile)))
+                with self.assertRaisesRegex(ValueError, "wrong pinned runtime profile"):
+                    verify_source_manifest(self.manifest_path, self.row["fresh_world_run"])
 
     def test_exact_source_receipt_rejects_staged_unstaged_and_untracked_code(self):
         root = Path(self.temp.name) / "source"

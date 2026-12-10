@@ -13,7 +13,7 @@ final class SettingsLayout {
         left = (screenWidth - width) / 2;
         footerY = screenHeight - 25;
         bottom = screenHeight - 47;
-        tabs=new CivicTabs(left,width,creation?4:6,96);
+        tabs=new CivicTabs(left,width,creation?5:7,96);
         navColumns=tabs.columns;
         navRows=tabs.rows;
         navWidth=width;

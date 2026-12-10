@@ -164,7 +164,7 @@ public final class CityDisasterService {
 
     static void resolve(ServerLevel level, CityLifeState state, Incident incident) {
         state.resolveNativeIncident(incident.id);
-        com.huntersandgates.transport.service.TransportService.setIncidentRoadClosure(level.getServer(), incident.id, block(incident.position), 0, false);
+        IncidentIntegrationEvents.release(level.getServer(), incident.id);
         SocietyServices.changed(level.getServer());
     }
 

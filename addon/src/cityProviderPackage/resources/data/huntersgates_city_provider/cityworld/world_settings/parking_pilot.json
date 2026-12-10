@@ -1,0 +1,27 @@
+{
+  "features": {
+    "includeSchematics": true
+  },
+  "world": {
+    "maxBuildingFloors": 32,
+    "wildDecoration": "VANILLA"
+  },
+  "shops": {
+    "enabled": false
+  },
+  "spawns": {
+    "spawnBeings": 0.0,
+    "spawnBaddies": 0.0,
+    "spawnVagrants": 0.0
+  },
+  "cities": {
+    "vanillaTerrain": true,
+    "spacing": 2048,
+    "districts": 2,
+    "districtsVariance": 0,
+    "levelRange": 12,
+    "maxWater": 0.25,
+    "minNear": 0.6,
+    "rivers": false
+  }
+}

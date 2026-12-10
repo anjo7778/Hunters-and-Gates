@@ -141,8 +141,16 @@ def validate():
                           for n in ("rune_strip", "socket", "plate_material", "plate_emission"))
     expected_files.add("assets/huntersgates/textures/appearance/ui/icons.png")
     expected_files.update(f"assets/huntersgates/textures/appearance/skills/{name}.png" for name in skill_icons)
+    expected_files.update({
+        "assets/huntersgates/blockstates/disaster_rubble.json",
+        "assets/huntersgates/blockstates/scorched_masonry.json",
+        "assets/huntersgates/models/block/disaster_rubble.json",
+        "assets/huntersgates/models/block/scorched_masonry.json",
+    })
     actual = {p.relative_to(PACK).as_posix() for p in PACK.rglob("*") if p.is_file()}
-    require(actual == expected_files, "Unexpected or missing pack files")
+    require(actual == expected_files, "Unexpected or missing pack files: missing="
+            + str(sorted(expected_files - actual)) + " extra="
+            + str(sorted(actual - expected_files)))
     return sorted(actual)
 
 def build(output):

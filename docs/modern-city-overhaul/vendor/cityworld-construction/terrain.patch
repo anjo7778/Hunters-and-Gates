@@ -1,4 +1,3 @@
-diff --git a/build.gradle b/build.gradle
 --- a/build.gradle
 +++ b/build.gradle
 @@ -124,6 +124,8 @@
@@ -43,7 +42,6 @@ diff --git a/build.gradle b/build.gradle
      manifest {
          attributes([
                  "Implementation-Title"  : mod_name,
-diff --git a/gradle.properties b/gradle.properties
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -20,8 +20,8 @@
@@ -75,7 +73,6 @@ diff --git a/gradle.properties b/gradle.properties
  # Shown as the mod's home page in the in-game mod list. The issue tracker is set separately in
  # the neoforge.mods.toml template and points at this fork's GitHub, never upstream's.
  mod_homepage=https://www.curseforge.com/minecraft/mc-mods/cityworld-reforged
-diff --git a/src/main/java/me/daddychurchill/CityWorld/CityWorldGenerator.java b/src/main/java/me/daddychurchill/CityWorld/CityWorldGenerator.java
 --- a/src/main/java/me/daddychurchill/CityWorld/CityWorldGenerator.java
 +++ b/src/main/java/me/daddychurchill/CityWorld/CityWorldGenerator.java
 @@ -40,18 +40,18 @@
@@ -646,7 +643,6 @@ diff --git a/src/main/java/me/daddychurchill/CityWorld/CityWorldGenerator.java b
       */
      private void broadcastLocation(ServerLevelAccessor level, String title, int x, int z) {
          if (level == null)
-diff --git a/src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.java b/src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.java
 --- a/src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.java
 +++ b/src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.java
 @@ -125,6 +125,18 @@
@@ -668,7 +664,46 @@ diff --git a/src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.jav
          try {
              if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
                      || level.dimension() != net.minecraft.world.level.Level.OVERWORLD || !(level.getChunkSource()
-diff --git a/src/main/java/me/daddychurchill/CityWorld/Plugins/ShapeProvider.java b/src/main/java/me/daddychurchill/CityWorld/Plugins/ShapeProvider.java
+--- a/src/main/java/me/daddychurchill/CityWorld/Plats/FinishedBuildingLot.java
++++ b/src/main/java/me/daddychurchill/CityWorld/Plats/FinishedBuildingLot.java
+@@ -73,6 +73,22 @@
+ 
+ 	protected RoofStyle roofStyle;
+ 	protected RoofFeature roofFeature;
++
++    /** Read-only minimum roof insets, including a subclass's original roof offset.
++     * Floor inset styles never reduce below their constructor's inset. No dice
++     * are advanced and no original drawing arguments or geometry are changed. */
++    protected int hgProceduralRoofInsetX() { return insetWallWE; }
++    protected int hgProceduralRoofInsetZ() { return insetWallNS; }
++
++    /** Original roof wall trim reaches inset - 1; OUTSET_BOX first subtracts
++     * another cell. Include both the initial and populated roof passes. */
++    public int hgProceduralOverhangX() {
++        return Math.max(0, (roofStyle == RoofStyle.OUTSET_BOX ? 2 : 1) - hgProceduralRoofInsetX());
++    }
++
++    public int hgProceduralOverhangZ() {
++        return Math.max(0, (roofStyle == RoofStyle.OUTSET_BOX ? 2 : 1) - hgProceduralRoofInsetZ());
++    }
+ 
+ 	/**
+ 	 * A building opened up round an atrium (Ed's "TODO Atrium in the middle of 2x2", done the way the mall does it):
+--- a/src/main/java/me/daddychurchill/CityWorld/Plats/Urban/GovernmentBuildingLot.java
++++ b/src/main/java/me/daddychurchill/CityWorld/Plats/Urban/GovernmentBuildingLot.java
+@@ -76,6 +76,12 @@
+ 	private static final int higher = 2;
+ 	private static final int deeper = 3;
+ 
++    /** The original initial roof/ceiling subtract deeper; the later populated
++     * roof subtracts only two. The first pass is the minimum for both axes. */
++    @Override protected int hgProceduralRoofInsetX() { return insetWallWE - deeper; }
++    @Override protected int hgProceduralRoofInsetZ() { return insetWallNS - deeper; }
++
++
+ 	@Override
+ 	protected void calculateOptions(DataContext context) {
+ 		super.calculateOptions(context);
 --- a/src/main/java/me/daddychurchill/CityWorld/Plugins/ShapeProvider.java
 +++ b/src/main/java/me/daddychurchill/CityWorld/Plugins/ShapeProvider.java
 @@ -77,6 +77,7 @@
@@ -749,7 +784,6 @@ diff --git a/src/main/java/me/daddychurchill/CityWorld/Plugins/ShapeProvider.jav
  	 * {@code PlatMap.setLot}. A vanilla-terrain city's river channel: a building lot judges a chunk by its range of
  	 * heights, and a channel reported at the water's surface passed that test, so buildings stood in the river.
  	 */
-diff --git a/src/main/java/me/daddychurchill/CityWorld/Support/PlatMap.java b/src/main/java/me/daddychurchill/CityWorld/Support/PlatMap.java
 --- a/src/main/java/me/daddychurchill/CityWorld/Support/PlatMap.java
 +++ b/src/main/java/me/daddychurchill/CityWorld/Support/PlatMap.java
 @@ -12,7 +12,7 @@
@@ -950,7 +984,6 @@ diff --git a/src/main/java/me/daddychurchill/CityWorld/Support/PlatMap.java b/sr
  		// a structure reservation placed only the chunks outside it and silently dropped the rest --
  		// the owner found exactly that in game on 2026-09-23: "half a schematic - where the
  		// reservation was removed - but it still put a schematics in". A building is not a per-chunk
-diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/CitySites.java b/src/main/java/me/daddychurchill/CityWorld/worldgen/CitySites.java
 --- a/src/main/java/me/daddychurchill/CityWorld/worldgen/CitySites.java
 +++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/CitySites.java
 @@ -72,6 +72,68 @@
@@ -1157,7 +1190,6 @@ diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/CitySites.java b
              // (owner: "3x3 districts, maybe +/- 1")
              int variance = config.districtsVariance();
              int span = 2 * variance + 1, pick = roll.nextInt(span + 1);
-diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGenerator.java b/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGenerator.java
 --- a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGenerator.java
 +++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGenerator.java
 @@ -50,7 +50,7 @@
@@ -2863,7 +2895,6 @@ diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGe
      private CityWorldGenerator context() {
          return context;
      }
-diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistries.java b/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistries.java
 --- a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistries.java
 +++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistries.java
 @@ -17,10 +17,10 @@
@@ -2917,8 +2948,6 @@ diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistr
          event.dataPackRegistry(ZooCatalog.ANIMALS, ZooCatalog.Animal.CODEC);
          event.dataPackRegistry(ZooCatalog.HABITATS, ZooCatalog.Habitat.CODEC);
          // a pack's block swaps and item frames for a schematic building (SchematicFitOuts)
-diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/ExternalConstructionMask.java b/src/main/java/me/daddychurchill/CityWorld/worldgen/ExternalConstructionMask.java
-new file mode 100644
 --- /dev/null
 +++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/ExternalConstructionMask.java
 @@ -0,0 +1,10 @@
@@ -2932,8 +2961,6 @@ new file mode 100644
 +    boolean blocksRoads(int chunkX,int chunkZ);
 +    boolean forcedRoad(int chunkX,int chunkZ);
 +}
-diff --git a/src/main/java/me/daddychurchill/CityWorld/worldgen/TellusTerrainBridge.java b/src/main/java/me/daddychurchill/CityWorld/worldgen/TellusTerrainBridge.java
-new file mode 100644
 --- /dev/null
 +++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/TellusTerrainBridge.java
 @@ -0,0 +1,39 @@
@@ -2976,7 +3003,6 @@ new file mode 100644
 +        return height.getMinBuildHeight();
 +    }
 +}
-diff --git a/src/main/templates/META-INF/neoforge.mods.toml b/src/main/templates/META-INF/neoforge.mods.toml
 --- a/src/main/templates/META-INF/neoforge.mods.toml
 +++ b/src/main/templates/META-INF/neoforge.mods.toml
 @@ -75,3 +75,12 @@

@@ -20,6 +20,7 @@ public abstract class SansEyeDrawObservationMixin {
     private void huntersgates$beginEyeLayer(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
             float swing,float amount,float partial,float age,float yaw,float pitch,CallbackInfo ci){
         SansEyeClientProbe.beginLayer(player,"native_humanoid");
+        SansEyeClientProbe.layerPartial(player,partial);
     }
     @Inject(method="render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V",at=@At("RETURN"))
     private void huntersgates$endEyeLayer(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,

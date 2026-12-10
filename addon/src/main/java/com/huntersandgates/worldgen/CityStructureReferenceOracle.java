@@ -1,12 +1,12 @@
 package com.huntersandgates.worldgen;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.worldgen.CityGenerationDomains.Domain;
 import com.huntersandgates.worldgen.CityStructureReferenceFacts.Configuration;
 import com.huntersandgates.worldgen.CityStructureReferenceFacts.Decision;
 import com.huntersandgates.worldgen.CityStructureReferenceFacts.Footprint;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import com.huntersandgates.worldgen.lostcities.LostCitiesStructureOracle;
-import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -79,8 +79,7 @@ public final class CityStructureReferenceOracle {
         CityStructureOracleSavedData saved = storage.get(factory, CityStructureOracleSavedData.NAME);
         if (saved == null) {
             var directory = level.getServer().getWorldPath(LevelResource.ROOT).resolve("data");
-            if (Files.exists(directory.resolve(CityStructureOracleSavedData.NAME + ".dat"))
-                    || Files.exists(directory.resolve(CityStructureOracleSavedData.NAME + ".dat_old")))
+            if (SaveCheckpointGuard.mayHaveCheckpoint(directory, CityStructureOracleSavedData.NAME))
                 throw new IllegalStateException("Existing city structure facts could not be read and must be preserved");
             saved = CityStructureOracleSavedData.create(context);
             storage.set(CityStructureOracleSavedData.NAME, saved);

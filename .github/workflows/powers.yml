@@ -20,11 +20,16 @@ on:
       - 'tools/city_physical_evidence.py'
       - '.github/workflows/city-client.yml'
       - '.github/workflows/modern-world.yml'
+      - '.github/workflows/modern-city-overhaul.yml'
+      - '.github/workflows/phase6-workshop-preflight.yml'
+      - '.github/workflows/phase6-workshop-restart.yml'
+      - 'tools/verify_native_street_navigation.py'
       - 'tools/verify_modern_smoke.py'
       - 'tools/verify_modern_journeys.py'
       - 'tools/verify_modern_ferry.py'
       - 'tools/compare_modern_generation_order.py'
       - 'tools/collect_addon_results.py'
+      - 'tools/retain_native_observations.py'
       - 'tools/publish_power_release.py'
       - 'tools/wukong_provider.py'
       - 'tools/prepare_wukong_provider.py'
@@ -34,6 +39,9 @@ on:
       - 'wukong-port-compile/**'
       - '.github/workflows/wukong-staff-port.yml'
       - 'tools/packlib.py'
+      - 'tools/integration_preflight.py'
+      - 'tools/integration_acceptance.py'
+      - 'tools/integration_receipts.py'
       - 'tools/patch_automobility.py'
       - 'tests/**'
       - 'manifest.json'
@@ -76,6 +84,22 @@ jobs:
 
   modern-smoke:
     uses: ./.github/workflows/modern-world.yml
+
+  native-city-smoke:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/modern-city-overhaul.yml
+
+  workshop-preflight:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/phase6-workshop-preflight.yml
+    with:
+      integration_candidate: true
+
+  workshop-restart:
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    uses: ./.github/workflows/phase6-workshop-restart.yml
+    with:
+      integration_candidate: true
 
   build-and-test:
     runs-on: ubuntu-latest
@@ -239,6 +263,40 @@ jobs:
           name: huntersgates-test-results-${{ github.sha }}
           path: test-results/powers/
           if-no-files-found: warn
+          retention-days: 7
+
+
+  integration-acceptance:
+    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff, native-city-smoke, workshop-preflight, workshop-restart]
+    if: ${{ always() && github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/system-stability-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Collect same-attempt workflow leaves and verify exact checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-integration"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-integration/jobs.json"
+          python tools/integration_acceptance.py --jobs "$RUNNER_TEMP/hg-integration/jobs.json" --output "$RUNNER_TEMP/hg-integration/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: integration-acceptance-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-integration/receipt.json
+          if-no-files-found: error
           retention-days: 7
 
   publish-prerelease:

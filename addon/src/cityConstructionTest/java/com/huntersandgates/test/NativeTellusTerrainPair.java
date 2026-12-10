@@ -105,7 +105,14 @@ final class NativeTellusTerrainPair implements AutoCloseable {
         require(cityState.hg$nativeRefinementPending(pos),"A freshly generated hospital chunk must have its genuine deferred job before callback retirement");
         hospitalJobs.put(pos,token(cityState,pos));
     }
+    private final Map<ChunkPos,Long> additionalProtectedJobs=new LinkedHashMap<>();
+    void observeAdditionalProtectedChunk(ChunkPos pos,boolean reopen){
+        if(reopen)return;
+        require(CityWorldTellusLifecycle.protectedChunk(city,cityOwner,pos),"The original complete building/crossing must retain its canonical reservation");
+        if(cityState.hg$nativeRefinementPending(pos))additionalProtectedJobs.put(pos,token(cityState,pos));
+    }
     boolean ready(){return hospitalJobs.entrySet().stream().allMatch(e->retired(cityState,e.getKey(),e.getValue()))
+            &&additionalProtectedJobs.entrySet().stream().allMatch(e->retired(cityState,e.getKey(),e.getValue()))
             &&retired(cityState,natural,cityToken)&&retired(referenceState,natural,referenceToken)
             &&retired(cityState,road,roadToken);}
     private static boolean retired(NativeTellusRefinementStateAccess owner,ChunkPos pos,long stamp){
@@ -127,7 +134,7 @@ final class NativeTellusTerrainPair implements AutoCloseable {
         out.put("samples",samples.stream().map(p->List.of(p.getX(),p.getY(),p.getZ())).toList());out.put("support_blocks",samples.size()*3);
         out.put("support_sha256",actual);out.put("reference_sha256",expected);out.put("before_city_sha256",beforeCity);out.put("before_reference_sha256",beforeReference);
         out.put("original_city_token",cityToken);out.put("original_reference_token",referenceToken);out.put("original_protected_road_token",roadToken);
-        out.put("protected_hospital_jobs",hospitalJobs.size());out.put("pending_jobs_retired",true);out.put("tokens_retired",true);out.put("same_native_configuration",true);
+        out.put("protected_hospital_jobs",hospitalJobs.size());if(!additionalProtectedJobs.isEmpty())out.put("additional_protected_jobs",additionalProtectedJobs.size());out.put("pending_jobs_retired",true);out.put("tokens_retired",true);out.put("same_native_configuration",true);
         out.put("city_callback",cityTicks);out.put("reference_callback",referenceTicks);out.put("actual_save_reopen",previous!=null);
         return out;
     }

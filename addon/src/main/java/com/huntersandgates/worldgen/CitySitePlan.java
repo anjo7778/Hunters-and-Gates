@@ -69,7 +69,10 @@ public final class CitySitePlan {
             if (index > 0 && country.id() == ordered.get(index - 1).id())
                 throw new IllegalArgumentException("Duplicate country identity in city plan");
             for (int earlier = 0; earlier < index; earlier++) {
-                if (overlap(country.bounds(), ordered.get(earlier).bounds()))
+                if (overlap(country.bounds(), ordered.get(earlier).bounds())
+                        &&(country.geography()==null||ordered.get(earlier).geography()==null
+                            ||country.geography().code().equals(ordered.get(earlier).geography().code())
+                            ||!country.geography().projection().equals(ordered.get(earlier).geography().projection())))
                     throw new IllegalArgumentException("Overlapping national bounds in city plan");
             }
             if (country.cities().isEmpty() || country.cities().size() > MAX_SITES_PER_COUNTRY)
@@ -78,6 +81,7 @@ public final class CitySitePlan {
             geometry.append(country.id()).append(':').append(bounds.minX()).append(':').append(bounds.minZ())
                     .append(':').append(bounds.maxX()).append(':').append(bounds.maxZ())
                     .append(':').append(country.cities().size()).append('\n');
+            if(country.geography()!=null)geometry.append("geography:").append(country.geography().catalogueSha256()).append(':').append(country.geography().code()).append(':').append(country.geography().projection()).append('\n');
             List<Site> local = new ArrayList<>(country.cities().size());
             for (City city : country.cities()) {
                 // City footprints include both extreme block coordinates. A
@@ -116,7 +120,6 @@ public final class CitySitePlan {
             if (minX < bounds.minX() || minZ < bounds.minZ() || maxX >= bounds.maxX() || maxZ >= bounds.maxZ())
                 continue;
             for (Site site : area.sites()) if (site.containsChunk(chunkX, chunkZ)) return Optional.of(site);
-            return Optional.empty();
         }
         return Optional.empty();
     }

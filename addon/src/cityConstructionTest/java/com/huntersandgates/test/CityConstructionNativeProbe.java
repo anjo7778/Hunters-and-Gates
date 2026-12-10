@@ -29,6 +29,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /** First physical construction component, not full transportation/city acceptance. No existing player save is admitted. */
 @EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
 public final class CityConstructionNativeProbe {
+    private static final boolean GEOGRAPHIC=Boolean.getBoolean("huntersgates.cityGeographicCandidate");
     private static final boolean REOPEN=Boolean.getBoolean("huntersgates.cityConstructionReopen");
     private static com.google.gson.JsonObject previous;
     private static String previousHash;
@@ -36,8 +37,13 @@ public final class CityConstructionNativeProbe {
     private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
     private static NativeConstructionTrafficTrial trafficTrial;private static boolean trafficCompleted;
+    private static NativeOriginalBuildingProof.Selection originalBuilding;
+    private static NativeElevatedCrossingProof.Sample elevatedCrossing;
+    private static final List<net.minecraft.world.level.ChunkPos> geographicChunks=new ArrayList<>();
+    private static int geographicCursor;
+    private static NativeGeographicGradeProof gradeProof;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
-    private static long began;private static int cursor,waiting;private static boolean started,finished;
+    private static long began;private static Map<String,Object> startupObservation=Map.of();private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void begin(LevelEvent.Load event){
@@ -46,6 +52,10 @@ public final class CityConstructionNativeProbe {
     @SubscribeEvent public static void start(ServerStartedEvent event){
         if(!Boolean.getBoolean("huntersgates.cityConstructionNative"))return;
         level=event.getServer().overworld();
+        startupObservation=Map.of(
+                "jvm_uptime_at_server_started_ms",java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime(),
+                "level_load_to_server_started_ms",(System.nanoTime()-began)/1_000_000,
+                "loaded_chunks_at_server_started",level.getChunkSource().getLoadedChunksCount());
         try{
             require(Files.isRegularFile(FMLPaths.GAMEDIR.get().resolve("city-provider-native.marker")),"Only the marked isolated native fixture is admitted");
             require(ModernWorldServer.enabled(level)&&WorldCityServer.usesNativeProvider(level),"The original HG activation transaction did not enable the selected native construction profile");
@@ -82,7 +92,11 @@ public final class CityConstructionNativeProbe {
             }else hospital=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&!InfrastructureServer.isReady(level,f.id())).findFirst().orElseThrow(()->new IllegalStateException("Fixture has no genuinely unbuilt hospital to exercise"));
             var waterways=com.huntersandgates.transport.service.WaterwayPlan.initialize(level,facilities,false);
             var raw=planning.captureRawColumns(level).orElseThrow();
-            var probe=waterways.probes().isEmpty()?null:waterways.probes().getFirst();
+            var probe=waterways.probes().stream().min((a,b)->{
+                long da=Math.abs((long)a.x()-hospital.entrance().getX())+Math.abs((long)a.z()-hospital.entrance().getZ());
+                long db=Math.abs((long)b.x()-hospital.entrance().getX())+Math.abs((long)b.z()-hospital.entrance().getZ());
+                int compared=Long.compare(da,db);if(compared!=0)return compared;compared=Integer.compare(a.x(),b.x());return compared==0?Integer.compare(a.z(),b.z()):compared;
+            }).orElse(null);
             int rawX=probe==null?hospital.footprint().minX():probe.x(),rawZ=probe==null?hospital.footprint().minZ():probe.z();
             int loaded=level.getChunkSource().getLoadedChunksCount();
             var actual=raw.column(rawX,rawZ);
@@ -91,12 +105,20 @@ public final class CityConstructionNativeProbe {
             int matching=0;for(int y=level.getMinBuildHeight();y<level.getMaxBuildHeight();y++)if(actual.getBlock(y).equals(original.getBlock(y)))matching++;
             require(matching==level.getHeight()&&level.getChunkSource().getLoadedChunksCount()==loaded,"Water admission must retain actual original native fluid/air columns without loading chunks");
             CHECKS.add(Map.of("name","original_native_water_columns_retained","matching_blocks",matching,"height",level.getHeight(),"waterway_probes",waterways.probes().size(),"accepted_connections",waterways.connections().size(),"waterway_fingerprint",waterways.fingerprint()));
+            if(GEOGRAPHIC){
+                originalBuilding=NativeOriginalBuildingProof.select(level);
+                elevatedCrossing=NativeElevatedCrossingProof.select(level,hospital.entrance());
+                var selected=new LinkedHashSet<net.minecraft.world.level.ChunkPos>(originalBuilding.chunks());
+                selected.add(new net.minecraft.world.level.ChunkPos(elevatedCrossing.road()));
+                gradeProof=NativeGeographicGradeProof.begin(level,REOPEN?previous:null);
+                selected.addAll(gradeProof.chunks());geographicChunks.addAll(selected);
+            }
             var box=hospital.footprint();
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
             CHECKS.add(Map.of("name",REOPEN?"facility_ready_from_actual_previous_construction":"facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
             if(NativeTellusTerrainPair.ENABLED)terrainPair=NativeTellusTerrainPair.begin(level,roadSample,REOPEN?previous:null);
             started=true;
-            var progress=new LinkedHashMap<String,Object>();progress.put("schema",NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
+            var progress=new LinkedHashMap<String,Object>();progress.put("schema",GEOGRAPHIC?4:NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
             progress.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));write(progress);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
@@ -112,6 +134,12 @@ public final class CityConstructionNativeProbe {
                 cursor++;return;
             }
             if(!InfrastructureServer.isReady(level,hospital.id())){require(++waiting<=100,"Actual chunk completion never reached the original facility-ready owner");return;}
+            if(geographicCursor<geographicChunks.size()){
+                var position=geographicChunks.get(geographicCursor);var chunk=level.getChunk(position.x,position.z,ChunkStatus.FULL,true);
+                require(chunk.hasData(InfrastructureServer.GENERATION_PROOF)&&"committed".equals(chunk.getData(InfrastructureServer.GENERATION_PROOF)),"Geographic original building/crossing lacks normal committed FULL generation");
+                if(terrainPair!=null)terrainPair.observeAdditionalProtectedChunk(position,REOPEN);
+                geographicCursor++;com.mojang.logging.LogUtils.getLogger().info("HG geographic construction: original building/crossing chunk {}/{} completed",geographicCursor,geographicChunks.size());return;
+            }
             int beds=0,doors=0;var box=hospital.footprint();
             var digest=java.security.MessageDigest.getInstance("SHA-256");
             for(int y=hospital.groundY();y<=hospital.groundY()+12;y++)for(int z=box.minZ();z<=box.maxZ();z++)for(int x=box.minX();x<=box.maxX();x++){
@@ -143,8 +171,23 @@ public final class CityConstructionNativeProbe {
                 var actual=trafficTrial.tick();if(actual==null)return;
                 CHECKS.add(actual);trafficTrial=null;trafficCompleted=true;
             }
+            if(GEOGRAPHIC){
+                addGeographicPhysicalCheck(NativeGeographicPolicyProof.observe(level));
+                addGeographicPhysicalCheck(NativeGeographicWaterProof.observe(level));
+                addGeographicPhysicalCheck(gradeProof.observe(level,REOPEN?previous:null));
+                addGeographicPhysicalCheck(NativeOriginalBuildingProof.observe(level,originalBuilding));
+                addGeographicPhysicalCheck(NativeElevatedCrossingProof.observe(level,elevatedCrossing));
+            }
             finish(event.getServer(),null);
         }catch(Throwable failure){finish(event.getServer(),failure);}
+    }
+    private static void addGeographicPhysicalCheck(Map<String,Object> check){
+        if(REOPEN){
+            var matches=new ArrayList<com.google.gson.JsonObject>();
+            for(var old:previous.getAsJsonArray("checks")){var row=old.getAsJsonObject();if(row.get("name").getAsString().equals(check.get("name")))matches.add(row);}
+            require(matches.size()==1&&matches.getFirst().equals(new com.google.gson.Gson().toJsonTree(check)),"Actual geographic policy, native building/crossing identity, plans or physical blocks changed across new-server save/reopen: "+check.get("name"));
+        }
+        CHECKS.add(check);
     }
     private static void verifyActualRoadsSurface(){
         var roads=RoadConstructionServer.planFor(level).orElseThrow();var facilities=InfrastructureServer.planFor(level).orElseThrow();
@@ -178,11 +221,15 @@ public final class CityConstructionNativeProbe {
         Files.writeString(FMLPaths.GAMEDIR.get().resolve(REOPEN?"city-construction-reopen-result.json":"city-construction-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
     }
     private static void finish(MinecraftServer server,Throwable failure){
+        if(gradeProof!=null)gradeProof.close();
         if(finished)return;finished=true;
         if(terrainPair!=null){terrainPair.close();terrainPair=null;}
         var trafficFailure=failure!=null&&trafficTrial!=null?trafficTrial.diagnostics():Map.<String,Object>of();
         if(trafficTrial!=null){trafficTrial.close();trafficTrial=null;}
-        var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        var data=new LinkedHashMap<String,Object>();data.put("schema",GEOGRAPHIC?4:NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        data.put("startup_observation",startupObservation);
+        data.put("geographic_candidate",GEOGRAPHIC);
+        data.put("provider_configuration_hash",CityProviderServer.bindingFor(level).map(com.huntersandgates.worldgen.provider.CityProviderBinding::configurationHash).orElse(""));
         data.put("traffic_mode",NativeConstructionTrafficTrial.ENABLED);
         data.put("traffic_corners",NativeConstructionTrafficTrial.CORNERS);
         if(!trafficFailure.isEmpty())data.put("traffic_failure_diagnostics",trafficFailure);

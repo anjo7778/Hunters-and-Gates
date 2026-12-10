@@ -1,6 +1,6 @@
 package com.huntersandgates.worldgen;
 
-import java.nio.file.Files;
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -78,7 +78,7 @@ public final class CityGenerationQuarantineSavedData extends SavedData {
         CityGenerationQuarantineSavedData saved = level.getDataStorage().get(FACTORY, NAME);
         if (saved == null) {
             var directory = DimensionType.getStorageFolder(level.dimension(), level.getServer().getWorldPath(LevelResource.ROOT)).resolve("data");
-            if (Files.exists(directory.resolve(NAME + ".dat")) || Files.exists(directory.resolve(NAME + ".dat_old")))
+            if (SaveCheckpointGuard.mayHaveCheckpoint(directory, NAME))
                 throw new IllegalStateException("Existing city generation quarantine could not be read and must not be overwritten");
         }
         return saved;

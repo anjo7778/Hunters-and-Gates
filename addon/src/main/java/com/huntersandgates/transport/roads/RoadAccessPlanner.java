@@ -62,16 +62,16 @@ public final class RoadAccessPlanner {
                                     InfrastructurePlan infrastructure, List<Country> countries) {
         int minimum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT && f.kind() != FacilityKind.ISLAND_ESTATE).mapToInt(InfrastructurePlan.Facility::groundY).min().orElse(71);
         int maximum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT && f.kind() != FacilityKind.ISLAND_ESTATE).mapToInt(InfrastructurePlan.Facility::groundY).max().orElse(71);
-        return assess(roads, localStreets, infrastructure, countries, minimum, maximum);
+        return assess(roads, localStreets, infrastructure, countries, minimum, maximum, geographicCoastalGrades(countries, infrastructure.facilities().stream().filter(f->f.kind()!=FacilityKind.PORT&&f.kind()!=FacilityKind.ISLAND_ESTATE).map(f->new SiteGrade(f.site(),f.groundY())).distinct().toList()));
     }
     public static Assessment assess(RoadNetworkPlan roads, List<RoadConstructionPlan.LocalStreet> localStreets,
                                     InfrastructurePlan infrastructure, List<Country> countries, CityTerrainSurvey.Result terrain) {
         int minimum = terrain.decisions().stream().filter(CityTerrainSurvey.Decision::admitted).mapToInt(RoadConstructionPlan::initialCityGrade).min().orElse(71);
         int maximum = terrain.decisions().stream().filter(CityTerrainSurvey.Decision::admitted).mapToInt(RoadConstructionPlan::initialCityGrade).max().orElse(71);
-        return assess(roads, localStreets, infrastructure, countries, minimum, maximum);
+        return assess(roads, localStreets, infrastructure, countries, minimum, maximum, geographicCoastalGrades(countries, terrain.decisions().stream().filter(CityTerrainSurvey.Decision::admitted).map(d->new SiteGrade(new SiteKey(d.countryId(),d.cityId()),RoadConstructionPlan.initialCityGrade(d))).toList()));
     }
     private static Assessment assess(RoadNetworkPlan roads, List<RoadConstructionPlan.LocalStreet> localStreets,
-                                     InfrastructurePlan infrastructure, List<Country> countries, int minimumGrade, int maximumGrade) {
+                                     InfrastructurePlan infrastructure, List<Country> countries, int minimumGrade, int maximumGrade, java.util.Map<SiteKey,CoastalGrades> scopedGrades) {
         if (!roads.fingerprint().equals(infrastructure.roadFingerprint())) throw new IllegalArgumentException("Access geometry belongs to another graph");
         SegmentIndex network = new SegmentIndex(), original = new SegmentIndex();
         for (var edge : roads.edges()) for (int i = 1; i < edge.waypoints().size(); i++) {
@@ -113,7 +113,10 @@ public final class RoadAccessPlanner {
             // gap outside the building, then enter along its declared normal.
             appendAxis(all, approach); appendAxis(all, entrance);
             List<Point> compact = compress(all);
-            if (coastal) compact = coastalRamp(compact, infrastructure, facility, bounds, geometry, network, minimumGrade, maximumGrade);
+            if (coastal) {
+                var grades=scopedGrades.getOrDefault(facility.site(),new CoastalGrades(minimumGrade,maximumGrade));
+                compact = coastalRamp(compact, infrastructure, facility, bounds, geometry, network, grades.minimum(), grades.maximum());
+            }
             validateClearance(compact, infrastructure, facility);
             var spur = new RoadConstructionPlan.AccessSpur(facility.id(), facility.site(), entrance, facility.groundY(), compact);
             result.add(spur);
@@ -126,6 +129,24 @@ public final class RoadAccessPlanner {
             }
         }
         return new Assessment(result, rejected);
+    }
+
+    record SiteGrade(SiteKey site,int y){}
+    record CoastalGrades(int minimum,int maximum){}
+    /** Existing rectangular saves retain their global policy. Geographic coasts use only their own landmass. */
+    static java.util.Map<SiteKey,CoastalGrades> geographicCoastalGrades(List<Country> countries,List<SiteGrade> source){
+        var result=new java.util.HashMap<SiteKey,CoastalGrades>();
+        for(var country:countries){
+            var reference=country.geography();if(reference==null)continue;var projection=reference.projection();
+            var components=new java.util.HashMap<Integer,Integer>();
+            for(var city:country.cities())components.put(city.id(),reference.region().componentContaining(projection.longitude(city.x()),projection.latitude(city.z())));
+            for(var city:country.cities()){
+                int component=components.get(city.id());if(component<0)throw new IllegalArgumentException("Geographic city lacks its admitted land component");
+                var grades=source.stream().filter(g->g.site().countryId()==country.id()&&components.getOrDefault(g.site().cityId(),-1)==component).mapToInt(SiteGrade::y).summaryStatistics();
+                if(grades.getCount()>0)result.put(new SiteKey(country.id(),city.id()),new CoastalGrades(grades.getMin(),grades.getMax()));
+            }
+        }
+        return java.util.Map.copyOf(result);
     }
 
     private static void mask(Set<Long> blocked, InfrastructurePlan.Footprint box, int padding) {

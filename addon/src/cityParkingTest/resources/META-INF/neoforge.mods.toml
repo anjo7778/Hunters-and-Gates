@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="huntersgates_city_parking_test"
+version="${version}"
+displayName="Hunters and Gates Native Paid Parking Acceptance"
+description="Disposable dedicated-server paid parking, parcel and native restart proof; excluded from production jars."
+[[dependencies.huntersgates_city_parking_test]]
+modId="huntersgates_city_provider"
+type="required"
+versionRange="[0.1.0,)"
+ordering="AFTER"
+side="SERVER"
+
+[[mixins]]
+config="huntersgates.city-parking-test.cuts.mixins.json"
+[[dependencies.huntersgates_city_parking_test]]
+modId="automobility"
+type="required"
+versionRange="[0.5.0.b]"
+ordering="AFTER"
+side="SERVER"
+
+[[dependencies.huntersgates_city_parking_test]]
+modId="hunter_society"
+type="required"
+versionRange="[0.17.0.14]"
+ordering="AFTER"
+side="SERVER"

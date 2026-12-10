@@ -126,12 +126,26 @@ class CityWorldBuildDependencyRetryTests(unittest.TestCase):
         self.assertEqual(1, self.calls.call_count)
         self.waits.assert_not_called()
 
-    def test_repeated_throttling_stops_after_three_logged_attempts(self):
+    def test_repeated_throttling_stops_after_six_logged_attempts(self):
         with self.assertRaises(subprocess.CalledProcessError):
-            self.run_attempts([(self.THROTTLED, 1, 12)]*3)
-        self.assertEqual(3, self.calls.call_count)
-        self.assertEqual([10, 20], [c.args[0] for c in self.waits.call_args_list])
-        self.assertEqual(3, len(list(self.output.glob('hg-terrain-build-attempt-*.log'))))
+            self.run_attempts([(self.THROTTLED, 1, 12)]*6)
+        self.assertEqual(6, self.calls.call_count)
+        self.assertEqual([10, 20, 40, 60, 60], [c.args[0] for c in self.waits.call_args_list])
+        self.assertEqual(6, len(list(self.output.glob('hg-terrain-build-attempt-*.log'))))
+
+    def test_later_dependency_recovery_keeps_the_original_total_deadline(self):
+        self.run_attempts([(self.THROTTLED, 1, 12)]*3+[(b'BUILD SUCCESSFUL\n', 0, 20)])
+        self.assertEqual(4, self.calls.call_count)
+        self.assertEqual([900, 878, 846, 794], [c.kwargs['timeout'] for c in self.calls.call_args_list])
+        self.assertEqual([10, 20, 40], [c.args[0] for c in self.waits.call_args_list])
+        self.assertEqual([1, 1, 1, 0], [a['returncode'] for a in self.result['build_attempts']])
+
+    def test_backoff_cannot_push_dependency_work_past_the_existing_deadline(self):
+        with self.assertRaises(subprocess.TimeoutExpired):
+            self.run_attempts([(self.THROTTLED, 1, 12), (self.THROTTLED, 1, 860)])
+        self.assertEqual(2, self.calls.call_count)
+        self.assertEqual([10], [c.args[0] for c in self.waits.call_args_list])
+        self.assertEqual(2, len(self.result['build_attempts']))
 
     def test_original_wall_budget_prevents_an_extra_attempt(self):
         with self.assertRaises(subprocess.TimeoutExpired):

@@ -10,6 +10,7 @@ import com.huntersandgates.test.NativeTimetableBound;
 import com.huntersandgates.test.NativeAirArrivalPreview;
 import com.huntersandgates.test.BoardingApproachPath;
 import com.huntersandgates.test.NativePassengerObservation;
+import com.huntersandgates.test.NativeRailCarPose;
 import com.huntersandgates.test.NativeAirCarPose;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
@@ -59,6 +60,7 @@ public final class RenderedModernTransitJourneys {
     private final RenderedModernRoadJourneys.Harness h;
     private final RenderedModernRoadJourneys ui;
     private final Minecraft mc;
+    private final NativeRailObserverTrace railTrace;
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
     private EndpointRequest pendingEndpoint;
     private final List<Ride> completed=new ArrayList<>();
@@ -161,12 +163,13 @@ public final class RenderedModernTransitJourneys {
 
     public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal,
             boolean observeAirGeometry){
-        h=harness;ui=terminal;mc=h.mc();
+        h=harness;ui=terminal;mc=h.mc();railTrace=new NativeRailObserverTrace(mc);
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event)->{
             if(event.getLevel() instanceof ServerLevel level&&pendingEndpoint!=null
                     &&pendingEndpoint.level()==level)releaseEndpoint();
         });
         if(observeAirGeometry)h.action("lighting-free A320 geometry matches the original native renderer",this::verifyAirPoseMath);
+        if(observeAirGeometry)h.action("lighting-free light-rail geometry matches the original native renderer",this::verifyRailPoseMath);
     }
     private void verifyAirPoseMath(){
         require(mc.level==null,"Air geometry comparison must precede the fresh world");
@@ -196,6 +199,40 @@ public final class RenderedModernTransitJourneys {
             }
         require(cases==54,"All finite native A320 geometry comparison cases must run");
         h.receipt("air_pose_math",Map.of("cases",cases,"points_per_case",3,"maximum_error",maximumError,"tolerance",1e-5,
+                "scope","Geometry equivalence only; no native journey or movement acceptance"));
+    }
+
+    private void verifyRailPoseMath(){
+        require(mc.level==null,"Rail geometry comparison must precede the fresh world");
+        var car=MtrNativeAdapter.car(org.mtr.core.data.TransportMode.TRAIN);
+        boolean hasPitch=org.mtr.core.data.TransportMode.TRAIN.hasPitchAscending
+                ||org.mtr.core.data.TransportMode.TRAIN.hasPitchDescending;
+        int cases=0;double maximumError=0;
+        for(double yaw:new double[]{-Math.PI/2,0,Math.PI/2})for(double pitch:new double[]{-.5,0,.5})
+            for(double roll:new double[]{-.2,0,.2})for(boolean reversed:new boolean[]{false,true}){
+                var axis=new org.mtr.core.tool.Vector(0,0,1).rotateX(pitch).rotateY(yaw);
+                var bogies=new ObjectArrayList<org.mtr.core.data.Vehicle.BogiePosition>();
+                for(double at:new double[]{car.getBogie1Position(),car.getBogie2Position()}){
+                    var a=axis.multiply(at+.1,at+.1,at+.1).add(new org.mtr.core.tool.Vector(100,72,-300));
+                    var b=axis.multiply(at-.1,at-.1,at-.1).add(new org.mtr.core.tool.Vector(100,72,-300));
+                    bogies.add(new org.mtr.core.data.Vehicle.BogiePosition(new org.mtr.core.data.Vehicle.PositionAndTiltAngle(a,roll),
+                            new org.mtr.core.data.Vehicle.PositionAndTiltAngle(b,roll)));
+                }
+                var originalBogies=new ObjectArrayList<PositionAndRotation>();int sign=reversed?-1:1;
+                for(var bogie:bogies){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+                    originalBogies.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
+                var original=new PositionAndRotation(originalBogies,car,hasPitch);
+                var pure=NativeRailCarPose.read(car,bogies,reversed);
+                for(var local:List.of(Vec3.ZERO,new Vec3(2,0,0),new Vec3(0,2,0),new Vec3(0,0,5))){
+                    var expected=original.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                    double error=expected.distanceTo(pure.transform(local));maximumError=Math.max(maximumError,error);
+                    require(error<1e-5,"Lighting-free light-rail pose differs from original native geometry");
+                }
+                cases++;
+            }
+        require(cases==54,"All finite native light-rail geometry comparison cases must run");
+        h.receipt("rail_pose_math",Map.of("cases",cases,"points_per_case",4,"maximum_error",maximumError,"tolerance",1e-5,
+                "native_model",car.getVehicleId(),"native_pitch_enabled",hasPitch,
                 "scope","Geometry equivalence only; no native journey or movement acceptance"));
     }
 
@@ -474,6 +511,7 @@ public final class RenderedModernTransitJourneys {
 
     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
     void abandonEndpointExploration(){
+        railTrace.failure("original_modern_fixture_failure");
         stopWalking();
         var server=mc.getSingleplayerServer();
         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
@@ -483,20 +521,28 @@ public final class RenderedModernTransitJourneys {
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
+        if(rail)railTrace.arm(leg,ride.name+"/leg_"+(ride.legs.indexOf(leg)+1));
         if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
+            if(rail)railTrace.sample(leg,"native_riding_before_stop",null,Map.of("vehicle",Long.toString(leg.vehicle)));
             stopWalking();
-            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+            boolean complete=!bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+            if(rail&&complete)railTrace.disarm();
+            return complete;
         }
-        if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
+        if(mc.player==null||mc.level==null||mc.screen!=null){
+            if(rail)railTrace.sample(leg,"screen_or_client_unavailable_before_stop",null,Map.of());
+            stopWalking();return false;
+        }
         long now=System.nanoTime();
         // Keep a bounded recent window throughout the existing finite wait.
         // A one-time first-four-minutes sample misses later native door stops.
         boolean diagnostic=leg.diagnosticAt==0||now-leg.diagnosticAt>=BOARDING_DECISION_NANOS;
         List<Map<String,Object>> fleetFacts=new ArrayList<>(),doorFacts=new ArrayList<>();
+        List<Map<String,Object>> railDoorStates=new ArrayList<>();
         int[] counts=new int[6];
         List<Door> doors=new ArrayList<>();
         for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){
@@ -506,6 +552,9 @@ public final class RenderedModernTransitJourneys {
             boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;
             boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;
             boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
+            if(rail&&railDoorStates.size()<4&&(origin||route))railDoorStates.add(Map.of(
+                    "vehicle",Long.toString(vehicle.getId()),"at_origin",origin,"destination",destination,"route",route,
+                    "door_multiplier",extra.getDoorMultiplier(),"native_open_stopped",open));
             if(origin)counts[1]++;
             if(origin&&destination&&route)counts[2]++;
             if(diagnostic&&fleetFacts.size()<6&&(origin||route)){
@@ -546,6 +595,9 @@ public final class RenderedModernTransitJourneys {
             }
         }
         Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+        if(rail)railTrace.sample(leg,selected==null?"waiting_before_keys":"selected_door_before_keys",
+                selected==null?null:selected.target,Map.of("selected",selected==null?"none":Long.toString(selected.vehicle),
+                        "counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]),"fleet_limit",4,"fleet",railDoorStates));
         if(diagnostic){
             leg.diagnosticAt=now;leg.diagnosticSamples++;
             Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("sample",leg.diagnosticSamples);
@@ -748,6 +800,7 @@ public final class RenderedModernTransitJourneys {
         var trigger=leg.railForcedClient;leg.railForcedReason=null;leg.railForcedClient=Map.of();
         leg.railPending=server.submit(()->{
             var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native rail observer left the server");
+            railTrace.bindServer(leg,player);
             if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);
             return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);
         });
@@ -852,6 +905,8 @@ public final class RenderedModernTransitJourneys {
             }
             leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);
             if(leg.nativeProgress.size()==1)LOG.info("Native passenger frozen timetable {}",new com.google.gson.Gson().toJson(leg.nativeWait));
+            if(ride.filter.equals("RAIL")||ride.filter.equals("METRO"))railTrace.sample(leg,
+                    "before_native_wait_progress",null,Map.of("vehicle",Long.toString(leg.vehicle)));
             if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}
         }
         // The first authoritative riding read closes the native wait. Keep the
@@ -908,6 +963,23 @@ public final class RenderedModernTransitJourneys {
                 }
                 leg.nativePoseComparisons++;leg.maximumComparedPitch=Math.max(leg.maximumComparedPitch,Math.abs(pure.pitch()));
             }
+        }else if(vehicle.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN){
+            var cars=vehicle.getVehicleCarsAndPositions();
+            require(cars.size()==1,"Rail continuity requires the original single-car native train");
+            var pair=cars.getFirst();var originalBogies=new ObjectArrayList<PositionAndRotation>();
+            int sign=vehicle.getReversed()?-1:1;
+            for(var bogie:pair.right()){
+                var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
+                originalBogies.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));
+            }
+            boolean hasPitch=vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending;
+            var original=new PositionAndRotation(originalBogies,pair.left(),hasPitch);
+            var pure=NativeRailCarPose.read(pair.left(),pair.right(),vehicle.getReversed());
+            for(var local:List.of(Vec3.ZERO,new Vec3(2,0,0),new Vec3(0,2,0),new Vec3(0,0,5))){
+                var expected=original.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
+                require(pure.transform(local).distanceToSqr(expected)<1e-10,"Lighting-free rail rider pose differs from the actual renderer");
+            }
+            leg.nativePoseComparisons++;leg.maximumComparedPitch=Math.max(leg.maximumComparedPitch,Math.abs(pure.pitch()));
         }
         return true;
     }
@@ -935,8 +1007,9 @@ public final class RenderedModernTransitJourneys {
         double separation=p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z()));
         leg.maximumRawHeadDistance=Math.max(leg.maximumRawHeadDistance,Math.sqrt(separation));
         double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);
-        if(airMode(ride)){
-            Vec3 rider=nativeAirRiderPose(vehicle,p.getUUID());
+        if(airMode(ride)||railMode(ride)){
+            Vec3 rider=airMode(ride)?nativeAirRiderPose(vehicle,p.getUUID()):nativeRailRiderPose(vehicle,p.getUUID());
+            if(railMode(ride))require(leg.nativePoseComparisons>0,"Rail sampling requires its actual client renderer comparison");
             double error=p.position().distanceTo(rider);
             leg.maximumRiderPoseError=Math.max(leg.maximumRiderPoseError,error);
             // Native client movement arrives through ordinary player packets.
@@ -946,7 +1019,7 @@ public final class RenderedModernTransitJourneys {
             var decision=NativePassengerObservation.assess(error,distance,elapsed,Math.sqrt(separation),allowance);
             if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION||decision==NativePassengerObservation.Decision.DEFER_SAME_NATIVE_TICK){
                 if(++leg.deferredRiderSamples==1||leg.deferredRiderSamples%40==0)
-                    LOG.info("Native air passenger sample deferred journey={} tick={} reason={} rider_error={} passenger={} native_rider={}",ride.name,now,decision,error,p.position(),rider);
+                    LOG.info("Native passenger sample deferred journey={} tick={} reason={} rider_error={} passenger={} native_rider={}",ride.name,now,decision,error,p.position(),rider);
                 return false;
             }
             require(decision!=NativePassengerObservation.Decision.INVALID,"Invalid native passenger observation");
@@ -982,6 +1055,26 @@ public final class RenderedModernTransitJourneys {
         var pose=NativeAirCarPose.read(pair.left(),pair.right(),vehicle.getReversed());
         Vec3 point=pose.transform(new Vec3(rider.getX(),rider.getY(),rider.getZ()));
         require(Double.isFinite(point.x)&&Double.isFinite(point.y)&&Double.isFinite(point.z),"Non-finite actual native rider pose");
+        return point;
+    }
+
+    private static boolean railMode(Ride ride){return ride.filter.equals("RAIL")||ride.filter.equals("METRO");}
+    /** The server's native fleet and ordinary player-position packets have
+     * independent delivery paths. Read the exact current rail rider pose before
+     * deciding whether a packet can contribute to the unchanged continuity
+     * checks. This never changes the player, native fleet, ticket or clock. */
+    private static Vec3 nativeRailRiderPose(org.mtr.core.data.Vehicle vehicle,UUID identity){
+        require(vehicle.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN,"Rail continuity requires the original native TRAIN mode");
+        var riders=new ArrayList<org.mtr.core.data.VehicleRidingEntity>();
+        vehicle.vehicleExtraData.iterateRidingEntities(r->{if(r.uuid.equals(identity))riders.add(r);});
+        require(riders.size()==1,"Actual native rail rider record is missing or duplicated");
+        var rider=riders.getFirst();var cars=vehicle.getVehicleCarsAndPositions();
+        require(rider.isOnVehicle()&&!rider.getIsOnGangway()&&cars.size()==1&&rider.getRidingCar()==0,
+                "Rail continuity requires the original single-car non-gangway native rider");
+        var pair=cars.getFirst();
+        var pose=NativeRailCarPose.read(pair.left(),pair.right(),vehicle.getReversed());
+        Vec3 point=pose.transform(new Vec3(rider.getX(),rider.getY(),rider.getZ()));
+        require(Double.isFinite(point.x)&&Double.isFinite(point.y)&&Double.isFinite(point.z),"Non-finite actual native rail rider pose");
         return point;
     }
 
@@ -1160,7 +1253,7 @@ public final class RenderedModernTransitJourneys {
                 values.put("native_route",Long.toString(l.nativeRoute));
             }
             if(!l.clockPause.isEmpty())values.put("native_clock_pause_probe",l.clockPause);
-            if(airMode(ride))values.put("rider_observation",Map.of("deferred_samples",l.deferredRiderSamples,"maximum_pose_error",l.maximumRiderPoseError,
+            if(airMode(ride)||railMode(ride))values.put("rider_observation",Map.of("deferred_samples",l.deferredRiderSamples,"maximum_pose_error",l.maximumRiderPoseError,
                     "coherent_pose_limit",NativePassengerObservation.MAX_RIDER_POSE_ERROR,"original_jump_base",8,"original_jump_per_tick",12,
                     "native_renderer_comparisons",l.nativePoseComparisons,"maximum_compared_pitch",l.maximumComparedPitch,
                     "maximum_raw_head_distance",l.maximumRawHeadDistance));

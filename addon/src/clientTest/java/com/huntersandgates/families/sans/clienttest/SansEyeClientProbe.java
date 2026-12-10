@@ -81,6 +81,13 @@ public final class SansEyeClientProbe {
     private volatile String savedSettings="",rejoinedSettings="";
     private final Set<String> captured=new HashSet<>();
     private final Map<String,Map<String,Object>> readiness=new LinkedHashMap<>();
+    private static final int PULSE_DIAGNOSTIC_BYTES=4096;
+    private static final com.google.gson.Gson PULSE_DIAGNOSTIC_JSON=new com.google.gson.GsonBuilder().setPrettyPrinting().create();
+    private Window pulseObservedWindow;
+    private Map<String,Object> pulsePreceding=Map.of(),pulseFirstGap=Map.of(),pulseCapturedWindow=Map.of();
+    private boolean pulseDiagnosticSealed,pulseDiagnosticOverflow;
+    private long pulseCapturedFrame=-1;
+    private String pulseDiagnosticFailure="none";
 
     private record Wire(SansEyeStateNetwork.State state,long sequence,int epoch,long tick){}
     private record Layer(long frame,String renderer,AbstractClientPlayer player){}
@@ -88,6 +95,11 @@ public final class SansEyeClientProbe {
         long frame,tick;String renderer="",player="",side="none",kind="NONE";
         int layerCalls,quads,sourceId,coreArgb;boolean steady;double opacity;
         List<Double> center=List.of();float[] head=new float[0];Map<String,Object> cast=Map.of();
+        // These passive inputs never enter the accepted draw/window schemas.
+        int pulsePartials,pulseCueReturns,pulseRenderCalls,pulsePartialLayer,pulseCueLayer,pulseRenderLayer;
+        double pulseLayerPartial,pulseCuePartial,pulseRenderPartial;
+        boolean pulseCueHasPartial,pulseRenderCueMatches;
+        SansEyePulse.Cue pulseCue;
         Map<String,Object> data(){
             var out=new LinkedHashMap<String,Object>();out.put("frame",frame);out.put("world_tick",tick);
             out.put("renderer",renderer);out.put("player",player);out.put("layer_calls",layerCalls);out.put("quads",quads);
@@ -180,6 +192,7 @@ public final class SansEyeClientProbe {
         var draw=instance.building;draw.steady=cue.steady();draw.kind=cue.kind().name();draw.sourceId=cue.sourceId();
         draw.side=cue.side().name().toLowerCase(Locale.ROOT);draw.opacity=SansEyePulse.opacity(cue,partialTick);
         draw.head=pose.last().pose().get(new float[16]);
+        instance.observePulseRenderer(cue,partialTick);
     }
     /** Observes the real billboard return after its vertices have entered the production buffer. */
     public static void billboard(ResourceLocation mask,Vec3 center,double width,int argb,int submitted){
@@ -204,7 +217,111 @@ public final class SansEyeClientProbe {
                 ||draw!=null&&draw.frame==frame&&draw.quads>0&&!draw.cast.isEmpty())){
             self.window.observe(frame,draw);
             self.window.diagnose(frame,draw,self.wire);
+            self.observePulseWindow(frame,draw);
         }
+    }
+    /** Observe the actual native-humanoid invocation, including an early return before renderEye. */
+    public static void layerPartial(AbstractClientPlayer player,double partialTick){
+        var self=instance;if(self==null)return;
+        try{
+            if(!self.pulseLayer(player))return;
+            var draw=self.building;draw.pulsePartials++;draw.pulseLayerPartial=partialTick;draw.pulsePartialLayer=draw.layerCalls;
+        }catch(RuntimeException failure){self.pulseFailure(failure);}
+    }
+    /** Non-canceling RETURN observation; never asks production for another cue. */
+    public static void returnedCue(AbstractClientPlayer player,SansEyePulse.Cue cue){
+        var self=instance;if(self==null)return;
+        try{
+            if(!self.pulseLayer(player))return;
+            var draw=self.building;
+            if(++draw.pulseCueReturns==1){
+                draw.pulseCue=cue;draw.pulseCueLayer=draw.layerCalls;
+                draw.pulseCueHasPartial=draw.pulsePartials>0&&draw.pulsePartialLayer==draw.layerCalls;
+                draw.pulseCuePartial=draw.pulseLayerPartial;
+            }
+        }catch(RuntimeException failure){self.pulseFailure(failure);}
+    }
+    private boolean pulseLayer(AbstractClientPlayer player){
+        return !pulseDiagnosticSealed&&pulseWindow&&window!=null&&view&&player==mc.player
+                &&pass!=null&&pass.player()==player&&pass.renderer().equals("native_humanoid")
+                &&pass.frame()==SansCastClient.frame()&&building!=null&&building.frame==pass.frame();
+    }
+    private void observePulseRenderer(SansEyePulse.Cue cue,double partialTick){
+        try{
+            if(!pulseLayer(mc.player))return;
+            var draw=building;
+            if(++draw.pulseRenderCalls==1){
+                draw.pulseRenderPartial=partialTick;draw.pulseRenderLayer=draw.layerCalls;
+                draw.pulseRenderCueMatches=draw.pulseCueReturns>0&&draw.pulseCue==cue&&draw.pulseCueLayer==draw.layerCalls;
+            }
+        }catch(RuntimeException failure){pulseFailure(failure);}
+    }
+    private void observePulseWindow(long frame,Draw draw){
+        try{
+            if(pulseDiagnosticSealed||!pulseWindow||window==null)return;
+            if(pulseObservedWindow==null)pulseObservedWindow=window;
+            if(pulseObservedWindow!=window){if(pulseDiagnosticFailure.equals("none"))pulseDiagnosticFailure="unexpected_pulse_window";return;}
+            if(!pulseFirstGap.isEmpty())return;
+            var sample=pulseSample(frame,draw);
+            if(draw!=null&&draw.frame==frame&&draw.quads>0)pulsePreceding=sample;
+            else pulseFirstGap=sample;
+        }catch(RuntimeException failure){pulseFailure(failure);}
+    }
+    private Map<String,Object> pulseSample(long frame,Draw draw){
+        var out=new LinkedHashMap<String,Object>();out.put("frame",frame);
+        boolean current=draw!=null&&draw.frame==frame;out.put("matching_draw",current);
+        if(!current)return Map.copyOf(out);
+        out.put("world_tick",draw.tick);out.put("player",draw.player);out.put("layer_calls",draw.layerCalls);
+        out.put("partial_calls",draw.pulsePartials);out.put("cue_returns",draw.pulseCueReturns);
+        out.put("partial_tick",draw.pulseCueReturns>0?(draw.pulseCueHasPartial?pulseNumber(draw.pulseCuePartial):"unobserved"):
+                draw.pulsePartials>0?pulseNumber(draw.pulseLayerPartial):"unobserved");
+        out.put("cue_layer",draw.pulseCueLayer);var cue=draw.pulseCue;
+        out.put("cue",cue==null?Map.of():Map.of("kind",cue.kind()==null?"null":cue.kind().name(),"source_id",cue.sourceId(),
+                "age",cue.age(),"lifetime",cue.lifetime(),"side",cue.side()==null?"null":cue.side().name(),"steady",cue.steady(),"argb",cue.argb()));
+        out.put("render_eye_calls",draw.pulseRenderCalls);out.put("render_eye_layer",draw.pulseRenderLayer);
+        out.put("render_eye_partial",draw.pulseRenderCalls>0?pulseNumber(draw.pulseRenderPartial):"unobserved");
+        out.put("render_eye_matches_cue",draw.pulseRenderCalls>0&&draw.pulseRenderCueMatches);
+        boolean inputs=draw.pulseCueReturns>0&&draw.pulseCueHasPartial;
+        double opacity=inputs?SansEyePulse.opacity(cue,draw.pulseCuePartial):0;
+        out.put("derived_opacity",inputs?pulseNumber(opacity):"unobserved");
+        out.put("derived_core_alpha",inputs&&cue!=null?EffectMotion.opacity(cue.argb(),opacity)>>>24:"unobserved");
+        out.put("submitted_quads",draw.quads);out.put("source_formation",draw.cast);
+        out.put("multiple_calls",draw.layerCalls>1||draw.pulsePartials>1||draw.pulseCueReturns>1||draw.pulseRenderCalls>1);
+        out.put("wire",wire==null?Map.of():Map.of("sequence",wire.sequence(),"epoch",wire.epoch(),
+                "pulses",wire.state().pulses(),"steady",wire.state().steady(),"argb",wire.state().argb()));
+        return Map.copyOf(out);
+    }
+    private static Object pulseNumber(double value){return Double.isFinite(value)?value:Double.toString(value);}
+    private void sealPulseDiagnostic(String name){
+        if(!name.equals("cast_only_active")||pulseDiagnosticSealed)return;
+        try{
+            pulseCapturedFrame=SansCastClient.frame();
+            if(window!=null)pulseCapturedWindow=window.data();
+            if((window==null||window!=pulseObservedWindow)&&pulseDiagnosticFailure.equals("none"))pulseDiagnosticFailure="capture_window_not_observed";
+        }catch(RuntimeException failure){pulseFailure(failure);}
+        finally{pulseDiagnosticSealed=true;}
+    }
+    private void pulseFailure(RuntimeException failure){
+        if(!pulseDiagnosticFailure.equals("none"))return;
+        String name=failure.getClass().getName();pulseDiagnosticFailure=name.substring(0,Math.min(96,name.length()));
+    }
+    /** One retained diagnostic only; never consulted by capture readiness or any acceptance assertion. */
+    private Map<String,Object> pulseDiagnostic(){
+        try{
+            var out=new LinkedHashMap<String,Object>();out.put("case","cast_only_active");
+            out.put("maximum_bytes",PULSE_DIAGNOSTIC_BYTES);out.put("sealed_at_capture",pulseDiagnosticSealed);
+            out.put("capture_frame",pulseCapturedFrame);out.put("failure",pulseDiagnosticFailure);out.put("overflow",pulseDiagnosticOverflow);
+            out.put("window",pulseDiagnosticSealed?pulseCapturedWindow:pulseObservedWindow==null?Map.of():pulseObservedWindow.data());
+            out.put("preceding_draw",pulsePreceding);out.put("first_gap",pulseFirstGap);
+            // Include the field wrapper and the extra indentation at its actual result.json depth.
+            String encoded=PULSE_DIAGNOSTIC_JSON.toJson(Map.of("pulse_capture_window",out));
+            long nestedBytes=encoded.getBytes(java.nio.charset.StandardCharsets.UTF_8).length+2*encoded.chars().filter(c->c=='\n').count();
+            if(!pulseDiagnosticOverflow&&nestedBytes<=PULSE_DIAGNOSTIC_BYTES)return Map.copyOf(out);
+            pulseDiagnosticOverflow=true;
+        }catch(RuntimeException failure){pulseFailure(failure);}
+        return Map.of("case","cast_only_active","maximum_bytes",PULSE_DIAGNOSTIC_BYTES,
+                "sealed_at_capture",pulseDiagnosticSealed,"capture_frame",pulseCapturedFrame,
+                "overflow",pulseDiagnosticOverflow,"failure",pulseDiagnosticFailure,"incomplete",true);
     }
     private Map<String,Object> cast(){
         if(mc.level==null||mc.player==null)return Map.of();
@@ -300,12 +417,26 @@ public final class SansEyeClientProbe {
         host.serverAwait("owner Eye settings saved "+expected.encode(),player->{
             if(!AppearanceProfiles.eyeSettings(player).equals(expected))return false;appliedSettings=player.getData(AppearanceProfiles.SANS_EYE);return true;
         });
-        host.await("decoded Eye settings synchronize "+expected.encode(),()->matches(expected,nativeCombat));
+        host.await("decoded Eye settings synchronize "+expected.encode(),()->matches(expected,nativeCombat)
+                &&(mode!=SansEyeSettings.Mode.COMBAT_ONLY||!nativeCombat||currentSteadyDrawReady()));
     }
     private boolean matches(SansEyeSettings expected,boolean nativeCombat){
         if(wire==null||wire.sequence()<=wireBefore||wire.epoch()!=epoch||!appliedSettings.equals(expected.encode()))return false;
         var state=wire.state();return state.side()==expected.side()&&state.pulses()==expected.mode().allowsPulse(nativeCombat)
                 &&state.steady()==expected.mode().steady(nativeCombat,mastery.equals("TRANSCENDENT"));
+    }
+    /** Prepare from actual submitted geometry before the next window; never reset a started window. */
+    private boolean currentSteadyDrawReady(){
+        var draw=lastDraw;var received=wire;
+        if(!view||received==null||received.epoch()!=epoch||draw==null||draw.frame!=SansCastClient.frame()
+                ||draw.layerCalls<1||draw.quads<1||!draw.cast.isEmpty()||draw.tick<received.tick())return false;
+        var state=received.state();
+        return state.steady()&&draw.steady&&draw.kind.equals("BONE")
+                &&draw.player.equals(state.owner().toString())&&draw.sourceId==state.entityId()
+                &&draw.side.equals(state.side().name().toLowerCase(Locale.ROOT))
+                &&draw.coreArgb>>>24!=0&&(draw.coreArgb&0xFFFFFF)==(state.argb()&0xFFFFFF)
+                &&(draw.coreArgb>>>24)<=(state.argb()>>>24)&&draw.center.size()==3&&draw.head.length==16
+                &&draw.opacity>=.749999&&draw.opacity<=1;
     }
     private void beginWindow(Host host,String reason){host.action("begin rendered Eye window "+reason,()->{
         window=new Window(reason);pulseWindow=reason.equals("cast-only native pulse");
@@ -376,6 +507,7 @@ public final class SansEyeClientProbe {
         out.put("window",self.window==null?Map.of():self.window.data());
         out.put("first_window_gaps",self.window==null?Map.of():Map.of("layer",self.window.firstLayerGap,
                 "geometry",self.window.firstGeometryGap,"steady_opacity",self.window.firstOpacityGap));
+        out.put("pulse_capture_window",self.pulseDiagnostic());
         var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(self.mc.player);
         out.put("live_cue",cue==null?Map.of():Map.of("kind",cue.kind().name(),"age",cue.age(),"lifetime",cue.lifetime(),
                 "source_id",cue.sourceId(),"side",cue.side().name().toLowerCase(Locale.ROOT),"steady",cue.steady(),"argb",cue.argb()));
@@ -383,6 +515,7 @@ public final class SansEyeClientProbe {
     }
     private int age(){return lastDraw==null||lastDraw.cast.isEmpty()?-1:(Integer)lastDraw.cast.get("age");}
     private Map<String,Object> details(String name){
+        sealPulseDiagnostic(name);
         var received=wire;var state=received.state();var wireData=new LinkedHashMap<String,Object>();
         wireData.put("sequence",received.sequence());wireData.put("world_epoch",received.epoch());wireData.put("entity_id",state.entityId());wireData.put("owner",state.owner().toString());
         wireData.put("pulses",state.pulses());wireData.put("steady",state.steady());wireData.put("argb",state.argb());wireData.put("side",state.side().name().toLowerCase(Locale.ROOT));wireData.put("received_tick",received.tick());

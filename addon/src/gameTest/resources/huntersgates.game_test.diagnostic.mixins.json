@@ -9,7 +9,9 @@
     "NativeGateClearPublicationObservationMixin",
     "NativeGateClearConsumptionObservationMixin",
     "NativeWeaponRollObservationMixin",
-    "NativeStopEvidenceMixin"
+    "NativeStopEvidenceMixin",
+    "NativeWeaponFundsMarketObservationMixin",
+    "NativeEncounterRollbackSpawnObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

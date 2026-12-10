@@ -13,6 +13,9 @@ import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import com.huntersandgates.worldgen.provider.CityProviderBinding;
+import com.huntersandgates.transport.service.NativeRoadNavigation;
 
 /** Immutable site reservations. No world, chunk or mutable economic record is retained. */
 public final class InfrastructurePlan {
@@ -41,14 +44,21 @@ public final class InfrastructurePlan {
         public BlockPos center(){return new BlockPos((minX+maxX)/2,minY,(minZ+maxZ)/2);}
     }
     public record Facility(String id,SiteKey site,FacilityKind kind,Footprint footprint,int groundY,
-                           Direction facing,String templateId,List<Room> rooms) {
+                           Direction facing,String templateId,List<Room> rooms,NativeParkingEndpoint nativeEndpoint) {
+        public Facility(String id,SiteKey site,FacilityKind kind,Footprint footprint,int groundY,Direction facing,String templateId,List<Room> rooms){
+            this(id,site,kind,footprint,groundY,facing,templateId,rooms,null);
+        }
         public Facility {
             Objects.requireNonNull(site);Objects.requireNonNull(kind);Objects.requireNonNull(footprint);Objects.requireNonNull(facing);
-            if(id==null||!id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
-                    ||groundY<0||groundY>255||!facing.getAxis().isHorizontal()
-                    ||!(TEMPLATE_POLICY.equals(templateId)||POWER_TEMPLATE_POLICY.equals(templateId)
-                        &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
-                    ||rooms==null||rooms.size()>32)
+            boolean nativeValid=nativeEndpoint!=null&&kind==FacilityKind.PARKING&&Objects.equals(id,nativeEndpoint.facilityId())
+                    &&site.equals(nativeEndpoint.site())&&footprint.equals(nativeEndpoint.footprint())
+                    &&groundY==Math.floorDiv(nativeEndpoint.service().surface16(),16)-1
+                    &&NativeParkingEndpoint.POLICY.equals(templateId)&&rooms!=null&&rooms.isEmpty();
+            boolean legacyValid=nativeEndpoint==null&&id!=null&&id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
+                    &&groundY>=0&&groundY<=255
+                    &&(TEMPLATE_POLICY.equals(templateId)||POWER_TEMPLATE_POLICY.equals(templateId)
+                        &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth());
+            if(!(nativeValid||legacyValid)||!facing.getAxis().isHorizontal()||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
             rooms=List.copyOf(rooms);
             for(Room room:rooms)if(!footprint.contains(room.minX,room.minZ)||!footprint.contains(room.maxX,room.maxZ)
@@ -57,7 +67,10 @@ public final class InfrastructurePlan {
         public boolean municipalPowerPilot(){return POWER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
+        public boolean nativeParking(){return nativeEndpoint!=null;}
+        public Vec3 servicePosition(){return nativeParking()?new Vec3(nativeEndpoint.service().x()+.5,nativeEndpoint.service().y(),nativeEndpoint.service().z()+.5):Vec3.atBottomCenterOf(entrance());}
         public BlockPos entrance(){
+            if(nativeParking())return BlockPos.containing(servicePosition());
             int x=(footprint.minX+footprint.maxX)/2,z=(footprint.minZ+footprint.maxZ)/2;
             if(kind==FacilityKind.ISLAND_ESTATE)return new BlockPos(footprint.minX+(footprint.width()-1)/2,groundY+1,footprint.minZ+6);
             return switch(facing){
@@ -73,6 +86,7 @@ public final class InfrastructurePlan {
          * island's east path joins its public counter to the south ferry pier;
          * neither its house nor its helicopter apron is a public shortcut. */
         public boolean publicPassage(BlockPos position){
+            if(nativeParking())return nativeEndpoint.connector().stream().anyMatch(c->c.x()==position.getX()&&c.z()==position.getZ()&&position.getY()>=Math.floorDiv(c.surface16(),16)&&position.getY()<=Math.floorDiv(c.surface16(),16)+2);
             if(kind==FacilityKind.PENTHOUSE)return position.getY()<privateFloorY();
             if(kind!=FacilityKind.ISLAND_ESTATE||position.getY()<groundY-1||position.getY()>groundY+4)return false;
             int x=position.getX()-footprint.minX,z=position.getZ()-footprint.minZ;
@@ -81,18 +95,19 @@ public final class InfrastructurePlan {
                     ||x>=29&&x<=53&&z>=56&&z<=57
                     ||x>=29&&x<=33&&z>=58&&z<=63;
         }
-        public AABB usableBounds(){return new AABB(footprint.minX+1,privateFloorY(),footprint.minZ+1,footprint.maxX,groundY+Math.max(5,kind.floors()*5),footprint.maxZ);}
+        public AABB usableBounds(){if(nativeParking())return new AABB(footprint.minX,minimumY(),footprint.minZ,footprint.maxX+1,maximumY()+1,footprint.maxZ+1);return new AABB(footprint.minX+1,privateFloorY(),footprint.minZ+1,footprint.maxX,groundY+Math.max(5,kind.floors()*5),footprint.maxZ);}
         /** Public-facing terminal stays accessible even when a private residence is locked. */
-        public BlockPos terminal(){return entrance().offset(facing.getAxis()==Direction.Axis.Z?3:0,0,facing.getAxis()==Direction.Axis.X?3:0);}
-        public int minimumY(){return groundY-(kind.training()?12:kind==FacilityKind.ISLAND_ESTATE?5:4);}
-        public int maximumY(){return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
+        public BlockPos terminal(){if(nativeParking())return entrance();return entrance().offset(facing.getAxis()==Direction.Axis.Z?3:0,0,facing.getAxis()==Direction.Axis.X?3:0);}
+        public int minimumY(){if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)-1).min().orElseThrow();return groundY-(kind.training()?12:kind==FacilityKind.ISLAND_ESTATE?5:4);}
+        public int maximumY(){if(nativeParking())return nativeEndpoint.connector().stream().mapToInt(c->Math.floorDiv(c.surface16(),16)+2).max().orElseThrow();return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
         public UUID identity(){return UUID.nameUUIDFromBytes(("huntersgates:"+id).getBytes(StandardCharsets.UTF_8));}
-        public String address(){return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
+        public String address(){if(nativeParking())return "Public native parking at "+nativeEndpoint.chunkX()+", "+nativeEndpoint.chunkZ()+", district "+cityId();return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
     }
     public record Omission(SiteKey site,FacilityKind kind,String reason) {
         public Omission {Objects.requireNonNull(site);Objects.requireNonNull(kind);if(!Set.of("no_reserved_site","no_coastal_water","no_safe_access").contains(reason)||reason.equals("no_safe_access")&&kind!=FacilityKind.PORT)throw new IllegalArgumentException("Invalid omission");}
     }
     private final long seed;
+    private final CityProviderBinding nativeBinding;
     private final String geometryFingerprint,roadFingerprint,fingerprint;
     private final List<Facility> facilities;
     private final List<Facility> powerFacilities;
@@ -106,8 +121,17 @@ public final class InfrastructurePlan {
         this(seed,geometry,road,facilities,omissions,coasts,List.of());
     }
     private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands) {
-        if(!digest(geometry)||!digest(road)||facilities.size()>MAX_FACILITIES||omissions.size()>MAX_FACILITIES)throw new IllegalArgumentException("Invalid infrastructure plan");
-        this.seed=seed;this.geometryFingerprint=geometry;this.roadFingerprint=road;
+        this(seed,geometry,road,facilities,omissions,coasts,islands,null);
+    }
+    private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,CityProviderBinding nativeBinding) {
+        if(!digest(geometry)||(nativeBinding==null?!digest(road):!road.isEmpty())||facilities.size()>MAX_FACILITIES||omissions.size()>MAX_FACILITIES)throw new IllegalArgumentException("Invalid infrastructure plan");
+        this.seed=seed;this.geometryFingerprint=geometry;this.roadFingerprint=road;this.nativeBinding=nativeBinding;
+        if(nativeBinding==null&&facilities.stream().anyMatch(Facility::nativeParking))throw new IllegalArgumentException("Native evidence cannot enter a legacy template plan");
+        if(nativeBinding!=null&&(nativeBinding.seed()!=seed||!nativeBinding.provider().equals("huntersgates:cityworld")
+                ||!nativeBinding.dimension().equals("minecraft:overworld")||facilities.size()<2||facilities.size()>NativeParkingEndpoint.MAX_ENDPOINTS
+                ||!omissions.isEmpty()||!coasts.isEmpty()||!islands.isEmpty()
+                ||facilities.stream().anyMatch(f->!f.nativeParking()||!f.nativeEndpoint().providerFingerprint().equals(NativeRoadNavigation.providerFingerprint(nativeBinding)))))
+            throw new IllegalArgumentException("Invalid frozen native parking manifest");
         this.facilities=List.copyOf(facilities);this.omissions=List.copyOf(omissions);
         this.coasts=List.copyOf(coasts);if(coasts.size()>288||coasts.stream().map(CoastalSurvey.Site::city).distinct().count()!=coasts.size())throw new IllegalArgumentException("Invalid bounded harbor sites");
         this.islands=List.copyOf(islands);if(islands.size()>IslandSurvey.MAX_SITES||islands.stream().map(s->s.city().countryId()).distinct().count()!=islands.size())throw new IllegalArgumentException("Invalid bounded island sites");
@@ -133,6 +157,21 @@ public final class InfrastructurePlan {
         fingerprint=hash(canonical());
     }
     public long seed(){return seed;}
+    public boolean nativePlan(){return nativeBinding!=null;}
+    public Optional<CityProviderBinding> nativeBinding(){return Optional.ofNullable(nativeBinding);}
+    /** A complete frozen batch; this factory grants no public access or commissioning. */
+    public static InfrastructurePlan nativeParking(long seed,String geography,CityProviderBinding binding,List<NativeParkingEndpoint> endpoints){
+        Objects.requireNonNull(binding);Objects.requireNonNull(endpoints);
+        var facilities=endpoints.stream().map(e->new Facility(e.facilityId(),e.site(),FacilityKind.PARKING,e.footprint(),
+                Math.floorDiv(e.service().surface16(),16)-1,Direction.NORTH,NativeParkingEndpoint.POLICY,List.of(),e))
+                .sorted(Comparator.comparing(Facility::id)).toList();
+        return new InfrastructurePlan(seed,geography,"",facilities,List.of(),List.of(),List.of(),binding);
+    }
+    public static InfrastructurePlan restoreNative(long seed,String geography,CityProviderBinding binding,List<NativeParkingEndpoint> endpoints,String fingerprint){
+        var result=nativeParking(seed,geography,binding,endpoints);
+        if(!result.fingerprint().equals(fingerprint))throw new IllegalArgumentException("Native infrastructure identity changed");return result;
+    }
+    private void requireLegacy(){if(nativePlan())throw new IllegalStateException("Observed native endpoints are not template reservations");}
     public String fingerprint(){return fingerprint;}
     public String geometryFingerprint(){return geometryFingerprint;}
     public String roadFingerprint(){return roadFingerprint;}
@@ -145,6 +184,7 @@ public final class InfrastructurePlan {
     /** Offshore properties are added only after the ordinary road grades have
      * been solved. Their own helicopter apron is the physical access route. */
     public InfrastructurePlan withIslands(List<IslandSurvey.Site> sites,List<SiteKey> rejected){
+        requireLegacy();
         if(!islands.isEmpty()||facilities.stream().anyMatch(f->f.kind()==FacilityKind.ISLAND_ESTATE))throw new IllegalArgumentException("Island admission may only run once");
         var all=new ArrayList<>(facilities);var exclusions=new ArrayList<>(omissions);
         for(var site:sites){
@@ -162,6 +202,7 @@ public final class InfrastructurePlan {
      * frozen. Positions and identities stay fixed; room floors follow their
      * own foundation. A waterfront may never be moved away from its water. */
     public InfrastructurePlan withGroundGrades(Map<String,Integer> grades){
+        requireLegacy();
         if(!grades.keySet().equals(byId.keySet()))throw new IllegalArgumentException("Facility grade assignment lost a reservation");
         boolean changed=false;var adjusted=new ArrayList<Facility>();
         for(var f:facilities){
@@ -173,6 +214,7 @@ public final class InfrastructurePlan {
     }
     /** Admission exclusions are frozen with the accepted layout, without resampling on reload. */
     public InfrastructurePlan withCoastalRejections(List<SiteKey> rejected){
+        requireLegacy();
         if(rejected.isEmpty())return this;
         if(rejected.size()>288||new HashSet<>(rejected).size()!=rejected.size())throw new IllegalArgumentException("Invalid coastal rejection set");
         var all=new ArrayList<>(omissions);
@@ -212,7 +254,7 @@ public final class InfrastructurePlan {
             var city=ordered.stream().filter(s->s.countryId()==coast.city().countryId()&&s.cityId()==coast.city().cityId()).findFirst().orElseThrow(()->new IllegalArgumentException("Harbor belongs to unknown city"));
             if(!terrain.admitted(city.countryId(),city.cityId()))throw new IllegalArgumentException("Harbor city was not admitted");
             var box=coast.footprint();var bounds=nations.get(city.countryId()).bounds();
-            if(!bounds.contains(box.minX(),box.minZ())||!bounds.contains(box.maxX(),box.maxZ())||intersectsRoad(box,roads,16))throw new IllegalArgumentException("Harbor overlaps geographic reservations");
+            if(!GeographicCoastAdmission.allows(nations.get(city.countryId()),city,box)||intersectsRoad(box,roads,16))throw new IllegalArgumentException("Harbor overlaps geographic reservations");
             Direction facing=Math.abs(box.minX()+32-city.centerX())>Math.abs(box.minZ()+16-city.centerZ())?(box.minX()+32>city.centerX()?Direction.WEST:Direction.EAST):(box.minZ()+16>city.centerZ()?Direction.NORTH:Direction.SOUTH);
             String id="f/"+city.countryId()+"/"+city.cityId()+"/port/0";
             placed.add(new Facility(id,coast.city(),FacilityKind.PORT,box,coast.waterY(),facing,TEMPLATE_POLICY,rooms(FacilityKind.PORT,box,coast.waterY())));
@@ -375,6 +417,11 @@ public final class InfrastructurePlan {
     }
     private static int depthHalf(Footprint f){return f.depth()/2;}
     private String canonical(){
+        if(nativePlan()){
+            var s=new StringBuilder("huntersgates:native_infrastructure:v1\n").append(seed).append('\n').append(geometryFingerprint).append('\n')
+                    .append(NativeRoadNavigation.providerFingerprint(nativeBinding)).append('\n');
+            for(var f:facilities)s.append(f.nativeEndpoint().canonical());return s.toString();
+        }
         StringBuilder s=new StringBuilder("huntersgates:infrastructure:").append(POLICY).append('\n').append(seed).append('\n').append(geometryFingerprint).append('\n').append(roadFingerprint).append('\n');
         for(Facility f:facilities){s.append(f.id).append('|').append(f.site.countryId()).append('|').append(f.site.cityId()).append('|').append(f.kind).append('|').append(f.footprint).append('|').append(f.groundY).append('|').append(f.facing).append('|').append(f.templateId).append('\n');for(Room r:f.rooms)s.append(r).append('\n');}
         for(Omission o:omissions)s.append(o).append('\n');for(CoastalSurvey.Site coast:coasts)s.append(coast).append('\n');for(IslandSurvey.Site island:islands)s.append(island).append('\n');return s.toString();

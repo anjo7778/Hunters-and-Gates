@@ -9,7 +9,14 @@
     "CityWorldOvergrowthBiomeMixin",
     "TellusNativeLifecycleMixin",
     "TellusRefinementStampAccess",
-    "TellusOwnedChunkGuardMixin"
+    "TellusOwnedChunkGuardMixin",
+    "GeographicDistrictMixin",
+    "CityWorldConstructionMaskAccess",
+    "NativeClipboardAdmissionMixin",
+    "NativeProcessedStructureAdmissionMixin",
+    "NativeLotDispatchAdmissionMixin",
+    "NativeInitialBuildingWriteMixin",
+    "NativeRegionBuildingWriteMixin"
   ],
   "injectors": {
     "defaultRequire": 1

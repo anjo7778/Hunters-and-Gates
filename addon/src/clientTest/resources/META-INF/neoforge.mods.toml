@@ -29,3 +29,6 @@ config="huntersgates.client_test.sls.mixins.json"
 
 [[mixins]]
 config="huntersgates.client_test.sans.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.rail_observation.mixins.json"

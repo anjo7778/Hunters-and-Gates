@@ -2,6 +2,7 @@ package com.huntersandgates.client.appearance;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.ClientReceiptClock;
 import com.huntersandgates.appearance.SansEyePulse;
 import com.huntersandgates.appearance.SansEyeStateNetwork;
 import java.util.WeakHashMap;
@@ -12,6 +13,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
@@ -23,11 +25,16 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
 public final class ClientEyeCues {
     private static ClientLevel level;
+    private static ClientPacketListener connection;
+    private static final ClientReceiptClock receiptClock = new ClientReceiptClock();
     private static Map<UUID,Entity> sources=Map.of();
-    private record Snapshot(SansEyeStateNetwork.State state,long received){}
+    private record Snapshot(SansEyeStateNetwork.State state,ClientReceiptClock.Receipt received){}
     private static final Map<AbstractClientPlayer,Snapshot> settings=new WeakHashMap<>();
     private static void world(ClientLevel current){
-        if(level!=current){level=current;sources=Map.of();settings.clear();}
+        var currentConnection=Minecraft.getInstance().getConnection();
+        if(level!=current||connection!=currentConnection){
+            level=current;connection=currentConnection;sources=Map.of();settings.clear();receiptClock.reset();
+        }
     }
     public static void receive(SansEyeStateNetwork.State state){
         world(Minecraft.getInstance().level);
@@ -35,16 +42,19 @@ public final class ClientEyeCues {
         if(!(level.getEntity(state.entityId()) instanceof AbstractClientPlayer player)
                 ||!player.getUUID().equals(state.owner()))return;
         if(settings.size()>=256&&!settings.containsKey(player))return;
-        settings.put(player,new Snapshot(state,level.getGameTime()));
+        settings.put(player,new Snapshot(state,receiptClock.received()));
     }
     private ClientEyeCues() {}
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         world(Minecraft.getInstance().level);
         if(level==null)return;
-        long now=level.getGameTime();
+        // Native time synchronization can move ClientLevel.gameTime backwards.
+        // A fresh decoded setting must survive that correction. Preserve pause
+        // behavior; only message freshness uses this transient monotonic age.
+        if(!Minecraft.getInstance().isPaused())receiptClock.advance();
         settings.entrySet().removeIf(e->e.getKey()==null||e.getKey().isRemoved()||e.getKey().level()!=level
-                ||now<e.getValue().received()||now-e.getValue().received()>80);
+                ||!receiptClock.fresh(e.getValue().received(),80));
         Map<UUID,Entity> next=new HashMap<>();
         for(Entity e:level.entitiesForRendering()){
             var cue=sample(e);
@@ -67,8 +77,7 @@ public final class ClientEyeCues {
         if(snapshot==null)return cue!=null&&cue.valid()?cue:null; // legacy cast-only clients/servers
         var state=snapshot.state();
         if(!state.pulses())return null;
-        long age=level.getGameTime()-snapshot.received();
-        boolean steady=state.steady()&&age>=0&&age<=45;
+        boolean steady=state.steady()&&receiptClock.fresh(snapshot.received(),45);
         // Stable head-local shimmer, not a spawned construct or a world light source.
         int phase=(int)Math.floorMod(level.getGameTime(),120L);
         return SansEyePulse.selectForSettings(cue,steady,state.argb(),state.side(),phase,player.getId());

@@ -9,11 +9,12 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.solocraft.entity.HunterEntity;
+import net.solocraft.network.SololevelingModVariables;
 
-/** Bounded, read-only evidence for the original paid Tanker mace case.
+/** Bounded, read-only evidence for all original paid melee cases.
  * No wallet, payment, profile, body, service state, native clock or assertion
  * is changed here. Native systems continue to run during the original bound. */
-final class NativeWeaponFundsObservation {
+final class NativeWeaponFundsObservation implements AutoCloseable {
     private static final int MAX_SNAPSHOTS = 32;
     private static final int MAX_PAYABLES = 16;
     private final NativeSocietyCommerceGameTests.Fixture fixture;
@@ -22,15 +23,22 @@ final class NativeWeaponFundsObservation {
     private final String item;
     private final String role;
     private final boolean enabled;
+    private final NativeWeaponFundsFields fields;
+    private final AutoCloseable marketListener;
+    private final NativeWeaponSalaryAudit salaryAudit = new NativeWeaponSalaryAudit();
+    private Map<String, Object> originalSalePayments;
     private HunterEntity body;
     private UUID lot;
     private CommerceState selected;
     private Map<String, Object> previousMoney;
     private long previousTick;
+    private long previousCycle;
+    private Map<String, Object> previousEconomics;
     private long nativeStarted = -1;
     private boolean firstChange;
     private boolean unavailable;
     private int snapshots;
+    private boolean closed;
 
     NativeWeaponFundsObservation(NativeSocietyCommerceGameTests.Fixture fixture, TestHunters seller,
                                 SocietyHunterProfile profile, String item, String role) {
@@ -40,7 +48,15 @@ final class NativeWeaponFundsObservation {
         this.item = item;
         this.role = role;
         this.enabled = (item.equals("argentite_mace") || item.equals("primordium_worldsplitter")) && role.equals("Tanker");
+        this.fields = new NativeWeaponFundsFields(item + ":" + role,
+                line -> com.mojang.logging.LogUtils.getLogger().info("{}", line));
         this.selected = fixture.state;
+        var listener = NativeWeaponFundsEvents.listen(fixture.server, profile, this::nativeMarketDaily);
+        this.marketListener = listener;
+        if (!listener.active()) {
+            salaryAudit.invalidate();
+            fields.emit("market_listener_unavailable", Map.of("availability", listener.availability));
+        }
     }
 
     void lot(UUID identity) { lot = identity; }
@@ -48,18 +64,26 @@ final class NativeWeaponFundsObservation {
 
     void beginNativeTicks(long started) {
         nativeStarted = started;
+        originalSalePayments = payments(fixture.state);
+        if (!Boolean.TRUE.equals(originalSalePayments.get("state_present"))
+                || !Integer.valueOf(1).equals(originalSalePayments.get("matching_count"))
+                || !"20".equals(originalSalePayments.get("total_amount"))
+                || !Boolean.FALSE.equals(originalSalePayments.get("truncated"))
+                || !salaryAudit.readyForClaim(seller.state().golds, profile.marketGold)) salaryAudit.invalidate();
         previousMoney = null;
         observe("native_ticks_begin", fixture.state);
     }
 
     void tick() {
-        if (!enabled || firstChange || unavailable) return;
+        if (closed || firstChange || unavailable) return;
         try {
             var current = money(selected);
             if (previousMoney != null && !previousMoney.equals(current))
                 recordFirstChange("native_tick", selected, current);
             previousMoney = current;
             previousTick = fixture.helper.getLevel().getGameTime();
+            previousCycle = fixture.data.getSimulationCycle();
+            previousEconomics = economics();
         } catch (RuntimeException failure) {
             unavailable("native_tick", failure);
         }
@@ -68,7 +92,7 @@ final class NativeWeaponFundsObservation {
     void observe(String stage, CommerceState state) { observe(stage, state, Map.of()); }
 
     void observe(String stage, CommerceState state, Map<String, Object> detail) {
-        if (!enabled || unavailable) return;
+        if (closed || unavailable) return;
         selected = state;
         try {
             var current = money(state);
@@ -77,28 +101,50 @@ final class NativeWeaponFundsObservation {
             emit(stage, state, current, detail);
             previousMoney = current;
             previousTick = fixture.helper.getLevel().getGameTime();
+            previousCycle = fixture.data.getSimulationCycle();
+            previousEconomics = economics();
         } catch (RuntimeException failure) {
             unavailable(stage, failure);
         }
     }
 
     void failed(Throwable failure) {
-        String message = String.valueOf(failure.getMessage());
-        observe("original_assertion_failure", selected, Map.of("failure_class", failure.getClass().getName(),
+        String message = failure == null ? "unavailable" : String.valueOf(failure.getMessage());
+        String type = failure == null ? "unavailable" : failure.getClass().getName();
+        compact("original_assertion_failure", Map.of("failure_class", type,
+                "failure_message", message.substring(0, Math.min(512, message.length()))));
+        observe("original_assertion_failure", selected, Map.of("failure_class", type,
                 "failure_message", message.substring(0, Math.min(512, message.length()))));
     }
 
     private void recordFirstChange(String stage, CommerceState state, Map<String, Object> current) {
         firstChange = true;
+        // The ordinary final proceeds claim is still fully traced by the two
+        // original controls. Compact evidence covers actual decision-tick
+        // changes and changed buyer funds in every paid-weapon case.
+        if (stage.equals("native_tick") || !java.util.Objects.equals(previousMoney.get("fixture_profile_gold"),
+                current.get("fixture_profile_gold"))) {
+            var detail = new LinkedHashMap<String, Object>();
+            detail.put("observed_at_stage", stage);
+            detail.put("previous_server_tick", previousTick);
+            detail.put("previous_native_cycle", previousCycle);
+            previousMoney.forEach((key, value) -> detail.put("previous_" + key, value));
+            if (previousEconomics != null) detail.put("previous_native_economics", previousEconomics);
+            compact("first_wallet_or_payment_change", detail);
+        }
         emit("first_wallet_or_payment_change", state, current, Map.of(
                 "observed_at_stage", stage, "previous_server_tick", previousTick, "previous_money", previousMoney));
     }
 
     private Map<String, Object> money(CommerceState state) {
         var result = new LinkedHashMap<String, Object>();
-        double nativeGold = seller.state().golds;
-        result.put("seller_native_gold", Double.toString(nativeGold));
-        result.put("seller_native_gold_hex", Double.toHexString(nativeGold));
+        var nativeState = seller.player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(null);
+        result.put("seller_native_state_present", nativeState != null);
+        if (nativeState != null) {
+            double nativeGold = nativeState.golds;
+            result.put("seller_native_gold", Double.toString(nativeGold));
+            result.put("seller_native_gold_hex", Double.toHexString(nativeGold));
+        }
         result.put("fixture_profile_gold", profile.marketGold);
         var canonical = fixture.data.getHunterProfile(profile.hunterId);
         result.put("canonical_profile_present", canonical != null);
@@ -144,7 +190,7 @@ final class NativeWeaponFundsObservation {
     }
 
     private void emit(String stage, CommerceState state, Map<String, Object> current, Map<String, Object> detail) {
-        if (snapshots >= MAX_SNAPSHOTS) return;
+        if (!enabled || snapshots >= MAX_SNAPSHOTS) return;
         var result = new LinkedHashMap<String, Object>();
         long tick = fixture.helper.getLevel().getGameTime();
         var services = fixture.carrier.hg$getServices();
@@ -159,6 +205,7 @@ final class NativeWeaponFundsObservation {
         result.put("native_observation_start_tick", nativeStarted);
         result.put("native_observation_elapsed_ticks", nativeStarted < 0 ? -1 : tick - nativeStarted);
         result.put("native_cycle", fixture.data.getSimulationCycle());
+        result.put("native_economics", economics());
         result.put("fixture_cycle", fixture.cycle);
         result.put("profile_id", profile.hunterId.toString());
         result.put("fixture_profile_identity", Integer.toUnsignedString(System.identityHashCode(profile)));
@@ -189,5 +236,98 @@ final class NativeWeaponFundsObservation {
         unavailable = true;
         com.mojang.logging.LogUtils.getLogger().warn("HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE stage={} type={}",
                 stage, failure.getClass().getName());
+    }
+
+    private Map<String, Object> economics() {
+        var result = new LinkedHashMap<String, Object>();
+        result.put("daily_salary", profile.dailySalary);
+        result.put("market_value", profile.marketValue);
+        result.put("economy_version", profile.economyVersion);
+        result.put("market_purchases", profile.marketPurchases);
+        result.put("market_sales", profile.marketSales);
+        result.put("affiliation", String.valueOf(profile.affiliationStatus));
+        result.put("guild", String.valueOf(profile.slrGuildId));
+        result.put("salary_customized", profile.contractSalaryCustomized);
+        result.put("rank", profile.rank);
+        result.put("level", profile.level);
+        result.put("potential", profile.potential);
+        return Map.copyOf(result);
+    }
+
+    private void nativeMarketDaily(boolean entering, long cycle) {
+        if (closed) return;
+        if (nativeStarted >= 0) {
+            try {
+                var services = fixture.carrier.hg$getServices();
+                var live = services == null ? null : services.commerce();
+                var observedPayments = payments(live);
+                if (!java.util.Objects.equals(originalSalePayments, observedPayments)) salaryAudit.invalidate();
+                salaryAudit.observe(entering, new NativeWeaponSalaryAudit.Snapshot(
+                        fixture.helper.getLevel().getGameTime(), fixture.data.getSimulationCycle(), cycle,
+                        fixture.data.getHunterProfile(profile.hunterId) == profile, profile.marketGold,
+                        profile.dailySalary, seller.state().golds, live, economics(), observedPayments));
+            } catch (RuntimeException failure) {
+                salaryAudit.invalidate();
+            }
+        }
+        compact(entering ? "actual_native_market_daily_enter" : "actual_native_market_daily_return",
+                Map.of("native_method_cycle_argument", cycle));
+    }
+
+    boolean readyForOriginalClaim(CommerceState state) {
+        var services = fixture.carrier.hg$getServices();
+        return services != null && services.commerce() == state
+                && fixture.data.getHunterProfile(profile.hunterId) == profile
+                && originalSalePayments != null && originalSalePayments.equals(payments(state))
+                && salaryAudit.readyForClaim(seller.state().golds, profile.marketGold);
+    }
+
+    boolean conservesOriginalSale(CommerceState state) {
+        var services = fixture.carrier.hg$getServices();
+        var remaining = payments(state);
+        return services != null && services.commerce() == state
+                && fixture.data.getHunterProfile(profile.hunterId) == profile
+                && Integer.valueOf(0).equals(remaining.get("matching_count"))
+                && "0".equals(remaining.get("total_amount"))
+                && salaryAudit.conserves(seller.state().golds, profile.marketGold);
+    }
+
+    long observedSalaryCredits() { return salaryAudit.credits(); }
+
+    private void compact(String stage, Map<String, Object> detail) {
+        if (closed) return;
+        if (!fields.accepts(stage)) { fields.omitted(); return; }
+        try {
+            var result = new LinkedHashMap<String, Object>();
+            var canonical = fixture.data.getHunterProfile(profile.hunterId);
+            var services = fixture.carrier.hg$getServices();
+            result.put("server_tick", fixture.helper.getLevel().getGameTime());
+            result.put("native_cycle", fixture.data.getSimulationCycle());
+            result.put("native_started", nativeStarted);
+            result.put("profile_id", profile.hunterId.toString());
+            result.put("original_profile_identity", Integer.toUnsignedString(System.identityHashCode(profile)));
+            result.put("canonical_profile_is_original", canonical == profile);
+            result.put("seller_id", seller.player.getUUID().toString());
+            result.put("original_data_identity", Integer.toUnsignedString(System.identityHashCode(fixture.data)));
+            result.put("original_state_identity", Integer.toUnsignedString(System.identityHashCode(fixture.state)));
+            result.put("selected_state_identity", Integer.toUnsignedString(System.identityHashCode(selected)));
+            result.put("live_state_is_selected", services != null && services.commerce() == selected);
+            result.put("original_lot", String.valueOf(lot));
+            result.put("native_economics", economics());
+            result.putAll(money(selected));
+            result.putAll(detail);
+            fields.emit(stage, result);
+        } catch (RuntimeException failure) {
+            var unavailableDetail = new LinkedHashMap<String, Object>(detail);
+            unavailableDetail.put("observation_read_failure", failure.getClass().getName());
+            fields.emit(stage, unavailableDetail);
+        }
+    }
+
+    @Override public void close() {
+        if (closed) return;
+        closed = true;
+        try { marketListener.close(); }
+        catch (Exception ignored) { /* No observation may change cleanup. */ }
     }
 }

@@ -10,9 +10,15 @@ import java.util.*;
 /** Bounded raw-terrain harbor admission. Water membership is sampled, never inferred from a city label. */
 public final class CoastalSurvey {
     public static final int MAX_SAMPLES_PER_CITY=24;
-    public record Site(SiteKey city,InfrastructurePlan.Footprint footprint,int waterY,List<CityTerrainSurvey.Sample> samples){
+    public record Site(SiteKey city,InfrastructurePlan.Footprint footprint,int waterY,List<CityTerrainSurvey.Sample> samples,FullWaterFootprint.Proof fullWater){
+        public Site(SiteKey city,InfrastructurePlan.Footprint footprint,int waterY,List<CityTerrainSurvey.Sample> samples){this(city,footprint,waterY,samples,null);}
+        @Override public String toString(){
+            String legacy="Site[city="+city+", footprint="+footprint+", waterY="+waterY+", samples="+samples;
+            return legacy+(fullWater==null?"]":", fullWater="+fullWater+"]");
+        }
         public Site{
             Objects.requireNonNull(city);Objects.requireNonNull(footprint);samples=List.copyOf(samples);
+            if(fullWater!=null&&!fullWater.matches(footprint,waterY,4))throw new IllegalArgumentException("Complete water proof does not match its saved footprint");
             if(footprint.width()!=64||footprint.depth()!=32||waterY<63||waterY>128||samples.size()!=9)throw new IllegalArgumentException("Invalid harbor admission");
             List<int[]> points=points(footprint);for(int i=0;i<9;i++){var sample=samples.get(i);int[] p=points.get(i);
                 if(sample.x()!=p[0]||sample.z()!=p[1]||sample.surfaceHeight()!=waterY||sample.surfaceHeight()-sample.oceanFloorHeight()<4)
@@ -21,24 +27,18 @@ public final class CoastalSurvey {
     }
     private CoastalSurvey(){}
     public static List<Site> survey(List<Country> countries,CitySitePlan cities,CityTerrainSurvey.Result terrain,
-                                     RoadNetworkPlan roads,CityTerrainSurvey.Sampler sampler){
+                                     RoadNetworkPlan roads,CityTerrainSurvey.Sampler sampler){return survey(countries,cities,terrain,roads,sampler,null);}
+    public static List<Site> survey(List<Country> countries,CitySitePlan cities,CityTerrainSurvey.Result terrain,
+                                     RoadNetworkPlan roads,CityTerrainSurvey.Sampler sampler,FullWaterFootprint.Source water){
         List<Site> result=new ArrayList<>();Map<Integer,Country> owners=new HashMap<>();for(var country:countries)owners.put(country.id(),country);
         for(var city:cities.sites()){
             if(!terrain.admitted(city.countryId(),city.cityId()))continue;
             var owner=owners.get(city.countryId());Map<Long,CityTerrainSurvey.Sample> cache=new LinkedHashMap<>();
-            Site found=null;int[][] directions={{0,-1},{1,0},{0,1},{-1,0},{-1,-1},{1,1},{1,-1},{-1,1}};
-            // Keep every working legacy candidate unchanged. Only a city whose
-            // entire original search is trapped by its own protected footprint
-            // uses the same 24 candidate slots outward from that footprint.
-            boolean fromPerimeter=searchTrappedByCity(city,directions);
-            outer:for(int distance:new int[]{192,320,448})for(int[] direction:directions){
-                var corner=candidateCorner(city,direction,distance,fromPerimeter);
-                int x=corner[0],z=corner[1];
-                // The native footprint has world-coordinate guards. Refuse a
-                // foreign/beyond-world candidate before constructing it; never
-                // clamp its required envelope or ask the terrain sampler there.
-                if(!owner.bounds().contains(x-16,z-16)||!owner.bounds().contains(x+79,z+47))continue;
-                var box=new InfrastructurePlan.Footprint(x,z,x+63,z+31);
+            Site found=null;int completeAttempts=0;
+            outer:for(var box:candidates(city,owner.geography()!=null)){
+                int x=box.minX(),z=box.minZ();
+                if(owner.geography()==null&&(!owner.bounds().contains(x-16,z-16)||!owner.bounds().contains(x+79,z+47)))continue;
+                if(owner.geography()!=null&&(water==null||!GeographicCoastAdmission.allows(owner,city,box)))continue;
                 if(InfrastructurePlan.intersectsRoad(box,roads,16))continue;
                 if(cities.sites().stream().anyMatch(c->intersectsProtectedCity(x,z,c)))continue;
                 if(result.stream().anyMatch(s->s.footprint.intersects(box,128)))continue;
@@ -47,10 +47,34 @@ public final class CoastalSurvey {
                 if(sample.surfaceHeight()-sample.oceanFloorHeight()<4||sample.surfaceHeight()<63||sample.surfaceHeight()>128)continue;
                 List<CityTerrainSurvey.Sample> grid=new ArrayList<>();boolean suitable=true;
                 for(int[] point:points){var next=sample(point[0],point[1],cache,sampler);if(next==null){suitable=false;break;}grid.add(next);if(next.surfaceHeight()!=sample.surfaceHeight()||next.surfaceHeight()-next.oceanFloorHeight()<4){suitable=false;break;}}
-                if(suitable){found=new Site(new SiteKey(city.countryId(),city.cityId()),box,sample.surfaceHeight(),grid);break outer;}
+                if(suitable){
+                    FullWaterFootprint.Proof proof=null;
+                    if(water!=null){if(completeAttempts++>=3)break outer;var complete=water.inspect(box,sample.surfaceHeight(),4);if(complete.isEmpty())continue;proof=complete.get();}
+                    found=new Site(new SiteKey(city.countryId(),city.cityId()),box,sample.surfaceHeight(),grid,proof);break outer;
+                }
                 if(cache.size()>=MAX_SAMPLES_PER_CITY)break outer;
             }
             if(found!=null)result.add(found);
+        }
+        return List.copyOf(result);
+    }
+    /** The original finite geometry, also usable before a fresh geographic layout
+     * publishes. Candidates confer no water, infrastructure or route admission. */
+    public static List<InfrastructurePlan.Footprint> candidates(CitySitePlan.Site city){return candidates(city,false);}
+    /** Explicit geographic cities search outside their complete protected core.
+     * Legacy callers retain the original center/fallback geometry. Both use
+     * exactly the original directions/distances, footprints and world guard. */
+    public static List<InfrastructurePlan.Footprint> candidates(CitySitePlan.Site city,boolean geographic){
+        Objects.requireNonNull(city);
+        int[][] directions={{0,-1},{1,0},{0,1},{-1,0},{-1,-1},{1,1},{1,-1},{-1,1}};
+        boolean fromPerimeter=geographic||searchTrappedByCity(city,directions);
+        var result=new ArrayList<InfrastructurePlan.Footprint>();
+        for(int distance:new int[]{192,320,448})for(int[] direction:directions){
+            var corner=candidateCorner(city,direction,distance,fromPerimeter);
+            int x=corner[0],z=corner[1];
+            // Never clamp a vessel footprint or sample beyond the original world guard.
+            if(x-16< -2_000_000||z-16< -2_000_000||x+79>=2_000_000||z+47>=2_000_000)continue;
+            result.add(new InfrastructurePlan.Footprint(x,z,x+63,z+31));
         }
         return List.copyOf(result);
     }

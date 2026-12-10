@@ -50,7 +50,11 @@ public final class CityTerrainSurvey {
     }
 
     @FunctionalInterface
-    public interface Sampler { Heights sample(int x, int z); }
+    public interface Sampler {
+        Heights sample(int x, int z);
+        /** Optional preparation of this candidate's still-missing original points. */
+        default void prefetch(List<Point> coordinates){}
+    }
 
     public record Sample(int x, int z, int oceanFloorHeight, int surfaceHeight) {
         public Sample {
@@ -238,7 +242,7 @@ public final class CityTerrainSurvey {
                         savedCity.radius(), savedCity.capital()));
             }
             Country current = new Country(savedCountry.id(), savedCountry.name(), savedCountry.government(),
-                    savedCountry.association(), savedCountry.bounds(), originalCities, savedCountry.policy());
+                    savedCountry.association(), savedCountry.bounds(), originalCities, savedCountry.policy(),savedCountry.geography());
             for (City original : originalCities) {
                 Decision decision = byId.get(key(current.id(), original.id()));
                 if (decision.outcome() == Outcome.UNSUPPORTED) continue;
@@ -308,7 +312,7 @@ public final class CityTerrainSurvey {
         return new Assessment(reason, minimum, maximum, wet, cut, fill, minLevel, maxLevel);
     }
 
-    private record Point(int x, int z) {}
+    public record Point(int x, int z) {}
     private static int key(int country, int city) { return (country << 4) | city; }
     private static Point candidate(int x, int z, int radius, int index) {
         return new Point(Math.toIntExact((long) x + (long) OFFSETS[index][0] * radius),
@@ -326,7 +330,11 @@ public final class CityTerrainSurvey {
     }
     private static List<Sample> sample(Point center, int radius, Sampler sampler, Map<Point, Heights> cache) {
         List<Sample> samples = new ArrayList<>(9);
-        for (Point point : points(center.x(), center.z(), radius)) {
+        var coordinates=points(center.x(),center.z(),radius);
+        var missing=coordinates.stream().filter(point->!cache.containsKey(point)).toList();
+        if(cache.size()+missing.size()>MAX_SAMPLES_PER_SITE)throw new IllegalStateException("Terrain coordinate budget exceeded");
+        sampler.prefetch(missing);
+        for (Point point : coordinates) {
             Heights heights = cache.get(point);
             if (heights == null) {
                 if (cache.size() >= MAX_SAMPLES_PER_SITE) throw new IllegalStateException("Terrain coordinate budget exceeded");
@@ -361,7 +369,10 @@ public final class CityTerrainSurvey {
             if (country.id() != index) throw new IllegalArgumentException("Terrain countries have missing or duplicate identities");
             for (int earlier = 0; earlier < index; earlier++) {
                 var a = country.bounds(); var b = countries.get(earlier).bounds();
-                if (a.minX() < b.maxX() && a.maxX() > b.minX() && a.minZ() < b.maxZ() && a.maxZ() > b.minZ())
+                if (a.minX() < b.maxX() && a.maxX() > b.minX() && a.minZ() < b.maxZ() && a.maxZ() > b.minZ()
+                        &&(country.geography()==null||countries.get(earlier).geography()==null
+                            ||country.geography().code().equals(countries.get(earlier).geography().code())
+                            ||!country.geography().projection().equals(countries.get(earlier).geography().projection())))
                     throw new IllegalArgumentException("Terrain countries overlap");
             }
         }

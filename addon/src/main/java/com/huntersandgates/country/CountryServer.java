@@ -1,11 +1,13 @@
 package com.huntersandgates.country;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -37,7 +39,8 @@ public final class CountryServer {
     public record CountryView(int id, String name, String government, String association, int minX, int minZ,
                               int maxX, int maxZ, BorderPolicy border, boolean migrationAllowed, boolean internationalAid,
                               List<CityView> cities, int citizens, int residents, int guilds, int emergencies,
-                              long aidSent, long aidReceived, List<RankView> rankings) {
+                              long aidSent, long aidReceived, List<RankView> rankings,CountryGeography.Reference geography) {
+        public CountryView(int id,String name,String government,String association,int minX,int minZ,int maxX,int maxZ,BorderPolicy border,boolean migrationAllowed,boolean internationalAid,List<CityView> cities,int citizens,int residents,int guilds,int emergencies,long aidSent,long aidReceived,List<RankView> rankings){this(id,name,government,association,minX,minZ,maxX,maxZ,border,migrationAllowed,internationalAid,cities,citizens,residents,guilds,emergencies,aidSent,aidReceived,rankings,null);}
         public CountryView { cities = List.copyOf(cities); rankings = List.copyOf(rankings); }
     }
     public record RelationView(int first, int second, Relation relation) {}
@@ -52,7 +55,27 @@ public final class CountryServer {
     public record Result(String status, String message, Snapshot snapshot) {}
     private static final Map<MinecraftServer, CountrySavedData> ACTIVE = new WeakHashMap<>();
     private static final Set<MinecraftServer> NEW_GEOGRAPHY = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Map<MinecraftServer, RegionalSimulationMetrics> REGIONAL_METRICS =
+            Collections.synchronizedMap(new WeakHashMap<>());
     private CountryServer() {}
+
+    /** Query only the existing published owner; never load or initialize a save. */
+    public static java.util.Optional<List<Country>> publishedCountries(MinecraftServer server) {
+        requireThread(server);
+        var saved = ACTIVE.get(server);
+        return saved == null || !saved.healthy() ? java.util.Optional.empty()
+                : java.util.Optional.of(saved.state().countries());
+    }
+
+    /** Bounded diagnostics only; this does not load SavedData or enumerate any characters. */
+    public static RegionalSimulationMetrics.Snapshot regionalMetrics(MinecraftServer server) {
+        requireThread(server);
+        return REGIONAL_METRICS.computeIfAbsent(server, ignored -> new RegionalSimulationMetrics()).snapshot();
+    }
+    public static void recordRegionalTick(MinecraftServer server, RegionalSimulationMetrics.TickSample sample) {
+        requireThread(server);
+        REGIONAL_METRICS.computeIfAbsent(server, ignored -> new RegionalSimulationMetrics()).record(sample);
+    }
 
     public static CountrySavedData data(MinecraftServer server) {
         requireThread(server);
@@ -63,6 +86,8 @@ public final class CountryServer {
     private static CountrySavedData load(MinecraftServer server, boolean fresh) {
         CountrySavedData existing = ACTIVE.get(server);
         if (existing != null) return existing;
+        // Resolve the single native generation owner before any geography write or origin query.
+        var provider=CityProviderServer.admittedProvider(server.overworld());
         var root = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         CountryConfig initial = CountryConfig.defaults();
         var owner = server.getSingleplayerProfile();
@@ -74,8 +99,7 @@ public final class CountryServer {
             boolean nativeConstruction=com.huntersandgates.worldgen.provider.CityGenerationProviders.forCreation(server.overworld().getChunkSource().getGenerator())
                     .map(com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection::infrastructure).orElse(false);
             initial=initial.forNativeConstruction(nativeConstruction);
-            var origin=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(server.overworld())
-                    .flatMap(provider->provider.countryOrigin(server.overworld()));
+            var origin=provider.flatMap(selected->selected.countryOrigin(server.overworld()));
             if(origin.isPresent())initial=initial.atOrigin(origin.orElseThrow().x(),origin.orElseThrow().z());
         }
         var storage = server.overworld().getDataStorage();
@@ -83,11 +107,15 @@ public final class CountryServer {
                 () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())), CountrySavedData::load, null);
         CountrySavedData data = storage.get(factory, CountrySavedData.NAME);
         if (data == null) {
-            if (Files.exists(root.resolve("data").resolve(CountrySavedData.NAME + ".dat"))) {
+            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),CountrySavedData.NAME)) {
                 data = CountrySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable country file untouched; regional changes are paused.");
             } else {
-                data = new CountrySavedData(new CountryState(server.overworld().getSeed(), initial));
+                var requested=initial;long seed=server.overworld().getSeed();
+                var geography=fresh?com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(server.overworld())
+                        .flatMap(selected->selected.planning(server.overworld()))
+                        .flatMap(adapter->adapter.initialCountries(server.overworld(),seed,requested)):java.util.Optional.<List<Country>>empty();
+                data = new CountrySavedData(geography.isPresent()?new CountryState(seed,initial,geography.orElseThrow()):new CountryState(seed,initial));
                 storage.set(CountrySavedData.NAME, data);
                 if (fresh) NEW_GEOGRAPHY.add(server);
             }
@@ -152,7 +180,7 @@ public final class CountryServer {
             countries.add(new CountryView(country.id(), country.name(), country.government(), country.association(),
                     b.minX(), b.minZ(), b.maxX(), b.maxZ(), p.border(), p.migrationAllowed(), p.internationalAid(), cities,
                     citizens[country.id()], residents[country.id()], guilds[country.id()], emergencies.getOrDefault(country.id(), 0),
-                    state.aidSent(country.id()), state.aidReceived(country.id()), rankings.getOrDefault(country.id(), List.of())));
+                    state.aidSent(country.id()), state.aidReceived(country.id()), rankings.getOrDefault(country.id(), List.of()),country.geography()));
         }
         List<RelationView> relations = new ArrayList<>();
         for (int a = 0; a < count; a++) for (int b = a + 1; b < count; b++) relations.add(new RelationView(a, b, state.relation(a, b)));
@@ -209,19 +237,38 @@ public final class CountryServer {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void tick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer(); CountrySavedData saved = data(server);
-        if (!saved.healthy()) return;
+        long admissionStarted = System.nanoTime();
+        if (!saved.healthy()) {
+            recordRegionalTick(server, RegionalSimulationMetrics.TickSample.unavailable(
+                    server.overworld().getGameTime(), ModList.get().isLoaded("hunter_society")
+                            ? RegionalSimulationMetrics.Mode.NATIVE_SOCIETY : RegionalSimulationMetrics.Mode.WORLD_TIME,
+                    RegionalSimulationMetrics.Status.COUNTRY_DATA_UNAVAILABLE,
+                    Math.max(0, System.nanoTime() - admissionStarted)));
+            return;
+        }
         if (server.getTickCount() % 20 == 0) for (ServerPlayer player : server.getPlayerList().getPlayers()) registerPlayer(player, saved);
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyCountryBridge.tick(server);
         else {
+            long started = System.nanoTime();
             long before = saved.state().changes();
-            saved.state().advance(server.overworld().getGameTime() / 24000, 16, System.nanoTime() + 1_000_000);
+            long observedCycle = new WorldClockDomains.Elapsed(server.overworld().getGameTime()).legacyCountryCycle();
+            long advanceStarted = System.nanoTime();
+            int processed = saved.state().advance(observedCycle, 16,
+                    System.nanoTime() + RegionalSimulationMetrics.SOFT_BUDGET_NANOS);
+            long advanceNanos = Math.max(0, System.nanoTime() - advanceStarted);
             if (saved.state().changes() != before) saved.setDirty();
+            recordRegionalTick(server, new RegionalSimulationMetrics.TickSample(server.overworld().getGameTime(),
+                    RegionalSimulationMetrics.Mode.WORLD_TIME, RegionalSimulationMetrics.Status.RUNNING, false,
+                    0, 0, processed, saved.state().pendingCount(), saved.state().citizenCount(),
+                    observedCycle, saved.state().completedCycle(), saved.state().workCycle(),
+                    0, 0, advanceNanos, Math.max(0, System.nanoTime() - started)));
         }
     }
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
         ACTIVE.remove(event.getServer());
         NEW_GEOGRAPHY.remove(event.getServer());
+        REGIONAL_METRICS.remove(event.getServer());
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyCountryBridge.reset();
     }
 }

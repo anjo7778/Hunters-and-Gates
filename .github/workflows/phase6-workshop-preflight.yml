@@ -1,6 +1,13 @@
 name: Phase 6 workshop diagnostic preflight
 
 on:
+  workflow_call:
+    inputs:
+      integration_candidate:
+        description: 'Require the system integration merge checkout while retaining every original workshop gate.'
+        type: boolean
+        required: false
+        default: false
   pull_request:
     paths:
       - 'addon/**'
@@ -19,20 +26,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: phase6-workshop-preflight-${{ github.event.pull_request.number }}
+  group: phase6-workshop-preflight-${{ github.event.pull_request.number }}${{ inputs.integration_candidate && '-system-integration' || '' }}
   cancel-in-progress: true
 
 jobs:
   exact-workshop-preflight:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance')
+    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      EXACT_SOURCE: ${{ github.event.pull_request.head.sha }}
+      EXACT_SOURCE: ${{ inputs.integration_candidate && github.sha || github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ env.EXACT_SOURCE }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -85,6 +92,7 @@ jobs:
           import sys
           sys.path.insert(0, 'tools')
           from compatibility import scrub
+          from retain_native_observations import retain as retain_native_observations
 
           run = Path('addon/build/gametest-npc-aegis-acquisition')
           output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
@@ -116,6 +124,7 @@ jobs:
               target.write_bytes(data)
               retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
           log = run / 'logs/latest.log'
+          retain_native_observations(log, output, 'npc-aegis', root=Path.cwd())
           log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
           if log.is_file() and not log.is_symlink():
               size = log.stat().st_size
@@ -166,11 +175,11 @@ jobs:
           retention-days: 7
 
   windows-workshop-qualification:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance')
+    if: github.event.pull_request.head.repo.full_name == github.repository && ((inputs.integration_candidate && startsWith(github.head_ref, 'integration/system-stability-')) || startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'feature/phase4-final-acceptance')
     runs-on: windows-latest
     timeout-minutes: 40
     env:
-      EXACT_SOURCE: ${{ github.event.pull_request.head.sha }}
+      EXACT_SOURCE: ${{ inputs.integration_candidate && github.sha || github.event.pull_request.head.sha }}
       JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m'
     defaults:
       run:
@@ -178,7 +187,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ env.EXACT_SOURCE }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -239,6 +248,7 @@ jobs:
           import sys
           sys.path.insert(0, 'tools')
           from compatibility import scrub
+          from retain_native_observations import retain as retain_native_observations
 
           run = Path('addon/build/gametest-npc-aegis-acquisition')
           output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
@@ -270,6 +280,7 @@ jobs:
               target.write_bytes(data)
               retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
           log = run / 'logs/latest.log'
+          retain_native_observations(log, output, 'npc-aegis', root=Path.cwd())
           log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
           if log.is_file() and not log.is_symlink():
               size = log.stat().st_size

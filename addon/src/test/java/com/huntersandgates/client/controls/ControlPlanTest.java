@@ -5,6 +5,26 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class ControlPlanTest {
+    @Test void diagnosticInspectionPreservesNativeContextsIntentionalActionsAndExactBounds(){
+        var original=snapshot(binding("key.attack","key.mouse.left"),binding("key.epicfight.attack","key.mouse.left"),
+                binding("key.jump","key.keyboard.space"),binding("key.parcool.WallJump","key.keyboard.space"),
+                binding("key.other.game","key.keyboard.p","NONE","GAME"),
+                binding("key.other.gui","key.keyboard.p","NONE","GUI"),
+                binding("key.other.shortcut","key.keyboard.p","CONTROL","GAME"));
+        var observed=ControlPlan.inspect(original,1);
+        assertEquals(1,observed.pairs().size());assertFalse(observed.truncated());
+        assertEquals(Set.of("key.other.game","key.other.shortcut"),Set.of(observed.pairs().getFirst().first().id(),observed.pairs().getFirst().second().id()));
+        assertEquals("key.keyboard.p",original.get("key.other.game").chord().key());
+        assertThrows(UnsupportedOperationException.class,()->observed.pairs().clear());
+        var triple=snapshot(binding("one","key.keyboard.p"),binding("two","key.keyboard.p"),binding("three","key.keyboard.p"));
+        assertTrue(ControlPlan.inspect(triple,1).truncated());assertFalse(ControlPlan.inspect(triple,3).truncated());
+        assertEquals(3,ControlPlan.inspect(triple,3).pairs().size());
+        assertTrue(ControlPlan.inspect(nativeRunShortcut(),64).pairs().isEmpty());
+        assertThrows(IllegalArgumentException.class,()->ControlPlan.inspect(original,0));
+        assertThrows(IllegalArgumentException.class,()->ControlPlan.inspect(original,129));
+        var tooMany=java.util.stream.IntStream.range(0,2049).mapToObj(i->binding("key/"+i,"key.keyboard.unknown")).toArray(ControlPlan.Binding[]::new);
+        assertThrows(IllegalArgumentException.class,()->ControlPlan.inspect(snapshot(tooMany),64));
+    }
     private static ControlPlan.Binding binding(String id,String key){return binding(id,key,"NONE","GAME");}
     private static ControlPlan.Binding binding(String id,String key,String mod,String context){
         return new ControlPlan.Binding(id,id,new ControlPlan.Chord(key,mod),context);

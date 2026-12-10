@@ -13,7 +13,11 @@ public final class CountryCodec {
     public static final int MAX_BYTES = 64 * 1024 * 1024;
     private static final Gson GSON = new GsonBuilder().serializeNulls().disableHtmlEscaping().create();
     private CountryCodec() {}
-    public static String write(CountryState state) { return GSON.toJson(state.save()); }
+    public static String write(CountryState state) {
+        var root=GSON.toJsonTree(state.save()).getAsJsonObject();
+        if(state.countries().stream().anyMatch(c->c.geography()!=null))root.addProperty("geographyPolicy",CountryGeography.CATALOGUE_SHA256);
+        return GSON.toJson(root);
+    }
     public static CountryState read(String json) {
         if (json == null || json.length() > MAX_BYTES) throw new IllegalArgumentException("Oversized country state");
         try {
@@ -32,11 +36,22 @@ public final class CountryCodec {
             for (var raw : array(root, "countries", 32)) {
                 var country = raw.getAsJsonObject(); ints(country, "id"); strings(country, "name", "government", "association");
                 ints(object(country, "bounds"), "minX", "minZ", "maxX", "maxZ");
+                if(country.has("geography")&&!country.get("geography").isJsonNull()){
+                    var geography=object(country,"geography");strings(geography,"code","catalogueSha256");
+                    var projection=object(geography,"projection");strings(projection,"mode");
+                    var scale=required(projection,"worldScale");
+                    if(!scale.isJsonPrimitive()||!scale.getAsJsonPrimitive().isNumber()||!Double.isFinite(scale.getAsDouble()))throw new IllegalArgumentException("Invalid geographic scale");
+                }
                 var policy = object(country, "policy"); strings(policy, "border"); flags(policy, "migrationAllowed", "internationalAid");
                 for (var value : array(country, "cities", 9)) {
                     var city = value.getAsJsonObject(); ints(city, "id", "x", "z", "radius"); strings(city, "name"); flags(city, "capital");
                 }
             }
+            boolean geographic=array(root,"countries",32).asList().stream().anyMatch(raw->raw.getAsJsonObject().has("geography")&&!raw.getAsJsonObject().get("geography").isJsonNull());
+            if(geographic){
+                strings(root,"geographyPolicy");
+                if(!CountryGeography.CATALOGUE_SHA256.equals(root.get("geographyPolicy").getAsString()))throw new IllegalArgumentException("Changed geographic ownership policy");
+            }else if(root.has("geographyPolicy"))throw new IllegalArgumentException("Geographic checkpoint lost its actual polygon references");
             for (var raw : array(root, "citizens", CountryState.MAX_CITIZENS)) {
                 var citizen = raw.getAsJsonObject(); uuid(required(citizen, "id")); strings(citizen, "origin");
                 if (!required(citizen, "guild").isJsonNull()) uuid(citizen.get("guild"));

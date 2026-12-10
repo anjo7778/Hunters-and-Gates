@@ -69,6 +69,7 @@ public final class PowerSettingsClient {
         if (policy != null) NewWorldPolicyHandoff.stage(access.getLevelPath(LevelResource.ROOT),
                 Minecraft.getInstance().getGameProfile().getId(), policy);
         CountryClient.stageCreation(screen, access);
+        DestructionClient.stageCreation(screen, access);
         SocietyCreationClient.stage(screen, access);
     }
 
@@ -76,6 +77,7 @@ public final class PowerSettingsClient {
         CREATION.remove(screen);
         NewWorldPolicyHandoff.cancel();
         CountryClient.cancelCreation(screen);
+        DestructionClient.cancelCreation(screen);
         SocietyCreationClient.cancel(screen);
     }
 

@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.country.RegionalSimulationMetrics;
 import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.platform.PowerRuntime;
@@ -82,6 +83,7 @@ public final class NativeSocietyPopulationGameTests {
                     fixture.finish();
                     fixture.close();
                     fixture.assertClean();
+                    fixture.report();
                     helper.succeed();
                 }
             } catch (RuntimeException | Error error) {
@@ -96,6 +98,10 @@ public final class NativeSocietyPopulationGameTests {
         final ServerLevel level;
         final HunterSocietySavedData society;
         final long preparationStarted = System.nanoTime();
+        final long startedEpochMillis = System.currentTimeMillis();
+        final String measurementId = UUID.randomUUID().toString();
+        final String sourceCommit = System.getenv().getOrDefault("GITHUB_SHA", "local-unbound");
+        Map<String, Object> benchmarkResult;
         long startedAt;
         final List<SocietyHunterProfile> profiles = new ArrayList<>();
         final List<SocietyHunterProfile> offscreen = new ArrayList<>();
@@ -155,6 +161,9 @@ public final class NativeSocietyPopulationGameTests {
         }
 
         void prepare() {
+            LogUtils.getLogger().info("HG_PHASE8_POPULATION_BEGIN {}", GSON.toJson(Map.of(
+                    "schema", 1, "fixture", "native_phase3_population", "run_id", measurementId,
+                    "source_commit", sourceCommit, "started_epoch_ms", startedEpochMillis)));
             NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
             helper.assertTrue(HunterPresenceManager.MAX_MATERIALIZED_GLOBAL == LOADED,
                     "The workload matches the exact pinned native global presence cap");
@@ -435,6 +444,17 @@ public final class NativeSocietyPopulationGameTests {
                                 && growth.trainingSessions() == 0 && growth.raids() == 0,
                         "Loaded combat and repeated offscreen reconciliation do not invent offscreen activity rewards");
             }
+            // One on-demand snapshot after the measured interval. Each phase has
+            // its own bounded execution window; it is not a full-run distribution.
+            var regional = CountryServer.regionalMetrics(level.getServer());
+            long measuredGameTime = level.getGameTime();
+            helper.assertTrue(regional.latest() != null && regional.totalSamples() >= ACTIVE_TICKS - 2
+                            && regional.latest().mode() == RegionalSimulationMetrics.Mode.NATIVE_SOCIETY
+                            && regional.latest().status() == RegionalSimulationMetrics.Status.RUNNING,
+                    "The real native regional worker contributes independently observed timing and backlog samples");
+            helper.assertTrue(regional.latest().gameTime() >= measuredGameTime - 1
+                            && regional.latest().gameTime() <= measuredGameTime,
+                    "Regional observations are from the current or previous real server tick, allowing post-tick sampling order");
             // Exercise the upstream whole-society daily pass separately. Its actual
             // synchronous cost is reported, not described as part of our bounded bridge.
             long started = System.nanoTime();
@@ -463,7 +483,30 @@ public final class NativeSocietyPopulationGameTests {
             result.put("arena_preloaded_chunks", arenaTickets.size()); result.put("additional_forced_chunks", 0);
             result.put("duplicate_presence_identities", 0); result.put("unearned_offscreen_outcomes", 0);
             result.put("npc_resource_refills", 0); result.put("fabricated_guard_charge", false);
-            LogUtils.getLogger().info("HG_POPULATION_BENCH {}", GSON.toJson(result));
+            var phase8 = new LinkedHashMap<String, Object>();
+            phase8.put("schema", 1); phase8.put("source_commit", sourceCommit); phase8.put("run_id", measurementId);
+            phase8.put("started_epoch_ms", startedEpochMillis);
+            phase8.put("measured_epoch_ms", System.currentTimeMillis());
+            phase8.put("measured_game_time", measuredGameTime);
+            phase8.put("window_capacity", RegionalSimulationMetrics.WINDOW_CAPACITY);
+            phase8.put("phase_soft_budget_nanos", RegionalSimulationMetrics.SOFT_BUDGET_NANOS);
+            phase8.put("regional", regional); phase8.put("latest_cycle_lag", regional.latest().cycleLag());
+            phase8.put("regional_window_scope", "server_process_recent_executions");
+            phase8.put("independent_phase_windows", true);
+            phase8.put("regional_total_includes_native_daily_cycle", false);
+            phase8.put("regional_total_includes_player_registration", false);
+            phase8.put("country_advance_includes_opening_day_sort", true);
+            phase8.put("runtime", Map.of("java_version", System.getProperty("java.version"),
+                    "vm_name", System.getProperty("java.vm.name"), "os_name", System.getProperty("os.name"),
+                    "os_arch", System.getProperty("os.arch"), "logical_processors", Runtime.getRuntime().availableProcessors(),
+                    "max_heap_bytes", Runtime.getRuntime().maxMemory()));
+            result.put("phase8", phase8);
+            benchmarkResult = result;
+        }
+        void report() {
+            // Report only after the existing fixture cleanup assertions succeed.
+            // The independent collector also requires this case's original XML pass.
+            LogUtils.getLogger().info("HG_POPULATION_BENCH {}", GSON.toJson(benchmarkResult));
         }
         Map<String, Double> timings(List<Long> values) {
             if (values.isEmpty()) return Map.of("p50", 0.0, "p95", 0.0, "max", 0.0);

@@ -36,18 +36,21 @@ public final class CountryModel {
         public static Policy defaults() { return new Policy(BorderPolicy.OPEN, true, true); }
     }
     public record Country(int id, String name, String government, String association, Bounds bounds,
-                          List<City> cities, Policy policy) {
+                          List<City> cities, Policy policy,CountryGeography.Reference geography) {
+        public Country(int id,String name,String government,String association,Bounds bounds,List<City> cities,Policy policy){this(id,name,government,association,bounds,cities,policy,null);}
         public Country {
             name = CountryModel.name(name);
             if (id < 0 || id > 31 || government == null || government.isBlank() || government.length() > 80
                     || association == null || association.isBlank() || association.length() > 80)
                 throw new IllegalArgumentException("Invalid country identity");
             Objects.requireNonNull(bounds); Objects.requireNonNull(policy);
+            if(geography!=null&&!bounds.equals(geography.bounds()))throw new IllegalArgumentException("Geographic envelope differs from its pinned real polygon");
             cities = List.copyOf(cities);
             if (cities.isEmpty() || cities.size() > 9) throw new IllegalArgumentException("Invalid city count");
             for (int i = 0; i < cities.size(); i++) {
                 City city = cities.get(i);
-                if (city.id() != i || !bounds.containsFootprint(city.x(), city.z(), city.radius()))
+                if (city.id() != i || (!bounds.containsFootprint(city.x(), city.z(), city.radius())
+                        ||geography!=null&&!geography.containsRectangle(city.x()-city.radius(),city.z()-city.radius(),city.x()+city.radius(),city.z()+city.radius())))
                     throw new IllegalArgumentException("City footprint escapes its country");
                 for (int j = 0; j < i; j++) {
                     City other = cities.get(j);
@@ -57,17 +60,20 @@ public final class CountryModel {
                 }
             }
         }
+        public boolean contains(double x,double z){return bounds.contains(x,z)&&(geography==null||geography.contains(x,z));}
+        public boolean containsRectangle(int minX,int minZ,int maxX,int maxZ){return bounds.contains(minX,minZ)&&bounds.contains(maxX,maxZ)&&(geography==null||geography.containsRectangle(minX,minZ,maxX,maxZ));}
+        public boolean containsFootprint(int x,int z,int radius){return radius>0&&containsRectangle(x-radius,z-radius,x+radius,z+radius);}
         public Country edited(String newName, String capitalName, Policy newPolicy) {
             List<City> next = new ArrayList<>(cities);
             City old = next.getFirst();
             next.set(0, new City(0, capitalName, old.x(), old.z(), old.radius(), true));
-            return new Country(id, newName, government, CountryModel.name(newName) + " Hunter Association", bounds, next, newPolicy);
+            return new Country(id, newName, government, CountryModel.name(newName) + " Hunter Association", bounds, next, newPolicy,geography);
         }
         /** A future terrain survey may move a site only after validating its full footprint. */
         public Country withSite(City site) {
             if (site.id() >= cities.size()) throw new IllegalArgumentException("Unknown city site");
             List<City> next = new ArrayList<>(cities); next.set(site.id(), site);
-            return new Country(id, name, government, association, bounds, next, policy);
+            return new Country(id, name, government, association, bounds, next, policy,geography);
         }
     }
     private static final List<String> NAMES = List.of("Asterra", "Bellmere", "Caldora", "Demeris", "Elaris", "Fellwyn",

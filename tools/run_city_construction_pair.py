@@ -1,0 +1,248 @@
+"""Run matched fresh native construction benchmarks, then reopen the original saved world.
+
+No user world, shared Tellus cache, clock, fixture bound or independent reader is modified.
+The benchmark includes real JVM startup; it does not claim a cold OS filesystem cache.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import stat
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def digest(path):
+    value = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
+
+
+def cache_snapshot(cache):
+    """Hash each original file, using cached directory-entry attributes instead of repeated path stats."""
+    cache=Path(cache)
+    if any(parent.is_symlink() or (hasattr(parent,"is_junction") and parent.is_junction()) for parent in (cache,*cache.parents)):
+        raise ValueError("Benchmark cannot use a shared/junction dataset cache")
+    files={}
+    if not cache.exists():return files
+    pending_directories=[cache];pending_hashes=deque()
+    def hashed(item,size):
+        return item.relative_to(cache).as_posix(),{"bytes":size,"sha256":digest(item)}
+    def finish_one():
+        key,value=pending_hashes.popleft().result();files[key]=value
+    with ThreadPoolExecutor(max_workers=4,thread_name_prefix="city-cache-verify") as workers:
+        while pending_directories:
+            directory=pending_directories.pop()
+            with os.scandir(directory) as entries:children=sorted(entries,key=lambda entry:entry.name)
+            for entry in children:
+                observed=entry.stat(follow_symlinks=False)
+                if stat.S_ISLNK(observed.st_mode) or getattr(observed,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0):
+                    raise ValueError("Dataset cache contains a redirected path")
+                item=Path(entry.path)
+                if stat.S_ISDIR(observed.st_mode):pending_directories.append(item)
+                elif stat.S_ISREG(observed.st_mode):
+                    pending_hashes.append(workers.submit(hashed,item,observed.st_size))
+                    if len(pending_hashes)>=16:finish_one()
+                else:raise ValueError("Dataset cache contains a nonregular entry")
+        while pending_hashes:finish_one()
+    return {key:files[key] for key in sorted(files)}
+
+
+def startup_observation(result):
+    observed = result.get("startup_observation", {})
+    for field, minimum in (("jvm_uptime_at_server_started_ms", 1),
+                           ("level_load_to_server_started_ms", 0),
+                           ("loaded_chunks_at_server_started", 0)):
+        value = observed.get(field)
+        if type(value) is not int or not minimum <= value <= 1_800_000:
+            raise ValueError("Missing/invalid actual native startup observation: " + field)
+    if observed["level_load_to_server_started_ms"] > observed["jvm_uptime_at_server_started_ms"]:
+        raise ValueError("Level-load duration cannot exceed actual JVM uptime")
+    if result.get("native_stop_completed") is not True or result.get("status") != "passed":
+        raise ValueError("Startup measurements require the full original native gate and shutdown")
+    return observed
+
+
+def checked_process(command, log, env):
+    """Bound this owned process tree; retain complete failed stdout, never kill other tests."""
+    started = time.monotonic()
+    with log.open("w", encoding="utf-8") as output:
+        process = subprocess.Popen(command, cwd=ROOT / "addon", env=env, stdout=output,
+                                   stderr=subprocess.STDOUT, start_new_session=os.name != "nt")
+        try:
+            code = process.wait(timeout=1800)
+        except BaseException:
+            if process.poll() is None:
+                if os.name == "nt":
+                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True)
+                else:
+                    os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+            raise
+    if code:
+        raise RuntimeError("Native Gradle process failed (" + str(code) + "); see " + str(log))
+    return time.monotonic() - started
+
+
+def copy_verified_cache(source, target):
+    """Independent byte copies only: never link a mutable native cache into another trial."""
+    source=Path(source).absolute();target=Path(target).absolute()
+    if source.is_relative_to(target) or target.is_relative_to(source):
+        raise ValueError("Dataset copy must use independent sibling roots")
+    if any(parent.is_symlink() or (hasattr(parent,"is_junction") and parent.is_junction()) for parent in (target,*target.parents)):
+        raise ValueError("Dataset destination contains a redirected path")
+    before=cache_snapshot(source)
+    if not before or target.exists():
+        raise ValueError("Need an actual original cache and a new independent destination")
+    if shutil.disk_usage(target.anchor).free < sum(item["bytes"] for item in before.values())+2*1024**3:
+        raise RuntimeError("Dataset copy not started: insufficient disk headroom")
+    target.mkdir(parents=True)
+    parents=sorted({Path(relative).parent for relative in before},key=lambda path:(len(path.parts),path.as_posix()))
+    for relative in parents:(target/relative).mkdir(parents=True,exist_ok=True)
+    # Exact independent copies remain byte/hash-verified below. Bound both active I/O and queued work.
+    pending=deque()
+    with ThreadPoolExecutor(max_workers=4,thread_name_prefix="city-cache-copy") as workers:
+        for relative in before:
+            pending.append(workers.submit(shutil.copy2,source/relative,target/relative))
+            if len(pending)>=16:pending.popleft().result()
+        while pending:pending.popleft().result()
+    copied=cache_snapshot(target)
+    if before!=copied or before!=cache_snapshot(source):
+        raise ValueError("Native geographic cache changed during independent verified copying")
+    return copied
+
+
+def matched_results(cold, warm):
+    """Compare two *fresh* physical worlds, not fresh construction with a cheaper saved-world reopen."""
+    for result in (cold,warm):
+        startup_observation(result)
+        if result.get("mode")!="fresh" or result.get("traffic_mode") or result.get("traffic_corners"):
+            raise ValueError("Matched startup requires identical fresh construction profiles")
+    for field in ("source","native_version","checks","provider_configuration_hash"):
+        if not cold.get(field) or cold[field]!=warm.get(field):
+            raise ValueError("Cold/warm physical output or effective input mismatch: "+field)
+    if not re.fullmatch(r"[0-9a-f]{64}",cold["provider_configuration_hash"]):
+        raise ValueError("Missing actual native settings/geometry binding")
+
+
+def available_memory():
+    if os.name=="nt":
+        import ctypes
+        class Status(ctypes.Structure):
+            _fields_=[("length",ctypes.c_ulong),("load",ctypes.c_ulong)]+[(name,ctypes.c_ulonglong) for name in
+                ("total_physical","available_physical","total_page","available_page","total_virtual","available_virtual","reserved")]
+        status=Status();status.length=ctypes.sizeof(status)
+        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+            raise OSError("Cannot observe actual available physical memory")
+        return status.available_physical
+    fields=Path("/proc/meminfo").read_text(encoding="ascii").splitlines()
+    return int(next(line.split()[1] for line in fields if line.startswith("MemAvailable:")))*1024
+
+
+def run(source, jar, expected_sha, run_name, output):
+    if not re.fullmatch(r"[0-9a-f]{40}", source) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,54}", run_name):
+        raise ValueError("Require full source SHA and bounded unique run name")
+    actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if actual != source:
+        raise ValueError("Requested source is not this checkout")
+    if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True).strip():
+        raise ValueError("Freeze tracked source before native acceptance")
+    jar = Path(jar).resolve()
+    if digest(jar) != expected_sha:
+        raise ValueError("Native generator differs from the explicit rebuilt input")
+    output = Path(output).resolve()
+    if not output.is_relative_to((ROOT / "work").resolve()) or output.exists():
+        raise ValueError("Require a fresh evidence directory under work; preserve earlier attempts")
+    bases={mode:ROOT/"addon/build"/("city-provider-native-"+run_name+"-"+mode) for mode in ("cold","warm")}
+    if any(base.exists() for base in bases.values()):
+        raise ValueError("Require fresh native directories; never replace a previous world/cache")
+    output.mkdir(parents=True)
+    receipt = {"schema": 2, "status": "running", "source": source,
+               "native_jar_sha256": expected_sha, "run": run_name, "modes": [],
+               "scope": "Matched fresh physical construction worlds: empty dataset cache versus independent verified copy; then actual cold-world new-process save/reopen",
+               "os_cache_flushed": False, "fixture_limits_changed": False}
+    env = dict(os.environ, GITHUB_SHA=source, PYTHONUTF8="1")
+    common = [str(ROOT / "addon" / ("gradlew.bat" if os.name == "nt" else "gradlew")),
+              "--no-daemon", "--no-parallel", "--max-workers=2", "-PcityProviderPreview=true",
+              "-PcityConstruction=true", "-PcityConstructionProof=true", "-PcityGeographicCandidate=true",
+              "-PcityTerrainJar=" + str(jar), "-PcityTerrainSha256=" + expected_sha,
+              "-PfullPackRuntime=true", "-PtransportRuntime=true"]
+    results={}
+    try:
+        for mode in ("cold","warm","reopen"):
+            base=bases["warm" if mode=="warm" else "cold"]
+            stage=output/mode;stage.mkdir()
+            observation={"mode":mode,"status":"failed"};receipt["modes"].append(observation)
+            if mode=="warm":
+                observation["independent_cache_copy"]=copy_verified_cache(bases["cold"]/"tellus/cache",base/"tellus/cache")
+            before=cache_snapshot(base/"tellus/cache")
+            if mode=="cold" and before:
+                raise ValueError("Dataset-cold launch already has cache files")
+            if mode!="cold" and not before:
+                raise ValueError("Warm/reopen launch has no actual native geographic cache")
+            preflight={"available_physical_bytes":available_memory(),"available_disk_bytes":shutil.disk_usage(ROOT).free,
+                       "required_physical_bytes":int(6.5*1024**3),"required_disk_bytes":2*1024**3}
+            observation["preflight"]=preflight
+            if preflight["available_physical_bytes"]<preflight["required_physical_bytes"] or preflight["available_disk_bytes"]<preflight["required_disk_bytes"]:
+                raise RuntimeError("Native trial not launched: required memory/disk preflight failed")
+            command=common+["-PcityPreviewRun="+run_name+("-warm" if mode=="warm" else "-cold")]
+            if mode=="reopen":command+=["-PcityConstructionReopen=true"]
+            command+=[":runCityProviderNative"]
+            observation.update(command=command,cache_before=before)
+            started=time.monotonic()
+            try:
+                observation["process_wall_seconds"]=checked_process(command,stage/"gradle.log",env)
+                result_path=base/("city-construction-reopen-result.json" if mode=="reopen" else "city-construction-native-result.json")
+                verify=[sys.executable,str(ROOT/"tools/verify_city_construction_native.py"),str(result_path),"--world",str(base/"world"),"--source",source]
+                if mode=="reopen":verify+=["--reopen","--original",str(output/"cold/city-construction-native-result.json")]
+                with (stage/"independent-verifier.log").open("w",encoding="utf-8") as log:
+                    subprocess.run(verify,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+                result=json.loads(result_path.read_text(encoding="utf-8"));results[mode]=result
+                observation["startup"]=startup_observation(result)
+                observation["cache_after"]=cache_snapshot(base/"tellus/cache")
+                if mode=="warm":matched_results(results["cold"],result)
+                observation["status"]="passed"
+            finally:
+                observation["stage_wall_seconds"]=time.monotonic()-started
+                for item in base.glob("*result.json"):shutil.copy2(item,stage/item.name)
+                for relative in ("world/level.dat","world/data","logs","crash-reports"):
+                    item=base/relative;target=stage/relative
+                    if item.is_dir():shutil.copytree(item,target)
+                    elif item.is_file():
+                        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(item,target)
+        receipt["matched_fresh_results"]=True
+        receipt["status"]="passed"
+    except BaseException as error:
+        receipt["status"]="failed";receipt["error"]=str(error)
+        raise
+    finally:
+        receipt["files"]={p.relative_to(output).as_posix():digest(p) for p in sorted(output.rglob("*")) if p.is_file()}
+        (output/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--jar", type=Path, required=True)
+    parser.add_argument("--sha256", required=True)
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    run(args.source, args.jar, args.sha256, args.run, args.output)
+
+
+if __name__ == "__main__":
+    main()

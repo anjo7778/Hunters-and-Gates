@@ -6,7 +6,8 @@
   "mixins": [
     "CityGenerationStepTestMixin",
     "NativeTellusRefinementStateAccess",
-    "NativeTellusDeferredTickProbeMixin"
+    "NativeTellusDeferredTickProbeMixin",
+    "CityFacilityPreparationTestMixin"
   ],
   "injectors": {
     "defaultRequire": 1

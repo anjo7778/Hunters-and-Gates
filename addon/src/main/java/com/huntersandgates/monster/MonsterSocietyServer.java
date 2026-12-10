@@ -1,10 +1,13 @@
 package com.huntersandgates.monster;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
+import com.huntersandgates.integration.IntegrationPerformance;
+import com.huntersandgates.integration.IntegrationTickMetrics.Domain;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.evolution.time.LivingTimeServer;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import java.util.Locale;
 import java.util.List;
 import java.util.Comparator;
@@ -36,7 +39,17 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class MonsterSocietyServer {
     private static final Map<MinecraftServer, MonsterSocietySavedData> ACTIVE = new WeakHashMap<>();
     private MonsterSocietyServer() {}
-    private static long day(MinecraftServer server) { return server.overworld().getGameTime() / 24_000L; }
+    private static long day(MinecraftServer server) { return LivingTimeServer.ecologyDay(server).orElse(-1); }
+    /** Real native casualties retain their source date while the calendar needs recovery. */
+    static long outcomeDay(MinecraftServer server, MonsterSocietySavedData saved, UUID incident) {
+        long current = day(server);
+        return current >= 0 ? current : saved.state().disasters().incident(incident)
+                .map(MonsterDisasters.Incident::latestExternalDay).orElse(saved.state().completedDay());
+    }
+    static boolean observeTerritory(MinecraftServer server, MonsterSocietySavedData saved, MonsterSocietyState.Region home) {
+        long current = day(server);
+        return current >= 0 && saved.state().disasters().observeTerritory(home,current);
+    }
     private static long seed(MinecraftServer server) { return server.overworld().getSeed(); }
     private static MonsterSocietySavedData data(MinecraftServer server, boolean create) {
         if (!server.isSameThread()) throw new IllegalStateException("Monster society requires server thread");
@@ -46,14 +59,15 @@ public final class MonsterSocietyServer {
         }
         var storage = server.overworld().getDataStorage();
         var factory = new SavedData.Factory<MonsterSocietySavedData>(
-                () -> new MonsterSocietySavedData(new MonsterSocietyState(seed(server), day(server))), MonsterSocietySavedData::load, null);
+                MonsterSocietySavedData::unreadable, MonsterSocietySavedData::load, null);
         MonsterSocietySavedData result = storage.get(factory, MonsterSocietySavedData.NAME);
         if (result == null) {
-            var path = server.getWorldPath(LevelResource.ROOT).resolve("data").resolve(MonsterSocietySavedData.NAME + ".dat");
-            if (!Files.notExists(path)) {
+            var directory = server.getWorldPath(LevelResource.ROOT).resolve("data");
+            if (SaveCheckpointGuard.mayHaveCheckpoint(directory, MonsterSocietySavedData.NAME)) {
                 result = MonsterSocietySavedData.unreadable();
                 LogUtils.getLogger().error("Hunters & Gates left unreadable monster society data untouched.");
             } else if (create) {
+                if (day(server) < 0) return null;
                 result = new MonsterSocietySavedData(new MonsterSocietyState(seed(server), day(server)));
                 storage.set(MonsterSocietySavedData.NAME, result);
             }
@@ -123,8 +137,9 @@ public final class MonsterSocietyServer {
                 || mob.isRemoved() || mob.level() != level || incident == null || origin == null
                 || !mob.getPersistentData().hasUUID("hs_gate_break_id")
                 || !incident.equals(mob.getPersistentData().getUUID("hs_gate_break_id"))) return;
-        var saved = data(level.getServer(),true); if (!saved.healthy(seed(level.getServer()))) return;
-        var ledger = saved.state().disasters(); long currentDay = day(level.getServer());
+        long currentDay = day(level.getServer()); if (currentDay < 0) return;
+        var saved = data(level.getServer(),true); if (saved == null || !saved.healthy(seed(level.getServer()))) return;
+        var ledger = saved.state().disasters();
         boolean changed = ledger.observeEscape(incident,mob.getUUID(),species(mob),rank,name,
                 new MonsterDisasters.BlockAnchor(origin.getX(),origin.getY(),origin.getZ()),currentDay);
         if (!ledger.incident(incident).map(MonsterDisasters.Incident::detected).orElse(true)) {
@@ -137,7 +152,7 @@ public final class MonsterSocietyServer {
         return tryAdoptEscapeAt(level,mob,incident,day(level.getServer()));
     }
     private static boolean tryAdoptEscapeAt(ServerLevel level, Mob mob, UUID incident, long currentDay) {
-        if (level.dimension() != Level.OVERWORLD || !level.getServer().isSameThread() || !mob.isAlive() || mob.isRemoved()
+        if (currentDay < 0 || level.dimension() != Level.OVERWORLD || !level.getServer().isSameThread() || !mob.isAlive() || mob.isRemoved()
                 || mob.level() != level || level.getEntity(mob.getUUID()) != mob || mob.getTarget() != null
                 || mob.hurtTime > 0 || mob.getHealth() < mob.getMaxHealth() || mob.isPassenger() || mob.isVehicle() || mob.isLeashed()
                 || !mob.getPersistentData().hasUUID("hs_gate_break_id")
@@ -158,18 +173,18 @@ public final class MonsterSocietyServer {
     public static void escapeDied(ServerLevel level, UUID incident, UUID creature) {
         if (!level.getServer().isSameThread()) return;
         var saved = existingData(level.getServer()); if (saved == null) return;
-        var ledger = saved.state().disasters(); long currentDay = day(level.getServer());
+        var ledger = saved.state().disasters(); long currentDay = outcomeDay(level.getServer(),saved,incident);
         boolean changed = ledger.confirmDeath(incident,creature,currentDay);
         if (changed) { ledger.refresh(saved.state(),currentDay); saved.setDirty(); }
     }
     public static void colonyThreatDied(ServerLevel level, UUID incident, UUID creature) {
         if (level.dimension() != Level.OVERWORLD || !level.getServer().isSameThread()) return;
         var saved = existingData(level.getServer()); if (saved == null) return;
-        if (saved.state().disasters().combatLoss(incident,creature,day(level.getServer()))) saved.setDirty();
+        if (saved.state().disasters().combatLoss(incident,creature,outcomeDay(level.getServer(),saved,incident))) saved.setDirty();
     }
     public static void nativeResponse(MinecraftServer server, UUID incident, List<UUID> responders, boolean resolved) {
         var saved = existingData(server); if (saved == null) return;
-        var ledger = saved.state().disasters(); long currentDay = day(server);
+        var ledger = saved.state().disasters(); long currentDay = outcomeDay(server,saved,incident);
         if (ledger.response(incident,responders,resolved && ledger.canResolve(saved.state(),incident),currentDay)) {
             ledger.refresh(saved.state(),currentDay); saved.setDirty();
         }
@@ -268,7 +283,8 @@ public final class MonsterSocietyServer {
             source.sendFailure(Component.literal("Only the integrated world owner in the overworld can found a test colony.")); return 0;
         }
         var server = source.getServer(); var saved = data(server, true);
-        if (!saved.healthy(seed(server))) { source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0; }
+        if (day(server) < 0) { source.sendFailure(Component.literal("The world calendar needs recovery before a colony can be founded.")); return 0; }
+        if (saved == null || !saved.healthy(seed(server))) { source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0; }
         try {
             var colony = saved.state().found(region(player), species, day(server)); saved.setDirty();
             source.sendSuccess(() -> Component.literal("Founded abstract " + species + " colony in " + colony.region() + ". No entities, loot or terrain changes are created."), false); return 1;
@@ -297,15 +313,18 @@ public final class MonsterSocietyServer {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server = event.getServer(); if (server.overworld() == null) return;
-        var saved = data(server, false);
-        MonsterGuardRuntime.tick(server,saved);
-        if (saved != null && saved.healthy(seed(server))) {
-            if (saved.state().advance(day(server),16) != 0) saved.setDirty();
-            if (server.overworld().getGameTime() % 20 == 0) {
-                if (saved.state().disasters().refresh(saved.state(),day(server))) saved.setDirty();
-                MonsterCivilDefense.tick(server,saved.state());
+        IntegrationPerformance.measure(server, Domain.MONSTER_ECOLOGY, () -> {
+            var saved = data(server, false);
+            MonsterGuardRuntime.tick(server,saved);
+            if (saved != null && saved.healthy(seed(server))) {
+                long today = day(server);
+                if (today >= 0 && saved.state().advance(today,16) != 0) saved.setDirty();
+                if (server.overworld().getGameTime() % 20 == 0) {
+                    if (today >= 0 && saved.state().disasters().refresh(saved.state(),today)) saved.setDirty();
+                    MonsterCivilDefense.tick(server,saved.state());
+                }
             }
-        }
+        });
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { MonsterGuardRuntime.stopped(event.getServer()); MonsterCivilDefense.stopped(event.getServer()); ACTIVE.remove(event.getServer()); }
 }

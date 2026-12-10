@@ -1,0 +1,186 @@
+{
+  "source": "4abe4109b78b6211767913ca6279e0b3e59a91c1",
+  "run": "48486031477",
+  "artifacts": [
+    {
+      "id": "16385797242",
+      "name": "huntersgates-city-order-23-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 2650830,
+      "sha256": "0fd906bb1e4e292786b04b6c17a933d70875cfe8cdae862b4c8507af9147f16b"
+    },
+    {
+      "id": "16385499419",
+      "name": "food-food-without-society-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 362843,
+      "sha256": "13cc686ff4eb0d00993d0921dd72d33cda8577bd32e5f84e57305d6d2087c2fa"
+    },
+    {
+      "id": "16385401531",
+      "name": "city-food-enrollment-true-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 12358,
+      "sha256": "bf725a19f5b6146b594a31997fb141e405b587ffccb6dc7bcd0005e0366408ca"
+    },
+    {
+      "id": "16385319219",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-native-modern-failed\\16385319219.zip"
+      ]
+    },
+    {
+      "id": "16385081489",
+      "name": "city-food-save-failures-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 276380,
+      "sha256": "cc88e2cae5dce4c9a3a243a4794e45a285b79997e34dc3560abf230fda22b039"
+    },
+    {
+      "id": "16384707481",
+      "name": "huntersgates-modern-order-29-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 292840,
+      "sha256": "57eb01d193166d2807c80fb4ccc7231a203bb14a0603854ca7d01509ae4b9f63"
+    },
+    {
+      "id": "16384495137",
+      "name": "huntersgates-city-order-3-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 2655718,
+      "sha256": "5e625a23122da398b0d5ffc338da382ed5c055f227320a059f779eeedcc84f2e"
+    },
+    {
+      "id": "16384141781",
+      "name": "food-food-without-society-pilot-requested-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 362580,
+      "sha256": "b6f5570bff282b4c6bcc77046e5cd7017e40664ab6b481db4fed76b0fd29f5f1"
+    },
+    {
+      "id": "16383715227",
+      "name": "currency-preserved-legacy-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 16623,
+      "sha256": "538ed985ca3a1f2b929002ac104fae7b5504f6347b0bb71b57ec886671b60729"
+    },
+    {
+      "id": "16383428606",
+      "name": "city-food-restart-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 3142138,
+      "sha256": "fe968825103f78a68cca183a7193d222e6d6959c2a803a196575e244d0707d98"
+    },
+    {
+      "id": "16382771533",
+      "name": "huntersgates-rendered-cities-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 59667,
+      "sha256": "2ad2c5a8f56a3532d9e55ad4abd10b77625412c3abb997dfacce921623402995"
+    },
+    {
+      "id": "16382360612",
+      "name": "wukong-native-staff-diagnostics",
+      "bytes": 6923066,
+      "sha256": "a256093061fb197bd13375b53ec392afba2f15c891c8b997fdf929b90d170d84"
+    },
+    {
+      "id": "16382066868",
+      "name": "food-no-food-mods-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 361321,
+      "sha256": "32d55c3c44ef4653112e5b89f145009c7d0d6fd83ab3c51b657cd7da7a4b0952"
+    },
+    {
+      "id": "16381666775",
+      "name": "huntersgates-modern-order-24-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 288289,
+      "sha256": "cfa75a00ec105b7f02b987bf8833819d1f6ac6115d6a58232e9a5647aed1478d"
+    },
+    {
+      "id": "16381393807",
+      "name": "city-food-local-pilot-true-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 12843,
+      "sha256": "a053d54dbb491cd7026f06d355ae0a17c77f7b05c25ce5d8b7e3f10b83064e42"
+    },
+    {
+      "id": "16381266110",
+      "name": "legacy-save-migration-Linux-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 1958509,
+      "sha256": "de4fed702a980102a9a43eca1119b7eb1f878321630ce6c6ac112579df74d533"
+    },
+    {
+      "id": "16381140878",
+      "name": "city-food-local-pilot-false-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 11311,
+      "sha256": "dde4287e04e1f5e95972ea2a66f7ab75005ec972555dc68da4f57c7d6fb7ecb6"
+    },
+    {
+      "id": "16380589995",
+      "name": "huntersgates-city-disabled-order-control-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 59754,
+      "sha256": "0c607625544eef39f2fbf35ba2acfed3622722dbc14dd7deb94a52ca62db03a3"
+    },
+    {
+      "id": "16380243223",
+      "name": "currency-lightman-with-society-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 392704,
+      "sha256": "05cae789b1cce2b0c7dae55bd14f1f0a813871d1e580c68af3fb53bf3e6bf1ec"
+    },
+    {
+      "id": "16379869367",
+      "name": "food-rendered-client-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 2351555,
+      "sha256": "d403ba70dd355a601cf3fcffd855faa255f3a1bf97082851e648e445191fa868"
+    },
+    {
+      "id": "16379737196",
+      "name": "huntersgates-npc-locomotion-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 1023120,
+      "sha256": "5212cc17541b36103531ea6e5cede61390d1760c494db85c4cb4c5467fe1f629"
+    },
+    {
+      "id": "16379655136",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-modern-failed-jobs\\16379655136.zip"
+      ]
+    },
+    {
+      "id": "16379337910",
+      "name": "currency-lightman-phase4-services-4abe4109b78b6211767913ca6279e0b3e59a91c1",
+      "bytes": 351199,
+      "sha256": "73388854eb97f8eb1f7747d25fc77c1728432c22190129ba33e1bf9ad3b85202"
+    },
+    {
+      "id": "16377835147",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-first-failed-jobs\\16377835147.zip"
+      ]
+    },
+    {
+      "id": "16377756149",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-modern-failed-jobs\\16377756149.zip"
+      ]
+    },
+    {
+      "id": "16377173810",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-first-failed-jobs\\16377173810.zip"
+      ]
+    },
+    {
+      "id": "16376909035",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-first-failed-jobs\\16376909035.zip"
+      ]
+    },
+    {
+      "id": "16376494586",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-modern-failed-jobs\\16376494586.zip"
+      ]
+    },
+    {
+      "id": "16376009703",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-first-failed-jobs\\16376009703.zip"
+      ]
+    },
+    {
+      "id": "16374748591",
+      "retained_existing": [
+        "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\4abe-completed-components\\16374748591.zip"
+      ]
+    }
+  ]
+}

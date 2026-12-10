@@ -1,0 +1,225 @@
+{
+  "source": "4abe4109b78b6211767913ca6279e0b3e59a91c1",
+  "native_case_count": 1574,
+  "failures": [
+    {
+      "test": "nativeroadbeginrejectsaregisteredhiddenbusbeforeledgermutation",
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-14905159, -60, 10105971) java.lang.reflect.InvocationTargetException"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "existinghouseholdfundsentirehouseandactuallymovesintoit",
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-14905259, -60, 10106433) Construction rejects body repositioning or synthetic arrival on every actual tick: 2.1369245340109755"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "originalengineerautomaticallyreservesbuildsandopensanadditionalshopfromnewsales",
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-14905220, -60, 10106485) The intact six-unit service is fully allocated while another actual supported original-road site remains admissible"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "realnativemeleespendsoneaggressorsimpactonaboundedbreach",
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-14905235, -60, 10106537) The original paid counter scene completes within its own finite source lifetime [tick=346225, fatigue=32, nativeHits=7, breachHits=0]"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "nativerecallpreservesactualinjuryandhistoricalsettlement",
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-14905285, -60, 10106749) Actual native roster has loaded responders to withdraw"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "nativesurvivorsbuildonenestandrealcoredeathallowsonenativeclear",
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-14905246, -60, 10106749) The native responders materialize as their actual registered Hunter entities near the live observer"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "test": "deferredciviliandeparturepreservesroutineandledger",
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-14905285, -60, 10110027) A settled shopping routine at its own workplace uses the existing purchase rather than becoming work again"
+          },
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "native_original_artifact": {
+    "bytes": 81405,
+    "sha256": "131669f59b8de4671f9dc8e28f00e3967e41e4378e403d382fbcf493a97aad0d"
+  },
+  "completed_original_jobs": [
+    {
+      "name": "build-and-test",
+      "conclusion": "failure"
+    },
+    {
+      "name": "currency-economy / rendered-credits",
+      "conclusion": "success"
+    },
+    {
+      "name": "natural-material-compatibility / ordinary-and-native-compatibility",
+      "conclusion": "success"
+    },
+    {
+      "name": "currency-economy / native-credits (lightman-without-society)",
+      "conclusion": "success"
+    },
+    {
+      "name": "currency-economy / native-credits (lightman-phase4-services)",
+      "conclusion": "failure"
+    },
+    {
+      "name": "currency-economy / native-credits (lightman-with-society)",
+      "conclusion": "success"
+    },
+    {
+      "name": "npc-locomotion-smoke / rendered-npc-locomotion",
+      "conclusion": "success"
+    },
+    {
+      "name": "city-smoke / city-disabled-order-control",
+      "conclusion": "success"
+    },
+    {
+      "name": "city-smoke / independent-city-orders (3)",
+      "conclusion": "success"
+    },
+    {
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "conclusion": "success"
+    },
+    {
+      "name": "modern-smoke / rendered-journeys",
+      "conclusion": "failure"
+    },
+    {
+      "name": "client-smoke / rendered-client",
+      "conclusion": "failure"
+    },
+    {
+      "name": "city-smoke / rendered-cities",
+      "conclusion": "failure"
+    },
+    {
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-city-supply-enrollment (pilot=false)",
+      "conclusion": "success"
+    },
+    {
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "conclusion": "failure"
+    },
+    {
+      "name": "modern-smoke / native-modern",
+      "conclusion": "failure"
+    },
+    {
+      "name": "native-staff / native-staff-candidate",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / rendered-food",
+      "conclusion": "success"
+    },
+    {
+      "name": "city-smoke / independent-city-orders (23)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-local-city-supply (pilot=true)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-food (no-food-mods)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-local-city-supply-restart (saved receiver before acknowledgement)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-local-city-supply (pilot=false)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-food (food-without-society-pilot-requested)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-city-supply-enrollment (pilot=true)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-city-food-save-failures (original owner writes)",
+      "conclusion": "success"
+    },
+    {
+      "name": "food-economy / native-food (food-without-society)",
+      "conclusion": "success"
+    },
+    {
+      "name": "currency-economy / legacy-wallet-with-bank",
+      "conclusion": "failure"
+    },
+    {
+      "name": "legacy-save-migration / native-legacy-save (windows-latest, Windows)",
+      "conclusion": "success"
+    },
+    {
+      "name": "legacy-save-migration / native-legacy-save (ubuntu-latest, Linux)",
+      "conclusion": "success"
+    },
+    {
+      "name": "workshop-restart",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "workshop-preflight",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "native-city-smoke",
+      "conclusion": "skipped"
+    }
+  ]
+}

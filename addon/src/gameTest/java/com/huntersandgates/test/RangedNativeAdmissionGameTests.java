@@ -46,6 +46,7 @@ public final class RangedNativeAdmissionGameTests {
             h.assertTrue(!PowerEngine.execute(f.player,forgedShortcut)&&f.player.position().equals(beforePosition)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
                     "A private personal route cannot counterfeit actual native funding/commit or move an actor");
             var evasion=PowerCatalog.get().abilities().get("sans_emergency_shortcut");
+            h.assertTrue(!RangedEvasionEligibility.available(f.player,evasion),"A staged player without original saved custody/readiness cannot receive adopted Beginner evasion eligibility");
             var forgedEvasion=new PowerCatalog.Ability(evasion.id(),evasion.family(),evasion.name(),evasion.summary(),evasion.detail(),evasion.color(),evasion.cost(),evasion.cooldown(),evasion.tier(),List.of(RangedExecutionDefinitions.EVASION),evasion.requiredMastery());
             h.assertTrue(!PowerEngine.execute(f.player,forgedEvasion)&&f.player.position().equals(beforePosition)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
                     "Private evasion geometry cannot counterfeit original learned native payment/source or issue movement");

@@ -63,7 +63,7 @@ public final class RangedEvasionPlanning {
             var mode=candidate.kind()==Kind.STEP?RangedMobilityRoute.Mode.GROUND_STEP:RangedMobilityRoute.Mode.SHORTCUT;
             var route=RangedMobilityRoute.prepare(owner,candidate.destination(),mode,maximum,box->owner.serverLevel().getWorldBorder().isWithinBounds(box)).plan().orElse(null);
             if(route==null)continue;clear=true;
-            var resource=RangedManaPlanner.motion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending()).quote().orElse(null);
+            var resource=RangedManaPlanner.emergencyMotion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending()).quote().orElse(null);
             if(resource==null)continue;
             var prepared=new Prepared(owner,observed,route,resource,candidate.kind());
             if(prepared.currentObservation(owner)&&resource.current(owner,preferences))return new Result(Denial.NONE,Optional.of(prepared));

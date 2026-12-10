@@ -21,10 +21,10 @@ public final class RangedThreatObservation {
         public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.fundedActive()&&body.leaseValid()
                 &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
     }
-    private record Original(AbstractArrow body,Entity shooter,Vec3 position,Vec3 velocity) implements Source {
+    private record Original(AbstractArrow body,Entity shooter,Vec3 position,Vec3 velocity,AABB bounds,boolean noGravity) implements Source {
         public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.isAlive()
                 &&observer.serverLevel().getEntity(body.getUUID())==body&&body.getOwner()==shooter&&position.equals(body.position())&&velocity.equals(body.getDeltaMovement())
-                &&dangerousSource(observer,shooter);}
+                &&bounds.equals(body.getBoundingBox())&&body.isNoGravity()==noGravity&&!body.noPhysics&&!body.isInvisible()&&!body.isInWaterOrBubble()&&dangerousSource(observer,shooter);}
     }
     public static final class Snapshot {
         private final ServerPlayer owner;private final ServerLevel world;private final UUID session;
@@ -65,7 +65,7 @@ public final class RangedThreatObservation {
         var ordered=query.entities().stream().filter(e->e instanceof Projectile).sorted(Comparator.comparingDouble(owner::distanceToSqr)).toList();
         for(var entity:ordered){
             var projectile=(Projectile)entity;var shooter=projectile.getOwner();var motion=projectile.getDeltaMovement();
-            if(projectile.isRemoved()||projectile.isInvisible()||!dangerousSource(owner,shooter))continue;
+            if(projectile.isRemoved()||projectile.isInvisible()||projectile.noPhysics||!dangerousSource(owner,shooter))continue;
             if(!Double.isFinite(motion.lengthSqr()))return deny(Denial.STALE);
             if(motion.lengthSqr()<1e-6)continue;
             var toward=projectile.position().subtract(owner.getEyePosition());
@@ -83,7 +83,7 @@ public final class RangedThreatObservation {
                 if(clipped.obstructed())break;
                 from=to;velocity=velocity.scale(.99).add(0,projectile.isNoGravity()?0:-.05,0);
             }
-            originals.add(new Original(arrow,shooter,projectile.position(),motion));threats.add(new RangedThreatTrajectory(projectile.getUUID(),segments));
+            originals.add(new Original(arrow,shooter,projectile.position(),motion,projectile.getBoundingBox(),projectile.isNoGravity()));threats.add(new RangedThreatTrajectory(projectile.getUUID(),segments));
         }
         for(var entity:query.entities())if(entity instanceof RangedGasterController source){
             boolean observed=false;

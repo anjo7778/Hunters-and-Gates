@@ -42,4 +42,12 @@ final class RangedWorkloadPricingTest {
         assertTrue(RangedJudgmentBudget.quoteWorkload(snapshot,0,1,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());
         assertTrue(RangedJudgmentBudget.quoteWorkload(snapshot,1,Double.NaN,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());
     }
+    @Test void protectedEmergencyBankCanPayRealDefenseButCannotFundOrdinarySpending(){
+        var protectedBank=new RangedJudgmentBudget.Snapshot(100,20,20,1,0,0);
+        assertTrue(RangedJudgmentBudget.quoteWorkload(protectedBank,1,0,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());
+        var defenseBank=new RangedJudgmentBudget.Snapshot(100,20,0,1,0,0);
+        assertEquals(20,RangedJudgmentBudget.quoteWorkload(defenseBank,1,0,1,UncappedProgressionRules.Band.NOMINAL).orElseThrow().nativeManaCost());
+        var noCash=new RangedJudgmentBudget.Snapshot(100,19,0,1,0,1_000_000);
+        assertTrue(RangedJudgmentBudget.quoteWorkload(noCash,1,0,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());
+    }
 }

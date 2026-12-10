@@ -87,6 +87,13 @@ public final class RangedManaPlanner {
             int weight,int emergencyNativePrice,RangedJudgmentBudget.Spending previous){
         return workInternal(owner,choices,ledger,limits,Pool.UTILITY,weight,1,1,emergencyNativePrice,List.of(),previous,UncappedProgressionRules.Band.NOMINAL,true);
     }
+    /** Defense is what the emergency reserve was protected for. It can use
+     * that original native bank, with the same positive representable price;
+     * this read-only quote supplies no debit, cast or movement authority. */
+    public static WorkResult emergencyMotion(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
+            int weight,int emergencyNativePrice,RangedJudgmentBudget.Spending previous){
+        return workInternal(owner,choices,ledger,limits,Pool.UTILITY,weight,1,1,emergencyNativePrice,List.of(),previous,UncappedProgressionRules.Band.NOMINAL,true,true);
+    }
     public static WorkResult work(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
             Pool pool,int weight,double outputFraction,double firingLoad,int emergencyNativePrice,List<RangedManaForecast.Demand> committed,
             RangedJudgmentBudget.Spending previous,UncappedProgressionRules.Band band){
@@ -95,6 +102,11 @@ public final class RangedManaPlanner {
     private static WorkResult workInternal(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
             Pool pool,int weight,double outputFraction,double firingLoad,int emergencyNativePrice,List<RangedManaForecast.Demand> committed,
             RangedJudgmentBudget.Spending previous,UncappedProgressionRules.Band band,boolean fixedMotion){
+        return workInternal(owner,choices,ledger,limits,pool,weight,outputFraction,firingLoad,emergencyNativePrice,committed,previous,band,fixedMotion,false);
+    }
+    private static WorkResult workInternal(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
+            Pool pool,int weight,double outputFraction,double firingLoad,int emergencyNativePrice,List<RangedManaForecast.Demand> committed,
+            RangedJudgmentBudget.Spending previous,UncappedProgressionRules.Band band,boolean fixedMotion,boolean defensive){
         if(owner==null||!owner.server.isSameThread()||choices==null||ledger==null||limits==null||pool==null||band==null
                 ||!ledger.matches(owner.getUUID(),com.huntersandgates.power.PowerCombat.castSession(owner))||HunterMana.isFree(owner)
                 ||emergencyNativePrice<1||weight<1||weight>384||!Double.isFinite(outputFraction)||outputFraction<0||outputFraction>1
@@ -110,7 +122,7 @@ public final class RangedManaPlanner {
         int capacity=switch(pool){case BLASTERS->limits.blasters();case BONES->limits.bones();case UTILITY->weight;};
         int used=switch(pool){case BLASTERS->occupied.blasters();case BONES->occupied.bones();case UTILITY->0;};
         if(used>capacity||weight>capacity-used)return workDenied(Denial.CAPACITY);
-        double reserve=Math.max(choices.reserveMana(),2.0*emergencyNativePrice),protectedNow=reserve+forecast.dueSecond();
+        double reserve=defensive?0:Math.max(choices.reserveMana(),2.0*emergencyNativePrice),protectedNow=reserve+forecast.dueSecond();
         if(!Double.isFinite(protectedNow)||resource.nativeMana()<=protectedNow)return workDenied(Denial.RESERVE);
         double recovered=resource.baseRecoveredLastSecond()+resource.stageRecoveredLastSecond();if(!Double.isFinite(recovered))return workDenied(Denial.BAD_CONTEXT);
         var snapshot=new RangedJudgmentBudget.Snapshot(intelligence,resource.nativeMana(),protectedNow,capacity,used,recovered);

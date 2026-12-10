@@ -10,13 +10,8 @@ import com.huntersandgates.integration.auras.MonarchAuraBridge;
 import com.huntersandgates.integration.auras.SlrAuraPins;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchVessels;
-import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicyServer;
-import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
-import com.huntersandgates.progression.MasteryEvidence;
-import com.huntersandgates.progression.PowerMasteryCatalog;
-import com.huntersandgates.progression.PowerProgression;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.security.MessageDigest;
@@ -322,27 +317,6 @@ public final class MonarchAuraClientProbe {
                 && (!scenario.soulWarden() || JudgmentTrialStore.canRequestNativeJob(player)),
                 "Disclosed synthetic eligibility does not satisfy the original native selection guard"));
         observations.put("synthetic_certificate_setup", true);
-    }
-
-    /** Authored prerequisite history only; this never claims an earned playthrough. */
-    private void prepareSyntheticMaster(ServerPlayer player) {
-        var challenges = PowerMasteryCatalog.challenges(scenario.family());
-        require(!challenges.isEmpty() && PowerProgression.owns(player, scenario.family()),
-                "Actual authored mastery catalog and prepared family owner are required");
-        long tick = 100;
-        for (var challenge : challenges) {
-            if (challenge.unlocks().ordinal() > PowerMastery.MASTER.ordinal()) continue;
-            for (int outcome = 0; outcome < challenge.outcomes(); outcome++) {
-                tick += Math.max(1, challenge.minimumInterval());
-                require(PowerProgression.observe(player, scenario.family(), challenges, new MasteryEvidence(
-                        UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(), challenge.abilities().iterator().next(),
-                        challenge.kinds().iterator().next(), tick, 10, true, false, false, challenge.tactics())),
-                        "Synthetic authored mastery history failed its actual prerequisite owner");
-            }
-        }
-        require(PowerProgression.earned(player, scenario.family()) == PowerMastery.MASTER,
-                "Synthetic prerequisite history must retain the actual Master certificate");
-        observations.put("synthetic_mastery_setup", true);
     }
 
     void claimNative(ServerPlayer player) {

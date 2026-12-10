@@ -106,7 +106,7 @@ public final class SansQualification {
                     ?nativeJobConfigurationWarning(player):"Earn native Job Change eligibility, pending selection and required advancement points with a vacant job.";
             case TRANSCENDENCE -> mayEnterTranscendent(player) ? "" : !transcendentConfigurationWarnings(player).isEmpty()
                     ?String.join(" ",transcendentConfigurationWarnings(player))
-                    :"Requires effective level " + effectiveLevel(player,100) + ", existing Transcendent mastery and all six Master certificates; no job required.";
+                    :"Requires effective level " + effectiveLevel(player,100) + ", existing class advancement research at Transcendent and all six Master certificates.";
             case AUTHORITY -> "Native Sans fragment and Authority attunement integration is unavailable; no substitute entitlement is granted.";
             case ASCENSION -> "Native God-class ascension integration is unavailable; display rank alone cannot authorize it.";
         };

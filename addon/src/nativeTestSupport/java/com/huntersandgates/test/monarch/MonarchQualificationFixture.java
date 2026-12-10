@@ -5,10 +5,8 @@ import com.huntersandgates.monarch.MonarchRoster;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.power.PowerCombat;
-import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.policy.PowerPolicy;
 import com.huntersandgates.policy.PowerPolicyServer;
-import com.huntersandgates.progression.PowerProgression;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -21,7 +19,7 @@ import net.solocraft.util.VesselClaimSavedData;
 
 /**
  * Disposable native-test setup, shared by GameTests and the rendered gallery.
- * Existing fixtures supply earned mastery and native quest history; this class commits the identity
+ * Existing fixtures supply a native class and synthetic native quest history; this class commits the identity
  * only through the real native selector and world claim owner. It is not a progression playthrough.
  * The native capability, entity flags, prior claim and policy are restored; vanilla advancements and
  * recipe-book managers belong to the disposable world and are not claimed as restored by this scope.
@@ -37,9 +35,8 @@ public final class MonarchQualificationFixture {
         String identity = MonarchTechniques.requiredIdentity(abilityId).orElseThrow();
         if (!supports(abilityId)) throw new AssertionError("This player fixture cannot replace an NPC adapter");
         var definition = MonarchRoster.byId(identity).orElseThrow();
-        if (!PowerProgression.owns(player, definition.familyId())
-                || PowerProgression.earned(player, definition.familyId()).ordinal() < PowerMastery.MASTER.ordinal())
-            throw new AssertionError("The existing test fixture must supply earned primary-family Master mastery");
+        if (com.huntersandgates.classes.HunterClassAccess.role(player).isEmpty())
+            throw new AssertionError("The existing fixture must supply an actual native hunter class");
         if (JobChangeQuestManager.activeAttemptId(player) != null)
             throw new AssertionError("Disposable Monarch qualification must never complete or rewrite an active native dungeon attempt");
         var scope = new Scope(player, identity);
@@ -59,6 +56,7 @@ public final class MonarchQualificationFixture {
         private final PowerPolicy policyBefore;
         private final String claimBefore;
         private final boolean noGravityBefore;
+        private final Map<Supplier<net.neoforged.neoforge.attachment.AttachmentType<CompoundTag>>,CompoundTag> classBefore=new java.util.LinkedHashMap<>();
         private final Supplier<net.neoforged.neoforge.attachment.AttachmentType<String>> judgmentAttachment;
         private final boolean judgmentPresent;
         private final String judgmentBefore;
@@ -70,6 +68,9 @@ public final class MonarchQualificationFixture {
             persistentBefore = player.getPersistentData().copy();
             policyBefore = PowerPolicyServer.policy(player.server);
             noGravityBefore = player.isNoGravity();
+            for(var attachment:java.util.List.of(com.huntersandgates.power.PowerProfiles.CLASS_SKILL_ARCHIVE,
+                    com.huntersandgates.power.PowerProfiles.CLASS_ADVANCEMENTS))
+                classBefore.put(attachment,player.hasData(attachment)?player.getData(attachment).copy():null);
             judgmentAttachment = identity.equals("judgment") ? judgmentFixtureAttachment() : null;
             judgmentPresent = judgmentAttachment != null && player.hasData(judgmentAttachment);
             judgmentBefore = judgmentPresent ? player.getData(judgmentAttachment) : null;
@@ -149,6 +150,10 @@ public final class MonarchQualificationFixture {
                 claims().release(player.getUUID());
                 if (claimBefore != null) claims().claimExisting(claimBefore, player.getUUID());
                 state().deserializeNBT(player.registryAccess(), nativeBefore.copy());
+                for(var entry:classBefore.entrySet()){
+                    if(entry.getValue()==null)player.removeData(entry.getKey());
+                    else player.setData(entry.getKey(),entry.getValue().copy());
+                }
                 if (judgmentAttachment != null) {
                     if (judgmentPresent) player.setData(judgmentAttachment, judgmentBefore);
                     else player.removeData(judgmentAttachment);
@@ -166,6 +171,10 @@ public final class MonarchQualificationFixture {
                 if (judgmentAttachment != null && (player.hasData(judgmentAttachment) != judgmentPresent
                         || judgmentPresent && !judgmentBefore.equals(player.getData(judgmentAttachment))))
                     throw new AssertionError("Original Judgment trial attachment was not restored exactly");
+                for(var entry:classBefore.entrySet())
+                    if(player.hasData(entry.getKey())!=(entry.getValue()!=null)
+                            ||entry.getValue()!=null&&!entry.getValue().equals(player.getData(entry.getKey())))
+                        throw new AssertionError("Original class migration/research attachment was not restored exactly");
             } catch (Throwable error) { if (failure == null) failure = error; else failure.addSuppressed(error); }
             try { restorePolicy(); } catch (Throwable error) { if (failure == null) failure = error; else failure.addSuppressed(error); }
             if (failure instanceof Error error) throw error;

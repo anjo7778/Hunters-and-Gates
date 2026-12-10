@@ -177,6 +177,12 @@ public final class HunterClassesGameTests {
         try(var fixture=TestHunters.unawakened(helper)){
             var player=fixture.player;
             helper.assertTrue(HunterClassRegistry.assign(player,HunterClassRegistry.SUPPORT_MAGE),"Native healer class fixture");
+            player.setData(PowerProfiles.FAMILY,"1:healing");
+            var legacy=com.huntersandgates.progression.PowerPortfolioNbt.write(
+                    com.huntersandgates.progression.PowerPortfolio.EMPTY.acquire("healing").progress("healing",
+                            com.huntersandgates.progression.FamilyProgress.BEGINNER.preserveLegacy(
+                                    com.huntersandgates.policy.PowerMastery.MASTER,java.util.Set.of())));
+            player.setData(PowerProfiles.PROGRESSION,legacy.copy());
             PowerProfiles.ensureAwakening(player);
             player.setHealth(Math.max(1,player.getMaxHealth()/2));
             fixture.state().MP=HunterMana.maximum(player);
@@ -191,6 +197,10 @@ public final class HunterClassesGameTests {
             helper.assertTrue(AbilityCooldowns.isOnCooldown(player,HuntersGates.ID,ability.id()),"Native cooldown is committed");
             HunterAbilityRegistry.cast(player,ability.name());
             helper.assertTrue(NativeHunterAccess.mana(player)==paid,"An immediate repeat cannot debit mana again");
+            helper.assertTrue(legacy.equals(player.getData(PowerProfiles.PROGRESSION))
+                            &&"1:healing".equals(player.getData(PowerProfiles.FAMILY))
+                            &&com.huntersandgates.progression.PowerProgression.get(player).isEmpty(),
+                    "Useful ordinary class casts keep old family mastery archived instead of resuming a second progression layer");
         }
         helper.succeed();
     }
@@ -201,6 +211,8 @@ public final class HunterClassesGameTests {
             var ability=PowerCatalog.get().abilities().get("bone_barrage");
             original.player.setData(PowerProfiles.FAMILY,"1:future_family");
             var legacy=new CompoundTag();legacy.putInt("future_schema",101);
+            var futureSlots=new net.minecraft.nbt.ListTag();futureSlots.add(net.minecraft.nbt.IntTag.valueOf(2));futureSlots.add(net.minecraft.nbt.IntTag.valueOf(7));
+            legacy.put("future_slots",futureSlots);
             original.player.setData(PowerProfiles.PROGRESSION,legacy.copy());
             NativeHunterAccess.learn(original.player,ability.name());
             NativeHunterAccess.equip(original.player,ability.name(),2);

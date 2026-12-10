@@ -25,10 +25,10 @@ public final class PowerProfiles {
                     .serialize(Codec.STRING).copyOnDeath().build());
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> PROGRESSION=ATTACHMENTS.register(
             "family_progression",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
-                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> MONARCH_ROUTES=ATTACHMENTS.register(
             "monarch_routes",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
-                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> CLASS_SKILL_ARCHIVE=ATTACHMENTS.register(
             "retired_class_skills",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
                 .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());

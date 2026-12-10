@@ -15,7 +15,7 @@ def sha(path):
 def require(ok,message):
     if not ok:raise RuntimeError(message)
 def owned(root,relative):
-    name=Path(relative);p=(root/name).resolve()
+    root=root.resolve();name=Path(relative);p=(root/name).resolve()
     require(not name.is_absolute() and p.is_relative_to(root),'Path escaped its original owner: '+str(relative));return p
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--phase',required=True,choices=['checkpoint','published','resume','verify']);parser.add_argument('--case',type=Path,required=True);parser.add_argument('--prepared',type=Path);parser.add_argument('--java',type=Path)

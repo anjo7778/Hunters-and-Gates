@@ -1685,7 +1685,8 @@ tasks.register('prepareMunicipalConduitRestartEnvironment') {
                        file('../tools/run_repair_restart.py'), file('../tools/verify_repair_restart.py'),
                        file('../tests/test_repair_restart_evidence.py'),
                        file('../tools/run_confirmed_cargo_restart.py'), file('../tools/verify_confirmed_cargo_restart.py'),
-                       file('../tests/test_confirmed_cargo_restart_evidence.py')])
+                       file('../tests/test_confirmed_cargo_restart_evidence.py'),
+                       file('../tools/run_citylife_casualty_restart_ci.py'), file('../tests/test_citylife_casualty_restart_host.py')])
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
             output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }

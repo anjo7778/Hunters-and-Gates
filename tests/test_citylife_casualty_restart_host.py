@@ -47,6 +47,14 @@ class CasualtyRestartHostRefusalTests(unittest.TestCase):
         prior={"status":"checkpoint_saved","native_stop_returned":True,
             "actual_full_work_native_death_pending":True,"witness_sha256":host.sha(self.case/"road-work-checkpoint.nbt"),"owner_sha256":{}}
         prior.update(changes);(self.case/"municipal-road-casualty-checkpoint.json").write_text(json.dumps(prior))
+    def test_original_owner_is_resolved_before_child_boundary_checks(self):
+        # Models the same canonical owner boundary without creating a junction
+        # or changing permissions. A deployed runtime root may itself be an
+        # intentional cache junction; its child must stay in that resolved root.
+        alias=self.build/".."/"build"
+        self.assertEqual(self.observer.resolve(),host.owned(alias,"classes/NativeSocietyRoadCasualtyRestartGameTests.class"))
+        with self.assertRaisesRegex(RuntimeError,"Path escaped"):
+            host.owned(alias,"../outside")
     def test_owner_paths_cannot_escape(self):
         for name in ("../outside",str(self.root.parent/"outside")):
             with self.assertRaisesRegex(RuntimeError,"Path escaped"):host.owned(self.root,name)

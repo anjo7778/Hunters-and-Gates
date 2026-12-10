@@ -10,5 +10,12 @@
   },
   ".github/workflows/phase6-workshop-restart.yml": {
     "native-process-restart": "9d09e64aa816b0f87abd0af4e40cc82fc52b5e3f5cc047de7cd626deed01246d"
+  },
+  ".github/workflows/slr-gameplay-compatibility.yml": {
+    "native": "82dd7f30e2d2ec277c63a5da437b5d36a803b258218f1770a0059f32c0c633b0",
+    "monarch_aura": "37aab27e18f6636d67fd3836a57eb47a20f8a46cd2a7da8cd20111fe95d3eca2",
+    "routing": "5772206a5603925b17e0e4e9ee5ae9e1c330777efcd772a5642ab0821a387181",
+    "rendered": "b2819fd68929e8b05515397f6e32ff5754b2c194cbf80d2f9b6cc93ab133f963",
+    "integration-slr-acceptance": "1fae01587a28716326e3b7e59c405d2dc60823296e0eea264703bd9bc92c93de"
   }
 }

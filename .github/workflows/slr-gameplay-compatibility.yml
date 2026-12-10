@@ -8,13 +8,19 @@ on:
   pull_request:
     branches: [main, integration/system-stability-unified-slr-20261207]
   workflow_dispatch:
+    inputs:
+      qualify_progression:
+        description: 'Run all original optional-provider checks for the isolated shared progression source.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   native:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
     strategy:
       fail-fast: false
       matrix:
@@ -182,7 +188,7 @@ jobs:
           if-no-files-found: warn
 
   monarch_aura:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
     strategy:
       fail-fast: false
       matrix:
@@ -255,7 +261,7 @@ jobs:
           if-no-files-found: warn
 
   routing:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
     strategy:
       fail-fast: false
       matrix:
@@ -313,7 +319,7 @@ jobs:
           if-no-files-found: warn
 
   rendered:
-    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ (github.ref == 'refs/heads/checkpoint/slr-gameplay-compatibility-20261206' || github.ref == 'refs/heads/integration/system-stability-routing-bridges-20261207') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'integration/system-stability-unified-slr-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request' && github.base_ref == 'integration/system-stability-unified-slr-20261207' && github.head_ref == 'fix/routing-bridges-completion-20261207' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
     strategy:
       fail-fast: false
       matrix:
@@ -440,5 +446,37 @@ jobs:
         with:
           name: integration-slr-acceptance-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/hg-slr/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+  progression-slr-acceptance:
+    needs: [native, monarch_aura, routing, rendered]
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' && inputs.qualify_progression) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Require every original optional-provider leaf at the exact progression source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INTEGRATION_NEEDS: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/hg-progression-slr"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/hg-progression-slr/jobs.json"
+          python tools/verify_progression_qualification.py --scope slr --jobs "$RUNNER_TEMP/hg-progression-slr/jobs.json" --output "$RUNNER_TEMP/hg-progression-slr/receipt.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: progression-slr-full-qualification-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hg-progression-slr/receipt.json
           if-no-files-found: error
           retention-days: 7

@@ -29,3 +29,11 @@ or permission to change production saves or activate the managed pack.
 The ordinary compatibility workflow and any separately required compatibility
 profiles remain additional gates. The Sans redesign stays isolated until the
 shared foundation passes its required native and rendered acceptance.
+
+The optional-provider suite also requires an explicit development dispatch:
+run `slr-gameplay-compatibility.yml` with `qualify_progression=true` on the same
+exact source. Its final `progression-slr-acceptance` gate requires all four
+original parent groups, all 11 original leaves and all 77 critical steps in
+one attempt. This includes each original baseline/candidate native comparison,
+Aura claim/rejoin, System routing and baseline/Auras/HunterLife/both rendered
+profile. The original integration PR qualification remains separate and intact.

@@ -314,12 +314,15 @@ SLR_REQUIRED = {
     ),
 }
 SCOPES = {
+    "progression-slr": ("SLR gameplay compatibility", "shared-progression-slr-full-workflow-only",
+                        SLR_REQUIRED_GROUPS, SLR_REQUIRED,
+                        {"integration-slr-acceptance", "progression-slr-acceptance"}),
     "progression": ("Hunter powers addon", "shared-progression-full-workflow-only",
                     REQUIRED_GROUPS, REQUIRED, NON_TEST_JOBS | {"progression-acceptance"}),
     "powers": ("Hunter powers addon", "integration-powers-workflow-only",
                REQUIRED_GROUPS, REQUIRED, NON_TEST_JOBS),
     "slr": ("SLR gameplay compatibility", "integration-slr-workflow-only",
-            SLR_REQUIRED_GROUPS, SLR_REQUIRED, {"integration-slr-acceptance"}),
+            SLR_REQUIRED_GROUPS, SLR_REQUIRED, {"integration-slr-acceptance", "progression-slr-acceptance"}),
     "compatibility": ("Minecraft 1.21.1 NeoForge compatibility",
                       "integration-compatibility-workflow-only",
                       {"compatibility"}, COMPATIBILITY_REQUIRED,

@@ -23,10 +23,10 @@ def read_json(path,maximum):
     if len(data)>maximum:raise ValueError("Qualification JSON exceeds its bound")
     return json.loads(data.decode('utf-8'))
 
-def checkout_identity(repo,env,event):
+def checkout_identity(repo,env,event,workflow="Hunter powers addon"):
     if env.get('GITHUB_EVENT_NAME')!='workflow_dispatch':
         raise ValueError('Progression qualification requires explicit workflow dispatch')
-    if env.get('GITHUB_WORKFLOW')!='Hunter powers addon':
+    if env.get('GITHUB_WORKFLOW')!=workflow:
         raise ValueError('Unexpected progression qualification workflow')
     if env.get('GITHUB_REPOSITORY')!=REPOSITORY or event.get('repository',{}).get('full_name')!=REPOSITORY:
         raise ValueError('Unexpected progression qualification repository')
@@ -46,20 +46,22 @@ def checkout_identity(repo,env,event):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scope',choices=['powers','slr'],default='powers')
     parser.add_argument('--jobs',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
-    report={'schema':1,'scope':SCOPES['progression'][1],'status':'blocked','errors':[]}
+    scope='progression-slr' if args.scope=='slr' else 'progression'
+    report={'schema':1,'scope':SCOPES[scope][1],'status':'blocked','errors':[]}
     try:
         repo=Path(__file__).resolve().parents[1]
         event=read_json(os.environ['GITHUB_EVENT_PATH'],2*1024*1024)
-        report.update(checkout_identity(repo,os.environ,event))
+        report.update(checkout_identity(repo,os.environ,event,SCOPES[scope][0]))
         report['run_id']=int(os.environ['GITHUB_RUN_ID']);report['attempt']=int(os.environ['GITHUB_RUN_ATTEMPT'])
         if report['run_id']<1 or report['attempt']<1:raise ValueError('Actual workflow run and attempt required')
         report['errors']=tree_errors(repo,report['checkout'])+validate_jobs(
             read_json(args.jobs,16*1024*1024),json.loads(os.environ['INTEGRATION_NEEDS']),
-            report['head'],report['run_id'],report['attempt'],scope='progression')
-        report['required_jobs']=sorted(SCOPES['progression'][3])
+            report['head'],report['run_id'],report['attempt'],scope=scope)
+        report['required_jobs']=sorted(SCOPES[scope][3])
         if not report['errors']:report['status']='passed'
     except (OSError,ValueError,TypeError,KeyError,AttributeError,subprocess.SubprocessError) as failure:
         report['errors'].append(str(failure))

@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [unit, native, journey]
+        mode: [unit, native, journey, journey-advanced]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -36,8 +36,10 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Exercise Sans player components and require original reports
         run: |
-          if [ '${{ matrix.mode }}' = 'journey' ]; then
-            timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}'
+          if [[ '${{ matrix.mode }}' == journey* ]]; then
+            development=beginner
+            if [ '${{ matrix.mode }}' = 'journey-advanced' ]; then development=advanced; fi
+            timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development "$development"
           else
             timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_component_checks.py '${{ matrix.mode }}'
             if [ '${{ matrix.mode }}' = 'unit' ]; then
@@ -53,8 +55,10 @@ jobs:
           name: sans-ranged-${{ matrix.mode }}-${{ github.sha }}
           path: |
             addon/build/sans-ranged-evidence/
-            addon/build/sans-ranged-journey/
+            addon/build/sans-ranged-journey*/
             addon/build/sans-ranged-prepared/
+            addon/build/resources/main/
+            addon/build/resources/gameTest*/
             addon/build/classes/java/main/
             addon/build/classes/java/gameTest*/
             addon/build/test-results/test/

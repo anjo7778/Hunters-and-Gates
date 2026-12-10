@@ -185,3 +185,39 @@ their genuine native/visual qualification. Existing conservative work guards
 remain unchanged; work-budget denial retires uncertain primitives rather than
 deferring a wall-crossing path. Other required mechanics and all earned trials
 remain unfinished; no complete redesign, merge, release or activation is claimed.
+
+
+All three b8f33ab Sans CI jobs passed:158 JVM tests/49 suites,31 native
+components and the actual three-process paid Gaster/Bone custody journey.
+The actual adopted Bone cast spent104 MP, caused44.128906 actual HP loss,
+first hit after18 native ticks, rejected replay and released its original source
+and capacity. Original ZIPs/logs/world/classes remain retained. This is finite
+white Bone component proof; colored contact/prison/render/full combat acceptance
+are still required. The independent0a2ad preparation review matched3514 exact
+Git source blobs and all4320 archived classes. Its1610 compiled resources were
+not in the original ZIP; future Sans CI artifacts now include native resources.
+
+Soul gravity now prepares deliberate Well/Crush/Repulsion/Grip from original
+observed bodies, actual native soul/strength, mass, resistance and common paid
+mana/reserve rules. One current native paid source, not another resource owner,
+uses the same64-source envelope without pretending to occupy blaster/bone
+points. Ordinary zero-point construct admission remains denied. Motion is an
+additional finite collision-checked native impulse; no target teleport, AI flag,
+gravity flag, invulnerability or external velocity reset is introduced. Native
+shared control history admits each original body once and shortens/rejects
+resisted effects. Another source/control, lost LOS/body or native immunity ends
+that source's influence. Only real observed movement reports useful control.
+Crush damage additionally requires an actual paid lift/descent and native ground
+support before the original attributed damage path can attempt one hit.
+
+The original beginner three-process journey is retained. A separate advanced
+three-process CI variant seeds an explicitly controlled level50/advanced native
+fixture only into a fresh absent player file, preserving that body/history/items
+through adoption/reopen/death. It is NOT earned mastery or a trial/Job claim.
+Its added gravity assertions require a real native input/debit, readable charge,
+actual original-body displacement, unchanged AI/gravity flags, replay rejection
+and original source/control/capacity cleanup. Four new pure force/capacity
+controls are prepared;23 synthetic evidence controls and the focused API compile
+passed. Exact-source native execution, all action variants and rendered behavior
+still need CI/native/visual qualification. Existing reserve/deadline/work guards
+and original beginner acceptance are unchanged. Full Sans remains unfinished.

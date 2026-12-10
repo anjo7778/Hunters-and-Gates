@@ -14,7 +14,16 @@ public final class RangedExecutionDefinitions {
     public static final PowerCatalog.Step BONES=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_bones"),"damage",new JsonPrimitive(6),"range",new JsonPrimitive(128),
             "node_count",new JsonPrimitive(64),"primitive_limit",new JsonPrimitive(384),"duration_ticks",new JsonPrimitive(1024)));
+    public static final PowerCatalog.Step GRAVITY=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_gravity"),"damage",new JsonPrimitive(6),"range",new JsonPrimitive(64),
+            "node_count",new JsonPrimitive(16),"duration_ticks",new JsonPrimitive(224)));
     private RangedExecutionDefinitions(){}
+    static PowerCatalog.Ability gravity(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.SOUL_GRAVITY)
+            throw new IllegalArgumentException("Original registered gravity alias required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(GRAVITY),original.requiredMastery());
+    }
     static PowerCatalog.Ability bones(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
                 ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.BONE_DOMINION)

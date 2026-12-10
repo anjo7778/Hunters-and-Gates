@@ -21,6 +21,7 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(RangedBoneRegistration.TYPE.get(),RangedBoneRenderer::new);
         event.registerEntityRenderer(RangedBoneRegistration.CORE.get(),Core::new);
+        event.registerEntityRenderer(RangedGravityRegistration.TYPE.get(),GravityAnchor::new);
     }
     @Override public void render(RangedBoneController source,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!source.renderAdmitted())return;
@@ -48,6 +49,12 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
                 b.add(x).add(y),b.subtract(x).add(y),b.subtract(x).subtract(y),b.add(x).subtract(y)};
         int[][] faces={{0,1,5,4},{1,2,6,5},{2,3,7,6},{3,0,4,7},{3,2,1,0},{4,5,6,7}};
         for(var face:faces)for(int i:face)out.addVertex(p,(float)v[i].x,(float)v[i].y,(float)v[i].z).setColor(color);
+    }
+    /** The anchor is invisible; actual paid sigil/tether effects are rendered
+     * by the original effect renderer. It is never an extra attacking entity. */
+    private static final class GravityAnchor extends EntityRenderer<RangedGravityController> {
+        GravityAnchor(EntityRendererProvider.Context context){super(context);}
+        @Override public ResourceLocation getTextureLocation(RangedGravityController source){return TextureAtlas.LOCATION_BLOCKS;}
     }
     private static final class Core extends EntityRenderer<RangedPrisonCore> {
         Core(EntityRendererProvider.Context context){super(context);}

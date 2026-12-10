@@ -12,7 +12,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         temporary=Path.cwd()/'work';temporary.mkdir(exist_ok=True)
         self.temp=tempfile.TemporaryDirectory(dir=temporary);self.addCleanup(self.temp.cleanup);self.output=Path(self.temp.name).resolve()
         self.owner='ce45d197-8531-4895-92ef-8155d541464b';self.source='a'*40
-        self.host={'status':'passed','source':self.source,'run':'a9681f73-1270-41e5-a4c6-af49234bf2da','processes':[]};self.rows={}
+        self.host={'status':'passed','source':self.source,'run':'a9681f73-1270-41e5-a4c6-af49234bf2da','processes':[],'development':'beginner'};self.rows={}
         original=b'synthetic historical archive';archive=hashlib.sha256(original).hexdigest()
         path=self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat');path.parent.mkdir(parents=True);path.write_bytes(original)
         for i,stage in enumerate(gate.STAGES):
@@ -25,7 +25,10 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'controls_session':str(__import__('uuid').UUID(int=i+1)),
                  'bone_preparation_only':True,'bone_preparation_native_price':10,'bone_preparation_points':4,
                  'bone_paid_native_mana':12,'bone_paid_native_debit':12,'bone_paid_damage_facts':1,'bone_actual_health_lost':6,
-                 'bone_earliest_damage_after_native_ticks':18,'bone_source_expired_and_capacity_released':True,'bone_input_replay_rejected':True}
+                 'bone_earliest_damage_after_native_ticks':18,'bone_source_expired_and_capacity_released':True,'bone_input_replay_rejected':True,
+                 'development':'beginner','controlled_mastery_fixture':False,
+                 'gravity_paid_native_mana':20,'gravity_paid_native_debit':20,'gravity_actual_body_displacement':1.2,'gravity_first_motion_after_native_ticks':7,
+                 'gravity_source_and_control_released':True,'gravity_input_replay_rejected':True,'gravity_original_ai_and_flags_preserved':True}
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -54,6 +57,15 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_bone_debit_must_match_its_actual_native_receipt(self):self.rows['reopened']['bone_paid_native_debit']=13;self.rejected()
     def test_bone_geometry_alone_is_not_actual_native_damage(self):self.rows['adopted']['bone_paid_damage_facts']=0;self.rejected()
     def test_bone_source_must_release_capacity_and_reject_replay(self):self.rows['adopted']['bone_input_replay_rejected']=False;self.rejected()
+    def advanced(self):
+        self.host['development']='advanced'
+        for row in self.rows.values():row.update(development='advanced',controlled_mastery_fixture=True)
+    def test_advanced_synthetic_control_does_not_claim_earned_mastery(self):
+        self.advanced();self.save();self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)
+    def test_gravity_velocity_without_actual_native_displacement_cannot_pass(self):self.advanced();self.rows['adopted']['gravity_actual_body_displacement']=0;self.rejected()
+    def test_gravity_payment_must_match_actual_native_debit(self):self.advanced();self.rows['adopted']['gravity_paid_native_debit']=19;self.rejected()
+    def test_gravity_cannot_change_original_ai_or_native_gravity_flags(self):self.advanced();self.rows['reopened']['gravity_original_ai_and_flags_preserved']=False;self.rejected()
+    def test_development_fixture_cannot_change_after_reopen(self):self.rows['reopened']['controlled_mastery_fixture']=True;self.rejected()
     def test_native_learned_history_cannot_change(self):self.rows['reopened']['learned']='substituted-native-skill';self.rejected()
     def test_changed_native_player_file_cannot_pass(self):
         (self.output/'player-files/reopened'/(self.owner+'.dat')).write_bytes(b'changed');self.rejected()

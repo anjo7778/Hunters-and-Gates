@@ -104,15 +104,21 @@ def verify_results(output,host):
                     'Actual native Bone payment, charge, damage, exact cleanup and replay rejection are required')
             if archive is None:archive=row['archive_sha256']
             require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
+        require(row['development']==host['development'] and row.get('controlled_mastery_fixture') is (host['development']=='advanced'),'Development fixture must be explicit and consistent across actual JVMs')
+        if stage!='seed' and host['development']=='advanced':
+            require(row['gravity_paid_native_mana']>0 and row['gravity_paid_native_debit']==row['gravity_paid_native_mana'] and row['gravity_actual_body_displacement']>.1
+                    and row['gravity_first_motion_after_native_ticks']>=6 and row.get('gravity_source_and_control_released') is True
+                    and row.get('gravity_input_replay_rejected') is True and row.get('gravity_original_ai_and_flags_preserved') is True,
+                    'Actual paid gravity must move the original native body after charge, preserve flags, reject replay and release its original source/control')
         if stage=='reopened':require(row['replacement_ready_tick']>row['initial_ready_tick'],'Actual native death/new-body custody proof required')
     require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==archive,'Original historical archive bytes must match native saved proof')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);args=parser.parse_args()
-    exact_source(args.source);output=ROOT/'addon/build/sans-ranged-journey';output.mkdir(parents=True,exist_ok=False)
-    host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[]};failure=None
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');args=parser.parse_args()
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development};failure=None
     try:
         reserve(output)
         gradle=['./gradlew' if os.name!='nt' else 'gradlew.bat','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',':prepareSansRangedJourneyEnvironment']
@@ -134,7 +140,7 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     '-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
             began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)

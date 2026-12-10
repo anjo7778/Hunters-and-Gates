@@ -83,9 +83,13 @@ public final class RangedCapacityLedger {
     public Optional<Reservation> resize(UUID plan,Lease previous,int blasters,int bones,Limits limits,long now){
         return previous==null?Optional.empty():prepare(plan,previous.source,previous,blasters,bones,limits,now);
     }
-    private Optional<Reservation> prepare(UUID id,UUID source,Lease previous,int blasters,int bones,Limits limits,long now){
+    /** Non-construct utility still occupies one source in the same64-source
+     * envelope. Zero points cannot enter through ordinary construct reserve. */
+    public Optional<Reservation> reserveUtility(UUID plan,UUID source,Limits limits,long now){return prepare(plan,source,null,0,0,limits,now,true);}
+    private Optional<Reservation> prepare(UUID id,UUID source,Lease previous,int blasters,int bones,Limits limits,long now){return prepare(id,source,previous,blasters,bones,limits,now,false);}
+    private Optional<Reservation> prepare(UUID id,UUID source,Lease previous,int blasters,int bones,Limits limits,long now,boolean utility){
         Objects.requireNonNull(limits);identity(id);identity(source);time(now);
-        if(closed||pending.containsKey(id)||blasters<0||bones<0||blasters>72||bones>384||blasters+bones==0)return Optional.empty();
+        if(closed||pending.containsKey(id)||blasters<0||bones<0||blasters>72||bones>384||blasters+bones==0&&!utility)return Optional.empty();
         if(previous==null){
             if(active.containsKey(source)||pending.values().stream().anyMatch(r->r.source.equals(source)))return Optional.empty();
         }else if(previous.owner!=this||!previous.active()||active.get(source)!=previous||previous.revision==Long.MAX_VALUE

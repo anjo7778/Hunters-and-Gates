@@ -25,6 +25,7 @@ public final class RangedNativeAdmission {
         private final RangedGasterPlanning.Prepared plan;
         private final RangedGasterEmissionProgram.Program program;
         private final RangedBonePlanning.Prepared bones;
+        private final RangedGravityPlanning.Prepared gravity;
         private final RangedCapacityLedger.Occupied before;
         private RangedCapacityLedger.Occupied reserved;
         private RangedCapacityLedger.Reservation reservation;
@@ -37,9 +38,14 @@ public final class RangedNativeAdmission {
         }
         private Prepared(ServerPlayer owner,PowerCatalog.Ability original,RangedCombatRuntime runtime,RangedPreferences choices,
                 RangedDevelopmentLimits development,RangedGasterPlanning.Prepared plan,RangedBonePlanning.Prepared bones){
-            if((plan==null)==(bones==null))throw new IllegalArgumentException("Exactly one native action plan required");
+            this(owner,original,runtime,choices,development,plan,bones,null);
+        }
+        private Prepared(ServerPlayer owner,PowerCatalog.Ability original,RangedCombatRuntime runtime,RangedPreferences choices,
+                RangedDevelopmentLimits development,RangedGasterPlanning.Prepared plan,RangedBonePlanning.Prepared bones,RangedGravityPlanning.Prepared gravity){
+            if((plan==null?0:1)+(bones==null?0:1)+(gravity==null?0:1)!=1)throw new IllegalArgumentException("Exactly one native action plan required");
+            this.gravity=gravity;
             this.owner=owner;this.original=original;this.runtime=runtime;this.choices=choices;this.development=development;this.plan=plan;this.bones=bones;
-            definition=plan!=null?RangedExecutionDefinitions.gaster(original):RangedExecutionDefinitions.bones(original);
+            definition=plan!=null?RangedExecutionDefinitions.gaster(original):bones!=null?RangedExecutionDefinitions.bones(original):RangedExecutionDefinitions.gravity(original);
             program=plan==null?null:RangedGasterEmissionProgram.prepare(plan);before=runtime.capacity().occupied();
         }
         public ServerPlayer owner(){return owner;}
@@ -48,12 +54,14 @@ public final class RangedNativeAdmission {
         public RangedGasterPlanning.Prepared gaster(){if(plan==null)throw new IllegalStateException("Not Gaster");return plan;}
         public RangedBonePlanning.Prepared bones(){if(bones==null)throw new IllegalStateException("Not Bone Dominion");return bones;}
         public boolean boneAction(){return bones!=null;}
+        public boolean gravityAction(){return gravity!=null;}
+        public RangedGravityPlanning.Prepared gravity(){if(gravity==null)throw new IllegalStateException("Not soul gravity");return gravity;}
         public RangedGasterEmissionProgram.Program program(){if(program==null)throw new IllegalStateException("Not Gaster");return program;}
         public RangedCombatRuntime runtime(){return runtime;}
-        public int nativePrice(){return bones==null?program.nativeEntryPrice():bones.program().nativeEntryPrice();}
+        public int nativePrice(){return gravity!=null?gravity.program().nativeEntryPrice():bones==null?program.nativeEntryPrice():bones.program().nativeEntryPrice();}
         public int nativeCooldown(){return PowerCatalog.get().abilities().get(RangedLegacyRoutes.route(original.id()).orElseThrow().destination().canonicalRoot).cooldown();}
-        private boolean observationCurrent(){return bones==null?plan.geometry().currentObservation(owner):bones.currentObservation(owner);}
-        private boolean resourcesCurrent(){return bones==null?plan.resource().current(owner,choices):bones.resource().current(owner,choices);}
+        private boolean observationCurrent(){return gravity!=null?gravity.currentObservation(owner):bones==null?plan.geometry().currentObservation(owner):bones.currentObservation(owner);}
+        private boolean resourcesCurrent(){return gravity!=null?gravity.resource().current(owner,choices):bones==null?plan.resource().current(owner,choices):bones.resource().current(owner,choices);}
         private RangedCapacityLedger.Limits limits(){return new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints);}
         public boolean retained(){
             return !closed&&runtime.live()&&RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans")).ordinal()>=development.ordinal();
@@ -67,7 +75,8 @@ public final class RangedNativeAdmission {
         }
         public boolean reserve(UUID nativeInvocation,UUID actualSource){
             if(source!=null||actualSource==null||nativeInvocation==null||!beforePayment())return false;
-            reservation=runtime.capacity().reserve(nativeInvocation,actualSource,bones==null?plan.geometry().weightedPoints():0,bones==null?0:bones.program().weightedPoints(),limits(),owner.server.getTickCount()).orElse(null);
+            reservation=gravity!=null?runtime.capacity().reserveUtility(nativeInvocation,actualSource,limits(),owner.server.getTickCount()).orElse(null)
+                    :runtime.capacity().reserve(nativeInvocation,actualSource,bones==null?plan.geometry().weightedPoints():0,bones==null?0:bones.program().weightedPoints(),limits(),owner.server.getTickCount()).orElse(null);
             if(reservation==null)return false;source=actualSource;reserved=runtime.capacity().occupied();return true;
         }
         /** Called only by the original funding owner after an exact native debit.
@@ -86,7 +95,8 @@ public final class RangedNativeAdmission {
             return beforePayment();
         }
         public double totalNativeDamage(){
-            double total=bones==null?0:bones.program().totalNativeDamage();if(bones==null)for(var shot:program.shots())total+=program.nativeDamage(shot);
+            double total=gravity!=null?gravity.program().totalNativeDamage():bones==null?0:bones.program().totalNativeDamage();
+            if(gravity==null&&bones==null)for(var shot:program.shots())total+=program.nativeDamage(shot);
             if(!Double.isFinite(total)||total<=0)throw new IllegalStateException("Invalid committed ranged exposure budget");return total;
         }
         public void close(){
@@ -95,7 +105,7 @@ public final class RangedNativeAdmission {
         }
         public void committed(NativeCastCommits.Receipt receipt){
             if(receipt.actorId().equals(owner.getUUID())&&receipt.ability()==original&&receipt.paidAmount()==nativePrice())
-                {RangedNativeCooldownMigration.preserveCommittedAlias(owner,receipt);runtime.spending(bones==null?plan.resource().spending():bones.resource().spending());
+                {RangedNativeCooldownMigration.preserveCommittedAlias(owner,receipt);runtime.spending(gravity!=null?gravity.resource().spending():bones==null?plan.resource().spending():bones.resource().spending());
                  if(bones!=null)runtime.boneCommitted(bones.program().pattern());}
             else throw new IllegalStateException("Native ranged commit does not match its exact prepared alias/output");
         }
@@ -109,7 +119,7 @@ public final class RangedNativeAdmission {
         if(route==null||!route.destination().castRequest())return deny(Denial.ARCHIVED,"This legacy skill is archived or passive.");
         var runtime=RangedCombatRuntime.current(owner).orElse(null);
         if(runtime==null)return deny(Denial.MIGRATION,RangedPlayerSessions.pendingReason(owner));
-        if(route.destination()!=RangedLegacyRoutes.Destination.GASTER_DOMINION&&route.destination()!=RangedLegacyRoutes.Destination.BONE_DOMINION)
+        if(route.destination()!=RangedLegacyRoutes.Destination.GASTER_DOMINION&&route.destination()!=RangedLegacyRoutes.Destination.BONE_DOMINION&&route.destination()!=RangedLegacyRoutes.Destination.SOUL_GRAVITY)
             return deny(Denial.UNAVAILABLE,"This ranged action is not available yet.");
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
         if(choices==null)return deny(Denial.SETTINGS,"Original Sans settings are unavailable and have been preserved.");
@@ -121,6 +131,15 @@ public final class RangedNativeAdmission {
             var development=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans"));
             // Authority stages will be supplied by the separate genuinely earned
             // trial owner; legacy Transcendent labels never grant them here.
+            if(route.destination()==RangedLegacyRoutes.Destination.SOUL_GRAVITY){
+                var focus=runtime.focus().orElse(null);
+                var observed=RangedCombatObservation.capture(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElse(null);
+                if(observed==null||focus!=null&&observed.targets().stream().noneMatch(RangedCombatObservation.Target::focused))return deny(Denial.OBSERVATION,"No current legal gravity target observation.");
+                var result=RangedGravityPlanning.prepare(owner,choices,observed,runtime,development,emergency);
+                if(result.prepared().isEmpty())return deny(Denial.PLAN,"Soul gravity cannot honor the request: "+result.denial());
+                var prepared=new Prepared(owner,canonical,runtime,choices,development,null,null,result.prepared().orElseThrow());
+                return prepared.beforePayment()?new Result(Denial.NONE,Optional.of(prepared),""):deny(Denial.PLAN,"The gravity plan changed; request again.");
+            }
             if(route.destination()==RangedLegacyRoutes.Destination.BONE_DOMINION){
                 var focus=runtime.focus().orElse(null);
                 var observed=RangedCombatObservation.capture(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElse(null);

@@ -36,6 +36,10 @@ public final class RangedNativeAdmissionGameTests {
             var forgedBone=new PowerCatalog.Ability(bone.id(),bone.family(),bone.name(),bone.summary(),bone.detail(),bone.color(),bone.cost(),bone.cooldown(),bone.tier(),List.of(RangedExecutionDefinitions.BONES),bone.requiredMastery());
             h.assertTrue(!PowerEngine.execute(f.player,forgedBone)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
                     "A forged Bone shape has no native payment, capacity or source authority either");
+            var gravity=PowerCatalog.get().abilities().get("sans_soul_grip");
+            var forgedGravity=new PowerCatalog.Ability(gravity.id(),gravity.family(),gravity.name(),gravity.summary(),gravity.detail(),gravity.color(),gravity.cost(),gravity.cooldown(),gravity.tier(),List.of(RangedExecutionDefinitions.GRAVITY),gravity.requiredMastery());
+            h.assertTrue(!PowerEngine.execute(f.player,forgedGravity)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
+                    "A caller-created gravity definition cannot fund native movement or control");
             var core=new RangedPrisonCore(RangedBoneRegistration.CORE.get(),h.getLevel());float integrity=core.integrity();
             h.assertTrue(!core.hurt(f.player.damageSources().playerAttack(f.player),100)&&core.integrity()==integrity,
                     "An unbound core and copied summoner metadata cannot manufacture a paid prison");core.discard();

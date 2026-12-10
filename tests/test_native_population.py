@@ -262,6 +262,14 @@ class PopulationEvidenceControls(unittest.TestCase):
         result = self.check(synthetic_fixture())
         self.assertEqual({"fresh", "reopen"}, set(result))
 
+    def test_optional_successful_wage_receipt_matches_the_actual_paid_owner(self):
+        value=synthetic_fixture()
+        for person in value['cities']['reopen']['civilians']:person['lastWageCycle']=person['lastPaidCycle']
+        self.check(value)
+        for receipt in (-1,6,8,True):
+            changed=deepcopy(value);changed['cities']['reopen']['civilians'][0]['lastWageCycle']=receipt
+            with self.subTest(receipt=receipt),self.assertRaises(ValueError):self.check(changed)
+
     def test_already_paid_worker_is_restored_without_a_second_wage_or_arrival(self):
         result = self.check(synthetic_fixture(True))
         self.assertEqual(0, next(v for v in result["reopen"].values() if v["row"]["job"] == "POLICE")["distance"])

@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.ModernFacilityTemplates;
 import com.huntersandgates.city.infrastructure.MunicipalOreYard;
 import com.huntersandgates.city.infrastructure.MunicipalTimberYard;
 import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityReconstruction;
 import com.huntersandgates.citylife.MunicipalRepairSupply;
 import com.huntersandgates.citylife.MunicipalSupplyIntake;
@@ -742,6 +743,19 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
 
     private static net.minecraft.world.entity.npc.Villager regionalClerkBody(GameTestHelper h,
             NativeSocietyMunicipalWaterReturnGameTests.Fixture f,CityLifeState.Civilian clerk,InfrastructurePlan.Facility remote){
+        // Declared component employee, not an autonomous employment proof.
+        // Its original employer must actually transfer the existing salary.
+        long cycle=CityLifeService.cycle(f.level.getServer()),total=f.state.totalGold();
+        try{
+            var donor=Class.forName("com.huntersandgates.citylife.MunicipalRegionalProduction").getDeclaredMethod("donor",
+                    net.minecraft.server.level.ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,CityLifeState.Civilian.class);
+            donor.setAccessible(true);
+            h.assertTrue(!f.state.hasFundedWork(clerk.id(),cycle)&&donor.invoke(null,f.level,f.state,f.plan,clerk)==null,
+                    "A working but unpaid original employee cannot mine or manufacture");
+            h.assertTrue(f.state.payWork(clerk.id(),cycle)&&f.state.hasFundedWork(clerk.id(),cycle)
+                            &&f.state.totalGold()==total&&remote.equals(donor.invoke(null,f.level,f.state,f.plan,clerk)),
+                    "The original employer funds this same component clerk exactly once before production");
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
         var body=net.minecraft.world.entity.EntityType.VILLAGER.create(f.level);
         h.assertTrue(body!=null,"Actual regional employee body");
         body.setUUID(clerk.id());body.setNoAi(true);body.setNoGravity(true);
@@ -773,12 +787,7 @@ public final class NativeSocietyWorkshopAssetRepairGameTests {
             h.assertTrue(f.state.employ(clerk.id(),remote.id())&&clerk.job()==CityLifeState.Job.CLERK,
                     "Existing government clerk, not a generated engineer or separate worker");
             field(clerk,"location",remote.id());field(clerk,"routine",CityLifeState.Routine.WORKING);
-            var body=net.minecraft.world.entity.EntityType.VILLAGER.create(f.level);
-            h.assertTrue(body!=null,"Actual native regional employee");
-            body.setUUID(clerk.id());body.setNoAi(true);body.setNoGravity(true);
-            body.getPersistentData().putBoolean(com.huntersandgates.citylife.CityLifeService.CIVILIAN_TAG,true);
-            body.setPos(Vec3.atBottomCenterOf(remote.entrance().offset(100,0,0)));
-            h.assertTrue(f.level.addFreshEntity(body),"Original clerk body is published");
+            var body=regionalClerkBody(h,f,clerk,remote);
             seller.player.setPos(Vec3.atBottomCenterOf(position.north(2)));seller.player.setShiftKeyDown(true);
             long wallet=PlayerGuildFunds.balance(seller.player);
             seller.player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.OAK_PLANKS,3));

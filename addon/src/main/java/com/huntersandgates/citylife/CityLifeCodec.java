@@ -159,11 +159,13 @@ public final class CityLifeCodec {
         }
         for (JsonElement raw : array(root,"civilians",CityLifeState.MAX_CIVILIANS)) {
             JsonObject row = object(raw);
-            optionalFields(row,Set.of("trip","position","workCargoDeath"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
+            optionalFields(row,Set.of("trip","position","workCargoDeath","lastWageCycle"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
             Civilian c = new Civilian(uuid(row,"id"),uuid(row,"household"),text(row,"name",80,false),text(row,"home",128,false),
                     integer(row,"country",0,31),integer(row,"city",0,8),integer(row,"adultAge",18,100),enumeration(row,"job",Job.class),number(row,"gold",0,CityLifeState.MAX_MONEY));
             c.workplace = text(row,"workplace",128,true); c.location = text(row,"location",128,false); c.destination = text(row,"destination",128,true);
             c.lastPaidCycle = number(row,"lastPaidCycle",-1,Long.MAX_VALUE); c.lastNeedsCycle = number(row,"lastNeedsCycle",-1,Long.MAX_VALUE);
+            c.lastWageCycle=row.has("lastWageCycle")?number(row,"lastWageCycle",0,Long.MAX_VALUE):null;
+            if(c.lastWageCycle!=null&&c.lastWageCycle>c.lastPaidCycle)throw invalid();
             c.lastRoutineSlot = number(row,"lastRoutineSlot",-1,Long.MAX_VALUE); c.routine = enumeration(row,"routine",Routine.class);
             c.nextTravelTick=number(row,"nextTravelTick",0,Long.MAX_VALUE);
             c.health = integer(row,"health",0,20); c.recoveryUntil = number(row,"recoveryUntil",-1,Long.MAX_VALUE);

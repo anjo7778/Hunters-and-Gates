@@ -739,7 +739,7 @@ def city_state(raw, report, endpoints, daily_phase=None):
                 "Original population property founding or ownership changed")
     jobs = set()
     for person in people.values():
-        fields(person, set("id household name home country city adultAge job workplace location destination gold lastPaidCycle lastNeedsCycle lastRoutineSlot nextTravelTick routine health recoveryUntil position".split()))
+        fields(person, set("id household name home country city adultAge job workplace location destination gold lastPaidCycle lastNeedsCycle lastRoutineSlot nextTravelTick routine health recoveryUntil position".split()), {"lastWageCycle"})
         value = uuid.UUID(person["id"]).int
         java_hash = ((value >> 96) ^ (value >> 64) ^ (value >> 32) ^ value) & 0xffffffff
         if java_hash >= 2**31:
@@ -759,6 +759,9 @@ def city_state(raw, report, endpoints, daily_phase=None):
         for key in ("lastPaidCycle", "lastNeedsCycle", "lastRoutineSlot", "recoveryUntil"):
             require(integer(person[key], -1), "Invalid original resident cycle")
         require(integer(person["nextTravelTick"]) and integer(person["gold"], 0, 10**15), "Invalid original resident cash/timing")
+        if 'lastWageCycle' in person:
+            require(integer(person['lastWageCycle']) and person['lastWageCycle']==person['lastPaidCycle'],
+                    'Reported successful wage receipt differs from the original observed paid cycle')
         paid = person["lastPaidCycle"] >= 0
         if daily_phase:
             target=home['id'] if daily_phase=='home' else person['workplace']

@@ -110,6 +110,7 @@ public final class MunicipalRegionalProduction {
     static InfrastructurePlan.Facility donor(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Civilian person){
         if(person==null||state.civilian(person.id)!=person||person.job!=Job.CLERK||person.health<16||person.recoveryUntil>=0
                 ||person.routine!=Routine.WORKING||person.trip!=null||!person.destination.isEmpty()
+                ||!state.hasFundedWork(person.id,CityLifeService.cycle(level.getServer()))
                 ||!person.location.equals(person.workplace)||!CityRepairCrew.incidentFree(state,person)
                 ||CityDevelopment.assigned(state,person)||CityRepairProcurement.carriedJob(state,person)!=null
                 ||CityMedicalResponse.reserved(level.getServer(),state,person))return null;

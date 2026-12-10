@@ -143,6 +143,9 @@ public final class CityLifeState {
         String workplace = "", location, destination = "";
         long gold;
         long lastPaidCycle = -1, lastNeedsCycle = -1, lastRoutineSlot = -1;
+        // The legacy lastPaidCycle also records an unfunded attempt. This
+        // optional receipt records only an actual positive original transfer.
+        Long lastWageCycle;
         long nextTravelTick;
         Routine routine = Routine.HOME;
         UUID trip;
@@ -979,8 +982,19 @@ public final class CityLifeState {
         Business b = businesses.get(c.workplace); if (b == null || !b.employees.contains(id)) return false;
         c.lastPaidCycle = cycle;
         long wage = Math.min(wage(c.job), Math.min(b.cash, MAX_MONEY - c.gold));
-        if (wage > 0) { b.cash -= wage; c.gold += wage; b.totalWages = Math.addExact(b.totalWages, wage); }
+        if (wage > 0) {
+            b.cash -= wage; c.gold += wage; b.totalWages = Math.addExact(b.totalWages, wage);
+            c.lastWageCycle = cycle;
+        }
         changed(); return wage > 0;
+    }
+    /** No grant, old attempt marker or other employee's wages qualify this
+     * worker. Missing legacy receipts wait for the next actual funded wage;
+     * they never replay an already attempted salary or debit another account. */
+    public boolean hasFundedWork(UUID id,long cycle) {
+        var person=civilians.get(id);
+        return cycle>=0&&person!=null&&person.lastWageCycle!=null
+                &&person.lastWageCycle==cycle&&person.lastPaidCycle==cycle;
     }
     static final long NECESSITIES_COST=8;
     private enum NecessityBasket { BREAD, MIXED }

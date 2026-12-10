@@ -54,6 +54,58 @@ final class CityLifeStateTest {
         assertFalse(state.payWork(person.id(),5));assertFalse(state.payWork(person.id(),4));assertEquals(total,state.totalGold());
         var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertFalse(restored.payWork(person.id(),5));assertEquals(total,restored.totalGold());
     }
+    @Test void unfundedAttemptCannotSupplyAProductionWageReceiptOrReplayAfterReload(){
+        var state=populated();var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),"f/0/0/shop/0"));person.routine=Routine.WORKING;
+        var employer=state.business(person.workplace());long total=state.totalGold();
+        // Explicit finance input: the employer's original capital is held in
+        // the same existing treasury, never erased or added to a second wallet.
+        state.publicFunds.put(0,state.publicBalance(0)+employer.cash);employer.cash=0;
+        assertFalse(state.payWork(person.id(),5));assertEquals(5,person.lastPaidCycle);
+        assertNull(person.lastWageCycle);assertFalse(state.hasFundedWork(person.id(),5));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertFalse(restored.hasFundedWork(person.id(),5));assertFalse(restored.payWork(person.id(),5));
+        assertEquals(total,restored.totalGold());
+        var company=restored.business(person.workplace());
+        restored.publicFunds.put(0,restored.publicBalance(0)-30);company.cash=30;
+        assertTrue(restored.payWork(person.id(),6));assertTrue(restored.hasFundedWork(person.id(),6));
+        assertFalse(restored.hasFundedWork(person.id(),5));assertFalse(restored.payWork(person.id(),6));
+        assertEquals(total,restored.totalGold());
+    }
+    @Test void aPreviousWageCannotQualifyAFailedCurrentCycle(){
+        var state=populated();var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),"f/0/0/shop/0"));person.routine=Routine.WORKING;
+        assertTrue(state.payWork(person.id(),5));assertTrue(state.hasFundedWork(person.id(),5));
+        var employer=state.business(person.workplace());long total=state.totalGold();
+        state.publicFunds.put(0,state.publicBalance(0)+employer.cash);employer.cash=0;
+        assertFalse(state.payWork(person.id(),6));assertEquals(Long.valueOf(5),person.lastWageCycle);
+        assertFalse(state.hasFundedWork(person.id(),6));assertFalse(state.hasFundedWork(person.id(),5));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertFalse(restored.hasFundedWork(person.id(),6));assertEquals(total,restored.totalGold());
+    }
+    @Test void legacyWageAttemptShapeLoadsWithoutInventingSuccessOrPayingTwice(){
+        var state=populated();var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),"f/0/0/shop/0"));person.routine=Routine.WORKING;
+        assertTrue(state.payWork(person.id(),5));long total=state.totalGold();
+        var legacy=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        for(var raw:legacy.getAsJsonArray("civilians"))raw.getAsJsonObject().remove("lastWageCycle");
+        var restored=CityLifeCodec.decode(legacy.toString());
+        assertFalse(restored.hasFundedWork(person.id(),5));assertFalse(restored.payWork(person.id(),5));
+        assertEquals(person.gold(),restored.civilian(person.id()).gold());assertEquals(total,restored.totalGold());
+        assertTrue(restored.payWork(person.id(),6));assertTrue(restored.hasFundedWork(person.id(),6));
+        assertEquals(total,restored.totalGold());
+    }
+    @Test void malformedOrFutureSuccessfulWageReceiptsAreQuarantined(){
+        var state=populated();var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),"f/0/0/shop/0"));person.routine=Routine.WORKING;assertTrue(state.payWork(person.id(),5));
+        for(String invalid:List.of("-1","6","1.5","true","null")){
+            var value=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+            var row=value.getAsJsonArray("civilians").asList().stream().map(e->e.getAsJsonObject())
+                    .filter(e->e.get("id").getAsString().equals(person.id().toString())).findFirst().orElseThrow();
+            row.add("lastWageCycle",JsonParser.parseString(invalid));
+            assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(value.toString()),invalid);
+        }
+    }
     @Test void printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths(){
         var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0";
         state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");

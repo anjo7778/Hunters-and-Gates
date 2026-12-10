@@ -14,3 +14,8 @@ Actual qualified-worker extraction after founding exhaustion, sufficient reachab
 ## Existing Tellus ore generation for new worlds
 
 [Original saved-block discovery and qualification contract](verification/regional-natural-ore-generation/README.md) explain why the existing ore-disabled preset supplied no recurring iron. New full-construction worlds now use the original provider's finite native ores. Existing saved generators and chunks are preserved. The CI component must prove actual original iron/coal and distinct-process persistence before worker/recipe/freight qualification can proceed; source changes are not a gameplay pass.
+
+
+## Actual payroll before regional production
+
+The original registered working clerk must now have a successful current-cycle wage receipt in the existing Civilian owner before the existing regional production path can use them. A legacy lastPaidCycle attempt with zero transferred money no longer qualifies. [Implementation, conservative legacy behavior, controls and pending CI](verification/regional-funded-supplier-source/README.md) preserve original payroll/account/material ownership and distinguish these controls from actual post-founding production acceptance.

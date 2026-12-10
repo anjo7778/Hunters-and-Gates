@@ -64,7 +64,7 @@ jobs:
             -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true \
             -PtransportRuntime=true -PcityProviderPreview=true -PcurrencyBackend=builtin \
             -PgameTestRun="$NATIVE_LABEL" \
-            '-PgameTestFilter=nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs|sameNativeVillagerClimbsAndDescendsStairsAroundAPillar|ownedNativeWorkerWalksWithoutCompetingVanillaJobSite|nativePlazaPavingRetainsReceiptAcrossCoveredGrassDecay|naturalSupplyDefersBuriedCellsAndRejectsUnsafeExposedStances' \
+            '-PgameTestFilter=nativeColumnsPreserveFlatReceiptsAndRefuseUnsupportedStairs|sameNativeVillagerClimbsAndDescendsStairsAroundAPillar|ownedNativeWorkerWalksWithoutCompetingVanillaJobSite|nativePlazaPavingRetainsReceiptAcrossCoveredGrassDecay|naturalSupplyDefersBuriedCellsAndRejectsUnsafeExposedStances|regionalOreAndCoalRequireCompleteNativeToolBootstrap|regionalIronSmelterReservesActualRawAndFuelWithoutInstantIngots|regionalReplacementPickaxeRequiresCompleteFiniteFurnacePath|regionalForestryPlantsRealSeedAndReusesNativeToolAndAttendance|regionalStoneStockpileRequiresFiniteSupplyAndElapsedAttendance|regionalFurnaceRecipeRequiresVersionedIntactNativeStation|regionalLeatherFreightMovesOnlyExactRealPublicBookInputs|regionalCaneUsesNativeRootsAndHarvestsOnlyGrownUpperStalks|regionalPaperAndBooksUseActualFiniteLecternIngredients|regionalLecternManufactureRequiresCompleteFiniteRecipePath|regionalReserveCraftsFiniteContributedBenchWithAttendedClerk' \
             :runGameTestServer 2>&1 | tee ../natural-material-native-compatibility.log
       - name: Require executed original results and exact evidence source
         shell: python
@@ -78,6 +78,10 @@ jobs:
           for name in ('MunicipalNaturalDepositLedgerTest', 'MunicipalNaturalDepositCensusTest'):
               selected = [s for s in suites if s.attrib['name'].endswith('.' + name)]
               assert len(selected) == 1 and int(selected[0].attrib['tests']) >= 5, name
+          payroll = [s for s in suites if s.attrib['name'].endswith('.CityLifeStateTest')]
+          assert len(payroll) == 1
+          required_payroll = {'unfundedAttemptCannotSupplyAProductionWageReceiptOrReplayAfterReload', 'aPreviousWageCannotQualifyAFailedCurrentCycle', 'legacyWageAttemptShapeLoadsWithoutInventingSuccessOrPayingTwice', 'malformedOrFutureSuccessfulWageReceiptsAreQuarantined'}
+          assert required_payroll <= {c.attrib['name'] for c in payroll[0].findall('testcase')}
           directory = pathlib.Path('addon/build/gametest-world-' + os.environ['NATIVE_LABEL'])
           cases = ET.parse(directory / 'gametest-results.xml').getroot().findall('.//testcase')
           expected = {'nativecolumnspreserveflatreceiptsandrefuseunsupportedstairs',
@@ -85,13 +89,14 @@ jobs:
                       'ownednativeworkerwalkswithoutcompetingvanillajobsite',
                       'nativeplazapavingretainsreceiptacrosscoveredgrassdecay',
                       'naturalsupplydefersburiedcellsandrejectsunsafeexposedstances'}
-          assert len(cases) == 5 and {c.attrib['name'] for c in cases} == expected
+          expected |= {'regionaloreandcoalrequirecompletenativetoolbootstrap', 'regionalironsmelterreservesactualrawandfuelwithoutinstantingots', 'regionalreplacementpickaxerequirescompletefinitefurnacepath', 'regionalforestryplantsrealseedandreusesnativetoolandattendance', 'regionalstonestockpilerequiresfinitesupplyandelapsedattendance', 'regionalfurnacereciperequiresversionedintactnativestation', 'regionalleatherfreightmovesonlyexactrealpublicbookinputs', 'regionalcaneusesnativerootsandharvestsonlygrownupperstalks', 'regionalpaperandbooksuseactualfinitelecterningredients', 'regionallecternmanufacturerequirescompletefiniterecipepath', 'regionalreservecraftsfinitecontributedbenchwithattendedclerk'}
+          assert len(cases) == len(expected) and {c.attrib['name'] for c in cases} == expected
           assert all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases)
           receipts = sorted((directory / 'pedestrian-evidence').glob('*.json'))
           assert len(receipts) == 4, receipts
           assert all(json.loads(p.read_text())['source'] == os.environ['GITHUB_SHA'] for p in receipts)
           pathlib.Path('natural-material-executed-checks.json').write_text(json.dumps({
-              'source': os.environ['GITHUB_SHA'], 'ordinary': totals, 'native_compatibility_cases': 4, 'natural_stance_geometry_cases': 1,
+              'source': os.environ['GITHUB_SHA'], 'ordinary': totals, 'native_compatibility_cases': 4, 'natural_stance_geometry_cases': 1, 'funded_supplier_native_cases': 11,
               'scope': 'Complete ordinary regression and original native compatibility components; natural generation/extraction, freight and combined acceptance remain separate.'}, indent=2) + '\n')
       - name: Retain original successful and failed reports, world, logs and exact source
         if: always()

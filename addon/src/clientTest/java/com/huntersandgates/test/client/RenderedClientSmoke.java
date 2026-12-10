@@ -1846,7 +1846,7 @@ public final class RenderedClientSmoke {
         serverAction("native saved class and migration archive survive reopen",p->{
             check(p.getUUID().toString().equals(hunterClassEvidence.get("original_player")),"Saved class world changed its real player identity");
             check(NativeHunterAccess.hunterClass(p).toString().equals(hunterClassEvidence.get("saved_class")),"Actual native class did not survive reload");
-            check(original[2].equals(p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE)),"Actual saved migration archive changed on reload");
+            check(original[2].equals(p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE)),"Actual saved migration archive changed on reload; expected="+original[2]+"; actual="+p.getData(PowerProfiles.CLASS_SKILL_ARCHIVE));
             hunterClassEvidence.put("same_world_rejoined",true);
         });
         waitFor("reloaded healer class synchronizes",()->NativeHunterAccess.hunterClass(mc.player).toString().equals(com.huntersandgates.classes.HunterRole.HEALER.nativeId()));

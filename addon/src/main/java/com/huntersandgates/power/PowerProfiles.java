@@ -31,7 +31,7 @@ public final class PowerProfiles {
                 .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
     public static final Supplier<AttachmentType<net.minecraft.nbt.CompoundTag>> CLASS_SKILL_ARCHIVE=ATTACHMENTS.register(
             "retired_class_skills",()->AttachmentType.builder(()->new net.minecraft.nbt.CompoundTag())
-                .serialize(net.minecraft.nbt.CompoundTag.CODEC).copyOnDeath().build());
+                .serialize(new com.huntersandgates.classes.ClassArchiveSerializer()).copyOnDeath().build());
 
     private PowerProfiles() {}
 

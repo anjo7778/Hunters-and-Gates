@@ -232,6 +232,18 @@ public final class MonarchAuthorityTrials {
                 ||goal.ability().equals(MonarchTechniques.PLAGUE_BROOD)
                 &&PowerRuntime.hasPaidMonarchSummonOutcomeSource(actor,goal.ability());
     }
+    /** A paid Void field needs genuine hostile movement before it can contain
+     * that hostile. Hold unrelated offense only while that original paid field
+     * is live and its lesson remains outstanding; travel and unpaid waiting
+     * retain ordinary native attacks and movement. */
+    public static boolean awaitingPersonalBoundary(LivingEntity actor){
+        var session=SESSIONS.get(actor);
+        if(!(actor instanceof HunterEntity)||session==null||!session.monarch.equals("void")
+                ||actor.getHealth()<=actor.getMaxHealth()*.5f||!MonarchSoloTrials.active(actor)||!live(session,false))return false;
+        var goal=MonarchAuthorityProof.next(PowerPolicyServer.authorityLedger(actor.getServer()).attempts().get(session.attempt)).orElse(null);
+        return goal!=null&&goal.ability().equals(MonarchTechniques.VOID_DOMAIN)
+                &&PowerRuntime.hasPaidMonarchOutcomeSource(actor,goal.ability());
+    }
     /** Select the candidate's exact paid guard before an older optional
      * formation consumes the shared reaction. This grants no new allowance. */
     public static boolean prefersPaidPersonalGuard(LivingEntity actor,com.huntersandgates.platform.PowerEngine.StepLease lease){

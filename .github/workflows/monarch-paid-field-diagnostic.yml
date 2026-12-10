@@ -1,0 +1,9 @@
+name: Monarch paid field and recovery diagnostic
+on:
+  push:
+    branches: ['diagnostic/monarch-paid-field-window-20261210']
+permissions:
+  contents: read
+jobs:
+  original-campaigns:
+    uses: ./.github/workflows/monarch-npc-prefix-diagnostic.yml

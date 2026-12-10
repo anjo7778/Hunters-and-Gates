@@ -246,3 +246,21 @@ observations are retained in the advanced report to diagnose future failures.
 The actual movement/debit/charge/replay/cleanup/deadline requirements remain
 unchanged. Focused API compile passed; exact-source CI proof is still required.
 New evasion observation work remains outside this correction commit.
+
+
+At12369f8, the original beginner journey,162 JVM tests and31 native
+components passed again. The advanced fixture now runs ordinary native physics;
+its fall after disabling its setup NoGravity tripped the unchanged requirement
+for no movement before paid charge completion. The actual new force has no
+movement branch before age6. All four original ZIPs and native failed world/logs
+remain retained, including exact source and the assertion failure.
+
+The same original advanced body now settles naturally under ordinary Minecraft
+physics before gravity measurement. Setup waits at most60 ticks for native
+ground support and zero horizontal drift, admits no source and changes no mana;
+it does not teleport the body or change NoAI. This setup remains inside the
+original600-tick overall scenario deadline. The native charge/payment/movement,
+flag preservation, replay and exact cleanup checks remain unchanged. Bounded
+current position/velocity/source-age observations are now retained even on an
+early charge failure. Focused API compile passed; actual source CI remains needed.
+New read-only evasion/Gaster-windup observation WIP stays external to this fix.

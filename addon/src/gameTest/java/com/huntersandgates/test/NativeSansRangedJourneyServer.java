@@ -111,7 +111,7 @@ public final class NativeSansRangedJourneyServer {
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
         int boneAt,boneNativeTick;double boneBeforeMana;float boneBeforeHealth;boolean boneSourceObserved;
-        int gravityAt,gravityNativeTick,firstGravityMotion;double gravityBeforeMana;net.minecraft.world.phys.Vec3 gravityOrigin;
+        int gravityAt,gravityNativeTick,firstGravityMotion,gravitySettlingAt;double gravityBeforeMana,settleMana;net.minecraft.world.phys.Vec3 gravityOrigin;
         final List<NativeCastCommits.Receipt> gravityReceipts=new ArrayList<>();boolean gravitySourceObserved,gravityBeforeNoAi,gravityBeforeNoGravity;
         RangedGravityController gravitySource;final List<Map<String,Object>> gravitySamples=new ArrayList<>();
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
@@ -184,6 +184,14 @@ public final class NativeSansRangedJourneyServer {
                 if(archive!=null)check(archive.equals(hash),"Death must reopen the same historical archive");archive=hash;readyAt=ticks;
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
                 if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
+            }
+            if(gravitySettlingAt>0){
+                check(ticks-gravitySettlingAt<60,"Native physics fixture must settle naturally within its bounded setup");
+                check(HunterMana.current(player.p)==settleMana&&FamilyConstructs.count(player.p)==0,"Settling admits no source or native debit");
+                if(target.onGround()&&target.getDeltaMovement().horizontalDistanceSqr()<1e-6){
+                    report.put("gravity_native_settling_ticks",ticks-gravitySettlingAt);gravitySettlingAt=0;beginGravity();
+                }
+                return;
             }
             if(gravityAt>0){tickGravity();return;}
             if(boneAt>0){tickBones();return;}
@@ -261,14 +269,21 @@ public final class NativeSansRangedJourneyServer {
             report.put("bone_earliest_damage_after_native_ticks",boneFacts.stream().mapToInt(f->f.nativeServerTick()-boneNativeTick).min().orElseThrow());
             report.put("bone_source_expired_and_capacity_released",true);report.put("bone_input_replay_rejected",true);
             castWatch.close();damageWatch.close();boneAt=0;
-            if(advanced){beginGravity();return;}
+            if(advanced){
+                // Native movement was frozen by NoGravity during the attack
+                // fixture. Let ordinary Minecraft gravity settle the same
+                // original body before measuring a paid Well cast; never
+                // teleport it, switch NoAI or call source motion in setup.
+                target.setNoGravity(false);target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                gravitySettlingAt=ticks;settleMana=HunterMana.current(p);return;
+            }
             finishCombat();
         }
         void beginGravity(){
             var p=player.p;gravityAt=ticks;gravityBeforeMana=HunterMana.current(p);target.setNoGravity(false);target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);gravityOrigin=target.position();
             gravityBeforeNoAi=target.isNoAi();gravityBeforeNoGravity=target.isNoGravity();
             check(!gravityBeforeNoAi&&!gravityBeforeNoGravity,"The controlled advanced target must run ordinary native physics, with neither NoAI nor NoGravity");
-            report.put("gravity_target_before_no_ai",gravityBeforeNoAi);report.put("gravity_target_before_no_gravity",gravityBeforeNoGravity);report.put("gravity_native_samples",gravitySamples);
+            report.put("gravity_origin",gravityOrigin);report.put("gravity_target_before_no_ai",gravityBeforeNoAi);report.put("gravity_target_before_no_gravity",gravityBeforeNoGravity);report.put("gravity_native_samples",gravitySamples);
             castWatch=NativeCastCommits.observe(p,100,receipt->{
                 check(receipt.ability()==PowerCatalog.get().abilities().get("sans_soul_grip")&&receipt.paidAmount()>0,"Actual original learned gravity root must pay");
                 check(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")>0,"Actual native gravity recovery clock required");
@@ -293,6 +308,7 @@ public final class NativeSansRangedJourneyServer {
                 var sample=new LinkedHashMap<String,Object>();sample.put("after_request",ticks-gravityAt);sample.put("native_age",gravitySource.controllerAge());
                 sample.put("removed",gravitySource.isRemoved());sample.put("targets",gravitySource.observations());sample.put("actual_displacement",target.position().distanceTo(gravityOrigin));gravitySamples.add(sample);
             }
+            report.put("gravity_current_position",target.position());report.put("gravity_current_velocity",target.getDeltaMovement());report.put("gravity_current_source_age",gravitySource.controllerAge());
             if(firstGravityMotion==0&&target.position().distanceToSqr(gravityOrigin)>.0001)firstGravityMotion=server.getTickCount()-gravityNativeTick;
             if(server.getTickCount()-gravityNativeTick<6)check(firstGravityMotion==0,"Gravity cannot move its target before charge completes");
             if(ticks-gravityAt<50)return;

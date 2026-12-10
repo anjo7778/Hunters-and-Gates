@@ -374,6 +374,88 @@ public final class NativeTransportWorldEventGameTests {
         } catch (Exception | Error failure) { f.close(); rethrow(failure); }
     }
 
+    /** Authored native restore regression, not a generated-city delivery claim.
+     * The exhausted counter/generation reproduce the original saved taxi. */
+    @GameTest(template="empty", timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+500, batch="huntersgates_native_retired_taxi_resume")
+    public static void retiredNativeTaxiResumesAfterAnExhaustedPreviousDriverEpisode(GameTestHelper helper) throws Exception {
+        var f=new NativeTransportRecoveryGameTests.Fixture(helper);var level=f.level;var life=f.society.state;
+        var origin=InfrastructureServer.planFor(level).orElseThrow().facilities().stream()
+                .filter(v->v.kind()==FacilityKind.WORKSHOP&&v.countryId()==f.garage.countryId()&&v.cityId()==f.garage.cityId()).findFirst().orElseThrow();
+        completeRoadTo(f,origin);
+        var road=RoadConstructionServer.planFor(level).orElseThrow();
+        var path=new RoadVehicleRoute(road).route(new Point(origin.entrance().getX(),origin.entrance().getZ()),
+                new Point(f.garage.entrance().getX(),f.garage.entrance().getZ())).orElseThrow();
+        helper.assertTrue(path.distance()>=48,"The resume regression retains a real road departure and measurable travel");
+        life.registerFacility("resume/original_household","APARTMENT",f.garage.countryId(),f.garage.cityId(),"Explicit restore fixture household");
+        var person=life.civilians().stream().filter(v->v.job()!=Job.STUDENT&&v.health()>0).findFirst().orElseThrow();
+        UUID tripId=UUID.randomUUID();
+        UUID fleetId=UUID.nameUUIDFromBytes(("fleet:"+tripId+":0").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        UUID entityId=UUID.nameUUIDFromBytes(("native:"+fleetId).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        var initial=path.sample(0,2);Vec3 start=new Vec3(initial.x(),initial.y(),initial.z());
+        var pad=BlockPos.containing(start.add(12,0,12));var oldPad=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+            var at=pad.offset(dx,-1,dz);oldPad.put(at,level.getBlockState(at));level.setBlock(at,Blocks.SMOOTH_STONE.defaultBlockState(),2);
+        }
+        boolean[] prepared={false},closed={false},done={false};int[] ticks={0},observed={0};long[] gold={0};
+        Runnable cleanup=()->{
+            if(closed[0])return;closed[0]=true;
+            var passenger=level.getEntity(person.id());if(passenger!=null){passenger.stopRiding();passenger.discard();}
+            if(level.getEntity(entityId) instanceof AutomobileEntity auto){auto.hitboxes.forEach(Entity::discard);auto.discard();}
+            oldPad.forEach((at,state)->level.setBlock(at,state,2));f.close();
+        };
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
+            @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info){}
+            @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
+            @Override public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
+            @Override public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo original,net.minecraft.gametest.framework.GameTestInfo retry,net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
+        });
+        NativeFixtureReadiness.run(helper,"retired_taxi_original_counter",f::entityChunksReady,400,()->{
+            if(done[0])return;
+            try{
+                var state=TransportService.state(level.getServer());long now=TransportService.clock(level.getServer());
+                if(!prepared[0]){
+                    level.addNewPlayer(f.owner.player);f.owner.player.setPos(Vec3.atBottomCenterOf(pad));
+                    var route=new Route("resume/"+tripId,origin.id(),f.garage.id(),Mode.TAXI,origin.countryId(),path.distance(),4,
+                            Math.max(1,path.distance()/8),1,ServiceStatus.READY,path.fingerprint(),path.references());state.register(route);
+                    var account=new Actor(ActorKind.CIVILIAN,person.id());long before=person.gold();
+                    helper.assertTrue(TransportService.spend(level.getServer(),account,route.fare())&&person.gold()==before-4,
+                            "The original civilian pays one finite original fare before the stored-car resume");
+                    helper.assertTrue(state.book(tripId,account,Purpose.COMMUTE,List.of(route),now,"").id().equals(tripId),"The transport owner accepts the paid pending journey");
+                    gold[0]=person.gold();set(person,"trip",tripId);set(person,"location",origin.id());set(person,"destination",f.garage.id());
+                    set(person,"routine",Routine.COMMUTING);set(person,"position",new Position(origin.entrance().getX(),origin.entrance().getY(),origin.entrance().getZ()));
+                    var passenger=EntityType.VILLAGER.create(level);helper.assertTrue(passenger!=null,"Native original passenger can be created in this authored fixture");
+                    passenger.setUUID(person.id());passenger.setPos(Vec3.atBottomCenterOf(origin.entrance()));passenger.setNoAi(true);
+                    passenger.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);passenger.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,tripId);
+                    helper.assertTrue(level.addFreshEntity(passenger),"One original UUID owns the actual native passenger");
+                    var retired=AutomobilityAdapter.create(level,entityId,"huntersgates:city_taxi",start,0,true);
+                    retired.getPersistentData().putLong("huntersgates_generation",218);retired.getPersistentData().putInt("huntersgates_stuck",1200);
+                    var nativeData=AutomobilityAdapter.capture(retired);
+                    helper.assertTrue(nativeData.getCompound("NeoForgeData").getInt("huntersgates_stuck")==1200,"The actual saved counter is exhausted before production restore");
+                    state.registerVehicle(new Vehicle(fleetId,new Actor(ActorKind.PUBLIC,new UUID(0,origin.countryId()+1)),"huntersgates:city_taxi",origin.id(),
+                            VehicleStatus.STORED,entityId,null,null,-1,0,true,Set.of(),1234,47,nativeData.toString()));
+                    prepared[0]=true;return;
+                }
+                ticks[0]++;var trip=state.trip(tripId);var registered=state.vehicle(fleetId);var raw=level.getEntity(entityId);
+                if(trip!=null&&trip.materialized()&&raw instanceof AutomobileEntity auto){
+                    observed[0]++;
+                    helper.assertTrue(auto.getPersistentData().getLong("huntersgates_generation")==219,
+                            "One restored native generation must survive rather than publishing another zero-progress taxi every retry");
+                    helper.assertTrue(registered.odometer()==1234&&registered.condition()==47&&person.gold()==gold[0]
+                                    &&trip.paid()==4&&state.trips().stream().filter(t->t.actor().id().equals(person.id())).count()==1,
+                            "Resume preserves the original paid ticket, money, wear, mileage and single passenger identity");
+                    if(observed[0]>=12&&auto.position().distanceToSqr(start)>4&&auto.getPersistentData().getDouble("huntersgates_progress")>2){
+                        helper.assertTrue(auto.getPassengers().stream().anyMatch(v->v.getUUID().equals(person.id())),"The same real civilian travels in the native resumed body");
+                        System.out.println("HG_RETIRED_TAXI_RESUME_PASSED previous_generation=218 previous_stuck=1200 generation=219 ticks="+ticks[0]
+                                +" distance="+auto.position().distanceTo(start)+" paid=4 gold="+gold[0]+" trip="+tripId+" entity="+entityId);
+                        done[0]=true;cleanup.run();helper.succeed();return;
+                    }
+                }
+                if(ticks[0]>=240)helper.fail("Original stored taxi did not regain genuine native movement: observed="+observed[0]
+                        +" trip="+trip+" native="+(registered==null?"absent":registered.nativeData()));
+            }catch(Throwable failure){done[0]=true;cleanup.run();rethrow(failure);}
+        },cleanup,()->"trip="+TransportService.state(level.getServer()).trip(tripId)+"/entity="+level.getEntity(entityId));
+    }
+
     private static void prepareCollisionScene(NativeTransportRecoveryGameTests.Fixture f) throws Exception {
         try {
             var roads = RoadConstructionServer.planFor(f.level).orElseThrow();

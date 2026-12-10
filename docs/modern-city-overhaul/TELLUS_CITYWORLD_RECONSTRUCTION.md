@@ -379,3 +379,32 @@ pending CI; no local full-world retry has been launched.
 At that same fb962460 source, CI combined-terrain native generation and the
 architecture-enabled rendered/rejoin job also pass. Their limited profile checks
 do not establish full geographic construction or final visual quality acceptance.
+
+
+## Native geographic evidence collection
+
+The construction probe now reads every original saved geographic country reference
+and admitted full city footprint using the actual decoded Tellus projection and
+scale. It binds the original catalogue, provider, geometry and terrain digests,
+requires unique country/site identities, and verifies that observation requested
+no additional chunks. Reopening must reproduce the exact same record. This is
+read-only evidence collection, with actual compilation/native execution pending CI.
+
+Private structural/geographic reader predicates now reject incomplete building
+volumes, missing saved regions, foreign road/rail plans, obstructed crossings,
+changed native hashes and buildings outside their admitted geographic city.
+Eleven new denial/component parser tests and 47 existing construction/startup/
+traffic parser tests pass locally in about one second each. These synthetic
+parser fixtures are not native gameplay evidence. The final reader still rejects
+schema four until the required terrain/coastal and physical observations exist.
+
+CI startup source fb962460 failed before benchmarking: all three original native
+build attempts received Maven HTTP 429 for the Gson plugin dependency. Exact raw
+published archive and digest are preserved in ci-fb962460-startup-build-failure.
+No timing guard, dependency version or gameplay assertion was relaxed.
+
+The four archived architecture/terrain preview frames were manually inspected:
+original varied heights, a water tower/construction frame, an entrance and basic
+interior furniture render. Rooms remain sparse and the rural frame shows exposed
+stone/sparse distant coverage. This limited original preview is not final city
+visual-quality or geographic construction acceptance.

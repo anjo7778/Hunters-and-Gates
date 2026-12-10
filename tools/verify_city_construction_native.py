@@ -66,6 +66,83 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if restored.get('resurveyed_city_terrain') is not False or restored.get('same_facility')!=built['facility']:raise ValueError('Missing original saved readiness/no-resurvey observation')
     return data
 
+
+# Geographic component validators are deliberately separate from final acceptance.
+# Schema four remains closed above until terrain/coastal mandatory evidence exists.
+_GEOGRAPHIC_BUILDING_CLASSES={"me.daddychurchill.CityWorld.Plats.Urban."+name for name in ("OfficeBuildingLot","StoreBuildingLot","LibraryBuildingLot")}
+def _geographic_integer(value,low,high):
+    return type(value) is int and low<=value<=high
+def _geographic_sha(value):
+    return type(value) is str and re.fullmatch("[0-9a-f]{64}",value) is not None
+def _geographic_saved_region(world,x,z):
+    if not (world/"region"/f"r.{x//32}.{z//32}.mca").is_file():raise ValueError("No actual saved native region for structural observation")
+def _geographic_building(record,world):
+    if record.get("native_class") not in _GEOGRAPHIC_BUILDING_CLASSES:raise ValueError("Not an admitted original native building class")
+    if not _geographic_integer(record.get("country"),0,31) or not _geographic_integer(record.get("city"),0,8) or not _geographic_integer(record.get("ground_y"),0,255):raise ValueError("Missing original native building site/grade")
+    chunks=record.get("chunks")
+    if not isinstance(chunks,list) or not 1<=len(chunks)<=16 or any(not isinstance(c,list) or len(c)!=2 or any(not _geographic_integer(v,-125000,124999) for v in c) for c in chunks):raise ValueError("Invalid complete original building footprint")
+    if len({tuple(c) for c in chunks})!=len(chunks) or chunks!=sorted(chunks,key=lambda c:(c[1],c[0])):raise ValueError("Duplicate or noncanonical native building chunks")
+    if record.get("min_y")!=-64 or record.get("max_y_exclusive")!=320 or type(record.get("full_chunks")) is not int or record["full_chunks"]!=len(chunks):raise ValueError("Incomplete original world height/chunk observation")
+    total=len(chunks)*256*384
+    if type(record.get("inspected_blocks")) is not int or record["inspected_blocks"]!=total:raise ValueError("Not every original building column/block was observed")
+    for key,minimum in [("above_ground_structural_blocks",128),("glass_blocks",4),("door_blocks",2)]:
+        if not _geographic_integer(record.get(key),minimum,total):raise ValueError("No actual complete native structure/window/entrance observation")
+    if not _geographic_sha(record.get("block_sha256")):raise ValueError("Missing actual native building block digest")
+    for x,z in chunks:_geographic_saved_region(world,x,z)
+def _geographic_crossing(record,world,active):
+    point=record.get("road_sample")
+    if not isinstance(point,list) or len(point)!=3 or not _geographic_integer(point[0],-2000000,2000000) or not _geographic_integer(point[2],-2000000,2000000) or not _geographic_integer(point[1],-64,300):raise ValueError("Invalid actual crossing sample")
+    if not _geographic_integer(record.get("rail_y"),point[1]+12,313):raise ValueError("No separated native elevated track deck")
+    for key in ["road_plan","rail_plan"]:
+        if not _geographic_sha(record.get(key)) or record[key]!=active["roads" if key=="road_plan" else "rail"]:raise ValueError("Crossing is not owned by the same active native plans")
+    for key,value in [("asphalt_layers",16),("driving_clearance",7),("rail_clearance",7)]:
+        if type(record.get(key)) is not int or record[key]!=value:raise ValueError("Native crossing paving/clearance is incomplete")
+    if record.get("support_pier_in_road") is not False or not _geographic_sha(record.get("block_sha256")):raise ValueError("Actual driving volume contains a pier or lacks its native block digest")
+    _geographic_saved_region(world,point[0]//16,point[2]//16)
+def _geographic_unchanged(first,current):
+    if first!=current:raise ValueError("Actual same-world native structure changed after new-process reopening")
+
+_GEOGRAPHIC_CATALOGUE_SHA='ab3398b47c889282ccce59f498f0a22f1930f2321f425225e5a2218f4cb763f7'
+
+def _geographic_policy(record,active,configuration_hash):
+    if record.get('catalogue_sha256')!=_GEOGRAPHIC_CATALOGUE_SHA or type(record.get('catalogue_entries')) is not int or record['catalogue_entries']!=242:
+        raise ValueError('Missing exact offline geographic catalogue')
+    if record.get('projection') not in ('legacy','mercator') or type(record.get('world_scale')) not in (int,float) or not math.isfinite(record['world_scale']) or not 0<record['world_scale']<=100000:
+        raise ValueError('Missing actual original Tellus projection')
+    if not _geographic_sha(configuration_hash) or record.get('provider_configuration_hash')!=configuration_hash:
+        raise ValueError('Geographic observation belongs to another native provider')
+    if not all(_geographic_sha(record.get(k)) for k in ('geometry_sha256','terrain_sha256')):
+        raise ValueError('Missing exact original city geometry/terrain identity')
+    countries=record.get('countries');footprints=record.get('admitted_city_footprints')
+    if not isinstance(countries,list) or not 1<=len(countries)<=32 or any(not isinstance(row,dict) for row in countries):
+        raise ValueError('Missing bounded geographic country selection')
+    ids=[];codes=[]
+    for row in countries:
+        if not _geographic_integer(row.get('country'),0,31) or row.get('catalogue_sha256')!=_GEOGRAPHIC_CATALOGUE_SHA or not isinstance(row.get('code'),str) or re.fullmatch('[A-Z0-9]{3}',row['code']) is None:
+            raise ValueError('Invalid original saved country reference')
+        ids.append(row['country']);codes.append(row['code'])
+    if ids!=sorted(set(ids)) or len(set(codes))!=len(codes):raise ValueError('Duplicate/noncanonical geographic countries')
+    if not isinstance(footprints,list) or not _geographic_integer(active.get('admitted'),1,288) or len(footprints)!=active['admitted']:
+        raise ValueError('Geographic record omits admitted city footprints')
+    keys=[]
+    for row in footprints:
+        if not isinstance(row,dict) or not _geographic_integer(row.get('country'),0,31) or row['country'] not in ids or not _geographic_integer(row.get('city'),0,8):
+            raise ValueError('City does not belong to its saved geographic country')
+        bounds=row.get('bounds')
+        if not isinstance(bounds,list) or len(bounds)!=4 or any(not _geographic_integer(v,-2000000,2000000) for v in bounds):raise ValueError('Invalid whole native city footprint')
+        width=bounds[2]-bounds[0]
+        if width!=bounds[3]-bounds[1] or not 32<=width<=4096 or width%2:raise ValueError('Invalid finite native city radius')
+        keys.append((row['country'],row['city']))
+    if keys!=sorted(set(keys)):raise ValueError('Duplicate/noncanonical whole native city footprints')
+
+def _geographic_building_site(building,policy):
+    matches=[row['bounds'] for row in policy['admitted_city_footprints'] if (row['country'],row['city'])==(building['country'],building['city'])]
+    if len(matches)!=1:raise ValueError('Observed building has no original admitted geographic site')
+    x0,z0,x1,z1=matches[0]
+    if any(x*16<x0 or z*16<z0 or x*16+15>x1 or z*16+15>z1 for x,z in building['chunks']):
+        raise ValueError('A full original building chunk leaves its admitted geographic city')
+
+
 def _terrain(terrain,world,reopen,road,before):
     if (terrain.get('profile')!='supported_native_deferred_stress_only' or terrain.get('policy')!='tellus_native_deferred_guard_v1'
             or any(terrain.get(k) is not True for k in ['pending_jobs_retired','tokens_retired','same_native_configuration'])

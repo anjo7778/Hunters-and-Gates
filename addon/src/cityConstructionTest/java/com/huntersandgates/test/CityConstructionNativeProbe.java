@@ -169,6 +169,7 @@ public final class CityConstructionNativeProbe {
                 CHECKS.add(actual);trafficTrial=null;trafficCompleted=true;
             }
             if(GEOGRAPHIC){
+                addGeographicPhysicalCheck(NativeGeographicPolicyProof.observe(level));
                 addGeographicPhysicalCheck(NativeOriginalBuildingProof.observe(level,originalBuilding));
                 addGeographicPhysicalCheck(NativeElevatedCrossingProof.observe(level,elevatedCrossing));
             }
@@ -179,7 +180,7 @@ public final class CityConstructionNativeProbe {
         if(REOPEN){
             var matches=new ArrayList<com.google.gson.JsonObject>();
             for(var old:previous.getAsJsonArray("checks")){var row=old.getAsJsonObject();if(row.get("name").getAsString().equals(check.get("name")))matches.add(row);}
-            require(matches.size()==1&&matches.getFirst().equals(new com.google.gson.Gson().toJsonTree(check)),"Actual complete native building/crossing identity, plans or physical blocks changed across new-server save/reopen: "+check.get("name"));
+            require(matches.size()==1&&matches.getFirst().equals(new com.google.gson.Gson().toJsonTree(check)),"Actual geographic policy, native building/crossing identity, plans or physical blocks changed across new-server save/reopen: "+check.get("name"));
         }
         CHECKS.add(check);
     }

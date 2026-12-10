@@ -1,0 +1,62 @@
+{
+  "source": "e8c223563a63cdc874c5c2c4ccfbd438419007ac",
+  "scope": "Read-only original frame/endpoint comparison; no world, worker, clock or owner changed",
+  "failure": "java.lang.IllegalStateException: Daily actual movement observations exceeded the original per-walk bound",
+  "home_entrance": [
+    1231,
+    65,
+    -805
+  ],
+  "original_body_walk_limit": 96,
+  "people": [
+    {
+      "job": "ENGINEER",
+      "person": "b20c0717-f700-39b3-b385-9a7999820d91",
+      "arrived": false,
+      "departed": true,
+      "frame_count": 6626,
+      "last_observed_frame": {
+        "tick": 22900,
+        "day_time": 23453,
+        "position": [
+          1301.1081129143442,
+          79.5,
+          -727.5162340197793
+        ],
+        "location": "native-storefront/202a14e05928f26af67eb47fcaae19c9928811ca0f0cae4e18752b1343265436",
+        "destination": "native-building/aa92b8f8b99a8b81964f3c330b49cb30807cbb163957c4e4365c156ff6294753",
+        "routine": "HOME",
+        "paid_cycle": 1,
+        "employer_total_wages": 45,
+        "loaded_bodies": 1,
+        "entity": "b20c0717-f700-39b3-b385-9a7999820d91"
+      },
+      "last_home_distance": 104.79522702868431
+    },
+    {
+      "job": "POLICE",
+      "person": "9c089d10-f227-35e3-82d0-db4b6e37fb1b",
+      "arrived": true,
+      "departed": true,
+      "frame_count": 12000,
+      "last_observed_frame": {
+        "tick": 22986,
+        "day_time": 23539,
+        "position": [
+          1231.300000011921,
+          65.0,
+          -804.5018946456338
+        ],
+        "location": "native-building/aa92b8f8b99a8b81964f3c330b49cb30807cbb163957c4e4365c156ff6294753",
+        "destination": "",
+        "routine": "HOME",
+        "paid_cycle": 1,
+        "employer_total_wages": 40,
+        "loaded_bodies": 1,
+        "entity": "9c089d10-f227-35e3-82d0-db4b6e37fb1b"
+      },
+      "last_home_distance": 0.20000896208346822
+    }
+  ],
+  "sample_policy": "Original fixture recorded every goal=true tick, including unchanged arrived officer positions; original12000 cap correctly refused more frames."
+}

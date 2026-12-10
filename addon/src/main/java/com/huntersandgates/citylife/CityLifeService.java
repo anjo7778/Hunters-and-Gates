@@ -681,7 +681,16 @@ public final class CityLifeService {
             person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
             person.health = Math.clamp((int)Math.ceil(villager.getHealth()), 1, 20);
             BlockPos counterPoint=CityCounterActivity.destination(level,state,location,person,villager);
-            BlockPos workplacePoint=counterPoint==null?activityPoint(level,location,person.id,villager):counterPoint;
+            boolean nativeRoutine=nativePedestrianPremises(level,state,person.location);
+            // An indoor room must not move an original native employee out
+            // of the same body/target envelope used by its next home/work
+            // walk. The actual counter remains authoritative when present;
+            // an unavailable counter holds instead of selecting another.
+            BlockPos workplacePoint=counterPoint==null?activityPoint(level,location,person.id,villager,
+                    candidate->!nativeRoutine||nativeRoutineCell(plan,person,candidate)):counterPoint;
+            if(nativeRoutine&&workplacePoint!=null&&!nativeRoutineCell(plan,person,workplacePoint)){
+                villager.getNavigation().stop();return;
+            }
             double arrivalDistance=counterPoint==null?4:1;
             if(workplacePoint!=null&&!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,villager.position(),Vec3.atBottomCenterOf(workplacePoint)))villager.getNavigation().stop();
             else if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>arrivalDistance)
@@ -750,6 +759,19 @@ public final class CityLifeService {
             }
         }else HunterCityTravel.navigate(level,body,waypoint);
         return true;
+    }
+    /** Original native indoor activity retains the existing96-block body
+     * bound to both habitual endpoints. This reads the same saved facilities;
+     * it does not move a person, extend a walk, change a target or load terrain. */
+    private static boolean nativeRoutineCell(InfrastructurePlan plan,Civilian person,BlockPos candidate){
+        if(plan==null||person==null||candidate==null)return false;
+        var home=plan.facility(person.home).orElse(null);
+        if(home==null||!home.nativeStorefront()
+                ||Vec3.atBottomCenterOf(candidate).distanceToSqr(Vec3.atBottomCenterOf(home.entrance()))>NATIVE_LOCAL_WALK*NATIVE_LOCAL_WALK)return false;
+        if(person.workplace.isEmpty())return true;
+        var employer=plan.facility(person.workplace).orElse(null);
+        return employer!=null&&employer.nativeStorefront()
+                &&Vec3.atBottomCenterOf(candidate).distanceToSqr(Vec3.atBottomCenterOf(employer.entrance()))<=NATIVE_LOCAL_WALK*NATIVE_LOCAL_WALK;
     }
     private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
         return activityPoint(level,facility,identity,ignored,candidate->true);

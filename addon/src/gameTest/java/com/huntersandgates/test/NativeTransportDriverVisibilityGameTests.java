@@ -279,6 +279,101 @@ public final class NativeTransportDriverVisibilityGameTests {
                 fixture::step,fixture::close,fixture::diagnostic);
     }
 
+    /** Admission component: a declared saved native approach, not a claimed
+     * traversal of the route. Both customer tickets use the original fare API.
+     * No existing employee or car is teleported after native publication. */
+    @GameTest(template="empty",batch="huntersgates_terminal_opposing_admission",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+160)
+    public static void nativeTerminalDepartureWaitsForOriginalIncomingTaxiBeforeLedgerMutation(GameTestHelper helper)throws Exception{
+        var fixture=new TerminalAdmission(helper,true);
+        NativeFixtureReadiness.run(helper,"terminal_opposing_admission",fixture.f.road::entityChunksReady,160,
+                fixture::step,fixture::close,fixture::diagnostic);
+    }
+
+    @GameTest(template="empty",batch="huntersgates_terminal_open_admission",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+160)
+    public static void nativeTerminalDeparturePublishesWhenItsOriginalApproachIsUnoccupied(GameTestHelper helper)throws Exception{
+        var fixture=new TerminalAdmission(helper,false);
+        NativeFixtureReadiness.run(helper,"terminal_open_admission",fixture.f.road::entityChunksReady,160,
+                fixture::step,fixture::close,fixture::diagnostic);
+    }
+
+    private static final class TerminalAdmission implements AutoCloseable{
+        final GameTestHelper h;final BeginFixture f;final boolean occupied;
+        AutomobileEntity outgoing;TransportState.Trip inbound;
+        boolean prepared,closed;
+        TerminalAdmission(GameTestHelper helper,boolean occupied)throws Exception{h=helper;f=new BeginFixture(helper,true);this.occupied=occupied;}
+        @SuppressWarnings("unchecked") void step(){
+            var level=f.level;var state=TransportService.state(level.getServer());
+            if(!prepared){
+                prepared=true;
+                if(occupied){
+                    f.road.owner.player.setPos(Vec3.atBottomCenterOf(f.road.garage.entrance()).add(0,0,12));
+                    long gold=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(f.road.owner.player);
+                    var purchase=TransportService.requestPassengerTrip(f.road.owner.player,f.route.origin(),f.route.destination(),Set.of(TransportState.Mode.TAXI),100);
+                    h.assertTrue(purchase.ok(),"Original native customer actually purchases the incoming taxi ticket: "+purchase.message());
+                    var booked=state.trip(purchase.tripId());var route=state.route(booked.currentRoute());
+                    h.assertTrue(booked.routes().size()==1&&route.mode()==TransportState.Mode.TAXI&&booked.paid()>0
+                                    &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(f.road.owner.player)==gold-booked.paid(),
+                            "The original incoming customer account pays its actual single-route fare");
+                    // Declare a valid pre-existing journey view as this component's
+                    // initial saved input. This is not a physical journey receipt.
+                    inbound=new TransportState.Trip(booked.id(),booked.actor(),booked.purpose(),booked.origin(),booked.destination(),
+                            booked.routes(),booked.leg(),TransportState.Status.TRAVELLING,booked.createdCycle(),booked.departureCycle(),
+                            booked.lastCycle(),Math.max(0,route.duration()-1),booked.paid(),booked.refundable(),null,booked.cargo(),false,-1);
+                    try{var field=TransportState.class.getDeclaredField("trips");field.setAccessible(true);
+                        ((Map<UUID,TransportState.Trip>)field.get(state)).put(inbound.id(),inbound);
+                    }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+                    h.assertTrue(TransportCodec.decode(TransportCodec.encode(state)).trip(inbound.id()).equals(inbound),
+                            "The original codec validates the declared initial saved trip without changing any world clock");
+                    var restored=TransportService.roadPath(level,route);
+                    h.assertTrue(restored!=null&&!restored.nativeObserved(),"Only the original constructed legacy terminal is in this admission component");
+                    var initial=restored.sample(inbound.elapsed()*(double)restored.distance()/route.duration(),2);
+                    f.road.owner.player.setPos(new Vec3(initial.x(),initial.y(),initial.z()).add(0,0,2));
+                    f.body=f.begin(inbound);
+                    h.assertTrue(f.body!=null&&NativeEntityRegistration.contains(level,f.body),"Production publishes the original declared incoming native view");
+                    // Initial saved passenger attachment is part of the declared
+                    // scene, before its first native tick; no employee is moved.
+                    level.addNewPlayer(f.road.owner.player);
+                    h.assertTrue(f.road.owner.player.startRiding(f.body,true),"The original paid customer's actual native body occupies its saved vehicle");
+                }
+                var end=f.path.sample(f.path.distance(),0);
+                f.road.intruder.player.setPos(new Vec3(end.x(),end.y(),end.z()).add(0,0,12));
+                level.addNewPlayer(f.road.intruder.player);
+                if(occupied)return;
+            }
+            if(occupied&&f.body.tickCount==0)return;
+            if(occupied){
+                h.assertTrue(!f.body.isRemoved()&&NativeEntityRegistration.contains(level,f.body)
+                                &&f.body.getPassengers().contains(f.road.owner.player)&&!f.body.hitboxes.isEmpty(),
+                        "The same original incoming car has actually ticked with real native hitboxes and its original paid passenger");
+                double progress=f.path.project(f.body.getX(),f.body.getZ(),0),remaining=f.path.distance()-progress;
+                h.assertTrue(remaining>6&&remaining<16,"The original incoming car is on its narrow terminal approach, outside the unchanged arrival threshold; remaining="+remaining);
+            }
+            var purchase=TransportService.requestPassengerTrip(f.road.intruder.player,f.route.destination(),f.route.origin(),Set.of(TransportState.Mode.TAXI),100);
+            h.assertTrue(purchase.ok(),"The original outgoing customer actually purchases its reverse taxi ticket: "+purchase.message());
+            var ticket=state.trip(purchase.tripId());var route=state.route(ticket.currentRoute());var path=TransportService.roadPath(level,route);
+            h.assertTrue(path!=null&&state.available(route)&&ticket.paid()>0,"The original reverse route, ticket and finite fare are valid before native admission");
+            var start=path.sample(0,2);var position=new Vec3(start.x(),start.y(),start.z());
+            h.assertTrue(AutomobilityAdapter.clear(level,position,3,3)
+                            &&level.getEntitiesOfClass(AutomobileEntity.class,new AABB(position,position).inflate(5)).isEmpty(),
+                    "Original native departure clearance and five-block spacing are actually open before the opposing-approach decision");
+            var ledger=TransportCodec.encode(state);var saved=state.trip(ticket.id());
+            long gold=com.nexshey.huntersociety.market.PlayerGuildFunds.balance(f.road.intruder.player);
+            outgoing=f.begin(saved);
+            if(occupied){
+                h.assertTrue(outgoing==null,"A committed original incoming taxi excludes an opposing publication in the shared terminal taper");
+                h.assertTrue(ledger.equals(TransportCodec.encode(state))&&saved.equals(state.trip(ticket.id()))
+                                &&NativeEntityRegistration.contains(level,f.body)&&!f.body.isRemoved()
+                                &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(f.road.intruder.player)==gold,
+                        "Deferred publication preserves both original tickets, native ownership, saved generations and the already-paid account");
+            }else h.assertTrue(outgoing!=null&&NativeEntityRegistration.contains(level,outgoing)&&state.trip(ticket.id()).materialized(),
+                    "The same original native publisher really admits the paid outgoing taxi when no incoming car owns its approach");
+            System.out.println("HG_NATIVE_TERMINAL_ADMISSION occupied="+occupied+" preserved_originals=true");
+            close();h.succeed();
+        }
+        String diagnostic(){return "terminal_occupied="+occupied+" prepared="+prepared+" incoming="+(f.body==null?"none":f.body.position())+" owned_chunks="+f.road.chunks.size();}
+        @Override public void close(){if(closed)return;closed=true;if(outgoing!=null&&outgoing!=f.body){outgoing.hitboxes.forEach(Entity::discard);outgoing.discard();}f.close();}
+    }
+
     private static final class BeginFixture implements AutoCloseable {
         private final GameTestHelper helper;
         private final NativeTransportRecoveryGameTests.Fixture road;
@@ -291,12 +386,14 @@ public final class NativeTransportDriverVisibilityGameTests {
         private long publishedAt;
         private boolean closed;
 
-        private BeginFixture(GameTestHelper helper)throws Exception {
+        private BeginFixture(GameTestHelper helper)throws Exception {this(helper,false);}
+        private BeginFixture(GameTestHelper helper,boolean terminalScene)throws Exception {
             this.helper=helper;road=new NativeTransportRecoveryGameTests.Fixture(helper);level=road.level;
             var infrastructure=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElseThrow();
             var roads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
             var destination=infrastructure.facilities().stream().filter(f->!f.id().equals(road.garage.id())
-                            &&f.countryId()==road.garage.countryId()&&f.cityId()==road.garage.cityId())
+                            &&f.countryId()==road.garage.countryId()&&f.cityId()==road.garage.cityId()
+                            &&(!terminalScene||f.entrance().distSqr(road.garage.entrance())>=48*48))
                     .min(java.util.Comparator.comparingDouble(f->f.entrance().distSqr(road.garage.entrance()))).orElseThrow();
             path=new RoadVehicleRoute(roads).route(new com.huntersandgates.transport.RoadNetworkPlan.Point(road.garage.entrance().getX(),road.garage.entrance().getZ()),
                     new com.huntersandgates.transport.RoadNetworkPlan.Point(destination.entrance().getX(),destination.entrance().getZ())).orElseThrow();

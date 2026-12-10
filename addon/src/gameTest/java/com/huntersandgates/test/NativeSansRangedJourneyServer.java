@@ -434,6 +434,24 @@ public final class NativeSansRangedJourneyServer {
             report.put("shortcut_paid_native_mana",shortcutReceipts.getFirst().paidAmount());report.put("shortcut_paid_native_debit",shortcutBeforeMana-HunterMana.current(p));
             report.put("shortcut_actual_displacement",p.position().distanceTo(shortcutOrigin));report.put("shortcut_observer_saw_pre_movement_position",shortcutObservedBeforeMove);
             report.put("shortcut_source_and_capacity_released",true);report.put("shortcut_original_world_preserved",true);report.put("shortcut_input_replay_rejected",true);
+            var runtime=RangedCombatRuntime.current(p).orElseThrow();var occupied=runtime.capacity().occupied();double beforePreparation=HunterMana.current(p);var position=p.position();float hp=p.getHealth();
+            var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,server.overworld());
+            arrow.setPos(p.getEyePosition().add(p.getLookAngle().scale(4)));arrow.setDeltaMovement(p.getLookAngle().scale(-1));arrow.setNoGravity(true);
+            check(server.overworld().addFreshEntity(arrow),"Actual native launched projectile source must join the current world");
+            try{
+                var observed=RangedThreatObservation.capture(p).snapshot().orElseThrow();
+                check(observed.current(p)&&observed.currentlyThreatened()&&observed.trajectories().stream().anyMatch(t->t.originalSource().equals(arrow.getUUID())),
+                        "Original current native projectile, perception and body trajectory must be observed before any evasion request");
+                var choices=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                var escape=RangedEvasionPlanning.prepare(p,choices,runtime,RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans")),observed,HunterMana.cost(p,AbilityCost.LOW)).prepared().orElseThrow();
+                check(escape.currentObservation(p)&&escape.resource().current(p,choices)&&escape.resource().numerical().nativeManaCost()>0,
+                        "Actual perceived joint loaded escape must have a positive native resource quote");
+                check(HunterMana.current(p)==beforePreparation&&p.position().equals(position)&&p.getHealth()==hp&&runtime.capacity().occupied().equals(occupied)&&FamilyConstructs.count(p)==0,
+                        "Threat/route preparation must produce no evasion, health/resource write or source");
+                report.put("evasion_preparation_only",true);report.put("evasion_preparation_native_price",escape.resource().numerical().nativeManaCost());report.put("evasion_preparation_kind",escape.kind().name());
+                arrow.discard();check(!observed.current(p)&&!escape.currentObservation(p),"Retired original projectile cannot retain its prepared evasion/body snapshot");
+                report.put("evasion_retired_projectile_invalidates_snapshot",true);
+            }finally{arrow.discard();}
             castWatch.close();shortcutAt=0;
             if(stage.equals("adopted")){finish();return;}
             priorBodyReady=ready;ready=null;var old=player.p;

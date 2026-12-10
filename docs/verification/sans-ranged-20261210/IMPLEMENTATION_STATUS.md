@@ -373,3 +373,33 @@ focused API compile23.203s passed. Actual current-source native movement and
 client precision preview/rendered qualification remain required. Automatic
 evasion, aerial movement/flight and other unfinished Sans mechanics/trials are
 not claimed. The four read-only evasion/Gaster-windup WIP files remain external.
+
+
+All fourbeb58b1 Sans CI lanes passed:163 JVM controls,31 native components,
+the original beginner and separate controlled advanced three-process worlds.
+The actual native personal Shortcut now proves original real MP/cooldown commit
+before movement, actual displacement in the original body/world, replay rejection
+and exact source/capacity cleanup, alongside prior Gaster/Bone/Well/prison proof.
+Original four ZIPs/worlds/logs/classes/resources remain retained. This is grounded
+quick movement component proof, not client precision/aerial/automatic evasion.
+
+Evasion preparation now observes currently visible loaded native arrows and
+actual paid Gaster charge from original physical source objects. Cosmetic frames,
+unknown/unloaded crowds, missing work budget, stale/replaced projectiles or body
+snapshots cannot grant preparation. Original observer body/session/Ready/native
+tick/position/look and actual source position/velocity/owner are rechecked.
+The bounded joint geometry checks every observed native-tick envelope; a final
+destination alone cannot hide an unsafe route or a second incoming attack.
+Analytic joint filtering precedes at most six native loaded/hazard/floor route
+queries and common positive native resource quotes. Physical steps are preferred
+over more expensive Shortcut alternatives when their complete sweep is clear.
+
+Both native journey variants now create an actual visible approaching native
+arrow, require a current threatening source and actually priced joint loaded
+escape, and verify unchanged position/HP/mana/capacity/source count. Retiring the
+original projectile must invalidate both threat and prepared route snapshots.
+Thirty-three synthetic verifier controls and the focused API compile25.938s
+passed. This is preparation only; NO evasion movement, automatic driver, hurt
+cancel, immunity, prediction-as-payment or complete incoming-attack coverage is
+enabled. Melee/bone/other windups, native automatic movement/recovery/fatigue,
+client presentation and actual dodge proof remain required. Full Sans continues.

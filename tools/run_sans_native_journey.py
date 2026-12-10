@@ -106,6 +106,9 @@ def verify_results(output,host):
                     and row.get('shortcut_observer_saw_pre_movement_position') is True and row.get('shortcut_source_and_capacity_released') is True
                     and row.get('shortcut_original_world_preserved') is True and row.get('shortcut_input_replay_rejected') is True,
                     'Actual personal Shortcut requires original native debit/commit before displacement, original body/world, replay rejection and exact source cleanup')
+            require(row.get('evasion_preparation_only') is True and row['evasion_preparation_native_price']>0 and row['evasion_preparation_kind'] in ('STEP','SHORTCUT')
+                    and row.get('evasion_retired_projectile_invalidates_snapshot') is True,
+                    'Native evasion preparation must observe an original projectile, price a joint loaded route without effects and invalidate retired source snapshots')
             if archive is None:archive=row['archive_sha256']
             require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
         require(row['development']==host['development'] and row.get('controlled_mastery_fixture') is (host['development']=='advanced'),'Development fixture must be explicit and consistent across actual JVMs')

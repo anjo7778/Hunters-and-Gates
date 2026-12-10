@@ -32,7 +32,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'prison_paid_native_mana':100,'prison_paid_native_debit':100,'prison_native_counter_hit':True,
                  'prison_source_control_capacity_released':True,'prison_blocked_muzzle_rejected_without_payment':True,'prison_living_death_events':0,'prison_core_native_health_before':60,
                  'shortcut_paid_native_mana':20,'shortcut_paid_native_debit':20,'shortcut_actual_displacement':3,'shortcut_observer_saw_pre_movement_position':True,
-                 'shortcut_source_and_capacity_released':True,'shortcut_original_world_preserved':True,'shortcut_input_replay_rejected':True}
+                 'shortcut_source_and_capacity_released':True,'shortcut_original_world_preserved':True,'shortcut_input_replay_rejected':True,
+                 'evasion_preparation_only':True,'evasion_preparation_native_price':20,'evasion_preparation_kind':'STEP','evasion_retired_projectile_invalidates_snapshot':True}
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -78,6 +79,8 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_shortcut_pose_change_without_native_debit_cannot_pass(self):self.rows['adopted']['shortcut_paid_native_debit']=0;self.rejected()
     def test_shortcut_cannot_move_before_original_native_commit_observers(self):self.rows['adopted']['shortcut_observer_saw_pre_movement_position']=False;self.rejected()
     def test_shortcut_cannot_switch_world_or_keep_a_source(self):self.rows['reopened']['shortcut_original_world_preserved']=False;self.rejected()
+    def test_evasion_geometry_alone_does_not_prove_actual_native_preparation(self):self.rows['adopted']['evasion_preparation_native_price']=0;self.rejected()
+    def test_retired_projectile_cannot_retain_an_evasion_snapshot(self):self.rows['reopened']['evasion_retired_projectile_invalidates_snapshot']=False;self.rejected()
     def test_native_learned_history_cannot_change(self):self.rows['reopened']['learned']='substituted-native-skill';self.rejected()
     def test_changed_native_player_file_cannot_pass(self):
         (self.output/'player-files/reopened'/(self.owner+'.dat')).write_bytes(b'changed');self.rejected()

@@ -81,6 +81,20 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         }
         entityData.set(FRAME,new RangedBlasterFrame(++revision,position(),nodes).encode());
     }
+    record ObservedCharge(int afterTicks,Vec3 origin,Vec3 end,double width){}
+    /** Actual paid preparation only. The cosmetic frame cannot issue this
+     * observation and a caller-created source has no native effect lease. */
+    List<ObservedCharge> observedCharges(net.minecraft.server.level.ServerPlayer observer){
+        if(plan==null||observer==null||observer.level()!=level()||plan.owner()==observer||!fundedActive()||!leaseValid()
+                ||!plan.capacityActive(getUUID())||!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(plan.owner(),observer))return List.of();
+        var result=new ArrayList<ObservedCharge>();var shots=plan.program().shots();
+        for(int i=0;i<shots.size();i++){
+            var shot=shots.get(i);int after=shot.fireTick()-controllerAge();if(after<1||after>4||emitted.contains(i))continue;
+            var node=plan.gaster().geometry().nodes().get(shot.node());var delta=node.committedAim().subtract(node.origin()).yRot((float)Math.toRadians(shot.sweepYaw()));
+            result.add(new ObservedCharge(after,node.origin(),node.origin().add(delta),node.kind().beamWidth));
+        }
+        return List.copyOf(result);
+    }
     @Override public Map<UUID,Double> committedDamage(){
         if(plan==null||!fundedActive()||!leaseValid())return Map.of();var work=new HashMap<UUID,Double>();
         var shots=plan.program().shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>controllerAge()){

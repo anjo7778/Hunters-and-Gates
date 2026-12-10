@@ -1,0 +1,103 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.platform.PowerTargets;
+import com.huntersandgates.power.PowerCombat;
+import java.util.*;
+import net.minecraft.server.level.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.phys.*;
+
+/** Perceived launched native arrows and real paid Gaster preparation. No hurt hook, health or
+ * resource write, movement, source, cooldown or immunity is created. Other
+ * native windups/bone preparation still need their actual adapters;
+ * this explicitly does not claim complete coverage of all incoming attacks. */
+public final class RangedThreatObservation {
+    public enum Denial { NONE,CONTEXT,CROWD,WORK_BUDGET,UNKNOWN_PROJECTILE,TOO_MANY,STALE }
+    public record Result(Denial denial,Optional<Snapshot> snapshot){}
+    private interface Source {boolean current(ServerPlayer observer);}
+    private record OriginalBeam(RangedGasterController body,int age) implements Source {
+        public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.fundedActive()&&body.leaseValid()
+                &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
+    }
+    private record Original(AbstractArrow body,Entity shooter,Vec3 position,Vec3 velocity) implements Source {
+        public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.isAlive()
+                &&observer.serverLevel().getEntity(body.getUUID())==body&&body.getOwner()==shooter&&position.equals(body.position())&&velocity.equals(body.getDeltaMovement())
+                &&dangerousSource(observer,shooter);}
+    }
+    public static final class Snapshot {
+        private final ServerPlayer owner;private final ServerLevel world;private final UUID session;
+        private final int tick;private final Vec3 position,look;private final AABB body;
+        private final RangedPlayerSessions.Ready readiness;
+        private final List<Source> original;private final List<RangedThreatTrajectory> threats;
+        private Snapshot(ServerPlayer owner,RangedPlayerSessions.Ready ready,List<Source> original,List<RangedThreatTrajectory> threats){
+            this.owner=owner;world=owner.serverLevel();session=PowerCombat.castSession(owner);tick=owner.server.getTickCount();position=owner.position();look=owner.getLookAngle();body=owner.getBoundingBox();
+            readiness=ready;this.original=List.copyOf(original);this.threats=List.copyOf(threats);
+        }
+        public List<RangedThreatTrajectory> trajectories(){return threats;}
+        public boolean currentlyThreatened(){return threats.stream().anyMatch(t->t.threatensStationary(body));}
+        public boolean current(ServerPlayer player){return owner==player&&world==player.level()&&tick==player.server.getTickCount()&&readiness.current(player)
+                &&PowerCombat.isCurrentSession(player,session)&&position.equals(player.position())&&look.equals(player.getLookAngle())&&body.equals(player.getBoundingBox())
+                &&original.stream().allMatch(p->p.current(player));}
+    }
+    private RangedThreatObservation(){}
+    private static Result deny(Denial reason){return new Result(reason,Optional.empty());}
+    private static boolean dangerousSource(ServerPlayer observer,Entity shooter){
+        if(shooter==observer)return false;
+        // An observed dispenser/orphaned projectile can still physically hurt
+        // the player. Defense does not attack or enroll its source as a hunter.
+        if(!(shooter instanceof LivingEntity living))return true;
+        if(PowerTargets.ally(observer,living))return false;
+        if(!living.isAlive()||living.isRemoved())return true;
+        if(living instanceof ServerPlayer)return NativeHunterAccess.isValidTarget(observer,living);
+        return RangedHostility.allowed(observer,living,false);
+    }
+    public static Result capture(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread()||!owner.isAlive()||owner.isRemoved()||owner.isSpectator()||owner.getAbilities().instabuild
+                ||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner)return deny(Denial.CONTEXT);
+        var ready=RangedPlayerSessions.ready(owner).orElse(null);if(ready==null||!ready.current(owner))return deny(Denial.CONTEXT);
+        double perception=NativeHunterAccess.perception(owner);if(!Double.isFinite(perception)||perception<0)return deny(Denial.CONTEXT);
+        double reach=Math.min(48,8+Math.sqrt(perception));var bounds=owner.getBoundingBox().inflate(reach);
+        var query=RangedNativeEntities.query(owner,bounds,128);if(query.denial()!=RangedNativeEntities.Denial.NONE)return deny(Denial.WORK_BUDGET);
+        if(!query.complete())return deny(Denial.CROWD);
+        var originals=new ArrayList<Source>();var threats=new ArrayList<RangedThreatTrajectory>();
+        var ordered=query.entities().stream().filter(e->e instanceof Projectile).sorted(Comparator.comparingDouble(owner::distanceToSqr)).toList();
+        for(var entity:ordered){
+            var projectile=(Projectile)entity;var shooter=projectile.getOwner();var motion=projectile.getDeltaMovement();
+            if(projectile.isRemoved()||projectile.isInvisible()||!dangerousSource(owner,shooter))continue;
+            if(!Double.isFinite(motion.lengthSqr()))return deny(Denial.STALE);
+            if(motion.lengthSqr()<1e-6)continue;
+            var toward=projectile.position().subtract(owner.getEyePosition());
+            if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;
+            var visible=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),projectile.getBoundingBox().getCenter(),.02);
+            if(visible.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(visible.trace().orElseThrow().obstructed())continue;
+            if(motion.lengthSqr()>256||!(projectile instanceof AbstractArrow arrow)||projectile.isInWaterOrBubble())return deny(Denial.UNKNOWN_PROJECTILE);
+            if(threats.size()>=32)return deny(Denial.TOO_MANY);
+            var segments=new ArrayList<RangedThreatTrajectory.Segment>();var from=projectile.position();var velocity=motion;
+            for(int i=1;i<=4;i++){
+                var to=from.add(velocity);
+                var ray=RangedLoadedBeamTrace.clip(owner,from,to,Math.min(4,Math.max(1,projectile.getBbWidth())+i*.15));
+                if(ray.trace().isEmpty())return deny(Denial.WORK_BUDGET);
+                var clipped=ray.trace().orElseThrow();segments.add(new RangedThreatTrajectory.Segment(i,from,clipped.end(),clipped.width()));
+                if(clipped.obstructed())break;
+                from=to;velocity=velocity.scale(.99).add(0,projectile.isNoGravity()?0:-.05,0);
+            }
+            originals.add(new Original(arrow,shooter,projectile.position(),motion));threats.add(new RangedThreatTrajectory(projectile.getUUID(),segments));
+        }
+        for(var entity:query.entities())if(entity instanceof RangedGasterController source){
+            boolean observed=false;
+            for(var charge:source.observedCharges(owner)){
+                var toward=charge.origin().subtract(owner.getEyePosition());
+                if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;
+                var sight=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),charge.origin(),.02);
+                if(sight.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(sight.trace().orElseThrow().obstructed())continue;
+                if(threats.size()>=32)return deny(Denial.TOO_MANY);
+                var ray=RangedLoadedBeamTrace.clip(owner,charge.origin(),charge.end(),charge.width());if(ray.trace().isEmpty())return deny(Denial.WORK_BUDGET);
+                var clip=ray.trace().orElseThrow();threats.add(new RangedThreatTrajectory(source.getUUID(),List.of(new RangedThreatTrajectory.Segment(charge.afterTicks(),clip.start(),clip.end(),clip.width()))));observed=true;
+            }
+            if(observed)originals.add(new OriginalBeam(source,source.controllerAge()));
+        }
+        var snapshot=new Snapshot(owner,ready,originals,threats);return snapshot.current(owner)?new Result(Denial.NONE,Optional.of(snapshot)):deny(Denial.STALE);
+    }
+}

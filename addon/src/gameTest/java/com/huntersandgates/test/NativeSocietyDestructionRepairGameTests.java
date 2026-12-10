@@ -146,6 +146,56 @@ public final class NativeSocietyDestructionRepairGameTests {
         h.succeed();
     }
 
+    /** Initial component geometry only. The declared neighboring native
+     * Hunter remains alive and unmoved; this is not natural-world acceptance. */
+    @GameTest(template="empty",timeoutTicks=60,batch=BATCH)
+    public static void neighboringNativeHunterDoesNotContaminateTheIsolatedRepairScene(GameTestHelper h){
+        var outside=nativeHunter(h,h.absolutePos(new BlockPos(5,18,5)));
+        var identity=outside.getUUID();var position=outside.position();
+        try{
+            try(var f=new Fixture(h,20,true)){
+                f.clearGate();f.sponsor();f.repairs();
+                h.assertTrue(f.level.getBlockState(f.wall).is(Blocks.STONE)
+                                &&PlayerGuildFunds.balance(f.hunter.player)==19&&f.job().spent()==1,
+                        "A declared neighboring native NPC cannot contaminate the initially isolated cleared paid repair component");
+                h.assertTrue(outside.isAlive()&&!outside.isRemoved()&&outside.getUUID().equals(identity)
+                                &&outside.position().equals(position)&&f.level.getEntity(identity)==outside,
+                        "Initial scene isolation never deletes, relocates or replaces the neighboring native body");
+            }
+        }finally{outside.discard();}
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=60,batch=BATCH)
+    public static void actualNativeHunterInsideTheRepairSceneStillPreventsPaymentAndRestoration(GameTestHelper h){
+        try(var f=new Fixture(h,20,true)){
+            f.clearGate();f.sponsor();
+            var blocker=nativeHunter(h,f.wall.east(3));
+            try{
+                f.repairs();
+                h.assertTrue(blocker.isAlive()&&f.level.getBlockState(f.wall).isAir()
+                                &&PlayerGuildFunds.balance(f.hunter.player)==20&&f.job().spent()==0,
+                        "The unchanged live native MONSTER threat predicate still denies a funded cleared repair without payment");
+            }finally{blocker.discard();}
+            f.repairs();
+            h.assertTrue(f.level.getBlockState(f.wall).is(Blocks.STONE)
+                            &&PlayerGuildFunds.balance(f.hunter.player)==19&&f.job().spent()==1,
+                    "Only removal of this test-owned additional native blocker admits the original exact paid restoration");
+        }
+        h.succeed();
+    }
+
+    private static Mob nativeHunter(GameTestHelper h,BlockPos position){
+        var raw=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .get(net.minecraft.resources.ResourceLocation.parse("sololeveling:hunter")).create(h.getLevel());
+        h.assertTrue(raw instanceof Mob,"The declared extra actor is the actual pinned native Hunter mob");
+        var body=(Mob)raw;body.setPos(Vec3.atBottomCenterOf(position));body.setPersistenceRequired();
+        h.assertTrue(h.getLevel().addFreshEntity(body)&&body.isAlive()&&!body.isRemoved()
+                        &&body.getType().getCategory()==MobCategory.MONSTER&&body.getTarget()==null,
+                "The original native MONSTER body joins without AI, gravity, hostility or invulnerability overrides");
+        return body;
+    }
+
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final ServerLevel level;

@@ -185,6 +185,7 @@ jobs:
           mkdir "$AIR_PROFILE_ROOT"
           cat > "$AIR_PROFILE_ROOT/watch.py" <<'PY'
           import hashlib,json,os,signal,subprocess,sys,time
+          import xml.etree.ElementTree as ET
           from datetime import datetime,timezone
           from pathlib import Path
 
@@ -207,9 +208,41 @@ jobs:
           JCMD=Path(os.environ['JAVA_HOME'])/'bin/jcmd'
           SOURCE=os.environ['GITHUB_SHA']
           JFR=OUT/'passenger-flight.jfr'
+          PROFILE_EVENTS={
+              'jdk.ExecutionSample','jdk.NativeMethodSample','jdk.ThreadCPULoad','jdk.CPULoad','jdk.CPUInformation',
+              'jdk.JavaThreadStatistics','jdk.ThreadPark','jdk.ThreadSleep','jdk.JavaMonitorEnter','jdk.JavaMonitorWait',
+              'jdk.FileRead','jdk.FileWrite','jdk.SocketRead','jdk.SocketWrite',
+              'jdk.GarbageCollection','jdk.GCHeapSummary','jdk.GCPhasePause','jdk.ObjectAllocationSample'
+          }
+          def write_profile(source,target):
+              tree=ET.parse(source);root=tree.getroot()
+              for event in root.findall('event'):
+                  enabled=event.find("setting[@name='enabled']")
+                  if enabled is None:enabled=ET.SubElement(event,'setting',{'name':'enabled'})
+                  enabled.text='true' if event.get('name') in PROFILE_EVENTS else 'false'
+                  for setting in event.findall('setting'):
+                      setting.attrib.pop('control',None)
+              for controls in list(root.findall('control')):root.remove(controls)
+              for name in ['jdk.InitialEnvironmentVariable','jdk.InitialSystemProperty','jdk.InitialSecurityProperty','jdk.SystemProcess','jdk.JVMInformation']:
+                  event=root.find("event[@name='"+name+"']")
+                  if event is None:event=ET.SubElement(root,'event',{'name':name})
+                  enabled=event.find("setting[@name='enabled']")
+                  if enabled is None:enabled=ET.SubElement(event,'setting',{'name':'enabled'})
+                  enabled.attrib.pop('control',None);enabled.text='false'
+              for name in ['jdk.ExecutionSample','jdk.NativeMethodSample']:
+                  event=root.find("event[@name='"+name+"']")
+                  assert event is not None, 'Original JDK recording event missing: '+name
+                  period=event.find("setting[@name='period']")
+                  if period is None:period=ET.SubElement(event,'setting',{'name':'period'})
+                  period.text='20 ms';period.attrib.pop('control',None)
+              root.set('label','Owned native timing and allocation observations')
+              root.set('description','Explicit performance events only; no environment, properties, process arguments or object-content events')
+              tree.write(target,encoding='utf-8',xml_declaration=True)
+
           meta={'source':SOURCE,'unchanged_software_base':'9990e5456ee3a2895a1e3e454ae163b3f16ffb70',
                 'scope':'One passive 45-second profile after original authenticated native passenger-flight boarding; original full fixture and limits unchanged; no causal/current-acceptance claim',
-                'status':'watching','duration_seconds':45,'configured_max_recording_bytes':64*1024*1024}
+                'status':'watching','duration_seconds':45,'configured_max_recording_bytes':64*1024*1024,
+                'recorded_event_allowlist':sorted(PROFILE_EVENTS)}
           def save():
               meta['recorded_utc']=datetime.now(timezone.utc).isoformat()
               tmp=OUT/'observer-result.tmp'
@@ -229,6 +262,8 @@ jobs:
                   except (OSError,ValueError,IndexError):
                       continue
               return matches[0] if len(matches)==1 else None
+          write_profile(JAVA.parent.parent/'lib/jfr/profile.jfc',OUT/'profile.jfc')
+          meta['recording_config_sha256']=hashlib.sha256((OUT/'profile.jfc').read_bytes()).hexdigest()
           save()
           while True:
               result=GAME/'modern-evidence/result.json'
@@ -250,7 +285,7 @@ jobs:
                               java_executable=str(JAVA),game_directory=str(GAME),trigger='original_passenger_flight_leg1_boarded_frame',
                               receipt_source=receipt['source_commit'],status='starting_recording')
                   save()
-                  args=[str(JCMD),str(pid),'JFR.start','name=HgFunctionalAir','settings=profile',
+                  args=[str(JCMD),str(pid),'JFR.start','name=HgFunctionalAir','settings='+str(OUT/'profile.jfc'),
                         'duration=45s','maxsize=64m','dumponexit=true','filename='+str(JFR)]
                   try:
                       answer=subprocess.run(args,capture_output=True,text=True,timeout=15)
@@ -276,7 +311,6 @@ jobs:
           air_profile_watcher_pid=$!
           trap 'python "$AIR_PROFILE_ROOT/watch.py" --stop "$air_profile_watcher_pid"' EXIT
           timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
-
       - name: Independently verify original frames, every paid leg and native reload evidence
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics
@@ -290,12 +324,31 @@ jobs:
             "$JAVA_HOME/bin/jfr" summary "$AIR_PROFILE_ROOT/passenger-flight.jfr" > "$AIR_PROFILE_ROOT/jfr-summary.txt"
           fi
           python - <<'PY'
-          import json,os
+          import hashlib,json,os,re,shutil
           from pathlib import Path
           p=Path(os.environ['AIR_PROFILE_ROOT'])/'observer-result.json'
           if not p.exists(): raise SystemExit('Original run ended without a profile watcher receipt')
           r=json.loads(p.read_text())
           assert r['status']=='captured', r
+          allowed=set(r['recorded_event_allowlist'])|{'jdk.Checkpoint','jdk.Metadata','jdk.ActiveRecording','jdk.ActiveSetting','jdk.DataLoss'}
+          counts={}
+          for line in (p.parent/'jfr-summary.txt').read_text().splitlines():
+              columns=line.split()
+              if len(columns)>=3 and re.fullmatch(r'[A-Za-z][A-Za-z0-9_.]*',columns[0]) and columns[1].isdigit():
+                  counts[columns[0]]=int(columns[1])
+          unexpected={name:count for name,count in counts.items() if count>0 and name not in allowed}
+          r['artifact_event_counts']=counts
+          if unexpected:
+              r['artifact_status']='unexpected_events_raw_recording_not_published'
+              r['unexpected_event_counts']=unexpected
+              p.write_text(json.dumps(r,indent=2))
+              raise SystemExit('Recording event allow-list check failed; see counts only')
+          assert counts.get('jdk.ExecutionSample',0)+counts.get('jdk.NativeMethodSample',0)>0, 'No actual method samples captured'
+          raw=p.parent/'passenger-flight.jfr'
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()==r['jfr_sha256']
+          shutil.copyfile(raw,p.parent/'safe-passenger-flight.jfr')
+          r['artifact_status']='approved_explicit_event_recording'
+          p.write_text(json.dumps(r,indent=2))
           print('Bounded native profile captured; performance cause and full acceptance remain separate.')
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -304,7 +357,13 @@ jobs:
           name: functional-native-air-profile-${{ github.sha }}
           path: |
             addon/build/modern-test-world/modern-evidence/
-            ${{ env.AIR_PROFILE_ROOT }}/
+            ${{ env.AIR_PROFILE_ROOT }}/observer-result.json
+            ${{ env.AIR_PROFILE_ROOT }}/observer.log
+            ${{ env.AIR_PROFILE_ROOT }}/watch.py
+            ${{ env.AIR_PROFILE_ROOT }}/profile.jfc
+            ${{ env.AIR_PROFILE_ROOT }}/jcmd-start.log
+            ${{ env.AIR_PROFILE_ROOT }}/jfr-summary.txt
+            ${{ env.AIR_PROFILE_ROOT }}/safe-passenger-flight.jfr
           if-no-files-found: warn
           retention-days: 14
 

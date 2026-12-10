@@ -2384,6 +2384,8 @@ public final class RenderedClientSmoke {
                 });
             }
             if(deferredProbe){
+                if(id.equals("sans_gaster_constellation"))
+                    serverAction("release finished gallery owner's native claim before the independent remote caster",p->closeMonarchQualification());
                 familyProbe.orElseThrow().plan(familyProbeHost(skill),skill);
                 action("family probe assertions observed "+id,()->check(
                         !familyProbeChecks.getOrDefault(id,Set.of()).isEmpty(),"Family client probe supplied no actual assertions: "+id));
@@ -6423,6 +6425,15 @@ public final class RenderedClientSmoke {
         return mc.screen != null && mc.screen.getClass().getName().equals("com.nexshey.huntersociety.client.HunterSocietyHubScreen");
     }
 
+    /** Preserve every cleanup failure while still releasing every chat-owned fixture. */
+    private static void runFixtureCleanup(Runnable... actions){
+        Throwable failure=null;
+        for(var action:actions)try{action.run();}catch(Throwable error){if(failure==null)failure=error;else failure.addSuppressed(error);}
+        if(failure instanceof Error error)throw error;
+        if(failure instanceof RuntimeException error)throw error;
+        if(failure!=null)throw new IllegalStateException("Native fixture cleanup failed",failure);
+    }
+
     private void fail(Throwable error) {
         if (finished) return;
         finished = true;
@@ -6448,12 +6459,17 @@ public final class RenderedClientSmoke {
             if(server!=null){
                 Runnable cleanup=()->{
                     NativeTournamentClientProbe.closeArenaObservation();
-                    try{closeMonarchQualification();}finally{
-                        if(ModList.get().isLoaded("hunter_society")&&NativeSocietyMonarchClientProbe.actorId()!=null){
-                            var player=server.getPlayerList().getPlayer(playerId);
-                            if(player!=null){var actor=NativeSocietyMonarchClientProbe.actorId();try{NativeSocietyMonarchClientProbe.cleanup(player);}finally{protectedNativeHunters.remove(actor);}}
-                        }
-                    }
+                    var player=server.getPlayerList().getPlayer(playerId);
+                    runFixtureCleanup(
+                        com.huntersandgates.families.sans.clienttest.SansEyeClientProbe::failureCleanup,
+                        ()->{if(player!=null)com.huntersandgates.families.sans.clienttest.SansRemoteCueClientProbe.failureCleanup(player);},
+                        FormationPerformanceProbe::failureCleanup,
+                        ()->{try{closeMonarchQualification();}finally{
+                            if(player!=null&&ModList.get().isLoaded("hunter_society")&&NativeSocietyMonarchClientProbe.actorId()!=null){
+                                var actor=NativeSocietyMonarchClientProbe.actorId();
+                                try{NativeSocietyMonarchClientProbe.cleanup(player);}finally{protectedNativeHunters.remove(actor);}
+                            }
+                        }});
                 };
                 if(server.isSameThread())cleanup.run();
                 else server.submit(cleanup).get(5,java.util.concurrent.TimeUnit.SECONDS);

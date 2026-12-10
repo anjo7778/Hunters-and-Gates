@@ -400,7 +400,7 @@ public final class NativeTransportDriverVisibilityGameTests {
             var roads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
             var destination=infrastructure.facilities().stream().filter(f->!f.id().equals(road.garage.id())
                             &&f.countryId()==road.garage.countryId()&&f.cityId()==road.garage.cityId()
-                            &&(!terminalScene||f.entrance().distSqr(road.garage.entrance())>=48*48))
+                            &&(!terminalScene||!f.municipalDevelopmentLot()&&f.entrance().distSqr(road.garage.entrance())>=48*48))
                     .min(java.util.Comparator.comparingDouble(f->f.entrance().distSqr(road.garage.entrance()))).orElseThrow();
             path=new RoadVehicleRoute(roads).route(new com.huntersandgates.transport.RoadNetworkPlan.Point(road.garage.entrance().getX(),road.garage.entrance().getZ()),
                     new com.huntersandgates.transport.RoadNetworkPlan.Point(destination.entrance().getX(),destination.entrance().getZ())).orElseThrow();

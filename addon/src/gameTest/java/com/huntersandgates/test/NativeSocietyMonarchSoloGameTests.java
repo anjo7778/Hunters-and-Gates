@@ -540,6 +540,12 @@ public final class NativeSocietyMonarchSoloGameTests {
                         ledger.attempts().values().stream().filter(a->a.holder().equals(holder)&&a.status()==AuthorityLedger.AttemptStatus.ACTIVE)
                             .map(a->a.facts().values().stream().map(AuthorityLedger.Fact::objective).toList()).toList());
                 observePayments();
+                if(monarch.equals("creation")&&MonarchSoloTrials.active(actor))
+                    helper.assertTrue(profile().combatFatigue==actor.getPersistentData().getInt(
+                                    com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE),
+                            "Ordinary native recovery keeps the original Creation character's saved and live resource coherent for finite owned item decisions: saved="
+                                    +profile().combatFatigue+" live="+actor.getPersistentData().getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE)
+                                    +" tick="+server.overworld().getGameTime());
                 if(monarch.equals("creation")&&helper.getTick()%100==0)com.mojang.logging.LogUtils.getLogger().info(
                         "HG_SOLO_CREATION_INPUTS elapsed={} equipment={} repairTarget={} ironQuote={} fatigue={} power={}",helper.getTick()-started,
                         java.util.List.of(net.minecraft.world.entity.EquipmentSlot.HEAD,net.minecraft.world.entity.EquipmentSlot.CHEST,

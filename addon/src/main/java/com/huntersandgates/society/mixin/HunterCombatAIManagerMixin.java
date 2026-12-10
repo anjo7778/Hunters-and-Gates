@@ -27,6 +27,32 @@ public abstract class HunterCombatAIManagerMixin {
         throw new AssertionError();
     }
     @WrapOperation(method="tickEntity(Lnet/solocraft/entity/HunterEntity;)V",
+            at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/combat/HunterCombatAIManager;recoverFatigue(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lnet/solocraft/entity/HunterEntity;ZJLcom/nexshey/huntersociety/data/HunterSocietySavedData;)V"),require=1)
+    private static void huntersgates$capturePersonalRecovery(SocietyHunterProfile profile,HunterEntity hunter,
+            boolean fighting,long now,com.nexshey.huntersociety.data.HunterSocietySavedData data,Operation<Void> original){
+        var tag=hunter.getPersistentData();
+        int before=tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE);
+        boolean coherent=tag.contains(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE,net.minecraft.nbt.Tag.TAG_INT)
+                &&tag.getBoolean(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_AI_INITIALIZED)
+                &&before>=0&&before<=100&&profile.combatFatigue==before;
+        original.call(profile,hunter,fighting,now,data);
+        int after=tag.getInt(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE);
+        // The original native recovery can lower live fatigue without mirroring
+        // its profile until a later hundred-tick boundary. Finite owned Mana
+        // Hearts correctly reject disagreement. Capture only this actual native
+        // decrease from a previously coherent, still-authenticated trial body;
+        // never adopt a pre-existing mismatch or change the live resource.
+        if(!coherent||after<0||after>=before||profile.combatFatigue!=before||hunter.getPersistentData()!=tag||hunter.isNoAi()
+                ||hunter.getServer()==null||!hunter.getServer().isSameThread()||!hunter.isAlive()||hunter.isRemoved()
+                ||profile.status!=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE||profile.retirementRequested
+                ||!hunter.getUUID().equals(profile.presenceEntityId)
+                ||data!=com.nexshey.huntersociety.data.HunterSocietySavedData.get(hunter.getServer().overworld())
+                ||com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(data,hunter)!=profile
+                ||!com.huntersandgates.monarch.MonarchSoloTrials.active(hunter))return;
+        com.nexshey.huntersociety.combat.HunterCombatAIManager.captureRuntime(profile,hunter);
+        data.setDirty();
+    }
+    @WrapOperation(method="tickEntity(Lnet/solocraft/entity/HunterEntity;)V",
             at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/combat/HunterSkillLibrary;skillsFor(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Ljava/util/List;"),require=1)
     private static java.util.List<HunterSkillLibrary.Skill> huntersgates$fundedNativeChoices(SocietyHunterProfile profile,
             Operation<java.util.List<HunterSkillLibrary.Skill>> original,HunterEntity hunter){

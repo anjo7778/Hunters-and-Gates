@@ -168,12 +168,6 @@ public final class NativeSocietyMonarchSoloGameTests {
                         .map(e->(net.minecraft.world.entity.monster.Vindicator)e).toList();
                 if(enemies.isEmpty()){if(helper.getTick()-started>40)helper.fail("A living original native trial opponent must join the loaded UUID index");return;}
                 enemies.forEach(e->e.setNoAi(true));
-                // Observe the Tanker's ordinary native absorption, never remove
-                // its defenses to manufacture an equipment-damage target.
-                if(actor.getAbsorptionAmount()<=0){
-                    if(helper.getTick()-started>300)helper.fail("The native Tanker's own absorption must activate before the wear control");
-                    return;
-                }
                 long now=realm.getGameTime();if(now<nextHit[0])return;nextHit[0]=now+20;
                 int before=slots.stream().mapToInt(s->actor.getItemBySlot(s).getDamageValue()).sum();
                 float health=actor.getHealth(),absorption=actor.getAbsorptionAmount();

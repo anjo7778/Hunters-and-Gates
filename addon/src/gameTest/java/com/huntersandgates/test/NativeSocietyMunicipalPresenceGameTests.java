@@ -102,15 +102,27 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                 f.assertDistantCustomer();
                 f.state.density(0);
                 helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"Zero density cannot publish a remote duty passenger");
+                helper.assertTrue(CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "Explicit zero civilian density retains its ordinary offscreen simulation policy");
                 f.state.density(1);var jobs=plantJobs(f.state);jobs.remove(f.source.id());
                 helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"An unrelated paid commute cannot borrow public utility demand");
+                helper.assertTrue(CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "An unrelated remote commute keeps its original logical policy without an assigned physical duty");
                 jobs.put(f.source.id(),job);
                 var owner=f.state.property(f.source.id()).owner();field(f.state.property(f.source.id()),"owner",CityLifeState.Owner.player(f.observer.player.getUUID()));
                 helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"A private property cannot borrow a stale public lease");
+                helper.assertTrue(CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "A private facility cannot borrow the public physical-duty hold");
                 field(f.state.property(f.source.id()),"owner",owner);
                 f.observer.player.setGameMode(GameType.SPECTATOR);
                 helper.assertTrue(CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding)==null,"Spectator demand cannot publish an unattended duty passenger");
+                helper.assertTrue(CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "Spectator-only demand does not claim a physical public-duty hold");
                 f.observer.player.setGameMode(GameType.SURVIVAL);
+                helper.assertTrue(transport.options().trafficDensity()>0,
+                        "This control uses actual enabled traffic, not the explicit zero-traffic simulation mode");
+                helper.assertTrue(!CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "The original paid assigned duty cannot finish logically while its actual distant customer requires physical transit");
                 var body=CityLifeService.prepareTransitPassenger(f.level,f.worker.id(),purchase.tripId(),boarding);
                 helper.assertTrue(body!=null&&body.getUUID().equals(f.worker.id())&&body.isAlive()
                                 &&f.level.getEntity(f.worker.id())==body&&f.level.isPositionEntityTicking(body.blockPosition()),
@@ -119,6 +131,8 @@ public final class NativeSocietyMunicipalPresenceGameTests {
                                 &&f.job()==job&&job.count()==0&&originalStock.equals(f.nativeOwners())&&f.state.totalGold()==total
                                 &&supplierStock.getItem(0).getCount()==1,
                         "Repeated boarding retains one native identity and the untouched finite cargo owners and money");
+                helper.assertTrue(!CityLifeService.mayAdvanceOffscreen(f.level.getServer(),purchase.tripId()),
+                        "Publishing the actual original engineer cannot reopen offscreen arrival while it walks to its paid taxi");
                 f.materialize(f.state,f.worker,f.plan);
                 helper.assertTrue(f.level.getEntity(f.worker.id())==body&&!body.isRemoved()&&body.isAlive(),
                         "Ordinary presence advancement retains the same distant paid duty passenger while it walks to board");

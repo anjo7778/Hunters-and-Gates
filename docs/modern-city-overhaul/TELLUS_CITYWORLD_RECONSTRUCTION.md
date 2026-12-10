@@ -50,7 +50,7 @@ All native results are pending until their actual runs and independent readers p
 ## Publication boundary
 
 Open a draft PR targeting `feature/modern-city-overhaul`. Do not merge main, publish
-a release or activate a managed player instance. Keep Dev003Ã¢â‚¬â€œDev006 and all user
+a release or activate a managed player instance. Keep Dev003ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œDev006 and all user
 saves intact. Prior source-specific results remain historical component evidence,
 not acceptance for this replacement. Full construction, same-world reopening,
 infrastructure compatibility and cold/warm startup checks must all pass before this
@@ -77,7 +77,7 @@ remain UNSURVEYED until the existing physical owners admit them.
 This component is opt-in through `-PcityGeographicCandidate=true` with the existing
 full construction profile. Unselected worlds retain their original rectangular
 geography and native context selection. Native floor/surface survey pairs use one
-original Tellus column, matching CityWorldÃ¢â‚¬â„¢s original terrain bridge even while
+original Tellus column, matching CityWorldÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s original terrain bridge even while
 native early height queries would return a spawn placeholder. Per-platmap native low/mid/high-rise contexts respond to admitted radius
 and preserve their original park, lot and spacing behavior; the existing native
 mask controls admission, so opening a stock/legacy CityWorld is not sufficient to
@@ -119,7 +119,7 @@ policy guard. Source f5ab1d06 preserves that guard and legacy policy strings whi
 binding the full geographic policy through SHA-256. Its actual paired terrain
 column and policy regressions passed in both original projection modes (four native
 executions). The next fresh world completed real geographic sampling but failed
-at constructionÃ¢â‚¬â„¢s obsolete single-connected-network assumption. Both failed worlds,
+at constructionÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s obsolete single-connected-network assumption. Both failed worlds,
 logs, original saved owners and crash reports are retained. The corrected geographic
 construction allows separate components only when each contains an original road
 anchor for an admitted city, and retains orphan rejection and legacy connectivity.
@@ -131,7 +131,7 @@ identity. It rejects frozen water and solid waterlogged obstructions. The existi
 infrastructure owner persists strict schema-three proofs and rechecks them on
 reopen; legacy schemas and their fingerprint text remain unchanged. Coastal geometry
 rejects land hidden between sample corners and requires attachment to the source
-cityÃ¢â‚¬â„¢s exact polygon component. Geographic harbor grade preferences now use only
+cityÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s exact polygon component. Geographic harbor grade preferences now use only
 the same country and landmass. The broader normal JVM cohort and all four optional
 source compiles pass; actual native state/codec cases and a new full geographic world
 remain pending. These changes do not certify operational water routes or generated
@@ -323,3 +323,36 @@ JVM cases pass, followed separately by14accepted parking/street JVM cases.
 Quarantine restore controls and the source-matched native component/full-world
 runs are pending. None of these results closes geographic schema-four acceptance,
 terrain/coastal completeness, actual reopening or matched cold/warm startup.
+
+
+## Early native admission identity
+
+All21directed native component executions pass at68f31022. Its fresh integrated
+full-world diagnostic then stopped during country admission: the accepted owner
+correctly requested the provider configuration before city survey creation, while
+the candidate fingerprint still tried to read the later survey/geometry. Gradle
+returned zero, but missing native evidence was correctly rejected. Exact crash,
+log, level/data and failed receipt are preserved.
+
+The native provider fingerprint now uses immutable decoded settings, material
+identity, native projection and planning policy at every phase. The actual city,
+terrain, road and activation fingerprints remain mandatory in their existing
+saved owners; they are not removed or replaced with an early fallback. This
+breaks the startup dependency cycle without moving admission or initializing a
+second owner. Actual fresh-world startup/construction/reopen verification is
+pending; this correction is not a completed full-world gate.
+
+
+## CI-first continuation
+
+Per the user's latest preference, most subsequent builds and native suites run
+on CI. Local Minecraft is reserved for a demonstrated CI limitation or focused
+reproduction. The already-started small immutable-identity compile completed
+successfully across all four optional source sets and module isolation. No local
+full-world retry is scheduled.
+
+The recovered feature-named construction-proof and startup-proof branches now
+have explicit workflow routes. They remain replacement source history for the
+missing Linux commit. The infrastructure branch retains its separate matrix,
+all failed-artifact uploads and the no-cancellation policy. Geographic schema-four
+acceptance stays closed and no reader or native timing assertion is weakened.

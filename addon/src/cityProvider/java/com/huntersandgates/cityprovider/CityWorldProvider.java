@@ -74,10 +74,12 @@ public final class CityWorldProvider implements CityGenerationProvider {
         var facilities=CityWorldFacilityReservations.fingerprint(level);
         if(facilities.isPresent())encoded+="\nNative facility sites="+facilities.orElseThrow();
         if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();
-        if(planning(level).isPresent()){
-            var geometry=com.huntersandgates.worldgen.WorldCityServer.planFor(level).orElseThrow(()->new IllegalStateException("Native city policy was not installed"));
-            var terrain=com.huntersandgates.worldgen.WorldCityServer.terrainFor(level).orElseThrow();
-            encoded+="\nHG city policy="+planning(level).orElseThrow().policy()+"\nGeometry="+geometry.fingerprint()+"\nTerrain="+terrain.fingerprint();
+        var planning=planning(level);
+        if(planning.isPresent()){
+            // Admission precedes country/survey creation. Fingerprint immutable
+            // generator policy here; the original city/road/activation owners
+            // separately bind and restore their actual geometry/terrain digests.
+            encoded+="\nHG immutable planning identity=v1\nHG city policy="+planning.orElseThrow().policy();
         }
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}

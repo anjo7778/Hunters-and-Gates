@@ -5,11 +5,13 @@ on:
     branches:
       - 'ci/tellus-cityworld-construction-*'
       - 'ci/tellus-cityworld-infrastructure-*'
+      - 'feature/tellus-cityworld-generation-20261209-construction-proof'
+      - 'feature/tellus-cityworld-generation-20261209-startup-proof'
   workflow_dispatch:
     inputs:
       suite:
         type: choice
-        options: [all, construction, infrastructure]
+        options: [all, construction, infrastructure, startup]
         default: all
 permissions:
   contents: read
@@ -19,7 +21,7 @@ concurrency:
 
 jobs:
   native-regressions:
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'construction') || startsWith(github.ref_name, 'ci/tellus-cityworld-infrastructure-') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'infrastructure')) || startsWith(github.ref_name, 'ci/tellus-cityworld-infrastructure-') }}
     strategy:
       fail-fast: false
       matrix:
@@ -113,7 +115,7 @@ jobs:
           retention-days: 14
 
   native-country-sites:
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'infrastructure') || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'construction')) || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') || github.ref_name == 'feature/tellus-cityworld-generation-20261209-construction-proof' }}
     strategy:
       fail-fast: false
       matrix:
@@ -183,7 +185,7 @@ jobs:
           retention-days: 14
 
   native-construction:
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'infrastructure') || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'construction')) || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') || github.ref_name == 'feature/tellus-cityworld-generation-20261209-construction-proof' }}
     needs: native-country-sites
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -314,7 +316,7 @@ jobs:
           retention-days: 14
 
   combined-terrain-native:
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'infrastructure') || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'construction')) || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') || github.ref_name == 'feature/tellus-cityworld-generation-20261209-construction-proof' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -371,7 +373,7 @@ jobs:
           retention-days: 14
 
   combined-terrain-rendered:
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'infrastructure') || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'construction')) || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') || github.ref_name == 'feature/tellus-cityworld-generation-20261209-construction-proof' }}
     strategy:
       fail-fast: false
       matrix:
@@ -437,7 +439,7 @@ jobs:
           retention-days: 14
 
   native-furnishings:
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'construction') || startsWith(github.ref_name, 'ci/tellus-cityworld-infrastructure-') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'infrastructure')) || startsWith(github.ref_name, 'ci/tellus-cityworld-infrastructure-') }}
     strategy:
       fail-fast: false
       matrix:
@@ -502,7 +504,7 @@ jobs:
           retention-days: 30
 
   startup-benchmarks:
-    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'infrastructure') || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.suite != 'infrastructure') || startsWith(github.ref_name, 'ci/tellus-cityworld-construction-') || github.ref_name == 'feature/tellus-cityworld-generation-20261209-startup-proof' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -537,7 +539,7 @@ jobs:
           assert d['status']=='BUILT_NOT_GAMEPLAY_VERIFIED'
           with open(os.environ['GITHUB_ENV'],'a') as env:env.write('CITY_NATIVE_JAR='+d['jar']+'\nCITY_NATIVE_SHA='+d['jar_sha256']+'\n')
           PY
-      - name: Measure dataset-cold startup and exact-world warm reopening
+      - name: Measure matched fresh dataset-cold and dataset-warm startup, then same-world reopen
         shell: bash
         run: |
           python tools/run_city_construction_pair.py --source "$GITHUB_SHA" --jar "$CITY_NATIVE_JAR" --sha256 "$CITY_NATIVE_SHA" --run startup-benchmark --output work/evidence/startup-benchmark

@@ -53,6 +53,18 @@ def journey(sequence, report, complete=True):
     return row
 
 
+def original_metadata_nomination():
+    """Synthetic reader input only, never original native metadata evidence."""
+    site={"center":[0,65,0],"level":64,"radius":160}
+    return {"cached_city_selection_mode":"observed_cached_pair_hypothesis", "parking_query_count":1,"storefront_query_count":1,
+        "original_bounded_find_pair_observed":True,"nearest_city_radius":4096,"lot_search_radius":512,
+        "maximum_parking_lots":16,"maximum_storefront_lots":16,"maximum_candidate_cases":64,"maximum_additional_metadata_queries":1024,
+        "complete_metadata_deadline_ms":120000,"additional_metadata_queries":800,"metadata_elapsed_ms":10000,
+        "parking_query_budget_ms":60000,"storefront_query_budget_ms":50000,"parking_chunks":[[0,0],[2,0]],"storefront_chunks":[[3,0]],
+        "selected_cached_site_rank":0,"ranked_cached_accepted_sites":[{"rank":0,"site":site}],"selected_cached_site":site,
+        "cached_city_survey_hypotheses":[{"site_rank":0,"source":[0,0],"destination":[2,0],"store":[3,0]}]}
+
+
 def reports(mode="food"):
     source = "a" * 40
     fresh = {"schema": 1, "phase": "fresh", "status": "passed", "failure": None, "source": source,
@@ -63,7 +75,7 @@ def reports(mode="food"):
              "destination_parking": "native-parking/" + "2" * 64, "store": "native-storefront/" + "3" * 64,
              "maximum_chunks": 144, "maximum_parking_observations": 64,
              "chunks": [[x, z] for x in range(12) for z in range(12)], "original_native_scenes": {"parking": "c" * 64},
-             "checks": sorted(proof.REQUIRED["fresh"]), "observations": {
+             "checks": sorted(proof.REQUIRED["fresh"]), "observations": {"metadata_scene_selection":original_metadata_nomination(),
                  "storefront_attempts": [{"lot": "synthetic/native/shop", "chunk": [0, 0], "present": True, "retained": True}],
                  "storefront_accepted": 1, "storefront_retained": 1,
                  "full_food_plan": {"fingerprint": "d" * 64, "sites": 19, "placements": 10000},

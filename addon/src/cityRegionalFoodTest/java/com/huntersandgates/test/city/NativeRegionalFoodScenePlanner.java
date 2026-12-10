@@ -53,6 +53,7 @@ final class NativeRegionalFoodScenePlanner {
     private record SourceSide(LotInfo source,int dx,int dz,Map<String,Object> receipt){}
     private record SurveyMap(int rank,ChunkPos origin) {}
     private record SurveyChoice(int rank,Candidate candidate,long walkLowerBound) {}
+    private record SurveyFallback(int rank,ChunkPos source,ChunkPos storefront,BlockPos district,int occupied,int unknown) {}
     private record SceneAllocation(List<ChunkPos> chunks,List<Integer> requiredBounds) {
         boolean fits(){return !chunks.isEmpty();}
         int width(){return requiredBounds.get(2)-requiredBounds.get(0)+1;}
@@ -119,6 +120,7 @@ final class NativeRegionalFoodScenePlanner {
         for(var lot:shops)metadata.put(lot.chunk(),Optional.of(lot));
         for(var lot:parking)metadata.put(lot.chunk(),Optional.of(lot));
         if(shops.isEmpty()||parking.size()<2)throw new IllegalStateException("Bounded native metadata has no source parking and receiving parking/storefront");
+        observations.put("original_bounded_find_pair_observed",true);
         var nativeRoads=new LinkedHashMap<ChunkPos,List<ChunkPos>>();
         for(var parkingLot:parking){
             var cp=parkingLot.chunk();var roads=new ArrayList<ChunkPos>();
@@ -235,7 +237,7 @@ final class NativeRegionalFoodScenePlanner {
         int cell=sites.cell();
         int minX=Math.floorDiv(DISCOVERY_ANCHOR.getX()-DISCOVERY_RADIUS,cell),maxX=Math.floorDiv(DISCOVERY_ANCHOR.getX()+DISCOVERY_RADIUS,cell);
         int minZ=Math.floorDiv(DISCOVERY_ANCHOR.getZ()-DISCOVERY_RADIUS,cell),maxZ=Math.floorDiv(DISCOVERY_ANCHOR.getZ()+DISCOVERY_RADIUS,cell);
-        observations.put("cached_site_selection_policy","bounded original lotAt survey of already accepted sites; actual distinct road-fronting parking and SHOP metadata required; known occupied columns rank hypotheses, unknown columns remain unqualified; original anchor distance breaks ties");
+        observations.put("cached_site_selection_policy","bounded original lotAt survey of already accepted sites ranks only hypotheses; an observed source road-fronting parking and SHOP may nominate the existing two bounded original find calls when the partial cache lacks a distinct pair; actual pair, unknown columns and every physical approval remain unqualified until observed; original anchor distance breaks ties");
         observations.put("original_site_cell_size",cell);
         observations.put("cached_site_cell_bounds",List.of(minX,minZ,maxX,maxZ));
         var reads=new ArrayList<Map<String,Object>>();observations.put("cached_site_verdict_reads",reads);
@@ -337,7 +339,8 @@ final class NativeRegionalFoodScenePlanner {
                     "stores",stores.stream().map(l->coordinates(l.chunk())).toList()));
         }
         observations.put("cached_city_survey_inventory",inventories);
-        var choices=new ArrayList<SurveyChoice>();int sourceCases=0,protectedRejected=0,walkRejected=0,probeRejected=0;
+        var choices=new ArrayList<SurveyChoice>();var fallbacks=new ArrayList<SurveyFallback>();
+        int sourceCases=0,protectedRejected=0,walkRejected=0,probeRejected=0;
         var surveyedSourceSides=new HashSet<List<Integer>>();
         // All these are hypotheses over returned metadata. A missing neighbor
         // is never promoted to road; an unread district cell is never called
@@ -355,6 +358,13 @@ final class NativeRegionalFoodScenePlanner {
                 if(info==null){unknown+=entry.getValue();continue;}
                 types.merge(info.lotClass(),entry.getValue(),Integer::sum);
                 if(!Set.of("NatureLot","VanillaNatureLot").contains(info.lotClass()))occupied+=entry.getValue();
+            }
+            // The partial cached survey is a ranking aid. An actual original
+            // source/road/shop can nominate the already permitted native find
+            // calls; it cannot invent the missing second parking or a route.
+            if(!footprint.containsKey(cp))for(var shop:shops.get(rank)){
+                if(footprint.containsKey(shop.chunk()))continue;
+                fallbacks.add(new SurveyFallback(rank,cp,shop.chunk(),district,occupied,unknown));break;
             }
             SurveyChoice best=null;
             for(var destination:parking){
@@ -379,8 +389,21 @@ final class NativeRegionalFoodScenePlanner {
         observations.put("cached_city_survey_hypotheses",choices.stream().map(c->Map.of("site_rank",c.rank,"source",coordinates(c.candidate.source),
                 "destination",coordinates(c.candidate.destination),"store",coordinates(c.candidate.storefront),"district_origin",List.of(c.candidate.district.getX(),c.candidate.district.getY(),c.candidate.district.getZ()),"known_occupied_columns",c.candidate.occupiedColumns,
                 "unknown_columns",c.candidate.unknownColumns,"walk_lower_bound_squared",c.walkLowerBound)).toList());
-        if(choices.isEmpty())throw new IllegalStateException("Bounded cached-city survey found no distinct road-fronting parking pair and original SHOP hypothesis; unread cells remain unknown");
-        return sites.get(choices.getFirst().rank);
+        if(!choices.isEmpty()){
+            observations.put("cached_city_selection_mode","observed_cached_pair_hypothesis");
+            return sites.get(choices.getFirst().rank);
+        }
+        if(fallbacks.isEmpty())throw new IllegalStateException("Bounded cached-city survey found no original road-fronting source parking and SHOP to nominate its existing native find calls; unread cells remain unknown");
+        fallbacks.sort(Comparator.comparingInt(SurveyFallback::occupied).thenComparingInt(SurveyFallback::unknown)
+                .thenComparingInt(SurveyFallback::rank).thenComparingInt(c->c.source.x).thenComparingInt(c->c.source.z)
+                .thenComparingInt(c->c.storefront.x).thenComparingInt(c->c.storefront.z));
+        var fallback=fallbacks.getFirst();
+        observations.put("cached_city_selection_mode","observed_source_shop_nominate_existing_bounded_find_calls");
+        observations.put("cached_city_find_nomination",Map.of("site_rank",fallback.rank,"source",coordinates(fallback.source),
+                "store",coordinates(fallback.storefront),"district_origin",List.of(fallback.district.getX(),fallback.district.getY(),fallback.district.getZ()),
+                "known_occupied_columns",fallback.occupied,"unknown_columns",fallback.unknown,
+                "distinct_parking_pair_observed",false,"physical_scene_approved",false));
+        return sites.get(fallback.rank);
     }
     /** Optional footprint observations share the original query ledger. A cut
      * leaves cells unknown and retains already observed candidates. */

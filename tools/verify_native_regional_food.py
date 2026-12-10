@@ -296,6 +296,53 @@ def verify_journey(row: dict, report: dict, complete: bool) -> str:
     return cargo
 
 
+def verify_metadata_discovery(observation):
+    meta=observation.get("metadata_scene_selection")
+    require(type(meta) is dict and meta.get("cached_city_selection_mode") in {
+        "observed_cached_pair_hypothesis", "observed_source_shop_nominate_existing_bounded_find_calls"},
+        "Missing exact original metadata nomination scope")
+    require(type(meta.get("parking_query_count")) is int and type(meta.get("storefront_query_count")) is int
+            and meta.get("parking_query_count")==meta.get("storefront_query_count")==1
+            and meta.get("original_bounded_find_pair_observed") is True
+            and meta.get("nearest_city_radius")==4096 and meta.get("lot_search_radius")==512
+            and meta.get("maximum_parking_lots")==meta.get("maximum_storefront_lots")==16
+            and meta.get("maximum_candidate_cases")==64 and meta.get("maximum_additional_metadata_queries")==1024
+            and meta.get("complete_metadata_deadline_ms")==120000,
+            "A cached nomination cannot invent a pair or change original find/search/deadline bounds")
+    for key,maximum in (("additional_metadata_queries",1024),("metadata_elapsed_ms",120000),
+                        ("parking_query_budget_ms",60000),("storefront_query_budget_ms",60000)):
+        require(type(meta.get(key)) is int and 0<meta[key]<=maximum,"Original native discovery budget changed: "+key)
+    def chunk(value):
+        require(type(value) is list and len(value)==2 and all(type(v) is int and abs(v)<=125000 for v in value),"Invalid original metadata chunk")
+        return tuple(value)
+    parking=meta.get("parking_chunks");shops=meta.get("storefront_chunks")
+    require(type(parking) is list and 2<=len(parking)<=16 and type(shops) is list and 1<=len(shops)<=16,
+            "Both original bounded find calls must actually return the distinct parking pair and shop")
+    require(len({chunk(c) for c in parking})==len(parking) and len({chunk(c) for c in shops})==len(shops),
+            "Original native find results duplicated a lot")
+    rank=meta.get("selected_cached_site_rank");ranked=meta.get("ranked_cached_accepted_sites")
+    require(type(rank) is int and type(ranked) is list and 0<=rank<len(ranked)
+            and ranked[rank].get("rank")==rank and ranked[rank].get("site")==meta.get("selected_cached_site"),
+            "Native find calls used an invented or unobserved cached city")
+    if meta["cached_city_selection_mode"]=="observed_cached_pair_hypothesis":
+        choices=meta.get("cached_city_survey_hypotheses")
+        require(type(choices) is list and 1<=len(choices)<=64 and choices[0].get("site_rank")==rank,
+                "Cached pair nomination lacks its actual original bounded hypothesis")
+        return
+    nomination=meta.get("cached_city_find_nomination")
+    require(type(nomination) is dict and nomination.get("site_rank")==rank
+            and nomination.get("distinct_parking_pair_observed") is False and nomination.get("physical_scene_approved") is False
+            and meta.get("cached_city_survey_hypotheses")==[],
+            "Partial cached source/shop nomination falsely approved a pair or physical scene")
+    source,store=chunk(nomination.get("source")),chunk(nomination.get("store"));require(source!=store,"A source parking cannot impersonate its original shop")
+    rows=meta.get("original_lot_metadata_observations")
+    require(type(rows) is list and 3<=len(rows)<=1024,"Missing original source/road/shop metadata reads")
+    require(any(r.get("chunk")==list(source) and r.get("known") is True and r.get("native_type")=="ParkingLot" and r.get("schematic") is False for r in rows)
+            and any(r.get("chunk")==list(store) and r.get("known") is True and r.get("native_type")=="StoreBuildingLot" and r.get("shop") is True for r in rows)
+            and any(r.get("known") is True and r.get("road") is True and sum(abs(a-b) for a,b in zip(chunk(r.get("chunk")),source))==1 for r in rows),
+            "Fallback nomination lacks an actually observed original source, adjacent road and SHOP")
+
+
 def verify_scene_admissions(observation: dict, final_chunks: list, allocation: dict) -> None:
     """Validate retained physical admission history, not unvisited hypotheses.
 
@@ -384,6 +431,7 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
                 and type(row.get("chunks")) is list and len(row["chunks"]) == len({tuple(c) for c in row["chunks"]}) == 144,
                 "The explicit complete-district fixture escaped its original bound")
     observation = fresh.get("observations", {})
+    verify_metadata_discovery(observation)
     if "commodity_mode" in fresh:
         attempts = observation.get("storefront_attempts")
         require(type(attempts) is list and 1 <= len(attempts) <= 144, "Missing actual bounded storefront observation attempts")

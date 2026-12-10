@@ -1,0 +1,22 @@
+{
+  "original-0d-food-failed.json": {
+    "bytes": 262842,
+    "sha256": "dc378f13d7c03033f97f2b0ef2a5f4c76d6804b5473e00c8aa85f5a1ec07cc62",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\0d-food-failed\\reports\\regional-food-fresh.json"
+  },
+  "original-0d-food-stopped.json": {
+    "bytes": 1454,
+    "sha256": "f5967c24a6d0d1826fafb0028026c1601cdffb6bd77d0aa2c0f93ec30931470e",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\0d-food-failed\\reports\\regional-food-fresh-stopped.json"
+  },
+  "original-0d-artifact-retention.json": {
+    "bytes": 1396,
+    "sha256": "5e6aa54517a0dd8e94308ad978bd42b212ff0a18970555fee58b0fee55c5b878",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\0d-food-failed\\retained-original.json"
+  },
+  "native-food-discovery-reader-controls-01.log": {
+    "bytes": 6567,
+    "sha256": "9903b5fc2a380ee5dc9eb711090cd69c421b3312affb36cb76cafe4dd87039cd",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\native-food-discovery-reader-controls-01.log"
+  }
+}

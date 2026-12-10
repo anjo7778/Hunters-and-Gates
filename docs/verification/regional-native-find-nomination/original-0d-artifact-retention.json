@@ -1,0 +1,38 @@
+{
+  "source": "0d455b948f377a4c241b3b56ac74a8682c6427b8",
+  "run": 48511417865,
+  "artifact": 16405690760,
+  "archive_bytes": 2184480,
+  "archive_sha256": "a6082350a4fd871e6c1fdd0ce19182f0418f44c8151d3c8eb4628dacb7d0ae3b",
+  "selected_originals": {
+    "regional-food-fresh-stopped.json": {
+      "bytes": 1454,
+      "sha256": "f5967c24a6d0d1826fafb0028026c1601cdffb6bd77d0aa2c0f93ec30931470e"
+    },
+    "regional-food-fresh.json": {
+      "bytes": 262842,
+      "sha256": "dc378f13d7c03033f97f2b0ef2a5f4c76d6804b5473e00c8aa85f5a1ec07cc62"
+    }
+  },
+  "summaries": [
+    {
+      "file": "regional-food-fresh-stopped.json",
+      "values": {
+        "status": "failed",
+        "phase": "fresh",
+        "source": "0d455b948f377a4c241b3b56ac74a8682c6427b8"
+      }
+    },
+    {
+      "file": "regional-food-fresh.json",
+      "values": {
+        "status": "failed",
+        "phase": "fresh",
+        "source": "0d455b948f377a4c241b3b56ac74a8682c6427b8",
+        "stage": 0,
+        "failure": "java.lang.IllegalStateException: java.lang.IllegalStateException: Bounded cached-city survey found no distinct road-fronting parking pair and original SHOP hypothesis; unread cells remain unknown"
+      }
+    }
+  ],
+  "scope": "Original bounded reports only; full source/world/archive remains on GitHub pending unchanged E reserve. Not a current-source pass."
+}

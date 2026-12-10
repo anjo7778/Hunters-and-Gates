@@ -43,7 +43,7 @@ public final class NativeSocietyConfirmedCargoDeathGameTests {
     @GameTest(template="empty",batch="huntersgates_confirmed_cargo_checkpoint",timeoutTicks=160)
     public static void deniedConfirmedRepairCargoSurvivesNativeCheckpointWithoutBodyHydration(GameTestHelper h)throws Exception{
         var f=new Endpoint(h,false,"confirmed-checkpoint");
-        f.ready(()->{
+        f.readyInOriginalArea(()->{
             var original=f.job().repairCargo();var finances=f.finances();var pose=f.body.position();f.blockPublication=true;f.watch();
             f.record("before-kill");f.body.kill();
             h.runAfterDelay(30,()->{
@@ -141,7 +141,7 @@ public final class NativeSocietyConfirmedCargoDeathGameTests {
     @GameTest(template="empty",batch="huntersgates_confirmed_cargo_cancel",timeoutTicks=160)
     public static void laterNativeCancellationDefeatsNestedSameTickRecovery(GameTestHelper h)throws Exception{
         var f=new Endpoint(h,false,"confirmed-late-cancel");
-        f.ready(()->{
+        f.readyInOriginalArea(()->{
             try{
                 var original=f.job().repairCargo();var finances=f.finances();boolean[] visited={false},admitted={false};f.watch();
                 h.assertTrue(f.level.getEntity(f.body.getUUID())==f.body&&!f.body.isRemoved()&&f.body.isAlive(),
@@ -248,11 +248,16 @@ public final class NativeSocietyConfirmedCargoDeathGameTests {
             for(String name:List.of("development","housingDevelopment","housing"))if(root.has(name)){var owner=root.getAsJsonObject(name);result.add(name,name.equals("housing")?owner.get("contributions").deepCopy():owner.get("escrow").deepCopy());}
             return result;
         }
-        void ready(Action action)throws Exception{
+        void ready(Action action)throws Exception{ready(action,false);}
+        void readyInOriginalArea(Action action)throws Exception{ready(action,true);}
+        private void ready(Action action,boolean originalArea)throws Exception{
             var type=Class.forName("com.huntersandgates.test.NativeSocietyWorkCargoRecoveryGameTests$RetainedDeathArea");
             var actionType=Class.forName("com.huntersandgates.test.NativeSocietyWorkCargoRecoveryGameTests$CheckedAction");
             var retain=type.getDeclaredMethod("retain",String.class,ServerLevel.class,CityLifeState.class,Villager.class,AABB.class,Item.class,Runnable.class);retain.setAccessible(true);
             retained=(AutoCloseable)retain.invoke(null,caseName,level,state,body,spawnArea,item,(Runnable)this::cleanup);
+            if(originalArea){
+                var require=type.getDeclaredMethod("requireOriginalArea",BarrelBlockEntity.class);require.setAccessible(true);require.invoke(retained,stock);
+            }
             var whenReady=type.getDeclaredMethod("whenReady",GameTestHelper.class,actionType);whenReady.setAccessible(true);
             var callback=Proxy.newProxyInstance(actionType.getClassLoader(),new Class<?>[]{actionType},(proxy,method,args)->{
                 if(method.getName().equals("run")){action.run();return null;}

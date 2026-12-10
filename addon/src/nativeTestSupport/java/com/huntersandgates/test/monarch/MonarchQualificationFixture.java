@@ -38,14 +38,27 @@ public final class MonarchQualificationFixture {
 
     /** A basic advanced-class technique may need a native job whose signature is NPC-only.
      * Selecting the native player job never authorizes that NPC-only signature. */
-    public static Scope prepareJob(ServerPlayer player,String identity){
+    public static Scope prepareJob(ServerPlayer player,String identity){return prepareJob(player,identity,true);}
+
+    /** Same-job PvP physics only, inside an explicitly unrestricted unpublished GameTest world.
+     * Every actor still uses the actual native selector and native multi-owner claim ledger.
+     * This scope cannot emit exclusive-job acceptance evidence. */
+    public static Scope prepareUnrestrictedJob(ServerPlayer player,String identity){
+        if(player==null||!(player.server instanceof net.minecraft.gametest.framework.GameTestServer)||player.server.isPublished()
+                ||!player.server.isSameThread()||com.huntersandgates.monarch.MonarchWorldSettings.mode(player.server)!=MonarchRules.Mode.UNRESTRICTED
+                ||player.server.overworld().getGameRules().getInt(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_MONARCH_LIMIT)!=4)
+            throw new IllegalStateException("Shared-job physics requires the explicitly unrestricted unpublished GameTest world");
+        return prepareJob(player,identity,false);
+    }
+
+    private static Scope prepareJob(ServerPlayer player,String identity,boolean exclusive){
         if (player == null || !player.server.isSameThread()) throw new IllegalStateException("Native fixture requires the server thread");
         var definition = MonarchRoster.byId(identity).orElseThrow();
         if (com.huntersandgates.classes.HunterClassAccess.role(player).isEmpty())
             throw new AssertionError("The existing fixture must supply an actual native hunter class");
         if (JobChangeQuestManager.activeAttemptId(player) != null)
             throw new AssertionError("Disposable Monarch qualification must never complete or rewrite an active native dungeon attempt");
-        var scope = new Scope(player, identity);
+        var scope = new Scope(player, identity,exclusive);
         try {
             scope.qualify(definition);
             return scope;
@@ -63,6 +76,7 @@ public final class MonarchQualificationFixture {
         private final Map<Supplier<net.neoforged.neoforge.attachment.AttachmentType<CompoundTag>>,CompoundTag> rejoinBefore=new java.util.LinkedHashMap<>();
         private int actualWorldRejoins;
         private final String identity;
+        private final boolean exclusive;
         private final CompoundTag nativeBefore, persistentBefore;
         private final PowerPolicy policyBefore;
         private final String claimBefore;
@@ -72,7 +86,8 @@ public final class MonarchQualificationFixture {
         private final boolean judgmentPresent;
         private final String judgmentBefore;
         private boolean policyChanged, closed;
-        private Scope(ServerPlayer player, String identity) {
+        private Scope(ServerPlayer player, String identity,boolean exclusive) {
+            this.exclusive=exclusive;
             this.player = player;
             this.owner=player.getUUID();
             this.world=player.server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize();
@@ -105,8 +120,8 @@ public final class MonarchQualificationFixture {
         }
         private VesselClaimSavedData claims() { return VesselClaimSavedData.get(player.server.overworld()); }
         private void qualify(MonarchRoster.Definition definition) {
-            var temporary = policyBefore.withMonarchs(new MonarchRules(MonarchRules.Mode.UNIQUE,
-                    policyBefore.monarchs().exceptionalAwakenings(), policyBefore.monarchs().candidateChancePerMillion()));
+            var temporary = exclusive?policyBefore.withMonarchs(new MonarchRules(MonarchRules.Mode.UNIQUE,
+                    policyBefore.monarchs().exceptionalAwakenings(), policyBefore.monarchs().candidateChancePerMillion())):policyBefore;
             PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), temporary);
             policyChanged = !PowerPolicyServer.policy(player.server).equals(policyBefore);
             if (!PowerPolicyServer.policy(player.server).equals(temporary)) throw new AssertionError("Native qualification fixture policy was rejected");
@@ -143,6 +158,7 @@ public final class MonarchQualificationFixture {
             }
         }
         public Map<String,Object> evidence() {
+            if(!exclusive)throw new IllegalStateException("Unrestricted same-job physics cannot emit exclusive native qualification acceptance evidence");
             return Map.of("setup", "synthetic_earned_state", "progression_playthrough", false,
                     "monarch_id", identity, "native_selection_committed", true,
                     "native_unique_claim", true, "restores_original_native_state", true);

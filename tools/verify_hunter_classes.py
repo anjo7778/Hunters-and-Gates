@@ -7,6 +7,16 @@ import re
 import xml.etree.ElementTree as ET
 
 EXPECTED = {
+    'meteorimpactwaitsfortherealdashdestination',
+    'canceleddashcannotleaveadeferredimpactbehind',
+    'applicableforeigncarriercannotkeepownedhiddencontributionaftercancel',
+    'restorationvetothennewforeigncarrierretainstheolderforeigncontribution',
+    'cancelinsidenativeaddcannotreviveownedeffectorloseforeigncontribution',
+    'enabledbatchallowsrealpaidopponenttetherafterlogin',
+    'disabledbatchrejectsthesamenativeplayercastwithoutpayment',
+    'incompatiblenestedbatchisrejectedwithoutchangingnativepolicy',
+    'prisondeniespaidabilitydeparturebutpreserveswalkingandnativeadmintravel',
+    'prisonchecksarrivalandrespectsfullnativeresistance',
     'realnativebonehitsearnindividualmasterybutmissesandtemporaryvictimsdonot',
     'nativefrostlancehitsearncontrolwhilemissesandtemporaryvictimsdonot',
     'freshnativeclassstoragenevercreatesindependentprogressionorclaims',

@@ -170,6 +170,18 @@ public final class TestHunters implements AutoCloseable {
                 "Historical research setup preserves the exact genuine native class, level, XP, job, System, claim and resources");
     }
 
+    /** Actual selector/claim inside the explicit unrestricted same-job PvP batch only. */
+    void qualifyUnrestrictedJob(GameTestHelper helper,String identity){
+        if(job!=null||closed)throw new IllegalStateException("Fixture already owns a scoped native job or is closed");
+        try{
+            job=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareUnrestrictedJob(player,identity);
+            restoreJobOnResult(helper);
+        }catch(RuntimeException|Error failure){
+            try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            throw failure;
+        }
+    }
+
     private void restoreJobOnResult(GameTestHelper helper){
         helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
             @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test){}

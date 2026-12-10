@@ -52,6 +52,12 @@ public final class ManagedWorkforceBrain {
         actor.setCanPickUpLoot(false);
         MANAGED_BRAINS.put(actor,brain);
     }
+    /** Read only the existing brain identity; no tag alone creates ownership. */
+    public static boolean managed(net.minecraft.world.entity.Mob actor){
+        return actor instanceof Villager villager&&actor.level() instanceof ServerLevel level&&level.getServer().isSameThread()
+                &&(actor.getPersistentData().getBoolean("huntersgates_food_actor")||actor.getPersistentData().getBoolean("huntersgates:civilian"))
+                &&MANAGED_BRAINS.get(villager)==villager.getBrain();
+    }
     private static void releaseJobPoi(ServerLevel level,Brain<Villager> brain,MemoryModuleType<GlobalPos> key) {
         brain.getMemory(key).ifPresent(poi->{
             ServerLevel owner=level.getServer().getLevel(poi.dimension());

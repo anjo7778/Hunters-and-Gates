@@ -1,0 +1,20 @@
+{
+  "source": "0d455b948f377a4c241b3b56ac74a8682c6427b8",
+  "run": 48511417865,
+  "bytes": 78793799,
+  "sha256": "512bdab6a0174b41c20b7ea3ac89a753965be2225fa9f568bc23ff1ff963f160",
+  "originals": {
+    "daily-home.log": {
+      "bytes": 82105,
+      "sha256": "e679568e19c758fc6604bc0929fc23d40c70d6373c23f4d0c2d8f30dc84980b2"
+    },
+    "addon/build/city-population-native-ci-daily-48511417865-1/population-home-stopped.json": {
+      "bytes": 4966,
+      "sha256": "1c128f34e491882a95829e984a62c50c6384fc002b912bb8cb7a91d60b3d8b85"
+    },
+    "addon/build/city-population-native-ci-daily-48511417865-1/population-progress.json": {
+      "bytes": 2772,
+      "sha256": "05f6b99951de0af9228031ba12316a10a4130bd84dcfc4e26f7bd6d9e57b69b1"
+    }
+  }
+}

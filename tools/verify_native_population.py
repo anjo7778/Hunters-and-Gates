@@ -196,6 +196,9 @@ def verify_inputs(directory, repo, build, built_runtime, source, runtime_directo
     for name, value in expected.items():
         require(digest(repo / name) == value, "Retained native source changed: " + name)
     compiled = compiled_inventory(build, manifest, SETS)
+    if "addon/src/cityStorefrontTest/java/com/huntersandgates/test/city/NativeWorkforcePathTrace.java" in expected:
+        require("cityStorefrontTest/com/huntersandgates/test/city/NativeWorkforcePathTrace.class" in compiled,
+                "Source-bound native daily diagnostic was not compiled")
     if "addon/src/nativeProofCommon/java/com/huntersandgates/test/city/NativeHomeFurniture.java" in expected:
         require("cityStorefrontTest/com/huntersandgates/test/city/NativeHomeFurniture.class" in compiled,
                 "Shared original native-home fixture was not compiled")

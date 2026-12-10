@@ -1,0 +1,25 @@
+{
+  "source": "60cd29324b1a77d8cb0203e4a95a4984df9ae7c4",
+  "run": 48539650756,
+  "artifact": 16409533052,
+  "bytes": 67211799,
+  "sha256": "98b80cc45ab25470ac56bb5257d841c4252530be8e44c3b68a5d5872169907f7",
+  "originals": {
+    "modern-failure-controls-native.log": {
+      "bytes": 246777,
+      "sha256": "4a1a35b26a1cbcca9220dd0da73424937af5a6cb06094c5d1f92aa84a0fb27a8"
+    },
+    "addon/build/gametest-world-ci-modern-failures-48539650756-1/gametest-results.xml": {
+      "bytes": 1705,
+      "sha256": "37d1250940f35405a678ccd5c79704a8f4a4342f89e9295e5fe50b1ecbac2037"
+    },
+    "addon/build/gametest-world-ci-modern-failures-48539650756-1/logs/latest.log": {
+      "bytes": 189342,
+      "sha256": "e4e2c6ff5ebb7cb867443e9b89ad6b97976ffb926535a3f5f2731fa58dbc3fca"
+    },
+    "addon/build/gametest-world-ci-modern-failures-48539650756-1/logs/debug.log": {
+      "bytes": 189342,
+      "sha256": "e4e2c6ff5ebb7cb867443e9b89ad6b97976ffb926535a3f5f2731fa58dbc3fca"
+    }
+  }
+}

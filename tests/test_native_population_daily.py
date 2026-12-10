@@ -30,6 +30,19 @@ def fixture(phase='home'):
         checkpoint_cut=dict(entity=PERSON,loaded_bodies=1,saved_cell=[last,70,0],position=frames[-1]['position']))
     return dict(phase=phase,daily=leg,person=person,previous=previous,walk=walk,employer=employer,home=home,before_wages=40,after_wages=40 if phase=='home' else 80)
 class NativePopulationDailyReaderControls(unittest.TestCase):
+    def test_navigation_diagnosis_cannot_replace_real_arrival_or_frames(self):
+        value=fixture();value['daily']['navigation_diagnostics']=[]
+        self.assertEqual(daily.validate_leg(**value)['distance'],32)
+        value['daily']['arrived']=False
+        with self.assertRaises(ValueError):daily.validate_leg(**value)
+        value=fixture();value['daily']['navigation_diagnostics']=[];value['daily']['frames']=[]
+        with self.assertRaises(ValueError):daily.validate_leg(**value)
+    def test_diagnostic_cannot_expand_observations_or_substitute_an_identity(self):
+        value=fixture();value['daily']['navigation_diagnostics']=[{}]*129
+        with self.assertRaises(ValueError):daily.validate_leg(**value)
+        value['daily']['navigation_diagnostics']=[dict(scope='READ_ONLY_NATIVE_NAVIGATION_DIAGNOSIS_NO_ACCEPTANCE',entity=WITNESS,tick=100)]
+        with self.assertRaises(ValueError):daily.validate_leg(**value)
+
     def test_synthetic_return_home_retains_pay_and_requires_actual_navigation(self):
         result=daily.validate_leg(**fixture());self.assertEqual(32,result['distance']);self.assertEqual(0,result['payments'])
     def test_synthetic_next_workday_requires_new_source_cycle_and_funded_attendance(self):

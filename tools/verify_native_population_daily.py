@@ -50,11 +50,36 @@ def phase_reports(directory,source,final_phase):
     require(len({row['process_id'] for row,_ in phases.values()})==len(phases)
             and len({row['session'] for row,_ in phases.values()})==len(phases),'Daily stages are not distinct normal processes')
     return phases
+def validate_navigation_diagnostics(rows,person):
+    require(type(rows) is list and len(rows)<=128,'Expanded daily diagnostic observation bound')
+    last=-1
+    for row in rows:
+        require(type(row) is dict and row.get('scope')=='READ_ONLY_NATIVE_NAVIGATION_DIAGNOSIS_NO_ACCEPTANCE'
+                and row.get('entity')==person and base.integer(row.get('tick')) and row['tick']>last
+                and row['tick']%100==0,'Substituted or reversed original daily diagnostic')
+        base.point(row.get('position'));base.point(row.get('goal'),True)
+        for key in ('on_ground','no_ai','passenger','in_water','horizontal_collision','vertical_collision','navigation_done','brain_path_is_navigation_path'):
+            require(type(row.get(key)) is bool,'Missing original native diagnostic state')
+        path=row.get('path');require(type(path) is dict,'Missing original path diagnostic')
+        if path:
+            require(base.integer(path.get('node_count'),0,100000) and base.integer(path.get('next_index'),0,path['node_count'])
+                    and type(path.get('can_reach')) is bool and type(path.get('done')) is bool,'Invalid native diagnostic path state')
+            base.point(path.get('target'),True);nodes=path.get('nodes')
+            require(type(nodes) is list and len(nodes)<=8,'Expanded native diagnostic path observations')
+            for node in nodes:base.point(node,True)
+        column=row.get('body_column');require(type(column) is list and len(column)==4,'Expanded native diagnostic body column')
+        for cell in column:
+            require(type(cell) is dict and type(cell.get('loaded')) is bool and type(cell.get('block')) is str
+                    and len(cell['block'])<=1024,'Invalid native diagnostic block')
+            base.point(cell.get('position'),True)
+        last=row['tick']
+
 def validate_leg(phase,daily,person,previous,walk,employer,home,before_wages,after_wages):
     require(phase in {'home','nextwork'} and daily.get('person')==person['id'] and daily.get('job')==person['job']
             and daily.get('workplace')==person['workplace'] and daily.get('departed') is True and daily.get('arrived') is True
             and daily.get('initial_paid_cycle')==previous['lastPaidCycle'] and daily.get('final_paid_cycle')==person['lastPaidCycle'],
             'Daily leg changed identity, employment, payment cycle or actual departure/arrival')
+    if 'navigation_diagnostics' in daily:validate_navigation_diagnostics(daily['navigation_diagnostics'],person['id'])
     frames=daily.get('frames');require(type(frames) is list and 2<=len(frames)<=12000,'Missing bounded original every-move observations')
     last_tick=-1;last_day=-1;last_position=None;distance=0;departed=False;last_paid=previous['lastPaidCycle'];last_wages=before_wages
     payments=daily.get('payments');require(type(payments) is list and len(payments)<=12000,'Invalid original salary observations')

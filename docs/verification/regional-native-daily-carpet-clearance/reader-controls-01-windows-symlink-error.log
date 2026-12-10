@@ -1,0 +1,83 @@
+test_daily_owner_mode_cannot_be_selected_by_a_foreign_phase_receipt (test_native_population_daily.DailyOwnerAccountingControls.test_daily_owner_mode_cannot_be_selected_by_a_foreign_phase_receipt) ... ok
+test_daily_owner_refill_duplicate_pay_or_wrong_arrival_still_fails (test_native_population_daily.DailyOwnerAccountingControls.test_daily_owner_refill_duplicate_pay_or_wrong_arrival_still_fails) ... ok
+test_full_home_and_nextwork_owners_retain_exact_original_accounting (test_native_population_daily.DailyOwnerAccountingControls.test_full_home_and_nextwork_owners_retain_exact_original_accounting) ... ok
+test_generic_first_two_reader_remains_strict_about_home_or_second_pay (test_native_population_daily.DailyOwnerAccountingControls.test_generic_first_two_reader_remains_strict_about_home_or_second_pay) ... ok
+test_a_wage_while_commuting_or_in_another_cycle_is_rejected (test_native_population_daily.NativePopulationDailyReaderControls.test_a_wage_while_commuting_or_in_another_cycle_is_rejected) ... ok
+test_changed_primary_saved_cell_or_substituted_publication_is_rejected (test_native_population_daily.NativePopulationDailyReaderControls.test_changed_primary_saved_cell_or_substituted_publication_is_rejected) ... ok
+test_diagnostic_cannot_expand_observations_or_substitute_an_identity (test_native_population_daily.NativePopulationDailyReaderControls.test_diagnostic_cannot_expand_observations_or_substitute_an_identity) ... ok
+test_duplicate_same_cycle_pay_cannot_hide_in_the_employer_counter (test_native_population_daily.NativePopulationDailyReaderControls.test_duplicate_same_cycle_pay_cannot_hide_in_the_employer_counter) ... ok
+test_frozen_reversed_or_same_day_nextwork_clocks_fail (test_native_population_daily.NativePopulationDailyReaderControls.test_frozen_reversed_or_same_day_nextwork_clocks_fail) ... ok
+test_navigation_diagnosis_cannot_replace_real_arrival_or_frames (test_native_population_daily.NativePopulationDailyReaderControls.test_navigation_diagnosis_cannot_replace_real_arrival_or_frames) ... ok
+test_next_workday_cannot_reuse_the_previous_wage_receipt (test_native_population_daily.NativePopulationDailyReaderControls.test_next_workday_cannot_reuse_the_previous_wage_receipt) ... ok
+test_original_native_clock_bytes_policy_and_report_must_agree (test_native_population_daily.NativePopulationDailyReaderControls.test_original_native_clock_bytes_policy_and_report_must_agree) ... ok
+test_reversed_day_and_missing_evening_arrival_are_rejected (test_native_population_daily.NativePopulationDailyReaderControls.test_reversed_day_and_missing_evening_arrival_are_rejected) ... ok
+test_synthetic_next_workday_requires_new_source_cycle_and_funded_attendance (test_native_population_daily.NativePopulationDailyReaderControls.test_synthetic_next_workday_requires_new_source_cycle_and_funded_attendance) ... ok
+test_synthetic_return_home_retains_pay_and_requires_actual_navigation (test_native_population_daily.NativePopulationDailyReaderControls.test_synthetic_return_home_retains_pay_and_requires_actual_navigation) ... ok
+test_teleport_missing_or_duplicate_native_body_is_rejected (test_native_population_daily.NativePopulationDailyReaderControls.test_teleport_missing_or_duplicate_native_body_is_rejected) ... ok
+test_changed_omitted_or_added_source_compiled_runtime_and_config_fail (test_native_population.FrozenInputControls.test_changed_omitted_or_added_source_compiled_runtime_and_config_fail) ... warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+ok
+test_complete_synthetic_input_inventory_is_hash_bound (test_native_population.FrozenInputControls.test_complete_synthetic_input_inventory_is_hash_bound) ... warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+ok
+test_isolated_metadata_output_roots_bind_the_complete_frozen_native_inputs (test_native_population.FrozenInputControls.test_isolated_metadata_output_roots_bind_the_complete_frozen_native_inputs) ... warning: in the working copy of 'overrides/config/control.toml', LF will be replaced by CRLF the next time Git touches it
+ok
+test_requested_frozen_git_object_does_not_require_the_checker_head (test_native_population.FrozenInputControls.test_requested_frozen_git_object_does_not_require_the_checker_head) ... ok
+test_exact_plaza_receipt_keeps_business_identity_and_requires_its_explicit_policy (test_native_population.PlazaAccessControls.test_exact_plaza_receipt_keeps_business_identity_and_requires_its_explicit_policy) ... ok
+test_ground_stability_version_is_explicit_and_keeps_original_business_identity (test_native_population.PlazaAccessControls.test_ground_stability_version_is_explicit_and_keeps_original_business_identity) ... ok
+test_native_type_scene_and_property_boundaries_are_required_in_both_processes (test_native_population.PlazaAccessControls.test_native_type_scene_and_property_boundaries_are_required_in_both_processes) ... ok
+test_obstruction_control_requires_the_original_head_cell_and_exact_restore (test_native_population.PlazaAccessControls.test_obstruction_control_requires_the_original_head_cell_and_exact_restore) ... ok
+test_unknown_untraversed_duplicate_foreign_and_overlong_access_is_rejected (test_native_population.PlazaAccessControls.test_unknown_untraversed_duplicate_foreign_and_overlong_access_is_rejected) ... ok
+test_actual_failed_furnishing_shape_rejects_before_missing_reopen (test_native_population.PopulationEvidenceControls.test_actual_failed_furnishing_shape_rejects_before_missing_reopen) ... ok
+test_already_paid_worker_is_restored_without_a_second_wage_or_arrival (test_native_population.PopulationEvidenceControls.test_already_paid_worker_is_restored_without_a_second_wage_or_arrival) ... ok
+test_alternate_civic_keeps_original_scene_and_requires_qualified_endpoint (test_native_population.PopulationEvidenceControls.test_alternate_civic_keeps_original_scene_and_requires_qualified_endpoint) ... ok
+test_balanced_but_duplicated_salary_or_founding_grant_is_rejected (test_native_population.PopulationEvidenceControls.test_balanced_but_duplicated_salary_or_founding_grant_is_rejected) ... ok
+test_carried_diagnostic_marker_or_changed_native_position_is_rejected (test_native_population.PopulationEvidenceControls.test_carried_diagnostic_marker_or_changed_native_position_is_rejected) ... ok
+test_civic_school_incomplete_bed_fake_retail_and_wrong_packed_codec_are_rejected (test_native_population.PopulationEvidenceControls.test_civic_school_incomplete_bed_fake_retail_and_wrong_packed_codec_are_rejected) ... ok
+test_cold_doorway_fallback_cannot_replace_saved_observed_cell (test_native_population.PopulationEvidenceControls.test_cold_doorway_fallback_cannot_replace_saved_observed_cell) ... ok
+test_duplicate_json_and_symlinked_reports_fail_closed (test_native_population.PopulationEvidenceControls.test_duplicate_json_and_symlinked_reports_fail_closed) ... ERROR
+test_duplicate_publication_lookup_uuid_or_loaded_body_is_rejected (test_native_population.PopulationEvidenceControls.test_duplicate_publication_lookup_uuid_or_loaded_body_is_rejected) ... ok
+test_last_probe_frame_does_not_invent_a_coherent_original_owner_cut (test_native_population.PopulationEvidenceControls.test_last_probe_frame_does_not_invent_a_coherent_original_owner_cut) ... ok
+test_missing_publication_body_or_arrival_receipts_are_not_inferred (test_native_population.PopulationEvidenceControls.test_missing_publication_body_or_arrival_receipts_are_not_inferred) ... ok
+test_native_scene_or_actual_door_radius_cannot_be_widened (test_native_population.PopulationEvidenceControls.test_native_scene_or_actual_door_radius_cannot_be_widened) ... ok
+test_optional_successful_wage_receipt_matches_the_actual_paid_owner (test_native_population.PopulationEvidenceControls.test_optional_successful_wage_receipt_matches_the_actual_paid_owner) ... ok
+test_owner_hash_report_binding_and_actual_primary_city_bytes_are_required (test_native_population.PopulationEvidenceControls.test_owner_hash_report_binding_and_actual_primary_city_bytes_are_required) ... ok
+test_premature_wages_and_distant_paid_arrival_are_rejected (test_native_population.PopulationEvidenceControls.test_premature_wages_and_distant_paid_arrival_are_rejected) ... ok
+test_public_treasury_and_workshop_stock_payments_cannot_disappear (test_native_population.PopulationEvidenceControls.test_public_treasury_and_workshop_stock_payments_cannot_disappear) ... ok
+test_refounded_substituted_or_duplicate_original_people_are_rejected (test_native_population.PopulationEvidenceControls.test_refounded_substituted_or_duplicate_original_people_are_rejected) ... ok
+test_repeat_paid_cycle_is_rejected_even_when_total_money_is_conserved (test_native_population.PopulationEvidenceControls.test_repeat_paid_cycle_is_rejected_even_when_total_money_is_conserved) ... ok
+test_same_process_session_or_source_is_rejected (test_native_population.PopulationEvidenceControls.test_same_process_session_or_source_is_rejected) ... ok
+test_synthetic_complete_controls_parse_without_claiming_native_execution (test_native_population.PopulationEvidenceControls.test_synthetic_complete_controls_parse_without_claiming_native_execution) ... ok
+test_teleport_credit_excessive_step_and_missing_navigation_are_rejected (test_native_population.PopulationEvidenceControls.test_teleport_credit_excessive_step_and_missing_navigation_are_rejected) ... ok
+test_shared_home_fixture_binds_only_the_actual_original_git_object (test_native_population.SharedHomeSourceBindingControls.test_shared_home_fixture_binds_only_the_actual_original_git_object) ... ok
+test_original_ordered_prefix_can_select_an_equipped_alternative_inside_the_same_scene (test_native_population.WorkshopSelectionControls.test_original_ordered_prefix_can_select_an_equipped_alternative_inside_the_same_scene) ... ok
+test_selected_or_rejected_doorways_cannot_invent_home_geography (test_native_population.WorkshopSelectionControls.test_selected_or_rejected_doorways_cannot_invent_home_geography) ... ok
+test_skipped_duplicate_rebound_or_expanded_workshop_search_is_rejected (test_native_population.WorkshopSelectionControls.test_skipped_duplicate_rebound_or_expanded_workshop_search_is_rejected) ... ok
+test_actual_fresh_and_distinct_reopen_results_pass (test_native_process_result.NativeProcessResultControls.test_actual_fresh_and_distinct_reopen_results_pass) ... ok
+test_actual_metadata_diagnostic_cannot_be_promoted_to_gameplay (test_native_process_result.NativeProcessResultControls.test_actual_metadata_diagnostic_cannot_be_promoted_to_gameplay) ... ok
+test_changed_report_bytes_or_missing_normal_stop_fail (test_native_process_result.NativeProcessResultControls.test_changed_report_bytes_or_missing_normal_stop_fail) ... ok
+test_original_failed_population_reopen_is_a_failed_task (test_native_process_result.NativeProcessResultControls.test_original_failed_population_reopen_is_a_failed_task) ... ok
+test_original_failed_regional_fresh_is_a_failed_task (test_native_process_result.NativeProcessResultControls.test_original_failed_regional_fresh_is_a_failed_task) ... ok
+test_success_cannot_be_rebound_to_another_source_or_process (test_native_process_result.NativeProcessResultControls.test_success_cannot_be_rebound_to_another_source_or_process) ... ok
+test_synthetic_daily_extension_requires_successful_native_return (test_native_process_result.NativeProcessResultControls.test_synthetic_daily_extension_requires_successful_native_return) ... ok
+
+======================================================================
+ERROR: test_duplicate_json_and_symlinked_reports_fail_closed (test_native_population.PopulationEvidenceControls.test_duplicate_json_and_symlinked_reports_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\jonat\.codex\worktrees\regional-native-plaza-20261209\Hunters-and-Gates\tests\test_native_population.py", line 445, in test_duplicate_json_and_symlinked_reports_fail_closed
+    (path / "population-fresh.json").symlink_to(path / "other.json")
+  File "C:\Users\jonat\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1386, in symlink_to
+    os.symlink(target, self, target_is_directory)
+OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\jonat\\AppData\\Local\\Temp\\tmpxhwrmkxp\\other.json' -> 'C:\\Users\\jonat\\AppData\\Local\\Temp\\tmpxhwrmkxp\\population-fresh.json'
+
+----------------------------------------------------------------------
+Ran 57 tests in 29.499s
+
+FAILED (errors=1)

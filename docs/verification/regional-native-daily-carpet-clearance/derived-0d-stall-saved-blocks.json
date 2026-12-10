@@ -1,0 +1,1356 @@
+{
+  "scope": "READ_ONLY_ORIGINAL_FAILED_WORLD_ANALYSIS_NO_ACCEPTANCE",
+  "source": "0d455b948f377a4c241b3b56ac74a8682c6427b8",
+  "archive_sha256": "512bdab6a0174b41c20b7ea3ac89a753965be2225fa9f568bc23ff1ff963f160",
+  "original_report": {
+    "file": "addon/build/city-population-native-ci-daily-48511417865-1/population-home.json",
+    "bytes": 974662,
+    "sha256": "e02b45363de756c7c3427a0189fc43b860cb3995786fa69217b0dad459c020ab"
+  },
+  "failure": "java.lang.IllegalStateException: Native population proof exceeded 20 minutes at stage 3",
+  "native_daily_clocks": {
+    "mode": "native_natural_daylight",
+    "daylight_cycle": true,
+    "parent_report_sha256": "248b8a81fae3a7288f2587231a031603382167e92d224d45d20e5c7784eed235",
+    "start_game_time": 3023,
+    "start_day_time": 3589,
+    "reference_day": 0,
+    "game_time": 25812,
+    "day_time": 26378
+  },
+  "people": [
+    {
+      "person": "b20c0717-f700-39b3-b385-9a7999820d91",
+      "arrived": true,
+      "payments": 1,
+      "job": "ENGINEER",
+      "final_paid_cycle": 2,
+      "frames": 1248,
+      "departed": true,
+      "initial_paid_cycle": 1,
+      "workplace": "native-storefront/202a14e05928f26af67eb47fcaae19c9928811ca0f0cae4e18752b1343265436"
+    },
+    {
+      "person": "9c089d10-f227-35e3-82d0-db4b6e37fb1b",
+      "arrived": false,
+      "payments": 1,
+      "job": "POLICE",
+      "final_paid_cycle": 2,
+      "frames": 345,
+      "departed": true,
+      "initial_paid_cycle": 1,
+      "workplace": "native-building/119bd590c10193a995a64ae90c5c9c7f04c191aa3b5fa79031cfb9aa2e19e50a"
+    }
+  ],
+  "police_last_night_move": {
+    "tick": 12035,
+    "day_time": 12601,
+    "position": [
+      1177.699999988079,
+      69.0,
+      -791.4995206892635
+    ],
+    "location": "native-building/119bd590c10193a995a64ae90c5c9c7f04c191aa3b5fa79031cfb9aa2e19e50a",
+    "destination": "native-building/aa92b8f8b99a8b81964f3c330b49cb30807cbb163957c4e4365c156ff6294753",
+    "routine": "SHOPPING",
+    "paid_cycle": 1,
+    "employer_total_wages": 40,
+    "loaded_bodies": 1,
+    "entity": "9c089d10-f227-35e3-82d0-db4b6e37fb1b"
+  },
+  "police_final_night_frame": {
+    "tick": 23400,
+    "day_time": 23966,
+    "position": [
+      1177.699999988079,
+      69.0,
+      -791.4995206892635
+    ],
+    "location": "native-building/119bd590c10193a995a64ae90c5c9c7f04c191aa3b5fa79031cfb9aa2e19e50a",
+    "destination": "native-building/aa92b8f8b99a8b81964f3c330b49cb30807cbb163957c4e4365c156ff6294753",
+    "routine": "HOME",
+    "paid_cycle": 1,
+    "employer_total_wages": 40,
+    "loaded_bodies": 1,
+    "entity": "9c089d10-f227-35e3-82d0-db4b6e37fb1b"
+  },
+  "original_region": {
+    "file": "addon/build/city-population-native-ci-daily-48511417865-1/world/region/r.2.-2.mca",
+    "sha256": "dc1dd91702f507577093d741d7bdf12a093a4f152c761d34ffbbbcc34b59082d"
+  },
+  "native_blocks": [
+    {
+      "position": [
+        1174,
+        67,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        67,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        67,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        67,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        67,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        67,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        67,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        67,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        67,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        67,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        67,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        67,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        67,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        67,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        67,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        67,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        67,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        67,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        67,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        67,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        67,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        67,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        67,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        67,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        67,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        67,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        67,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        67,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        67,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        67,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        67,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        67,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        67,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        67,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        67,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        67,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        67,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        67,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        67,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        67,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        67,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        67,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        67,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        67,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        67,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        67,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        67,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        67,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        67,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        68,
+        -795
+      ],
+      "state": {
+        "Properties": {
+          "has_book": "false",
+          "powered": "false",
+          "facing": "north"
+        },
+        "Name": "minecraft:lectern"
+      }
+    },
+    {
+      "position": [
+        1177,
+        68,
+        -795
+      ],
+      "state": {
+        "Properties": {
+          "east": "false",
+          "waterlogged": "false",
+          "south": "false",
+          "north": "false",
+          "west": "false"
+        },
+        "Name": "minecraft:oak_fence"
+      }
+    },
+    {
+      "position": [
+        1180,
+        68,
+        -795
+      ],
+      "state": {
+        "Properties": {
+          "east": "false",
+          "waterlogged": "false",
+          "south": "false",
+          "north": "false",
+          "west": "false"
+        },
+        "Name": "minecraft:spruce_fence"
+      }
+    },
+    {
+      "position": [
+        1176,
+        68,
+        -794
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "west"
+        },
+        "Name": "minecraft:birch_stairs"
+      }
+    },
+    {
+      "position": [
+        1177,
+        68,
+        -794
+      ],
+      "state": {
+        "Properties": {
+          "east": "false",
+          "waterlogged": "false",
+          "south": "false",
+          "north": "false",
+          "west": "false"
+        },
+        "Name": "minecraft:oak_fence"
+      }
+    },
+    {
+      "position": [
+        1174,
+        68,
+        -793
+      ],
+      "state": {
+        "Properties": {
+          "powered": "false",
+          "attachment": "floor",
+          "facing": "north"
+        },
+        "Name": "minecraft:bell"
+      }
+    },
+    {
+      "position": [
+        1174,
+        68,
+        -792
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:birch_stairs"
+      }
+    },
+    {
+      "position": [
+        1177,
+        68,
+        -792
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south",
+          "cracked": "false"
+        },
+        "Name": "minecraft:decorated_pot"
+      }
+    },
+    {
+      "position": [
+        1178,
+        68,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:bookshelf"
+      }
+    },
+    {
+      "position": [
+        1178,
+        68,
+        -791
+      ],
+      "state": {
+        "Properties": {
+          "east": "none",
+          "waterlogged": "false",
+          "south": "none",
+          "north": "none",
+          "west": "none",
+          "up": "true"
+        },
+        "Name": "minecraft:cobblestone_wall"
+      }
+    },
+    {
+      "position": [
+        1174,
+        68,
+        -790
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "south"
+        },
+        "Name": "minecraft:birch_stairs"
+      }
+    },
+    {
+      "position": [
+        1178,
+        68,
+        -790
+      ],
+      "state": {
+        "Properties": {
+          "east": "none",
+          "waterlogged": "false",
+          "south": "none",
+          "north": "none",
+          "west": "none",
+          "up": "true"
+        },
+        "Name": "minecraft:cobblestone_wall"
+      }
+    },
+    {
+      "position": [
+        1177,
+        69,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_carpet"
+      }
+    },
+    {
+      "position": [
+        1180,
+        69,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:brown_carpet"
+      }
+    },
+    {
+      "position": [
+        1177,
+        69,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_carpet"
+      }
+    },
+    {
+      "position": [
+        1178,
+        69,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:light_gray_carpet"
+      }
+    },
+    {
+      "position": [
+        1178,
+        69,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:brown_carpet"
+      }
+    },
+    {
+      "position": [
+        1178,
+        69,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:brown_carpet"
+      }
+    },
+    {
+      "position": [
+        1180,
+        69,
+        -789
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "type": "top"
+        },
+        "Name": "minecraft:oak_slab"
+      }
+    },
+    {
+      "position": [
+        1175,
+        70,
+        -793
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "hanging": "true"
+        },
+        "Name": "minecraft:soul_lantern"
+      }
+    },
+    {
+      "position": [
+        1180,
+        70,
+        -789
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south"
+        },
+        "Name": "minecraft:amethyst_cluster"
+      }
+    },
+    {
+      "position": [
+        1174,
+        71,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        71,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        71,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        71,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        71,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        71,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        71,
+        -795
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        71,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        71,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        71,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        71,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        71,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        71,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        71,
+        -794
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        71,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        71,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        71,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        71,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        71,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        71,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        71,
+        -793
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        71,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        71,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        71,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        71,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        71,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        71,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        71,
+        -792
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        71,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        71,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        71,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        71,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        71,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        71,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        71,
+        -791
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        71,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        71,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        71,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        71,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        71,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        71,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        71,
+        -790
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1174,
+        71,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1175,
+        71,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1176,
+        71,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1177,
+        71,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1178,
+        71,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1179,
+        71,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    },
+    {
+      "position": [
+        1180,
+        71,
+        -789
+      ],
+      "state": {
+        "Name": "minecraft:white_wool"
+      }
+    }
+  ],
+  "limits": "Original final saved blocks only, not the native path or collision state at stall time. Cause unproven; no movement, clock, acceptance or runtime change follows."
+}

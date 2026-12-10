@@ -715,7 +715,7 @@ public final class NativePopulationProof {
         private final class Person {
             final UUID id;final String workplace,job;final long firstPaid;
             long paid,wages;boolean moved,departed,arrived;Vec3 last;
-            final List<Map<String,Object>> frames=new ArrayList<>(),payments=new ArrayList<>();
+            final List<Map<String,Object>> frames=new ArrayList<>(),payments=new ArrayList<>(),navigation=new ArrayList<>();
             Person(UUID id,JsonObject original){
                 this.id=id;var person=city().civilian(id);workplace=person.workplace();job=person.job().name();
                 paid=original.get("lastPaidCycle").getAsLong();firstPaid=paid;wages=city().business(workplace).totalWages();
@@ -796,6 +796,10 @@ public final class NativePopulationProof {
                 boolean goal=phase.equals("home")?at(body,home.facilityId())&&person.location().equals(home.facilityId())
                         &&person.destination().isEmpty()&&person.routine()==CityLifeState.Routine.HOME&&Math.floorMod(solar,24000)>=18000
                         :atWork&&Math.floorDiv(solar,24000)>referenceDay&&Math.floorMod(solar,24000)<12000&&paid>record.firstPaid;
+                if(!person.destination().isEmpty()&&now%100==0&&record.navigation.size()<128){
+                    var target=InfrastructureServer.facility(level,person.destination()).orElse(null);
+                    if(target!=null)record.navigation.add(NativeWorkforcePathTrace.observe(body,target.entrance()));
+                }
                 boolean newlyArrived=goal&&!record.arrived;
                 if(goal)record.arrived=true;
                 // Keep every actual move/payment and first arrival, plus the
@@ -816,8 +820,11 @@ public final class NativePopulationProof {
             var result=new LinkedHashMap<String,Object>();result.put("mode","native_natural_daylight");result.put("daylight_cycle",level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT));
             result.put("parent_report_sha256",parentReportHash);result.put("start_game_time",startGame);result.put("start_day_time",startDay);result.put("reference_day",referenceDay);
             result.put("game_time",level.getGameTime());result.put("day_time",level.getDayTime());
-            result.put("people",people.values().stream().map(p->Map.of("person",p.id.toString(),"workplace",p.workplace,"job",p.job,
-                    "initial_paid_cycle",p.firstPaid,"final_paid_cycle",p.paid,"departed",p.departed,"arrived",p.arrived,"frames",p.frames,"payments",p.payments)).toList());
+            result.put("people",people.values().stream().map(p->{
+                var row=new LinkedHashMap<String,Object>();row.put("person",p.id.toString());row.put("workplace",p.workplace);row.put("job",p.job);
+                row.put("initial_paid_cycle",p.firstPaid);row.put("final_paid_cycle",p.paid);row.put("departed",p.departed);row.put("arrived",p.arrived);
+                row.put("frames",p.frames);row.put("payments",p.payments);row.put("navigation_diagnostics",p.navigation);return row;
+            }).toList());
             return result;
         }
     }

@@ -60,6 +60,7 @@
     "NativeLookGoalPerceptionMixin",
     "NativeNavigationPerceptionMixin",
     "NativeGroundNavigationPerceptionMixin",
+    "ManagedWorkforceFloorClearanceMixin",
     "NativeClimberPerceptionMixin",
     "NativeLookControlPerceptionMixin",
     "NativeMobAimPerceptionMixin",

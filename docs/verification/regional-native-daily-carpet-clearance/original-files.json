@@ -1,0 +1,30 @@
+{
+  "original-0d-home-failed.json": {
+    "bytes": 974662,
+    "sha256": "e02b45363de756c7c3427a0189fc43b860cb3995786fa69217b0dad459c020ab"
+  },
+  "original-0d-retention.json": {
+    "bytes": 749,
+    "sha256": "c396f977d320307f77fb13f4e9453b19a4ad264e1c97448e03061b87e242661b"
+  },
+  "derived-0d-stall-saved-blocks.json": {
+    "bytes": 22380,
+    "sha256": "9456b79909665e34bab5a88ac1662ba29f0caa1671913a48fe8206065bec0687"
+  },
+  "reader-controls-01-windows-symlink-error.log": {
+    "bytes": 13631,
+    "sha256": "9f7fd625f81c61526f1392a14990530dd3f43e3bf33bc4fc95e6c3c099897951"
+  },
+  "daily-process-reader-controls-02-passed.log": {
+    "bytes": 4615,
+    "sha256": "ab4894e2fbf71832d286ff54f9ba84b3d1d0be6692a3087dc9d09543b41a0fc1"
+  },
+  "original-60cd-modern-results.xml": {
+    "bytes": 1705,
+    "sha256": "37d1250940f35405a678ccd5c79704a8f4a4342f89e9295e5fe50b1ecbac2037"
+  },
+  "original-60cd-modern-retention.json": {
+    "bytes": 983,
+    "sha256": "8308f1da2fd6e12506f6beb520e318e4c38da43c29be4f6b75805e2148564bf6"
+  }
+}

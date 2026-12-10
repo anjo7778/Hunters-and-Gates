@@ -45,6 +45,7 @@ public final class SansRemoteCueGameTests {
             viewer.drainOutboundPackets();
             h.assertTrue(viewer.player.connection.hasChannel(SansRemoteCues.Snapshot.TYPE.id()),"Actual native mock transport negotiated the registered optional cue payload");
             h.assertTrue(SansBlasterProfiles.preferred(f.player,SansBlasterProfiles.Profile.TITAN)&&SansBlasterProfiles.extended(f.player,true),"Earned native Titan extended profile is available");
+            h.assertTrue(SansBlasterProfiles.aimed(f.player,256)==viewer.player,"The native paid source must aim at this fixture's remote listener before testing its warning volume");
             double before=HunterMana.current(f.player);
             HunterAbilityRegistry.cast(f.player,PowerCatalog.get().abilities().get("gaster_blaster").name());
             var source=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),e->e.ownedBy(f.player)&&e.kind()==PowerConstructEntity.BLASTER).getFirst();
@@ -81,7 +82,9 @@ public final class SansRemoteCueGameTests {
             }catch(RuntimeException|Error error){trace.failure(error);close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
     }
-    @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=60)
+    // Separate batches prevent this nearby arena's live caster from becoming
+    // the transport fixture's authentic, automatically selected aim target.
+    @GameTest(template="formation_arena",batch="sans_remote_cue_renderer_boundary",setupTicks=4,timeoutTicks=60)
     public static void remoteCuesRespectActualGasterNinetySixBlockRendererBoundary(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;SansQualificationFixture.newTranscendent(f.player);PowerProfiles.ensureAwakening(f.player);

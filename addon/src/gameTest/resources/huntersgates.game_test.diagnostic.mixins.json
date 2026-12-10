@@ -13,7 +13,8 @@
     "ArsenalNativeCastObservationMixin",
     "ArsenalNativeMessageObservationMixin",
     "ArsenalEngineObservationMixin",
-    "ArsenalArmamentObservationMixin"
+    "ArsenalArmamentObservationMixin",
+    "NativeWeaponFundsMarketObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

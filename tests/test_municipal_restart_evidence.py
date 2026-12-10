@@ -13,7 +13,7 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from verify_municipal_restart import (OBSERVER_PROPERTIES, PROFILE, project_departure, read_nbt,
-                                     verify_chain, verify_departure_owners, verify_manifest, verify_run)
+                                     verify_chain, verify_departure_owners, verify_manifest, verify_run, recorded_native_path)
 from run_municipal_restart import launch, retain_checkpoint
 
 RUN = "8ae344a7-e6f8-4bec-8354-8fe47a571724"
@@ -190,6 +190,21 @@ class EvidenceTests(unittest.TestCase):
         result = verify_chain(*receipts())
         self.assertEqual((result["native_jvms"], result["native_stone_produced"], result["charcoal_used"], result["ordinary_same_cycle_wages"]), (3, 24, 2, 45))
         self.assertIn("no generated city", result["scope"])
+
+    def test_original_world_path_keeps_windows_or_linux_identity_on_either_reader_host(self):
+        for world in ("/home/runner/runs/" + RUN + "/native-case/native-world",
+                      "J:/evidence/runs/" + RUN + "/native-case/native-world"):
+            rows = receipts()
+            for row in rows[:3]: row["world"] = world
+            self.assertEqual(verify_chain(*rows)["native_jvms"], 3)
+            self.assertEqual(recorded_native_path(world).name, "native-world")
+            rows[1]["world"] = world.replace("native-case", "another-case")
+            with self.assertRaises(ValueError): verify_chain(*rows)
+
+    def test_recorded_path_rejects_relative_drive_relative_rooted_and_traversal_spelling(self):
+        for world in ("native-world", "C:native-world", "\\native-world", "/tmp/../native-world",
+                      "J:/evidence/../native-world", "/tmp\\native-world", "", "/tmp/\0native-world"):
+            with self.subTest(world=world), self.assertRaises(ValueError): recorded_native_path(world)
 
     def test_all_three_normal_processes_and_sole_observer_are_required(self):
         for index, key, value in ((0,"status","passed"), (1,"status","running"), (2,"native_stop_returned",False),

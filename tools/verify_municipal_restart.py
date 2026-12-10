@@ -10,7 +10,7 @@ import hashlib
 import io
 import json
 import math
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import struct
 import uuid
@@ -392,7 +392,7 @@ def verify_chain(burning: dict, exhausted: dict, reopen: dict, host: dict) -> di
             and type(policy.get("autonomous_summits")) is bool and type(policy.get("autonomous_tactics")) is bool,
             "Nontrivial original persisted policy and physical operator visibility are required")
     world = burning.get("world")
-    require(type(world) is str and Path(world).is_absolute() and Path(world).name == "native-world", "One exact native world is required")
+    require(type(world) is str and recorded_native_path(world).name == "native-world", "One exact native world is required")
     identities = set(); starts = set()
     started = integer(burning, "fuel_started", 0, 2**63 - 1)
     for index, (stage, row) in enumerate(zip(STAGES, receipts)):
@@ -463,13 +463,23 @@ def verify_chain(burning: dict, exhausted: dict, reopen: dict, host: dict) -> di
             "scope": "Normal stop/reopen of authored v5 native utilities and one original operator; no generated city, crash or rendered client claim"}
 
 
-def verify_run(path: Path, expected_source: str | None = None, recorded_run_root: Path | None = None) -> dict:
+def recorded_native_path(value: str):
+    """Validate original path spelling without interpreting it as this host's filesystem."""
+    require(type(value) is str and value and "\0" not in value, "Missing original native path")
+    windows = PureWindowsPath(value)
+    result = windows if windows.drive else PurePosixPath(value)
+    require(result.is_absolute() and ".." not in result.parts
+            and (bool(windows.drive) or "\\" not in value),
+            "Original native path must be absolute and unambiguous, without traversal")
+    return result
+
+
+def verify_run(path: Path, expected_source: str | None = None, recorded_run_root: str | Path | None = None) -> dict:
     root = path.resolve().parent; host = json.loads(bounded(path))
     relocation = {"enabled": False, "actual_run_root": str(root), "original_receipts_rewritten": False}
     if recorded_run_root is not None:
-        recorded_run_root = Path(recorded_run_root)
-        require(recorded_run_root.is_absolute() and ".." not in recorded_run_root.parts
-                and recorded_run_root.parent.name == "runs", "Recorded run root must be an absolute original UUID run directory")
+        recorded_run_root = recorded_native_path(str(recorded_run_root))
+        require(recorded_run_root.parent.name == "runs", "Recorded run root must be an absolute original UUID run directory")
         exact_uuid(recorded_run_root.name)
         relocation.update(enabled=True, recorded_run_root=str(recorded_run_root))
     require(type(host) is dict and host.get("schema") == 1 and type(host["schema"]) is int and host.get("status") == "passed", "Incomplete municipal restart host")
@@ -486,7 +496,7 @@ def verify_run(path: Path, expected_source: str | None = None, recorded_run_root
         if recorded_run_root is None:
             require(Path(row["world"]).resolve() == (case / "native-world").resolve(), "Receipt names another native world")
         else:
-            require(Path(row["world"]) == recorded_run_root / "native-case/native-world",
+            require(recorded_native_path(row["world"]) == recorded_run_root / "native-case/native-world",
                     "Receipt names another recorded native world")
         require(digest(case / (stage + ".nbt")) == row["witness_sha256"], "Immutable native witness bytes changed")
         if index < 2:
@@ -506,7 +516,7 @@ def verify_run(path: Path, expected_source: str | None = None, recorded_run_root
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--source"); parser.add_argument("--output", type=Path)
-    parser.add_argument("--recorded-run-root", type=Path,
+    parser.add_argument("--recorded-run-root", type=str,
                         help="Reader-only original absolute UUID run directory when replaying an unchanged downloaded archive")
     args = parser.parse_args()
     result = verify_run(args.report, args.source, args.recorded_run_root)

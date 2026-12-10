@@ -179,8 +179,10 @@ jobs:
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :test :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-native-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA"
+          python ../tools/capture_city_civilization_checkpoint.py build/city-provider-native-country-sites/city-civilization-native-result.json --world build/city-provider-native-country-sites/world --output build/city-provider-native-country-sites/fresh-checkpoint --source "$GITHUB_SHA"
           ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityCivilizationReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-reopen-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA" --reopen
+          python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/fresh-checkpoint/city-civilization-native-result.json --world build/city-provider-native-country-sites/fresh-checkpoint/world --source "$GITHUB_SHA"
       - name: Preserve original source, saved-owner and native failure evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -192,6 +194,7 @@ jobs:
             work/vendor-build/native-country-sites/hg-terrain-build*.log
             addon/build/test-results/
             addon/build/city-provider-native-country-sites/*result.json
+            addon/build/city-provider-native-country-sites/fresh-checkpoint/
             addon/build/city-provider-native-country-sites/logs/
             addon/build/city-provider-native-country-sites/crash-reports/
             addon/build/city-provider-native-country-sites/world/level.dat

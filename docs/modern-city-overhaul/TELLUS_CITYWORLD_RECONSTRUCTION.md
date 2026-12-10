@@ -619,3 +619,31 @@ late recovery, immutable failures and deadline exhaustion during backoff.
 No native source bytes, dependency versions, fixture scope, Minecraft clocks
 or construction/startup/process/CI bounds were changed. Actual CI benefit
 remains unmeasured.
+
+
+## Preserve original pre-reopen owner evidence
+
+The be9b0be5 hosted present-Society city-site component passes16fresh and16
+real new-JVM reopen checks. Physical-city/provider and actual block hashes
+remain identical. The mutable country-save bytes differ between the two
+stopped checkpoints. CI verified each against its own world at the proper
+time, but the old artifact contains only final country bytes. Thus its
+reopen reader independently passes, while fresh cannot be rerun from those
+post-reopen bytes. This archive limitation is explicitly retained at
+work/evidence/ci-be9b0be5-country-sites-present/receipt.json; it is not presented
+as an independent32-check replay or full geographic acceptance.
+
+The country-site workflow now captures an independent evidence-only snapshot
+of the original stopped fresh result, level.dat and three existing owner
+files BEFORE the original second-JVM launch. It uses the unmodified component
+reader on both actual originals and copies, refuses stale/changed/previous
+evidence, and never writes into or replaces the actual tested world. After
+normal reopen, CI verifies both original fresh evidence and the actual final
+world, then archives both. This minimal checkpoint is not a playable world
+or an alternative reopen fixture. Four archival denial/preservation controls
+pass; real execution of the new snapshot step remains pending in CI. The
+full geographic schema-four reader remains unchanged and closed.
+
+The same be9b0be5 combined-terrain artifact independently passes its four
+original native component checks. All artifact digests, source-matched reports
+and original archive bytes are retained. No newer-source/full pass is inferred.

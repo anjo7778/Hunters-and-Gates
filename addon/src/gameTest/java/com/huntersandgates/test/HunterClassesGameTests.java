@@ -44,7 +44,10 @@ public final class HunterClassesGameTests {
                         "The native registry itself owns the class skill");
             helper.assertTrue(HunterAbilityRegistry.forClass(nativeClass.id()).stream()
                             .filter(a->a.id().getNamespace().equals(HuntersGates.ID))
-                            .allMatch(a->role.permits(a.id().getPath())),
+                            .allMatch(a->role.permits(a.id().getPath())
+                                    ||com.huntersandgates.equipment.SkillRunestoneContent.find(a.id().getPath())
+                                        .filter(d->com.huntersandgates.equipment.SkillRunestoneContent.requiredRole(d.family())
+                                                .map(role::equals).orElse(true)).isPresent()),
                     "Native class menus never offer a retired superhero or another class's addon skill");
             for(var ability:PowerCatalog.get().abilities().values())
                 helper.assertTrue(PowerCombat.canUseAbility(player,ability.id())==role.permits(ability.id()),
@@ -140,12 +143,15 @@ public final class HunterClassesGameTests {
             var archive=original.player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE).copy();
             helper.assertTrue(!archive.getCompound("skills").isEmpty(),"Real retired skills were archived");
             restored.player.load(original.player.saveWithoutId(new CompoundTag()));
-            net.neoforged.neoforge.event.EventHooks.onPlayerClone(clone.player,original.player,true);
-            for(var player:java.util.List.of(restored.player,clone.player)){
-                helper.assertTrue(archive.equals(player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE))
-                                &&legacy.equals(player.getData(PowerProfiles.PROGRESSION))
-                                &&"1:future_family".equals(player.getData(PowerProfiles.FAMILY)),
-                        "Actual native save/load and NeoForge death clone preserve archive and unknown legacy attachments");
+            clone.player.restoreFrom(original.player,false);
+            for(var entry:java.util.Map.of("saved reload",restored.player,"native death clone",clone.player).entrySet()){
+                var player=entry.getValue();
+                helper.assertTrue(archive.equals(player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE)),
+                        entry.getKey()+" preserves the exact retired-skill archive; actual="+player.getData(PowerProfiles.CLASS_SKILL_ARCHIVE));
+                helper.assertTrue(legacy.equals(player.getData(PowerProfiles.PROGRESSION)),
+                        entry.getKey()+" preserves unknown legacy progression; actual="+player.getData(PowerProfiles.PROGRESSION));
+                helper.assertTrue("1:future_family".equals(player.getData(PowerProfiles.FAMILY)),
+                        entry.getKey()+" preserves the unknown legacy family; actual="+player.getData(PowerProfiles.FAMILY));
                 helper.assertTrue(!PowerCombat.canUseAbility(player,ability.id()),"Restoring archived data cannot reactivate a retired skill");
             }
         }
@@ -207,6 +213,36 @@ public final class HunterClassesGameTests {
                 PowerCombat.clear(hunter);hunter.discard();
                 var current=data.getHunterProfile(profile.hunterId);if(current!=null)data.allHunterProfiles().remove(current);data.setDirty();
             }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="hunter_classes",timeoutTicks=100)
+    public static void runeTechniquesRespectClassAndPreserveEarnedSkillsAndItems(GameTestHelper helper){
+        try(var fixture=TestHunters.awakened(helper)){
+            var player=fixture.player;
+            var rune=com.huntersandgates.equipment.SkillRunestoneContent.find("technique_field_medic_c").orElseThrow();
+            var stack=new net.minecraft.world.item.ItemStack(com.huntersandgates.equipment.SkillRunestoneContent.item(rune));
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,stack.copy());
+            helper.assertTrue(!com.huntersandgates.equipment.SkillRunestoneContent.learn(player,net.minecraft.world.InteractionHand.MAIN_HAND,rune)
+                            &&net.minecraft.world.item.ItemStack.matches(stack,player.getMainHandItem()),
+                    "A wrong-class attempt never consumes the actual rune item");
+            // Deliberately restore an already earned old-save skill; it is not a new grant by reconciliation.
+            NativeHunterAccess.learn(player,rune.name());NativeHunterAccess.equip(player,rune.name(),4);
+            PowerProfiles.ensureAwakening(player);
+            helper.assertTrue(NativeHunterAccess.hasLearned(player,rune.name())&&!rune.name().equals(NativeHunterAccess.equipped(player,4))
+                            &&!com.huntersandgates.equipment.SkillRunestoneContent.mayEquip(player,rune),
+                    "Class migration retains an earned rune skill but clears unusable off-class slots");
+            fixture.state().MP=HunterMana.maximum(player);double mana=NativeHunterAccess.mana(player);
+            HunterAbilityRegistry.cast(player,rune.name());
+            helper.assertTrue(NativeHunterAccess.mana(player)==mana&&!AbilityCooldowns.isOnCooldown(player,HuntersGates.ID,rune.id()),
+                    "A stale learned rune cannot bypass its class or debit native mana");
+            helper.assertTrue(HunterClassRegistry.assign(player,HunterClassRegistry.SUPPORT_MAGE),"Actual native healer class fixture");
+            PowerProfiles.ensureAwakening(player);
+            helper.assertTrue(com.huntersandgates.equipment.SkillRunestoneContent.mayEquip(player,rune)
+                            &&NativeHunterAccess.equip(player,rune.name(),4)
+                            &&net.minecraft.world.item.ItemStack.matches(stack,player.getMainHandItem()),
+                    "Returning to the correct class restores access to the earned skill without consuming another item");
         }
         helper.succeed();
     }

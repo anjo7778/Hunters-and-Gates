@@ -229,11 +229,28 @@ public final class SkillRunestoneContent {
         if(registeredAbilities)return;
         for(var d:DEFINITIONS){
             if(HunterAbilityRegistry.byName(d.name()).isPresent())throw new IllegalStateException("Conflicting native technique name "+d.name());
+            var owner=requiredRole(d.family()).map(role->ResourceLocation.parse(role.nativeId())).orElse(null);
             var ability=HunterAbility.instant(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,d.id()),d.name(),
-                d.family().detail,d.detail(),ChatFormatting.AQUA,d.cost(),d.cooldown(),null);
+                d.family().detail,d.detail(),ChatFormatting.AQUA,d.cost(),d.cooldown(),owner);
             HunterAbilityRegistry.register(ability,context->cast(context,d));
         }
         registeredAbilities=true;
+    }
+    /** Basic travel/first-aid utilities stay shared; combat and party spells belong to a native class. */
+    public static Optional<com.huntersandgates.classes.HunterRole> requiredRole(Family family){
+        return switch(family){
+            case BATTLE_FOCUS,FORCE_PULSE -> Optional.of(com.huntersandgates.classes.HunterRole.FIGHTER);
+            case BRACE,MANA_WARD,PHALANX,REPULSE,SHIELD_PULSE -> Optional.of(com.huntersandgates.classes.HunterRole.TANKER);
+            case MANA_DART,STASIS_FIELD -> Optional.of(com.huntersandgates.classes.HunterRole.MAGE);
+            case FLEET_STEP,WEAKENING_MARK,BLINK -> Optional.of(com.huntersandgates.classes.HunterRole.ASSASSIN);
+            case REVEALING_MARK -> Optional.of(com.huntersandgates.classes.HunterRole.RANGER);
+            case RECOVERY,FIELD_MEDIC,RALLY,SANCTUARY,CLEANSING_WAVE -> Optional.of(com.huntersandgates.classes.HunterRole.HEALER);
+            case STEADY_HAND,HIGH_STEP,FEATHER_DESCENT,BREATH_CONTROL,HEAT_WARD,NIGHT_SIGHT,FIRST_AID -> Optional.empty();
+        };
+    }
+    public static boolean classAllows(ServerPlayer player,Definition definition){
+        return definition!=null&&requiredRole(definition.family())
+                .map(role->com.huntersandgates.classes.HunterClassAccess.role(player).filter(role::equals).isPresent()).orElse(true);
     }
     private static boolean eligible(ServerPlayer player){
         return player!=null&&player.getServer()!=null&&player.getServer().isSameThread()
@@ -253,10 +270,10 @@ public final class SkillRunestoneContent {
         return true;
     }
     public static boolean mayEquip(ServerPlayer player,Definition d){
-        return eligible(player)&&d!=null&&NativeHunterAccess.hasLearned(player,d.name())&&prerequisites(player,d);
+        return eligible(player)&&d!=null&&classAllows(player,d)&&NativeHunterAccess.hasLearned(player,d.name())&&prerequisites(player,d);
     }
     public static boolean learn(ServerPlayer player,InteractionHand hand,Definition d){
-        if(!eligible(player)||d==null||BY_ID.get(d.id())!=d||!prerequisites(player,d)
+        if(!eligible(player)||d==null||!classAllows(player,d)||BY_ID.get(d.id())!=d||!prerequisites(player,d)
             ||NativeHunterAccess.hasLearned(player,d.name())||!HunterAbilityRegistry.isContributed(d.name()))return false;
         var before=player.getItemInHand(hand).copy();
         if(!before.is(item(d))||before.getCount()<1||before.getCount()>before.getMaxStackSize())return false;
@@ -383,11 +400,13 @@ public final class SkillRunestoneContent {
             if(!(player instanceof ServerPlayer server))return InteractionResultHolder.fail(player.getItemInHand(hand));
             boolean learned=learn(server,hand,definition);
             server.displayClientMessage(Component.literal(learned?"Learned "+definition.name():
-                "Technique unavailable: requires awakening, earlier grades, and an unlearned skill."),true);
+                "Technique unavailable: requires the matching hunter class, awakening, earlier grades, and an unlearned skill."),true);
             return learned?InteractionResultHolder.consume(server.getItemInHand(hand)):InteractionResultHolder.fail(server.getItemInHand(hand));
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
             lines.add(Component.literal(definition.name()+" | "+definition.rarity()).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal(requiredRole(definition.family()).map(role->"Class: "+role.displayName())
+                    .orElse("Shared utility technique")).withStyle(ChatFormatting.GRAY));
             lines.add(Component.literal(definition.detail()).withStyle(ChatFormatting.GRAY));
             if(definition.duration()>0)lines.add(Component.literal("Duration: "+definition.duration()/20.0+" seconds").withStyle(ChatFormatting.GRAY));
             if(definition.amount()>0)lines.add(Component.literal("Magnitude: "+definition.amount()).withStyle(ChatFormatting.GRAY));

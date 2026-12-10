@@ -65,19 +65,26 @@ public final class HunterClassAccess {
         Set<String> allowed = new LinkedHashSet<>();
         for (var ability : skills(player)) allowed.add(ability.name());
         Set<String> retired = new LinkedHashSet<>();
+        String selected=NativeHunterAccess.selectedSkill(player);
         Set<String> learned = Set.copyOf(NativeHunterAccess.learned(player));
         Set<String> slotted = new LinkedHashSet<>();
         for (int slot=1;slot<=NativeHunterAccess.SKILL_SLOTS;slot++) slotted.add(NativeHunterAccess.equipped(player,slot));
         for (var ability : PowerCatalog.get().abilities().values()) {
             if (allowed.contains(ability.name())) continue;
             if (learned.contains(ability.name()) || slotted.contains(ability.name())
-                    || ability.name().equals(NativeHunterAccess.selectedSkill(player))) retired.add(ability.name());
+                    || ability.name().equals(selected)) retired.add(ability.name());
         }
         boolean changed = false;
         if (!retired.isEmpty() && archive(player, retired)) {
             PowerCombat.clear(player);
             for (String name : retired) changed |= NativeHunterAccess.forget(player, name);
         }
+        Set<String> offClassRunes=new LinkedHashSet<>();
+        for(var rune:com.huntersandgates.equipment.SkillRunestoneContent.all())
+            if(!com.huntersandgates.equipment.SkillRunestoneContent.classAllows(player,rune)
+                    &&(slotted.contains(rune.name())||rune.name().equals(selected)))offClassRunes.add(rune.name());
+        if(!offClassRunes.isEmpty()&&archive(player,offClassRunes))
+            for(String name:offClassRunes)changed|=NativeHunterAccess.clearEquippedSkill(player,name);
         if (!player.isAlive() || player.isRemoved() || player.isSpectator() || !NativeHunterAccess.isAwakened(player)) return changed;
         for (var ability : skills(player)) {
             if (NativeHunterAccess.learn(player, ability.name())) {

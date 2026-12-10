@@ -14,6 +14,7 @@ EXPECTED = {
     'retiredskillarchivesurvivesactualsaveanddeathclone',
     'unreadablemigrationarchivenevererasesoriginalnativeskills',
     'managednpckitsfollownativeclassratherthanarchivedfamily',
+    'runetechniquesrespectclassandpreserveearnedskillsanditems',
 }
 
 def verify(report):

@@ -151,6 +151,19 @@ public final class NativeHunterAccess {
         return variables(entity).map(state -> state.PselectedPower).orElse("");
     }
 
+    /** Remove only this registered contributed skill's slots, preserving its earned learned entry. */
+    public static boolean clearEquippedSkill(Entity entity,String skillName) {
+        if(!(entity instanceof ServerPlayer player)||!player.server.isSameThread()||!isAvailable(entity)||!HunterAbilityRegistry.isContributed(skillName))return false;
+        var canonical=HunterAbilityRegistry.byName(skillName).orElseThrow().name();
+        var state=variables(entity).orElseThrow();boolean changed=false;
+        for(int slot=1;slot<=SKILL_SLOTS;slot++)if(canonical.equals(SkillSlotHelper.getSlot(state,slot))){
+            SkillSlotHelper.setSlot(state,slot,"");changed=true;
+        }
+        if(canonical.equals(state.PselectedPower)){state.PselectedPower="";changed=true;}
+        if(changed)state.syncPlayerVariables(entity);
+        return changed;
+    }
+
     /**
      * Equips a learned, contributed skill into SLR's existing slot. This requires
      * native awakening, not System access; callers enforce their own family rule.

@@ -12,6 +12,7 @@ on:
       - 'addon/src/main/java/com/huntersandgates/command/PowerCommands.java'
       - 'addon/src/main/java/com/huntersandgates/platform/**'
       - 'addon/src/main/java/com/huntersandgates/integration/NativeHunterAccess.java'
+      - 'addon/src/main/java/com/huntersandgates/equipment/SkillRunestoneContent.java'
       - 'addon/src/main/java/com/huntersandgates/policy/PowerPolicyServer.java'
       - 'addon/src/test/java/com/huntersandgates/classes/**'
       - 'addon/src/gameTest/java/com/huntersandgates/test/HunterClassesGameTests.java'
@@ -55,7 +56,7 @@ jobs:
         run: ./gradlew --no-daemon -PfullPackRuntime=true :test :clientTestClasses :gameTestClasses
       - name: Exercise actual native classes and retired-skill migration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=(nativeclasskitsdo|retiredskillsare|classchangesrevoke|healerskillpays|retiredskillarchive|unreadablemigrationarchive|managednpckits)' :runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true '-PgameTestFilter=(nativeclasskitsdo|retiredskillsare|classchangesrevoke|healerskillpays|retiredskillarchive|unreadablemigrationarchive|managednpckits|runetechniquesrespectclass)' :runGameTestServer
       - name: Require every original raw class component case
         run: python tools/verify_hunter_classes.py --source "$GITHUB_SHA" --report addon/build/gametest-world/gametest-results.xml --output test-results/hunter-classes/component.json
       - name: Preserve successful and failed component evidence

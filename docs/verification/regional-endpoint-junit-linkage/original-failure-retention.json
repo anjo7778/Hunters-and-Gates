@@ -1,0 +1,21 @@
+{
+  "source": "4b286fa207ea89d2e50d7332b92f8846e078d60a",
+  "run": 48541856772,
+  "artifact": 16409609431,
+  "bytes": 6268,
+  "sha256": "f2f93a925de2706d543681838cf6d3f0fd400e59d745832e4aa102647306f6cb",
+  "originals": {
+    "full-native-observations.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "without-society-native-observations.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "job_log": {
+    "bytes": 91813,
+    "sha256": "8a0f710f8e7a16033076a94b00ba714fe2ef4fbac396f6aa8814fa397e291fdd"
+  }
+}

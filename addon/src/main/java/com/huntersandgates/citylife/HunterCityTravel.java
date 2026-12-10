@@ -38,21 +38,10 @@ public final class HunterCityTravel {
     /** Actual Path objects only, for the existing ten-tick precise-work cadence.
      * Per-level weak body identities; at most the original64 civilian views.
      * This neither advances a Path nor owns any position or durable journey. */
-    static final int ENDPOINT_HANDOFF_TICKS=10;
-    static record EndpointPath(net.minecraft.world.level.pathfinder.Path path,BlockPos target,long tick){
-        EndpointPath{
-            if(!exactEndpoint(path,target)||path.isDone())throw new IllegalArgumentException("Require a genuine unfinished exact native endpoint path");
-            target=target.immutable();
-        }
-        boolean completed(BlockPos requested,long now){
-            long elapsed=now-tick;
-            return target.equals(requested)&&now>tick&&elapsed>0&&elapsed<=ENDPOINT_HANDOFF_TICKS
-                    &&exactEndpoint(path,requested)&&path.isDone();
-        }
-    }
-    private static final java.util.Map<ServerLevel,java.util.WeakHashMap<net.minecraft.world.entity.Mob,EndpointPath>> ENDPOINT_PATHS=new java.util.WeakHashMap<>();
+    static final int ENDPOINT_HANDOFF_TICKS=NativeEndpointPathHandoff.MAX_TICKS;
+    private static final java.util.Map<ServerLevel,java.util.WeakHashMap<net.minecraft.world.entity.Mob,NativeEndpointPathHandoff>> ENDPOINT_PATHS=new java.util.WeakHashMap<>();
     private static boolean exactEndpoint(net.minecraft.world.level.pathfinder.Path path,BlockPos target){
-        return path!=null&&path.canReach()&&path.getTarget().equals(target)&&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(target);
+        return NativeEndpointPathHandoff.exact(path,target);
     }
     private static void forgetEndpoint(ServerLevel level,net.minecraft.world.entity.Mob actor){
         var paths=ENDPOINT_PATHS.get(level);if(paths!=null)paths.remove(actor);
@@ -291,7 +280,7 @@ public final class HunterCityTravel {
                 if(exactEndpoint(requested,boarding)&&!requested.isDone()){
                     paths=ENDPOINT_PATHS.computeIfAbsent(level,ignored->new java.util.WeakHashMap<>());
                     if(paths.size()>=64)paths.entrySet().removeIf(entry->entry.getKey().isRemoved()||now<entry.getValue().tick()||now-entry.getValue().tick()>ENDPOINT_HANDOFF_TICKS);
-                    if(paths.containsKey(actor)||paths.size()<64)paths.put(actor,new EndpointPath(requested,boarding,now));
+                    if(paths.containsKey(actor)||paths.size()<64)paths.put(actor,new NativeEndpointPathHandoff(requested,boarding,now));
                 }else forgetEndpoint(level,actor);
             }else navigation.moveTo(destination.x,destination.y,destination.z,1.05);
         }

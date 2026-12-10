@@ -1,0 +1,900 @@
+﻿2026-12-10T13:26:55.3136369Z Current runner version: '2.338.2'
+2026-12-10T13:26:55.3163086Z ##[group]Runner Image Provisioner
+2026-12-10T13:26:55.3164439Z Hosted Compute Agent
+2026-12-10T13:26:55.3164997Z Version: 20261111.635
+2026-12-10T13:26:55.3165681Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T13:26:55.3166409Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T13:26:55.3167427Z Worker ID: {adb1aacb-f250-44fb-b906-cc04539b8cb7}
+2026-12-10T13:26:55.3168188Z Region: eastus3
+2026-12-10T13:26:55.3168717Z Cloud: Azure
+2026-12-10T13:26:55.3169246Z ##[endgroup]
+2026-12-10T13:26:55.3170619Z ##[group]Operating System
+2026-12-10T13:26:55.3171260Z Ubuntu
+2026-12-10T13:26:55.3171764Z 26.04.1
+2026-12-10T13:26:55.3172249Z LTS
+2026-12-10T13:26:55.3172756Z ##[endgroup]
+2026-12-10T13:26:55.3173269Z ##[group]Runner Image
+2026-12-10T13:26:55.3174010Z Image: ubuntu-26.04
+2026-12-10T13:26:55.3174590Z Version: 20261129.15.1
+2026-12-10T13:26:55.3175790Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T13:26:55.3177266Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T13:26:55.3178284Z ##[endgroup]
+2026-12-10T13:26:55.3179410Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T13:26:55.3181740Z Contents: read
+2026-12-10T13:26:55.3182368Z Metadata: read
+2026-12-10T13:26:55.3182956Z ##[endgroup]
+2026-12-10T13:26:55.3185536Z Secret source: Actions
+2026-12-10T13:26:55.3186415Z Cache mode: write
+2026-12-10T13:26:55.3187072Z Prepare workflow directory
+2026-12-10T13:26:55.3527522Z Prepare all required actions
+2026-12-10T13:26:55.3600404Z Getting action download info
+2026-12-10T13:26:55.7098933Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-10T13:26:55.7845246Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-10T13:26:55.8349870Z Download action repository 'actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-10T13:26:56.2300633Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-10T13:26:56.4210976Z Complete job name: native-modern
+2026-12-10T13:26:56.5053710Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-10T13:26:56.5054833Z with:
+2026-12-10T13:26:56.5055496Z   persist-credentials: false
+2026-12-10T13:26:56.5056154Z   repository: anjo7778/Hunters-and-Gates
+2026-12-10T13:26:56.5060086Z   token: ***
+2026-12-10T13:26:56.5060654Z   ssh-strict: true
+2026-12-10T13:26:56.5061151Z   ssh-user: git
+2026-12-10T13:26:56.5061631Z   clean: true
+2026-12-10T13:26:56.5062149Z   sparse-checkout-cone-mode: true
+2026-12-10T13:26:56.5062728Z   fetch-depth: 1
+2026-12-10T13:26:56.5063287Z   fetch-tags: false
+2026-12-10T13:26:56.5063943Z   show-progress: true
+2026-12-10T13:26:56.5064486Z   lfs: false
+2026-12-10T13:26:56.5064967Z   submodules: false
+2026-12-10T13:26:56.5065476Z   set-safe-directory: true
+2026-12-10T13:26:56.5066068Z   allow-unsafe-pr-checkout: false
+2026-12-10T13:26:56.5066871Z ##[endgroup]
+2026-12-10T13:26:56.7473002Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-10T13:26:56.7476820Z ##[group]Getting Git version info
+2026-12-10T13:26:56.7478357Z Working directory is '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates'
+2026-12-10T13:26:56.7480529Z [command]/usr/bin/git version
+2026-12-10T13:26:56.7481494Z git version 2.56.1
+2026-12-10T13:26:56.7484747Z ##[endgroup]
+2026-12-10T13:26:56.7491576Z Temporarily overriding HOME='/home/runner/work/_temp/281ba480-af0e-4608-9131-6d4ba6f37dbf' before making global git config changes
+2026-12-10T13:26:56.7494164Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T13:26:56.7496453Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-10T13:26:56.7560489Z Deleting the contents of '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates'
+2026-12-10T13:26:56.7567238Z ##[group]Determining repository object format
+2026-12-10T13:26:56.7569466Z ##[endgroup]
+2026-12-10T13:26:56.7571225Z ##[group]Initializing the repository
+2026-12-10T13:26:56.7574637Z [command]/usr/bin/git init /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-10T13:26:56.7661626Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T13:26:56.7663111Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T13:26:56.7664712Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T13:26:56.7665605Z hint: call:
+2026-12-10T13:26:56.7666185Z hint:
+2026-12-10T13:26:56.7666921Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T13:26:56.7667642Z hint:
+2026-12-10T13:26:56.7668376Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T13:26:56.7669658Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T13:26:56.7670577Z hint:
+2026-12-10T13:26:56.7671136Z hint: 	git branch -m <name>
+2026-12-10T13:26:56.7671737Z hint:
+2026-12-10T13:26:56.7672536Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T13:26:56.7684164Z Initialized empty Git repository in /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/
+2026-12-10T13:26:56.7695331Z [command]/usr/bin/git remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-10T13:26:56.7757723Z ##[endgroup]
+2026-12-10T13:26:56.7759187Z ##[group]Disabling automatic garbage collection
+2026-12-10T13:26:56.7760706Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T13:26:56.7809849Z ##[endgroup]
+2026-12-10T13:26:56.7812137Z ##[group]Setting up auth
+2026-12-10T13:26:56.7813163Z Removing SSH command configuration
+2026-12-10T13:26:56.7835438Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T13:26:56.7875582Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T13:26:56.8356385Z Removing HTTP extra header
+2026-12-10T13:26:56.8359161Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T13:26:56.8390147Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T13:26:56.8618124Z Removing includeIf entries pointing to credentials config files
+2026-12-10T13:26:56.8625286Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T13:26:56.8660943Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T13:26:56.8896692Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T13:26:56.8936034Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path /home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:26:56.8997394Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:26:56.9037031Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:26:56.9081780Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:26:56.9111226Z ##[endgroup]
+2026-12-10T13:26:56.9112356Z ##[group]Fetching the repository
+2026-12-10T13:26:56.9119358Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4b286fa207ea89d2e50d7332b92f8846e078d60a:refs/remotes/origin/continuation/regional-native-path-handoff-20261210
+2026-12-10T13:27:02.7717465Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-10T13:27:02.7718939Z  * [new ref]         4b286fa207ea89d2e50d7332b92f8846e078d60a -> origin/continuation/regional-native-path-handoff-20261210
+2026-12-10T13:27:02.7728911Z [command]/usr/bin/git branch --list --remote origin/continuation/regional-native-path-handoff-20261210
+2026-12-10T13:27:02.7754197Z   origin/continuation/regional-native-path-handoff-20261210
+2026-12-10T13:27:02.7761951Z [command]/usr/bin/git rev-parse refs/remotes/origin/continuation/regional-native-path-handoff-20261210
+2026-12-10T13:27:02.7786111Z 4b286fa207ea89d2e50d7332b92f8846e078d60a
+2026-12-10T13:27:02.7789374Z ##[endgroup]
+2026-12-10T13:27:02.7790471Z ##[group]Determining the checkout info
+2026-12-10T13:27:02.7791381Z ##[endgroup]
+2026-12-10T13:27:02.7795998Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T13:27:02.7892203Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T13:27:02.7926192Z ##[group]Checking out the ref
+2026-12-10T13:27:02.7931251Z [command]/usr/bin/git checkout --progress --force -B continuation/regional-native-path-handoff-20261210 refs/remotes/origin/continuation/regional-native-path-handoff-20261210
+2026-12-10T13:27:03.8128520Z Updating files:  98% (10331/10498)
+2026-12-10T13:27:03.8198380Z Updating files:  99% (10394/10498)
+2026-12-10T13:27:03.8201248Z Updating files: 100% (10498/10498)
+2026-12-10T13:27:03.8201942Z Updating files: 100% (10498/10498), done.
+2026-12-10T13:27:03.8323324Z Switched to a new branch 'continuation/regional-native-path-handoff-20261210'
+2026-12-10T13:27:03.8329569Z branch 'continuation/regional-native-path-handoff-20261210' set up to track 'origin/continuation/regional-native-path-handoff-20261210'.
+2026-12-10T13:27:03.8400112Z ##[endgroup]
+2026-12-10T13:27:03.8449150Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T13:27:03.8486628Z 4b286fa207ea89d2e50d7332b92f8846e078d60a
+2026-12-10T13:27:03.8488538Z ##[group]Removing auth
+2026-12-10T13:27:03.8489096Z Removing SSH command configuration
+2026-12-10T13:27:03.8489852Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T13:27:03.8521740Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T13:27:03.8777079Z Removing HTTP extra header
+2026-12-10T13:27:03.8782369Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T13:27:03.8813957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T13:27:03.9064511Z Removing includeIf entries pointing to credentials config files
+2026-12-10T13:27:03.9068141Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T13:27:03.9098407Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path
+2026-12-10T13:27:03.9099568Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path
+2026-12-10T13:27:03.9100433Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T13:27:03.9101253Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T13:27:03.9110847Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path
+2026-12-10T13:27:03.9133542Z /home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9145429Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path /home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9183848Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path
+2026-12-10T13:27:03.9205332Z /home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9214771Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9255309Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T13:27:03.9278643Z /github/runner_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9286878Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9330936Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T13:27:03.9351010Z /github/runner_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9358401Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config
+2026-12-10T13:27:03.9392656Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T13:27:03.9651809Z Removing credentials config '/home/runner/work/_temp/git-credentials-06bc7794-d812-44a3-a14e-2ff869838aff.config'
+2026-12-10T13:27:03.9663644Z ##[endgroup]
+2026-12-10T13:27:03.9926478Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-10T13:27:03.9927026Z with:
+2026-12-10T13:27:03.9927376Z   python-version: 3.12
+2026-12-10T13:27:03.9927694Z   check-latest: false
+2026-12-10T13:27:03.9930197Z   token: ***
+2026-12-10T13:27:03.9930540Z   update-environment: true
+2026-12-10T13:27:03.9930896Z   allow-prereleases: false
+2026-12-10T13:27:03.9931250Z   freethreaded: false
+2026-12-10T13:27:03.9931559Z ##[endgroup]
+2026-12-10T13:27:04.1242867Z ##[group]Installed versions
+2026-12-10T13:27:04.1366979Z Successfully set up CPython (3.12.16)
+2026-12-10T13:27:04.1368125Z ##[endgroup]
+2026-12-10T13:27:04.1629027Z ##[group]Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+2026-12-10T13:27:04.1629714Z with:
+2026-12-10T13:27:04.1630114Z   distribution: temurin
+2026-12-10T13:27:04.1630580Z   java-version: 21
+2026-12-10T13:27:04.1631036Z   java-package: jdk
+2026-12-10T13:27:04.1631504Z   check-latest: false
+2026-12-10T13:27:04.1631952Z   set-default: true
+2026-12-10T13:27:04.1632367Z   verify-signature: false
+2026-12-10T13:27:04.1632872Z   server-id: github
+2026-12-10T13:27:04.1633317Z   server-username: GITHUB_ACTOR
+2026-12-10T13:27:04.1634591Z   server-password: GITHUB_TOKEN
+2026-12-10T13:27:04.1635207Z   overwrite-settings: true
+2026-12-10T13:27:04.1635560Z   job-status: success
+2026-12-10T13:27:04.1638191Z   token: ***
+2026-12-10T13:27:04.1638519Z   show-download-progress: false
+2026-12-10T13:27:04.1638850Z env:
+2026-12-10T13:27:04.1639276Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.1639995Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:27:04.1640602Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.1641086Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.1641665Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.1642147Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:27:04.1642791Z ##[endgroup]
+2026-12-10T13:27:04.3217165Z ##[group]Installed distributions
+2026-12-10T13:27:04.3399467Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-10T13:27:04.3400074Z Setting Java 21.0.13+2 as the default
+2026-12-10T13:27:04.3409906Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-10T13:27:04.3479712Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-10T13:27:04.3480207Z 
+2026-12-10T13:27:04.3480450Z Java configuration:
+2026-12-10T13:27:04.3481104Z   Distribution: temurin
+2026-12-10T13:27:04.3481540Z   Version: 21.0.13+2
+2026-12-10T13:27:04.3482268Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:27:04.3482595Z 
+2026-12-10T13:27:04.3483134Z ##[endgroup]
+2026-12-10T13:27:04.3513339Z Creating settings.xml with server-id: github
+2026-12-10T13:27:04.3514446Z Writing to /home/runner/.m2/settings.xml
+2026-12-10T13:27:04.3525864Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-10T13:27:04.3624820Z ##[group]Run python tools/fetch_addon_dependencies.py --full-pack
+2026-12-10T13:27:04.3625615Z [36;1mpython tools/fetch_addon_dependencies.py --full-pack[0m
+2026-12-10T13:27:04.3662042Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:27:04.3662464Z env:
+2026-12-10T13:27:04.3662906Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.3663732Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:27:04.3664253Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.3664729Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.3665206Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:04.3665696Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:27:04.3666275Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:27:04.3666976Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:27:04.3667464Z   MAVEN_ARGS: -ntp
+2026-12-10T13:27:04.3667765Z ##[endgroup]
+2026-12-10T13:27:11.4109317Z Verified geckolib-neoforge-1.21.1-4.9.5.jar (a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca)
+2026-12-10T13:27:11.4110948Z Verified SLR1.3.3.jar (06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb)
+2026-12-10T13:27:11.4111940Z Verified sls-1.2.2.jar (04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b)
+2026-12-10T13:27:11.4112629Z Verified slrforge-1.0.0.jar (2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79)
+2026-12-10T13:27:11.4113548Z Verified slrdungeons-0.34.1-beta.jar (e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197)
+2026-12-10T13:27:11.4114281Z Verified SLHS-1.0.11.jar (f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd)
+2026-12-10T13:27:11.4115108Z Verified epic-fight-21.17.3.1-mc1.21.1-neoforge.jar (8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526)
+2026-12-10T13:27:11.4116019Z Verified WeaponsOfMiracles-2.0.178.jar (0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc)
+2026-12-10T13:27:11.4116775Z Verified ParCool-1.21.1-3.4.3.3-NF.jar (023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db)
+2026-12-10T13:27:11.4117590Z Verified epic x parcool-neoforge-21.0.0-1.21.1.jar (cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d)
+2026-12-10T13:27:11.4118359Z Verified lostcities-1.21-8.4.8.jar (b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b)
+2026-12-10T13:27:11.4119128Z Verified MTR-neoforge-4.1.0-beta.2+1.21.1.jar (ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa)
+2026-12-10T13:27:11.4119984Z Verified curios-neoforge-9.5.1+1.21.1.jar (a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde)
+2026-12-10T13:27:11.4120783Z Verified automobility-0.5.0.b+1.21.1-neoforge-hg1.jar (ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e)
+2026-12-10T13:27:11.4121862Z Verified simpleplanes-1.21.1-5.3.9.jar (7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1)
+2026-12-10T13:27:11.4122643Z Verified lightmanscurrency-1.21-2.3.0.6.jar (eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4)
+2026-12-10T13:27:11.4123500Z Verified FarmersDelight-1.21.1-1.3.4.jar (139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c)
+2026-12-10T13:27:11.4124317Z Verified KRdelight-neoforge-2.0.0-b1.jar (a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633)
+2026-12-10T13:27:11.4125668Z Verified culturaldelights-1.21.1-0.19.8.jar (3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc)
+2026-12-10T13:27:11.4126472Z Verified youkaisfeasts-1.1.3.jar (c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747)
+2026-12-10T13:27:11.4127278Z Verified [1.21.1] Roll Delight-1.3.0-neoforge.jar (ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a)
+2026-12-10T13:27:11.4128212Z Verified letsdo-bakery-neoforge-2.1.12.jar (d7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231)
+2026-12-10T13:27:11.4129025Z Verified architectury-13.0.12-neoforge.jar (aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0)
+2026-12-10T13:27:11.4129858Z Verified letsdo-farm_and_charm-neoforge-1.1.30.jar (4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd)
+2026-12-10T13:27:11.4130681Z Verified letsdo-foundation-neoforge-1.1.0.jar (d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1)
+2026-12-10T13:27:11.4294804Z ##[group]Run python ../tools/verify_modern_native.py prepare --profile full --source "$GITHUB_SHA"
+2026-12-10T13:27:11.4295626Z [36;1mpython ../tools/verify_modern_native.py prepare --profile full --source "$GITHUB_SHA"[0m
+2026-12-10T13:27:11.4296417Z [36;1m./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer[0m
+2026-12-10T13:27:11.4321359Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:27:11.4321817Z env:
+2026-12-10T13:27:11.4322226Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:11.4322774Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:27:11.4323333Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:11.4323888Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:11.4324378Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:27:11.4324950Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:27:11.4325472Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:27:11.4326006Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:27:11.4326458Z   MAVEN_ARGS: -ntp
+2026-12-10T13:27:11.4326780Z ##[endgroup]
+2026-12-10T13:27:11.5030376Z {
+2026-12-10T13:27:11.5030970Z   "schema": 1,
+2026-12-10T13:27:11.5031379Z   "profile": "full",
+2026-12-10T13:27:11.5031880Z   "source_commit": "4b286fa207ea89d2e50d7332b92f8846e078d60a",
+2026-12-10T13:27:11.5032454Z   "run_id": "48541856772",
+2026-12-10T13:27:11.5032881Z   "attempt": "1",
+2026-12-10T13:27:11.5033256Z   "prepared_at_ns": 1796909231502650643
+2026-12-10T13:27:11.5033913Z }
+2026-12-10T13:27:12.6209027Z Downloading https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
+2026-12-10T13:27:14.5989030Z ............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+2026-12-10T13:27:16.1958077Z 
+2026-12-10T13:27:16.1959606Z Welcome to Gradle 9.2.1!
+2026-12-10T13:27:16.1960123Z 
+2026-12-10T13:27:16.1971155Z Here are the highlights of this release:
+2026-12-10T13:27:16.1971696Z  - Windows ARM support
+2026-12-10T13:27:16.1972135Z  - Improved publishing APIs
+2026-12-10T13:27:16.1972678Z  - Better guidance for dependency verification failures
+2026-12-10T13:27:16.1973013Z 
+2026-12-10T13:27:16.1973529Z For more details see https://docs.gradle.org/9.2.1/release-notes.html
+2026-12-10T13:27:16.1974370Z 
+2026-12-10T13:27:16.2983191Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-10T13:27:17.5965419Z Daemon will be stopped at the end of the build 
+2026-12-10T13:27:35.8974254Z 
+2026-12-10T13:27:35.8975337Z > Configure project :wukongProvider
+2026-12-10T13:27:35.8994904Z Creating Minecraft artifacts without recompilation.
+2026-12-10T13:27:35.8995697Z 
+2026-12-10T13:27:35.8995919Z > Configure project :
+2026-12-10T13:27:35.8996420Z Creating Minecraft artifacts without recompilation.
+2026-12-10T13:27:52.4950874Z 
+2026-12-10T13:27:52.4955012Z > Task :wukongProvider:createMinecraftArtifacts
+2026-12-10T13:27:52.4958512Z Loaded 131 artifacts from /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/wukong-port-compile/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+2026-12-10T13:27:52.6950329Z [1m*** Started working on [4mdownloadJson[23;0m[23;0m
+2026-12-10T13:27:52.6951232Z   ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+2026-12-10T13:27:53.0954874Z   ↓ https://piston-meta.mojang.com/v1/packages/c3450e3aea95635510c29b470bb2b720023876e5/1.21.1.json
+2026-12-10T13:27:53.0975389Z  [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.42s
+2026-12-10T13:27:53.0982895Z [1m*** Started working on [4mdownloadServer[23;0m[23;0m
+2026-12-10T13:27:53.1000933Z [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+2026-12-10T13:27:53.1005636Z [1m*** Started working on [4mdownloadClient[23;0m[23;0m
+2026-12-10T13:27:53.1990469Z   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+2026-12-10T13:27:53.1993208Z   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+2026-12-10T13:27:53.2042406Z   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+2026-12-10T13:27:53.7951193Z  [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.68s
+2026-12-10T13:27:53.8966320Z  [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.71s
+2026-12-10T13:27:53.9004705Z [1m*** Started working on [4mmergeMappings[23;0m[23;0m
+2026-12-10T13:27:53.9019347Z [1m*** Started working on [4mstripClient[23;0m[23;0m
+2026-12-10T13:27:53.9045840Z  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+2026-12-10T13:27:53.9979584Z  [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.88s
+2026-12-10T13:27:54.0970839Z [1m*** Started working on [4mextractServer[23;0m[23;0m
+2026-12-10T13:27:54.1008859Z  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+2026-12-10T13:27:54.7965195Z  [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.68s
+2026-12-10T13:27:54.8958194Z [1m*** Started working on [4mstripServer[23;0m[23;0m
+2026-12-10T13:27:57.4975366Z  [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.65s
+2026-12-10T13:27:57.5950460Z  [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 3.73s
+2026-12-10T13:27:57.5951151Z  [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.76s
+2026-12-10T13:27:57.6950300Z [1m*** Started working on [4mmerge[23;0m[23;0m
+2026-12-10T13:27:57.6953867Z  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
+2026-12-10T13:28:00.9958804Z  [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.34s
+2026-12-10T13:28:01.0950735Z [1m*** Started working on [4mrename[23;0m[23;0m
+2026-12-10T13:28:01.0951779Z  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
+2026-12-10T13:28:07.0950229Z  [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.00s
+2026-12-10T13:28:07.0950919Z [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+2026-12-10T13:28:07.0951888Z   [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
+2026-12-10T13:28:07.0952902Z   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
+2026-12-10T13:28:07.3950729Z  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
+2026-12-10T13:28:09.4963700Z 
+2026-12-10T13:28:09.4974910Z > Task :createMinecraftArtifacts
+2026-12-10T13:28:09.5005155Z Loaded 131 artifacts from /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+2026-12-10T13:28:09.5014794Z [1m*** Started working on [4mdownloadJson[23;0m[23;0m
+2026-12-10T13:28:09.5016164Z Waiting for lock on downloadJson_271487b88a13cbe35ef8f66d7fe7972b4b9fd6be. [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 1.06s
+2026-12-10T13:28:09.5017397Z [1m*** Started working on [4mdownloadServer[23;0m[23;0m
+2026-12-10T13:28:09.5018195Z Waiting for lock on downloadServer_c5fabcd5ae29cf35c4d25785a273c5f7f8291d4d.
+2026-12-10T13:28:09.5019119Z [1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+2026-12-10T13:28:09.5020013Z Waiting for lock on downloadClientMappings_81cbb803d5fc9e812a13bd8070f960010034bef9.
+2026-12-10T13:28:09.5020928Z [1m*** Started working on [4mdownloadClient[23;0m[23;0m
+2026-12-10T13:28:09.5022190Z Waiting for lock on downloadClient_bdfb02d5598d2d3c86fed4c1919c55d0b70590b4. [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 1.09s
+2026-12-10T13:28:09.5023498Z  [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.09s
+2026-12-10T13:28:09.5024685Z  [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 1.10s
+2026-12-10T13:28:09.5025475Z [1m*** Started working on [4mstripClient[23;0m[23;0m
+2026-12-10T13:28:09.5026206Z Waiting for lock on stripClient_2d7e78755d8b28f5d42c07f6d2b44b7f333acb44.
+2026-12-10T13:28:09.5027151Z [1m*** Started working on [4mmergeMappings[23;0m[23;0m
+2026-12-10T13:28:09.5027934Z Waiting for lock on mergeMappings_2100ae7c755bb34ac4545c9eeec4a90c42ad48c4.
+2026-12-10T13:28:09.5028757Z [1m*** Started working on [4mextractServer[23;0m[23;0m
+2026-12-10T13:28:09.5032767Z  [1m[92m♻[23;0m Used cache of [4mextractServer[23;0m in 0.00s
+2026-12-10T13:28:09.5033720Z [1m*** Started working on [4mstripServer[23;0m[23;0m
+2026-12-10T13:28:09.5034733Z Waiting for lock on stripServer_8bb3d3745bd6f4ac9d34d27c8a1809cf14c56fdd................
+2026-12-10T13:28:09.5035757Z  [1m[92m♻[23;0m Used cache of [4mstripClient[23;0m in 3.01s
+2026-12-10T13:28:09.5036782Z  [1m[92m♻[23;0m Used cache of [4mmergeMappings[23;0m in 3.01s
+2026-12-10T13:28:09.5046734Z  [1m[92m♻[23;0m Used cache of [4mstripServer[23;0m in 3.00s
+2026-12-10T13:28:09.5047569Z [1m*** Started working on [4mmerge[23;0m[23;0m
+2026-12-10T13:28:09.5048766Z Waiting for lock on merge_8503fda02cff83cf4896f8b254e4fde2d657ec61...... [1m[92m♻[23;0m Used cache of [4mmerge[23;0m in 3.01s
+2026-12-10T13:28:09.5049840Z [1m*** Started working on [4mrename[23;0m[23;0m
+2026-12-10T13:28:09.5051135Z Waiting for lock on rename_c919442e65bc73d890eac497a567e2a84f8cca8e......... [1m[92m♻[23;0m Used cache of [4mrename[23;0m in 6.01s
+2026-12-10T13:28:09.5052611Z [1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+2026-12-10T13:28:11.3951078Z Waiting for lock on binaryPatch_0397ce4e987718eba98aa47e8cfe282ddcbbb61d...... [1m[92m♻[23;0m Used cache of [4mbinaryPatch[23;0m in 4.00s
+2026-12-10T13:28:11.3952605Z [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+2026-12-10T13:28:13.3952316Z Waiting for lock on copyUnpatchedClasses_225df56b09fa183ed417b3752b9a6127159074ce... [1m[92m♻[23;0m Used cache of [4mcopyUnpatchedClasses[23;0m in 2.00s
+2026-12-10T13:28:13.4950301Z [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+2026-12-10T13:28:15.4951421Z Waiting for lock on applyDevTransforms_1fb7697597d32e00b3f4c6820036207e18dd35a1... [1m[92m♻[23;0m Used cache of [4mapplyDevTransforms[23;0m in 2.01s
+2026-12-10T13:28:15.5949749Z [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+2026-12-10T13:28:19.9951563Z Waiting for lock on binaryWithNeoForge_3381c0f5fc0313ba37b97de2b26f96303feb1f5f.......
+2026-12-10T13:28:19.9952237Z > Task :wukongProvider:createMinecraftArtifacts
+2026-12-10T13:28:19.9952711Z  [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.26s
+2026-12-10T13:28:19.9953244Z [1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+2026-12-10T13:28:19.9956185Z  [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.74s
+2026-12-10T13:28:19.9969013Z [1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+2026-12-10T13:28:19.9970449Z  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
+2026-12-10T13:28:19.9971617Z  [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.18s
+2026-12-10T13:28:19.9972607Z [1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+2026-12-10T13:28:19.9973766Z  [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 4.31s
+2026-12-10T13:28:19.9974525Z Total runtime: 27.71s
+2026-12-10T13:28:19.9974963Z 
+2026-12-10T13:28:19.9975309Z 
+2026-12-10T13:28:19.9975745Z > Task :wukongProvider:jarJar NO-SOURCE
+2026-12-10T13:28:20.6949854Z 
+2026-12-10T13:28:20.6950674Z > Task :createMinecraftArtifacts
+2026-12-10T13:28:20.6951695Z  [1m[92m♻[23;0m Used cache of [4mbinaryWithNeoForge[23;0m in 5.00s
+2026-12-10T13:28:20.6952422Z Total runtime: 28.59s
+2026-12-10T13:28:20.6952799Z 
+2026-12-10T13:28:20.9950263Z 
+2026-12-10T13:28:20.9951426Z > Task :verifyFamilySources
+2026-12-10T13:28:20.9952600Z {
+2026-12-10T13:28:20.9953012Z   "status": "passed",
+2026-12-10T13:28:20.9953720Z   "families": 74,
+2026-12-10T13:28:20.9954156Z   "abilities": 343,
+2026-12-10T13:28:20.9954621Z   "selected_family": null,
+2026-12-10T13:28:20.9955094Z   "outputs": [
+2026-12-10T13:28:20.9956066Z     "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+2026-12-10T13:28:20.9956967Z     "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+2026-12-10T13:28:20.9957786Z     "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+2026-12-10T13:28:20.9958553Z     "docs/power-designs/catalogue.json",
+2026-12-10T13:28:20.9959142Z     "asset-library/manifest.json",
+2026-12-10T13:28:20.9959939Z     "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+2026-12-10T13:28:20.9961084Z     "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+2026-12-10T13:28:20.9962395Z     "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+2026-12-10T13:28:20.9963861Z     "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+2026-12-10T13:28:20.9964797Z     "asset-library/research.json"
+2026-12-10T13:28:20.9965326Z   ],
+2026-12-10T13:28:20.9965772Z   "changed": [],
+2026-12-10T13:28:20.9966543Z   "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+2026-12-10T13:28:20.9967386Z }
+2026-12-10T13:28:21.2951894Z 
+2026-12-10T13:28:21.2952466Z > Task :verifyPinnedDependencies
+2026-12-10T13:28:51.2949893Z > Task :compileJava
+2026-12-10T13:29:03.3032979Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java:234: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:03.3054710Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:03.3111838Z                                               ^
+2026-12-10T13:29:03.3136580Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java:234: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:03.3165043Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:03.3174179Z                                                                     ^
+2026-12-10T13:29:03.7977532Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:03.8004699Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:03.8024332Z                                           ^
+2026-12-10T13:29:03.8036271Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:03.8054564Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:03.8084354Z                                                                 ^
+2026-12-10T13:29:04.6977457Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:04.6981063Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:04.7005349Z                                           ^
+2026-12-10T13:29:04.7016843Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:04.7044732Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:04.7074391Z                                                                 ^
+2026-12-10T13:29:04.8951991Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:04.8956495Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:04.8957684Z                                           ^
+2026-12-10T13:29:04.8964220Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:04.8982722Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:04.8984059Z                                                                 ^
+2026-12-10T13:29:05.1968013Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:05.1988048Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:05.1998513Z                                                             ^
+2026-12-10T13:29:05.2002151Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:05.2006081Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:05.2034845Z                                                                                   ^
+2026-12-10T13:29:05.2062764Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportEngineSetup.java:10: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:05.2094511Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:05.2096387Z                                           ^
+2026-12-10T13:29:05.2099143Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/transport/service/TransportEngineSetup.java:10: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:05.2114853Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:05.2134822Z                                                                 ^
+2026-12-10T13:29:07.3953083Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/currency/client/WorldCurrencyClient.java:20: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:07.3959927Z     @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:07.3966993Z                                                                       ^
+2026-12-10T13:29:07.3970178Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/currency/client/WorldCurrencyClient.java:20: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:07.4015365Z     @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:07.4016785Z                                                                                               ^
+2026-12-10T13:29:08.7957340Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansTechniqueClientRegistration.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.8034797Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.8064761Z                                           ^
+2026-12-10T13:29:08.8076438Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansTechniqueClientRegistration.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.8080347Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.8097575Z                                                                 ^
+2026-12-10T13:29:08.8967170Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansRemoteCuesClient.java:26: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.8985287Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.8986379Z                                           ^
+2026-12-10T13:29:08.8989253Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansRemoteCuesClient.java:26: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.8992605Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.8993847Z                                                                 ^
+2026-12-10T13:29:08.8996410Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/OsteoforgeKeys.java:15: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.8999371Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9000388Z                                           ^
+2026-12-10T13:29:08.9003092Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/OsteoforgeKeys.java:15: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9006464Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9007396Z                                                                 ^
+2026-12-10T13:29:08.9009973Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusClientRegistration.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9012977Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9014073Z                                           ^
+2026-12-10T13:29:08.9016480Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusClientRegistration.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9019249Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9023257Z                                                                 ^
+2026-12-10T13:29:08.9026196Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9028738Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9029528Z                                           ^
+2026-12-10T13:29:08.9031598Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9034374Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9035236Z                                                                 ^
+2026-12-10T13:29:08.9037477Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusMenuClient.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9040376Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9041159Z                                           ^
+2026-12-10T13:29:08.9043292Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/ColossusMenuClient.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9046080Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9046917Z                                                                 ^
+2026-12-10T13:29:08.9951726Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansNativeCombatClientRegistration.java:11: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9956931Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9957761Z                                           ^
+2026-12-10T13:29:08.9960040Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansNativeCombatClientRegistration.java:11: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9963005Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9963974Z                                                                 ^
+2026-12-10T13:29:08.9966008Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansControlScreen.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9968629Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9969423Z                                           ^
+2026-12-10T13:29:08.9971571Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/client/SansControlScreen.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9974367Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:08.9975277Z                                                                 ^
+2026-12-10T13:29:08.9977201Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansMenuNetwork.java:141: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9979697Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:08.9980430Z                                               ^
+2026-12-10T13:29:08.9982593Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansMenuNetwork.java:141: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:08.9985375Z     @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:08.9986166Z                                                                     ^
+2026-12-10T13:29:10.4951790Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/OptionalTaczImmunity.java:21: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.4967545Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:10.4968405Z                                              ^
+2026-12-10T13:29:10.4970916Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/OptionalTaczImmunity.java:21: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.4973703Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:10.4974527Z                                                                      ^
+2026-12-10T13:29:10.4976633Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/ImmersionItems.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.4978968Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:10.4979674Z                                              ^
+2026-12-10T13:29:10.4981614Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/immersion/ImmersionItems.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.4984032Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:10.4984787Z                                                                      ^
+2026-12-10T13:29:10.7960450Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/ClientEyeCues.java:25: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.7964747Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-10T13:29:10.7965722Z                                           ^
+2026-12-10T13:29:10.7968010Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/ClientEyeCues.java:25: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.7970569Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-10T13:29:10.7971474Z                                                                 ^
+2026-12-10T13:29:10.7973864Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/VisualQualityCommands.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.7976581Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-10T13:29:10.7977453Z                                           ^
+2026-12-10T13:29:10.7979620Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/VisualQualityCommands.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.7982510Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
+2026-12-10T13:29:10.7983630Z                                                                 ^
+2026-12-10T13:29:10.7985916Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceControls.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.7988709Z     @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:10.7989715Z                                                                       ^
+2026-12-10T13:29:10.7991775Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceControls.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.7994673Z     @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:10.7995627Z                                                                                               ^
+2026-12-10T13:29:10.7997799Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/SansPlayerEyeLayer.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.8000316Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:10.8001167Z                                           ^
+2026-12-10T13:29:10.8003264Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/SansPlayerEyeLayer.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.8006031Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:10.8006942Z                                                                 ^
+2026-12-10T13:29:10.8009256Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceClient.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.8012315Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-10T13:29:10.8013674Z                                              ^
+2026-12-10T13:29:10.8015784Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/appearance/AppearanceClient.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.8018412Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-10T13:29:10.8019358Z                                                                      ^
+2026-12-10T13:29:10.9951557Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ArtifactClientKeys.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.9970210Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:10.9971296Z                                           ^
+2026-12-10T13:29:10.9973332Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ArtifactClientKeys.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.9976127Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:10.9976907Z                                                                 ^
+2026-12-10T13:29:10.9979222Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/MonsterGuardRenderer.java:23: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.9981528Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:10.9982360Z                                           ^
+2026-12-10T13:29:10.9984529Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/MonsterGuardRenderer.java:23: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:10.9987034Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:10.9987899Z                                                                 ^
+2026-12-10T13:29:11.0952285Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ProfessionWardrobeLayer.java:37: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:11.0982758Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:11.1014474Z                                           ^
+2026-12-10T13:29:11.1017237Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/ProfessionWardrobeLayer.java:37: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:11.1050686Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:11.1104975Z                                                                 ^
+2026-12-10T13:29:11.5951659Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/settings/CityTerminalClient.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:11.5985103Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:11.6016420Z                                                             ^
+2026-12-10T13:29:11.6069355Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/settings/CityTerminalClient.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:11.6154930Z @EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:11.6156099Z                                                                                   ^
+2026-12-10T13:29:12.1956491Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/RangedWeaponModels.java:18: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:12.1974832Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:12.1994102Z                                           ^
+2026-12-10T13:29:12.2006858Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/RangedWeaponModels.java:18: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:12.2010119Z @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
+2026-12-10T13:29:12.2034441Z                                                                 ^
+2026-12-10T13:29:12.2951639Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/PowerClient.java:12: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:12.2954720Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-10T13:29:12.2955419Z                                              ^
+2026-12-10T13:29:12.2957276Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/client/PowerClient.java:12: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:12.2959337Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+2026-12-10T13:29:12.2960086Z                                                                      ^
+2026-12-10T13:29:13.5957202Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/monster/MonsterEntities.java:13: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:13.5972503Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:13.5973979Z                                              ^
+2026-12-10T13:29:13.5976386Z ##[warning]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/monster/MonsterEntities.java:13: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+2026-12-10T13:29:13.5978866Z @EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
+2026-12-10T13:29:13.5979796Z                                                                      ^
+2026-12-10T13:29:13.6954969Z Note: Some input files use or override a deprecated API.
+2026-12-10T13:29:13.6993182Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-10T13:29:13.6994925Z Note: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/main/java/com/huntersandgates/families/sans/SansEpicFightAnimations.java uses unchecked or unsafe operations.
+2026-12-10T13:29:13.6996251Z Note: Recompile with -Xlint:unchecked for details.
+2026-12-10T13:29:13.6996728Z 60 warnings
+2026-12-10T13:29:26.5949644Z 
+2026-12-10T13:29:26.5951148Z > Task :processResources
+2026-12-10T13:29:26.5952554Z > Task :classes
+2026-12-10T13:29:32.6958257Z Note: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/test/java/com/huntersandgates/country/CountrySettlementLayoutTest.java uses or overrides a deprecated API.
+2026-12-10T13:29:32.6958987Z 
+2026-12-10T13:29:32.6961349Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-10T13:29:32.6984813Z > Task :compileTestJava
+2026-12-10T13:29:33.3948923Z 
+2026-12-10T13:29:33.3955333Z > Task :processTestResources
+2026-12-10T13:29:33.3956553Z > Task :testClasses
+2026-12-10T13:29:40.1960633Z 
+2026-12-10T13:29:40.1980337Z > Task :test
+2026-12-10T13:29:40.1982506Z 
+2026-12-10T13:29:40.1983865Z NativeEndpointPathHandoffTest > onlyTheOriginalPathRetirementWithinItsControlCadenceCanQualify() FAILED
+2026-12-10T13:29:40.1985213Z     java.lang.NoClassDefFoundError at NativeEndpointPathHandoffTest.java:15
+2026-12-10T13:29:40.1986279Z         Caused by: java.lang.ClassNotFoundException at NativeEndpointPathHandoffTest.java:15
+2026-12-10T13:29:40.1986986Z 
+2026-12-10T13:29:40.1987697Z NativeEndpointPathHandoffTest > unreachableMismatchedEmptyAndAlreadyRetiredPathsCannotCreateProof() FAILED
+2026-12-10T13:29:40.1988942Z     org.opentest4j.AssertionFailedError at NativeEndpointPathHandoffTest.java:24
+2026-12-10T13:29:40.1989941Z         Caused by: java.lang.NoClassDefFoundError at NativeEndpointPathHandoffTest.java:24
+2026-12-10T13:29:40.1991005Z             Caused by: java.lang.ClassNotFoundException at NativeEndpointPathHandoffTest.java:24
+2026-12-10T13:30:05.4991623Z 
+2026-12-10T13:30:05.4993237Z 1878 tests completed, 2 failed
+2026-12-10T13:30:05.7964632Z 
+2026-12-10T13:30:05.7964680Z 
+2026-12-10T13:30:05.7984742Z FAILURE: Build failed with an exception.
+2026-12-10T13:30:05.7985247Z > Task :test FAILED
+2026-12-10T13:30:05.7993964Z 
+2026-12-10T13:30:05.7994026Z 
+2026-12-10T13:30:05.7996327Z * What went wrong:
+2026-12-10T13:30:05.7997784Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html
+2026-12-10T13:30:05.7999247Z Execution failed for task ':test'.
+2026-12-10T13:30:05.7999496Z 
+2026-12-10T13:30:05.8000313Z > There were failing tests. See the report at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/tests/test/index.html
+2026-12-10T13:30:05.8001364Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-10T13:30:05.8002003Z 
+2026-12-10T13:30:05.8002013Z 
+2026-12-10T13:30:05.8002260Z * Try:
+2026-12-10T13:30:05.8003022Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-10T13:30:05.8004242Z > Run with --scan to generate a Build Scan (powered by Develocity).
+2026-12-10T13:30:05.8004621Z 
+2026-12-10T13:30:05.8004763Z 
+2026-12-10T13:30:05.8005762Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-10T13:30:05.8006861Z BUILD FAILED in 2m 53s
+2026-12-10T13:30:05.8007200Z 9 actionable tasks: 9 executed
+2026-12-10T13:30:06.1019783Z ##[error]Process completed with exit code 1.
+2026-12-10T13:30:06.1080544Z ##[group]Run python tools/verify_modern_native.py verify --source "$GITHUB_SHA"
+2026-12-10T13:30:06.1081072Z [36;1mpython tools/verify_modern_native.py verify --source "$GITHUB_SHA"[0m
+2026-12-10T13:30:06.1103972Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:30:06.1104263Z env:
+2026-12-10T13:30:06.1104538Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1104951Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:30:06.1105358Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1105723Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1106084Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1106447Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:30:06.1107029Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.1107539Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.1107903Z   MAVEN_ARGS: -ntp
+2026-12-10T13:30:06.1108117Z ##[endgroup]
+2026-12-10T13:30:06.1584786Z {
+2026-12-10T13:30:06.1585318Z   "schema": 1,
+2026-12-10T13:30:06.1585904Z   "scope": "modern-native-report-completeness",
+2026-12-10T13:30:06.1586825Z   "status": "fail",
+2026-12-10T13:30:06.1587233Z   "source_commit": "4b286fa207ea89d2e50d7332b92f8846e078d60a",
+2026-12-10T13:30:06.1587715Z   "run_id": "48541856772",
+2026-12-10T13:30:06.1588032Z   "attempt": "1",
+2026-12-10T13:30:06.1588855Z   "error": "Missing or linked native evidence: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/gametest-world/gametest-results.xml"
+2026-12-10T13:30:06.1589687Z }
+2026-12-10T13:30:06.1653769Z ##[error]Process completed with exit code 1.
+2026-12-10T13:30:06.1686746Z ##[group]Run mkdir -p addon/build/modern-native-evidence
+2026-12-10T13:30:06.1687263Z [36;1mmkdir -p addon/build/modern-native-evidence[0m
+2026-12-10T13:30:06.1688323Z [36;1mpython -c 'import json,os,pathlib; pathlib.Path("addon/build/modern-native-evidence/source.json").write_text(json.dumps({"source_commit":os.environ["GITHUB_SHA"],"scope":"Native tests only; rendered passenger and independent generation gates remain separate"},indent=2)+"\n")'[0m
+2026-12-10T13:30:06.1689450Z [36;1mif test -f addon/build/gametest-world/gametest-results.xml; then[0m
+2026-12-10T13:30:06.1690045Z [36;1m  cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml[0m
+2026-12-10T13:30:06.1690529Z [36;1mfi[0m
+2026-12-10T13:30:06.1690866Z [36;1mif test -f addon/build/gametest-without-society/gametest-results.xml; then[0m
+2026-12-10T13:30:06.1691576Z [36;1m  cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml[0m
+2026-12-10T13:30:06.1692105Z [36;1mfi[0m
+2026-12-10T13:30:06.1692333Z [36;1mpython - <<'PY'[0m
+2026-12-10T13:30:06.1692606Z [36;1mfrom pathlib import Path[0m
+2026-12-10T13:30:06.1692884Z [36;1mimport shutil[0m
+2026-12-10T13:30:06.1693120Z [36;1mimport json[0m
+2026-12-10T13:30:06.1693641Z [36;1mdef retain_weapon_funds(source, destination):[0m
+2026-12-10T13:30:06.1694072Z [36;1m    limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,[0m
+2026-12-10T13:30:06.1694503Z [36;1m              "retained_bytes": 256 * 1024, "retained_lines": 64}[0m
+2026-12-10T13:30:06.1694939Z [36;1m    report = {"source": str(source), "source_present": source.is_file(),[0m
+2026-12-10T13:30:06.1695442Z [36;1m              "limits": limits, "source_bytes": 0, "scanned_bytes": 0,[0m
+2026-12-10T13:30:06.1695885Z [36;1m              "matched_lines": 0, "retained_lines": 0, "retained_bytes": 0,[0m
+2026-12-10T13:30:06.1696343Z [36;1m              "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,[0m
+2026-12-10T13:30:06.1696791Z [36;1m              "partial_line_dropped": False, "scan_limit_reached": False}[0m
+2026-12-10T13:30:06.1697162Z [36;1m    if not source.is_file():[0m
+2026-12-10T13:30:06.1697442Z [36;1m        return report[0m
+2026-12-10T13:30:06.1697745Z [36;1m    report["source_bytes"] = source.stat().st_size[0m
+2026-12-10T13:30:06.1698062Z [36;1m    retained = [][0m
+2026-12-10T13:30:06.1698333Z [36;1m    with source.open("rb") as stream:[0m
+2026-12-10T13:30:06.1698768Z [36;1m        while report["scanned_bytes"] < min(report["source_bytes"], limits["scan_bytes"]):[0m
+2026-12-10T13:30:06.1699320Z [36;1m            size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])[0m
+2026-12-10T13:30:06.1699789Z [36;1m            line = stream.readline(size)[0m
+2026-12-10T13:30:06.1700081Z [36;1m            if not line:[0m
+2026-12-10T13:30:06.1700334Z [36;1m                break[0m
+2026-12-10T13:30:06.1700621Z [36;1m            report["scanned_bytes"] += len(line)[0m
+2026-12-10T13:30:06.1701099Z [36;1m            matched = b"HG_NATIVE_WEAPON_FUNDS " in line or b"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE " in line[0m
+2026-12-10T13:30:06.1701581Z [36;1m            oversized = len(line) > limits["line_bytes"][0m
+2026-12-10T13:30:06.1702049Z [36;1m            complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"][0m
+2026-12-10T13:30:06.1702568Z [36;1m            while not complete and report["scanned_bytes"] < limits["scan_bytes"]:[0m
+2026-12-10T13:30:06.1703254Z [36;1m                size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])[0m
+2026-12-10T13:30:06.1703982Z [36;1m                rest = stream.readline(size)[0m
+2026-12-10T13:30:06.1704286Z [36;1m                if not rest:[0m
+2026-12-10T13:30:06.1704563Z [36;1m                    complete = True[0m
+2026-12-10T13:30:06.1704994Z [36;1m                    break[0m
+2026-12-10T13:30:06.1705433Z [36;1m                oversized = True[0m
+2026-12-10T13:30:06.1705752Z [36;1m                report["scanned_bytes"] += len(rest)[0m
+2026-12-10T13:30:06.1706205Z [36;1m                complete = rest.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"][0m
+2026-12-10T13:30:06.1706626Z [36;1m            if not complete:[0m
+2026-12-10T13:30:06.1706929Z [36;1m                report["partial_line_dropped"] = True[0m
+2026-12-10T13:30:06.1707238Z [36;1m                break[0m
+2026-12-10T13:30:06.1707487Z [36;1m            if not matched:[0m
+2026-12-10T13:30:06.1707738Z [36;1m                continue[0m
+2026-12-10T13:30:06.1708007Z [36;1m            report["matched_lines"] += 1[0m
+2026-12-10T13:30:06.1708292Z [36;1m            if oversized:[0m
+2026-12-10T13:30:06.1708585Z [36;1m                report["oversized_matches_dropped"] += 1[0m
+2026-12-10T13:30:06.1708988Z [36;1m            elif (report["retained_lines"] >= limits["retained_lines"][0m
+2026-12-10T13:30:06.1709454Z [36;1m                  or report["retained_bytes"] + len(line) > limits["retained_bytes"]):[0m
+2026-12-10T13:30:06.1709888Z [36;1m                report["capacity_matches_dropped"] += 1[0m
+2026-12-10T13:30:06.1710218Z [36;1m            else:[0m
+2026-12-10T13:30:06.1710479Z [36;1m                retained.append(line)[0m
+2026-12-10T13:30:06.1710794Z [36;1m                report["retained_lines"] += 1[0m
+2026-12-10T13:30:06.1711120Z [36;1m                report["retained_bytes"] += len(line)[0m
+2026-12-10T13:30:06.1711552Z [36;1m    report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"][0m
+2026-12-10T13:30:06.1711952Z [36;1m    if retained:[0m
+2026-12-10T13:30:06.1712241Z [36;1m        destination.write_bytes(b"".join(retained))[0m
+2026-12-10T13:30:06.1712587Z [36;1m    return report[0m
+2026-12-10T13:30:06.1712896Z [36;1m[0m
+2026-12-10T13:30:06.1713190Z [36;1mdestination = Path('addon/build/modern-native-evidence')[0m
+2026-12-10T13:30:06.1713769Z [36;1mfunds_retention = {}[0m
+2026-12-10T13:30:06.1714219Z [36;1mfor profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):[0m
+2026-12-10T13:30:06.1714765Z [36;1m    for name in ('terrain-cost.json', 'coarse-survey-cost.json'):[0m
+2026-12-10T13:30:06.1715218Z [36;1m        source = Path('addon/build') / folder / 'road-evidence' / name[0m
+2026-12-10T13:30:06.1715583Z [36;1m        if source.is_file():[0m
+2026-12-10T13:30:06.1715951Z [36;1m            shutil.copyfile(source, destination / (profile + '-' + name))[0m
+2026-12-10T13:30:06.1716392Z [36;1m    funds_retention[profile] = retain_weapon_funds([0m
+2026-12-10T13:30:06.1716764Z [36;1m        Path('addon/build') / folder / 'logs/latest.log',[0m
+2026-12-10T13:30:06.1717183Z [36;1m        destination / (profile + '-weapon-funds-observations.log'))[0m
+2026-12-10T13:30:06.1717653Z [36;1m(destination / 'weapon-funds-retention.json').write_text(json.dumps({[0m
+2026-12-10T13:30:06.1718097Z [36;1m    'kind': 'bounded_native_weapon_funds_log_retention_v1',[0m
+2026-12-10T13:30:06.1718608Z [36;1m    'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',[0m
+2026-12-10T13:30:06.1719112Z [36;1m    'profiles': funds_retention}, indent=2) + '\n')[0m
+2026-12-10T13:30:06.1719410Z [36;1mPY[0m
+2026-12-10T13:30:06.1719993Z [36;1mpython tools/retain_native_observations.py --source addon/build/gametest-world/logs/latest.log --output addon/build/modern-native-evidence --profile full[0m
+2026-12-10T13:30:06.1721190Z [36;1mpython tools/retain_native_observations.py --source addon/build/gametest-without-society/logs/latest.log --output addon/build/modern-native-evidence --profile without-society[0m
+2026-12-10T13:30:06.1745031Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:30:06.1745308Z env:
+2026-12-10T13:30:06.1745600Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1746023Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:30:06.1746576Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1746946Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1747305Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.1747672Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:30:06.1748083Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.1748533Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.1748917Z   MAVEN_ARGS: -ntp
+2026-12-10T13:30:06.1749131Z ##[endgroup]
+2026-12-10T13:30:06.2680316Z {
+2026-12-10T13:30:06.2680756Z   "schema": 1,
+2026-12-10T13:30:06.2681146Z   "kind": "bounded_original_native_observations_v1",
+2026-12-10T13:30:06.2681511Z   "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+2026-12-10T13:30:06.2681812Z   "profile": "full",
+2026-12-10T13:30:06.2682110Z   "source": "addon/build/gametest-world/logs/latest.log",
+2026-12-10T13:30:06.2682496Z   "source_state": "missing",
+2026-12-10T13:30:06.2683069Z   "source_bytes": 0,
+2026-12-10T13:30:06.2683735Z   "limits": {
+2026-12-10T13:30:06.2683983Z     "scan_bytes": 134217728,
+2026-12-10T13:30:06.2684234Z     "line_bytes": 1024,
+2026-12-10T13:30:06.2684488Z     "retained_bytes": 2097152,
+2026-12-10T13:30:06.2684748Z     "retained_lines": 2048
+2026-12-10T13:30:06.2684978Z   },
+2026-12-10T13:30:06.2685181Z   "prefixes": [
+2026-12-10T13:30:06.2685427Z     "HG_NATIVE_FAILURE_OBSERVATION ",
+2026-12-10T13:30:06.2685733Z     "HG_RAIL_OBSERVER_OBSERVATION ",
+2026-12-10T13:30:06.2686005Z     "HG_NPC_CORE_OBSERVATION ",
+2026-12-10T13:30:06.2686274Z     "HG_NATIVE_WEAPON_FUNDS_FAILURE "
+2026-12-10T13:30:06.2686527Z   ],
+2026-12-10T13:30:06.2686726Z   "scanned_bytes": 0,
+2026-12-10T13:30:06.2686952Z   "matched_lines": 0,
+2026-12-10T13:30:06.2687182Z   "retained_lines": 0,
+2026-12-10T13:30:06.2687407Z   "retained_bytes": 0,
+2026-12-10T13:30:06.2687649Z   "oversized_matches_dropped": 0,
+2026-12-10T13:30:06.2687943Z   "capacity_matches_dropped": 0,
+2026-12-10T13:30:06.2688220Z   "incomplete_matches_dropped": 0,
+2026-12-10T13:30:06.2688493Z   "partial_line_dropped": false,
+2026-12-10T13:30:06.2688752Z   "scan_limit_reached": false,
+2026-12-10T13:30:06.2689021Z   "source_changed_during_scan": false,
+2026-12-10T13:30:06.2689300Z   "source_sha256": null,
+2026-12-10T13:30:06.2689534Z   "scanned_bytes_sha256": null,
+2026-12-10T13:30:06.2689926Z   "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-10T13:30:06.2690353Z   "record_window_complete": false
+2026-12-10T13:30:06.2690600Z }
+2026-12-10T13:30:06.3046735Z {
+2026-12-10T13:30:06.3047151Z   "schema": 1,
+2026-12-10T13:30:06.3047608Z   "kind": "bounded_original_native_observations_v1",
+2026-12-10T13:30:06.3048113Z   "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+2026-12-10T13:30:06.3048574Z   "profile": "without-society",
+2026-12-10T13:30:06.3049098Z   "source": "addon/build/gametest-without-society/logs/latest.log",
+2026-12-10T13:30:06.3049717Z   "source_state": "missing",
+2026-12-10T13:30:06.3050084Z   "source_bytes": 0,
+2026-12-10T13:30:06.3050402Z   "limits": {
+2026-12-10T13:30:06.3050715Z     "scan_bytes": 134217728,
+2026-12-10T13:30:06.3051068Z     "line_bytes": 1024,
+2026-12-10T13:30:06.3051390Z     "retained_bytes": 2097152,
+2026-12-10T13:30:06.3051755Z     "retained_lines": 2048
+2026-12-10T13:30:06.3052092Z   },
+2026-12-10T13:30:06.3052368Z   "prefixes": [
+2026-12-10T13:30:06.3052704Z     "HG_NATIVE_FAILURE_OBSERVATION ",
+2026-12-10T13:30:06.3053768Z     "HG_RAIL_OBSERVER_OBSERVATION ",
+2026-12-10T13:30:06.3054271Z     "HG_NPC_CORE_OBSERVATION ",
+2026-12-10T13:30:06.3054664Z     "HG_NATIVE_WEAPON_FUNDS_FAILURE "
+2026-12-10T13:30:06.3055040Z   ],
+2026-12-10T13:30:06.3055324Z   "scanned_bytes": 0,
+2026-12-10T13:30:06.3055642Z   "matched_lines": 0,
+2026-12-10T13:30:06.3055979Z   "retained_lines": 0,
+2026-12-10T13:30:06.3056319Z   "retained_bytes": 0,
+2026-12-10T13:30:06.3056675Z   "oversized_matches_dropped": 0,
+2026-12-10T13:30:06.3057271Z   "capacity_matches_dropped": 0,
+2026-12-10T13:30:06.3057696Z   "incomplete_matches_dropped": 0,
+2026-12-10T13:30:06.3058102Z   "partial_line_dropped": false,
+2026-12-10T13:30:06.3058486Z   "scan_limit_reached": false,
+2026-12-10T13:30:06.3058866Z   "source_changed_during_scan": false,
+2026-12-10T13:30:06.3059254Z   "source_sha256": null,
+2026-12-10T13:30:06.3059612Z   "scanned_bytes_sha256": null,
+2026-12-10T13:30:06.3060219Z   "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-10T13:30:06.3060889Z   "record_window_complete": false
+2026-12-10T13:30:06.3061261Z }
+2026-12-10T13:30:06.3129664Z ##[group]Run python tools/retain_regional_workforce_evidence.py --directory addon/build/gametest-world --output addon/build/modern-native-evidence/regional-originals --source "$GITHUB_SHA"
+2026-12-10T13:30:06.3130862Z [36;1mpython tools/retain_regional_workforce_evidence.py --directory addon/build/gametest-world --output addon/build/modern-native-evidence/regional-originals --source "$GITHUB_SHA"[0m
+2026-12-10T13:30:06.3153862Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:30:06.3154164Z env:
+2026-12-10T13:30:06.3154462Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3154933Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:30:06.3155356Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3155744Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3156130Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3156545Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:30:06.3156967Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.3157430Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.3157796Z   MAVEN_ARGS: -ntp
+2026-12-10T13:30:06.3158015Z ##[endgroup]
+2026-12-10T13:30:06.3518455Z {"file_byte_limit": 16777216, "file_limit": 6, "retained": {}, "retained_bytes": 0, "schema": 1, "scope": "Original success/failure bytes only; no gameplay, source-manifest or combined-acceptance qualification", "source_commit": "4b286fa207ea89d2e50d7332b92f8846e078d60a", "status": "original_reports_retained_only", "total_byte_limit": 100663296, "unavailable": {"gametest-results.xml": "missing_or_linked", "growth-journey-evidence/automatic-annex-development.json": "missing_or_linked", "housing-journey-evidence/full-house-occupancy.json": "missing_or_linked", "logs/latest.log": "missing_or_linked", "world/development-journey-evidence/bed-edge-airborne.json": "missing_or_linked", "world/development-journey-evidence/bed-edge-native-movement.json": "missing_or_linked"}}
+2026-12-10T13:30:06.3601554Z ##[group]Run python tools/audit_phase419_native_symbols.py --source "$GITHUB_SHA" --output addon/build/modern-native-evidence/native-blocker-symbols.json
+2026-12-10T13:30:06.3602541Z [36;1mpython tools/audit_phase419_native_symbols.py --source "$GITHUB_SHA" --output addon/build/modern-native-evidence/native-blocker-symbols.json[0m
+2026-12-10T13:30:06.3626283Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:30:06.3626587Z env:
+2026-12-10T13:30:06.3626882Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3627324Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:30:06.3627746Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3628133Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3628673Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:06.3629046Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:30:06.3629511Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.3629970Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:06.3630348Z   MAVEN_ARGS: -ntp
+2026-12-10T13:30:06.3630563Z ##[endgroup]
+2026-12-10T13:30:06.7646923Z /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/audit_phase419_native_symbols.py:62: UserWarning: Overlapped entries: 'org/mtr/libraries/org/jetbrains/annotations/NotNull.class' (possible zip bomb)
+2026-12-10T13:30:06.7648372Z   data = archive.read(info)
+2026-12-10T13:30:06.7649735Z /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/audit_phase419_native_symbols.py:62: UserWarning: Overlapped entries: 'org/mtr/libraries/org/jetbrains/annotations/Nullable.class' (possible zip bomb)
+2026-12-10T13:30:06.7651145Z   data = archive.read(info)
+2026-12-10T13:30:12.5657606Z Native blocker symbol inventory: [('MTR-neoforge-4.1.0-beta.2+1.21.1.jar', 87, True), ('SLHS-1.0.11.jar', 12, True)]
+2026-12-10T13:30:12.5818109Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-12-10T13:30:12.5818509Z with:
+2026-12-10T13:30:12.5818858Z   name: huntersgates-modern-native-4b286fa207ea89d2e50d7332b92f8846e078d60a
+2026-12-10T13:30:12.5819292Z   path: addon/build/modern-native-evidence/
+2026-12-10T13:30:12.5819593Z   if-no-files-found: warn
+2026-12-10T13:30:12.5819835Z   retention-days: 14
+2026-12-10T13:30:12.5820059Z   compression-level: 6
+2026-12-10T13:30:12.5820281Z   overwrite: false
+2026-12-10T13:30:12.5820511Z   include-hidden-files: false
+2026-12-10T13:30:12.5820748Z env:
+2026-12-10T13:30:12.5821004Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:12.5821414Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-10T13:30:12.5821839Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:12.5822206Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:12.5822601Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-10T13:30:12.5822974Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-10T13:30:12.5823718Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:12.5824200Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-10T13:30:12.5824573Z   MAVEN_ARGS: -ntp
+2026-12-10T13:30:12.5824791Z ##[endgroup]
+2026-12-10T13:30:12.7587719Z With the provided path, there will be 10 files uploaded
+2026-12-10T13:30:12.7593603Z Artifact name is valid!
+2026-12-10T13:30:12.7594072Z Root directory input is valid!
+2026-12-10T13:30:13.0715794Z Beginning upload of artifact content to blob storage
+2026-12-10T13:30:13.1943906Z Uploaded bytes 6268
+2026-12-10T13:30:13.2190311Z Finished uploading artifact content to blob storage!
+2026-12-10T13:30:13.2191205Z SHA256 digest of uploaded artifact zip is f2f93a925de2706d543681838cf6d3f0fd400e59d745832e4aa102647306f6cb
+2026-12-10T13:30:13.2192002Z Finalizing artifact upload
+2026-12-10T13:30:13.6485514Z Artifact huntersgates-modern-native-4b286fa207ea89d2e50d7332b92f8846e078d60a.zip successfully finalized. Artifact ID 16409609431
+2026-12-10T13:30:13.6486616Z Artifact huntersgates-modern-native-4b286fa207ea89d2e50d7332b92f8846e078d60a has been successfully uploaded! Final size is 6268 bytes. Artifact ID is 16409609431
+2026-12-10T13:30:13.6489497Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48541856772/artifacts/16409609431
+2026-12-10T13:30:13.6680546Z Post job cleanup.
+2026-12-10T13:30:13.8188288Z Post job cleanup.
+2026-12-10T13:30:13.9173666Z [command]/usr/bin/git version
+2026-12-10T13:30:13.9239216Z git version 2.56.1
+2026-12-10T13:30:13.9288364Z Temporarily overriding HOME='/home/runner/work/_temp/b9305905-168d-482f-b7ed-431a190d4388' before making global git config changes
+2026-12-10T13:30:13.9290150Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T13:30:13.9295590Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-10T13:30:13.9344465Z Removing SSH command configuration
+2026-12-10T13:30:13.9353867Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T13:30:13.9404923Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T13:30:13.9828124Z Removing HTTP extra header
+2026-12-10T13:30:13.9829781Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T13:30:13.9913046Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T13:30:14.0211485Z Removing includeIf entries pointing to credentials config files
+2026-12-10T13:30:14.0219297Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T13:30:14.0261787Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T13:30:14.0671498Z Cleaning up orphan processes

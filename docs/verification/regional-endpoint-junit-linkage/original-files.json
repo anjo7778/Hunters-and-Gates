@@ -1,0 +1,22 @@
+{
+  "original-failed-job.log": {
+    "bytes": 91813,
+    "sha256": "8a0f710f8e7a16033076a94b00ba714fe2ef4fbac396f6aa8814fa397e291fdd"
+  },
+  "original-failed-artifact.json": {
+    "bytes": 791,
+    "sha256": "f024312b32ad1c267f32b75c31b7d122ca7e21b253ab6fb4aff51a0b5c8b52a0"
+  },
+  "original-failure-retention.json": {
+    "bytes": 650,
+    "sha256": "2fee9959a17ac34fb885ed46e7bb08deab776ea6eefbfc4bf4e77816beb8cea2"
+  },
+  "focused-two-junit-passed.log": {
+    "bytes": 1111,
+    "sha256": "114bd098bd5cc997fcd13eb4a4c7413560dd3fb40b1fc9efe511468951af8839"
+  },
+  "focused-diagnostic-receipt.json": {
+    "bytes": 13919,
+    "sha256": "fa10c8e33047c65a14ad117fba8dd979cf47829579da8c7115ab5631d087221d"
+  }
+}

@@ -30,6 +30,7 @@ public final class NativeGeographicGradeProof {
     static NativeGeographicGradeProof begin(ServerLevel level,JsonObject previous){
         var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
         var targets=new ArrayList<Target>();
+        var selection=new ArrayList<Map<String,Object>>();
         if(previous!=null){
             var saved=oldCheck(previous);
             for(var element:saved.getAsJsonArray("chunks")){
@@ -46,20 +47,22 @@ public final class NativeGeographicGradeProof {
             for(var city:geometry.sites())if(terrain.admitted(city.countryId(),city.cityId())){
                 if(++scenarios>16)break;
                 var site=sites.siteAt(city.centerX(),city.centerZ());if(site==null)continue;
-                var core=pair(level,sites,site,city,true,raw,rawBudget);
+                var coreTrace=new SelectionTrace(city.countryId(),city.cityId(),"core",rawBudget[0]);selection.add(coreTrace.values);
+                var core=pair(level,sites,site,city,true,raw,rawBudget,coreTrace);
                 if(core.size()!=2)continue;
-                var apron=pair(level,sites,site,city,false,raw,rawBudget);
+                var apronTrace=new SelectionTrace(city.countryId(),city.cityId(),"apron",rawBudget[0]);selection.add(apronTrace.values);
+                var apron=pair(level,sites,site,city,false,raw,rawBudget,apronTrace);
                 if(core.size()==2&&apron.size()==2){targets.addAll(core);targets.addAll(apron);break;}
             }
         }
-        require(targets.size()==4&&targets.stream().map(t->t.chunk().toLong()).distinct().count()==4,"No complete bounded native core/apron scenario");
+        require(targets.size()==4&&targets.stream().map(t->t.chunk().toLong()).distinct().count()==4,"No complete bounded native core/apron scenario; selection="+new com.google.gson.Gson().toJson(selection));
         var proof=new NativeGeographicGradeProof(generator,targets);
         if(previous==null)synchronized(ACTIVE){require(ACTIVE.putIfAbsent(generator,proof)==null,"Native shaping observation already owned");}
         return proof;
     }
     private static List<Target> pair(ServerLevel level,CitySites sites,CitySites.Site site,
             com.huntersandgates.worldgen.CitySitePlan.Site city,boolean core,
-            com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource raw,int[] rawBudget){
+            com.huntersandgates.worldgen.provider.CityPlanningIntegration.HeightSource raw,int[] rawBudget,SelectionTrace trace){
         int cx=site.centreX()>>4,cz=site.centreZ()>>4;
         int[][] directions={{1,0},{0,1},{-1,0},{0,-1}};
         int first=core?1:Math.max(1,site.radius()/16-4),last=core?4:(site.reach()+15)/16;
@@ -68,14 +71,17 @@ public final class NativeGeographicGradeProof {
             var result=new ArrayList<Target>();
             for(int n=0;n<2;n++){
                 int px=x+direction[1]*n,pz=z+direction[0]*n;
-                if(level.getChunkSource().getChunkNow(px,pz)!=null||!site.equals(sites.influencing(px,pz))||sites.isCityChunk(px,pz)!=core)break;
+                if(level.getChunkSource().getChunkNow(px,pz)!=null){trace.count("already_loaded");break;}
+                if(!site.equals(sites.influencing(px,pz))){trace.count("different_native_owner");break;}
+                if(sites.isCityChunk(px,pz)!=core){trace.count("different_native_zone");break;}
                 boolean water=false;
                 for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++)water|=sites.isChannelChunk(px+dx,pz+dz)||sites.isRiverChunk(px+dx,pz+dz);
-                if(water||(core&&!city.containsChunk(px,pz)))break;
+                if(water){trace.count("native_water_neighbor");break;}
+                if(core&&!city.containsChunk(px,pz)){trace.count("outside_original_city_box");break;}
                 if(!core){
                     double near=Double.POSITIVE_INFINITY,far=Double.NEGATIVE_INFINITY;
                     for(int dx:new int[]{0,15})for(int dz:new int[]{0,15}){double edge=sites.edgeDistance(site,px*16+dx,pz*16+dz);near=Math.min(near,edge);far=Math.max(far,edge);}
-                    if(near<7||far>96)break;
+                    if(near<7||far>96){trace.count("outside_apron_edge_envelope");break;}
                 }
                 result.add(new Target(px,pz,core?"core":"apron",city.countryId(),city.cityId(),site.level()));
             }
@@ -83,16 +89,28 @@ public final class NativeGeographicGradeProof {
                 if(!core){
                     // Original native heights/functions choose a useful scenario;
                     // only the later actual before/after callback is evidence.
-                    if(rawBudget[0]--<=0)return List.of();
+                    if(rawBudget[0]--<=0){trace.count("raw_budget_exhausted");return List.of();}
                     int px=x*16+8,pz=z*16+8;
                     int before=raw.firstFreeY(px,pz,Heightmap.Types.OCEAN_FLOOR_WG)-1;
                     int shaped=sites.groundAt(site,px,pz,before);
-                    if(shaped==before||shaped==site.level())continue;
+                    trace.raw.add(Map.of("x",px,"z",pz,"before",before,"native_shaped",shaped,"grade",site.level()));
+                    if(shaped==before||shaped==site.level()){trace.count(shaped==before?"raw_center_unchanged":"raw_center_flat_grade");continue;}
                 }
-                return result;
+                trace.count("selected_pair");return result;
             }
         }
         return List.of();
+    }
+    /** Passive bounded counters; preserves original candidate/query order and budgets. */
+    private static final class SelectionTrace {
+        private final Map<String,Object> values=new LinkedHashMap<>();
+        private final Map<String,Integer> counts=new TreeMap<>();
+        private final List<Map<String,Integer>> raw=new ArrayList<>();
+        private SelectionTrace(int country,int city,String zone,int budget){
+            values.put("country",country);values.put("city",city);values.put("zone",zone);
+            values.put("raw_budget_at_entry",budget);values.put("rejections_and_selection",counts);values.put("actual_raw_centers",raw);
+        }
+        private void count(String key){counts.merge(key,1,Integer::sum);}
     }
     public static Object before(Object generator,ChunkAccess chunk,CitySites.Site site){
         NativeGeographicGradeProof proof;synchronized(ACTIVE){proof=ACTIVE.get(generator);}

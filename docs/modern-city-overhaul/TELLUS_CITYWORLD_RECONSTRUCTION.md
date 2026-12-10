@@ -836,3 +836,18 @@ teleport acknowledgement, AI, navigation, deadline, clock or gameplay state
 is changed. Original400-tick qualification and independent reader remain
 unchanged. Actual focused original-component execution is pending; this is
 not an architectural or fixture fix claim.
+
+
+### 2026-12-10: retained full-world grade selection failures
+
+The actual Windows full geographic world at `2f666841` started its real server and completed four preceding native checks, including final owner binding, real road-surface blocks and unchanged original raw water columns. It has 32 sites, nine admitted cities, 220 facilities and one accepted native waterway connection. The passive original coastal trace also reports one coast under actual native street/provider binding. These observations do not certify constructed or operational maritime infrastructure.
+
+That run FAILED before the four grade captures: `No complete bounded native core/apron scenario`. The original world, logs, native result and passive trace are retained at `work/evidence/geo-2f666841-warm-full-v1-resume`. The server saved and stopped. Its cached startup observations are not a matched cold/warm benchmark. The earlier disk-preflight-only failure is separate and never launched Minecraft.
+
+Digest-verified original CI archives at source `df61a5ab` reproduce the same grade-selector failure in both full construction and the cold startup trial. Their hashes are `a877b0e9def343bbbe1f2c507f5eaafe5be45b796db8ac13eb4b1182d6a7a596` and `ed6a3cf8222b2d0996ba46807885d181731892021629f1998f2f8d0924600cdd`; preserved under `work/evidence/ci-df61a5ab-full-failures`. No reopen, warm benchmark or subsequent physical-stage pass is claimed.
+
+A separate original-native scalar replay on the nine recorded site inputs finds 16 geometric core pairs per city and 120 geometric apron pairs total, before loaded-chunk, river or actual terrain checks. Height/river callbacks throw if called, so this is geometry diagnosis only. The root JUnit case passed; its first whole Gradle command failed because the scratch source was accidentally added to the Wukong subproject too. Both the genuine root XML and the failed setup log remain retained. This replay does not identify the actual native rejection cause and grants no physical acceptance.
+
+The construction-test-only selector now records bounded per-site rejection counters and the original actual raw-center returns in its failure message. It preserves candidate order, original predicate/query order, the 32-height budget, original geometry, shaping, deadlines and all four-chunk/1,024-column final assertions. Compilation passes against the exact pinned native JAR. A runtime fix is not claimed. The full geographic schema-four reader remains CLOSED.
+
+The local passive street trace at `2f666841` passes the original five-building present-Society 19-check component and its unchanged reader once. Its observer dimension flag is true even on passing visits, so it cannot establish the cause of the older CI entity-ticking failure. No speculative teleport/body-tick workaround was added.

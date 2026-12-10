@@ -16,7 +16,7 @@ def receipts():
               "playerdata/two.dat", "playerdata/three.dat", "region/r.1.1.mca")}
     cut = dict(schema=1, run=run, stage="checkpoint", status="checkpoint_saved", pid=101,
                process_started="2026-12-06T20:00:00Z", native_stop_returned=True, tick_rate=20,
-               native_seed=606, world="/isolated/native-world", source_items=374, worker_gold=245, wages=45,
+               native_seed=606, world=str(Path("/isolated/native-world").resolve()), source_items=374, worker_gold=245, wages=45,
                owner_sha256=owners, worker=worker, cursor=2, cargo=17, cargo_item="minecraft:white_concrete",
                escrow=5391, checkpoint_nbt_sha256="b" * 64, saved_time=24249, build_started=24100,
                build_cycle=1, money=34509255, last_placement=24201)
@@ -34,6 +34,11 @@ def receipts():
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_relative_world_cannot_qualify_even_when_both_receipts_agree(self):
+        a, b, host = receipts(); a["world"] = b["world"] = "relative/native-world"
+        with self.assertRaisesRegex(ValueError, "same original native world"):
+            verify_pair(a, b, host)
+
     def test_complete_synthetic_pair_retains_narrow_scope(self):
         result = verify_pair(*receipts())
         self.assertEqual(result["paid_placements"], 17)

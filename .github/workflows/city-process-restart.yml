@@ -60,12 +60,15 @@ jobs:
           import os
           import subprocess
           from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          from verify_development_restart import PROFILE
           source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           if source != os.environ['EXACT_SOURCE']:
               raise SystemExit('Wrong source checkout.')
           tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
           record = {'source': source, 'tree': tree, 'workflow_run': os.environ['GITHUB_RUN_ID'],
-                    'runtime_profile': 'pack-cities-transport-society-legacy-city-provider-no-tacz'}
+                    'runtime_profile': PROFILE}
           (Path(os.environ['EVIDENCE_ROOT']) / 'source.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
           PY
           python -B -m unittest discover -s tests -p 'test_${{ matrix.protocol }}_restart_evidence.py' -v 2>&1 | tee "$EVIDENCE_ROOT/evidence-controls.log"

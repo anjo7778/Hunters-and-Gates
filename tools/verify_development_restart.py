@@ -14,7 +14,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = re.compile(r"[0-9a-f]{64}")
-PROFILE = "pack-cities-transport-society-legacy-city-provider-no-tacz"
+PROFILE = "pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz"
 
 
 def require(condition: bool, message: str) -> None:

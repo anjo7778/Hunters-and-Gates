@@ -29,11 +29,16 @@ public final class RoadFurnitureServer {
     private static final int MAX_APPROACH_LEASES = 16, APPROACH_LEASE_TICKS = 40, APPROACH_REFRESH_TICKS = 10;
     private static final TicketType<ChunkPos> APPROACH = TicketType.create("huntersgates_signal_approach",
             Comparator.comparingLong(ChunkPos::toLong), APPROACH_LEASE_TICKS);
+    private record CourierLease(java.util.Set<Long> chunks,long refreshed){}
     private static final class Active {
         final RoadConstructionPlan road;
         final RoadFurniturePlan plan;
         final Map<Long, List<RoadFurniturePlan.Head>> loaded = new TreeMap<>();
+        // One shared original sixteen-center pool: signal heads and actual
+        // municipal couriers cannot each allocate an independent budget.
         final Map<Long, Long> approachLeases = new TreeMap<>();
+        final Map<Long, Long> headRequests = new TreeMap<>();
+        final Map<java.util.UUID, CourierLease> courierRequests = new java.util.HashMap<>();
         List<RoadFurniturePlan.Head> heads = List.of(); int cursor;
         Active(RoadConstructionPlan road, RoadFurniturePlan plan) { this.road = road; this.plan = plan; }
         void refresh() { var all = new ArrayList<RoadFurniturePlan.Head>(); loaded.values().forEach(all::addAll); heads = List.copyOf(all); cursor = 0; }
@@ -59,6 +64,8 @@ public final class RoadFurnitureServer {
         CountryServer.requireThread(level.getServer());
         var active = ACTIVE.get(level); if (active == null) return;
         long now = level.getGameTime();
+        active.headRequests.values().removeIf(t->now<t||now-t>=APPROACH_LEASE_TICKS);
+        active.courierRequests.values().removeIf(lease->now<lease.refreshed()||now-lease.refreshed()>=APPROACH_LEASE_TICKS);
         var leases = active.approachLeases.entrySet().iterator();
         while (leases.hasNext()) {
             var lease = leases.next();
@@ -144,13 +151,57 @@ public final class RoadFurnitureServer {
         if (previous == null) {
             if (level.areEntitiesLoaded(key) && level.isPositionEntityTicking(position)) return;
             if (active.approachLeases.size() >= MAX_APPROACH_LEASES) return;
-        } else if (now >= previous && now - previous < APPROACH_REFRESH_TICKS) return;
+        } else if (now >= previous && now - previous < APPROACH_REFRESH_TICKS) {
+            active.headRequests.put(key,now);return;
+        }
+        active.headRequests.put(key,now);
         // Native radius 2 grants entity ticking to the existing head chunk.
         // The normal controller still decides physical red/green and WALK;
         // this ticket does not paint a signal, move a vehicle or grant passage.
         var chunkPos = chunk.getPos();
         level.getChunkSource().addRegionTicket(APPROACH, chunkPos, 2, chunkPos);
         active.approachLeases.put(key, now);
+    }
+
+    /** A real original public-duty passenger can retain its admitted native
+     * car while a customer uses its district. The existing sixteen-center
+     * traffic pool is shared with signal approaches, with its original radius,
+     * refresh and expiry. Only two already-loaded road centers are requested;
+     * no generation, vehicle movement or signal authorization happens here. */
+    public static void demandMunicipalTransit(ServerLevel level,Entity vehicle,java.util.UUID tripId,Vec3 target){
+        CountryServer.requireThread(level.getServer());
+        var active=ACTIVE.get(level);long now=level.getGameTime();
+        if(active==null||target==null||vehicle.position().distanceToSqr(target)>32*32
+                ||!com.huntersandgates.transport.vehicle.RoadTrafficServer.municipalCourier(level,vehicle,tripId))return;
+        var requested=new java.util.LinkedHashSet<Long>();
+        for(var position:List.of(vehicle.blockPosition(),BlockPos.containing(target))){
+            if(!level.getWorldBorder().isWithinBounds(position)||active.road.surface(position.getX(),position.getZ()).isEmpty()
+                    ||level.getChunkSource().getChunkNow(position.getX()>>4,position.getZ()>>4)==null)return;
+            requested.add(new ChunkPos(position).toLong());
+        }
+        var previous=active.courierRequests.get(vehicle.getUUID());
+        if(previous==null&&active.courierRequests.size()>=MAX_APPROACH_LEASES)return;
+        if(previous!=null&&previous.chunks().equals(requested)&&now>=previous.refreshed()
+                &&now-previous.refreshed()<APPROACH_REFRESH_TICKS)return;
+        // Release superseded centers before granting new ones. Another actual
+        // head or courier may still own that same center in the shared pool.
+        if(previous!=null)for(long key:previous.chunks())if(!requested.contains(key)){
+            var head=active.headRequests.get(key);
+            boolean needed=head!=null&&now>=head&&now-head<APPROACH_LEASE_TICKS
+                    ||active.courierRequests.entrySet().stream().anyMatch(e->!e.getKey().equals(vehicle.getUUID())
+                        &&now>=e.getValue().refreshed()&&now-e.getValue().refreshed()<APPROACH_LEASE_TICKS
+                        &&e.getValue().chunks().contains(key));
+            if(!needed&&active.approachLeases.remove(key)!=null){
+                var chunk=new ChunkPos(key);level.getChunkSource().removeRegionTicket(APPROACH,chunk,2,chunk);
+            }
+        }
+        long additions=requested.stream().filter(key->!active.approachLeases.containsKey(key)).count();
+        if(active.approachLeases.size()+additions>MAX_APPROACH_LEASES){active.courierRequests.remove(vehicle.getUUID());return;}
+        for(long key:requested){
+            var chunk=new ChunkPos(key);level.getChunkSource().addRegionTicket(APPROACH,chunk,2,chunk);
+            active.approachLeases.put(key,now);
+        }
+        active.courierRequests.put(vehicle.getUUID(),new CourierLease(java.util.Set.copyOf(requested),now));
     }
 
     /** Bounded, read-only explanation of the same signal decision. This neither

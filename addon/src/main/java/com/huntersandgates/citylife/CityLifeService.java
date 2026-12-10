@@ -57,6 +57,12 @@ public final class CityLifeService {
     private static boolean knownView(ServerLevel level,UUID identity){
         return ((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections().isLoaded(identity);
     }
+    /** Read-only original public-duty scope; optional Society absence stays inert. */
+    public static boolean municipalTransitDemand(ServerLevel level,UUID civilianId,UUID tripId){
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society"))return false;
+        var city=state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
+        return city!=null&&MunicipalUtilityLoading.transitDemand(level,city,plan,city.civilian(civilianId),tripId);
+    }
     /** Native transit asks for the existing person, then supplies its own real seat and boarding check. */
     public static Villager prepareTransitPassenger(ServerLevel level,UUID civilianId,UUID tripId,BlockPos boarding){
         var city=state(level.getServer());var person=city==null?null:city.civilian(civilianId);
@@ -74,7 +80,7 @@ public final class CityLifeService {
             BlockPos at=person.position==null?origin==null?null:origin.entrance():new BlockPos(person.position.x(),person.position.y(),person.position.z());
             var active=MATERIALIZED.computeIfAbsent(level.getServer(),ignored->new java.util.LinkedHashSet<>());
             active.removeIf(id->!knownView(level,id));
-            if(at==null||active.size()>=city.density()||!HunterCityTravel.nearPlayer(level,Vec3.atBottomCenterOf(at),96))return null;
+            if(at==null||active.size()>=city.density()||!HunterCityTravel.nearPlayer(level,Vec3.atBottomCenterOf(at),96)&&!municipalTransitDemand(level,civilianId,tripId))return null;
             if(!safeSpawn(level,at,null)){Vec3 safe=HunterCityTravel.safeExit(level,Vec3.atBottomCenterOf(at));at=safe==null?null:BlockPos.containing(safe);}
             if(at==null)return null;
             existing=createView(level,person,at,tripId);

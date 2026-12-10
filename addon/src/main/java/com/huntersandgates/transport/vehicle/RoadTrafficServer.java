@@ -178,6 +178,11 @@ public final class RoadTrafficServer {
                 if(raw==auto||drive.nativeBody.observeRegistration(level))AutomobilityAdapter.halt(auto);
                 active.remove(entry.getKey(),drive);continue;
             }
+            if(municipalCourier(level,auto,trip.id())&&drive.path!=null){
+                double at=drive.path.project(auto.getX(),auto.getZ(),Math.max(0,auto.getPersistentData().getDouble(PROGRESS)));
+                var target=lookAhead(drive.path,at,auto);
+                com.huntersandgates.transport.roads.RoadFurnitureServer.demandMunicipalTransit(level,auto,trip.id(),new Vec3(target.x(),target.y(),target.z()));
+            }
             boolean registered=drive.nativeBody.observeRegistration(level);
             if(raw!=auto||!registered){
                 if(raw==auto||raw==null&&registered)AutomobilityAdapter.halt(auto);
@@ -280,7 +285,7 @@ public final class RoadTrafficServer {
             int stuck = auto.getPersistentData().getInt(STUCK);
             auto.getPersistentData().putInt(STUCK, progress > previous + 0.01 ? 0 : Math.min(1200, stuck + 1));
             boolean player = dispatching||auto.getPassengers().stream().anyMatch(e -> e instanceof ServerPlayer);
-            if (!player && (state.options().trafficDensity() == 0 || !nearPlayer(level, auto.position(), 96))) {
+            if (!player && (state.options().trafficDensity() == 0 || !nearPlayer(level, auto.position(), 96)&&!municipalCourier(level,auto,trip.id()))) {
                 if(TransportService.nativeRoadService(route)){AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;}
                 for(Trip passenger:state.passengers(registration.id()))state.physicalProgress(passenger.id(), (long) (progress * route.duration() / Math.max(1, drive.path.distance())));
                 retire(level, state, auto, trip, cycle); continue;
@@ -344,7 +349,7 @@ public final class RoadTrafficServer {
                 }
                 var current=TransportService.currentRoadPosition(level.getServer(),trip.id());
                 if(current.isEmpty()){admissionFailure(level,trip,"missing_current_road_position",null,"");continue;}
-                if(!nearPlayer(level,current.get(),96)){admissionFailure(level,trip,"no_customer_in_original_96_block_range",current.get(),"");continue;}
+                if(!nearPlayer(level,current.get(),96)&&!CityLifeService.municipalTransitDemand(level,trip.actor().id(),trip.id())){admissionFailure(level,trip,"no_customer_in_original_96_block_range",current.get(),"");continue;}
                 AutomobileEntity auto = begin(level, state, trip);
                 if (auto != null) {
                     if(freight){budget--;continue;}
@@ -976,6 +981,22 @@ public final class RoadTrafficServer {
             auto.hitboxes.forEach(Entity::discard);
             auto.discard();
         } finally { REMOVING.remove(auto.getUUID()); }
+    }
+    /** Loading permission is owned by this exact admitted drive, registration,
+     * generation and living original passenger, including a native HIDDEN
+     * section. It cannot restore a removed body or create a replacement. */
+    public static boolean municipalCourier(ServerLevel level,Entity body,UUID tripId){
+        var active=ACTIVE.get(level);var drive=active==null?null:active.get(body.getUUID());
+        var state=TransportService.state(level.getServer());var trip=state==null?null:state.trip(tripId);
+        if(drive==null||drive.nativeBody.body!=body||!drive.tripId.equals(tripId)||body.isRemoved()||!body.isAlive()
+                ||trip==null||!trip.materialized()||!drive.vehicleId.equals(trip.vehicle())
+                ||!drive.nativeBody.matches(level,drive.vehicleId,state.vehicle(drive.vehicleId))
+                ||!NativeEntityRegistration.contains(level,body)
+                ||!CityLifeService.municipalTransitDemand(level,trip.actor().id(),tripId))return false;
+        return body.getPassengers().stream().anyMatch(passenger->passenger instanceof Villager&&passenger.isAlive()
+                &&!passenger.isRemoved()&&passenger.getUUID().equals(trip.actor().id())
+                &&passenger.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                &&NativeEntityRegistration.contains(level,passenger));
     }
     private static boolean nearPlayer(ServerLevel level, Vec3 position, int radius) { return level.players().stream().anyMatch(p -> !p.isSpectator() && p.position().distanceToSqr(position) < radius * radius); }
     /** Keep the entire checked footprint inside a terminal-only road's end.

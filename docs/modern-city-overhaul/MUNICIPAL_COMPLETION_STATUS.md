@@ -1,3 +1,11 @@
+## Paid municipal courier range regression (in progress)
+
+The full rendered lifecycle on `ff2f4cfd` / identical-file PR source `d2c9e690` failed its original 240-second utility-readiness step. Its finite extraction, input, fuel, native-burn, refill and cistern witnesses remain diagnostic, not overall acceptance. All six engineers were healthy, and the observed taxi retained its real original driver and moved during the unchanged signal green. A separate 96-block player-proximity gate still denied unattended original public-duty transit.
+
+New native regression source `38e655b3` purchases a real one-unit taxi ticket from the existing engineer account and retains the actual public procurement reservation and finite supplier inventory. Density, unassigned job, private ownership and spectator controls reject admission. The positive original remote passenger admission fails before the fix. Original fresh-world XML SHA-256: `245e236fd4c63683631d4d7761ef3e656b0185a032bb0d5745d373a025c58a22`; original inputs remained unchanged. This is an admission component, not an authored road-journey pass.
+
+The candidate fix permits only the exact original healthy engineer's active paid commute between its original public source and supplier, under a fresh current lease and actual customer demand. Native vehicle loading additionally requires the exact admitted drive, original registration/generation and living original passenger. Courier current/lookahead centers share the existing sixteen-center traffic approach pool, radius and expiry; old centers release before new admission. The utility 128-center cap, signals, collisions, native driving, clocks, fares, inventory custody and full-lifecycle deadlines remain unchanged. Focused positive validation and the full generated lifecycle rerun are still required. No completion or merge acceptance is granted by this source change.
+
 # Municipal services completion checks
 
 ## Current scope

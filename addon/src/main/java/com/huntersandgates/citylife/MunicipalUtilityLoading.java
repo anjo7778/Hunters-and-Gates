@@ -164,6 +164,47 @@ public final class MunicipalUtilityLoading {
         return false;
     }
 
+    /** An original funded public-duty commute retains customer demand between
+     * its leased endpoints. This read grants no movement, arrival or inventory
+     * mutation; the native passenger and vehicle owners still perform travel. */
+    static boolean transitDemand(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Civilian worker,java.util.UUID tripId){
+        requireThread(level.getServer());
+        var session=ACTIVE.get(level);long now=level.getGameTime();
+        if(!current(level,state,plan)||session==null||session.state!=state||session.plan!=plan
+                ||session.refreshed>now||now-session.refreshed>=TIMEOUT_TICKS||state.reconstructionCommit
+                ||worker==null||state.civilian(worker.id)!=worker||state.density()==0||worker.job!=Job.ENGINEER
+                ||worker.health<16||worker.recoveryUntil>=0||worker.routine!=Routine.COMMUTING
+                ||tripId==null||!tripId.equals(worker.trip)||!CityRepairCrew.incidentFree(state,worker)
+                ||CityDevelopment.assigned(state,worker))return false;
+        var transport=TransportService.state(level.getServer());var trip=transport==null?null:transport.trip(tripId);
+        var route=trip==null?null:transport.route(trip.currentRoute());
+        if(trip==null||trip.terminal()||trip.purpose()!=com.huntersandgates.transport.service.TransportState.Purpose.COMMUTE
+                ||trip.paid()<=0||trip.actor().kind()!=ActorKind.CIVILIAN||!trip.actor().id().equals(worker.id)
+                ||route==null||!transport.available(route)||!worker.location.equals(trip.origin())
+                ||!worker.destination.equals(trip.destination()))return false;
+        var players=level.players().stream().filter(player->present(level,player)).toList();
+        if(players.isEmpty())return false;
+        for(var lease:session.leases.values()){
+            if(!worker.workplace.equals(lease.supplier())
+                    ||!(trip.origin().equals(lease.source())&&trip.destination().equals(lease.supplier())
+                        ||trip.origin().equals(lease.supplier())&&trip.destination().equals(lease.source()))
+                    ||!route.origin().equals(trip.origin())||!route.destination().equals(trip.destination()))continue;
+            var source=plan.facility(lease.source()).orElse(null);var supplier=plan.facility(lease.supplier()).orElse(null);
+            if(source==null||supplier==null||source.kind()!=FacilityKind.GOVERNMENT||!source.municipalOperatingUtilities()
+                    ||supplier.kind()!=FacilityKind.WORKSHOP||!supplier.municipalOperatingSupplier()
+                    ||!supplier.site().equals(source.site())||plan.repairSupplierAt(source.site()).orElse(null)!=supplier
+                    ||!publicOwner(level,state,source)||!publicOwner(level,state,supplier)
+                    ||worker.country!=source.countryId()||worker.city!=source.cityId())continue;
+            var company=state.business(supplier.id());
+            if(company==null||company.job!=Job.ENGINEER||company.country!=supplier.countryId()
+                    ||!company.facility.equals(supplier.id())||!company.employees.contains(worker.id)
+                    ||demandDistance(level,state,plan,source,supplier,players)>DEMAND_RADIUS*DEMAND_RADIUS)continue;
+            var destination=trip.destination().equals(source.id())?source:supplier;
+            if(assignedAt(level,state,plan,worker,lease,destination))return true;
+        }
+        return false;
+    }
+
     private static boolean assignedAt(ServerLevel level,CityLifeState state,InfrastructurePlan plan,Civilian worker,
                                       Lease lease,InfrastructurePlan.Facility endpoint){
         RepairJob assigned=null;

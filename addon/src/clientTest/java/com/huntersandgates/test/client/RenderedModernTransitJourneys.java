@@ -422,6 +422,13 @@ public final class RenderedModernTransitJourneys {
                                 &&p.serverLevel().noCollision(p,p.getBoundingBox()),
                         "The original ferry setup has no loaded clear native platform support");
                 p.setGameMode(GameType.SURVIVAL);
+                // Native ServerPlayerGameMode deliberately ORs the previous
+                // flying flag back in after changing type. Remove only the
+                // flight introduced by this disposable positioning setup,
+                // through Minecraft's own Survival ability policy, before
+                // admitting the original ordinary paid boarding input.
+                GameType.SURVIVAL.updatePlayerAbilities(p.getAbilities());
+                p.onUpdateAbilities();
                 require(!p.isSpectator()&&!p.isInvulnerable()&&!p.getAbilities().invulnerable&&!p.getAbilities().flying,
                         "Ferry boarding requires the original native survival customer");
                 inJourney=true;

@@ -22,6 +22,11 @@ FOLLOWUP_PR = (
     f"&& github.base_ref == '{COMBINED}' && github.head_ref == '{FOLLOWUP}' "
     "&& github.event.pull_request.head.repo.full_name == github.repository)"
 )
+PROGRESSION_DISPATCH = (
+    "(github.event_name == 'workflow_dispatch' "
+    "&& github.ref == 'refs/heads/development/shared-uncapped-progression-20261209' "
+    "&& inputs.qualify_progression)"
+)
 PROFILES = {
     "native": ["auras", "hunterlife", "both"],
     "monarch_aura": ["auras", "both"],
@@ -54,15 +59,26 @@ class CombinedQualificationWorkflowTests(unittest.TestCase):
         self.assertNotIn(FOLLOWUP, self.header.split("  pull_request:", 1)[0])
 
     def test_all_eleven_execution_leaves_use_the_exact_same_repo_pr_guard(self):
-        self.assertEqual(set(self.bodies), set(PROFILES) | {"integration-slr-acceptance"})
+        self.assertEqual(set(self.bodies), set(PROFILES) | {"integration-slr-acceptance", "progression-slr-acceptance"})
         self.assertEqual(sum(map(len, PROFILES.values())), 11)
-        expected = "    if: " + "${{ " + ORIGINAL + " || " + COMBINED_PR + " || " + FOLLOWUP_PR + " }}"
+        expected = "    if: " + "${{ " + ORIGINAL + " || " + COMBINED_PR + " || " + FOLLOWUP_PR + " || " + PROGRESSION_DISPATCH + " }}"
         for job, profiles in PROFILES.items():
             with self.subTest(job=job):
                 body = self.bodies[job]
                 self.assertEqual(re.findall(r"^    if:.*$", body, re.M), [expected])
                 self.assertIn("        profile: [" + ", ".join(profiles) + "]", body)
                 self.assertIn("      fail-fast: false", body)
+
+    def test_progression_receipt_is_separate_metadata_and_requires_explicit_branch_dispatch(self):
+        body = self.bodies["progression-slr-acceptance"]
+        expected = "    if: ${{ !cancelled() && " + PROGRESSION_DISPATCH + " }}"
+        self.assertEqual(re.findall(r"^    if:.*$", body, re.M), [expected])
+        self.assertIn("    needs: [native, monarch_aura, routing, rendered]", body)
+        self.assertIn("          ref: ${{ github.sha }}", body)
+        self.assertIn("          fetch-depth: 0", body)
+        self.assertIn("python tools/verify_progression_qualification.py --scope slr", body)
+        self.assertNotIn("strategy:", body)
+        self.assertIn("          if-no-files-found: error", body)
 
     def test_every_job_explicitly_checks_out_the_event_commit(self):
         for job in PROFILES:

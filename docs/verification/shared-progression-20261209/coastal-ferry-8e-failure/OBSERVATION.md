@@ -24,3 +24,12 @@ The unchanged independent ferry verifier correctly rejected my5a diagnostic prod
 The ferry-only setup correction waits for the actual native client platform receipt while the disposable observer remains in its pre-journey spectator positioning state. It then checks the real loaded server platform and native survival state before any original boarding input. No support is constructed, chunk explicitly requested, route preloaded, damage cancelled, actor healed, door changed, timer extended, or travel skipped. The original setup teleport occurs once, before the journey. Ordinary survival flags must be restored and synchronized before original paid boarding starts.
 
 These are stronger fixture preconditions and a diagnostic producer correction. Required current-source native and original independent rendered qualification remain outstanding until actually executed and passed. No shared gameplay source or original verifier changes are involved.
+
+
+### Native Survival policy correction
+
+The firstf6c955d2d focused native attempt correctly failed the newly mandatory no-flight assertion (native result failed, process0). Its original failed runtime/report are retained. Pinned Minecraft bytecode explains why: ServerPlayerGameMode.setGameModeForPlayer saves the old flying bit, calls GameType.updatePlayerAbilities, then ORs the old flying bit back into the result. The plain native Survival policy itself clears flying, mayfly, instabuild and invulnerable. Final saved NBT subsequently shows ordinary Survival and false invulnerability/flight; it cannot replace the earlier failed assertion.
+
+At the end of this disposable ferry positioning boundary, explicitly call that native Survival policy and synchronize abilities before the existing no-flight/no-invulnerability checks. This removes flight introduced by the fixture's own positioning mode; it grants no resource, permission, movement, invulnerability or paid boarding. All original native travel and strict independent verification requirements remain.
+
+The separate optional-provider CI offline contract also needs to enumerate the newly added progression-slr-acceptance metadata job and exact explicit development dispatch alternative. Preserve all eleven original execution leaves, their profiles, same-repository PR guards, original main-PR collector and77critical steps. The retained802native(hunterlife) job failed this offline contract before any native candidate execution; it is not evidence of a HunterLife gameplay failure.

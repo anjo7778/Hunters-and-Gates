@@ -391,6 +391,18 @@ public final class RenderedModernTransitJourneys {
                                 &&viewpoint.distanceToSqr(Vec3.atBottomCenterOf(stop.boarding()))<16*16,
                         "The planned native door-side setup must remain on the original loaded platform height");
             } else viewpoint=Vec3.atBottomCenterOf(stop.boarding());
+            if(ride.filter.equals("FERRY")){
+                var feet=BlockPos.containing(viewpoint);var below=feet.below();
+                var chunk=p.serverLevel().getChunkSource().getChunkNow(feet.getX()>>4,feet.getZ()>>4);
+                Map<String,Object> original=Map.of("scope","Read-only original setup before survival/teleport; unloaded stays unknown",
+                        "server_tick",p.serverLevel().getGameTime(),"boarding",point(viewpoint),"loaded_full_chunk",chunk!=null,
+                        "below",chunk==null?"unloaded":chunk.getBlockState(below).toString(),
+                        "at_feet",chunk==null?"unloaded":chunk.getBlockState(feet).toString(),
+                        "rail_reserved_chunk",RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().reservesChunk(feet.getX()>>4,feet.getZ()>>4),
+                        "rail_generation_proof",chunk!=null&&chunk.hasData(RailInfrastructureServer.CHUNK_PROOF)?chunk.getData(RailInfrastructureServer.CHUNK_PROOF):"absent");
+                h.receipt(ride.name+"_original_setup_observation",original);
+                LOG.info("Native ferry original setup observation {}",new com.google.gson.Gson().toJson(original));
+            }
             p.setGameMode(GameType.SURVIVAL);
             require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),"Actual origin platform is obstructed");
             p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
@@ -699,8 +711,10 @@ public final class RenderedModernTransitJourneys {
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
-        if(rail)railTrace.arm(leg,ride.name+"/leg_"+(ride.legs.indexOf(leg)+1));
         boolean ferryPose=ride.filter.equals("FERRY");
+        // Same passive bounded observer as rail: no new inputs, damage vetoes,
+        // geometry, chunk requests, boarding predicates or timetable changes.
+        if(rail||ferryPose)railTrace.arm(leg,ride.name+"/leg_"+(ride.legs.indexOf(leg)+1));
         boolean renderedBoardingPose=ferryPose||rail;
         if(ferryPose)NativeFerryBoardingPoseObservation.begin();
         else if(rail)NativeFerryBoardingPoseObservation.begin(org.mtr.core.data.TransportMode.TRAIN);
@@ -709,15 +723,15 @@ public final class RenderedModernTransitJourneys {
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
-            if(rail)railTrace.sample(leg,"native_riding_before_stop",null,Map.of("vehicle",Long.toString(leg.vehicle)));
+            if(rail||ferryPose)railTrace.sample(leg,"native_riding_before_stop",null,Map.of("vehicle",Long.toString(leg.vehicle)));
             stopWalking();
             boolean complete=!bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
-            if(rail&&complete)railTrace.disarm();
+            if((rail||ferryPose)&&complete)railTrace.disarm();
             if(complete&&(ferryPose||rail))NativeFerryBoardingPoseObservation.end();
             return complete;
         }
         if(mc.player==null||mc.level==null||mc.screen!=null){
-            if(rail)railTrace.sample(leg,"screen_or_client_unavailable_before_stop",null,Map.of());
+            if(rail||ferryPose)railTrace.sample(leg,"screen_or_client_unavailable_before_stop",null,Map.of());
             stopWalking();return false;
         }
         long now=System.nanoTime();
@@ -847,7 +861,7 @@ public final class RenderedModernTransitJourneys {
             }
         }
         Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
-        if(rail)railTrace.sample(leg,selected==null?"waiting_before_keys":"selected_door_before_keys",
+        if(rail||ferryPose)railTrace.sample(leg,selected==null?"waiting_before_keys":"selected_door_before_keys",
                 selected==null?null:selected.target,Map.of("selected",selected==null?"none":Long.toString(selected.vehicle),
                         "counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]),"fleet_limit",4,"fleet",railDoorStates));
         if(diagnostic){
@@ -898,6 +912,7 @@ public final class RenderedModernTransitJourneys {
                 decisions.put("rail_trace",railTrace.cachedSnapshot(leg,mc.level.getGameTime(),now));
                 decisions.put("latest_train_render_pose",latestRailPose);
             }
+            if(ferryPose)decisions.put("ferry_trace",railTrace.cachedSnapshot(leg,mc.level.getGameTime(),now));
             h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding_decisions",Map.copyOf(decisions));
             LOG.info("Native passenger boarding diagnostic {}",new com.google.gson.Gson().toJson(facts));
             if(bounded&&leg.nativeReading!=null)LOG.info("Native passenger timetable diagnostic {}",new com.google.gson.Gson().toJson(Map.of(
@@ -1297,6 +1312,7 @@ public final class RenderedModernTransitJourneys {
             var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
             leg.nativePending=server.submit(()->{
                 var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native surface passenger left during wait");
+                if(ride.filter.equals("FERRY"))railTrace.bindServer(leg,player);
                 if(ride.charter&&ride.ticket!=null){
                     var booking=TransportService.trip(player.server,ride.ticket);
                     require(booking!=null&&!booking.terminal()&&booking.actor().id().equals(playerId)

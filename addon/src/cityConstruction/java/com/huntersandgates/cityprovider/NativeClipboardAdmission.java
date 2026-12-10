@@ -15,9 +15,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** Exact-call native structure preflight. No writer, cache, completion receipt or world owner. */
 public final class NativeClipboardAdmission {
-    public static final String POLICY="complete_post_palette_rotated_clipboard_v1";
+    public static final String POLICY="complete_post_palette_rotated_shifted_clipboard_v2";
     private static final ThreadLocal<Scope> CURRENT=new ThreadLocal<>();
-    private record Scope(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY){}
+    private record Scope(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,int shift){}
     private NativeClipboardAdmission(){}
     public static boolean place(StructureTemplate template,ServerLevelAccessor world,BlockPos origin,StructurePlaceSettings settings,BooleanSupplier original){
         var server=world.getLevel();
@@ -29,10 +29,16 @@ public final class NativeClipboardAdmission {
             return original.getAsBoolean();
         }
         var size=template.getSize();if(size.getX()<1||size.getY()<1||size.getZ()<1)return original.getAsBoolean();
-        var bounds=template.getBoundingBox(settings,origin);
+        int shift=me.daddychurchill.CityWorld.worldgen.ShiftedRegion.shiftOf(world);
+        var bounds=translatedBounds(template.getBoundingBox(settings,origin),shift);
         requireFootprint(mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight());
-        var previous=CURRENT.get();CURRENT.set(new Scope(template,mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight()));
+        var previous=CURRENT.get();CURRENT.set(new Scope(template,mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight(),shift));
         try{return original.getAsBoolean();}finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
+    }
+    public static BoundingBox translatedBounds(BoundingBox logical,int nativeShift){
+        Objects.requireNonNull(logical);
+        return new BoundingBox(logical.minX(),Math.addExact(logical.minY(),nativeShift),logical.minZ(),
+                logical.maxX(),Math.addExact(logical.maxY(),nativeShift),logical.maxZ());
     }
     public static void requireFootprint(ExternalConstructionMask mask,BoundingBox box,int minY,int maxY){
         Objects.requireNonNull(mask);Objects.requireNonNull(box);
@@ -46,17 +52,22 @@ public final class NativeClipboardAdmission {
     }
     public static List<StructureTemplate.StructureBlockInfo> processed(StructureTemplate template,StructurePlaceSettings settings,List<StructureTemplate.StructureBlockInfo> rows){
         var scope=CURRENT.get();if(scope==null||scope.template()!=template)return rows;
-        validateProcessed(scope.mask(),scope.bounds(),scope.minY(),scope.maxY(),settings,rows);return rows;
+        validateProcessed(scope.mask(),scope.bounds(),scope.minY(),scope.maxY(),settings,rows,scope.shift());return rows;
     }
     /** Read the final original processor result and actual native mirror/rotation before the first write. */
     public static int validateProcessed(ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,StructurePlaceSettings settings,List<StructureTemplate.StructureBlockInfo> rows){
+        return validateProcessed(mask,bounds,minY,maxY,settings,rows,0);
+    }
+    /** Final bounds and native rows use the exact vertical translation supplied by the original wrapper. */
+    public static int validateProcessed(ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,StructurePlaceSettings settings,List<StructureTemplate.StructureBlockInfo> rows,int nativeShift){
         requireFootprint(mask,bounds,minY,maxY);Objects.requireNonNull(settings);Objects.requireNonNull(rows);
         if(rows.size()>1_048_576)throw new IllegalStateException("Native building exceeds its bounded processed block count");
         // The complete envelope above has already checked every intersecting chunk.
         // Inspect each final native row without repeating the same reservation query per block.
         int structural=0;
         for(var row:rows){
-            Objects.requireNonNull(row);var at=row.pos();
+            Objects.requireNonNull(row);var original=row.pos();
+            var at=new BlockPos(original.getX(),Math.addExact(original.getY(),nativeShift),original.getZ());
             if(!bounds.isInside(at)||at.getY()<minY||at.getY()>=maxY)
                 throw new IllegalStateException("Final native palette/rotation escaped the complete admitted building footprint");
             var state=row.state().mirror(settings.getMirror()).rotate(settings.getRotation());

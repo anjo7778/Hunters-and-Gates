@@ -37,6 +37,10 @@ public final class CityConstructionNativeProbe {
     private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
     private static NativeConstructionTrafficTrial trafficTrial;private static boolean trafficCompleted;
+    private static NativeOriginalBuildingProof.Selection originalBuilding;
+    private static NativeElevatedCrossingProof.Sample elevatedCrossing;
+    private static final List<net.minecraft.world.level.ChunkPos> geographicChunks=new ArrayList<>();
+    private static int geographicCursor;
     private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
     private static long began;private static Map<String,Object> startupObservation=Map.of();private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
@@ -96,6 +100,12 @@ public final class CityConstructionNativeProbe {
             int matching=0;for(int y=level.getMinBuildHeight();y<level.getMaxBuildHeight();y++)if(actual.getBlock(y).equals(original.getBlock(y)))matching++;
             require(matching==level.getHeight()&&level.getChunkSource().getLoadedChunksCount()==loaded,"Water admission must retain actual original native fluid/air columns without loading chunks");
             CHECKS.add(Map.of("name","original_native_water_columns_retained","matching_blocks",matching,"height",level.getHeight(),"waterway_probes",waterways.probes().size(),"accepted_connections",waterways.connections().size(),"waterway_fingerprint",waterways.fingerprint()));
+            if(GEOGRAPHIC){
+                originalBuilding=NativeOriginalBuildingProof.select(level);
+                elevatedCrossing=NativeElevatedCrossingProof.select(level);
+                var selected=new LinkedHashSet<net.minecraft.world.level.ChunkPos>(originalBuilding.chunks());
+                selected.add(new net.minecraft.world.level.ChunkPos(elevatedCrossing.road()));geographicChunks.addAll(selected);
+            }
             var box=hospital.footprint();
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
             CHECKS.add(Map.of("name",REOPEN?"facility_ready_from_actual_previous_construction":"facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
@@ -117,6 +127,12 @@ public final class CityConstructionNativeProbe {
                 cursor++;return;
             }
             if(!InfrastructureServer.isReady(level,hospital.id())){require(++waiting<=100,"Actual chunk completion never reached the original facility-ready owner");return;}
+            if(geographicCursor<geographicChunks.size()){
+                var position=geographicChunks.get(geographicCursor);var chunk=level.getChunk(position.x,position.z,ChunkStatus.FULL,true);
+                require(chunk.hasData(InfrastructureServer.GENERATION_PROOF)&&"committed".equals(chunk.getData(InfrastructureServer.GENERATION_PROOF)),"Geographic original building/crossing lacks normal committed FULL generation");
+                if(terrainPair!=null)terrainPair.observeAdditionalProtectedChunk(position,REOPEN);
+                geographicCursor++;com.mojang.logging.LogUtils.getLogger().info("HG geographic construction: original building/crossing chunk {}/{} completed",geographicCursor,geographicChunks.size());return;
+            }
             int beds=0,doors=0;var box=hospital.footprint();
             var digest=java.security.MessageDigest.getInstance("SHA-256");
             for(int y=hospital.groundY();y<=hospital.groundY()+12;y++)for(int z=box.minZ();z<=box.maxZ();z++)for(int x=box.minX();x<=box.maxX();x++){
@@ -148,8 +164,20 @@ public final class CityConstructionNativeProbe {
                 var actual=trafficTrial.tick();if(actual==null)return;
                 CHECKS.add(actual);trafficTrial=null;trafficCompleted=true;
             }
+            if(GEOGRAPHIC){
+                addGeographicPhysicalCheck(NativeOriginalBuildingProof.observe(level,originalBuilding));
+                addGeographicPhysicalCheck(NativeElevatedCrossingProof.observe(level,elevatedCrossing));
+            }
             finish(event.getServer(),null);
         }catch(Throwable failure){finish(event.getServer(),failure);}
+    }
+    private static void addGeographicPhysicalCheck(Map<String,Object> check){
+        if(REOPEN){
+            var matches=new ArrayList<com.google.gson.JsonObject>();
+            for(var old:previous.getAsJsonArray("checks")){var row=old.getAsJsonObject();if(row.get("name").getAsString().equals(check.get("name")))matches.add(row);}
+            require(matches.size()==1&&matches.getFirst().equals(new com.google.gson.Gson().toJsonTree(check)),"Actual complete native building/crossing identity, plans or physical blocks changed across new-server save/reopen: "+check.get("name"));
+        }
+        CHECKS.add(check);
     }
     private static void verifyActualRoadsSurface(){
         var roads=RoadConstructionServer.planFor(level).orElseThrow();var facilities=InfrastructureServer.planFor(level).orElseThrow();

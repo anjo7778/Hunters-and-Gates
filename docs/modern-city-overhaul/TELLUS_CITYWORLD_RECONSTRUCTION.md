@@ -228,3 +228,24 @@ each report), including explicit original Clipboard/required-mixin linkage. All
 four optional source sets and test-module isolation compile/verify. These remain
 directed components; no physical original building, actual elevated crossing,
 full geographic construction/reopen or matched startup pass is claimed.
+
+## Physical geographic fixture and actual height translation
+
+The geographic full-world fixture now requires one complete original connected
+CityWorld office/shop/library building, bounded to sixteen building chunks for the
+trial, plus an original elevated railway crossing above native Roads asphalt.
+It uses ordinary FULL generation only. Every building column throughout the full
+world build height is hashed; structural/windows/entrance observations must exist.
+The crossing checks original road/rail/FEATURES receipts, full asphalt, seven-block
+driving clearance, original railway decks and native rail-body clearance. These
+records must match exactly after actual new-server save/reopen. Legacy hospital
+chunk counts and their native deferred-job observations remain separate.
+
+The clipboard validator now applies CityWorld's actual ShiftedRegion vertical
+translation to both the complete envelope and every original processed row before
+checking real world height. It retains the original processor output and native
+placement. A fourth control rejects a template whose logical height fits but whose
+final native translation crosses the ceiling. All four optional source compiles
+and module isolation pass; the updated native controls and physical trial are
+pending. The independent reader still rejects schema four pending the remaining
+terrain/coastal/procedural coverage. These observers alone do not complete it.

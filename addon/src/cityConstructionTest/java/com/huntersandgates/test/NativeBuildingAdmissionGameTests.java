@@ -51,4 +51,21 @@ public final class NativeBuildingAdmissionGameTests {
         try{NativeClipboardAdmission.validateProcessed(mask(100,100),box,-64,320,new StructurePlaceSettings(),List.of(first,escaped));}catch(IllegalStateException expected){denied=true;}
         h.assertTrue(denied,"Complete final processor output is checked before any native placement write");h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void geographicBuildingVerticalTranslationKeepsNativeRowsAndRejectsTheCeiling(GameTestHelper h){
+        var logical=new BoundingBox(0,70,0,15,90,15);
+        var row=new StructureTemplate.StructureBlockInfo(new BlockPos(1,80,1),Blocks.OAK_STAIRS.defaultBlockState(),null);
+        var rows=List.of(row);var settings=new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90);
+        var shifted=NativeClipboardAdmission.translatedBounds(logical,200);
+        h.assertTrue(NativeClipboardAdmission.validateProcessed(mask(100,100),shifted,-64,320,settings,rows,200)==1,
+                "Native logical rows are checked at their final translated world height");
+        h.assertTrue(row.pos().getY()==80&&rows.getFirst()==row,"Validation must preserve the original native processor output");
+        boolean denied=false;
+        try{NativeClipboardAdmission.requireFootprint(mask(100,100),NativeClipboardAdmission.translatedBounds(logical,230),-64,320);}
+        catch(IllegalStateException expected){denied=true;}
+        h.assertTrue(denied,"A logical template that fits must still be denied when the native city shift crosses the actual world ceiling");
+        h.assertTrue(me.daddychurchill.CityWorld.worldgen.ShiftedRegion.shiftOf(h.getLevel())==0,
+                "An ordinary actual level has no native shift; translated-world integration remains a full-world check");
+        h.succeed();
+    }
 }

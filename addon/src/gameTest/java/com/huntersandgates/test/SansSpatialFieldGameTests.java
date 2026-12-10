@@ -15,14 +15,15 @@ import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
-/** Real logged-in PvP, exact entry mana and live native teleport paths; no arbitrary connection interception. */
+/** Explicit unrestricted same-job test world with actual native selections and claims.
+ * Real logged-in PvP, exact entry mana and live native teleport paths; no arbitrary connection interception. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansSpatialFieldGameTests {
-    @GameTest(template="formation_arena",batch=PvpBatchFixture.ENABLED_BATCH,setupTicks=4,timeoutTicks=145)
+    @GameTest(template="formation_arena",batch=PvpBatchFixture.SHARED_JOB_BATCH,setupTicks=4,timeoutTicks=145)
     public static void prisonDeniesPaidAbilityDepartureButPreservesWalkingAndNativeAdminTravel(GameTestHelper h){new Pair(h,false).start();}
-    @GameTest(template="formation_arena",batch=PvpBatchFixture.ENABLED_BATCH,setupTicks=4,timeoutTicks=145)
+    @GameTest(template="formation_arena",batch=PvpBatchFixture.SHARED_JOB_BATCH,setupTicks=4,timeoutTicks=145)
     public static void prisonChecksArrivalAndRespectsFullNativeResistance(GameTestHelper h){new Pair(h,true).start();}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansspatialfieldgametests_2d5553373135")
     public static void absoluteDominionCannotSubstituteLegacyAuthorityForTrueQualification(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;f.state().Player=true;PowerProfiles.ensureAwakening(f.player);
@@ -46,6 +47,16 @@ public final class SansSpatialFieldGameTests {
                 caster=TestHunters.opposing(h);traveller=TestHunters.opposing(h);
                 caster.observeNativePresences();traveller.observeNativePresences();
                 prepare(caster);prepare(traveller);
+                var claims=net.solocraft.util.VesselClaimSavedData.get(h.getLevel());
+                String key=com.huntersandgates.monarch.MonarchNativeAccess.claimKey(com.huntersandgates.monarch.MonarchRoster.byId("judgment").orElseThrow()).orElseThrow();
+                h.assertTrue(h.getLevel().getGameRules().getInt(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_MONARCH_LIMIT)==4,
+                        "Both original spatial pairs use the explicit finite native four-player test-world capacity");
+                if(claims.count(key)==4){
+                    var refused=java.util.UUID.randomUUID();
+                    try{h.assertTrue(!claims.tryClaim(key,refused,4)&&claims.count(key)==4,
+                            "The actual native claim ledger still refuses a fifth owner at the configured finite limit");}
+                    finally{claims.release(refused);}
+                }
                 var at=h.absolutePos(new BlockPos(8,2,6));caster.player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);
                 traveller.player.setPos(caster.player.position().add(0,0,4));caster.player.setYRot(0);caster.player.setXRot(0);
                 traveller.player.setYRot(0);traveller.player.setXRot(0);
@@ -54,11 +65,13 @@ public final class SansSpatialFieldGameTests {
             }catch(RuntimeException|Error error){close();throw error;}
         }
         void prepare(TestHunters f){
-            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.qualifyUnrestrictedJob(h,"judgment");
             f.state().Level=95;f.state().prevLevel=95;
             var portfolio=PowerProgression.get(f.player).orElseThrow();var progress=portfolio.families().get("sans");
             var next=portfolio.progress("sans",progress.preserveLegacy(PowerMastery.MASTER,progress.legacyAbilities()));
-            h.assertTrue(PowerProgression.updatePlayer(f.player,portfolio.revision(),next),"Fixture establishes earned ordinary Master mastery");
+            h.assertTrue((next.equals(portfolio)||PowerProgression.updatePlayer(f.player,portfolio.revision(),next))
+                            &&PowerProgression.earned(f.player,"sans").ordinal()>=PowerMastery.MASTER.ordinal(),
+                    "The genuinely selected earlier Soul Warden owns its actual Master class research checkpoint");
             PowerProfiles.ensureAwakening(f.player);PowerProfiles.ensureAwakening(f.player);
             net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
         }

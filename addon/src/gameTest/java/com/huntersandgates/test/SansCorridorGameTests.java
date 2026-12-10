@@ -56,7 +56,7 @@ public final class SansCorridorGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",timeoutTicks=40)
+    @GameTest(template="formation_arena",timeoutTicks=40,batch="class_job_sanscorridorgametests_c8cc6ec07161")
     public static void corridorGeometryConsumesSpatialDistanceAndNeverReusesAPair(GameTestHelper h){
         var a=new SansCorridorGeometry.Pair(UUID.randomUUID(),
                 new SansCorridorGeometry.Endpoint(new Vec3(0,0,3),new Vec3(0,0,-1)),
@@ -78,7 +78,7 @@ public final class SansCorridorGameTests {
         h.assertTrue(closed.pairs().isEmpty(),"Unavailable exit geometry never creates a remote segment");
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_sanscorridorgametests_a16d0660e5b9")
     public static void corridorCannotManufactureNativeAuthorityFromLegacyMastery(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;SansQualificationFixture.newTranscendent(f.player);PowerProfiles.ensureAwakening(f.player);

@@ -209,7 +209,7 @@ public final class RenderedModernWorldSmoke {
         });
         action("open Hunters and Gates creation tab",()->click("Hunters & Gates"));
         action("open creation settings",()->click(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("creation settings ready",()->mc.screen instanceof PowerSettingsScreen s&&s.isCreationDraft());
+        waitFor("creation settings ready",()->mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen s&&s.isCreationDraft());
         action("open country editor",()->click(CountryClient.ENTRY_LABEL));
         waitFor("country editor ready",()->mc.screen instanceof CountryScreen s&&s.isCreationDraft());
         action("choose the declared countries with capitals and regional cities",()->{

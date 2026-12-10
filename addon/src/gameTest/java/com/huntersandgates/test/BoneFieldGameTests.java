@@ -15,7 +15,7 @@ import net.solocraft.api.AbilityCooldowns;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class BoneFieldGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_bonefieldgametests_3dae3a9f4f79")
     public static void blueBonesDistinguishRealMovementFromStandingStill(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);var saved=AppearanceProfiles.snapshotForCast(actor);
@@ -32,7 +32,7 @@ public final class BoneFieldGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_bonefieldgametests_b513586c0984")
     public static void prisonBindsAnEligibleOccupantAndRestoresItsNativeMovement(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);double speed=target.getAttributeValue(Attributes.MOVEMENT_SPEED);boolean noAi=((net.minecraft.world.entity.Mob)target).isNoAi();
@@ -46,7 +46,7 @@ public final class BoneFieldGameTests {
         h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140,batch="class_job_bonefieldgametests_8d968d873973")
     public static void cataclysmMarksThreeFixedWavesAndDamagesOnlyActiveCells(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.MASTER)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);
@@ -91,7 +91,7 @@ public final class BoneFieldGameTests {
         return formation.visualNodes().stream().filter(n->n.enabled()&&n.length()>0).count();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140,batch="class_job_bonefieldgametests_c4cc9a02b7b5")
     public static void cataclysmLeavesCentreSafeAndDoesNotReenableObstructedMarkers(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.MASTER)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);

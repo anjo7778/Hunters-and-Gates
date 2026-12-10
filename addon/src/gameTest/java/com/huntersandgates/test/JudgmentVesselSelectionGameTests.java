@@ -36,7 +36,7 @@ public final class JudgmentVesselSelectionGameTests {
         var vessel=VesselRegistry.byId(JudgmentNativeAccess.SOUL_WARDEN).orElseThrow();
         h.assertTrue(vessel==JudgmentNativeAccess.definition()&&!vessel.hasLegacyJobId(),
                 "Actual native registered stable Soul Warden definition");
-        try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
+        try(var f=FormationGameTests.prepare(h,PowerMastery.BEGINNER)){
             var p=f.player;pending(f);
             var claims=VesselClaimSavedData.get(p.serverLevel());
             int before=claims.count("vessel:"+identity());
@@ -147,7 +147,7 @@ public final class JudgmentVesselSelectionGameTests {
     @GameTest(template="formation_arena",batch="judgment_native_vessel_selection",setupTicks=4,timeoutTicks=100)
     public static void nativeReconciliationRejectsMalformedMissingAndOtherOwnedClaims(GameTestHelper h) {
         for (String fault : java.util.List.of("unknown_identity", "wrong_namespace", "noncanonical_identity", "wrong_type", "fractional_job", "missing_claim", "other_owner")) {
-            try (var f = FormationGameTests.prepare(h, PowerMastery.ADVANCED)) {
+            try (var f = FormationGameTests.prepare(h, PowerMastery.BEGINNER)) {
                 var p = f.player;
                 var ledger = VesselClaimSavedData.get(p.serverLevel());
                 var before = ledger.save(new CompoundTag(), p.registryAccess()).copy();
@@ -198,7 +198,7 @@ public final class JudgmentVesselSelectionGameTests {
     @GameTest(template="formation_arena",batch="judgment_native_vessel_selection",setupTicks=4,timeoutTicks=100)
     public static void explicitNativeReleaseAndResetStayAuthoritative(GameTestHelper h) {
         for (boolean reset : new boolean[]{false, true}) {
-            try (var f = FormationGameTests.prepare(h, PowerMastery.ADVANCED)) {
+            try (var f = FormationGameTests.prepare(h, PowerMastery.BEGINNER)) {
                 var p = f.player;
                 var ledger = VesselClaimSavedData.get(p.serverLevel());
                 var before = ledger.save(new CompoundTag(), p.registryAccess()).copy();

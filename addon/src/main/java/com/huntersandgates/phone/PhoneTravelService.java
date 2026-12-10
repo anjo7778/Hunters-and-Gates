@@ -151,6 +151,10 @@ final class PhoneTravelService {
                 q.fare(),-1,-1,PhoneTravel.Action.BOOK_CHARTER),origin,destination,route,null,null,List.of(),q);
     }
     private static PhoneTravel.View snapshot(ServerPlayer viewer,boolean authorize,String message){
+        if (com.huntersandgates.release.Alpha1Profile.enabled()) {
+            invalidate(viewer);
+            return PhoneTravel.unavailable("Discover and activate settlement Waystones, then use a Waystone to travel. Local services are reached on foot.");
+        }
         var services=services(viewer);
         if(services==null)return PhoneTravel.unavailable("Modern transport registry unavailable in this world.");
         var plan=InfrastructureServer.planFor(viewer.server.overworld()).orElseThrow();
@@ -232,6 +236,10 @@ final class PhoneTravelService {
     }
     static PhoneNetwork.TravelReply act(ServerPlayer viewer,PhoneNetwork.TravelRequest request){
         CountryServer.requireThread(viewer.server);
+        if (com.huntersandgates.release.Alpha1Profile.enabled()) {
+            invalidate(viewer);
+            return denied(request,"Use an activated settlement Waystone. Physical transport is unavailable in Alpha 1.");
+        }
         var lease=LEASES.get(viewer);
         if(lease==null||!lease.token().equals(request.token()))return denied(request,"Travel quote expired or already used.");
         invalidate(viewer);

@@ -17,41 +17,48 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ExternalMotionQueryGameTests {
     private static FamilyTestFixture prepare(GameTestHelper helper,String family){
-        var fixture=FamilyTestFixture.formationArena(helper,PowerMastery.TRANSCENDENT);
-        PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId(family).orElseThrow());
+        var fixture=FamilyTestFixture.formationArena(helper,PowerMastery.BEGINNER);
+        switch(family){
+            case "shadow" -> fixture.qualifyNativeJobIdentity(helper,"shadow");
+            case "portals","teleportation" -> fixture.qualifyNativeJob(helper,com.huntersandgates.monarch.MonarchTechniques.VOID_MANIFESTATION);
+            case "super_speed" -> helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(fixture.player,
+                    net.solocraft.api.hunter.HunterClassRegistry.ASSASSIN),"Actual native Assassin owns its dash fixture");
+            case "intangibility" -> {} // Explicit retired rejection uses an ordinary native Fighter.
+            default -> throw new IllegalArgumentException("No native class/job fixture: "+family);
+        }
         PowerProfiles.ensureAwakening(fixture.player);fixture.state().MP=HunterMana.maximum(fixture.player);return fixture;
     }
     private static void cast(FamilyTestFixture fixture,String id){HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(id).name());}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
-    public static void actualCanonicalRootAndSuppressionBlockUntilOwnerCleanup(GameTestHelper helper){
-        try(var fixture=prepare(helper,"sealing")){
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_externalmotionquerygametests_4e979cc94a9a")
+    public static void actualEarnedShadowRootsBlockUntilNativeOwnerCleanup(GameTestHelper helper){
+        try(var fixture=prepare(helper,"shadow")){
             var target=FamilyTestFixture.enemy(helper);
             helper.assertTrue(!PowerOperations.externalMotionBlocked(target),"An unbound live hostile has no shared motion owner");
-            cast(fixture,"sealing_1");
-            helper.assertTrue(PowerOperations.controlled(target,"root")&&PowerOperations.externalMotionBlocked(target),"A paid canonical Binding Sigil blocks external family forces");
+            cast(fixture,"darkness_1");
+            helper.assertTrue(PowerOperations.controlled(target,"root")&&PowerOperations.externalMotionBlocked(target),"A real earned Shadow root blocks external forces");
             var velocity=target.getDeltaMovement();var data=target.getPersistentData().copy();
             PowerOperations.externalMotionBlocked(target);
             helper.assertTrue(target.getDeltaMovement().equals(velocity)&&target.getPersistentData().equals(data),"The query does not move, repair or replace native control state");
             PowerCombat.clear(fixture.player);
             helper.assertTrue(!PowerOperations.controlled(target,"root")&&!PowerOperations.externalMotionBlocked(target),"Normal owner cleanup releases live root and its binding modifier");
-            fixture.state().MP=HunterMana.maximum(fixture.player);cast(fixture,"sealing_2");
-            helper.assertTrue(PowerOperations.suppressed(target)&&PowerOperations.externalMotionBlocked(target),"A canonical live suppression blocks external motion without depending on a speed modifier");
+            fixture.state().MP=HunterMana.maximum(fixture.player);cast(fixture,"necromancy_2");
+            helper.assertTrue(PowerOperations.controlled(target,"root")&&PowerOperations.externalMotionBlocked(target),"A second canonical technique of the earned Shadow job owns its own root");
             PowerCombat.clear(fixture.player);
-            helper.assertTrue(!PowerOperations.suppressed(target)&&!PowerOperations.externalMotionBlocked(target),"Source cleanup releases suppression rather than leaving incidental immunity");target.discard();
+            helper.assertTrue(!PowerOperations.controlled(target,"root")&&!PowerOperations.externalMotionBlocked(target),"Source cleanup releases the actual root without leaving incidental immunity");target.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
-    public static void canonicalStasisBlocksAndCleanupRestoresItsOriginalAi(GameTestHelper helper){
-        var fixture=prepare(helper,"time");var target=FamilyTestFixture.enemy(helper);target.setPos(fixture.player.position().add(0,0,3));
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_externalmotionquerygametests_6c5703573b3a")
+    public static void earnedShadowConfusionBlocksAndCleanupRestoresOriginalNativeAi(GameTestHelper helper){
+        var fixture=prepare(helper,"shadow");var target=FamilyTestFixture.enemy(helper);target.setPos(fixture.player.position().add(0,0,3));
         ((Mob)target).setNoAi(false); // Explicit fixture baseline; spawnWithNoFreeWill disables AI.
-        helper.assertTrue(target instanceof Mob&&!((Mob)target).isNoAi(),"The native target starts with normal physical AI ownership");cast(fixture,"time_1");
+        helper.assertTrue(target instanceof Mob&&!((Mob)target).isNoAi(),"The native target starts with normal physical AI ownership");cast(fixture,"darkness_2");
         helper.runAfterDelay(22,()->{try(fixture){
-            helper.assertTrue(PowerOperations.controlled(target,"stasis")&&PowerOperations.externalMotionBlocked(target),"A real paid Temporal Lock pulse owns stasis before a family can move its target");
+            helper.assertTrue(PowerOperations.controlled(target,"confuse")&&PowerOperations.externalMotionBlocked(target),"A real earned Shadow pulse owns native AI before external motion can be applied");
             PowerCombat.clear(fixture.player);
             helper.assertTrue(!((Mob)target).isNoAi()&&!PowerOperations.externalMotionBlocked(target),"Source cleanup restores original AI and removes every source-owned binding marker");target.discard();helper.succeed();
         }});
     }
-    @GameTest(template="empty")
+    @GameTest(template="empty",batch="class_job_externalmotionquerygametests_2b5fdea4aa67")
     public static void naturalNoAiIsMovableButSourceOwnedResidualTagsFailClosedWithoutRepair(GameTestHelper helper){
         var target=helper.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(1,2,1));target.setNoGravity(true);target.setNoAi(true);
         helper.assertTrue(!PowerOperations.externalMotionBlocked(target),"Natural Mob.isNoAi alone is not an external-force immunity");
@@ -62,7 +69,7 @@ public final class ExternalMotionQueryGameTests {
         target.getPersistentData().remove("huntersgates_original_no_ai");
         helper.assertTrue(!PowerOperations.externalMotionBlocked(target)&&target.isNoAi(),"Removing source-owned remnants leaves naturally disabled AI untouched and movable");target.discard();helper.succeed();
     }
-    @GameTest(template="empty")
+    @GameTest(template="empty",batch="class_job_externalmotionquerygametests_a0b1f01af88e")
     public static void residualBindingModifierBlocksWithoutBeingRemovedByTheQuery(GameTestHelper helper){
         var target=helper.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(1,2,1));target.setNoGravity(true);
         var speed=target.getAttribute(Attributes.MOVEMENT_SPEED);var id=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");
@@ -70,15 +77,20 @@ public final class ExternalMotionQueryGameTests {
         helper.assertTrue(PowerOperations.externalMotionBlocked(target)&&speed.getModifier(id)==binding,"A source-owned residual binding modifier blocks and remains intact after the query");
         speed.removeModifier(id);helper.assertTrue(!PowerOperations.externalMotionBlocked(target),"Removing the actual binding marker releases arbitration");target.discard();helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
-    public static void dashAndPhaseOwnMotionButPortalAndAnchorDoNotGrantImmunity(GameTestHelper helper){
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_externalmotionquerygametests_9fc20632789a")
+    public static void nativeDashOwnsMotionEarnedPortalsDoNotAndRetiredPhaseCannotBypassClass(GameTestHelper helper){
         try(var fixture=prepare(helper,"super_speed")){
             cast(fixture,"super_speed_1");helper.assertTrue(PowerOperations.activeCount(fixture.player)>0&&PowerOperations.externalMotionBlocked(fixture.player),"An active canonical dash owns its actor's motion");
             PowerCombat.clear(fixture.player);helper.assertTrue(!PowerOperations.externalMotionBlocked(fixture.player),"Dash cleanup releases shared motion ownership");
         }
         try(var fixture=prepare(helper,"intangibility")){
-            cast(fixture,"intangibility_1");helper.assertTrue(fixture.player.noPhysics&&PowerOperations.externalMotionBlocked(fixture.player),"A canonical phase owns collision while active");
-            PowerCombat.clear(fixture.player);helper.assertTrue(!PowerOperations.externalMotionBlocked(fixture.player),"Phase cleanup releases ownership");
+            var actor=fixture.player;double mana=HunterMana.current(actor);
+            com.huntersandgates.integration.NativeHunterAccess.learn(actor,PowerAbilities.byId("intangibility_1").name());
+            cast(fixture,"intangibility_1");
+            helper.assertTrue(!actor.noPhysics&&!PowerOperations.externalMotionBlocked(actor)
+                            &&HunterMana.current(actor)==mana&&!net.solocraft.api.AbilityCooldowns.isOnCooldown(actor,"huntersgates","intangibility_1")
+                            &&PowerOperations.activeCount(actor)==0,"A stale retired phase cannot change native collision, resources, cooldown or motion ownership");
+            PowerCombat.clear(actor);helper.assertTrue(!PowerOperations.externalMotionBlocked(actor),"Cleanup cannot create retired phase immunity");
         }
         try(var fixture=prepare(helper,"portals")){
             cast(fixture,"portals_1");helper.assertTrue(PowerOperations.activeCount(fixture.player)>0&&!PowerOperations.externalMotionBlocked(fixture.player),"A lingering real portal has no incidental external-force immunity");
@@ -89,7 +101,7 @@ public final class ExternalMotionQueryGameTests {
             PowerCombat.clear(fixture.player);
         }helper.succeed();
     }
-    @GameTest(template="empty")
+    @GameTest(template="empty",batch="class_job_externalmotionquerygametests_d6fd6f38e444")
     public static void invalidOrOffThreadContextFailsClosedWithoutReadingControlMaps(GameTestHelper helper){
         helper.assertTrue(PowerOperations.externalMotionBlocked(null),"A missing entity is not a valid mutation context");
         var target=helper.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(1,2,1));target.setNoGravity(true);

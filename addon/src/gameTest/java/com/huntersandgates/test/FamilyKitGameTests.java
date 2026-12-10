@@ -36,7 +36,7 @@ import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 import net.solocraft.entity.HunterEntity;
 
-/** Every kit is exercised against real native damage, attributes, targeting and persistence. */
+/** Every retained identifier gets real class/job gameplay or explicit registered-runtime retirement rejection. */
 @GameTestHolder("huntersgates")
 public final class FamilyKitGameTests {
     /** Optional native adapter boundary retained for the society branch's focused fixtures. */
@@ -44,6 +44,8 @@ public final class FamilyKitGameTests {
         HunterEntity hunter();LivingEntity target();void reset();void beforeCast(PowerCatalog.Ability ability);void verifyPayment(PowerCatalog.Ability ability);void close();
     }
     private static final Map<String,Set<String>> PLAYERS=new LinkedHashMap<>(),NPCS=new LinkedHashMap<>();
+    private static final Map<String,Map<String,Object>> PLAYER_CLASS_ADMISSION=new LinkedHashMap<>(),NPC_CLASS_ADMISSION=new LinkedHashMap<>();
+    private static final Map<String,Map<String,Object>> PLAYER_RETIRED_DENIED=new LinkedHashMap<>(),NPC_RETIRED_DENIED=new LinkedHashMap<>();
     private static final Map<LivingEntity,Float> DAMAGE=new WeakHashMap<>();
     private static final Set<String> NPC_AUTHORITY_DENIED=new LinkedHashSet<>();
     private static final Map<String,String> PLAYER_NATIVE_QUALIFICATION_DENIED=new LinkedHashMap<>();
@@ -53,6 +55,14 @@ public final class FamilyKitGameTests {
     private static final Map<String,Map<String,Object>> PLAYER_ROUTE_FIXTURES=new LinkedHashMap<>(),NPC_ROUTE_FIXTURES=new LinkedHashMap<>();
     private static boolean listening;
     private FamilyKitGameTests() {}
+    private static com.huntersandgates.monarch.MonarchRoster.Definition requiredClassJob(PowerCatalog.Ability ability){
+        if(com.huntersandgates.classes.HunterRole.forSkill(ability.id()).isPresent())return null;
+        return com.huntersandgates.monarch.MonarchRoster.definitions().stream()
+                .filter(job->com.huntersandgates.classes.HunterAdvancements.supports(job,ability)).findFirst().orElse(null);
+    }
+    private static boolean classOrJobTechnique(PowerCatalog.Ability ability){
+        return com.huntersandgates.classes.HunterRole.forSkill(ability.id()).isPresent()||requiredClassJob(ability)!=null;
+    }
     private static boolean usesMovementLane(PowerCatalog.Ability ability){
         return ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL
                 ||s.type()==PowerCatalog.Operator.DASH||s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"));
@@ -62,7 +72,7 @@ public final class FamilyKitGameTests {
         List<TestFunction> tests=new ArrayList<>();int index=0;
         for(var family:PowerCatalog.get().enabledFamilies()){
             String batch="family_wave_"+(index++/6),id=family.id();
-            boolean monarchKit=PowerCatalog.get().abilities().values().stream().anyMatch(a->a.family().equals(id)&&MonarchTechniques.requiredIdentity(a.id()).isPresent());
+            boolean monarchKit=PowerCatalog.get().abilities().values().stream().anyMatch(a->a.family().equals(id)&&requiredClassJob(a)!=null);
             boolean opposing=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
                     .anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);
             boolean large=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);
@@ -100,6 +110,7 @@ public final class FamilyKitGameTests {
         Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(npc?!a.tier().equals("authority")&&!PowerEvolution.playerOnly(a):!MonarchTechniques.npcOnly(a.id()))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);opposing=!npc&&kit.stream().anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);}
         void start(){
             registration=PvpBatchFixture.observe(h,opposing,this::close);
+            (npc?NPCS:PLAYERS).computeIfAbsent(family,key->new LinkedHashSet<>());
             fixture=opposing?TestHunters.opposing(h):TestHunters.awakened(h);
             if(npc){
                 managed=new ManagedFamilyFixture(h,PowerFamily.fromId(family).orElseThrow());
@@ -111,11 +122,8 @@ public final class FamilyKitGameTests {
                 actor=fixture.player;if(opposing)fixture.observeNativePresences();
                 place(actor,large?8.5:3.5,large?8.5:1.5);actor.setNoGravity(true);
                 if(!opposing){h.getLevel().addNewPlayer(fixture.player);for(int i=0;i<61;i++)fixture.player.tick();}
-                fixture.state().Intelligence=100;PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId(family).orElseThrow());
-                var portfolio=com.huntersandgates.progression.PowerProgression.get(fixture.player).orElseThrow();
-                var progress=portfolio.families().get(family);
-                var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
-                if(!next.equals(portfolio))h.assertTrue(com.huntersandgates.progression.PowerProgression.updatePlayer(fixture.player,portfolio.revision(),next),"Fixture seeds independent earned mastery without granting rank or XP");
+                fixture.state().Intelligence=100;
+                PowerProfiles.ensureAwakening(fixture.player);
             }
             if(opposing){
                 enemy=TestHunters.opposing(h);enemy.observeNativePresences();target=enemy.player;
@@ -125,7 +133,8 @@ public final class FamilyKitGameTests {
             }else if(family.equals("copy")||family.equals("ability_theft")){
                 if(npc){
                     enemy=TestHunters.awakened(h);target=enemy.player;h.getLevel().addNewPlayer(enemy.player);
-                    PowerProfiles.assignForTest(enemy.player,PowerFamily.fromId("fire").orElseThrow());
+                    net.solocraft.api.hunter.HunterClassRegistry.assign(enemy.player,net.solocraft.api.hunter.HunterClassRegistry.COMBAT_MAGE);
+                    PowerProfiles.ensureAwakening(enemy.player);
                     for(int i=0;i<61;i++)enemy.player.tick();
                     actor.getPersistentData().putInt("slr_hunter_defense_cd",100);actor.invulnerableTime=0;
                     h.assertTrue(actor.hurt(actor.damageSources().playerAttack(enemy.player),1),"A genuine hostile player hit establishes native retaliation");
@@ -137,7 +146,7 @@ public final class FamilyKitGameTests {
             }else{target=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,5));((Mob)target).setNoAi(true);target.setNoGravity(true);}
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);target.setHealth(500);target.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
             if(actor instanceof HunterEntity hunter)hunter.setTarget(target);
-            if(opposing)h.runAfterDelay(65,()->{if(!closed){h.assertTrue(NativeHunterAccess.isValidTarget(actor,target),family+" logged-in opponents must pass native PvP validation after real spawn grace");run(0);}});
+            if(opposing)later(65,()->{if(!closed){h.assertTrue(NativeHunterAccess.isValidTarget(actor,target),family+" logged-in opponents must pass native PvP validation after real spawn grace");run(0);}});
             else{h.assertTrue(NativeHunterAccess.isValidTarget(actor,target),family+" fixture must respect native target validation");run(0);}
         }
         void place(LivingEntity entity,double x,double z){var origin=h.absolutePos(BlockPos.ZERO);entity.setPos(origin.getX()+x,origin.getY()+2,origin.getZ()+z);entity.setYRot(0);entity.setXRot(0);}
@@ -157,6 +166,9 @@ public final class FamilyKitGameTests {
             try{
                 if(preparedField!=index)reset();else{actor.setHealth(Math.max(1,actor.getMaxHealth()*.5f));target.setHealth(target.getMaxHealth());}
                 var ability=kit.get(index);
+                if(!classOrJobTechnique(ability)){
+                    cleanupAbility();verifyRetiredClassTechnique(ability);run(index+1);return;
+                }
                 if(family.equals("poison")){
                     var expected=ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN)?EntityType.PILLAGER:EntityType.HUSK;
                     if(target.getType()!=expected){
@@ -168,7 +180,8 @@ public final class FamilyKitGameTests {
                     }
                 }
                 if(cleanupIndex!=index){
-                    cleanupAbility();cleanupIndex=index;abilityCleanup=com.huntersandgates.test.extensions.FamilyGameTestProbes.cleanupScope(context(ability));
+                    cleanupAbility();cleanupIndex=index;prepareClassAdmission(ability);
+                    abilityCleanup=com.huntersandgates.test.extensions.FamilyGameTestProbes.cleanupScope(context(ability));
                     if(ability.id().equals(MonarchTechniques.PLAGUE_DOMAIN)){
                         // Isolate actual infection from autonomous close-range melee
                         // and its real hurt window; keep native AI and immunity intact.
@@ -191,7 +204,7 @@ public final class FamilyKitGameTests {
                     var preparation=PowerCatalog.get().abilities().get(warmTransfer?"fire_crown_of_embers":"arsenal_citadel");
                     if(npc)h.assertTrue(PowerEngine.castNpc((HunterEntity)actor,preparation),"A real paid native cast prepares an owned warm zone");
                     else{fixture.state().MP=HunterMana.maximum(actor);HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(preparation.id()).name());}
-                    preparedField=index;h.runAfterDelay(110,()->run(index));return;
+                    preparedField=index;later(110,()->run(index));return;
                 }
                 if(npc&&usesMovementLane(ability)){
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
@@ -217,15 +230,17 @@ public final class FamilyKitGameTests {
                     place(target,3.5+distance,1.5);
                     h.assertTrue(Math.abs(actor.distanceTo(target)-distance)<.01,
                             "The native movement fixture preserves its authored approach distance");
-                    if(preparedTeleport!=index){preparedTeleport=index;h.runAfterDelay(2,()->run(index));return;}
+                    if(preparedTeleport!=index){preparedTeleport=index;later(2,()->run(index));return;}
                 }
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);
                 if(!npc){
-                    fixture.state().Player=ability.tier().equals("authority");fixture.state().Level=PowerEvolution.minimumLevel(ability);fixture.state().prevLevel=fixture.state().Level;
+                    fixture.state().Player=monarchQualification!=null||ability.tier().equals("authority");
+                    fixture.state().Level=Math.max(monarchQualification!=null?100:1,PowerEvolution.minimumLevel(ability));fixture.state().prevLevel=fixture.state().Level;
                     if(MonarchQualificationFixture.supports(ability.id())&&monarchQualification==null){
                         monarchQualification=MonarchQualificationFixture.prepare(fixture.player,ability.id());
                         PLAYER_MONARCH_QUALIFICATIONS.put(ability.id(),monarchQualification.evidence());
                     }
+                    if(MonarchQualificationFixture.supports(ability.id()))PLAYER_MONARCH_QUALIFICATIONS.put(ability.id(),monarchQualification.evidence());
                     PowerProfiles.ensureAwakening(fixture.player);fixture.state().Mana=HunterMana.maximum(actor);fixture.state().MP=fixture.state().Mana;
                     net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",12000);
                     nativeLevel=fixture.state().Level;nativeRank=NativeHunterAccess.rank(actor);nativeClass=NativeHunterAccess.hunterClass(actor).toString();
@@ -270,15 +285,77 @@ public final class FamilyKitGameTests {
                             candidate->!npc||managed.prepareForAbility(candidate,target),
                             ()->castPrepared(index,ability,true),this::close);
                 }
-            }catch(Throwable error){close();throw error;}
+            }catch(Throwable error){failCase(error);}
         }
         com.huntersandgates.test.extensions.FamilyGameTestProbe.Context context(PowerCatalog.Ability ability){
             return new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc);
         }
-        void qualifyNativeMonarch(PowerCatalog.Ability ability){
-            if(!family.equals("sans")||MonarchTechniques.requiredIdentity(ability.id()).isEmpty()){
-                managed.qualifyMonarch(ability);return;
+        void prepareClassAdmission(PowerCatalog.Ability ability){
+            var role=com.huntersandgates.classes.HunterRole.forSkill(ability.id());
+            if(role.isPresent()){
+                if(npc)managed.nativeClass(role.get());
+                else h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(fixture.player,
+                        net.solocraft.api.hunter.HunterClassRegistry.byId(ResourceLocation.parse(role.get().nativeId())).orElseThrow()),
+                        "The original native registry assigns the explicit disposable class fixture");
             }
+            var job=requiredClassJob(ability);
+            if(!npc&&job!=null){
+                monarchQualification=MonarchQualificationFixture.prepareJob(fixture.player,job.id());
+                var portfolio=com.huntersandgates.progression.PowerProgression.get(fixture.player).orElseThrow();
+                var progress=portfolio.families().get(family);
+                h.assertTrue(progress!=null,"The actual earned native job owns the requested technique group");
+                var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+                if(!next.equals(portfolio))h.assertTrue(com.huntersandgates.progression.PowerProgression.updatePlayer(fixture.player,portfolio.revision(),next),
+                        "Explicit synthetic advanced research isolates mechanics after genuine native job selection; this is not an earning playthrough");
+            }
+            if(!npc){PowerProfiles.ensureAwakening(fixture.player);h.assertTrue(!fixture.player.hasData(PowerProfiles.FAMILY),
+                    "Native class/job fixtures create no independent family assignment");}
+        }
+        void recordClassAdmission(PowerCatalog.Ability ability){
+            h.assertTrue(PowerCombat.canUseAbility(actor,ability.id()),"Successful gameplay retains its current native class/job authority");
+            var role=com.huntersandgates.classes.HunterClassAccess.role(actor).orElseThrow();
+            var job=com.huntersandgates.classes.HunterAdvancements.definition(actor);
+            var owner=npc?com.huntersandgates.society.SocietyPowerAccess.identity((HunterEntity)actor).orElseThrow():actor.getUUID();
+            (npc?NPC_CLASS_ADMISSION:PLAYER_CLASS_ADMISSION).put(ability.id(),Map.of(
+                    "kind",com.huntersandgates.classes.HunterRole.forSkill(ability.id()).isPresent()?"ordinary_class":"guarded_native_job",
+                    "native_class",role.nativeId(),"native_job",job.map(com.huntersandgates.monarch.MonarchRoster.Definition::id).orElse(""),
+                    "native_vessel",job.map(com.huntersandgates.monarch.MonarchRoster.Definition::nativeVesselId).orElse(""),
+                    "native_claim_confirmed",job.isPresent(),"owner_uuid",owner.toString(),"progression_playthrough",false));
+        }
+        void verifyRetiredClassTechnique(PowerCatalog.Ability ability){
+            h.assertTrue(!classOrJobTechnique(ability)&&!PowerCombat.canUseAbility(actor,ability.id()),
+                    "A retained definition cannot authorize a technique outside every current class/job: "+ability.id());
+            var role=com.huntersandgates.classes.HunterClassAccess.role(actor).orElseThrow();
+            h.assertTrue(com.huntersandgates.classes.HunterAdvancements.definition(actor).isEmpty(),
+                    "Retired-class rejection fixture carries no unrelated rare-job permission");
+            if(!npc)NativeHunterAccess.learn(fixture.player,PowerAbilities.byId(ability.id()).name());
+            var variables=npc?null:fixture.state().serializeNBT(fixture.player.registryAccess()).copy();
+            double mana=npc?0:HunterMana.current(actor);
+            int cooldown=AbilityCooldowns.remainingTicks(actor,"huntersgates",ability.id());
+            var at=actor.position();float health=actor.getHealth(),targetHealth=target.getHealth();
+            int constructs=PowerCombat.activeConstructs(actor);
+            Runnable denial=()->{
+                if(npc)h.assertTrue(!PowerEngine.castNpc((HunterEntity)actor,ability),"Actual native NPC runtime rejects the retired class technique");
+                else{
+                    h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"A deliberately stale native learned name cannot supply permission");
+                    HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());
+                    h.assertTrue(!PowerEngine.execute(actor,ability),"Direct execution also rejects the retired definition");
+                }
+            };
+            if(npc)managed.deniedWithoutPayment(denial);else denial.run();
+            h.assertTrue(AbilityCooldowns.remainingTicks(actor,"huntersgates",ability.id())==cooldown
+                            &&(npc||HunterMana.current(actor)==mana&&variables.equals(fixture.state().serializeNBT(fixture.player.registryAccess())))
+                            &&actor.position().equals(at)&&actor.getHealth()==health&&target.getHealth()==targetHealth
+                            &&PowerCombat.activeConstructs(actor)==constructs,
+                    "Retirement rejection preserves resources, cooldowns, native class/progress, position, health and actual owned effects: "+ability.id());
+            (npc?NPC_RETIRED_DENIED:PLAYER_RETIRED_DENIED).put(ability.id(),Map.of("native_class",role.nativeId(),"native_job","",
+                    "registered_runtime_denied",true,"resource_unchanged",true,"cooldown_unchanged",true,
+                    "native_state_unchanged",true,"no_effects",true));
+        }
+        void qualifyNativeMonarch(PowerCatalog.Ability ability){
+            var job=requiredClassJob(ability);if(job==null)return;
+            var marker=PowerCatalog.get().abilities().get(MonarchTechniques.abilityIds(job.id()).getFirst());
+            if(!job.id().equals("judgment")){managed.qualifyMonarch(marker);return;}
             // Judgment is an explicit native-NPC capability, while the default
             // restricted Sans family excludes future NPC acquisition. Declare
             // that isolated fixture precondition only during real enrollment;
@@ -291,7 +368,7 @@ public final class FamilyKitGameTests {
             try{
                 PowerPolicyServer.update(server,PowerPolicyServer.revision(server),temporary);
                 h.assertTrue(PowerPolicyServer.policy(server).equals(temporary),"Scoped Judgment family admission must commit through the real world owner");
-                managed.qualifyMonarch(ability);
+                managed.qualifyMonarch(marker);
             }finally{
                 PowerPolicyServer.update(server,PowerPolicyServer.revision(server),original);
                 h.assertTrue(PowerPolicyServer.policy(server).equals(original),"The exact prior family policy must be restored before any Judgment cast");
@@ -336,7 +413,7 @@ public final class FamilyKitGameTests {
                     h.assertTrue(++movementRetries<=(preservePrerequisites?20:10),"Native cast window must become available: "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
                     // Setup already ran. Retry the native window without resetting
                     // geometry/resources or repeating a family preparation hook.
-                    h.runAfterDelay(6,()->castPrepared(index,ability,preservePrerequisites));return;
+                    later(6,()->castPrepared(index,ability,preservePrerequisites));return;
                 }
                 movementRetries=0;
                 com.huntersandgates.test.extensions.FamilyGameTestProbes.beforeCast(context(ability));
@@ -383,7 +460,7 @@ public final class FamilyKitGameTests {
                 }
                 if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD&&s.text("bone_pattern","").equals("blue"))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
-                    h.runAfterDelay(activation,()->{
+                    later(activation,()->{
                         if(target instanceof Mob mob)mob.getMoveControl().setWantedPosition(target.getX()+.65,target.getY(),target.getZ(),1);
                         target.move(MoverType.SELF,new Vec3(.65,0,0));
                     });
@@ -392,7 +469,7 @@ public final class FamilyKitGameTests {
                         ||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak")
                         ||s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&java.util.Set.of("guard","parry","escort","citadel","dominion").contains(s.text("mode","")))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+1).max().orElse(1);
-                    h.runAfterDelay(activation,()->{
+                    later(activation,()->{
                         if(npc)actor.getPersistentData().putInt("slr_hunter_defense_cd",72000);
                         var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(target);arrow.setNoGravity(true);
                         Vec3 direction=target.getEyePosition().subtract(actor.getEyePosition()).normalize();arrow.setPos(actor.getEyePosition().add(direction.scale(3)));arrow.setDeltaMovement(direction.scale(-1));
@@ -405,8 +482,8 @@ public final class FamilyKitGameTests {
                 // this callback is being visited. Validate its original outcome
                 // once before advancing; a replay must not inspect reset state.
                 boolean[] verified={false};
-                h.runAfterDelay(observation,()->{if(closed||verified[0])return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);verified[0]=true;(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){close();throw error;}});
-            }catch(Throwable error){close();throw error;}
+                later(observation,()->{if(closed||verified[0])return;try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);recordClassAdmission(ability);verified[0]=true;(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());cleanupAbility();run(index+1);}catch(Throwable error){failCase(error);}});
+            }catch(Throwable error){failCase(error);}
         }
         void observePlague(String phase){
             org.slf4j.LoggerFactory.getLogger(FamilyKitGameTests.class).info("HG_PLAGUE_STATE phase={} tick={} npc={} hp={} before={} hurt={} fire={} poison={} affectable={} distance={} active={} domains={} actualIncoming={} actor={} target={}",
@@ -496,6 +573,18 @@ public final class FamilyKitGameTests {
             var routes=routeFixture;routeFixture=null;
             PvpBatchFixture.cleanupAll(()->{if(reconstruction!=null)reconstruction.close();},cleanup,()->{if(routes!=null)routes.close();},()->{if(materials!=null)materials.close();},()->{if(lineage!=null)lineage.close();},()->{if(qualification!=null)qualification.close();});
         }
+        /** Preserve the original failure and every cleanup failure in this
+         * case's native result; an AssertionError must not kill the full server. */
+        void failCase(Throwable failure){
+            try{close();}catch(Throwable cleanup){if(cleanup!=failure)failure.addSuppressed(cleanup);}
+            h.testInfo.fail(failure);
+        }
+        void later(int ticks,Runnable action){
+            h.runAfterDelay(ticks,()->{
+                if(closed||h.testInfo.isDone())return;
+                try{action.run();}catch(Throwable failure){failCase(failure);}
+            });
+        }
         void close(){
             if(closed)return;closed=true;
             try{PvpBatchFixture.cleanupAll(this::cleanupAbility,
@@ -506,7 +595,7 @@ public final class FamilyKitGameTests {
         }
     }
     private static void writeEvidence(){
-        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);result.put("player_native_qualification_denied",PLAYER_NATIVE_QUALIFICATION_DENIED);result.put("player_monarch_qualification_fixtures",PLAYER_MONARCH_QUALIFICATIONS);result.put("player_lineage_fixtures",PLAYER_LINEAGE_FIXTURES);result.put("npc_lineage_fixtures",NPC_LINEAGE_FIXTURES);result.put("player_material_fixtures",PLAYER_MATERIAL_FIXTURES);result.put("npc_material_fixtures",NPC_MATERIAL_FIXTURES);result.put("player_route_fixtures",PLAYER_ROUTE_FIXTURES);result.put("npc_route_fixtures",NPC_ROUTE_FIXTURES);result.put("npc_only_capabilities",npcOnlyCapabilities());Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
+        try{var result=new LinkedHashMap<String,Object>();result.put("schema",2);result.put("character_system","native_hunter_classes_v1");result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("class_admission",Map.of("players",PLAYER_CLASS_ADMISSION,"npcs",NPC_CLASS_ADMISSION));result.put("retired_class_denied",Map.of("players",PLAYER_RETIRED_DENIED,"npcs",NPC_RETIRED_DENIED));result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);result.put("player_native_qualification_denied",PLAYER_NATIVE_QUALIFICATION_DENIED);result.put("player_monarch_qualification_fixtures",PLAYER_MONARCH_QUALIFICATIONS);result.put("player_lineage_fixtures",PLAYER_LINEAGE_FIXTURES);result.put("npc_lineage_fixtures",NPC_LINEAGE_FIXTURES);result.put("player_material_fixtures",PLAYER_MATERIAL_FIXTURES);result.put("npc_material_fixtures",NPC_MATERIAL_FIXTURES);result.put("player_route_fixtures",PLAYER_ROUTE_FIXTURES);result.put("npc_route_fixtures",NPC_ROUTE_FIXTURES);result.put("npc_only_capabilities",npcOnlyCapabilities());Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
         catch(java.io.IOException e){throw new IllegalStateException("Cannot write family gameplay evidence",e);}
     }
     private static Map<String,Map<String,String>> npcOnlyCapabilities(){

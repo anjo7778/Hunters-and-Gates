@@ -48,55 +48,35 @@ public final class NativeSocietyKineticGameTests {
     private static final long DODGE_SEED = 1536;
     private static final long MISS_SEED = 2048;
 
-    @GameTest(template = "empty", timeoutTicks = 40)
-    public static void realNativeBlockFeedsOneNativeDecisionAndOneFatiguePayment(GameTestHelper helper) {
-        try (var fixture = fixture(helper, PowerFamily.KINETIC)) {
-            var hunter = fixture.hunter();
-            forceClass(fixture, "Tanker");
-            float health = hunter.getHealth();
-            long xp = fixture.profile().xp;
-            long uses = fixture.profile().combatSkillsUsed;
-            var incoming = hit(hunter, fixture.target(), 12, BLOCK_SEED, false);
-            helper.assertTrue(incoming != null && incoming.isCanceled() && hunter.getHealth() == health
-                            && hunter.hasEffect(MobEffects.DAMAGE_RESISTANCE)
-                            && hunter.getPersistentData().getInt(DEFENSE) == 24,
-                    "A real incoming hit executes SLR's E-rank Tanker block, including its native effects and cooldown");
-            near(helper, PowerCombat.kineticEnergy(hunter), 6,
-                    "The confirmed canceled twelve-damage hit earns six Kinetic energy");
-            helper.assertTrue(fixture.profile().combatFatigue == 0 && fixture.profile().xp == xp
-                            && fixture.profile().combatSkillsUsed == uses,
-                    "Guard credit creates neither native fatigue expenditure nor another progression reward");
-            var mana = hunter.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null);
-            helper.assertTrue(mana == null || mana.isEmpty(), "A real native hunter needs no manufactured player mana");
-
-            // Replay the already-confirmed hit as a duplicate integration observer, without
-            // altering the native defense timer or manufacturing another defensive action.
-            PowerCombat.recordGuard(hunter, incoming.getAmount());
-            near(helper, PowerCombat.kineticEnergy(hunter), 6, "The second same-tick observation cannot duplicate credit");
-
-            hunter.setYRot(180);
-            hunter.setYHeadRot(180);
-            float targetHealth = fixture.target().getHealth();
-            readyDecision(hunter);
-            HunterCombatAIManager.tickEntity(hunter);
-            var state = NativePowerStorage.state(hunter).orElseThrow();
-            int fatigue = hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
-            helper.assertTrue(fixture.target().getHealth() < targetHealth
-                            && fixture.target().getLastHurtByMob() == hunter,
-                    "The normal native decision releases toward its hostile target and attributes damage to the hunter");
-            near(helper, PowerCombat.kineticEnergy(hunter), 0, "The completed release drains its earned energy once");
-            helper.assertTrue(fatigue > 0 && fixture.profile().combatFatigue == fatigue
-                            && fixture.profile().combatSkillsUsed == uses + 1 && fixture.profile().xp == xp
-                            && !state.ready("kinetic_release", helper.getLevel().getGameTime())
-                            && hunter.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY)
-                                    > helper.getLevel().getGameTime(),
-                    "Release pays native fatigue once and shares native action pacing without adding XP");
-            helper.assertTrue(!PowerEngine.castNpc(hunter, release())
-                            && fatigue == fixture.profile().combatFatigue
-                            && state.equals(NativePowerStorage.state(hunter).orElseThrow()),
-                    "A duplicate release cannot spend resources or advance deadlines again");
-        }
-        helper.succeed();
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void realNativeBlockFeedsOneNativeDecisionAndOneFatiguePayment(GameTestHelper helper){
+        try(var fixture=fixture(helper,PowerFamily.KINETIC)){
+            var hunter=fixture.hunter();forceClass(fixture,"Tanker");float health=hunter.getHealth();
+            long xp=fixture.profile().xp,uses=fixture.profile().combatSkillsUsed;
+            var incoming=hit(hunter,fixture.target(),12,BLOCK_SEED,false);
+            helper.assertTrue(incoming!=null&&incoming.isCanceled()&&hunter.getHealth()==health
+                            &&hunter.hasEffect(MobEffects.DAMAGE_RESISTANCE)&&hunter.getPersistentData().getInt(DEFENSE)==24,
+                    "The actual native E-rank Tank block retains its original health, effects and cooldown");
+            PowerCombat.recordGuard(hunter,incoming.getAmount());
+            near(helper,PowerCombat.kineticEnergy(hunter),0,"Neither a genuine native block nor a duplicate observation revives retired Kinetic energy");
+            helper.assertTrue(fixture.profile().combatFatigue==0&&fixture.profile().xp==xp&&fixture.profile().combatSkillsUsed==uses,
+                    "Native blocking creates no extra fatigue action, XP or skill-use count");
+            var mana=hunter.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
+            helper.assertTrue(mana==null||mana.isEmpty(),"The actual native Tank has no manufactured player mana capability");
+            hunter.setYRot(180);hunter.setYHeadRot(180);float targetHealth=fixture.target().getHealth();readyDecision(hunter);
+            helper.assertTrue(PowerEngine.castNpc(hunter,classGuard()),"The same real native Tank independently performs its registered paid class action");
+            var state=NativePowerStorage.state(hunter).orElseThrow();int fatigue=hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
+            helper.assertTrue(fixture.target().getHealth()<targetHealth&&fixture.target().getLastHurtByMob()==hunter,
+                    "The actual class area hit uses its validated native hostile and preserves native attacker attribution");
+            helper.assertTrue(fatigue>0&&fixture.profile().combatFatigue==fatigue&&fixture.profile().combatSkillsUsed==uses+1
+                            &&fixture.profile().xp==xp&&!state.ready(classGuard().id(),helper.getLevel().getGameTime())
+                            &&hunter.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY)>helper.getLevel().getGameTime()
+                            &&!PowerCombat.canUseAbility(hunter,release().id())&&PowerCombat.kineticEnergy(hunter)==0,
+                    "One actual class action pays native fatigue/cadence once without any retired release or secondary energy pool");
+            helper.assertTrue(!PowerEngine.castNpc(hunter,classGuard())&&!PowerEngine.castNpc(hunter,release())
+                            &&fatigue==fixture.profile().combatFatigue&&state.equals(NativePowerStorage.state(hunter).orElseThrow()),
+                    "Native pacing and retired-source refusal cannot duplicate effects, resources or deadlines");
+        }helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
@@ -203,7 +183,7 @@ public final class NativeSocietyKineticGameTests {
             forceClass(fixture, "Tanker");
             freezeDecisions(fixture.hunter());
             hit(fixture.hunter(), fixture.target(), 200, BLOCK_SEED, false);
-            near(helper, PowerCombat.kineticEnergy(fixture.hunter()), 40, "A real large block respects the forty-energy cap");
+            near(helper, PowerCombat.kineticEnergy(fixture.hunter()), 0, "Even a real large native block cannot revive retired Kinetic storage");
             presence.reconcile(helper);
             long creditedAt = helper.getLevel().getGameTime();
             var tag = fixture.hunter().getPersistentData();
@@ -235,15 +215,15 @@ public final class NativeSocietyKineticGameTests {
                                     + tag.getInt(DEFENSE) + ", skill=" + tag.getInt(SKILL) + ", backline=" + tag.getInt(BACKLINE)
                                     + ", removed=" + fixture.hunter().isRemoved() + ", alive=" + fixture.hunter().isAlive()
                                     + ", entityTicks=" + fixture.hunter().tickCount);
-                    double expected = Math.max(0, 40 - (helper.getLevel().getGameTime() - creditedAt) * .05);
+                    double expected=0;helper.assertTrue(helper.getLevel().getGameTime()>creditedAt,"The original recurrence check spans actual native game ticks");
                     near(helper, PowerCombat.kineticEnergy(fixture.hunter()), expected,
-                            "Stored charge decays by elapsed game ticks while the hunter remains active");
+                            "Elapsed real game ticks do not recreate retired energy while original native defense recurrence remains active");
                     restorePositions(fixture);
                     var second = hit(fixture.hunter(), fixture.target(), 2, BLOCK_SEED, false);
                     helper.assertTrue(second != null && second.isCanceled() && tag.getInt(DEFENSE) == 24,
                             "A later physical hit can naturally block again after the real countdown expires");
-                    near(helper, PowerCombat.kineticEnergy(fixture.hunter()), Math.min(40, expected + 1),
-                            "The later confirmed block adds only its newly earned energy");
+                    near(helper, PowerCombat.kineticEnergy(fixture.hunter()), 0,
+                            "The later genuine native block keeps retired energy unavailable");
                     helper.succeed();
                 }
             });
@@ -258,8 +238,9 @@ public final class NativeSocietyKineticGameTests {
             hit(hunter, fixture.target(), 12, BLOCK_SEED, false);
             var state = NativePowerStorage.state(hunter).orElseThrow();
             var step = release().steps().getFirst();
-            helper.assertTrue(NativeSocietyPowerBridge.canUseAbility(hunter, release()),
-                    "The legitimate Beginner ability is available at the native initial mastery stage");
+            helper.assertTrue(!NativeSocietyPowerBridge.canUseAbility(hunter,release())
+                            &&NativeSocietyPowerBridge.canUseAbility(hunter,classGuard()),
+                    "The actual native Tank owns its class guard while the retained retired release remains unavailable");
             hunter.setTarget(null);
             helper.assertTrue(!PowerEngine.castNpc(hunter, release()), "A release without a native hostile target fails");
             hunter.setTarget(fixture.target());
@@ -269,8 +250,9 @@ public final class NativeSocietyKineticGameTests {
                     "Copied operation parameters and an unrelated ability ID cannot bypass catalog authorization");
             hunter.getPersistentData().putInt(HunterCombatAIManager.TAG_FATIGUE, 100);
             fixture.profile().combatFatigue = 100;
-            helper.assertTrue(!PowerEngine.castNpc(hunter, release()), "Native exhaustion prevents a charged release");
-            near(helper, PowerCombat.kineticEnergy(hunter), 6, "All failed attempts preserve earned energy");
+            helper.assertTrue(!PowerEngine.castNpc(hunter,release())&&!PowerEngine.castNpc(hunter,classGuard()),
+                    "Native exhaustion prevents an otherwise owned class action and cannot reauthorize a retired release");
+            near(helper, PowerCombat.kineticEnergy(hunter), 0, "All failed attempts preserve zero retired energy");
             helper.assertTrue(state.equals(NativePowerStorage.state(hunter).orElseThrow())
                             && fixture.profile().combatSkillsUsed == 0 && fixture.profile().combatFatigue == 100,
                     "Rejected operations do not mutate deadlines, counters, or the native resource balance");
@@ -340,8 +322,8 @@ public final class NativeSocietyKineticGameTests {
                     restorePositions(fixture);
                     readyDecision(hunter);
                     helper.assertTrue(hunter.getPersistentData().getInt(DEFENSE) == 0
-                                    && PowerCombat.kineticEnergy(hunter) >= 1,
-                            "The native defense cooldown naturally expires while enough earlier charge remains to release: defense="
+                                    && PowerCombat.kineticEnergy(hunter) == 0,
+                            "The original native defense naturally expires without reviving retired energy: defense="
                                     + hunter.getPersistentData().getInt(DEFENSE) + ", energy=" + PowerCombat.kineticEnergy(hunter)
                                     + ", removed=" + hunter.isRemoved() + ", alive=" + hunter.isAlive() + ", entityTicks=" + hunter.tickCount);
                     long laterDeadline = helper.getLevel().getGameTime() + 500;
@@ -355,8 +337,8 @@ public final class NativeSocietyKineticGameTests {
                         var guard = hit(hunter, fixture.target(), 8, BLOCK_SEED, false);
                         helper.assertTrue(guard != null && guard.isCanceled(),
                                 "Outgoing damage synchronously causes a real native counterattack block");
-                        near(helper, PowerCombat.kineticEnergy(hunter), 4,
-                                "Old energy was drained before callbacks, leaving exactly the newly earned counterguard charge");
+                        near(helper, PowerCombat.kineticEnergy(hunter), 0,
+                                "A genuine synchronous native counterguard still creates no retired energy");
                         nested[0] = PowerEngine.castNpc(hunter, release());
                         directNested[0] = PowerCombat.releaseKinetic(hunter, "kinetic_release", release().steps().getFirst());
                         hunter.getPersistentData().putInt(HunterCombatAIManager.TAG_FATIGUE, 95);
@@ -367,12 +349,12 @@ public final class NativeSocietyKineticGameTests {
                     };
                     NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, counterattack);
                     try {
-                        helper.assertTrue(PowerEngine.castNpc(hunter, release()), "The outer charged native cast completes");
+                        helper.assertTrue(PowerEngine.castNpc(hunter,classGuard()),"The actual outer paid native Tank class action completes");
                     } finally { NeoForge.EVENT_BUS.unregister(counterattack); }
                     helper.assertTrue(observed[0] && !nested[0] && !directNested[0],
                             "Neither the native cast entry nor the shared operation can recursively release fresh charge");
-                    near(helper, PowerCombat.kineticEnergy(hunter), 4,
-                            "A legitimate synchronous counterguard is preserved after the outer action commits");
+                    near(helper, PowerCombat.kineticEnergy(hunter), 0,
+                            "The actual native counterguard is preserved without creating a secondary energy pool");
                     helper.assertTrue(fixture.profile().combatFatigue == 100
                                     && hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE) == 100
                                     && fixture.profile().combatSkillsUsed == 8
@@ -380,7 +362,7 @@ public final class NativeSocietyKineticGameTests {
                                     && hunter.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY) == laterDeadline,
                             "The outer cost adds to current native fatigue, preserves later native pacing, and retains counter increments");
                     helper.assertTrue(!NativePowerStorage.state(hunter).orElseThrow()
-                                    .ready("kinetic_release", helper.getLevel().getGameTime()),
+                                    .ready(classGuard().id(),helper.getLevel().getGameTime()),
                             "Its own completed ability deadline is still recorded");
                     helper.succeed();
                 }
@@ -403,7 +385,7 @@ public final class NativeSocietyKineticGameTests {
                 };
                 NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, leave);
                 try {
-                    helper.assertTrue(PowerEngine.castNpc(fixture.hunter(), release()) && observed[0],
+                    helper.assertTrue(PowerEngine.castNpc(fixture.hunter(),classGuard()) && observed[0],
                             "A performed world operation reports completion when its callback removes or retires the caster");
                 } finally { NeoForge.EVENT_BUS.unregister(leave); }
                 near(helper, PowerCombat.kineticEnergy(fixture.hunter()), 0,
@@ -415,7 +397,7 @@ public final class NativeSocietyKineticGameTests {
                 } else {
                     var state = ((NativeGrowthCarrier) (Object) fixture.profile()).hg$getPowers();
                     helper.assertTrue(fixture.profile().combatSkillsUsed == 1 && fixture.profile().combatFatigue > 0
-                                    && !state.ready("kinetic_release", helper.getLevel().getGameTime()),
+                                    && !state.ready(classGuard().id(),helper.getLevel().getGameTime()),
                             "The same retired character still pays exactly for its already completed action");
                 }
             }
@@ -479,6 +461,7 @@ public final class NativeSocietyKineticGameTests {
         }
     }
 
+    private static PowerCatalog.Ability classGuard(){return PowerCatalog.get().abilities().get("barriers_2");}
     private static PowerCatalog.Ability release() { return PowerCatalog.get().abilities().get("kinetic_release"); }
 
     private static void forceClass(NativeSocietyCombatGameTests.Fixture fixture, String nativeClass) {

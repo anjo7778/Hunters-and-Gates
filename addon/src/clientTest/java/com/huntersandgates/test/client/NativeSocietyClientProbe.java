@@ -38,6 +38,10 @@ import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.*;
  */
 public final class NativeSocietyClientProbe {
     private static UUID fixtureId;
+    private static boolean rare;
+    private static String sourceAbility;
+    private static Map<String,Object> rareQualification=Map.of();
+    private static volatile Map<String,Object> classCombatEvidence=Map.of();
     private static NativeGrowthState expectedGrowth;
     private static NativePowerState expectedPowers;
     private static long expectedNativeXp;
@@ -61,7 +65,9 @@ public final class NativeSocietyClientProbe {
     }
 
     /** Prepare only fixtures; this method never calls the power engine or combat adapter. */
-    public static void prepareCombat(ServerPlayer player) {
+    public static void prepareCombat(ServerPlayer player){prepareCombat(player,true);}
+    private static void prepareCombat(ServerPlayer player,boolean advanced){
+        rare=advanced;sourceAbility=rare?"gaster_blaster":"fire_1";
         var server = player.getServer();
         require(server != null && server.isSameThread(), "Native society save probe requires the server thread");
         require(expectedGrowth == null && fixtureId == null, "Native society save probe was already prepared");
@@ -71,8 +77,8 @@ public final class NativeSocietyClientProbe {
 
         UUID id = UUID.randomUUID();
         SocietyHunterProfile profile = new SocietyHunterProfile(
-                id, null, "HG CLIENT TEST ONLY - persistence fixture", "E", "Fighter");
-        profile.level = 41; // Existing native Advanced mastery permits the beam; Hunter rank remains E.
+                id, null, "HG CLIENT TEST ONLY - "+(rare?"earned Soul Warden":"native Mage persistence"), "E", rare?"Fighter":"Mage");
+        profile.level=rare?100:41; // Explicit native fixture level; rank remains E.
         profile.potential = 50;
         profile.awakeningPower = 100;
         profile.powerCeiling = 200;
@@ -85,7 +91,7 @@ public final class NativeSocietyClientProbe {
             require(initial != null, "Native society fixture was not enrolled after initialization");
             carrier.hg$setGrowth(new NativeGrowthState(initial.hunterId(),
                     NpcGrowthProfile.awaken(E, D, X), initial.curve(), initial.baseAwakeningPower(),
-                    initial.basePowerCeiling(), initial.nativeMasteryPotential(), initial.trainingSessions(),
+                    initial.basePowerCeiling(), rare?100:initial.nativeMasteryPotential(), initial.trainingSessions(),
                     initial.raids(), initial.wins(), initial.lastEvaluationCycle(), initial.sequence()));
             profile.trainingSessions++;
             HunterProgressionRules.awardXp(profile, 20);
@@ -112,19 +118,26 @@ public final class NativeSocietyClientProbe {
             hunter.setNoGravity(true);
             profile.presenceEntityId = hunter.getUUID();
             HunterPresenceManager.syncIdentity(profile, hunter, player.serverLevel().getGameTime());
-            hunter.getPersistentData().putString("huntersgates_family_v1", "sans");
             require(player.serverLevel().addFreshEntity(hunter), "Native hunter combat fixture could not join");
             originalPresenceId = hunter.getUUID();
 
             NativePowerStorage.ensure(hunter);
-            // Hold the two other Sans moves on cooldown to make the visual
-            // fixture deterministic without editing any production definition.
-            long heldUntil = player.serverLevel().getGameTime() + 72_000;
-            NativePowerStorage.setState(hunter, new NativePowerState(profile.hunterId, "sans", 0,
-                    Map.of("bone_barrage", heldUntil, "shortcut", heldUntil),
-                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery()));
-            require(NpcPowerProfiles.family(hunter).orElseThrow().id().equals("sans"),
-                    "Managed NPC family must resolve through its native character");
+            if(rare){
+                rareQualification=com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture.qualify(hunter,"judgment");
+                require(com.huntersandgates.classes.HunterAdvancements.definition(hunter).filter(job->job.id().equals("judgment")).isPresent(),
+                        "Actual saved native NPC owns its earlier earned class advancement and unique world claim");
+            }
+            long heldUntil=player.serverLevel().getGameTime()+72_000;
+            var held=new LinkedHashMap<String,Long>();
+            for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(hunter))
+                if(!ability.id().equals(sourceAbility)&&com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability))held.put(ability.id(),heldUntil);
+            require(held.size()<=NativePowerState.MAX_COOLDOWNS,"Original bounded native cooldown inventory cannot be exceeded by fixture setup");
+            var current=NativePowerStorage.state(hunter).orElseThrow();
+            NativePowerStorage.setState(hunter,new NativePowerState(profile.hunterId,current.familyId(),0,held,current.earnedMastery(),current.portfolio()));
+            require(!hunter.getPersistentData().contains("huntersgates_family_v1")
+                    &&com.huntersandgates.classes.HunterClassAccess.role(hunter).filter(role->role==(rare?
+                        com.huntersandgates.classes.HunterRole.FIGHTER:com.huntersandgates.classes.HunterRole.MAGE)).isPresent(),
+                    "The actual synced native class supplies the base kit without an independent family draw");
             fatigueBefore = profile.combatFatigue;
             skillsBefore = profile.combatSkillsUsed;
 
@@ -162,17 +175,17 @@ public final class NativeSocietyClientProbe {
         var profile = profile(player);
         var constructs = player.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,
                 hunter.getBoundingBox().inflate(32), construct -> construct.ownedBy(hunter)
-                        && construct.kind() == PowerConstructEntity.BLASTER);
+                        &&construct.kind()==(rare?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL)&&construct.sourceAbility().equals(sourceAbility));
         if (constructs.isEmpty()) return false;
-        require(constructs.size() == 1, "Native NPC created duplicate blasters for one decision");
+        require(constructs.size()==1,"One original native NPC decision creates exactly one paid class/job projectile");
         observedConstructId = constructs.getFirst().getUUID();
         var cue=com.huntersandgates.families.sans.SansCastMotions.cue(hunter);
-        castPresentationEvidence=Map.of("server_tick",player.serverLevel().getGameTime(),"actor",hunter.getUUID().toString(),
+        if(rare)castPresentationEvidence=Map.of("server_tick",player.serverLevel().getGameTime(),"actor",hunter.getUUID().toString(),
                 "entity_id",hunter.getId(),"busy",com.huntersandgates.families.sans.SansCastMotions.busy(hunter),
                 "cue",cue.<Map<String,Object>>map(c->Map.of("generation",c.generation(),"source",c.source(),
                         "gesture",c.gesture().name(),"until",c.until(),"native_playback",c.nativePlayback())).orElse(Map.of()));
         NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
-        require(!state.ready("gaster_blaster", player.serverLevel().getGameTime()),
+        require(!state.ready(sourceAbility,player.serverLevel().getGameTime()),
                 "NPC's successful cast must record its persistent cooldown");
         require(profile.combatFatigue > fatigueBefore && profile.combatSkillsUsed == skillsBefore + 1,
                 "NPC cast must charge native fatigue and count one skill use");
@@ -192,8 +205,10 @@ public final class NativeSocietyClientProbe {
         require(observedConstructId != null && profile.combatSkillsUsed == skillsBefore + 1,
                 "Damage must follow the observed single NPC cast");
         var evidence = new LinkedHashMap<String, Object>();
-        evidence.put("family", "sans");
-        evidence.put("ability", "gaster_blaster");
+        evidence.put("family",rare?"sans":"fire");evidence.put("ability",sourceAbility);
+        evidence.put("native_class",com.huntersandgates.classes.HunterClassAccess.role(hunter(player)).orElseThrow().nativeId());
+        evidence.put("native_job",com.huntersandgates.classes.HunterAdvancements.definition(hunter(player)).map(job->job.id()).orElse(""));
+        evidence.put("native_job_fixture",rare?rareQualification:Map.of());evidence.put("no_family_assignment",true);
         evidence.put("normal_native_tick", true);
         evidence.put("caster_entity_uuid", originalPresenceId.toString());
         evidence.put("construct_uuid", observedConstructId.toString());
@@ -202,7 +217,7 @@ public final class NativeSocietyClientProbe {
         evidence.put("native_skill_uses", profile.combatSkillsUsed - skillsBefore);
         evidence.put("target_health_before", targetHealthBefore);
         evidence.put("target_health_after", target.getHealth());
-        combatEvidence = Map.copyOf(evidence);
+        if(rare)combatEvidence=Map.copyOf(evidence);else classCombatEvidence=Map.copyOf(evidence);
         return true;
     }
 
@@ -211,18 +226,35 @@ public final class NativeSocietyClientProbe {
     private static volatile Map<String,Object> castPresentationEvidence=Map.of();
     public static Map<String,Object> castPresentationEvidence(){return castPresentationEvidence;}
     public static Map<String, Object> combatEvidence() { return combatEvidence; }
+    public static Map<String,Object> classCombatEvidence(){return classCombatEvidence;}
+
+    /** End only this temporary rare owner after real paid damage/frame evidence.
+     * A separate ordinary Mage supplies actual saved-profile/replacement proof. */
+    public static void retireRareAndPrepareClassPersistence(ServerPlayer player){
+        require(rare&&!combatEvidence.isEmpty(),"Real rare NPC gameplay must finish before releasing its unique claim");
+        var original=profile(player);var actor=hunter(player);var data=HunterSocietySavedData.get(player.server.overworld());
+        PowerCombat.clear(actor);PowerRuntime.clear(actor);target(player).discard();actor.discard();
+        net.solocraft.util.VesselClaimSavedData.get(player.server.overworld()).release(original.hunterId);
+        data.allHunterProfiles().remove(original);data.setDirty();
+        require(data.getHunterProfile(original.hunterId)==null&&!com.huntersandgates.monarch.MonarchNativeAccess.hasAnyClaim(player.server,original.hunterId),
+                "Only the completed disposable NPC profile and its own native claim are removed");
+        var receipt=new LinkedHashMap<String,Object>(combatEvidence);receipt.put("fixture_profile_and_claim_removed",true);combatEvidence=Map.copyOf(receipt);
+        fixtureId=null;expectedGrowth=null;expectedPowers=null;originalProfile=null;originalPresenceId=null;observedConstructId=null;targetId=null;
+        prepareCombat(player,false);
+    }
 
     /** Freeze only this fixture before the real world save/reopen. */
     public static void beforeSave(ServerPlayer player) {
         var profile = profile(player);
         HunterEntity hunter = hunter(player);
-        require(!combatEvidence.isEmpty(), "Native NPC combat was not verified before persistence");
+        require(!rare&&!classCombatEvidence.isEmpty(),"Actual ordinary Mage class combat must be verified before saved-world persistence");
         expectedGrowth = carrier(profile).hg$getGrowth();
         expectedPowers = NativePowerStorage.state(hunter).orElseThrow();
         expectedNativeXp = profile.xp;
         expectedFatigue = profile.combatFatigue;
         expectedSkillsUsed = profile.combatSkillsUsed;
-        require(expectedPowers.familyId().equals("sans"), "Native NPC family changed after casting");
+        require(expectedPowers.familyId().equals("fire")&&expectedPowers.portfolio().families().isEmpty(),
+                "Fresh ordinary native Mage keeps its class-derived cooldown key and has no independent power progression");
         profile.status = HunterLifeStatus.RETIRED;
         profile.presenceAnchored = false;
         profile.presenceEntityId = null;
@@ -273,12 +305,18 @@ public final class NativeSocietyClientProbe {
         HunterPresenceManager.syncIdentity(restored, replacement, player.serverLevel().getGameTime());
         require(expectedPowers != null && expectedPowers.equals(NativePowerStorage.state(replacement).orElseThrow())
                         && NpcPowerProfiles.family(replacement).orElseThrow().id().equals(expectedPowers.familyId())
-                        && !expectedPowers.ready("bone_barrage", player.serverLevel().getGameTime()),
+                        && !expectedPowers.ready("fire_2",player.serverLevel().getGameTime()),
                 "A replacement presence must inherit saved family and cooldowns from the native character");
         require(NpcPowerProfiles.potential(replacement).orElseThrow().ceiling().name()
                         .equals(expectedGrowth.growth().potentialCeiling().name()),
                 "Replacement presence must read the same native hidden potential, not roll another one");
-        replacement.discard();
+        require(com.huntersandgates.classes.HunterClassAccess.role(replacement).filter(role->role==com.huntersandgates.classes.HunterRole.MAGE).isPresent()
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(replacement).isEmpty(),
+                "A genuine replacement presence retains the saved ordinary native Mage class and no unrelated rare job");
+        var receipt=new LinkedHashMap<String,Object>(classCombatEvidence);receipt.put("actual_world_rejoined",true);
+        receipt.put("exact_growth_and_native_xp_preserved",true);receipt.put("exact_cooldowns_and_fatigue_preserved",true);
+        receipt.put("replacement_presence_uuid",replacement.getUUID().toString());receipt.put("original_profile_id",fixtureId.toString());
+        classCombatEvidence=Map.copyOf(receipt);replacement.discard();
 
         // Remove only the test-owned UUID after every persistence assertion.
         data.allHunterProfiles().remove(restored);

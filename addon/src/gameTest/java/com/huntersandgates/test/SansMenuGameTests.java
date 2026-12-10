@@ -19,7 +19,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** The production menu is a readout, never a second permission or payment owner. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansMenuGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_sansmenugametests_d8dd7bcd1de4")
     public static void sansMenuCastCommandPaysAffordablePhantomQuoteAndRefusesUnaffordableRetry(GameTestHelper h)
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
@@ -76,7 +76,7 @@ public final class SansMenuGameTests {
         }h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_sansmenugametests_c8df1b6c0d2f")
     public static void sansMenuReadoutPreservesNativeStateAndMatchesActualProfilePayments(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;PowerProfiles.ensureAwakening(f.player);

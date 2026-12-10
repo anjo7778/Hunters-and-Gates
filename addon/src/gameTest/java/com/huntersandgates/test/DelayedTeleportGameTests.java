@@ -18,8 +18,8 @@ import net.solocraft.util.CooldownManager;
 public final class DelayedTeleportGameTests {
     private static final String ID="portals_1";
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
-    public static void delayedPortalReturnKeepsOriginatingFamilyAndOneNativePayment(GameTestHelper h){
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_delayedteleportgametests_4086c03cd94f")
+    public static void delayedPortalReturnKeepsEarnedJobSourceAcrossNativeClassChangeAndOnePayment(GameTestHelper h){
         LivingEntity threat=null;
         try(var fixture=prepare(h)){
             var actor=fixture.player;var origin=actor.position();double mana=HunterMana.current(actor);
@@ -31,9 +31,14 @@ public final class DelayedTeleportGameTests {
             h.assertTrue(progress(actor).evidence().isEmpty(),"An unthreatened outbound cast earns no mastery");
             double paid=HunterMana.current(actor);
             h.assertTrue(paid==mana-cost&&AbilityCooldowns.isOnCooldown(actor,"huntersgates",ID),"SLR pays activation and starts cooldown once");
-            // The retained lease must credit Portals even while a different owned family is selected.
-            PowerProgression.selectAcquired(actor,"sans");
-            var sans=PowerProgression.get(actor).orElseThrow().families().get("sans");
+            // The same earned Void job remains valid across an actual native
+            // ordinary-class change. No independent family selector is used.
+            h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(actor,
+                    net.solocraft.api.hunter.HunterClassRegistry.TANKER),"The actual native registry changes the disposable class");
+            PowerProfiles.ensureAwakening(actor);
+            h.assertTrue(com.huntersandgates.classes.HunterAdvancements.definition(actor).filter(job->job.id().equals("void")).isPresent(),
+                    "Changing an ordinary native class cannot manufacture or discard the real earned job/claim");
+            var unrelated=PowerProgression.get(actor).orElseThrow().families().get("teleportation");
             actor.setPos(portal.add(3,0,0));tick(h);
             threat=FormationGameTests.enemy(h);threat.setPos(origin.add(2,0,0));
             actor.setPos(portal);tick(h);
@@ -46,8 +51,8 @@ public final class DelayedTeleportGameTests {
                     "The delayed return retains its authored portal source for visual routing");
             tick(h);actor.setPos(portal);tick(h);
             h.assertTrue(actor.position().distanceToSqr(portal)<.001&&progress(actor).equals(credited)
-                    &&PowerProgression.get(actor).orElseThrow().families().get("sans").equals(sans),
-                    "The consumed return cannot move twice, duplicate evidence, or credit the selected family");
+                    &&PowerProgression.get(actor).orElseThrow().families().get("teleportation").equals(unrelated),
+                    "The consumed return cannot move twice, duplicate evidence or credit a different technique of the earned job");
             h.assertTrue(HunterMana.current(actor)==paid&&AbilityCooldowns.isOnCooldown(actor,"huntersgates",ID),
                     "Delayed outcomes do not charge native mana again or restart a second cast");
             PowerCombat.clear(actor);
@@ -55,7 +60,7 @@ public final class DelayedTeleportGameTests {
         h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_delayedteleportgametests_215d7f0fbdb1")
     public static void revokedDelayedLeaseCannotMoveCreditOrChargeItsFormerOwner(GameTestHelper h){
         LivingEntity threat=null;
         try(var fixture=prepare(h)){
@@ -81,7 +86,11 @@ public final class DelayedTeleportGameTests {
 
     private static TestHunters prepare(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.BEGINNER);
-        PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("portals").orElseThrow());
+        fixture.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.VOID_MANIFESTATION);
+        PowerProfiles.ensureAwakening(fixture.player);
+        h.assertTrue(!fixture.player.hasData(PowerProfiles.FAMILY)
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(fixture.player).filter(job->job.id().equals("void")).isPresent(),
+                "Real portal mechanics require the actual earned native Void job and claim without a family assignment");
         fixture.state().MP=HunterMana.maximum(fixture.player);
         CooldownManager.set(fixture.player,"mana_refresh",12000);
         AbilityCooldowns.clear(fixture.player,"huntersgates",ID);

@@ -18,12 +18,14 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OsteoforgeManifestationGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=160)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=160,batch="class_job_osteoforgemanifestationgametests_fe467b52d04b")
     public static void paidManifestationCyclesOriginalWeaponsAndReturnsDisplacedEquipment(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.BEGINNER);
         var p=f.player;
         try{
-            f.state().Level=5;f.state().prevLevel=5;PowerProfiles.ensureAwakening(p);
+            f.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+                f.loadEmptyArchivedJobResearch(h);
+                f.state().Level=40;f.state().prevLevel=40;PowerProfiles.ensureAwakening(p);
             net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             h.assertTrue(patch!=null,"Native combat patch must exist");

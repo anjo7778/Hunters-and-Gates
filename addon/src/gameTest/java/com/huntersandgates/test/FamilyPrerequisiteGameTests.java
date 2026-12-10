@@ -17,7 +17,7 @@ import net.solocraft.util.CooldownManager;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class FamilyPrerequisiteGameTests {
     private static final String ACTION="arsenal_recall",PREPARE="arsenal_citadel";
-    @GameTest(template="empty") public static void plansAreCanonicalSameFamilyNonRecursiveAndBounded(GameTestHelper h){
+    @GameTest(template="empty",batch="class_job_familyprerequisitegametests_93a6eb5416be") public static void plansAreCanonicalSameFamilyNonRecursiveAndBounded(GameTestHelper h){
         var parent=PowerCatalog.get().abilities().get(ACTION);
         var valid=List.of(new FamilyGameTestProbe.Prerequisite(PREPARE,50));
         h.assertTrue(FamilyGameTestProbes.validatePrerequisites(parent,valid).equals(valid),"Declared native prerequisites are preserved");
@@ -31,7 +31,7 @@ public final class FamilyPrerequisiteGameTests {
     }
     private static void reject(GameTestHelper h,Runnable task){try{task.run();}catch(IllegalArgumentException expected){return;}h.assertTrue(false,"Invalid prerequisite plan must fail closed");}
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=260)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=260,batch="class_job_familyprerequisitegametests_44baf580629a")
     public static void realPaidPreparationSurvivesUntilDependentNativeRecall(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FormationGameTests.enemy(h);
         var parent=PowerCatalog.get().abilities().get(ACTION);
@@ -52,7 +52,7 @@ public final class FamilyPrerequisiteGameTests {
         },cleanup);
     }
 
-    @GameTest(template="formation_arena",setupTicks=4)
+    @GameTest(template="formation_arena",setupTicks=4,batch="class_job_familyprerequisitegametests_979888996170")
     public static void dependentActionWithoutAnOwnedPrerequisiteDoesNotPay(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;double mana=HunterMana.current(actor);
@@ -63,8 +63,13 @@ public final class FamilyPrerequisiteGameTests {
         }h.succeed();
     }
     private static TestHunters prepare(GameTestHelper h){
-        var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;
-        PowerProfiles.assignForTest(actor,PowerFamily.SPIRIT_ARSENAL);
+        var fixture=FormationGameTests.prepare(h,PowerMastery.BEGINNER);var actor=fixture.player;
+        fixture.qualifyJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+        h.assertTrue(!actor.hasData(PowerProfiles.FAMILY)
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(actor).filter(job->job.id().equals("creation")).isPresent(),
+                "Arsenal prerequisites require the actual earned Creation job and native claim");
+        // Explicit synthetic research for this mechanics fixture follows native
+        // job qualification. It is never a job grant or progression playthrough.
         var portfolio=PowerProgression.get(actor).orElseThrow();var progress=portfolio.families().get("spirit_arsenal");
         PowerProgression.updatePlayer(actor,portfolio.revision(),portfolio.progress("spirit_arsenal",progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities())));
         PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);

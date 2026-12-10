@@ -59,7 +59,9 @@ public final class SansEyeClientProbe {
     private volatile Map<String,Object> payment=Map.of();
     private volatile NativeCastCommits.Receipt receipt;
     private NativeCastCommits.Subscription watch;
-    private CompoundTag originalProgression,fixtureProgression;
+    private CompoundTag originalAdvancements,fixtureAdvancements;
+    private boolean hadAdvancements,hadFamily;
+    private com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope nativeJob;
     private SansEyeSettings originalSettings;
     private String originalSlot,originalFamily;
     private double originalLevel,originalMana,originalManaCache,originalPage;
@@ -551,24 +553,34 @@ public final class SansEyeClientProbe {
     private void scenarios(Host host){
         host.serverAction("prepare disposable Eye cosmetic fixtures",player->{
             PowerCombat.clear(player);require(player.getItemBySlot(EquipmentSlot.HEAD).isEmpty(),"Eye fixture requires the actual uncovered native head");
-            originalProgression=player.getData(PowerProfiles.PROGRESSION).copy();originalFamily=player.getData(PowerProfiles.FAMILY);
+            hadAdvancements=player.hasData(PowerProfiles.CLASS_ADVANCEMENTS);
+            originalAdvancements=hadAdvancements?player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy():null;
+            hadFamily=player.hasData(PowerProfiles.FAMILY);originalFamily=hadFamily?player.getData(PowerProfiles.FAMILY):null;
             originalSettings=AppearanceProfiles.eyeSettings(player);
             originalSlot=NativeHunterAccess.equipped(player,1);var vars=vars(player);
             originalLevel=vars.Level;originalMana=vars.MP;originalManaCache=vars.Mana;originalPage=vars.PskillPage;originalCombat=vars.combatmode;
             originalVanilla=EpicFightCapabilities.getServerPlayerPatch(player).isVanillaMode();
-            PowerProfiles.assignForTest(player,PowerFamily.SANS);fixtureProgression=player.getData(PowerProfiles.PROGRESSION).copy();
-            vars.Level=PowerEvolution.minimumLevel(PowerCatalog.get().abilities().get(SOURCE));vars.PskillPage=1;vars.combatmode=true;
+            nativeJob=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(player,"judgment");
+            PowerProfiles.ensureAwakening(player);
+            var portfolio=PowerProgression.get(player).orElseThrow();var progress=portfolio.families().get("sans");
+            var next=portfolio.progress("sans",progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+            if(!next.equals(portfolio))require(PowerProgression.updatePlayer(player,portfolio.revision(),next),"Explicit cosmetic-only later class research fixture");
+            fixtureAdvancements=player.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();
+            vars.Level=Math.max(40,PowerEvolution.minimumLevel(PowerCatalog.get().abilities().get(SOURCE)));vars.PskillPage=1;vars.combatmode=true;
             require(NativeHunterAccess.equip(player,PowerAbilities.byId(SOURCE).name(),1),"Cannot equip native Eye fixture source");
             vars.syncPlayerVariables(player);EpicFightCapabilities.getServerPlayerPatch(player).toVanillaMode(true);
-            mastery="BEGINNER";var learning=fixtureProgression.copy();learning.getCompound("families").getCompound("sans").putString("earned","BEGINNER");
-            player.setData(PowerProfiles.PROGRESSION,learning);require(PowerProgression.earned(player,"sans")==PowerMastery.BEGINNER,"Explicit learning fixture was not read");
+            // Only this disposable cosmetic comparison selects a lower research presentation;
+            // actual earlier native job/claim remains required for every paid cast.
+            mastery="BEGINNER";var learning=fixtureAdvancements.copy();
+            learning.getCompound("jobs").getCompound("huntersgates:soul_warden").getCompound("families").getCompound("sans").putString("earned","BEGINNER");
+            player.setData(PowerProfiles.CLASS_ADVANCEMENTS,learning);require(PowerProgression.earned(player,"sans")==PowerMastery.BEGINNER,"Explicit learning fixture was not read");
         });
         host.await("native Eye fixture slot and renderer synchronize",()->mc.player!=null&&PowerAbilities.byId(SOURCE).name().equals(NativeHunterAccess.equipped(mc.player,1))
                 &&EpicFightCapabilities.getEntityPatch(mc.player,yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.class).isVanillaMode());
         host.action("observe real native Eye front view",this::startView);
         select(host,SansEyeSettings.Mode.PROGRESSIVE,SansEyeSettings.Side.LEFT,true);
         capture(host,"progressive_learning",false,false,()->true);
-        host.serverAction("restore earned Transcendent Eye fixture",player->{player.setData(PowerProfiles.PROGRESSION,fixtureProgression.copy());
+        host.serverAction("restore earned Transcendent Eye fixture",player->{player.setData(PowerProfiles.CLASS_ADVANCEMENTS,fixtureAdvancements.copy());
             require(PowerProgression.earned(player,"sans")==PowerMastery.TRANSCENDENT,"Eye acceptance requires the gallery's explicit Transcendent fixture");mastery="TRANSCENDENT";});
         select(host,SansEyeSettings.Mode.PROGRESSIVE,SansEyeSettings.Side.LEFT,true);
         capture(host,"progressive_transcendent",true,false,()->true);
@@ -610,11 +622,13 @@ public final class SansEyeClientProbe {
         host.await("disabled Eye native source expires",()->cast().isEmpty());finishCast(host);
         restoreSettings(host);
         host.serverAction("restore Eye fixture progression and native controls",player->{
-            player.setData(PowerProfiles.PROGRESSION,originalProgression.copy());player.setData(PowerProfiles.FAMILY,originalFamily);var vars=vars(player);
+            var scope=nativeJob;nativeJob=null;require(scope!=null,"Eye fixture retained its owned native qualification scope");scope.close();var vars=vars(player);
             vars.Level=originalLevel;vars.MP=originalMana;vars.Mana=originalManaCache;vars.PskillPage=originalPage;vars.combatmode=originalCombat;
-            require(NativeHunterAccess.equip(player,originalSlot,1),"Cannot restore original native skill slot");vars.syncPlayerVariables(player);
+            require(NativeHunterAccess.equipped(player,1).equals(originalSlot),"Owned native qualification scope restores the exact original slot");vars.syncPlayerVariables(player);
             var patch=EpicFightCapabilities.getServerPlayerPatch(player);if(originalVanilla)patch.toVanillaMode(true);else patch.toEpicFightMode(true);
-            restored=player.getData(PowerProfiles.PROGRESSION).equals(originalProgression)&&player.getData(PowerProfiles.FAMILY).equals(originalFamily)
+            restored=player.hasData(PowerProfiles.CLASS_ADVANCEMENTS)==hadAdvancements
+                    &&(!hadAdvancements||player.getData(PowerProfiles.CLASS_ADVANCEMENTS).equals(originalAdvancements))
+                    &&player.hasData(PowerProfiles.FAMILY)==hadFamily&&(!hadFamily||player.getData(PowerProfiles.FAMILY).equals(originalFamily))
                     &&AppearanceProfiles.eyeSettings(player).equals(originalSettings)&&NativeHunterAccess.equipped(player,1).equals(originalSlot)
                     &&vars.Level==originalLevel&&vars.MP==originalMana&&vars.Mana==originalManaCache&&vars.PskillPage==originalPage
                     &&vars.combatmode==originalCombat&&patch.isVanillaMode()==originalVanilla;
@@ -622,6 +636,9 @@ public final class SansEyeClientProbe {
         });
         host.action("Sans eye client fixture restored",()->{stopView();host.check(restored,"Sans eye client fixture restored");});
     }
+    /** Existing smoke failure handler invokes this on the owning server thread. */
+    public static void failureCleanup(){if(instance!=null){var scope=instance.nativeJob;instance.nativeJob=null;if(scope!=null)scope.close();}}
+
     private void select(Host host,SansEyeSettings.Mode mode,SansEyeSettings.Side side,boolean nativeCombat){
         var expected=new SansEyeSettings(mode,side);
         host.serverAction("set native combat fixture for Eye "+expected.encode(),player->{vars(player).combatmode=nativeCombat;vars(player).syncPlayerVariables(player);combat=nativeCombat;});

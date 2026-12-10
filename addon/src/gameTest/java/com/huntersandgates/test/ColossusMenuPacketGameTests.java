@@ -27,24 +27,26 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Actual registered payload dispatch and server output; graphical menu acceptance remains separate. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ColossusMenuPacketGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_colossusmenupacketgametests_7f1a5997f7c9")
     public static void registeredPacketsEnforceOwnerSelectionSettingsAndSessionGuards(GameTestHelper h){
-        var owner=new Menu(h);var other=new Menu(h);
+        var owner=new Menu(h);var other=new Menu(h,false);
         var initial=ColossusRenewal.Settings.DEFAULT.encode();
         var saved=new ColossusRenewal.Settings(false,false,30,ColossusRenewal.Priority.HIGH,ColossusRenewal.Beam.MANUAL).encode();
         var external=new ColossusRenewal.Settings(false,false,37,ColossusRenewal.Priority.HIGH,ColossusRenewal.Beam.MANUAL).encode();
         var acceptedSave=new Request[1];
+        var otherSaved=other.f.player.serializeAttachments(other.f.player.registryAccess()).copy();
         double ownerMana=HunterMana.current(owner.f.player),otherMana=HunterMana.current(other.f.player);
         run(h,()->{owner.close();other.close();},
             step(0,()->{
-                owner.open();other.open();
-                h.assertTrue(!owner.last.token().equals(other.last.token()),"Each owner's actual command opens a distinct server token");
+                owner.open();
+                h.assertTrue(!ColossusMenuNetwork.open(other.f.player)&&other.receive().isEmpty(),
+                        "The second ordinary native class cannot open another holder's rare-job menu or acquire its unique job");
                 h.assertTrue(owner.last.encoded().equals(initial)&&owner.last.roster().capacity()==2
                         &&owner.last.roster().selected()==0&&owner.last.roster().activeCount()==0
                         &&owner.last.roster().slots().get(1).phase().equals("Dormant")
                         &&owner.last.roster().slots().get(2).phase().equals("Locked"),
                         "Decoded server response reflects restored earned capacity, dormant selection and locked third slot");
-                owner.silent(new Request(other.last.token(),1,"SAVE",initial,saved,-1,null));
+                owner.silent(new Request(UUID.randomUUID(),1,"SAVE",initial,saved,-1,null));
                 other.silent(new Request(owner.last.token(),1,"SAVE",initial,saved,-1,null));
                 owner.request(1,"SELECT_2",true,"Selected Colossus 2.");
                 h.assertTrue(owner.last.roster().selected()==1&&!owner.last.roster().slots().get(1).orders(),
@@ -82,15 +84,15 @@ public final class ColossusMenuPacketGameTests {
                         "Reopening rotates the real session token and reloads persisted settings");
                 owner.silent(new Request(old,7,"SAVE",external,initial,-1,null));
                 owner.request(1,"REFRESH",true,"Refreshed.");
-                other.request(1,"REFRESH",true,"Refreshed.");
-                h.assertTrue(owner.last.encoded().equals(external)&&other.last.encoded().equals(initial),
+                other.silent(new Request(owner.last.token(),1,"REFRESH",initial,initial,-1,null));
+                h.assertTrue(owner.last.encoded().equals(external)&&java.util.Objects.equals(other.f.player.serializeAttachments(other.f.player.registryAccess()).get("huntersgates:sans_colossus_settings"),otherSaved.get("huntersgates:sans_colossus_settings")),
                         "Foreign and superseded tokens cannot edit either owner's settings");
                 h.assertTrue(HunterMana.current(owner.f.player)==ownerMana&&HunterMana.current(other.f.player)==otherMana,
                         "Menu navigation and settings create no summon payment or mana grant");
             }));
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180,batch="class_job_colossusmenupacketgametests_df89b332b991")
     public static void registeredOrdersRejectDormantAndReplacedSourcesWithoutRedirecting(GameTestHelper h){
         var owner=new Menu(h);var sources=new UUID[2];
         var receipts=new ArrayList<NativeCastCommits.Receipt>();
@@ -173,8 +175,9 @@ public final class ColossusMenuPacketGameTests {
         final GameTestHelper h;
         final TestHunters f;
         State last;
-        Menu(GameTestHelper h){
-            this.h=h;f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);
+        Menu(GameTestHelper h){this(h,true);}
+        Menu(GameTestHelper h,boolean ownsJob){
+            this.h=h;f=FormationGameTests.prepare(h,ownsJob?PowerMastery.TRANSCENDENT:PowerMastery.BEGINNER);
             f.state().Level=50;f.state().prevLevel=50;PowerProfiles.ensureAwakening(f.player);
             net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
             f.state().Mana=HunterMana.maximum(f.player);f.state().MP=f.state().Mana;

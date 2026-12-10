@@ -194,6 +194,10 @@ def slrSystemRoutingOnly = providers.gradleProperty('slrSystemRoutingOnly').map 
 if (slrSystemRoutingOnly && (!fullPackRuntime || clientSmokeGallery != null || slrAddonTrialEnabled))
     throw new GradleException('Focused native System routing requires the original full pack without other candidate trials.')
 def slrMonarchAuraOnly = providers.gradleProperty('slrMonarchAuraOnly').map { it.toBoolean() }.getOrElse(false)
+
+def hunterClassesOnly = providers.gradleProperty('hunterClassesOnly').map { it.toBoolean() }.getOrElse(false)
+if (hunterClassesOnly && (!fullPackRuntime || slrSystemRoutingOnly || slrMonarchAuraOnly || clientSmokeGallery != null || slrAddonTrialEnabled))
+    throw new GradleException('Focused class checks require the original full pack in their own disposable client.')
 def slrMonarchAuraIdentityProperty = providers.gradleProperty('slrMonarchAuraIdentity')
 def slrMonarchAuraIdentity = slrMonarchAuraIdentityProperty.getOrElse('soul_warden')
 if (!(slrMonarchAuraIdentity in ['soul_warden', 'iron_body', 'plague', 'creation', 'void']) ||
@@ -238,7 +242,9 @@ def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find 
 if (clientSmokeGallery != null && shaderTestRuntime) {
     throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
 }
-def smokeDirectory = slrMonarchAuraOnly ? 'slr-monarch-client-' + slrAddonTrialKey +
+if (hunterClassesOnly && shaderTestRuntime)
+    throw new GradleException('Focused class checks use the original baseline renderer.')
+def smokeDirectory = hunterClassesOnly ? 'hunter-classes-client-test-world' : slrMonarchAuraOnly ? 'slr-monarch-client-' + slrAddonTrialKey +
         (slrMonarchAuraIdentity == 'soul_warden' ? '' : '-' + slrMonarchAuraIdentity) :
         slrSystemRoutingOnly ? 'slr-routing-client-' + slrSystemPresentation : slrSlsPresentationTrial ? 'slr-system-client-' + slrAddonTrialKey :
         slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
@@ -422,7 +428,7 @@ sourceSets {
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
         output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
         if (focusedEconomyTests) {
-            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java'
+            java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/PvpBatchFixture.java', '**/monarch/MonarchQualificationFixture.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java'
             if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
             // A separate output prevents a prior full-suite compile from
             // leaving discoverable non-food test classes on this runtime path.
@@ -782,6 +788,7 @@ neoForge {
             systemProperty 'huntersgates.hunterLifeMcaPolicy', hunterLifeMcaPolicy
             systemProperty 'huntersgates.slrSystemRoutingOnly', slrSystemRoutingOnly.toString()
             systemProperty 'huntersgates.slrMonarchAuraOnly', slrMonarchAuraOnly.toString()
+            systemProperty 'huntersgates.hunterClassesOnly', hunterClassesOnly.toString()
             systemProperty 'huntersgates.slrMonarchAuraIdentity', slrMonarchAuraIdentity
             if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode

@@ -34,6 +34,9 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
+    private boolean closed;
+    private com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope job;
+    private boolean archivedResearchScenario;
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -101,6 +104,99 @@ public final class TestHunters implements AutoCloseable {
                 .orElseThrow(() -> new AssertionError("Native capability unexpectedly disappeared"));
     }
 
+    /** Explicit synthetic quest setup; original guarded native selection and the real world claim still commit. */
+    void qualifyJob(GameTestHelper helper,String technique){
+        if(job!=null||closed)throw new IllegalStateException("Fixture already owns a scoped native job or is closed");
+        try{
+            job=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepare(player,technique);
+            restoreJobOnResult(helper);
+        }catch(RuntimeException|Error failure){
+            try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            throw failure;
+        }
+    }
+
+    /** For native player jobs whose separate addon signature is an NPC-only adapter. */
+    void qualifyJobIdentity(GameTestHelper helper,String identity){
+        if(job!=null||closed)throw new IllegalStateException("Fixture already owns a scoped native job or is closed");
+        try{
+            job=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(player,identity);
+            restoreJobOnResult(helper);
+        }catch(RuntimeException|Error failure){
+            try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            throw failure;
+        }
+    }
+
+    /**
+     * Explicit historical-save fixture for the original research playthroughs.
+     * The native job/career/claim was already genuinely selected by this fixture.
+     * Load only its earlier empty research checkpoint, before any combat; every
+     * subsequent milestone still requires the original real paid useful outcomes.
+     * This is neither a new-job starting-state claim nor an acquisition playthrough.
+     * The owned job Scope restores the original attachment and native owner on close.
+     */
+    void loadEmptyArchivedJobResearch(GameTestHelper helper){
+        helper.assertTrue(job!=null&&!closed&&!archivedResearchScenario
+                        &&com.huntersandgates.platform.PowerRuntime.activeCount(player)==0
+                        &&com.huntersandgates.power.PowerCombat.activeConstructs(player)==0,
+                "Only this newly qualified disposable job fixture may load its historical empty research checkpoint once before combat");
+        var definition=com.huntersandgates.classes.HunterAdvancements.definition(player).orElseThrow();
+        com.huntersandgates.classes.HunterAdvancements.portfolio(player).orElseThrow();
+        var previous=player.getData(com.huntersandgates.power.PowerProfiles.CLASS_ADVANCEMENTS).copy();
+        helper.assertTrue(previous.getInt("schema")==1&&previous.getCompound("jobs").size()==1
+                        &&previous.getCompound("jobs").contains(definition.nativeVesselId()),
+                "Research fixture may replace only its own single known checkpoint, never unknown or another job's data");
+        var checkpoint=com.huntersandgates.progression.PowerPortfolio.EMPTY;
+        for(String family:new java.util.TreeSet<>(definition.supportedFamilies()))checkpoint=checkpoint.acquire(family);
+        double level=state().Level,xp=state().Xp,gold=state().golds,mana=state().MP;boolean system=state().Player;
+        String nativeClass=com.huntersandgates.integration.NativeHunterAccess.hunterClass(player).toString();
+        var jobs=previous.getCompound("jobs").copy();jobs.put(definition.nativeVesselId(),com.huntersandgates.progression.PowerPortfolioNbt.write(checkpoint));
+        previous.put("jobs",jobs);player.setData(com.huntersandgates.power.PowerProfiles.CLASS_ADVANCEMENTS,previous);
+        archivedResearchScenario=true;
+        // Native selection may have exposed this job's normal later addon skills.
+        // The historical checkpoint has not earned those; remove only this
+        // fixture's declared addon entries before ordinary native reconciliation.
+        for(var ability:com.huntersandgates.platform.PowerCatalog.get().abilities().values())
+            if(com.huntersandgates.classes.HunterAdvancements.supports(definition,ability)
+                    &&!com.huntersandgates.platform.PowerEvolution.canUse(player,ability))
+                com.huntersandgates.integration.NativeHunterAccess.forget(player,ability.name());
+        com.huntersandgates.power.PowerProfiles.ensureAwakening(player);
+        var loaded=com.huntersandgates.progression.PowerProgression.get(player).orElseThrow();
+        helper.assertTrue(loaded.equals(checkpoint)&&loaded.families().values().stream().allMatch(com.huntersandgates.progression.FamilyProgress.BEGINNER::equals)
+                        &&state().Level==level&&state().Xp==xp&&state().golds==gold&&state().MP==mana&&state().Player==system
+                        &&com.huntersandgates.integration.NativeHunterAccess.hunterClass(player).toString().equals(nativeClass)
+                        &&com.huntersandgates.classes.HunterAdvancements.definition(player).filter(definition::equals).isPresent(),
+                "Historical research setup preserves the exact genuine native class, level, XP, job, System, claim and resources");
+    }
+
+    /** Actual selector/claim inside the explicit unrestricted same-job PvP batch only. */
+    void qualifyUnrestrictedJob(GameTestHelper helper,String identity){
+        if(job!=null||closed)throw new IllegalStateException("Fixture already owns a scoped native job or is closed");
+        try{
+            job=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareUnrestrictedJob(player,identity);
+            restoreJobOnResult(helper);
+        }catch(RuntimeException|Error failure){
+            try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+            throw failure;
+        }
+    }
+
+    private void restoreJobOnResult(GameTestHelper helper){
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
+            @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test){}
+            @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){close();}
+            @Override public void testFailed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){close();}
+            @Override public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo oldTest,net.minecraft.gametest.framework.GameTestInfo newTest,net.minecraft.gametest.framework.GameTestRunner runner){close();}
+        });
+    }
+
+    /** Close only this disposable fixture's scoped native job before another unique owner is tested. */
+    void releaseJob(){
+        var owned=job;job=null;
+        if(owned!=null)owned.close();
+    }
+
     /** Public vanilla login lifecycle supplies the observer required by native presence management. */
     void observeNativePresences(){
         if(observing)return;
@@ -148,8 +244,9 @@ public final class TestHunters implements AutoCloseable {
 
     @Override
     public void close() {
-        if(observing){player.server.getPlayerList().remove(player);observing=false;}
-        player.discard();
-        channel.finishAndReleaseAll();
+        if(closed)return;closed=true;
+        PvpBatchFixture.cleanupAll(this::releaseJob,
+                ()->{if(observing){player.server.getPlayerList().remove(player);observing=false;}},
+                player::discard,channel::finishAndReleaseAll);
     }
 }

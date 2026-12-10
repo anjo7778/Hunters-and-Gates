@@ -45,12 +45,22 @@ public final class PowerAbilities {
     }
 
     private static void add(Definition definition) {
+        var owningClass=com.huntersandgates.classes.HunterRole.forSkill(definition.id())
+                .map(role->ResourceLocation.parse(role.nativeId()))
+                // Retain registered legacy names so SLR can remove old learned
+                // entries safely. This owner is never registered as a class or
+                // offered by the native evaluator; class menus cannot offer it.
+                .orElseGet(()->ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"retired_power_family"));
+        // Advanced techniques are gated by the exact earned native Vessel at execution.
+        // A player can retain any native base class after Job Change.
+        if(com.huntersandgates.classes.HunterAdvancements.isAdvancementSkill(definition.id())
+                &&com.huntersandgates.classes.HunterRole.forSkill(definition.id()).isEmpty())owningClass=null;
         HunterAbility ability = HunterAbility.instant(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, definition.id()),
-                definition.name(), definition.summary(), definition.detail(), definition.color(), definition.cost(), definition.cooldown(), null);
+                definition.name(), definition.summary(), definition.detail(), definition.color(), definition.cost(), definition.cooldown(), owningClass);
         HunterAbilityRegistry.register(ability, context -> NativeCastCommits.execute(context,
                 com.huntersandgates.platform.PowerCatalog.get().abilities().get(definition.id()), () -> {
-            if (!PowerCombat.eligible(context.player(), definition.family())) {
-                noEffect(context, "This ability requires your assigned awakened power family.");
+            if (!PowerCombat.eligible(context.player(), definition.family()) || !PowerCombat.canUseAbility(context.player(), definition.id())) {
+                noEffect(context, "This ability is not available to your native hunter class.");
                 return;
             }
             String actionLock=NativeActionCastGate.reason(context.player());

@@ -21,7 +21,8 @@ public final class SansQualification {
     private SansQualification() {}
     private static boolean owner(ServerPlayer p) {
         return p != null && p.getServer() != null && p.getServer().isSameThread()
-                && p.isAlive() && !p.isRemoved() && !p.isSpectator() && PowerCombat.eligible(p,PowerFamily.SANS);
+                && p.isAlive() && !p.isRemoved() && !p.isSpectator()
+                &&com.huntersandgates.classes.HunterClassAccess.role(p).isPresent();
     }
     public static int effectiveLevel(ServerPlayer player, int originalLevel) {
         return SansProgressionLevels.effective(originalLevel, player == null ? 0
@@ -99,13 +100,13 @@ public final class SansQualification {
         return List.copyOf(warnings);
     }
     public static String lockReason(ServerPlayer player, Trial trial) {
-        if (!owner(player)) return "An awakened Sans owner is required.";
+        if (!owner(player)) return "An awakened native hunter class is required.";
         return switch(trial) {
             case JOB_CHANGE -> JudgmentTrialStore.jobReady(player) ? "" : !nativeJobConfigurationWarning(player).isBlank()
                     ?nativeJobConfigurationWarning(player):"Earn native Job Change eligibility, pending selection and required advancement points with a vacant job.";
             case TRANSCENDENCE -> mayEnterTranscendent(player) ? "" : !transcendentConfigurationWarnings(player).isEmpty()
                     ?String.join(" ",transcendentConfigurationWarnings(player))
-                    :"Requires effective level " + effectiveLevel(player,100) + ", existing Transcendent mastery and all six Master certificates; no job required.";
+                    :"Requires effective level " + effectiveLevel(player,100) + ", existing class advancement research at Transcendent and all six Master certificates.";
             case AUTHORITY -> "Native Sans fragment and Authority attunement integration is unavailable; no substitute entitlement is granted.";
             case ASCENSION -> "Native God-class ascension integration is unavailable; display rank alone cannot authorize it.";
         };

@@ -84,7 +84,7 @@ final class PhoneSafetyService {
         if(hunter!=null)evidence.add(hunter);
         var medical=medicalEvidence(player,authorize);
         if(medical!=null)evidence.add(medical);
-        if(authorize){
+        if(authorize && !com.huntersandgates.release.Alpha1Profile.enabled()){
             var treatment=sceneEvidence(player);
             if(treatment!=null)evidence.add(treatment);
             var assist=stretcherEvidence(player);
@@ -333,6 +333,14 @@ final class PhoneSafetyService {
     }
     static PhoneNetwork.SafetyReply act(ServerPlayer player,PhoneNetwork.SafetyRequest request){
         CountryServer.requireThread(player.server);
+        if (com.huntersandgates.release.Alpha1Profile.enabled() && switch (request.action()) {
+            case REQUEST_AMBULANCE, DISPATCH_AMBULANCE, ASSIST_BOARDING, RECOVER -> true;
+            default -> false;
+        }) {
+            invalidate(player);
+            return new PhoneNetwork.SafetyReply(request.token(), PhoneSafety.unavailable(
+                    "Visit a settlement clinic on foot. Physical transport is unavailable in Alpha 1."));
+        }
         var lease=LEASES.get(player);
         if(lease==null||!lease.token().equals(request.token()))
             return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Safety quote expired or already used. Reopen the phone."));

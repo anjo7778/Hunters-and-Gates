@@ -67,6 +67,7 @@ public final class PhoneScreen extends Screen {
             return;
         }
         for(var value:Tab.values()){
+            if (value == Tab.TRAVEL && com.huntersandgates.release.Alpha1Profile.enabled()) continue;
             int index=value.ordinal();
             navigation[index]=control(switch(value){
                 case NEWS->"News";case INBOX->"Inbox";case CONTACTS->"People";case RANKINGS->"Ranks";

@@ -325,7 +325,7 @@ public final class NativeMonsterIntelligenceGameTests {
         caster.player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 2, 1))));
         caster.player.setYRot(0); caster.player.setYHeadRot(0); caster.player.setXRot(0);
         level.addNewPlayer(caster.player);
-        PowerProfiles.assignForTest(caster.player, PowerFamily.SANS);
+        prepareEarnedSoulWarden(helper,caster);
         caster.state().MP = HunterMana.maximum(caster.player);
 
         var visible = stationary(helper, EntityType.ZOMBIE, new BlockPos(2, 2, 6));
@@ -505,7 +505,9 @@ public final class NativeMonsterIntelligenceGameTests {
         helper.assertTrue(level.addFreshEntity(arrow), "The actual owned native projectile enters ordinary ticking");
         helper.runAfterDelay(12, () -> {
             helper.assertTrue(observer.getHealth() < healthBefore && observer.getLastHurtByMob() == shooter,
-                    "Native projectile collision actually applies the attributed hit");
+                    "Native projectile collision actually applies the attributed hit; health="+healthBefore+"->"+observer.getHealth()
+                            +", observerTicks="+observer.tickCount+", observer="+observer.position()+", arrow="+arrow.position()+", motion="+arrow.getDeltaMovement()
+                            +", arrowTicks="+arrow.tickCount+", removed="+arrow.isRemoved()+", ticking="+level.isPositionEntityTicking(observer.blockPosition()));
             helper.assertTrue(!MonsterIntelligenceRuntime.canSee(observer, shooter),
                     "The shooter's actual native invisibility remains active through impact");
             long now = level.getServer().overworld().getGameTime();
@@ -534,7 +536,8 @@ public final class NativeMonsterIntelligenceGameTests {
         observer.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
         observer.startUsingItem(InteractionHand.OFF_HAND);
         helper.runAfterDelay(6, () -> {
-            helper.assertTrue(observer.isBlocking(), "The real native equipped shield has completed its activation delay");
+            helper.assertTrue(observer.isBlocking(), "The real native equipped shield has completed its activation delay; ticks="+observer.tickCount+", using="+observer.isUsingItem()
+                            +", remaining="+observer.getUseItemRemainingTicks()+", offhand="+observer.getOffhandItem()+", ticking="+helper.getLevel().isPositionEntityTicking(observer.blockPosition()));
             helper.assertTrue(observer.invulnerableTime <= 10 && MonsterIntelligenceRuntime.canSee(observer, attacker),
                     "The actual visible shield source reaches a defender ready for a new native impact; immunity="
                             + observer.invulnerableTime + " fire=" + observer.getRemainingFireTicks()
@@ -564,7 +567,7 @@ public final class NativeMonsterIntelligenceGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 80, batch = BATCH)
+    @GameTest(template = "empty", timeoutTicks = 80, batch = "monster_intelligence_earned_native_control")
     public static void monsterIntelligenceRespectsActualPaidControlAndNativeCooldown(GameTestHelper helper) {
         var level = helper.getLevel();
         var controller = TestHunters.awakened(helper);
@@ -579,21 +582,26 @@ public final class NativeMonsterIntelligenceGameTests {
         attacker.player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))));
         attacker.player.setNoGravity(true);
         level.addNewPlayer(controller.player); level.addNewPlayer(attacker.player);
-        PowerProfiles.assignForTest(controller.player, PowerFamily.fromId("telekinesis").orElseThrow());
-        PowerProfiles.assignForTest(attacker.player, PowerFamily.SANS);
+        controller.qualifyJobIdentity(helper,"shadow");
+        PowerProfiles.ensureAwakening(controller.player);
+        helper.assertTrue(com.huntersandgates.classes.HunterAdvancements.definition(controller.player)
+                        .filter(job->job.id().equals("shadow")).isPresent()&&!controller.player.hasData(PowerProfiles.FAMILY),
+                "Native cognition control fixture owns its actual earned Shadow job and claim without family selection");
+        prepareEarnedSoulWarden(helper,attacker);
         controller.state().MP = HunterMana.maximum(controller.player);
         attacker.state().MP = HunterMana.maximum(attacker.player);
 
         var observer = stationary(helper, EntityType.ZOMBIE, new BlockPos(2, 2, 6));
         observer.setNoAi(false); observer.setYRot(180); observer.setYHeadRot(180);
         observer.setTarget(controller.player);
-        double originalSpeed = observer.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        double originalBaseSpeed = observer.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue();
         double controlMana = controller.state().MP;
-        HunterAbilityRegistry.cast(controller.player, PowerAbilities.byId("telekinesis_1").name());
+        HunterAbilityRegistry.cast(controller.player, PowerAbilities.byId("darkness_1").name());
         helper.assertTrue(PowerOperations.movementControlled(observer)
                         && controller.state().MP < controlMana
-                        && AbilityCooldowns.isOnCooldown(controller.player, "huntersgates", "telekinesis_1"),
+                        && AbilityCooldowns.isOnCooldown(controller.player, "huntersgates", "darkness_1"),
                 "An actual learned paid control holds the native creature and owns its native cooldown");
+        double controlledSpeed=observer.getAttributeValue(Attributes.MOVEMENT_SPEED);
 
         Vec3 aim = observer.getEyePosition().subtract(attacker.player.getEyePosition()).normalize();
         attacker.player.setYRot((float) Math.toDegrees(Math.atan2(-aim.x, aim.z)));
@@ -608,11 +616,12 @@ public final class NativeMonsterIntelligenceGameTests {
                             && decision.reason().equals("native_action_committed"),
                     "Ordinary native decisions defer to the actual movement owner while held; decision=" + decision);
             double beforeRetry = controller.state().MP;
-            HunterAbilityRegistry.cast(controller.player, PowerAbilities.byId("telekinesis_1").name());
+            HunterAbilityRegistry.cast(controller.player, PowerAbilities.byId("darkness_1").name());
             helper.assertTrue(controller.state().MP == beforeRetry
-                            && AbilityCooldowns.isOnCooldown(controller.player, "huntersgates", "telekinesis_1")
-                            && observer.getAttributeValue(Attributes.MOVEMENT_SPEED) == originalSpeed,
-                    "Cognition preserves native cooldown rejection, paid resources and creature speed");
+                            && AbilityCooldowns.isOnCooldown(controller.player, "huntersgates", "darkness_1")
+                            && observer.getAttributeValue(Attributes.MOVEMENT_SPEED) == controlledSpeed
+                            && observer.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue() == originalBaseSpeed,
+                    "Cognition preserves the legitimate native class control modifier, original base speed, cooldown and paid resources");
             helper.succeed();
         });
     }
@@ -748,7 +757,10 @@ public final class NativeMonsterIntelligenceGameTests {
                 .removeRegionTicket(FIXTURE_TICKET, chunk, 2, ticketOwner, true)));
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(
                         MonsterTerrain.loadedArea(level, center, 48), "The disposable movement arena is actually loaded"))
-                .thenExecute(() -> startNavigationFixture(helper, center));
+                .thenExecute(() -> {
+                    try{startNavigationFixture(helper,center);}
+                    catch(RuntimeException|AssertionError failure){helper.testInfo.fail(failure);}
+                });
     }
 
     private static void startNavigationFixture(GameTestHelper helper, BlockPos center) {
@@ -764,7 +776,7 @@ public final class NativeMonsterIntelligenceGameTests {
         caster.player.setPos(Vec3.atBottomCenterOf(center));
         caster.player.setNoGravity(true);
         level.addNewPlayer(caster.player);
-        PowerProfiles.assignForTest(caster.player, PowerFamily.SANS);
+        prepareEarnedSoulWarden(helper,caster);
         caster.state().MP = HunterMana.maximum(caster.player);
 
         var observer = EntityType.CAVE_SPIDER.create(level);
@@ -1215,6 +1227,14 @@ public final class NativeMonsterIntelligenceGameTests {
                         (present ? Blocks.STONE : Blocks.AIR).defaultBlockState());
             }
         }
+    }
+
+    private static void prepareEarnedSoulWarden(GameTestHelper helper,TestHunters fixture){
+        fixture.qualifyJob(helper,com.huntersandgates.monarch.MonarchTechniques.JUDGMENT_MANIFESTATION);
+        PowerProfiles.ensureAwakening(fixture.player);
+        helper.assertTrue(com.huntersandgates.classes.HunterAdvancements.definition(fixture.player)
+                        .filter(job->job.id().equals("judgment")).isPresent()&&!fixture.player.hasData(PowerProfiles.FAMILY),
+                "Actual native job/claim owns the paid cognitive beam fixture, without a separate power-family grant");
     }
 
     private static void cleanup(GameTestHelper helper, Runnable action) {

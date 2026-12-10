@@ -27,8 +27,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.init.SololevelingModEntities;
 
-/** A controlled encounter; guard outcome, energy, release and resource costs use production paths. */
-public final class NativeKineticClientProbe {
+/** Actual Tank guard and paid Bulwark through original native AI; retired charge stays unavailable. */
+public final class NativeTankGuardClientProbe {
     private static final String DEFENSE_COOLDOWN = "slr_hunter_defense_cd";
     private static final long GUARD_FIXTURE_SEED = 4096L;
     private static UUID hunterId, presenceId, targetId;
@@ -42,19 +42,19 @@ public final class NativeKineticClientProbe {
     private static volatile UUID observedEffectId;
     private static volatile Map<String, Object> evidence = Map.of();
 
-    private NativeKineticClientProbe() {}
+    private NativeTankGuardClientProbe() {}
     public static boolean isFixturePresence(net.minecraft.world.entity.Entity entity){
         return hunterId!=null&&entity.getPersistentData().getString(HunterPresenceManager.TAG_PROFILE_ID).equals(hunterId.toString());
     }
 
     /** Setup holds native support skills; it never deals damage or grants charge/resources. */
     public static void prepare(ServerPlayer player) {
-        require(player.server.isSameThread() && hunterId == null, "Kinetic probe requires a fresh server-thread fixture");
-        require(NativeSocietyClientProbe.ready(player), "Native society initialization must finish before Kinetic proof");
+        require(player.server.isSameThread() && hunterId == null, "Tank probe requires a fresh server-thread fixture");
+        require(NativeSocietyClientProbe.ready(player), "Native society initialization must finish before Tank proof");
         var data = HunterSocietySavedData.get(player.server.overworld());
         var profile = new SocietyHunterProfile(UUID.randomUUID(), null,
-                "HG CLIENT TEST ONLY - native kinetic fixture", "E", "Tanker");
-        profile.level = 1; // Kinetic is a Beginner ability; this does not grant earned progress.
+                "HG CLIENT TEST ONLY - native Tank fixture", "E", "Tanker");
+        profile.level=1; // Actual ordinary native Tank class, without an independent family/job.
         profile.potential = 50;
         profile.awakeningPower = 100;
         profile.powerCeiling = 200;
@@ -68,7 +68,7 @@ public final class NativeKineticClientProbe {
         profile.presenceLastSeenTick = player.serverLevel().getGameTime();
 
         HunterEntity hunter = (HunterEntity) SololevelingModEntities.HUNTER.get().create(player.serverLevel());
-        require(hunter != null, "Native Kinetic presence could not be created");
+        require(hunter != null, "Native Tank presence could not be created");
         hunter.setPos(profile.presenceX, profile.presenceY, profile.presenceZ);
         hunter.setYRot(0);
         hunter.setNoAi(true); // Enabled only after the client arms the wave capture.
@@ -76,13 +76,19 @@ public final class NativeKineticClientProbe {
         hunter.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
         profile.presenceEntityId = hunter.getUUID();
         HunterPresenceManager.syncIdentity(profile, hunter, player.serverLevel().getGameTime());
-        hunter.getPersistentData().putString("huntersgates_family_v1", "kinetic");
-        require(player.serverLevel().addFreshEntity(hunter), "Native Kinetic presence could not join");
+        require(player.serverLevel().addFreshEntity(hunter), "Native Tank presence could not join");
         NativePowerStorage.ensure(hunter);
-        require(NativePowerStorage.state(hunter).orElseThrow().familyId().equals("kinetic"),
-                "Kinetic fixture must resolve its native character's stable family");
+        require(NativePowerStorage.state(hunter).orElseThrow().familyId().equals("barriers"),
+                "Tank fixture must resolve its native character's stable family");
         require(PowerCombat.kineticEnergy(hunter) == 0 && hunter.getPersistentData().getInt(DEFENSE_COOLDOWN) == 0,
-                "Fresh Kinetic fixture already had guard energy or a defense cooldown");
+                "Fresh Tank fixture already had guard energy or a defense cooldown");
+        var powers=NativePowerStorage.state(hunter).orElseThrow();
+        var held=new LinkedHashMap<String,Long>();
+        for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(hunter))
+            if(!ability.id().equals("barriers_2"))held.put(ability.id(),player.server.overworld().getGameTime()+72_000);
+        NativePowerStorage.setState(hunter,new NativePowerState(powers.hunterId(),powers.familyId(),0,held,powers.earnedMastery(),powers.portfolio()));
+        require(!hunter.getPersistentData().contains("huntersgates_family_v1")&&powers.portfolio().families().isEmpty(),
+                "Fresh ordinary Tank creates no independent family or progression");
         // The squad probe separately proves emergency native support priority.
         // Hold those class skills once, before combat, so this guard demonstration
         // reaches an offensive/unused native slot without changing its defense timer.
@@ -96,14 +102,14 @@ public final class NativeKineticClientProbe {
         }
 
         Husk target = EntityType.HUSK.create(player.serverLevel());
-        require(target != null, "Native Kinetic hostile target could not be created");
+        require(target != null, "Native Tank hostile target could not be created");
         target.setPos(profile.presenceX, profile.presenceY, profile.presenceZ + 4);
         target.setNoAi(true);
         target.setNoGravity(true);
         target.setPersistenceRequired();
         target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);
         target.setHealth(200);
-        require(player.serverLevel().addFreshEntity(target), "Native Kinetic target could not join");
+        require(player.serverLevel().addFreshEntity(target), "Native Tank target could not join");
         hunterId = profile.hunterId;
         presenceId = hunter.getUUID();
         targetId = target.getUUID();
@@ -141,17 +147,27 @@ public final class NativeKineticClientProbe {
         float blocked = observed[0].getAmount();
         double energy = PowerCombat.kineticEnergy(hunter);
         require(Float.isFinite(blocked) && blocked > 0 && hunter.getHealth() == healthBefore
-                        && Math.abs(energy - Math.min(40, blocked * .5)) < .0001,
-                "Native block did not credit exactly its real blocked damage once");
+                        &&energy==0,
+                "Actual native Tank block must prevent health damage while retired charge remains zero");
         require(hunter.getPersistentData().getInt(DEFENSE_COOLDOWN) > 0,
                 "Native block did not set its own defensive cooldown");
         require(profile(player).combatFatigue == fatigueBefore && profile(player).combatSkillsUsed == skillsBefore,
                 "Fixture unexpectedly changed native combat resources before automatic release");
+        var before=NativePowerStorage.state(hunter).orElseThrow();
+        float targetHealth=target.getHealth();int effects=PowerRuntime.activeCount(hunter);
+        require(!com.huntersandgates.platform.PowerEngine.castNpc(hunter,
+                        com.huntersandgates.platform.PowerCatalog.get().abilities().get("barriers_2"))
+                        &&before.equals(NativePowerStorage.state(hunter).orElseThrow())&&target.getHealth()==targetHealth
+                        &&PowerRuntime.activeCount(hunter)==effects&&PowerCombat.kineticEnergy(hunter)==0
+                        &&profile(player).combatFatigue==fatigueBefore&&profile(player).combatSkillsUsed==skillsBefore,
+                "A legitimate native guard cannot authorize the retired Kinetic definition, spend fatigue/cooldown or create an effect");
         // Block knockback must not move this controlled opponent out of release
         // range before the ordinary combat decision. Its health/resources stay intact.
         target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
         var record = new LinkedHashMap<String, Object>();
-        record.put("family", "kinetic"); record.put("ability", "kinetic_release");
+        record.put("family","barriers");record.put("ability","barriers_2");record.put("native_class","sololeveling:tanker");
+        record.put("native_job",com.huntersandgates.classes.HunterAdvancements.definition(hunter).map(job->job.id()).orElse(""));
+        record.put("no_family_assignment",true);record.put("retired_guard_denied",true);
         record.put("guard_source", "slr_hunter_ai_block");
         record.put("actual_damage_event", true); record.put("guard_event_canceled", true);
         record.put("fixture_rng_seed", GUARD_FIXTURE_SEED);
@@ -165,33 +181,33 @@ public final class NativeKineticClientProbe {
     }
 
     /** Read the completed ordinary AI cast; never calls the engine or resets a resource. */
-    public static boolean observeRelease(ServerPlayer player) {
+    public static boolean observeBulwark(ServerPlayer player) {
         HunterEntity hunter = hunter(player);
         var state = NativePowerStorage.state(hunter).orElseThrow();
         long now = player.server.overworld().getGameTime();
-        if (state.ready("kinetic_release", now)) return false;
+        if (state.ready("barriers_2",now)) return false;
         var waves = player.serverLevel().getEntitiesOfClass(PowerEffectEntity.class, hunter.getBoundingBox().inflate(12),
-                effect -> effect.ownedBy(hunter) && effect.style() == PowerEffectEntity.WAVE
-                        && "kinetic_release".equals(effect.abilityId()));
-        require(waves.size() == 1, "Native Kinetic cast must create exactly one owned wave");
+                effect -> effect.ownedBy(hunter) && effect.style()==PowerEffectEntity.DOME
+                        && "barriers_2".equals(effect.abilityId()));
+        require(waves.size() == 1, "Native Tank cast must create exactly one owned protective dome");
         var wave = waves.getFirst();
-        require(wave.age() < wave.lifetime(), "Native Kinetic wave was already expired when its cast was observed");
+        require(wave.age() < wave.lifetime(), "Native Tank dome expired before its paid cast was observed");
         var profile = profile(player);
         double energy = PowerCombat.kineticEnergy(hunter);
         require(energy == 0 && target(player).getHealth() < targetHealthBefore,
-                "Native Kinetic release did not spend its earned charge and damage the hostile target");
+                "Actual native Tank Bulwark must damage its hostile target while retired charge remains zero");
         require(profile.combatFatigue > fatigueBefore && profile.combatSkillsUsed == skillsBefore + 1
-                        && hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL).equals("huntersgates:kinetic_release")
-                        && state.globalReadyAt() > now && state.readyAt().getOrDefault("kinetic_release", 0L) > now,
-                "Normal NPC release did not commit native fatigue, one skill use and both cooldowns");
+                        && hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL).equals("huntersgates:barriers_2")
+                        && state.globalReadyAt() > now && state.readyAt().getOrDefault("barriers_2",0L) > now,
+                "Normal native Tank Bulwark must commit fatigue, exactly one skill use and both original cooldowns");
         observedEffectId = wave.getUUID();
         var record = new LinkedHashMap<>(evidence);
         record.put("normal_native_tick", true); record.put("effect_uuid", observedEffectId.toString());
-        record.put("cast_game_tick", now); record.put("energy_after_release", energy);
+        record.put("cast_game_tick", now); record.put("retired_energy_after_cast",energy);
         record.put("native_fatigue_before", fatigueBefore); record.put("native_fatigue_after", profile.combatFatigue);
         record.put("native_skill_uses", profile.combatSkillsUsed - skillsBefore);
         record.put("target_health_before", targetHealthBefore); record.put("target_health_after", target(player).getHealth());
-        record.put("ability_ready_at", state.readyAt().get("kinetic_release"));
+        record.put("ability_ready_at", state.readyAt().get("barriers_2"));
         record.put("global_ready_at", state.globalReadyAt());
         evidence = Map.copyOf(record);
         return true;
@@ -199,7 +215,7 @@ public final class NativeKineticClientProbe {
 
     /** Capture must finish before retirement makes transient effects ineligible. */
     public static void beforeSave(ServerPlayer player) {
-        require(observedEffectId != null && !evidence.isEmpty(), "Kinetic proof did not observe a native release");
+        require(observedEffectId != null && !evidence.isEmpty(), "Tank proof did not observe an actual paid class Bulwark");
         var hunter = hunter(player);
         var profile = profile(player);
         savedPowers = NativePowerStorage.state(hunter).orElseThrow();
@@ -210,7 +226,7 @@ public final class NativeKineticClientProbe {
         profile.presenceEntityId = null;
         hunter.setTarget(null);
         PowerCombat.clear(hunter); PowerRuntime.clear(hunter);
-        require(PowerCombat.kineticEnergy(hunter) == 0, "Retired native Kinetic fixture retained transient charge");
+        require(PowerCombat.kineticEnergy(hunter) == 0, "Completed native Tank fixture retained retired charge");
         hunter.discard(); target(player).discard();
         var record = new LinkedHashMap<>(evidence);
         record.put("transient_charge_cleared", true);
@@ -222,15 +238,18 @@ public final class NativeKineticClientProbe {
         var restored = profile(player);
         require(restored != originalProfile && savedPowers != null
                         && restored.combatFatigue == savedFatigue && restored.combatSkillsUsed == savedSkills,
-                "Kinetic native profile or resource checkpoint did not survive actual save/rejoin");
+                "Tank native profile or resource checkpoint did not survive actual save/rejoin");
         HunterEntity replacement = (HunterEntity) SololevelingModEntities.HUNTER.get().create(player.serverLevel());
-        require(replacement != null && !replacement.getUUID().equals(presenceId), "Kinetic reconnect must use a fresh presence");
+        require(replacement != null && !replacement.getUUID().equals(presenceId), "Tank reconnect must use a fresh presence");
         HunterPresenceManager.syncIdentity(restored, replacement, player.serverLevel().getGameTime());
         require(savedPowers.equals(NativePowerStorage.state(replacement).orElseThrow())
-                        && savedPowers.familyId().equals("kinetic") && PowerCombat.kineticEnergy(replacement) == 0,
-                "Kinetic family/cooldown must persist while transient guard charge remains empty");
+                        && savedPowers.familyId().equals("barriers") && PowerCombat.kineticEnergy(replacement) == 0,
+                "Actual Tank class-derived cooldowns must persist while retired guard charge remains empty");
         PowerCombat.clear(replacement);
         replacement.discard();
+        require(savedPowers.portfolio().families().isEmpty()
+                        &&com.huntersandgates.classes.HunterClassAccess.role(replacement).filter(role->role==com.huntersandgates.classes.HunterRole.TANKER).isPresent(),
+                "Actual saved native Tank class/cooldowns survive replacement without independent progression");
         var record = new LinkedHashMap<>(evidence);
         record.put("save_rejoin_verified", true);
         evidence = Map.copyOf(record);
@@ -243,17 +262,17 @@ public final class NativeKineticClientProbe {
 
     private static SocietyHunterProfile profile(ServerPlayer player) {
         var profile = hunterId == null ? null : HunterSocietySavedData.get(player.server.overworld()).getHunterProfile(hunterId);
-        require(profile != null, "Native Kinetic profile is missing");
+        require(profile != null, "Native Tank profile is missing");
         return profile;
     }
     private static HunterEntity hunter(ServerPlayer player) {
         var entity = presenceId == null ? null : player.serverLevel().getEntity(presenceId);
-        require(entity instanceof HunterEntity, "Native Kinetic presence is missing");
+        require(entity instanceof HunterEntity, "Native Tank presence is missing");
         return (HunterEntity) entity;
     }
     private static Husk target(ServerPlayer player) {
         var entity = targetId == null ? null : player.serverLevel().getEntity(targetId);
-        require(entity instanceof Husk, "Native Kinetic hostile target is missing");
+        require(entity instanceof Husk, "Native Tank hostile target is missing");
         return (Husk) entity;
     }
     private static void require(boolean condition, String message) {

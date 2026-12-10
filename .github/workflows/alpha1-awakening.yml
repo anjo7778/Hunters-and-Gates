@@ -1,0 +1,59 @@
+name: Alpha 1 Awakening candidate
+
+on:
+  push:
+    branches: ['release/alpha1-awakening']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alpha1-awakening-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record exact candidate source
+        run: |
+          mkdir -p test-results/alpha1/build
+          git rev-parse HEAD > test-results/alpha1/build/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > test-results/alpha1/build/source-tree.txt
+          git status --porcelain --untracked-files=all > test-results/alpha1/build/source-status.txt
+      - name: Verify source and delivery regressions
+        run: python -m unittest discover -s tests -v
+      - name: Prepare authenticated compile dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify native resource contracts and asset permissions
+        run: |
+          python tools/audit_phase6_native_resources.py
+          python tools/verify_asset_library.py
+      - name: Build actual addon and run JVM unit tests
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :build
+      - name: Preserve candidate build and original results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha1-build-${{ github.sha }}
+          path: |
+            test-results/alpha1/
+            addon/build/libs/
+            addon/build/test-results/test/
+            addon/build/reports/tests/test/
+          if-no-files-found: error
+          retention-days: 30

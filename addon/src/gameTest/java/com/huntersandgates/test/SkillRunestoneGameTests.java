@@ -31,6 +31,7 @@ public final class SkillRunestoneGameTests{
         for(var family:all.stream().map(SkillRunestoneContent.Definition::family).distinct().toList()){
             try(var fixture=TestHunters.awakened(helper)){
                 var player=fixture.player;
+                prepareNativeClass(helper,player,family);
                 var variants=all.stream().filter(d->d.family()==family).toList();
                 var top=variants.getLast();
                 player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(top)));
@@ -68,6 +69,7 @@ public final class SkillRunestoneGameTests{
         try(var fixture=TestHunters.awakened(helper)){
             var player=fixture.player;
             var c=SkillRunestoneContent.find("technique_fleet_step_c").orElseThrow();
+            prepareNativeClass(helper,player,c.family());
             var b=SkillRunestoneContent.find("technique_fleet_step_b").orElseThrow();
             for(var d:List.of(c,b)){
                 player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(d)));
@@ -103,15 +105,19 @@ public final class SkillRunestoneGameTests{
         for(var family:exceptional.stream().map(SkillRunestoneContent.Definition::family).distinct().toList()){
             try(var fixture=TestHunters.awakened(helper)){
                 var player=fixture.player;
+                prepareNativeClass(helper,player,family);
                 var variants=exceptional.stream().filter(d->d.family()==family).toList();
                 var omega=variants.getFirst();
                 var base=SkillRunestoneContent.find(omega.previous()).orElseThrow();
+                helper.assertTrue(SkillRunestoneContent.requiredRole(base.family()).isEmpty()
+                                ||SkillRunestoneContent.requiredRole(base.family()).equals(SkillRunestoneContent.requiredRole(family)),
+                        "Exceptional technique prerequisite must be learnable by its native class: "+omega.id());
                 player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(omega)));
                 helper.assertTrue(!SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,omega)
                     &&player.getMainHandItem().getCount()==1,"Missing ordinary prerequisite chain denies exceptional learning");
                 for(var d:SkillRunestoneContent.ordinary().stream().filter(d->d.family()==base.family()).toList()){
                     player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(d)));
-                    helper.assertTrue(SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,d),"Actual paid native prerequisite chain");
+                    helper.assertTrue(SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,d),"Actual paid native prerequisite chain: "+d.id());
                 }
                 for(var d:variants){
                     helper.assertTrue(HunterAbilityRegistry.isContributed(d.name())&&helper.getLevel().getRecipeManager()
@@ -124,5 +130,20 @@ public final class SkillRunestoneGameTests{
             }
         }
         helper.succeed();
+    }
+
+    /** Native class assignment is explicit disposable fixture setup; all rune learning/casts remain real and paid. */
+    private static void prepareNativeClass(GameTestHelper helper,net.minecraft.server.level.ServerPlayer player,
+            SkillRunestoneContent.Family family){
+        var role=SkillRunestoneContent.requiredRole(family);
+        if(role.isPresent()){
+            var nativeClass=net.solocraft.api.hunter.HunterClassRegistry.byId(
+                    ResourceLocation.parse(role.get().nativeId())).orElseThrow();
+            helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(player,nativeClass),
+                    "The actual native registry assigns the required class in fixture setup");
+        }
+        helper.assertTrue(!player.hasData(com.huntersandgates.power.PowerProfiles.FAMILY)
+                        &&!NativeHunterAccess.isSystemPlayer(player),
+                "Class setup creates neither independent family selection nor native System eligibility");
     }
 }

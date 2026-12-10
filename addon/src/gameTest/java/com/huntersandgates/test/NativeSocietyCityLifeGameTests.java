@@ -292,18 +292,23 @@ public final class NativeSocietyCityLifeGameTests {
     public static void laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
             fixture.buildArena();actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));fixture.level.addNewPlayer(actor.player);
-            com.huntersandgates.power.PowerProfiles.assignForTest(actor.player,com.huntersandgates.power.PowerFamily.SANS);
+            helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(actor.player,
+                    net.solocraft.api.hunter.HunterClassRegistry.COMBAT_MAGE),"Laboratory fixture uses the actual ordinary native Mage");
+            actor.state().Level=1;actor.state().prevLevel=1;
+            com.huntersandgates.power.PowerProfiles.ensureAwakening(actor.player);
+            helper.assertTrue(!actor.state().Player&&!actor.player.hasData(com.huntersandgates.power.PowerProfiles.FAMILY),
+                    "Ordinary Mage laboratory access neither grants the System nor assigns a superhero family");
             actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
             helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"The installed laboratory opens a real contained experiment workspace");
             fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
             helper.assertTrue(TrainingService.active(actor.player),"Native laboratory participants are retained while standing on the arena floor");
             double mana=actor.state().MP;
-            net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId("bone_barrage").name());
+            net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId("fire_1").name());
             var constructs=fixture.level.getEntitiesOfClass(com.huntersandgates.entity.PowerConstructEntity.class,fixture.training.usableBounds().inflate(16),e->e.ownedBy(actor.player));
-            helper.assertTrue(constructs.size()==3&&actor.state().MP<mana,"A laboratory experiment creates three actual native power constructs and pays the original SLR mana cost");
+            helper.assertTrue(constructs.size()==1&&actor.state().MP<mana,"A laboratory experiment creates its actual native class projectile and pays the original SLR mana cost");
             TrainingService.stop(actor.player,true,"Laboratory experiment complete");
             helper.assertTrue(constructs.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved)
-                    &&fixture.state.reports().stream().anyMatch(r->r.scenario()==CityLifeState.Equipment.LABORATORY&&r.reason().contains("bone_barrage")),
+                    &&fixture.state.reports().stream().anyMatch(r->r.scenario()==CityLifeState.Equipment.LABORATORY&&r.reason().contains("fire_1")),
                     "The shared power lifecycle removes experiment effects and records only the ability that actually executed");
         }helper.succeed();
     }
@@ -312,10 +317,15 @@ public final class NativeSocietyCityLifeGameTests {
     public static void laboratoryCannotRecordOrdinaryCastWhenActualNativePaymentFails(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
             fixture.buildArena();actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));fixture.level.addNewPlayer(actor.player);
-            com.huntersandgates.power.PowerProfiles.assignForTest(actor.player,com.huntersandgates.power.PowerFamily.SANS);
+            helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(actor.player,
+                    net.solocraft.api.hunter.HunterClassRegistry.COMBAT_MAGE),"Laboratory fixture uses the actual ordinary native Mage");
+            actor.state().Level=1;actor.state().prevLevel=1;
+            com.huntersandgates.power.PowerProfiles.ensureAwakening(actor.player);
+            helper.assertTrue(!actor.state().Player&&!actor.player.hasData(com.huntersandgates.power.PowerProfiles.FAMILY),
+                    "Ordinary Mage laboratory access neither grants the System nor assigns a superhero family");
             net.solocraft.util.CooldownManager.set(actor.player,"mana_refresh",12000);
             actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
-            String id="bone_barrage";
+            String id="fire_1";
             var sources=new ArrayList<com.huntersandgates.entity.PowerConstructEntity>();
             try{
                 helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"The ordinary native cast opens a real contained laboratory session");
@@ -396,7 +406,9 @@ public final class NativeSocietyCityLifeGameTests {
             var sources=fixture.level.getEntitiesOfClass(com.huntersandgates.families.sans.SansStanceController.class,fixture.training.usableBounds().inflate(16),e->e.ownedBy(actor.player));
             boolean cooldown=net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id);
             helper.assertTrue(joined[0]==1,"The actual native cast attempts exactly one counted stance admission");
-            if(drain)helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the external spend and leaves no stance or cast cooldown");
+            if(drain)helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the external spend and leaves no stance or cast cooldown; mana="+net.solocraft.api.HunterMana.current(actor.player)
+                    +", before="+before+", sources="+sources.stream().map(e->e.getUUID()+":removed="+e.isRemoved()+":pending="+e.pendingFunding()+":active="+e.fundedActive()).toList()
+                    +", cooldown="+net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id));
             else helper.assertTrue(sources.size()==1&&cooldown&&Math.abs(net.solocraft.api.HunterMana.current(actor.player)-(before-Math.ceil(net.solocraft.api.HunterMana.maximum(actor.player)*.1)))<.001,"One funded stance pays its exact native ten-percent price before cooldown and laboratory evidence");
             TrainingService.stop(actor.player,true,"Funded laboratory integration complete");
             var report=fixture.state.reports().stream().filter(r->r.actor().equals(actor.player.getUUID())&&r.scenario()==CityLifeState.Equipment.LABORATORY).findFirst().orElseThrow();

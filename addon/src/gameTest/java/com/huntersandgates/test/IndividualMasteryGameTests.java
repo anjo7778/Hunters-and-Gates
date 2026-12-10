@@ -9,18 +9,31 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class IndividualMasteryGameTests{
-    @GameTest(template="empty")public static void selfOwnedControlCommandsCannotAcquireOrTrainAPower(GameTestHelper h){
+    @GameTest(template="empty")public static void retiredFamilyControlCommandsCannotAcquireOrResumeArchivedProgress(GameTestHelper h){
         try(var fixture=TestHunters.awakened(h)){
-            var actor=fixture.player;com.huntersandgates.power.PowerProfiles.assignForTest(actor,com.huntersandgates.power.PowerFamily.SANS);
-            var before=PowerProgression.get(actor).orElseThrow();double level=fixture.state().Level,mana=net.solocraft.api.HunterMana.current(actor);boolean system=fixture.state().Player;
+            var actor=fixture.player;
+            var archived=PowerPortfolioNbt.write(PowerPortfolio.EMPTY.acquire("sans").configure("sans",
+                    AutomationControls.DEFAULT.toggle("offense",false).limits(12,4,50)));
+            actor.setData(com.huntersandgates.power.PowerProfiles.FAMILY,"1:sans");
+            actor.setData(com.huntersandgates.power.PowerProfiles.PROGRESSION,archived.copy());
+            com.huntersandgates.power.PowerProfiles.ensureAwakening(actor);
+            double level=fixture.state().Level,mana=net.solocraft.api.HunterMana.current(actor);boolean system=fixture.state().Player;
+            String skills=fixture.state().abilities;
             try{
-                int result=actor.server.getCommands().getDispatcher().execute("hunterpowers automation sans offense false",actor.createCommandSourceStack());
-                var after=PowerProgression.get(actor).orElseThrow();
-                h.assertTrue(result==1&&!after.controlsFor("sans").offense()&&after.families().equals(before.families())
-                        &&fixture.state().Level==level&&fixture.state().Player==system&&net.solocraft.api.HunterMana.current(actor)==mana,
-                        "An ordinary player's preference edit changes no skills, mastery, native level, System ownership or mana");
-                h.assertTrue(actor.server.getCommands().getDispatcher().execute("hunterpowers automation fire offense true",actor.createCommandSourceStack())==0
-                        &&!PowerProgression.get(actor).orElseThrow().owns("fire"),"A preference command cannot acquire an unowned family");
+                for(String family:List.of("sans","fire")){
+                    boolean rejected=false;
+                    try{actor.server.getCommands().getDispatcher().execute("hunterpowers automation "+family+" offense true",actor.createCommandSourceStack());}
+                    catch(com.mojang.brigadier.exceptions.CommandSyntaxException expected){rejected=true;}
+                    h.assertTrue(rejected,"The retired family control command cannot mutate a class hunter or acquire a family");
+                }
+                h.assertTrue(actor.server.getCommands().getDispatcher().execute("hunterclasses status",actor.createCommandSourceStack())==1,
+                        "Ordinary players still have read-only native class diagnostics");
+                h.assertTrue(PowerProgression.get(actor).isEmpty()
+                                &&archived.equals(actor.getData(com.huntersandgates.power.PowerProfiles.PROGRESSION))
+                                &&actor.getData(com.huntersandgates.power.PowerProfiles.FAMILY).equals("1:sans")
+                                &&fixture.state().Level==level&&fixture.state().Player==system
+                                &&net.solocraft.api.HunterMana.current(actor)==mana&&fixture.state().abilities.equals(skills),
+                        "Retired commands and class diagnostics preserve the archive, native learned list, level, System and mana");
             }catch(com.mojang.brigadier.exceptions.CommandSyntaxException failure){throw new IllegalStateException(failure);}
         }
         h.succeed();
@@ -38,8 +51,18 @@ public final class IndividualMasteryGameTests{
     @GameTest(template="empty")public static void nativeResourceWriterCannotEraseAnInitializedPortfolio(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
         try(var fixture=new ManagedFamilyFixture(h,com.huntersandgates.power.PowerFamily.LIGHTNING)){
+            var fresh=com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
+            h.assertTrue(fresh.portfolio().families().isEmpty()&&PowerProgression.get(fixture.hunter).isEmpty(),
+                    "An ordinary native class begins without independent family research");
+            // Explicit old-save fixture only: load an initialized historical
+            // record through its native profile storage boundary. This grants
+            // neither a class/job nor a live family entitlement.
+            var archived=PowerPortfolio.EMPTY.acquire(fresh.familyId());
+            archived=archived.progress(fresh.familyId(),FamilyProgress.BEGINNER.preserveLegacy(fresh.earnedMastery(),Set.of()));
+            com.huntersandgates.society.NativePowerStorage.setState(fixture.hunter,fresh.withPortfolio(archived));
             var old=com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
-            h.assertTrue(!old.portfolio().families().isEmpty(),"Managed fixture has initialized per-family progress");
+            h.assertTrue(!old.portfolio().families().isEmpty()&&PowerProgression.get(fixture.hunter).isEmpty(),
+                    "The initialized old record stays saved while the ordinary native class has no live family progression owner");
             boolean rejected=false;
             try{com.huntersandgates.society.NativePowerStorage.setState(fixture.hunter,
                     new com.huntersandgates.society.NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),old.earnedMastery()));}

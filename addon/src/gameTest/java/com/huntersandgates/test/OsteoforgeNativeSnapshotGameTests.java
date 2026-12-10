@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** A disposable fixture exercises ordinary native held-item changes, not Osteoforge grants or restoration. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OsteoforgeNativeSnapshotGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_osteoforgenativesnapshotgametests_f39605d543fc")
     public static void originalNativeHeldFormsExposeInitializedSkillsAndCodecSnapshots(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);
         var player=f.player;

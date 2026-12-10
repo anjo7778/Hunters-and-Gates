@@ -28,17 +28,31 @@ public final class NativeSocietyMonarchGameTests {
         carrier.hg$setPowers(NativePowerState.fresh(profile.hunterId, "darkness"));
         data.putHunterProfile(profile);
         try {
-            PowerPolicyServer.update(server, PowerPolicyServer.revision(server), original.withMonarchs(
-                    new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 1_000_000)));
+            var shadowOnly=com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture
+                    .restrictOtherAdvancements(original,"shadow").withMonarchs(
+                        new MonarchRules(MonarchRules.Mode.LIVING_WORLD,false,1_000_000));
+            var blocked=new java.util.LinkedHashMap<>(shadowOnly.families());
+            var rule=blocked.get("necromancy");
+            blocked.put("necromancy",new PowerPolicy.FamilyRule(PowerPolicy.Availability.PLAYER_EXCLUSIVE,
+                    rule.rarity(),rule.playerWeight(),rule.npcWeight(),false,false,rule.npcMastery()));
+            PowerPolicyServer.update(server,PowerPolicyServer.revision(server),new PowerPolicy(blocked,
+                    shadowOnly.playerPools(),shadowOnly.npcPools(),shadowOnly.npcMastery(),shadowOnly.playerStart(),shadowOnly.monarchs()));
             helper.assertTrue(!NativeSocietyMonarchAccess.observeCareer(server, profile) && carrier.hg$getMonarch() == null,
                     "Darkness support alone cannot relabel an ordinary Hunter as a Shadow candidate");
             var powers = carrier.hg$getPowers();
             carrier.hg$setPowers(new NativePowerState(powers.hunterId(), powers.familyId(), powers.globalReadyAt(), powers.readyAt(),
                     powers.earnedMastery(), powers.portfolio().acquire("necromancy")));
             PowerPolicyServer.observeExisting(server, com.huntersandgates.policy.PowerHolder.nativeHunter(profile.hunterId), "necromancy");
+            helper.assertTrue(!NativeSocietyMonarchAccess.observeCareer(server,profile)&&carrier.hg$getMonarch()==null,
+                    "An archived Necromancy holding cannot bypass current NPC advancement restrictions");
+            var allowed=new java.util.LinkedHashMap<>(blocked);
+            allowed.put("necromancy",new PowerPolicy.FamilyRule(PowerPolicy.Availability.SHARED,
+                    rule.rarity(),rule.playerWeight(),rule.npcWeight(),true,false,rule.npcMastery()));
+            PowerPolicyServer.update(server,PowerPolicyServer.revision(server),new PowerPolicy(allowed,
+                    shadowOnly.playerPools(),shadowOnly.npcPools(),shadowOnly.npcMastery(),shadowOnly.playerStart(),shadowOnly.monarchs()));
             helper.assertTrue(NativeSocietyMonarchAccess.observeCareer(server, profile)
                             && carrier.hg$getMonarch().monarchId().equals("shadow"),
-                    "The exact owned NPC Necromancy primary enables only candidacy, never native player Shadow storage");
+                    "Explicit native world opt-in enables class-based candidacy, never native player Shadow storage");
             var live = PowerPolicyServer.policy(server);
             var families = new java.util.LinkedHashMap<>(live.families());
             var primary = families.get("necromancy");
@@ -131,7 +145,8 @@ public final class NativeSocietyMonarchGameTests {
         data.putHunterProfile(profile);
         PowerPolicyServer.observeExisting(server, com.huntersandgates.policy.PowerHolder.nativeHunter(profile.hunterId), "ice");
         try {
-            PowerPolicyServer.update(server, PowerPolicyServer.revision(server), old.withMonarchs(
+            PowerPolicyServer.update(server, PowerPolicyServer.revision(server),
+                    com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture.restrictOtherAdvancements(old,"frost").withMonarchs(
                     new MonarchRules(MonarchRules.Mode.LIVING_WORLD, false, 1_000_000)));
             helper.assertTrue(NativeSocietyMonarchAccess.observeCareer(server, profile)
                             && carrier.hg$getMonarch().winsEarned() == 0,
@@ -164,10 +179,10 @@ public final class NativeSocietyMonarchGameTests {
             NativeSocietyMonarchAccess.observeCareer(server, profile);
             helper.assertTrue(carrier.hg$getMonarch().stage() == NativeMonarchState.Stage.TRIAL_COMPLETE
                             && NativeSocietyMonarchAccess.identity(server, profile).isEmpty(),
-                    "Settled independent career counters complete candidacy but cannot replace actual earned Master mastery");
+                    "Settled career counters complete candidacy but cannot replace native class mastery");
             var claim = MonarchNativeAccess.claimKey(MonarchRoster.byId("frost").orElseThrow()).orElseThrow();
             helper.assertTrue(!MonarchNativeAccess.holdsClaim(server, profile.hunterId, claim)
-                            && NativeSocietyMonarchAccess.status(server, profile).contains("Master mastery"),
+                            && NativeSocietyMonarchAccess.status(server, profile).contains("native class mastery"),
                     "The missing earned mastery is explained and does not fabricate native world ownership");
             var unchanged = carrier.hg$getMonarch();
             NativeSocietyMonarchAccess.observeCareer(server, profile);

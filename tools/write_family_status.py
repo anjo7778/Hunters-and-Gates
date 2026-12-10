@@ -27,17 +27,18 @@ def main():
     except (ValueError,TypeError):native_npc_only=set();native_scope=False
     try:client_npc_only=verify_npc_monarch_gallery(catalog,client)
     except (ValueError,TypeError):client_npc_only=set()
-    lines=['# All-family implementation status — 0.5 development','',
-        f"All 74 requested families retain their development kits ({len(catalog['abilities'])} registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.",'',
+    lines=['# Historical family-catalogue implementation status','',
+        'The current source uses [native hunter classes and earned jobs](HUNTER_CLASSES.md). Independent family draws and selection are retired. This table inventories retained definitions and historical complete-kit evidence; it is not the current playable class roster or class-conversion acceptance.','',
+        f"The retained catalogue has 74 family identifiers and {len(catalog['abilities'])} registered techniques. Existing IDs and saved native names remain for compatibility. Registration alone does not make a technique available to a native class or an unearned job.",'',
         'The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.','',
-        'Default random acquisition retains Sans, Lightning, Spirit Arsenal and Kinetic, subject to shared availability, rarity and ownership policy. The other 70 implemented kits default to zero random weights and can be explicitly selected or configured in world settings. Existing saved policy and assigned families are preserved.','',
-        '## Progression and boundaries','',
+        'The historical family system used separate awakening draws and world availability rules. Current ordinary skills follow the native class, and later jobs retain their actual native claims and qualification gates. Original family/progression records are retained as archival data.','',
+        '## Historical progression and boundaries','',
         '- Rarity changes awakening frequency only. Six-stage mastery is independently stored for each acquired family. Only 16 families are initially Authority-eligible; 58 historical Authority IDs are now Master signatures. Historical names remain for saved native loadouts. Legacy true Authority techniques retain native System/level-100 gates; new fragment/trial progression is not complete.',
         '- Managed Hunter Society techniques use native target AI, effective mastery, fatigue and global pacing. Unmanaged SLR hunters use native cooldowns and Beginner admission without player-capability mana. Mastery alone grants no NPC Authority. Planned rare NPC Partial Authority remains separate from the X human rank ceiling.',
         '- Copy/Theft borrow one reviewed starter technique temporarily; theft suppresses temporarily. They do not erase another hunter’s permanent skills or copy Authorities. Time, reality and other broad families have bounded combat interpretations, not arbitrary world rewrites.',
         '- Forms add reversible effects/scale and attached art while retaining the real player skeleton. Wings provide a visual mantle and slow falling where configured; powered flight is not claimed. Summons use reviewed native models with temporary ownership/cleanup.',
         '- Native team, party, pet, shadow, PvP and wall protections remain authoritative. Original SAO and MineColonies instances are outside this work.','',
-        '## Per-family evidence','',
+        '## Per-family legacy evidence','',
         '“Server” means the player kit and NPC starter kit were exercised with actual native gameplay outcomes. Explicit unavailable native qualifications are reported separately and require actual rejection without resource or cooldown changes. “Rendered” requires the complete client run, production-renderer callbacks and captured frames for every skill. It is not a human balance or camera-feel acceptance claim.','',
         '| Family | Registered ordinary techniques | Historical capstone classification | Server kit | Rendered kit | Full expansion |',
         '|---|---|---|---|---|---|']
@@ -58,7 +59,8 @@ def main():
         rendered_denied={a['id'] for a in kit}&client_denied
         if rendered_denied:render_label+=f'; {len(rendered_denied)} denial screens, no attack claim'
         lines.append('| '+f['name']+' | '+'; '.join(a['name'].removeprefix('Hunter ') for a in starters)+' | '+authority['id']+' — '+authority.get('tier','awakening')+' | '+server_label+' | '+render_label+' | Pending |')
-    lines+=['','## Remaining development after starter-kit verification','',
+    lines+=['','## Historical expansion backlog','',
+        'These entries record the earlier family roadmap. Current class requirements and validation boundaries are documented in HUNTER_CLASSES.md.','',
         '1. Review rendered captures and fix readability, clipping and transformation alignment before release.',
         '2. Promote the verified artifact, exercise hashed Studio synchronization and rollback, and preserve existing saved skills/settings.',
         '3. Expand each family beyond its starter kit in authored waves; balance counters, NPC decisions and teamwork against real encounters.',

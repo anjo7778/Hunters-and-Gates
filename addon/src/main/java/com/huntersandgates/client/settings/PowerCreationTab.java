@@ -13,10 +13,10 @@ public final class PowerCreationTab extends GridLayoutTab {
         super(Component.literal("Hunters & Gates"));
         var rows = layout.rowSpacing(8).createRowHelper(1);
         var font = Minecraft.getInstance().font;
-        rows.addChild(new StringWidget(Component.literal("Choose this world's power rules."), font));
+        rows.addChild(new StringWidget(Component.literal("Hunters awaken a native class and a separate rank."), font));
         rows.addChild(Button.builder(Component.literal(PowerSettingsClient.ENTRY_LABEL),
                 button -> PowerSettingsClient.openCreation(parent)).width(210).build());
-        rows.addChild(new StringWidget(Component.literal("Availability, awakening odds and NPC mastery"), font));
+        rows.addChild(new StringWidget(Component.literal("Tank, Fighter, Mage, Assassin, Ranger and Healer"), font));
         if (SocietyCreationClient.available())
             rows.addChild(Button.builder(Component.literal("Original society test settings"),
                     button -> SocietyCreationClient.open(parent)).width(210).build());

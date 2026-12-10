@@ -31,7 +31,7 @@ public final class SansNativePassiveGameTests {
         return f.player.serverLevel().getEntitiesOfClass(SansStanceController.class,f.player.getBoundingBox().inflate(5),s->s.ownedBy(f.player)&&!s.isRemoved()).stream()
                 .filter(s->s.sourceAbility().equals(id)).findFirst().orElseThrow();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansnativepassivegametests_37b24f6c9cf0")
     public static void sansNativeStancesPayUpkeepAndReplaceWithoutResourceReset(GameTestHelper h) {
         try(var f=prepare(h)) {
             try {
@@ -50,19 +50,21 @@ public final class SansNativePassiveGameTests {
             } finally {PowerCombat.clear(f.player);}
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansnativepassivegametests_272da78581ea")
     public static void sansNativeHealthRegenChangesOnlyOriginalFoodTick(GameTestHelper h) {
         try(var f=prepare(h)) {
             var player=f.player;player.setHealth(Math.min(10,player.getMaxHealth()/2));float before=player.getHealth();
             var food=new net.minecraft.world.food.FoodData();food.setFoodLevel(20);food.setSaturation(6);
             for(int i=0;i<10;i++)food.tick(player);
-            h.assertTrue(Math.abs(player.getHealth()-before-1.1f)<.001,"Original saturation regen receives exactly the learned10% modifier");
+            h.assertTrue(SansQualification.stage(player)==JudgmentTrialRules.Stage.SOUL_WARDEN,
+                    "The actual earned native Soul Warden, without a later certificate, owns this regeneration fixture");
+            h.assertTrue(Math.abs(player.getHealth()-before-1.2f)<.001,"Original saturation regen receives exactly its10% learned modifier plus the actual Soul Warden's10% stage modifier once");
             before=player.getHealth();player.heal(1);
             h.assertTrue(Math.abs(player.getHealth()-before-1)<.001,"An ordinary heal is not amplified as natural regeneration");
             PowerCombat.clear(player);
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansnativepassivegametests_65442cac562f")
     public static void sansLastBreathRequiresPermissionPaysNativeManaAndSharesOneClock(GameTestHelper h) {
         try(var f=prepare(h)) {
             var p=f.player;var enemy=FormationGameTests.enemy(h);

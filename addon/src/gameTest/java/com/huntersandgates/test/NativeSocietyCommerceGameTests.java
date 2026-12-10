@@ -1441,7 +1441,7 @@ public final class NativeSocietyCommerceGameTests {
     public static void npcMonarchCrownHealsOnlyActualLiveOwnedSummonLeases(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             var buyer=f.hunter("Crown summoner owner",1000,"Mage");
-            buyer.level=41;
+            buyer.level=100;
             var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)buyer;
             carrier.hg$setGrowth(com.huntersandgates.society.NativeGrowthState.enroll(buyer.hunterId,
                 com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,100,500,50,0,0,0,0));
@@ -1460,7 +1460,8 @@ public final class NativeSocietyCommerceGameTests {
                 ordinary.setHealth(1);var before=lot.stack.copy();
                 helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),
                     "No actual owned live summon means no crown activation");
-                var ability=com.huntersandgates.platform.PowerCatalog.get().abilities().get("necromancy_1");
+                NativeSocietyMonarchFixtures.qualifyWithExplicitNpcOptIn(helper,hunter,"evolution");
+                var ability=com.huntersandgates.platform.PowerCatalog.get().abilities().get("beast_summoning_1");
                 helper.assertTrue(ability!=null&&com.huntersandgates.platform.PowerEngine.execute(hunter,ability),
                     "Real native registered summon operator creates valid leases");
                 var summons=com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(hunter);
@@ -1476,7 +1477,7 @@ public final class NativeSocietyCommerceGameTests {
                 helper.assertTrue(com.huntersandgates.platform.PowerRuntime.activeCount(hunter)==count
                     &&com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(hunter).equals(summons)
                     &&buyer.xp==xp&&buyer.level==level,"No summon creation, progression or ownership alteration");
-            }finally{ordinary.discard();com.huntersandgates.platform.PowerRuntime.clear(hunter);}
+            }finally{ordinary.discard();com.huntersandgates.platform.PowerRuntime.clear(hunter);NativeSocietyMonarchFixtures.release(hunter);}
         }
         helper.succeed();
     }

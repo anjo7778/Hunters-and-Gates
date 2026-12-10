@@ -33,7 +33,9 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 /** Isolated room reachability: native prerequisites and earlier checkpoints are
  * explicit synthetic setup. Every objective of the room under test is earned
  * through actual registered casts, native health/guard, movement and server ticks.
- * No current-room witness, branch certificate, native job or finished trial is seeded. */
+ * No current-room witness or finished trial is seeded. Advanced rooms use the
+ * explicitly synthetic earlier earned native Soul Warden selection/claim; first
+ * Job Change rooms start with an unearned ordinary class and no job/claim. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class JudgmentRoomReachabilityGameTests {
     private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
@@ -69,6 +71,7 @@ public final class JudgmentRoomReachabilityGameTests {
         final GameTestHelper h;final int checkpoint;final FamilyTestFixture f;final boolean advanced;
         final JudgmentTrialProgress.Trial trial;
         long started,castAt=-1000,attackAt=-1000;boolean closed,observed;double mana;
+        double jobBefore;String vesselBefore;boolean systemBefore;
         int boneCast,bossRoot;boolean colossusCommanded;long woundedAt=-1000;
         String lastReport="before admission";
         FirstTrialArsenalObservation arsenalObservation;
@@ -96,10 +99,14 @@ public final class JudgmentRoomReachabilityGameTests {
         Room(GameTestHelper h,int checkpoint){this(h,checkpoint,false);}
         Room(GameTestHelper h,int checkpoint,boolean advanced){this.h=h;this.checkpoint=checkpoint;this.advanced=advanced;
             trial=advanced?JudgmentTrialProgress.Trial.TRANSCENDENCE:JudgmentTrialProgress.Trial.JOB_CHANGE;
-            f=FamilyTestFixture.formationArena(h,advanced?PowerMastery.TRANSCENDENT:PowerMastery.INTERMEDIATE);}
+            f=FamilyTestFixture.formationArena(h,advanced?PowerMastery.TRANSCENDENT:PowerMastery.BEGINNER);}
         int room(){return advanced?new int[]{0,6,4,3,7,8,5}[checkpoint]:checkpoint;}
         void start(){guard(()->{
-            var p=f.player;var state=f.state();state.Player=!advanced;state.Level=state.prevLevel=advanced?100:40;
+            var p=f.player;var state=f.state();state.Player=true;state.Level=state.prevLevel=advanced?100:40;
+            h.assertTrue(!p.hasData(PowerProfiles.FAMILY)
+                    &&(advanced?com.huntersandgates.classes.HunterAdvancements.definition(p).filter(job->job.id().equals("judgment")).isPresent()
+                        :net.solocraft.api.vessel.VesselRegistry.of(p).isEmpty()),
+                    "First Job Change entrant has no native job; later trial entrant retains its earlier genuine native class advancement");
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre.class,damageObserver);damageWatching=true;
             if(!advanced){state.jobtimer=JobChangeQuestManager.STATE_SELECTION;state.jobadvpoint=JobChangeQuestManager.requiredPoints(p);}
             state.Strength=100;state.Intelligence=100;
@@ -118,10 +125,11 @@ public final class JudgmentRoomReachabilityGameTests {
             if(advanced){
                 SansQualificationFixture.transcendentTrialPrerequisites(p);
                 h.assertTrue(SansQualification.mayEnterTranscendent(p)&&!SansQualification.newTranscendent(p),
-                        "Synthetic prior prerequisites authorize only trial entry, not its completion or any native job/System ownership");
+                        "Synthetic prior research authorizes trial entry only; actual earlier native job/claim remains owned and no trial completion is seeded");
             }
-            for(String id:List.of("bone_barrage","sans_bone_lance","sans_bone_spikes","shortcut","sans_soul_impact"))
-                NativeHunterAccess.learn(p,PowerCatalog.get().abilities().get(id).name());
+            jobBefore=state.JOB;vesselBefore=net.solocraft.api.vessel.VesselRegistry.of(p).map(v->v.id().toString()).orElse("");systemBefore=state.Player;
+            if(!advanced)h.assertTrue(JudgmentHall.trialSkills(p).isEmpty()&&!PowerCombat.canUseAbility(p,"sans_bone_lance"),
+                    "Prepared native selection eligibility cannot grant the arena-only training kit outside its real session");
             state.Mana=HunterMana.maximum(p);state.MP=state.Mana;mana=state.MP;
             net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
             if(checkpoint>0)p.setData(JudgmentStoreTestAccess.state().get(),new JudgmentTrialProgress(p.getUUID(),0,
@@ -161,11 +169,13 @@ public final class JudgmentRoomReachabilityGameTests {
                 boolean last=checkpoint==JudgmentTrialRules.chamberCount(trial)-1;
                 h.assertTrue(saved.certified(trial)==last,"Only the real final room can issue its unique trial certificate");
                 h.assertTrue(JudgmentTrialProgress.decode(p.getUUID(),saved.encode()).orElseThrow().equals(saved),"Actual earned room checkpoint survives strict save decoding");
-                h.assertTrue(f.state().JOB==0,"A completed room/trial never directly issues or replaces a native job");
+                h.assertTrue(f.state().JOB==jobBefore&&stateSystem()==systemBefore
+                        &&net.solocraft.api.vessel.VesselRegistry.of(p).map(v->v.id().toString()).orElse("").equals(vesselBefore),
+                        "The actual room/trial preserves exactly its original native job, Vessel and System ownership");
                 if(room()==5)h.assertTrue(phases.containsAll(Set.of(1,2,3)),"All three real boss phases must have been observed");
                 if(room()==2||room()==8||advanced&&room()==5)h.assertTrue(p.level().getGameTime()-started>=(room()==2?1800:room()==8?1200:2400),"Combat time cannot be fabricated or accelerated");
-                if(advanced)h.assertTrue(!stateSystem()&&SansQualification.newTranscendent(p)==last,
-                        "Only completing the actual independent final room qualifies new Transcendent, without a native job or System grant");
+                if(advanced)h.assertTrue(stateSystem()==systemBefore&&SansQualification.newTranscendent(p)==last,
+                        "Only completing the actual independent final room qualifies new Transcendent; earlier native job and System state remain unchanged");
                 JudgmentHallTestAccess.leave(p,false);
                 f.acknowledgeNativeTeleports();
                 h.assertTrue(JudgmentTrialStore.read(p).orElseThrow().equals(saved),"Leaving the real room preserves its earned checkpoint");
@@ -534,7 +544,7 @@ public final class JudgmentRoomReachabilityGameTests {
             }
             h.assertTrue(handled&&HunterMana.current(p)<before,
                     "Actual native paid room technique "+id+"; "+JudgmentHallTestAccess.status(p)
-                            +"; handled="+handled+", mana="+before+"->"+HunterMana.current(p)+"; admission="+admission);castAt=p.level().getGameTime();
+                            +"; handled="+handled+", mana="+before+"->"+HunterMana.current(p)+"; admission="+admission+"; formation="+com.huntersandgates.entity.PowerFormationEntity.lastRejection(p));castAt=p.level().getGameTime();
             if(room()==3&&id.equals("shortcut")){
                 spacePaidCasts++;
                 traceSpace("paid shortcut "+spacePaidCasts+" from "+beforePosition+" to "+p.position()

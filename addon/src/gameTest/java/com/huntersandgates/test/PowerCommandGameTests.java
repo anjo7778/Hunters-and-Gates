@@ -1,10 +1,8 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.HuntersGates;
-import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerAbilities;
-import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.ArrayList;
@@ -80,7 +78,7 @@ public final class PowerCommandGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void policyAssignmentUsesNativeSlotsAndPreservesNativeProgress(GameTestHelper helper) {
+    public static void classReconciliationUsesNativeSlotsAndPreservesNativeProgress(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
             var nativeClass = NativeHunterAccess.hunterClass(player);
@@ -89,17 +87,19 @@ public final class PowerCommandGameTests {
             fixture.state().Level = 27;
             fixture.state().Xp = 61;
             SkillSlotHelper.setSlot(fixture.state(), 1, "Existing native skill");
-            PowerProfiles.assignForTest(player, PowerFamily.SANS);
-            helper.assertTrue(PowerProfiles.family(player).orElseThrow() == PowerFamily.SANS,
-                    "Requested family must be saved");
+            PowerProfiles.ensureAwakening(player);
+            helper.assertTrue(!player.hasData(PowerProfiles.FAMILY)
+                            &&com.huntersandgates.classes.HunterClassAccess.role(player).orElseThrow()
+                                ==com.huntersandgates.classes.HunterRole.FIGHTER,
+                    "The native class supplies the kit without a separate saved family");
             helper.assertTrue("Existing native skill".equals(NativeHunterAccess.equipped(player, 1))
-                            && "Bone Barrage".equals(NativeHunterAccess.equipped(player, 2)),
+                            && PowerAbilities.byId("reinforcement_1").name().equals(NativeHunterAccess.equipped(player, 2)),
                     "Assignment must preserve existing choices and use the first free native slots");
             helper.assertTrue(NativeHunterAccess.hunterClass(player).equals(nativeClass)
                             && NativeHunterAccess.rank(player).equals(rank) && !NativeHunterAccess.isSystemPlayer(player)
                             && fixture.state().Level == 27 && fixture.state().Xp == 61
                             && NativeHunterAccess.mana(player) == mana,
-                    "Policy-validated family testing must not change native class, rank, System, XP, level or mana");
+                    "Class reconciliation must not change native class, rank, System, XP, level or mana");
         }
         helper.succeed();
     }
@@ -108,11 +108,11 @@ public final class PowerCommandGameTests {
     public static void statusExplainsNativeSlotsModesAndCooldowns(GameTestHelper helper) throws CommandSyntaxException {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
-            PowerProfiles.assignForTest(player, PowerFamily.SANS);
-            NativeHunterAccess.equip(player, "Bone Barrage", 16);
+            PowerProfiles.ensureAwakening(player);
+            NativeHunterAccess.equip(player, PowerAbilities.byId("reinforcement_1").name(), 16);
             SkillCycleButtonMessage.pressAction(player, 0, 0);
             UseSkillMessage.pressAction(player, 0, 0);
-            AbilityCooldowns.set(player, HuntersGates.ID, "bone_barrage", 60);
+            AbilityCooldowns.set(player, HuntersGates.ID, "reinforcement_1", 60);
             double mana = NativeHunterAccess.mana(player);
             var messages = new Messages();
             var source = player.createCommandSourceStack().withPermission(0).withSource(messages);
@@ -120,11 +120,11 @@ public final class PowerCommandGameTests {
             helper.assertTrue(messages.contains("Awakened: Yes") && messages.contains("System unlocked: No")
                             && messages.contains("Native combat mode: On") && messages.contains("Skill page: 2"),
                     "Status must read native state after actual mode/page controls");
-            helper.assertTrue(messages.contains("bone_barrage") && messages.contains("Slots: 1, 16")
+            helper.assertTrue(messages.contains("reinforcement_1") && messages.contains("Slots: 1, 16")
                             && messages.contains("Cooldown: 3 s"),
                     "Status must report the player's actual native skill placement and cooldown");
             helper.assertTrue(!NativeHunterAccess.isSystemPlayer(player) && NativeHunterAccess.mana(player) == mana
-                            && AbilityCooldowns.remainingTicks(player, HuntersGates.ID, "bone_barrage") == 60,
+                            && AbilityCooldowns.remainingTicks(player, HuntersGates.ID, "reinforcement_1") == 60,
                     "Reading status must not unlock the System, refill mana or clear cooldowns");
         }
         helper.succeed();
@@ -137,7 +137,7 @@ public final class PowerCommandGameTests {
             for (int slot = 1; slot <= NativeHunterAccess.SKILL_SLOTS; slot++) {
                 SkillSlotHelper.setSlot(fixture.state(), slot, "Existing choice " + slot);
             }
-            PowerProfiles.assignForTest(player, PowerFamily.SANS);
+            PowerProfiles.ensureAwakening(player);
             var messages = new Messages();
             var source = player.createCommandSourceStack().withPermission(0).withSource(messages);
             run(source, "hunterpowers status");
@@ -151,6 +151,8 @@ public final class PowerCommandGameTests {
             helper.assertTrue(messages.contains("Unrecognized saved family (preserved)")
                             && "9:future_family".equals(player.getData(PowerProfiles.FAMILY)),
                     "Unknown saved data must be explained and left untouched");
+            NativeHunterAccess.learn(player,PowerAbilities.byId("bone_barrage").name());
+            fixture.state().MP=HunterMana.maximum(player);
             helper.assertTrue(run(source, "hunterpowers cast bone_barrage") == 0,
                     "An unknown saved family must remain unable to cast stale learned powers");
         }
@@ -158,45 +160,44 @@ public final class PowerCommandGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void diagnosticCastUsesNativeManaCooldownAndFamily(GameTestHelper helper) throws CommandSyntaxException {
+    public static void diagnosticClassCastUsesNativeManaCooldownAndClass(GameTestHelper helper) throws CommandSyntaxException {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
-            PowerProfiles.assignForTest(player, PowerFamily.SANS);
+            net.solocraft.api.hunter.HunterClassRegistry.assign(player,net.solocraft.api.hunter.HunterClassRegistry.SUPPORT_MAGE);
+            PowerProfiles.ensureAwakening(player);
+            player.setHealth(Math.max(1,player.getMaxHealth()/2));
+            float health=player.getHealth();
             var messages = new Messages();
             var source = player.createCommandSourceStack().withPermission(0).withSource(messages);
             fixture.state().MP = 0;
-            helper.assertTrue(run(source, "hunterpowers cast bone_barrage") == 0 && messages.contains("Not enough native mana"),
+            helper.assertTrue(run(source, "hunterclasses cast healing_1") == 0 && messages.contains("Not enough native mana"),
                     "A diagnostic cast must explain insufficient native mana");
-            helper.assertTrue(constructCount(fixture) == 0 && !AbilityCooldowns.isOnCooldown(player, HuntersGates.ID, "bone_barrage"),
+            helper.assertTrue(player.getHealth()==health && !AbilityCooldowns.isOnCooldown(player, HuntersGates.ID, "healing_1"),
                     "The insufficient-mana path must not execute or start a cooldown");
             fixture.state().MP = HunterMana.maximum(player);
             double before = NativeHunterAccess.mana(player);
-            int cost = HunterMana.cost(player, PowerAbilities.byId("bone_barrage").cost());
-            helper.assertTrue(run(source, "hunterpowers cast bone_barrage") == 1 && constructCount(fixture) == 3,
-                    "An eligible diagnostic cast must reach the real native execution and spawn its bones");
+            int cost = com.huntersandgates.power.NativeCastCommits.previewPlayerMana(player,
+                    com.huntersandgates.platform.PowerCatalog.get().abilities().get("healing_1"));
+            helper.assertTrue(run(source, "hunterclasses cast healing_1") == 1 && player.getHealth()>health
+                            &&AbilityCooldowns.isOnCooldown(player,HuntersGates.ID,"healing_1"),
+                    "An eligible diagnostic class cast reaches real native healing and commits its cooldown");
             helper.assertTrue(Math.abs(NativeHunterAccess.mana(player) - (before - cost)) < .0001,
                     "The command must charge native mana exactly once");
             messages.clear();
-            helper.assertTrue(run(source, "hunterpowers cast bone_barrage") == 0 && messages.contains("on cooldown"),
+            helper.assertTrue(run(source, "hunterclasses cast healing_1") == 0 && messages.contains("on cooldown"),
                     "Repeat commands must explain the native cooldown");
-            helper.assertTrue(constructCount(fixture) == 3 && Math.abs(NativeHunterAccess.mana(player) - (before - cost)) < .0001,
+            helper.assertTrue(Math.abs(NativeHunterAccess.mana(player) - (before - cost)) < .0001,
                     "A refused repeat must not add constructs or spend more mana");
-            PowerProfiles.assignForTest(player, PowerFamily.LIGHTNING);
             NativeHunterAccess.learn(player,PowerAbilities.byId("fire_1").name());
             messages.clear();
-            helper.assertTrue(run(source,"hunterpowers cast fire_1")==0&&messages.contains("Fire family"),
-                    "A stale native skill entry cannot supply a family absent from the acquired portfolio");
+            helper.assertTrue(run(source,"hunterclasses cast fire_1")==0&&messages.contains("native hunter class"),
+                    "A stale native learned entry cannot authorize another class's skill");
         }
         helper.succeed();
     }
 
     private static int run(CommandSourceStack source, String command) throws CommandSyntaxException {
         return source.getServer().getCommands().getDispatcher().execute(command, source);
-    }
-
-    private static int constructCount(TestHunters fixture) {
-        return fixture.player.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,
-                fixture.player.getBoundingBox().inflate(96), entity -> entity.ownedBy(fixture.player)).size();
     }
 
     private static final class Messages implements CommandSource {

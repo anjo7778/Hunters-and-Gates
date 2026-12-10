@@ -164,6 +164,11 @@ def catalog_hash_at(root: Path):
 
 
 def verify_gameplay(catalog, evidence, source, expected_catalog=None, *, with_npcs=True):
+    if catalog.get('character_system') is not None:
+        from hunter_class_contract import MODEL
+        if catalog['character_system'] != MODEL:
+            raise ValueError('Unknown character-system contract; original evidence must be preserved.')
+        return verify_class_gameplay(catalog,evidence,source,expected_catalog,with_npcs=with_npcs)
     families = {f["id"] for f in catalog["families"] if f["enabled"]}
     if evidence.get("schema") != 1 or evidence.get("source_commit") != source:
         raise ValueError("Family gameplay evidence must match the exact current source.")
@@ -203,3 +208,89 @@ def verify_gameplay(catalog, evidence, source, expected_catalog=None, *, with_np
         return {"status":"pass","families":len(families),"player_abilities":sum(len(v) for v in evidence["players"].values()),"player_native_qualification_denied":len(denied),"npc_only_capabilities":len(npc_only),"mode":"without_optional_society"}
     return {"status": "pass", "families": len(families), "player_abilities": sum(len(v) for v in evidence["players"].values()),
             "player_native_qualification_denied":len(denied),"npc_abilities": sum(len(v) for v in evidence["npcs"].values()), "npc_authority_denied": len(authority_families), "npc_only_capabilities":len(npc_only)}
+
+
+def verify_class_gameplay(catalog,evidence,source,expected_catalog=None,*,with_npcs=True):
+    """Current class contract: complete positive gameplay and explicit retired-skill denials.
+
+    The old catalogue remains the inventory. A retired technique cannot satisfy
+    a positive gameplay requirement, and an active class/job cannot be labelled
+    retired to avoid its original payment, physics or native qualification gates.
+    """
+    from hunter_class_contract import MODEL, CLASS_SKILLS, JOB_FAMILIES, JOB_VESSELS, inventory
+    import uuid
+    if type(evidence) is not dict or type(evidence.get('schema')) is not int or evidence.get('schema')!=2 \
+            or evidence.get('character_system')!=MODEL or evidence.get('source_commit')!=source:
+        raise ValueError('Class gameplay evidence must match the exact current source and character-system contract.')
+    if expected_catalog is not None and evidence.get('catalog_sha256')!=expected_catalog:
+        raise ValueError('Class gameplay evidence belongs to different kit definitions.')
+    active,retired=inventory(catalog)
+    families={f['id'] for f in catalog['families'] if f['enabled']}
+    abilities={a['id']:a for a in catalog['abilities'] if a['family'] in families}
+    verify_monarch_qualification_fixtures(catalog,evidence.get('player_monarch_qualification_fixtures',{}))
+    npc_only=verify_npc_only_capabilities(catalog,evidence.get('npc_only_capabilities',{}))
+    verify_lineage_fixtures(catalog,evidence.get('player_lineage_fixtures',{}))
+    verify_lineage_fixtures(catalog if with_npcs else {'abilities':[]},evidence.get('npc_lineage_fixtures',{}))
+    verify_material_fixtures(catalog,evidence.get('player_material_fixtures',{}))
+    verify_material_fixtures(catalog if with_npcs else {'abilities':[]},evidence.get('npc_material_fixtures',{}),npc=True)
+    verify_route_fixtures(catalog,evidence.get('player_route_fixtures',{}))
+    verify_route_fixtures(catalog if with_npcs else {'abilities':[]},evidence.get('npc_route_fixtures',{}))
+    denied=evidence.get('player_native_qualification_denied',{})
+    if type(denied) is not dict or any(key not in active or key not in NATIVE_ADMISSION_DENIALS
+            or reason!=NATIVE_ADMISSION_DENIALS[key] for key,reason in denied.items()):
+        raise ValueError('Native qualification denials must retain the exact reviewed unavailable gates.')
+    authority_families={f['id'] for f in catalog['families'] if f['enabled'] and f.get('authority_eligible',False)}
+    expected_authority=authority_families if with_npcs else set()
+    authority=evidence.get('npc_authority_denied')
+    if type(authority) is not list or len(authority)!=len(expected_authority) or set(authority)!=expected_authority:
+        raise ValueError('Every original NPC Authority denial remains mandatory in the class contract.')
+    admission=evidence.get('class_admission');negative=evidence.get('retired_class_denied')
+    if type(admission) is not dict or set(admission)!={'players','npcs'} or type(negative) is not dict or set(negative)!={'players','npcs'}:
+        raise ValueError('Both actor scopes must explicitly identify class admission and retired-skill denials.')
+    totals={}
+    for scope,enabled in (('players',True),('npcs',with_npcs)):
+        eligible=set(abilities) if scope=='players' else {key for key,a in abilities.items()
+            if a.get('tier','awakening')!='authority' and key not in PLAYER_ONLY_ADDITIONS}
+        positive=(set(active)&eligible)-(set(denied)|npc_only if scope=='players' else set()) if enabled else set()
+        rejected=retired&eligible if enabled else set()
+        cases=evidence.get(scope)
+        if type(cases) is not dict or set(cases)!=(families if enabled else set()):
+            raise ValueError('Every original catalogue family requires an explicit actor case: '+scope)
+        for family,values in cases.items():
+            expected={key for key in positive if abilities[key]['family']==family}
+            if type(values) is not list or len(values)!=len(expected) or set(values)!=expected:
+                raise ValueError('Incomplete native class/job gameplay coverage for '+scope+'/'+family)
+        proofs=admission[scope];failures=negative[scope]
+        if type(proofs) is not dict or set(proofs)!=positive or type(failures) is not dict or set(failures)!=rejected:
+            raise ValueError('Missing, extra or misclassified native class/job/retired evidence: '+scope)
+        for key,proof in proofs.items():
+            expected=active[key]
+            if type(proof) is not dict or set(proof)!={'kind','native_class','native_job','native_vessel','native_claim_confirmed','owner_uuid','progression_playthrough'}:
+                raise ValueError('Exact actual native actor qualification is required: '+key)
+            if any(type(proof[field]) is not str for field in ('kind','native_class','native_job','native_vessel','owner_uuid')) \
+                    or proof['kind']!=expected['kind'] or proof['native_class'] not in CLASS_SKILLS \
+                    or type(proof['native_claim_confirmed']) is not bool or proof['progression_playthrough'] is not False:
+                raise ValueError('Native class/job fixture boundaries cannot be replaced by a family grant: '+key)
+            try:owner=uuid.UUID(proof['owner_uuid'])
+            except (TypeError,ValueError,AttributeError) as error:raise ValueError('Missing actual native owner identity: '+key) from error
+            if str(owner)!=proof['owner_uuid'] or owner.int==0:raise ValueError('Invalid native owner identity: '+key)
+            if proof['native_job'] not in ('',*JOB_FAMILIES) or proof['native_claim_confirmed'] is not bool(proof['native_job']) \
+                    or proof['native_vessel']!=JOB_VESSELS.get(proof['native_job'],''):
+                raise ValueError('A native job requires its actual canonical claim: '+key)
+            if expected['kind']=='ordinary_class':
+                if proof['native_class']!=expected['native_class']:raise ValueError('Wrong native class for ordinary technique: '+key)
+            elif proof['native_job']!=expected['native_job'] or proof['native_claim_confirmed'] is not True:
+                raise ValueError('Wrong or unclaimed native job for advanced technique: '+key)
+        for key,proof in failures.items():
+            required={'registered_runtime_denied','resource_unchanged','cooldown_unchanged','native_state_unchanged','no_effects'}
+            if type(proof) is not dict or set(proof)!=required|{'native_class','native_job'} \
+                    or type(proof['native_class']) is not str or type(proof['native_job']) is not str \
+                    or proof['native_class'] not in CLASS_SKILLS or proof['native_job']!='' \
+                    or any(proof[field] is not True for field in required):
+                raise ValueError('Retired skills require actual rejection with no resource, cooldown, native-state or effect change: '+key)
+        totals[scope]=len(positive);totals[scope+'_retired_denied']=len(rejected)
+    return {'status':'pass','character_system':MODEL,'families':len(families),
+        'player_abilities':totals['players'],'npc_abilities':totals['npcs'],
+        'player_retired_denied':totals['players_retired_denied'],'npc_retired_denied':totals['npcs_retired_denied'],
+        'player_native_qualification_denied':len(denied),'npc_authority_denied':len(expected_authority),
+        'npc_only_capabilities':len(npc_only),'mode':'with_optional_society' if with_npcs else 'without_optional_society'}

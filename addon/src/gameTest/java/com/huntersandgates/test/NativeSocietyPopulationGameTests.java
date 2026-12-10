@@ -58,7 +58,7 @@ import net.solocraft.init.SololevelingModEntities;
 public final class NativeSocietyPopulationGameTests {
     private static final int LOADED = 48, HOSTILES = 24, OFFSCREEN = 1024;
     private static final int PREPARATION_TIMEOUT = 2000, WARMUP = 120, ACTIVE_TICKS = 1200;
-    private static final String[] FAMILIES = {"sans", "lightning", "spirit_arsenal", "kinetic"};
+    private static final String[] FAMILIES = {"fire", "healing", "reinforcement", "barriers"};
     private static final String[] ROLES = {"Mage", "Healer", "Fighter", "Tanker"};
     private static final Gson GSON = new Gson();
 
@@ -159,12 +159,11 @@ public final class NativeSocietyPopulationGameTests {
         }
         void beforeDamage(LivingIncomingDamageEvent event) {
             if (event.getEntity() instanceof HunterEntity hunter && presenceIds.contains(hunter.getUUID()))
-                beforeGuard.put(event, PowerCombat.kineticEnergy(hunter));
+                beforeGuard.put(event, (double)event.getAmount());
         }
         void afterDamage(LivingIncomingDamageEvent event) {
             var previous = beforeGuard.remove(event);
-            if (previous != null && event.isCanceled()
-                    && PowerCombat.kineticEnergy(event.getEntity()) > previous) nativeGuardCredits++;
+            if(previous!=null&&(event.isCanceled()||event.getAmount()<previous))nativeGuardCredits++;
         }
 
         void prepare() {
@@ -246,13 +245,13 @@ public final class NativeSocietyPopulationGameTests {
                 hunter.setNoAi(true);
                 profile.presenceEntityId = hunter.getUUID();
                 HunterPresenceManager.syncIdentity(profile, hunter, level.getGameTime());
-                hunter.getPersistentData().putString("huntersgates_family_v1", FAMILIES[i % 4]);
                 helper.assertTrue(level.addFreshEntity(hunter), "Native cohort presence joins its real loaded arena");
                 NativePowerStorage.ensure(hunter);
                 var state = NativePowerStorage.state(hunter).orElseThrow();
                 helper.assertTrue(state.familyId().equals(FAMILIES[i % 4])
+                                &&!hunter.getPersistentData().contains("huntersgates_family_v1")
                                 && PowerCombat.kineticEnergy(hunter) == 0 && profile.combatFatigue == 0,
-                        "Cohort starts with stable existing families, real fresh native fatigue and no fabricated guard energy");
+                        "Cohort starts with actual native class compatibility keys, no independent family tags, fresh native fatigue and zero retired guard energy");
                 previousCooldowns.put(hunter.getUUID(), state.readyAt());
             }
             int visible = level.getEntitiesOfClass(HunterEntity.class, arena,
@@ -369,7 +368,7 @@ public final class NativeSocietyPopulationGameTests {
                                 && Float.isFinite(hunter.getHealth()) && hunter.getHealth() > 0,
                         "Ordinary native actions and recovery retain finite bounded resources without fixture refills");
                 helper.assertTrue(PowerCombat.activeConstructs(hunter) <= 12 && PowerRuntime.activeCount(hunter) <= 4
-                                && PowerCombat.kineticEnergy(hunter) >= 0 && PowerCombat.kineticEnergy(hunter) <= 40,
+                                && PowerCombat.kineticEnergy(hunter) == 0,
                         "Per-character construct, runtime and earned guard energy bounds hold under sustained load");
                 var state = NativePowerStorage.state(hunter).orElseThrow();
                 var old = previousCooldowns.put(hunter.getUUID(), state.readyAt());
@@ -409,9 +408,9 @@ public final class NativeSocietyPopulationGameTests {
         void finish() {
             inspect();
             helper.assertTrue(activeNanos.size() >= ACTIVE_TICKS - 2 && nativeGuardCredits > 0,
-                    "The workload observes sustained real server ticks and naturally earned native Kinetic blocks");
+                    "The workload observes sustained real server ticks and actual canceled or reduced incoming native damage, without retired Kinetic energy");
             for (String family : FAMILIES) helper.assertTrue(customCasts.get(family) > 0,
-                    "Every supported family actually casts through ordinary native AI: " + family);
+                    "Every actual native class compatibility group casts through ordinary native AI: " + family);
             // Exercise the loaded-coordinate branch in the sustained arena that
             // already runs real native AI. A local bounded geometry covers this
             // deliberately remote fixture; it never replaces the world's geography.

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
-/** Completes the transferred Arsenal implementation's native progression receipt. */
+/** Original33useful-outcome research journey from an explicit historical empty checkpoint of a genuinely selected earlier Creation job. Native job acquisition and natural starting balance are not claimed. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ArsenalMasteryPlaythrough {
     @GameTest(template="formation_arena",batch="arsenal_mastery_playthrough",setupTicks=4,timeoutTicks=25000)
@@ -33,7 +33,9 @@ public final class ArsenalMasteryPlaythrough {
         void later(int delay,Runnable action){h.runAfterDelay(delay,()->{if(closed)return;try{action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}
         FamilyProgress progress(){return PowerProgression.get(fixture.player).orElseThrow().families().get("spirit_arsenal");}
         void start(){
-            fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("spirit_arsenal").orElseThrow());
+            fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);
+            fixture.qualifyNativeJob(h,com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+            fixture.loadEmptyArchivedJobResearch(h);
             castObservation=new ArsenalCastObservation(fixture.player);
             h.assertTrue(progress().equals(FamilyProgress.BEGINNER),"Arsenal begins without seeded stages, challenge witnesses or legacy grants");
             fixture.state().Intelligence=100;net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",1000000);

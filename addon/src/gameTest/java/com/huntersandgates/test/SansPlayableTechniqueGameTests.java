@@ -50,7 +50,7 @@ public final class SansPlayableTechniqueGameTests {
         h.assertTrue(list.size()==1,"Exactly one paid bone source");return list.getFirst();
     }
     private static void close(TestHunters f,LivingEntity... targets){PowerCombat.clear(f.player);for(var t:targets)t.discard();f.close();}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansplayabletechniquegametests_671c969df37b")
     public static void anchorReturnUsesOriginalPaidSourceAndCannotReplay(GameTestHelper h){
         try(var f=prepare(h)){
             var player=f.player;Vec3 anchor=player.position();var ability=PowerCatalog.get().abilities().get("sans_shortcut_anchor");
@@ -64,7 +64,7 @@ public final class SansPlayableTechniqueGameTests {
             PowerCombat.clear(player);
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansplayabletechniquegametests_cd89aa0a7b03")
     public static void pursuitTelegraphsThenApproachesAndNewCoverCancelsPaidMovement(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);try{
@@ -80,7 +80,7 @@ public final class SansPlayableTechniqueGameTests {
             }finally{target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansplayabletechniquegametests_3fcc97189f58")
     public static void exchangeMovesBothActorsOnlyAfterOneResistedCommit(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);try{
@@ -91,7 +91,7 @@ public final class SansPlayableTechniqueGameTests {
             }finally{target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansplayabletechniquegametests_1ec6cd573b18")
     public static void platformBuildsRealSupportAndSourceRevocationRemovesCollision(GameTestHelper h){
         var f=prepare(h);
         try{
@@ -109,7 +109,7 @@ public final class SansPlayableTechniqueGameTests {
             });
         }catch(RuntimeException|Error error){close(f);throw error;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sansplayabletechniquegametests_54a594445a8a")
     public static void cageAndFortressHaveBoundedNativeHealthAndBreakableExits(GameTestHelper h){
         var f=prepare(h);var target=FormationGameTests.enemy(h);
         try{
@@ -124,7 +124,7 @@ public final class SansPlayableTechniqueGameTests {
             close(f);h.succeed();
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sansplayabletechniquegametests_434af3dc534a")
     public static void drainUsesActualDamageAndNeverRefundsMoreThanHalfItsOwnPayment(GameTestHelper h){
         var f=prepare(h);var target=FormationGameTests.enemy(h);
         try{
@@ -140,7 +140,7 @@ public final class SansPlayableTechniqueGameTests {
             });
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansplayabletechniquegametests_108a6b16cc21")
     public static void levitationUsesFundedNativeFlightAndExitRecovery(GameTestHelper h){
         var f=prepare(h);
         try{
@@ -156,7 +156,7 @@ public final class SansPlayableTechniqueGameTests {
             });
         }catch(RuntimeException|Error error){close(f);throw error;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansplayabletechniquegametests_203c4a781a21")
     public static void marionetteUsesResistedClippedImpulseAndCannotRepeatInsideResponseWindow(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);try{
@@ -168,7 +168,7 @@ public final class SansPlayableTechniqueGameTests {
             }finally{target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansplayabletechniquegametests_79aa1adb6a65")
     public static void partialNativeResistanceReducesActualMarionetteDistance(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);try{

@@ -178,7 +178,7 @@ public final class RenderedCityTerrainAudit {
         });
         action(label + " open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
         action(label + " open native creation settings", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
-        waitFor(label + " creation settings ready", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
+        waitFor(label + " creation settings ready", () -> mc.screen instanceof com.huntersandgates.client.settings.HunterClassesScreen screen && screen.isCreationDraft());
         action(label + " open country creation editor", () -> clickWidget(CountryClient.ENTRY_LABEL));
         waitFor(label + " country creation editor ready", () -> mc.screen instanceof CountryScreen screen && screen.isCreationDraft());
         action(label + " set one large country and eight regional sites", () -> {

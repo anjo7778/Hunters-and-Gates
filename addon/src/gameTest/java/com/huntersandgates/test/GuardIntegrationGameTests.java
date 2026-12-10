@@ -27,70 +27,74 @@ public final class GuardIntegrationGameTests {
     private GuardIntegrationGameTests() {}
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void confirmedEpicGuardReachesRegisteredObserverAndDeduplicates(GameTestHelper helper) {
-        try (var fixture = TestHunters.awakened(helper)) {
-            var player = fixture.player;
-            PowerProfiles.assignForTest(player, PowerFamily.KINETIC);
-            ServerPlayerPatch patch = actualPatch(helper, fixture);
-            float health = player.getHealth();
-            var event = income(patch, AttackResult.ResultType.BLOCKED, true, 12);
-            var returned = EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(event, patch.getEventListener());
-            helper.assertTrue(returned == event && event.getEventContext().hasCalledBy("huntersgates:kinetic_guard"),
-                    "Common setup must install the actual global context-aware guard observer");
-            helper.assertTrue(PowerCombat.kineticEnergy(player) == 6,
-                    "A confirmed Epic Fight block must store half its damage through the registered hook");
-            helper.assertTrue(event.isCanceled() && event.getResult() == AttackResult.ResultType.BLOCKED
-                            && event.getDamage() == 12 && player.getHealth() == health,
-                    "Observation must preserve the native cancellation, result, damage and health");
-
-            var duplicate = income(patch, AttackResult.ResultType.BLOCKED, true, 12);
-            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(duplicate, patch.getEventListener());
-            var shield = new LivingShieldBlockEvent(player,
-                    new DamageContainer(player.damageSources().generic(), 12), true);
+    public static void confirmedEpicGuardPreservesNativeResultWithoutRevivingRetiredEnergy(GameTestHelper helper) {
+        for(var role:com.huntersandgates.classes.HunterRole.values())try(var fixture=TestHunters.awakened(helper)){
+            var player=fixture.player;
+            prepareClass(helper,player,role);
+            var nativeBefore=fixture.state().serializeNBT(player.registryAccess()).copy();
+            ServerPlayerPatch patch=actualPatch(helper,fixture);
+            float health=player.getHealth();
+            var event=income(patch,AttackResult.ResultType.BLOCKED,true,12);
+            var returned=EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(event,patch.getEventListener());
+            helper.assertTrue(returned==event&&event.getEventContext().hasCalledBy("huntersgates:kinetic_guard"),
+                    "The actual registered context-aware observer still sees the native resolved block");
+            helper.assertTrue(PowerCombat.kineticEnergy(player)==0,
+                    "A confirmed native block cannot revive the retired Kinetic power for "+role);
+            helper.assertTrue(event.isCanceled()&&event.getResult()==AttackResult.ResultType.BLOCKED
+                            &&event.getDamage()==12&&player.getHealth()==health,
+                    "Observation preserves native cancellation, result, damage and health");
+            var duplicate=income(patch,AttackResult.ResultType.BLOCKED,true,12);
+            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(duplicate,patch.getEventListener());
+            var shield=new LivingShieldBlockEvent(player,new DamageContainer(player.damageSources().generic(),12),true);
             NeoForge.EVENT_BUS.post(shield);
-            helper.assertTrue(shield.getBlocked() && !shield.isCanceled() && shield.getBlockedDamage() == 12,
-                    "The duplicate native shield notification must remain a blocked result");
-            helper.assertTrue(PowerCombat.kineticEnergy(player) == 6,
-                    "Repeated Epic Fight and vanilla notifications in the same tick cannot double-credit a guard");
+            helper.assertTrue(shield.getBlocked()&&!shield.isCanceled()&&shield.getBlockedDamage()==12,
+                    "Duplicate vanilla notification retains the original blocked result");
+            helper.assertTrue(PowerCombat.kineticEnergy(player)==0
+                            &&fixture.state().serializeNBT(player.registryAccess()).equals(nativeBefore)
+                            &&player.getData(PowerProfiles.FAMILY).equals("1:kinetic"),
+                    "Repeated guard notifications neither restore retired energy nor change native progress or archived data");
         }
         helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void unconfirmedEpicOutcomesAndForeignFamiliesCannotStoreEnergy(GameTestHelper helper) {
-        try (var fixture = TestHunters.awakened(helper)) {
-            var player = fixture.player;
-            PowerProfiles.assignForTest(player, PowerFamily.KINETIC);
-            ServerPlayerPatch patch = actualPatch(helper, fixture);
-            for (var result : AttackResult.ResultType.values()) {
-                for (boolean canceled : new boolean[]{false, true}) {
-                    if (result == AttackResult.ResultType.BLOCKED && canceled) continue;
-                    var event = income(patch, result, canceled, 12);
-                    EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(event, patch.getEventListener());
-                    helper.assertTrue(event.getEventContext().hasCalledBy("huntersgates:kinetic_guard"),
-                            "Negative cases must also pass through the installed observer");
-                    helper.assertTrue(PowerCombat.kineticEnergy(player) == 0,
-                            "Only a canceled BLOCKED outcome may store energy: " + result + ", canceled=" + canceled);
-                    helper.assertTrue(event.getResult() == result && event.isCanceled() == canceled && event.getDamage() == 12,
-                            "The observer must not convert another outcome into a guard");
-                }
+    public static void allEpicOutcomesAndArchivedFamiliesKeepRetiredGuardEnergyUnavailable(GameTestHelper helper){
+        for(var role:com.huntersandgates.classes.HunterRole.values())try(var fixture=TestHunters.awakened(helper)){
+            var player=fixture.player;prepareClass(helper,player,role);
+            ServerPlayerPatch patch=actualPatch(helper,fixture);
+            for(var result:AttackResult.ResultType.values())for(boolean canceled:new boolean[]{false,true}){
+                var event=income(patch,result,canceled,12);
+                EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(event,patch.getEventListener());
+                helper.assertTrue(event.getEventContext().hasCalledBy("huntersgates:kinetic_guard")
+                                &&PowerCombat.kineticEnergy(player)==0,
+                        "Every native outcome passes the installed observer without reviving retired power: "+role+" / "+result+" / "+canceled);
+                helper.assertTrue(event.getResult()==result&&event.isCanceled()==canceled&&event.getDamage()==12,
+                        "The observer cannot turn another native result into a guard");
             }
-            var zeroDamage = income(patch, AttackResult.ResultType.BLOCKED, true, 0);
-            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(zeroDamage, patch.getEventListener());
-            helper.assertTrue(PowerCombat.kineticEnergy(player) == 0, "A block with no blocked damage gives no energy");
-            PowerProfiles.assignForTest(player, PowerFamily.SANS);
-            var foreignFamily = income(patch, AttackResult.ResultType.BLOCKED, true, 12);
-            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(foreignFamily, patch.getEventListener());
-            helper.assertTrue(PowerCombat.kineticEnergy(player)>0,
-                    "A real guard still feeds acquired Kinetic while another owned family is selected");
-        }
-        try(var foreign=TestHunters.awakened(helper)){
-            PowerProfiles.assignForTest(foreign.player,PowerFamily.SANS);
-            var patch=actualPatch(helper,foreign);var hit=income(patch,AttackResult.ResultType.BLOCKED,true,12);
-            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(hit,patch.getEventListener());
-            helper.assertTrue(PowerCombat.kineticEnergy(foreign.player)==0,"A hunter who never acquired Kinetic cannot gain its guard energy");
+            var zero=income(patch,AttackResult.ResultType.BLOCKED,true,0);
+            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(zero,patch.getEventListener());
+            helper.assertTrue(PowerCombat.kineticEnergy(player)==0,"A zero-damage native block supplies no retired energy");
+            // Restore a different historical save value, never invoke a retired
+            // family acquisition API or claim it as an available class power.
+            player.setData(PowerProfiles.FAMILY,"1:sans");
+            var archived=income(patch,AttackResult.ResultType.BLOCKED,true,12);
+            EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME.postWithListener(archived,patch.getEventListener());
+            helper.assertTrue(PowerCombat.kineticEnergy(player)==0&&player.getData(PowerProfiles.FAMILY).equals("1:sans"),
+                    "A different archived family cannot bypass the native class or be rewritten by guard observation");
         }
         helper.succeed();
+    }
+
+    private static void prepareClass(GameTestHelper helper,net.minecraft.server.level.ServerPlayer player,
+            com.huntersandgates.classes.HunterRole role){
+        helper.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(player,
+                net.solocraft.api.hunter.HunterClassRegistry.byId(net.minecraft.resources.ResourceLocation.parse(role.nativeId())).orElseThrow()),
+                "Actual native registry assigns the disposable class fixture");
+        player.setData(PowerProfiles.FAMILY,"1:kinetic");
+        PowerProfiles.ensureAwakening(player);
+        helper.assertTrue(com.huntersandgates.classes.HunterClassAccess.role(player).orElseThrow()==role
+                        &&!com.huntersandgates.integration.NativeHunterAccess.isSystemPlayer(player),
+                "An old Kinetic save cannot replace the native class or grant System eligibility");
     }
 
     private static ServerPlayerPatch actualPatch(GameTestHelper helper, TestHunters fixture) {

@@ -29,12 +29,41 @@ import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.A;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyPowerStorageGameTests {
+    @GameTest(template="empty",batch="class_storage_fresh_native",timeoutTicks=40)
+    public static void freshNativeClassStorageNeverCreatesIndependentProgressionOrClaims(GameTestHelper helper){
+        try(var fixture=fixture(helper)){
+            fixture.profile().level=85;
+            var holder=com.huntersandgates.policy.PowerHolder.nativeHunter(fixture.profile().hunterId);
+            var before=com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),holder);
+            var hunter=hunter(helper,fixture.profile());
+            NativePowerStorage.ensure(hunter);
+            var initial=carrier(fixture.profile()).hg$getPowers();
+            helper.assertTrue(initial!=null&&initial.familyId().equals("reinforcement")
+                            &&initial.earnedMastery()==PowerMastery.MASTER&&initial.portfolio().families().isEmpty(),
+                    "Fresh class storage mirrors native progress without an independent family portfolio");
+            NativeSocietyPowerBridge.portfolio(hunter);NativePowerStorage.ensure(hunter);
+            helper.assertTrue(NativeSocietyPowerBridge.mastery(hunter).isPresent()
+                            &&NativeSocietyPowerBridge.effectiveMastery(hunter,"reinforcement").isPresent()
+                            &&NativeSocietyPowerBridge.effectiveMastery(hunter,"fire").isEmpty(),
+                    "Ordinary native class decisions can read their actual native level/cap without inventing a family portfolio or off-class mastery");
+            NativePowerStorage.observeExistingHoldings(helper.getLevel().getServer());
+            helper.assertTrue(initial.equals(carrier(fixture.profile()).hg$getPowers())
+                            &&before.equals(com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),holder)),
+                    "Repeated reads, ensure and bootstrap do not start family mastery or claims");
+            var restored=SocietyHunterProfile.load(fixture.profile().save());
+            helper.assertTrue(initial.equals(carrier(restored).hg$getPowers())&&restored.hunterClass.equals("Fighter")
+                            &&restored.level==85,"Actual native serializer preserves the class cache and native progress exactly");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void anEmptyNpcPoolPreservesPendingMetadataAcrossNativeSaves(GameTestHelper helper) {
+    public static void pendingMetadataWaitsForANativeClassRatherThanAnIndependentNpcDraw(GameTestHelper helper) {
         try (var policy = PowerAcquisitionGameTests.policyScope(helper); var fixture = fixture(helper)) {
             policy.only(null);
             carrier(fixture.profile()).hg$setGrowth(null);
             fixture.profile().level = 85;
+            fixture.profile().hunterClass="Unassessed";
             var oldPresence = hunter(helper, fixture.profile());
             oldPresence.getPersistentData().putString("huntersgates_hidden_potential_v1", "A");
             AbilityCooldowns.set(oldPresence, "huntersgates", "gaster_blaster", 160);
@@ -42,7 +71,7 @@ public final class NativeSocietyPowerStorageGameTests {
                     helper.getLevel(), oldPresence);
             var pending = carrier(fixture.profile()).hg$getPendingPowers();
             helper.assertTrue(pending != null && !pending.hasFamily() && pending.previousPotential() == A,
-                    "Native discard retains metadata when current NPC policy has no eligible family");
+                    "Native discard retains metadata while the saved Hunter has no recognized native class");
             long deadline = pending.unassigned().readyAt().get("gaster_blaster");
             var loaded = SocietyHunterProfile.load(fixture.profile().save());
             fixture.data().putHunterProfile(loaded);
@@ -52,22 +81,31 @@ public final class NativeSocietyPowerStorageGameTests {
                             && awaitingFamily.previousPotential() == null
                             && carrier(loaded).hg$getGrowth().growth().potentialCeiling() == A
                             && carrier(loaded).hg$getPowers() == null,
-                    "Enrollment consumes inherited potential before earned outcomes while family acquisition remains blocked");
+                    "Enrollment consumes inherited potential before earned outcomes while native class binding remains unavailable");
 
             var reloaded = SocietyHunterProfile.load(loaded.save());
             fixture.data().putHunterProfile(reloaded);
             helper.assertTrue(awaitingFamily.equals(carrier(reloaded).hg$getPendingPowers()),
                     "Another native save preserves the unassigned form after inherited potential was consumed");
             policy.only("lightning");
+            helper.assertTrue(!NativePowerStorage.bindPending(reloaded)
+                            &&awaitingFamily.equals(carrier(reloaded).hg$getPendingPowers()),
+                    "An old family draw pool cannot supply a missing native class or alter its pending metadata");
+            var claims=com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),
+                    com.huntersandgates.policy.PowerHolder.nativeHunter(reloaded.hunterId));
+            reloaded.hunterClass="Fighter";
             helper.assertTrue(NativePowerStorage.bindPending(reloaded),
-                    "Opening one eligible NPC family allows the pending acquisition to finish");
+                    "An actual saved native class allows its cooldown compatibility state to bind");
             var bound = carrier(reloaded).hg$getPowers();
-            helper.assertTrue(bound.familyId().equals("lightning")
+            helper.assertTrue(bound.familyId().equals("reinforcement")
                             && bound.readyAt().get("gaster_blaster") == deadline
-                            && bound.earnedMastery() == PowerMastery.BEGINNER
+                            && bound.earnedMastery() == PowerMastery.fromNativeLevel(reloaded.level)
+                            && bound.portfolio().families().isEmpty()
                             && carrier(reloaded).hg$getPendingPowers() == null
-                            && carrier(reloaded).hg$getGrowth().growth().potentialCeiling() == A,
-                    "A newly acquired family retains old deadlines/potential but begins its own mastery without copying native levels");
+                            && carrier(reloaded).hg$getGrowth().growth().potentialCeiling() == A
+                            &&claims.equals(com.huntersandgates.policy.PowerPolicyServer.ownedFamilies(helper.getLevel().getServer(),
+                                com.huntersandgates.policy.PowerHolder.nativeHunter(reloaded.hunterId))),
+                    "Native class binding retains deadlines/potential, mirrors the native level and creates no independent family claim");
         }
         helper.succeed();
     }
@@ -210,13 +248,13 @@ public final class NativeSocietyPowerStorageGameTests {
             helper.assertTrue(!bound.familyId().equals("sans")
                             && bound.readyAt().equals(pending.unassigned().readyAt())
                             && carrier(fixture.profile()).hg$getGrowth().growth().potentialCeiling() == A,
-                    "Binding follows NPC acquisition policy and retains the original ceiling and absolute deadline");
+                    "Binding follows the native class and retains the original ceiling and absolute deadline");
         }
         helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void unknownStagedFamilyRemainsSavedAndDisabled(GameTestHelper helper) {
+    public static void unknownStagedFamilyRemainsArchivedWithoutReplacingTheNativeClass(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             var pending = new NativePowerMigration(new NativePowerState(fixture.profile().hunterId,
                     "future_family", 0, Map.of("future_ability", 1200L)), A);
@@ -229,8 +267,11 @@ public final class NativeSocietyPowerStorageGameTests {
             replacement.getPersistentData().putString("huntersgates_family_v1", "sans");
             NativePowerStorage.ensure(replacement);
             helper.assertTrue(pending.powers().equals(NativePowerStorage.state(replacement).orElseThrow())
-                            && NpcPowerProfiles.family(replacement).isEmpty(),
-                    "An unknown valid staged family is preserved and disabled instead of becoming a new assignment");
+                            &&com.huntersandgates.classes.HunterClassAccess.role(replacement).orElseThrow()
+                                ==com.huntersandgates.classes.HunterRole.FIGHTER
+                            &&NpcPowerProfiles.family(replacement).orElseThrow().id().equals("reinforcement")
+                            &&!com.huntersandgates.power.PowerCombat.canUseAbility(replacement,"bone_barrage"),
+                    "Unknown staged bytes stay archived; the authenticated native class owns the active kit and old presence tags grant nothing");
         }
         helper.succeed();
     }
@@ -257,9 +298,10 @@ public final class NativeSocietyPowerStorageGameTests {
             NativePowerStorage.ensure(replacement);
             helper.assertTrue(!hunter.getUUID().equals(replacement.getUUID())
                             && NativePowerStorage.state(replacement).orElseThrow().equals(bound)
-                            && NpcPowerProfiles.family(replacement).orElseThrow().id().equals("sans")
+                            && NpcPowerProfiles.family(replacement).orElseThrow().id().equals("reinforcement")
+                            &&!com.huntersandgates.power.PowerCombat.canUseAbility(replacement,"bone_barrage")
                             && NpcPowerProfiles.potential(replacement).orElseThrow().ceiling().name().equals("A"),
-                    "A different presence cannot replace character family, cooldown or hidden ceiling with its entity tags");
+                    "A different presence cannot replace archived history, cooldown or hidden ceiling; native class controls active skills");
         }
         helper.succeed();
     }

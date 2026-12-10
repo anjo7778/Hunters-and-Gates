@@ -16,8 +16,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 /** Native regression for lead-owned SC-006. No manufactured proof data. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeCounterOutcomeGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
-    public static void nativeLateCancellationCannotCreditAConsumedCharge(GameTestHelper helper){
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_60d1bff97278")
+    public static void nativeLateCancellationCannotReviveRetiredChargeOrProgress(GameTestHelper helper){
         try(var fixture=prepared(helper)){
             var enemy=FamilyTestFixture.enemy(helper);enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);float health=enemy.getHealth();
             Consumer<LivingIncomingDamageEvent> cancel=event->{if(event.getEntity()==enemy)event.setCanceled(true);};
@@ -25,13 +25,13 @@ public final class NativeCounterOutcomeGameTests {
             try{
                 fixture.player.attack(enemy);
                 helper.assertTrue(enemy.getHealth()==health&&!com.huntersandgates.platform.PowerOperations.has(fixture.player,com.huntersandgates.platform.PowerCatalog.Operator.COUNTER),
-                        "The native attempt consumed the charge, but the later native veto prevented damage");
+                        "A retired charge is absent and the actual later native veto still prevents damage");
                 assertNoEvidence(helper,fixture);
             }finally{NeoForge.EVENT_BUS.unregister(cancel);enemy.discard();}
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
-    public static void absorptionWithoutActualHealthLossCannotCreditACharge(GameTestHelper helper){
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_d3fb81982283")
+    public static void nativeAbsorptionCannotReviveRetiredChargeOrProgress(GameTestHelper helper){
         try(var fixture=prepared(helper)){
             var enemy=FamilyTestFixture.enemy(helper);enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);
             enemy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_ABSORPTION).setBaseValue(100);
@@ -41,8 +41,8 @@ public final class NativeCounterOutcomeGameTests {
             assertNoEvidence(helper,fixture);enemy.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
-    public static void nestedHitReusingTheSameDamageSourceCannotStealTheOuterChargeReceipt(GameTestHelper helper){
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_111cf172c395")
+    public static void nestedNativeHitCannotCreateARetiredChargeReceipt(GameTestHelper helper){
         try(var fixture=prepared(helper)){
             var enemy=FamilyTestFixture.enemy(helper);enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);float health=enemy.getHealth();boolean[] nested={false};
             Consumer<LivingIncomingDamageEvent> recurse=event->{
@@ -60,36 +60,43 @@ public final class NativeCounterOutcomeGameTests {
     }
     private static FamilyTestFixture prepared(GameTestHelper helper){
         var fixture=FamilyTestFixture.formationArena(helper,PowerMastery.BEGINNER);
-        PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("cursed_energy").orElseThrow());
-        double mana=HunterMana.current(fixture.player);
-        HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId("cursed_energy_1").name());
-        helper.assertTrue(HunterMana.current(fixture.player)<mana,"Independent real charge setup pays native mana");
+        var actor=fixture.player;
+        actor.setData(PowerProfiles.FAMILY,"1:cursed_energy");
+        PowerProfiles.ensureAwakening(actor);
+        // Reproduce a stale learned identifier from an old save. The actual
+        // registry must still deny class-incompatible retired execution.
+        var name=PowerAbilities.byId("cursed_energy_1").name();
+        com.huntersandgates.integration.NativeHunterAccess.learn(actor,name);
+        double mana=HunterMana.current(actor);
+        HunterAbilityRegistry.cast(actor,name);
+        helper.assertTrue(HunterMana.current(actor)==mana&&!AbilityCooldowns.isOnCooldown(actor,"huntersgates","cursed_energy_1")
+                        &&!com.huntersandgates.platform.PowerOperations.has(actor,com.huntersandgates.platform.PowerCatalog.Operator.COUNTER),
+                "The registered retired charge cannot spend mana, start cooldown or allocate a counter for a native class");
         return fixture;
     }
     private static void assertNoEvidence(GameTestHelper helper,FamilyTestFixture fixture){
-        var progress=PowerProgression.get(fixture.player).orElseThrow().families().get("cursed_energy");
-        helper.assertTrue(progress.earned()==PowerMastery.BEGINNER&&progress.evidence().isEmpty(),"No confirmed charged health damage can manufacture mastery");
+        helper.assertTrue(PowerProgression.get(fixture.player).isEmpty()
+                        &&fixture.player.getData(PowerProfiles.CLASS_ADVANCEMENTS).isEmpty()
+                        &&fixture.player.getData(PowerProfiles.FAMILY).equals("1:cursed_energy"),
+                "Native hits cannot create independent family mastery, a class advancement or overwrite retired saved history");
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
-    public static void aPaidActuallyConsumedNativeChargeProducesUsefulHitEvidence(GameTestHelper helper) {
-        try(var fixture=FamilyTestFixture.formationArena(helper,PowerMastery.BEGINNER)) {
-            PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("cursed_energy").orElseThrow());
-            var before=PowerProgression.get(fixture.player).orElseThrow().families().get("cursed_energy");
-            helper.assertTrue(before.earned()==PowerMastery.BEGINNER&&before.evidence().isEmpty(),"Actual independent Beginner without progress injection");
-            var enemy=FamilyTestFixture.enemy(helper);
-            try {
-                enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);
-                double mana=HunterMana.current(fixture.player);
-                HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId("cursed_energy_1").name());
-                helper.assertTrue(HunterMana.current(fixture.player)<mana&&AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates","cursed_energy_1"),
-                        "Original Hunter Black Flash is paid through its native registry");
-                float health=enemy.getHealth();fixture.player.attack(enemy);float damage=health-enemy.getHealth();
-                helper.assertTrue(damage>12,"The real native melee event actually consumed and augmented the charge: damage="+damage);
-                var after=PowerProgression.get(fixture.player).orElseThrow().families().get("cursed_energy");
-                var evidence=after.evidence().get("cursed_energy_intermediate");
-                helper.assertTrue(evidence!=null&&evidence.outcomes()==1,
-                        "A paid actually consumed native charge must credit one useful HIT to the authored Beginner milestone; damage="+damage+" progress="+after);
-            } finally { enemy.discard(); }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_f546b9ed4007")
+    public static void retiredChargeDenialLeavesOrdinaryNativeMeleeAndProgressUntouched(GameTestHelper helper) {
+        try(var fixture=prepared(helper)){
+            var actor=fixture.player;var enemy=FamilyTestFixture.enemy(helper);
+            try{
+                enemy.teleportTo(actor.getX(),actor.getY(),actor.getZ()+2.2);
+                double mana=HunterMana.current(actor);
+                double strength=actor.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+                float health=enemy.getHealth();actor.attack(enemy);
+                helper.assertTrue(enemy.getHealth()<health
+                                &&actor.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)==strength
+                                &&HunterMana.current(actor)==mana
+                                &&!com.huntersandgates.platform.PowerOperations.has(actor,com.huntersandgates.platform.PowerCatalog.Operator.COUNTER)
+                                &&!AbilityCooldowns.isOnCooldown(actor,"huntersgates","cursed_energy_1"),
+                        "A real ordinary native melee hit remains possible without a retired charge, additional stats or mana payment");
+                assertNoEvidence(helper,fixture);
+            }finally{enemy.discard();}
         }
         helper.succeed();
     }

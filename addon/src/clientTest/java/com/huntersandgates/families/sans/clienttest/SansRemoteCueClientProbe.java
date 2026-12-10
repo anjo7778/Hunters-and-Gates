@@ -93,10 +93,13 @@ public final class SansRemoteCueClientProbe {
         host.await("actual remote warning framebuffer saved at "+distance,()->f.warningCaptured.contains(distance));
         host.await("actual remote firing framebuffer saved at "+distance,()->f.firingCaptured.contains(distance));
     }
+    /** Existing global smoke cleanup calls this on the server thread after a failed step. */
+    public static void failureCleanup(ServerPlayer viewer){var f=activeFixture;if(f!=null&&!f.closed)f.close(viewer);}
     private static final class Fixture {
         private record PaidVolley(int distance,int serial,int sourceAge,UUID target,List<Integer> slots,double cost,Map<String,Object> admission) {}
         private record Volley(PaidVolley paid,long born) {}
         ServerPlayer owner;EmbeddedChannel transport;SansGasterController source;Husk target;
+        com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope nativeJob;
         PlayerTeam team,priorTeam;Vec3 returned;float yaw,pitch;boolean gravity;CameraType camera;int previousRenderDistance;
         final Set<Long> forced=new HashSet<>();final Set<Integer> warningCaptured=new HashSet<>(),firingCaptured=new HashSet<>();
         final Map<Integer,Long> warningFrames=new HashMap<>();
@@ -147,7 +150,11 @@ public final class SansRemoteCueClientProbe {
             require(HunterClassRegistry.assign(owner,HunterClassRegistry.FIGHTER),"Second caster has the original native class");level.addNewPlayer(owner);
             for(int i=0;i<61;i++)owner.tick();
             var state=owner.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
-            state.Level=100;state.prevLevel=100;state.Intelligence=100;PowerProfiles.assignForTest(owner,PowerFamily.SANS);PowerProfiles.ensureAwakening(owner);
+            state.Level=100;state.prevLevel=100;state.Intelligence=100;
+            nativeJob=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(owner,"judgment");
+            PowerProfiles.ensureAwakening(owner);
+            require(com.huntersandgates.classes.HunterAdvancements.definition(owner).filter(job->job.id().equals("judgment")).isPresent()
+                    &&!owner.hasData(PowerProfiles.FAMILY),"The separate paid remote caster owns the actual native Soul Warden job and unique claim");
             qualification=SansClientQualificationFixture.prepare(owner,ID);PowerProfiles.ensureAwakening(owner);
             state.Mana=HunterMana.maximum(owner);state.MP=state.Mana;net.solocraft.util.CooldownManager.set(owner,"mana_refresh",12000);
             require(SansBlasterProfiles.preferred(owner,SansBlasterProfiles.Profile.TITAN)&&SansBlasterProfiles.extended(owner,true),"Earned Titan range preference");
@@ -366,6 +373,7 @@ public final class SansRemoteCueClientProbe {
         Map<String,Object> details(String phase,boolean tracked){
             var volley=currentVolley;
             var result=new LinkedHashMap<String,Object>();result.put("phase",phase);result.put("source",ID);result.put("source_uuid",sourceUuid.toString());
+            result.put("native_job_fixture",nativeJob.evidence());
             result.put("native_paid_deployment",deploymentPaid);result.put("native_paid_volley",volley==null?0:volley.paid().cost());result.put("qualification_fixture",qualification);
             result.put("real_client_observer",true);result.put("second_survival_server_player",true);result.put("allied_observer_hostile_husk_target",true);
             result.put("native_source_expected_present",tracked);result.put("source_owner_stationary",true);result.put("production_draws",FamilyRenderAudit.snapshot().getOrDefault(ID,Set.of()));
@@ -389,7 +397,7 @@ public final class SansRemoteCueClientProbe {
         }
         void close(ServerPlayer viewer){
             closed=true;
-            if(owner!=null){PowerCombat.clear(owner);owner.discard();}if(target!=null)target.discard();
+            if(owner!=null){try{PowerCombat.clear(owner);}finally{try{var scope=nativeJob;nativeJob=null;if(scope!=null)scope.close();}finally{owner.discard();}}}if(target!=null)target.discard();
             if(team!=null){var board=viewer.serverLevel().getScoreboard();board.removePlayerFromTeam(viewer.getScoreboardName(),team);if(priorTeam!=null)board.addPlayerToTeam(viewer.getScoreboardName(),priorTeam);board.removePlayerTeam(team);}
             terrain.forEach((pos,state)->viewer.serverLevel().setBlock(pos,state,2));terrain.clear();
             for(long key:forced)viewer.serverLevel().setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);

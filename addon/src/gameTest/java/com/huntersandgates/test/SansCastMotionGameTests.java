@@ -11,7 +11,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansCastMotionGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_sanscastmotiongametests_8135f856e62a")
     public static void realNativeCastKeepsOnePaymentAndCueExpiresWithoutChangingBody(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;
         double mana=HunterMana.current(actor);int cost=HunterMana.cost(actor,PowerAbilities.byId("bone_barrage").cost());
@@ -26,18 +26,21 @@ public final class SansCastMotionGameTests {
             h.assertTrue(actor.isNoGravity()==gravity&&actor.noPhysics==physics,"Cue expiry leaves native flags unchanged");PowerCombat.clear(actor);h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4)
+    @GameTest(template="formation_arena",setupTicks=4,batch="class_job_sanscastmotiongametests_7b130f91c04f")
     public static void failedControlAndOtherFamiliesProduceNoSansGesture(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;double mana=HunterMana.current(actor);
             HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_blue_soul").name());
             h.assertTrue(SansCastMotions.cue(actor).isEmpty()&&HunterMana.current(actor)==mana,"No target means no effect, payment or caster gesture");
-            PowerProfiles.assignForTest(actor,PowerFamily.fromId("fire").orElseThrow());PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);
+            fixture.releaseJob();
+            h.assertTrue(net.solocraft.api.hunter.HunterClassRegistry.assign(actor,net.solocraft.api.hunter.HunterClassRegistry.byId(
+                    net.minecraft.resources.ResourceLocation.parse("sololeveling:combat_mage")).orElseThrow()),"Actual native Mage owns the ordinary Fire cast");
+            PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);
             HunterAbilityRegistry.cast(actor,PowerAbilities.byId("fire_1").name());
-            h.assertTrue(AbilityCooldowns.isOnCooldown(actor,"huntersgates","fire_1")&&SansCastMotions.cue(actor).isEmpty(),"Another family's real native cast does not acquire Sans feedback");PowerCombat.clear(actor);
+            h.assertTrue(AbilityCooldowns.isOnCooldown(actor,"huntersgates","fire_1")&&SansCastMotions.cue(actor).isEmpty(),"An ordinary native Mage cast without Soul Warden authority does not acquire its feedback");PowerCombat.clear(actor);
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4)
+    @GameTest(template="formation_arena",setupTicks=4,batch="class_job_sanscastmotiongametests_22a7465a9ef5")
     public static void sourceCleanupAndNewCastDoNotShareCueGeneration(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;
@@ -48,7 +51,7 @@ public final class SansCastMotionGameTests {
             h.assertTrue(next.generation()>first&&next.source().equals("gaster_blaster"),"A later paid native cast has a new source generation");PowerCombat.clear(actor);
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4)
+    @GameTest(template="formation_arena",setupTicks=4,batch="class_job_sanscastmotiongametests_5643e42fb36c")
     public static void existingSwingDeclinesOnlyTheCosmeticCue(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;actor.swinging=true;double mana=HunterMana.current(actor);

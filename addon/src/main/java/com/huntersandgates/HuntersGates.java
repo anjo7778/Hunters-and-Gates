@@ -23,6 +23,8 @@ public final class HuntersGates {
     public static final String ID = "huntersgates";
 
     public HuntersGates(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,
+                com.huntersandgates.release.Alpha1Profile.SPEC, com.huntersandgates.release.Alpha1Profile.FILE);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
                 com.huntersandgates.currency.WorldCurrencyConfig.SPEC, com.huntersandgates.currency.WorldCurrencyConfig.FILE);
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);

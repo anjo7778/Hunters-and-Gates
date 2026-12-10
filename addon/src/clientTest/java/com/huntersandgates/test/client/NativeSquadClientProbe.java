@@ -99,10 +99,18 @@ public final class NativeSquadClientProbe {
                 player.position().add(1, 0, 1));
         allyProfile = character(player, "Squad tank", "Tanker", 1, group,
                 player.position().add(4, 0, 3));
-        healer = presence(player, healerProfile, "sans");
-        ally = presence(player, allyProfile, "kinetic");
+        healer=presence(player,healerProfile);
+        ally=presence(player,allyProfile);
         healerId = healer.getUUID();
         allyId = ally.getUUID();
+        var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)healerProfile;var growth=carrier.hg$getGrowth();
+        carrier.hg$setGrowth(new com.huntersandgates.society.NativeGrowthState(growth.hunterId(),growth.growth(),growth.curve(),
+                growth.baseAwakeningPower(),growth.basePowerCeiling(),100,growth.trainingSessions(),growth.raids(),growth.wins(),
+                growth.lastEvaluationCycle(),growth.sequence(),growth.boundedProgress()));
+        var nativeJob=com.huntersandgates.test.monarch.NativeSocietyMonarchQualificationFixture.qualify(healer,"judgment");
+        require(com.huntersandgates.classes.HunterAdvancements.definition(healer).filter(job->job.id().equals("judgment")).isPresent()
+                        &&com.huntersandgates.classes.HunterClassAccess.role(healer).filter(role->role==com.huntersandgates.classes.HunterRole.HEALER).isPresent(),
+                "A genuine native Healer retains its base support class and owns the actual earlier earned Soul Warden job/claim for later beam offense");
 
         // Level 81 has all five E-rank healer skills. Keep the real Heal Beam ready,
         // holding the other skills to make the two successive action slots observable.
@@ -114,8 +122,11 @@ public final class NativeSquadClientProbe {
         }
         ally.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
         NativePowerState state = NativePowerStorage.state(healer).orElseThrow();
-        NativePowerStorage.setState(healer, new NativePowerState(state.hunterId(), state.familyId(), 0,
-                Map.of("bone_barrage", Long.MAX_VALUE, "shortcut", Long.MAX_VALUE), state.earnedMastery()));
+        var held=new LinkedHashMap<String,Long>();
+        for(var ability:com.huntersandgates.classes.HunterClassAccess.skills(healer))
+            if(!ability.id().equals("gaster_blaster")&&com.huntersandgates.platform.PowerEvolution.canUse(healer,ability))held.put(ability.id(),Long.MAX_VALUE);
+        require(held.size()<=NativePowerState.MAX_COOLDOWNS,"Class/job fixture cannot exceed original bounded native cooldown inventory");
+        NativePowerStorage.setState(healer,new NativePowerState(state.hunterId(),state.familyId(),0,held,state.earnedMastery(),state.portfolio()));
 
         ally.setHealth(ally.getMaxHealth() * .10f);
         initialAllyHealth = ally.getHealth();
@@ -141,6 +152,8 @@ public final class NativeSquadClientProbe {
         record.put("target_type", BuiltInRegistries.ENTITY_TYPE.getKey(enemy.getType()).toString());
         record.put("roles", List.of("Healer", "Tanker"));
         record.put("family", "sans"); record.put("ability", "gaster_blaster");
+        record.put("native_class","sololeveling:support_mage");record.put("native_job","judgment");
+        record.put("native_job_fixture",nativeJob);record.put("no_family_assignment",true);
         record.put("physical_goals_held_in_fixture", true);
         record.put("completion_scope", "ordinary native heal, shared pacing, custom beam, attributed defeat and native crystal drop; no gate clear or deployment reward invocation");
         record.put("ally_health_before", initialAllyHealth);
@@ -304,11 +317,16 @@ public final class NativeSquadClientProbe {
             PowerCombat.clear(pair.entity);
             PowerRuntime.clear(pair.entity);
             pair.entity.discard();
+            net.solocraft.util.VesselClaimSavedData.get(player.server.overworld()).release(pair.profile.hunterId);
             data.allHunterProfiles().remove(pair.profile);
         }
         enemy.discard();
         loot.discard();
         data.setDirty();
+        require(!com.huntersandgates.monarch.MonarchNativeAccess.hasAnyClaim(player.server,healerProfile.hunterId)
+                        &&data.getHunterProfile(healerProfile.hunterId)==null&&data.getHunterProfile(allyProfile.hunterId)==null,
+                "Finished disposable squad cleanup removes only its own two profiles and native job claim");
+        var receipt=new LinkedHashMap<String,Object>(evidence);receipt.put("fixture_profiles_and_claim_removed",true);evidence=Map.copyOf(receipt);
         healer = ally = null;
         enemy = null;
         loot = null;
@@ -345,7 +363,7 @@ public final class NativeSquadClientProbe {
         return profile;
     }
 
-    private static HunterEntity presence(ServerPlayer player, SocietyHunterProfile profile, String family) {
+    private static HunterEntity presence(ServerPlayer player, SocietyHunterProfile profile) {
         var hunter = (HunterEntity) SololevelingModEntities.HUNTER.get().create(player.serverLevel());
         require(hunter != null, "Native squad presence could not be created");
         hunter.setPos(profile.presenceX, profile.presenceY, profile.presenceZ);
@@ -354,7 +372,6 @@ public final class NativeSquadClientProbe {
         hunter.setNoGravity(true);
         profile.presenceEntityId = hunter.getUUID();
         HunterPresenceManager.syncIdentity(profile, hunter, player.serverLevel().getGameTime());
-        hunter.getPersistentData().putString("huntersgates_family_v1", family);
         require(player.serverLevel().addFreshEntity(hunter), "Native squad presence could not join");
         NativePowerStorage.ensure(hunter);
         // HunterEntity.baseTick still performs the production native combat decision.

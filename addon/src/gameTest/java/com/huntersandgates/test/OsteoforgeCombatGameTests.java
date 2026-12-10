@@ -40,7 +40,7 @@ public final class OsteoforgeCombatGameTests {
     public static void allThreeNativeFormsHitAndReturnWithoutResettingEarnedCharge(GameTestHelper h){
         new Trial(h).start();
     }
-    @GameTest(template="formation_arena",batch="osteoforge_combat",setupTicks=4,timeoutTicks=520)
+    @GameTest(template="formation_arena",batch="osteoforge_counter",setupTicks=4,timeoutTicks=520)
     public static void skeletalCounterRequiresRealNativeParryAndEmpowersOnlyOneCommittedHit(GameTestHelper h){new Trial(h,true).start();}
     @GameTest(template="formation_arena",batch="osteoforge_shortcut",setupTicks=4,timeoutTicks=480)
     public static void paidOsteoforgeFollowsActualShortcutWithoutChangingNativeIdentity(GameTestHelper h){new Trial(h,false,true).start();}
@@ -67,7 +67,11 @@ public final class OsteoforgeCombatGameTests {
         void start(){
             try{
                 var p=fixture.player;
-                fixture.state().Level=counterProof?18:5;fixture.state().prevLevel=fixture.state().Level;
+                // Native Soul Warden is a later class advancement, available at40.
+                // Retain the original weapon mechanics and clocks at that legitimate baseline.
+                fixture.state().Level=40;fixture.state().prevLevel=40;
+                h.assertTrue(com.huntersandgates.classes.HunterAdvancements.definition(p).filter(job->job.id().equals("judgment")).isPresent()
+                        &&!p.hasData(PowerProfiles.FAMILY),"Actual earned native Soul Warden and world claim own this weapon fixture");
                 PowerProfiles.ensureAwakening(p);
                 if(shortcutProof)com.huntersandgates.integration.NativeHunterAccess.learn(p,PowerCatalog.get().abilities().get("shortcut").name());
                 net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
@@ -105,7 +109,7 @@ public final class OsteoforgeCombatGameTests {
             paidMana=HunterMana.current(p)-OsteoforgeSkillRules.price(HunterMana.maximum(p));
             HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(OsteoforgeSkillRules.ID).name());
             h.assertTrue(OsteoforgeManifestation.current(p).isPresent()&&HunterMana.current(p)==paidMana,
-                    "The level-5 learned native skill pays and creates an actual pending manifestation");
+                    "The actual level40 Soul Warden skill pays and creates an actual pending manifestation");
             source=OsteoforgeManifestation.current(p).orElseThrow();
             later(26,()->attack(0));
         }

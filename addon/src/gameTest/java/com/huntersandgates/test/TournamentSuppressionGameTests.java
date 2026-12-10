@@ -61,7 +61,7 @@ import net.solocraft.util.TemporaryStatBonusManager;
 public final class TournamentSuppressionGameTests {
     private TournamentSuppressionGameTests() {}
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_0a2eccd50bd7")
     public static void nativeCapsPreserveProgressionAndNeverRefillResources(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -111,7 +111,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_f03785a3ac1c")
     public static void malformedAndSavedLeasesCleanUpWithoutRestoringResources(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -133,7 +133,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_9fef761a1300")
     public static void aSecondMatchCannotReplaceAnActiveSuppressionLease(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             UUID original = UUID.randomUUID();
@@ -148,7 +148,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_db3727302e7e")
     public static void equipmentAndEnchantmentsFailClosedAboveDivision(GameTestHelper helper) {
         var iron = new ItemStack(Items.IRON_SWORD);
         helper.assertTrue(!TournamentSuppression.itemIssue(iron, EquipmentSlot.MAINHAND, Rank.E).isEmpty()
@@ -170,7 +170,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_cb6ab6c5b75d")
     public static void pinnedEpicFightAndWomWeaponsKeepNativeEquipment(GameTestHelper helper) {
         for (Rank rank : new Rank[]{Rank.E, Rank.D, Rank.C, Rank.B, Rank.A, Rank.S}) {
             String id = "sololeveling:" + rank.name().toLowerCase(java.util.Locale.ROOT) + "_tier_sword";
@@ -193,15 +193,15 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_665cfd1efe7b")
     public static void authorityAndUnsafeDirectOperationsAreDenied(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
             fixture.state().Player = true;
             fixture.state().Level = 1000;
-            PowerProfiles.assignForTest(actor, PowerFamily.SANS);
+            PowerProfiles.ensureAwakening(actor);
             helper.assertTrue(TournamentSuppression.begin(actor, Rank.E, UUID.randomUUID()), "Suppression starts");
-            var starter = PowerCatalog.get().abilities().get("bone_barrage");
+            var starter = PowerCatalog.get().abilities().get("super_strength_1");
             var authority = PowerCatalog.get().abilities().values().stream().filter(a -> a.tier().equals("authority")).findFirst().orElseThrow();
             helper.assertTrue(TournamentSuppression.allowsAbility(actor, starter)
                             && !TournamentSuppression.allowsAbility(actor, authority)
@@ -230,7 +230,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "formation_arena", setupTicks = 4, timeoutTicks = 60)
+    @GameTest(template = "formation_arena", setupTicks = 4, timeoutTicks = 60,batch="class_job_tournamentsuppressiongametests_49e087ef7f03")
     public static void newSansExtensionsAndManualReactionsRespectExistingTournamentApproval(GameTestHelper helper) {
         try (var fixture = FormationGameTests.prepare(helper, com.huntersandgates.policy.PowerMastery.MASTER)) {
             var actor = fixture.player;
@@ -264,8 +264,9 @@ public final class TournamentSuppressionGameTests {
                             && !AbilityCooldowns.isOnCooldown(actor, "huntersgates", com.huntersandgates.families.sans.SansSpatialReversal.REVERSAL),
                     "Rejected extensions and reaction inputs create no receipt, cost, movement or recovery clock");
             helper.assertTrue(!com.huntersandgates.families.sans.SansPassiveRules.awakened(actor)
-                            && TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("bone_barrage")),
-                    "New slot-free combat effects are suppressed while reviewed legacy starters retain their existing approval");
+                            && !TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("bone_barrage"))
+                            &&TournamentSuppression.allowsAbility(actor,PowerCatalog.get().abilities().get("super_strength_1")),
+                    "The low division suppresses advanced-job techniques and slot-free passives while retaining this native Fighter class starter");
             TournamentSuppression.end(actor);
             helper.assertTrue(com.huntersandgates.families.sans.SansPassiveRules.qualified(actor, 50,
                                 com.huntersandgates.policy.PowerMastery.ADVANCED)
@@ -276,7 +277,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_2d4daa68d32a")
     public static void unreviewedNativeCallbacksAreBlockedBeforeCostsAndResumeAfterTheBout(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -303,7 +304,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 100,batch="class_job_tournamentsuppressiongametests_7e24fe670e7d")
     public static void nativeFighterEquipmentPassivesPermitEntryWithoutAdmittingPrecastBuffs(GameTestHelper helper) {
         var fixture = TestHunters.awakened(helper);
         var actor = fixture.player;
@@ -385,7 +386,7 @@ public final class TournamentSuppressionGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_2ee7fde72874")
     public static void suppressionRejectsPrecastEffectsAndCleansOwnedEffects(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -394,9 +395,9 @@ public final class TournamentSuppressionGameTests {
                             && actor.hasEffect(MobEffects.DAMAGE_RESISTANCE),
                     "An unbounded preexisting potion is rejected rather than erased as if owned by the tournament");
             actor.removeEffect(MobEffects.DAMAGE_RESISTANCE);
-            PowerProfiles.assignForTest(actor, PowerFamily.LIGHTNING);
+            PowerProfiles.ensureAwakening(actor);
             helper.assertTrue(TournamentSuppression.begin(actor, Rank.S, UUID.randomUUID()), "Clean entrant can start");
-            var mantle = PowerCatalog.get().abilities().get("lightning_mantle");
+            var mantle = PowerCatalog.get().abilities().get("super_strength_2");
             actor.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.END_CRYSTAL));
             helper.assertTrue(!PowerEngine.execute(actor, mantle)
                             && !TournamentSuppression.allowsStep(actor, mantle.steps().getFirst())
@@ -406,15 +407,17 @@ public final class TournamentSuppressionGameTests {
             helper.assertTrue(PowerEngine.execute(actor, mantle), "Native starter buff can be cast inside its allowed division");
             helper.assertTrue(PowerCombat.castSession(actor) != null, "Cast created a tracked session");
             TournamentSuppression.end(actor);
-            helper.assertTrue(actor.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(
-                            ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle")) == null
+            helper.assertTrue(actor.getAttribute(Attributes.ATTACK_DAMAGE).getModifier(
+                            ResourceLocation.fromNamespaceAndPath("huntersgates", "super_strength_2")) == null
+                            && actor.getAttribute(Attributes.KNOCKBACK_RESISTANCE).getModifier(
+                            ResourceLocation.fromNamespaceAndPath("huntersgates", "super_strength_2")) == null
                             && PowerRuntime.activeCount(actor) == 0,
                     "Finishing removes the cast session's lingering power effects");
         }
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_050e6c93ad43")
     public static void endingSuppressionClearsNativeCombatEffectsAndPreservesPrematchUtilities(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -533,7 +536,7 @@ public final class TournamentSuppressionGameTests {
         return cloud;
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_a19d84d17d48")
     public static void enormousBaseValuesAndResourceRegenerationStayWithinCaps(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -554,7 +557,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_552670c06fac")
     public static void temporarySummonsInheritTheSameHealthAndPopulationLimits(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var owner = fixture.player;
@@ -563,7 +566,8 @@ public final class TournamentSuppressionGameTests {
             owner.setYRot(0);
             owner.setNoGravity(true);
             helper.getLevel().addNewPlayer(owner);
-            PowerProfiles.assignForTest(owner, PowerFamily.fromId("creation").orElseThrow());
+            fixture.qualifyJob(helper, com.huntersandgates.monarch.MonarchTechniques.CREATION_MANIFESTATION);
+            PowerProfiles.ensureAwakening(owner);
             UUID match = UUID.randomUUID();
             helper.assertTrue(TournamentSuppression.begin(owner, Rank.E, match), "Owner receives E limits");
             var spawn = owner.position().add(0, 0, 2);

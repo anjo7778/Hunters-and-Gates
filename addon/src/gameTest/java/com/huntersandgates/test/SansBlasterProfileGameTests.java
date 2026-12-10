@@ -38,7 +38,7 @@ public final class SansBlasterProfileGameTests {
     private static int nativePrice(TestHunters f,String id,double multiplier){return (int)Math.ceil(HunterMana.cost(f.player,PowerAbilities.byId(id).cost())*multiplier-1e-9);}
     private static void close(TestHunters f,LivingEntity target){PowerCombat.clear(f.player);target.discard();f.close();}
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansblasterprofilegametests_4672e6f5069f")
     public static void profileNativeAdmissionRetainsMixedQuoteAcrossPreferenceChanges(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);String id="sans_twin_blasters";
@@ -66,7 +66,7 @@ public final class SansBlasterProfileGameTests {
         }h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansblasterprofilegametests_f27a7ef9d4a7")
     public static void profileCanceledOrUnaffordableNativeAllocationHasNoEffectsOrCooldown(GameTestHelper h){
         try(var f=prepare(h)){
             String id="gaster_blaster";h.assertTrue(SansBlasterProfiles.preferred(f.player,Profile.TITAN),"Actual level81 Master owns Titan");
@@ -84,7 +84,7 @@ public final class SansBlasterProfileGameTests {
         }h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansblasterprofilegametests_f5eb1df6899a")
     public static void profileTitanUsesRealDelayedRayAndNativeArmorReductionModifier(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);String id="gaster_blaster";
@@ -101,13 +101,13 @@ public final class SansBlasterProfileGameTests {
                 double ordinaryArmor=original-CombatRules.getDamageAfterAbsorb(target,original,event.getSource(),target.getArmorValue(),0);
                 h.assertTrue(ordinaryArmor>0&&Math.abs(event.getReduction(DamageContainer.Reduction.ARMOR)-ordinaryArmor*.8)<.005,
                         "Titan bypasses exactly20% of the armor reduction the native hit would otherwise receive; reduction="+event.getReduction(DamageContainer.Reduction.ARMOR));
-                h.assertTrue(Math.abs(original-PowerEngine.damage(f.player,12)*2.2)<.01&&event.getNewDamage()>0,"One same-caster damage budget is scaled2.2 once before native protections");
+                h.assertTrue(Math.abs(original-FormationGameTests.magicBudget(h,f,12,.08)*2.2)<.01&&event.getNewDamage()>0,"One same-caster damage budget is scaled2.2 once before native protections");
                 PowerCombat.clear(f.player);h.assertTrue(source.isRemoved(),"Source revocation retires the delayed profile");
             }finally{NeoForge.EVENT_BUS.unregister(record);target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=120)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=120,batch="class_job_sansblasterprofilegametests_10eafc5c2efa")
     public static void profileMixedFormationNeverMultipliesItsFiniteBudgetBySkullCount(GameTestHelper h){
         var f=prepare(h);var target=FormationGameTests.enemy(h);String id="sans_twin_blasters";
         var observed=new ArrayList<LivingDamageEvent.Post>();Consumer<LivingDamageEvent.Post> record=event->{if(event.getEntity()==target&&event.getSource().getEntity()==f.player)observed.add(event);};
@@ -115,7 +115,7 @@ public final class SansBlasterProfileGameTests {
         try{
             h.assertTrue(SansBlasterProfiles.mix(f.player,id,List.of(Profile.PHANTOM,Profile.TITAN)),"Two different earned nodes are quoted");
             HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(id).name());var source=FormationGameTests.only(h,f.player);
-            double baseline=PowerEngine.damage(f.player,8);h.runAfterDelay(57,()->{
+            double baseline=FormationGameTests.magicBudget(h,f,8,.08);h.runAfterDelay(57,()->{
                 try{
                     double submitted=observed.stream().mapToDouble(LivingDamageEvent.Post::getOriginalDamage).sum();
                     h.assertTrue(observed.size()>=2&&submitted>baseline*.325&&submitted<=baseline*2*((.65+2.2)/2)+.02,
@@ -127,7 +127,7 @@ public final class SansBlasterProfileGameTests {
         }catch(RuntimeException|Error error){NeoForge.EVENT_BUS.unregister(record);close(f,target);throw error;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=200)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=200,batch="class_job_sansblasterprofilegametests_e20adc35a52a")
     public static void profileExtendedTitanUsesItsOwnLoadedOwnerEnvelope(GameTestHelper h){
         var f=prepare(h);
         var added=new ArrayList<net.minecraft.world.level.ChunkPos>();
@@ -183,7 +183,7 @@ public final class SansBlasterProfileGameTests {
         }catch(RuntimeException|Error error){cleanup.run();throw error;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansblasterprofilegametests_570e744e8996")
     public static void profilePreferencesMigrateAndSurviveRealNativePlayerClone(GameTestHelper h){
         try(var f=prepare(h);var clone=TestHunters.awakened(h)){
             var old=new net.minecraft.nbt.CompoundTag();old.putString("preferred","titan");old.putBoolean("extended",true);

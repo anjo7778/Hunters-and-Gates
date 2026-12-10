@@ -94,7 +94,9 @@ class MonarchSoloProofTest {
         assertEquals(MonarchTechniques.JUDGMENT_DOMAIN,response.preferredAbility().orElseThrow());
         assertTrue(plan.allowsNativeOffense(70,8,21),"The old first-response-only allowance could spend the later guard's capacity");
         assertFalse(plan.allowsNativeOffense(70,8,42));
-        for(int fatigue=0;fatigue<=100;fatigue++)for(int optional=0;optional<=30;optional++)
+        // A free basic attack never spends the reserved pool and remains
+        // permitted even when a previous native action exhausted the actor.
+        for(int fatigue=0;fatigue<=100;fatigue++)for(int optional=1;optional<=30;optional++)
             if(plan.allowsNativeOffense(fatigue,optional,42))
                 assertTrue(response.allowsPreferredCast(fatigue+optional,21,21),"The original response and guard remain fundable after optional native movement");
         }

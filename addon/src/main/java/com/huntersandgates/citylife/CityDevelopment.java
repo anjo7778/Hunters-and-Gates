@@ -172,7 +172,7 @@ public final class CityDevelopment {
         }
         // Supplier/entrance travel retains its original owner. This boundary
         // covers only the current paid cell at its original worksite floor.
-        if(!intent.facility.id().equals(project.anchor)||!worker.location.equals(project.anchor))return true;
+        if(!intent.facility.id().equals(project.facility)||!worker.location.equals(project.anchor))return true;
         return supportedPath(level,body,path);
     }
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
@@ -580,7 +580,7 @@ public final class CityDevelopment {
         var current=DevelopmentBlueprint.steps(target);
         if(loaded(level,target)&&!InfrastructureGeneration.developmentClear(level,target,current,p.cursor,p.repairIndex))
             rows.add("Construction held: changed or partially destroyed cells require inspection; no replacement block is overwritten.");
-        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" Ã— "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
+        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" Ãƒâ€” "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
         if(!spareUtilities(level,state,plan,target))rows.add("Construction paused: existing utilities cannot admit the new shop.");
         return List.copyOf(rows);
     }

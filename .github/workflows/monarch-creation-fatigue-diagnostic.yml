@@ -1,0 +1,9 @@
+name: Monarch Creation native fatigue observation
+on:
+  push:
+    branches: ['diagnostic/monarch-creation-fatigue-trace-20261210']
+permissions:
+  contents: read
+jobs:
+  original-campaigns:
+    uses: ./.github/workflows/monarch-npc-prefix-diagnostic.yml

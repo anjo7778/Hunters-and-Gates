@@ -621,6 +621,7 @@ public final class NativeSocietyMonarchSoloGameTests {
                     "Rest and reentry read the actual current canonical saved character");return profile;
         }
         void observePayments(){
+            if(monarch.equals("creation"))CreationFatigueObservation.watch(actor);
             long now=server.overworld().getGameTime();
             if(watch!=null&&watched==actor&&now<refreshWatch)return;
             if(watch!=null)watch.close();watched=actor;
@@ -661,6 +662,7 @@ public final class NativeSocietyMonarchSoloGameTests {
             }
         }
         void close(){
+            if(monarch.equals("creation"))CreationFatigueObservation.close(body);
             if(closed)return;closed=true;if(watch!=null)watch.close();
             try{MonarchAuthorityTrials.abandon(actor);for(var level:server.getAllLevels())if(level.getEntity(body) instanceof HunterEntity returned){NativeSocietyMonarchFixtures.release(returned);returned.discard();}}
             finally{try{

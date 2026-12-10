@@ -332,6 +332,17 @@ public final class MunicipalPlantOperations {
             int first=(int)Math.floorMod(Math.floorDiv(level.getGameTime(),20)*8,plants.size());
             for(int offset=0;offset<Math.min(8,plants.size());offset++){
                 var civic=plants.get((first+offset)%plants.size());var held=state.plantOperations.get(civic.id());
+                // The ordinary person cursor returns before duty for a deceased
+                // civilian. Retire only their empty, non-writing reservation
+                // here so another existing engineer can be admitted normally.
+                // Carried/returning stock and uncertain native writes retain
+                // their exact original custody; death cannot refund a payload
+                // or transfer it to a replacement person.
+                var operator=held==null?null:state.civilian(held.worker);
+                if(held!=null&&held.phase==Phase.PICKUP&&held.count==0&&!held.writing
+                        &&operator!=null&&operator.health==0&&operator.routine==Routine.DECEASED){
+                    finish(level,state,held);held=null;
+                }
                 // Unknown writes retire reusable cargo and release the employee.
                 // A later pass reopens only after observing both native owners;
                 // no refund or work fee is inferred from that inspection.

@@ -31,7 +31,7 @@ public final class MunicipalRoadDeathRecovery {
                 ||!body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
                 ||!body.getPersistentData().hasUUID(CityLifeService.ROAD_WORK_BODY))return null;
         var job=state.repairs.get(body.getPersistentData().getUUID(CityLifeService.ROAD_WORK_BODY));var a=job==null?null:job.roadAccess;
-        return a!=null&&a.recovery==null&&a.placed&&!a.uncertain&&!job.complete()&&!job.writing
+        return a!=null&&(a.recovery==null||person.id.equals(a.recovery.successor))&&a.placed&&!a.uncertain&&!job.complete()&&!job.writing
                 &&person.id.equals(a.carrier)&&person.id.equals(job.repairWorker)&&job.repairCargo==null&&a.coverCargo==null&&a.coverUnsettled==null
                 &&MunicipalDistributionServer.matchesRoadWorksite(level,state,job.conduitSite)?job:null;
     }
@@ -77,7 +77,19 @@ public final class MunicipalRoadDeathRecovery {
         var hand=body.getMainHandItem();boolean tool=a.tool!=null&&MunicipalRoadTool.ownership(hand).filter(a.tool::equals).isPresent();
         if(tool)items.add(new Stack(Kind.TOOL,"minecraft:iron_pickaxe",1,hand.getDamageValue()));
         if(items.size()>9)return;
-        var escrow=new MunicipalRoadRecoveryState(p.person.id,level.dimension().location().toString(),body.getX(),body.getY(),body.getZ(),List.of(),List.of(),null);
+        // A second actual death keeps every still-published native identity.
+        // Pending older goods keep their original death pose, rather than
+        // following the new carrier or becoming a new publication receipt.
+        var older=a.recovery;var prior=new ArrayList<Stack>();var drops=new ArrayList<Drop>();
+        if(older!=null){
+            var origin=new MunicipalRoadRecoveryState.Origin(older.x,older.y,older.z);
+            older.pending.forEach(saved->prior.add(saved.at(origin)));drops.addAll(older.drops);
+        }
+        var combined=new ArrayList<>(prior);combined.addAll(items);drops.forEach(drop->combined.add(drop.stack()));
+        if(combined.size()>MunicipalRoadRecoveryState.MAX_STACKS
+                ||combined.stream().filter(s->s.kind()==Kind.TOOL).count()>1
+                ||combined.stream().filter(s->s.kind()==Kind.MATERIAL).mapToInt(Stack::count).sum()>MunicipalRoadRecoveryState.MAX_MATERIALS)return;
+        var escrow=new MunicipalRoadRecoveryState(p.person.id,level.dimension().location().toString(),body.getX(),body.getY(),body.getZ(),prior,drops,null);
         p.state.reconstructionCommit=true;
         try{
             a.recovery=escrow;
@@ -125,9 +137,12 @@ public final class MunicipalRoadDeathRecovery {
         return result;
     }
     private static void publish(ServerLevel level,CityLifeState state,RepairJob job){
-        var recovery=job.roadAccess.recovery;var position=BlockPos.containing(recovery.x,recovery.y,recovery.z);
-        if(recovery.pending.isEmpty()||!level.hasChunkAt(position)||!level.getWorldBorder().isWithinBounds(position))return;
-        var saved=recovery.pending.getFirst();var drop=new ItemEntity(level,recovery.x,recovery.y,recovery.z,stack(state,job,saved));
+        var recovery=job.roadAccess.recovery;if(recovery.pending.isEmpty())return;
+        var saved=recovery.pending.getFirst();var origin=saved.origin()==null
+                ?new MunicipalRoadRecoveryState.Origin(recovery.x,recovery.y,recovery.z):saved.origin();
+        var position=BlockPos.containing(origin.x(),origin.y(),origin.z());
+        if(!level.hasChunkAt(position)||!level.getWorldBorder().isWithinBounds(position))return;
+        var drop=new ItemEntity(level,origin.x(),origin.y(),origin.z(),stack(state,job,saved));
         drop.setUnlimitedLifetime();drop.setDefaultPickUpDelay();
         var receipt=new Drop(drop.getUUID(),saved);state.reconstructionCommit=true;
         try{
@@ -221,7 +236,7 @@ public final class MunicipalRoadDeathRecovery {
                 }
                 else if(!actual.isEmpty()&&level.getEntity(drop.getUUID())==drop&&!drop.isRemoved()&&drop.getItem().isEmpty()
                         &&saved.kind()==Kind.MATERIAL&&MunicipalRoadMaterial.count(body.getInventory(),owner,item)+actual.getCount()==before+saved.count()){
-                    drop.setItem(actual);r.drops.add(new Drop(receipt.entity(),new Stack(saved.kind(),saved.item(),actual.getCount(),saved.damage())));
+                    drop.setItem(actual);r.drops.add(new Drop(receipt.entity(),new Stack(saved.kind(),saved.item(),actual.getCount(),saved.damage(),saved.origin())));
                 }else{a.uncertain=true;r.drops.add(receipt);}
                 if(r.empty()&&!a.uncertain)a.recovery=null;
                 changed(level,state);

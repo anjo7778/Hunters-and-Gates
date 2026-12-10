@@ -44,6 +44,28 @@ final class MunicipalRoadRecoveryStateTest {
         assertEquals(saved,CityLifeCodec.encode(restored));assertEquals(money,restored.totalGold());assertEquals(successor.id,owner.repairWorker);assertEquals(successor.id,owner.roadAccess.carrier);
         assertEquals(2,owner.roadAccess.recovery.pending.size());assertTrue(owner.roadAccess.recovery.drops.isEmpty());assertFalse(owner.complete());assertEquals(0,owner.restored);
     }
+    @Test void earlierPendingOriginAndOriginalPublishedIdentitySurviveAnotherDeathPose(){
+        var f=fixture();var old=f.job.roadAccess.recovery;var originalDrop=UUID.randomUUID();
+        var material=old.pending.getFirst().at(new Origin(old.x,old.y,old.z));
+        var tool=old.pending.getLast();
+        f.job.roadAccess.recovery=new MunicipalRoadRecoveryState(f.deceased.id,"minecraft:overworld",-120.25,71,80.5,
+                List.of(material),List.of(new Drop(originalDrop,tool)),null);
+        var saved=CityLifeCodec.encode(f.state);var loaded=CityLifeCodec.decode(saved).repairs.get(f.job.id).roadAccess.recovery;
+        assertEquals(saved,CityLifeCodec.encode(CityLifeCodec.decode(saved)));
+        assertEquals(-120.25,loaded.x);assertEquals(new Origin(40.75,70,50.5),loaded.pending.getFirst().origin());
+        assertEquals(originalDrop,loaded.drops.getFirst().entity());assertEquals(17,loaded.drops.getFirst().stack().damage());
+        assertEquals(material,material.at(new Origin(1,2,3)),"Already recorded physical origin cannot follow a later carrier");
+    }
+    @Test void fragmentedRecoveryIsBoundedByActualOriginalEightNativeSlotsAndOneTool(){
+        var f=fixture();var r=f.job.roadAccess.recovery;var material=r.pending.removeFirst();
+        for(int i=0;i<512;i++)r.pending.add(new MunicipalRoadRecoveryState.Stack(Kind.MATERIAL,material.item(),1,0,new Origin(i,70,50)));
+        var saved=CityLifeCodec.encode(f.state);assertEquals(saved,CityLifeCodec.encode(CityLifeCodec.decode(saved)));
+        r.pending.add(material);assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(f.state)));
+        assertThrows(IllegalArgumentException.class,()->new Origin(Double.NaN,70,0));
+        assertThrows(IllegalArgumentException.class,()->new Origin(0,2049,0));
+        var root=JsonParser.parseString(saved).getAsJsonObject();var origin=access(root).getAsJsonObject("recovery").getAsJsonArray("pending").get(1).getAsJsonObject().getAsJsonObject("origin");
+        origin.addProperty("recreate",true);assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(root.toString()));
+    }
     @Test void originalNonCasualtySaveShapeIsUnchanged(){
         var f=fixture();f.job.roadAccess.recovery=null;var saved=CityLifeCodec.encode(f.state);assertFalse(access(JsonParser.parseString(saved).getAsJsonObject()).has("recovery"));assertEquals(saved,CityLifeCodec.encode(CityLifeCodec.decode(saved)));
     }

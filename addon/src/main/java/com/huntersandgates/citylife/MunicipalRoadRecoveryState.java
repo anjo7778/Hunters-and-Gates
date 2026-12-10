@@ -8,7 +8,16 @@ import java.util.*;
  * recreated from their receipt if their native entity is missing. */
 final class MunicipalRoadRecoveryState {
     enum Kind { MATERIAL, TOOL }
-    record Stack(Kind kind,String item,int count,int damage) {
+    static final int MAX_MATERIALS=8*64, MAX_STACKS=MAX_MATERIALS+1;
+    record Origin(double x,double y,double z) {
+        Origin {
+            if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z)
+                    ||Math.abs(x)>30_000_000||Math.abs(z)>30_000_000||Math.abs(y)>2_048)throw invalid();
+        }
+    }
+    record Stack(Kind kind,String item,int count,int damage,Origin origin) {
+        Stack(Kind kind,String item,int count,int damage){this(kind,item,count,damage,null);}
+        Stack at(Origin position){return origin==null?new Stack(kind,item,count,damage,position):this;}
         Stack {
             if(kind==null||item==null||!item.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")||item.length()>128
                     ||count<1||count>64||damage<0
@@ -35,12 +44,12 @@ final class MunicipalRoadRecoveryState {
         var a=job.roadAccess;var person=state.civilian(deceased);
         if(a==null||job.complete()||!a.placed||job.repairCargo!=null||a.coverCargo!=null||a.coverUnsettled!=null
                 ||person==null||person.health!=0||person.routine!=Routine.DECEASED
-                ||pending.size()+drops.size()>9||drops.stream().map(Drop::entity).distinct().count()!=drops.size()
+                ||pending.size()+drops.size()>MAX_STACKS||drops.stream().map(Drop::entity).distinct().count()!=drops.size()
                 ||successor==null&&(!deceased.equals(a.carrier)||job.repairWorker!=null)
                 ||successor!=null&&(successor.equals(deceased)||!successor.equals(a.carrier)||job.repairWorker!=null&&!successor.equals(job.repairWorker)
                     ||state.civilian(successor)==null))throw invalid();
         var stacks=new ArrayList<>(pending);drops.forEach(drop->stacks.add(drop.stack));
-        if(stacks.stream().filter(s->s.kind==Kind.TOOL).count()>1||stacks.stream().filter(s->s.kind==Kind.MATERIAL).count()>8)throw invalid();
+        if(stacks.stream().filter(s->s.kind==Kind.TOOL).count()>1||stacks.stream().filter(s->s.kind==Kind.MATERIAL).mapToInt(Stack::count).sum()>MAX_MATERIALS)throw invalid();
         for(var stack:stacks){
             if(stack.kind==Kind.TOOL&&a.tool==null||stack.kind==Kind.MATERIAL&&a.parts.stream().noneMatch(p->p.material()&&p.item().equals(stack.item)))throw invalid();
         }

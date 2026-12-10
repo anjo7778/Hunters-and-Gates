@@ -646,15 +646,20 @@ public final class CityLifeCodec {
         }
     }
     private static MunicipalRoadRecoveryState.Stack roadRecoveryStack(JsonObject row){
-        fields(row,"kind","item","count","damage");
-        return new MunicipalRoadRecoveryState.Stack(enumeration(row,"kind",MunicipalRoadRecoveryState.Kind.class),text(row,"item",128,false),integer(row,"count",1,64),integer(row,"damage",0,249));
+        optionalFields(row,Set.of("origin"),"kind","item","count","damage");
+        MunicipalRoadRecoveryState.Origin origin=null;
+        if(row.has("origin")){
+            var p=object(row.get("origin"));fields(p,"x","y","z");
+            origin=new MunicipalRoadRecoveryState.Origin(decimal(p,"x"),decimal(p,"y"),decimal(p,"z"));
+        }
+        return new MunicipalRoadRecoveryState.Stack(enumeration(row,"kind",MunicipalRoadRecoveryState.Kind.class),text(row,"item",128,false),integer(row,"count",1,64),integer(row,"damage",0,249),origin);
     }
     private static MunicipalRoadRecoveryState roadRecovery(JsonObject row){
         optionalFields(row,Set.of("successor"),"deceased","dimension","x","y","z","pending","drops");
         var pending=new ArrayList<MunicipalRoadRecoveryState.Stack>();
-        for(var value:array(row,"pending",9))pending.add(roadRecoveryStack(object(value)));
+        for(var value:array(row,"pending",MunicipalRoadRecoveryState.MAX_STACKS))pending.add(roadRecoveryStack(object(value)));
         var drops=new ArrayList<MunicipalRoadRecoveryState.Drop>();
-        for(var value:array(row,"drops",9)){var drop=object(value);fields(drop,"entity","stack");drops.add(new MunicipalRoadRecoveryState.Drop(uuid(drop,"entity"),roadRecoveryStack(object(drop.get("stack")))));}
+        for(var value:array(row,"drops",MunicipalRoadRecoveryState.MAX_STACKS)){var drop=object(value);fields(drop,"entity","stack");drops.add(new MunicipalRoadRecoveryState.Drop(uuid(drop,"entity"),roadRecoveryStack(object(drop.get("stack")))));}
         return new MunicipalRoadRecoveryState(uuid(row,"deceased"),text(row,"dimension",128,false),decimal(row,"x"),decimal(row,"y"),decimal(row,"z"),pending,drops,optionalUuid(row,"successor"));
     }
     private static ConfirmedWorkCargoDeath workCargoDeath(JsonObject row){

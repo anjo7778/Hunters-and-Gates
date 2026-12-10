@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** Exact-call native structure preflight. No writer, cache, completion receipt or world owner. */
 public final class NativeClipboardAdmission {
-    public static final String POLICY="complete_post_palette_rotated_shifted_single_city_decline_v4";
+    public static final String POLICY="complete_post_palette_rotated_shifted_neighbor_influence_single_city_decline_v5";
     private static final ThreadLocal<Scope> CURRENT=new ThreadLocal<>();
     private record Scope(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,int shift){}
     private NativeClipboardAdmission(){}
@@ -31,9 +31,27 @@ public final class NativeClipboardAdmission {
         var size=template.getSize();if(size.getX()<1||size.getY()<1||size.getZ()<1)return original.getAsBoolean();
         int shift=me.daddychurchill.CityWorld.worldgen.ShiftedRegion.shiftOf(world);
         var bounds=translatedBounds(template.getBoundingBox(settings,origin),shift);
-        if(!allowsFootprint(mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight()))return false;
-        var previous=CURRENT.get();CURRENT.set(new Scope(template,mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight(),shift));
-        try{return original.getAsBoolean();}finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
+        return placeAdmitted(template,mask,bounds,server.getMinBuildHeight(),server.getMaxBuildHeight(),shift,original);
+    }
+    /** Exact-template inner scope: structural rows keep their original bounds,
+     * while vanilla's one-block edge updates receive their own checked influence.
+     * The enclosing procedural lot scope is restored on every exit. */
+    static boolean placeAdmitted(StructureTemplate template,ExternalConstructionMask mask,BoundingBox bounds,int minY,int maxY,int shift,BooleanSupplier original){
+        Objects.requireNonNull(template);Objects.requireNonNull(original);
+        if(!allowsFootprint(mask,bounds,minY,maxY))return false;
+        var influence=placementInfluenceBounds(bounds,minY,maxY);
+        try(var admitted=NativeProceduralAdmission.enterFootprint(mask,influence,minY,maxY)){
+            return admitted.result(()->{
+                var previous=CURRENT.get();CURRENT.set(new Scope(template,mask,bounds,minY,maxY,shift));
+                try{return original.getAsBoolean();}finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
+            });
+        }
+    }
+    /** Original StructureTemplate.updateShapeAtEdge writes face-adjacent states
+     * with UPDATE_NEIGHBORS cleared. No structural row gains this extra space. */
+    static BoundingBox placementInfluenceBounds(BoundingBox bounds,int minY,int maxY){
+        return new BoundingBox(Math.subtractExact(bounds.minX(),1),Math.max(minY,Math.subtractExact(bounds.minY(),1)),Math.subtractExact(bounds.minZ(),1),
+                Math.addExact(bounds.maxX(),1),Math.min(maxY-1,Math.addExact(bounds.maxY(),1)),Math.addExact(bounds.maxZ(),1));
     }
     public static BoundingBox translatedBounds(BoundingBox logical,int nativeShift){
         Objects.requireNonNull(logical);

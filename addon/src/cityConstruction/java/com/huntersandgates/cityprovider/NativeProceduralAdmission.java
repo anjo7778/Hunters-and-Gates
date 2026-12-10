@@ -23,6 +23,12 @@ public final class NativeProceduralAdmission {
             if(closed)throw new IllegalStateException("Native building admission was already closed");
             if(admitted)original.run();
         }
+        /** Preserve the original boolean result; a declined complete call never runs. */
+        public boolean result(java.util.function.BooleanSupplier original){
+            java.util.Objects.requireNonNull(original);
+            if(closed)throw new IllegalStateException("Native building admission was already closed");
+            return admitted&&original.getAsBoolean();
+        }
         @Override public void close(){
             if(closed)return;closed=true;if(entered==null)return;
             boolean same=CURRENT.get()==entered;

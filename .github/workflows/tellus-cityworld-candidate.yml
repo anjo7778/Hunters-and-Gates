@@ -270,11 +270,11 @@ jobs:
           import xml.etree.ElementTree as ET
           from pathlib import Path
           path=Path('build/gametest-diagnostic-native-buildings-${{ matrix.projection }}/gametest-results.xml')
-          expected={'geographicbuildingcannotbridgetwoindependentlyadmittedcities','geographicbuildingdeclinedfootprintskipsoriginalwritesandpreservesouterscope','geographicbuildingnativeroofenvelopenormalroofandfinalescapeguardremain','geographicbuildingnativeroofenvelopepreservesoriginaloutsetgeometry','geographicbuildingnativeroofenvelopereservedoverhangdeclinesbeforeoriginalwrites','geographicbuildingpreflightreadsactualnativepaletteandrotation','geographicbuildingproceduralsinkchecksfinalstateandworldposition','geographicbuildingrejectsalateprocessedblockoutsideitsnativeenvelope','geographicbuildingverticaltranslationkeepsnativerowsandrejectstheceiling','geographicbuildingwholefootprintrejectsareservationbetweenitscorners'}
+          expected={'geographicbuildingcannotbridgetwoindependentlyadmittedcities','geographicbuildingclipboardactualprocessedescapeinsidehalostillfailsbeforewrite','geographicbuildingclipboardbeyondinfluencewritefailsandrestoresparent','geographicbuildingclipboardcheckedinfluencepreservesactualoriginalneighborupdate','geographicbuildingclipboardinfluencecannotcrossitsoriginalcityidentity','geographicbuildingclipboardoriginalvanillaedgestillcannotescapeouterlot','geographicbuildingclipboardreservedinfluencedeclinesbeforeanyoriginalwrite','geographicbuildingclipboardworldheightclampcannotadmitinvalidstructuralbounds','geographicbuildingdeclinedfootprintskipsoriginalwritesandpreservesouterscope','geographicbuildingnativeroofenvelopenormalroofandfinalescapeguardremain','geographicbuildingnativeroofenvelopepreservesoriginaloutsetgeometry','geographicbuildingnativeroofenvelopereservedoverhangdeclinesbeforeoriginalwrites','geographicbuildingpreflightreadsactualnativepaletteandrotation','geographicbuildingproceduralsinkchecksfinalstateandworldposition','geographicbuildingrejectsalateprocessedblockoutsideitsnativeenvelope','geographicbuildingverticaltranslationkeepsnativerowsandrejectstheceiling','geographicbuildingwholefootprintrejectsareservationbetweenitscorners'}
           cases=list(ET.parse(path).getroot().iter('testcase'))
-          assert len(cases)==10 and {c.get('name') for c in cases}==expected
+          assert len(cases)==17 and {c.get('name') for c in cases}==expected
           assert all(c.find(tag) is None for c in cases for tag in ('failure','error','skipped'))
-          print('Verified ten original native building API controls only; full construction remains separate')
+          print('Verified seventeen native building/neighbor API controls only; full construction remains separate')
           PY
       - name: Preserve original native input reports and failures
         if: always()

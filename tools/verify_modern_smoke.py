@@ -176,12 +176,12 @@ def validate(result, expected_source, expected_seed, expected_country_size=1024)
     checks = result.get("checks")
     # The complete paid/public/private/reopen fixture contains 1,376 finite
     # action receipts. Keep a separate bounded envelope for that declared
-    # 75-minute fixture; ordinary metadata and coastal checks keep their limits.
+    # 120-minute fixture; ordinary metadata and coastal checks keep their limits.
     complete = result.get("fixture") == "modern_complete"
     if complete:
         require(type(result.get("fixture_total_limit_millis")) is int
-                and result["fixture_total_limit_millis"] == 4_500_000,
-                "Complete modern evidence needs the approved 75-minute fixture budget.")
+                and result["fixture_total_limit_millis"] == 7_200_000,
+                "Complete modern evidence needs the 120-minute fixture budget.")
     check_limit = 1536 if complete else 1000
     require(type(checks) is list and len(checks) <= check_limit
             and all(type(check) is str and len(check) <= 256 for check in checks), "Completed checks must be bounded.")

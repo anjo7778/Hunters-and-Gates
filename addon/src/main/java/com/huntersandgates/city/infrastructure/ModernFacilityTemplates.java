@@ -17,6 +17,23 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 public final class ModernFacilityTemplates {
     private static final BlockState AIR=Blocks.AIR.defaultBlockState();
     private ModernFacilityTemplates(){}
+    /** The original regular apartment's authored five-block stair flight.
+     * The two landing cells are on full floors beyond its five stair rows.
+     * Special templates have their own geometry and do not use this manifest. */
+    public record ApartmentStairFlight(int upperFloor,BlockPos upper,BlockPos lower,java.util.List<BlockPos> steps) {
+        public ApartmentStairFlight { steps=java.util.List.copyOf(steps); }
+    }
+    public static java.util.Optional<ApartmentStairFlight> apartmentStairFlight(InfrastructurePlan.Facility facility,int upperFloor){
+        if(facility.kind()!=FacilityKind.APARTMENT||!InfrastructurePlan.TEMPLATE_POLICY.equals(facility.templateId())
+                ||upperFloor<1||upperFloor>=facility.kind().floors())return java.util.Optional.empty();
+        var box=facility.footprint();int x=box.minX()+box.width()-7;
+        int lowerY=facility.groundY()+1+(upperFloor-1)*5;
+        var cells=new java.util.ArrayList<BlockPos>(10);
+        for(int column=x;column<=x+1;column++)for(int z=4;z<=8;z++)
+            cells.add(new BlockPos(column,lowerY+z-4,box.minZ()+z));
+        return java.util.Optional.of(new ApartmentStairFlight(upperFloor,
+                new BlockPos(x,lowerY+5,box.minZ()+9),new BlockPos(x,lowerY,box.minZ()+3),cells));
+    }
     public static BlockState block(InfrastructurePlan.Facility f,int worldX,int y,int worldZ){
         var box=f.footprint();int x=worldX-box.minX(),z=worldZ-box.minZ(),w=box.width(),d=box.depth(),h=y-f.groundY();
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;

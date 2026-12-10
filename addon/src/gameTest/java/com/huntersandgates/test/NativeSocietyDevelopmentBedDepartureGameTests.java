@@ -53,6 +53,7 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
         final List<ChunkPos> forced=new ArrayList<>();final Set<Long> chunks=new LinkedHashSet<>();
         final Map<BlockPos,BlockState> before=new LinkedHashMap<>(),authored=new LinkedHashMap<>();
         final Map<String,Object> proof=new LinkedHashMap<>();final List<Map<String,Object>> trace=new ArrayList<>();
+        final List<Map<String,Object>> sleepTrace=new ArrayList<>();final List<String> sleepObservationFailures=new ArrayList<>();
         final long setupStarted=System.nanoTime();
         TestHunters observer;Villager body,blocker;Vec3 initial,previous;
         Path airborneRoute;boolean supportRemoved;
@@ -97,9 +98,11 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
                 body.setPos(initial);previous=initial;started=level.getGameTime();
                 h.assertTrue(level.addFreshEntity(body),"Only initial declared setup places the actual native body");
                 observe("published");
+                observeSleep("published");
                 return;
             }
             observe("native_tick");
+            observeSleep("native_tick");
             h.assertTrue(level.getEntity(body.getUUID())==body&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()
                     &&!body.isNoAi()&&!body.isNoGravity(),"The same body keeps ordinary native AI, gravity and identity");
             double delta=body.position().distanceTo(previous);previous=body.position();walked+=delta;largestStep=Math.max(largestStep,delta);
@@ -181,6 +184,30 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
         void observe(String stage){if(body!=null&&trace.size()<202)trace.add(Map.of("stage",stage,"tick",level.getGameTime(),
                 "position",List.of(body.getX(),body.getY(),body.getZ()),"grounded",body.onGround(),"path",path(body.getNavigation().getPath()),
                 "move_wanted",body.getMoveControl().hasWanted(),"wanted",List.of(body.getMoveControl().getWantedX(),body.getMoveControl().getWantedY(),body.getMoveControl().getWantedZ())));}
+        /** Bounded reads of the same original body's native sleep state. No
+         * home, activity, clock, pose, navigation or admission is changed. */
+        void observeSleep(String stage){
+            if(body==null||sleepTrace.size()>=202)return;
+            try{
+                var row=new LinkedHashMap<String,Object>();var brain=body.getBrain();
+                row.put("stage",stage);row.put("tick",level.getGameTime());row.put("day_time",level.getDayTime());
+                row.put("entity_tick",body.tickCount);row.put("uuid",body.getUUID().toString());
+                row.put("same_registered_body",level.getEntity(body.getUUID())==body);
+                row.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+                row.put("velocity",List.of(body.getDeltaMovement().x,body.getDeltaMovement().y,body.getDeltaMovement().z));
+                row.put("sleeping",body.isSleeping());row.put("pose",body.getPose().name());
+                row.put("sleeping_position",body.getSleepingPos().map(p->List.of(p.getX(),p.getY(),p.getZ())).orElse(List.of()));
+                var home=brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME).orElse(null);
+                row.put("home",home==null?Map.of():Map.of("dimension",home.dimension().location().toString(),
+                        "block",List.of(home.pos().getX(),home.pos().getY(),home.pos().getZ())));
+                var activities=brain.getActiveActivities();row.put("activity_count",activities.size());
+                row.put("activities",activities.stream().limit(8).map(Object::toString).sorted().toList());
+                row.put("activities_omitted",Math.max(0,activities.size()-8));
+                sleepTrace.add(row);
+            }catch(RuntimeException failure){
+                if(sleepObservationFailures.size()<4)sleepObservationFailures.add(failure.getClass().getName());
+            }
+        }
         String diagnostic(){return NativeFixtureReadiness.describe(level,chunks,head.getY(),setupStarted)+"/body="+(body==null?"none":body.position())
                 +"/admitted="+admitted+"/walked="+walked+"/largest_step="+largestStep;}
         @Override public void close(){
@@ -188,6 +215,7 @@ public final class NativeSocietyDevelopmentBedDepartureGameTests {
             try{
                 var receipt=new LinkedHashMap<String,Object>();receipt.put("passed",passed);receipt.put("scope","Declared original bed-edge geometry; native path admission and physical floor departure only");
                 receipt.put("proof",proof);receipt.put("trace",trace);receipt.put("walked",walked);receipt.put("largest_step",largestStep);receipt.put("diagnostic",diagnostic());
+                receipt.put("native_sleep_observations",sleepTrace);receipt.put("native_sleep_observation_failures",sleepObservationFailures);
                 var file=level.getServer().getWorldPath(LevelResource.ROOT).resolve("development-journey-evidence/"+(airborne?"bed-edge-airborne.json":"bed-edge-native-movement.json"));
                 Files.createDirectories(file.getParent());Files.writeString(file,new GsonBuilder().setPrettyPrinting().create().toJson(receipt));
             }catch(Exception failure){if(passed)throw new IllegalStateException("Native bed departure requires its actual receipt",failure);}

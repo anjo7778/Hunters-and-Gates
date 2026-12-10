@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.test.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NativeGrowthCycleObservationMixin", "NativeMarketSalaryObservationMixin"],
+  "mixins": ["NativeGrowthCycleObservationMixin", "NativeMarketSalaryObservationMixin", "NativeWalkNavigationObservationMixin"],
   "injectors": {"defaultRequire": 1}
 }

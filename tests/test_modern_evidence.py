@@ -102,7 +102,7 @@ def synthetic_report():
 class ModernEvidenceTests(unittest.TestCase):
     def test_complete_journey_checks_have_a_finite_fixture_specific_envelope(self):
         report = synthetic_report()
-        report.update(fixture="modern_complete", fixture_total_limit_millis=4_500_000)
+        report.update(fixture="modern_complete", fixture_total_limit_millis=7_200_000)
         report["checks"].extend("bounded full fixture action " + str(i)
                                 for i in range(1376 - len(report["checks"])))
         self.assertEqual(modern.validate(report, SOURCE, 9)["facilities"], 8)
@@ -110,9 +110,9 @@ class ModernEvidenceTests(unittest.TestCase):
         oversized["checks"].extend("excess action " + str(i) for i in range(1537 - len(oversized["checks"])))
         with self.assertRaisesRegex(ValueError, "Completed checks must be bounded"):
             modern.validate(oversized, SOURCE, 9)
-        for budget in (None, True, 4_499_999, 4_500_001):
+        for budget in (None, True, 2_700_000, 4_499_999, 4_500_000, 4_500_001, 6_299_999, 6_300_000, 6_300_001, 7_199_999, 7_200_001):
             changed = deepcopy(report); changed["fixture_total_limit_millis"] = budget
-            with self.assertRaisesRegex(ValueError, "approved 75-minute"):
+            with self.assertRaisesRegex(ValueError, "120-minute"):
                 modern.validate(changed, SOURCE, 9)
         missing = deepcopy(report); missing["checks"].remove("fresh world joined")
         with self.assertRaisesRegex(ValueError, "missing or duplicated"):

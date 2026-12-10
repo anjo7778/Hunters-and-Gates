@@ -380,7 +380,7 @@ public final class NativeTransportWorldEventGameTests {
     public static void retiredNativeTaxiResumesAfterAnExhaustedPreviousDriverEpisode(GameTestHelper helper) throws Exception {
         var f=new NativeTransportRecoveryGameTests.Fixture(helper);var level=f.level;var life=f.society.state;
         var origin=InfrastructureServer.planFor(level).orElseThrow().facilities().stream()
-                .filter(v->v.kind()==FacilityKind.WORKSHOP&&v.countryId()==f.garage.countryId()&&v.cityId()==f.garage.cityId()).findFirst().orElseThrow();
+                .filter(v->v.kind()==FacilityKind.BUS_TERMINAL&&v.countryId()==f.garage.countryId()&&v.cityId()==f.garage.cityId()).findFirst().orElseThrow();
         completeRoadTo(f,origin);
         var road=RoadConstructionServer.planFor(level).orElseThrow();
         var path=new RoadVehicleRoute(road).route(new Point(origin.entrance().getX(),origin.entrance().getZ()),

@@ -1,0 +1,27 @@
+{
+  "original-result.json": {
+    "bytes": 77973,
+    "sha256": "4aea5467adfe261589ca5dd901a7783f6386fcb8a9f2120f6703805052416994",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\71-rendered-failed\\reports\\result.json"
+  },
+  "original-watchdog.txt": {
+    "bytes": 18833,
+    "sha256": "11ef9f4fab1515bcfb6775b9c51d00a67aece64b29e0cc7ed1025c2306e26660",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\71-rendered-failed\\reports\\diagnostic-watchdog-modern-smoke.txt"
+  },
+  "original-artifact.json": {
+    "bytes": 798,
+    "sha256": "6df22f1c2f3a391cd4e50d63e32a9484776ce6bd0a8306190d62c0f8ad76b806",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\71-rendered-failed\\artifact-original.json"
+  },
+  "taxi-diagnostic-reader-controls-01.log": {
+    "bytes": 7158,
+    "sha256": "29b92962a6ccf431ffe346708f4f6879a311e2374af5b8fc2443ba826f61a9e9",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\taxi-diagnostic-reader-controls-01.log"
+  },
+  "complete-original-71-rendered-artifact.json": {
+    "bytes": 1091,
+    "sha256": "303a5e7012ce210e6a4369edd18a7dfee8ad44cd98f78b90336d24acffed7937",
+    "original_path": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\71-rendered-journeys-failed\\retained-original.json"
+  }
+}

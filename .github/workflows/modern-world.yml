@@ -8,10 +8,20 @@ on:
         type: boolean
         required: false
         default: false
+      taxi_diagnostic:
+        description: 'Diagnosis only: original paid bus then border taxi, not complete modern acceptance.'
+        type: boolean
+        required: false
+        default: false
   workflow_dispatch:
     inputs:
       journeys_only:
         description: 'Run only the unchanged complete travel gate (not full Phase 4 acceptance).'
+        type: boolean
+        required: false
+        default: false
+      taxi_diagnostic:
+        description: 'Diagnosis only: original paid bus then border taxi, not complete modern acceptance.'
         type: boolean
         required: false
         default: false
@@ -21,7 +31,7 @@ permissions:
 
 jobs:
   native-modern:
-    if: ${{ !inputs.journeys_only }}
+    if: ${{ !inputs.journeys_only && !inputs.taxi_diagnostic }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -157,11 +167,13 @@ jobs:
           retention-days: 14
 
   rendered-journeys:
+    name: ${{ inputs.taxi_diagnostic && 'rendered-taxi-diagnostic-only' || 'rendered-journeys' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
       ALSOFT_DRIVERS: 'null'
+      TAXI_DIAGNOSTIC: ${{ inputs.taxi_diagnostic && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -180,7 +192,7 @@ jobs:
       - name: Compile and resolve the exact journey runtime before its native process budget
         working-directory: addon
         timeout-minutes: 8
-        run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar
+        run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PmodernTaxiDiagnostic="$TAXI_DIAGNOSTIC" -PmodernTaxiBusPreparation="$TAXI_DIAGNOSTIC" :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
         # On the four-vCPU software-rendered runner, the server and render
         # threads share CPU with raster and chunk workers. Test one raster worker
@@ -228,9 +240,13 @@ jobs:
             exit "$status"
           }
           trap finish_observation EXIT
-          timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
+          timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PmodernTaxiDiagnostic="$TAXI_DIAGNOSTIC" -PmodernTaxiBusPreparation="$TAXI_DIAGNOSTIC" :runModernClientSmoke
       - name: Independently verify original frames, every paid leg and native reload evidence
+        if: ${{ !inputs.taxi_diagnostic }}
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
+      - name: Verify only the explicit partial taxi diagnostic
+        if: ${{ inputs.taxi_diagnostic }}
+        run: python tools/verify_rendered_taxi_diagnostic.py --expected-source "$GITHUB_SHA"
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: |
@@ -245,7 +261,7 @@ jobs:
           retention-days: 14
 
   rendered-coastal-ferry:
-    if: ${{ !inputs.journeys_only }}
+    if: ${{ !inputs.journeys_only && !inputs.taxi_diagnostic }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -285,7 +301,7 @@ jobs:
           retention-days: 14
 
   independent-modern-orders:
-    if: ${{ !inputs.journeys_only }}
+    if: ${{ !inputs.journeys_only && !inputs.taxi_diagnostic }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

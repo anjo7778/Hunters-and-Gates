@@ -1244,6 +1244,18 @@ public final class RoadTrafficServer {
                     if(other.getFrontAttachment() instanceof CityAutopilotAttachment otherDriver){
                         result.put("blockingDriverStop",otherDriver.stopReason());result.put("blockingDriverCommand",otherDriver.commandDescription());
                     }
+                    result.put("blockingNativeRegistered",Boolean.toString(NativeEntityRegistration.contains(level,other)));
+                    result.put("blockingVisibleLookupMatches",Boolean.toString(level.getEntity(other.getUUID())==other));
+                    var tags=other.getPersistentData();
+                    Vehicle blockingRegistration=tags.hasUUID(AutomobilityAdapter.VEHICLE_TAG)?state.vehicle(tags.getUUID(AutomobilityAdapter.VEHICLE_TAG)):null;
+                    result.put("blockingRegistration",blockingRegistration==null?"none":blockingRegistration.id()+"/model="+blockingRegistration.model()
+                            +"/owner="+blockingRegistration.owner()+"/status="+blockingRegistration.status()+"/trip="+blockingRegistration.trip()
+                            +"/same_entity="+blockingRegistration.entityId().equals(other.getUUID())
+                            +"/same_generation="+savedGeneration(blockingRegistration,tags.getLong(GENERATION)));
+                    result.put("blockingLedgerPassengers",blockingRegistration==null?"[]":state.passengers(blockingRegistration.id()).stream().limit(8)
+                            .map(t->t.id()+"/actor="+t.actor()+"/status="+t.status()+"/materialized="+t.materialized()).toList().toString());
+                    result.put("blockingIncident",tags.hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                            ?tags.getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT).toString():"none");
                     Drive otherDrive=ACTIVE.getOrDefault(level,Map.of()).get(other.getUUID());
                     Trip otherTrip=otherDrive==null?null:state.trip(otherDrive.tripId());
                     result.put("blockingTrip",otherTrip==null?"none":otherTrip.id()+"/"+otherTrip.actor()+"/"+otherTrip.status()+"/route="+otherTrip.currentRoute());
@@ -1262,6 +1274,12 @@ public final class RoadTrafficServer {
         var target=lookAhead(drive.path,progress,auto);Vec3 targetPos=new Vec3(target.x(),target.y(),target.z());
         result.put("progress",progress+"/"+drive.path.distance());result.put("target",targetPos.toString());
         result.put("routeAvailable",Boolean.toString(state.available(route)));
+        result.put("routeStatus",route==null?"missing":route.status().name());
+        result.put("destructionProjectionReady",Boolean.toString(state.destructionProjectionReady()));
+        result.put("closedRouteEdges",route==null?"[]":route.roadEdges().stream().filter(state.closedRoadEdges()::contains).limit(8).toList().toString());
+        result.put("vehicleStatus",vehicle.status().name());
+        result.put("nativeIncident",auto.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                ?auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT).toString():"none");
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
         result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));
         if("false".equals(result.get("pavementAhead")))result.put("pavementFailureSamples",pavementFailureSamples(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0)));

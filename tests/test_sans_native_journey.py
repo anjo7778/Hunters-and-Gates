@@ -30,7 +30,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'gravity_paid_native_mana':20,'gravity_paid_native_debit':20,'gravity_actual_body_displacement':1.2,'gravity_first_motion_after_native_ticks':7,
                  'gravity_source_and_control_released':True,'gravity_input_replay_rejected':True,'gravity_original_ai_and_flags_preserved':True,
                  'prison_paid_native_mana':100,'prison_paid_native_debit':100,'prison_native_counter_hit':True,
-                 'prison_source_control_capacity_released':True,'prison_living_death_events':0,'prison_core_native_health_before':60}
+                 'prison_source_control_capacity_released':True,'prison_blocked_muzzle_rejected_without_payment':True,'prison_living_death_events':0,'prison_core_native_health_before':60}
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -72,6 +72,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_prison_break_must_release_its_original_control_and_capacity(self):self.advanced();self.rows['reopened']['prison_source_control_capacity_released']=False;self.rejected()
     def test_prison_cannot_be_an_xp_farming_mob_death(self):self.advanced();self.rows['adopted']['prison_living_death_events']=1;self.rejected()
     def test_prison_break_cannot_refund_its_actual_native_debit(self):self.advanced();self.rows['adopted']['prison_paid_native_debit']=99;self.rejected()
+    def test_prison_positive_counterplay_does_not_replace_solid_muzzle_rejection(self):self.advanced();self.rows['adopted']['prison_blocked_muzzle_rejected_without_payment']=False;self.rejected()
     def test_native_learned_history_cannot_change(self):self.rows['reopened']['learned']='substituted-native-skill';self.rejected()
     def test_changed_native_player_file_cannot_pass(self):
         (self.output/'player-files/reopened'/(self.owner+'.dat')).write_bytes(b'changed');self.rejected()

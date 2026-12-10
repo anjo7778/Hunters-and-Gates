@@ -123,7 +123,7 @@ public final class NativeSansRangedJourneyServer {
         int gravityAt,gravityNativeTick,firstGravityMotion,gravitySettlingAt,gravityStableTicks;double gravityBeforeMana,settleMana;net.minecraft.world.phys.Vec3 gravityOrigin;
         final List<NativeCastCommits.Receipt> gravityReceipts=new ArrayList<>();boolean gravitySourceObserved,gravityBeforeNoAi,gravityBeforeNoGravity;
         RangedGravityController gravitySource;final List<Map<String,Object>> gravitySamples=new ArrayList<>();
-        int prisonAt;double prisonBeforeMana;RangedBoneController prisonSource;RangedPrisonCore prisonCore;
+        int prisonAt,prisonRequestedAt;double prisonBeforeMana;RangedBoneController prisonSource;RangedPrisonCore prisonCore;
         final List<NativeCastCommits.Receipt> prisonReceipts=new ArrayList<>();
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
@@ -342,15 +342,33 @@ public final class NativeSansRangedJourneyServer {
                     preferences.gravity(),preferences.utility(),preferences.authority(),preferences.spending(),preferences.reserveMana(),preferences.automaticDodge());
             check(RangedPreferencesStore.update(p,preferences.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled native manual eight-bar prison selection");
             prisonAt=ticks;prisonBeforeMana=HunterMana.current(p);
+            var blocked=BlockPos.containing(target.position().add(2.2,.15,0));var original=server.overworld().getBlockState(blocked);
+            check(original.isAir(),"This marked disposable flat fixture owns an empty prison muzzle cell");
+            var runtime=RangedCombatRuntime.current(p).orElseThrow();var occupied=runtime.capacity().occupied();
+            try{
+                server.overworld().setBlockAndUpdate(blocked,Blocks.STONE.defaultBlockState());
+                var observed=RangedCombatObservation.capture(p,64,null,t->t.level()==p.level()&&p.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElseThrow();
+                var selected=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                var rejected=RangedBonePlanning.prepare(p,selected,observed,runtime,RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans")),List.of(),HunterMana.cost(p,AbilityCost.LOW),runtime.recentBones());
+                check(rejected.denial()==RangedBonePlanning.Denial.TERRAIN&&rejected.prepared().isEmpty(),"An actual solid prison muzzle must be rejected by native terrain preparation");
+                check(HunterMana.current(p)==prisonBeforeMana&&runtime.capacity().occupied().equals(occupied)&&FamilyConstructs.count(p)==0,
+                        "Rejected solid-muzzle preparation admits no actual native payment, capacity or source");
+                report.put("prison_blocked_muzzle_rejected_without_payment",true);
+            }finally{server.overworld().setBlockAndUpdate(blocked,original);}
             castWatch=NativeCastCommits.observe(p,60,receipt->{
                 check(receipt.ability()==PowerCatalog.get().abilities().get("bone_barrage")&&receipt.paidAmount()>0,"The actual learned Bone root must own prison payment");prisonReceipts.add(receipt);
             }).orElseThrow();
-            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                    new MonarchControlPacket.Input(player.controls.session(),7,7,MonarchInputArbiter.Kind.TAP.ordinal(),5)));
         }
         void tickPrison()throws Exception{
             var p=player.p;
-            if(prisonReceipts.isEmpty()){check(ticks-prisonAt<10,"Actual prison input must commit promptly");return;}
+            if(prisonRequestedAt==0){
+                // A separate native tick gives actual activation its own work
+                // budget after the intentionally rejected read-only test.
+                prisonRequestedAt=ticks;
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(player.controls.session(),7,7,MonarchInputArbiter.Kind.TAP.ordinal(),5)));return;
+            }
+            if(prisonReceipts.isEmpty()){check(ticks-prisonRequestedAt<10,"Actual prison input must commit promptly");return;}
             if(prisonSource==null){
                 var sources=server.overworld().getEntitiesOfClass(RangedBoneController.class,p.getBoundingBox().inflate(4),s->s.ownedBy(p));
                 var cores=server.overworld().getEntitiesOfClass(RangedPrisonCore.class,p.getBoundingBox().inflate(64),c->c.ownedBy(p));
@@ -362,6 +380,7 @@ public final class NativeSansRangedJourneyServer {
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                         new MonarchControlPacket.Input(player.controls.session(),7,7,MonarchInputArbiter.Kind.TAP.ordinal(),5)));
             }
+            report.put("prison_native_source_age",prisonSource.controllerAge());report.put("prison_native_core_health",prisonCore.integrity());report.put("prison_actual_root_active",PowerOperations.controlled(target,"root"));
             check(ticks-prisonAt<30,"Native prison counterplay must complete before its finite expiry");
             if(prisonSource.controllerAge()<9)return;
             check(PowerOperations.controlled(target,"root"),"An actually admitted resistance-limited original prison control must exist before counterplay");
@@ -396,7 +415,7 @@ public final class NativeSansRangedJourneyServer {
         }
         void cast(){
             var p=player.p;custody();
-            for(int x=-4;x<=4;x++)for(int z=-2;z<=16;z++)server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
+            for(int x=-8;x<=8;x++)for(int z=-8;z<=40;z++)server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
             p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
             target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(!advanced);target.setNoGravity(true);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();

@@ -320,3 +320,22 @@ all5957 compiled outputs per original journey ZIP (4347 classes/1610 resources),
 162 original JVM tests/51 suites,31 native cases and both three-process worlds,
 including actual native Well movement/debit/flags/custody. No compiled resource
 bytes were missing from those original ZIPs. This remains component proof.
+
+
+Atbc2f21e,162 JVM/native31/beginner journey passed and the advanced path
+again proved actual paid Gaster/Bone/Well movement and exact cleanup. It then
+stopped because the requested prison did not admit within its bounded input
+window. The original target stood below the edge of the raised test platform,
+placing several requested ring origins inside the higher stone cells. Failed
+original ZIPs/world/logs remain retained; no source, debit or counter-hit is
+inferred from that refused input, and prison counterplay is still unqualified.
+
+The disposable fixture's flat platform now covers its whole small combat area
+so the positive counter-hit can use genuine clear geometry. A separate explicit
+native negative case inserts one owned solid muzzle cell, requires exact TERRAIN
+rejection with unchanged MP/capacity/source count, then restores the original air
+cell. The positive input is sent on the next native tick, with a fresh work
+budget. No production terrain check, manual choice, resource or deadline gate
+is relaxed. Current source/core/root details are retained for later failures.
+Twenty-eight synthetic verifier controls and focused API typing22.813s passed;
+actual current-source positive prison counterplay still needs the native CI run.

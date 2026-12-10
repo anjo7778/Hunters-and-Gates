@@ -184,6 +184,33 @@ public final class RenderedModernRoadJourneys {
         if(ride==bus)appendNavigation(ride);
         h.serverAction("record the actual "+ride.name+" fare and wallet",p->{
             var quote=TransportService.quote(p.server,ride.origin.id(),ride.destination.id(),PlayerGuildFunds.balance(p),Set.of(ride.mode));
+            // Bounded passive owner-state receipt. The original quote/assertion and
+            // selection remain unchanged; never solve, load, book or repair here.
+            var ownerState=TransportService.state(p.server);
+            var quoteObservation=new LinkedHashMap<String,Object>();
+            quoteObservation.put("scope","PASSIVE_ORIGINAL_QUOTE_NO_ACCEPTANCE");
+            quoteObservation.put("tick",p.serverLevel().getGameTime());quoteObservation.put("origin",ride.origin.id());
+            quoteObservation.put("destination",ride.destination.id());quoteObservation.put("mode",ride.mode.name());
+            quoteObservation.put("quote_available",quote.available());quoteObservation.put("quote_message",quote.message());
+            quoteObservation.put("quote_legs",quote.legs().size());quoteObservation.put("original_budget",PlayerGuildFunds.balance(p));
+            quoteObservation.put("selected_path",ride.path==null?"":ride.path.fingerprint());
+            quoteObservation.put("selected_distance",ride.path==null?-1:ride.path.distance());
+            quoteObservation.put("selected_references",ride.path==null?-1:ride.path.references().size());
+            if(ownerState!=null){
+                var closures=ownerState.closedRoadEdges();
+                quoteObservation.put("route_count",ownerState.routes().size());quoteObservation.put("route_cap",TransportState.MAX_ROUTES);
+                quoteObservation.put("closure_count",closures.size());
+                quoteObservation.put("selected_closed_references",ride.path==null?List.of():ride.path.references().stream().filter(closures::contains).limit(64).toList());
+                quoteObservation.put("international_travel",ownerState.options().internationalTravel());
+                quoteObservation.put("endpoint_route_count",ownerState.routes().stream().filter(route->route.origin().equals(ride.origin.id())&&route.destination().equals(ride.destination.id())).count());
+                quoteObservation.put("endpoint_routes",ownerState.routes().stream()
+                        .filter(route->route.origin().equals(ride.origin.id())&&route.destination().equals(ride.destination.id())).limit(16)
+                        .map(route->Map.of("id",route.id(),"mode",route.mode().name(),"status",route.status().name(),
+                                "available",ownerState.available(route),"distance",route.distance(),"references",route.roadEdges().size(),
+                                "closed_references",route.roadEdges().stream().filter(closures::contains).limit(64).toList())).toList());
+            }
+            h.nativeJourneyEvidence(ride.name+"_original_quote",Map.copyOf(quoteObservation));
+            LOG.info("HG_ORIGINAL_ROAD_QUOTE {}",new com.google.gson.Gson().toJson(quoteObservation));
             require(quote.available()&&quote.legs().size()==1&&quote.legs().getFirst().mode()==ride.mode,"Chosen road service is unavailable: "+quote.message());
             ride.path=TransportService.roadPath(p.serverLevel(),quote.legs().getFirst());
             require(ride.path!=null&&ride.path.distance()<=CHECKPOINT_METRES*MAX_CHECKPOINTS,"Road route exceeds the bounded rendered journey budget");

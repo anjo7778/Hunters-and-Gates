@@ -1,7 +1,7 @@
-name: Diagnostic border taxi after original bus
+name: Diagnostic original border taxi quote after bus
 on:
   push:
-    branches: ['diagnostic/phase4-taxi-road']
+    branches: ['diagnostic/functional-taxi-quote-20261210']
 permissions:
   contents: read
 concurrency:
@@ -43,7 +43,7 @@ jobs:
           r = json.loads(Path('addon/build/modern-test-world/modern-evidence/result.json').read_text())
           assert r['source_commit'] == os.environ['GITHUB_SHA']
           assert r['fixture'] == 'modern_taxi_after_bus_diagnostic' and r['status'] == 'diagnostic_passed'
-          assert r['world']['identities']['construction'] == 'fa9dfc61379ce161d221b647fe7304b76f97ae1d320b8df4d515a0d1c15deb24'
+          assert r['world']['identities']['construction'] == '096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0'
           assert set(r['journeys']) == {'road_navigation', 'bus_journey', 'border_taxi_journey'}
           assert r['journeys']['bus_journey']['mode'] == 'BUS' and r['journeys']['bus_journey']['road_distance'] == 210
           t = r['journeys']['border_taxi_journey']

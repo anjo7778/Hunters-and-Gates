@@ -12,8 +12,8 @@ import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.client.settings.CityTerminalScreen;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
+import com.huntersandgates.client.settings.HunterClassesScreen;
 import com.huntersandgates.client.settings.PowerSettingsClient;
-import com.huntersandgates.client.settings.PowerSettingsScreen;
 import com.huntersandgates.client.settings.SocietyScreen;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryServer;
@@ -44,6 +44,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import net.blay09.mods.waystones.api.Waystone;
+import net.blay09.mods.waystones.api.WaystoneTypes;
 import net.blay09.mods.waystones.api.WaystonesAPI;
 import net.blay09.mods.waystones.client.gui.screen.WaystoneSelectionScreen;
 import net.minecraft.client.CameraType;
@@ -74,6 +75,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.level.storage.LevelResource;
@@ -108,7 +111,7 @@ public final class RenderedAlpha1SettlementSmoke {
     private static final long TOTAL_LIMIT=1_200_000_000_000L, STEP_LIMIT=180_000_000_000L;
     private static final int MAX_RELOCATIONS=12,MAX_CHUNK_REQUESTS=12;
     private final Minecraft mc=Minecraft.getInstance();
-    private final long seed=Long.getLong("huntersgates.alpha1Seed",3L);
+    private final long seed=Long.getLong("huntersgates.alpha1Seed",AwakeningSettlementPolicy.NEW_WORLD_SEED);
     private final String source=System.getProperty("huntersgates.alpha1Source","");
     private final String run=System.getProperty("huntersgates.alpha1Run","");
     private final Path output;
@@ -132,9 +135,9 @@ public final class RenderedAlpha1SettlementSmoke {
     private UUID playerId;
     private String folder="alpha1-settlements-"+run;
     private Step current;
-    private long token;
-    private int ticks,frames,worldFrames,lastGuiFrame=-1;
-    private boolean finished,inTick,creating,reloading,eating;
+    private long token,stepStartedAt;
+    private int ticks,frames,worldFrames,lastGuiFrame=-1,diagnosticFrames;
+    private boolean finished,inTick,creating,reloading,eating,deadlineFrameSaved;
     private String captureName;
     private boolean captureGui;
     private int captureAfter;
@@ -143,6 +146,7 @@ public final class RenderedAlpha1SettlementSmoke {
     public RenderedAlpha1SettlementSmoke() {
         check(Boolean.getBoolean("huntersgates.alpha1Client"),"Explicit isolated Alpha client property required");
         check(source.matches("[0-9a-f]{40}"),"An exact source commit is required");
+        check(seed==AwakeningSettlementPolicy.NEW_WORLD_SEED,"The rendered release fixture requires its production world seed");
         check(UUID.fromString(run).toString().equals(run),"A canonical isolated run id is required");
         Path root=mc.gameDirectory.toPath().toAbsolutePath().normalize();
         check(root.getFileName().toString().equals(run)&&root.getParent().getFileName().toString().equals("alpha1-client"),
@@ -174,6 +178,8 @@ public final class RenderedAlpha1SettlementSmoke {
             CreateWorldScreen.openFresh(mc,new TitleScreen());
         });
         waitFor("creation ready",()->mc.screen instanceof CreateWorldScreen);
+        action("verify safe native seed default",()->check(((CreateWorldScreen)mc.screen).getUiState().getSettings().options().seed()==AwakeningSettlementPolicy.NEW_WORLD_SEED,
+                "An untouched Alpha creation screen must default to its supported world seed"));
         action("select actual normal world and survival",()->{
             var state=((CreateWorldScreen)mc.screen).getUiState();state.setName(folder);folder=state.getTargetFolder();
             state.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL);state.setDifficulty(Difficulty.NORMAL);
@@ -181,15 +187,26 @@ public final class RenderedAlpha1SettlementSmoke {
             state.setWorldType(state.getNormalPresetList().stream().filter(t->t.preset()!=null&&t.preset().is(WorldPresets.NORMAL)).findFirst().orElseThrow());
             check(Files.notExists(mc.getLevelSource().getLevelPath(folder)),"World creation must be fresh");
         });
+        action("exercise recoverable unsupported seed choice",()->{
+            ((CreateWorldScreen)mc.screen).getUiState().setSeed("3");click(Component.translatable("selectWorld.create").getString());
+        });
+        waitFor("native setup correction screen ready",()->mc.screen instanceof ConfirmScreen s&&s.getTitle().getString().equals("Alpha 1 world setup"));
+        action("apply supported setup before any save creation",()->{
+            check(Files.notExists(mc.getLevelSource().getLevelPath(folder)),"Unsupported setup must be stopped before world files exist");click("Use Alpha 1 setup");
+        });
+        waitFor("corrected native creation screen restored",()->mc.screen instanceof CreateWorldScreen s&&s.getUiState().getSettings().options().seed()==seed);
         action("open release settings tab",()->click("Hunters & Gates"));
-        action("verify ordinary Credits selected",()->check(widget("Money: Credits")!=null,"The native new-world control must retain Credits"));
+        action("verify ordinary Credits selected",()->{
+            String label=ModList.get().isLoaded("lightmanscurrency")?"Money: Credits (bank)":"Money: Credits";
+            check(widget(label)!=null,"The native new-world control must retain its installed Credits authority: "+label);
+        });
         action("open release settings",()->click(PowerSettingsClient.ENTRY_LABEL));
-        waitFor("release settings ready",()->mc.screen instanceof PowerSettingsScreen s&&s.isCreationDraft());
+        waitFor("release settings ready",()->mc.screen instanceof HunterClassesScreen s&&s.isCreationDraft());
         action("open settlement settings",()->click(CountryClient.ENTRY_LABEL));
         waitFor("settlement settings ready",()->mc.screen instanceof CountryScreen s&&s.isCreationDraft());
         action("verify implicit compact settlement choice",()->{
             var screen=(CountryScreen)mc.screen;
-            check(screen.configDraft().equals(new CountryConfig(1,2048,1))&&screen.physicalCitiesDraft(),
+            check(screen.configDraft().equals(AwakeningSettlementPolicy.newWorldConfig())&&screen.physicalCitiesDraft(),
                     "Alpha new-world settings must select its compact settlements");
             check(widget("Physical cities: Off")==null&&widget("Physical cities: On")==null,
                     "Alpha creation must not offer the deferred vehicle-dependent city profile");
@@ -340,7 +357,7 @@ public final class RenderedAlpha1SettlementSmoke {
                 &&level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator,"Production normal Alpha Overworld required");
         check(player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&!player.getAbilities().instabuild&&!player.hasPermissions(2),
                 "Fresh player must use ordinary survival with commands disabled");
-        check(CountryServer.data(player.server).state().config().equals(new CountryConfig(1,2048,1)),"Unexpected compact world geometry");
+        check(CountryServer.data(player.server).state().config().equals(AwakeningSettlementPolicy.newWorldConfig()),"Unexpected compact world geometry");
         plan=InfrastructureServer.planFor(level).orElseThrow();AwakeningSettlementPolicy.validate(plan);
         hubs=plan.facilities().stream().filter(f->f.kind()==FacilityKind.ASSOCIATION).sorted(Comparator.comparing(InfrastructurePlan.Facility::id)).toList();
         check(hubs.size()==2&&plan.facilities().size()==24,"Expected two complete limited reservations");
@@ -349,9 +366,12 @@ public final class RenderedAlpha1SettlementSmoke {
         workshop=plan.bySite(first.site()).stream().filter(f->f.kind()==FacilityKind.WORKSHOP).findFirst().orElseThrow();
         check(player.blockPosition().distSqr(first.entrance())<=4&&level.getSharedSpawnPos().equals(first.entrance()),
                 "Native first player spawn did not reach its admitted Association");
-        check(WorldCredits.usesCredits(player),"Public Credits must be independent from private System Gold");
+        var expectedCurrency=com.huntersandgates.currency.NewWorldCurrencyHandoff.Choice.CREDITS.authority(ModList.get().isLoaded("lightmanscurrency"));
+        check(WorldCredits.usesCredits(player)&&WorldCredits.available(player)
+                &&WorldCredits.data(player.server).ledger().backend()==expectedCurrency,
+                "Public Credits must retain the selected available authority independently from private System Gold");
         privateGold=variables(player).golds;observation=player.position();
-        observed.put("world",Map.of("seed",seed,"preset","minecraft:normal","country_count",1,"country_size",2048,"regional_sites",1,
+        observed.put("world",Map.of("seed",seed,"preset","minecraft:normal","country_count",1,"country_size",AwakeningSettlementPolicy.COUNTRY_SIZE,"regional_sites",1,
                 "plan_fingerprint",plan.fingerprint(),"planned_facilities",plan.facilities().size(),"spawn",position(player.blockPosition()),"commands",false));
         observed.put("original_private_gold",privateGold);attest("normal_production_world");attest("unmodified_association_spawn");
     }
@@ -376,10 +396,32 @@ public final class RenderedAlpha1SettlementSmoke {
         UUID bound=InfrastructureServer.checkpointFor(player.serverLevel()).orElseThrow().waystone(facility.id()).orElseThrow();
         check(bound.equals(stoneIds.get(facility.id())),"Saved hub binding differs from its original native identity");
         var stone=WaystonesAPI.getWaystone(player.server,bound).orElseThrow();
-        var actual=WaystonesAPI.getWaystoneAt(player.serverLevel(),AwakeningSettlementEvents.hubPosition(facility)).orElseThrow();
-        check(stone.getWaystoneUid().equals(actual.getWaystoneUid())&&stone.getDimension()==Level.OVERWORLD
-                &&stone.getPos().equals(AwakeningSettlementEvents.hubPosition(facility))
-                &&AwakeningSettlementEvents.hubOwner(plan,facility).equals(stone.getOwnerUid()),"Native block, database and facility owner disagree");
+        var level=player.serverLevel();var base=AwakeningSettlementEvents.hubPosition(facility);var anchor=stone.getPos();
+        var lower=level.getBlockState(base);var upper=level.getBlockState(base.above());
+        var lowerStone=WaystonesAPI.getWaystoneAt(level,base).orElseThrow(()->new IllegalStateException("Native lower Waystone block entity is absent"));
+        var upperStone=WaystonesAPI.getWaystoneAt(level,base.above()).orElseThrow(()->new IllegalStateException("Native upper Waystone block entity is absent"));
+        UUID owner=AwakeningSettlementEvents.hubOwner(plan,facility);
+        String lowerBlock=BuiltInRegistries.BLOCK.getKey(lower.getBlock()).toString(),upperBlock=BuiltInRegistries.BLOCK.getKey(upper.getBlock()).toString();
+        observed.put("native_hub_"+facility.id(),Map.ofEntries(
+                Map.entry("native_id",stone.getWaystoneUid().toString()),Map.entry("lower_native_id",lowerStone.getWaystoneUid().toString()),Map.entry("upper_native_id",upperStone.getWaystoneUid().toString()),
+                Map.entry("owner",String.valueOf(stone.getOwnerUid())),Map.entry("lower_owner",String.valueOf(lowerStone.getOwnerUid())),Map.entry("upper_owner",String.valueOf(upperStone.getOwnerUid())),Map.entry("expected_owner",owner.toString()),
+                Map.entry("dimension",stone.getDimension().location().toString()),Map.entry("base",position(base)),Map.entry("anchor",position(anchor)),
+                Map.entry("lower_block",lowerBlock),Map.entry("upper_block",upperBlock),
+                Map.entry("lower_half",lower.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)?lower.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF).getSerializedName():"absent"),
+                Map.entry("upper_half",upper.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)?upper.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF).getSerializedName():"absent")));
+        check(stone.isValid()&&!stone.isTransient()&&WaystoneTypes.WAYSTONE.equals(stone.getWaystoneType())&&Level.OVERWORLD.equals(stone.getDimension()),
+                "Native hub is not an ordinary registered Overworld Waystone");
+        check(bound.equals(stone.getWaystoneUid())&&lowerStone.isValid()&&upperStone.isValid()
+                &&bound.equals(lowerStone.getWaystoneUid())&&bound.equals(upperStone.getWaystoneUid()),"Native block halves and registry UUID disagree");
+        check(lowerBlock.equals("waystones:waystone")&&lowerBlock.equals(upperBlock)
+                &&lower.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)&&upper.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                &&lower.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.LOWER
+                &&upper.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.UPPER,"Native hub lost its exact two physical halves");
+        // Native Waystones 21.1.48 sets the shared row's position from each half's onLoad.
+        // Retain that representation and verify its actual pair without rewriting coordinates.
+        check(anchor.equals(base)||anchor.equals(base.above()),"Native hub registry anchor left its admitted physical pair");
+        check(owner.equals(stone.getOwnerUid())&&owner.equals(lowerStone.getOwnerUid())&&owner.equals(upperStone.getOwnerUid()),
+                "Native hub owner differs from its original admitted facility");
         return stone;
     }
 
@@ -578,7 +620,11 @@ public final class RenderedAlpha1SettlementSmoke {
         waitFor("saved "+name,()->screenshots.containsKey(name));
     }
     private void frame(RenderFrameEvent.Post event){
-        frames++;if(finished||!watchdog.active()||captureName==null)return;
+        frames++;if(finished||!watchdog.active())return;
+        if(current!=null&&!deadlineFrameSaved&&System.nanoTime()-stepStartedAt>=STEP_LIMIT-10_000_000_000L){
+            deadlineFrameSaved=true;diagnosticFrame("stalled-step",null);
+        }
+        if(captureName==null)return;
         if(captureGui?(frames<captureAfter||mc.screen==null):(worldFrames<captureAfter||!observationReady()))return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             check(image.getWidth()==1280&&image.getHeight()==720,"Exact 1280x720 rendered framebuffer required");
@@ -606,7 +652,7 @@ public final class RenderedAlpha1SettlementSmoke {
             if(current==null){
                 if(mc.screen!=null&&frames==lastGuiFrame)return;current=steps.poll();
                 if(current==null){if(!watchdog.finish())return;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_ALPHA1_CLIENT_PASSED: {} checks, {} frames",passed.size(),screenshots.size());mc.stop();return;}
-                token=watchdog.beginStep(current.name(),System.nanoTime());if(token<0)return;LOG.info("Alpha 1 rendered verification: {}",current.name());report("running",null);current.begin().run();
+                stepStartedAt=System.nanoTime();token=watchdog.beginStep(current.name(),stepStartedAt);if(token<0)return;LOG.info("Alpha 1 rendered verification: {}",current.name());report("running",null);current.begin().run();
             }
             if(current.done().getAsBoolean()){if(!watchdog.completeStep(token))return;passed.add(current.name());current=null;if(mc.screen!=null)lastGuiFrame=frames;}
         }catch(Throwable failure){fail(failure);}finally{inTick=false;}
@@ -621,7 +667,24 @@ public final class RenderedAlpha1SettlementSmoke {
     }
     private void fail(Throwable error){
         if(finished||!watchdog.finish())return;finished=true;mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
+        diagnosticFrame("failure",error);
         LOG.error("HUNTERS_GATES_ALPHA1_CLIENT_FAILED at {}",current==null?"startup":current.name(),error);report("failed",error.toString());mc.stop();
+    }
+    /** Raw diagnostic only; never counted among the twelve required success frames. */
+    private void diagnosticFrame(String reason,Throwable error){
+        if(diagnosticFrames>=2||!mc.isSameThread())return;
+        int sequence=++diagnosticFrames;
+        try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+            Path directory=output.resolve("diagnostics");Files.createDirectories(directory);
+            String name=String.format(java.util.Locale.ROOT,"%02d-%s",sequence,reason);Path file=directory.resolve(name+".png");image.writeToFile(file);
+            var detail=new LinkedHashMap<String,Object>();detail.put("kind","alpha1_rendered_failure_diagnostic_v1");detail.put("status","diagnostic_only");
+            detail.put("source_commit",source);detail.put("run_id",run);detail.put("reason",reason);detail.put("step",current==null?"startup":current.name());
+            detail.put("recorded_at",Instant.now().toString());detail.put("filename",file.getFileName().toString());detail.put("width",image.getWidth());detail.put("height",image.getHeight());
+            detail.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
+            detail.put("render_frame",frames);detail.put("world_frame",worldFrames);detail.put("screen",mc.screen==null?"native_world":mc.screen.getClass().getName());
+            if(mc.player!=null)detail.put("actual_player_position",position(mc.player.blockPosition()));if(error!=null)detail.put("error",error.toString());
+            Files.writeString(directory.resolve(name+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(detail));
+        }catch(Throwable diagnosticFailure){LOG.warn("Cannot retain native Alpha failure framebuffer",diagnosticFailure);}
     }
     private void report(String status,String error){
         try{

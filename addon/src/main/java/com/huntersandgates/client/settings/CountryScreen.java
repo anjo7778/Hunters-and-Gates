@@ -548,10 +548,10 @@ public final class CountryScreen extends Screen {
 
     private void populateCreation() {
         if(com.huntersandgates.release.Alpha1Profile.enabled()){
-            list.row(new InfoRow("Awakening settlements","Included automatically: one country, 2,048 blocks across, with a capital and one regional settlement."));
+            list.row(new InfoRow("Awakening settlements","Included automatically: one country, 1,024 blocks across, with a capital and one regional settlement."));
             list.row(new InfoRow("Hunter services","Each admitted settlement reserves an Association, guild office, equipment workshop, shop, clinic, training center, auction, laboratory, restaurant and homes."));
             list.row(new InfoRow("Discover your Waystones","Start at the first Association. Visit and activate each settlement's Waystone to unlock native travel."));
-            list.row(new InfoRow("Suitable new-world terrain","Both settlements need suitable terrain. If either site is unsuitable, creation stops with a reason. Use the release candidate's qualified world setup."));
+            list.row(new InfoRow("Alpha 1 world setup","Use seed 9 and the Normal Overworld with structures enabled. Unsupported creation choices offer a correction before a world is created. Both sites still need genuine suitable terrain."));
             return;
         }
         list.row(new NumberRow("Countries", "count", 1, 32,

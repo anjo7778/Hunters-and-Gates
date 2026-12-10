@@ -14,7 +14,7 @@ The actual game directory must end in `alpha1-client/<run UUID>` and contain
 `alpha1-client.marker` with that same canonical UUID. A pre-existing
 `alpha1-client-evidence/result.json` is refused. Required system properties are
 `huntersgates.alpha1Run`, `huntersgates.alpha1Source` (exact lowercase 40-character
-commit), and `huntersgates.alpha1Seed` (the release candidate seed, initially 3).
+commit), and `huntersgates.alpha1Seed` (the production candidate seed, 9).
 The client framebuffer is exactly 1280 by 720 pixels. Each native step has a
 180-second independent deadline; the whole disposable run has a 20-minute
 deadline, including native close/reopen. Timeout evidence cannot be overwritten
@@ -28,6 +28,10 @@ chest, commands disabled, and ordinary daylight, weather, mob and random-tick
 rules. It asserts the production Alpha release profile, naturally admitted two
 settlement sites, original plan fingerprint, and native first spawn at the
 Association before any fixture relocation or funding.
+The fixture also verifies the untouched seed default and the recoverable
+pre-creation correction of an explicitly unsupported seed. That correction
+must occur while the target world directory is still absent. The exact compact
+country size is 1,024 blocks.
 
 It reads actual generated counters and their original full-footprint completion
 owner. The player walks through the real Association doorway using ordinary

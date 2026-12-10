@@ -16,6 +16,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(CreateWorldScreen.class)
 public abstract class CreateWorldScreenMixin {
+    @Inject(method = "init", at = @At("HEAD"))
+    private void huntersgates$defaultAwakeningWorldSetup(CallbackInfo callback) {
+        com.huntersandgates.client.settings.CountryClient.prepareCreationDefaults((CreateWorldScreen)(Object)this);
+    }
+
+    @Inject(method = "onCreate", at = @At("HEAD"), cancellable = true)
+    private void huntersgates$checkAwakeningWorldSetup(CallbackInfo callback) {
+        if(!com.huntersandgates.client.settings.CountryClient.readyToCreate((CreateWorldScreen)(Object)this))callback.cancel();
+    }
+
     @ModifyArg(method = "init", at = @At(value = "INVOKE", target =
             "Lnet/minecraft/client/gui/components/tabs/TabNavigationBar$Builder;addTabs([Lnet/minecraft/client/gui/components/tabs/Tab;)Lnet/minecraft/client/gui/components/tabs/TabNavigationBar$Builder;"), index = 0)
     private Tab[] huntersgates$creationTab(Tab[] original) {

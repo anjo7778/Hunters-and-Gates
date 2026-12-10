@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class Alpha1SettlementGameTests {
     private Alpha1SettlementGameTests() {}
     private static InfrastructurePlan plan(long seed,int regional,boolean awakening){
-        var countries=CountryModel.generate(seed,new CountryConfig(1,2048,regional));
+        var countries=CountryModel.generate(seed,new CountryConfig(1,AwakeningSettlementPolicy.COUNTRY_SIZE,regional));
         var terrain=CityTerrainSurvey.survey(seed,countries,(x,z)->new CityTerrainSurvey.Heights(72,72));
         var sites=CitySitePlan.of(seed,terrain.countries());
         var roads=RoadNetworkPlan.create(seed,terrain.countries(),sites,terrain);

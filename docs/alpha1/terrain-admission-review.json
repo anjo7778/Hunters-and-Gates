@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "status": "diagnosed_native_boot_failure",
+  "acceptance": "not_passed",
+  "failed_run": {
+    "source_commit": "910177c5bdf8101daf1a26d5af690f0ef944a0c3",
+    "run_id": "abdb15c2-c5db-4937-9a3d-e47a9fa546bc",
+    "seed": 3,
+    "config": {
+      "countryCount": 1,
+      "countrySize": 2048,
+      "regionalCities": 1,
+      "originX": 0,
+      "originZ": 0
+    },
+    "native_cases_executed": 0,
+    "gradle_exit_is_acceptance": false,
+    "log_sha256": "4ad0df392baedd1081510c63db2bfae83b410bed81fc19c6603c2b5ff5b7baa7",
+    "saved_file_sha256": {
+      "huntersgates_release_profile": "b44feb2548894d97695bd99ffe6a7ce7277f7624e48efc779b6e99b52e49087c",
+      "huntersgates_countries": "921bff784cf32b184bea54989b8ebb5884ea1d6244ace53026ce290ddb4c0c10",
+      "huntersgates_physical_cities": "417ee95e1ebccb7bef292d6d4734731b9771a91edd24f8852bb5127f1ec1d919"
+    },
+    "saved_release_profile": {
+      "schema": 1,
+      "profile": "alpha1-awakening-v1"
+    },
+    "saved_terrain_owner": {
+      "schema": 3,
+      "terrain_policy": 1,
+      "terrain_seed": 3,
+      "terrain_fingerprint": "e82a2f7a7b024426155c240569e26cbb3d4a913afe6610653c509259003df3c3",
+      "generation_policy": "canonical_native_city_v1",
+      "generation_fingerprint": "5dd39456b78b226ddc183644ff277af192f8e71b5049c350ea388d65a7176815",
+      "terrain_decisions": [
+        {
+          "country": 0,
+          "reason": "NO_SUITABLE_CANDIDATE",
+          "candidate": -1,
+          "sampled_coordinates": 25,
+          "origin_z": -30,
+          "city": 0,
+          "selected_z": -30,
+          "selected_x": -24,
+          "radius": 96,
+          "origin_x": -24,
+          "outcome": "UNSUITABLE",
+          "samples": [
+            {
+              "x": -120,
+              "z": -126,
+              "surface": 67,
+              "floor": 67
+            },
+            {
+              "x": -24,
+              "z": -126,
+              "surface": 64,
+              "floor": 64
+            },
+            {
+              "x": 72,
+              "z": -126,
+              "surface": 63,
+              "floor": 63
+            },
+            {
+              "x": -120,
+              "z": -30,
+              "surface": 69,
+              "floor": 69
+            },
+            {
+              "x": -24,
+              "z": -30,
+              "surface": 72,
+              "floor": 72
+            },
+            {
+              "x": 72,
+              "z": -30,
+              "surface": 71,
+              "floor": 71
+            },
+            {
+              "x": -120,
+              "z": 66,
+              "surface": 85,
+              "floor": 85
+            },
+            {
+              "x": -24,
+              "z": 66,
+              "surface": 64,
+              "floor": 64
+            },
+            {
+              "x": 72,
+              "z": 66,
+              "surface": 63,
+              "floor": 63
+            }
+          ]
+        },
+        {
+          "country": 0,
+          "reason": "SUITABLE",
+          "candidate": 1,
+          "sampled_coordinates": 12,
+          "origin_z": -713,
+          "city": 1,
+          "selected_z": -777,
+          "selected_x": -659,
+          "radius": 64,
+          "origin_x": -659,
+          "outcome": "RELOCATED",
+          "samples": [
+            {
+              "x": -723,
+              "z": -841,
+              "surface": 71,
+              "floor": 71
+            },
+            {
+              "x": -659,
+              "z": -841,
+              "surface": 65,
+              "floor": 65
+            },
+            {
+              "x": -595,
+              "z": -841,
+              "surface": 75,
+              "floor": 75
+            },
+            {
+              "x": -723,
+              "z": -777,
+              "surface": 70,
+              "floor": 70
+            },
+            {
+              "x": -659,
+              "z": -777,
+              "surface": 72,
+              "floor": 72
+            },
+            {
+              "x": -595,
+              "z": -777,
+              "surface": 73,
+              "floor": 73
+            },
+            {
+              "x": -723,
+              "z": -713,
+              "surface": 68,
+              "floor": 68
+            },
+            {
+              "x": -659,
+              "z": -713,
+              "surface": 64,
+              "floor": 64
+            },
+            {
+              "x": -595,
+              "z": -713,
+              "surface": 66,
+              "floor": 66
+            }
+          ]
+        }
+      ],
+      "geometry": "4ecdd1c54d515607c2caa87b4a85074d2c52f4df878e10dfaec2893d8f2a869d",
+      "enabled": 1
+    }
+  },
+  "diagnosis": {
+    "admitted_sites": 1,
+    "missing_required_site": {
+      "country": 0,
+      "city": 0
+    },
+    "retained_capital_original_surface_y_min": 62,
+    "retained_capital_original_surface_y_max": 84,
+    "retained_capital_original_assessment": "EXCESS_RELIEF",
+    "search_outcome": "All valid bounded candidates exhausted; original samples retained, no inferred substitute site"
+  },
+  "next_candidate": {
+    "seed": 9,
+    "config": {
+      "countryCount": 1,
+      "countrySize": 1024,
+      "regionalCities": 1
+    },
+    "preset": "minecraft:normal",
+    "basis": "previous native noise admission, not current facility acceptance",
+    "current_twenty_four_facility_readiness": "pending",
+    "older_calibration_source": "docs/evidence/phase6-rendered-0ecd167e/city/originals/terrain-calibration.json",
+    "older_calibration_sha256": "675acc2a47b738d7adeb08f6fd39aeb6ab2a72b6915e401ae31baf0eefa66646",
+    "older_native_case": {
+      "seed": 9,
+      "config": {
+        "countryCount": 1,
+        "countrySize": 1024,
+        "regionalCities": 1
+      },
+      "generatorClass": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+      "samplerStatus": "supported",
+      "admittedSites": 2,
+      "admittedRegionalSites": 1,
+      "admittedRegionalIds": [
+        1
+      ],
+      "pinnedAdmittedIds": [
+        0,
+        1
+      ],
+      "surveyFingerprint": "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556",
+      "surveySampledCoordinates": 33,
+      "surveyElapsedNanos": 148923731,
+      "nativeDiagnostics": {
+        "sampleRequests": 33,
+        "sampledCoordinates": 33,
+        "baseHeightCalls": 66,
+        "elapsedNanos": 148243912
+      },
+      "decisions": [
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 0,
+            "originX": 1,
+            "originZ": -7,
+            "selectedX": -95,
+            "selectedZ": 89,
+            "radius": 96,
+            "candidateIndex": 7,
+            "sampledCoordinates": 24,
+            "outcome": "RELOCATED",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -191,
+                "z": -7,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -95,
+                "z": -7,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": 1,
+                "z": -7,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": -191,
+                "z": 89,
+                "oceanFloorHeight": 66,
+                "surfaceHeight": 66
+              },
+              {
+                "x": -95,
+                "z": 89,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": 1,
+                "z": 89,
+                "oceanFloorHeight": 67,
+                "surfaceHeight": 67
+              },
+              {
+                "x": -191,
+                "z": 185,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": -95,
+                "z": 185,
+                "oceanFloorHeight": 74,
+                "surfaceHeight": 74
+              },
+              {
+                "x": 1,
+                "z": 185,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "WET",
+            "minimumSurfaceY": 53,
+            "maximumSurfaceY": 90,
+            "wetSamples": 2,
+            "maximumCut": 1,
+            "maximumFill": 18,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 3
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 65,
+            "maximumSurfaceY": 73,
+            "wetSamples": 0,
+            "maximumCut": 2,
+            "maximumFill": 6,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 0
+          }
+        },
+        {
+          "decision": {
+            "countryId": 0,
+            "cityId": 1,
+            "originX": -357,
+            "originZ": -327,
+            "selectedX": -357,
+            "selectedZ": -327,
+            "radius": 64,
+            "candidateIndex": 0,
+            "sampledCoordinates": 9,
+            "outcome": "READY",
+            "reason": "SUITABLE",
+            "samples": [
+              {
+                "x": -421,
+                "z": -391,
+                "oceanFloorHeight": 64,
+                "surfaceHeight": 64
+              },
+              {
+                "x": -357,
+                "z": -391,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -293,
+                "z": -391,
+                "oceanFloorHeight": 75,
+                "surfaceHeight": 75
+              },
+              {
+                "x": -421,
+                "z": -327,
+                "oceanFloorHeight": 68,
+                "surfaceHeight": 68
+              },
+              {
+                "x": -357,
+                "z": -327,
+                "oceanFloorHeight": 72,
+                "surfaceHeight": 72
+              },
+              {
+                "x": -293,
+                "z": -327,
+                "oceanFloorHeight": 71,
+                "surfaceHeight": 71
+              },
+              {
+                "x": -421,
+                "z": -263,
+                "oceanFloorHeight": 70,
+                "surfaceHeight": 70
+              },
+              {
+                "x": -357,
+                "z": -263,
+                "oceanFloorHeight": 69,
+                "surfaceHeight": 69
+              },
+              {
+                "x": -293,
+                "z": -263,
+                "oceanFloorHeight": 76,
+                "surfaceHeight": 76
+              }
+            ]
+          },
+          "originalAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 75,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          },
+          "retainedAssessment": {
+            "reason": "SUITABLE",
+            "minimumSurfaceY": 63,
+            "maximumSurfaceY": 75,
+            "wetSamples": 0,
+            "maximumCut": 0,
+            "maximumFill": 8,
+            "minimumNativeLevel": 0,
+            "maximumNativeLevel": 1
+          }
+        }
+      ]
+    }
+  },
+  "unchanged_checks": [
+    "two actual admitted sites",
+    "native noise sampler",
+    "bounded candidate and sample budgets",
+    "terrain wetness, relief, cut, fill and level-span criteria",
+    "frozen original owner geometry and compatibility"
+  ]
+}

@@ -9,7 +9,7 @@ physical transport implementation was copied into this release profile.
 
 The explicit `alpha1-awakening-v1` release profile selects
 `alpha1_awakened_settlements_v1` in the existing infrastructure owner. Fresh
-worlds use one country of 2,048 blocks and two planned sites. Both sites must
+worlds use seed 9 in the Normal Overworld, one country of 1,024 blocks and two planned sites. Both sites must
 pass the existing native terrain admission and fit the complete selected
 facility inventory. Missing required services fail admission; they do not
 produce service records with an invented ready state.
@@ -148,8 +148,10 @@ Added native component fixtures cover:
 
 The four Alpha-specific fixtures live under `src/alpha1Test`; the additive
 forecourt regression uses the existing native construction fixture. They have
-been source-reviewed and pass `git diff --check`. They have not yet been
-compiled or executed in this implementation record.
+been source-reviewed and pass `git diff --check`. The first native launch had
+compiled main and GameTest artifacts but stopped during production terrain
+admission before any case executed. Current source still needs its full native
+and rendered terminal receipts.
 
 The normal GameTestServer uses a flat generator, which the production terrain
 sampler intentionally does not admit. The release must use an ordinary
@@ -159,7 +161,26 @@ nearby NPC walking, native hub placement/activation, survival progression,
 saved-world reopen and rendered inspection remain required. Component fixtures
 with injected state cannot substitute for those observations.
 
-Retained older terrain evidence qualifies seed 9 with one 1,024-block country
-and one regional site. It does not qualify this new 2,048-block policy or the
-new facility selection. The proposed seed 3 normal-world boot is an actual
-candidate to test, not a passed acceptance result.
+The actual normal-world launch at source
+`910177c5bdf8101daf1a26d5af690f0ef944a0c3`, seed 3 with a 2,048-block country,
+stopped before any native cases: only the regional site was admitted. The
+capital exhausted its bounded candidate search. Its retained original sample
+surface heights span Y62–84, exceeding the unchanged relief limit. The
+original world and failure evidence were preserved; a successful Gradle process
+exit did not count as a native pass.
+
+Retained older native terrain calibration admits both sites for seed 9 with one
+1,024-block country and one regional site: 33 paired samples, 66 native height
+calls, survey fingerprint
+`9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556`.
+That evidence supports the corrected setup choice but does not qualify the
+current 24-facility portfolio, actual services or rendered journey. Those still
+require the current native run. `terrain-admission-review.json` records the
+failure, exact source hashes and the older calibration input.
+
+The Alpha-only creation UI defaults an untouched seed to 9. If a user selects
+another seed, a different preset, or disables structures, the normal Create
+button offers a recoverable setup correction before a world directory or
+handoff exists. Accepting it changes only that new-world draft and returns to
+the creation screen for review. Back leaves the user's choice intact. Legacy
+creation and every saved world's original geometry remain unchanged.

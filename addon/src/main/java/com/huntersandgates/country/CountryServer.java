@@ -101,7 +101,7 @@ public final class CountryServer {
             var draft = NewWorldCountryHandoff.consume(root, owner.getId());
             if (fresh && draft.isPresent()) initial = draft.get();
         }
-        if (fresh && com.huntersandgates.release.Alpha1Profile.enabled()) initial = new CountryConfig(1, 2048, 1);
+        if (fresh && com.huntersandgates.release.Alpha1Profile.enabled()) initial = com.huntersandgates.city.infrastructure.AwakeningSettlementPolicy.newWorldConfig();
         if(fresh){
             var origin=provider.flatMap(selected->selected.countryOrigin(server.overworld()));
             if(origin.isPresent())initial=initial.atOrigin(origin.orElseThrow().x(),origin.orElseThrow().z());

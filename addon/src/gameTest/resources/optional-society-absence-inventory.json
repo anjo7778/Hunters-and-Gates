@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "optional_society_absence_v1",
+  "profile": "legacy",
+  "component_only": true,
+  "expected_count": 10,
+  "runtime_profile": "pack-no-cities-no-transport-no-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+  "required_mods": [
+    "minecraft",
+    "neoforge",
+    "huntersgates",
+    "huntersgates_test",
+    "sololeveling",
+    "geckolib",
+    "epicfight",
+    "curios",
+    "slrforge"
+  ],
+  "absent_mods": [
+    "hunter_society",
+    "lostcities",
+    "cityworld",
+    "tellus",
+    "roads",
+    "huntersgates_city_provider",
+    "automobility",
+    "mtr",
+    "simpleplanes",
+    "waystones",
+    "balm",
+    "lightmanscurrency",
+    "farmersdelight",
+    "korean_food",
+    "culturaldelights",
+    "youkaisfeasts",
+    "roll_delight",
+    "bakery",
+    "architectury",
+    "farm_and_charm",
+    "foundation",
+    "hunterbond",
+    "slr_aura",
+    "mca"
+  ],
+  "absent_classes": [
+    "com.nexshey.huntersociety.data.HunterSocietySavedData",
+    "com.nexshey.huntersociety.data.SocietyHunterProfile",
+    "com.nexshey.huntersociety.presence.HunterPresenceManager"
+  ],
+  "cases": [
+    {
+      "holder": "com.huntersandgates.test.SocietyWireGameTests",
+      "method": "nativeWorkshopActivationHonorsDefaultsAndOptOut",
+      "name": "nativeworkshopactivationhonorsdefaultsandoptout",
+      "template": "huntersgates:empty",
+      "batch": "defaultBatch",
+      "timeout_ticks": 40,
+      "setup_ticks": 0
+    },
+    {
+      "holder": "com.huntersandgates.test.SocietyWireGameTests",
+      "method": "missingNativeSocietyProducesSafeReadOnlyPortal",
+      "name": "missingnativesocietyproducessafereadonlyportal",
+      "template": "huntersgates:empty",
+      "batch": "defaultBatch",
+      "timeout_ticks": 40,
+      "setup_ticks": 0
+    },
+    {
+      "holder": "com.huntersandgates.test.RegionalSimulationMetricsGameTests",
+      "method": "regionalDiagnosticsObserveRealTicksWithoutChangingWorldState",
+      "name": "regionaldiagnosticsobserverealtickswithoutchangingworldstate",
+      "template": "huntersgates:empty",
+      "batch": "huntersgates_regional_diagnostics",
+      "timeout_ticks": 40,
+      "setup_ticks": 0
+    },
+    {
+      "holder": "com.huntersandgates.test.IntegrationDiagnosticsGameTests",
+      "method": "nativeSnapshotCannotLoadSavedOwnersOrChunks",
+      "name": "nativesnapshotcannotloadsavedownersorchunks",
+      "template": "huntersgates:empty",
+      "batch": "huntersgates_integration_diagnostics",
+      "timeout_ticks": 100,
+      "setup_ticks": 0
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "firstUseExplainsAwakeningWithoutGrantingProgress",
+      "name": "firstuseexplainsawakeningwithoutgrantingprogress",
+      "template": "huntersgates:empty",
+      "batch": "defaultBatch",
+      "timeout_ticks": 40,
+      "setup_ticks": 0
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "classReconciliationUsesNativeSlotsAndPreservesNativeProgress",
+      "name": "classreconciliationusesnativeslotsandpreservesnativeprogress",
+      "template": "huntersgates:empty",
+      "batch": "defaultBatch",
+      "timeout_ticks": 40,
+      "setup_ticks": 0
+    },
+    {
+      "holder": "com.huntersandgates.test.PowerCommandGameTests",
+      "method": "diagnosticClassCastUsesNativeManaCooldownAndClass",
+      "name": "diagnosticclasscastusesnativemanacooldownandclass",
+      "template": "huntersgates:empty",
+      "batch": "defaultBatch",
+      "timeout_ticks": 40,
+      "setup_ticks": 0
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "aReceiptFollowsRealPaymentAndCooldownWithoutARecentCastCache",
+      "name": "areceiptfollowsrealpaymentandcooldownwithoutarecentcastcache",
+      "template": "huntersgates:formation_arena",
+      "batch": "class_job_nativecastcommitgametests_d24cd752a61f",
+      "timeout_ticks": 80,
+      "setup_ticks": 4
+    },
+    {
+      "holder": "com.huntersandgates.test.NativeCastCommitGameTests",
+      "method": "zeroManaAndUnlearnedRefusalsCannotPublish",
+      "name": "zeromanaandunlearnedrefusalscannotpublish",
+      "template": "huntersgates:formation_arena",
+      "batch": "class_job_nativecastcommitgametests_d0a5717b2529",
+      "timeout_ticks": 80,
+      "setup_ticks": 4
+    },
+    {
+      "holder": "com.huntersandgates.test.HunterClassesGameTests",
+      "method": "retiredSkillArchiveSurvivesActualSaveAndDeathClone",
+      "name": "retiredskillarchivesurvivesactualsaveanddeathclone",
+      "template": "huntersgates:empty",
+      "batch": "hunter_classes",
+      "timeout_ticks": 80,
+      "setup_ticks": 0
+    }
+  ]
+}

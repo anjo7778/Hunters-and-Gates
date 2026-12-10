@@ -7,6 +7,8 @@ import java.util.Set;
 public final class AwakeningSettlementPolicy {
     public static final String ID = "alpha1_awakened_settlements_v1";
     public static final String TEMPLATE_ID = "alpha1_awakened_furnished_v1";
+    public static final long NEW_WORLD_SEED = 9L;
+    public static final int COUNTRY_SIZE = 1024;
     public static final int MAX_WALK_DISTANCE = 4096;
     private static final List<FacilityKind> FACILITIES = List.of(
             FacilityKind.ASSOCIATION, FacilityKind.GUILD_HQ, FacilityKind.WORKSHOP,
@@ -22,6 +24,9 @@ public final class AwakeningSettlementPolicy {
             "international_travel");
 
     private AwakeningSettlementPolicy() {}
+    public static com.huntersandgates.country.CountryConfig newWorldConfig() {
+        return new com.huntersandgates.country.CountryConfig(1,COUNTRY_SIZE,1);
+    }
     public static List<FacilityKind> facilities() { return FACILITIES; }
     public static boolean permits(FacilityKind kind) { return FACILITIES.contains(kind); }
     public static boolean permitsAction(String verb) { return !RETIRED_ACTIONS.contains(verb); }

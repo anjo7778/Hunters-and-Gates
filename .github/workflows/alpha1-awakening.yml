@@ -16,6 +16,13 @@ jobs:
   source-and-build:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    outputs:
+      artifact-id: ${{ steps.candidate-artifact.outputs.artifact-id }}
+      source-commit: ${{ steps.candidate-identity.outputs.source-commit }}
+      source-tree: ${{ steps.candidate-identity.outputs.source-tree }}
+      addon-sha256: ${{ steps.candidate-identity.outputs.addon-sha256 }}
+      addon-size: ${{ steps.candidate-identity.outputs.addon-size }}
+      candidate-sha256: ${{ steps.candidate-identity.outputs.candidate-sha256 }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -50,17 +57,256 @@ jobs:
         run: ./gradlew --no-daemon -Palpha1Runtime=true :verifyGameTestRuntimeIsolation
       - name: Prepare unpublished candidate from actual built bytes
         run: python tools/alpha1_profile.py --candidate addon/build/alpha1-candidate --addon addon/build/libs/huntersgates-0.7.0-alpha.1.jar
+      - name: Bind downstream jobs to the original source and actual candidate bytes
+        id: candidate-identity
+        shell: python
+        run: |
+          from pathlib import Path
+          import os, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          import alpha1_candidate_delivery as delivery
+          import packlib
+          root = Path.cwd()
+          candidate = delivery.read_candidate(root, root / 'addon/build/alpha1-candidate', os.environ['GITHUB_SHA'])
+          local = candidate.record['local_addon']
+          built = root / 'addon/build/libs' / Path(local['path']).name
+          delivery.require(built.is_file() and built.stat().st_size == local['size']
+                           and packlib.file_hash(built) == local['sha256'], 'Prepared candidate differs from original build output.')
+          evidence = root / 'test-results/alpha1/build'
+          for filename, expected in [('source-commit.txt', candidate.record['source_commit']),
+                                     ('source-tree.txt', candidate.record['source_tree']), ('source-status.txt', '')]:
+              delivery.require((evidence / filename).read_text().strip() == expected, 'Original build source identity changed.')
+          fields = {'source-commit': candidate.record['source_commit'], 'source-tree': candidate.record['source_tree'],
+                    'addon-sha256': local['sha256'], 'addon-size': str(local['size']),
+                    'candidate-sha256': packlib.file_hash(candidate.folder / 'candidate.json')}
+          packlib.write_json(evidence / 'candidate-build-identity.json',
+                             {'schema': 1, 'qualification': False, 'publication_allowed': False,
+                              'studio_activation_allowed': False, 'original_build': fields})
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              for key, value in fields.items():
+                  output.write(key + '=' + value + '\n')
       - name: Preserve candidate build and original results
+        id: candidate-artifact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: alpha1-build-${{ github.sha }}
+          name: alpha1-build-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             test-results/alpha1/
             addon/build/libs/
             addon/build/test-results/test/
             addon/build/reports/tests/test/
             addon/build/alpha1-candidate/
+          if-no-files-found: error
+          retention-days: 30
+
+  rendered-components:
+    needs: source-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      LP_NUM_THREADS: '2'
+      MALLOC_ARENA_MAX: '2'
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+      BUILD_ARTIFACT_ID: ${{ needs.source-and-build.outputs.artifact-id }}
+      BUILD_SOURCE: ${{ needs.source-and-build.outputs.source-commit }}
+      BUILD_TREE: ${{ needs.source-and-build.outputs.source-tree }}
+      BUILD_ADDON_SHA256: ${{ needs.source-and-build.outputs.addon-sha256 }}
+      BUILD_ADDON_SIZE: ${{ needs.source-and-build.outputs.addon-size }}
+      BUILD_CANDIDATE_SHA256: ${{ needs.source-and-build.outputs.candidate-sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require this successful build's complete immutable identity
+        shell: python
+        run: |
+          from pathlib import Path
+          import os, re, subprocess
+          expected = {'BUILD_ARTIFACT_ID': r'[1-9][0-9]*', 'BUILD_SOURCE': r'[a-f0-9]{40}',
+                      'BUILD_TREE': r'[a-f0-9]{40}', 'BUILD_ADDON_SHA256': r'[a-f0-9]{64}',
+                      'BUILD_ADDON_SIZE': r'[1-9][0-9]*', 'BUILD_CANDIDATE_SHA256': r'[a-f0-9]{64}'}
+          for name, pattern in expected.items():
+              if not re.fullmatch(pattern, os.environ.get(name, '')):
+                  raise ValueError('Missing exact source-build identity: ' + name)
+          if (subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() != os.environ['BUILD_SOURCE']
+                  or os.environ['BUILD_SOURCE'] != os.environ['GITHUB_SHA']
+                  or subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip() != os.environ['BUILD_TREE']):
+              raise ValueError('Rendered source differs from the original successful build.')
+          Path('test-results/alpha1/rendered').mkdir(parents=True)
+      - name: Download only the original successful source-build artifact
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          artifact-ids: ${{ needs.source-and-build.outputs.artifact-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/alpha1-source-build
+      - name: Verify candidate identity and retain the development-client scope
+        shell: python
+        run: |
+          from pathlib import Path
+          import os, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          import alpha1_candidate_delivery as delivery
+          import packlib
+          artifact = Path(os.environ['RUNNER_TEMP']) / 'alpha1-source-build'
+          candidate = delivery.read_candidate(Path.cwd(), artifact / 'addon/build/alpha1-candidate',
+                                              os.environ['BUILD_SOURCE'], os.environ['BUILD_ADDON_SHA256'])
+          local = candidate.record['local_addon']
+          built = artifact / 'addon/build/libs' / Path(local['path']).name
+          delivery.require(candidate.record['source_tree'] == os.environ['BUILD_TREE']
+                           and str(local['size']) == os.environ['BUILD_ADDON_SIZE']
+                           and packlib.file_hash(candidate.folder / 'candidate.json') == os.environ['BUILD_CANDIDATE_SHA256']
+                           and built.is_file() and built.stat().st_size == local['size']
+                           and packlib.file_hash(built) == local['sha256'], 'Original build artifact identity differs.')
+          packlib.write_json(Path('test-results/alpha1/rendered/build-binding.json'), {
+              'schema': 1, 'source_commit': candidate.record['source_commit'], 'source_tree': candidate.record['source_tree'],
+              'artifact_id': os.environ['BUILD_ARTIFACT_ID'], 'candidate_sha256': os.environ['BUILD_CANDIDATE_SHA256'],
+              'addon_sha256': local['sha256'], 'addon_size': local['size'], 'qualification': False,
+              'scope': 'Exact-source development-client rendering; the packaged JAR is checked by the separate installed job',
+              'candidate_jar_executed_by_this_client': False, 'natural_progression': 'not_claimed',
+              'publication_allowed': False, 'studio_activation_allowed': False})
+      - name: Prepare original pinned dependencies and software rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+          python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise one actual rendered Alpha client and native saved-world reload
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' \
+            ./gradlew --no-daemon --no-parallel --max-workers=1 \
+            '-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2' \
+            -Palpha1Runtime=true -Palpha1Seed=9 -PfoodHeap=4G :runAlpha1Client \
+            2>&1 | tee ../test-results/alpha1/rendered/launch-console.log
+      - name: Require every original rendered frame and native observation even after process failure
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p test-results/alpha1/rendered
+          python tools/verify_alpha1_rendered.py --source "$GITHUB_SHA" --seed 9 \
+            --root addon/build/alpha1-client --output test-results/alpha1/rendered/result.json \
+            2>&1 | tee test-results/alpha1/rendered/verifier-console.log
+      - name: Preserve original rendered evidence and failures without dependency archives or region data
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha1-rendered-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            test-results/alpha1/rendered/
+            addon/build/alpha1-client/*/alpha1-client.marker
+            addon/build/alpha1-client/*/alpha1-runtime-inputs.json
+            addon/build/alpha1-client/*/alpha1-client-evidence/
+            addon/build/alpha1-client/*/logs/
+            addon/build/alpha1-client/*/crash-reports/
+            addon/build/alpha1-client/*/hs_err_pid*.log
+            addon/build/alpha1-client/*/options.txt
+            addon/build/alpha1-client/*/config/
+            addon/build/alpha1-client/*/saves/*/level.dat*
+            addon/build/alpha1-client/*/saves/*/data/*.dat*
+            addon/build/alpha1-client/*/saves/*/playerdata/*.dat*
+            addon/build/alpha1-client/*/saves/*/serverconfig/
+            addon/hs_err_pid*.log
+          if-no-files-found: error
+          retention-days: 30
+
+  installed-candidate:
+    needs: source-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      JAVA_TOOL_OPTIONS: '-XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'
+      BUILD_ARTIFACT_ID: ${{ needs.source-and-build.outputs.artifact-id }}
+      BUILD_SOURCE: ${{ needs.source-and-build.outputs.source-commit }}
+      BUILD_TREE: ${{ needs.source-and-build.outputs.source-tree }}
+      BUILD_ADDON_SHA256: ${{ needs.source-and-build.outputs.addon-sha256 }}
+      BUILD_ADDON_SIZE: ${{ needs.source-and-build.outputs.addon-size }}
+      BUILD_CANDIDATE_SHA256: ${{ needs.source-and-build.outputs.candidate-sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require this successful build's complete immutable identity
+        shell: python
+        run: |
+          from pathlib import Path
+          import os, re, subprocess
+          expected = {'BUILD_ARTIFACT_ID': r'[1-9][0-9]*', 'BUILD_SOURCE': r'[a-f0-9]{40}',
+                      'BUILD_TREE': r'[a-f0-9]{40}', 'BUILD_ADDON_SHA256': r'[a-f0-9]{64}',
+                      'BUILD_ADDON_SIZE': r'[1-9][0-9]*', 'BUILD_CANDIDATE_SHA256': r'[a-f0-9]{64}'}
+          for name, pattern in expected.items():
+              if not re.fullmatch(pattern, os.environ.get(name, '')):
+                  raise ValueError('Missing exact source-build identity: ' + name)
+          if (subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() != os.environ['BUILD_SOURCE']
+                  or os.environ['BUILD_SOURCE'] != os.environ['GITHUB_SHA']
+                  or subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip() != os.environ['BUILD_TREE']):
+              raise ValueError('Installed qualification source differs from the original successful build.')
+          Path('test-results/alpha1/installed').mkdir(parents=True)
+      - name: Download only the original successful source-build artifact
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          artifact-ids: ${{ needs.source-and-build.outputs.artifact-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/alpha1-source-build
+      - name: Verify the unchanged local candidate and original build identity
+        shell: python
+        run: |
+          from pathlib import Path
+          import os, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          import alpha1_candidate_delivery as delivery
+          import packlib
+          artifact = Path(os.environ['RUNNER_TEMP']) / 'alpha1-source-build'
+          candidate = delivery.read_candidate(Path.cwd(), artifact / 'addon/build/alpha1-candidate',
+                                              os.environ['BUILD_SOURCE'], os.environ['BUILD_ADDON_SHA256'])
+          local = candidate.record['local_addon']
+          built = artifact / 'addon/build/libs' / Path(local['path']).name
+          delivery.require(candidate.record['source_tree'] == os.environ['BUILD_TREE']
+                           and str(local['size']) == os.environ['BUILD_ADDON_SIZE']
+                           and packlib.file_hash(candidate.folder / 'candidate.json') == os.environ['BUILD_CANDIDATE_SHA256']
+                           and built.is_file() and built.stat().st_size == local['size']
+                           and packlib.file_hash(built) == local['sha256'], 'Original build artifact identity differs.')
+          packlib.write_json(Path('test-results/alpha1/installed/build-binding.json'), {
+              'schema': 1, 'source_commit': candidate.record['source_commit'], 'source_tree': candidate.record['source_tree'],
+              'artifact_id': os.environ['BUILD_ARTIFACT_ID'], 'candidate_sha256': os.environ['BUILD_CANDIDATE_SHA256'],
+              'addon_sha256': local['sha256'], 'addon_size': local['size'], 'qualification': False,
+              'scope': 'Actual packaged candidate selected for two successive native server processes in one new world',
+              'publication_allowed': False, 'studio_activation_allowed': False})
+      - name: Install the actual packaged candidate and require original two-process save and reopen
+        shell: bash
+        run: |
+          set -o pipefail
+          python tools/alpha1_installed_compatibility.py \
+            --candidate "$RUNNER_TEMP/alpha1-source-build/addon/build/alpha1-candidate" \
+            --output test-results/alpha1/installed/qualification --source "$GITHUB_SHA" \
+            --addon-sha256 "$BUILD_ADDON_SHA256" --accept-eula --timeout 600 --java "$JAVA_HOME/bin/java" \
+            2>&1 | tee test-results/alpha1/installed/launch-console.log
+      - name: Preserve original installed compatibility receipts and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha1-installed-${{ github.sha }}-${{ github.run_attempt }}
+          path: test-results/alpha1/installed/
           if-no-files-found: error
           retention-days: 30
 
@@ -143,5 +389,77 @@ jobs:
             addon/build/gametest-world/gametest-results*.xml
             addon/build/gametest-world/logs/
             addon/build/gametest-world/crash-reports/
+          if-no-files-found: error
+          retention-days: 30
+
+  optional-society-regressions:
+    needs: source-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare exact original compile dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Claim one fresh legacy absence run without replacing earlier evidence
+        shell: python
+        run: |
+          from pathlib import Path
+          import os, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          import verify_optional_society as reader
+          root = Path.cwd()
+          host = reader.prepare(root, os.environ['GITHUB_SHA'], root / 'addon/build/gametest-without-society')
+          evidence = root / 'test-results/alpha1/optional-society'
+          reader.require(not evidence.exists(), 'Preserve the earlier optional-Society run evidence.')
+          evidence.mkdir(parents=True)
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write('OPTIONAL_SOCIETY_RUN=' + host['run_id'] + '\n')
+              output.write('OPTIONAL_SOCIETY_FILTER=' + host['filter'] + '\n')
+      - name: Link the actual absent runtime and execute all ten original native cases once
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          export JAVA_TOOL_OPTIONS="-Xmx4G -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError -Dhuntersgates.optionalSocietyAbsence=true -Dhuntersgates.optionalSocietySource=$GITHUB_SHA -Dhuntersgates.optionalSocietyRun=$OPTIONAL_SOCIETY_RUN"
+          timeout --signal=TERM --kill-after=30s 25m ./gradlew --no-daemon --no-parallel --max-workers=1 \
+            '-Dorg.gradle.jvmargs=-Xmx768m -XX:ActiveProcessorCount=2' \
+            -PfullPackRuntime=true -PwithoutSociety=true -Palpha1Runtime=false \
+            -PcityRuntime=false -PtransportRuntime=false -PfoodRuntime=false -PcurrencyRuntime=false \
+            "-PgameTestFilter=$OPTIONAL_SOCIETY_FILTER" :verifyGameTestRuntimeIsolation :runGameTestServer \
+            2>&1 | tee ../test-results/alpha1/optional-society/launch-console.log
+      - name: Require actual class absence and every original native result even after a crash
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p test-results/alpha1/optional-society
+          python tools/verify_optional_society.py --source "$GITHUB_SHA" \
+            --directory addon/build/gametest-without-society \
+            --launch-log test-results/alpha1/optional-society/launch-console.log \
+            --output test-results/alpha1/optional-society/result.json \
+            2>&1 | tee test-results/alpha1/optional-society/reader-console.log
+      - name: Preserve original legacy absence evidence and native failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha1-legacy-without-society-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            test-results/alpha1/optional-society/
+            addon/build/gametest-without-society/optional-society.marker
+            addon/build/gametest-without-society/optional-society-*.json
+            addon/build/gametest-without-society/gametest-results*.xml
+            addon/build/gametest-without-society/logs/
+            addon/build/gametest-without-society/crash-reports/
+            addon/build/gametest-without-society/config/huntersgates-release.toml
           if-no-files-found: error
           retention-days: 30

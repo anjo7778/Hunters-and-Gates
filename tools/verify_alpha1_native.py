@@ -58,7 +58,7 @@ def verify(directory: Path, source: str, inventory_path: Path = INVENTORY) -> di
             and summary.get("component_only") is True, "Native component did not finish successfully within its declared scope")
     require(summary.get("profile") == PROFILE and summary.get("source") == source and summary.get("run") == run,
             "Native component belongs to a different profile, source or run")
-    require(summary.get("seed") == 3 and summary.get("generator") == "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+    require(summary.get("seed") == 9 and summary.get("generator") == "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
             "Native component did not retain the reviewed normal Overworld")
     require(summary.get("expected_count") == len(names) and summary.get("batches") == len(names)
             and summary.get("finished_batches") == len(names), "Every original native batch must complete")

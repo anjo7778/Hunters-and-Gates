@@ -1,6 +1,7 @@
 package com.huntersandgates.client.settings;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.city.infrastructure.AwakeningSettlementPolicy;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel.Relation;
 import com.huntersandgates.country.CountryServer.Edit;
@@ -14,7 +15,10 @@ import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import net.neoforged.api.distmarker.Dist;
@@ -31,6 +35,7 @@ public final class CountryClient {
     private static final Logger LOG = LogUtils.getLogger();
     private static final Map<CreateWorldScreen, CountryConfig> CREATION = new WeakHashMap<>();
     private static final Map<CreateWorldScreen, Boolean> CREATION_CITIES = new WeakHashMap<>();
+    private static final java.util.Set<CreateWorldScreen> INITIALIZED = java.util.Collections.newSetFromMap(new WeakHashMap<>());
     private static final AtomicLong REQUESTS = new AtomicLong();
 
     private CountryClient() {}
@@ -40,9 +45,34 @@ public final class CountryClient {
         Minecraft.getInstance().setScreen(CountryScreen.forWorld(parent));
     }
 
+    /** Defaults only an untouched new-world seed; explicit choices are reviewed before creation. */
+    public static void prepareCreationDefaults(CreateWorldScreen world) {
+        if(!com.huntersandgates.release.Alpha1Profile.enabled()||!INITIALIZED.add(world))return;
+        if(world.getUiState().getSeed().isBlank())world.getUiState().setSeed(Long.toString(AwakeningSettlementPolicy.NEW_WORLD_SEED));
+    }
+
+    /** Runs before a world directory or one-shot handoff exists. No saved world is modified. */
+    public static boolean readyToCreate(CreateWorldScreen world) {
+        if(!com.huntersandgates.release.Alpha1Profile.enabled())return true;
+        var state=world.getUiState();var preset=state.getWorldType().preset();
+        if(state.getSettings().options().seed()==AwakeningSettlementPolicy.NEW_WORLD_SEED&&preset!=null&&preset.is(WorldPresets.NORMAL)
+                &&state.getSettings().options().generateStructures())return true;
+        Minecraft.getInstance().setScreen(new ConfirmScreen(useSetup->{
+            if(useSetup){
+                state.setSeed(Long.toString(AwakeningSettlementPolicy.NEW_WORLD_SEED));
+                state.setWorldType(state.getNormalPresetList().stream().filter(t->t.preset()!=null&&t.preset().is(WorldPresets.NORMAL)).findFirst().orElseThrow());
+                state.setGenerateStructures(true);
+            }
+            Minecraft.getInstance().setScreen(world);
+        },Component.literal("Alpha 1 world setup"),Component.literal(
+                "Awakening uses seed 9, the Normal Overworld and generated structures for its two settlements. Apply this setup, then review your world settings before creating the world."),
+                Component.literal("Use Alpha 1 setup"),Component.literal("Back")));
+        return false;
+    }
+
     public static void openCreation(Screen parent, CreateWorldScreen world) {
         boolean awakening=com.huntersandgates.release.Alpha1Profile.enabled();
-        var config = CREATION.computeIfAbsent(world, ignored -> awakening?new CountryConfig(1,2048,1):CountryConfig.defaults());
+        var config = CREATION.computeIfAbsent(world, ignored -> awakening?AwakeningSettlementPolicy.newWorldConfig():CountryConfig.defaults());
         boolean cities = CREATION_CITIES.computeIfAbsent(world, ignored -> awakening);
         boolean available = LostCitiesIntegration.available();
         Minecraft.getInstance().setScreen(CountryScreen.forCreation(parent, config, value -> CREATION.put(world, value),
@@ -53,7 +83,7 @@ public final class CountryClient {
         CountryConfig config = CREATION.remove(world);
         boolean awakening=com.huntersandgates.release.Alpha1Profile.enabled();
         boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world))||awakening;
-        if(awakening)config=new CountryConfig(1,2048,1);
+        if(awakening)config=AwakeningSettlementPolicy.newWorldConfig();
         boolean cities = requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();
         if(awakening&&!cities)throw new IllegalStateException("Awakening requires the pinned Lost Cities provider before creating its settlements.");
         if (!cities) {
@@ -70,6 +100,7 @@ public final class CountryClient {
     }
 
     public static void cancelCreation(CreateWorldScreen world) {
+        INITIALIZED.remove(world);
         CREATION.remove(world);
         CREATION_CITIES.remove(world);
         NewWorldCountryHandoff.cancel();

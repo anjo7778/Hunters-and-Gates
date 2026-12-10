@@ -27,7 +27,7 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
         (self.directory / "alpha1-native.marker").write_text(self.run + "\n")
         self.summary = {
             "schema": 1, "status": "passed", "component_only": True, "source": self.source, "run": self.run,
-            "profile": reader.PROFILE, "seed": 3,
+            "profile": reader.PROFILE, "seed": 9,
             "generator": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
             "expected_count": 1, "batches": 1, "finished_batches": 1, "pid": 100,
             "started_utc": "2026-12-10T12:00:00Z", "updated_utc": "2026-12-10T12:00:01Z",
@@ -75,7 +75,7 @@ class Alpha1NativeEvidenceTests(unittest.TestCase):
     def test_stale_foreign_source_run_and_flat_world_are_rejected(self):
         original = deepcopy(self.summary)
         for key, value in (("source", "b" * 40), ("run", str(uuid.uuid4())), ("profile", "legacy"),
-                           ("seed", 0), ("generator", "net.minecraft.world.level.levelgen.FlatLevelSource")):
+                           ("seed", 0), ("seed", 3), ("generator", "net.minecraft.world.level.levelgen.FlatLevelSource")):
             with self.subTest(key=key):
                 self.summary = {**deepcopy(original), key: value}; self.save()
                 with self.assertRaises(ValueError): self.verify()

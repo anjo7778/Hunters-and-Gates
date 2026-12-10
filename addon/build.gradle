@@ -828,7 +828,7 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
             gameDirectory = layout.buildDirectory.dir(alpha1ClientDirectory).get().asFile
             systemProperty 'huntersgates.alpha1Client', 'true'
-            systemProperty 'huntersgates.alpha1Seed', providers.gradleProperty('alpha1Seed').getOrElse('3')
+            systemProperty 'huntersgates.alpha1Seed', providers.gradleProperty('alpha1Seed').getOrElse('9')
             systemProperty 'huntersgates.alpha1Source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             systemProperty 'huntersgates.alpha1Run', alpha1RunId
             programArguments.addAll('--username', 'HG_Alpha1_Test', '--width', '1280', '--height', '720')
@@ -1173,7 +1173,7 @@ def prepareAlpha1NativeEnvironment = tasks.register('prepareAlpha1NativeEnvironm
     doLast {
         def directory = layout.buildDirectory.dir(alpha1NativeDirectory).get().asFile
         prepareAlpha1Run(directory, 'native')
-        def seed = providers.gradleProperty('alpha1Seed').getOrElse('3')
+        def seed = providers.gradleProperty('alpha1Seed').getOrElse('9')
         if (!(seed ==~ /-?[0-9]{1,19}/)) throw new GradleException('Alpha 1 requires an explicit numeric normal-world seed.')
         new File(directory, 'eula.txt').text = 'eula=true\n'
         new File(directory, 'server.properties').text =

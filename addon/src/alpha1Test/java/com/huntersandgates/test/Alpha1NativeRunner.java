@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
 import com.huntersandgates.release.Alpha1Profile;
+import com.huntersandgates.worldgen.CityGenerationCoordinator;
 import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -10,13 +11,17 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestBatch;
@@ -30,10 +35,18 @@ import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.gametest.framework.GameTestServer;
 import net.minecraft.gametest.framework.GlobalTestReporter;
 import net.minecraft.gametest.framework.StructureGridSpawner;
+import net.minecraft.gametest.framework.StructureUtils;
 import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ChunkResult;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -50,6 +63,13 @@ import net.neoforged.neoforge.gametest.GameTestHooks;
 public final class Alpha1NativeRunner {
     private static final String ENABLE = "huntersgates.alpha1Native";
     private static final String SUMMARY = "alpha1-native-summary.json";
+    private static final BlockPos ARENA_ORIGIN = new BlockPos(16384, 200, 16384);
+    private static final TicketType<ChunkPos> PREPARATION_TICKET = TicketType.create(
+            "huntersgates_alpha1_native_preparation", Comparator.comparingLong(ChunkPos::toLong));
+    private static final int PREPARATION_COLUMNS_LIMIT = 16;
+    private static final int PREPARATION_REQUESTS_PER_TICK = 2;
+    private static final int PREPARATION_PENDING_LIMIT = 4;
+    private static final long PREPARATION_LIMIT_NANOS = TimeUnit.MINUTES.toNanos(3);
     private static final List<Case> CASES = inventory();
     private static final Set<String> RANGER_OBSERVERS = Set.of(
             "rangerclassslipstreamfollowsfreshnativemovementandpaysonce",
@@ -71,13 +91,15 @@ public final class Alpha1NativeRunner {
     public static void tick(ServerTickEvent.Post event) {
         if (active == null || active.server != event.getServer() || active.finished) return;
         // NeoForge's original MinecraftServer tick advances GameTestTicker. Do not tick it twice.
-        active.observe();
+        try { active.observe(); }
+        catch (Throwable failure) { active.abortSetup(failure); }
     }
 
     @SubscribeEvent
     public static void stopping(ServerStoppingEvent event) {
         if (active != null && active.server == event.getServer() && !active.finished) {
             active.finished = true;
+            active.releasePreparationTickets();
             active.write("incomplete", "Server stopped before every original test and batch finished");
         }
     }
@@ -180,10 +202,16 @@ public final class Alpha1NativeRunner {
         final Map<GameTestInfo, Boolean> infos = new IdentityHashMap<>();
         final Set<GameTestBatch> finishedBatches = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
         final List<Map<String, Object>> selected = new ArrayList<>();
+        final List<ChunkPos> preparationColumns = new ArrayList<>();
+        final Set<ChunkPos> preparationTickets = new LinkedHashSet<>();
+        final Map<ChunkPos, CompletableFuture<ChunkResult<ChunkAccess>>> preparationPending = new LinkedHashMap<>();
+        final Set<ChunkPos> preparationReady = new LinkedHashSet<>();
         GameTestRunner runner;
         String run, source;
         int batches;
-        boolean finished, reportOwned;
+        int preparationRequested, preparationTicks;
+        long preparationStartedNanos, preparationElapsedMillis;
+        boolean finished, reportOwned, runnerStarted;
         String violation;
 
         Run(MinecraftServer server) {
@@ -201,8 +229,9 @@ public final class Alpha1NativeRunner {
                     "Enable original NeoForge GameTests on the normal server, not the flat GameTest launch target");
             require(System.getProperty("huntersgates.gameTestFilter", "").isBlank(),
                     "An external diagnostic filter cannot narrow the checked Alpha 1 inventory");
-            require(level.getSeed() == 3 && level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator,
-                    "The real Overworld must retain native normal generation and the reviewed seed 3");
+            require(level.getSeed() == com.huntersandgates.city.infrastructure.AwakeningSettlementPolicy.NEW_WORLD_SEED
+                            && level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator,
+                    "The real Overworld must retain native normal generation and the reviewed Alpha 1 seed");
             require(level.getForcedChunks().isEmpty(), "Native GameTest batch cleanup requires an initially unforced disposable world");
             Path world = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             require(world.startsWith(directory) && world.getFileName().toString().equals("native-world"),
@@ -267,9 +296,12 @@ public final class Alpha1NativeRunner {
             for (TestFunction function : functions)
                 nativeBatches.addAll(GameTestBatchFactory.fromTestFunction(List.of(function), level));
             batches = nativeBatches.size();
+            require(batches == functions.size()
+                            && nativeBatches.stream().allMatch(batch -> batch.gameTestInfos().size() == 1),
+                    "Every original native batch must retain exactly one reviewed case and reuse the same arena");
             runner = GameTestRunner.Builder.fromBatches(nativeBatches, level)
                     .haltOnError(false)
-                    .newStructureSpawner(new StructureGridSpawner(new BlockPos(16384, 200, 16384), 1, true))
+                    .newStructureSpawner(new StructureGridSpawner(ARENA_ORIGIN, 1, true))
                     .build();
             require(runner.getTestInfos().size() == functions.size(), "Original native runner must retain the full checked inventory");
             for (GameTestInfo info : runner.getTestInfos()) {
@@ -289,15 +321,117 @@ public final class Alpha1NativeRunner {
                     if (!finishedBatches.add(batch)) violation = "Original native batch finished more than once";
                 }
             });
-            write("running", null);
+            planPreparation();
+            preparationStartedNanos = System.nanoTime();
+            write("preparing", null);
             com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA1_NATIVE_SELECTED: {} original component cases; run {}; source {}",
                     functions.size(), run, source);
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_ALPHA1_NATIVE_PREPARING: {} original arena columns; at most {} requests per real tick, {} pending; native watchdog and case limits unchanged",
+                    preparationColumns.size(), PREPARATION_REQUESTS_PER_TICK, PREPARATION_PENDING_LIMIT);
+            // ServerStartedEvent must return before any cold terrain is requested. The
+            // original spawner synchronously force-loads its columns, so invoking it
+            // here can exhaust the watchdog before the first normal server tick.
+        }
+
+        void planPreparation() {
+            var required = new LinkedHashSet<ChunkPos>();
+            for (GameTestInfo info : runner.getTestInfos()) {
+                var template = level.getStructureManager().get(ResourceLocation.parse(info.getStructureName()))
+                        .orElseThrow(() -> new IllegalStateException("Missing original test structure: " + info.getStructureName()));
+                var size = template.getSize();
+                require(size.getX() > 0 && size.getX() <= 32 && size.getY() > 0 && size.getY() <= 20
+                                && size.getZ() > 0 && size.getZ() <= 32,
+                        "Original native structure must fit the reviewed 32 by 20 by 32 preparation envelope");
+                var bounds = StructureUtils.getStructureBoundingBox(ARENA_ORIGIN, size, info.getRotation());
+                // Exact original StructureUtils.clearSpaceForStructure margins. They
+                // also include the native structure block, command button, enclosure,
+                // report beacon and failure lectern. Singleton clearOnBatch resets to
+                // this same origin; no test structure is placed or modified here.
+                var cleared = new BoundingBox(bounds.minX() - 2, bounds.minY() - 3, bounds.minZ() - 3,
+                        bounds.maxX() + 3, bounds.maxY() + 20, bounds.maxZ() + 3);
+                require(cleared.minY() >= level.getMinBuildHeight() && cleared.maxY() < level.getMaxBuildHeight(),
+                        "Original fixture bounds must fit the normal Overworld");
+                cleared.intersectingChunks().forEach(required::add);
+                require(required.size() <= PREPARATION_COLUMNS_LIMIT,
+                        "Original fixture footprint exceeds the reviewed 16-column preparation budget");
+            }
+            require(!required.isEmpty(), "Original fixtures must have a real preparation footprint");
+            preparationColumns.addAll(required.stream()
+                    .sorted(Comparator.comparingInt((ChunkPos pos) -> pos.x).thenComparingInt(pos -> pos.z)).toList());
+        }
+
+        void prepareOnTick() {
+            preparationTicks++;
+            preparationElapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - preparationStartedNanos);
+            require(System.nanoTime() - preparationStartedNanos < PREPARATION_LIMIT_NANOS,
+                    "Original arena terrain preparation exceeded three minutes before any case began; ready="
+                            + preparationReady.size() + "/" + preparationColumns.size() + ", pending=" + preparationPending.keySet());
+            var source = level.getChunkSource();
+            for (var entry : List.copyOf(preparationPending.entrySet())) {
+                if (!entry.getValue().isDone()) continue;
+                // getNow observes only an already-terminal native future. Never join,
+                // pump the server executor, synthesize a chunk or complete a future.
+                var result = entry.getValue().getNow(null);
+                require(result != null && result.isSuccess() && result.orElse(null) != null
+                                && result.orElse(null).getPos().equals(entry.getKey()),
+                        "Native FULL preparation failed at " + entry.getKey() + ": "
+                                + (result == null ? "missing original result" : result.getError()));
+                if (source.getChunkNow(entry.getKey().x, entry.getKey().z) == null) continue;
+                preparationReady.add(entry.getKey());
+                preparationPending.remove(entry.getKey());
+            }
+            int admitted = 0;
+            while (preparationRequested < preparationColumns.size()
+                    && preparationPending.size() < PREPARATION_PENDING_LIMIT
+                    && admitted++ < PREPARATION_REQUESTS_PER_TICK) {
+                var position = preparationColumns.get(preparationRequested++);
+                // Radius zero retains native FULL only: this is neither a saved
+                // forced chunk nor an entity-ticking ticket. Native batch cleanup
+                // remains free to remove its own forced tickets between cases.
+                source.addRegionTicket(PREPARATION_TICKET, position, 0, position);
+                preparationTickets.add(position);
+                // The public getChunkFuture also managed-blocks on the main thread.
+                // Reuse the existing production invoker of its original scheduling
+                // half, then let genuine subsequent ticks observe its completion.
+                var future = ((CityGenerationCoordinator.ChunkSourceAccess) source)
+                        .huntersgates$requestChunk(position.x, position.z, ChunkStatus.FULL, true);
+                preparationPending.put(position, future);
+            }
+            if (preparationTicks == 1 || preparationTicks % 100 == 0) {
+                write("preparing", null);
+                com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_ALPHA1_NATIVE_PREPARATION_PROGRESS: {} of {} FULL columns; {} pending; {} real ticks; {} ms",
+                        preparationReady.size(), preparationColumns.size(), preparationPending.size(),
+                        preparationTicks, preparationElapsedMillis);
+            }
+            if (preparationReady.size() != preparationColumns.size()) return;
+            require(preparationPending.isEmpty() && preparationRequested == preparationColumns.size()
+                            && preparationColumns.stream().allMatch(pos -> source.getChunkNow(pos.x, pos.z) != null)
+                            && infos.keySet().stream().noneMatch(GameTestInfo::hasStarted),
+                    "Every original arena column must be genuinely FULL before the original first case begins");
+            runnerStarted = true;
+            write("running", null);
+            com.mojang.logging.LogUtils.getLogger().info(
+                    "HG_ALPHA1_NATIVE_PREPARED: {} original arena columns in {} real ticks, {} ms; starting all {} original cases",
+                    preparationReady.size(), preparationTicks, preparationElapsedMillis, infos.size());
             runner.start();
+        }
+
+        void releasePreparationTickets() {
+            for (var position : List.copyOf(preparationTickets)) {
+                level.getChunkSource().removeRegionTicket(PREPARATION_TICKET, position, 0, position);
+                preparationTickets.remove(position);
+            }
         }
 
         void observe() {
             if (runner == null) return;
             require(server.isSameThread(), "Native evidence must be observed on its server thread");
+            if (!runnerStarted) {
+                prepareOnTick();
+                return;
+            }
             if (runner.getTestInfos().size() != infos.size()) violation = "Native runner added an unreviewed or repeated case";
             boolean allTerminal = infos.keySet().stream().allMatch(GameTestInfo::isDone);
             if (!allTerminal || finishedBatches.size() != batches) return;
@@ -306,6 +440,7 @@ public final class Alpha1NativeRunner {
             // original afterBatch hook finished. Never synthesize or duplicate XML cases.
             GlobalTestReporter.finish();
             finished = true;
+            releasePreparationTickets();
             write(passed ? "passed" : "failed", violation);
             com.mojang.logging.LogUtils.getLogger().info("HG_ALPHA1_NATIVE_FINISHED: {}; {} of {} original cases passed",
                     passed ? "passed" : "failed", infos.keySet().stream().filter(GameTestInfo::hasSucceeded).count(), infos.size());
@@ -314,6 +449,8 @@ public final class Alpha1NativeRunner {
 
         void abortSetup(Throwable failure) {
             finished = true;
+            try { releasePreparationTickets(); }
+            catch (Throwable cleanup) { failure.addSuppressed(cleanup); }
             com.mojang.logging.LogUtils.getLogger().error("HG_ALPHA1_NATIVE_SETUP_FAILED", failure);
             try {
                 // A refused stale directory must not erase its previous original evidence.
@@ -334,6 +471,10 @@ public final class Alpha1NativeRunner {
                 report.put("generator", level.getChunkSource().getGenerator().getClass().getName());
                 report.put("expected_count", CASES.size()); report.put("selected", List.copyOf(selected));
                 report.put("batches", batches); report.put("finished_batches", finishedBatches.size());
+                report.put("preparation", Map.of("columns", preparationColumns.size(), "requested", preparationRequested,
+                        "ready", preparationReady.size(), "pending", preparationPending.size(),
+                        "real_ticks", preparationTicks, "elapsed_ms", preparationElapsedMillis,
+                        "retained_tickets", preparationTickets.size(), "runner_started", runnerStarted));
                 var outcomes = new ArrayList<Map<String, Object>>();
                 infos.keySet().stream().sorted(java.util.Comparator.comparing(GameTestInfo::getTestName)).forEach(info -> {
                     var result = new LinkedHashMap<String, Object>();

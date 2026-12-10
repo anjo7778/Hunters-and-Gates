@@ -4935,6 +4935,13 @@ public final class RenderedClientSmoke {
                             int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
                             if(r>150&&g>75&&r>b+45&&g>b+20)goldPixels++;
                         }
+                    // Passive receipt before the original assertion: native particles
+                    // can occupy the same actual framebuffer as this isolated geometry.
+                    LOG.info("HG_ANIMATED_GALLERY_OBSERVATION name={} progress={} quads={} soul_echo_quads={} gold_pixels={} particle_count={} active_effects={} world_frame={} render_frame={} camera={}",
+                            name,animationGalleryProgress,animationGalleryQuads,soulEchoGalleryQuads,goldPixels,
+                            mc.particleEngine.countParticles(),mc.player.getActiveEffects().stream()
+                                    .map(effect->effect.getDescriptionId()+":"+effect.getDuration()+":"+effect.getAmplifier()+":"+effect.isVisible()).toList(),
+                            worldFrames,renderedFrames,galleryBasis());
                     check(goldPixels>8,"Missing warm impact/trail pixels in animated fixture: "+goldPixels);
                     LOG.info("Animated gallery progress {} submitted {} quads and {} warm pixels",
                             animationGalleryProgress,animationGalleryQuads,goldPixels);

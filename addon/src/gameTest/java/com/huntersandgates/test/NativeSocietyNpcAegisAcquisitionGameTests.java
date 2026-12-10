@@ -149,6 +149,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
+        int originalDropRemovalObservations;
         Consumer<LivingIncomingDamageEvent> helperSurvivalControl;
         final Set<String> protectedDamageTypes=new java.util.TreeSet<>();
         SocietyHunterProfile finderProfile;
@@ -217,6 +218,22 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingIncomingDamageEvent.class,helperSurvivalControl);
             helperRemovalObserver=event->{
+                if(event.getEntity() instanceof ItemEntity drop&&originalDropRemovalObservations<16
+                        &&originalDrops.stream().anyMatch(original->original==drop)){
+                    originalDropRemovalObservations++;
+                    var row=new LinkedHashMap<String,Object>();
+                    row.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");row.put("stage",stage);row.put("npc_phase",afterPhase);
+                    row.put("game_tick",home.getGameTime());row.put("drop",drop.getStringUUID());
+                    row.put("original_core_uuid",String.valueOf(originalDrop));row.put("matches_original_core_uuid",drop.getUUID().equals(originalDrop));
+                    row.put("removed_reason",String.valueOf(drop.getRemovalReason()));row.put("alive",drop.isAlive());
+                    row.put("stack",drop.getItem().toString());row.put("stack_count",drop.getItem().getCount());
+                    row.put("player_core_count",hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get()));
+                    row.put("npc_tick_count",raidBody==null?-1:raidBody.tickCount);
+                    row.put("current_core_lot_present",commerce!=null&&commerce.lot(drop.getUUID())!=null);
+                    row.put("caller",StackWalker.getInstance().walk(frames->frames.limit(16)
+                        .map(frame->frame.getClassName()+"."+frame.getMethodName()).toList()));
+                    LogUtils.getLogger().info("HG_NPC_ORIGINAL_DROP_REMOVAL {}",new GsonBuilder().create().toJson(row));
+                }
                 if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
                     StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
             };
@@ -637,12 +654,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("fixture_commerce_is_current",currentServices!=null&&currentServices.commerce()==commerce);
             row.put("actual_live_core_lot",originalDrop!=null&&currentServices!=null&&currentServices.commerce().lot(originalDrop)!=null);
             row.put("npc_no_ai",raidBody.isNoAi());row.put("npc_tick_count",raidBody.tickCount);
+            row.put("player_core_count",hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get()));
             row.put("npc_velocity",coordinates(raidBody.getDeltaMovement()));
             row.put("npc_has_live_target",raidBody.getTarget()!=null&&raidBody.getTarget().isAlive());
             row.put("native_active_roster_rows",hunter.player.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).size());
             if(original!=null){
                 row.put("original_drop",java.util.Map.of("position",coordinates(original.position()),"velocity",coordinates(original.getDeltaMovement()),
                     "loaded",dungeon.getEntity(original.getUUID())==original,"removed",original.isRemoved(),"alive",original.isAlive(),
+                    "removal_reason",String.valueOf(original.getRemovalReason()),
                     "pickup_delay",original.hasPickUpDelay(),"npc_distance_squared",raidBody.distanceToSqr(original),
                     "npc_line_of_sight",raidBody.hasLineOfSight(original),"matches_original",ItemStack.matches(original.getItem(),originalCore)));
             }

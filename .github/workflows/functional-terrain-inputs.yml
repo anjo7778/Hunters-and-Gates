@@ -3,6 +3,8 @@ name: Functional original terrain input comparison
   push:
     branches:
     - diagnostic/functional-terrain-pairs-20261210
+    - feature/functional-generated-buildings-passenger-desks-20261208
+    - main
   workflow_dispatch: {}
 permissions:
   contents: read

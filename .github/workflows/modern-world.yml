@@ -149,7 +149,6 @@ jobs:
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
       ALSOFT_DRIVERS: 'null'
-      AIR_PROFILE_ROOT: ${{ runner.temp }}/hg-functional-air-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -166,6 +165,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Bind owned passive recording output path
+        shell: bash
+        run: echo "AIR_PROFILE_ROOT=$RUNNER_TEMP/hg-functional-air-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Require unchanged current-candidate runtime sources
         run: |
           git rev-parse HEAD

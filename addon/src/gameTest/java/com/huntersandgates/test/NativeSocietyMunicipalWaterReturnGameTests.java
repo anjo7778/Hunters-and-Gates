@@ -327,7 +327,12 @@ public final class NativeSocietyMunicipalWaterReturnGameTests {
             reservoirs=MunicipalWaterReservoir.cells(source);for(var p:reservoirs)author(level,source,p);
             tanks=MunicipalWaterFixtures.cells(civic).stream().filter(c->c.block()==Blocks.WATER_CAULDRON).map(MunicipalWaterFixtures.Cell::position).toList();
             origin=locker(level,source);destination=locker(level,civic);
-            h.assertTrue(origin.isEmpty()&&destination.isEmpty(),"Declared original native lockers begin empty");origin.setItem(4,new ItemStack(Items.GOLD_INGOT,5));
+            h.assertTrue(origin.isEmpty()&&destination.isEmpty(),"Declared original native lockers begin empty"
+                    +"; component="+h.absolutePos(BlockPos.ZERO)
+                    +"; source="+MunicipalRepairSupply.locker(source)
+                    +"; destination="+MunicipalRepairSupply.locker(civic)
+                    +"; source_inventory="+origin.saveWithFullMetadata(level.registryAccess())
+                    +"; destination_inventory="+destination.saveWithFullMetadata(level.registryAccess()));origin.setItem(4,new ItemStack(Items.GOLD_INGOT,5));
             for(var person:state.civilians())field(person,"routine",CityLifeState.Routine.SHELTERED);
             worker=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
             h.assertTrue(state.employ(worker.id(),source.id()),"The component uses an existing original supplier engineer");

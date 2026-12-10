@@ -228,7 +228,9 @@ final class CityOriginalRepair {
                 if(attempt.outcome==MunicipalRepairUnit.WriteOutcome.ROLLED_BACK)CityPropertyRepairFunding.rollback(state,job);
                 else if(CityPropertyRepairFunding.settle(state,job,attempt.outcome==MunicipalRepairUnit.WriteOutcome.COMPLETED)
                         &&attempt.outcome==MunicipalRepairUnit.WriteOutcome.COMPLETED){
-                    job.completedRecord(job.cursor);state.payWork(worker.id,cycle);written=1;
+                    job.completedRecord(job.cursor);
+                    CityBuildingUpgrade.recordPaidInstallation(state,job);
+                    state.payWork(worker.id,cycle);written=1;
                 }
                 state.changed();
             }

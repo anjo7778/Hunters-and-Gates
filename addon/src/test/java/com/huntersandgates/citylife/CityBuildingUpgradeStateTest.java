@@ -44,12 +44,62 @@ final class CityBuildingUpgradeStateTest {
         assertTrue(CityPropertyRepairFunding.reserve(s,job,company));assertEquals(treasury-25,s.publicBalance(0));
         var loaded=reload(s);var copy=loaded.repairs.get(job.id);
         assertEquals(CityBuildingUpgrade.POLICY,copy.upgradePolicy);
-        assertTrue(CityPropertyRepairFunding.settle(loaded,copy,true));copy.completedRecord(0);copy.repairWorker=null;
+        assertTrue(CityPropertyRepairFunding.settle(loaded,copy,true));copy.completedRecord(0);
+        CityBuildingUpgrade.recordPaidInstallation(loaded,copy);copy.repairWorker=null;
+        assertEquals(1,loaded.buildingUpgradeReceipt(TARGET));
         assertEquals(cash+25,loaded.business(SOURCE).cash);assertEquals(total,loaded.totalGold());
         assertEquals(version,loaded.property(TARGET).version);assertEquals(s.property(TARGET).owner,loaded.property(TARGET).owner);
         assertFalse(CityPropertyRepairFunding.settle(loaded,copy,true));
         assertDoesNotThrow(()->reload(loaded));
     }
+
+    @Test void paidUpgradeReceiptsSurviveJobCleanupWithoutInventingExternalCredit(){
+        var f=fixture();var s=f.state;var job=f.job;long total=s.totalGold();
+        var legacy=JsonParser.parseString(CityLifeCodec.encode(s)).getAsJsonObject();
+        assertFalse(legacy.has("buildingUpgradeReceipts"));
+        CityBuildingUpgrade.recordPaidInstallation(s,job);
+        assertEquals(0,s.buildingUpgradeReceipt(TARGET));
+        job.cursor=1; // externally installed matching block: no paid native write
+        CityBuildingUpgrade.recordPaidInstallation(s,job);
+        assertEquals(0,s.buildingUpgradeReceipt(TARGET));
+        s.repairs.remove(job.id);
+
+        // Declared paid completion of the second, independently priced policy.
+        var storage=new RepairJob(UUID.randomUUID(),TARGET,
+                List.of(new RepairBlock(new Position(13,81,20),"minecraft:barrel",
+                        Map.of("facing","east","open","false"))),5);
+        storage.upgradePolicy=BuildingUpgradePolicy.STORAGE.id;
+        storage.funding=new RepairFunding(s.property(TARGET).owner,s.property(TARGET).version);
+        s.repairs.put(storage.id,storage);
+        assertTrue(CityBuildingUpgrade.validSaved(s,storage));
+        assertFalse(CityBuildingUpgrade.authorized(s,storage));
+        int purchases=0;
+        for(int cycle=5;cycle<=7;cycle++)for(var c:s.civilians())
+            if(purchases<32&&s.purchaseNecessities(c.id,TARGET,cycle))purchases++;
+        assertEquals(32,purchases);assertTrue(CityBuildingUpgrade.authorized(s,storage));
+        storage.repairWorker=f.worker.id;storage.repairCargo=new RepairCargo(SOURCE,f.worker.id,"minecraft:barrel",0);
+        long treasury=s.publicBalance(0);
+        assertTrue(CityPropertyRepairFunding.reserve(s,storage,s.business(SOURCE)));
+        assertEquals(treasury-9,s.publicBalance(0));
+        assertTrue(CityPropertyRepairFunding.settle(s,storage,true));storage.completedRecord(0);
+        CityBuildingUpgrade.recordPaidInstallation(s,storage);storage.repairWorker=null;
+        CityBuildingUpgrade.recordPaidInstallation(s,storage);
+        assertEquals(2,s.buildingUpgradeReceipt(TARGET));assertEquals(total,s.totalGold());
+        s.repairs.remove(storage.id);
+        var loaded=reload(s);assertTrue(loaded.repairs().isEmpty());assertEquals(2,loaded.buildingUpgradeReceipt(TARGET));
+        assertEquals(total,loaded.totalGold());
+
+        var root=JsonParser.parseString(CityLifeCodec.encode(loaded)).getAsJsonObject();
+        var wrong=root.deepCopy();wrong.getAsJsonArray("buildingUpgradeReceipts").get(0).getAsJsonObject().addProperty("mask",4);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(wrong.toString()));
+        var foreign=root.deepCopy();foreign.getAsJsonArray("buildingUpgradeReceipts").get(0).getAsJsonObject().addProperty("facility",SOURCE);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(foreign.toString()));
+        var duplicate=root.deepCopy();duplicate.getAsJsonArray("buildingUpgradeReceipts")
+                .add(duplicate.getAsJsonArray("buildingUpgradeReceipts").get(0).deepCopy());
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(duplicate.toString()));
+        assertFalse(BuildingUpgradePolicy.validMask(0));assertTrue(BuildingUpgradePolicy.validMask(3));
+    }
+
     @Test void changedDeedAndMalformedOrDuplicateUpgradeNeverAuthorizeNewSpend(){
         var f=fixture();var s=f.state;var job=f.job;long money=s.totalGold();
         var root=JsonParser.parseString(CityLifeCodec.encode(s)).getAsJsonObject();

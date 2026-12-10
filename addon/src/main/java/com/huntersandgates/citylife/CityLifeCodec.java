@@ -51,6 +51,11 @@ public final class CityLifeCodec {
         }
         for(var repair:repairs){var row=repair.getAsJsonObject();if(row.get("repairEscrow").getAsLong()==0)row.remove("repairEscrow");}
         root.add("repairs",repairs);
+        if(!s.buildingUpgradeReceipts.isEmpty()){
+            var upgrades=new JsonArray();s.buildingUpgradeReceipts.forEach((facility,mask)->{
+                var row=new JsonObject();row.addProperty("facility",facility);row.addProperty("mask",mask);upgrades.add(row);
+            });root.add("buildingUpgradeReceipts",upgrades);
+        }
         if(!s.constructionWorks.isEmpty())root.add("constructionWorks",JSON.toJsonTree(s.constructionWorks.values()));
         if(s.development!=null)root.add("development",JSON.toJsonTree(s.development));
         if(s.housingDevelopment!=null)root.add("housingDevelopment",JSON.toJsonTree(s.housingDevelopment));
@@ -97,7 +102,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor","constructionWorks","cityGrowthCursor","municipalFreightCursor"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre","additionalMunicipalOre","development","housingDevelopment","housing","additionalDevelopments","additionalHousing","developmentCursor","constructionWorks","cityGrowthCursor","municipalFreightCursor","buildingUpgradeReceipts"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -324,6 +329,10 @@ public final class CityLifeCodec {
             work.worker=optionalUuid(row,"worker");work.repairJob=optionalUuid(row,"repairJob");work.phase=enumeration(row,"phase",ConstructionWork.Phase.class);
             put(s.constructionWorks,work.supplier,work);
         }
+        if(root.has("buildingUpgradeReceipts"))for(var raw:array(root,"buildingUpgradeReceipts",CityLifeState.MAX_DEVELOPMENTS)){
+            var row=object(raw);fields(row,"facility","mask");
+            put(s.buildingUpgradeReceipts,text(row,"facility",128,false),integer(row,"mask",1,3));
+        }
         validate(s); return s;
     }
     private static JsonObject housingJson(HousingReservation h){
@@ -403,6 +412,9 @@ public final class CityLifeCodec {
             if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null||entry.getValue()==0
                     ||!MunicipalOrePolicy.validMask(entry.getValue())||!oreSites.add(source.country+":"+source.city))throw invalid();
         }
+        if(s.buildingUpgradeReceipts.size()>CityLifeState.MAX_DEVELOPMENTS
+                ||s.buildingUpgradeReceipts.entrySet().stream().anyMatch(e->
+                    !BuildingUpgradePolicy.validMask(e.getValue())||!CityBuildingUpgrade.validReceiptFacility(s,e.getKey())))throw invalid();
         Set<UUID> repairCrew=new HashSet<>();
         Set<String> activeUpgrades=new HashSet<>();
         for(RepairJob job:s.repairs.values()){

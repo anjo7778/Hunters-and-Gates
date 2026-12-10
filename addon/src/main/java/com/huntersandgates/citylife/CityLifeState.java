@@ -529,6 +529,8 @@ public final class CityLifeState {
     final Map<UUID, TrainingReport> reports = new LinkedHashMap<>();
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
+    // Paid native installation history, not current block or inventory proof.
+    final Map<String,Integer> buildingUpgradeReceipts=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
@@ -574,6 +576,7 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    public int buildingUpgradeReceipt(String facility){return buildingUpgradeReceipts.getOrDefault(facility,0);}
     public DevelopmentProject development(){return development;}
     /** Original shop access is stable; every project receipt remains visible
      * to custody, death recovery and strict persistence validation. */

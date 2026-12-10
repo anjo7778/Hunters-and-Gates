@@ -22,6 +22,15 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeSocietyBuildingUpgradeGameTests {
     @GameTest(template="empty",batch="huntersgates_native_shop_upgrade",timeoutTicks=300)
     public static void paidShopLightingUsesOriginalWorkerMaterialAndUnchangedDeed(GameTestHelper h)throws Exception{
+        runUpgrade(h,false);
+    }
+
+    @GameTest(template="empty",batch="huntersgates_native_shop_storage_upgrade",timeoutTicks=300)
+    public static void paidShopStorageRemainsEmptyAndPreservesInstallationReceipt(GameTestHelper h)throws Exception{
+        runUpgrade(h,true);
+    }
+
+    private static void runUpgrade(GameTestHelper h,boolean storage)throws Exception{
         try(var f=new NativeSocietyGrowthAdmissionGameTests.Fixture(h,-39,true)){
             var level=f.level;var state=f.state;state.density(0);
             var source=f.plan.repairSupplier().orElseThrow();var target=f.proposal.facility();
@@ -41,16 +50,24 @@ public final class NativeSocietyBuildingUpgradeGameTests {
             h.assertTrue(state.employ(worker.id(),source.id()),"The original local worker owns the existing engineer position");
             NativeSocietyMultiCityDevelopmentGameTests.field(worker,"location",source.id());
             NativeSocietyMultiCityDevelopmentGameTests.field(worker,"routine",Routine.WORKING);
-            var point=new BlockPos(target.footprint().minX()+6,target.groundY()+4,target.footprint().minZ()+6);
+            var light=new BlockPos(target.footprint().minX()+6,target.groundY()+4,target.footprint().minZ()+6);
+            var point=storage?new BlockPos(target.footprint().minX()+3,target.groundY()+1,target.footprint().minZ()+10):light;
+            var material=storage?Items.BARREL:Items.SEA_LANTERN;
+            var policy=storage?"shop_storage_v1":"shop_lighting_v1";
+            int threshold=storage?512:256,mask=storage?2:1;
+            long invoice=storage?9:25;
+            // Explicit foreign/manual lighting is present but must not be
+            // credited as a paid installation by the municipal ledger.
+            if(storage)level.setBlock(light,Blocks.SEA_LANTERN.defaultBlockState(),18);
             var planner=Class.forName("com.huntersandgates.citylife.CityBuildingUpgrade");
             var admit=planner.getDeclaredMethod("admit",ServerLevel.class,CityLifeState.class,InfrastructurePlan.class,InfrastructurePlan.Facility.class,long.class);
             admit.setAccessible(true);long cycle=CityLifeService.cycle(level.getServer());
             var plan=InfrastructureServer.planFor(level).orElseThrow();
             h.assertTrue(level.getBlockState(point).isAir()&&!(Boolean)admit.invoke(null,level,state,plan,target,cycle),
                     "Unpaid demand cannot create an improvement or consume existing construction");
-            int sales=0;for(long day=cycle+1;day<=cycle+2;day++)for(var c:state.civilians())
-                if(sales<32&&state.purchaseNecessities(c.id(),target.id(),day))sales++;
-            h.assertTrue(sales==32&&shop.totalSales()==256,"Existing civilian purchases fund this exact shop's own threshold");
+            int sales=0;for(long day=cycle+1;day<=cycle+(storage?4:2);day++)for(var c:state.civilians())
+                if(sales<threshold/8&&state.purchaseNecessities(c.id(),target.id(),day))sales++;
+            h.assertTrue(sales==threshold/8&&shop.totalSales()==threshold,"Existing civilian purchases fund this exact shop's own threshold");
             level.setBlock(point,Blocks.DIAMOND_BLOCK.defaultBlockState(),18);
             h.assertTrue(!(Boolean)admit.invoke(null,level,state,plan,target,cycle)
                     &&level.getBlockState(point).is(Blocks.DIAMOND_BLOCK),"A foreign furnishing cannot be overwritten");
@@ -61,7 +78,7 @@ public final class NativeSocietyBuildingUpgradeGameTests {
                     &&state.publicBalance(target.countryId())==treasury,"One optional upgrade request creates no fee and does not close the shop");
             var job=state.repairs().stream().filter(j->j.facility().equals(target.id())).findFirst().orElseThrow();
             var stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(source));
-            stock.setItem(0,new ItemStack(Items.SEA_LANTERN));
+            stock.setItem(0,new ItemStack(material));
             var procurement=Class.forName("com.huntersandgates.citylife.CityRepairProcurement");
             var request=procurement.getDeclaredMethod("request",ServerLevel.class,CityLifeState.class,RepairJob.class);
             var duty=procurement.getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,RepairJob.class,Civilian.class);
@@ -76,20 +93,36 @@ public final class NativeSocietyBuildingUpgradeGameTests {
                 h.assertTrue((Boolean)duty.invoke(null,level,state,job,worker)&&stock.isEmpty()&&job.repairCargo()!=null
                         &&state.publicBalance(target.countryId())==treasury,"Pickup moves exactly one unpaid native material into original job custody");
                 var copied=CityLifeCodec.decode(CityLifeCodec.encode(state));
-                h.assertTrue(copied.repairs().stream().anyMatch(j->j.id().equals(job.id())&&"shop_lighting_v1".equals(j.upgradePolicy())
+                h.assertTrue(copied.repairs().stream().anyMatch(j->j.id().equals(job.id())&&policy.equals(j.upgradePolicy())
                         &&job.repairCargo().equals(j.repairCargo())),"The exact upgrade marker and material custody survive strict save decoding");
                 // Declared endpoint attendance only; no transport pass claimed.
                 NativeSocietyMultiCityDevelopmentGameTests.field(worker,"location",target.id());
-                var stance=point.below(3).south(2);
+                var stance=storage?point.east(2):point.below(3).south(2);
                 body.moveTo(stance.getX()+.5,stance.getY(),stance.getZ()+.5,0,0);
                 h.assertTrue(CityReconstruction.advance(level,state,cycle+1,8)==1&&job.complete()
-                        &&level.getBlockState(point).is(Blocks.SEA_LANTERN)&&job.repairCargo()==null
-                        &&state.publicBalance(target.countryId())==treasury-25&&company.cash()+company.totalWages()==seller+25
+                        &&level.getBlockState(point).is(storage?Blocks.BARREL:Blocks.SEA_LANTERN)&&job.repairCargo()==null
+                        &&state.buildingUpgradeReceipt(target.id())==mask
+                        &&state.publicBalance(target.countryId())==treasury-invoice&&company.cash()+company.totalWages()==seller+invoice
                         &&state.totalGold()==money&&property.owner().equals(owner)&&property.version()==deed
-                        &&project.commissioned()&&project.cursor()==project.steps(),"One paid native ceiling light preserves the original deed, project and money");
-                h.assertTrue(CityReconstruction.advance(level,state,cycle+2,8)==0
-                        &&!(Boolean)admit.invoke(null,level,state,plan,target,cycle+2)&&state.totalGold()==money,
-                        "An existing completed improvement cannot replay its payment or create another installation");
+                        &&project.commissioned()&&project.cursor()==project.steps(),"One paid native improvement preserves the original deed, project and money");
+                if(storage){
+                    h.assertTrue(level.getBlockEntity(point) instanceof BarrelBlockEntity,"Additional storage is a real native container");
+                    var installed=(BarrelBlockEntity)level.getBlockEntity(point);
+                    h.assertTrue(installed.isEmpty(),"No contents were generated with the paid native barrel");
+                    installed.setItem(0,new ItemStack(Items.EMERALD));
+                }
+                NativeSocietyMultiCityDevelopmentGameTests.field(worker,"location",source.id());
+                body.moveTo(sourcePoint.getX()+.5,sourcePoint.getY(),sourcePoint.getZ()+.5,0,0);
+                h.assertTrue(CityReconstruction.advance(level,state,cycle+31,8)==0
+                        &&state.repairs().stream().noneMatch(j->j.id().equals(job.id()))
+                        &&!(Boolean)admit.invoke(null,level,state,plan,target,cycle+31)&&state.totalGold()==money,
+                        "An existing completed improvement cannot replay its payment after job cleanup");
+                var reloaded=CityLifeCodec.decode(CityLifeCodec.encode(state));
+                h.assertTrue(reloaded.buildingUpgradeReceipt(target.id())==mask&&reloaded.totalGold()==money,
+                        "Only the paid native improvement's historical receipt persists; an external block receives no paid credit");
+                if(storage)h.assertTrue(level.getBlockEntity(point) instanceof BarrelBlockEntity installed
+                                &&installed.getItem(0).is(Items.EMERALD)&&installed.getItem(0).getCount()==1,
+                        "Repeated upgrade scheduling leaves existing container contents untouched");
             }finally{body.discard();}
         }
         h.succeed();

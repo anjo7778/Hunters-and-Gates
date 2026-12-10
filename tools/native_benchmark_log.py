@@ -23,8 +23,12 @@ class NativeMarkers:
     source_sha256: str
 
 
+def _file_identity(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+
+
 def _identity(info):
-    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+    return (*_file_identity(info), info.st_ctime_ns)
 
 
 def read_markers(path: Path, markers: tuple[str, ...]) -> NativeMarkers:
@@ -47,7 +51,10 @@ def read_markers(path: Path, markers: tuple[str, ...]) -> NativeMarkers:
     records = []
     with path.open("rb") as stream:
         before = os.fstat(stream.fileno())
-        if _identity(first) != _identity(before) or not stat.S_ISREG(before.st_mode):
+        # Windows Python can expose creation time through path stat and last-write
+        # time through handle fstat's deprecated st_ctime. Compare the common file
+        # identity across APIs, then retain every timestamp within each API below.
+        if _file_identity(first) != _file_identity(before) or not stat.S_ISREG(before.st_mode):
             raise ValueError("Native benchmark log changed before scanning")
         while True:
             line = stream.readline(min(LINE_BYTES + 1, SCAN_BYTES - total + 1))
@@ -71,7 +78,9 @@ def read_markers(path: Path, markers: tuple[str, ...]) -> NativeMarkers:
                 raise ValueError("Oversized native benchmark payload")
             records.append((marker + payload).decode("utf-8", errors="strict") + "\n")
         after = os.fstat(stream.fileno())
+    last = path.lstat()
     if (total != before.st_size or _identity(before) != _identity(after)
-            or _identity(after) != _identity(path.lstat())):
+            or _identity(first) != _identity(last)
+            or _file_identity(after) != _file_identity(last)):
         raise ValueError("Native benchmark log changed during scanning")
     return NativeMarkers("".join(records), total, digest.hexdigest())

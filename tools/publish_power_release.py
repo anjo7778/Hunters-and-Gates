@@ -431,6 +431,21 @@ def verified_society_results(root: Path) -> dict | None:
         "tournament_suppression_without_optional_society": actual["tournament_suppression_without_optional_society"]["passed"]}
 
 
+def verified_progression_results(root: Path) -> dict | None:
+    from uncapped_native_evidence import MARKER, verify
+    if not (root / MARKER).is_file():
+        return None
+    evidence = root / "test-results/powers"
+    try:
+        recorded = json.loads((evidence / "result.json").read_text())["shared_progression_coverage"]
+        actual = verify(root, evidence / "gametest-world/gametest-results.xml",
+                        evidence / "gametest-without-society/gametest-results.xml")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise ReleaseError("Missing current shared progression native coverage.") from error
+    if actual is None or actual.get("status") != "pass" or actual != recorded:
+        raise ReleaseError("Every shared progression native regression must pass exactly once in both original runtime profiles.")
+    return {name: data["passed"] for name, data in actual["profiles"].items()}
+
 def package(root: Path, output: Path, source_sha: str) -> dict:
     if not SHA.fullmatch(source_sha):
         raise ReleaseError("A full source commit SHA is required.")
@@ -457,6 +472,8 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
         record["bundled_providers"] = {"wukong": provider}
     if society := verified_society_results(root):
         record["tests"]["society_coverage"] = society
+    if progression := verified_progression_results(root):
+        record["tests"]["shared_progression_coverage"] = progression
     if output.exists() and any(output.iterdir()):
         raise ReleaseError("Packaging destination must be empty; stale artifacts are not reused.")
     output.mkdir(parents=True, exist_ok=True)

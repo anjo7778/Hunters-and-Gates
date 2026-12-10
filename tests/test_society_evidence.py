@@ -78,7 +78,7 @@ class SocietyEvidenceTests(unittest.TestCase):
         log = report.parent / "logs/latest.log"
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text("[native] " + evidence.INTELLIGENCE_BENCHMARK_MARKER
-                       + json.dumps(self.measurement(heap) if value is None else value) + "\n", encoding="utf-8")
+                       + json.dumps(self.measurement(heap) if value is None else value) + "\n", encoding="utf-8", newline="\n")
         return log
 
     def test_every_current_domain_and_absent_wire_passes_exactly_once(self):

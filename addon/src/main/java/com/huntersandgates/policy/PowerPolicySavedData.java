@@ -15,6 +15,7 @@ public final class PowerPolicySavedData extends SavedData {
     public static final String NAME = "huntersgates_world_powers";
     static final int SCHEMA = 1;
     private PowerPolicy policy;
+    private int sharedProgressionVersion;
     private final PowerOwnership ownership = new PowerOwnership();
     private long revision;
     private boolean legacyUniqueBlocked;
@@ -28,6 +29,7 @@ public final class PowerPolicySavedData extends SavedData {
     }
 
     public PowerPolicy policy() { return policy; }
+    public int sharedProgressionVersion() { return sharedProgressionVersion; }
     public long revision() { return revision; }
     public boolean healthy() { return quarantined == null && !unreadableFile; }
     public boolean legacyUniqueBlocked() { return legacyUniqueBlocked; }
@@ -84,6 +86,7 @@ public final class PowerPolicySavedData extends SavedData {
                     && saved.getByte("legacy_unique_blocked") != 1)) throw new IllegalArgumentException("Invalid policy metadata");
             var result = new PowerPolicySavedData(PowerPolicyCodec.read(saved.getString("policy_json")), saved.getBoolean("legacy_unique_blocked"));
             result.revision = saved.getLong("revision");
+            result.sharedProgressionVersion = com.huntersandgates.progression.SharedProgressionAdoption.version(saved);
             var entries = (ListTag) saved.get("holdings");
             if (entries.size() > PowerOwnership.MAX_HOLDERS || (!entries.isEmpty() && entries.getElementType() != Tag.TAG_COMPOUND)) {
                 throw new IllegalArgumentException("Invalid ownership list");
@@ -126,6 +129,7 @@ public final class PowerPolicySavedData extends SavedData {
         if (quarantined != null) return quarantined.copy();
         if (unreadableFile) throw new IllegalStateException("Do not overwrite an unreadable policy file");
         saved.putInt("schema", SCHEMA);
+        if (sharedProgressionVersion > 0) saved.putInt(com.huntersandgates.progression.SharedProgressionWorldPolicy.SAVED_VERSION, sharedProgressionVersion);
         saved.putLong("revision", revision);
         saved.putBoolean("legacy_unique_blocked", legacyUniqueBlocked);
         saved.putString("policy_json", PowerPolicyCodec.write(policy));

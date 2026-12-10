@@ -584,6 +584,12 @@ public final class RenderedClientSmoke {
         action("restore Epic Fight combat mode",()->Phase2AppearanceProbe.nativeMode(mc));
         serverAction("equip the actual WoM Agony weapon",p->Phase2AppearanceProbe.equipNativeWeapon(p,"agony"));
         waitFor("Agony native weapon and attack state synchronized",()->Phase2AppearanceProbe.nativeWeaponReady(mc,"agony"));
+        // Entering native battle mode can select its configured rear camera.
+        // Restore the required front view before drawing actual attack frames.
+        action("restore front appearance camera after native battle mode sync",()->{
+            Phase2AppearanceProbe.view(mc,CameraType.THIRD_PERSON_FRONT);Phase2AppearanceProbe.beginShape();
+        });
+        waitTicks("render front combat view before native Agony",3);
         action("request native Agony combo through real client skill API",()->Phase2AppearanceProbe.castCombo(mc,"agony"));
         serverAwait("Agony mapped animation executed on actual server",Phase2AppearanceProbe::serverCombo);
         waitFor("Agony mapped animation rendered with shaped torso",()->Phase2AppearanceProbe.clientCombo(mc));

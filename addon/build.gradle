@@ -741,6 +741,16 @@ neoForge {
             systemProperty 'huntersgates.hunterLifeMcaPolicy', hunterLifeMcaPolicy
             gameDirectory = layout.buildDirectory.dir(gameTestDirectory).get().asFile
         }
+        progressionAdoptionGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.gameTestFilter', '^sharedprogressionruntimematchesadoptednativeworldafterrestart$'
+            systemProperty 'huntersgates.progressionExpectedVersion', providers.gradleProperty('progressionExpectedVersion').getOrElse('0')
+            systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
+            gameDirectory = layout.buildDirectory.dir('gametest-progression-adoption').get().asFile
+        }
         godAcquisitionGameTest {
             type = 'gameTestServer'
             sourceSet = sourceSets.gameTest
@@ -2068,3 +2078,37 @@ def prepareCityTerrainNative = tasks.register('prepareCityTerrainNative') {
     }
 }
 tasks.named('runCityTerrainNative').configure { dependsOn prepareCityTerrainNative, verifyGameTestRuntimeIsolation }
+
+// Explicit offline metadata migration. No world, backup or write is selected by default.
+tasks.register('adoptSharedProgression', JavaExec) {
+    group = 'development'
+    description = 'Verifies an offline backup and explicitly adopts shared progression in the existing world policy.'
+    dependsOn tasks.named('classes')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.huntersandgates.progression.SharedProgressionAdoption'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    doFirst {
+        def world = providers.gradleProperty('progressionWorld').orNull
+        if (world == null || world.isBlank()) throw new GradleException('An explicit closed world is required; no production world is selected automatically.')
+        args '--world', file(world).absolutePath
+        def backup = providers.gradleProperty('progressionBackup').orNull
+        if (backup != null) args '--backup', file(backup).absolutePath
+        if (providers.gradleProperty('progressionApply').getOrElse('false') == 'true') {
+            if (backup == null) throw new GradleException('Explicit adoption requires a complete offline backup.')
+            args '--apply'
+        }
+    }
+}
+
+tasks.named('runProgressionAdoptionGameTest').configure {
+    dependsOn verifyGameTestRuntimeIsolation
+    doFirst {
+        def expected = providers.gradleProperty('progressionExpectedVersion').getOrElse('0')
+        if (!(expected in ['0','1'])) throw new GradleException('Unsupported shared progression test version.')
+        def directory = layout.buildDirectory.dir('gametest-progression-adoption').get().asFile
+        directory.mkdirs()
+        new File(directory, 'gametest-results.xml').delete()
+        new File(directory, 'server.properties').text = 'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        prepareCurrencyEnvironment(directory)
+    }
+}

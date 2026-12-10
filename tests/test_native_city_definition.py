@@ -48,6 +48,8 @@ class SourceFixture:
         for name in names:
             pack.atomic(root/name, (ROOT/name).read_bytes())
         self.command("init", "-q")
+        # Preserve the copied, hash-bound original bytes in synthetic Git blobs.
+        self.command("config", "core.autocrlf", "false")
         self.command("config", "user.name", "Definition fixture")
         self.command("config", "user.email", "fixture@example.invalid")
         self.commit()

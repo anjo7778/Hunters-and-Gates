@@ -18,13 +18,17 @@ public final class NativeStatProjectionConfig {
     }
     private NativeStatProjectionConfig() {}
     public static boolean enabled() {
-        try { return ENABLED.get(); } catch (IllegalStateException notLoaded) { return false; }
+        try { if (ENABLED.get()) return true; } catch (IllegalStateException notLoaded) { /* Startup policy remains authoritative. */ }
+        return SharedProgressionWorldPolicy.active();
     }
-    /** Preserve the old path for out-of-domain inputs; native invalid-state admission
-     * and integer-cost saturation require independent qualification before adoption. */
+    /** Malformed saved numbers contribute no derived attribute. Keep raw saved
+     * investments intact for diagnosis; they cannot obtain a reduced mana quote. */
+    public static boolean validStat(double raw) {
+        return Double.isFinite(raw) && raw >= 0 && raw <= UncappedProgressionRules.MAX_EXACT_INTEGER_STAT;
+    }
     public static double linear(double raw) {
         if (!enabled()) return raw;
-        if (!Double.isFinite(raw) || raw < 0 || raw > UncappedProgressionRules.MAX_EXACT_INTEGER_STAT) return raw;
+        if (!validStat(raw)) return 0;
         return UncappedStatChannels.linearChannel(raw);
     }
 }

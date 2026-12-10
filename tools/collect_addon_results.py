@@ -8,6 +8,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from compatibility import scrub
+from uncapped_native_evidence import verify as uncapped_native_coverage
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
 from phase8_simulation_evidence import from_files as phase8_baseline
 from retain_native_observations import retain as retain_native_observations
@@ -302,6 +303,9 @@ def collect(root: Path) -> dict:
         "native_integration": counts(native),
         "without_optional_society": counts(without_society),
         "society_coverage": society_coverage(root, native, without_society),
+        "shared_progression_coverage": uncapped_native_coverage(root,
+            build / "gametest-world/gametest-results.xml",
+            build / "gametest-without-society/gametest-results.xml"),
         "client_visuals": "not_tested_in_this_job",
         "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
     }

@@ -18,7 +18,7 @@ public abstract class NativeCheckedManaMixin {
     private static void hg$checkedQuote(double intelligence, ManaRules.Band band, int stage,
             int targets, double modifier, CallbackInfoReturnable<Integer> cir) {
         if (!NativeStatProjectionConfig.enabled()) return;
-        if (!Double.isFinite(intelligence) || intelligence < 0 || band == null) {
+        if (!NativeStatProjectionConfig.validStat(intelligence) || band == null) {
             cir.setReturnValue(CheckedNativeMana.DENIED);
             return;
         }
@@ -33,6 +33,9 @@ public abstract class NativeCheckedManaMixin {
     private static void hg$denyUnsafePayment(Entity actor, int amount, CallbackInfoReturnable<Boolean> cir) {
         if (!NativeStatProjectionConfig.enabled()) return;
         if (actor == null || amount < 0) { cir.setReturnValue(false); return; }
+        if (!NativeStatProjectionConfig.validStat(net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(actor))) {
+            cir.setReturnValue(false); return;
+        }
         if (!ManaRules.isFree(actor) && !CheckedNativeMana.payable(ManaRules.currentMana(actor), amount))
             cir.setReturnValue(false);
     }

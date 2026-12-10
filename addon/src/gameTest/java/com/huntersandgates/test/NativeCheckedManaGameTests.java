@@ -55,4 +55,25 @@ public final class NativeCheckedManaGameTests {
         } finally { NativeStatProjectionConfig.ENABLED.set(prior); }
         h.succeed();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void checkedNativeManaQuarantinesMalformedResolvedStatsWithoutRewritingThem(GameTestHelper h) {
+        boolean prior=NativeStatProjectionConfig.ENABLED.get();
+        try(var f=TestHunters.awakened(h)) {
+            NativeStatProjectionConfig.ENABLED.set(true);
+            for(double invalid:new double[]{Double.NaN,Double.POSITIVE_INFINITY,
+                    com.huntersandgates.progression.UncappedProgressionRules.MAX_EXACT_INTEGER_STAT+1}) {
+                var s=f.state(); s.Intelligence=invalid; s.Strength=invalid; s.Vitality=invalid; s.MP=900;
+                h.assertTrue(NativeStatProjectionConfig.linear(invalid)==0,"Invalid channel contributes no derived attribute");
+                h.assertTrue(ManaRules.cost(f.player,ManaRules.Band.HIGH)==-1,
+                        "Malformed resolved Intelligence cannot become a cheap baseline quote");
+                h.assertTrue(!HunterMana.canAfford(f.player,20)&&!HunterMana.spend(f.player,20),
+                        "Direct integer payments cannot bypass malformed stat admission");
+                h.assertTrue(s.MP==900&&Double.doubleToLongBits(s.Intelligence)==Double.doubleToLongBits(invalid)
+                        &&Double.doubleToLongBits(s.Strength)==Double.doubleToLongBits(invalid)
+                        &&Double.doubleToLongBits(s.Vitality)==Double.doubleToLongBits(invalid),
+                        "Quarantine never rewrites saved raw investments or the original MP bank");
+            }
+        } finally {NativeStatProjectionConfig.ENABLED.set(prior);}
+        h.succeed();
+    }
 }

@@ -643,6 +643,11 @@ public final class PowerSettingsScreen extends Screen {
         } else {
             if (page == Page.MASTERY) {
                 list.row(new MonarchRulesRow());
+                list.row(new InfoRow("Shared numerical progression", isCreationDraft()
+                        ? "New worlds retain native stat calculations until explicit adoption."
+                        : com.huntersandgates.progression.NativeStatProjectionConfig.enabled()
+                        ? "Diminishing returns v1 is active. Raw investments, native XP and earned qualifications remain saved."
+                        : "Native stat calculations are active. This world has not adopted diminishing returns v1."));
                 if (draft.monarchs().active()) {
                     list.row(new InfoRow("Ordinary Hunter growth", "Training develops mastery and teamwork. Awakened power stays within its earned band; existing strength is preserved."));
                     list.row(new InfoRow("Monarch development", "Monarch identity must be earned. A listed power or candidate title does not unlock unfinished abilities or Authority."));

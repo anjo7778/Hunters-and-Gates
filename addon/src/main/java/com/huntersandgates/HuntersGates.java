@@ -28,6 +28,7 @@ public final class HuntersGates {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
                 com.huntersandgates.progression.NativeStatProjectionConfig.SPEC,
                 com.huntersandgates.progression.NativeStatProjectionConfig.FILE);
+        modBus.addListener(com.huntersandgates.progression.SharedProgressionWorldPolicy::register);
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         com.huntersandgates.monarch.MonarchVessels.register();
         com.huntersandgates.destruction.DestructionBlocks.BLOCKS.register(modBus);

@@ -30,6 +30,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
@@ -370,7 +372,8 @@ public final class CityLifeService {
                 var origin=service==null?null:plan.facility(service.origin()).orElse(null);
                 if(origin!=null&&level.hasChunkAt(origin.entrance())){
                     if(CityInteriorNavigation.towards(level,traveler,origin,origin.entrance()))return;
-                    if(CityRoadWaiting.navigate(level,traveler,origin,service))return;
+                    if(waitInsideForRoad(level,state,person,traveler,origin,ticket,service))return;
+                    if(service.mode()==TransportState.Mode.TAXI&&ticket.leg()==0&&ticket.elapsed()==0&&approachApartmentExit(level,traveler,origin))return;
                     Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
                     if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
                     else if(traveler.distanceToSqr(point)>4){traveler.setNoAi(false);traveler.getNavigation().moveTo(point.x,point.y,point.z,.8);}
@@ -453,6 +456,7 @@ public final class CityLifeService {
         var destination=InfrastructureServer.facility(level,route.destination()).orElse(null);
         if(destination==null||!InfrastructureServer.isReady(level,destination.id())||com.huntersandgates.transport.service.TransportService.clock(level.getServer())<ticket.departureCycle())return true;
         body.setNoAi(false);
+        if(ticket.elapsed()==0&&approachApartmentExit(level,body,InfrastructureServer.facility(level,route.origin()).orElse(null)))return true;
         Vec3 point=Vec3.atBottomCenterOf(destination.entrance());
         Vec3 waypoint=CityWalking.waypoint(level,body,ticket,point);
         if(body.distanceToSqr(point)<=16){
@@ -464,6 +468,82 @@ public final class CityLifeService {
         }else HunterCityTravel.navigate(level,body,waypoint);
         return true;
     }
+    /** An upstairs path to the front door can exceed the native search distance
+     * even when the door is directly underneath. Split only at real loaded
+     * stair landings. Keep the admitted exit route ahead of idle Brain
+     * targets on the ground floor until the resident reaches the door. */
+    public static boolean approachApartmentExit(ServerLevel level,net.minecraft.world.entity.Mob body,
+            InfrastructurePlan.Facility origin){
+        if(origin==null||origin.kind()!=FacilityKind.APARTMENT||body.level()!=level||!body.isAlive()
+                ||body.isNoAi()||body.isPassenger()||body.getTarget()!=null
+                ||!origin.usableBounds().contains(body.position())
+                ||body instanceof Villager v&&v.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)
+                ||!InfrastructureServer.isReady(level,origin.id()))return false;
+        var box=origin.footprint(); int x=box.maxX()-6,z=box.minZ();
+        double height=body.getY()-origin.entrance().getY();
+        if(Math.abs(height)<=.1){
+            if(body.distanceToSqr(Vec3.atBottomCenterOf(origin.entrance()))<=.45*.45)return false;
+            navigateApartment(level,body,origin.entrance());
+            return true;
+        }
+        if(height<0)return false;
+        boolean onSteps=body.getX()>=x-.25&&body.getX()<=x+2.25&&body.getZ()>=z+3.9&&body.getZ()<=z+9.1;
+        int floor=(int)(onSteps?Math.ceil((height-.1)/5):Math.floor((height+.5)/5));
+        if(floor<1||floor>=origin.kind().floors())return false;
+        int y=origin.entrance().getY()+5*floor;
+        var upper=new BlockPos(x,y,z+9);var lower=new BlockPos(x,y-5,z+3);
+        if(!level.hasChunkAt(upper)||!level.hasChunkAt(lower)
+                ||!level.getBlockState(upper.below()).isFaceSturdy(level,upper.below(),net.minecraft.core.Direction.UP)
+                ||!level.getBlockState(lower.below()).isFaceSturdy(level,lower.below(),net.minecraft.core.Direction.UP))return false;
+        for(int i=0;i<5;i++){
+            var at=lower.offset(0,i,i+1);
+            if(!level.hasChunkAt(at))return false;
+            var step=level.getBlockState(at);
+            if(!step.is(net.minecraft.world.level.block.Blocks.SMOOTH_QUARTZ_STAIRS)
+                    ||step.getValue(net.minecraft.world.level.block.StairBlock.FACING)!=net.minecraft.core.Direction.SOUTH)return false;
+        }
+        var target=onSteps||body.distanceToSqr(Vec3.atBottomCenterOf(upper))<=2.25?lower:upper;
+        navigateApartment(level,body,target);
+        return true;
+    }
+
+    private static void navigateApartment(ServerLevel level,net.minecraft.world.entity.Mob body,BlockPos target){
+        var nav=body.getNavigation();
+        if(!nav.isDone()&&!target.equals(nav.getPath().getTarget()))nav.stop();
+        HunterCityTravel.navigateTransit(level,body,target,.45);
+        // The native rest task can repeatedly reinstall its bed path between
+        // navigation polls. Bind only an admitted route for one service cycle.
+        // If the trip changes owner or is cancelled, the intent expires.
+        if(body instanceof Villager villager&&!nav.isDone()&&target.equals(nav.getPath().getTarget())){
+            var brain=villager.getBrain();
+            brain.setMemoryWithExpiry(MemoryModuleType.WALK_TARGET,new WalkTarget(target,1.05F,0),20L);
+            brain.setMemoryWithExpiry(MemoryModuleType.PATH,nav.getPath(),20L);
+        }
+    }
+
+    /** Only an unmaterialized road passenger with access may wait inside.
+     * Keep the original household's distinct waiting sides on its first paid
+     * taxi leg. The actual vehicle takes over its own physical approach. */
+    private static boolean waitInsideForRoad(ServerLevel level,CityLifeState state,Civilian person,Villager traveler,
+            InfrastructurePlan.Facility origin,TransportState.Trip ticket,TransportState.Route route){
+        if(!Set.of(TransportState.Mode.TAXI,TransportState.Mode.BUS,TransportState.Mode.CAR).contains(route.mode())
+                ||(ticket.status()!=TransportState.Status.WAITING&&ticket.status()!=TransportState.Status.TRAVELLING)
+                ||ticket.materialized()||traveler.isNoAi()||traveler.getTarget()!=null
+                ||traveler.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)
+                ||Math.abs(traveler.getY()-origin.entrance().getY())>.1
+                ||traveler.distanceToSqr(Vec3.atBottomCenterOf(origin.entrance()))>16*16)return false;
+        var deed=state.property(origin.id());
+        if(deed==null||!deed.mayEnter(person.id(),cycle(level.getServer()))||!InfrastructureServer.isReady(level,origin.id()))return false;
+        if(origin.kind()!=FacilityKind.APARTMENT||route.mode()!=TransportState.Mode.TAXI
+                ||ticket.purpose()!=TransportState.Purpose.COMMUTE)return CityRoadWaiting.navigate(level,traveler,origin,route);
+        var family=state.households.get(person.household());
+        if(!origin.id().equals(person.home())||!origin.id().equals(person.location())||!origin.id().equals(ticket.origin())
+                ||ticket.leg()!=0||ticket.elapsed()!=0||family==null
+                ||!family.home().equals(origin.id())||!family.members().contains(person.id()))return false;
+        int side=family.members().indexOf(person.id())%2==0?1:-1;
+        return CityRoadWaiting.navigate(level,traveler,origin,route,side);
+    }
+
     private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
         List<InfrastructurePlan.Room> rooms=facility.rooms().stream().filter(r->!r.kind().equals("combat_arena")&&!r.kind().equals("runway")).toList();
         int seed=Math.floorMod(identity.hashCode(),10_000);

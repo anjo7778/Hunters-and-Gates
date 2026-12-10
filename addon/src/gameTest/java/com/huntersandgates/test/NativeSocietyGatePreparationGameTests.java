@@ -107,7 +107,8 @@ public final class NativeSocietyGatePreparationGameTests {
                     if (!NativeSocietyGateLifecycleGameTests.capitalReady(level) || level.getGameTime() % 10 != 7) return;
                     var f = new NativeSocietyGateLifecycleGameTests.Fixture(helper);
                     fixture[0] = f;
-                    f.startDungeon(true);
+                    f.startDungeon(invalidateToken ? NativeSocietyGateLifecycleGameTests.DungeonSite.INVALIDATED_ENTRY
+                            : NativeSocietyGateLifecycleGameTests.DungeonSite.PREPARED_ENTRY);
                     connections.add(registerNativeConnection(helper, f.hunter.player));
                     scheduled[0] = level.getGameTime();
                     token[0] = PlayerEntryGenerationGuard.capture(f.hunter.player);
@@ -167,6 +168,7 @@ public final class NativeSocietyGatePreparationGameTests {
                                     && DatapackDungeonGateHandler.isGenerated((DatapackGateEntity) f.gate),
                             "The unchanged deferred native callback generates and admits the actual entrant across the poll");
                     var instance = DungeonInstanceSavedData.get(f.dungeon).getInstance(f.instanceId).orElseThrow();
+                    f.verifySite(instance);
                     helper.assertTrue(instance.participants().contains(f.hunter.player.getUUID())
                                     && !f.previousInstances.contains(instance.id()) && !instance.completed()
                                     && binding.equals(f.gate.getPersistentData().getString("slr_datapack_gate_instance"))

@@ -147,6 +147,37 @@ final class RoadVehicleRouteTest {
             assertPosition(reverse.sample(path.distance() - along, 2), path.sample(along, -2).x(), path.sample(along, -2).z());
     }
 
+    @Test void approachingTaxiProtectsOnlyItsOwnSharedDepartureBeyondTheFiveBlockSpawnBox() throws Exception {
+        // Translated street with the two approaches sharing the same last
+        // twelve blocks. The original driveway is centered at (0.5, 0.5).
+        var apartment = new Point(0, 0);
+        var workshop = new Point(0, 40);
+        var house = new Point(-25, 40);
+        var points = List.of(apartment, new Point(-12, 0), new Point(-12, 1),
+                new Point(-17, 1), new Point(-17, 40), house, workshop);
+        var plan = plan(points, List.of(new RoadConstructionPlan.Span(0, 1), new RoadConstructionPlan.Span(1, 2),
+                new RoadConstructionPlan.Span(2, 3), new RoadConstructionPlan.Span(3, 4),
+                new RoadConstructionPlan.Span(4, 5), new RoadConstructionPlan.Span(4, 6)));
+        var router = new RoadVehicleRoute(plan);
+        var incoming = router.route(workshop, apartment).orElseThrow();
+        var departing = router.route(apartment, house).orElseThrow();
+        assertEquals(74, incoming.distance());
+        assertEquals(65, departing.distance());
+        var terminal = departing.sample(0, 2);
+        var limit = incoming.sample(incoming.distance() - 16, 2);
+        assertTrue(horizontalDistance(terminal, limit) > 5);
+        assertTrue(incoming.approachesDeparture(departing, limit.distance(), limit.x(), limit.y(), limit.z()));
+        // Actual stopped inbound position and progress in the same local frame.
+        assertTrue(incoming.approachesDeparture(departing, 66.43266314011998, -7.06733686, terminal.y(), 1.62722018));
+        assertFalse(incoming.approachesDeparture(departing, 41.5647895, -14.8522476, terminal.y(), 15.9352105));
+        assertFalse(incoming.approachesDeparture(departing, 40, -7, terminal.y(), 1));
+        assertFalse(incoming.approachesDeparture(departing, 67, -40, terminal.y(), 1));
+        assertFalse(incoming.approachesDeparture(departing.reversed(), 67, -7, terminal.y(), 1));
+        assertFalse(incoming.approachesDeparture(departing, Double.NaN, -7, terminal.y(), 1));
+        assertFalse(incoming.reversed().approachesDeparture(departing, 1, -1, terminal.y(), 1));
+        assertEquals(terminal, departing.sample(0, 2));
+    }
+
     @Test void shortTerminalClustersMeetEverySharedCenterAndBothExactEndpoints() throws Exception {
         var points = List.of(new Point(0, 0), new Point(4, 0), new Point(4, 1),
                 new Point(8, 1), new Point(8, 2), new Point(40, 2));

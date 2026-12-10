@@ -1,12 +1,15 @@
 from copy import deepcopy
 import contextlib
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -211,6 +214,167 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(verified["tournament_sponsorship"], 2)
         self.assertEqual(verified["tournament_suppression"], 2)
         self.assertEqual(verified["tournament_suppression_without_optional_society"], 2)
+
+
+class NativeFixtureRetentionTests(unittest.TestCase):
+    COMMIT = "1" * 40
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.output = self.root / "test-results/powers"
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write(self, relative, data=b"{}", profile="gametest-world"):
+        path = self.root / "addon/build" / profile / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        return path
+
+    def retain(self):
+        return evidence.retain_native_fixtures(self.root, self.output, self.COMMIT)
+
+    def originals(self, profile="full"):
+        return self.output / "original-native-fixtures" / profile
+
+    def entries(self, result, profile="full"):
+        return {entry["path"]: entry for entry in result["profiles"][profile]["files"]}
+
+    def test_housing_above_old_sixteen_mib_limit_keeps_exact_original_bytes_and_hash(self):
+        data = b'{\r\n"body_uuid":"12345678-1234-1234-1234-123456789abc","padding":"' + b"x" * (16 * 1024 * 1024) + b'"}\r\n'
+        relative = "housing-journey-evidence/full-house-occupancy.json"
+        self.write(relative, data)
+        self.write("logs/latest.log", b"outside the original JSON allowlist")
+        self.write("world/region/r.0.0.mca", b"not a diagnostic JSON")
+        result = self.retain()
+        self.assertEqual((self.originals() / relative).read_bytes(), data)
+        self.assertEqual(self.entries(result)[relative], {
+            "path": relative, "size_bytes": len(data), "status": "retained",
+            "sha256": hashlib.sha256(data).hexdigest(),
+        })
+        self.assertEqual(result["source_commit"], self.COMMIT)
+        self.assertEqual(result["limits"], {"file_bytes": 64 * 1024 * 1024,
+                         "profile_bytes": 128 * 1024 * 1024, "profile_files": 128,
+                         "profile_scan_entries": 1024})
+        self.assertEqual(result["profiles"]["full"]["retained_bytes"], len(data))
+        self.assertEqual(json.loads((self.output / "original-native-fixtures/retention.json").read_text()), result)
+        self.assertFalse((self.originals() / "logs").exists())
+        self.assertFalse((self.originals() / "world/region").exists())
+
+    def test_file_size_boundary_is_inclusive_and_oversized_files_are_explicit(self):
+        for name, size in (("a", 64), ("b", 65), ("c", 31)):
+            self.write(f"housing-journey-evidence/{name}.json", b"x" * size)
+        with mock.patch.object(evidence, "NATIVE_FIXTURE_FILE_BYTES", 64):
+            result = self.retain()
+        statuses = {Path(path).name: entry["status"] for path, entry in self.entries(result).items()}
+        self.assertEqual(statuses, {"a.json": "retained", "b.json": "oversized", "c.json": "retained"})
+        self.assertEqual(result["profiles"]["full"]["retained_bytes"], 95)
+        self.assertFalse((self.originals() / "housing-journey-evidence/b.json").exists())
+
+    def test_total_budget_spans_groups_and_is_independent_for_each_profile(self):
+        for profile in ("gametest-world", "gametest-without-society"):
+            self.write("work-cargo-recovery-evidence/original/a.json", b"a" * 6, profile)
+            self.write("housing-journey-evidence/b.json", b"b" * 5, profile)
+            self.write("world/development-custody-evidence/c.json", b"c" * 4, profile)
+        with mock.patch.object(evidence, "NATIVE_FIXTURE_FILE_BYTES", 8), \
+                mock.patch.object(evidence, "NATIVE_FIXTURE_TOTAL_BYTES", 10):
+            result = self.retain()
+        for profile in ("full", "without-society"):
+            self.assertEqual(result["profiles"][profile]["retained_bytes"], 10)
+            self.assertEqual(result["profiles"][profile]["retained_files"], 2)
+            self.assertEqual(self.entries(result, profile)["housing-journey-evidence/b.json"]["status"], "total_limit")
+            self.assertFalse((self.originals(profile) / "housing-journey-evidence/b.json").exists())
+
+    def test_actual_one_hundred_twenty_eight_file_cap_is_enforced(self):
+        for index in range(129):
+            self.write(f"housing-journey-evidence/{index:03}.json")
+        result = self.retain()
+        self.assertEqual(result["profiles"]["full"]["retained_files"], 128)
+        self.assertEqual(len(list(self.originals().rglob("*.json"))), 128)
+        self.assertEqual(self.entries(result)["housing-journey-evidence/128.json"]["status"], "file_count_limit")
+
+    def test_discovery_and_omission_manifest_are_bounded_and_truncation_is_explicit(self):
+        for index in range(20):
+            self.write(f"housing-journey-evidence/{index:03}.json")
+        self.write("development-journey-evidence/not-scanned.json")
+        with mock.patch.object(evidence, "NATIVE_FIXTURE_SCAN_ENTRIES", 10), \
+                mock.patch.object(evidence, "NATIVE_FIXTURE_FILES", 2):
+            result = self.retain()
+        full = result["profiles"]["full"]
+        self.assertEqual(full["scanned_entries"], 10)
+        self.assertTrue(full["discovery_truncated"])
+        self.assertEqual(len(full["files"]), 10)
+        self.assertEqual(full["retained_files"], 2)
+        groups = {group["directory"]: group for group in full["groups"]}
+        for directory in ("housing-journey-evidence", "development-journey-evidence"):
+            self.assertEqual(groups[directory]["status"], "scan_limit")
+            self.assertEqual(groups[directory]["omitted_paths"], "unknown")
+        self.assertFalse((self.originals() / "development-journey-evidence/not-scanned.json").exists())
+
+    def test_missing_groups_and_file_directory_and_ancestor_symlinks_are_reported(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "secret.json").write_bytes(b"must not be copied")
+        normal = self.write("housing-journey-evidence/original.json")
+        (normal.parent / "linked.json").symlink_to(outside / "secret.json")
+        (normal.parent / "dangling.json").symlink_to(outside / "absent.json")
+        source = normal.parent.parent
+        (source / "development-journey-evidence").symlink_to(outside, target_is_directory=True)
+        (source / "world").symlink_to(outside, target_is_directory=True)
+        cargo = source / "work-cargo-recovery-evidence"
+        cargo.mkdir()
+        (cargo / "linked-run").symlink_to(outside, target_is_directory=True)
+        result = self.retain()
+        self.assertEqual(result["profiles"]["full"]["retained_files"], 1)
+        for path in ("housing-journey-evidence/linked.json", "housing-journey-evidence/dangling.json",
+                     "work-cargo-recovery-evidence/linked-run"):
+            self.assertEqual(self.entries(result)[path]["status"], "symlink")
+        groups = {group["directory"]: group["status"] for group in result["profiles"]["full"]["groups"]}
+        self.assertEqual(groups["development-journey-evidence"], "symlink")
+        self.assertEqual(groups["world/development-custody-evidence"], "symlink")
+        self.assertEqual(groups["work-cargo-retry-evidence"], "missing")
+        self.assertTrue(all(group["status"] == "missing" for group in result["profiles"]["without-society"]["groups"]))
+        self.assertEqual([p.name for p in self.originals().rglob("*.json")], ["original.json"])
+
+    def test_source_disappearing_after_discovery_is_an_explicit_missing_omission(self):
+        path = self.write("development-journey-evidence/original.json")
+        original_open = os.open
+
+        def vanish(source, flags):
+            Path(source).unlink()
+            return original_open(source, flags)
+
+        with mock.patch.object(evidence.os, "open", side_effect=vanish):
+            result = self.retain()
+        self.assertFalse(path.exists())
+        self.assertEqual(self.entries(result)["development-journey-evidence/original.json"]["status"], "missing")
+        self.assertEqual(result["profiles"]["full"]["retained_files"], 0)
+
+    def test_rerun_removes_stale_originals_instead_of_exceeding_new_budget(self):
+        path = self.write("housing-journey-evidence/old.json")
+        self.retain()
+        path.unlink()
+        result = self.retain()
+        self.assertFalse((self.originals() / "housing-journey-evidence/old.json").exists())
+        self.assertEqual(result["profiles"]["full"]["retained_files"], 0)
+
+    def test_collect_keeps_normal_scrubbed_xml_and_logs_beside_exact_json(self):
+        xml = b'<testsuite><testcase name="native" classname="huntersgates:empty"/></testsuite>'
+        self.write("gametest-results.xml", xml)
+        self.write("logs/latest.log", b"password=private\n")
+        relative = "housing-journey-evidence/original.json"
+        data = b'{"body":"12345678-1234-1234-1234-123456789abc"}\r\n'
+        self.write(relative, data)
+        with mock.patch.dict(os.environ, {"GITHUB_SHA": self.COMMIT}), contextlib.redirect_stdout(io.StringIO()):
+            result = evidence.collect(self.root)
+        self.assertEqual(result["native_integration"], {"status": "pass", "tests": 1, "failed": 0, "skipped": 0})
+        self.assertEqual((self.output / "gametest-world/gametest-results.xml").read_bytes(), xml)
+        self.assertEqual((self.output / "gametest-world/logs/latest.log").read_text(), "password=[REDACTED]\n")
+        self.assertEqual((self.output / "gametest-world" / relative).read_text(), '{"body":"[UUID]"}\n')
+        self.assertEqual((self.originals() / relative).read_bytes(), data)
+        self.assertEqual(result["original_native_fixtures"]["source_commit"], self.COMMIT)
 
 
 if __name__ == "__main__":

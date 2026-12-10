@@ -105,6 +105,7 @@ public final class RoadFurnitureGameTests {
         var field=RoadFurnitureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
         var active=(Map<ServerLevel,Object>)field.get(null);var previous=active.get(level);
         boolean[] finished={false},cleaned={false};int[] ticks={0},phase={0},readyWait={0},liveTicks={0};boolean[] green={false},walk={false};
+        long[] readinessStarted={0};
         helper.assertTrue(!level.getForcedChunks().contains(position.toLong()),"The remote signal fixture starts outside all forced simulation chunks");
         Runnable cleanup=()->{
             if(cleaned[0])return;cleaned[0]=true;
@@ -137,14 +138,24 @@ public final class RoadFurnitureGameTests {
                             "A generation-only FULL chunk retains its exact constructed red/black heads through a complete real signal cycle");
                     if(ticks[0]>RoadFurnitureServer.CYCLE_TICKS){
                         com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_COLD_PASSED game_tick={} fixture_ticks={} chunk={} entity_ticking=false",level.getGameTime(),ticks[0],position);
+                        readinessStarted[0]=System.nanoTime();
                         level.setChunkForced(position.x,position.z,true);phase[0]=1;
+                        observeSignalReadiness(level,vehicle,"forced_ticket_issued",0,readinessStarted[0]);
+                        prepareOriginalSignalFuture(helper,level,vehicle,pedestrian);
                     }
                     return;
                 }
                 if(!level.isPositionEntityTicking(vehicle)||!level.areEntitiesLoaded(position.toLong())){
-                    if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket");
+                    readyWait[0]++;
+                    if(readyWait[0]==1||readyWait[0]==1000||readyWait[0]==3999)
+                        observeSignalReadiness(level,vehicle,"waiting",readyWait[0],readinessStarted[0]);
+                    if(readyWait[0]>=4000){
+                        var evidence=observeSignalReadiness(level,vehicle,"failed_before_cleanup",readyWait[0],readinessStarted[0]);
+                        helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket: "+evidence);
+                    }
                     return;
                 }
+                if(phase[0]!=2)observeSignalReadiness(level,vehicle,"native_ready",readyWait[0],readinessStarted[0]);
                 phase[0]=2;liveTicks[0]++;RoadFurnitureServer.tick(level);
                 boolean allowVehicle=RoadFurnitureServer.signalAllows(level.getGameTime(),head.eastWest()),allowWalk=RoadFurnitureServer.walkAllows(level.getGameTime());
                 helper.assertTrue(level.getBlockState(vehicle).is(allowVehicle?Blocks.LIME_STAINED_GLASS:Blocks.RED_STAINED_GLASS)
@@ -158,6 +169,61 @@ public final class RoadFurnitureGameTests {
                 }
             }catch(RuntimeException|Error failure){finished[0]=true;cleanup.run();throw failure;}
         });
+    }
+
+    /** Complete only the original ticket's native chunk work. The GameTest
+     * server runs without ordinary 50ms tick pacing; world generation is setup,
+     * while the unchanged readiness window still requires real entity IO and
+     * entity ticking. This does not tick a level or drain its entity manager. */
+    private static void prepareOriginalSignalFuture(GameTestHelper helper,ServerLevel level,BlockPos vehicle,BlockPos pedestrian){
+        var position=new ChunkPos(vehicle);long key=position.toLong();
+        long gameTick=level.getGameTime(),testTick=helper.getTick(),began=System.nanoTime();
+        long bound=java.util.concurrent.TimeUnit.SECONDS.toNanos(8);
+        var originalChunk=level.getChunkSource().getChunkNow(position.x,position.z);
+        var originalVehicle=level.getBlockState(vehicle);var originalPedestrian=level.getBlockState(pedestrian);
+        helper.assertTrue(originalChunk!=null&&level.getForcedChunks().contains(key),
+                "Signal preparation requires the original loaded chunk and its already-issued forced ticket");
+        while(true){
+            var holder=level.getChunkSource().chunkMap.getVisibleChunkIfPresent(key);
+            var future=holder==null?null:holder.getEntityTickingChunkFuture();
+            var result=future==null||!future.isDone()||future.isCompletedExceptionally()?null:future.getNow(null);
+            if(result!=null&&result.isSuccess())break;
+            if(System.nanoTime()-began>=bound)helper.fail(
+                    "Original signal chunk future exceeded its eight-second native preparation bound: "
+                            +observeSignalReadiness(level,vehicle,"native_preparation_timeout",0,began));
+            if(!level.getChunkSource().pollTask())java.util.concurrent.locks.LockSupport.parkNanos(1_000_000);
+        }
+        // A final task that returns after the deadline must also fail.
+        if(System.nanoTime()-began>=bound)helper.fail(
+                "Original signal chunk future completed outside its eight-second preparation bound: "
+                        +observeSignalReadiness(level,vehicle,"native_preparation_late",0,began));
+        if(!(level.getGameTime()==gameTick&&helper.getTick()==testTick
+                        &&level.getChunkSource().getChunkNow(position.x,position.z)==originalChunk
+                        &&level.getBlockState(vehicle).equals(originalVehicle)&&level.getBlockState(pedestrian).equals(originalPedestrian)
+                        &&originalVehicle.is(Blocks.RED_STAINED_GLASS)&&originalPedestrian.is(Blocks.BLACK_STAINED_GLASS)))helper.fail(
+                "Native signal preparation must preserve both clocks, the original chunk and exact generated red/black heads: "
+                        +observeSignalReadiness(level,vehicle,"native_preparation_changed_original",0,began));
+        observeSignalReadiness(level,vehicle,"native_future_prepared",0,began);
+    }
+
+    /** Bounded read-only observations of the original ticket and futures. */
+    private static String observeSignalReadiness(ServerLevel level,BlockPos vehicle,String phase,int waited,long began){
+        var position=new ChunkPos(vehicle);long key=position.toLong();
+        var holder=level.getChunkSource().chunkMap.getVisibleChunkIfPresent(key);
+        var future=holder==null?null:holder.getEntityTickingChunkFuture();
+        var result=future==null||!future.isDone()||future.isCompletedExceptionally()?null:future.getNow(null);
+        var row=new java.util.LinkedHashMap<String,Object>();
+        row.put("phase",phase);row.put("readiness_ticks",waited);row.put("wall_ms",(System.nanoTime()-began)/1_000_000);
+        row.put("game_tick",level.getGameTime());row.put("chunk_x",position.x);row.put("chunk_z",position.z);
+        row.put("forced",level.getForcedChunks().contains(key));row.put("full_loaded",level.getChunkSource().getChunkNow(position.x,position.z)!=null);
+        row.put("holder_present",holder!=null);row.put("entity_future_done",future!=null&&future.isDone());
+        row.put("entity_future_exceptional",future!=null&&future.isCompletedExceptionally());
+        row.put("entity_future_success",result!=null&&result.isSuccess());
+        row.put("entity_distance",level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(key));
+        row.put("entity_ticking",level.isPositionEntityTicking(vehicle));row.put("entities_loaded",level.areEntitiesLoaded(key));
+        var json=new com.google.gson.Gson().toJson(row);
+        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_READINESS {}",json);
+        return json;
     }
 
     static Fixture fixture(long seed, int originX, int originZ) {

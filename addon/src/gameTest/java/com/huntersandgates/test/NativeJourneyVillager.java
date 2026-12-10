@@ -14,13 +14,16 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
 /** Test-only observation of delegated native mount/dismount calls. No pose,
  * path, AI, gravity, ticket or event outcome is changed. First seating joins
  * one successful owned mount to its actual native passenger-tick position
- * write; native exit still requires its newly completed original receipt. */
+ * write; native exit still requires its newly completed original receipt.
+ * One explicit boarding countercontrol may temporarily change only the trip
+ * marker during the actual first native seat write, restoring it in finally. */
 final class NativeJourneyVillager extends Villager {
     private static final int LIMIT=64;
     private final ServerLevel serverLevel;
@@ -35,6 +38,7 @@ final class NativeJourneyVillager extends Villager {
     private sealed interface NativeMove permits Boarding,Exit {}
     private final List<NativeMove> nativeMoves=new ArrayList<>();
     private Boarding pendingBoarding;
+    private SeatMarkerFault seatMarkerFault;
     private int consumedMoves,consumedBoardings;
     private int consumed;
     private boolean observing=true;
@@ -44,10 +48,9 @@ final class NativeJourneyVillager extends Villager {
     private int omittedPositionWrites;
     private final List<Map<String,Object>> nativeRemovals=new ArrayList<>();
     private int omittedNativeRemovals;
-    private Runnable explicitNextPassengerTickFault;
 
     NativeJourneyVillager(ServerLevel level,CityLifeState city){super(EntityType.VILLAGER,level);this.serverLevel=level;this.city=city;}
-    void stopObserving(){observing=false;pendingBoarding=null;explicitNextPassengerTickFault=null;}
+    void stopObserving(){observing=false;pendingBoarding=null;}
 
     /** Read the real retirement/death callback without changing its reason,
      * native dispatch or owners. Test cleanup disables observation first. */
@@ -73,30 +76,51 @@ final class NativeJourneyVillager extends Villager {
         }
     }
 
-    /** Explicit negative-control fault, issued only from the original native
-     * passenger tick. Never starts a tick, moves a body or grants authority. */
-    void beforeNextNativePassengerTick(Runnable fault){
-        if(fault==null||explicitNextPassengerTickFault!=null)throw new IllegalStateException("Exactly one explicit passenger-tick fault may be pending");
-        explicitNextPassengerTickFault=fault;
+    void faultNextNativeSeatMarker(UUID original,UUID replacement){
+        if(seatMarkerFault!=null||pendingBoarding==null||original.equals(replacement))
+            throw new IllegalStateException("One declared marker fault requires its original pending native seat");
+        seatMarkerFault=new SeatMarkerFault(original,replacement);
     }
-    @Override public void rideTick(){
-        var fault=explicitNextPassengerTickFault;explicitNextPassengerTickFault=null;
-        if(fault!=null)fault.run();
-        super.rideTick();
+    Map<String,Object> nativeSeatMarkerFault(){return seatMarkerFault==null?Map.of():seatMarkerFault.observation();}
+
+    private final class SeatMarkerFault {
+        final UUID original,replacement;int injections,restorations;long tick=-1;int entityTick=-1;
+        SeatMarkerFault(UUID original,UUID replacement){this.original=original;this.replacement=replacement;}
+        void inject(){
+            if(injections!=0||!original.equals(bodyTripMarker()))
+                throw new IllegalStateException("The native seat must still own its original marker before the declared fault");
+            getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,replacement);
+            injections++;tick=serverLevel.getGameTime();entityTick=tickCount;
+        }
+        void restore(){
+            if(injections==1&&restorations==0){getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,original);restorations++;}
+        }
+        Map<String,Object> observation(){return Map.of("original_marker",original,"invalid_marker",replacement,
+                "injections",injections,"restorations",restorations,"tick",tick,"entity_tick",entityTick);}
     }
+    private UUID bodyTripMarker(){return getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)
+            ?getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG):null;}
 
     /** Retain the actual caller of a large native position write. This is
      * diagnostic only: movement() still counts it under its original rules.
      * Entity construction may call this override before our fields exist. */
     @Override public void setPos(double x,double y,double z){
-        Boarding seat=null;
+        Boarding seat=null;SeatMarkerFault fault=null;
         if(observing&&pendingBoarding!=null){
             if(nativeSeatCaller()){
                 seat=pendingBoarding;pendingBoarding=null;
-                try{seat.captureSeatBefore();}catch(RuntimeException failure){seat.error+=" seat before: "+failure;}
+                if(seatMarkerFault!=null&&seatMarkerFault.injections==0)fault=seatMarkerFault;
             }else if(position().distanceToSqr(new Vec3(x,y,z))>1.5*1.5)
                 pendingBoarding.error+=" unrelated oversized write before first seating";
         }
+        try{
+            if(fault!=null)fault.inject();
+            setObservedPos(x,y,z,seat);
+        }finally{if(fault!=null)fault.restore();}
+    }
+
+    private void setObservedPos(double x,double y,double z,Boarding seat){
+        if(seat!=null)try{seat.captureSeatBefore();}catch(RuntimeException failure){seat.error+=" seat before: "+failure;}
         Map<String,Object> write=null;
         if(observing&&serverLevel!=null&&city!=null&&positionWrites!=null
                 &&position().distanceToSqr(new Vec3(x,y,z))>1.5*1.5){
@@ -269,6 +293,7 @@ final class NativeJourneyVillager extends Villager {
         row.put("boarding_calls",boardingCalls);row.put("boarding_consumed",consumedBoardings);
         row.put("boarding_retained",boardings.size());row.put("boarding_rejected",rejectedBoardings);
         row.put("boarding_unqualified",unqualifiedBoardings);row.put("boarding_diagnostic_limit",4);
+        if(seatMarkerFault!=null)row.put("native_seat_marker_fault",seatMarkerFault.observation());
         row.put("recent_native_boardings",recentBoardings.stream().map(Boarding::observation).toList());
         row.put("native_removals",List.copyOf(nativeRemovals));row.put("omitted_native_removals",omittedNativeRemovals);
         row.put("large_position_writes",positionWrites);row.put("omitted_large_position_writes",omittedPositionWrites);
@@ -284,6 +309,7 @@ final class NativeJourneyVillager extends Villager {
         CityLifeState.Civilian person;TransportState transport;Trip ticket;Route route;Vehicle registration;
         EntityMountEvent event;int events,seatEntityTick;long eventTick=-1,seatTick=-1;
         Vec3 afterMount,eventPosition,eventVehicle,seatBefore,seatAfter,vehicleAtSeat;
+        UUID seatMarkerBefore,seatMarkerAfter;
         String originLocation="",error="";boolean beforeOwned,result,eventUnmounted,mounted,seatOwned,accepted;double vehicleTravel;
         Boarding(Entity vehicle){this.vehicle=vehicle;tick=serverLevel.getGameTime();entityTick=tickCount;before=position();vehicleBefore=vehicle.position();}
         void captureBefore(){
@@ -309,7 +335,8 @@ final class NativeJourneyVillager extends Villager {
                     &&getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG);
         }
         boolean nativeVehicle(){
-            return !vehicle.isRemoved()&&vehicle.level()==serverLevel&&AutomobilityAdapter.supported(vehicle)
+            return ModList.get().isLoaded(AutomobilityAdapter.MOD_ID)
+                    &&!vehicle.isRemoved()&&vehicle.level()==serverLevel&&AutomobilityAdapter.supported(vehicle)
                     &&registration.entityId().equals(vehicle.getUUID())&&serverLevel.getEntity(vehicle.getUUID())==vehicle
                     &&vehicle.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
                     &&registration.id().equals(vehicle.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
@@ -331,11 +358,13 @@ final class NativeJourneyVillager extends Villager {
         }
         void captureSeatBefore(){
             seatTick=serverLevel.getGameTime();seatEntityTick=tickCount;seatBefore=position();vehicleAtSeat=vehicle.position();
+            seatMarkerBefore=bodyTripMarker();
             vehicleTravel=vehicleBefore.distanceTo(vehicleAtSeat);
             seatOwned=mounted&&pendingOwners()&&getVehicle()==vehicle&&vehicle.getPassengers().contains(NativeJourneyVillager.this)
                     &&seatTick>=tick&&seatTick-tick<=1&&seatEntityTick==entityTick+1&&vehicleTravel<=1.5;
         }
         void captureSeatAfter(Vec3 requested){
+            seatMarkerAfter=bodyTripMarker();
             seatAfter=position();seatOwned=seatOwned&&seatAfter.equals(requested)&&pendingOwners()
                     &&getVehicle()==vehicle&&vehicle.getPassengers().contains(NativeJourneyVillager.this)&&vehicleAtSeat.equals(vehicle.position());
         }
@@ -352,6 +381,7 @@ final class NativeJourneyVillager extends Villager {
             row.put("event_position",eventPosition==null?List.of():vector(eventPosition));row.put("mount_returned",result);row.put("joined_mount",mounted);
             row.put("seat_tick",seatTick);row.put("seat_entity_tick",seatEntityTick);row.put("seat_before",seatBefore==null?List.of():vector(seatBefore));
             row.put("seat_after",seatAfter==null?List.of():vector(seatAfter));row.put("vehicle_at_seat",vehicleAtSeat==null?List.of():vector(vehicleAtSeat));
+            row.put("seat_body_marker_before",seatMarkerBefore);row.put("seat_body_marker_after",seatMarkerAfter);
             row.put("ordinary_vehicle_distance",vehicleTravel);row.put("joined_seat",seatOwned);row.put("accepted",accepted);row.put("error",error);return row;
         }
     }
@@ -387,7 +417,8 @@ final class NativeJourneyVillager extends Villager {
                     &&getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG);
         }
         boolean nativeVehicle(){
-            return !vehicle.isRemoved()&&AutomobilityAdapter.supported(vehicle)&&serverLevel.getEntity(vehicle.getUUID())==vehicle
+            return ModList.get().isLoaded(AutomobilityAdapter.MOD_ID)
+                    &&!vehicle.isRemoved()&&AutomobilityAdapter.supported(vehicle)&&serverLevel.getEntity(vehicle.getUUID())==vehicle
                     &&vehicle.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
                     &&registration.id().equals(vehicle.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
                     &&primary!=null&&vehicle.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)

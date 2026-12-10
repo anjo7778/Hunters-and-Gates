@@ -162,6 +162,7 @@ public final class CityResidenceActivity {
         if(!canonical(level,person,body))return false;
         var home=activeHome(level,state,person,body);
         if(home==null){
+            if(approachPurchasedHome(level,state,person,body))return true;
             release(body);return false;
         }
         long dayTime=Math.floorMod(level.getDayTime(),24_000L);
@@ -180,6 +181,42 @@ public final class CityResidenceActivity {
             walk(level,body,target);
         }
         return true;
+    }
+
+    /** A paid arrival ends at the entrance. Until the entire family is inside,
+     * home() must still be the old apartment, so neither its bed assignment
+     * nor an arbitrary activity point owns this short walk. Occupancy remains
+     * exclusively the live all-member observation in CityHousingDemand. */
+    private static boolean approachPurchasedHome(ServerLevel level,CityLifeState state,Civilian person,Villager body){
+        var demand=state.housing;
+        if(demand==null||!demand.purchased||demand.occupied||state.reconstructionCommit
+                ||!demand.members.contains(person.id())||!demand.facility.equals(person.location())
+                ||person.routine()!=Routine.HOME||person.trip()!=null||!person.destination().isEmpty()
+                ||person.health()<16||person.recoveryUntil>=0||!body.isAlive()||body.isRemoved()
+                ||body.isPassenger()||body.isSleeping()||body.getTarget()!=null
+                ||body.getBrain().hasMemoryValue(MemoryModuleType.HURT_BY)
+                ||body.getBrain().hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE)
+                ||!CityRepairCrew.incidentFree(state,person)||!state.housingApplicantIntact())return false;
+        var deed=state.property(demand.facility);
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        var house=plan==null?null:plan.facility(demand.facility).orElse(null);
+        if(deed==null||deed.version()!=demand.deedVersion||!deed.mayEnter(person.id(),CityLifeService.cycle(level.getServer()))
+                ||house==null||!house.municipalHousingLot()||!MunicipalPowerService.bound(state,plan)
+                ||!InfrastructureServer.isReady(level,house.id()))return false;
+        // Distinct supported floor targets so the first arrival clears the door.
+        int side=demand.members.indexOf(person.id())%2==0?1:-1;
+        for(int depth=3;depth<=5;depth++){
+            var center=house.entrance().relative(house.facing().getOpposite(),depth);
+            for(int offset:new int[]{side,0,-side}){
+                var target=center.relative(house.facing().getClockWise(),offset);
+                if(!house.usableBounds().contains(Vec3.atBottomCenterOf(target))
+                        ||!loadedAround(level,target)||!CityLifeService.safeSpawn(level,target,body))continue;
+                forgetHome(body);
+                walk(level,body,target);
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean realBed(ServerLevel level,Assignment home){

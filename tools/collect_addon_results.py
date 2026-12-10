@@ -1,10 +1,15 @@
-"""Collect bounded, scrubbed addon test evidence without worlds or dependency JARs."""
+"""Collect bounded addon reports and original fixture JSON, without worlds or JARs."""
 from __future__ import annotations
 
 import json
+import hashlib
+import itertools
 import os
 from pathlib import Path
 import re
+import shutil
+import stat
+import subprocess
 import xml.etree.ElementTree as ET
 
 from compatibility import scrub
@@ -23,6 +28,169 @@ SOCIETY_TESTS = {
 }
 _JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 _GAME_METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
+
+NATIVE_FIXTURE_FILE_BYTES = 64 * 1024 * 1024
+NATIVE_FIXTURE_TOTAL_BYTES = 128 * 1024 * 1024
+NATIVE_FIXTURE_FILES = 128
+NATIVE_FIXTURE_SCAN_ENTRIES = 1024
+NATIVE_FIXTURE_GROUPS = (
+    ("work-cargo-recovery-evidence", "*/*.json"),
+    ("work-cargo-retry-evidence", "*/*.json"),
+    ("housing-journey-evidence", "*.json"),
+    ("development-journey-evidence", "*.json"),
+    ("world/development-journey-evidence", "*.json"),
+    ("world/development-write-evidence", "*.json"),
+    ("world/development-custody-evidence", "*.json"),
+    ("world/development-inventory-evidence", "*.json"),
+    ("world/development-entry-delay-evidence", "*.json"),
+    ("world/copper-development-evidence", "*.json"),
+    ("native-arrival-evidence", "*.json"),
+)
+
+
+def _linked_under(path: Path, root: Path) -> bool:
+    current = root
+    for part in ("", *path.relative_to(root).parts):
+        current = current / part
+        if current.is_symlink():
+            return True
+    return False
+
+
+def _source_commit(root: Path) -> str | None:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root,
+                                       stderr=subprocess.DEVNULL, text=True, timeout=5).strip()
+    except (OSError, subprocess.SubprocessError):
+        return os.environ.get("GITHUB_SHA")
+
+
+def retain_native_fixtures(root: Path, output: Path, source_commit: str | None) -> dict:
+    """Keep exact diagnostic bytes with independent, finite budgets per profile."""
+    destination = output / "original-native-fixtures"
+    if _linked_under(destination, root):
+        raise ValueError("Original fixture output must not contain a symlink")
+    # This collector owns this generated subtree. A rerun must not leave stale
+    # originals outside the new manifest or exceed its retention budgets.
+    if destination.exists():
+        shutil.rmtree(destination)
+    destination.mkdir(parents=True)
+    report = {"schema": 1, "kind": "bounded_original_native_fixture_retention_v1",
+              "scope": "Exact diagnostic JSON only; native assertions remain authoritative",
+              "source_commit": source_commit,
+              "limits": {"file_bytes": NATIVE_FIXTURE_FILE_BYTES,
+                         "profile_bytes": NATIVE_FIXTURE_TOTAL_BYTES, "profile_files": NATIVE_FIXTURE_FILES,
+                         "profile_scan_entries": NATIVE_FIXTURE_SCAN_ENTRIES},
+              "profiles": {}}
+    for profile, folder in (("full", "gametest-world"), ("without-society", "gametest-without-society")):
+        source = root / "addon/build" / folder
+        retained = {"source": source.relative_to(root).as_posix(), "retained_bytes": 0,
+                    "retained_files": 0, "scanned_entries": 0, "discovery_truncated": False,
+                    "groups": [], "files": []}
+        report["profiles"][profile] = retained
+
+        def scan(directory: Path) -> list[Path]:
+            remaining = NATIVE_FIXTURE_SCAN_ENTRIES - retained["scanned_entries"]
+            if not remaining:
+                retained["discovery_truncated"] = True
+                return []
+            with os.scandir(directory) as entries:
+                paths = [Path(entry.path) for entry in itertools.islice(entries, remaining)]
+            retained["scanned_entries"] += len(paths)
+            # At the exact cap we conservatively report incomplete discovery;
+            # do not enumerate more paths merely to count omitted files.
+            if len(paths) == remaining:
+                retained["discovery_truncated"] = True
+            return sorted(paths)
+
+        for directory, pattern in NATIVE_FIXTURE_GROUPS:
+            group = source / directory
+            summary = {"directory": directory, "pattern": pattern, "matched_files": 0}
+            retained["groups"].append(summary)
+            if _linked_under(group, root):
+                summary["status"] = "symlink"
+                continue
+            if not group.is_dir():
+                summary["status"] = "missing" if not group.exists() else "not_directory"
+                continue
+            if retained["scanned_entries"] >= NATIVE_FIXTURE_SCAN_ENTRIES:
+                retained["discovery_truncated"] = True
+                summary.update(status="scan_limit", omitted_paths="unknown")
+                continue
+            candidates = []
+            try:
+                if pattern == "*.json":
+                    candidates = [path for path in scan(group) if path.name.endswith(".json")]
+                else:
+                    # Do not follow a linked cargo run directory during discovery.
+                    for child in scan(group):
+                        if child.is_symlink():
+                            retained["files"].append({"path": child.relative_to(source).as_posix(), "status": "symlink"})
+                        elif child.is_dir():
+                            candidates.extend(path for path in scan(child) if path.name.endswith(".json"))
+                            if retained["discovery_truncated"]:
+                                break
+            except OSError as error:
+                summary.update(status="missing" if isinstance(error, FileNotFoundError) else "read_error", errno=error.errno)
+                continue
+            summary.update(status="present" if candidates else "missing", matched_files=len(candidates))
+            if retained["discovery_truncated"]:
+                summary.update(status="scan_limit", omitted_paths="unknown")
+            for path in candidates:
+                relative = path.relative_to(source)
+                entry = {"path": relative.as_posix()}
+                retained["files"].append(entry)
+                target = destination / profile / relative
+                if _linked_under(path, root):
+                    entry["status"] = "symlink"
+                    continue
+                try:
+                    before = path.stat()
+                    if not stat.S_ISREG(before.st_mode):
+                        entry["status"] = "not_regular_file"
+                        continue
+                    entry["size_bytes"] = before.st_size
+                    if before.st_size > NATIVE_FIXTURE_FILE_BYTES:
+                        entry["status"] = "oversized"
+                        continue
+                    if retained["retained_files"] >= NATIVE_FIXTURE_FILES:
+                        entry["status"] = "file_count_limit"
+                        continue
+                    remaining = NATIVE_FIXTURE_TOTAL_BYTES - retained["retained_bytes"]
+                    if before.st_size > remaining:
+                        entry["status"] = "total_limit"
+                        continue
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    digest, copied = hashlib.sha256(), 0
+                    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+                    with os.fdopen(descriptor, "rb") as incoming, target.open("wb") as outgoing:
+                        while block := incoming.read(min(1024 * 1024, NATIVE_FIXTURE_FILE_BYTES - copied + 1,
+                                                         remaining - copied + 1)):
+                            copied += len(block)
+                            if copied > NATIVE_FIXTURE_FILE_BYTES:
+                                raise ValueError("oversized")
+                            if copied > remaining:
+                                raise ValueError("total_limit")
+                            outgoing.write(block)
+                            digest.update(block)
+                        after = os.fstat(incoming.fileno())
+                    if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
+                            after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns) or copied != before.st_size:
+                        raise ValueError("source_changed")
+                    entry.update(status="retained", sha256=digest.hexdigest())
+                    retained["retained_files"] += 1
+                    retained["retained_bytes"] += copied
+                except FileNotFoundError:
+                    entry["status"] = "missing"
+                except (OSError, ValueError) as error:
+                    entry["status"] = str(error) if isinstance(error, ValueError) else "read_error"
+                    if isinstance(error, OSError):
+                        entry["errno"] = error.errno
+                finally:
+                    if entry.get("status") != "retained" and target.exists():
+                        target.unlink()
+    (destination / "retention.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
 
 
 def society_methods(root: Path) -> dict[str, list[str]]:
@@ -136,6 +304,12 @@ def collect(root: Path) -> dict:
         "client_visuals": "not_tested_in_this_job",
         "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
     }
+    originals = retain_native_fixtures(root, output, _source_commit(root))
+    result["original_native_fixtures"] = {
+        "manifest": "original-native-fixtures/retention.json", "source_commit": originals["source_commit"],
+        "profiles": {profile: {key: values[key] for key in ("retained_files", "retained_bytes")}
+                     for profile, values in originals["profiles"].items()},
+    }
     family_path=build / "gametest-world/family-evidence.json"
     try:
         family=json.loads(family_path.read_text(encoding="utf-8"))
@@ -170,6 +344,8 @@ def collect(root: Path) -> dict:
         files.extend((build / "gametest-world" / directory).glob(pattern))
         files.extend((build / "gametest-without-society" / directory).glob(pattern))
     for source in files:
+        if _linked_under(source, root) or not source.is_file():
+            continue
         if source.stat().st_size <= 16 * 1024 * 1024:
             relative = source.relative_to(build)
             target = output / relative

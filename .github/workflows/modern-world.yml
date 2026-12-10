@@ -64,6 +64,7 @@ jobs:
           from pathlib import Path
           import shutil
           import json
+          import hashlib
           def retain_weapon_funds(source, destination):
               limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
                         "retained_bytes": 256 * 1024, "retained_lines": 64}
@@ -115,25 +116,76 @@ jobs:
                   destination.write_bytes(b"".join(retained))
               return report
 
+          def retain_fixture_evidence(source, destination):
+              # Native fixture observations are exact originals. Keep a bounded
+              # manifest of every omission instead of silently losing the only
+              # body/visibility/cargo operands behind an XML assertion failure.
+              limits = {"file_bytes": 64 * 1024 * 1024,
+                        "retained_bytes": 128 * 1024 * 1024, "files": 128}
+              report = {"source": str(source), "limits": limits,
+                        "retained_bytes": 0, "retained_files": 0,
+                        "groups": [], "files": []}
+              for directory, pattern in (
+                  ('work-cargo-recovery-evidence', '*/*.json'),
+                  ('work-cargo-retry-evidence', '*/*.json'),
+                  ('housing-journey-evidence', '*.json'),
+                  ('development-journey-evidence', '*.json'),
+                  ('native-arrival-evidence', '*.json'),
+              ):
+                  folder = source / directory
+                  candidates = sorted(folder.glob(pattern))
+                  report['groups'].append({"directory": directory,
+                                           "present": folder.is_dir(),
+                                           "matched_files": len(candidates)})
+                  for path in candidates:
+                      relative = path.relative_to(source)
+                      entry = {"path": relative.as_posix()}
+                      report['files'].append(entry)
+                      if path.is_symlink() or not path.is_file():
+                          entry['status'] = 'not_regular_file'
+                          continue
+                      size = path.stat().st_size
+                      entry['size_bytes'] = size
+                      if size > limits['file_bytes']:
+                          entry['status'] = 'file_limit'
+                          continue
+                      if (report['retained_files'] >= limits['files']
+                              or report['retained_bytes'] + size > limits['retained_bytes']):
+                          entry['status'] = 'total_limit'
+                          continue
+                      target = destination / relative
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(path, target)
+                      digest = hashlib.sha256()
+                      with target.open('rb') as stream:
+                          for block in iter(lambda: stream.read(1024 * 1024), b''):
+                              digest.update(block)
+                      entry.update(status='retained', sha256=digest.hexdigest())
+                      report['retained_files'] += 1
+                      report['retained_bytes'] += size
+              return report
+
           destination = Path('addon/build/modern-native-evidence')
           funds_retention = {}
+          fixture_retention = {}
           for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
               for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
                   source = Path('addon/build') / folder / 'road-evidence' / name
                   if source.is_file():
                       shutil.copyfile(source, destination / (profile + '-' + name))
-              # Preserve original success/failure facts before the runner's disposable world disappears.
-              for receipt_folder in ('housing-journey-evidence', 'development-journey-evidence', 'work-cargo-recovery-evidence', 'native-arrival-evidence'):
-                  source = Path('addon/build') / folder / receipt_folder
-                  if source.is_dir():
-                      shutil.copytree(source, destination / (profile + '-' + receipt_folder))
               funds_retention[profile] = retain_weapon_funds(
                   Path('addon/build') / folder / 'logs/latest.log',
                   destination / (profile + '-weapon-funds-observations.log'))
+              fixture_retention[profile] = retain_fixture_evidence(
+                  Path('addon/build') / folder, destination / profile)
           (destination / 'weapon-funds-retention.json').write_text(json.dumps({
               'kind': 'bounded_native_weapon_funds_log_retention_v1',
               'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
               'profiles': funds_retention}, indent=2) + '\n')
+          (destination / 'native-fixture-retention.json').write_text(json.dumps({
+              'kind': 'bounded_original_native_fixture_retention_v1',
+              'scope': 'Exact diagnostic JSON only; native test results and gameplay assertions remain authoritative',
+              'profiles': fixture_retention}, indent=2) + '\n')
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()

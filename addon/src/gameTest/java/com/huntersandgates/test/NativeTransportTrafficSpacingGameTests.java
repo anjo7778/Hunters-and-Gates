@@ -8,6 +8,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -25,6 +30,94 @@ public final class NativeTransportTrafficSpacingGameTests {
 
     @GameTest(template="empty", timeoutTicks=4600, batch="huntersgates_native_transport_spacing")
     public static void diagonalNativeBodiesPassOutsideTheActualForwardSweep(GameTestHelper helper) { diagonalTrial(helper); }
+
+    @GameTest(template="empty", timeoutTicks=4600, batch="huntersgates_native_transport_moving_pedestrian")
+    public static void nativeTaxiBrakesBeforeAMovingPedestrianEntersItsLaneThenResumes(GameTestHelper helper) {
+        var level=helper.getLevel();int x=806144,z=800000,y=161;
+        var owned=new java.util.ArrayList<ChunkPos>();var chunks=new java.util.ArrayList<ChunkPos>();
+        for(int cx=x>>4;cx<=(x+63)>>4;cx++)for(int cz=(z-15)>>4;cz<=(z+15)>>4;cz++){
+            var chunk=new ChunkPos(cx,cz);chunks.add(chunk);
+            if(!level.getForcedChunks().contains(chunk.toLong())){level.setChunkForced(cx,cz,true);owned.add(chunk);}
+        }
+        for(int xx=x;xx<x+64;xx++)for(int zz=z-15;zz<=z+15;zz++)
+            level.setBlock(new BlockPos(xx,y-1,zz),Blocks.GRAY_CONCRETE.defaultBlockState(),2);
+        // The crossing starts only once the original taxi reaches ordinary
+        // cruising speed. Both walkers then use actual Villager navigation.
+        Vec3 start=new Vec3(x+4.5,y,z+.5),crossing=new Vec3(x+33.5,y,z+.5),destination=new Vec3(x+59.5,y,z+.5);
+        var walkers=new Villager[2];float[] health=new float[2];Vec3[] previous=new Vec3[2];boolean[] walking=new boolean[2];
+        AutomobileEntity[] taxi={null};int[] setup={0},driving={0};
+        boolean[] closed={false},predicted={false},braked={false},crossed={false},away={false};
+        long began=System.nanoTime();
+        Runnable close=()->{
+            if(closed[0])return;closed[0]=true;
+            for(var walker:walkers)if(walker!=null)walker.discard();
+            if(taxi[0]!=null)taxi[0].destroyAutomobile(false,Entity.RemovalReason.DISCARDED);
+            for(var chunk:owned)level.setChunkForced(chunk.x,chunk.z,false);
+        };
+        helper.onEachTick(()->{
+            if(closed[0])return;
+            try{
+                if(taxi[0]==null){
+                    if(++setup[0]>=4000||System.nanoTime()-began>=30_000_000_000L)
+                        helper.fail("Moving pedestrian course did not acquire genuine ticking entity sections");
+                    if(chunks.stream().anyMatch(c->!level.areEntitiesLoaded(c.toLong())||!level.isPositionEntityTicking(c.getMiddleBlockPosition(y))))return;
+                    taxi[0]=AutomobilityAdapter.create(level,UUID.randomUUID(),"huntersgates:city_taxi",start,-90,true);
+                    helper.assertTrue(level.addFreshEntity(taxi[0]),"The actual city taxi is published once");
+                }
+                var car=taxi[0];var driver=(CityAutopilotAttachment)car.getFrontAttachment();
+                helper.assertTrue(level.getEntity(car.getUUID())==car&&car.isAlive()&&!car.isRemoved(),"The original native taxi stays registered");
+                AutomobilityAdapter.steer(car,destination,false);
+                if(++driving[0]>=580)helper.fail("Moving crossing did not clear: taxi="+car.position()+" speed="+car.getHSpeed()
+                        +" driver="+driver.stopReason()+" predicted="+predicted[0]+" braked="+braked[0]+" crossed="+crossed[0]+" away="+away[0]);
+                if(walkers[0]==null){
+                    if(car.getX()<crossing.x-10)return;
+                    helper.assertTrue(car.getHSpeed()>.3&&car.getX()<crossing.x-9,
+                            "A moving native taxi approaches the crossing at ordinary speed");
+                    for(int i=0;i<2;i++){
+                        var actor=EntityType.VILLAGER.create(level);walkers[i]=actor;
+                        helper.assertTrue(actor!=null,"The native villager factory supplies both original walkers");
+                        actor.setPersistenceRequired();actor.setPos(crossing.add(i==0?0:-3,0,i==0?10:-3));
+                        previous[i]=actor.position();health[i]=actor.getHealth();
+                        helper.assertTrue(level.addFreshEntity(actor),"Each original walker is published exactly once");
+                    }
+                }
+                for(int i=0;i<2;i++){
+                    var actor=walkers[i];var goal=crossing.add(i==0?0:-3,0,i==0?-10:-12);
+                    helper.assertTrue(level.getEntity(actor.getUUID())==actor&&actor.isAlive()&&!actor.isNoAi()
+                                    &&!actor.isNoGravity()&&!actor.isPassenger()&&actor.getHealth()==health[i]
+                                    &&actor.position().distanceTo(previous[i])<=1.5,
+                            "Each original pedestrian keeps ordinary AI, gravity, identity, health and movement: person="+actor.position()
+                                    +" taxi="+car.position()+" speed="+car.getHSpeed()+" reason="+driver.stopReason());
+                    helper.assertTrue(car.hitboxes.stream().filter(h->!h.isRemoved()).noneMatch(h->h.getBoundingBox().intersects(actor.getBoundingBox())),
+                            "The original moving native bodies must never overlap");
+                    previous[i]=actor.position();
+                    // A freshly added Villager has not had a physics tick.
+                    // GroundPathNavigation rejects a path before real support.
+                    if(actor.onGround()&&actor.distanceToSqr(goal)>1&&(!walking[i]||actor.tickCount%5==0)){
+                        actor.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(goal,1.05F,0));
+                        if(!walking[i])helper.assertTrue(actor.getNavigation().moveTo(goal.x,goal.y,goal.z,1.05),
+                                "Both original walkers have an ordinary native walking path");
+                        walking[i]=true;
+                    }
+                }
+                var person=walkers[0];var other=walkers[1];var reason=driver.stopReason();
+                helper.assertTrue(!reason.endsWith(other.getUUID().toString()),"A pedestrian walking away outside the lane cannot hold the taxi");
+                away[0]|=other.getZ()<crossing.z-5;
+                if(reason.endsWith(person.getUUID().toString())&&person.getZ()>crossing.z+2&&person.getZ()<crossing.z+9
+                        &&car.input.braking&&car.getX()<crossing.x-2)predicted[0]=true;
+                if(predicted[0]&&!crossed[0]&&car.getHSpeed()<.2)braked[0]=true;
+                if(person.getZ()<crossing.z-2)crossed[0]=true;
+                if(car.getX()>crossing.x+12){
+                    helper.assertTrue(walking[0]&&walking[1]&&predicted[0]&&braked[0]&&crossed[0]&&away[0],
+                            "Native taxi must brake before lane entry, yield and resume after actual clearance: predicted="+predicted[0]
+                                    +" braked="+braked[0]+" crossed="+crossed[0]+" away="+away[0]);
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_MOVING_CROSSING_PASSED taxi={} crossing={} away={} ticks={}",
+                            car.getUUID(),person.getUUID(),other.getUUID(),driving[0]);
+                    close.run();helper.succeed();
+                }
+            }catch(RuntimeException|Error failure){close.run();throw failure;}
+        });
+    }
 
     private static void diagonalTrial(GameTestHelper helper) {
         var level=helper.getLevel();int x=803072,z=800000,y=161;

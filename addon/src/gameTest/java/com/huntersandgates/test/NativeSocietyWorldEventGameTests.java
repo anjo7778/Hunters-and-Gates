@@ -108,8 +108,11 @@ public final class NativeSocietyWorldEventGameTests {
         var station = InfrastructureServer.planFor(level).orElseThrow().facilities().stream().filter(f -> f.kind() == FacilityKind.FIRE_STATION).findFirst().orElseThrow();
         BlockPos fire = fixture.shop.entrance().offset(0, 0, 4), privateFire = fixture.home.entrance().offset(0, 0, 4);
         Set<Long> chunks = new HashSet<>();
+        Map<Long, Boolean> previouslyForced = new HashMap<>();
+        long readinessStarted = System.nanoTime(), readinessGameTick = level.getGameTime();
         for (int x = (fire.getX() - 6) >> 4; x <= (fire.getX() + 6) >> 4; x++) for (int z = (fire.getZ() - 6) >> 4; z <= (fire.getZ() + 6) >> 4; z++) {
-            chunks.add(ChunkPos.asLong(x, z)); level.setChunkForced(x, z, true);
+            long key = ChunkPos.asLong(x, z); chunks.add(key);
+            previouslyForced.put(key, level.getForcedChunks().contains(key)); level.setChunkForced(x, z, true);
         }
         fixture.registerPlayer(owner.player); owner.player.setPos(Vec3.atBottomCenterOf(fixture.home.entrance())); owner.state().golds = 100_000;
         helper.assertTrue(CityLifeService.purchase(owner.player, fixture.home.id(), fixture.state.property(fixture.home.id()).version()).ok(),
@@ -129,11 +132,28 @@ public final class NativeSocietyWorldEventGameTests {
             for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);
             owner.close(); fixture.close();
         };
+        try {
+            prepareOriginalFireFutures(helper, fixture, owner, fire, privateFire, chunks, previouslyForced);
+        } catch (RuntimeException | Error failure) {
+            String reason = String.valueOf(failure.getMessage());
+            var preserved = new IllegalStateException("Native fire preparation failed: "
+                    + reason.substring(0, Math.min(512, reason.length())) + "; "
+                    + observeFireReadiness(helper, level, owner.player, fire, chunks, previouslyForced,
+                            0, readinessGameTick, readinessStarted, "native_preparation_failed_before_cleanup"), failure);
+            try { close.run(); } catch (RuntimeException | Error cleanupFailure) { preserved.addSuppressed(cleanupFailure); }
+            throw preserved;
+        }
         helper.onEachTick(() -> {
             if (done[0]) return;
             try {
-                if (++ticks[0] > 300) helper.fail("Native fire fixture did not obtain ticking entity sections");
+                if (++ticks[0] > 300) helper.fail("Native fire fixture did not obtain ticking entity sections: "
+                        + observeFireReadiness(helper, level, owner.player, fire, chunks, previouslyForced,
+                                ticks[0], readinessGameTick, readinessStarted, "failed_before_cleanup"));
+                if (ticks[0] == 1) observeFireReadiness(helper, level, owner.player, fire, chunks, previouslyForced,
+                        ticks[0], readinessGameTick, readinessStarted, "first_poll");
                 if (chunks.stream().anyMatch(key -> !level.areEntitiesLoaded(key)) || !level.isPositionEntityTicking(fire)) return;
+                observeFireReadiness(helper, level, owner.player, fire, chunks, previouslyForced,
+                        ticks[0], readinessGameTick, readinessStarted, "native_ready_before_fire");
                 level.setBlock(fire.below(), Blocks.OAK_PLANKS.defaultBlockState(), 3); level.setBlock(fire, Blocks.FIRE.defaultBlockState(), 3);
                 level.setBlock(privateFire.below(), Blocks.OAK_PLANKS.defaultBlockState(), 3); level.setBlock(privateFire, Blocks.FIRE.defaultBlockState(), 3);
                 BlockPos chest = privateFire.offset(2, 0, 0); level.setBlock(chest, Blocks.CHEST.defaultBlockState(), 3);
@@ -171,6 +191,130 @@ public final class NativeSocietyWorldEventGameTests {
                 close.run(); helper.succeed();
             } catch (Exception | Error failure) { close.run(); rethrow(failure); }
         });
+    }
+
+    /** Finish only the native work behind the already-issued original tickets.
+     * GameTest runs without ordinary 50ms pacing. This finite setup neither
+     * ticks the level nor drains entity IO; the original 300 polls still require
+     * actual IO and entity ticking before any fire or response is exercised. */
+    private static void prepareOriginalFireFutures(GameTestHelper helper,
+            NativeSocietyCityLifeGameTests.Fixture fixture, TestHunters owner, BlockPos fire,
+            BlockPos privateFire, Set<Long> chunks, Map<Long, Boolean> previouslyForced) {
+        var level = fixture.level; var body = owner.player; var identity = body.getUUID();
+        long gameTick = level.getGameTime(), testTick = helper.getTick(), began = System.nanoTime();
+        long bound = java.util.concurrent.TimeUnit.SECONDS.toNanos(8);
+        int bodyTick = body.tickCount; var position = body.position(); var wallet = owner.state();
+        double gold = wallet.golds; long cycle = fixture.data.getSimulationCycle(), changes = fixture.state.changes();
+        var services = fixture.carrier.hg$getServices();
+        var deed = fixture.state.property(fixture.home.id());
+        String originalCity = CityLifeCodec.encode(fixture.state);
+        helper.assertTrue(level.getEntity(identity) == body && body.serverLevel() == level && body.isAlive()
+                        && !body.isRemoved() && deed != null && deed.owner().id().equals(identity)
+                        && services != null && services.cityLife() == fixture.state,
+                "Native fire preparation starts with the original registered owner, paid deed and installed city state");
+        var originalChunks = new LinkedHashMap<Long, net.minecraft.world.level.chunk.LevelChunk>();
+        for (long key : chunks) {
+            var chunk = level.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key));
+            helper.assertTrue(chunk != null && level.getForcedChunks().contains(key),
+                    "Native fire preparation requires only the original already-loaded, already-forced chunks");
+            originalChunks.put(key, chunk);
+        }
+        var originalBlocks = new LinkedHashMap<BlockPos, net.minecraft.world.level.block.state.BlockState>();
+        for (var at : List.of(fire.below(), fire, fire.above(), privateFire.below(), privateFire, privateFire.above(), privateFire.offset(2, 0, 0))) {
+            var chunk = level.getChunkSource().getChunkNow(Math.floorDiv(at.getX(), 16), Math.floorDiv(at.getZ(), 16));
+            helper.assertTrue(chunk != null, "Original public/private fire and chest cells are already loaded before native preparation");
+            originalBlocks.put(at, chunk.getBlockState(at));
+        }
+        observeFireReadiness(helper, level, body, fire, chunks, previouslyForced, 0, gameTick, began, "native_preparation_started");
+        while (true) {
+            boolean complete = true;
+            for (long key : chunks) {
+                var holder = level.getChunkSource().chunkMap.getVisibleChunkIfPresent(key);
+                var future = holder == null ? null : holder.getEntityTickingChunkFuture();
+                var result = future == null || !future.isDone() || future.isCompletedExceptionally() ? null : future.getNow(null);
+                if (result == null || !result.isSuccess()) { complete = false; break; }
+            }
+            if (complete) break;
+            helper.assertTrue(System.nanoTime() - began < bound,
+                    "Original fire chunk futures must finish within the eight-second native preparation bound");
+            if (!level.getChunkSource().pollTask()) java.util.concurrent.locks.LockSupport.parkNanos(1_000_000);
+        }
+        // A final native task that completes late cannot escape the same bound.
+        helper.assertTrue(System.nanoTime() - began < bound,
+                "Original fire chunk futures completed outside the same eight-second preparation bound");
+        boolean sameClocks = level.getGameTime() == gameTick && helper.getTick() == testTick
+                && body.tickCount == bodyTick && fixture.data.getSimulationCycle() == cycle;
+        boolean sameBody = owner.player == body && level.getEntity(identity) == body && body.getUUID().equals(identity)
+                && body.serverLevel() == level && !body.isRemoved() && body.isAlive() && body.position().equals(position);
+        boolean sameChunks = originalChunks.entrySet().stream().allMatch(entry -> level.getForcedChunks().contains(entry.getKey())
+                && level.getChunkSource().getChunkNow(ChunkPos.getX(entry.getKey()), ChunkPos.getZ(entry.getKey())) == entry.getValue());
+        boolean sameBlocks = originalBlocks.entrySet().stream().allMatch(entry -> {
+            var at = entry.getKey();
+            var chunk = level.getChunkSource().getChunkNow(Math.floorDiv(at.getX(), 16), Math.floorDiv(at.getZ(), 16));
+            return chunk != null && entry.getValue().equals(chunk.getBlockState(at));
+        });
+        boolean sameWallet = owner.state() == wallet && Double.doubleToLongBits(wallet.golds) == Double.doubleToLongBits(gold);
+        boolean sameCity = fixture.carrier.hg$getServices() == services && services.cityLife() == fixture.state
+                && fixture.state.changes() == changes && originalCity.equals(CityLifeCodec.encode(fixture.state));
+        boolean sameDeed = fixture.state.property(fixture.home.id()) == deed;
+        helper.assertTrue(sameClocks && sameBody && sameChunks && sameBlocks && sameWallet && sameCity && sameDeed,
+                "Native fire preparation must preserve the original fixture: clocks=" + sameClocks + "/body=" + sameBody
+                        + "/chunks=" + sameChunks + "/blocks=" + sameBlocks + "/wallet=" + sameWallet
+                        + "/city_funds_and_deeds=" + sameCity + "/deed_identity=" + sameDeed);
+        helper.assertTrue(System.nanoTime() - began < bound,
+                "Original fire preparation and invariant checks must finish within the same eight-second bound");
+        observeFireReadiness(helper, level, body, fire, chunks, previouslyForced, 0, gameTick, began, "native_futures_prepared_originals_unchanged");
+        com.mojang.logging.LogUtils.getLogger().info(
+                "HG_NATIVE_FIRE_PREPARATION chunks={} wall_ms={} unchanged_game_tick={} unchanged_test_tick={} unchanged_owner_tick={} unchanged_owner_gold={} unchanged_original_blocks={} exact_city_checkpoint=true original_deed=true",
+                chunks.size(), (System.nanoTime() - began) / 1_000_000, gameTick, testTick, bodyTick, gold, originalBlocks.size());
+        helper.assertTrue(System.nanoTime() - began < bound,
+                "Original fire preparation including its receipt must finish within the same eight-second bound");
+    }
+
+    /** Existing original tickets and native futures only. In particular, no
+     * chunk task, entity-IO drain or extra world tick is performed by this read.
+     * The bounded failure text survives in the native XML already retained by CI. */
+    private static String observeFireReadiness(GameTestHelper helper, ServerLevel level,
+            net.minecraft.server.level.ServerPlayer owner, BlockPos fire, Set<Long> chunks,
+            Map<Long, Boolean> previouslyForced, int waited, long firstGameTick, long began, String phase) {
+        String json;
+        try {
+            var row = new LinkedHashMap<String, Object>();
+            row.put("phase", phase); row.put("readiness_ticks", waited); row.put("readiness_tick_limit", 300);
+            row.put("test_tick", helper.getTick()); row.put("test_tick_limit", 350);
+            row.put("game_tick", level.getGameTime()); row.put("first_game_tick", firstGameTick);
+            row.put("wall_ms", (System.nanoTime() - began) / 1_000_000);
+            row.put("fire", List.of(fire.getX(), fire.getY(), fire.getZ()));
+            row.put("fire_entity_ticking", level.isPositionEntityTicking(fire));
+            row.put("owner", Map.of("uuid", owner.getUUID(), "registered", level.getEntity(owner.getUUID()) == owner,
+                    "same_level", owner.serverLevel() == level, "alive", owner.isAlive(), "native_ticks", owner.tickCount,
+                    "position", List.of(owner.getX(), owner.getY(), owner.getZ())));
+            row.put("chunk_count", chunks.size()); row.put("chunk_limit", 4); row.put("all_chunks_recorded", chunks.size() <= 4);
+            var observations = new ArrayList<Map<String, Object>>();
+            for (long key : chunks.stream().sorted().limit(4).toList()) {
+                var position = new ChunkPos(key); var value = new LinkedHashMap<String, Object>(); observations.add(value);
+                var holder = level.getChunkSource().chunkMap.getVisibleChunkIfPresent(key);
+                var future = holder == null ? null : holder.getEntityTickingChunkFuture();
+                var result = future == null || !future.isDone() || future.isCompletedExceptionally() ? null : future.getNow(null);
+                value.put("chunk", List.of(position.x, position.z)); value.put("previously_forced", previouslyForced.get(key));
+                value.put("forced", level.getForcedChunks().contains(key));
+                value.put("full_loaded", level.getChunkSource().getChunkNow(position.x, position.z) != null);
+                value.put("holder_present", holder != null); value.put("entity_future_done", future != null && future.isDone());
+                value.put("entity_future_exceptional", future != null && future.isCompletedExceptionally());
+                value.put("entity_future_success", result != null && result.isSuccess());
+                value.put("entity_distance", level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(key));
+                value.put("entities_loaded", level.areEntitiesLoaded(key));
+                value.put("entity_ticking", level.isPositionEntityTicking(position.getMiddleBlockPosition(fire.getY())));
+            }
+            row.put("chunks", observations);
+            json = new com.google.gson.Gson().toJson(row);
+            int bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+            if (bytes > 8192) json = "{\"omitted\":\"oversized\",\"bytes\":" + bytes + ",\"limit\":8192}";
+        } catch (RuntimeException failure) {
+            json = "{\"observation_error\":\"" + failure.getClass().getName() + "\"}";
+        }
+        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FIRE_READINESS {}", json);
+        return json;
     }
 
     @GameTest(template = "empty", timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 800, batch = "huntersgates_native_ecology_annex")

@@ -39,6 +39,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ForcedChunksSavedData;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeManager;
@@ -81,10 +82,19 @@ public final class NativeSocietyGateLifecycleGameTests {
     private static final String RED = "huntersgates_native_red_gate_journey";
     private static final String HANDOFF = "huntersgates_native_gate_clear_handoff";
     private static final String HIDDEN = "huntersgates_native_hidden_annex_journey";
+    private static final String SAVED_TICKETS = "huntersgates_native_dungeon_saved_tickets";
     private static final ResourceLocation DUNGEON = ResourceLocation.parse("slrdungeons:blood_catacombs");
     private static final ResourceLocation ANNEX = com.huntersandgates.society.gate.HiddenDungeonService.DUNGEON;
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_d"));
+
+    // Closing a temporary dimension persists its physical loot and shrine
+    // blocks. Each journey needs a disjoint site, regardless of batch order.
+    enum DungeonSite {
+        RED_GATE, CLEAR_HANDOFF, HIDDEN_ANNEX, PREPARED_ENTRY, INVALIDATED_ENTRY;
+        int x() { return 24_000 + ordinal() * 2_048; }
+        AABB window() { return new AABB(x()-1_000, -64, 23_000, x()+1_000, 400, 25_000); }
+    }
 
     @BeforeBatch(batch = DEADLINE)
     public static void prepareDeadlineRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
@@ -102,6 +112,11 @@ public final class NativeSocietyGateLifecycleGameTests {
     public static void prepareHiddenRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
     @AfterBatch(batch = HIDDEN)
     public static void restoreHiddenRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
+
+    @BeforeBatch(batch = SAVED_TICKETS)
+    public static void prepareSavedTicketRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
+    @AfterBatch(batch = SAVED_TICKETS)
+    public static void restoreSavedTicketRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
 
     @BeforeBatch(batch = HANDOFF)
     public static void prepareHandoffRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
@@ -133,6 +148,124 @@ public final class NativeSocietyGateLifecycleGameTests {
         run(helper, false, false, false, true);
     }
 
+    @GameTest(template = "empty", batch = SAVED_TICKETS, timeoutTicks = 30_000)
+    public static void retainedNativeDungeonForcedTicketsReopenWithActualEntityTicking(GameTestHelper helper) {
+        var probe = new SavedTicketReopenProbe(helper);
+        helper.testInfo.addListener(new GameTestListener() {
+            public void testStructureLoaded(GameTestInfo info) {}
+            public void testPassed(GameTestInfo info, GameTestRunner runner) { probe.close(); }
+            public void testFailed(GameTestInfo info, GameTestRunner runner) { probe.observe("failure"); probe.close(); }
+            public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { probe.close(); }
+        });
+        helper.startSequence().thenExecuteFor(30_000, () -> {
+            if (probe.closed || helper.testInfo.isDone()) return;
+            try {
+                helper.assertTrue(System.nanoTime() - probe.started < TimeUnit.SECONDS.toNanos(120),
+                        "The saved native ticket lifecycle stays within its finite wall-clock bound");
+                boolean ready = probe.tick();
+                helper.assertTrue(System.nanoTime() - probe.started < TimeUnit.SECONDS.toNanos(120),
+                        "Native save/close/reopen completes within the same finite wall-clock bound");
+                if (ready) {
+                    probe.observe("ready"); probe.close();
+                    helper.assertTrue(System.nanoTime() - probe.started < TimeUnit.SECONDS.toNanos(120),
+                            "Successful native cleanup completes within the same finite wall-clock bound");
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SAVED_TICKET_REOPEN result=pass stage={} elapsedNanos={}",
+                            probe.stage, System.nanoTime() - probe.started);
+                    helper.succeed();
+                }
+            } catch (Throwable failure) {
+                probe.observe("failure");
+                try { probe.close(); } catch (Throwable cleanup) { failure.addSuppressed(cleanup); }
+                if (failure instanceof RuntimeException runtime) throw runtime;
+                throw new IllegalStateException("Native saved ticket lifecycle failed", failure);
+            }
+        });
+    }
+
+    /** Real save/close/reopen of the original dimension, with no entity-IO pump,
+     * fabricated readiness, world tick, or replacement native data owner. */
+    static final class SavedTicketReopenProbe implements AutoCloseable {
+        final GameTestHelper helper;
+        final long started = System.nanoTime();
+        final ChunkPos retained = new ChunkPos(1_500, 1_600), borrowed = new ChunkPos(1_501, 1_600);
+        Set<Long> originalForced;
+        Fixture current;
+        int stage;
+        boolean closed;
+
+        SavedTicketReopenProbe(GameTestHelper helper) { this.helper = helper; }
+
+        void open() throws Exception {
+            helper.assertTrue(helper.getLevel().getServer().getLevel(DESTINATION) == null,
+                    "The isolated regression owns only its temporary native dungeon level");
+            current = new Fixture(helper);
+            current.dungeon = current.nativeDungeonLevel();
+        }
+
+        boolean ready(ChunkPos chunk) {
+            return current.dungeon.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(chunk.toLong())
+                    && current.dungeon.areEntitiesLoaded(chunk.toLong())
+                    && current.dungeon.isPositionEntityTicking(chunk.getMiddleBlockPosition(80));
+        }
+
+        boolean tick() throws Exception {
+            if (current == null) {
+                if (!capitalReady(helper.getLevel())) return false;
+                open(); originalForced = new HashSet<>(current.dungeon.getForcedChunks());
+                helper.assertTrue(!originalForced.contains(retained.toLong()) && !originalForced.contains(borrowed.toLong()),
+                        "Both bounded test keys begin outside the preexisting native forced ownership");
+                // This key represents retained native ownership, not a ticket
+                // borrowed by Fixture.force and restored by its cleanup.
+                helper.assertTrue(current.dungeon.setChunkForced(retained.x, retained.z, true),
+                        "The original native owner accepts the retained key exactly once");
+                return false;
+            }
+            if (!ready(retained) || stage == 1 && !ready(borrowed)) return false;
+            if (stage < 2) {
+                var originalLevel = current.dungeon;
+                originalLevel.save(null, true, false);
+                current.close(); open();
+                helper.assertTrue(current.dungeon != originalLevel
+                                && current.dungeon == helper.getLevel().getServer().getLevel(DESTINATION),
+                        "Reopening creates a distinct registered native level from the actual saved dimension");
+                var expected = new HashSet<>(originalForced); expected.add(retained.toLong());
+                helper.assertTrue(current.dungeon.getForcedChunks().equals(expected),
+                        "Reopening retains original forced ownership and persists restoration of every borrowed key");
+                current.force(retained.getMiddleBlockPosition(80));
+                if (stage == 0) current.force(borrowed.getMiddleBlockPosition(80));
+                stage++; observe("reopened"); return false;
+            }
+            helper.assertTrue(current.dungeon.getForcedChunks().contains(retained.toLong())
+                            && !current.dungeon.getForcedChunks().contains(borrowed.toLong()) && ready(retained),
+                    "The unchanged saved key regains an actual native entity-ticking ticket after both real reopens");
+            return true;
+        }
+
+        void observe(String result) {
+            if (closed || current != null && current.closed) return;
+            try {
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SAVED_TICKET_REOPEN result={} stage={} retained={} borrowed={}",
+                        result, stage, current == null ? "unprepared" : current.ticketState(retained.toLong()),
+                        current == null ? "unprepared" : current.ticketState(borrowed.toLong()));
+            } catch (Throwable ignored) { /* A read-only diagnostic cannot replace the native verdict. */ }
+        }
+
+        @Override public void close() {
+            if (closed) return;
+            closed = true;
+            if (current == null) return;
+            try {
+                if (current.dungeon != null && originalForced != null) {
+                    for (var chunk : List.of(retained, borrowed))
+                        current.dungeon.setChunkForced(chunk.x, chunk.z, originalForced.contains(chunk.toLong()));
+                    // Restore the regression's own baseline even on the old
+                    // helper's failing path; this cannot make a reopen pass.
+                    current.dungeon.save(null, true, false);
+                }
+            } finally { current.close(); }
+        }
+    }
+
     private static void run(GameTestHelper helper, boolean red, boolean neighbors) {
         run(helper, red, neighbors, false, false);
     }
@@ -148,7 +281,10 @@ public final class NativeSocietyGateLifecycleGameTests {
         helper.testInfo.addListener(new GameTestListener() {
             public void testStructureLoaded(GameTestInfo info) {}
             public void testPassed(GameTestInfo info, GameTestRunner runner) { close.run(); }
-            public void testFailed(GameTestInfo info, GameTestRunner runner) { close.run(); }
+            public void testFailed(GameTestInfo info, GameTestRunner runner) {
+                if (current[0] != null) current[0].observeReadinessFailure();
+                close.run();
+            }
             public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { close.run(); }
         });
         // Register once: adding callbacks while GameTest iterates them is unsafe.
@@ -162,7 +298,9 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (!capitalReady(helper.getLevel())) return;
                     current[0] = new Fixture(helper);
                     current[0].forceNativeConsumption = forceNativeConsumption;
-                    if (red || hidden) current[0].startDungeon(hidden); else current[0].startDeadline();
+                    if (red || hidden) current[0].startDungeon(hidden ? DungeonSite.HIDDEN_ANNEX
+                            : forceNativeConsumption ? DungeonSite.CLEAR_HANDOFF : DungeonSite.RED_GATE);
+                    else current[0].startDeadline();
                     if (neighbors) current[0].addYoungGateNeighbors();
                     return;
                 }
@@ -171,6 +309,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                     helper.succeed();
                 }
             } catch (Throwable failure) {
+                if (current[0] != null) current[0].observeReadinessFailure();
                 try { close.run(); } catch (Throwable cleanupFailure) { failure.addSuppressed(cleanupFailure); }
                 if (failure instanceof RuntimeException runtime) throw runtime;
                 throw new IllegalStateException("Native gate lifecycle fixture failed", failure);
@@ -209,6 +348,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         long stableReturnAfter = -1;
         Portal1Entity activeGate;
         ServerLevel dungeon;
+        DungeonSite dungeonSite;
         UUID instanceId;
         DungeonInstanceSavedData.Instance observedInstance;
         CompoundTag decisionBefore;
@@ -217,7 +357,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         double lifetime;
         long tickStarted;
         int stage;
-        boolean closed;
+        boolean closed, readinessFailureObserved;
 
         Fixture(GameTestHelper helper) throws Exception {
             this.helper = helper;
@@ -434,8 +574,10 @@ public final class NativeSocietyGateLifecycleGameTests {
             return civic.data.operationHistory().stream().filter(record -> id.equals(record.gateId) && "GATE_BREAK".equals(record.type)).count();
         }
 
-        void startDungeon(boolean hidden) throws Exception {
-            this.hidden=hidden;selectedDungeon=hidden?ANNEX:DUNGEON;
+        void startDungeon(DungeonSite site) throws Exception {
+            dungeonSite = site;
+            hidden = site != DungeonSite.RED_GATE && site != DungeonSite.CLEAR_HANDOFF;
+            selectedDungeon=hidden?ANNEX:DUNGEON;
             player();
             if(hidden)hunter.state().Player=true; // Native System unlock is fixture setup only.
             hunter.state().golds = 1_000_000;
@@ -460,7 +602,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                     "The native owner validates and binds the actual selected D-rank dungeon");
             // Only choose a disposable fixture site; native entry owns planning,
             // structures, instance IDs, participants, encounters and the exit.
-            gate.getPersistentData().putDouble("tpx", 24_000);
+            gate.getPersistentData().putDouble("tpx", dungeonSite.x());
             gate.getPersistentData().putDouble("tpy", 80);
             gate.getPersistentData().putDouble("tpz", 24_000);
             helper.assertTrue(overworld.addFreshEntity(gate), "The native gate joins the actual capital entity lookup");
@@ -479,6 +621,16 @@ public final class NativeSocietyGateLifecycleGameTests {
             tickStarted = overworld.getGameTime();
         }
 
+        void verifySite(DungeonInstanceSavedData.Instance instance) {
+            var window = dungeonSite.window();
+            helper.assertTrue(!instance.rooms().isEmpty() && instance.rooms().stream().allMatch(room ->
+                            window.contains(Vec3.atCenterOf(room.bounds().min()))
+                                    && window.contains(Vec3.atCenterOf(room.bounds().max()))),
+                    "Native rooms stay within the isolated site for this journey: " + dungeonSite);
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_GATE_SITE site={} siteX={} instance={} rooms={}",
+                    dungeonSite, dungeonSite.x(), instance.id(), instance.rooms().size());
+        }
+
         boolean tickDungeon() throws Exception {
             if (stage == 0) {
                 if (hunter.player.serverLevel() != dungeon) return false;
@@ -487,6 +639,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                 instanceId = UUID.fromString(id);
                 var instance = DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).orElseThrow();
                 observedInstance = instance;
+                verifySite(instance);
                 helper.assertTrue(hunter.state().dungeoning && instance.participants().contains(hunter.player.getUUID())
                                 && id.equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
                                 && instance.dungeonId().equals(selectedDungeon) && !instance.completed(),
@@ -788,7 +941,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         }
 
         List<Portal12Entity> exits() {
-            return dungeon.getEntitiesOfClass(Portal12Entity.class, new AABB(23_000, -64, 23_000, 25_000, 400, 25_000),
+            return dungeon.getEntitiesOfClass(Portal12Entity.class, dungeonSite.window(),
                     portal -> instanceId.toString().equals(portal.getPersistentData().getString("slr_dungeon_instance")));
         }
 
@@ -799,6 +952,25 @@ public final class NativeSocietyGateLifecycleGameTests {
                 dungeonTickets.put(chunk.toLong(), dungeon.getForcedChunks().contains(chunk.toLong()));
                 dungeon.setChunkForced(chunk.x, chunk.z, true); dungeon.getChunk(chunk.x, chunk.z);
             }
+        }
+
+        String ticketState(long key) {
+            if (dungeon == null) return "unprepared";
+            return new ChunkPos(key) + "/forced=" + dungeon.getForcedChunks().contains(key)
+                    + "/distance=" + dungeon.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(key)
+                    + "/io=" + dungeon.areEntitiesLoaded(key)
+                    + "/ticking=" + dungeon.isPositionEntityTicking(new ChunkPos(key).getMiddleBlockPosition(80));
+        }
+
+        void observeReadinessFailure() {
+            if (closed || readinessFailureObserved) return;
+            readinessFailureObserved = true;
+            try {
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_GATE_READINESS_FAILURE stage={} instance={} registeredLevel={} playerSameLevel={} required={}",
+                        stage, instanceId, dungeon != null && server.getLevel(DESTINATION) == dungeon,
+                        hunter != null && hunter.player.serverLevel() == dungeon,
+                        dungeonTickets.keySet().stream().limit(64).map(this::ticketState).toList());
+            } catch (Throwable ignored) { /* A read-only diagnostic cannot replace the native verdict. */ }
         }
 
         void booleanRule(ServerLevel level, GameRules.Key<GameRules.BooleanValue> key, boolean value) {
@@ -827,14 +999,29 @@ public final class NativeSocietyGateLifecycleGameTests {
                     List.of(), false, overworld.getRandomSequences());
             @SuppressWarnings("unchecked") var levels = (Map<ResourceKey<Level>, ServerLevel>) field(server, MinecraftServer.class, "levels");
             cleanup.add(() -> {
-                levels.remove(DESTINATION, nativeLevel); server.markWorldsDirty();
-                try { NeoForge.EVENT_BUS.post(new LevelEvent.Unload(nativeLevel)); }
+                // ServerLevel.close saves chunk/entity storage, but not the
+                // dimension SavedData. Persist restored ticket ownership first,
+                // as an ordinary native server save does before closing levels.
+                try { nativeLevel.save(null, true, false); }
                 finally {
-                    try { nativeLevel.close(); } catch (java.io.IOException failure) { throw new IllegalStateException(failure); }
+                    levels.remove(DESTINATION, nativeLevel); server.markWorldsDirty();
+                    try { NeoForge.EVENT_BUS.post(new LevelEvent.Unload(nativeLevel)); }
+                    finally {
+                        try { nativeLevel.close(); } catch (java.io.IOException failure) { throw new IllegalStateException(failure); }
+                    }
                 }
             });
             levels.put(DESTINATION, nativeLevel); server.markWorldsDirty();
             NeoForge.EVENT_BUS.post(new LevelEvent.Load(nativeLevel));
+            // Match MinecraftServer.prepareLevels: construction alone does not
+            // reinstall saved forced keys in the new native distance manager.
+            // setChunkForced(true) cannot do this when the key is already saved.
+            var forced = nativeLevel.getDataStorage().get(ForcedChunksSavedData.factory(), "chunks");
+            if (forced != null) {
+                for (long key : forced.getChunks())
+                    nativeLevel.getChunkSource().updateChunkForced(new ChunkPos(key), true);
+                net.neoforged.neoforge.common.world.chunk.ForcedChunkManager.reinstatePersistentChunks(nativeLevel, forced);
+            }
             return nativeLevel;
         }
 

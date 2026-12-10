@@ -173,11 +173,12 @@ def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
         (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings-' + cityFurnishingsPalette : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz') + (cityDevelopmentCompatibilityProof ? '-development-compatibility' : '')
-// These Society fixtures exercise genuine Automobility bodies and paid native
-// move-in. They remain mandatory in the full transport/Society acceptance profile.
+// These Society road fixtures require genuine Automobility bodies. They remain
+// mandatory in the full transport/Society acceptance profile. The household
+// journey also covers original walking tickets, so it stays required without
+// the optional road engine as well as with physical passenger arrivals.
 def physicalTransportSocietyHolders = ['NativeSocietyRoadArrivalGameTests',
-        'NativeSocietyRoadBoardingGameTests', 'NativeSocietyRoadFinalApproachGameTests',
-        'NativeSocietyHousingJourneyGameTests']
+        'NativeSocietyRoadBoardingGameTests', 'NativeSocietyRoadFinalApproachGameTests']
 
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
@@ -279,7 +280,7 @@ sourceSets {
         if (!transportRuntime) {
             java.exclude '**/NativeTransport*GameTests.java'
             // Keep every physical case in its actual engine profile; an absent
-            // engine cannot establish boarding or household vehicle arrival.
+            // engine cannot establish native road boarding or vehicle arrival.
             physicalTransportSocietyHolders.each { holder -> java.exclude "**/${holder}.java" }
         }
         if (!cityProviderPreviewEnabled) {
@@ -1435,9 +1436,9 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
-// Preserve crash-report filenames and line numbers without shipping local-variable
-// debug tables in production. The required native runtime and complete source
-// companion remain bundled, and the original 20 MiB package limit stays intact.
+// Keep file names and line numbers in production stack traces. Omit only
+// local-variable debug tables so the complete addon and its corresponding
+// native staff sources fit the existing 20 MiB release limit.
 tasks.named('compileJava', JavaCompile) {
     options.debug = true
     options.debugOptions.debugLevel = 'source,lines'
@@ -1496,6 +1497,9 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
             if (selected != physicalSocietyRequired)
                 throw new GradleException("Physical Society fixture ${holder} has incorrect runtime selection in ${gameTestProfile}; required=${physicalSocietyRequired}, selected=${selected}")
         }
+        def householdSelected = holders.contains('com.huntersandgates.test.NativeSocietyHousingJourneyGameTests')
+        if (householdSelected != !withoutSociety)
+            throw new GradleException("Original household walking and optional physical move-in coverage has incorrect runtime selection in ${gameTestProfile}; required=${!withoutSociety}, selected=${householdSelected}")
 
         def classes = sourceSets.gameTest.java.destinationDirectory.get().asFile
         def expected = sourceSets.gameTest.java.files.collect { source ->

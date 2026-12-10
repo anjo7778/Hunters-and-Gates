@@ -15,6 +15,11 @@ final class CityRoadWaiting {
 
     static boolean navigate(ServerLevel level, Villager body, InfrastructurePlan.Facility origin,
                             TransportState.Route route) {
+        return navigate(level, body, origin, route, 0);
+    }
+
+    static boolean navigate(ServerLevel level, Villager body, InfrastructurePlan.Facility origin,
+                            TransportState.Route route, int householdSide) {
         if (route == null || !java.util.Set.of(TransportState.Mode.TAXI, TransportState.Mode.BUS,
                 TransportState.Mode.CAR).contains(route.mode())) return false;
         // This Facility schema has only original first-party reservations;
@@ -23,7 +28,9 @@ final class CityRoadWaiting {
         // The authored waiting area is inside this original facility, away
         // from its public entrance and terminal vehicle cross-section.
         int side = (body.getUUID().hashCode() & 1) == 0 ? 1 : -1;
-        for (int depth = 3; depth <= 5; depth++) for (int offset : new int[]{2 * side, -2 * side, 0}) {
+        int[] depths = householdSide == 0 ? new int[]{3, 4, 5} : new int[]{5, 4, 3};
+        int[] offsets = householdSide == 0 ? new int[]{2 * side, -2 * side, 0} : new int[]{householdSide, 0, -householdSide};
+        for (int depth : depths) for (int offset : offsets) {
             BlockPos feet = entrance.relative(origin.facing().getOpposite(), depth)
                     .relative(origin.facing().getClockWise(), offset);
             Vec3 target = Vec3.atBottomCenterOf(feet);

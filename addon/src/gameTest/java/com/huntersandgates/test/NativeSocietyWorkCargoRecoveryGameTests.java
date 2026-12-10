@@ -120,31 +120,54 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
         var level=(ServerLevel)read(fixture,"level");var state=(CityLifeState)read(fixture,"state");var project=state.development();
         var body=(Villager)read(fixture,"body");
         var stock=(BarrelBlockEntity)read(fixture,"stock");var company=(CityLifeState.Business)read(fixture,"company");
-        var area=body.getBoundingBox().inflate(4);
+        var area=body.getBoundingBox().inflate(4);var originalPose=body.position();
+        var candidates=new java.util.LinkedHashSet<java.util.UUID>();int[] publications={0};boolean[] exactPose={true},reserved={true};
+        Consumer<EntityJoinLevelEvent> publication=event->{
+            if(event.getLevel()!=level||!(event.getEntity() instanceof ItemEntity drop)
+                    ||!drop.getItem().is(Items.IRON_DOOR)||!area.contains(drop.position()))return;
+            publications[0]++;candidates.add(drop.getUUID());exactPose[0]&=drop.position().equals(originalPose);
+            try{reserved[0]&=(boolean)read(state,"reconstructionCommit")&&state.civilian(body.getUUID()).workCargoDeath()==null
+                    &&((Number)read(project,"cargoCount")).intValue()==0&&read(project,"cargoItem").equals("");}
+            catch(Exception failure){throw new IllegalStateException(failure);}
+        };
+        // Follow the original native publication identity. Ordinary item motion
+        // can carry this door below the boundary stance's original count box.
+        java.util.function.Supplier<List<ItemEntity>> accepted=()->candidates.stream().map(level::getEntity)
+                .filter(ItemEntity.class::isInstance).map(ItemEntity.class::cast).filter(drop->!drop.isRemoved()
+                        &&ItemStack.isSameItemSameComponents(drop.getItem(),new ItemStack(Items.IRON_DOOR))).toList();
         observe("development","before_readiness",level,state,body,stock,area,Items.IRON_DOOR,-1);
         var retained=RetainedDeathArea.retain("development",level,state,body,area,Items.IRON_DOOR,()->{
-            level.getEntitiesOfClass(ItemEntity.class,area).forEach(ItemEntity::discard);
+            NeoForge.EVENT_BUS.unregister(publication);candidates.stream().map(level::getEntity)
+                    .filter(ItemEntity.class::isInstance).map(ItemEntity.class::cast).forEach(ItemEntity::discard);
             try{fixture.close();}catch(Exception failure){throw new RuntimeException(failure);}
         });
         retained.whenReady(h,()->{
         long money=state.totalGold(),escrow=project.escrow(),cash=company.cash(),wages=company.totalWages();int cursor=project.cursor();
         observe("development","before_input_assertion",level,state,body,stock,area,Items.IRON_DOOR,-1);
-        h.assertTrue(((Number)read(project,"cargoCount")).intValue()==1,"Original controlled builder actually carries one finite door");
+        h.assertTrue(((Number)read(project,"cargoCount")).intValue()==1&&body.position().equals(originalPose)
+                &&drops(level,area,Items.IRON_DOOR)==0,"Original controlled builder actually carries one finite door at its unchanged pose, with no existing native door drop");
         // The original endpoint fixture publishes this same body untagged.
         // Admit its city lifecycle only now, after actual native prerequisites;
         // materialize/physical hooks cannot build away its finite input earlier.
         body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+        NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class,publication);
         observe("development","before_kill",level,state,body,stock,area,Items.IRON_DOOR,-1);body.kill();
         h.runAfterDelay(30,()->{
             try{
                 observe("development","before_death_assertion",level,state,body,stock,area,Items.IRON_DOOR,-1);
+                var published=accepted.get();
                 h.assertTrue(((Number)read(project,"cargoCount")).intValue()==0&&read(project,"cargoItem").equals("")&&project.worker()==null
                         &&project.cursor()==cursor&&project.escrow()==escrow&&!project.commissioned()&&stock.isEmpty()
                         &&state.totalGold()==money&&company.cash()==cash&&company.totalWages()==wages
-                        &&drops(level,area,Items.IRON_DOOR)==1,"Actual builder death releases only its original carried door, unlocks staffing and preserves all paid prefix and committed labor");
+                        &&publications[0]==1&&candidates.size()==1&&exactPose[0]&&reserved[0]
+                        &&published.size()==1&&published.getFirst().getItem().getCount()==1,
+                        "Actual builder death releases only its original carried door at the original pose, unlocks staffing and preserves all paid prefix and committed labor");
+                var originalDrop=published.getFirst();
                 CityLifeService.leaving(level,body);
                 observe("development","before_replay_assertion",level,state,body,stock,area,Items.IRON_DOOR,-1);
-                h.assertTrue(drops(level,area,Items.IRON_DOOR)==1,"Repeated builder retirement cannot repeat its finite drop");
+                var afterReplay=accepted.get();
+                h.assertTrue(publications[0]==1&&afterReplay.size()==1&&afterReplay.getFirst()==originalDrop
+                        &&originalDrop.getItem().getCount()==1,"Repeated builder retirement retains the same live original door and cannot repeat its finite drop");
                 CityLifeCodec.decode(CityLifeCodec.encode(state));h.succeed();
             }catch(Exception failure){throw new RuntimeException(failure);}finally{retained.close();}
         });
@@ -228,6 +251,9 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
                 h.assertTrue(System.nanoTime()-began<bound,"Original native entity-ticking futures did not prepare within160 ordinary20-TPS ticks; no readiness is invented");
                 if(!level.getChunkSource().pollTask())java.util.concurrent.locks.LockSupport.parkNanos(1_000_000);
             }
+            // The last native task can finish after the deadline; successful
+            // futures do not waive the same original preparation bound.
+            h.assertTrue(System.nanoTime()-began<bound,"Original native entity-ticking futures did not prepare within160 ordinary20-TPS ticks; no readiness is invented");
             h.assertTrue(level.getGameTime()==worldTick&&h.getTick()==testTick&&body.tickCount==bodyTick
                     &&body.position().equals(position)&&level.getEntity(body.getUUID())==body&&!body.isRemoved(),
                     "Native preparation cannot advance a clock, replace or move the original carrier");

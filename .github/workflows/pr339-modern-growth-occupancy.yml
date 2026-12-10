@@ -1,0 +1,305 @@
+name: PR339 original modern growth occupancy diagnosis
+
+on:
+  push:
+    branches: [diagnostic/pr339-modern-growth-occupancy-2e6c84e]
+
+permissions:
+  contents: read
+
+env:
+  HG_CHECKPOINT: 2e6c84e53b7dab6a359301677b1f8dc82baba6cd
+  HG_CHECKPOINT_TREE: dc30b29300818b4a4549d454b7d59519cfa3a748
+
+jobs:
+  native-modern:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind unchanged original modern cases and reviewed passive observers
+        shell: python
+        run: |
+          from pathlib import Path
+          from collections import Counter
+          import difflib, hashlib, json, os, subprocess, sys
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+          base = os.environ['HG_CHECKPOINT']; source = git('rev-parse', 'HEAD')
+          assert source == os.environ['GITHUB_SHA'] and git('rev-parse', 'HEAD^') == base
+          assert git('rev-parse', base + '^{tree}') == os.environ['HG_CHECKPOINT_TREE']
+          assert not git('status', '--porcelain=v1')
+          assert not os.environ.get('ORG_GRADLE_PROJECT_gameTestFilter', '')
+          assert not Path('addon/build/gametest-world').exists(), 'Use the original fresh hosted world, never reset an existing population'
+          holder = 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyHousingJourneyGameTests.java'
+          observer = 'addon/src/gameTest/java/com/huntersandgates/test/NativeWalkNavigationObservation.java'
+          mixin = 'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeWalkNavigationObservationMixin.java'
+          config = 'addon/src/gameTest/resources/huntersgates.game_test.growth_cycle.mixins.json'
+          growth = 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGrowthJourneyGameTests.java'
+          workflow = '.github/workflows/pr339-modern-growth-occupancy.yml'
+          inventory_path = '.github/diagnostics/pr339-modern-native-1392.json'
+          expected_hashes = {
+              holder: '304782bdaf2f8338ad5fabb06979c3bf4cf86dc794533d3bf84e87689d18ccd9',
+              observer: '99c13f2b710497ca09d0e6760123841896b998d7e6b98a4f67bffc78ca9f2bae',
+              mixin: 'ec8a59f19111ff695b49552b569ef66cba8ba6cf9ad8ac9db055a78f678300c9',
+              config: '91723f1abe0eca158790bd6eb495b20960acd63155ab0aed34ed2a6e3a17c0c2',
+              growth: 'abcc0e29ee472a642d1c50701cb3cecafe93eff65211c13ad44156e82a43f0a9',
+              inventory_path: '0b15bedba72ad97b0f6b8422536bb051e2b99844f6e360d4eca0094f3bc4ba91',
+          }
+          assert set(git('diff', '--name-only', base, 'HEAD').splitlines()) == {holder, observer, mixin, config, workflow, inventory_path}
+          assert all(sha(path) == expected for path, expected in expected_hashes.items())
+          unchanged = {}
+          for folder in ('addon/src/main', 'addon/src/test', 'addon/src/testSupport', 'addon/src/clientTest', 'tools', 'tests', 'overrides'):
+              before = git('rev-parse', base + ':' + folder); after = git('rev-parse', 'HEAD:' + folder)
+              assert before == after; unchanged[folder] = after
+          for path in ('addon/build.gradle', 'addon/gradle.properties', 'addon/dependencies.lock.json', 'manifest.json', 'pack.lock.json', '.github/workflows/modern-world.yml'):
+              assert git('rev-parse', base + ':' + path) == git('rev-parse', 'HEAD:' + path)
+          original = git('show', base + ':' + holder); observed = Path(holder).read_text().rstrip()
+          edits = difflib.SequenceMatcher(a=original.splitlines(), b=observed.splitlines(), autojunk=False).get_opcodes()
+          assert all(kind in ('equal', 'insert') for kind, *_ in edits), 'Original HOUSE line changed or removed'
+          assert original.count('@GameTest(') == observed.count('@GameTest(') == 1
+          assert '@GameTest(' not in Path(observer).read_text() + Path(mixin).read_text()
+          before_config = json.loads(git('show', base + ':' + config)); after_config = json.loads(Path(config).read_text())
+          assert after_config.pop('mixins') == before_config.pop('mixins') + ['NativeWalkNavigationObservationMixin']
+          assert after_config == before_config
+          inventory = json.loads(Path(inventory_path).read_text()); expected = Counter()
+          for row in inventory['cases']:
+              assert type(row['multiplicity']) is int and row['multiplicity'] > 0
+              identity = (row['classname'], row['name']); assert identity not in expected
+              expected[identity] = row['multiplicity']
+          assert sum(expected.values()) == inventory['expected_total'] == 1392
+          assert len(expected) == inventory['expected_unique_pairs'] == 1383
+          out = Path('addon/build/modern-native-evidence'); out.mkdir(parents=True)
+          (out / 'expected-native-inventory.json').write_bytes(Path(inventory_path).read_bytes())
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from verify_autonomous_development import source_manifest
+          (out / 'source-manifest-before.json').write_text(json.dumps(source_manifest(Path('.'), source), indent=2) + '\n')
+          record = {'schema': 1, 'scope': 'Unfiltered original modern native profile with passive observations only; rendered and complete PR acceptance remain separate.',
+                    'source': source, 'tree': git('rev-parse', 'HEAD^{tree}'), 'checkpoint': base, 'checkpoint_tree': os.environ['HG_CHECKPOINT_TREE'],
+                    'unchanged_source_trees': unchanged, 'checked_source_sha256': expected_hashes,
+                    'full_pack': True, 'city': True, 'transport': True, 'society': True, 'native_filter': '',
+                    'original_growth_source_unchanged': True, 'original_house_lines_preserved': True,
+                    'new_native_cases': 0, 'expected_native_cases': 1392, 'expected_unique_pairs': 1383,
+                    'original_job_minutes': 35, 'prior_population_or_world_reused': False, 'population_reset': False,
+                    'original_collector': 'tools/retain_native_fixture_evidence.py'}
+          (out / 'diagnostic-source-binding.json').write_text(json.dumps(record, indent=2) + '\n')
+      - name: Verify pinned complete native city and transport dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Test physical roads, native engines, aircraft, ownership and civilian integration
+        id: full_native
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
+      - name: Reject stale transport test holders when switching to the city-only runtime
+        id: city_isolation
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Verify optional Society absence with city and transport engines installed
+        id: society_absence
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
+      - name: Restore the full test profile without inheriting absence-run outputs
+        id: restore_profile
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Preserve exact-source native acceptance records
+        if: always()
+        run: |
+          mkdir -p addon/build/modern-native-evidence
+          python -c 'import json,os,pathlib; pathlib.Path("addon/build/modern-native-evidence/source.json").write_text(json.dumps({"source_commit":os.environ["GITHUB_SHA"],"scope":"Native tests only; rendered passenger and independent generation gates remain separate"},indent=2)+"\n")'
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml
+          fi
+          if test -f addon/build/gametest-without-society/gametest-results.xml; then
+            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          import json
+          def retain_weapon_funds(source, destination):
+              limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                        "retained_bytes": 256 * 1024, "retained_lines": 64}
+              report = {"source": str(source), "source_present": source.is_file(),
+                        "limits": limits, "source_bytes": 0, "scanned_bytes": 0,
+                        "matched_lines": 0, "retained_lines": 0, "retained_bytes": 0,
+                        "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,
+                        "partial_line_dropped": False, "scan_limit_reached": False}
+              if not source.is_file():
+                  return report
+              report["source_bytes"] = source.stat().st_size
+              retained = []
+              with source.open("rb") as stream:
+                  while report["scanned_bytes"] < min(report["source_bytes"], limits["scan_bytes"]):
+                      size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                      line = stream.readline(size)
+                      if not line:
+                          break
+                      report["scanned_bytes"] += len(line)
+                      matched = b"HG_NATIVE_WEAPON_FUNDS " in line or b"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE " in line
+                      oversized = len(line) > limits["line_bytes"]
+                      complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      while not complete and report["scanned_bytes"] < limits["scan_bytes"]:
+                          size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                          rest = stream.readline(size)
+                          if not rest:
+                              complete = True
+                              break
+                          oversized = True
+                          report["scanned_bytes"] += len(rest)
+                          complete = rest.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      if not complete:
+                          report["partial_line_dropped"] = True
+                          break
+                      if not matched:
+                          continue
+                      report["matched_lines"] += 1
+                      if oversized:
+                          report["oversized_matches_dropped"] += 1
+                      elif (report["retained_lines"] >= limits["retained_lines"]
+                            or report["retained_bytes"] + len(line) > limits["retained_bytes"]):
+                          report["capacity_matches_dropped"] += 1
+                      else:
+                          retained.append(line)
+                          report["retained_lines"] += 1
+                          report["retained_bytes"] += len(line)
+              report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"]
+              if retained:
+                  destination.write_bytes(b"".join(retained))
+              return report
+
+          destination = Path('addon/build/modern-native-evidence')
+          funds_retention = {}
+          for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
+              for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
+                  source = Path('addon/build') / folder / 'road-evidence' / name
+                  if source.is_file():
+                      shutil.copyfile(source, destination / (profile + '-' + name))
+              funds_retention[profile] = retain_weapon_funds(
+                  Path('addon/build') / folder / 'logs/latest.log',
+                  destination / (profile + '-weapon-funds-observations.log'))
+          (destination / 'weapon-funds-retention.json').write_text(json.dumps({
+              'kind': 'bounded_native_weapon_funds_log_retention_v1',
+              'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
+              'profiles': funds_retention}, indent=2) + '\n')
+          PY
+      - name: Retain original native fixture observations and explicit omissions
+        if: always()
+        run: |
+          python tools/retain_native_fixture_evidence.py --source addon/build/gametest-world --destination addon/build/modern-native-evidence/native-fixtures/full
+          python tools/retain_native_fixture_evidence.py --source addon/build/gametest-without-society --destination addon/build/modern-native-evidence/native-fixtures/without-society
+      - name: Audit original inventories and retain bounded source and failure records
+        if: always()
+        shell: python
+        env:
+          HG_FULL_NATIVE_OUTCOME: ${{ steps.full_native.outcome }}
+          HG_CITY_ISOLATION_OUTCOME: ${{ steps.city_isolation.outcome }}
+          HG_SOCIETY_ABSENCE_OUTCOME: ${{ steps.society_absence.outcome }}
+          HG_RESTORE_PROFILE_OUTCOME: ${{ steps.restore_profile.outcome }}
+        run: |
+          from pathlib import Path
+          from collections import Counter
+          import hashlib, json, os, shutil, subprocess, sys, xml.etree.ElementTree as ET
+          sys.path.insert(0, str(Path('tools').resolve()))
+          from compatibility import scrub
+          from verify_autonomous_development import source_manifest
+          out = Path('addon/build/modern-native-evidence'); out.mkdir(parents=True, exist_ok=True)
+          expected_file = Path('.github/diagnostics/pr339-modern-native-1392.json')
+          expected = Counter({(r['classname'], r['name']): r['multiplicity'] for r in json.loads(expected_file.read_text())['cases']})
+          report = {'schema': 1, 'scope': 'Original unfiltered modern native profile only; no rendered/full-PR acceptance claim.',
+                    'source': os.environ['GITHUB_SHA'], 'expected_inventory_sha256': hashlib.sha256(expected_file.read_bytes()).hexdigest(),
+                    'expected_total': 1392, 'expected_unique_pairs': 1383, 'full_pr_acceptance_credit': False}
+          def xml_rows(path):
+              if not path.is_file() or path.is_symlink(): return {'status': 'missing_or_linked'}, []
+              raw = path.read_bytes() if path.stat().st_size <= 16 * 1024 * 1024 else b''
+              if not raw: return {'status': 'empty_or_over_16_MiB'}, []
+              if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper(): return {'status': 'unsupported_declaration'}, []
+              try: root = ET.fromstring(raw)
+              except ET.ParseError as failure: return {'status': 'malformed_original_xml', 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'error': str(failure)[:2048]}, []
+              rows = list(root.iter('testcase'))
+              statuses = Counter(); failed = []
+              for row in rows:
+                  tags = [tag for tag in ('failure', 'error', 'skipped', 'disabled') if row.find(tag) is not None]
+                  bad_state = row.get('status', 'run').lower() not in ('run', 'passed') or row.get('result', 'completed').lower() not in ('completed', 'passed')
+                  statuses.update(tags or (['unexpected_status'] if bad_state else ['passed']))
+                  if tags or bad_state: failed.append({'classname': row.get('classname', ''), 'name': row.get('name', ''), 'statuses': tags or ['unexpected_status']})
+              headers_ok = root.tag in ('testsuite', 'testsuites')
+              for suite in root.iter('testsuite'):
+                  owned = list(suite.iter('testcase'))
+                  if 'tests' in suite.attrib: headers_ok &= int(suite.get('tests')) == len(owned)
+                  for attr, tag in (('failures', 'failure'), ('errors', 'error'), ('skipped', 'skipped'), ('disabled', 'disabled')):
+                      if attr in suite.attrib: headers_ok &= int(suite.get(attr)) == sum(c.find(tag) is not None for c in owned)
+              summary = {'status': 'parsed_original_xml', 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
+                         'cases': len(rows), 'statuses': dict(statuses), 'headers_consistent': headers_ok, 'nonpassing': failed,
+                         'all_passed': bool(rows) and headers_ok and not failed}
+              return summary, rows
+          try:
+              full, rows = xml_rows(out / 'full-native.xml')
+              actual = Counter((r.get('classname', ''), r.get('name', '')) for r in rows)
+              full.update(inventory_exact=actual == expected, unique_pairs=len(actual),
+                          missing=[{'classname': c, 'name': n, 'multiplicity': m} for (c, n), m in sorted((expected-actual).items())],
+                          extra=[{'classname': c, 'name': n, 'multiplicity': m} for (c, n), m in sorted((actual-expected).items())])
+              report['full_native'] = full
+              report['without_society'], _ = xml_rows(out / 'without-society.xml')
+              before_path = out / 'source-manifest-before.json'
+              after = source_manifest(Path('.'), os.environ['GITHUB_SHA'])
+              (out / 'source-manifest-after.json').write_text(json.dumps(after, indent=2) + '\n')
+              report['source_unchanged'] = before_path.is_file() and json.loads(before_path.read_text()) == after
+              binding = json.loads((out / 'diagnostic-source-binding.json').read_text())
+              report['checked_sources_unchanged'] = all(hashlib.sha256(Path(p).read_bytes()).hexdigest() == h for p, h in binding['checked_source_sha256'].items())
+              receipt = out / 'native-fixtures/full/growth-journey-evidence/automatic-annex-development.json'
+              if receipt.is_file() and not receipt.is_symlink() and receipt.stat().st_size <= 64 * 1024 * 1024:
+                  raw = receipt.read_bytes(); growth = json.loads(raw); hold = growth.get('capacity_hold', {})
+                  report['growth_observation'] = {'original_receipt_sha256': hashlib.sha256(raw).hexdigest(), 'passed': growth.get('passed'),
+                      'occupied_checks': hold.get('occupied_checks', 0), 'occupancy_wait_ticks': hold.get('occupancy_wait_ticks', 0),
+                      'observer_condition_seen': bool(hold.get('first_occupied_land_observation', {}).get('occupant_count', 0)),
+                      'snapshot_keys_present': [key for key in ('setup_land_observation', 'first_occupied_land_observation', 'last_occupied_land_observation', 'final_land_observation') if key in hold]}
+              else: report['growth_observation'] = {'status': 'missing_linked_or_omitted_original_receipt'}
+          except Exception as failure:
+              report['audit_error'] = type(failure).__name__ + ': ' + str(failure)[:2048]
+          junit = {'files': [], 'omissions': [], 'bytes': 0, 'cases': 0, 'nonpassing': 0, 'all_headers_consistent': True}
+          for index, path in enumerate(sorted(Path('addon/build/test-results/test').glob('TEST-*.xml'))):
+              size = path.stat().st_size
+              if index >= 512 or path.is_symlink() or size > 16*1024*1024 or junit['bytes']+size > 64*1024*1024:
+                  junit['omissions'].append({'path': str(path), 'bytes': size, 'reason': 'regular-file/count/byte bound'}); continue
+              target = out / 'junit-original' / path.name; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(path, target)
+              summary, rows = xml_rows(target); junit['files'].append({'path': str(target.relative_to(out)), **summary}); junit['bytes'] += size
+              junit['cases'] += len(rows); junit['nonpassing'] += len(summary.get('nonpassing', [])); junit['all_headers_consistent'] &= summary.get('headers_consistent', False)
+          report['junit'] = junit
+          logs = {}
+          for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
+              path = Path('addon/build') / folder / 'logs/latest.log'
+              if path.is_file() and not path.is_symlink():
+                  size = path.stat().st_size
+                  with path.open('rb') as stream:
+                      stream.seek(max(0, size-2*1024*1024)); raw = stream.read(2*1024*1024)
+                  clean = scrub(raw.decode('utf-8', errors='replace')).encode('utf-8')[-2*1024*1024:]
+                  (out / (profile + '-latest.scrubbed.log')).write_bytes(clean)
+                  logs[profile] = {'source_bytes': size, 'raw_tail_bytes': len(raw), 'prefix_omitted_bytes': max(0, size-len(raw)), 'scrubbed_bytes': len(clean), 'scrubbed': True}
+              else: logs[profile] = {'status': 'missing_or_linked'}
+          report['bounded_logs'] = logs
+          report['original_stage_outcomes'] = {key: os.environ.get(key, '') for key in ('HG_FULL_NATIVE_OUTCOME', 'HG_CITY_ISOLATION_OUTCOME', 'HG_SOCIETY_ABSENCE_OUTCOME', 'HG_RESTORE_PROFILE_OUTCOME')}
+          report['native_profile_complete_pass'] = bool(report.get('full_native', {}).get('all_passed') and report.get('full_native', {}).get('inventory_exact')
+              and report.get('without_society', {}).get('all_passed') and junit['cases'] == 1123 and not junit['nonpassing'] and not junit['omissions']
+              and junit['all_headers_consistent'] and report.get('source_unchanged') and report.get('checked_sources_unchanged')
+              and all(outcome == 'success' for outcome in report['original_stage_outcomes'].values()))
+          (out / 'original-profile-audit.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps({key: report.get(key) for key in ('source', 'native_profile_complete_pass', 'growth_observation', 'audit_error')}, indent=2))
+          if not report['native_profile_complete_pass']: raise SystemExit('The original modern native profile is incomplete or nonpassing; inspect unmodified XML and retained original receipts.')
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: pr339-modern-growth-occupancy-${{ github.sha }}
+          path: addon/build/modern-native-evidence/
+          if-no-files-found: warn
+          retention-days: 14

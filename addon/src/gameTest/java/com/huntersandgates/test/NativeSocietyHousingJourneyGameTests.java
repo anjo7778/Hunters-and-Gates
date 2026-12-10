@@ -116,6 +116,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         final Map<UUID,Vec3> residentPrevious = new TreeMap<>(), residentInitial = new TreeMap<>();
         final Map<UUID,Double> residentTravelled = new TreeMap<>(),residentNativeExitDistance=new TreeMap<>();
         final Map<UUID,Long> residentMovementTick=new TreeMap<>(),residentFootEntryTick=new TreeMap<>();
+        final Map<UUID,NativeWalkNavigationObservation.Session> residentNavigationObservations=new TreeMap<>();
         final Map<UUID,Long> residentGold = new TreeMap<>(), residentInsideTick = new TreeMap<>();
         final Map<UUID,TransportFlow> residentBaselineFlow = new TreeMap<>();
         final Map<UUID,Set<UUID>> residentTickets = new TreeMap<>();
@@ -421,6 +422,8 @@ public final class NativeSocietyHousingJourneyGameTests {
                 var member=state.civilian(id);var feet=apartment.entrance().offset(0,0,offset++);
                 var resident=publishBody(member,feet);residentBodies.put(id,resident);residentPrevious.put(id,resident.position());residentInitial.put(id,resident.position());
                 residentTravelled.put(id,0D);residentMovementTick.put(id,level.getGameTime());residentNativeExitDistance.put(id,0D);residentGold.put(id,member.gold());residentBaselineFlow.put(id,transportFlow(new Actor(ActorKind.CIVILIAN,id)));residentTickets.put(id,new HashSet<>());
+                residentNavigationObservations.put(id,NativeWalkNavigationObservation.register(resident,
+                        ()->originalWalkingTicket(id),()->walkingNavigationContext(id),walkingNavigationDeclaration()));
             }
             started=level.getGameTime();baselineGold=state.totalGold();baselinePublic=state.publicBalance(0);baselineInflow=state.externalInflow();baselineOutflow=state.externalOutflow();
             baselineSupplierValue=company.cash()+company.totalWages()+stockValue(company);baselineStockValue=stockValue();baselineWages=company.totalWages();baselineSupplierSales=company.totalSales();
@@ -1333,6 +1336,47 @@ public final class NativeSocietyHousingJourneyGameTests {
             }catch(Exception failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve bounded household entry operands",failure);}
         }
 
+        private Map<String,Object> walkingNavigationDeclaration(){
+            var row=new LinkedHashMap<String,Object>();row.put("origin",apartment.id());row.put("origin_entrance",position(apartment.entrance()));
+            row.put("origin_footprint",apartment.footprint());row.put("origin_template",apartment.templateId());
+            row.put("destination",target.id());row.put("destination_entrance",position(target.entrance()));
+            row.put("road_path_fingerprint",householdPath.fingerprint());row.put("road_path_distance",householdPath.distance());
+            var points=householdPath.points();row.put("road_path_point_count",points.size());row.put("road_path_point_limit",256);
+            row.put("road_path_points",points.stream().limit(256).map(p->List.of(p.x(),p.z())).toList());
+            row.put("road_path_points_omitted",Math.max(0,points.size()-256));return row;
+        }
+        private boolean originalWalkingTicket(UUID id){
+            var person=state.civilian(id);var services=society.carrier.hg$getServices();
+            var transport=services==null?null:services.transport();
+            var ticket=person==null||person.trip()==null||transport==null?null:transport.trip(person.trip());
+            var route=ticket==null?null:transport.route(ticket.currentRoute());
+            return services!=null&&services.cityLife()==state&&ticket!=null&&!ticket.terminal()&&ticket.actor().equals(new Actor(ActorKind.CIVILIAN,id))
+                    &&route!=null&&route.mode()==Mode.WALK;
+        }
+        private Map<String,Object> walkingNavigationContext(UUID id){
+            var row=new LinkedHashMap<String,Object>();var person=state.civilian(id);
+            var services=society.carrier.hg$getServices();var transport=services==null?null:services.transport();
+            var ticket=person==null||person.trip()==null||transport==null?null:transport.trip(person.trip());
+            row.put("same_city_state",services!=null&&services.cityLife()==state);
+            row.put("same_plan",InfrastructureServer.planFor(level).orElse(null)==plan);
+            row.put("ticket",residentTicketObservation(transport,ticket));
+            if(person!=null){row.put("home",person.home());row.put("location",person.location());
+                row.put("destination",person.destination());row.put("routine",person.routine());row.put("health",person.health());}
+            return row;
+        }
+        private void retainResidentNavigationOperands(){
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
+                row.put("scope","Passive original native navigation calls for exact original household bodies with active WALK tickets. No extra path queries, movement, arrival, native-AI or acceptance changes.");
+                row.put("source",System.getProperty("huntersgates.roadHandlingSource","local"));row.put("passed",passed);
+                row.put("tick",level.getGameTime());row.put("stage",lastStage);row.put("original_household",household);
+                row.put("sessions",residentNavigationObservations.values().stream().map(NativeWalkNavigationObservation.Session::snapshot).toList());
+                var folder=Path.of("housing-journey-evidence");Files.createDirectories(folder);
+                Files.writeString(folder.resolve("household-navigation-observations.json"),new GsonBuilder().create().toJson(row));
+            }catch(Exception|Error failure){com.mojang.logging.LogUtils.getLogger().error("Could not preserve bounded original household navigation calls",failure);}
+            finally{residentNavigationObservations.values().forEach(NativeWalkNavigationObservation.Session::close);}
+        }
+
         /** Bounded read-only identity/seat evidence for the existing resident
          * ring. No native path query, entity publication or transport action. */
         private Map<String,Object> residentBodyObservation(net.minecraft.world.entity.Entity entity){
@@ -1526,6 +1570,7 @@ public final class NativeSocietyHousingJourneyGameTests {
         @Override public void close() {
             if (closed) return; closed = true;
             RuntimeException receiptFailure = null; var cleanupFailures = new ArrayList<Throwable>();
+            retainResidentNavigationOperands();
             retainResidentEntryOperands();
             retainDamageOperands();
             retainConstructionOperands();

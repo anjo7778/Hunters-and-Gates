@@ -98,7 +98,7 @@ final class MunicipalNaturalSupply {
         int cx=origin.getX()>>4,cz=origin.getZ()>>4;
         for(int x=cx-CHUNK_RADIUS;x<=cx+CHUNK_RADIUS;x++)for(int z=cz-CHUNK_RADIUS;z<=cz+CHUNK_RADIUS;z++)chunks.add(new BlockPos(x,0,z));
         chunks.sort(Comparator.comparingLong(p->(long)(p.getX()-cx)*(p.getX()-cx)+(long)(p.getZ()-cz)*(p.getZ()-cz)));
-        int observed=0;
+        int inspectedCensuses=0;
         for(var coordinate:chunks){
             var chunk=level.getChunkSource().getChunkNow(coordinate.getX(),coordinate.getZ());if(chunk==null)continue;
             var census=MunicipalNaturalDepositProvenance.original(level,chunk).orElse(null);
@@ -107,7 +107,7 @@ final class MunicipalNaturalSupply {
             for(int i=0;i<census.cells().size();i++)if(census.cells().get(i).block().equals(expectedId)&&census.live(i)
                     &&state.naturalDeposits.available(census.x(),census.z(),census.fingerprint(),census.cells().size(),i)){relevant=true;break;}
             if(!relevant)continue;
-            if(observed++==MAX_CENSUSES)break;
+            if(inspectedCensuses++==MAX_CENSUSES)break;
             for(var cell:census.cells()){
                 var at=new BlockPos((census.x()<<4)+cell.x(),cell.y(),(census.z()<<4)+cell.z());
                 if(cell.block().equals(BuiltInRegistries.BLOCK.getKey(expected).toString())&&safe(level,facility,at,expected))positions.add(at);

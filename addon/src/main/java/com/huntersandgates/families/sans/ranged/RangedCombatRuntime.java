@@ -33,6 +33,11 @@ public final class RangedCombatRuntime {
     private int lastEvasionAttempt=-1;
     private int lastPersonalMovement=-1;
     private final RangedOwnerMotion motion=new RangedOwnerMotion();
+    private int rejectedEvasionTick=-1,rejectedEvasionWork;
+    private String lastEvasionOutcome="UNOBSERVED";
+    public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome){}
+    /** Read-only original owner diagnostics, no plan/source/funding or rights. */
+    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome);}
     private java.lang.ref.WeakReference<net.minecraft.world.entity.LivingEntity> focused=new java.lang.ref.WeakReference<>(null);
     private RangedCombatRuntime(ServerPlayer p,RangedPlayerSessions.Ready readiness){
         owner=p;this.readiness=readiness;capacity=new RangedCapacityLedger(p.getUUID(),PowerCombat.castSession(p));
@@ -75,7 +80,11 @@ public final class RangedCombatRuntime {
                 .filter(a->a!=null&&net.solocraft.api.skill.HunterSkills.hasLearned(owner,a.name())&&com.huntersandgates.platform.PowerEvolution.canUse(owner,a)).findFirst().orElse(null);
         if(ability==null)return;
         var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
-        if(observed!=null&&observed.currentlyThreatened())net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());
+        if(observed!=null&&observed.currentlyThreatened()){
+            boolean accepted=net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());
+            lastEvasionOutcome=accepted?"NATIVE_COMMITTED":"NATIVE_REJECTED";
+            if(!accepted){rejectedEvasionTick=tick;rejectedEvasionWork=RangedWorldWorkBudget.observedOwnerUse(owner);}
+        }
     }
     public List<RangedPreferences.BonePattern> recentBones(){return List.copyOf(recentBones);}
     void boneCommitted(RangedPreferences.BonePattern pattern){if(!live())throw new IllegalStateException("Current paid bone owner required");recentBones.addLast(pattern);while(recentBones.size()>4)recentBones.removeFirst();}

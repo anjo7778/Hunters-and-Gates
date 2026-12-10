@@ -28,6 +28,10 @@ final class RangedWorldWorkBudget {
     }
     private static final Map<MinecraftServer,Frame> FRAMES=Collections.synchronizedMap(new WeakHashMap<>());
     private RangedWorldWorkBudget(){}
+    static int observedOwnerUse(LivingEntity owner){
+        if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return 0;
+        var frame=FRAMES.get(level.getServer());return frame==null||frame.tick!=level.getServer().getTickCount()?0:frame.owners.getOrDefault(owner.getUUID(),0);
+    }
     private static boolean finite(AABB box){
         return box!=null&&Double.isFinite(box.minX)&&Double.isFinite(box.minY)&&Double.isFinite(box.minZ)
                 &&Double.isFinite(box.maxX)&&Double.isFinite(box.maxY)&&Double.isFinite(box.maxZ)

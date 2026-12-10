@@ -66,6 +66,13 @@ public final class NativeSansRangedJourneyServer {
             var report=active==null?new LinkedHashMap<String,Object>():active.report;
             report.put("status","failed");report.put("failure",t.toString());
             if(active!=null)report.put("pending_reason",active.player==null?"no player":RangedPlayerSessions.pendingReason(active.player.p));
+            if(active!=null&&active.player!=null){
+                try{
+                    active.player.acknowledge();report.put("original_native_client_feedback",active.player.feedback);
+                    report.put("original_native_owner_position",active.player.p.position());report.put("original_native_owner_velocity",active.player.p.getDeltaMovement());report.put("original_native_owner_mana",HunterMana.current(active.player.p));
+                    RangedCombatRuntime.current(active.player.p).ifPresent(runtime->report.put("original_native_runtime_observation",runtime.observation()));
+                }catch(Throwable observationFailure){report.put("native_observation_failure",observationFailure.toString());}
+            }
             Files.writeString(FMLPaths.GAMEDIR.get().resolve(System.getProperty("huntersgates.sansRangedJourneyStage","startup")+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
         }catch(Exception secondary){t.addSuppressed(secondary);}
         if(active!=null)active.finished=true;server.halt(false);
@@ -78,6 +85,7 @@ public final class NativeSansRangedJourneyServer {
     private static final class Player implements AutoCloseable {
         ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;
         MonarchControlStatePacket.State controls;
+        final ArrayDeque<String> feedback=new ArrayDeque<>();
         Player(MinecraftServer server,UUID id){
             var profile=new GameProfile(id,"HG_Sans_Disk");var initial=CommonListenerCookie.createInitial(profile,false);
             cookie=new CommonListenerCookie(profile,0,initial.clientInformation(),false,ConnectionType.NEOFORGE);
@@ -90,6 +98,7 @@ public final class NativeSansRangedJourneyServer {
         void acknowledge(){
             channel.runPendingTasks();channel.checkException();Object next;
             while((next=channel.readOutbound())!=null){
+                if(next instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket message){var text=message.content().getString();feedback.addLast(text.substring(0,Math.min(512,text.length())));while(feedback.size()>16)feedback.removeFirst();}
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchControlStatePacket.State s)controls=s;
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keep)p.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keep.getId()));

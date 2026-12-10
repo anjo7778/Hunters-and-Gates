@@ -19,6 +19,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -30,6 +32,7 @@ import net.solocraft.init.SololevelingModGameRules;
 import net.solocraft.util.JobChangeQuestManager;
 import net.solocraft.util.VesselClaimSavedData;
 import net.solocraft.util.VesselManager;
+import net.solocraft.util.VesselProgressionManager;
 
 /** Alpha 1 admission and compatibility components, never a survival progression receipt.
  * Prepared quest history and historical identities are explicit disposable fixture inputs.
@@ -116,14 +119,20 @@ public final class Alpha1ClassesGameTests {
                     state.Player = true;
                     state.Level = 100;
                     state.prevLevel = state.Level;
+                    state.Xp = 37;
+                    state.golds = 113;
                     state.JOB = vessel.hasLegacyJobId() ? vessel.legacyJobId() : VesselRegistry.CUSTOM_VESSEL_LEGACY_MIRROR;
                     state.vesselType = vessel.kind().legacyType();
                     state.vesselIdentity = VesselRegistry.storedIdentity(vessel);
                     state.finished_quests = "job_change,";
                     state.jobtimer = JobChangeQuestManager.STATE_IDLE;
+                    original.player.getInventory().setItem(7, new ItemStack(Items.BREAD, 3));
                     preserveUnknownLegacy(original);
                     helper.assertTrue(claims.tryClaim(claimKey(vessel), owner, 0), "Install only this fixture's declared historical native claim");
+                    prepareHistoricalEntitlements(helper, original, vessel);
+                    var saved = Snapshot.capture(original);
                     restored.player.load(original.player.saveWithoutId(new CompoundTag()));
+                    saved.assertUnchanged(helper, restored, "Actual historical player NBT restoration for " + vessel.id());
                     helper.assertTrue(restored.player.getUUID().equals(owner),
                             "Actual player NBT restore retains its original authenticated owner: " + vessel.id());
                     helper.assertTrue(VesselRegistry.of(restored.player).filter(v -> v.id().equals(vessel.id())).isPresent(),
@@ -263,6 +272,36 @@ public final class Alpha1ClassesGameTests {
 
     private static String claimKey(Vessel vessel) {
         return vessel.hasLegacyJobId() ? VesselManager.definitionForJob(vessel.legacyJobId()).key() : "vessel:" + vessel.id();
+    }
+
+    /** Complete this declared historical save through the same native entitlement owner used by login.
+     * Setting JOB alone leaves Plist="." and is not an already reconciled historical character.
+     * Only the native learned list and its synchronization marker may change during this setup;
+     * the complete canonical snapshot, including both fields, is immutable after save/load. */
+    private static void prepareHistoricalEntitlements(GameTestHelper helper, TestHunters fixture, Vessel vessel) {
+        var declared = Snapshot.capture(fixture);
+        var player = fixture.player;
+        int experienceLevel = player.experienceLevel, totalExperience = player.totalExperience;
+        float experienceProgress = player.experienceProgress, health = player.getHealth();
+        int food = player.getFoodData().getFoodLevel();
+        float saturation = player.getFoodData().getSaturationLevel();
+        VesselProgressionManager.reconcileEntitlements(player);
+
+        var expectedState = declared.nativeState.copy();
+        expectedState.putString("Plist", fixture.state().Plist);
+        var expectedPersistent = declared.persistent.copy();
+        expectedPersistent.putInt("sololeveling:last_synced_job_skills", (int) fixture.state().JOB);
+        new Snapshot(expectedState, expectedPersistent, declared.claims, declared.inventory,
+                declared.familyPresent, declared.family, declared.progressionPresent, declared.progression)
+                .assertUnchanged(helper, fixture, "Native historical entitlement setup for " + vessel.id());
+        helper.assertTrue(player.experienceLevel == experienceLevel && player.totalExperience == totalExperience
+                        && player.experienceProgress == experienceProgress && player.getHealth() == health
+                        && player.getFoodData().getFoodLevel() == food && player.getFoodData().getSaturationLevel() == saturation,
+                "Native entitlement setup preserves vanilla XP, health and food without refills: " + vessel.id());
+
+        var canonical = Snapshot.capture(fixture);
+        VesselProgressionManager.reconcileEntitlements(player);
+        canonical.assertUnchanged(helper, fixture, "Repeated native historical entitlement setup for " + vessel.id());
     }
 
     private record Snapshot(CompoundTag nativeState, CompoundTag persistent, CompoundTag claims,

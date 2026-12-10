@@ -570,7 +570,7 @@ def verify(directory: Path, source: str, seed: int = SEED) -> dict:
             "Original required frame/attestation inventory changed")
     attestations = mapping(report.get("attestations"), "Native attestations")
     require(set(attestations) == set(ATTESTATIONS) and all(value is True for value in attestations.values()),
-            "All thirteen exact native attestations must be true")
+            "All sixteen exact native attestations must be true")
     require(report.get("versions") == VERSIONS, "Original native provider versions differ from the pinned runtime")
     _runtime(runtime, source)
     log_raw = read(log_file, 1, 64 * 1024 * 1024)

@@ -2,12 +2,22 @@
   "schema": 1,
   "profile": "alpha1-awakening-v1",
   "component_only": true,
-  "expected_count": 68,
+  "expected_count": 74,
   "cases": [
     {
       "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
       "method": "activatedPhysicalStonesMoveActualSurvivalPlayerWithoutChargingOrGranting",
       "name": "activatedphysicalstonesmoveactualsurvivalplayerwithoutchargingorgranting"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "nativeColdDestinationWaitsForOriginalBlockEntityInitializationBeforeConsumption",
+      "name": "nativecolddestinationwaitsfororiginalblockentityinitializationbeforeconsumption"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
+      "method": "nativeColdDestinationRemovalStillRefusesBeforeRequirementsConsume",
+      "name": "nativecolddestinationremovalstillrefusesbeforerequirementsconsume"
     },
     {
       "holder": "com.huntersandgates.test.Alpha1WaystonesGameTests",
@@ -343,6 +353,26 @@
       "holder": "com.huntersandgates.test.Alpha1OrdinaryClassGameTests",
       "method": "nativePlayerRangerSlipstreamPaysOnceMovesAndRejectsUnaffordableOrCoolingCasts",
       "name": "nativeplayerrangerslipstreampaysoncemovesandrejectsunaffordableorcoolingcasts"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1TransportPolicyGameTests",
+      "method": "nativeWalkingKeepsObservedAndDistantCivilianCustody",
+      "name": "nativewalkingkeepsobservedanddistantciviliancustody"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1TransportPolicyGameTests",
+      "method": "retiredTransportAndPhoneActionsPreserveNativeRecords",
+      "name": "retiredtransportandphoneactionspreservenativerecords"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1TransportPolicyGameTests",
+      "method": "retiredTerminalVerbsRefuseWhileFiniteLocalTradeStillWorks",
+      "name": "retiredterminalverbsrefusewhilefinitelocaltradestillworks"
+    },
+    {
+      "holder": "com.huntersandgates.test.Alpha1TransportPolicyGameTests",
+      "method": "brokenNativeServiceBlocksRevokeAlphaReadinessWithoutErasingReceipts",
+      "name": "brokennativeserviceblocksrevokealphareadinesswithouterasingreceipts"
     }
   ]
 }

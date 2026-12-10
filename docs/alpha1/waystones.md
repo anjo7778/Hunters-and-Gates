@@ -66,6 +66,11 @@ The supported provider boundaries are deliberately distinct:
 2. `WaystoneTeleportEvent.Prepare` adds a supported preparation task that rechecks
    the same actor, source, destination and native state after loading and before
    requirements consumption, including the provider's own resolved safe landing.
+   FULL completion can precede the native block-entity `onLoad` pass. Final
+   validation therefore waits for `ServerTickEvent.Post` in a strictly later
+   server tick. The bounded, in-memory validation queue allows one request per
+   actual player and at most 256 requests; logout or server shutdown refuses
+   pending work. It owns no chunks, teleport tickets or payments.
    Merely cancelling this event would be insufficient:
    the pinned provider does not read its cancellation flag. A refused forced
    request also clears the event's supported chunk-position set.
@@ -87,6 +92,10 @@ anchor may arrive 1.5 blocks above the floor. The guard checks the player's full
 body and entire short descent for collisions, fluids and hazards, and requires
 solid safe support across the body width. It never invents a floor or moves the
 native destination to make an unsafe arrival pass.
+
+The [cold-load review](waystone-cold-load-review.md) records the original failed
+reopen journey, its exact provider boundaries, and the correction's pending
+native verification. A warm arrival does not qualify the cold-reopen path.
 
 The candidate `config/waystones-common.toml` should contain:
 
@@ -138,10 +147,13 @@ not permission to create a second destination or overwrite a player's blocks.
 
 ## Verification inventory and remaining proof
 
-The dedicated Waystones `alpha1Test` inventory contains eleven original native cases:
+The dedicated Waystones `alpha1Test` inventory contains thirteen native cases:
 
 - Activated physical stone travel moves the original survival ServerPlayer and
   preserves existing XP, Hunter progression and mana.
+- A cold target restored by native block-entity codecs waits for the actual
+  server's `onLoad` pass before one native requirement consumption and movement.
+- Removing that cold target during the wait refuses without movement or payment.
 - An undiscovered destination refuses without consuming requirements or granting
   activation.
 - Native Gate preparation, instance ownership and each active Job Change stage

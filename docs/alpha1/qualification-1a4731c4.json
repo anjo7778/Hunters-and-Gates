@@ -1,0 +1,2907 @@
+{
+  "schema": 1,
+  "kind": "alpha1_source_qualification_record_v1",
+  "source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d",
+  "source_tree": "8a29d237210be7dc9879e40bb71646063f355c67",
+  "status": "not-qualified",
+  "qualification": false,
+  "release_ready": false,
+  "publication_allowed": false,
+  "main_merge_allowed": false,
+  "studio_activation_allowed": false,
+  "scope": "Original results for this exact source; supporting passes do not replace failed gameplay gates or qualify later changes.",
+  "ci": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "workflow": ".github/workflows/alpha1-awakening.yml",
+    "run_id": 48629490760,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48629490760",
+    "status": "completed",
+    "terminal_record_pending": false,
+    "build_artifact_id": 16447981311,
+    "native_artifact_id": 16448723117,
+    "jobs_observed_utc": "2026-12-10T20:00:18.734Z",
+    "jobs": [
+      {
+        "id": 149449200767,
+        "name": "source-and-build",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149454209912,
+        "name": "native-components",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149454209986,
+        "name": "installed-candidate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149454210029,
+        "name": "rendered-components",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 149454210039,
+        "name": "legacy-class-regressions",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 149454211211,
+        "name": "optional-society-regressions",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "conclusion": "failure",
+    "rendered_artifact_id": 16448698409
+  },
+  "candidate": {
+    "version": "0.7.0-alpha.1",
+    "profile": "alpha1-awakening-v1",
+    "status": "prepared-not-accepted",
+    "new_world_only": true,
+    "addon_filename": "huntersgates-0.7.0-alpha.1.jar",
+    "addon_size": 21533672,
+    "addon_sha256": "2b9a5224cb3f86294b1c844fd18c86bbe4f24e14e824eac7950d4265e548122c",
+    "descriptor_sha256": "c3f39f777c6b3800837774db8349980ba3f87a734bfad6d8499e3084df5b9c51",
+    "third_party_pins": 24,
+    "definition_sha256": {
+      "manifest.json": "400f3826c3db77f494f55c44477fe9afaed25cc0058750609083a01220192861",
+      "pack.lock.json": "ab0c1e1c9d8962896d3eec4c8c70ae68472a05357bc6a380c4afbd56a9f1242b"
+    }
+  },
+  "archives": [
+    {
+      "path": "alpha1-ci-1a4731c4-build.zip",
+      "size": 42246740,
+      "sha256": "257bc646b12f1dbbe1347c2eead56edb0b5f80fb8375e2c30bbd4e4e18243afb",
+      "extracted_members_verified_identical": 735,
+      "artifact_id": 16447981311,
+      "artifact_name": "alpha1-build-1a4731c47e7a2a53da4f263cee2190c49198c45d-1",
+      "github_digest": "sha256:257bc646b12f1dbbe1347c2eead56edb0b5f80fb8375e2c30bbd4e4e18243afb",
+      "github_source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-installed.zip",
+      "size": 194835,
+      "sha256": "6f65fd9610a957813b6e611466a260bbe5f5862e4dd6ee8143128eb0809b60bd",
+      "extracted_members_verified_identical": 9,
+      "artifact_id": 16448561477,
+      "artifact_name": "alpha1-installed-1a4731c47e7a2a53da4f263cee2190c49198c45d-1",
+      "github_digest": "sha256:6f65fd9610a957813b6e611466a260bbe5f5862e4dd6ee8143128eb0809b60bd",
+      "github_source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-classes.zip",
+      "size": 89661,
+      "sha256": "24124f5126fe4ec07801eb5220cd777198bf3153b27b106e167e1777757f07c8",
+      "extracted_members_verified_identical": 4,
+      "artifact_id": 16448306612,
+      "artifact_name": "alpha1-legacy-classes-1a4731c47e7a2a53da4f263cee2190c49198c45d-1",
+      "github_digest": "sha256:24124f5126fe4ec07801eb5220cd777198bf3153b27b106e167e1777757f07c8",
+      "github_source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society.zip",
+      "size": 40438,
+      "sha256": "3708bf8a76b0b2b7345274693abbb49cd4e6c9d8bc5cb1af0fba8221f3628f9f",
+      "extracted_members_verified_identical": 10,
+      "artifact_id": 16448316371,
+      "artifact_name": "alpha1-legacy-without-society-1a4731c47e7a2a53da4f263cee2190c49198c45d-1",
+      "github_digest": "sha256:3708bf8a76b0b2b7345274693abbb49cd4e6c9d8bc5cb1af0fba8221f3628f9f",
+      "github_source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-monitor/alpha1-native-1a4731c4.zip",
+      "size": 40356437,
+      "sha256": "0fe0dbd00add1590aaba8ccc3942fef8f0383e7d75c21e0102e1fdb05fc7ad1a",
+      "extracted_members_verified_identical": 232,
+      "artifact_id": 16448723117,
+      "artifact_name": "alpha1-native-1a4731c47e7a2a53da4f263cee2190c49198c45d-1",
+      "github_digest": "sha256:0fe0dbd00add1590aaba8ccc3942fef8f0383e7d75c21e0102e1fdb05fc7ad1a",
+      "github_source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered.zip",
+      "size": 4396442,
+      "sha256": "e72d6204935a45949cdfef78a8c6e310b3b9a3e26c6a2c8a93ea4b31960cb54b",
+      "extracted_members_verified_identical": 117,
+      "artifact_id": 16448698409,
+      "artifact_name": "alpha1-rendered-1a4731c47e7a2a53da4f263cee2190c49198c45d-1",
+      "github_digest": "sha256:e72d6204935a45949cdfef78a8c6e310b3b9a3e26c6a2c8a93ea4b31960cb54b",
+      "github_source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d"
+    }
+  ],
+  "original_files": [
+    {
+      "path": "alpha1-ci-1a4731c4-build-original.log",
+      "size": 651326,
+      "sha256": "199877fb77ee03957c159a5f09f659f73a29d64765e2edaa6e217f444bef22cb"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-build/test-results/alpha1/build/candidate-build-identity.json",
+      "size": 478,
+      "sha256": "41ba5c843f04bd2545a7964f23435d441ab971763c3e2686e537af6f0e93e69a"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-build/addon/build/alpha1-candidate/candidate.json",
+      "size": 15623,
+      "sha256": "c3f39f777c6b3800837774db8349980ba3f87a734bfad6d8499e3084df5b9c51"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-build/addon/build/libs/huntersgates-0.7.0-alpha.1.jar",
+      "size": 21533672,
+      "sha256": "2b9a5224cb3f86294b1c844fd18c86bbe4f24e14e824eac7950d4265e548122c"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-build/addon/build/alpha1-candidate/manifest.json",
+      "size": 1628,
+      "sha256": "400f3826c3db77f494f55c44477fe9afaed25cc0058750609083a01220192861"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-build/addon/build/alpha1-candidate/pack.lock.json",
+      "size": 16140,
+      "sha256": "ab0c1e1c9d8962896d3eec4c8c70ae68472a05357bc6a380c4afbd56a9f1242b"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-installed/build-binding.json",
+      "size": 581,
+      "sha256": "1d627d6b43ab25db32eadd21b53fb416d52d3f82224cfaefd295fcb1c3507ba1"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-installed/qualification/result.json",
+      "size": 29080,
+      "sha256": "d94b1bd6fb34095987f94140753d308f10745ee1173ece83218d30eb0c094cd3"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-installed/qualification/installer.log",
+      "size": 483903,
+      "sha256": "2e648b800693ec78b15dfeaaaa09144b90f8e85edf62b4dd52680308e0fed71d"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-installed/qualification/server-console.log",
+      "size": 133232,
+      "sha256": "be11f3c23d7521c344e3b9c86ab9ee4b2864e60de7bac3d851df94ceb9df055c"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-installed/qualification/server-reopen-console.log",
+      "size": 83455,
+      "sha256": "0f58f72eb27355b94a28ab3294aa2eb11c10d255ed39d0a37d14d86867c43988"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-installed/qualification/junit.xml",
+      "size": 161,
+      "sha256": "cf042530e48bd054c8402986a57502873586d4d667fe7b0ac08eba4875fd30f2"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-classes/test-results/alpha1/legacy-classes.json",
+      "size": 11770,
+      "sha256": "0f23a0eeca8ca2dd282abfd02f693b3226bc3760466a32e070c9f3407fcd10e2"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-classes/addon/build/gametest-world/gametest-results.xml",
+      "size": 21782,
+      "sha256": "b0bb8685b3887e90d370056f0af006200d5f97af5c0766e2bc3482f676d4bca7"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/test-results/alpha1/optional-society/result.json",
+      "size": 2463,
+      "sha256": "97f13d6de77967e281e9371005c918bc36a04a725eb72a80b98eea22a88de2ea"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/test-results/alpha1/optional-society/launch-console.log",
+      "size": 125689,
+      "sha256": "51e4e814c7df1c7200f9b9d497d83f7628f2cd1bd58d58cfa723afc8a9142023"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/test-results/alpha1/optional-society/reader-console.log",
+      "size": 67,
+      "sha256": "21975e960022a5ab8f614454acb6ecce05199b0f7dcd5fc99cdd7df1bdafcaa3"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-native/addon/build/alpha1-native/3a54cecb-c54d-4323-b086-f88f006ec682/alpha1-native-summary.json",
+      "size": 41174,
+      "sha256": "87fcdce9b17443840717b3aecadfa694253c16d2167a4998fcc28df0a43beb8f"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-native/addon/build/alpha1-native/3a54cecb-c54d-4323-b086-f88f006ec682/alpha1-runtime-inputs.json",
+      "size": 6122,
+      "sha256": "a890a4af5ebeea2526a9efb1001659a0d59c1950715c8d88ac8d8b7dfc115a4c"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-native/addon/build/alpha1-native/3a54cecb-c54d-4323-b086-f88f006ec682/alpha1-native.marker",
+      "size": 37,
+      "sha256": "9f8cf7c993bbc4fea0eb885a3eee6967f9ba5bef53852c6d64608362c50e1ac2"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-native/addon/build/alpha1-native/3a54cecb-c54d-4323-b086-f88f006ec682/gametest-results.xml",
+      "size": 9126,
+      "sha256": "ac0c9e7250768c98470bf56a6ba02b9c86d2a18b3cb7001fd51d0feb3ecf5d93"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-native/addon/build/alpha1-native/3a54cecb-c54d-4323-b086-f88f006ec682/server.properties",
+      "size": 1390,
+      "sha256": "0bb27c9a27b6a3ab390d0752307ed557ad2ee4614b02fb9fc88cf9b6e54f22a0"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-native/addon/build/alpha1-native/3a54cecb-c54d-4323-b086-f88f006ec682/logs/latest.log",
+      "size": 229239,
+      "sha256": "8834b225ac94264af26838d84675c257350dc29c112e70284d3b6bc0286f5a3e"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-monitor/github-native-log-terminal.json",
+      "size": 370692,
+      "sha256": "d4b82240e9a86696893e0eac55b269659646b75792787b999080abde908e07ab"
+    },
+    {
+      "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/result.json",
+      "size": 48661,
+      "sha256": "21d3b44d69dd48e7870e3f1bda011cd7d716778c8cef0128559714c5343d29b3"
+    },
+    {
+      "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-runtime-inputs.json",
+      "size": 6122,
+      "sha256": "a890a4af5ebeea2526a9efb1001659a0d59c1950715c8d88ac8d8b7dfc115a4c"
+    },
+    {
+      "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client.marker",
+      "size": 37,
+      "sha256": "9d545b64d0e1c93ed623f75223bf79f8e13a742564a6b4ed9dba21b762e92a5f"
+    },
+    {
+      "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/logs/latest.log",
+      "size": 663635,
+      "sha256": "daada27af6365ab2402f64acea08c11c617765c323672b23374d7ce3845f9d68"
+    },
+    {
+      "path": "alpha1-rendered-original-travel-1a4731c4.log",
+      "size": 602427,
+      "sha256": "80684d4f25be86f68937dd8bea15b4dba1737d2d37087e1acc9f46f4a4b9f94b"
+    },
+    {
+      "path": "alpha1-rendered-1a4731c4-original-reader.log",
+      "size": 1181,
+      "sha256": "190190ec0a39baac1d810a979a780d29402533984bd3c42437ac4969a52522e4"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/addon/build/gametest-without-society/optional-society.marker",
+      "size": 37,
+      "sha256": "bc72cde5954be6acb8689a5f5769b3557e943ef0bd4385552e549d30c7ab85b4"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/addon/build/gametest-without-society/optional-society-host.json",
+      "size": 1336,
+      "sha256": "a7fe3751f69ab312a1ed004ecd01a3ec99ec5c676ffee0df8c1f760592ec089a"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/addon/build/gametest-without-society/optional-society-runtime.json",
+      "size": 5662,
+      "sha256": "e2ba1cae71b1d641b37bb671c02659d4323483c78ee1cee7592ac03e55ad0f86"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/addon/build/gametest-without-society/gametest-results.xml",
+      "size": 1309,
+      "sha256": "fd88e5fc51bf453cc5bee8c1f09c4e4a3212fbe340f7b0bf4f93c358cec4e229"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-legacy-without-society/addon/build/gametest-without-society/logs/latest.log",
+      "size": 63210,
+      "sha256": "96b07e24337b63dbce2b1020bbc4d03fc0f13b134ea1d00837c8712f864d7393"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-monitor/qualification-jobs-terminal-probe.json",
+      "size": 19485,
+      "sha256": "51d16d915b0443e119334774763ae1d69c5c35c385916bb0884ce781ceaab2a1"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-monitor/qualification-artifacts-terminal-probe.json",
+      "size": 6058,
+      "sha256": "5e70058cb3ffdf94efd0ea6ed3c0dbb49caf28d39d1b078c4de321ab092027ef"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-monitor/qualification-source-run-terminal-probe.json",
+      "size": 824,
+      "sha256": "e895c699b9b37c2015b16f3fec4e2b0298beabc8d7b34be8ef4a7a87537585f4"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-monitor/qualification-rendered-log-original.json",
+      "size": 962343,
+      "sha256": "bb4feb8f475c3fe79f24bb25466b5818d52b60d6badb98ee631857594d32f125"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered-original.log",
+      "size": 952637,
+      "sha256": "79f1ee5cca0e6237b311a40ec73d9a60bf8f38d99aa73a77f5dd6d1c80415f66"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered/test-results/alpha1/rendered/build-binding.json",
+      "size": 677,
+      "sha256": "7c7e07c1f5ce1361064be0c08ce1be2ef36e45a5512734c3d28b8a07062f2639"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/result.json",
+      "size": 48644,
+      "sha256": "85d4b6ff140aac0954f17534f251dec199a084253f6321473233db318322d8e7"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-runtime-inputs.json",
+      "size": 6122,
+      "sha256": "a890a4af5ebeea2526a9efb1001659a0d59c1950715c8d88ac8d8b7dfc115a4c"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client.marker",
+      "size": 37,
+      "sha256": "39e78fc3d893d983555ee7676db4a2875bb924185233ffeb74883ebe9d4b5d52"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/logs/latest.log",
+      "size": 707714,
+      "sha256": "5b88a3595ea2a0d87edf2e9369c530ef4a0304b8f5b617694bcb64188b559528"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered/test-results/alpha1/rendered/launch-console.log",
+      "size": 736128,
+      "sha256": "1f4f84a146377f6ab04417b6a7b4f7e779bb286d28e00bb15a85daef86a2dc45"
+    },
+    {
+      "path": "alpha1-ci-1a4731c4-rendered/test-results/alpha1/rendered/verifier-console.log",
+      "size": 844,
+      "sha256": "3f3b5272004f22d53550caa617f47432f85f81f34681fb48dd650734783b2c1d"
+    }
+  ],
+  "build": {
+    "status": "passed",
+    "python_tests": 1663,
+    "python_seconds": 174.024,
+    "jvm_suites": 328,
+    "jvm_cases": 1517,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "scope": "Build and supporting tests, not native or rendered acceptance"
+  },
+  "installed_candidate": {
+    "status": "passed",
+    "scope": "installed production candidate; two native dedicated JVMs in the same normal world",
+    "max_tick_time_ms": 60000,
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "stages": {
+      "exact_installed_artifacts": "pass",
+      "loader_install": "pass",
+      "startup": "pass",
+      "tick_save_shutdown": "pass",
+      "same_world_reopen": "pass",
+      "native_alpha1_normal_world": "pass",
+      "unchanged_installed_archives": "pass"
+    },
+    "processes": [
+      {
+        "phase": "initial",
+        "world": "disposable-ci-world",
+        "timeout_seconds": 600,
+        "tick_seconds": 15,
+        "storage": "huntersgates_release:published_pack_reopen",
+        "witness": "cfa92dfd9643c4448c6ef1e088957bd9",
+        "log": "server-console.log",
+        "status": "pass",
+        "process_id": 2817,
+        "startup": true,
+        "commands": [
+          "list",
+          "data modify storage huntersgates_release:published_pack_reopen witness set value \"cfa92dfd9643c4448c6ef1e088957bd9\"",
+          "data get storage huntersgates_release:published_pack_reopen witness",
+          "save-all flush",
+          "stop"
+        ],
+        "native_storage_write": true,
+        "native_witness_confirmed": true,
+        "native_save_confirmed": true,
+        "native_replies": [
+          "Modified storage huntersgates_release:published_pack_reopen",
+          "Storage huntersgates_release:published_pack_reopen has the following contents: \"cfa92dfd9643c4448c6ef1e088957bd9\"",
+          "Saved the game"
+        ],
+        "exit_code": 0,
+        "log_sha256": "be11f3c23d7521c344e3b9c86ab9ee4b2864e60de7bac3d851df94ceb9df055c"
+      },
+      {
+        "phase": "reopen",
+        "world": "disposable-ci-world",
+        "timeout_seconds": 600,
+        "tick_seconds": 15,
+        "storage": "huntersgates_release:published_pack_reopen",
+        "witness": "cfa92dfd9643c4448c6ef1e088957bd9",
+        "log": "server-reopen-console.log",
+        "status": "pass",
+        "saved_world_before_spawn": {
+          "level.dat": {
+            "size": 6391,
+            "sha256": "11c54576ffdd0ab58be9838b53292ee9f1788c6efa54fdc5df3924dc1993d76c"
+          },
+          "data/command_storage_huntersgates_release.dat": {
+            "size": 125,
+            "sha256": "3e4d45fc75cd255b4da6936bf3475758c80865153581f2ccfff264decad0c655"
+          }
+        },
+        "process_id": 2933,
+        "startup": true,
+        "commands": [
+          "list",
+          "data get storage huntersgates_release:published_pack_reopen witness",
+          "save-all flush",
+          "stop"
+        ],
+        "native_storage_write": false,
+        "native_witness_confirmed": true,
+        "native_save_confirmed": true,
+        "native_replies": [
+          "Storage huntersgates_release:published_pack_reopen has the following contents: \"cfa92dfd9643c4448c6ef1e088957bd9\"",
+          "Saved the game"
+        ],
+        "exit_code": 0,
+        "log_sha256": "0f58f72eb27355b94a28ab3294aa2eb11c10d255ed39d0a37d14d86867c43988"
+      }
+    ],
+    "installer": {
+      "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-installer.jar",
+      "checksum_url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-installer.jar.sha256",
+      "sha256": "bb971287ab44fc43f27da77ac34e263a3885d73fb842ceeb20ee5c517ff4378c",
+      "size": 6972025,
+      "exit_code": 0,
+      "command": [
+        "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+        "-jar",
+        "installer.jar",
+        "--installServer"
+      ],
+      "log": "installer.log",
+      "log_identity": {
+        "sha256": "2e648b800693ec78b15dfeaaaa09144b90f8e85edf62b4dd52680308e0fed71d",
+        "size": 483903
+      }
+    },
+    "jvm": {
+      "binary_sha256": "75fc4bd3b528a2058a94fa2249a620c73c0717d652e9a072be1e13ba2fcc10dc",
+      "version": "Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError\nopenjdk version \"[IP]\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-[IP]+2 (build [IP]+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-[IP]+2 (build [IP]+2-LTS, mixed mode, sharing)",
+      "inherited_option_sha256": {
+        "JAVA_TOOL_OPTIONS": "cc3d26a2edfe42d359426d4d9d8c1388350c19c31e8c45608a93f73902ef3a13"
+      }
+    },
+    "launcher": {
+      "argument_file": "libraries/net/neoforged/neoforge/21.1.259/unix_args.txt",
+      "sha256": "29d817504e3e67d2d7f2293039e56b961d35bf96a43d96d47fdefc3d9febd3ff",
+      "size": 6119,
+      "server_arguments": [
+        "/usr/lib/jvm/temurin-21-jdk-amd64/bin/java",
+        "-Xms1G",
+        "-Xmx4G",
+        "@/tmp/hunters-gates-alpha1-installed-j0r_nhg_/libraries/net/neoforged/neoforge/21.1.259/unix_args.txt",
+        "nogui"
+      ]
+    },
+    "server_properties": {
+      "sha256": "c65fb4852ef77fdd3993062cc59b22a1bf214a10cec74343165188910830b367",
+      "text": "server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-name=disposable-ci-world\nlevel-seed=9\nlevel-type=minecraft:normal\ngamemode=survival\ndifficulty=normal\nview-distance=3\nsimulation-distance=3\nmax-players=1\nenable-query=false\nenable-rcon=false\nspawn-protection=0\nmax-tick-time=60000\n"
+    },
+    "tool_sha256": {
+      "alpha1_installed_compatibility.py": "a291ee7c9759887854a0f3c18ad1830d3213e058607aaf73426abc0960f77035",
+      "alpha1_candidate_delivery.py": "7e01866884ca4a2a0174656164ed8027d28cb486d3ab9a4bbfe62c579af0cbc1",
+      "alpha1_profile.py": "7a381d1694a50042c5f4b264e32287c5760db699b77f28d1896c4c6e43944943",
+      "compatibility.py": "a545c4a866831142212d8289fb9c720c6b0399efd97971248f2f3ce774c72181",
+      "packlib.py": "c763a50d68b1a2dd71f1218f5426f3ef626b86ad2504a14fcf5047866598da43",
+      "publish_power_release.py": "26c8e20187a13d414409aeed0cf116451bfe84da752464032aafe5d113cefa0d",
+      "verify_native_parking_commission.py": "c102d4b1071233737a044af008eef529b0385b6f63930fcd6cd81b44e1e2bdf3"
+    },
+    "installed_mods": [
+      {
+        "filename": "geckolib-neoforge-1.21.1-4.9.5.jar",
+        "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+        "size": 638963,
+        "url": "https://edge.forgecdn.net/files/9843/659/geckolib-neoforge-1.21.1-4.9.5.jar",
+        "side": "both",
+        "mod_ids": [
+          "geckolib"
+        ]
+      },
+      {
+        "filename": "SLR1.3.3.jar",
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+        "size": 42573194,
+        "url": "https://edge.forgecdn.net/files/8845/406/SLR1.3.3.jar",
+        "side": "both",
+        "mod_ids": [
+          "sololeveling"
+        ]
+      },
+      {
+        "filename": "sls-1.2.2.jar",
+        "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+        "size": 349626,
+        "url": "https://edge.forgecdn.net/files/9085/669/sls-1.2.2.jar",
+        "side": "both",
+        "mod_ids": [
+          "sls"
+        ]
+      },
+      {
+        "filename": "slrforge-1.0.0.jar",
+        "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+        "size": 2177802,
+        "url": "https://edge.forgecdn.net/files/9222/309/slrforge-1.0.0.jar",
+        "side": "both",
+        "mod_ids": [
+          "slrforge"
+        ]
+      },
+      {
+        "filename": "slrdungeons-0.34.1-beta.jar",
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+        "size": 89310737,
+        "url": "https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar",
+        "side": "both",
+        "mod_ids": [
+          "slrdungeons"
+        ]
+      },
+      {
+        "filename": "SLHS-1.0.11.jar",
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "size": 2664252,
+        "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+        "side": "both",
+        "mod_ids": [
+          "hunter_society"
+        ]
+      },
+      {
+        "filename": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+        "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+        "size": 8578288,
+        "url": "https://edge.forgecdn.net/files/8175/609/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+        "side": "both",
+        "mod_ids": [
+          "epicfight"
+        ]
+      },
+      {
+        "filename": "WeaponsOfMiracles-2.0.178.jar",
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+        "size": 20941584,
+        "url": "https://edge.forgecdn.net/files/8829/395/WeaponsOfMiracles-2.0.178.jar",
+        "side": "both",
+        "mod_ids": [
+          "wom"
+        ]
+      },
+      {
+        "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+        "size": 1146864,
+        "url": "https://edge.forgecdn.net/files/7760/593/ParCool-1.21.1-3.4.3.3-NF.jar",
+        "side": "both",
+        "mod_ids": [
+          "parcool"
+        ]
+      },
+      {
+        "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+        "size": 387088,
+        "url": "https://edge.forgecdn.net/files/7490/217/epic%20x%20parcool-neoforge-21.0.0-1.21.1.jar",
+        "side": "both",
+        "mod_ids": [
+          "epicparcool"
+        ]
+      },
+      {
+        "filename": "lostcities-1.21-8.4.8.jar",
+        "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b",
+        "size": 1433676,
+        "url": "https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar",
+        "side": "both",
+        "mod_ids": [
+          "lostcities"
+        ]
+      },
+      {
+        "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+        "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+        "size": 410690,
+        "url": "https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar",
+        "side": "both",
+        "mod_ids": [
+          "curios"
+        ]
+      },
+      {
+        "filename": "waystones-neoforge-1.21.1-21.1.48.jar",
+        "sha256": "55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06",
+        "size": 1254655,
+        "url": "https://edge.forgecdn.net/files/10031/522/waystones-neoforge-1.21.1-21.1.48.jar",
+        "side": "both",
+        "mod_ids": [
+          "waystones"
+        ]
+      },
+      {
+        "filename": "balm-neoforge-1.21.1-21.0.68.jar",
+        "sha256": "41aec12fadabbde86c6cad44b69996d6b23e1b8ac3a64ae64e4affeac82f18c5",
+        "size": 786009,
+        "url": "https://edge.forgecdn.net/files/10032/224/balm-neoforge-1.21.1-21.0.68.jar",
+        "side": "both",
+        "mod_ids": [
+          "balm"
+        ]
+      },
+      {
+        "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+        "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+        "size": 8073221,
+        "url": "https://cdn.modrinth.com/data/wvMc8AJt/versions/XMHRtEIk/lightmanscurrency-1.21-2.3.0.6.jar",
+        "side": "both",
+        "mod_ids": [
+          "lightmanscurrency"
+        ]
+      },
+      {
+        "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+        "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
+        "size": 3160490,
+        "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+        "side": "both",
+        "mod_ids": [
+          "farmersdelight"
+        ]
+      },
+      {
+        "filename": "KRdelight-neoforge-2.0.0-b1.jar",
+        "sha256": "a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633",
+        "size": 601255,
+        "url": "https://cdn.modrinth.com/data/7RX5NJsV/versions/9L2bKSjm/KRdelight-neoforge-2.0.0-b1.jar",
+        "side": "both",
+        "mod_ids": [
+          "korean_food"
+        ]
+      },
+      {
+        "filename": "culturaldelights-1.21.1-0.19.8.jar",
+        "sha256": "3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc",
+        "size": 1004043,
+        "url": "https://cdn.modrinth.com/data/YttyNOFA/versions/LYCtSz7r/culturaldelights-1.21.1-0.19.8.jar",
+        "side": "both",
+        "mod_ids": [
+          "culturaldelights"
+        ]
+      },
+      {
+        "filename": "youkaisfeasts-1.1.3.jar",
+        "sha256": "c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747",
+        "size": 3964237,
+        "url": "https://cdn.modrinth.com/data/Ohy0TgO2/versions/wO1Dq6PM/youkaisfeasts-1.1.3.jar",
+        "side": "both",
+        "mod_ids": [
+          "youkaisfeasts"
+        ]
+      },
+      {
+        "filename": "[1.21.1] Roll Delight-1.3.0-neoforge.jar",
+        "sha256": "ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a",
+        "size": 143358,
+        "url": "https://cdn.modrinth.com/data/LBa22RMa/versions/DvPAwojw/%5B1.21.1%5D%20Roll%20Delight-1.3.0-neoforge.jar",
+        "side": "both",
+        "mod_ids": [
+          "roll_delight"
+        ]
+      },
+      {
+        "filename": "letsdo-bakery-neoforge-2.1.12.jar",
+        "sha256": "d7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231",
+        "size": 1087926,
+        "url": "https://cdn.modrinth.com/data/oNB5jhlA/versions/DCBD28KS/letsdo-bakery-neoforge-2.1.12.jar",
+        "side": "both",
+        "mod_ids": [
+          "bakery"
+        ]
+      },
+      {
+        "filename": "architectury-13.0.12-neoforge.jar",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+        "size": 584731,
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+        "side": "both",
+        "mod_ids": [
+          "architectury"
+        ]
+      },
+      {
+        "filename": "letsdo-farm_and_charm-neoforge-1.1.30.jar",
+        "sha256": "4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd",
+        "size": 2875644,
+        "url": "https://cdn.modrinth.com/data/HJetCzWo/versions/MHwqmUI6/letsdo-farm_and_charm-neoforge-1.1.30.jar",
+        "side": "both",
+        "mod_ids": [
+          "farm_and_charm"
+        ]
+      },
+      {
+        "filename": "letsdo-foundation-neoforge-1.1.0.jar",
+        "sha256": "d791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1",
+        "size": 784047,
+        "url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/eJNr3phb/letsdo-foundation-neoforge-1.1.0.jar",
+        "side": "both",
+        "mod_ids": [
+          "foundation"
+        ]
+      }
+    ],
+    "saved_world_after_initial_shutdown": {
+      "level.dat": {
+        "size": 6391,
+        "sha256": "11c54576ffdd0ab58be9838b53292ee9f1788c6efa54fdc5df3924dc1993d76c"
+      },
+      "data/command_storage_huntersgates_release.dat": {
+        "size": 125,
+        "sha256": "3e4d45fc75cd255b4da6936bf3475758c80865153581f2ccfff264decad0c655"
+      }
+    },
+    "saved_world_after_reopen_shutdown": {
+      "level.dat": {
+        "size": 6391,
+        "sha256": "f0a47410b3a8e024bc3724dc0ef629c02871b333ec0ef60943b9ea9437468f24"
+      },
+      "data/command_storage_huntersgates_release.dat": {
+        "size": 125,
+        "sha256": "3e4d45fc75cd255b4da6936bf3475758c80865153581f2ccfff264decad0c655"
+      }
+    },
+    "retained_world": {
+      "world": "disposable-ci-world",
+      "level": {
+        "sha256": "f0a47410b3a8e024bc3724dc0ef629c02871b333ec0ef60943b9ea9437468f24",
+        "size": 6391
+      },
+      "profile_marker": {
+        "sha256": "b44feb2548894d97695bd99ffe6a7ce7277f7624e48efc779b6e99b52e49087c",
+        "size": 93
+      },
+      "seed": 9,
+      "generator": "minecraft:noise",
+      "settings": "minecraft:overworld",
+      "gametype": "survival",
+      "native_data_after_reopen": {
+        "data/command_storage_huntersgates_release.dat": {
+          "sha256": "3e4d45fc75cd255b4da6936bf3475758c80865153581f2ccfff264decad0c655",
+          "size": 125
+        },
+        "data/hunter_society.dat": {
+          "sha256": "dc474d30a16a26d0a329a651160325130bfda33bed7694bef63bb71ec1e41388",
+          "size": 822221
+        },
+        "data/huntersgates_city_structure_oracle.dat": {
+          "sha256": "b49940b0e0de1d4ab72e6ee232ff06b0f2f14b0e14b98c2f7862bffcc11e4a41",
+          "size": 2172
+        },
+        "data/huntersgates_countries.dat": {
+          "sha256": "2e1c72c7b44628e42f00b68f68a664964531567c1f4a4b8f00c4c93582600abe",
+          "size": 100568
+        },
+        "data/huntersgates_destruction.dat": {
+          "sha256": "6b74e75d2bbd25bea327bd29adb88161ac2f919386e84ce731b142ba09b4dd7e",
+          "size": 156
+        },
+        "data/huntersgates_food_economy.dat": {
+          "sha256": "18dcd6eeba77e1313b36a8e497450a689477c889ab55a80f4a48cc788e7fd1c6",
+          "size": 28908
+        },
+        "data/huntersgates_infrastructure.dat": {
+          "sha256": "272bfcdfb863856c49a8e24dfc8c220bb62fd21f7e571830cd6d453803026f0f",
+          "size": 2126
+        },
+        "data/huntersgates_modern_generation_quarantine.dat": {
+          "sha256": "32343b7f43a0714fed3cfa14c136f926309c25cbcf75725f3d9cdb4f5210a87b",
+          "size": 90
+        },
+        "data/huntersgates_modern_world.dat": {
+          "sha256": "f27222df8f9b406878e1d623294419d7f3da11ac9e3713dec91a70bdbd7bd0eb",
+          "size": 319
+        },
+        "data/huntersgates_physical_cities.dat": {
+          "sha256": "71592da55335d0774464eef2810c445db3dce81b4b7e45bd8af26f1c4346831e",
+          "size": 661
+        },
+        "data/huntersgates_release_profile.dat": {
+          "sha256": "b44feb2548894d97695bd99ffe6a7ce7277f7624e48efc779b6e99b52e49087c",
+          "size": 93
+        },
+        "data/huntersgates_road_construction.dat": {
+          "sha256": "085c06cc6576d8103af0a76cab5801839efab412694c759463982170172cf204",
+          "size": 3428
+        },
+        "data/huntersgates_road_network.dat": {
+          "sha256": "dcebd474f3c2237be1970a1ed511150e123dbe10d0c86dab7bd0d15a90fe0bf7",
+          "size": 1382
+        },
+        "data/huntersgates_tournaments.dat": {
+          "sha256": "d701d81ef9b6e26ec452c7d7a86d413a857e390b95c1dea8c3353d9fb6a1c3f8",
+          "size": 190
+        },
+        "data/huntersgates_world_credits.dat": {
+          "sha256": "eaadfb7d6e3022a5571b0c4f273a30dbe8d7f33b242bf6399854a06e503ad59d",
+          "size": 153
+        },
+        "data/huntersgates_world_powers.dat": {
+          "sha256": "b2b67bc2b65b49c019ed91b840e93a3050437f7e020359db6b38739ad9115e6d",
+          "size": 955
+        },
+        "data/lightmanscurrency_trader_data.dat": {
+          "sha256": "c1c1390d3cec4e6511e8a32be3ef708ddc755f17a03ed2900e6e71572b6c65ca",
+          "size": 580
+        },
+        "data/lostcities_data.dat": {
+          "sha256": "57e42cd4308c91849032904fedaf9a1eed66db90fddeb0db5a907356cb7065b9",
+          "size": 89
+        },
+        "data/neoforge_data_attachments.dat": {
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+          "size": 48
+        },
+        "data/raids.dat": {
+          "sha256": "6ae0067a283ae23544c14fcca29a3db29b97fa591f9f29dbdb097440e38b2f14",
+          "size": 90
+        },
+        "data/scoreboard.dat": {
+          "sha256": "7d36d94302765140b9461c1669a596c40aee81666cad1edcf9473f3a3bcb788c",
+          "size": 246
+        },
+        "data/slrdungeons_monarch_defaults.dat": {
+          "sha256": "95486bd4cbd73d4d98f343e42a5792ef5315214015acca508842844d73247562",
+          "size": 48
+        },
+        "data/slrdungeons_raid.dat": {
+          "sha256": "38b9b8d369255ed15cd0ce9121761321d372faf6cb52ed45edb0fede42e6dcc7",
+          "size": 199
+        },
+        "data/solocraft_guilds.dat": {
+          "sha256": "2e79b33d543c7c31d2cd172a6c81dfdc36d89bce1e71dfb2f9416787711f2578",
+          "size": 197267
+        },
+        "data/sololeveling_mapvars.dat": {
+          "sha256": "0391bca7f0ded3091c3e5f50354c8a6dd9d7d4e3926643d42703362f3efbf8ef",
+          "size": 166
+        },
+        "data/waystones.dat": {
+          "sha256": "e90e608139c419cb8a21861294d403531f97040bd5b01de972d07ee312dcc345",
+          "size": 300
+        }
+      },
+      "runtime_config_identity": {
+        "config/huntersgates-release.toml": {
+          "sha256": "440e242f41be760663074ed9dae94bc73ec552ad533813dc6e58586bf4af63a3",
+          "size": 247
+        },
+        "config/waystones-common.toml": {
+          "sha256": "c32c2a93a25ef81d5b9f5d1b5fe0c88f2fab821e909ee74b93a24307a0b98181",
+          "size": 6361
+        }
+      }
+    },
+    "raw_world_uploaded": false,
+    "client_gameplay": "not-tested",
+    "natural_survival": "not-tested",
+    "windows_singleplayer": "not-tested"
+  },
+  "legacy_class_regressions": {
+    "status": "passed",
+    "original_cases": 170,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "source": "1a4731c47e7a2a53da4f263cee2190c49198c45d",
+    "original_xml_sha256": "b0bb8685b3887e90d370056f0af006200d5f97af5c0766e2bc3482f676d4bca7",
+    "strict_reader_status": "passed",
+    "scope": "Focused native class component only; full regression, rendered, transit and release gates remain required"
+  },
+  "optional_society_absence": {
+    "schema": 1,
+    "status": "passed",
+    "qualification": false,
+    "release_ready": false,
+    "profile": "legacy",
+    "runtime_profile": "pack-no-cities-no-transport-no-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+    "source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d",
+    "source_tree": "8a29d237210be7dc9879e40bb71646063f355c67",
+    "run_id": "f2d15ea6-158f-4add-ba01-16f415e9e4b7",
+    "pid": 3865,
+    "original_cases": 10,
+    "case_names": [
+      "nativeworkshopactivationhonorsdefaultsandoptout",
+      "missingnativesocietyproducessafereadonlyportal",
+      "regionaldiagnosticsobserverealtickswithoutchangingworldstate",
+      "nativesnapshotcannotloadsavedownersorchunks",
+      "firstuseexplainsawakeningwithoutgrantingprogress",
+      "classreconciliationusesnativeslotsandpreservesnativeprogress",
+      "diagnosticclasscastusesnativemanacooldownandclass",
+      "areceiptfollowsrealpaymentandcooldownwithoutarecentcastcache",
+      "zeromanaandunlearnedrefusalscannotpublish",
+      "retiredskillarchivesurvivesactualsaveanddeathclone"
+    ],
+    "scope": "Ten original loaded-core legacy components with actual optional Society absence; not Alpha or natural survival acceptance",
+    "original_evidence": {
+      "marker": {
+        "filename": "optional-society.marker",
+        "sha256": "bc72cde5954be6acb8689a5f5769b3557e943ef0bd4385552e549d30c7ab85b4",
+        "size": 37
+      },
+      "host": {
+        "filename": "optional-society-host.json",
+        "sha256": "a7fe3751f69ab312a1ed004ecd01a3ec99ec5c676ffee0df8c1f760592ec089a",
+        "size": 1336
+      },
+      "native_runtime": {
+        "filename": "optional-society-runtime.json",
+        "sha256": "e2ba1cae71b1d641b37bb671c02659d4323483c78ee1cee7592ac03e55ad0f86",
+        "size": 5662
+      },
+      "native_xml": {
+        "filename": "gametest-results.xml",
+        "sha256": "fd88e5fc51bf453cc5bee8c1f09c4e4a3212fbe340f7b0bf4f93c358cec4e229",
+        "size": 1309
+      },
+      "native_log": {
+        "filename": "latest.log",
+        "sha256": "96b07e24337b63dbce2b1020bbc4d03fc0f13b134ea1d00837c8712f864d7393",
+        "size": 63210
+      },
+      "launch_log": {
+        "filename": "launch-console.log",
+        "sha256": "51e4e814c7df1c7200f9b9d497d83f7628f2cd1bd58d58cfa723afc8a9142023",
+        "size": 125689
+      },
+      "inventory": {
+        "filename": "optional-society-absence-inventory.json",
+        "sha256": "88fa5c94a5b39e149071b8cf1ad993b1d989b6cebceea1854ca645e4436f4956",
+        "size": 4713
+      }
+    },
+    "native_runtime_status": "stopped",
+    "society_mod_absent": true,
+    "unavailable_classes": {
+      "production": [
+        "com.nexshey.huntersociety.data.HunterSocietySavedData",
+        "com.nexshey.huntersociety.data.SocietyHunterProfile",
+        "com.nexshey.huntersociety.presence.HunterPresenceManager"
+      ],
+      "test": [
+        "com.nexshey.huntersociety.data.HunterSocietySavedData",
+        "com.nexshey.huntersociety.data.SocietyHunterProfile",
+        "com.nexshey.huntersociety.presence.HunterPresenceManager"
+      ],
+      "context": [
+        "com.nexshey.huntersociety.data.HunterSocietySavedData",
+        "com.nexshey.huntersociety.data.SocietyHunterProfile",
+        "com.nexshey.huntersociety.presence.HunterPresenceManager"
+      ]
+    },
+    "absence_rechecked_after_tests": true
+  },
+  "native_components": {
+    "status": "failed",
+    "scope": "original native component fixtures in normal Alpha 1; not natural survival, whole-process reopen or rendered acceptance",
+    "run_id": "3a54cecb-c54d-4323-b086-f88f006ec682",
+    "pid": 3644,
+    "profile": "alpha1-awakening-v1",
+    "seed": 9,
+    "generator": "net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator",
+    "started_utc": "2026-12-10T19:45:32.988278410Z",
+    "finished_utc": "2026-12-10T19:52:37.601712652Z",
+    "selected": 68,
+    "started": 68,
+    "completed": 68,
+    "finished_batches": 68,
+    "passed": 67,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "original_inventory_sha256": "191e2be54f7d8bda3055aff478fec00acf02a92ed7f55f618ad9d1b337e5afc9",
+    "preparation": {
+      "runner_started": true,
+      "ready": 56,
+      "stage": "complete",
+      "elapsed_ms": 286168,
+      "pending": 0,
+      "columns": 56,
+      "requested": 56,
+      "retained_tickets": 0,
+      "real_ticks": 5723,
+      "groups": [
+        {
+          "elapsed_ms": 116290,
+          "name": "arena",
+          "columns": 16,
+          "deadline_seconds": 180
+        },
+        {
+          "elapsed_ms": 169877,
+          "name": "original_city_life",
+          "columns": 40,
+          "deadline_seconds": 180
+        }
+      ]
+    },
+    "gradle_result": "BUILD SUCCESSFUL; native failed outcome retained",
+    "strict_reader_status": "rejected",
+    "strict_reader_error": "Native component did not finish successfully within its declared scope",
+    "outcomes": [
+      {
+        "name": "activatedphysicalstonesmoveactualsurvivalplayerwithoutchargingorgranting",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 405
+      },
+      {
+        "name": "activationbindsexistingcityandroadownerswithoutinventingrailproof",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 0
+      },
+      {
+        "name": "actualmageareadamageneedsnoretiredkindleorchainedcolumngrant",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 1746
+      },
+      {
+        "name": "applicableforeigncarriercannotkeepownedhiddencontributionaftercancel",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 1265
+      },
+      {
+        "name": "areceiptfollowsrealpaymentandcooldownwithoutarecentcastcache",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 231
+      },
+      {
+        "name": "automaticequippreservesoccupiedslotsandavoidsduplicates",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 7
+      },
+      {
+        "name": "awakeninghubforecourtkeepsnativefoundationandseparatedoorwayforeveryfacing",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 295
+      },
+      {
+        "name": "blockednativearrivalrefusesbeforerequirementsareconsumed",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 43
+      },
+      {
+        "name": "classchangesrevokeoldskillswithoutdrawingpowers",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 24
+      },
+      {
+        "name": "classreconciliationusesnativeslotsandpreservesnativeprogress",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 6
+      },
+      {
+        "name": "completionandoriginalwaystonebindingsurvivenativecodecandrejectforeignpayloads",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 85
+      },
+      {
+        "name": "deferredjudgmentcontrolsrejectnewentrywithouterasingsavedtrialorrecovery",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 12
+      },
+      {
+        "name": "diagnosticclasscastusesnativemanacooldownandclass",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 10
+      },
+      {
+        "name": "enteringtrialduringasyncpreparationcancelsbeforerequirementsconsume",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 40
+      },
+      {
+        "name": "everydeferredvesselrejectsselectionandbothlowernativeassignmentapis",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 14
+      },
+      {
+        "name": "everynewnpcmonarchstaysdeferredevenwhenexistingworldrulesallowthejob",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 12
+      },
+      {
+        "name": "everyordinaryrunestonehasnativereciperegistryandpaidlearning",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 103
+      },
+      {
+        "name": "exceptionalskillsrequirepaidprerequisitechainandhavenorecipe",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 28
+      },
+      {
+        "name": "executorexceptionandreentrantsessionrevocationpublishnothing",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 222
+      },
+      {
+        "name": "failedspendafterreentrantresourcechangerunsnodeferredwork",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 209
+      },
+      {
+        "name": "firstuseexplainsawakeningwithoutgrantingprogress",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 10
+      },
+      {
+        "name": "forcedproviderteleportstillchecksnativetrialandactualboundary",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 81
+      },
+      {
+        "name": "healerskillpaysnativemanaonceandkeepsitscooldown",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 11
+      },
+      {
+        "name": "historicaldeferrednativeidentitiessurviveactualsaveloadandnativereconciliation",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": false,
+        "failed": true,
+        "runtime_ms": 17,
+        "error": "net.minecraft.gametest.framework.GameTestAssertException: Native historical identity reconciliation for sololeveling:christopher_reed native capability changed fields [Plist]; first Plist: \".\" -> \"Fire Charge,Meteor Rain,Fireflies,\""
+      },
+      {
+        "name": "historicalnpcsovereigntyrepairsonlyitsownclaimandretainscanonicalidentity",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 6
+      },
+      {
+        "name": "learnedtechniqueusesnativemanaandsharedcooldownacrossgrades",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 9
+      },
+      {
+        "name": "leavingsourceduringasyncpreparationcancelswithoutcharges",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 38
+      },
+      {
+        "name": "losingnativespectatoreligibilitywithoutchangingsessioncannotmint",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 217
+      },
+      {
+        "name": "managednpckitsfollownativeclassratherthanarchivedfamily",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 16
+      },
+      {
+        "name": "nativeclasskitsdonotassignanindependentpowerfamily",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 40
+      },
+      {
+        "name": "nativeevaluatorcommitsoneinitialclasswithoutgrantingsystemorprogression",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 12535
+      },
+      {
+        "name": "nativeevaluatorrejectsforgedoutofrangeandmissingstationactionsatcommit",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 12540
+      },
+      {
+        "name": "nativegatependinginstanceandjobchangestatesdenywithoutmutation",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 44
+      },
+      {
+        "name": "nativehealerrestoresthewoundedpartywithoutrevivingretireddeer",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 1471
+      },
+      {
+        "name": "nativehotbarcontrolscastbeforesystemunlock",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 16
+      },
+      {
+        "name": "nativehubidentityreconcileswithoutduplicatesandsurvivesnativeserialization",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 2
+      },
+      {
+        "name": "nativemageresourcesgateitsownspellwhileretiredwarmthandprimordialstaydenied",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 871
+      },
+      {
+        "name": "nativenpcsteplookupusesthewholeclassandrejectsretiredorcopiedsteps",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 102
+      },
+      {
+        "name": "nativeplayerrangerslipstreampaysoncemovesandrejectsunaffordableorcoolingcasts",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 695
+      },
+      {
+        "name": "nativeslotsroundtriponlylearnedskillsandclearonforget",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 9
+      },
+      {
+        "name": "nativetankparryusesnativewindowandstaminawithoutretiredenergy",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 12
+      },
+      {
+        "name": "nativetankprotectionisfiniteandretiredfirebreakcannotleaveaninvisibleward",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 216
+      },
+      {
+        "name": "nativetankswordguardresolvesblockeddamagespendsstaminawithoutretiredenergy",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 20
+      },
+      {
+        "name": "nestednativecastsuseexactcontextsandfinallyclearbothscopes",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 208
+      },
+      {
+        "name": "occupiedunsupportedandmissingrecordedhubsitesareneverreplaced",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 2
+      },
+      {
+        "name": "operatorpermissioncannotimpersonatetheworldowner",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 6
+      },
+      {
+        "name": "ordinarynativeclasscannotsubstituteforsystemandthefirstjobtrial",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 12
+      },
+      {
+        "name": "originalnativeblockentityreloadretainsoneusablehubidentity",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 2
+      },
+      {
+        "name": "playergroceriesusenativeinventorystockandoncedailypaidmedicalcare",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 18774
+      },
+      {
+        "name": "portableunboundcarriedentitiesandnativecombatcannotescape",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 41
+      },
+      {
+        "name": "preparedlevelfortyshadowselectionusesthenativeclaimandkeepsnativeprogression",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 21
+      },
+      {
+        "name": "qualifiedobservationrequiresbothnativeentryandcommitboundary",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 246
+      },
+      {
+        "name": "qualifiedobserversrunbeforedeferredworkmovesthesource",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 210
+      },
+      {
+        "name": "rangerclassslipstreamfollowsfreshnativemovementandpaysonce",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 51
+      },
+      {
+        "name": "rangerslipstreamrejectsstaleorforeignnativeintentwithoutpayment",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 22
+      },
+      {
+        "name": "retiredskillarchivesurvivesactualsaveanddeathclone",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 22
+      },
+      {
+        "name": "retiredskillsarearchivedbeforenativeslotsarecleared",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 13
+      },
+      {
+        "name": "runetechniquesrespectclassandpreserveearnedskillsanditems",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 8
+      },
+      {
+        "name": "selectedservicesuseonefinitetreasuryandpaidrestockacrossreopen",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 31
+      },
+      {
+        "name": "staffedequipmentcounterusesonereallocalconsignmentandnativesettlement",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 144
+      },
+      {
+        "name": "statusexplainsnativeslotsmodesandcooldowns",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 10
+      },
+      {
+        "name": "statuspreservesunknownsavedfamilyandunslottedskills",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 7
+      },
+      {
+        "name": "subscriptionsarefiniteandanexpiredobservercannotwitness",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 376
+      },
+      {
+        "name": "truenoeffectreturnisnotapaiduseandcannotleavependingstate",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 215
+      },
+      {
+        "name": "twolimitedsettlementsretainrealserviceroomsandstableidentity",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 118
+      },
+      {
+        "name": "undiscovereddestinationisrejectedbeforecostsandneveractivated",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 38
+      },
+      {
+        "name": "unreadablemigrationarchivenevererasesoriginalnativeskills",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 11
+      },
+      {
+        "name": "zeromanaandunlearnedrefusalscannotpublish",
+        "required": true,
+        "started": true,
+        "done": true,
+        "passed": true,
+        "failed": false,
+        "runtime_ms": 206
+      }
+    ]
+  },
+  "rendered_ci": {
+    "status": "failed",
+    "source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d",
+    "run_id": "c066c765-b62e-46fe-ae8a-8e429dda0528",
+    "recorded_utc": "2026-12-10T19:54:30.572633016Z",
+    "scope": "Exact-source development-client rendering; the packaged JAR is checked by the separate installed job",
+    "candidate_jar_executed_by_this_client": false,
+    "build_binding": {
+      "schema": 1,
+      "source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d",
+      "source_tree": "8a29d237210be7dc9879e40bb71646063f355c67",
+      "artifact_id": "16447981311",
+      "candidate_sha256": "c3f39f777c6b3800837774db8349980ba3f87a734bfad6d8499e3084df5b9c51",
+      "addon_sha256": "2b9a5224cb3f86294b1c844fd18c86bbe4f24e14e824eac7950d4265e548122c",
+      "addon_size": 21533672,
+      "qualification": false,
+      "scope": "Exact-source development-client rendering; the packaged JAR is checked by the separate installed job",
+      "candidate_jar_executed_by_this_client": false,
+      "natural_progression": "not_claimed",
+      "publication_allowed": false,
+      "studio_activation_allowed": false
+    },
+    "current_step": "native reopen travel reached original second hub",
+    "error": "Disposable city fixture watchdog: step deadline exceeded",
+    "frames": 11,
+    "required_frames": 12,
+    "attestations": 14,
+    "required_attestations": 16,
+    "native_waystone_ids": {
+      "f/0/0/association/0": "651b59fd-6461-44d6-9408-c9a934647802",
+      "f/0/1/association/0": "af1ac94a-fe55-49a1-9ec6-fca459613b94"
+    },
+    "native_process_exit": 124,
+    "outer_gradle_exit": 1,
+    "strict_reader_status": "rejected",
+    "strict_reader_exit": 1,
+    "strict_reader_error": "Terminal rendered receipt has missing, unknown or failure-only fields",
+    "natural_progression": "not_claimed",
+    "human_visual_acceptance": "pending",
+    "boundary_observations": [
+      {
+        "connected": true,
+        "alive": true,
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:50:59.345742718Z",
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "context_id": 1,
+        "thread": "Server thread",
+        "server_instance": "677e4612",
+        "phase": "pre",
+        "game_time": 1733,
+        "thread_id": 52,
+        "actor_tick": 1698,
+        "source": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "sequence": 1,
+        "cancelled": false,
+        "server_thread": true,
+        "target": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "level": "minecraft:overworld"
+      },
+      {
+        "game_time": 1733,
+        "source": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "server_instance": "677e4612",
+        "chunk_count": 2,
+        "cancelled": false,
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "actor_tick": 1698,
+        "time_owner": "server_level",
+        "connected": true,
+        "chunks": [
+          [
+            -13,
+            5
+          ],
+          [
+            -12,
+            5
+          ]
+        ],
+        "phase": "prepare",
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "sequence": 2,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:50:59.347046838Z",
+        "earlier_tasks": 1,
+        "alive": true,
+        "target": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "thread": "Server thread",
+        "thread_id": 52,
+        "context_id": 1,
+        "level": "minecraft:overworld"
+      },
+      {
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "sequence": 3,
+        "context_id": 1,
+        "game_time": 1733,
+        "target": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "phase": "prepare_result",
+        "thread": "Server thread",
+        "observed_after_tasks": 1,
+        "actor_tick": 1698,
+        "thread_id": 52,
+        "source": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "returned_same_result": true,
+        "server_thread": true,
+        "connected": true,
+        "alive": true,
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:50:59.355398128Z",
+        "level": "minecraft:overworld",
+        "result": {
+          "status": "success"
+        },
+        "server_instance": "677e4612"
+      },
+      {
+        "phase": "entity_pre",
+        "connected": true,
+        "override_present": false,
+        "server_thread": true,
+        "recorded_utc": "2026-12-10T19:50:59.362158914Z",
+        "sequence": 4,
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "time_owner": "server_level",
+        "server_instance": "677e4612",
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "target_position": [
+          -192.5,
+          73.5,
+          91.5
+        ],
+        "actor_tick": 1698,
+        "level": "minecraft:overworld",
+        "cancelled": false,
+        "alive": true,
+        "game_time": 1733,
+        "source": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "context_id": 1,
+        "thread": "Server thread",
+        "entity_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "target_level": "minecraft:overworld",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "target": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "thread_id": 52
+      },
+      {
+        "game_time": 1733,
+        "source": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "server_instance": "677e4612",
+        "additional_results": 0,
+        "primary": {
+          "resolved_level": "minecraft:overworld",
+          "successful": true,
+          "resolved_position": [
+            -192.5,
+            73.5,
+            91.5
+          ],
+          "entity_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c"
+        },
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "actor_tick": 1698,
+        "time_owner": "server_level",
+        "connected": true,
+        "primary_present": true,
+        "phase": "complete",
+        "teleport_error_present": false,
+        "actor_position": [
+          -192.5,
+          73.5,
+          91.5
+        ],
+        "sequence": 5,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:50:59.366550981Z",
+        "alive": true,
+        "target": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "thread": "Server thread",
+        "thread_id": 52,
+        "context_id": 1,
+        "level": "minecraft:overworld"
+      },
+      {
+        "connected": true,
+        "alive": true,
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:51:30.400254024Z",
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "context_id": 2,
+        "thread": "Server thread",
+        "server_instance": "50d75f41",
+        "phase": "pre",
+        "game_time": 1934,
+        "thread_id": 91,
+        "actor_tick": 45,
+        "source": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "sequence": 6,
+        "cancelled": false,
+        "server_thread": true,
+        "target": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "level": "minecraft:overworld"
+      },
+      {
+        "game_time": 1934,
+        "source": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "server_instance": "50d75f41",
+        "chunk_count": 2,
+        "cancelled": false,
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "actor_tick": 45,
+        "time_owner": "server_level",
+        "connected": true,
+        "chunks": [
+          [
+            -18,
+            -21
+          ],
+          [
+            -19,
+            -21
+          ]
+        ],
+        "phase": "prepare",
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "sequence": 7,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:51:30.400457492Z",
+        "earlier_tasks": 1,
+        "alive": true,
+        "target": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "thread": "Server thread",
+        "thread_id": 91,
+        "context_id": 2,
+        "level": "minecraft:overworld"
+      },
+      {
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "sequence": 8,
+        "context_id": 2,
+        "game_time": 1940,
+        "target": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "phase": "prepare_result",
+        "thread": "Server thread",
+        "observed_after_tasks": 1,
+        "actor_tick": 51,
+        "thread_id": 91,
+        "source": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "returned_same_result": true,
+        "server_thread": true,
+        "connected": true,
+        "alive": true,
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:51:32.254416443Z",
+        "level": "minecraft:overworld",
+        "result": {
+          "status": "refused",
+          "error": {
+            "type": "net.blay09.mods.waystones.api.error.WaystoneTeleportError",
+            "message": "Your travel request changed while its destination was loading. Try again."
+          }
+        },
+        "server_instance": "50d75f41"
+      },
+      {
+        "game_time": 1940,
+        "source": {
+          "valid": true,
+          "native_id": "651b59fd-6461-44d6-9408-c9a934647802",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ]
+        },
+        "server_instance": "50d75f41",
+        "additional_results": 0,
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "actor_tick": 51,
+        "time_owner": "server_level",
+        "connected": true,
+        "primary_present": false,
+        "phase": "complete",
+        "teleport_error_present": true,
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "sequence": 9,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:51:32.254678800Z",
+        "teleport_error": {
+          "type": "net.blay09.mods.waystones.api.error.WaystoneTeleportError",
+          "message": "Your travel request changed while its destination was loading. Try again."
+        },
+        "alive": true,
+        "target": {
+          "valid": true,
+          "native_id": "af1ac94a-fe55-49a1-9ec6-fca459613b94",
+          "level": "minecraft:overworld",
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ]
+        },
+        "thread": "Server thread",
+        "thread_id": 91,
+        "context_id": 2,
+        "level": "minecraft:overworld"
+      },
+      {
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "message": "Your travel request changed while its destination was loading. Try again.",
+        "cancelled": false,
+        "game_time": 1970,
+        "sequence": 10,
+        "phase": "client_action_bar",
+        "thread": "Render thread",
+        "time_owner": "client_level",
+        "thread_id": 1,
+        "recorded_utc": "2026-12-10T19:51:32.334851103Z",
+        "level": "minecraft:overworld"
+      },
+      {
+        "world_folder": "alpha1-settlements-c066c765-b62e-46fe-ae8a-8e429dda0528",
+        "message": "Your travel request changed while its destination was loading. Try again.",
+        "cancelled": false,
+        "game_time": 1970,
+        "sequence": 11,
+        "phase": "client_action_bar",
+        "thread": "Render thread",
+        "time_owner": "client_level",
+        "thread_id": 1,
+        "recorded_utc": "2026-12-10T19:51:32.334959797Z",
+        "level": "minecraft:overworld"
+      }
+    ],
+    "frame_identities": [
+      {
+        "frame": "05-shop-before",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/05-shop-before.png",
+        "size": 109878,
+        "sha256": "d2a989701c60b5c0a9273a59f4758b4f5d01ef2c939cc8fda0df6bcbc1e2e0e9"
+      },
+      {
+        "frame": "02-first-spawn",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/02-first-spawn.png",
+        "size": 378583,
+        "sha256": "3b7a566d9afad5ae5e8d814162b20b46fa159f2ab94d93a0a26f729b0b46a2fb"
+      },
+      {
+        "frame": "10-waystone-arrival",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/10-waystone-arrival.png",
+        "size": 274672,
+        "sha256": "a7a88e43f2fd73347d5464205b2dcf62af7dab1257cb6f0c6287699330517953"
+      },
+      {
+        "frame": "04-association",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/04-association.png",
+        "size": 147973,
+        "sha256": "78b2ea1fea9996ec01ef6445f2f3874e1cc97266bf6f6af472da386cbaacf31d"
+      },
+      {
+        "frame": "11-food-recovery",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/11-food-recovery.png",
+        "size": 447882,
+        "sha256": "031f3eee44aec4a43fe60f8710ae989c1dd0cb05a126db6f2e73b0bd63aa77f8"
+      },
+      {
+        "frame": "07-workshop",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/07-workshop.png",
+        "size": 84136,
+        "sha256": "7108cb4b67762c34b302cb9e0f61a53896a4c45f9487224eaad53831c5f00896"
+      },
+      {
+        "frame": "09-native-waystones",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/09-native-waystones.png",
+        "size": 214842,
+        "sha256": "a2aaa98a49642dad0c17fb501bfc7ea0038cefecd538bc292c8f3ae1753a2359"
+      },
+      {
+        "frame": "08-crafted-equipment",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/08-crafted-equipment.png",
+        "size": 91854,
+        "sha256": "9c4bb989946bb4d46da76a616840638722740c73ecce257208af862bbe7e94b4"
+      },
+      {
+        "frame": "01-creation",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/01-creation.png",
+        "size": 105068,
+        "sha256": "e11ec20bcdd392b298b5252dc06d91913c1fcd7db1ad22ee54a372695125f736"
+      },
+      {
+        "frame": "03-evaluator",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/03-evaluator.png",
+        "size": 762009,
+        "sha256": "6bd417b64c5de5f13d86734e775f57dff5b8015608193d0fccffc84e6fea0bab"
+      },
+      {
+        "frame": "06-shop-after",
+        "path": "alpha1-ci-1a4731c4-rendered/addon/build/alpha1-client/c066c765-b62e-46fe-ae8a-8e429dda0528/alpha1-client-evidence/06-shop-after.png",
+        "size": 103746,
+        "sha256": "722c0ea6fccee7472e04c516ed3c05e5a71df3f13c6bb65e395219a439e93a4b"
+      }
+    ]
+  },
+  "rendered_local": {
+    "status": "failed",
+    "source_commit": "1a4731c47e7a2a53da4f263cee2190c49198c45d",
+    "run_id": "05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+    "recorded_utc": "2026-12-10T19:44:25.342437616Z",
+    "scope": "production normal world, ordinary native evaluation and Association registration before setup, controlled finite payments/crafting/food, native discovered Waystone menus, save/reopen; no natural hunting or human-input acceptance",
+    "current_step": "native reopen travel reached original second hub",
+    "error": "Disposable city fixture watchdog: step deadline exceeded",
+    "frames": 11,
+    "required_frames": 12,
+    "attestations": 14,
+    "required_attestations": 16,
+    "native_waystone_ids": {
+      "f/0/0/association/0": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+      "f/0/1/association/0": "897f6866-fa9a-4532-95d6-af11153d3d82"
+    },
+    "native_process_exit": 124,
+    "outer_gradle_exit": 1,
+    "strict_reader_status": "rejected",
+    "natural_progression": "not_claimed",
+    "human_visual_acceptance": "pending",
+    "boundary_observations": [
+      {
+        "phase": "pre",
+        "game_time": 3120,
+        "thread_id": 49,
+        "actor_tick": 3082,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "sequence": 1,
+        "cancelled": false,
+        "server_thread": true,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "level": "minecraft:overworld",
+        "connected": true,
+        "alive": true,
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:40:59.156362595Z",
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "context_id": 1,
+        "thread": "Server thread",
+        "server_instance": "50ace19c"
+      },
+      {
+        "chunks": [
+          [
+            -13,
+            5
+          ],
+          [
+            -12,
+            5
+          ]
+        ],
+        "phase": "prepare",
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "sequence": 2,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:40:59.158235550Z",
+        "earlier_tasks": 1,
+        "alive": true,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "thread": "Server thread",
+        "thread_id": 49,
+        "context_id": 1,
+        "level": "minecraft:overworld",
+        "game_time": 3120,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "server_instance": "50ace19c",
+        "chunk_count": 2,
+        "cancelled": false,
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "actor_tick": 3082,
+        "time_owner": "server_level",
+        "connected": true
+      },
+      {
+        "actor_tick": 3082,
+        "thread_id": 49,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "returned_same_result": true,
+        "server_thread": true,
+        "connected": true,
+        "alive": true,
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:40:59.165099126Z",
+        "level": "minecraft:overworld",
+        "result": {
+          "status": "success"
+        },
+        "server_instance": "50ace19c",
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "sequence": 3,
+        "context_id": 1,
+        "game_time": 3120,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "phase": "prepare_result",
+        "thread": "Server thread",
+        "observed_after_tasks": 1
+      },
+      {
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "target_position": [
+          -192.5,
+          73.5,
+          91.5
+        ],
+        "actor_tick": 3082,
+        "level": "minecraft:overworld",
+        "cancelled": false,
+        "alive": true,
+        "game_time": 3120,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "context_id": 1,
+        "thread": "Server thread",
+        "entity_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "target_level": "minecraft:overworld",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "thread_id": 49,
+        "phase": "entity_pre",
+        "connected": true,
+        "override_present": false,
+        "server_thread": true,
+        "recorded_utc": "2026-12-10T19:40:59.169103317Z",
+        "sequence": 4,
+        "actor_position": [
+          -287.5,
+          72.0,
+          -319.5
+        ],
+        "time_owner": "server_level",
+        "server_instance": "50ace19c"
+      },
+      {
+        "primary_present": true,
+        "phase": "complete",
+        "teleport_error_present": false,
+        "actor_position": [
+          -192.5,
+          73.5,
+          91.5
+        ],
+        "sequence": 5,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:40:59.172264313Z",
+        "alive": true,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "thread": "Server thread",
+        "thread_id": 49,
+        "context_id": 1,
+        "level": "minecraft:overworld",
+        "game_time": 3120,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "server_instance": "50ace19c",
+        "additional_results": 0,
+        "primary": {
+          "successful": true,
+          "resolved_position": [
+            -192.5,
+            73.5,
+            91.5
+          ],
+          "entity_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+          "resolved_level": "minecraft:overworld"
+        },
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "actor_tick": 3082,
+        "time_owner": "server_level",
+        "connected": true
+      },
+      {
+        "phase": "pre",
+        "game_time": 3295,
+        "thread_id": 83,
+        "actor_tick": 36,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "sequence": 6,
+        "cancelled": false,
+        "server_thread": true,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "level": "minecraft:overworld",
+        "connected": true,
+        "alive": true,
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:41:25.215764069Z",
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "context_id": 2,
+        "thread": "Server thread",
+        "server_instance": "5f08c07d"
+      },
+      {
+        "chunks": [
+          [
+            -18,
+            -21
+          ],
+          [
+            -19,
+            -21
+          ]
+        ],
+        "phase": "prepare",
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "sequence": 7,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:41:25.215982792Z",
+        "earlier_tasks": 1,
+        "alive": true,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "thread": "Server thread",
+        "thread_id": 83,
+        "context_id": 2,
+        "level": "minecraft:overworld",
+        "game_time": 3295,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "server_instance": "5f08c07d",
+        "chunk_count": 2,
+        "cancelled": false,
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "actor_tick": 36,
+        "time_owner": "server_level",
+        "connected": true
+      },
+      {
+        "actor_tick": 41,
+        "thread_id": 83,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "returned_same_result": true,
+        "server_thread": true,
+        "connected": true,
+        "alive": true,
+        "time_owner": "server_level",
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:41:26.174798179Z",
+        "level": "minecraft:overworld",
+        "result": {
+          "error": {
+            "message": "Your travel request changed while its destination was loading. Try again.",
+            "type": "net.blay09.mods.waystones.api.error.WaystoneTeleportError"
+          },
+          "status": "refused"
+        },
+        "server_instance": "5f08c07d",
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "sequence": 8,
+        "context_id": 2,
+        "game_time": 3300,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "phase": "prepare_result",
+        "thread": "Server thread",
+        "observed_after_tasks": 1
+      },
+      {
+        "primary_present": false,
+        "phase": "complete",
+        "teleport_error_present": true,
+        "actor_position": [
+          -192.5,
+          72.0,
+          91.5
+        ],
+        "sequence": 9,
+        "server_thread": true,
+        "actor_id": "1eb70cea-a2fc-30a3-b96d-0df5d976e72c",
+        "recorded_utc": "2026-12-10T19:41:26.175221955Z",
+        "teleport_error": {
+          "message": "Your travel request changed while its destination was loading. Try again.",
+          "type": "net.blay09.mods.waystones.api.error.WaystoneTeleportError"
+        },
+        "alive": true,
+        "target": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -288,
+            73,
+            -323
+          ],
+          "valid": true,
+          "native_id": "897f6866-fa9a-4532-95d6-af11153d3d82",
+          "level": "minecraft:overworld"
+        },
+        "thread": "Server thread",
+        "thread_id": 83,
+        "context_id": 2,
+        "level": "minecraft:overworld",
+        "game_time": 3300,
+        "source": {
+          "type": "waystones:waystone",
+          "anchor": [
+            -193,
+            73,
+            92
+          ],
+          "valid": true,
+          "native_id": "25e584c2-4c15-4cb4-8ac3-9dfcb12c0f25",
+          "level": "minecraft:overworld"
+        },
+        "server_instance": "5f08c07d",
+        "additional_results": 0,
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "actor_tick": 41,
+        "time_owner": "server_level",
+        "connected": true
+      },
+      {
+        "game_time": 3312,
+        "sequence": 10,
+        "phase": "client_action_bar",
+        "thread": "Render thread",
+        "time_owner": "client_level",
+        "thread_id": 1,
+        "recorded_utc": "2026-12-10T19:41:26.241180330Z",
+        "level": "minecraft:overworld",
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "message": "Your travel request changed while its destination was loading. Try again.",
+        "cancelled": false
+      },
+      {
+        "game_time": 3312,
+        "sequence": 11,
+        "phase": "client_action_bar",
+        "thread": "Render thread",
+        "time_owner": "client_level",
+        "thread_id": 1,
+        "recorded_utc": "2026-12-10T19:41:26.241288459Z",
+        "level": "minecraft:overworld",
+        "world_folder": "alpha1-settlements-05f7b0f2-fce9-4af2-8e4b-9c42fd141644",
+        "message": "Your travel request changed while its destination was loading. Try again.",
+        "cancelled": false
+      }
+    ],
+    "frame_identities": [
+      {
+        "frame": "04-association",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/04-association.png",
+        "size": 147518,
+        "sha256": "d34908694c448c7f536a27bf004b9a264583f090dfd19ff0de39c5129f6791a0"
+      },
+      {
+        "frame": "11-food-recovery",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/11-food-recovery.png",
+        "size": 456156,
+        "sha256": "b2415bce9b3d82d28feaa5d45fcd745b687bda353299fcd497fa424f18b56853"
+      },
+      {
+        "frame": "07-workshop",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/07-workshop.png",
+        "size": 111630,
+        "sha256": "dd0629f5430d7602cf0e6a08ca1af99724ca7d7577e03b2fdfa6c04fa101182c"
+      },
+      {
+        "frame": "09-native-waystones",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/09-native-waystones.png",
+        "size": 242869,
+        "sha256": "874ccbd5cb1e9ea7df21f21d7db2aabc47e7daf993a42a496e382f17081abed3"
+      },
+      {
+        "frame": "08-crafted-equipment",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/08-crafted-equipment.png",
+        "size": 303721,
+        "sha256": "6464648fd54a494ee78994d35c6480b4f1ac6344a628d6e0b9f0ba129a988172"
+      },
+      {
+        "frame": "01-creation",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/01-creation.png",
+        "size": 105068,
+        "sha256": "fcaf70e80f6f3b98decce5f7ec657ad97fded68ade3ce1f77ae39f80110a414f"
+      },
+      {
+        "frame": "03-evaluator",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/03-evaluator.png",
+        "size": 784244,
+        "sha256": "abab0dcf5605acd6572e543e2a200cabb8baf6c16082645da2ae1a7480f13827"
+      },
+      {
+        "frame": "06-shop-after",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/06-shop-after.png",
+        "size": 99154,
+        "sha256": "6494bda70495a4b36bf29e08bdb86b60cf4654902c562deebb97dfd59a6f33b3"
+      },
+      {
+        "frame": "05-shop-before",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/05-shop-before.png",
+        "size": 104010,
+        "sha256": "1d8dfc86ead57c0582c93b9dc9c3bffbb4ae25da2e8661244fa65377af8ef8a0"
+      },
+      {
+        "frame": "02-first-spawn",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/02-first-spawn.png",
+        "size": 389456,
+        "sha256": "aae31b5cec3269e539e9260a5a85c93dbfe1d84bf3695c33f366e570bba607d6"
+      },
+      {
+        "frame": "10-waystone-arrival",
+        "path": "alpha1-build-cf38c219/addon/build/alpha1-client/05f7b0f2-fce9-4af2-8e4b-9c42fd141644/alpha1-client-evidence/10-waystone-arrival.png",
+        "size": 427489,
+        "sha256": "4cbc3101256b16018e3752cb58d872c28ac4860806922bfff9f8b0eee3642d20"
+      }
+    ]
+  },
+  "historical_comparison": {
+    "source": "90093053751e85acca14901397538c73060998e0",
+    "record": "qualification-90093053.json",
+    "status": "not-qualified",
+    "installed_watchdog_ms": 180000,
+    "this_source_default_watchdog_pass_does_not_rewrite_old_run": true,
+    "native_old_inventory_incomplete": true,
+    "legacy_old_filter_failed_before_execution": true
+  },
+  "later_changes_not_qualified_by_this_source": {
+    "cold_waystone_fix_integrated_commit": "2296dbc2b",
+    "combined_next_inventory_cases": 74,
+    "new_cold_waystone_cases": 2,
+    "new_alpha_policy_cases": 4,
+    "historical_identity_fixture_correction": "separate later source, no retroactive pass",
+    "status": "requires fresh exact-source qualification"
+  },
+  "remaining_gates": [
+    "Complete exact-source native inventory without failure",
+    "Complete exact-source rendered journey including cold native return after reopen",
+    "Natural survival progression and native Gate loop acceptance",
+    "Human visual and Windows singleplayer acceptance",
+    "Explicit final user acceptance before main merge, publication or Test Studio activation"
+  ]
+}

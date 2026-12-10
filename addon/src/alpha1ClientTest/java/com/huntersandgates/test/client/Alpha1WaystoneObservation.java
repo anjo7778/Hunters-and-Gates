@@ -1,14 +1,15 @@
 package com.huntersandgates.test.client;
 
-import com.mojang.datafixers.util.Either;
 import java.time.Instant;
 import java.util.ArrayDeque;
+import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import net.blay09.mods.waystones.api.EntityTeleportResult;
 import net.blay09.mods.waystones.api.Waystone;
@@ -19,12 +20,14 @@ import net.blay09.mods.waystones.api.event.WaystoneTeleportEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /** Bounded diagnostic witness only. No authority, owner creation, chunk requests or acceptance. */
 public final class Alpha1WaystoneObservation {
@@ -68,8 +71,27 @@ public final class Alpha1WaystoneObservation {
             result.put("record_limit", RECORD_LIMIT); result.put("context_limit", CONTEXT_LIMIT);
             result.put("records_seen", state.sequence); result.put("records_dropped", state.dropped);
             result.put("contexts_tracked", state.contexts.size());
+            result.put("last_context_id", state.lastContextId); result.put("contexts_released", state.releasedContexts);
             result.put("records", List.copyOf(state.records));
             return Map.copyOf(result);
+        }
+    }
+
+    /** A real terminal refusal ends the rendered wait; success still requires native movement. */
+    public static void requireNoTerminalRefusal(ServerPlayer actor, UUID source, UUID target) {
+        if (!actor.server.isSameThread()) throw new IllegalStateException("Native travel outcome requires its server thread");
+        synchronized (LOCK) {
+            if (state == null || !state.player.equals(actor.getUUID())) return;
+            Request latest = null;
+            for (Request request : state.contexts.values()) {
+                if (request.actor == actor && request.server == actor.server && source.equals(request.source)
+                        && target.equals(request.target) && (latest == null || request.id > latest.id)) latest = request;
+            }
+            // A newer matching native request supersedes an earlier terminal
+            // context. Never attribute another actor/server/route's error to it.
+            if (latest != null && latest.terminalError != null)
+                throw new IllegalStateException("Original Waystones terminal refusal in context " + latest.id + ": "
+                        + latest.terminalError.get("type") + ": " + latest.terminalError.get("message"));
         }
     }
 
@@ -91,17 +113,8 @@ public final class Alpha1WaystoneObservation {
             row.put("chunks", event.getChunkPositions().stream().limit(16)
                     .map(pos -> List.of(pos.x, pos.z)).toList());
         });
-        // The supported provider API appends this after the production guard. Returning the
-        // identical Either preserves success (including Left(null)) and every prior refusal.
-        // It neither starts work nor changes provider chunk positions or existing tasks.
-        event.addPreparationTask(previous -> {
-            observe(context, "prepare_result", row -> {
-                row.put("observed_after_tasks", earlierTasks);
-                row.put("result", preparationResult(previous));
-                row.put("returned_same_result", true);
-            });
-            return CompletableFuture.completedFuture(previous);
-        });
+        // Keep the provider's task chain untouched. Its original Complete event
+        // exposes the terminal preparation error and callback thread directly.
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
@@ -118,12 +131,36 @@ public final class Alpha1WaystoneObservation {
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void complete(WaystoneTeleportEvent.Complete event) {
         observe(event.getContext(), "complete", row -> {
+            var refusal = event.getTeleportError().orElseGet(() -> event.getPrimaryResult()
+                    .map(EntityTeleportResult::error).orElse(null));
+            Request request = state.contexts.get(event.getContext());
+            if (request != null && refusal != null) request.terminalError = error(refusal);
             row.put("primary_present", event.getPrimaryResult().isPresent());
             event.getPrimaryResult().ifPresent(result -> row.put("primary", entityResult(result)));
             row.put("additional_results", event.getAdditionalResults().size());
             row.put("teleport_error_present", event.getTeleportError().isPresent());
             event.getTeleportError().ifPresent(error -> row.put("teleport_error", error(error)));
         });
+    }
+
+    /** Keep copied history across reopen, without keeping the closed native world alive. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void stopped(ServerStoppedEvent event) {
+        synchronized (LOCK) {
+            var server = event.getServer();
+            if (state == null || !state.world.equals(worldName(server))) return;
+            // Weak keys prevent late native callbacks from recreating a retained
+            // context while adding no strong reference to the stopped server.
+            state.stoppedServers.add(server);
+            var released = state.contexts.values().stream().filter(request -> request.server == server)
+                    .map(request -> request.id).sorted().toList();
+            state.contexts.entrySet().removeIf(entry -> entry.getValue().server == server);
+            state.releasedContexts += released.size();
+            var row = common("server_stopped");
+            row.put("server_instance", Integer.toHexString(System.identityHashCode(server)));
+            row.put("released_context_ids", released); row.put("contexts_remaining", state.contexts.size());
+            append(row);
+        }
     }
 
     /** Retain actual action-bar text, including a refusal before a Complete event can exist. */
@@ -135,7 +172,7 @@ public final class Alpha1WaystoneObservation {
             if (state == null || client.player == null || client.level == null
                     || !state.player.equals(client.player.getUUID())) return;
             var server = client.getSingleplayerServer();
-            if (server == null || !state.world.equals(worldName(server))) return;
+            if (server == null || state.stoppedServers.contains(server) || !state.world.equals(worldName(server))) return;
             var row = common("client_action_bar");
             row.put("world_folder", state.world); row.put("level", client.level.dimension().location().toString());
             row.put("game_time", client.level.getGameTime()); row.put("time_owner", "client_level");
@@ -148,6 +185,7 @@ public final class Alpha1WaystoneObservation {
         synchronized (LOCK) {
             return state != null && context.getEntity() instanceof ServerPlayer player
                     && state.player.equals(player.getUUID())
+                    && !state.stoppedServers.contains(player.server)
                     && state.world.equals(worldName(player.server));
         }
     }
@@ -158,13 +196,15 @@ public final class Alpha1WaystoneObservation {
             var row = common(phase);
             try {
                 var player = (ServerPlayer) context.getEntity();
-                Integer id = state.contexts.get(context);
-                if (id == null && state.contexts.size() < CONTEXT_LIMIT) {
-                    id = state.contexts.size() + 1; state.contexts.put(context, id);
+                Request request = state.contexts.get(context);
+                if (request == null && state.contexts.size() < CONTEXT_LIMIT) {
+                    request = new Request(++state.lastContextId, player, context);
+                    state.contexts.put(context, request);
                 }
-                row.put("context_id", id == null ? "untracked_context_limit" : id);
+                row.put("context_id", request == null ? "untracked_context_limit" : request.id);
                 row.put("server_thread", player.server.isSameThread());
                 row.put("server_instance", Integer.toHexString(System.identityHashCode(player.server)));
+                row.put("actor_instance", Integer.toHexString(System.identityHashCode(player)));
                 row.put("world_folder", state.world); row.put("level", player.level().dimension().location().toString());
                 row.put("actor_id", player.getUUID().toString());
                 row.put("source", context.getFromWaystone().map(Alpha1WaystoneObservation::stone).orElse(Map.of()));
@@ -174,6 +214,7 @@ public final class Alpha1WaystoneObservation {
                     row.put("actor_position", position(player.position()));
                     row.put("actor_tick", player.tickCount); row.put("alive", player.isAlive());
                     row.put("connected", !player.hasDisconnected());
+                    row.put("current_player_list_actor", player.server.getPlayerList().getPlayer(player.getUUID()) == player);
                 } else row.put("world_state_read", "omitted_off_server_thread");
                 details.accept(row);
             } catch (RuntimeException failure) {
@@ -204,11 +245,6 @@ public final class Alpha1WaystoneObservation {
                 "valid", stone.isValid());
     }
 
-    private static Map<String, Object> preparationResult(Either<Void, WaystoneTeleportError> result) {
-        return result.right().<Map<String, Object>>map(value -> Map.of("status", "refused", "error", error(value)))
-                .orElseGet(() -> Map.of("status", "success"));
-    }
-
     private static Map<String, Object> entityResult(EntityTeleportResult result) {
         var row = new LinkedHashMap<String, Object>();
         row.put("successful", result.isSuccessful()); row.put("entity_id", result.entity().getUUID().toString());
@@ -221,7 +257,8 @@ public final class Alpha1WaystoneObservation {
     }
 
     private static Map<String, Object> error(WaystoneTeleportError error) {
-        return Map.of("type", error.getClass().getName(), "message", bounded(error.getComponent().getString()));
+        return Map.of("type", error.getClass().getName(), "message",
+                error.getComponent() == null ? "" : bounded(error.getComponent().getString()));
     }
 
     private static String worldName(net.minecraft.server.MinecraftServer server) {
@@ -237,11 +274,25 @@ public final class Alpha1WaystoneObservation {
     private static final class State {
         final String source, run, world;
         final UUID player;
-        final IdentityHashMap<WaystoneTeleportContext, Integer> contexts = new IdentityHashMap<>();
+        final IdentityHashMap<WaystoneTeleportContext, Request> contexts = new IdentityHashMap<>();
+        final Set<MinecraftServer> stoppedServers = Collections.newSetFromMap(new WeakHashMap<>());
         final ArrayDeque<Map<String, Object>> records = new ArrayDeque<>();
-        long sequence, dropped;
+        long sequence, dropped, lastContextId, releasedContexts;
         State(String source, String run, UUID player) {
             this.source = source; this.run = run; this.world = "alpha1-settlements-" + run; this.player = player;
+        }
+    }
+
+    private static final class Request {
+        final long id;
+        final ServerPlayer actor;
+        final MinecraftServer server;
+        final UUID source, target;
+        Map<String, Object> terminalError;
+        Request(long id, ServerPlayer actor, WaystoneTeleportContext context) {
+            this.id = id; this.actor = actor; this.server = actor.server;
+            this.source = context.getFromWaystone().map(Waystone::getWaystoneUid).orElse(null);
+            this.target = context.getTargetWaystone().getWaystoneUid();
         }
     }
 }

@@ -1,11 +1,13 @@
 # Alpha 1 reduced-runtime ordinary class coverage
 
 Reviewed 2026-12-10. This is an executable component inventory, not a native run
-receipt or natural-survival acceptance. The versioned inventory now requires
-**68 cases**: all previous 57 entries in their original order, ten unchanged
+receipt or natural-survival acceptance. The ordinary-class portion of the
+versioned inventory retains **68 cases**: all previous 57 entries in their original order, ten unchanged
 ordinary-class/control methods from the existing GameTests, and one bounded
 Alpha-only player Ranger method. Existing legacy inventories and assertions are
-unchanged.
+unchanged. Two [native Waystone cold-load cases](waystone-cold-load-review.md)
+and four [Alpha service and transport-policy components](transport-policy-native-coverage.md)
+bring the complete declared inventory to **74**, retaining all of these 68 entries.
 
 ## Why these additions are required
 
@@ -63,7 +65,8 @@ canonical Java names so the original Fire and Creature holders can be selected
 without copying their tests. Every holder, public static method, original
 `GameTest` annotation, native registered name, template, timeout and batch must
 still match. Every case is required and must complete once, without retries or
-skips. The runner and `alpha1-native-inventory.json` both require exactly 68.
+skips. With the two Waystone cold-load and four Alpha service/policy cases,
+the runner and `alpha1-native-inventory.json` both require exactly 74.
 `tools/verify_alpha1_native.py` already reads the versioned count and compares
 the exact ordered holders/methods/names and complete original XML; it does not
 need a second hard-coded count or a relaxed acceptance rule.

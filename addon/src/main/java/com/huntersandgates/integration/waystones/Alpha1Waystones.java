@@ -10,6 +10,10 @@ import com.huntersandgates.release.Alpha1Profile;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.mojang.datafixers.util.Either;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -26,6 +30,7 @@ import net.blay09.mods.waystones.api.event.WaystoneTeleportEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -39,12 +44,18 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.solocraft.util.JobChangeQuestManager;
 
 /** Optional adapter for the pinned Waystones API. No travel registry or payment owner. */
 public final class Alpha1Waystones {
     private static boolean registered;
     private static final int ATTACK_RECOVERY_TICKS = 200;
+    private static final int MAX_PENDING_PREPARATIONS = 256;
+    private static final Map<ServerPlayer, PendingPreparation> PENDING = new IdentityHashMap<>();
 
     private Alpha1Waystones() {}
 
@@ -79,22 +90,107 @@ public final class Alpha1Waystones {
                     previous.right().isPresent() ? previous : refusal(context, initialRefusal)));
             return;
         }
-        Entity originalActor = context.getEntity();
-        ServerLevel originalLevel = (ServerLevel) originalActor.level();
+        ServerPlayer originalActor = (ServerPlayer) context.getEntity();
+        ServerLevel originalLevel = originalActor.serverLevel();
         UUID sourceId = context.getFromWaystone().orElseThrow().getWaystoneUid();
         UUID targetId = context.getTargetWaystone().getWaystoneUid();
         BlockPos targetPos = context.getTargetWaystone().getPos().immutable();
         event.addPreparationTask(previous -> {
             if (previous.right().isPresent()) return CompletableFuture.completedFuture(previous);
-            String issue = context.getEntity() != originalActor || originalActor.level() != originalLevel
-                    || context.getFromWaystone().filter(w -> sourceId.equals(w.getWaystoneUid())).isEmpty()
-                    || !targetId.equals(context.getTargetWaystone().getWaystoneUid())
-                    || !sameRecordedSite(originalLevel, context.getTargetWaystone(), targetPos)
-                    ? "Your travel request changed while its destination was loading. Try again."
-                    : reason(context, true);
-            return CompletableFuture.completedFuture(issue == null ? previous : refusal(context, issue));
+            return afterNativeBlockEntities(context, originalActor, originalLevel, sourceId, targetId, targetPos, previous);
         });
     }
+
+    /** FULL completion queues NeoForge's fresh block entities; their native onLoad runs in the
+     * following level tick. Keep the provider's request pending until that original pass, then
+     * perform every identity, authority and landing check before it can consume requirements. */
+    private static CompletableFuture<Either<Void, WaystoneTeleportError>> afterNativeBlockEntities(
+            WaystoneTeleportContext context, ServerPlayer actor, ServerLevel level, UUID sourceId,
+            UUID targetId, BlockPos targetPos, Either<Void, WaystoneTeleportError> previous) {
+        var server = level.getServer();
+        if (!server.isSameThread()) return CompletableFuture.completedFuture(
+                refusal(context, "Only the server can prepare this Waystone request."));
+        if (!server.isRunning() || server.isStopped() || context.getEntity() != actor || actor.level() != level
+                || actor.hasDisconnected() || server.getPlayerList().getPlayer(actor.getUUID()) != actor)
+            return CompletableFuture.completedFuture(refusal(context, "Your Waystone request is no longer current. Try again."));
+        var result = new CompletableFuture<Either<Void, WaystoneTeleportError>>();
+        synchronized (PENDING) {
+            if (PENDING.containsKey(actor) || PENDING.size() >= MAX_PENDING_PREPARATIONS)
+                return CompletableFuture.completedFuture(refusal(context, "Waystone travel is busy. Try again shortly."));
+            PENDING.put(actor, new PendingPreparation(context, actor, level, sourceId, targetId, targetPos,
+                    previous, result, server.getTickCount()));
+        }
+        return result;
+    }
+
+    @SubscribeEvent
+    public static void afterServerTick(ServerTickEvent.Post event) {
+        var server = event.getServer();
+        int tick = server.getTickCount();
+        var ready = new ArrayList<PendingPreparation>();
+        synchronized (PENDING) {
+            var iterator = PENDING.values().iterator();
+            while (iterator.hasNext()) {
+                var pending = iterator.next();
+                if (pending.level().getServer() == server && tick != pending.queuedTick()) {
+                    iterator.remove(); ready.add(pending);
+                }
+            }
+        }
+        for (var pending : ready) {
+            try {
+                // A clock rollback is a refusal, never permission to run in the enqueue tick.
+                String issue = tick <= pending.queuedTick() || !server.isRunning() || server.isStopped() || !Alpha1Profile.enabled()
+                        ? "Your Waystone request is no longer current. Try again."
+                        : preparedReason(pending);
+                pending.result().complete(issue == null ? pending.previous() : refusal(pending.context(), issue));
+            } catch (Throwable failure) {
+                // Preserve the provider future's original unexpected-failure reporting path.
+                pending.result().completeExceptionally(failure);
+            }
+        }
+    }
+
+    private static String preparedReason(PendingPreparation pending) {
+        var context = pending.context(); var actor = pending.actor(); var level = pending.level();
+        if (context.getEntity() != actor || actor.level() != level || !level.getServer().isSameThread()
+                || level.getServer().getPlayerList().getPlayer(actor.getUUID()) != actor
+                || context.getFromWaystone().filter(w -> pending.sourceId().equals(w.getWaystoneUid())).isEmpty()
+                || !pending.targetId().equals(context.getTargetWaystone().getWaystoneUid())
+                || !sameRecordedSite(level, context.getTargetWaystone(), pending.targetPos()))
+            return "Your travel request changed while its destination was loading. Try again.";
+        return reason(context, true);
+    }
+
+    @SubscribeEvent
+    public static void playerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        PendingPreparation pending;
+        synchronized (PENDING) { pending = PENDING.remove(event.getEntity()); }
+        if (pending != null) pending.result().complete(refusal(pending.context(), "Your Waystone request ended when you left the world."));
+    }
+
+    @SubscribeEvent
+    public static void serverStopping(ServerStoppingEvent event) {
+        cancelServerRequests(event.getServer());
+    }
+
+    @SubscribeEvent
+    public static void serverStopped(ServerStoppedEvent event) {
+        cancelServerRequests(event.getServer());
+    }
+
+    private static void cancelServerRequests(MinecraftServer server) {
+        List<PendingPreparation> stopped;
+        synchronized (PENDING) {
+            stopped = PENDING.values().stream().filter(p -> p.level().getServer() == server).toList();
+            stopped.forEach(p -> PENDING.remove(p.actor()));
+        }
+        stopped.forEach(p -> p.result().complete(refusal(p.context(), "Your Waystone request ended when the server stopped.")));
+    }
+
+    private record PendingPreparation(WaystoneTeleportContext context, ServerPlayer actor, ServerLevel level,
+            UUID sourceId, UUID targetId, BlockPos targetPos, Either<Void, WaystoneTeleportError> previous,
+            CompletableFuture<Either<Void, WaystoneTeleportError>> result, int queuedTick) {}
 
     /** Recheck the actual entity and final position, including forceTeleport API calls. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)

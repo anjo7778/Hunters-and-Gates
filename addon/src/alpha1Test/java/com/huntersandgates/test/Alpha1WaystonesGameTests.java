@@ -83,6 +83,66 @@ public final class Alpha1WaystonesGameTests {
                 }).thenSucceed();
     }
 
+    @GameTest(template = "formation_arena", batch = BATCH, timeoutTicks = 400)
+    public static void nativeColdDestinationWaitsForOriginalBlockEntityInitializationBeforeConsumption(GameTestHelper h) {
+        Fixture f = new Fixture(h, true);
+        BlockPos targetBase = f.baseOf(f.target);
+        UUID originalId = f.target.getWaystoneUid();
+        f.reloadNativeStone(f.target, false);
+        h.assertTrue(WaystonesAPI.getWaystoneAt(f.level, targetBase).filter(Waystone::isValid).isEmpty()
+                        && WaystonesAPI.getWaystoneAt(f.level, targetBase.above()).filter(Waystone::isValid).isEmpty(),
+                "Native disk codecs queue original physical halves without calling their onLoad early");
+        var context = f.context(); var meter = new MeasuredRequirements(context.getRequirements());
+        context.setRequirements(meter);
+        Vec3 before = f.player.position(); int experience = f.player.totalExperience;
+        int requestedTick = f.player.server.getTickCount();
+        var future = WaystonesAPI.tryTeleportAsync(context);
+        h.assertTrue(!future.isDone() && f.player.position().equals(before) && meter.consumed == 0,
+                "A cold valid native pair remains pending with no teleport or payment before the original BE pass");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(future.isDone(), "Native cold preparation must finish"))
+                .thenExecute(() -> {
+                    try {
+                        h.assertTrue(future.join().left().filter(entities -> entities.contains(f.player)).isPresent()
+                                        && f.player.server.getTickCount() > requestedTick && meter.consumed == 1,
+                                "A later real server tick initializes original halves before one native requirement consumption");
+                        f.hunter.acknowledgeNativeTeleports();
+                        h.assertTrue(f.player.position().distanceToSqr(before) > 36
+                                        && f.player.position().distanceToSqr(Vec3.atCenterOf(f.target.getPos())) <= 4
+                                        && f.player.totalExperience == experience,
+                                "The actual native player arrives without a coordinate override or XP grant");
+                        h.assertTrue(WaystonesAPI.getWaystoneAt(f.level, targetBase)
+                                        .filter(stone -> stone.isValid() && originalId.equals(stone.getWaystoneUid())).isPresent()
+                                        && WaystonesAPI.getWaystoneAt(f.level, targetBase.above())
+                                        .filter(stone -> stone.isValid() && originalId.equals(stone.getWaystoneUid())).isPresent()
+                                        && WaystonesAPI.isWaystoneActivated(f.player, f.target),
+                                "The native onLoad pass retains both original UUIDs and the existing discovery");
+                    } finally { f.close(); }
+                }).thenSucceed();
+    }
+
+    @GameTest(template = "formation_arena", batch = BATCH, timeoutTicks = 400)
+    public static void nativeColdDestinationRemovalStillRefusesBeforeRequirementsConsume(GameTestHelper h) {
+        Fixture f = new Fixture(h, true);
+        BlockPos targetBase = f.baseOf(f.target);
+        f.reloadNativeStone(f.target, false);
+        var context = f.context(); var meter = new MeasuredRequirements(context.getRequirements());
+        context.setRequirements(meter);
+        Vec3 before = f.player.position(); int experience = f.player.totalExperience;
+        var future = WaystonesAPI.tryTeleportAsync(context);
+        h.assertTrue(!future.isDone() && meter.consumed == 0,
+                "The real cold preparation is pending before its native block-entity initialization");
+        f.level.setBlock(targetBase.above(), Blocks.AIR.defaultBlockState(), 3);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(future.isDone(), "Removed cold destination must terminate"))
+                .thenExecute(() -> {
+                    try {
+                        h.assertTrue(future.join().right().isPresent() && meter.consumed == 0
+                                        && f.player.position().distanceToSqr(before) < 1
+                                        && f.player.totalExperience == experience,
+                                "Waiting for native initialization never permits a removed pair or consumes its requirements");
+                    } finally { f.close(); }
+                }).thenSucceed();
+    }
+
     @GameTest(template = "formation_arena", batch = BATCH, timeoutTicks = 80)
     public static void undiscoveredDestinationIsRejectedBeforeCostsAndNeverActivated(GameTestHelper h) {
         try (Fixture f = new Fixture(h, false)) {
@@ -348,6 +408,10 @@ public final class Alpha1WaystonesGameTests {
         }
 
         void reloadNativeStone(Waystone stone) {
+            reloadNativeStone(stone, true);
+        }
+
+        void reloadNativeStone(Waystone stone, boolean initializeImmediately) {
             BlockPos base = baseOf(stone);
             var lowerState = level.getBlockState(base); var upperState = level.getBlockState(base.above());
             var lowerTag = level.getBlockEntity(base).saveWithFullMetadata(level.registryAccess());
@@ -359,6 +423,7 @@ public final class Alpha1WaystonesGameTests {
                             && upper instanceof net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase,
                     "Original native block entity codecs must restore both physical halves");
             level.setBlockEntity(lower); level.setBlockEntity(upper);
+            if (!initializeImmediately) return;
             ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) lower).onLoad();
             ((net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase) upper).onLoad();
             h.assertTrue(WaystonesAPI.getWaystoneAt(level, base).orElseThrow().getWaystoneUid().equals(stone.getWaystoneUid())

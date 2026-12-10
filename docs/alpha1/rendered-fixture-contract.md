@@ -84,6 +84,22 @@ change guard results, retry travel or complete an arrival. The
 `native_travel_diagnostics` observation is diagnostic only; it contributes no
 success attestation and cannot substitute for either actual destination.
 
+The observer uses passive native listeners only; it does not append preparation
+tasks or complete futures. It records the provider's terminal error and actual
+received ActionBar text. A real terminal refusal immediately fails the matching
+rendered wait, bound to its original native context, server instance, player
+object, source and destination. A newer matching request cannot inherit an old
+context's refusal. Successful provider completion still does not establish
+arrival: the unchanged actual movement, grounded floor, XP and saved identity
+checks must all pass. Chunk diagnostics distinguish a present native ticket from
+an actually loaded FULL chunk and include the provider's target-boundary columns
+without loading them. Failed reports and screenshots remain failed evidence.
+On the exact native server's stopped event, the observer releases its live
+context/player/server references and keeps only copied historical rows. Context
+IDs continue increasing across reopen. Weak stopped-server keys reject late
+callbacks without retaining the closed world; the new server's live contexts
+still use exact actor/server identity matching.
+
 The `onboarding` observation retains before/after native class, rank, original
 reward markers, bound Hunter ID, public registration, bound Association license,
 inventory, private Gold, public Credits, System/job and native XP. Evaluation

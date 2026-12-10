@@ -629,6 +629,8 @@ public final class RenderedAlpha1SettlementSmoke {
     private boolean arrived(ServerPlayer player,InfrastructurePlan.Facility destination,String key) {
         travelWaitKey=key;
         observeTravelGeneration(player,destination,key);
+        Alpha1WaystoneObservation.requireNoTerminalRefusal(player,
+                stoneIds.get((key.equals("first_warp")?hubs.getLast():hubs.getFirst()).id()),stoneIds.get(destination.id()));
         if(player.serverLevel().dimension()!=Level.OVERWORLD||player.position().distanceToSqr(Vec3.atBottomCenterOf(AwakeningSettlementEvents.hubPosition(destination)))>16)return false;
         // A native destination can initially be one block above its safe floor.
         // Observe the actual settled arrival; do not freeze the camera witness
@@ -647,8 +649,15 @@ public final class RenderedAlpha1SettlementSmoke {
         var level=player.serverLevel();long now=level.getGameTime();var previous=travelGeneration.get(key);
         if(previous!=null&&now-((Number)previous.get("server_game_time")).longValue()<20)return;
         BlockPos target=AwakeningSettlementEvents.hubPosition(destination);
+        var columns=new java.util.LinkedHashSet<net.minecraft.world.level.ChunkPos>();
+        columns.add(new net.minecraft.world.level.ChunkPos(target));
+        for(var direction:Direction.Plane.HORIZONTAL)columns.add(new net.minecraft.world.level.ChunkPos(target.relative(direction)));
+        var loaded=columns.stream().map(pos->Map.of("x",pos.x,"z",pos.z,
+                "native_full_loaded",level.getChunkSource().getChunkNow(pos.x,pos.z)!=null)).toList();
         travelGeneration.put(key,Map.of("server_game_time",now,"player_position",position(player.blockPosition()),
-                "dimension",level.dimension().location().toString(),"destination",position(target),"destination_loaded",level.hasChunkAt(target),
+                "dimension",level.dimension().location().toString(),"destination",position(target),
+                "destination_loaded",level.getChunkSource().getChunkNow(target.getX()>>4,target.getZ()>>4)!=null,
+                "destination_ticket_present",level.hasChunkAt(target),"expected_destination_columns",loaded,
                 "city_generation",CityGenerationCoordinator.diagnostics(level),"modern_features",ModernFeatureCoordinator.diagnostics(level)));
     }
     private Map<String,Object> travelDiagnostics() {

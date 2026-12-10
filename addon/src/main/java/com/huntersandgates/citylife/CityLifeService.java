@@ -457,6 +457,7 @@ public final class CityLifeService {
                 }
                 var origin=service==null?null:plan.facility(service.origin()).orElse(null);
                 if(origin!=null&&level.hasChunkAt(origin.entrance())){
+                    if(CityRoadWaiting.navigate(level,traveler,origin,service))return;
                     Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
                     if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
                     else if(traveler.distanceToSqr(point)>4){traveler.setNoAi(false);traveler.getNavigation().moveTo(point.x,point.y,point.z,.8);}

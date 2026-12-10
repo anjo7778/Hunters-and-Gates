@@ -143,3 +143,19 @@ infrastructure profiles. Its downloaded construction archive matches the publish
 SHA-256. This remains historical baseline evidence, not acceptance for the new
 geographic source. Full building/crossing/terrain physical checks, source-matched
 save/reopen/infrastructure verification and matched startup remain required.
+
+The 1e6ea14b warm-data diagnostic failed the new anchor guard before server start.
+Saved native evidence shows nine building-approved sites and 23 unsuitable sites.
+The existing road owner legitimately retains logical roads around unadmitted
+settlements; that does not approve buildings, local street additions or services.
+The component guard is corrected to require an original frozen road anchor, without
+confusing road ownership with building admission. Tests now use the actual provider
+street layout and cover the unadmitted-settlement case as well as orphan refusal.
+Both complete-water native cases also pass with Society present and absent at
+1e6ea14b. Every failed native world remains separate.
+
+The cache-copy metadata traversal optimization preserves the exact bytes and hashes
+of all 30,702 original files (401,016,927 bytes); an independently checked snapshot
+completed in 55.89 seconds. Eleven reader/runner controls pass, including refused
+nested copies, low-disk denial before mutation and redirected-entry rejection.
+This is verification tooling evidence, not a native startup improvement claim.

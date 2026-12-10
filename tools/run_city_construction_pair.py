@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import time
@@ -28,19 +29,27 @@ def digest(path):
 
 
 def cache_snapshot(cache):
-    """Hash original public dataset bytes without copying, changing or priming them."""
-    cache = Path(cache)
-    if any(parent.is_symlink() or (hasattr(parent, "is_junction") and parent.is_junction())
-           for parent in (cache, *cache.parents)):
+    """Hash each original file, using cached directory-entry attributes instead of repeated path stats."""
+    cache=Path(cache)
+    if any(parent.is_symlink() or (hasattr(parent,"is_junction") and parent.is_junction()) for parent in (cache,*cache.parents)):
         raise ValueError("Benchmark cannot use a shared/junction dataset cache")
-    files = {}
-    if cache.exists():
-        for item in sorted(cache.rglob("*")):
-            if item.is_symlink() or (hasattr(item, "is_junction") and item.is_junction()):
+    files={}
+    if not cache.exists():return files
+    pending=[cache]
+    while pending:
+        directory=pending.pop()
+        with os.scandir(directory) as entries:
+            children=sorted(entries,key=lambda entry:entry.name)
+        for entry in children:
+            observed=entry.stat(follow_symlinks=False)
+            if stat.S_ISLNK(observed.st_mode) or getattr(observed,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0):
                 raise ValueError("Dataset cache contains a redirected path")
-            if item.is_file():
-                files[item.relative_to(cache).as_posix()] = {"bytes": item.stat().st_size, "sha256": digest(item)}
-    return files
+            item=Path(entry.path)
+            if stat.S_ISDIR(observed.st_mode):pending.append(item)
+            elif stat.S_ISREG(observed.st_mode):
+                files[item.relative_to(cache).as_posix()]={"bytes":observed.st_size,"sha256":digest(item)}
+            else:raise ValueError("Dataset cache contains a nonregular entry")
+    return {key:files[key] for key in sorted(files)}
 
 
 def startup_observation(result):
@@ -81,10 +90,17 @@ def checked_process(command, log, env):
 
 def copy_verified_cache(source, target):
     """Independent byte copies only: never link a mutable native cache into another trial."""
+    source=Path(source).absolute();target=Path(target).absolute()
+    if source.is_relative_to(target) or target.is_relative_to(source):
+        raise ValueError("Dataset copy must use independent sibling roots")
+    if any(parent.is_symlink() or (hasattr(parent,"is_junction") and parent.is_junction()) for parent in (target,*target.parents)):
+        raise ValueError("Dataset destination contains a redirected path")
     before=cache_snapshot(source)
-    if not before or Path(target).exists():
+    if not before or target.exists():
         raise ValueError("Need an actual original cache and a new independent destination")
-    Path(target).mkdir(parents=True)
+    if shutil.disk_usage(target.anchor).free < sum(item["bytes"] for item in before.values())+2*1024**3:
+        raise RuntimeError("Dataset copy not started: insufficient disk headroom")
+    target.mkdir(parents=True)
     for relative in before:
         destination=Path(target)/relative
         destination.parent.mkdir(parents=True,exist_ok=True)

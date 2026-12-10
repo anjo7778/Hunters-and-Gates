@@ -76,6 +76,35 @@ class StartupObservationTests(unittest.TestCase):
             self.assertEqual((source/"terrain.bin").read_bytes(),b"original geographic bytes")
             with self.assertRaises(ValueError):M.copy_verified_cache(source,target)
 
+    def test_independent_copy_refuses_nested_destination_before_mutating_original(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source=Path(folder)/"source";source.mkdir();(source/"original.bin").write_bytes(b"native bytes")
+            with self.assertRaisesRegex(ValueError,"independent"):
+                M.copy_verified_cache(source,source/"nested")
+            self.assertFalse((source/"nested").exists())
+            self.assertEqual(list(source.iterdir()),[source/"original.bin"])
+
+    def test_disk_shortage_precedes_creating_a_dataset_copy(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as folder:
+            source=Path(folder)/"source";source.mkdir();(source/"original.bin").write_bytes(b"native bytes")
+            target=Path(folder)/"target"
+            with patch.object(M.shutil,"disk_usage",return_value=SimpleNamespace(free=1)):
+                with self.assertRaisesRegex(RuntimeError,"disk headroom"):
+                    M.copy_verified_cache(source,target)
+            self.assertFalse(target.exists())
+
+    def test_redirected_entry_is_rejected_before_dataset_bytes_are_read(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            entry=SimpleNamespace(name="redirect",path=str(root/"redirect"),stat=lambda **unused:SimpleNamespace(st_mode=M.stat.S_IFLNK,st_file_attributes=0))
+            with patch.object(M.os,"scandir") as scan,patch.object(M,"digest") as read:
+                scan.return_value.__enter__.return_value=[entry]
+                with self.assertRaisesRegex(ValueError,"redirected"):
+                    M.cache_snapshot(root)
+                read.assert_not_called()
+
     def test_warm_benchmark_requires_fresh_matching_world_not_reopen(self):
         import copy
         cold=self.valid();cold.update(mode="fresh",source="a"*40,native_version="pinned",checks=[{"name":"real physical fixture"}],provider_configuration_hash="b"*64)

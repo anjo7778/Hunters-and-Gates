@@ -115,6 +115,12 @@ def verify_results(output,host):
                     and .19<row['evasion_native_walking_input_displacement']<.21 and row.get('evasion_native_walking_direction_preserved') is True
                     and row['evasion_disabled_real_arrow_health_lost']>0 and row.get('evasion_disabled_no_free_defense_or_payment') is True,
                     'Actual automatic evasion needs native debit/recovery before real body movement, real projectile miss and an actual disabled negative hit without free movement/payment')
+            expected_root='sans_instinctive_dodge' if host['development']=='advanced' else 'sans_emergency_shortcut'
+            require(row['evasion_original_learned_root']==expected_root and row.get('evasion_original_alias_clock_preserved') is True,
+                    'Actual canonical/legacy learned evasion alias must preserve both its original native clock and the merged canonical deadline')
+            require(row['manual_evasion_paid_native_mana']>0 and row['manual_evasion_paid_native_debit']==row['manual_evasion_paid_native_mana'] and row['manual_evasion_actual_displacement']>.5
+                    and all(row.get(k) is True for k in ('manual_evasion_real_arrow_missed','manual_evasion_automatic_disabled','manual_evasion_source_capacity_released','manual_evasion_input_replay_rejected')),
+                    'Actual emergency key must pay/move/miss using the learned canonical/legacy alias even with automatic evasion disabled; exact cleanup and replay rejection required')
             if archive is None:archive=row['archive_sha256']
             require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
         require(row['development']==host['development'] and row.get('controlled_mastery_fixture') is (host['development']=='advanced'),'Development fixture must be explicit and consistent across actual JVMs')

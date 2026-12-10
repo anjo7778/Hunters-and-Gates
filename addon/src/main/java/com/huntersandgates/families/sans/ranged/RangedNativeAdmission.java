@@ -82,6 +82,9 @@ public final class RangedNativeAdmission {
         public boolean retained(){
             return !closed&&runtime.live()&&RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans")).ordinal()>=development.ordinal();
         }
+        /** Called by the original pinned native registry immediately before
+         * its real debit. Read-only geometry, never payment/funding authority. */
+        public boolean finalNativeGeometry(){return evasion==null||evasion.currentActivation(owner);}
         public boolean beforePayment(){
             if(!retained()||RangedNativeCooldownMigration.currentGroupRemaining(owner,original.id())>0||!resourcesCurrent()||!observationCurrent())return false;
             var current=RangedPreferencesStore.read(owner).preferences().orElse(null);if(!choices.equals(current))return false;

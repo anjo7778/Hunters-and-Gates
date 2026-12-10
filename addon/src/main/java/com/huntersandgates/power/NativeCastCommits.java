@@ -329,7 +329,8 @@ public final class NativeCastCommits {
                 &&frame.profileAllocations.stream().allMatch(a->a.entity.isAddedToLevel()&&!a.entity.isRemoved()&&a.lease.planningValid(frame.actor));
         if(frame==null||!frame.funded)return true;
         if(frame.context==context&&frame.executed&&frame.useful&&context.executionModifierUsed()>0
-                &&context.ability().cooldownTicks()>0&&!HunterMana.isFree(frame.actor)&&exactManaReady(frame)&&prepared(frame))return true;
+                &&context.ability().cooldownTicks()>0&&!HunterMana.isFree(frame.actor)&&exactManaReady(frame)&&prepared(frame)
+                &&(frame.ranged==null||frame.ranged.finalNativeGeometry()))return true;
         abort(frame);return false;
     }
     public static boolean playerMayCooldown(AbilityExecutor.AbilityContext context){

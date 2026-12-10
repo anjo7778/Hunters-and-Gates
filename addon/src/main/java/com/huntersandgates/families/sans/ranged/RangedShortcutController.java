@@ -22,7 +22,7 @@ public final class RangedShortcutController extends LeasedFamilyController imple
             attempted=true;plan.runtime().track(this,this);
             if(plan.evasionAction()){
                 var escape=plan.evasion();var origin=e.actor().position();
-                if(escape.currentObservation(plan.owner())){
+                if(escape.currentActivation(plan.owner())){
                     boolean moved=escape.kind()==RangedEvasionPlanning.Kind.STEP?e.rangedEvasionStep(escape.destination()):e.teleport(escape.destination());
                     if(moved&&e.actor().position().distanceToSqr(origin)>.0025){setPos(e.actor().position());plan.runtime().evaded(this,origin);}
                 }

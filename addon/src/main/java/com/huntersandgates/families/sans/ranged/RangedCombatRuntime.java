@@ -74,10 +74,7 @@ public final class RangedCombatRuntime {
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
         if(choices==null||!choices.automaticDodge()||!RangedShortcutPlanning.motionReady(owner)
                 ||RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_emergency_shortcut")>0)return;
-        var roots=new java.util.ArrayList<String>();roots.add("sans_emergency_shortcut");
-        RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals("sans_emergency_shortcut")&&RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION).sorted().forEach(roots::add);
-        var ability=roots.stream().map(id->com.huntersandgates.platform.PowerCatalog.get().abilities().get(id))
-                .filter(a->a!=null&&net.solocraft.api.skill.HunterSkills.hasLearned(owner,a.name())&&com.huntersandgates.platform.PowerEvolution.canUse(owner,a)).findFirst().orElse(null);
+        var ability=RangedPlayerControls.learnedEvasion(owner);
         if(ability==null)return;
         var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
         if(observed!=null&&observed.currentlyThreatened()){

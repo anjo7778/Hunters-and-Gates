@@ -138,6 +138,8 @@ public final class NativeSansRangedJourneyServer {
         net.minecraft.world.phys.Vec3 evasionOrigin,unprotectedOrigin,evasionLook,evasionEye,evasionInputDelta;
         net.minecraft.world.entity.projectile.Arrow evasionArrow;boolean evasionSawOriginal;
         final List<NativeCastCommits.Receipt> evasionReceipts=new ArrayList<>();
+        int manualEvasionAt,waitClockAt;boolean waitingManual,manualObserved;double manualBeforeMana;float manualBeforeHealth;
+        net.minecraft.world.phys.Vec3 manualOrigin,manualEye;final List<NativeCastCommits.Receipt> manualReceipts=new ArrayList<>();
         int shortcutAt;double shortcutBeforeMana;net.minecraft.world.phys.Vec3 shortcutOrigin;net.minecraft.server.level.ServerLevel shortcutWorld;
         final List<NativeCastCommits.Receipt> shortcutReceipts=new ArrayList<>();boolean shortcutReplaySent,shortcutObservedBeforeMove;
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
@@ -175,7 +177,7 @@ public final class NativeSansRangedJourneyServer {
                     var s=state(p);s.Player=true;s.Level=advanced?50:10;s.prevLevel=s.Level;s.Intelligence=100;s.Mana=advanced?10000:1000;s.MP=advanced?5000:800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get("gaster_blaster").name());
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get("bone_barrage").name());
-                    HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_emergency_shortcut").name());
+                    HunterSkills.learn(p,PowerCatalog.get().abilities().get(advanced?"sans_instinctive_dodge":"sans_emergency_shortcut").name());
                     if(advanced){
                         // Controlled native fixture, not earned evidence. Only
                         // the absent-player-file seed branch can write it.
@@ -500,10 +502,13 @@ public final class NativeSansRangedJourneyServer {
             report.put("evasion_native_walking_input_displacement",evasionInputDelta.length());
             evasionAt=ticks;evasionBeforeMana=HunterMana.current(p);evasionBeforeHealth=p.getHealth();evasionOrigin=p.position();evasionEye=p.getEyePosition();evasionLook=p.getLookAngle();
             castWatch=NativeCastCommits.observe(p,60,receipt->{
-                check(receipt.ability()==PowerCatalog.get().abilities().get("sans_emergency_shortcut")&&receipt.paidAmount()>0,"Actual learned native evasion owns its payment");
+                String expectedRoot=advanced?"sans_instinctive_dodge":"sans_emergency_shortcut";
+                check(receipt.ability()==PowerCatalog.get().abilities().get(expectedRoot)&&receipt.paidAmount()>0,"Actual original learned native evasion alias owns its payment");
                 check(p.position().equals(evasionOrigin),"Actual native payment/commit must precede automatic displacement");
                 int expected=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans")).dodgeRecoveryTicks;
                 check(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")==expected,"Exact newly committed private native recovery must follow earned development");
+                check(AbilityCooldowns.remainingTicks(p,"huntersgates",expectedRoot)==expected,"Original actually committed alias clock and merged canonical clock must agree");
+                report.put("evasion_original_learned_root",expectedRoot);report.put("evasion_original_alias_clock_preserved",true);
                 evasionSawOriginal=true;evasionReceipts.add(receipt);report.put("evasion_native_recovery_ticks",expected);
             }).orElseThrow();
             evasionArrow=incomingArrow();
@@ -515,8 +520,14 @@ public final class NativeSansRangedJourneyServer {
         }
         void tickEvasion()throws Exception{
             var p=player.p;
+            if(manualEvasionAt>0){tickManualEvasion();return;}
+            if(waitingManual){
+                check(ticks-waitClockAt<50,"Original recovery must expire before the explicit emergency key request");
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")>0)return;
+                waitingManual=false;beginManualEvasion();return;
+            }
             if(waitingUnprotected){
-                check(ticks-evasionAt<50,"Original native recovery must expire normally before the disabled-preference control");
+                check(ticks-waitClockAt<50,"Original native recovery must expire normally before the disabled-preference control");
                 if(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")>0)return;
                 waitingUnprotected=false;unprotectedAt=ticks;unprotectedHealth=p.getHealth();unprotectedMana=HunterMana.current(p);unprotectedOrigin=p.position();evasionArrow=incomingArrow();return;
             }
@@ -532,7 +543,7 @@ public final class NativeSansRangedJourneyServer {
                 report.put("evasion_actual_displacement",p.position().distanceTo(evasionOrigin));report.put("evasion_observer_saw_pre_movement_position",true);report.put("evasion_real_arrow_passed_old_body",true);report.put("evasion_source_and_capacity_released",true);
                 report.put("evasion_native_walking_direction_preserved",true);
                 castWatch.close();evasionArrow.discard();automaticDodge(false);
-                waitingUnprotected=true;return;
+                waitingManual=true;waitClockAt=ticks;return;
             }
             if(ticks-unprotectedAt<8)return;
             check(HunterMana.current(p)==unprotectedMana&&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Disabled automatic preference must not fund any defense; ordinary native hit knockback remains allowed");
@@ -545,6 +556,31 @@ public final class NativeSansRangedJourneyServer {
             player.p=server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);player.survival();player.acknowledge();
             check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
             respawnAt=ticks;castAt=0;
+        }
+        void beginManualEvasion(){
+            var p=player.p;player.acknowledge();manualEvasionAt=ticks;manualBeforeMana=HunterMana.current(p);manualBeforeHealth=p.getHealth();manualOrigin=p.position();manualEye=p.getEyePosition();
+            check(!RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),"Explicit emergency key works with the saved automatic driver disabled");
+            castWatch=NativeCastCommits.observe(p,40,receipt->{
+                String root=advanced?"sans_instinctive_dodge":"sans_emergency_shortcut";
+                check(receipt.ability()==PowerCatalog.get().abilities().get(root)&&receipt.paidAmount()>0&&p.position().equals(manualOrigin),"Actual native emergency key must commit the original learned alias before movement");
+                manualObserved=true;manualReceipts.add(receipt);
+            }).orElseThrow();evasionArrow=incomingArrow();
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(player.controls.session(),advanced?9:7,12,MonarchInputArbiter.Kind.PRESS.ordinal(),advanced?7:5)));
+        }
+        void tickManualEvasion(){
+            var p=player.p;
+            if(manualReceipts.isEmpty()){check(ticks-manualEvasionAt<10,"Explicit native emergency key must commit promptly");return;}
+            if(ticks-manualEvasionAt<8)return;
+            check(manualObserved&&manualReceipts.size()==1&&manualBeforeMana-HunterMana.current(p)==manualReceipts.getFirst().paidAmount(),"Exactly one actual native emergency-key receipt/debit");
+            check(p.position().distanceToSqr(manualOrigin)>.25&&p.getHealth()==manualBeforeHealth&&!evasionArrow.isRemoved()&&evasionArrow.position().subtract(manualEye).dot(evasionLook)<-1,"Explicit native emergency key must really move the original body and let the original arrow pass its old body");
+            check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Manual emergency source/shared capacity must retire exactly");
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(player.controls.session(),advanced?9:7,12,MonarchInputArbiter.Kind.PRESS.ordinal(),advanced?7:5)));
+            check(manualReceipts.size()==1&&manualBeforeMana-HunterMana.current(p)==manualReceipts.getFirst().paidAmount(),"Replayed original emergency packet cannot fund another maneuver");
+            report.put("manual_evasion_paid_native_mana",manualReceipts.getFirst().paidAmount());report.put("manual_evasion_paid_native_debit",manualBeforeMana-HunterMana.current(p));report.put("manual_evasion_actual_displacement",p.position().distanceTo(manualOrigin));
+            report.put("manual_evasion_real_arrow_missed",true);report.put("manual_evasion_automatic_disabled",true);report.put("manual_evasion_source_capacity_released",true);report.put("manual_evasion_input_replay_rejected",true);
+            castWatch.close();evasionArrow.discard();manualEvasionAt=0;waitingUnprotected=true;waitClockAt=ticks;
         }
         void cast(){
             var p=player.p;custody();

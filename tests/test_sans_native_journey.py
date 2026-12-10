@@ -37,7 +37,10 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'evasion_paid_native_mana':20,'evasion_paid_native_debit':20,'evasion_actual_displacement':1.25,'evasion_native_recovery_ticks':20,
                  'evasion_observer_saw_pre_movement_position':True,'evasion_real_arrow_passed_old_body':True,'evasion_source_and_capacity_released':True,
                  'evasion_disabled_real_arrow_health_lost':2,'evasion_disabled_no_free_defense_or_payment':True,
-                 'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True}
+                 'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True,
+                 'evasion_original_learned_root':'sans_emergency_shortcut','evasion_original_alias_clock_preserved':True,
+                 'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
+                 'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -48,6 +51,9 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_actual_native_evasion_source_must_release(self):self.rows['reopened']['evasion_source_and_capacity_released']=False;self.rejected()
     def test_native_walking_packet_must_actually_move_the_original_body(self):self.rows['adopted']['evasion_native_walking_input_displacement']=0;self.rejected()
     def test_paid_evasion_must_not_reverse_native_walking_input(self):self.rows['reopened']['evasion_native_walking_direction_preserved']=False;self.rejected()
+    def test_native_manual_key_requires_an_actual_matching_debit(self):self.rows['adopted']['manual_evasion_paid_native_debit']=0;self.rejected()
+    def test_legacy_alias_requires_preserved_native_group_clock(self):self.rows['reopened']['evasion_original_alias_clock_preserved']=False;self.rejected()
+    def test_manual_key_must_work_with_auto_disabled_and_reject_replay(self):self.rows['adopted']['manual_evasion_input_replay_rejected']=False;self.rejected()
     def rejected(self):
         self.save()
         with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
@@ -74,7 +80,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_bone_source_must_release_capacity_and_reject_replay(self):self.rows['adopted']['bone_input_replay_rejected']=False;self.rejected()
     def advanced(self):
         self.host['development']='advanced'
-        for row in self.rows.values():row.update(development='advanced',controlled_mastery_fixture=True)
+        for row in self.rows.values():row.update(development='advanced',controlled_mastery_fixture=True,evasion_original_learned_root='sans_instinctive_dodge')
     def test_advanced_synthetic_control_does_not_claim_earned_mastery(self):
         self.advanced();self.save();self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)
     def test_gravity_velocity_without_actual_native_displacement_cannot_pass(self):self.advanced();self.rows['adopted']['gravity_actual_body_displacement']=0;self.rejected()

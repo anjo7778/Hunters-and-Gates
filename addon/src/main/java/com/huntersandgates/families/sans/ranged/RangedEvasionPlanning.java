@@ -22,7 +22,11 @@ public final class RangedEvasionPlanning {
         public Kind kind(){return kind;}public Vec3 destination(){return route.destination();}
         public RangedManaPlanner.WorkQuote resource(){return resource;}
         public RangedThreatObservation.Snapshot observation(){return observed;}
-        public boolean currentObservation(ServerPlayer p){return p==owner&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.current()&&futureClear(p,envelopes);}
+        public boolean currentObservation(ServerPlayer p){return p==owner&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.current();}
+        /** Full current-world forecast at the original final pre-debit boundary
+         * and again after native commit observers, immediately before motion.
+         * Repeated bookkeeping checks retain original observation/route vetoes. */
+        public boolean currentActivation(ServerPlayer p){return currentObservation(p)&&futureClear(p,envelopes);}
     }
     private RangedEvasionPlanning(){}
     private static Result deny(Denial reason){return new Result(reason,Optional.empty());}
@@ -73,7 +77,7 @@ public final class RangedEvasionPlanning {
             var resource=RangedManaPlanner.emergencyMotion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending()).quote().orElse(null);
             if(resource==null)continue;
             var prepared=new Prepared(owner,observed,route,resource,candidate.kind(),candidate.envelopes());
-            if(prepared.currentObservation(owner)&&resource.current(owner,preferences))return new Result(Denial.NONE,Optional.of(prepared));
+            if(prepared.currentActivation(owner)&&resource.current(owner,preferences))return new Result(Denial.NONE,Optional.of(prepared));
         }
         return deny(clear?Denial.RESOURCE:Denial.NO_JOINT_ROUTE);
     }

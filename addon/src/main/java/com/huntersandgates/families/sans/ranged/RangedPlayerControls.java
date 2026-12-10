@@ -73,13 +73,18 @@ public final class RangedPlayerControls {
             }
             case EMERGENCY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.PRESS)return;
-                var ability=PowerCatalog.get().abilities().get("sans_emergency_shortcut");
-                if(ability!=null&&HunterSkills.hasLearned(p,ability.name())&&PowerEvolution.canUse(p,ability))HunterAbilityRegistry.cast(p,ability.name());
+                var ability=learnedEvasion(p);
+                if(ability!=null)HunterAbilityRegistry.cast(p,ability.name());
                 else feedback(p,"Learn an available native evasion skill before requesting an emergency dodge.");
             }
             case FOCUS->focus(p,runtime);
             default->feedback(p,"This redesigned Sans action is not available yet.");
         }
+    }
+    static PowerCatalog.Ability learnedEvasion(ServerPlayer p){
+        var roots=new java.util.ArrayList<String>();roots.add("sans_emergency_shortcut");
+        RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals("sans_emergency_shortcut")&&RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION).sorted().forEach(roots::add);
+        return roots.stream().map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
     }
     private static void focus(ServerPlayer p,RangedCombatRuntime runtime){
         if(runtime.focus().isPresent()){runtime.focus(null);feedback(p,"Gaster focus cleared.");return;}

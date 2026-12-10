@@ -22,6 +22,7 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
         event.registerEntityRenderer(RangedBoneRegistration.TYPE.get(),RangedBoneRenderer::new);
         event.registerEntityRenderer(RangedBoneRegistration.CORE.get(),Core::new);
         event.registerEntityRenderer(RangedGravityRegistration.TYPE.get(),GravityAnchor::new);
+        event.registerEntityRenderer(RangedShortcutRegistration.TYPE.get(),ShortcutAnchor::new);
     }
     @Override public void render(RangedBoneController source,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!source.renderAdmitted())return;
@@ -55,6 +56,10 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
     private static final class GravityAnchor extends EntityRenderer<RangedGravityController> {
         GravityAnchor(EntityRendererProvider.Context context){super(context);}
         @Override public ResourceLocation getTextureLocation(RangedGravityController source){return TextureAtlas.LOCATION_BLOCKS;}
+    }
+    private static final class ShortcutAnchor extends EntityRenderer<RangedShortcutController> {
+        ShortcutAnchor(EntityRendererProvider.Context context){super(context);}
+        @Override public ResourceLocation getTextureLocation(RangedShortcutController source){return TextureAtlas.LOCATION_BLOCKS;}
     }
     private static final class Core extends EntityRenderer<RangedPrisonCore> {
         Core(EntityRendererProvider.Context context){super(context);}

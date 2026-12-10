@@ -17,7 +17,15 @@ public final class RangedExecutionDefinitions {
     public static final PowerCatalog.Step GRAVITY=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_gravity"),"damage",new JsonPrimitive(6),"range",new JsonPrimitive(64),
             "node_count",new JsonPrimitive(16),"duration_ticks",new JsonPrimitive(224)));
+    public static final PowerCatalog.Step SHORTCUT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_shortcut"),"range",new JsonPrimitive(128),"duration_ticks",new JsonPrimitive(4)));
     private RangedExecutionDefinitions(){}
+    static PowerCatalog.Ability shortcut(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.SHORTCUT)
+            throw new IllegalArgumentException("Original registered personal Shortcut alias required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(SHORTCUT),original.requiredMastery());
+    }
     static PowerCatalog.Ability gravity(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
                 ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.SOUL_GRAVITY)

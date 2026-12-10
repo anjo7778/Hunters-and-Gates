@@ -339,3 +339,37 @@ budget. No production terrain check, manual choice, resource or deadline gate
 is relaxed. Current source/core/root details are retained for later failures.
 Twenty-eight synthetic verifier controls and focused API typing22.813s passed;
 actual current-source positive prison counterplay still needs the native CI run.
+
+
+All four359b812 Sans CI lanes passed:162 JVM tests/31 native components,
+the original beginner three-process world and the controlled advanced three-
+process world. The advanced path proved real paid prison admission, exact
+TERRAIN/no-cost/source refusal for a solid muzzle, native core health60, an
+actually active resistance-limited root, one native enemy melee counter-hit,
+immediate original core/root/control/capacity release and zero LivingDeath
+events. Both adopted/reopened cases retained exactly one308-MP prison debit
+with no refund/replay. Original four ZIPs/worlds/logs/class/resource bytes are
+retained. This is controlled component proof, not full balance/rendered/trials.
+
+Personal grounded Shortcut now has quick and precision native-input contexts,
+actual loaded terrain/body/hazard landing checks, passenger/vehicle/action-lock
+vetoes and original same-world native relocation. Motion pays by real distance
+workload using the same original native bank/reserve/representable-debit owner;
+it selects zero damaging INT output and never lowers movement cost via an Auto
+damage-output fraction. No network, passenger transport, dimension change or
+flight is added. Original canonical native cooldown deadlines remain preserved.
+The private paid source stages its effect only against its exact pending scoped
+lease. Native deferred delivery STILL requires that same lease to be actually
+funded/valid after real MP and cooldown commit, with original commit observers
+delivered first. Failed/replaced routes do not refund or retry. The source then
+retires its exact shared utility capacity. Forged private routes cannot move/pay.
+
+Both original native journey variants now require the actual learned Shortcut
+input, positive exact debit/receipt, original observer position before movement,
+real original-body displacement in the original world, replay rejection and
+exact source/capacity cleanup before saved reopen/death. One new pure motion-
+pricing/reserve control is prepared;31 synthetic verifier controls and the
+focused API compile23.203s passed. Actual current-source native movement and
+client precision preview/rendered qualification remain required. Automatic
+evasion, aerial movement/flight and other unfinished Sans mechanics/trials are
+not claimed. The four read-only evasion/Gaster-windup WIP files remain external.

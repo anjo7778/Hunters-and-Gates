@@ -1,0 +1,30 @@
+package com.huntersandgates.families.sans.ranged;
+
+import com.huntersandgates.platform.extensions.*;
+import com.huntersandgates.power.NativeCastCommits;
+import java.util.*;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.Level;
+
+/** One native paid personal displacement; no position changes before the real
+ * native MP/cooldown commit and no retries/refunds from a later failed route. */
+public final class RangedShortcutController extends LeasedFamilyController implements RangedCombatRuntime.PendingWork {
+    private RangedNativeAdmission.Prepared plan;private boolean attempted;
+    public RangedShortcutController(EntityType<? extends RangedShortcutController> type,Level level){super(type,level);}
+    @Override protected void defineFamilyData(SynchedEntityData.Builder b){}
+    @Override protected boolean followsOwner(){return true;}
+    @Override protected boolean initialize(FamilyExecution e){
+        plan=NativeCastCommits.rangedPlan(e);
+        if(plan==null||!plan.shortcutAction()||!plan.reserve(e.lease().nativeCastIdentity(),getUUID()))return false;
+        return NativeCastCommits.afterCommit(e.actor(),e.lease(),receipt->{
+            if(attempted||!leaseValid()||!fundedActive()||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice())return;
+            attempted=true;plan.runtime().track(this,this);
+            if(plan.shortcut().currentObservation(plan.owner())&&e.teleport(plan.shortcut().destination()))setPos(e.actor().position());
+        });
+    }
+    @Override protected boolean validateFundedPlan(FamilyExecution e){return plan!=null&&plan.shortcutAction()&&plan.validatePending(getUUID());}
+    @Override protected void serverTick(FamilyExecution e,int age){discard();}
+    @Override public Map<UUID,Double> committedDamage(){return Map.of();}
+    @Override protected void cleanup(FamilyExecution e){if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}}
+}

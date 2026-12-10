@@ -83,9 +83,18 @@ public final class RangedManaPlanner {
     }
     /** Read-only common native bank/regen/reserve context. The actual source
      * must still be owned, learned, mechanically qualified, paid and funded. */
+    public static WorkResult motion(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
+            int weight,int emergencyNativePrice,RangedJudgmentBudget.Spending previous){
+        return workInternal(owner,choices,ledger,limits,Pool.UTILITY,weight,1,1,emergencyNativePrice,List.of(),previous,UncappedProgressionRules.Band.NOMINAL,true);
+    }
     public static WorkResult work(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
             Pool pool,int weight,double outputFraction,double firingLoad,int emergencyNativePrice,List<RangedManaForecast.Demand> committed,
             RangedJudgmentBudget.Spending previous,UncappedProgressionRules.Band band){
+        return workInternal(owner,choices,ledger,limits,pool,weight,outputFraction,firingLoad,emergencyNativePrice,committed,previous,band,false);
+    }
+    private static WorkResult workInternal(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
+            Pool pool,int weight,double outputFraction,double firingLoad,int emergencyNativePrice,List<RangedManaForecast.Demand> committed,
+            RangedJudgmentBudget.Spending previous,UncappedProgressionRules.Band band,boolean fixedMotion){
         if(owner==null||!owner.server.isSameThread()||choices==null||ledger==null||limits==null||pool==null||band==null
                 ||!ledger.matches(owner.getUUID(),com.huntersandgates.power.PowerCombat.castSession(owner))||HunterMana.isFree(owner)
                 ||emergencyNativePrice<1||weight<1||weight>384||!Double.isFinite(outputFraction)||outputFraction<0||outputFraction>1
@@ -113,7 +122,7 @@ public final class RangedManaPlanner {
         double horizonAllowance=Math.max(0,(resource.nativeMana()-reserve+5*recovered-forecast.dueFiveSeconds())/5);
         double automaticAllowance=Math.min(discretionary,Math.max(0,Math.min(discretionary*rateShare,horizonAllowance)));
         boolean manual=outputFraction>0;Optional<RangedJudgmentBudget.WorkPlan> plan;
-        if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,intelligence*outputFraction,firingLoad,band);
+        if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
         else{
             var automatic=new RangedJudgmentBudget.Snapshot(intelligence,resource.nativeMana(),resource.nativeMana()-automaticAllowance,capacity,used,recovered);
             plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,intelligence,firingLoad,band);

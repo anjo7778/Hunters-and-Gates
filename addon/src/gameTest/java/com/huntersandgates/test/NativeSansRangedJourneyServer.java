@@ -125,6 +125,8 @@ public final class NativeSansRangedJourneyServer {
         RangedGravityController gravitySource;final List<Map<String,Object>> gravitySamples=new ArrayList<>();
         int prisonAt,prisonRequestedAt;double prisonBeforeMana;RangedBoneController prisonSource;RangedPrisonCore prisonCore;
         final List<NativeCastCommits.Receipt> prisonReceipts=new ArrayList<>();
+        int shortcutAt;double shortcutBeforeMana;net.minecraft.world.phys.Vec3 shortcutOrigin;net.minecraft.server.level.ServerLevel shortcutWorld;
+        final List<NativeCastCommits.Receipt> shortcutReceipts=new ArrayList<>();boolean shortcutReplaySent,shortcutObservedBeforeMove;
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
         Scenario(MinecraftServer server)throws Exception{
@@ -206,6 +208,7 @@ public final class NativeSansRangedJourneyServer {
                 }
                 return;
             }
+            if(shortcutAt>0){tickShortcut();return;}
             if(prisonAt>0){tickPrison();return;}
             if(gravityAt>0){tickGravity();return;}
             if(boneAt>0){tickBones();return;}
@@ -405,7 +408,33 @@ public final class NativeSansRangedJourneyServer {
             castWatch.close();prisonAt=0;finishCombat();
         }
         void finishCombat()throws Exception{
-            target.discard();
+            target.discard();var p=player.p;shortcutAt=ticks;shortcutBeforeMana=HunterMana.current(p);shortcutOrigin=p.position();shortcutWorld=p.serverLevel();
+            castWatch=NativeCastCommits.observe(p,40,receipt->{
+                check(receipt.ability()==PowerCatalog.get().abilities().get("shortcut")&&receipt.paidAmount()>0,"Only the actual learned native personal Shortcut may own its receipt");
+                check(p.position().equals(shortcutOrigin),"Original native debit/commit observers must run before personal displacement");
+                check(AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")>0,"Actual native personal recovery clock required");
+                shortcutObservedBeforeMove=true;shortcutReceipts.add(receipt);
+            }).orElseThrow();
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(player.controls.session(),advanced?8:6,9,MonarchInputArbiter.Kind.TAP.ordinal(),advanced?6:4)));
+        }
+        void tickShortcut()throws Exception{
+            var p=player.p;
+            if(shortcutReceipts.isEmpty()){check(ticks-shortcutAt<10,"Native personal Shortcut input must commit promptly");return;}
+            check(p.serverLevel()==shortcutWorld&&p.position().distanceToSqr(shortcutOrigin)>1,"Genuine paid personal Shortcut must move the original body in its original native world");
+            if(!shortcutReplaySent){
+                shortcutReplaySent=true;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(player.controls.session(),advanced?8:6,9,MonarchInputArbiter.Kind.TAP.ordinal(),advanced?6:4)));
+            }
+            if(ticks-shortcutAt<5)return;
+            check(shortcutObservedBeforeMove&&shortcutReceipts.size()==1&&shortcutBeforeMana-HunterMana.current(p)==shortcutReceipts.getFirst().paidAmount(),
+                    "One actual native Shortcut debit; no prepayment motion, replay or extra native cast");
+            check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,
+                    "Original personal Shortcut source and shared utility capacity must retire exactly");
+            report.put("shortcut_paid_native_mana",shortcutReceipts.getFirst().paidAmount());report.put("shortcut_paid_native_debit",shortcutBeforeMana-HunterMana.current(p));
+            report.put("shortcut_actual_displacement",p.position().distanceTo(shortcutOrigin));report.put("shortcut_observer_saw_pre_movement_position",shortcutObservedBeforeMove);
+            report.put("shortcut_source_and_capacity_released",true);report.put("shortcut_original_world_preserved",true);report.put("shortcut_input_replay_rejected",true);
+            castWatch.close();shortcutAt=0;
             if(stage.equals("adopted")){finish();return;}
             priorBodyReady=ready;ready=null;var old=player.p;
             old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Actual native death is required");

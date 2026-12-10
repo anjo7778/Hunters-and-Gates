@@ -389,7 +389,12 @@ public final class NativeCastCommits {
     /** Stage only during the same real native execution; no work runs until its original useful action is paid and committed. */
     public static boolean afterCommit(LivingEntity actor,PowerEngine.StepLease lease,Consumer<Receipt> action){
         var frame=current();
-        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)
+        // Only the exact new paid personal Shortcut can stage its effect with
+        // its pending scoped lease. Delivery still requires that SAME lease to
+        // be genuinely funded/valid after original MP and cooldown commit.
+        boolean pendingShortcut=frame!=null&&frame.ranged!=null&&frame.ranged.shortcutAction()&&frame.funding!=null&&frame.funding.pending()
+                &&lease!=null&&lease.planningValid(actor)&&frame.eventId.equals(lease.nativeCastIdentity());
+        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)&&!pendingShortcut
                 ||!frame.ability.id().equals(PowerEngine.currentAbility(actor))
                 ||!frame.ability.id().equals(lease.abilityId())||frame.definition.steps().stream().noneMatch(s->s==lease.step())
                 ||frame.deferred.size()>=MAX_DEFERRED||frame.payment==PaymentKind.PLAYER_MANA&&!frame.executing)return false;

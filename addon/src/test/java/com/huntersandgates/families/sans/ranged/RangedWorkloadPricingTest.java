@@ -27,6 +27,15 @@ final class RangedWorkloadPricingTest {
         var occupied=new RangedJudgmentBudget.Snapshot(1000,10000,20,384,380,5);
         assertTrue(RangedJudgmentBudget.quoteWorkload(occupied,8,100,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());
     }
+    @Test void zeroDamageMotionPaysActualDisplacementWorkWithoutSelectingDamagingIntelligence(){
+        for(double actualIntelligence:new double[]{0,100,1_000_000,1_000_000_000})for(int displacementWork:new int[]{1,3,43}){
+            var snapshot=new RangedJudgmentBudget.Snapshot(actualIntelligence,100_000,1000,displacementWork,0,0);
+            var quote=RangedJudgmentBudget.quoteWorkload(snapshot,displacementWork,0,1,UncappedProgressionRules.Band.NOMINAL).orElseThrow();
+            assertEquals(20*displacementWork,quote.nativeManaCost());assertEquals(0,quote.outputRawIntelligence());
+            var insufficient=new RangedJudgmentBudget.Snapshot(actualIntelligence,1000+quote.nativeManaCost()-1,1000,displacementWork,0,1_000_000);
+            assertTrue(RangedJudgmentBudget.quoteWorkload(insufficient,displacementWork,0,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());
+        }
+    }
     @Test void positiveWorkCannotBecomeAFreeOrUnrepresentableNativeDebit(){
         var snapshot=new RangedJudgmentBudget.Snapshot(1000,1e30,0,384,0,0);
         assertTrue(RangedJudgmentBudget.quoteWorkload(snapshot,1,1,1,UncappedProgressionRules.Band.NOMINAL).isEmpty());

@@ -59,6 +59,18 @@ public final class RangedPlayerControls {
                 if(ability==null){feedback(p,"Learn an available native soul/gravity skill before casting.");return;}
                 HunterAbilityRegistry.cast(p,ability.name());
             }
+            case MOBILITY->{
+                if(intent.kind()==MonarchInputArbiter.Kind.BEGIN_PRECISION){feedback(p,"Aim at a safe loaded landing point, then release for personal Shortcut.");return;}
+                if(intent.kind()!=MonarchInputArbiter.Kind.TAP&&intent.kind()!=MonarchInputArbiter.Kind.COMMIT_PRECISION)return;
+                var destination=RangedLegacyRoutes.Destination.SHORTCUT;String root=destination.canonicalRoot;
+                if(RangedNativeCooldownMigration.currentGroupRemaining(p,root)>0)return;
+                var roots=new java.util.ArrayList<String>();roots.add(root);
+                RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals(root)&&RangedLegacyRoutes.route(id).orElseThrow().destination()==destination).sorted().forEach(roots::add);
+                var ability=roots.stream().map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
+                if(ability==null){feedback(p,"Learn an available native personal Shortcut before moving.");return;}
+                var mode=intent.kind()==MonarchInputArbiter.Kind.COMMIT_PRECISION?RangedMobilityIntent.Mode.PRECISE:RangedMobilityIntent.Mode.QUICK;
+                RangedMobilityIntent.invoke(p,mode,()->HunterAbilityRegistry.cast(p,ability.name()));
+            }
             case FOCUS->focus(p,runtime);
             default->feedback(p,"This redesigned Sans action is not available yet.");
         }

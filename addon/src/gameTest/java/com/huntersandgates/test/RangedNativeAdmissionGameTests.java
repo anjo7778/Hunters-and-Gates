@@ -40,6 +40,11 @@ public final class RangedNativeAdmissionGameTests {
             var forgedGravity=new PowerCatalog.Ability(gravity.id(),gravity.family(),gravity.name(),gravity.summary(),gravity.detail(),gravity.color(),gravity.cost(),gravity.cooldown(),gravity.tier(),List.of(RangedExecutionDefinitions.GRAVITY),gravity.requiredMastery());
             h.assertTrue(!PowerEngine.execute(f.player,forgedGravity)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
                     "A caller-created gravity definition cannot fund native movement or control");
+            var shortcut=PowerCatalog.get().abilities().get("shortcut");
+            var forgedShortcut=new PowerCatalog.Ability(shortcut.id(),shortcut.family(),shortcut.name(),shortcut.summary(),shortcut.detail(),shortcut.color(),shortcut.cost(),shortcut.cooldown(),shortcut.tier(),List.of(RangedExecutionDefinitions.SHORTCUT),shortcut.requiredMastery());
+            var beforePosition=f.player.position();
+            h.assertTrue(!PowerEngine.execute(f.player,forgedShortcut)&&f.player.position().equals(beforePosition)&&HunterMana.current(f.player)==mp&&FamilyConstructs.count(f.player)==bodies,
+                    "A private personal route cannot counterfeit actual native funding/commit or move an actor");
             var core=new RangedPrisonCore(RangedBoneRegistration.CORE.get(),h.getLevel());float integrity=core.integrity();
             h.assertTrue(!core.hurt(f.player.damageSources().playerAttack(f.player),100)&&core.integrity()==integrity,
                     "An unbound core and copied summoner metadata cannot manufacture a paid prison");core.discard();

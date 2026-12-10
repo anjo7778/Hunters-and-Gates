@@ -102,6 +102,10 @@ def verify_results(output,host):
                     and row['bone_paid_damage_facts']>0 and row['bone_actual_health_lost']>0 and row['bone_earliest_damage_after_native_ticks']>=8
                     and row.get('bone_source_expired_and_capacity_released') is True and row.get('bone_input_replay_rejected') is True,
                     'Actual native Bone payment, charge, damage, exact cleanup and replay rejection are required')
+            require(row['shortcut_paid_native_mana']>0 and row['shortcut_paid_native_debit']==row['shortcut_paid_native_mana'] and row['shortcut_actual_displacement']>1
+                    and row.get('shortcut_observer_saw_pre_movement_position') is True and row.get('shortcut_source_and_capacity_released') is True
+                    and row.get('shortcut_original_world_preserved') is True and row.get('shortcut_input_replay_rejected') is True,
+                    'Actual personal Shortcut requires original native debit/commit before displacement, original body/world, replay rejection and exact source cleanup')
             if archive is None:archive=row['archive_sha256']
             require(row['archive_sha256']==archive,'Historical original archive must remain unchanged')
         require(row['development']==host['development'] and row.get('controlled_mastery_fixture') is (host['development']=='advanced'),'Development fixture must be explicit and consistent across actual JVMs')

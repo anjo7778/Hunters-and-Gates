@@ -62,7 +62,7 @@ public final class NativeDecoySafetyGameTests {
         }finally{for(var fixture:fixtures){PowerCombat.clear(fixture.player);fixture.close();}}
         helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativedecoysafetygametests_91cf89f0ca73")
     public static void canceledImageWorldAdmissionReleasesEveryReservationAndPaysNothing(GameTestHelper helper){
         try(var fixture=illusionOwner(helper)){
             double mana=HunterMana.current(fixture.player);int[] canceled={0};
@@ -84,7 +84,7 @@ public final class NativeDecoySafetyGameTests {
         var body=PowerConstructEntity.create(owner.player,PowerFamily.SANS,"bone_barrage",PowerConstructEntity.BONE,owner.player.getEyePosition(),new Vec3(0,0,1),0,slot);
         helper.assertTrue(!body.isRemoved()&&helper.getLevel().addFreshEntity(body),"Independent capacity fixture admits one real zero-damage native body");
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativedecoysafetygametests_e5b12a4e9c9a")
     public static void damagingAnotherPlayersNativeImageCannotProduceMasteryEvidence(GameTestHelper helper) {
         try(var attacker=FamilyTestFixture.formationArena(helper,PowerMastery.BEGINNER);
                 var owner=FamilyTestFixture.awakened(helper)) {

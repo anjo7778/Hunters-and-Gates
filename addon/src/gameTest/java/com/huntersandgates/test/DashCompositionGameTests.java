@@ -10,7 +10,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class DashCompositionGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_dashcompositiongametests_aa3694ffef6a")
     public static void meteorImpactWaitsForTheRealDashDestination(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var actor=fixture.player;var target=FormationGameTests.enemy(h);
         PowerProfiles.assignForTest(actor,PowerFamily.fromId("saiyan").orElseThrow());PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);
@@ -25,7 +25,7 @@ public final class DashCompositionGameTests {
             PowerCombat.clear(actor);target.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_dashcompositiongametests_36fa68d5bd63")
     public static void canceledDashCannotLeaveADeferredImpactBehind(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var actor=fixture.player;var target=FormationGameTests.enemy(h);
         PowerProfiles.assignForTest(actor,PowerFamily.fromId("saiyan").orElseThrow());PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);

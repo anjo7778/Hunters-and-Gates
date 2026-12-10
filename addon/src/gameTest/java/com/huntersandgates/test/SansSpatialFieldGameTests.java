@@ -22,7 +22,7 @@ public final class SansSpatialFieldGameTests {
     public static void prisonDeniesPaidAbilityDepartureButPreservesWalkingAndNativeAdminTravel(GameTestHelper h){new Pair(h,false).start();}
     @GameTest(template="formation_arena",batch=PvpBatchFixture.ENABLED_BATCH,setupTicks=4,timeoutTicks=145)
     public static void prisonChecksArrivalAndRespectsFullNativeResistance(GameTestHelper h){new Pair(h,true).start();}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansspatialfieldgametests_2d5553373135")
     public static void absoluteDominionCannotSubstituteLegacyAuthorityForTrueQualification(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             f.state().Level=100;f.state().prevLevel=100;f.state().Player=true;PowerProfiles.ensureAwakening(f.player);

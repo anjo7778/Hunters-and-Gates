@@ -21,9 +21,9 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real registered reference fields prove cancellation at the shared source boundary. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ControllerRevocationGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_controllerrevocationgametests_223637e39f42")
     public static void exactControllerDiscardDuringDamageCannotCreatePostCleanupControl(GameTestHelper h){cancelDuringHit(h,false);}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_controllerrevocationgametests_595de1c393ea")
     public static void ownerControllerClearDuringDamageCannotContinueTheRemainingVictims(GameTestHelper h){cancelDuringHit(h,true);}
     private static void cancelDuringHit(GameTestHelper h,boolean clearOwner){
         try(var fixture=prepare(h)){
@@ -47,7 +47,7 @@ public final class ControllerRevocationGameTests {
             first.discard();second.discard();PowerCombat.clear(actor);
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_controllerrevocationgametests_7620cff1fb47")
     public static void sourceRetiredInsideWorldJoinCannotEscapeItsPendingReservation(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);double mana=HunterMana.current(actor);int[] joins={0};

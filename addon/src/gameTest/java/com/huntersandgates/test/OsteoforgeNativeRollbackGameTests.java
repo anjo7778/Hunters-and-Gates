@@ -17,7 +17,7 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OsteoforgeNativeRollbackGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_osteoforgenativerollbackgametests_68b2c5551664")
     public static void immediateRollbackRestoresActualAgonySkillContainerWithoutNewPayment(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
             var player=f.player;

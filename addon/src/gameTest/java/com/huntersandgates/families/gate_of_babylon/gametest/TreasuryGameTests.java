@@ -41,7 +41,7 @@ public final class TreasuryGameTests {
         var found=helper.getLevel().getEntitiesOfClass(TreasuryController.class,fixture.player.getBoundingBox().inflate(32),c->c.ownedBy(fixture.player)&&c.sourceAbility().equals(id));
         helper.assertTrue(found.size()==1,"One native treasury cast admits one controller: "+id);return found.getFirst();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_treasurygametests_ae524f726fee")
     public static void sixtyFourPortalsUseOneControllerAndProtectAllies(GameTestHelper helper){
         try(var fixture=prepare(helper);var ally=FamilyTestFixture.awakened(helper)){
             var target=FamilyTestFixture.enemy(helper);fixture.state().party="treasury_protection";ally.state().party="treasury_protection";
@@ -55,7 +55,7 @@ public final class TreasuryGameTests {
             PowerCombat.clear(fixture.player);helper.assertTrue(treasury.isRemoved()&&PowerCombat.activeConstructs(fixture.player)==0,"Existing session cleanup removes every portal and weapon");target.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_treasurygametests_683d01208125")
     public static void wallsClipWeaponsAndCannotLeaveBindingLeases(GameTestHelper helper){
         try(var fixture=prepare(helper)){
             var target=FamilyTestFixture.enemy(helper);var treasury=cast(helper,fixture,"weapon_gate_net");float health=target.getHealth();
@@ -67,7 +67,7 @@ public final class TreasuryGameTests {
             for(int x=-6;x<=6;x++)for(int y=0;y<9;y++)helper.getLevel().setBlockAndUpdate(wall.offset(x,y,0),Blocks.AIR.defaultBlockState());target.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_treasurygametests_29fa0522a43c")
     public static void aSpentShutterCannotBeRestoredByCatalogueCommands(GameTestHelper helper){
         try(var fixture=prepare(helper)){
             var target=FamilyTestFixture.enemy(helper);var treasury=cast(helper,fixture,"golden_shutter");for(int i=0;i<18;i++)treasury.tick();
@@ -79,7 +79,7 @@ public final class TreasuryGameTests {
             PowerCombat.clear(fixture.player);target.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_treasurygametests_a2b738d8e527")
     public static void dominionPaysOnlyUsefulNativeUpkeepAndHonorsReserves(GameTestHelper helper){
         try(var fixture=prepare(helper)){
             var target=FamilyTestFixture.enemy(helper);target.setPos(fixture.player.position().add(0,0,15));var treasury=cast(helper,fixture,"royal_treasury_dominion");
@@ -90,7 +90,7 @@ public final class TreasuryGameTests {
             PowerCombat.clear(fixture.player);target.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_treasurygametests_11d16798c409")
     public static void blockedOffensiveAperturesCannotDebitDominionUpkeep(GameTestHelper helper){
         try(var fixture=prepare(helper)){
             var target=FamilyTestFixture.enemy(helper);target.setPos(fixture.player.position().add(15,0,0));
@@ -110,9 +110,9 @@ public final class TreasuryGameTests {
             }finally{original.forEach((pos,state)->helper.getLevel().setBlockAndUpdate(pos,state));PowerCombat.clear(fixture.player);target.discard();}
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_treasurygametests_4177bfd24cae")
     public static void nativeHitCancellationCannotResumeDiscardedTreasury(GameTestHelper helper){cancelDuringNativeHit(helper,false);}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_treasurygametests_fcb92b79701e")
     public static void nativeHitOwnerCleanupCannotResumeTreasury(GameTestHelper helper){cancelDuringNativeHit(helper,true);}
     private static List<TreasuryAllocation.Role> allocationRoles(TreasuryController treasury){
         try{var field=TreasuryController.class.getDeclaredField("allocation");field.setAccessible(true);
@@ -150,7 +150,7 @@ public final class TreasuryGameTests {
             }finally{NeoForge.EVENT_BUS.unregister(cancel);PowerCombat.clear(fixture.player);target.discard();other.discard();}
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_treasurygametests_8d7b77ea7c4c")
     public static void wrongModesAndUnlearnedStagesFailBeforeWorldAdmission(GameTestHelper helper){
         var ability=PowerCatalog.get().abilities().get(PREFIX+"treasury_rain");var parameters=new HashMap<>(ability.steps().getFirst().parameters());parameters.put("mode",new JsonPrimitive("unbounded_army"));
         boolean denied=false;try{FamilyModules.validate("gate_of_babylon",new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,parameters));}catch(IllegalArgumentException expected){denied=true;}

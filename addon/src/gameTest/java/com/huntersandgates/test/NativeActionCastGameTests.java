@@ -68,7 +68,7 @@ public final class NativeActionCastGameTests {
         helper.assertTrue(HunterMana.current(p)<mana&&bones(p)==3&&AbilityCooldowns.isOnCooldown(p,"huntersgates",ID),
             "Recovered cast must execute normally with native mana/cooldown ownership");
     }
-    @GameTest(template="empty",timeoutTicks=80)
+    @GameTest(template="empty",timeoutTicks=80,batch="class_job_nativeactioncastgametests_1b4f3deea247")
     public static void guardOverlapDoesNotBurnNativePowerCooldown(GameTestHelper helper){
         try(var fixture=player(helper)){
             var p=fixture.player;
@@ -87,7 +87,7 @@ public final class NativeActionCastGameTests {
         }
         helper.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=80)
+    @GameTest(template="empty",timeoutTicks=80,batch="class_job_nativeactioncastgametests_e3ea8747d335")
     public static void crawlOverlapDoesNotBurnNativePowerCooldown(GameTestHelper helper){
         try(var fixture=player(helper)){
             if(!ModList.get().isLoaded("parcool")){
@@ -98,7 +98,7 @@ public final class NativeActionCastGameTests {
         }
         helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativeactioncastgametests_5a0ddb034622")
     public static void newSansManualMovementKeepsNativeTraversalOwnership(GameTestHelper helper){
         try(var fixture=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.MASTER)){
             var p=fixture.player;fixture.state().Level=100;fixture.state().prevLevel=100;PowerProfiles.ensureAwakening(p);
@@ -117,9 +117,9 @@ public final class NativeActionCastGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativeactioncastgametests_77aff368dade")
     public static void alreadyPaidLegacyDodgePreservesLaterNativeCrawlWithoutDeferredMovement(GameTestHelper h){lateDefense(h,"sans_instinctive_dodge");}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativeactioncastgametests_f60f25355539")
     public static void alreadyPaidEmergencyShortcutPreservesLaterNativeCrawlWithoutDeferredMovement(GameTestHelper h){lateDefense(h,"sans_emergency_shortcut");}
     private static void lateDefense(GameTestHelper h,String id){
         if(!ModList.get().isLoaded("parcool")){h.succeed();return;}

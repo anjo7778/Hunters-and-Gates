@@ -21,7 +21,7 @@ public final class CreatureSummonGameTests {
         if(!next.equals(p)&&!PowerProgression.updatePlayer(actor,p.revision(),next))throw new AssertionError("Cannot seed existing summon mastery");
         PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);return fixture;
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_creaturesummongametests_25610884dbb3")
     public static void leasedAnimatedHoundsDealAttributedDamageAndNeverBecomePermanentPets(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FamilyTestFixture.enemy(h);double mana=HunterMana.current(actor);
         HunterAbilityRegistry.cast(actor,PowerAbilities.byId("ten_shadows_1").name());
@@ -35,7 +35,7 @@ public final class CreatureSummonGameTests {
             PowerCombat.clear(actor);h.assertTrue(pack.stream().allMatch(p->p.isRemoved()),"Ending the lease removes every summoned body and its runtime controller");target.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_creaturesummongametests_854102f64bed")
     public static void animatedDeerPrioritizesTheMostWoundedNativePartyAlly(GameTestHelper h){
         var fixture=prepare(h);var ally=FamilyTestFixture.awakened(h);var actor=fixture.player;fixture.state().party="deer_support";ally.state().party="deer_support";
         ally.player.setPos(actor.position().add(2,0,0));ally.player.setNoGravity(true);h.getLevel().addNewPlayer(ally.player);for(int i=0;i<61;i++)ally.player.tick();

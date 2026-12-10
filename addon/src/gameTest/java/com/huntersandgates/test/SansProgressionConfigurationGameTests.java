@@ -18,7 +18,7 @@ import net.solocraft.init.SololevelingModGameRules;
 /** Actual native cap/configuration reads. Synthetic prior certificates are expressly save fixtures, not earning evidence. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansProgressionConfigurationGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sansprogressionconfigurationgametests_dccce981d9c7")
     public static void compressedCapsExposeExactLegacyPrerequisitesWithoutChangingEarnedState(GameTestHelper h){
         var rules=h.getLevel().getGameRules();var cap=rules.getRule(SololevelingModGameRules.SOLO_LEVELING_LEVEL_CAP);
         var job=rules.getRule(SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL);

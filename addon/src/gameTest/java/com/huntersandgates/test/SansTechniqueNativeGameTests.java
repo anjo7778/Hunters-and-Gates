@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansTechniqueNativeGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sanstechniquenativegametests_1a2ff7c7373f")
     public static void techniquesRequirePlayerNativeLevelAndEarnedMastery(GameTestHelper h){
         var gates=java.util.Map.of("sans_bone_lance",15,"sans_soul_impact",35,"sans_soul_restoration",38,
                 "sans_soul_grip",41,"sans_bone_vortex",55,"sans_soul_crush",55,
@@ -58,7 +58,7 @@ public final class SansTechniqueNativeGameTests {
         h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sanstechniquenativegametests_d97ab1e888a6")
     public static void soulRestorationNeedsNativePaymentAndHealsActualHealth(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.INTERMEDIATE)){
             var p=f.player;var a=PowerCatalog.get().abilities().get("sans_soul_restoration");

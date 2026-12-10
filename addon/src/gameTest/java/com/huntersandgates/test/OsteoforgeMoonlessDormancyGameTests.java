@@ -19,7 +19,7 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OsteoforgeMoonlessDormancyGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_osteoforgemoonlessdormancygametests_18c762929829")
     public static void nativeMoonlessClockMatchesProposedDormancyProjection(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
             var p=f.player;

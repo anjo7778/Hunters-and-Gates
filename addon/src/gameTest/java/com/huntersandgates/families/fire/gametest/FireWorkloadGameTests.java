@@ -37,7 +37,7 @@ public final class FireWorkloadGameTests {
                 &&AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id),"One native payment and cooldown admit the entire field: "+id);
         return fields.getFirst();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=220)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=220,batch="class_job_fireworkloadgametests_b6340901e478")
     public static void aCrowdedFirestormKeepsOneControllerAndBoundedPulsesThroughNaturalExpiry(GameTestHelper h){
         var fixture=prepare(h);var targets=new ArrayList<LivingEntity>();
         for(int i=0;i<24;i++){
@@ -63,7 +63,7 @@ public final class FireWorkloadGameTests {
             targets.forEach(LivingEntity::discard);PowerCombat.clear(fixture.player);h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110,batch="class_job_fireworkloadgametests_756f1eb1e67a")
     public static void overlappingSignaturesShareActualVictimExposureAcrossRealServerTicks(GameTestHelper h){
         var fixture=prepare(h);var target=FamilyTestFixture.enemy(h);target.setPos(fixture.player.position().add(0,0,3.5));
         var crown=cast(h,fixture,"fire_crown_of_embers");var storm=cast(h,fixture,"fire_controlled_firestorm");
@@ -83,7 +83,7 @@ public final class FireWorkloadGameTests {
             target.discard();h.succeed();
         }finally{NeoForge.EVENT_BUS.unregister(observe);}});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=145)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=145,batch="class_job_fireworkloadgametests_4174d0e2e857")
     public static void primordialUpkeepChargesOnlyUsefulRealPulsesWithoutRefills(GameTestHelper h){
         var fixture=prepare(h);var target=FamilyTestFixture.enemy(h);target.setPos(fixture.player.position().add(0,0,12));
         var field=cast(h,fixture,"fire_primordial_flame");double paidMana=HunterMana.current(fixture.player);

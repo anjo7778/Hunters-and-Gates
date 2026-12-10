@@ -23,7 +23,7 @@ public final class AbsoluteJudgmentGameTests {
         net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",12000);
         HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ID).name());return FormationGameTests.only(h,fixture.player);
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_0e8b2ae9c84b")
     public static void weakThreatsGetSmallMixedAllocationsAndManualWallRemainsManual(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(30);target.setHealth(30);
@@ -46,7 +46,7 @@ public final class AbsoluteJudgmentGameTests {
         }catch(com.mojang.brigadier.exceptions.CommandSyntaxException error){throw new AssertionError(error);}
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_88d2e4807727")
     public static void nativeResourceReserveStopsOffenseAndDefenseWithoutFreeImmunity(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);var stance=cast(h,fixture);
@@ -60,7 +60,7 @@ public final class AbsoluteJudgmentGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_bcfd61816fcc")
     public static void defenseOnlyCountersRequireAnActualHostileInterception(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT)){
             var actor=fixture.player;var target=FormationGameTests.enemy(h);
@@ -78,7 +78,7 @@ public final class AbsoluteJudgmentGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_06c6123197ac")
     public static void nearbyPartyAllyProtectionSpendsTheOwnersNativeMana(GameTestHelper h){
         try(var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var ally=TestHunters.awakened(h)){
             var actor=fixture.player;fixture.state().party="absolute_party";ally.state().party="absolute_party";
@@ -96,7 +96,7 @@ public final class AbsoluteJudgmentGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_f5f29562ea2f")
     public static void realCriticalAttackTriggersOnePaidSafeEmergencyEscape(GameTestHelper h){
         var fixture=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;var enemy=FormationGameTests.enemy(h);
         enemy.setPos(actor.position().add(0,0,2));configure(actor,AutomationControls.DEFAULT.toggle("offense",false).toggle("counters",false));
@@ -114,7 +114,7 @@ public final class AbsoluteJudgmentGameTests {
             PowerCombat.clear(actor);enemy.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_absolutejudgmentgametests_d0554cdb4ca7")
     public static void nativeHunterUpkeepUsesExistingFatigueAndExactCanonicalLease(GameTestHelper h){
         if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
         try(var fixture=new ManagedFamilyFixture(h,PowerFamily.SANS)){

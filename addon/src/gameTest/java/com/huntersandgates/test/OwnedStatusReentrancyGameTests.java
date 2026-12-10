@@ -22,7 +22,7 @@ import net.solocraft.util.CooldownManager;
 /** Exercises the shared owner through the real existing paid Ash Veil, not a fake EXTENSION. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OwnedStatusReentrancyGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_ownedstatusreentrancygametests_bf54a5fef4f3")
     public static void applicableForeignCarrierCannotKeepOwnedHiddenContributionAfterCancel(GameTestHelper h){
         var test=new StatusCase(h);MobEffectInstance[] owned={null},foreign={null};int[] foreignAt={0};
         test.listen(MobEffectEvent.Applicable.class,event->{
@@ -50,7 +50,7 @@ public final class OwnedStatusReentrancyGameTests {
         test.cast();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110,batch="class_job_ownedstatusreentrancygametests_cd5ed2e594cb")
     public static void restorationVetoThenNewForeignCarrierRetainsTheOlderForeignContribution(GameTestHelper h){
         var test=new StatusCase(h);boolean[] started={false},blocked={false};int[] attempts={0},olderAt={0},newerAt={0};
         MobEffectInstance newer=new MobEffectInstance(MobEffects.BLINDNESS,40,2);
@@ -97,7 +97,7 @@ public final class OwnedStatusReentrancyGameTests {
         test.cast();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_ownedstatusreentrancygametests_f1ec37b171dd")
     public static void cancelInsideNativeAddCannotReviveOwnedEffectOrLoseForeignContribution(GameTestHelper h){
         var fixture=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT);var actor=fixture.player;
         var target=FamilyTestFixture.enemy(h);target.setPos(actor.position().add(0,0,3));

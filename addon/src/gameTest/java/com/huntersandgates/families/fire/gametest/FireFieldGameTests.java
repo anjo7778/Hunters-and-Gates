@@ -31,7 +31,7 @@ public final class FireFieldGameTests {
         HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(id).name());var fields=h.getLevel().getEntitiesOfClass(PowerFieldEntity.class,f.player.getBoundingBox().inflate(32),p->p.ownedBy(f.player)&&p.sourceAbility().equals(id));
         h.assertTrue(fields.size()==1,"A paid native cast creates exactly one shared field: "+id);return fields.getFirst();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_firefieldgametests_b024e1b80a3b")
     public static void pillarUsesAnActualClippedColumnWithoutChangingTerrain(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FamilyTestFixture.enemy(h);var field=cast(h,fixture,"fire_flame_pillar");
         h.assertTrue(field.cells().size()==1&&field.cells().getFirst().height()==5&&PowerCombat.activeConstructs(actor)==1,"The full five-block column is one bounded controller");
@@ -42,7 +42,7 @@ public final class FireFieldGameTests {
             PowerCombat.clear(actor);h.assertTrue(field.isRemoved(),"Clearing the existing character owner ends every field");target.discard();h.succeed();
         }});
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_firefieldgametests_6014bd0d8e0d")
     public static void chargedFirebreakConsumesARealWardAndProtectsNoOneAfterCleanup(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);var field=cast(h,fixture,"fire_firebreak");for(int i=0;i<12;i++)field.tick();
@@ -53,7 +53,7 @@ public final class FireFieldGameTests {
             h.assertTrue(actor.getHealth()<health,"An ended firebreak cannot leave an invisible permanent guard");target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_firefieldgametests_2d4a9628dcfe")
     public static void primordialUpkeepAndWarmthRecyclingUseNativeCostsAndFiniteOwnedCells(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);target.setPos(actor.position().add(0,0,3.5));var field=cast(h,fixture,"fire_primordial_flame");double mana=HunterMana.current(actor);
@@ -64,7 +64,7 @@ public final class FireFieldGameTests {
             PowerCombat.clear(actor);h.assertTrue(field.isRemoved(),"The recycled ward shares the original owner's lifecycle");target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_firefieldgametests_e0c137ed60e9")
     public static void reservesAndMissingOwnedZonesCannotGenerateFreeCombustionOrRecovery(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);target.setPos(actor.position().add(0,0,3.5));actor.setHealth(10);double original=HunterMana.current(actor);
@@ -76,7 +76,7 @@ public final class FireFieldGameTests {
             h.assertTrue(field.pulses()>0&&target.getHealth()<target.getMaxHealth(),"The same exposed target is hit once native resources become available; the earlier failure was the reserve, not an empty field");PowerCombat.clear(actor);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_firefieldgametests_e01d74a7134e")
     public static void kindleCoexistsWithSoulGravityAndEndsWithItsOwner(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_blue_soul").name());fixture.state().MP=HunterMana.maximum(actor);
@@ -85,7 +85,7 @@ public final class FireFieldGameTests {
             PowerCombat.clear(actor);h.assertTrue(!PowerMarks.has(actor,target,"fire")&&!PowerOperations.controlled(target,"blue_soul"),"Owner cleanup releases both independent transient expressions");target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_firefieldgametests_80ce62dcaaf4")
     public static void kindledColumnConsumesOneMarkOnlyAfterAnActualChainedIgnition(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
@@ -98,7 +98,7 @@ public final class FireFieldGameTests {
             PowerCombat.clear(actor);target.discard();secondary.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_firefieldgametests_95fba06203f9")
     public static void ashLeasesEndOnExitAndPreserveASeparatePotionOnCleanup(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FamilyTestFixture.enemy(h);target.setPos(actor.position().add(0,0,4));
         HunterAbilityRegistry.cast(actor,PowerAbilities.byId("fire_ash_veil").name());
@@ -118,7 +118,7 @@ public final class FireFieldGameTests {
             });
         });
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_firefieldgametests_03bdc42d5f0e")
     public static void fireImmunityAndNativeFriendlyRulesRemainValidInsideAColumn(GameTestHelper h){
         try(var fixture=prepare(h);var ally=FamilyTestFixture.awakened(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);var field=cast(h,fixture,"fire_flame_pillar");

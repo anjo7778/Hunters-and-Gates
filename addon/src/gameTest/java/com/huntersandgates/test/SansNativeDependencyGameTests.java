@@ -10,7 +10,7 @@ import net.solocraft.api.vessel.VesselRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansNativeDependencyGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansnativedependencygametests_1f367cb09689")
     public static void exactOriginalWeaponRegistryAndNativeJobReadOnlyContract(GameTestHelper h){
         for(var form:OsteoforgeNativeForms.Form.values()){
             var item=OsteoforgeNativeForms.resolve(form).orElse(null);

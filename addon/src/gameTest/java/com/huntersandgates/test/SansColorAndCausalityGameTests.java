@@ -25,7 +25,7 @@ public final class SansColorAndCausalityGameTests {
         var found=h.getLevel().getEntitiesOfClass(SansOrangeController.class,f.player.getBoundingBox().inflate(24),c->c.ownedBy(f.player));
         h.assertTrue(found.size()==1,"One actual paid Orange field");return found.getFirst();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sanscolorandcausalitygametests_6682c32f282c")
     public static void olderBluePreventsContradictoryOrangeAndNativeKnockbackIsNotVoluntary(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.EXPERT)){
             var target=FormationGameTests.enemy(h);try{
@@ -41,7 +41,7 @@ public final class SansColorAndCausalityGameTests {
             }finally{target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sanscolorandcausalitygametests_d036d263cd26")
     public static void orangeHitsStillnessButNativeAiMovementRetainsTheSafeResponse(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.EXPERT)){
             var target=FormationGameTests.enemy(h);try{
@@ -56,7 +56,7 @@ public final class SansColorAndCausalityGameTests {
             }finally{target.discard();PowerCombat.clear(f.player);}
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=120)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=120,batch="class_job_sanscolorandcausalitygametests_686f625aedbd")
     public static void qualifiedCausalityPurchasesOneToldRecallAndCannotReplay(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.TRANSCENDENT)){
             var target=FormationGameTests.enemy(h);try{

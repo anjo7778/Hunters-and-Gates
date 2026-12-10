@@ -17,7 +17,7 @@ import net.solocraft.util.CooldownManager;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class FamilyPrerequisiteGameTests {
     private static final String ACTION="arsenal_recall",PREPARE="arsenal_citadel";
-    @GameTest(template="empty") public static void plansAreCanonicalSameFamilyNonRecursiveAndBounded(GameTestHelper h){
+    @GameTest(template="empty",batch="class_job_familyprerequisitegametests_93a6eb5416be") public static void plansAreCanonicalSameFamilyNonRecursiveAndBounded(GameTestHelper h){
         var parent=PowerCatalog.get().abilities().get(ACTION);
         var valid=List.of(new FamilyGameTestProbe.Prerequisite(PREPARE,50));
         h.assertTrue(FamilyGameTestProbes.validatePrerequisites(parent,valid).equals(valid),"Declared native prerequisites are preserved");
@@ -31,7 +31,7 @@ public final class FamilyPrerequisiteGameTests {
     }
     private static void reject(GameTestHelper h,Runnable task){try{task.run();}catch(IllegalArgumentException expected){return;}h.assertTrue(false,"Invalid prerequisite plan must fail closed");}
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=260)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=260,batch="class_job_familyprerequisitegametests_44baf580629a")
     public static void realPaidPreparationSurvivesUntilDependentNativeRecall(GameTestHelper h){
         var fixture=prepare(h);var actor=fixture.player;var target=FormationGameTests.enemy(h);
         var parent=PowerCatalog.get().abilities().get(ACTION);
@@ -52,7 +52,7 @@ public final class FamilyPrerequisiteGameTests {
         },cleanup);
     }
 
-    @GameTest(template="formation_arena",setupTicks=4)
+    @GameTest(template="formation_arena",setupTicks=4,batch="class_job_familyprerequisitegametests_979888996170")
     public static void dependentActionWithoutAnOwnedPrerequisiteDoesNotPay(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;double mana=HunterMana.current(actor);

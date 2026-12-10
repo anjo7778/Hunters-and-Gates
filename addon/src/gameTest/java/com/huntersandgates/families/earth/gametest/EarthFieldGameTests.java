@@ -14,11 +14,11 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class EarthFieldGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_earthfieldgametests_91ef3fdf5c68")
     public static void removingTheEarlySilhouetteCannotAdvanceSurvivingFaultCells(GameTestHelper h){
         removedSilhouetteRetainsAuthoredTiming(h,11);
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_earthfieldgametests_14aa8e22558a")
     public static void removingTheMiddleSilhouetteCannotAdvanceSurvivingFaultCells(GameTestHelper h){
         removedSilhouetteRetainsAuthoredTiming(h,13);
     }
@@ -54,7 +54,7 @@ public final class EarthFieldGameTests {
         if(!next.equals(p))h.assertTrue(PowerProgression.updatePlayer(f.player,p.revision(),next),"Seed only independent Earth fixture mastery");
         PowerProfiles.ensureAwakening(f.player);f.state().MP=HunterMana.maximum(f.player);return f;
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_earthfieldgametests_d9f12a5a9693")
     public static void groundEruptionUsesOnePaidControllerAndLeavesEveryWorldBlockUntouched(GameTestHelper h){
         try(var fixture=prepare(h);var ally=FamilyTestFixture.awakened(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
@@ -72,7 +72,7 @@ public final class EarthFieldGameTests {
             PowerCombat.clear(actor);h.assertTrue(field.isRemoved()&&PowerCombat.activeConstructs(actor)==0,"Owner cleanup removes every ground sector");target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_earthfieldgametests_f8eaa3498b40")
     public static void terraceBindingUsesTheReviewedControlAndEndsWithItsOwnController(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
@@ -86,7 +86,7 @@ public final class EarthFieldGameTests {
                     "Ending this exact controller releases its own transient binding");target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_earthfieldgametests_ee9fd09fc89f")
     public static void anOpenedSupportGapSeversTheFaultAndCannotLeaveAnInvisibleField(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
@@ -98,7 +98,7 @@ public final class EarthFieldGameTests {
             target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_earthfieldgametests_892bbf795527")
     public static void airborneTargetsAndDisconnectedGroundCannotAdmitAPaidFault(GameTestHelper h){
         try(var fixture=prepare(h)){
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);target.setPos(target.position().add(0,3,0));

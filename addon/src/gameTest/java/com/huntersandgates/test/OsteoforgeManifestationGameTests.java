@@ -18,7 +18,7 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OsteoforgeManifestationGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=160)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=160,batch="class_job_osteoforgemanifestationgametests_fe467b52d04b")
     public static void paidManifestationCyclesOriginalWeaponsAndReturnsDisplacedEquipment(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.BEGINNER);
         var p=f.player;

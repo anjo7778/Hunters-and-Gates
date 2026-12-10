@@ -46,7 +46,7 @@ public final class SansRefinementGameTests {
     }
     private static void close(TestHunters f,LivingEntity target){PowerCombat.clear(f.player);target.discard();f.close();}
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansrefinementgametests_57dec34ba9dd")
     public static void refinementAdmissionPreservesOriginalGateAndCanceledAllocationCostsNothing(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.MASTER)){
             f.state().Level=1;f.state().prevLevel=1;
@@ -66,7 +66,7 @@ public final class SansRefinementGameTests {
         }h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180,batch="class_job_sansrefinementgametests_0ad0ebbd57b0")
     public static void refinementArmorUsesActualMitigationNativeUpkeepAndOwnedCleanup(GameTestHelper h){
         var f=prepare(h,PowerMastery.MASTER);var target=FormationGameTests.enemy(h);
         try{
@@ -96,7 +96,7 @@ public final class SansRefinementGameTests {
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110,batch="class_job_sansrefinementgametests_ee5e1e541f3e")
     public static void refinementGuardianPaysOnlyActualSupportedInterceptionsAndRespectsCadence(GameTestHelper h){
         var f=prepare(h,PowerMastery.MASTER);var target=FormationGameTests.enemy(h);var arrows=new ArrayList<Arrow>();
         try{
@@ -126,7 +126,7 @@ public final class SansRefinementGameTests {
         }catch(RuntimeException|Error error){arrows.forEach(Entity::discard);close(f,target);throw error;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=130)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=130,batch="class_job_sansrefinementgametests_4195e26031ca")
     public static void refinementOrbitQuotesNativeTitanVolleyAndHasNoIdleDamage(GameTestHelper h){
         var f=prepare(h,PowerMastery.MASTER);var target=FormationGameTests.enemy(h);
         target.getAttribute(Attributes.ARMOR).setBaseValue(0);target.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(0);
@@ -152,7 +152,7 @@ public final class SansRefinementGameTests {
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sansrefinementgametests_2fb052e6e553")
     public static void refinementBoneVolleyUsesEightRealOwnedProjectilesAndFiniteDamage(GameTestHelper h){
         var f=prepare(h,PowerMastery.MASTER);var target=FormationGameTests.enemy(h);
         target.getAttribute(Attributes.ARMOR).setBaseValue(0);target.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(0);
@@ -178,7 +178,7 @@ public final class SansRefinementGameTests {
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansrefinementgametests_7404fca61a90")
     public static void refinementLegionNeedsNewTranscendenceAndSharesTheExclusiveNativeStance(GameTestHelper h){
         var f=prepare(h,PowerMastery.TRANSCENDENT);var target=FormationGameTests.enemy(h);
         try{
@@ -201,7 +201,7 @@ public final class SansRefinementGameTests {
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansrefinementgametests_5aee601ae1fe")
     public static void refinementTrueAuthorityCannotBeEnabledByAStoredPreference(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.TRANSCENDENT)){
             SansQualificationFixture.newTranscendent(f.player);PowerProfiles.ensureAwakening(f.player);
@@ -214,7 +214,7 @@ public final class SansRefinementGameTests {
                     &&!AbilityCooldowns.isOnCooldown(f.player,"huntersgates",Mode.AUTHORITY.root),"A forged preference creates no bonus, attacks, debit or recovery");
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansrefinementgametests_6ba92bc327ca")
     public static void refinementSharedAdmissionDeniesFifthSourceBeforeDebitAndReleasesCapacity(GameTestHelper h){
         try(var f=prepare(h,PowerMastery.MASTER)){
             for(var mode:List.of(Mode.ARMOR,Mode.GUARDIAN,Mode.ORBIT,Mode.BONE_BARRAGE)){
@@ -238,7 +238,7 @@ public final class SansRefinementGameTests {
             PowerCombat.clear(f.player);h.assertTrue(PowerCombat.activeConstructs(f.player)==0,"All active and pending reservations follow source cleanup");
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90,batch="class_job_sansrefinementgametests_417641a3907b")
     public static void refinementWarningsBelongOnlyToPaidShotsAndKeepTheirNativeGeneration(GameTestHelper h){
         var f=prepare(h,PowerMastery.MASTER);var viewer=TestHunters.opposing(h);var target=FormationGameTests.enemy(h);
         Runnable cleanup=()->{PowerCombat.clear(f.player);viewer.close();close(f,target);};

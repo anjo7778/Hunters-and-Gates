@@ -19,11 +19,11 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ArsenalSourceCancellationGameTests {
     private static final String ID="arsenal_pinning_lances";
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_arsenalsourcecancellationgametests_872751845123")
     public static void exactArmamentCancellationCannotResumePinning(GameTestHelper h){cancel(h,false);}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_arsenalsourcecancellationgametests_1336e7589c16")
     public static void ownerArmamentCleanupCannotResumePinning(GameTestHelper h){cancel(h,true);}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_arsenalsourcecancellationgametests_e5c49767b646")
     public static void worldAdmissionCannotRetainAnAlreadyRemovedArmament(GameTestHelper h){
         try(var f=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT)){
             PowerProfiles.assignForTest(f.player,PowerFamily.SPIRIT_ARSENAL);var p=PowerProgression.get(f.player).orElseThrow();var prior=p.families().get("spirit_arsenal");

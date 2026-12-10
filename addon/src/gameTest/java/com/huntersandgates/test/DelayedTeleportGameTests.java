@@ -18,7 +18,7 @@ import net.solocraft.util.CooldownManager;
 public final class DelayedTeleportGameTests {
     private static final String ID="portals_1";
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_delayedteleportgametests_4086c03cd94f")
     public static void delayedPortalReturnKeepsOriginatingFamilyAndOneNativePayment(GameTestHelper h){
         LivingEntity threat=null;
         try(var fixture=prepare(h)){
@@ -55,7 +55,7 @@ public final class DelayedTeleportGameTests {
         h.succeed();
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_delayedteleportgametests_215d7f0fbdb1")
     public static void revokedDelayedLeaseCannotMoveCreditOrChargeItsFormerOwner(GameTestHelper h){
         LivingEntity threat=null;
         try(var fixture=prepare(h)){

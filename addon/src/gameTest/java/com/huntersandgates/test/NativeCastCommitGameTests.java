@@ -28,7 +28,7 @@ public final class NativeCastCommitGameTests {
     }
     private static PowerCatalog.Ability arc(){return PowerCatalog.get().abilities().get("arc_lightning");}
     private static void cast(TestHunters f,String id){HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(id).name());}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_d24cd752a61f")
     public static void aReceiptFollowsRealPaymentAndCooldownWithoutARecentCastCache(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);var receipts=new ArrayList<NativeCastCommits.Receipt>();double before=HunterMana.current(f.player);
@@ -50,7 +50,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_b39f81df13a4")
     public static void trueNoEffectReturnIsNotAPaidUseAndCannotLeavePendingState(GameTestHelper h){
         try(var f=prepare(h)){
             var receipts=new ArrayList<NativeCastCommits.Receipt>();double before=HunterMana.current(f.player);
@@ -61,7 +61,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_d0a5717b2529")
     public static void zeroManaAndUnlearnedRefusalsCannotPublish(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);var receipts=new ArrayList<NativeCastCommits.Receipt>();
@@ -73,7 +73,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_4005b9931f69")
     public static void failedSpendAfterReentrantResourceChangeRunsNoDeferredWork(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);var receipts=new ArrayList<NativeCastCommits.Receipt>();int[] staged={0},ran={0};
@@ -90,7 +90,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_8636c6cc8c2c")
     public static void nestedNativeCastsUseExactContextsAndFinallyClearBothScopes(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);var receipts=new ArrayList<NativeCastCommits.Receipt>();var deferred=new ArrayList<NativeCastCommits.Receipt>();boolean[] entered={false},staged={false};
@@ -112,7 +112,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_08726bbaf023")
     public static void executorExceptionAndReentrantSessionRevocationPublishNothing(GameTestHelper h){
         for(boolean exception:new boolean[]{true,false})try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);var receipts=new ArrayList<NativeCastCommits.Receipt>();boolean[] entered={false};
@@ -126,7 +126,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_71d1e276c03f")
     public static void subscriptionsAreFiniteAndAnExpiredObserverCannotWitness(GameTestHelper h){
         var f=prepare(h);var target=FormationGameTests.enemy(h);var subscriptions=new ArrayList<NativeCastCommits.Subscription>();
         try{
@@ -138,7 +138,7 @@ public final class NativeCastCommitGameTests {
                 finally{watch.close();PowerCombat.clear(f.player);target.discard();f.close();}});
         }catch(RuntimeException|Error failure){subscriptions.forEach(NativeCastCommits.Subscription::close);target.discard();f.close();throw failure;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_12e128b09a59")
     public static void qualifiedObservationRequiresBothNativeEntryAndCommitBoundary(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);boolean[] late={false},lost={true},entered={false};
@@ -157,7 +157,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_e806e5aec80f")
     public static void qualifiedObserversRunBeforeDeferredWorkMovesTheSource(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);var origin=f.player.position();var order=new ArrayList<String>();var receipts=new ArrayList<NativeCastCommits.Receipt>();boolean[] staged={false};
@@ -175,7 +175,7 @@ public final class NativeCastCommitGameTests {
             }PowerCombat.clear(f.player);target.discard();
         }h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_nativecastcommitgametests_96fb103f69d9")
     public static void losingNativeSpectatorEligibilityWithoutChangingSessionCannotMint(GameTestHelper h){
         try(var f=prepare(h)){
             var target=FormationGameTests.enemy(h);var session=PowerCombat.castSession(f.player);var receipts=new ArrayList<NativeCastCommits.Receipt>();int[] deferred={0};boolean[] entered={false},stagedBefore={false},stagedAfter={true};double mana=HunterMana.current(f.player);

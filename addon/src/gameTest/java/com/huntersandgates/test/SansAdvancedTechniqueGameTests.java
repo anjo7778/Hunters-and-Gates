@@ -49,7 +49,7 @@ public final class SansAdvancedTechniqueGameTests {
         for(var target:targets)target.discard();
         f.close();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansadvancedtechniquegametests_b1d5a3a8c521")
     public static void reconstructionPaysBeforeChannelAndHealsOnce(GameTestHelper h) {
         var f=FormationGameTests.prepare(h,PowerMastery.EXPERT);var p=f.player;
         try {
@@ -75,7 +75,7 @@ public final class SansAdvancedTechniqueGameTests {
             });
         }catch(RuntimeException|Error e){close(f);throw e;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansadvancedtechniquegametests_28555fa999c6")
     public static void reconstructionMovementInterruptsWithoutRefund(GameTestHelper h) {
         var f=FormationGameTests.prepare(h,PowerMastery.EXPERT);var p=f.player;
         try {
@@ -92,7 +92,7 @@ public final class SansAdvancedTechniqueGameTests {
             });
         }catch(RuntimeException|Error e){close(f);throw e;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_sansadvancedtechniquegametests_1215aff092f4")
     public static void dominionRequiresPaymentRespectsResistanceAndReleasesOnExit(GameTestHelper h) {
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var p=f.player;
         var target=FormationGameTests.enemy(h);

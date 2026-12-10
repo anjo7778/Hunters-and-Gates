@@ -22,7 +22,7 @@ public final class ExternalMotionQueryGameTests {
         PowerProfiles.ensureAwakening(fixture.player);fixture.state().MP=HunterMana.maximum(fixture.player);return fixture;
     }
     private static void cast(FamilyTestFixture fixture,String id){HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(id).name());}
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_externalmotionquerygametests_4e979cc94a9a")
     public static void actualCanonicalRootAndSuppressionBlockUntilOwnerCleanup(GameTestHelper helper){
         try(var fixture=prepare(helper,"sealing")){
             var target=FamilyTestFixture.enemy(helper);
@@ -40,7 +40,7 @@ public final class ExternalMotionQueryGameTests {
             helper.assertTrue(!PowerOperations.suppressed(target)&&!PowerOperations.externalMotionBlocked(target),"Source cleanup releases suppression rather than leaving incidental immunity");target.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_externalmotionquerygametests_6c5703573b3a")
     public static void canonicalStasisBlocksAndCleanupRestoresItsOriginalAi(GameTestHelper helper){
         var fixture=prepare(helper,"time");var target=FamilyTestFixture.enemy(helper);target.setPos(fixture.player.position().add(0,0,3));
         ((Mob)target).setNoAi(false); // Explicit fixture baseline; spawnWithNoFreeWill disables AI.
@@ -51,7 +51,7 @@ public final class ExternalMotionQueryGameTests {
             helper.assertTrue(!((Mob)target).isNoAi()&&!PowerOperations.externalMotionBlocked(target),"Source cleanup restores original AI and removes every source-owned binding marker");target.discard();helper.succeed();
         }});
     }
-    @GameTest(template="empty")
+    @GameTest(template="empty",batch="class_job_externalmotionquerygametests_2b5fdea4aa67")
     public static void naturalNoAiIsMovableButSourceOwnedResidualTagsFailClosedWithoutRepair(GameTestHelper helper){
         var target=helper.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(1,2,1));target.setNoGravity(true);target.setNoAi(true);
         helper.assertTrue(!PowerOperations.externalMotionBlocked(target),"Natural Mob.isNoAi alone is not an external-force immunity");
@@ -62,7 +62,7 @@ public final class ExternalMotionQueryGameTests {
         target.getPersistentData().remove("huntersgates_original_no_ai");
         helper.assertTrue(!PowerOperations.externalMotionBlocked(target)&&target.isNoAi(),"Removing source-owned remnants leaves naturally disabled AI untouched and movable");target.discard();helper.succeed();
     }
-    @GameTest(template="empty")
+    @GameTest(template="empty",batch="class_job_externalmotionquerygametests_a0b1f01af88e")
     public static void residualBindingModifierBlocksWithoutBeingRemovedByTheQuery(GameTestHelper helper){
         var target=helper.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(1,2,1));target.setNoGravity(true);
         var speed=target.getAttribute(Attributes.MOVEMENT_SPEED);var id=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");
@@ -70,7 +70,7 @@ public final class ExternalMotionQueryGameTests {
         helper.assertTrue(PowerOperations.externalMotionBlocked(target)&&speed.getModifier(id)==binding,"A source-owned residual binding modifier blocks and remains intact after the query");
         speed.removeModifier(id);helper.assertTrue(!PowerOperations.externalMotionBlocked(target),"Removing the actual binding marker releases arbitration");target.discard();helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70,batch="class_job_externalmotionquerygametests_9fc20632789a")
     public static void dashAndPhaseOwnMotionButPortalAndAnchorDoNotGrantImmunity(GameTestHelper helper){
         try(var fixture=prepare(helper,"super_speed")){
             cast(fixture,"super_speed_1");helper.assertTrue(PowerOperations.activeCount(fixture.player)>0&&PowerOperations.externalMotionBlocked(fixture.player),"An active canonical dash owns its actor's motion");
@@ -89,7 +89,7 @@ public final class ExternalMotionQueryGameTests {
             PowerCombat.clear(fixture.player);
         }helper.succeed();
     }
-    @GameTest(template="empty")
+    @GameTest(template="empty",batch="class_job_externalmotionquerygametests_d6fd6f38e444")
     public static void invalidOrOffThreadContextFailsClosedWithoutReadingControlMaps(GameTestHelper helper){
         helper.assertTrue(PowerOperations.externalMotionBlocked(null),"A missing entity is not a valid mutation context");
         var target=helper.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(1,2,1));target.setNoGravity(true);

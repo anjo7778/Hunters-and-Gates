@@ -13,7 +13,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansGasterSequenceGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sansgastersequencegametests_8f5d84fcf914")
     public static void constellationRetainsQuotedTitanPriceChargeAndFiniteExposure(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var target=FormationGameTests.enemy(h);
         Runnable close=()->{PowerCombat.clear(f.player);target.discard();f.close();};
@@ -42,7 +42,7 @@ public final class SansGasterSequenceGameTests {
             }catch(RuntimeException|Error error){close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_sansgastersequencegametests_554d214c34b1")
     public static void constellationUsesOnePaidSourceAndFiniteThreeNodeBudget(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var target=FormationGameTests.enemy(h);
         try {

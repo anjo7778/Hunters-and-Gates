@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 /** Native regression for lead-owned SC-006. No manufactured proof data. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeCounterOutcomeGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_60d1bff97278")
     public static void nativeLateCancellationCannotCreditAConsumedCharge(GameTestHelper helper){
         try(var fixture=prepared(helper)){
             var enemy=FamilyTestFixture.enemy(helper);enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);float health=enemy.getHealth();
@@ -30,7 +30,7 @@ public final class NativeCounterOutcomeGameTests {
             }finally{NeoForge.EVENT_BUS.unregister(cancel);enemy.discard();}
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_d3fb81982283")
     public static void absorptionWithoutActualHealthLossCannotCreditACharge(GameTestHelper helper){
         try(var fixture=prepared(helper)){
             var enemy=FamilyTestFixture.enemy(helper);enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);
@@ -41,7 +41,7 @@ public final class NativeCounterOutcomeGameTests {
             assertNoEvidence(helper,fixture);enemy.discard();
         }helper.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_111cf172c395")
     public static void nestedHitReusingTheSameDamageSourceCannotStealTheOuterChargeReceipt(GameTestHelper helper){
         try(var fixture=prepared(helper)){
             var enemy=FamilyTestFixture.enemy(helper);enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);float health=enemy.getHealth();boolean[] nested={false};
@@ -70,7 +70,7 @@ public final class NativeCounterOutcomeGameTests {
         var progress=PowerProgression.get(fixture.player).orElseThrow().families().get("cursed_energy");
         helper.assertTrue(progress.earned()==PowerMastery.BEGINNER&&progress.evidence().isEmpty(),"No confirmed charged health damage can manufacture mastery");
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60,batch="class_job_nativecounteroutcomegametests_f546b9ed4007")
     public static void aPaidActuallyConsumedNativeChargeProducesUsefulHitEvidence(GameTestHelper helper) {
         try(var fixture=FamilyTestFixture.formationArena(helper,PowerMastery.BEGINNER)) {
             PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("cursed_energy").orElseThrow());

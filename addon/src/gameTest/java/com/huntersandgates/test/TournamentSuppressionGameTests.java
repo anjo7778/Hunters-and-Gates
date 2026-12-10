@@ -61,7 +61,7 @@ import net.solocraft.util.TemporaryStatBonusManager;
 public final class TournamentSuppressionGameTests {
     private TournamentSuppressionGameTests() {}
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_0a2eccd50bd7")
     public static void nativeCapsPreserveProgressionAndNeverRefillResources(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -111,7 +111,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_f03785a3ac1c")
     public static void malformedAndSavedLeasesCleanUpWithoutRestoringResources(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -133,7 +133,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_9fef761a1300")
     public static void aSecondMatchCannotReplaceAnActiveSuppressionLease(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             UUID original = UUID.randomUUID();
@@ -148,7 +148,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_db3727302e7e")
     public static void equipmentAndEnchantmentsFailClosedAboveDivision(GameTestHelper helper) {
         var iron = new ItemStack(Items.IRON_SWORD);
         helper.assertTrue(!TournamentSuppression.itemIssue(iron, EquipmentSlot.MAINHAND, Rank.E).isEmpty()
@@ -170,7 +170,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_cb6ab6c5b75d")
     public static void pinnedEpicFightAndWomWeaponsKeepNativeEquipment(GameTestHelper helper) {
         for (Rank rank : new Rank[]{Rank.E, Rank.D, Rank.C, Rank.B, Rank.A, Rank.S}) {
             String id = "sololeveling:" + rank.name().toLowerCase(java.util.Locale.ROOT) + "_tier_sword";
@@ -193,7 +193,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_665cfd1efe7b")
     public static void authorityAndUnsafeDirectOperationsAreDenied(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -230,7 +230,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "formation_arena", setupTicks = 4, timeoutTicks = 60)
+    @GameTest(template = "formation_arena", setupTicks = 4, timeoutTicks = 60,batch="class_job_tournamentsuppressiongametests_49e087ef7f03")
     public static void newSansExtensionsAndManualReactionsRespectExistingTournamentApproval(GameTestHelper helper) {
         try (var fixture = FormationGameTests.prepare(helper, com.huntersandgates.policy.PowerMastery.MASTER)) {
             var actor = fixture.player;
@@ -276,7 +276,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_2d4daa68d32a")
     public static void unreviewedNativeCallbacksAreBlockedBeforeCostsAndResumeAfterTheBout(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -303,7 +303,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 100,batch="class_job_tournamentsuppressiongametests_7e24fe670e7d")
     public static void nativeFighterEquipmentPassivesPermitEntryWithoutAdmittingPrecastBuffs(GameTestHelper helper) {
         var fixture = TestHunters.awakened(helper);
         var actor = fixture.player;
@@ -385,7 +385,7 @@ public final class TournamentSuppressionGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_2ee7fde72874")
     public static void suppressionRejectsPrecastEffectsAndCleansOwnedEffects(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -414,7 +414,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_050e6c93ad43")
     public static void endingSuppressionClearsNativeCombatEffectsAndPreservesPrematchUtilities(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -533,7 +533,7 @@ public final class TournamentSuppressionGameTests {
         return cloud;
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_a19d84d17d48")
     public static void enormousBaseValuesAndResourceRegenerationStayWithinCaps(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var actor = fixture.player;
@@ -554,7 +554,7 @@ public final class TournamentSuppressionGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 40)
+    @GameTest(template = "empty", timeoutTicks = 40,batch="class_job_tournamentsuppressiongametests_552670c06fac")
     public static void temporarySummonsInheritTheSameHealthAndPopulationLimits(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var owner = fixture.player;

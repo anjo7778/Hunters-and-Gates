@@ -52,7 +52,7 @@ public final class OsteoforgeEquipmentEscrowGameTests {
         for(int i=0;i<inv.getContainerSize();i++)if(marked(inv.getItem(i)))count++;
         return count;
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_osteoforgeequipmentescrowgametests_149b379f2999")
     public static void exactNativeItemRecoveryAndMarkedTransferGuards(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
             var p=f.player;var inv=p.getInventory();UUID source=UUID.randomUUID();
@@ -78,7 +78,7 @@ public final class OsteoforgeEquipmentEscrowGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_osteoforgeequipmentescrowgametests_758e38b8e994")
     public static void fullInventoryRetainsEscrowAndDoesNotEraseIdenticalRealEquipment(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
             var p=f.player;var inv=p.getInventory();UUID source=UUID.randomUUID();
@@ -99,7 +99,7 @@ public final class OsteoforgeEquipmentEscrowGameTests {
         }
         h.succeed();
     }
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="class_job_osteoforgeequipmentescrowgametests_1de9d90fcb7d")
     public static void interruptedJournalRecognizesCompletedWritesAndPreservesUnknownData(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED)){
             var p=f.player;var inv=p.getInventory();UUID source=UUID.randomUUID();

@@ -27,7 +27,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Actual registered payload dispatch and server output; graphical menu acceptance remains separate. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class ColossusMenuPacketGameTests {
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100,batch="class_job_colossusmenupacketgametests_7f1a5997f7c9")
     public static void registeredPacketsEnforceOwnerSelectionSettingsAndSessionGuards(GameTestHelper h){
         var owner=new Menu(h);var other=new Menu(h);
         var initial=ColossusRenewal.Settings.DEFAULT.encode();
@@ -90,7 +90,7 @@ public final class ColossusMenuPacketGameTests {
             }));
     }
 
-    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180)
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=180,batch="class_job_colossusmenupacketgametests_df89b332b991")
     public static void registeredOrdersRejectDormantAndReplacedSourcesWithoutRedirecting(GameTestHelper h){
         var owner=new Menu(h);var sources=new UUID[2];
         var receipts=new ArrayList<NativeCastCommits.Receipt>();

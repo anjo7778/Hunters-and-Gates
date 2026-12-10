@@ -1,6 +1,8 @@
 # Diagnostic component only. Original acceptance workflows stay unchanged.
 name: Routing remote caster combined component
 on:
+  push:
+    branches: ['diagnostic/routing-remote-caster-combined-20261209']
   workflow_dispatch:
 permissions:
   contents: read

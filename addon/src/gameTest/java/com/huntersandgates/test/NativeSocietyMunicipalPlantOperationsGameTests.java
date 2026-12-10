@@ -68,6 +68,82 @@ public final class NativeSocietyMunicipalPlantOperationsGameTests {
         new Affordability(helper,true).start();
     }
 
+    @GameTest(template="empty",batch="huntersgates_plant_dead_unladen",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+81)
+    public static void deadUnladenOperatorReleasesOnlyItsReservationForAnotherExistingEngineer(GameTestHelper helper)throws Exception{
+        new WorkerReplacement(helper,false).start();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_plant_dead_custody",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+81)
+    public static void deadLoadedOperatorCannotTransferOrDuplicateItsRetainedCargo(GameTestHelper helper)throws Exception{
+        new WorkerReplacement(helper,true).start();
+    }
+
+    /** A controlled native death, not a generated-city completion proof. Both
+     * employees come from the original declared component population. */
+    private static final class WorkerReplacement {
+        final GameTestHelper h;final PlantFixture f;final CityLifeState.Civilian replacement;final boolean loaded;
+        WorkerReplacement(GameTestHelper h,boolean loaded)throws Exception{
+            this.h=h;this.loaded=loaded;f=new PlantFixture(h);
+            try{
+                replacement=f.state.civilians().stream().filter(c->!c.id().equals(f.worker.id())
+                        &&c.country()==f.source.countryId()&&c.city()==f.source.cityId()
+                        &&c.job()!=CityLifeState.Job.STUDENT&&c.workplace().isEmpty())
+                        .min(Comparator.comparing(CityLifeState.Civilian::id)).orElseThrow();
+                h.assertTrue(f.state.employ(replacement.id(),f.employer.id()),"The original employer hires one existing local replacement");
+            }catch(Exception|Error failure){f.close();throw failure;}
+        }
+        void start(){NativeFixtureReadiness.run(h,"plant_dead_operator_"+loaded,
+                ()->NativeFixtureReadiness.ready(f.level,f.chunks,81),40,
+                ()->{try{prove();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},
+                f::close,()->"loaded="+loaded+"/worker="+f.worker.id()+"/health="+f.worker.health()
+                        +"/job="+(f.job()==null?"none":f.job().worker()+":"+f.job().phase()+":"+f.job().count()));}
+        void prove()throws ReflectiveOperationException{
+            f.onDutyAt(MunicipalRepairSupply.locker(f.source),false);f.watch(h);
+            field(replacement,"location",f.source.id());field(replacement,"destination","");
+            field(replacement,"routine",CityLifeState.Routine.WORKING);
+            field(replacement,"lastRoutineSlot",f.level.getGameTime()/6_000);
+            // Declared finite component stock; this never qualifies generated
+            // procurement. No item is supplied after the native death.
+            f.stock.setItem(0,new ItemStack(Items.OAK_LOG,12));f.stock.setChanged();
+            var company=f.state.business(f.employer.id());var employees=Set.copyOf(company.employees());
+            long total=f.state.totalGold(),treasury=f.state.publicBalance(f.source.countryId()),sales=company.totalSales(),wages=company.totalWages();
+            f.advance();var original=f.job();
+            h.assertTrue(original!=null&&original.worker().equals(f.worker.id())
+                            &&original.phase()==MunicipalPlantCustody.Phase.PICKUP&&original.count()==0,
+                    "The original living engineer exclusively reserves an unladen pickup");
+            if(loaded){MunicipalPlantOperations.duty(f.level,f.state,f.worker);
+                h.assertTrue(f.job()==original&&original.phase()==MunicipalPlantCustody.Phase.CARRY&&original.count()==8
+                                &&count(f.stock,Items.OAK_LOG)==4,"Only an actual attended native pickup creates the eight-item cargo");}
+            h.assertTrue(f.body.hurt(f.level.damageSources().genericKill(),Float.MAX_VALUE)&&!f.body.isAlive()
+                            &&f.worker.health()==0&&f.worker.routine()==CityLifeState.Routine.DECEASED,
+                    "Ordinary native damage and the registered death owner mark this exact original employee deceased");
+            // The ordinary civilian scheduler returns early for deceased people.
+            // The bounded plant owner must clean only an empty reservation.
+            f.advance();var current=f.job();
+            if(loaded){
+                h.assertTrue(current==original&&current.worker().equals(f.worker.id())&&current.count()==8
+                                &&current.phase()==MunicipalPlantCustody.Phase.CARRY&&count(f.stock,Items.OAK_LOG)==4,
+                        "A deceased carrier retains its exact conserved cargo; another employee cannot inherit, refund or duplicate it");
+            }else{
+                h.assertTrue(current!=null&&current!=original&&current.worker().equals(replacement.id())
+                                &&current.phase()==MunicipalPlantCustody.Phase.PICKUP&&current.count()==0,
+                        "The next ordinary plant pass releases only the deceased unladen reservation and admits the existing replacement");
+                h.assertTrue(count(f.stock,Items.OAK_LOG)==12,"Replacement reservation neither withdraws nor manufactures stock");
+            }
+            h.assertTrue(PlantFixture.jobs(f.state).size()==1&&Set.copyOf(company.employees()).equals(employees)
+                            &&f.state.totalGold()==total&&f.state.publicBalance(f.source.countryId())==treasury
+                            &&company.totalSales()==sales&&company.totalWages()==wages,
+                    "Death and replacement preserve the original employee set, one reservation, all money, sales and wages");
+            var restored=PlantFixture.jobs(CityLifeCodec.decode(CityLifeCodec.encode(f.state)));
+            h.assertTrue(restored.size()==1&&restored.getFirst().worker().equals(current.worker())
+                            &&restored.getFirst().phase()==current.phase()&&restored.getFirst().count()==current.count(),
+                    "The original exact codec retains the replacement or stranded original cargo without a duplicate reservation");
+            com.mojang.logging.LogUtils.getLogger().info("HG_MUNICIPAL_OPERATOR_REPLACEMENT loaded={} dead={} replacement={} retained_worker={} count={} stock={} total_gold={}",
+                    loaded,f.worker.id(),replacement.id(),current.worker(),current.count(),count(f.stock,Items.OAK_LOG),total);
+            f.close();h.succeed();
+        }
+    }
+
     /** Fresh-only shared setup. Restarts must load the original native saves;
      * this constructor never belongs on the resume path. No stock is seeded. */
     static final class PlantFixture implements AutoCloseable {

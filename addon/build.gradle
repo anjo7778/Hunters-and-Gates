@@ -505,6 +505,12 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            // These road components use the same excluded original Society
+            // journey/income fixtures. Retain all independent absence tests.
+            java.exclude '**/NativeRoadMissingPavementCaptureGameTests.java'
+            java.exclude '**/NativeRoadCasualtyCustodyGameTests.java'
+            java.exclude '**/NativeRoadWorkerApproachGameTests.java'
+            java.exclude '**/NativeRoadCasualtyJourneyGameTests.java' 
             // These finite components require the actual Society owner and
             // its native fixture; they are not optional-absence controls.
             java.exclude '**/NativeRegionalFreightRoadGameTests.java'

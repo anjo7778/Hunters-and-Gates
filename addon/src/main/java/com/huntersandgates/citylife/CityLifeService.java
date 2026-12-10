@@ -643,9 +643,11 @@ public final class CityLifeService {
     }
 
     /** Native automobiles may collect nearby mobs themselves. A registered city vehicle
-     * may collect this original civilian only for its current authoritative seat or crew duty. */
+     * may collect an original civilian or Hunter only for its current authoritative seat or crew duty. */
     static boolean mayBoardRoadVehicle(ServerLevel level,Entity rider,Entity vehicle){
-        if(!(rider instanceof Villager body)||!body.getPersistentData().getBoolean(CIVILIAN_TAG)||vehicle==null
+        boolean civilian=rider instanceof Villager&&rider.getPersistentData().getBoolean(CIVILIAN_TAG);
+        boolean hunter=rider instanceof net.solocraft.entity.HunterEntity;
+        if((!civilian&&!hunter)||vehicle==null
                 ||!BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).equals(ResourceLocation.parse("automobility:automobile")))return true;
         var transport=TransportService.state(level.getServer());
         var tag=vehicle.getPersistentData();
@@ -659,6 +661,8 @@ public final class CityLifeService {
                     .filter(v->v.entityId().equals(vehicle.getUUID())).findFirst().orElse(null);
             if(registration==null)return true; // Unmanaged native vehicles retain their own rules.
         }
+        if(hunter)return TransportHunterBridge.mayBoardRoadVehicle(level,(net.solocraft.entity.HunterEntity)rider,vehicle,registration);
+        var body=(Villager)rider;
         var city=state(level.getServer());var person=city==null?null:city.civilian(body.getUUID());
         if(person==null||person.health()<=0||!body.isAlive()||body.isRemoved()||vehicle.isRemoved()
                 ||body.level()!=level||vehicle.level()!=level||level.getEntity(body.getUUID())!=body

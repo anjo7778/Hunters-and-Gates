@@ -42,9 +42,35 @@ final class NativeJourneyVillager extends Villager {
     private Frame lastFrame;
     private final List<Map<String,Object>> positionWrites=new ArrayList<>();
     private int omittedPositionWrites;
+    private final List<Map<String,Object>> nativeRemovals=new ArrayList<>();
+    private int omittedNativeRemovals;
 
     NativeJourneyVillager(ServerLevel level,CityLifeState city){super(EntityType.VILLAGER,level);this.serverLevel=level;this.city=city;}
     void stopObserving(){observing=false;pendingBoarding=null;}
+
+    /** Read the real retirement/death callback without changing its reason,
+     * native dispatch or owners. Test cleanup disables observation first. */
+    @Override public void remove(Entity.RemovalReason reason){
+        Map<String,Object> row=null;
+        if(observing&&serverLevel!=null&&city!=null&&nativeRemovals!=null){
+            if(nativeRemovals.size()>=LIMIT)omittedNativeRemovals++;
+            else try{
+                row=new LinkedHashMap<>();nativeRemovals.add(row);
+                row.put("tick",serverLevel.getGameTime());row.put("entity_tick",tickCount);
+                row.put("reason",String.valueOf(reason));row.put("health",getHealth());row.put("position",vector(position()));
+                row.put("registered_before",serverLevel.getEntity(getUUID())==this);
+                row.put("before_owners",positionOwners());
+                row.put("callers",StackWalker.getInstance().walk(frames->frames.skip(1).limit(16)
+                        .map(frame->frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber()).toList()));
+            }catch(RuntimeException failure){observationError+=" removal before: "+failure;}
+        }
+        try{super.remove(reason);}finally{
+            if(row!=null)try{
+                row.put("removed_after",isRemoved());row.put("reason_after",String.valueOf(getRemovalReason()));
+                row.put("registered_after",serverLevel.getEntity(getUUID())==this);
+            }catch(RuntimeException failure){observationError+=" removal after: "+failure;}
+        }
+    }
 
     /** Retain the actual caller of a large native position write. This is
      * diagnostic only: movement() still counts it under its original rules.
@@ -231,6 +257,7 @@ final class NativeJourneyVillager extends Villager {
         row.put("boarding_retained",boardings.size());row.put("boarding_rejected",rejectedBoardings);
         row.put("boarding_unqualified",unqualifiedBoardings);row.put("boarding_diagnostic_limit",4);
         row.put("recent_native_boardings",recentBoardings.stream().map(Boarding::observation).toList());
+        row.put("native_removals",List.copyOf(nativeRemovals));row.put("omitted_native_removals",omittedNativeRemovals);
         row.put("large_position_writes",positionWrites);row.put("omitted_large_position_writes",omittedPositionWrites);
         row.put("recent_native_calls",exits.subList(Math.max(0,exits.size()-4),exits.size()).stream().map(Exit::observation).toList());return row;
     }

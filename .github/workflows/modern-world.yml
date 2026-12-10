@@ -123,7 +123,7 @@ jobs:
                   if source.is_file():
                       shutil.copyfile(source, destination / (profile + '-' + name))
               # Preserve original success/failure facts before the runner's disposable world disappears.
-              for receipt_folder in ('housing-journey-evidence', 'development-journey-evidence', 'work-cargo-recovery-evidence'):
+              for receipt_folder in ('housing-journey-evidence', 'development-journey-evidence', 'work-cargo-recovery-evidence', 'native-arrival-evidence'):
                   source = Path('addon/build') / folder / receipt_folder
                   if source.is_dir():
                       shutil.copytree(source, destination / (profile + '-' + receipt_folder))

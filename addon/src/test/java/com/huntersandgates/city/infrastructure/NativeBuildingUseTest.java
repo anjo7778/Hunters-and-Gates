@@ -72,6 +72,24 @@ class NativeBuildingUseTest {
         assertEquals(before,CityLifeCodec.encode(city));var restored=CityLifeCodec.decode(before);
         NativeStorefrontRegistration.validateAdditions(restored,root,List.of(home,police));assertEquals(before,CityLifeCodec.encode(restored));
     }
+    @Test void nativeRestoreRejectsPlaceholderReceiverHouseAndRetainsTheOriginalTypedHousehold(){
+        var root=NativeParkingEndpointTest.plan();var shop=NativeStorefrontTest.endpoint(4);var home=home(5);
+        var invalid=new CityLifeState();NativeParkingCommissioning.register(invalid,root);
+        NativeStorefrontRegistration.registerCity(invalid,root.withStorefronts(List.of(shop)).facility(shop.facilityId()).orElseThrow());
+        assertTrue(invalid.registerFacility("regional-acceptance/declared-house/1","HOUSE",0,0,"Declared receiver household"));
+        String before=CityLifeCodec.encode(invalid);
+        assertThrows(IllegalStateException.class,()->NativeStorefrontRegistration.validateAdditions(invalid,root,List.of(shop)));
+        assertEquals(before,CityLifeCodec.encode(invalid),"Strict restore rejection must preserve the original invalid owners");
+        var city=new CityLifeState();NativeParkingCommissioning.register(city,root);
+        var view=root.withStorefronts(List.of(shop,home));
+        NativeStorefrontRegistration.registerCity(city,view.facility(shop.facilityId()).orElseThrow());
+        NativeStorefrontRegistration.registerCity(city,view.facility(home.facilityId()).orElseThrow());
+        assertTrue(city.nativeHomeFounded(home.facilityId()));assertEquals(2,city.civilians().size());assertEquals(1,city.households().size());
+        assertEquals(1_000_000,city.totalGold());assertEquals(city.initialCapital(),city.totalGold());
+        String original=CityLifeCodec.encode(city);var reopened=CityLifeCodec.decode(original);
+        assertDoesNotThrow(()->NativeStorefrontRegistration.validateAdditions(reopened,root,List.of(shop,home)));
+        assertEquals(original,CityLifeCodec.encode(reopened),"Actual typed native residence reopens without refounding or replacing its original family");
+    }
     @Test void oneBedPartialBedsOverlapAndWrongFloorCannotAuthorizeTwoResidents(){
         var home=homeUse(5);var first=home.beds().getFirst();
         assertThrows(IllegalArgumentException.class,()->new NativeBuildingUse.Home(1,"",List.of(first)));

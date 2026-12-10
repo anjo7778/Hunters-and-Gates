@@ -46,8 +46,9 @@ import net.neoforged.neoforge.network.registration.NetworkRegistry;
 /** Separate opt-in normal dedicated process; excluded from production jars.
  * The original CityWorld generator owns every native parking, road and retail
  * block. The actual original Food queue builds all nineteen normal premises.
- * Employment is an explicit existing-employee fixture, not a claim that native
- * storefront registration also supplies a generated CityLife population. */
+ * Finite initial beds occupy only original empty supported HouseLot cells.
+ * Existing native registration, normal hiring, observed walking and actual
+ * funded wages supply the original receiver; no employee fields are assigned. */
 @Mod(value="huntersgates_regional_food_test",dist=Dist.DEDICATED_SERVER)
 public final class NativeRegionalFoodProof {
     private static NativeRegionalFoodProof active;
@@ -67,6 +68,10 @@ public final class NativeRegionalFoodProof {
     private final List<NativeParkingEndpoint> parking=new ArrayList<>();
     private final Set<NativeParkingEndpoint> sourceParking=new HashSet<>();
     private final List<NativeStorefrontEndpoint> storefronts=new ArrayList<>();
+    private NativeStorefrontEndpoint home;
+    private RegionalFoodEmployeeFixture originalEmployee;
+    private int homeObservations,homeObserverCalls;
+    private final List<Map<String,Object>> homeAttempts=new ArrayList<>(),homeFurniture=new ArrayList<>();
     private record MeasuredScene(NativeParkingEndpoint source,NativeParkingEndpoint destination,
             NativeStorefrontEndpoint shop,FoodSavedData.District district,RoadVehicleRoute.Path road) {}
     private final List<MeasuredScene> measuredScenes=new ArrayList<>();
@@ -232,6 +237,10 @@ public final class NativeRegionalFoodProof {
                 require(plan.fingerprint().equals(prior.get("infrastructure").getAsString()),"Original regional infrastructure identity changed");
                 origin=plan.facility(prior.get("origin").getAsString()).orElseThrow();destination=plan.facility(prior.get("destination_parking").getAsString()).orElseThrow();
                 store=plan.facility(prior.get("store").getAsString()).orElseThrow();
+                home=plan.facility(prior.get("home").getAsString()).orElseThrow().storefront();
+                require(home!=null&&home.use() instanceof NativeBuildingUse.Home
+                                &&CityLifeService.state(server).nativeHomeFounded(home.facilityId()),
+                        "The same original native receiver household did not restore");
                 district=FoodRuntime.data(server).districts().stream().filter(d->d.id.equals(DISTRICT)).findFirst().orElseThrow();
                 warehouse=district.plan().sites().stream().filter(s->s.kind().equals("WAREHOUSE")).findFirst().orElseThrow();
                 receiver=UUID.fromString(prior.get("receiver").getAsString());ownerId=UUID.fromString(prior.get("owner").getAsString());observerId=UUID.fromString(prior.get("observer").getAsString());
@@ -254,6 +263,7 @@ public final class NativeRegionalFoodProof {
             if(!frozenScene.isEmpty())require(chunks.size()==MAX_CHUNKS&&frozenScene.equals(new HashSet<>(chunks)),
                     "The frozen regional scene ledger changed after physical allocation");
             if(owner!=null)owner.acknowledge();if(observer!=null)observer.acknowledge();
+            if(originalEmployee!=null&&stage<=4)originalEmployee.observe();
             require(receiverPublications<=1,"Original receiver was republished repeatedly in the loaded cold scene");
             if(receiverPublication!=null&&!receiverPublicationTransferred)receiverPublication.observe(level);
             if(stage==0){
@@ -275,7 +285,7 @@ public final class NativeRegionalFoodProof {
                     else if(!sceneSelected){
                         if(selectScene()){sceneSelected=true;freezeSelectedScene();}
                         else reserveNextMeasuredScene();
-                    }else{commission();stage=3;}return;
+                    }else{selectOriginalResidence();commission();stage=3;}return;
                 }
                 var cp=chunks.get(cursor);
                 if(pending==null){pending=provider.planLot(level,cp);return;}
@@ -311,12 +321,14 @@ public final class NativeRegionalFoodProof {
                                 &&saved.economy().business(site.id()).position().equals(FoodRuntime.position(level,site.counter())),
                         "A commissioned normal Food business lost its exact original physical counter");
                 preserveNativeScenes();checks.add("normal_nineteen_site_food_queue_physically_commissioned");
-                var city=CityLifeService.state(server);wageBefore=city.business(store.id()).totalWages();
-                receiver=RegionalFoodEmployeeFixture.declareInitialEmployee(level,store);stage=4;
+                require(originalEmployee!=null&&CityLifeService.state(server).nativeHomeFounded(home.facilityId()),
+                        "The Food receiver lacks its actual original registered native household");stage=4;
             }else if(stage==4){
-                var city=CityLifeService.state(server);var person=city.civilian(receiver);var body=CityLifeService.transitBody(level,receiver);
-                if(body==null||person.routine()!=CityLifeState.Routine.WORKING||city.business(store.id()).totalWages()<=wageBefore)return;
-                observations.put("employee_scope","declared_original_citylife_household_and_employment; native_population_generation_not_qualified");
+                var city=CityLifeService.state(server);receiver=originalEmployee.qualified();
+                if(receiver==null||city.business(store.id()).totalWages()<=wageBefore)return;
+                observations.put("employee_scope","declared_finite_beds_in_original_native_home; autonomous_original_household_hiring_commute_and_wages");
+                observations.put("original_employee_qualification",originalEmployee.receipt(receiver));
+                checks.add("original_native_household_autonomously_hired_and_physically_commuted");
                 observations.put("employee_paid_wages",city.business(store.id()).totalWages()-wageBefore);
                 checks.add("original_citylife_employee_materialized_and_paid_by_native_runtime");
                 savedOwners();
@@ -592,6 +604,46 @@ public final class NativeRegionalFoodProof {
         return false;
     }
 
+    /** A read-only metadata shortlist inside the already frozen144 chunks.
+     * Reuse the original population proof's finite empty-cell bed fixture;
+     * no new lot query, scene, chunk, clock or employee assignment is added. */
+    private void selectOriginalResidence(){
+        if(home!=null)return;
+        var retail=storefronts.getFirst();var candidates=new ArrayList<CityGenerationProvider.Lot>();
+        for(var cp:chunks){
+            var lot=provider.peekLot(level,cp).orElse(null);
+            if(lot!=null&&provider.nativeHomeLot(lot)
+                    &&cp.getMiddleBlockPosition(lot.streetLevel()+1).distSqr(retail.entrance())<=64*64){
+                boolean covered=true;
+                for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)if(!frozenScene.contains(new ChunkPos(cp.x+dx,cp.z+dz)))covered=false;
+                if(covered)candidates.add(lot);
+            }
+        }
+        candidates.sort(Comparator.comparingDouble((CityGenerationProvider.Lot l)->l.chunk().getMiddleBlockPosition(l.streetLevel()+1).distSqr(retail.entrance()))
+                .thenComparingInt(l->l.chunk().x).thenComparingInt(l->l.chunk().z));
+        observations.put("native_home_attempts",homeAttempts);observations.put("declared_native_home_furniture",homeFurniture);
+        observations.put("native_home_scope","at most16already-loaded original HouseLots; shared original finite32-arrangement initial-bed fixture; original144chunks and20minutes unchanged");
+        for(var lot:candidates.stream().limit(16).toList()){
+            homeObservations++;var attempt=new LinkedHashMap<String,Object>();attempt.put("chunk",List.of(lot.chunk().x,lot.chunk().z));
+            attempt.put("lot",lot.id());attempt.put("type",lot.nativeType());homeAttempts.add(attempt);
+            var furnished=NativeHomeFurniture.furnish(level,lot,e->e.site().equals(retail.site())
+                            &&e.entrance().distSqr(retail.entrance())>9&&e.entrance().distSqr(retail.entrance())<=48*48
+                            &&district.plan().placements().stream().noneMatch(p->e.footprint().contains(p.position().getX(),p.position().getZ()))
+                            &&declaredSteps(district.plan(),warehouse,serviceCell(origin.nativeEndpoint())).stream().noneMatch(p->e.footprint().contains(p.getX(),p.getZ()))
+                            &&NativeRegionalFoodScenePlanner.guardCoverage(chunks,district.plan(),serviceCell(origin.nativeEndpoint()),
+                                    serviceCell(destination.nativeEndpoint()),e.entrance()).covered(),
+                    ()->{homeObserverCalls++;return physical(()->NativeStorefrontObservation.observeHome(level,lot.chunk().x,lot.chunk().z));});
+            attempt.put("native_observed",furnished!=null);
+            if(furnished==null)continue;
+            home=furnished.endpoint();attempt.put("selected",home.facilityId());
+            for(var entry:furnished.placed().entrySet())homeFurniture.add(Map.of("position",coordinates(entry.getKey()),
+                    "before",furnished.before().get(entry.getKey()).toString(),"after",entry.getValue().toString()));
+            require(homeFurniture.size()<=4,"Only two finite initial beds may furnish the original home");
+            return;
+        }
+        throw new IllegalStateException("The frozen native scene has no physically equipped original home within48blocks and existing walk-search coverage: "+homeAttempts);
+    }
+
     private void commission()throws Exception{
         ownerId=UUID.randomUUID();observerId=UUID.randomUUID();owner=new ProofPlayer(ownerId,"HG_Regional");owner.login();
         server.getPlayerList().op(owner.player.getGameProfile());
@@ -602,7 +654,14 @@ public final class NativeRegionalFoodProof {
         var retail=storefronts.getFirst();var registered=physical(()->NativeStorefrontRegistration.register(command,retail.chunkX(),retail.chunkZ()));
         require(registered.ok(),"Original native storefront registration failed: "+registered.message());
         plan=InfrastructureServer.planFor(level).orElseThrow();store=plan.facility(retail.facilityId()).orElseThrow();
-        for(var facility:List.of(origin,destination,store)){
+        require(CityLifeService.state(server).civilians().isEmpty(),"Fresh regional receipt must not replace an existing workforce");
+        wageBefore=CityLifeService.state(server).business(store.id()).totalWages();
+        var founded=physical(()->NativeStorefrontRegistration.registerHome(command,home.chunkX(),home.chunkZ()));
+        require(founded.ok(),"Original native household registration failed: "+founded.message());
+        plan=InfrastructureServer.planFor(level).orElseThrow();
+        originalEmployee=new RegionalFoodEmployeeFixture(level,plan.facility(home.facilityId()).orElseThrow(),store);
+        checks.add("actual_native_home_registered_without_declared_employee_fields");
+        for(var facility:List.of(origin,destination,store,plan.facility(home.facilityId()).orElseThrow())){
             require(InfrastructureServer.isReady(level,facility.id()),"An original native endpoint is not ready before Food construction");
             initialNativeScenes.put(facility.id(),scene(facility));
         }
@@ -761,12 +820,12 @@ public final class NativeRegionalFoodProof {
         return digest(s.toString().getBytes(StandardCharsets.UTF_8));
     }
     private void preserveNativeScenes()throws Exception{
-        for(var f:List.of(origin,destination,store))require(initialNativeScenes.get(f.id()).equals(scene(f)),
+        for(var f:List.of(origin,destination,store,plan.facility(home.facilityId()).orElseThrow()))require(initialNativeScenes.get(f.id()).equals(scene(f)),
                 "Regional setup or delivery rewrote an original native parking/storefront volume: "+f.id());
     }
     private List<String> ownerFiles()throws Exception{
         var files=new ArrayList<>(List.of("data/"+CityProviderServer.CHECKPOINT+".dat","data/"+InfrastructureSavedData.NAME+".dat",
-                "data/hunter_society.dat","data/"+FoodSavedData.NAME+".dat"));
+                "data/hunter_society.dat","data/"+FoodSavedData.NAME+".dat","data/"+NativeStorefrontSavedData.NAME+".dat"));
         if(ownerId!=null)files.add("playerdata/"+ownerId+".dat");if(observerId!=null)files.add("playerdata/"+observerId+".dat");
         var entities=world().resolve("entities");
         if(Files.isDirectory(entities))try(var paths=Files.list(entities)){
@@ -846,6 +905,7 @@ public final class NativeRegionalFoodProof {
             row.put("maximum_chunks",MAX_CHUNKS);row.put("maximum_parking_observations",MAX_ATTEMPTS);row.put("parking_observations",attempts);
             row.put("infrastructure",plan==null?null:plan.fingerprint());row.put("origin",origin==null?null:origin.id());
             row.put("destination_parking",destination==null?null:destination.id());row.put("store",store==null?null:store.id());
+            row.put("home",home==null?null:home.facilityId());row.put("home_lot_attempts",homeObservations);row.put("home_observer_calls",homeObserverCalls);
             row.put("owner",ownerId);row.put("observer",observerId);row.put("receiver",receiver);row.put("observations",observations);
             row.put("full_district_preflight_rejections",placementFailures);row.put("declared_pedestrian_steps",pedestrianSteps);
             row.put("original_native_scenes",initialNativeScenes);row.put("startup_owner_sha256",startupOwners);
@@ -869,7 +929,8 @@ public final class NativeRegionalFoodProof {
                 owners.put(name,hash(path));
             }
             var copies=new TreeMap<String,String>();
-            for(var name:List.of("data/"+FoodSavedData.NAME+".dat","data/hunter_society.dat","data/"+InfrastructureSavedData.NAME+".dat")){
+            for(var name:List.of("data/"+FoodSavedData.NAME+".dat","data/hunter_society.dat","data/"+InfrastructureSavedData.NAME+".dat",
+                    "data/"+NativeStorefrontSavedData.NAME+".dat","data/"+CityProviderServer.CHECKPOINT+".dat")){
                 if(!passed&&!owners.containsKey(name))continue;
                 var target=directory.resolve("checkpoints").resolve(reportPhase).resolve(name);
                 require(!Files.exists(target),"Preserve original immutable native checkpoint evidence");Files.createDirectories(target.getParent());

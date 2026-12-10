@@ -1,0 +1,29 @@
+{
+  "source": "71c249d985ddab8b82bdc8f469e4ad38e8e4f605",
+  "run": "48525106081",
+  "artifact": "16400755809",
+  "name": "huntersgates-modern-native-71c249d985ddab8b82bdc8f469e4ad38e8e4f605",
+  "bytes": 70035,
+  "sha256": "5229ed8c379d7cbfe51d7e3e9390e46db90d9e0a3055ce1a8f5381f6b310af68",
+  "members": [
+    "full-arsenal-cast-observation.json",
+    "full-coarse-survey-cost.json",
+    "full-first-trial-arsenal-observation.json",
+    "full-native-observations-retention.json",
+    "full-native-observations.log",
+    "full-native-start.json",
+    "full-native.xml",
+    "full-osteoforge-mastery-observation.json",
+    "full-terrain-cost.json",
+    "full-treasury-npc-damage-trace.json",
+    "full-treasury-npc-rain-observation.json",
+    "full-weapon-funds-observations.log",
+    "gametest-world-airplane-route-observation.json",
+    "native-blocker-symbols.json",
+    "native-report-results.json",
+    "source.json",
+    "weapon-funds-retention.json",
+    "without-society-native-observations-retention.json",
+    "without-society-native-observations.log"
+  ]
+}

@@ -595,6 +595,28 @@ class FrozenInputControls(unittest.TestCase):
             self.assertNotEqual(first["addon/src/main/java/Original.java"], proof.digest(repo / "addon/src/main/java/Original.java"))
 
 
+class SharedHomeSourceBindingControls(unittest.TestCase):
+    def test_shared_home_fixture_binds_only_the_actual_original_git_object(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp)
+            command = lambda *args: subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+            command("init", "-q");command("config", "user.email", "synthetic@example.invalid");command("config", "user.name", "Synthetic control");command("config", "core.autocrlf", "false")
+            for name in proof.CONTRACTS | {"addon/src/main/java/Original.java", "addon/src/cityProvider/java/Provider.java", "addon/src/cityStorefrontTest/java/Proof.java"}:
+                path = repo / name;path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("{}" if name.endswith(".lock.json") else "synthetic original source\n")
+            command("add", ".");command("commit", "-qm", "synthetic original source")
+            old = command("rev-parse", "HEAD");_, original, _ = proof.source_inventory(repo, old)
+            shared = "addon/src/nativeProofCommon/java/com/huntersandgates/test/city/NativeHomeFurniture.java"
+            path = repo / shared;path.parent.mkdir(parents=True);path.write_text("synthetic shared input only\n")
+            command("add", ".");command("commit", "-qm", "synthetic shared input")
+            current = command("rev-parse", "HEAD");_, newer, _ = proof.source_inventory(repo, current)
+            self.assertNotIn(shared, original);self.assertEqual(proof.digest(path), newer[shared])
+            self.assertEqual(original, proof.source_inventory(repo, old)[1])
+            path.write_text("altered current working input\n")
+            self.assertNotEqual(proof.digest(path), newer[shared])
+            self.assertEqual(newer, proof.source_inventory(repo, current)[1])
+
+
 class PlazaAccessControls(unittest.TestCase):
     """Synthetic receipt controls only; no block, navigation or wage evidence."""
     def fixture(self):

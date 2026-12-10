@@ -625,10 +625,12 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
     cityStorefrontTest {
+        java.srcDir 'src/nativeProofCommon/java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
     cityRegionalFoodTest {
+        java.srcDir 'src/nativeProofCommon/java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -2515,7 +2517,8 @@ def regionalFoodInputs = {
                   file('modern-city-dependencies.lock.json'), file('../pack.lock.json'),
                   file('../tools/verify_native_regional_food.py'), file('../tools/verify_native_parking_transport.py'),
                   file('../tools/verify_native_parking_commission.py'), file('../tools/native_parking_profiles.py'),
-                  file('../tools/packaged_parking_runtime.py'), file('../tools/packlib.py'), file('../tools/native_source_outputs.py')]
+                  file('../tools/packaged_parking_runtime.py'), file('../tools/packlib.py'), file('../tools/native_source_outputs.py'),
+                  file('../tools/verify_native_population.py'), file('../tools/verify_native_storefronts.py')]
     sets.each { inputs.addAll(it.allSource.files) }
     def sources = new TreeMap<String,String>()
     inputs.findAll { it.isFile() }.each { input ->

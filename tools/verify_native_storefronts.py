@@ -198,7 +198,7 @@ def inputs(directory, repo, build, built_runtime, source, storefront_only):
     manifest = read(directory / "storefront-source.json")
     require(type(manifest.get("schema")) is int and manifest["schema"] in (1, 2) and manifest.get("source") == source and manifest.get("storefront_only") is storefront_only, "Foreign source/profile manifest")
     expected = {repo/"addon"/p for p in ("build.gradle", "gradle.properties", "dependencies.lock.json", "modern-city-dependencies.lock.json")} | {repo/"pack.lock.json"}
-    for name in ("main", "cityProvider", "cityStorefrontTest"):
+    for name in ("main", "cityProvider", "cityStorefrontTest", "nativeProofCommon"):
         expected |= {p for p in (repo/"addon/src"/name).rglob("*") if p.is_file()}
     require(manifest.get("sources") == {p.relative_to(repo).as_posix():digest(p) for p in expected}, "Source inputs changed or were omitted from native qualification")
     compiled = compiled_inventory(build, manifest, ("main", "cityProvider", "cityStorefrontTest"))

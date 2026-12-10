@@ -29,6 +29,7 @@ from verify_native_storefronts import column, column_text, tellus_position
 
 ROOT = Path(__file__).resolve().parents[1]
 SETS = ("main", "cityProvider", "cityStorefrontTest")
+SOURCE_DIRS = SETS + ("nativeProofCommon",)
 CONTRACTS = {"addon/build.gradle", "addon/gradle.properties", "addon/dependencies.lock.json",
              "addon/modern-city-dependencies.lock.json", "pack.lock.json"}
 OWNERS = {"hunter_society", "huntersgates_city_provider", "huntersgates_infrastructure", "huntersgates_native_storefronts"}
@@ -129,7 +130,11 @@ def source_inventory(repo, source):
     """Read the requested immutable git object, not the checker's newer HEAD."""
     require(type(source) is str and re.fullmatch(r"[a-f0-9]{40}", source), "Expected source must be a full commit")
     tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", source + "^{tree}"], text=True).strip()
-    paths = sorted(CONTRACTS) + ["addon/src/" + name for name in SETS]
+    # Older immutable proofs predate this shared fixture directory. Include
+    # only files that actually exist in the requested original Git object.
+    shared = subprocess.check_output(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", source,
+                                      "addon/src/nativeProofCommon"], text=True).splitlines()
+    paths = sorted(CONTRACTS) + ["addon/src/" + name for name in SETS] + shared
     hashes, contracts = {}, {}
     command = ["git", "-C", str(repo), "archive", "--format=tar", source, *paths]
     with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
@@ -141,7 +146,7 @@ def source_inventory(repo, source):
                     name = relative(member.name)
                     require(member.isfile() and 0 <= member.size <= 64 * 1024 * 1024,
                             "Linked or unbounded source in the original git object")
-                    require(name in CONTRACTS or name.startswith(tuple("addon/src/" + s + "/" for s in SETS)),
+                    require(name in CONTRACTS or name.startswith(tuple("addon/src/" + s + "/" for s in SOURCE_DIRS)),
                             "Source archive escaped the original profile")
                     value = archive.extractfile(member).read()
                     require(name not in hashes, "Repeated original source path")
@@ -185,12 +190,15 @@ def verify_inputs(directory, repo, build, built_runtime, source, runtime_directo
     tree, expected, contracts = source_inventory(repo, source)
     require(manifest["sources"] == expected, "Population source inventory differs from its exact frozen git object")
     current = set(CONTRACTS)
-    for name in SETS:
+    for name in SOURCE_DIRS:
         current |= {p.relative_to(repo).as_posix() for p in (repo / "addon/src" / name).rglob("*") if p.is_file()}
     require(current == set(expected), "Retained native source gained or lost an original compilation input")
     for name, value in expected.items():
         require(digest(repo / name) == value, "Retained native source changed: " + name)
     compiled = compiled_inventory(build, manifest, SETS)
+    if "addon/src/nativeProofCommon/java/com/huntersandgates/test/city/NativeHomeFurniture.java" in expected:
+        require("cityStorefrontTest/com/huntersandgates/test/city/NativeHomeFurniture.class" in compiled,
+                "Shared original native-home fixture was not compiled")
     require(REQUIRED_COMPILED <= compiled.keys() and compiled == manifest["compiled"],
             "Native population classes/resources changed, were omitted, or were not compiled")
     pins = pinned_runtime(contracts)

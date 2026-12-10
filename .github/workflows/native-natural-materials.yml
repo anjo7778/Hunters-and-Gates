@@ -81,7 +81,14 @@ jobs:
           payroll = [s for s in suites if s.attrib['name'].endswith('.CityLifeStateTest')]
           assert len(payroll) == 1
           required_payroll = {'unfundedAttemptCannotSupplyAProductionWageReceiptOrReplayAfterReload', 'aPreviousWageCannotQualifyAFailedCurrentCycle', 'legacyWageAttemptShapeLoadsWithoutInventingSuccessOrPayingTwice', 'malformedOrFutureSuccessfulWageReceiptsAreQuarantined'}
-          assert required_payroll <= {c.attrib['name'] for c in payroll[0].findall('testcase')}
+          # Gradle's executed JUnit XML retains the literal no-argument () suffix.
+          # Require each exact new method once; totals above still reject every skip/failure.
+          payroll_names = [c.attrib['name'].removesuffix('()') for c in payroll[0].findall('testcase')]
+          assert all(payroll_names.count(name) == 1 for name in required_payroll), payroll_names
+          homes = [s for s in suites if s.attrib['name'].endswith('.NativeBuildingUseTest')]
+          assert len(homes) == 1
+          home_names = [c.attrib['name'].removesuffix('()') for c in homes[0].findall('testcase')]
+          assert home_names.count('nativeRestoreRejectsPlaceholderReceiverHouseAndRetainsTheOriginalTypedHousehold') == 1
           directory = pathlib.Path('addon/build/gametest-world-' + os.environ['NATIVE_LABEL'])
           cases = ET.parse(directory / 'gametest-results.xml').getroot().findall('.//testcase')
           expected = {'nativecolumnspreserveflatreceiptsandrefuseunsupportedstairs',

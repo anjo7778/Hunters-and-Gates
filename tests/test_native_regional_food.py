@@ -73,8 +73,21 @@ def reports(mode="food"):
                      "body_search_radius": 40, "target_search_radius": 8, "query_observations": 400},
                  "original_pre_bootstrap_approval": {"approved": True, "commissioned": False, "bootstrap_absent": True,
                      "fingerprint": "d" * 64, "sites": 19, "placements": 10000, "queue_cursor": 10000},
-                 "employee_scope": "declared_original_citylife_household_and_employment; native_population_generation_not_qualified",
+                 "employee_scope": proof.EMPLOYEE_SCOPE,
                  "employee_paid_wages": 8}}
+    fresh["home"] = "native-building/" + "4" * 64
+    fresh["home_lot_attempts"] = fresh["home_observer_calls"] = 1
+    fresh["observations"]["native_home_attempts"] = [{"chunk": [1, 0], "lot": "synthetic/native/home", "type": "HouseLot",
+        "native_observed": True, "selected": fresh["home"]}]
+    fresh["observations"]["declared_native_home_furniture"] = []
+    fresh["observations"]["original_employee_qualification"] = {
+        "schema": 1, "person": fresh["receiver"], "household": uid(6), "home": fresh["home"], "workplace": fresh["store"],
+        "home_entrance": [0, 64, 0], "store_entrance": [8, 64, 0], "native_frames": 21, "observed_until": 120,
+        "travelled": 8., "maximum_step": .5, "initial_gold": 200, "paid_gold": 208, "observed_wage": 8, "wage_cycle": 1,
+        "samples": [{"tick": 100, "position": [0., 64., 0.], "location": fresh["home"], "destination": fresh["store"],
+                     "routine": "COMMUTING", "gold": 200, "funded_current_cycle": False},
+                    {"tick": 120, "position": [8., 64., 0.], "location": fresh["store"], "destination": "",
+                     "routine": "WORKING", "gold": 208, "funded_current_cycle": True}]}
     fresh["deliveries"] = [journey(1, fresh), journey(2, fresh)]
     unfinished = fresh["unfinished_journey"] = journey(3, fresh, False)
     cargo, _ = proof.freight(unfinished, fresh["origin"], fresh["destination_parking"])

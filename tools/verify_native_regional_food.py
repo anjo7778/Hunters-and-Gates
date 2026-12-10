@@ -3,8 +3,9 @@
 Checker tests are negative controls, never native delivery evidence. This
 qualification requires original compiled inputs, actual native owner NBT,
 physical movement observations and two distinct normal dedicated processes.
-It qualifies an explicitly declared original CityLife employee; it does not
-claim that native storefront registration generates a city population.
+It requires an original native household, normal hiring, observed local
+commuting and actual original wages. Finite initial beds may furnish only
+empty supported cells in the original native HouseLot; no employee is assigned.
 """
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ import struct
 import uuid
 
 import verify_native_parking_transport as parking
+import verify_native_population as population
+import verify_native_storefronts as storefronts
 from native_source_outputs import compiled_inventory
 from verify_native_parking_commission import parse_json, read_nbt, tag
 
@@ -25,13 +28,18 @@ ROOT = Path(__file__).resolve().parents[1]
 DIGEST = re.compile(r"[a-f0-9]{64}")
 PARKING = re.compile(r"native-parking/[a-f0-9]{64}")
 SETS = ("main", "cityProvider", "cityRegionalFoodTest")
+SOURCE_DIRS = SETS + ("nativeProofCommon",)
 GOODS = {"minecraft:bread": "BREAD", "minecraft:apple": "APPLE", "minecraft:baked_potato": "BAKED_POTATO",
          "minecraft:cooked_beef": "COOKED_BEEF", "minecraft:paper": "PRESS_PAPER", "minecraft:book": "PRESS_BOOK"}
 MODES = {"food": frozenset(k for k in GOODS if k not in ("minecraft:paper", "minecraft:book")),
          "paper": frozenset(("minecraft:paper",)), "book": frozenset(("minecraft:book",))}
-FIXED_OWNERS = {"data/huntersgates_food_economy.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat"}
+HOME = re.compile(r"native-building/[a-f0-9]{64}")
+EMPLOYEE_SCOPE = "declared_finite_beds_in_original_native_home; autonomous_original_household_hiring_commute_and_wages"
+FIXED_OWNERS = {"data/huntersgates_food_economy.dat", "data/hunter_society.dat", "data/huntersgates_infrastructure.dat",
+                "data/huntersgates_native_storefronts.dat", "data/huntersgates_city_provider.dat"}
 REQUIRED = {
-    "fresh": {"cold_observation_requested_no_chunks_or_tickets", "actual_generated_parking_and_storefront_commissioned",
+    "fresh": {"actual_native_home_registered_without_declared_employee_fields", "original_native_household_autonomously_hired_and_physically_commuted",
+              "cold_observation_requested_no_chunks_or_tickets", "actual_generated_parking_and_storefront_commissioned",
               "normal_nineteen_site_food_queue_physically_commissioned", "original_citylife_employee_materialized_and_paid_by_native_runtime",
               "explicit_native_regional_enrollment", "native_delivery_1_original_primaries_verified",
               "native_delivery_2_original_primaries_verified", "actual_destination_parking_headroom_closure",
@@ -128,15 +136,16 @@ def verify_inputs(directory: Path, expected_source: str, mode: str = "food", *, 
     sources = manifest.get("sources")
     require(type(sources) is dict and 10 <= len(sources) <= 20_000, "Missing original regional source inventory")
     mandatory = {"addon/build.gradle", "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json", "pack.lock.json",
-                 "tools/verify_native_regional_food.py", "tools/verify_native_parking_transport.py", "tools/verify_native_parking_commission.py"}
+                 "tools/verify_native_regional_food.py", "tools/verify_native_parking_transport.py", "tools/verify_native_parking_commission.py",
+                 "tools/verify_native_population.py", "tools/verify_native_storefronts.py"}
     require(mandatory <= sources.keys(), "Prepared native inventory omitted an original verifier or dependency contract")
     if manifest["schema"] == 2:
         inventory = {"addon/build.gradle", "addon/gradle.properties", "addon/dependencies.lock.json",
                      "addon/modern-city-dependencies.lock.json", "pack.lock.json"}
         inventory |= {"tools/" + name for name in ("verify_native_regional_food.py", "verify_native_parking_transport.py",
                       "verify_native_parking_commission.py", "native_parking_profiles.py", "packaged_parking_runtime.py",
-                      "packlib.py", "native_source_outputs.py")}
-        for name in SETS:
+                      "packlib.py", "native_source_outputs.py", "verify_native_population.py", "verify_native_storefronts.py")}
+        for name in SOURCE_DIRS:
             inventory |= {p.relative_to(ROOT).as_posix() for p in (ROOT / "addon/src" / name).rglob("*") if p.is_file()}
         require(set(sources) == inventory, "Original regional source inventory gained or lost a compilation or reader input")
     for name, expected in sources.items():
@@ -152,6 +161,7 @@ def verify_inputs(directory: Path, expected_source: str, mode: str = "food", *, 
         "cityRegionalFoodTest/com/huntersandgates/test/city/NativeRegionalFoodProof.class",
         "cityRegionalFoodTest/com/huntersandgates/test/city/NativeRegionalFoodJourney.class",
         "cityRegionalFoodTest/com/huntersandgates/test/city/RegionalFoodEmployeeFixture.class",
+        "cityRegionalFoodTest/com/huntersandgates/test/city/NativeHomeFurniture.class",
         "cityRegionalFoodTest/com/huntersandgates/test/city/mixin/NativeFoodCommissionObservationMixin.class",
         "cityRegionalFoodTest/com/huntersandgates/test/city/mixin/NativeRegionalCarrierObservationMixin.class",
         "cityRegionalFoodTest/huntersgates.regional-food-test.observation.mixins.json",
@@ -413,8 +423,7 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
             and native.get("fingerprint") == observation["full_food_plan"]["fingerprint"]
             and native.get("sites") == 19 and native.get("placements") == native.get("queue_cursor") == observation["full_food_plan"]["placements"],
             "Full normal construction needs the actual original pre-bootstrap physical approval")
-    require(observation.get("employee_scope") == "declared_original_citylife_household_and_employment; native_population_generation_not_qualified"
-            and number(observation.get("employee_paid_wages"), 1) > 0, "Original employee qualification scope or actual paid work is missing")
+    verify_employee_qualification(fresh)
     deliveries = fresh.get("deliveries")
     require(type(deliveries) is list and len(deliveries) == 2, "Fresh phase requires two genuine completed regional deliveries")
     for row in deliveries:
@@ -439,7 +448,7 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
         return
     require(fresh["run_id"] == reopen["run_id"] and fresh["session"] != reopen["session"]
             and fresh["process_id"] != reopen["process_id"], "Same-process reconstruction cannot qualify native restart")
-    for key in ("chunks", "infrastructure", "origin", "destination_parking", "store", "receiver", "owner", "observer", "original_native_scenes"):
+    for key in ("chunks", "infrastructure", "origin", "destination_parking", "store", "home", "receiver", "owner", "observer", "original_native_scenes"):
         require(fresh.get(key) == reopen.get(key), "Original native scene or owner changed across restart: " + key)
     require(reopen.get("closure", {}).get("held") == held and reopen["closure"].get("reopen_hold_ticks") == 40,
             "Cold native closure lost its exact ticket, paid fare or original vehicle")
@@ -459,6 +468,155 @@ def verify_reports(fresh: dict, reopen: dict | None, expected_source: str) -> No
     verify_journey(final[2], reopen, True)
     for key in ("sequence", "shipment", "ticket", "quantity", "commodity", "invoice", "fare", "vehicle", "entity", "courier", "receiver", "position"):
         require(final[2][key] == unfinished[key], "Restored cargo was replaced or paid again: " + key)
+
+
+def employee_vector(value):
+    require(type(value) is list and len(value) == 3 and all(type(v) in (int, float) and math.isfinite(v) for v in value)
+            and abs(value[0]) <= 2_000_000 and -64 <= value[1] <= 320 and abs(value[2]) <= 2_000_000,
+            "Missing original native employee position")
+    return value
+
+
+def verify_employee_qualification(report):
+    observation = report.get("observations", {})
+    require(observation.get("employee_scope") == EMPLOYEE_SCOPE
+            and number(observation.get("employee_paid_wages"), 1) > 0,
+            "Original native household/hiring scope or actual paid work is missing")
+    require(type(report.get("home")) is str and HOME.fullmatch(report["home"]),
+            "A declared property absent from the original native receipts cannot supply the receiver")
+    attempts = observation.get("native_home_attempts")
+    require(type(attempts) is list and 1 <= len(attempts) <= 16 and report.get("home_lot_attempts") == len(attempts)
+            and type(report.get("home_observer_calls")) is int and report["home_observer_calls"] >= len(attempts),
+            "Missing bounded original native home observations")
+    seen = set()
+    for index, attempt in enumerate(attempts):
+        require(type(attempt) is dict and type(attempt.get("chunk")) is list and len(attempt["chunk"]) == 2
+                and all(type(v) is int for v in attempt["chunk"]) and attempt["chunk"] in report["chunks"]
+                and tuple(attempt["chunk"]) not in seen and attempt.get("type") == "HouseLot"
+                and type(attempt.get("native_observed")) is bool,
+                "Original home observation duplicated or escaped its frozen native scene")
+        seen.add(tuple(attempt["chunk"]))
+        require(attempt["native_observed"] is (index == len(attempts)-1)
+                and (attempt.get("selected") == report["home"] if attempt["native_observed"] else "selected" not in attempt),
+                "Original home selection did not retain its first qualified physical residence")
+    fixtures = observation.get("declared_native_home_furniture")
+    require(type(fixtures) is list and len(fixtures) in (0, 2, 4), "More than two finite initial beds were furnished")
+    positions = set()
+    for fixture in fixtures:
+        at = employee_vector(fixture.get("position"));cell = tuple(at)
+        require(all(type(v) is int for v in at) and cell not in positions
+                and [at[0]//16, at[2]//16] == attempts[-1]["chunk"]
+                and fixture.get("before") == "Block{minecraft:air}"
+                and type(fixture.get("after")) is str and fixture["after"].startswith("Block{minecraft:red_bed}["),
+                "Initial beds replaced original native structure, left the home or were duplicated")
+        positions.add(cell)
+    q = observation.get("original_employee_qualification")
+    require(type(q) is dict and q.get("schema") == 1 and q.get("person") == report["receiver"]
+            and q.get("home") == report["home"] and q.get("workplace") == report["store"],
+            "Receiver is not the measured original native household employee")
+    exact_uuid(q.get("household"));home, store = (employee_vector(q.get(k)) for k in ("home_entrance", "store_entrance"))
+    require(9 < math.dist(home, store)**2 <= 48**2, "Original home/store endpoints changed or escaped the declared observer envelope")
+    frames = q.get("native_frames");until = q.get("observed_until")
+    require(type(frames) is int and 1 <= frames <= 4000 and type(until) is int and until >= 0,
+            "Missing actual bounded native commuter frames")
+    travelled = number(q.get("travelled"), 3, 6000);maximum = number(q.get("maximum_step"), 0, 1.5)
+    require(travelled > 3 and maximum < 1.5 and travelled <= maximum * frames + 1e-8,
+            "Unobserved or relocated original employee cannot qualify actual walking")
+    require(type(q.get("initial_gold")) is int and q["initial_gold"] == 200
+            and type(q.get("paid_gold")) is int and q["paid_gold"] >= 0
+            and type(q.get("observed_wage")) is int and 0 < q["observed_wage"] <= observation["employee_paid_wages"]
+            and type(q.get("wage_cycle")) is int and q["wage_cycle"] >= 0,
+            "Initial household grant or unpaid attempt replaced an observed original wage transfer")
+    samples = q.get("samples")
+    require(type(samples) is list and 2 <= len(samples) <= 202, "Missing bounded original commute samples")
+    prior = None;arrival = None;sampled_distance = 0.
+    for sample in samples:
+        require(type(sample) is dict and type(sample.get("tick")) is int and sample["tick"] >= 0
+                and type(sample.get("funded_current_cycle")) is bool, "Missing original employee clock/payment observation")
+        at = employee_vector(sample.get("position"))
+        if prior is not None:
+            elapsed = sample["tick"] - prior["tick"];distance = math.dist(at, prior["position"])
+            require(elapsed > 0 and distance <= maximum * elapsed + 1e-8,
+                    "Original employee samples contain a relocation or reordered clock")
+            if arrival is None:sampled_distance += distance
+        if arrival is None and sample.get("routine") == "WORKING":
+            require(sample.get("location") == report["store"] and sample.get("destination") == ""
+                    and sample["funded_current_cycle"] is True
+                    and math.dist(at, [store[0]+.5, store[1], store[2]+.5]) <= 3,
+                    "Original employee did not physically arrive before funded work")
+            arrival = sample
+        prior = sample
+    require(samples[0].get("location") == report["home"] and samples[0].get("funded_current_cycle") is False
+            and samples[0].get("gold") == q["initial_gold"]
+            and math.dist(samples[0]["position"], [home[0]+.5, home[1], home[2]+.5]) <= 2.5
+            and frames == until - samples[0]["tick"] + 1 and 0 <= until - samples[-1]["tick"] <= 19
+            and arrival is not None and sampled_distance <= travelled + 1e-8,
+            "Original home publication, continuous body observation, arrival or measured walk was not retained")
+    return q
+
+
+def verify_employee_owners(city, native_home, report, fresh):
+    q = fresh["observations"]["original_employee_qualification"]
+    identity = lambda key: str(uuid.UUID(bytes=hashlib.md5(("huntersgates:citylife:"+key).encode()).digest(), version=3))
+    household = identity("household:"+report["home"]+":0")
+    members = [identity("civilian:"+report["home"]+":0:"+str(i)) for i in range(2)]
+    families = city.get("households");people = city.get("civilians");properties = city.get("properties")
+    require(type(families) is list and len(families) == 1 and families[0].get("id") == household
+            and families[0].get("home") == report["home"] and families[0].get("members") == members
+            and q["household"] == household and report["receiver"] in members,
+            "Original native household was refounded, duplicated or replaced by a declared family")
+    require(type(people) is list and len(people) == 2 and {p.get("id") for p in people} == set(members)
+            and all(p.get("home") == report["home"] and p.get("household") == household
+                    and p.get("country") == native_home["country"] and p.get("city") == native_home["city"] for p in people),
+            "Original native residents or founding membership changed")
+    expected = {report[k] for k in ("origin", "destination_parking", "home", "store")}
+    require(type(properties) is list and len(properties) == 4 and {p.get("id") for p in properties} == expected,
+            "CityLife contains a property absent from its exact native receipts")
+    receiver = next(p for p in people if p["id"] == report["receiver"])
+    business = [b for b in city["businesses"] if b.get("facility") == report["store"]]
+    require(len(business) == 1 and receiver.get("workplace") == report["store"] and receiver.get("job") == "CLERK"
+            and report["receiver"] in business[0].get("employees", [])
+            and type(receiver.get("lastWageCycle")) is int and receiver["lastWageCycle"] >= q["wage_cycle"]
+            and type(receiver.get("lastPaidCycle")) is int and receiver["lastPaidCycle"] >= receiver["lastWageCycle"]
+            and business[0].get("totalWages", 0) >= q["observed_wage"],
+            "Original autonomous employment or successful original payroll receipt did not survive")
+    require(list(native_home["entrance"]) == q["home_entrance"] and native_home["id"] == report["home"]
+            and all(tuple(f["position"]) in {tuple(v["position"]) for v in native_home["fixtures"]}
+                    for f in fresh["observations"]["declared_native_home_furniture"]),
+            "Reported home or finite initial beds differ from the actual original typed receipt")
+
+
+def verify_native_employee_checkpoint(folder, city, report, fresh):
+    registry = tag(read_nbt(folder / "data/huntersgates_native_storefronts.dat"), "data", 10)
+    root = tag(read_nbt(folder / "data/huntersgates_infrastructure.dat"), "data", 10)
+    provider_owner = tag(read_nbt(folder / "data/huntersgates_city_provider.dat"), "data", 10)
+    binding = tag(registry, "binding", 10)
+    values = {k: tag(binding, k, 3 if k == "schema" else 4 if k == "seed" else 8) for k in binding}
+    require(set(values) == {"schema", "provider", "version", "seed", "dimension", "configuration"}
+            and values["schema"] == 1 and values["seed"] == 9 and values["provider"] == "huntersgates:cityworld"
+            and values["dimension"] == "minecraft:overworld" and binding == provider_owner == tag(root, "binding", 10)
+            and tag(root, "committed", 1) == 1 and tag(root, "fingerprint", 8) == report["infrastructure"]
+            and tag(registry, "schema", 3) == 3 and tag(registry, "infrastructure", 8) == report["infrastructure"],
+            "Original receiver residence lost its generation, parking or committed storefront owner")
+    provider = population.binding_fingerprint(values);entries = tag(registry, "storefronts", 9)
+    require(len(entries) == 2 and all(v.kind == 10 for v in entries), "Exactly one original native home and shop must survive")
+    rows = [population.endpoint(v.value, provider) if "use" in v.value else storefronts.storefront(v.value, provider) for v in entries]
+    require([r["id"] for r in rows] == sorted({report["home"], report["store"]})
+            and len({tuple(r["chunk"]) for r in rows}) == 2 and len({(r["country"], r["city"]) for r in rows}) == 1
+            and all(list(r["chunk"]) in report["chunks"] for r in rows), "Original receiver premises were duplicated, moved or substituted")
+    canonical = f"native_storefront_manifest_v3\n{report['infrastructure']}\n{provider}\n" + "".join(r["commissioner"]+"\n"+r["canonical"] for r in rows)
+    require(hashlib.sha256(canonical.encode()).hexdigest() == tag(registry, "fingerprint", 8), "Original receiver native receipt bytes changed")
+    native_home = next(r for r in rows if r["id"] == report["home"])
+    require(native_home.get("kind") == "HOUSE", "A foreign original property replaced the receiver's physical home")
+    home_entry = next(v.value for v in entries if "use" in v.value)
+    selected = fresh["observations"]["native_home_attempts"][-1]
+    require(selected["lot"] == tag(home_entry, "lot", 8) and selected["chunk"] == list(native_home["chunk"]),
+            "Selected HouseLot metadata differs from the actual original home receipt")
+    shop_entry = next(v.value for v in entries if "use" not in v.value)
+    x, y, z = storefronts.tellus_position(tag(shop_entry, "door", 4));dx, dz = population.DIRECTIONS[tag(shop_entry, "outward", 8)]
+    require(fresh["observations"]["original_employee_qualification"]["store_entrance"] == [x+dx, y, z+dz],
+            "Observed commute destination differs from its actual original store receipt")
+    verify_employee_owners(city, native_home, report, fresh)
 
 
 def verify_intake_owners(food: dict, city: dict, report: dict) -> None:
@@ -513,6 +671,8 @@ def verify_native_checkpoint(directory: Path, report: dict, final: bool) -> None
     services = tag(society, "huntersgates_society_services", 10)
     city = parse_json(tag(services, "citylife", 7).decode("utf-8"))
     verify_intake_owners(food, city, report)
+    fresh = report if phase == "fresh" else read(directory / "regional-food-fresh.json")
+    verify_native_employee_checkpoint(directory / "checkpoints" / phase, city, report, fresh)
     trips = [t.value for t in tag(tag(services, "transport", 10), "trips", 9)]
     original_cargo = {freight(j, report["origin"], report["destination_parking"])[0] for j in report["deliveries"]}
     require(not any(tag(t, "cargo", 8) in original_cargo for t in trips), "An acknowledged ticket was not safely retired from the original Society primary")
@@ -551,7 +711,7 @@ def verify(directory: Path, expected_source: str, complete: bool = True, *, buil
             "completed_native_deliveries": 3 if complete else 2, "separate_process_reopen": complete,
             "normal_food_premises": 19, "maximum_chunks": 144,
             "renewable_input_harvest_qualified": False, "abrupt_crash_livestock_consumption_qualified": False,
-            "employee_scope": "declared original CityLife employee; generated city population is not qualified"}
+            "employee_scope": "original native household; autonomous hiring, observed local commute and funded original wages"}
 
 
 def main() -> None:

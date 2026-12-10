@@ -410,6 +410,14 @@ public final class NativePopulationProof {
     }
     private Furnished tryFurnishBuilding(CityGenerationProvider.Lot lot,FacilityKind kind,boolean diagnose,
             java.util.function.Predicate<NativeStorefrontEndpoint> eligible){
+        if(kind==FacilityKind.HOUSE){
+            var furnished=NativeHomeFurniture.furnish(level,lot,eligible,
+                    ()->NativeStorefrontObservation.observeHome(level,lot.chunk().x,lot.chunk().z));
+            if(furnished!=null)return new Furnished(furnished.endpoint(),furnished.before(),furnished.placed());
+            if(diagnose)try{premiseDiagnostics.add(premiseFailureSnapshot(lot,kind));}
+            catch(Exception diagnostic){premiseDiagnostics.add(Map.of("kind",kind.name(),"chunk",List.of(lot.chunk().x,lot.chunk().z),"diagnostic_error",diagnostic.toString()));}
+            return null;
+        }
         NativeStorefrontEndpoint observed=observe(lot.chunk(),kind);if(observed!=null&&eligible.test(observed))return new Furnished(observed,Map.of(),Map.of());
         int base=lot.streetLevel()+1;
         for(int y=base;y<=base+7;y++)for(int z=lot.chunk().getMinBlockZ();z<=lot.chunk().getMaxBlockZ();z++)for(int x=lot.chunk().getMinBlockX();x<=lot.chunk().getMaxBlockX();x++){
@@ -517,29 +525,12 @@ public final class NativePopulationProof {
     }
     private Furnished place(ChunkPos cp,FacilityKind kind,BlockPos door,List<BlockPos> cells,java.util.function.Predicate<NativeStorefrontEndpoint> eligible){
         var arrangements=new ArrayList<Map<BlockPos,BlockState>>();
-        if(kind==FacilityKind.HOUSE){
-            var pairs=new ArrayList<Map<BlockPos,BlockState>>();
-            for(var foot:cells)for(var direction:List.of(Direction.NORTH,Direction.EAST)){
-                var head=foot.relative(direction);if(!cells.contains(head)||head.distManhattan(door)<3)continue;
-                pairs.add(Map.of(foot,Blocks.RED_BED.defaultBlockState().setValue(BedBlock.PART,BedPart.FOOT).setValue(BedBlock.FACING,direction),
-                        head,Blocks.RED_BED.defaultBlockState().setValue(BedBlock.PART,BedPart.HEAD).setValue(BedBlock.FACING,direction)));
-            }
-            // A generated bedroom can already own one legitimate bed. Try a
-            // bounded single-bed addition before two-bed empty-room layouts.
-            pairs.stream().limit(16).forEach(arrangements::add);
-            outer:for(int a=0;a<pairs.size();a++)for(int b=a+1;b<pairs.size();b++){
-                var second=pairs.get(b);
-                if(pairs.get(a).keySet().stream().anyMatch(p->second.keySet().stream().anyMatch(q->p.distManhattan(q)<2)))continue;
-                var blocks=new LinkedHashMap<>(pairs.get(a));blocks.putAll(pairs.get(b));arrangements.add(blocks);if(arrangements.size()==32)break outer;
-            }
-        }else{
-            var separated=new ArrayList<BlockPos>();for(var at:cells)if(separated.stream().allMatch(old->old.distManhattan(at)>=3))separated.add(at);
-            outer:for(int a=0;a<separated.size();a++)for(int b=a+1;b<separated.size();b++){
-                if(kind==FacilityKind.POLICE){arrangements.add(Map.of(separated.get(a),Blocks.LECTERN.defaultBlockState(),separated.get(b),Blocks.BELL.defaultBlockState()));if(arrangements.size()==32)break outer;}
-                else for(int c=b+1;c<separated.size();c++){
-                    arrangements.add(Map.of(separated.get(a),Blocks.CRAFTING_TABLE.defaultBlockState(),separated.get(b),Blocks.FURNACE.defaultBlockState(),separated.get(c),Blocks.ANVIL.defaultBlockState()));
-                    if(arrangements.size()==32)break outer;
-                }
+        var separated=new ArrayList<BlockPos>();for(var at:cells)if(separated.stream().allMatch(old->old.distManhattan(at)>=3))separated.add(at);
+        outer:for(int a=0;a<separated.size();a++)for(int b=a+1;b<separated.size();b++){
+            if(kind==FacilityKind.POLICE){arrangements.add(Map.of(separated.get(a),Blocks.LECTERN.defaultBlockState(),separated.get(b),Blocks.BELL.defaultBlockState()));if(arrangements.size()==32)break outer;}
+            else for(int c=b+1;c<separated.size();c++){
+                arrangements.add(Map.of(separated.get(a),Blocks.CRAFTING_TABLE.defaultBlockState(),separated.get(b),Blocks.FURNACE.defaultBlockState(),separated.get(c),Blocks.ANVIL.defaultBlockState()));
+                if(arrangements.size()==32)break outer;
             }
         }
         for(var blocks:arrangements){

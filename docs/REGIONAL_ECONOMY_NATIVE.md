@@ -19,7 +19,7 @@ Normal PR and manual dispatch defaults keep the full original gameplay matrix.
 This enables CI-first scene diagnosis; adding the job itself supplies no new
 scene, commissioning, enrollment, delivery or recurring-production evidence.
 
-## Current qualification — 9 December 2026
+## Current qualification â€” 9 December 2026
 
 **The full regional economy remains incomplete.** The accessible source now has
 qualified generated workforce and original construction-owner components. Exact
@@ -47,6 +47,8 @@ Recurring materials beyond founding inputs, complete physical freight and funded
 recovery, optional profiles, rendering/performance and final combined acceptance
 remain required. Both PRs stay draft. Most new builds and tests run on CI; local
 execution is reserved for focused debugging or demonstrated runner limitations.
+
+The [native receiver-home repair and exact later CI findings](verification/regional-native-receiver-home-repair/README.md) replace manual fixture employment with actual native household admission, observed commuting and original funded wages. The 39 focused reader/source controls passed; new Java and native execution remain required. Original failed Food discovery, rendering and two broad native cases remain recorded and unwaived.
 
 ## Earlier qualification records
 

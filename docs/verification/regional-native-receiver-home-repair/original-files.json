@@ -1,0 +1,42 @@
+{
+  "food-household-and-source-controls-04.log": {
+    "bytes": 9047,
+    "sha256": "401353974d020e4dcb08f08fbbfee24aa9c8b43e94b7fc70532f4218eb751003",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\food-household-and-source-controls-04.log"
+  },
+  "earlier-food-household-and-source-controls-02-failed.log": {
+    "bytes": 9772,
+    "sha256": "92f8483f9f42e28ba9a40768164b3db28b17743a1f6c886b8ad05e492ef98fba",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\food-household-and-source-controls-02.log"
+  },
+  "original-be86-food-fresh-failed.json": {
+    "bytes": 262842,
+    "sha256": "034a81a4244a138e3b566a9e6b7e1bd687296fd514ecaee678eb7ab6a1932b3f",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\be86-food-failed\\reports\\regional-food-fresh.json"
+  },
+  "original-be86-food-fresh-stopped.json": {
+    "bytes": 1454,
+    "sha256": "afe7cbf4af1b3573d82061d235833128d6c89462af42403a8882418e9f3c9f3c",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\be86-food-failed\\reports\\regional-food-fresh-stopped.json"
+  },
+  "original-be86-daily-four-process-verified.json": {
+    "bytes": 1324,
+    "sha256": "228a51121cb372a615e9d5d395e6cb2feb22597a355e28b4fb6f1421b5973f82",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\be86-daily-passed-reports\\reports\\daily-four-process-verified.json"
+  },
+  "original-be86-payroll.xml": {
+    "bytes": 6285,
+    "sha256": "9532677f06db03a645b077afeac69f87c48da7340e2cc3ec40fc950ae4cbd1d5",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\be86-material-failed-reports\\reports\\addon\\build\\test-results\\test\\TEST-com.huntersandgates.citylife.CityLifeStateTest.xml"
+  },
+  "original-71-rendered-failed.json": {
+    "bytes": 77973,
+    "sha256": "4aea5467adfe261589ca5dd901a7783f6386fcb8a9f2120f6703805052416994",
+    "original_path": "C:\\Users\\jonat\\Documents\\Codex\\2026-12-09\\files-pasted-by-the-user-complete\\work\\ci-small-originals\\71-rendered-failed\\reports\\result.json"
+  },
+  "original-71-native-failure-artifact.json": {
+    "bytes": 1065,
+    "sha256": "0f890c8c177bf6f2252cdec988561b2c889de3787a95a3b15acc911ca52cda53",
+    "original_path": "E:\\CodexWork\\Regional-Economy-20261209\\ci-originals\\71-modern-native-failed\\retained-original.json"
+  }
+}

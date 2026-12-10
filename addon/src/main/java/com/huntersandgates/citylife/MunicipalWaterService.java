@@ -60,7 +60,8 @@ public final class MunicipalWaterService {
                     if(cell.block()==Blocks.WATER_CAULDRON)contents[cell.module()]=MunicipalWaterFixtures.waterLevel(actual);
                     else connected[cell.module()]=actual.is(cell.block());
                 }
-                value=0;for(int i=0;i<contents.length;i++)if(connected[i])value+=contents[i];
+                value=0;long levels=0;for(int i=0;i<contents.length;i++)if(connected[i]){value+=contents[i];levels|=(long)contents[i]<<(2*i);}
+                if(f.municipalDistribution()&&state.conduitNetwork!=null)changed|=state.conduitNetwork.recordTanks(f.id(),levels);
             }else value=cells.stream().allMatch(c->MunicipalPowerFixtures.intact(level.getBlockState(c.position()),c.block()))?1:0;
             changed|=state.recordWaterObservation(f.id(),value);
         }
@@ -72,7 +73,7 @@ public final class MunicipalWaterService {
         boolean changed=false;
         for(var f:plan.waterFacilities())
             if(threatened.size()>512||MunicipalWaterFixtures.cells(f).stream().anyMatch(c->positions.contains(c.position())))
-                changed|=state.forgetWaterObservation(f.id());
+                {changed|=state.forgetWaterObservation(f.id());if(state.conduitNetwork!=null)changed|=state.conduitNetwork.forgetTanks(f.id());}
         if(changed)SocietyServices.changed(level.getServer());
     }
     public static Reading reading(MinecraftServer server,String facility){
@@ -91,10 +92,11 @@ public final class MunicipalWaterService {
         var group=plan.powerFacilities(facility.site()).stream().filter(InfrastructurePlan.Facility::municipalWaterPilot).toList();
         var source=group.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
         if(source==null||!MunicipalPowerService.commissioned(level,state,source))return new Reading(Status.SOURCE_PENDING,-1,0,demand);
-        int capacity=state.municipalWaterObservation(source.id());
-        if(capacity<0)return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);
+        var physical=facility.municipalDistribution()?MunicipalDistributionServer.observation(level,state):null;
+        int capacity=facility.municipalDistribution()?(physical==null?-1:physical.waterCapacity(source)):state.municipalWaterObservation(source.id());
+        if(capacity<0){if(physical!=null)physical.finish();return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);}
         var requests=group.stream().filter(f->MunicipalPowerFixtures.consumer(f)
-                &&MunicipalPowerService.commissioned(level,state,f)&&state.municipalWaterObservation(f.id())==1)
+                &&MunicipalPowerService.commissioned(level,state,f)&&state.municipalWaterObservation(f.id())==1&&(!facility.municipalDistribution()||physical.connection(f.id(),com.huntersandgates.city.infrastructure.MunicipalConduitGeometry.Channel.WATER)==1))
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f)).thenComparing(InfrastructurePlan.Facility::id))
                 .map(f->new MunicipalUtilityAllocation.Request(f.id(),MunicipalWaterFixtures.demand(f))).toList();
         var allocation=facility.municipalServices()?MunicipalUtilityAllocation.allocateServices(capacity,requests):MunicipalUtilityAllocation.allocate(capacity,requests,group.stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
@@ -102,7 +104,10 @@ public final class MunicipalWaterService {
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!MunicipalPowerService.commissioned(level,state,facility)||state.municipalWaterObservation(id)<0)status=Status.CONNECTION_PENDING;
         else if(state.municipalWaterObservation(id)==0)status=Status.DISCONNECTED;
+        else if(facility.municipalDistribution()&&physical.connection(id,com.huntersandgates.city.infrastructure.MunicipalConduitGeometry.Channel.WATER)<0)status=Status.CONNECTION_PENDING;
+        else if(facility.municipalDistribution()&&physical.connection(id,com.huntersandgates.city.infrastructure.MunicipalConduitGeometry.Channel.WATER)==0)status=Status.DISCONNECTED;
         else status=allocation.served().contains(id)?Status.SUPPLIED:Status.CAPACITY_LIMIT;
+        if(physical!=null)physical.finish();
         return new Reading(status,capacity,allocation.allocated(),demand);
     }
 }

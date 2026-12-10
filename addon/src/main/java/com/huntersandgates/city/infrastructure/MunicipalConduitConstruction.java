@@ -8,9 +8,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 
-/** First-generation own-chunk kernel. Not enabled by a runtime feature hook:
- * a versioned network capability and operating source/endpoint admission must
- * be wired before this can become a generated municipal network. */
+/** First-generation own-chunk kernel for the explicit saved v12 capability.
+ * The native road hook supplies original construction authority; completed
+ * chunks never acquire new conduits on reload. */
 public final class MunicipalConduitConstruction {
     public static final int MAX_WRITES=256*4;
     public record Result(int electricityCells,int waterCells,int writes){}

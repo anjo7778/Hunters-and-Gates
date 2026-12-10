@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.country.*;
+import com.huntersandgates.citylife.*;
 import com.huntersandgates.transport.RoadNetworkPlan;
 import com.huntersandgates.transport.roads.*;
 import com.huntersandgates.worldgen.*;
@@ -23,7 +24,7 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeMunicipalConduitGameTests {
-    private record Fixture(RoadConstructionPlan roads,MunicipalConduitGeometry geometry,ChunkPos chunk){}
+    record Fixture(InfrastructurePlan infrastructure,RoadConstructionPlan roads,MunicipalConduitGeometry geometry,ChunkPos chunk,RoadNetworkPlan graph,CitySitePlan cities,CountryState countries,CityTerrainSurvey.Result terrain){}
     @GameTest(template="empty",batch="huntersgates_municipal_conduit",timeoutTicks=240)
     public static void nativeConduitsWriteOnlyOriginalOwnChunkRoadCellsAndNeverRetrofit(GameTestHelper h){
         var f=fixture();var chunk=RoadFurnitureGameTests.chunk(h.getLevel(),f.chunk());
@@ -67,6 +68,207 @@ public final class NativeMunicipalConduitGameTests {
         h.assertTrue(chunk.injected&&hash(chunk)==before,"An exception after an actual native block mutation restores every attempted conduit cell before the failed own chunk is published");
         h.succeed();
     }
+    @GameTest(template="empty",batch="huntersgates_municipal_conduit_ports",timeoutTicks=240)
+    public static void nativeFixtureConduitPortsTouchExactlyTheOriginallyAuthoredSourceAndMeterBlocks(GameTestHelper h){
+        var f=fixture();int checked=0;
+        for(var facility:f.infrastructure().facilities())if(facility.municipalServices()){
+            var branches=MunicipalFacilityConduits.create(f.infrastructure(),f.roads(),facility.id());
+            for(var branch:branches.branches()){
+                var port=branch.port();var original=ModernFacilityTemplates.block(facility,port.getX(),port.getY(),port.getZ());
+                h.assertTrue(original!=null&&(branch.channel()==MunicipalConduitGeometry.Channel.ELECTRICITY?original.is(Blocks.COPPER_BLOCK):original.is(Blocks.IRON_BLOCK)||original.is(Blocks.IRON_BARS)),
+                        "Every proposed source/meter branch actually touches its original native authored handoff block");
+                h.assertTrue(branch.cells().getFirst().equals(port.below()),"The finite branch joins that exact native hardware by a block face");checked++;
+            }
+        }
+        h.assertTrue(checked>100,"Original complete city groups expose actual additional primary facility ports and all individual source modules");h.succeed();
+    }
+    @GameTest(template="empty",batch="huntersgates_municipal_physical_generation",timeoutTicks=600)
+    public static void originalNativeRoadThenFacilityWritersKeepBothCompletePhysicalClinicAndPlantConnections(GameTestHelper h){
+        var original=fixture();var infrastructure=original.infrastructure().withMunicipalDistribution();
+        var layout=new MunicipalConduitNetworkLayout(infrastructure,original.roads(),original.graph(),original.cities());
+        var clinic=infrastructure.facilities().stream().filter(f->f.municipalDistribution()&&f.kind()==FacilityKind.HOSPITAL
+                &&layout.connectedReservation(f.id())).findFirst().orElseThrow();
+        var government=infrastructure.facility(layout.source(clinic.id()).orElseThrow()).orElseThrow();
+        var required=new TreeSet<Integer>();
+        for(var channel:MunicipalConduitGeometry.Channel.values()){
+            required.addAll(layout.connection(clinic.id(),channel));
+            int modules=channel==MunicipalConduitGeometry.Channel.ELECTRICITY?MunicipalPowerFixtures.feeds(government):MunicipalWaterFixtures.cisterns(government);
+            for(int module=0;module<modules;module++)required.addAll(layout.sourceModule(government.id(),channel,module));
+        }
+        var chunks=new TreeMap<Long,List<MunicipalConduitNetworkLayout.Fragment>>();
+        for(int index:required){var fragment=layout.fragments().get(index);chunks.computeIfAbsent(fragment.chunk(),ignored->new ArrayList<>()).add(fragment);}
+        int checked=0,power=0,water=0;
+        for(var entry:chunks.entrySet()){
+            var coordinate=new ChunkPos((int)(entry.getKey()>>32),(int)(long)entry.getKey());
+            var chunk=RoadFurnitureGameTests.chunk(h.getLevel(),coordinate);
+            // Explicit original terrain fixture supports even the native training basement.
+            for(int x=coordinate.getMinBlockX();x<=coordinate.getMaxBlockX();x++)for(int z=coordinate.getMinBlockZ();z<=coordinate.getMaxBlockZ();z++)
+                chunk.setBlockState(new BlockPos(x,0,z),Blocks.STONE.defaultBlockState(),false);
+            RoadConstruction.build(chunk,original.roads());chunk.setData(RoadConstructionServer.CHUNK_PROOF,original.roads().fingerprint());
+            MunicipalConduitConstruction.build(chunk,layout.geometry());
+            InfrastructureGeneration.build(chunk,infrastructure);
+            for(var fragment:entry.getValue()){
+                h.assertTrue(MunicipalConduitInspection.read(chunk,layout,fragment)==fragment.mask(),"Every current original native fragment independently certifies its exact authored channels");
+                var sample=fragment.cells().getFirst();var before=chunk.getBlockState(sample.position());
+                chunk.setBlockState(sample.position(),Blocks.AIR.defaultBlockState(),false);
+                h.assertTrue(MunicipalConduitInspection.read(chunk,layout,fragment)==(fragment.mask()&~MunicipalConduitNetworkLayout.bit(sample.channel())),"A genuine native conduit loss revokes only its affected channel");
+                chunk.setBlockState(sample.position(),before,false);
+                h.assertTrue(MunicipalConduitInspection.read(chunk,layout,fragment)==fragment.mask(),"Restoring the exact original block restores actual inspected continuity");
+                chunk.setData(RoadConstructionServer.CHUNK_PROOF,"foreign");chunk.setData(InfrastructureServer.CHUNK_PROOF,"foreign");
+                h.assertTrue(MunicipalConduitInspection.read(chunk,layout,fragment)==-1,"Correct material with foreign native construction ownership remains unknown");
+                chunk.setData(RoadConstructionServer.CHUNK_PROOF,original.roads().fingerprint());chunk.setData(InfrastructureServer.CHUNK_PROOF,infrastructure.fingerprint());
+            }
+            for(var fragment:entry.getValue())for(var cell:fragment.cells()){
+                if((cell.authority()&MunicipalConduitNetworkLayout.ROAD)!=0)h.assertTrue(chunk.hasData(RoadConstructionServer.CHUNK_PROOF)
+                        &&original.roads().fingerprint().equals(chunk.getData(RoadConstructionServer.CHUNK_PROOF)),"Actual original road ownership survives the native authoring sequence");
+                if((cell.authority()&MunicipalConduitNetworkLayout.FACILITY)!=0)h.assertTrue(chunk.hasData(InfrastructureServer.CHUNK_PROOF)
+                        &&infrastructure.fingerprint().equals(chunk.getData(InfrastructureServer.CHUNK_PROOF)),"Every internal source/clinic branch has its actual original facility construction proof");
+                var wanted=MunicipalConduitConstruction.block(cell.channel());
+                h.assertTrue(chunk.getBlockState(cell.position()).equals(wanted),"The exact road-then-facility production writer sequence retains the entire face-connected native network cell "+cell.position()+" expected="+wanted+" actual="+chunk.getBlockState(cell.position()));
+                checked++;if(cell.channel()==MunicipalConduitGeometry.Channel.ELECTRICITY)power++;else water++;
+            }
+        }
+        h.assertTrue(chunks.size()>2&&checked>100&&power>0&&water>0,"Both original source-module and clinic networks traverse actual native chunk seams");
+        h.succeed();
+    }
+    @GameTest(template="empty",batch="huntersgates_municipal_physical_operation",timeoutTicks=600)
+    public static void nativePhysicalClinicAvailabilityRequiresItsActualRoadAndEachOriginalPlantBranch(GameTestHelper h)throws Exception{
+        physicalOperation(h,false);h.succeed();
+    }
+    record PhysicalSnapshot(NativeSocietyCityLifeGameTests.Fixture owner,InfrastructureSavedData infrastructure,
+            RoadConstructionSavedData roads,RoadConstructionPlan roadPlan,RoadNetworkPlan graph,CitySitePlan cities,
+            CountryState countries,CityTerrainSurvey.Result terrain,Set<Long> chunks,String clinic,String government){}
+    static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop)throws Exception{return physicalOperation(h,retainForNativeStop,null);}
+    static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop,java.util.function.Consumer<PhysicalSnapshot> observer)throws Exception{return physicalOperation(h,retainForNativeStop,observer,false);}
+    static PhysicalSnapshot physicalOperation(GameTestHelper h,boolean retainForNativeStop,java.util.function.Consumer<PhysicalSnapshot> observer,boolean retainForNativePickup)throws Exception{
+        // Declared loaded operating component. Native writers independently
+        // author every sampled cell before endpoint state is installed here.
+        // This is not natural world generation or a process-restart claim.
+        var owner=new NativeSocietyCityLifeGameTests.Fixture(h,false);boolean retained=false;
+        try{
+            var base=fixture();var infrastructure=base.infrastructure().withMunicipalDistribution();
+            var layout=new MunicipalConduitNetworkLayout(infrastructure,base.roads(),base.graph(),base.cities());
+            var clinic=infrastructure.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&layout.connectedReservation(f.id())).findFirst().orElseThrow();
+            var government=infrastructure.facility(layout.source(clinic.id()).orElseThrow()).orElseThrow();
+            var checkpoint=InfrastructureSavedData.create(infrastructure);owner.active.put(owner.level,checkpoint);owner.state.bind(infrastructure.fingerprint());
+            var initialize=CityLifeState.class.getDeclaredMethod("initializeDistricts",InfrastructurePlan.class);initialize.setAccessible(true);
+            h.assertTrue(Boolean.TRUE.equals(initialize.invoke(owner.state,infrastructure)),"Only the original physical capability initializes its existing Society owner");
+            var needed=new TreeSet<Integer>();
+            for(var channel:MunicipalConduitGeometry.Channel.values()){
+                needed.addAll(layout.connection(clinic.id(),channel));
+                int modules=channel==MunicipalConduitGeometry.Channel.ELECTRICITY?MunicipalPowerFixtures.feeds(government):MunicipalWaterFixtures.cisterns(government);
+                for(int module=0;module<modules;module++)needed.addAll(layout.sourceModule(government.id(),channel,module));
+            }
+            var chunks=new TreeSet<Long>();for(int index:needed)chunks.add(layout.fragments().get(index).chunk());
+            for(var facility:List.of(government,clinic)){
+                owner.state.registerFacility(facility.id(),facility.kind().name(),facility.countryId(),facility.cityId(),facility.address());
+                for(int x=facility.footprint().minX()>>4;x<=facility.footprint().maxX()>>4;x++)for(int z=facility.footprint().minZ()>>4;z<=facility.footprint().maxZ()>>4;z++)chunks.add(MunicipalConduitNetworkLayout.chunkKey(x,z));
+            }
+            for(long key:chunks){
+                var coordinate=new ChunkPos((int)(key>>32),(int)key);var nativeChunk=RoadFurnitureGameTests.chunk(owner.level,coordinate);
+                for(int x=coordinate.getMinBlockX();x<=coordinate.getMaxBlockX();x++)for(int z=coordinate.getMinBlockZ();z<=coordinate.getMaxBlockZ();z++)nativeChunk.setBlockState(new BlockPos(x,0,z),Blocks.STONE.defaultBlockState(),false);
+                RoadConstruction.build(nativeChunk,base.roads());nativeChunk.setData(RoadConstructionServer.CHUNK_PROOF,base.roads().fingerprint());
+                MunicipalConduitConstruction.build(nativeChunk,layout.geometry());InfrastructureGeneration.build(nativeChunk,infrastructure);
+                var loaded=owner.level.getChunk(coordinate.x,coordinate.z);
+                for(var fragment:layout.chunks().getOrDefault(key,List.of()))if(needed.contains(fragment.index()))for(var cell:fragment.cells()){
+                    var actual=nativeChunk.getBlockState(cell.position());
+                    h.assertTrue(actual.equals(MunicipalConduitConstruction.block(cell.channel())),"Initial native operating cells come from the original production writer sequence");
+                    owner.level.setBlock(cell.position(),actual,2);
+                }
+                for(var facility:List.of(government,clinic)){
+                    for(var cell:MunicipalPowerFixtures.cells(facility))if(new ChunkPos(cell.position()).equals(coordinate))owner.level.setBlock(cell.position(),nativeChunk.getBlockState(cell.position()),2);
+                    for(var cell:MunicipalWaterFixtures.cells(facility))if(new ChunkPos(cell.position()).equals(coordinate))owner.level.setBlock(cell.position(),nativeChunk.getBlockState(cell.position()),2);
+                }
+                loaded.setData(RoadConstructionServer.CHUNK_PROOF,nativeChunk.getData(RoadConstructionServer.CHUNK_PROOF));
+                if(nativeChunk.hasData(InfrastructureServer.CHUNK_PROOF)){loaded.setData(InfrastructureServer.CHUNK_PROOF,nativeChunk.getData(InfrastructureServer.CHUNK_PROOF));checkpoint.markComplete(coordinate.x,coordinate.z);}
+            }
+            h.assertTrue(MunicipalDistributionServer.layoutFor(owner.level).isEmpty(),"This disposable component has no previous physical network to replace");
+            MunicipalDistributionServer.initialize(owner.level,infrastructure,base.roads(),base.graph(),base.cities());
+            try{
+                long gold=owner.state.totalGold();int loaded=owner.level.getChunkSource().getLoadedChunksCount();
+                var power=MunicipalPowerService.reading(owner.level.getServer(),clinic.id());var water=MunicipalWaterService.reading(owner.level.getServer(),clinic.id());
+                h.assertTrue(power.available()&&power.capacity()==62&&water.available()&&water.capacity()==72,"The actual original loaded plant and complete native clinic connection grant bounded physical capacity: power="+power+", water="+water);
+                for(var channel:MunicipalConduitGeometry.Channel.values()){
+                    var end=layout.geometry().corridor(clinic.id(),channel).orElseThrow().getLast();var original=owner.level.getBlockState(end);
+                    owner.level.setBlock(end,Blocks.AIR.defaultBlockState(),2);
+                    h.assertTrue(channel==MunicipalConduitGeometry.Channel.ELECTRICITY
+                                    ?!MunicipalPowerService.reading(owner.level.getServer(),clinic.id()).available()&&MunicipalWaterService.reading(owner.level.getServer(),clinic.id()).available()
+                                    :!MunicipalWaterService.reading(owner.level.getServer(),clinic.id()).available()&&MunicipalPowerService.reading(owner.level.getServer(),clinic.id()).available(),
+                            "Actual original road conduit destruction revokes only the damaged municipal service");
+                    owner.level.setBlock(end,original,2);
+                    h.assertTrue(MunicipalPowerService.reading(owner.level.getServer(),clinic.id()).available()&&MunicipalWaterService.reading(owner.level.getServer(),clinic.id()).available(),"Restoring that exact native road block restores the original service");
+                    var branches=MunicipalFacilityConduits.create(infrastructure,base.roads(),government.id()).branches().stream().filter(b->b.channel()==channel).toList();
+                    var unique=branches.getFirst().cells().stream().filter(cell->branches.stream().filter(b->b.cells().contains(cell)).count()==1).findFirst().orElseThrow();
+                    var before=owner.level.getBlockState(unique);owner.level.setBlock(unique,Blocks.AIR.defaultBlockState(),2);
+                    h.assertTrue(channel==MunicipalConduitGeometry.Channel.ELECTRICITY
+                                    ?MunicipalPowerService.reading(owner.level.getServer(),clinic.id()).capacity()==60&&MunicipalWaterService.reading(owner.level.getServer(),clinic.id()).capacity()==72
+                                    :MunicipalWaterService.reading(owner.level.getServer(),clinic.id()).capacity()==69&&MunicipalPowerService.reading(owner.level.getServer(),clinic.id()).capacity()==62,
+                            "An actual unique source branch removes exactly its original individual feeder or three-level cistern capacity");
+                    owner.level.setBlock(unique,before,2);
+                }
+                h.assertTrue(MunicipalPowerService.reading(owner.level.getServer(),clinic.id()).capacity()==62&&MunicipalWaterService.reading(owner.level.getServer(),clinic.id()).capacity()==72,"Both native source capacities recover from original blocks");
+                String bytes=CityLifeCodec.encode(owner.state);h.assertTrue(bytes.equals(CityLifeCodec.encode(CityLifeCodec.decode(bytes))),"The complete original physical owner and individually observed cisterns round-trip exactly");
+                h.assertTrue(owner.state.totalGold()==gold&&owner.level.getChunkSource().getLoadedChunksCount()==loaded,"Physical service decisions and failures neither settle money nor force any additional native chunk");
+                var savedRoads=RoadConstructionSavedData.create(base.roads());
+                for(long key:chunks){var chunk=new ChunkPos((int)(key>>32),(int)key);if(base.roads().reservesChunk(chunk.x,chunk.z))savedRoads.markComplete(chunk.x,chunk.z,base.roads());}
+                var snapshot=new PhysicalSnapshot(owner,checkpoint,savedRoads,base.roads(),base.graph(),base.cities(),base.countries(),base.terrain(),Set.copyOf(chunks),clinic.id(),government.id());
+                if(observer!=null)observer.accept(snapshot);
+                if(retainForNativeStop){
+                    owner.level.getDataStorage().set(InfrastructureSavedData.NAME,checkpoint);
+                    owner.level.getDataStorage().set(RoadConstructionSavedData.NAME,savedRoads);
+                }
+                retained=retainForNativeStop||retainForNativePickup;return snapshot;
+            }finally{if(!retained)MunicipalDistributionServer.clear(owner.level);}
+        }finally{if(!retained)owner.close();}
+    }
+    @GameTest(template="empty",batch="huntersgates_municipal_physical_item_repair",timeoutTicks=600)
+    public static void nativePhysicalConduitRepairConsumesOnlyItsOriginalNativeDrop(GameTestHelper h)throws Exception{
+        var snapshot=physicalOperation(h,false,null,true);var actor=TestHunters.unawakened(h);boolean[] closed={false};var ownForced=new HashSet<Long>();
+        Runnable cleanup=()->{if(closed[0])return;closed[0]=true;try{actor.close();}finally{for(long key:ownForced)snapshot.owner().level.setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);MunicipalDistributionServer.clear(snapshot.owner().level);snapshot.owner().close();}};
+        h.testInfo.addListener(new GameTestListener(){public void testStructureLoaded(GameTestInfo info){}public void testPassed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            public void testFailed(GameTestInfo info,GameTestRunner runner){cleanup.run();}public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){cleanup.run();}});
+        try{
+            var level=snapshot.owner().level;var layout=MunicipalDistributionServer.layoutFor(level).orElseThrow();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var pos=layout.geometry().corridor(snapshot.clinic(),MunicipalConduitGeometry.Channel.ELECTRICITY).orElseThrow().stream()
+                    .filter(p->plan.at(p.getX(),p.getY(),p.getZ()).isEmpty()&&!level.getBlockState(p.below(2)).isAir()).findFirst().orElseThrow();
+            // A declared loaded item API component, not natural player travel.
+            // Retain only its actual item chunk; never tick an item manually.
+            var itemChunk=new ChunkPos(pos);long itemKey=itemChunk.toLong();
+            if(!level.getForcedChunks().contains(itemKey)){level.setChunkForced(itemChunk.x,itemChunk.z,true);ownForced.add(itemKey);}
+            var original=level.getBlockState(pos);h.assertTrue(original.is(Blocks.COPPER_BLOCK),"The original public corridor owns one exact native copper conduit cell");
+            actor.observeNativePresences();actor.player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);actor.player.setPos(pos.getX()+.5,pos.getY()+2,pos.getZ()+.5);
+            actor.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_PICKAXE));
+            h.assertTrue(!actor.player.isCreative()&&CityLifeService.mayUse(actor.player,pos,true),"The original native permission owner admits this public road cell for the survival actor");
+            var area=new net.minecraft.world.phys.AABB(pos).inflate(4);
+            var earlier=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area,net.minecraft.world.entity.Entity::isAlive).stream().map(net.minecraft.world.entity.Entity::getUUID).collect(java.util.stream.Collectors.toSet());
+            boolean destroyed=actor.player.gameMode.destroyBlock(pos); h.assertTrue(destroyed&&level.getBlockState(pos).isAir(),"Original survival destruction removes the actual public conduit: result="+destroyed+", block="+level.getBlockState(pos)+", gameMode="+actor.player.gameMode.getGameModeForPlayer()+", mayUse="+CityLifeService.mayUse(actor.player,pos,true)+", position="+actor.player.position()+", target="+pos);
+            var drops=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,area,item->item.isAlive()&&!earlier.contains(item.getUUID())&&item.getItem().is(Items.COPPER_BLOCK));
+            h.assertTrue(drops.size()==1&&drops.getFirst().getItem().getCount()==1,"Native loot owns exactly the original single copper item");
+            var drop=drops.getFirst();h.assertTrue(drop.hasPickUpDelay(),"The original native pickup delay remains in force");
+            h.assertTrue(!MunicipalPowerService.reading(level.getServer(),snapshot.clinic()).available()&&MunicipalWaterService.reading(level.getServer(),snapshot.clinic()).available(),"Actual native destruction removes only the affected electricity service");
+            long began=level.getGameTime();
+            h.runAfterDelay(580,()->{if(!closed[0])h.fail("Original finite item component did not finish: worldTicks="+(level.getGameTime()-began)+", dropTicks="+drop.tickCount+", delayed="+drop.hasPickUpDelay()+", alive="+drop.isAlive()+", drop="+drop.position()+", actor="+actor.player.position()+", nativeLookup="+(level.getEntity(drop.getUUID())==drop)+", frozen="+level.tickRateManager().isEntityFrozen(drop)+", entityTicking="+level.isPositionEntityTicking(drop.blockPosition())+", distanceTicking="+level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(drop.chunkPosition().toLong()));});
+            h.onEachTick(()->{
+                if(closed[0]||drop.hasPickUpDelay())return;
+                try{
+                    h.assertTrue(drop.isAlive()&&drop.tickCount>=10&&level.getGameTime()>=began+10&&drop.getItem().is(Items.COPPER_BLOCK)&&drop.getItem().getCount()==1,
+                            "Ordinary native entity ticks expire the original pickup delay without changing its clock, physics or stack");
+                    // A pickup/placement API component, not a traveled player journey.
+                    drop.playerTouch(actor.player);int copper=0,slot=-1;
+                    for(int i=0;i<actor.player.getInventory().items.size();i++)if(actor.player.getInventory().items.get(i).is(Items.COPPER_BLOCK)){copper+=actor.player.getInventory().items.get(i).getCount();slot=i;}
+                    h.assertTrue(copper==1&&(drop.isRemoved()||drop.getItem().isEmpty())&&slot>=0&&slot<9,"One actual native pickup transfers the original drop without copying it");
+                    actor.player.getInventory().selected=slot;var face=java.util.Arrays.stream(Direction.values()).filter(d->!level.getBlockState(pos.relative(d)).isAir()).findFirst().orElseThrow();var neighbor=pos.relative(face);
+                    var hit=new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(neighbor),face.getOpposite(),neighbor,false);
+                    actor.player.gameMode.useItemOn(actor.player,level,actor.player.getMainHandItem(),net.minecraft.world.InteractionHand.MAIN_HAND,hit);
+                    int remaining=0;for(var stack:actor.player.getInventory().items)if(stack.is(Items.COPPER_BLOCK))remaining+=stack.getCount();
+                    h.assertTrue(level.getBlockState(pos).equals(original)&&remaining==0&&(drop.isRemoved()||drop.getItem().isEmpty()),"Original native item use consumes precisely the recovered copper item to restore its original conduit cell");
+                    h.assertTrue(MunicipalPowerService.reading(level.getServer(),snapshot.clinic()).available()&&MunicipalWaterService.reading(level.getServer(),snapshot.clinic()).available(),"Actual finite-item repair restores the original physical supply");
+                    cleanup.run();h.succeed();
+                }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+            });
+        }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+    }
     private static final class FaultChunk extends ProtoChunk{
         BlockPos fail;boolean injected;
         FaultChunk(ChunkPos pos,net.minecraft.server.level.ServerLevel level){super(pos,UpgradeData.EMPTY,level,level.registryAccess().registryOrThrow(Registries.BIOME),null);}
@@ -76,7 +278,7 @@ public final class NativeMunicipalConduitGameTests {
             return previous;
         }
     }
-    private static Fixture fixture(){
+    static Fixture fixture(){
         long seed=223;var countries=new CountryState(seed,new CountryConfig(2,1024,0,1_300_000,1_300_000));
         var terrain=CityTerrainSurvey.survey(seed,countries.countries(),(x,z)->new CityTerrainSurvey.Heights(72,72));
         var cities=CitySitePlan.of(seed,terrain.countries());var graph=RoadNetworkPlan.create(seed,terrain.countries(),cities,terrain);
@@ -85,7 +287,7 @@ public final class NativeMunicipalConduitGameTests {
         var roads=RoadConstructionPlan.create(graph,cities,terrain,access,List.of(),(x,z)->new CityTerrainSurvey.Heights(72,72));
         var routes=MunicipalDistributionRoutes.create(infrastructure,roads,graph,cities);var geometry=new MunicipalConduitGeometry(routes,roads);
         var start=geometry.corridor(routes.routes().getFirst().destination(),MunicipalConduitGeometry.Channel.ELECTRICITY).orElseThrow().getFirst();
-        return new Fixture(roads,geometry,new ChunkPos(start));
+        return new Fixture(infrastructure,roads,geometry,new ChunkPos(start),graph,cities,countries,terrain);
     }
     private static void refuse(GameTestHelper h,Runnable action){boolean denied=false;try{action.run();}catch(IllegalStateException expected){denied=true;}h.assertTrue(denied,"The native unsafe construction must fail explicitly");}
     private static long hash(ProtoChunk chunk){

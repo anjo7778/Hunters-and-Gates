@@ -30,6 +30,7 @@ public final class CityReconstruction {
     public static void observe(ServerLevel level,List<BlockPos> threatened){
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(state==null||plan==null)return;
+        MunicipalDistributionServer.invalidateThreatened(level,state,threatened);
         MunicipalPowerService.invalidateThreatened(level,state,plan,threatened);
         MunicipalWaterService.invalidateThreatened(level,state,plan,threatened);
         if(state.repairs.size()>=256)return;

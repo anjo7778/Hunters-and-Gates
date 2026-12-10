@@ -104,19 +104,23 @@ public final class MunicipalPowerService {
         var group=plan.powerFacilities(facility.site());
         var source=group.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElse(null);
         if(source==null||!commissioned(level,state,source))return new Reading(Status.SOURCE_PENDING,-1,0,demand);
-        int capacity=capacity(state.municipalPowerObservation(source.id()));
-        if(capacity<0)return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);
+        var physical=facility.municipalDistribution()?MunicipalDistributionServer.observation(level,state):null;
+        int capacity=facility.municipalDistribution()?(physical==null?-1:physical.powerCapacity(source,state.municipalPowerObservation(source.id()))):capacity(state.municipalPowerObservation(source.id()));
+        if(capacity<0){if(physical!=null)physical.finish();return new Reading(Status.SOURCE_UNOBSERVED,-1,0,demand);}
         var ordered=group.stream().filter(f->MunicipalPowerFixtures.consumer(f))
                 .sorted(Comparator.comparingInt((InfrastructurePlan.Facility f)->MunicipalPowerFixtures.priority(f)).thenComparing(InfrastructurePlan.Facility::id)).toList();
         var requests=ordered.stream().filter(consumer->commissioned(level,state,consumer)
-                &&state.municipalPowerObservation(consumer.id())==1)
+                &&state.municipalPowerObservation(consumer.id())==1&&(!facility.municipalDistribution()||physical.connection(consumer.id(),com.huntersandgates.city.infrastructure.MunicipalConduitGeometry.Channel.ELECTRICITY)==1))
                 .map(consumer->new MunicipalUtilityAllocation.Request(consumer.id(),MunicipalPowerFixtures.demand(consumer))).toList();
         var allocation=facility.municipalServices()?MunicipalUtilityAllocation.allocateServices(capacity,requests):MunicipalUtilityAllocation.allocate(capacity,requests,group.stream().anyMatch(InfrastructurePlan.Facility::municipalHousingPilot));
         Status status;
         if(facility.kind()==FacilityKind.GOVERNMENT)status=capacity==0?Status.SOURCE_OFFLINE:Status.SOURCE_ONLINE;
         else if(!commissioned(level,state,facility)||state.municipalPowerObservation(id)<0)status=Status.CONNECTION_PENDING;
         else if(state.municipalPowerObservation(id)==0)status=Status.DISCONNECTED;
+        else if(facility.municipalDistribution()&&physical.connection(id,com.huntersandgates.city.infrastructure.MunicipalConduitGeometry.Channel.ELECTRICITY)<0)status=Status.CONNECTION_PENDING;
+        else if(facility.municipalDistribution()&&physical.connection(id,com.huntersandgates.city.infrastructure.MunicipalConduitGeometry.Channel.ELECTRICITY)==0)status=Status.DISCONNECTED;
         else status=allocation.served().contains(id)?Status.SUPPLIED:Status.CAPACITY_LIMIT;
+        if(physical!=null)physical.finish();
         return new Reading(status,capacity,allocation.allocated(),demand);
     }
 }

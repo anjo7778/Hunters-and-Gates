@@ -9,7 +9,8 @@ import com.huntersandgates.citylife.CityLifeState.HousingReservation;
 final class MunicipalDistrict {
     static final int MAX_DISTRICTS=288;
     static final String SERVICES_POLICY="all_primary_v1";
-    final boolean services;
+    static final String DISTRIBUTION_POLICY="all_primary_road_conduits_v1";
+    final boolean services,distribution;
     final String supplier;
     final int country,city;
     DevelopmentProject development,housingDevelopment;
@@ -17,8 +18,10 @@ final class MunicipalDistrict {
     long oreMask;
 
     MunicipalDistrict(String supplier){this(supplier,false);}
-    MunicipalDistrict(String supplier,boolean services){
-        this.services=services;
+    MunicipalDistrict(String supplier,boolean services){this(supplier,services,false);}
+    MunicipalDistrict(String supplier,boolean services,boolean distribution){
+        if(distribution&&!services)throw new IllegalArgumentException("Physical distribution requires full service capability");
+        this.services=services;this.distribution=distribution;
         if(supplier==null||!supplier.matches("f/(?:[0-9]|[12][0-9]|3[01])/[0-8]/workshop/0"))
             throw new IllegalArgumentException("Invalid municipal district supplier");
         this.supplier=supplier;var parts=supplier.split("/");

@@ -511,6 +511,7 @@ sourceSets {
             java.exclude '**/NativeMunicipalDistrictGameTests.java'
             java.exclude '**/NativeMunicipalServicesGameTests.java'
             java.exclude '**/NativeMunicipalConduitGameTests.java'
+            java.exclude '**/NativeTransportMunicipalConduitGameTests.java'
             java.exclude '**/NativeSocietyPaidHunterIncomeObservation.java'
             java.exclude '**/NativeMunicipalMaterialFreightGameTests.java'
             java.exclude '**/NativeMunicipalMaterialIntakeGameTests.java'
@@ -1625,6 +1626,109 @@ tasks.register('prepareDevelopmentRestartEnvironment') {
                       argument_files_sha256: hashes([nativeVm, nativeProgram])]
         def manifest = [schema: 1, runtime_profile: gameTestProfile, runtime_mods: natives,
                         source_files: hashes(sources), compiled_files: hashes(compiled), launch: launch]
+        new File(directory, 'prepared-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+
+tasks.register('prepareMunicipalConduitRestartEnvironment') {
+    group = 'verification'
+    description = 'Prepares exact-source inputs for the municipal physical continuity dedicated native restart host; never removes a retained world.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes'),
+              tasks.named('prepareDevelopmentRestartRun')
+    doLast {
+        if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null
+                || cityProviderPreviewEnabled || cityTerrainCandidate != null || cityCivilizationEnabled || cityConstructionEnabled
+                || gameTestProfile != 'pack-cities-transport-society-legacy-city-provider-no-food-mods-no-currency-mod-preserve-baseline-no-tacz')
+            throw new GradleException('Municipal continuity restart requires the pinned legacy-provider Society, city and transport profile without preview, terrain or construction overrides.')
+        def directory = layout.buildDirectory.dir('municipal-conduit-restart').get().asFile
+        def template = new File(directory, 'template')
+        // Only the reproducible launch template is refreshed. Case directories
+        // are created by the host with new UUIDs and reused unchanged for resume.
+        delete template
+        template.mkdirs()
+        new File(template, 'eula.txt').text = 'eula=true\n'
+        new File(template, 'server.properties').text =
+                'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                'level-name=native-world\nlevel-seed=606\nlevel-type=minecraft:flat\n' +
+                'generate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\n' +
+                // Native SLR HunterEntity is a TamableAnimal. Disabling
+                // animals makes vanilla discard the original worker on tick.
+                // doMobSpawning=false in the fixture limits natural spawns.
+                'spawn-monsters=false\nspawn-animals=true\nspawn-npcs=true\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = template.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(template.toPath())) throw new GradleException('Pack override escapes restart template.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def root = projectDir.parentFile.toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String, String>()
+            inputs.findAll { it.isFile() }.each { input ->
+                def path = input.toPath().toAbsolutePath().normalize()
+                if (!path.startsWith(root)) throw new GradleException('Restart manifest input escaped repository.')
+                result[root.relativize(path).toString().replace('\\', '/')] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            result
+        }
+        def sources = new LinkedHashSet<File>()
+        sources.addAll(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                       file('../tools/run_development_restart.py'), file('../tools/verify_development_restart.py'),
+                       file('../tools/run_repair_restart.py'), file('../tools/verify_repair_restart.py'),
+                       file('../tests/test_repair_restart_evidence.py'),
+                       file('../tools/run_confirmed_cargo_restart.py'), file('../tools/verify_confirmed_cargo_restart.py'),
+                       file('../tests/test_confirmed_cargo_restart_evidence.py')])
+        def compiled = new LinkedHashSet<File>()
+        [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
+            output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
+        }
+        def natives = runtimeMods.collect { mod ->
+            def path = file(".runtime-libs/${mod.filename}")
+            if (!path.isFile()) throw new GradleException("Missing pinned restart dependency: ${mod.filename}")
+            def digest = MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString()
+            if (digest != mod.sha256) throw new GradleException("Changed pinned restart dependency: ${mod.filename}")
+            [name: mod.filename, sha256: digest]
+        }
+        // ModDev adds these at JavaExec execution time; the generated VM and
+        // program argument files alone omit the run-owned classpath/mod roots.
+        def nativeRun = tasks.named('runDevelopmentRestart').get()
+        def runClasspath = new LinkedHashSet<File>(nativeRun.classpath.files)
+        runClasspath.addAll(nativeRun.classpathProvider.files)
+        def providerArguments = nativeRun.jvmArgumentProviders.collectMany { provider -> provider.asArguments().toList() }
+        def modFolders = providerArguments.findAll { it.startsWith('-Dfml.modFolders=') }
+        if (modFolders.size() != 1 || runClasspath.isEmpty())
+            throw new GradleException('ModDev did not expose one exact native run classpath and mod-folder authority.')
+        def nativeVm = layout.buildDirectory.file('moddev/developmentRestartRunVmArgs.txt').get().asFile
+        def nativeProgram = layout.buildDirectory.file('moddev/developmentRestartRunProgramArgs.txt').get().asFile
+        def launch = [main_class: nativeRun.mainClass.get(),
+                      classpath: runClasspath.collect { it.toPath().toAbsolutePath().normalize().toString() },
+                      jvm_provider_arguments: providerArguments,
+                      mod_classes: modFolders.first().substring('-Dfml.modFolders='.length()),
+                      vm_file: nativeVm.toPath().toAbsolutePath().normalize().toString(),
+                      program_file: nativeProgram.toPath().toAbsolutePath().normalize().toString(),
+                      argument_files_sha256: [:]]
+        // This separate host supports the explicitly redirected build root.
+        // Existing restart hosts keep their original repository-only authority.
+        def compiledRoot = layout.buildDirectory.get().asFile.toPath().toAbsolutePath().normalize()
+        def compiledHashes = new TreeMap<String,String>()
+        compiled.findAll { it.isFile() }.each { input ->
+            def path = input.toPath().toAbsolutePath().normalize()
+            if (!path.startsWith(compiledRoot)) throw new GradleException('Municipal compiled output escaped its exact build root.')
+            compiledHashes[compiledRoot.relativize(path).toString().replace('\\', '/')] = MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+        }
+        launch.argument_files_sha256 = [
+                (nativeVm.toPath().toAbsolutePath().normalize().toString()): MessageDigest.getInstance('SHA-256').digest(nativeVm.bytes).encodeHex().toString(),
+                (nativeProgram.toPath().toAbsolutePath().normalize().toString()): MessageDigest.getInstance('SHA-256').digest(nativeProgram.bytes).encodeHex().toString()]
+        def manifest = [schema: 1, purpose: 'municipal_physical_continuity_restart_v1', runtime_profile: gameTestProfile, runtime_mods: natives,
+                        source_files: hashes(sources), compiled_root: compiledRoot.toString(), compiled_files: compiledHashes, launch: launch]
         new File(directory, 'prepared-source.json').text =
                 groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
     }

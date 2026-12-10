@@ -34,6 +34,18 @@ public final class MunicipalPowerFixtures {
         };
     }
     private MunicipalPowerFixtures(){}
+
+    /** Pure coordinates of the original copper handoff blocks; no registry initialization. */
+    public static List<BlockPos> connectionPorts(InfrastructurePlan.Facility f){
+        if(!f.municipalPowerPilot())return List.of();
+        var result=new ArrayList<BlockPos>();var box=f.footprint();
+        if(f.kind()==FacilityKind.GOVERNMENT){
+            for(int i=0;i<feeds(f);i++)result.add(new BlockPos(box.minX()+8+2*(f.municipalServices()?i%8:i),f.groundY()+1,
+                    box.minZ()+(f.municipalServices()?12+2*(i/8):12)+1));
+        }else if(consumer(f))result.add(new BlockPos(box.maxX()-4,f.groundY()+1,box.maxZ()-4));
+        return List.copyOf(result);
+    }
+
     public static boolean consumer(FacilityKind kind){
         return kind==FacilityKind.SUPERMARKET||kind==FacilityKind.RESTAURANT||kind==FacilityKind.SHOP;
     }

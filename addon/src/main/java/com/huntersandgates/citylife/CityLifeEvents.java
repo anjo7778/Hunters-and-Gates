@@ -86,11 +86,23 @@ public final class CityLifeEvents {
     public static void breakBlock(BlockEvent.BreakEvent event){
         if(!available()||!(event.getPlayer() instanceof ServerPlayer player))return;
         if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())||!CityLifeService.mayUse(player,event.getPos(),true))event.setCanceled(true);
+        else if(!event.isCanceled())municipalMutation(player.serverLevel(),event.getPos());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void placeBlock(BlockEvent.EntityPlaceEvent event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
         if(TrainingService.active(player)||TrainingService.blocksAt(player.serverLevel(),event.getPos())||!CityLifeService.mayUse(player,event.getPos(),true))event.setCanceled(true);
+        else if(!event.isCanceled())municipalMutation(player.serverLevel(),event.getPos());
+    }
+    /** A permitted native block event invalidates retained observations
+     * conservatively before a changed chunk can unload. A later cancellation
+     * remains unknown until actual loaded cells are inspected again. */
+    private static void municipalMutation(ServerLevel level,net.minecraft.core.BlockPos position){
+        var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
+        var affected=java.util.List.of(position);
+        MunicipalDistributionServer.invalidateThreatened(level,state,affected);
+        MunicipalPowerService.invalidateThreatened(level,state,plan,affected);
+        MunicipalWaterService.invalidateThreatened(level,state,plan,affected);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void explosion(ExplosionEvent.Detonate event){
@@ -104,6 +116,9 @@ public final class CityLifeEvents {
             var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);var property=facility==null?null:state.property(facility.id());
             return property!=null&&(property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null);
         });
+        // Physical continuity is independent of the selected reconstruction
+        // owner. Every actual affected conduit loses its retained observation.
+        MunicipalDistributionServer.invalidateThreatened(level,state,event.getAffectedBlocks());
         CityReconstruction.observe(level,DestructionCityBridge.legacyObservationCandidates(
                 level,event.getAffectedBlocks(),pos->DestructionService.excludesLegacyRepair(level,pos),CityReconstruction.MAX_OBSERVATION_POSITIONS));
     }

@@ -22,6 +22,7 @@ public final class ModernFacilityTemplates {
         var box=f.footprint();int x=worldX-box.minX(),z=worldZ-box.minZ(),w=box.width(),d=box.depth(),h=y-f.groundY();
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;
         if(f.foodDistrict())return FoodDistrictTemplate.block(f,worldX,y,worldZ);
+        var conduit=MunicipalFacilityConduits.templateChannel(f,worldX,y,worldZ);if(conduit!=null)return MunicipalConduitConstruction.block(conduit);
         var power=MunicipalPowerFixtures.block(f,x,h,z);if(power!=null)return power;
         var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
         var reservoir=MunicipalWaterReservoir.block(f,x,h,z);if(reservoir!=null)return reservoir;

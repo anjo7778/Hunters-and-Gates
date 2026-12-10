@@ -23,6 +23,18 @@ public final class MunicipalWaterFixtures {
         };
     }
     private MunicipalWaterFixtures(){}
+
+    /** Pure coordinates of the original valve handoffs; no registry initialization. */
+    public static List<BlockPos> connectionPorts(InfrastructurePlan.Facility f){
+        if(!f.municipalWaterPilot())return List.of();
+        var result=new ArrayList<BlockPos>();var box=f.footprint();
+        if(f.kind()==FacilityKind.GOVERNMENT){
+            for(int i=0;i<cisterns(f);i++)result.add(new BlockPos(box.minX()+8+2*(f.municipalServices()?i%8:i),f.groundY()+1,
+                    box.minZ()+(f.municipalServices()?22+2*(i/8):16)+1));
+        }else if(MunicipalPowerFixtures.consumer(f))result.add(new BlockPos(box.maxX()-4,f.groundY()+1,box.maxZ()-5));
+        return List.copyOf(result);
+    }
+
     public static int demand(FacilityKind kind){return switch(kind){
         case RESTAURANT->2;case SUPERMARKET,SHOP,HOUSE->1;default->0;
     };}

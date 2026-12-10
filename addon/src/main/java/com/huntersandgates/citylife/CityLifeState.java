@@ -506,6 +506,7 @@ public final class CityLifeState {
     DevelopmentProject housingDevelopment;
     HousingReservation housing;
     final Map<String,MunicipalDistrict> municipalDistricts=new LinkedHashMap<>();
+    MunicipalConduitState conduitNetwork;
     int municipalDistrictCursor;
     // The existing reconstruction entrypoints share treasury/provider ledgers.
     // Native callbacks cannot start another repair pass or sponsor commit
@@ -569,15 +570,18 @@ public final class CityLifeState {
     MunicipalDistrict district(String facility){return municipalDistricts.get(MunicipalDistrict.supplierFor(facility));}
     boolean initializeDistricts(com.huntersandgates.city.infrastructure.InfrastructurePlan plan){
         var sources=plan.repairSuppliers().stream().filter(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistrictSupplier).toList();
-        if(sources.isEmpty())return municipalDistricts.isEmpty();
+        if(sources.isEmpty())return municipalDistricts.isEmpty()&&conduitNetwork==null;
         if(!municipalDistricts.isEmpty())return municipalDistricts.keySet().equals(sources.stream().map(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::id).collect(java.util.stream.Collectors.toSet()))
-                &&sources.stream().allMatch(f->municipalDistricts.get(f.id()).services==f.municipalServices());
+                &&sources.stream().allMatch(f->municipalDistricts.get(f.id()).services==f.municipalServices()
+                        &&municipalDistricts.get(f.id()).distribution==f.municipalDistribution())
+                &&(conduitNetwork!=null)==sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistribution);
         if(!plan.fingerprint().equals(infrastructureFingerprint)||sources.size()>MunicipalDistrict.MAX_DISTRICTS
                 ||development!=null||housingDevelopment!=null||housing!=null||!municipalOreSource.isEmpty()||municipalOreMask!=0
                 ||!powerObservations.isEmpty()||!waterObservations.isEmpty())return false;
         var prepared=new LinkedHashMap<String,MunicipalDistrict>();
-        for(var source:sources)prepared.put(source.id(),new MunicipalDistrict(source.id(),source.municipalServices()));
-        municipalDistricts.putAll(prepared);changed();return true;
+        for(var source:sources)prepared.put(source.id(),new MunicipalDistrict(source.id(),source.municipalServices(),source.municipalDistribution()));
+        municipalDistricts.putAll(prepared);if(sources.stream().anyMatch(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::municipalDistribution))conduitNetwork=new MunicipalConduitState();
+        changed();return true;
     }
     HousingReservation housingFor(String facility){return housingReservations().stream().filter(h->h.facility.equals(facility)).findFirst().orElse(null);}
     HousingReservation housingFor(UUID person){return housingReservations().stream().filter(h->h.members.contains(person)).findFirst().orElse(null);}

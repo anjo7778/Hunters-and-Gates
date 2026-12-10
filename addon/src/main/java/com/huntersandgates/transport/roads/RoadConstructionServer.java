@@ -80,6 +80,7 @@ public final class RoadConstructionServer {
                 .planning(level).orElseThrow().roadSurfacePalette(level):RoadSurfacePalette.legacy();
         ACTIVE.put(level, new Active(plan, saved, diagnostics, java.util.Objects.requireNonNull(palette)));
         RoadFurnitureServer.initialize(level, plan, furniture);
+        com.huntersandgates.citylife.MunicipalDistributionServer.initialize(level,infrastructure,plan,graph,geometry);
     }
     public static Optional<RoadConstructionPlan> planFor(ServerLevel level) { return Optional.ofNullable(ACTIVE.get(level)).map(Active::plan); }
     public static Optional<RoadConstructionSavedData> checkpointFor(ServerLevel level) {
@@ -104,6 +105,7 @@ public final class RoadConstructionServer {
         var furniture = RoadFurnitureServer.planFor(region.getLevel()).orElseThrow(() -> new IllegalStateException("Physical road furniture was not initialized"));
         RoadFurnitureGeneration.build(chunk, active.plan, furniture, region.registryAccess());
         if (result.columns() > 0) chunk.setData(CHUNK_PROOF, active.plan.fingerprint());
+        com.huntersandgates.citylife.MunicipalDistributionServer.generate(region.getLevel(),chunk);
         return result;
     }
 
@@ -169,7 +171,7 @@ public final class RoadConstructionServer {
             level.getServer().execute(() -> RoadFurnitureServer.unloadedChunk(level, x, z));
         }
     }
-    public static void clear(ServerLevel level) { ACTIVE.remove(level); RoadFurnitureServer.clear(level); }
+    public static void clear(ServerLevel level) { ACTIVE.remove(level); RoadFurnitureServer.clear(level); com.huntersandgates.citylife.MunicipalDistributionServer.clear(level); }
     @SubscribeEvent public static void unloaded(LevelEvent.Unload event) { if (event.getLevel() instanceof ServerLevel level) clear(level); }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { ACTIVE.keySet().removeIf(level -> level.getServer() == event.getServer()); RoadFurnitureServer.stopped(event.getServer()); }
 }

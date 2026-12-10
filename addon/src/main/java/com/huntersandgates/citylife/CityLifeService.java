@@ -173,6 +173,7 @@ public final class CityLifeService {
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())||!state.initializeDistricts(plan)) return;
         if(now%20==0){
+            MunicipalDistributionServer.refresh(level,state);
             MunicipalPowerService.refresh(level,state,plan);
             MunicipalWaterService.refresh(level,state,plan);
             MunicipalWaterMaintenance.observe(level,state,plan,cycle);

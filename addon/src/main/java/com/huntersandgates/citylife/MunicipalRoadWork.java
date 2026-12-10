@@ -166,6 +166,14 @@ final class MunicipalRoadWork {
         if(current(level,state,job))refreshBackfill(level,state,job);
         var a=job.roadAccess;if(a.carrier==null){a.carrier=worker.id;changed(level,state);}
         if(!a.carrier.equals(worker.id)||a.uncertain)return true;
+        var toolingSource=CityRepairProcurement.supplier(level,state,job.facility);
+        if(MunicipalToolProduction.requested(level,state,job,toolingSource,worker)){
+            if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
+            if(worker.trip==null&&worker.destination.isEmpty()&&worker.location.equals(toolingSource.id())){
+                worker.routine=Routine.WORKING;MunicipalToolProduction.work(level,state,job,toolingSource,worker);
+            }else if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,toolingSource.id());}
+            return true;
+        }
         if(!a.placed&&a.tool==null&&job.repairCargo==null)return false; // Original raw production still needs its actual stock tool.
         if(MunicipalRoadCoverSupply.duty(level,state,job,worker))return true;
         if(!a.backfilled()&&a.placed){
@@ -198,6 +206,9 @@ final class MunicipalRoadWork {
     }
     static boolean navigate(ServerLevel level,CityLifeState state,RepairJob job,Civilian worker,Villager body){
         var a=job.roadAccess;if(a==null||!current(level,state,job)||!worker.id.equals(a.carrier))return false;
+        var toolingSource=CityRepairProcurement.supplier(level,state,job.facility);
+        var tooling=toolingSource==null?null:MunicipalToolProduction.approach(level,state,job,toolingSource,worker);
+        if(tooling!=null)return CityRepairCrew.navigate(level,worker,body,toolingSource,tooling);
         if(MunicipalRoadCoverSupply.atSource(level,state,job,worker,body))return true;
         if(!a.placed&&a.tool==null||a.backfilled()){
             var source=CityRepairProcurement.supplier(level,state,job.facility);

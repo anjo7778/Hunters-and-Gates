@@ -130,6 +130,7 @@ final class MunicipalRawSupply {
      * prerequisite. No recursive search, sand grant or future-job demand. */
     private static MaterialInput materialInput(InfrastructurePlan.Facility source,String product){
         if(!source.municipalMaterialProcessing()||product==null)return null;
+        if(product.equals("minecraft:iron_pickaxe"))return new MaterialInput(Items.RAW_IRON,Items.IRON_INGOT,3);
         var spec=RepairProductionPlan.Recipe.find(product).orElse(null);
         String required=spec==null?product:spec.input;int need=spec==null?1:spec.inputCount;
         return switch(required){
@@ -341,6 +342,17 @@ final class MunicipalRawSupply {
         WORK.remove(level);state.reconstructionCommit=true;
         try{return extract(level,state,source,task,body);}
         finally{state.reconstructionCommit=false;}
+    }
+    static Task toolingTask(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source){
+        var task=task(level,state,source,"minecraft:iron_pickaxe");
+        return task!=null&&task.kind()==Kind.FURNACE?task:null;
+    }
+    static boolean toolingWork(ServerLevel level,CityLifeState state,RepairJob job,InfrastructurePlan.Facility source,Civilian worker){
+        return MunicipalToolProduction.requested(level,state,job,source,worker)
+                &&work(level,state,source,worker,job.id,toolingTask(level,state,source));
+    }
+    static int toolingInputTarget(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String offered){
+        return materialInputTarget(level,state,source,"minecraft:iron_pickaxe",offered);
     }
     static void stopped(ServerLevel level){WORK.remove(level);}
 }

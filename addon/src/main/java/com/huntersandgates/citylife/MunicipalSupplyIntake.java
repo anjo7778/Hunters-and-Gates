@@ -71,6 +71,7 @@ public final class MunicipalSupplyIntake {
         }
         int target=Math.max(Math.max(Math.min(16,finished),inputTarget),CityDevelopment.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalRoadCoverSupply.intakeTarget(level,state,source,item));
+        target=Math.max(target,MunicipalToolProduction.intakeTarget(level,state,source,item));
         target=Math.max(target,MunicipalWorkshopAssets.intakeDemand(level,state,source,item));
         target=Math.max(target,MunicipalRepairProduction.developmentInputDemand(level,state,source,item));
         return target;
@@ -83,6 +84,7 @@ public final class MunicipalSupplyIntake {
         if(unit<=0&&source.municipalWorkshopAutonomy()&&MunicipalWorkshopAssets.intakeDemand(level,state,source,item)>0)
             unit=MunicipalWorkshopProduction.intakePrice(item);
         if(unit<=0&&source.municipalMaterialProcessing()&&item.equals("minecraft:quartz_block"))unit=2;
+        if(unit<=0&&MunicipalToolProduction.intakeTarget(level,state,source,item)>0)unit=switch(item){case "minecraft:iron_pickaxe"->14;case "minecraft:stick"->1;default->0;};
         return unit;
     }
     /** Same finite demand/price/reserve as voluntary terminal intake. The

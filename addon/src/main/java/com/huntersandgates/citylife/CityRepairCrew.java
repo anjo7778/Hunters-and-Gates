@@ -65,7 +65,8 @@ final class CityRepairCrew {
                 &&p!=null&&(job.roadAccess!=null&&job.roadAccess.placed||state.publicBalance(p.country)>=1)
                 &&employer(level,state,p,company)&&(job.roadAccess!=null&&job.roadAccess.placed||company.cash<CityLifeState.MAX_MONEY)&&eligible(state,worker,company)
                 &&(job.roadAccess==null||job.roadAccess.carrier==null||worker.id.equals(job.roadAccess.carrier))
-                &&(worker.trip==null||job.facility.equals(worker.destination)||job.repairCargo==null&&worker.workplace.equals(worker.destination));
+                &&(worker.trip==null||job.facility.equals(worker.destination)||worker.workplace.equals(worker.destination)
+                    &&(job.repairCargo==null||job.roadAccess!=null&&(job.roadAccess.tool==null||job.roadAccess.backfilled()||MunicipalRoadCoverSupply.active(job))));
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&(!job.supportState()||f.municipalStructuralRepairPilot())
                 &&InfrastructureServer.isReady(level,job.facility)&&MunicipalRepairSupply.required(f,point(job))
@@ -164,7 +165,7 @@ final class CityRepairCrew {
         var job=assigned(state,worker);
         if(state.reconstructionCommit)return job!=null||CityRepairProcurement.carriedJob(state,worker)!=null;
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
-        if(validJob&&job.roadAccess!=null&&(job.roadAccess.placed||job.roadAccess.tool==null&&job.repairCargo!=null||job.roadAccess.backfilled()))
+        if(validJob&&job.roadAccess!=null&&(job.roadAccess.placed||job.roadAccess.tool==null&&(job.repairCargo!=null||MunicipalToolProduction.requested(level,state,job,CityRepairProcurement.supplier(level,state,job.facility),worker))||job.roadAccess.backfilled()))
             return MunicipalRoadWork.navigate(level,state,job,worker,body);
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
         if(supply!=null){

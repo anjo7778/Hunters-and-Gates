@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -37,8 +38,20 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
                 NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+WORK_TICKS+1,
                 ()->{try{run.step();}catch(Exception failure){throw new IllegalStateException(failure);}},run::close,run::diagnostic);
     }
+    @GameTest(template="empty",batch="huntersgates_mid_work_native_tool_replacement",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+WORK_TICKS+2)
+    public static void originalEngineerReplacesAnActuallyBrokenNativeToolAndFinishesItsSameRoadJob(GameTestHelper h)throws Exception{
+        var run=new Work(h,true);
+        NativeFixtureReadiness.run(h,"complete_native_road_work_tool_replacement",
+                ()->NativeFixtureReadiness.ready(run.j.level,run.j.chunks,run.j.source.groundY()+1)
+                        &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(run.j.level.getServer())
+                        &&run.j.society.data.isWorldAgeInitialized(),
+                NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS+WORK_TICKS+1,
+                ()->{try{run.step();}catch(Exception failure){throw new IllegalStateException(failure);}},run::close,run::diagnostic);
+    }
     static final class Work implements AutoCloseable {
         final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;
+        final boolean replacementTool;final String receiptFile;final Set<UUID> toolLeases=new LinkedHashSet<>();boolean sawToolBreak,sawManufacture;
         final List<Map<String,Object>> milestones=new ArrayList<>();final ArrayDeque<Map<String,Object>> tail=new ArrayDeque<>();
         final Set<UUID> tickets=new LinkedHashSet<>();
         BlockPos target;CityLifeState.RepairJob job;NativeJourneyVillager body;
@@ -46,7 +59,22 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
         long baselinePool,baselineSettled,baselineCity,baselineInflow,baselineOutflow;
         double walked,largestStep;boolean sawCook,sawCargo,sawLease,sawDig,sawRestoration,sawClosure,passed,closed;
         MunicipalRoadTool.Lease lease;NativeSocietyPaidHunterIncomeObservation income;
-        Work(GameTestHelper h)throws Exception{this.h=h;j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,false,"road-work-scene.json",true);}
+        Work(GameTestHelper h)throws Exception{this(h,false);}
+        Work(GameTestHelper h,boolean replacementTool)throws Exception{
+            this.h=h;this.replacementTool=replacementTool;receiptFile=replacementTool?"complete-native-road-work-tool-replacement.json":"complete-native-road-work.json";
+            j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,false,replacementTool?"road-work-tool-replacement-scene.json":"road-work-scene.json",true);
+            if(replacementTool){
+                // Declared initial native fixture inputs only. Every later
+                // durability event, trip and manufacture belongs to runtime.
+                ItemStack original=null;for(int slot=0;slot<j.sourceStock.getContainerSize();slot++)if(j.sourceStock.getItem(slot).is(Items.IRON_PICKAXE)){original=j.sourceStock.getItem(slot);break;}
+                h.assertTrue(original!=null&&count(Items.IRON_PICKAXE)==1,"One original native tool starts the separate finite replacement scenario");
+                original.setDamageValue(original.getMaxDamage()-7);
+                int inputs=0;for(int slot=0;slot<j.sourceStock.getContainerSize();slot++)if(j.sourceStock.getItem(slot).isEmpty()){
+                    j.sourceStock.setItem(slot,inputs==0?new ItemStack(Items.IRON_INGOT,3):new ItemStack(Items.OAK_LOG));if(++inputs==2)break;
+                }
+                h.assertTrue(inputs==2,"Three iron ingots and one oak log are finite declared original recipe inputs, never later restocks");
+            }
+        }
         JsonObject access(){return JsonParser.parseString(CityLifeCodec.encode(j.state)).getAsJsonObject().getAsJsonArray("repairs").asList().stream()
                 .map(JsonElement::getAsJsonObject).filter(r->r.get("id").getAsString().equals(job.id().toString())).findFirst().orElseThrow().getAsJsonObject("roadAccess");}
         void admit()throws Exception{
@@ -116,8 +144,12 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
             if(actualLease.isPresent()){
                 h.assertTrue(sawCargo||a.get("placed").getAsBoolean(),"The original native raw production finishes before borrowing its only source tool");
                 if(lease==null)lease=actualLease.get();
-                h.assertTrue(lease.equals(actualLease.get())&&count(Items.IRON_PICKAXE)==0&&CityLifeService.persistedNativeView(body),"One exact actual tool and persistent original body carry the saved lease through work");sawLease=true;
+                toolLeases.add(actualLease.get().id());
+                h.assertTrue((replacementTool||lease.equals(actualLease.get()))&&count(Items.IRON_PICKAXE)==0&&CityLifeService.persistedNativeView(body),"One exact actual tool and persistent original body carry the saved lease through work");sawLease=true;
             }
+            if(replacementTool&&sawLease&&!a.has("tool")&&!a.get("placed").getAsBoolean()&&body.getMainHandItem().isEmpty()&&count(Items.IRON_PICKAXE)==0)sawToolBreak=true;
+            if(replacementTool&&sawToolBreak&&count(Items.IRON_PICKAXE)==1&&count(Items.IRON_INGOT)==0&&count(Items.OAK_LOG)==0
+                    &&count(Items.OAK_PLANKS)==2&&count(Items.STICK)==2)sawManufacture=true;
             if(a.get("harvested").getAsLong()!=0)sawDig=true;
             if(a.get("placed").getAsBoolean()){
                 h.assertTrue(sawCargo&&sawLease&&sawDig,"A paid road placement follows real replacement custody, actual tool travel and native excavation");
@@ -147,6 +179,8 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
                     "The original saved job retires only after actual backfill, tool return and a physically functioning native conduit");
             h.assertTrue(count(Items.IRON_PICKAXE)==1&&sourceToolDamage()>0,"The same finite native tool returns worn to original stock without reissue");
             h.assertTrue(CityLifeCodec.encode(j.state).equals(CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(j.state)))),"The complete saved work, country authority and material receipts round-trip exactly");
+            if(replacementTool)h.assertTrue(sawToolBreak&&sawManufacture&&toolLeases.size()==2&&count(Items.IRON_INGOT)==0&&count(Items.OAK_LOG)==0
+                    &&count(Items.OAK_PLANKS)==2&&count(Items.STICK)==2,"The actual mid-work break requires a real return, complete finite native manufacture, second exact tool lease, resumed same work and worn replacement return");
             passed=j.passed=true;capture("complete_native_road_work_and_return",true);close();h.succeed();
         }
         Object money()throws Exception{var method=j.getClass().getDeclaredMethod("moneyBoundary");method.setAccessible(true);return method.invoke(j);}
@@ -168,6 +202,7 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
                     row.put("work_current",current.invoke(null,j.level,j.state,job));row.put("body_eligible",present.invoke(null,j.level,j.state,job)==body);
                 }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
             }
+            row.put("replacement_variant",replacementTool);row.put("tool_leases",new ArrayList<>(toolLeases));row.put("saw_tool_break",sawToolBreak);row.put("saw_native_manufacture",sawManufacture);
             row.put("held",body==null?null:body.getMainHandItem().toString());row.put("walked",walked);row.put("target",target==null?null:target.toShortString());
             row.put("job",job==null?null:JsonParser.parseString(CityLifeCodec.encode(j.state)).getAsJsonObject().get("repairs"));
             row.put("treasury",j.state.publicBalance(0));row.put("company_cash",j.company.cash());row.put("company_sales",j.company.totalSales());row.put("company_wages",j.company.totalWages());row.put("worker_gold",j.worker.gold());
@@ -182,8 +217,9 @@ public final class NativeSocietyRoadWorkJourneyGameTests {
                 capture(passed?"passed_before_cleanup":"failed_before_cleanup",true);var report=new LinkedHashMap<String,Object>();
                 report.put("passed",passed);report.put("scope","Original authored seven-reservation country road scene; native finite commissioning ore/tool, actual production, original worker travel, excavation/backfill/payment/return. No natural generation, crash atomicity, deceased-worker recovery or process restart claim.");
                 report.put("infrastructure",j.plan.fingerprint());report.put("roads",j.road.fingerprint());report.put("work_tick_limit",WORK_TICKS);report.put("native_cycle_wait_limit",NativeSocietyMunicipalJourneyGameTests.NATIVE_CYCLE_TICKS);
+                report.put("replacement_variant",replacementTool);report.put("declared_replacement_inputs",replacementTool?"Original single tool with seven durability; exactly three initial iron ingots and one oak log; no later item/fund injections":"Original full-durability commissioned tool only");report.put("tool_leases",toolLeases);report.put("saw_tool_break",sawToolBreak);report.put("saw_native_manufacture",sawManufacture);
                 report.put("started",started);report.put("completed_tick",j.level.getGameTime());report.put("walked",walked);report.put("largest_ordinary_step",largestStep);report.put("tickets",tickets);report.put("milestones",milestones);report.put("tail",tail);report.put("diagnostic",diagnostic());
-                var directory=Path.of("road-custody-evidence");Files.createDirectories(directory);Files.writeString(directory.resolve("complete-native-road-work.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+                var directory=Path.of("road-custody-evidence");Files.createDirectories(directory);Files.writeString(directory.resolve(receiptFile),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception error){failure=new IllegalStateException("Native work requires its retained original evidence",error);}
             finally{if(income!=null)income.close();try{j.close();}catch(RuntimeException error){if(failure==null)failure=error;else failure.addSuppressed(error);}}
             if(failure!=null)throw failure;

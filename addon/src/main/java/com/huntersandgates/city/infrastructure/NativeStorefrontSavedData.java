@@ -48,7 +48,7 @@ public final class NativeStorefrontSavedData extends SavedData {
     public List<Entry> entries(){requireHealthy();return List.copyOf(entries.values());}
     public Entry entry(String id){requireHealthy();return entries.get(id);}
     /** Existing shop-only checkpoints remain schema 1 byte for byte. */
-    private int schema(){return entries.values().stream().anyMatch(e->e.endpoint().use()!=null)?3:
+    private int schema(){return entries.values().stream().anyMatch(e->e.endpoint().plaza()!=null)?4:entries.values().stream().anyMatch(e->e.endpoint().use()!=null)?3:
             entries.values().stream().anyMatch(e->e.endpoint().workshop()!=null)?2:1;}
     public String fingerprint(){
         requireHealthy();var s=new StringBuilder("native_storefront_manifest_v"+schema()+"\n").append(infrastructure).append('\n')
@@ -81,18 +81,20 @@ public final class NativeStorefrontSavedData extends SavedData {
         try{
             exact(tag,"schema","binding","infrastructure","fingerprint","storefronts");
             int schema=integer(tag,"schema");
-            if((schema<1||schema>3)||!tag.contains("binding",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Unsupported native storefront schema");
+            if((schema<1||schema>4)||!tag.contains("binding",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Unsupported native storefront schema");
             var binding=CityProviderBinding.load(tag.getCompound("binding"));var rows=new ArrayList<Entry>();
             for(var raw:list(tag,"storefronts",NativeStorefrontEndpoint.MAX_STOREFRONTS)){
                 var e=(CompoundTag)raw;
-                boolean qualified=e.contains("workshop"),building=e.contains("use");
+                boolean qualified=e.contains("workshop"),building=e.contains("use"),plaza=e.contains("plaza");
+                if(plaza&&(schema!=4||building||!e.contains("plaza",Tag.TAG_COMPOUND)))throw new IllegalArgumentException("Invalid versioned plaza access");
+                var checked=e.copy();checked.remove("plaza");
                 if(building){
-                    if(schema!=3||qualified||!e.contains("use",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Invalid native building use");
-                    exact(e,"provider","lot","district","chunk_x","chunk_z","hint","country","city","door","outward","facade","inside","connector","commissioner","committed","use");
+                    if(schema<3||qualified||!e.contains("use",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Invalid native building use");
+                    exact(checked,"provider","lot","district","chunk_x","chunk_z","hint","country","city","door","outward","facade","inside","connector","commissioner","committed","use");
                 }else if(qualified){
                     if(schema<2||!e.contains("workshop",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Invalid native workshop qualifier");
-                    exact(e,"provider","lot","district","chunk_x","chunk_z","hint","country","city","scale","trade","door","outward","facade","inside","connector","commissioner","committed","workshop");
-                }else exact(e,"provider","lot","district","chunk_x","chunk_z","hint","country","city","scale","trade","door","outward","facade","inside","connector","commissioner","committed");
+                    exact(checked,"provider","lot","district","chunk_x","chunk_z","hint","country","city","scale","trade","door","outward","facade","inside","connector","commissioner","committed","workshop");
+                }else exact(checked,"provider","lot","district","chunk_x","chunk_z","hint","country","city","scale","trade","door","outward","facade","inside","connector","commissioner","committed");
                 if(!e.contains("door",Tag.TAG_LONG)||!e.contains("inside",Tag.TAG_COMPOUND)||!e.contains("committed",Tag.TAG_BYTE)
                         ||e.getByte("committed")!=0&&e.getByte("committed")!=1)throw new IllegalArgumentException("Invalid native storefront receipt");
                 String actor=string(e,"commissioner",36);var id=UUID.fromString(actor);if(!id.toString().equals(actor))throw new IllegalArgumentException("Invalid storefront commissioner");
@@ -100,7 +102,7 @@ public final class NativeStorefrontSavedData extends SavedData {
                 var endpoint=new NativeStorefrontEndpoint(string(e,"provider",64),string(e,"lot",256),string(e,"district",128),integer(e,"chunk_x"),integer(e,"chunk_z"),integer(e,"hint"),
                         new SiteKey(integer(e,"country"),integer(e,"city")),building?null:new Retail(string(e,"scale",32),string(e,"trade",48)),BlockPos.of(e.getLong("door")),
                         Direction.valueOf(string(e,"outward",8)),string(e,"facade",64),column(e.getCompound("inside")),connector,
-                        qualified?workshop(e.getCompound("workshop")):null,building?use(e.getCompound("use")):null);
+                        qualified?workshop(e.getCompound("workshop")):null,building?use(e.getCompound("use")):null,plaza?plaza(e.getCompound("plaza")):null);
                 rows.add(new Entry(endpoint,id,e.getBoolean("committed")));
             }
             var result=new NativeStorefrontSavedData(binding,string(tag,"infrastructure",64),rows,null,false);
@@ -121,11 +123,27 @@ public final class NativeStorefrontSavedData extends SavedData {
             v.put("inside",column(e.inside()));var connector=new ListTag();e.connector().forEach(c->connector.add(column(c)));v.put("connector",connector);
             if(e.workshop()!=null)v.put("workshop",workshop(e.workshop()));
             if(e.use()!=null)v.put("use",use(e.use()));
+            if(e.plaza()!=null)v.put("plaza",plaza(e.plaza()));
             v.putString("commissioner",entry.commissioner().toString());v.putBoolean("committed",entry.committed());rows.add(v);
         }tag.put("storefronts",rows);return tag;
     }
     private static NativeParkingEndpoint.Column column(CompoundTag t){exact(t,"x","z","surface16","physical");return new NativeParkingEndpoint.Column(integer(t,"x"),integer(t,"z"),integer(t,"surface16"),string(t,"physical",64));}
     private static CompoundTag column(NativeParkingEndpoint.Column c){var t=new CompoundTag();t.putInt("x",c.x());t.putInt("z",c.z());t.putInt("surface16",c.surface16());t.putString("physical",c.physicalFingerprint());return t;}
+    private static NativeStorefrontEndpoint.AccessLot accessLot(CompoundTag tag){
+        exact(tag,"x","z","id");return new NativeStorefrontEndpoint.AccessLot(integer(tag,"x"),integer(tag,"z"),string(tag,"id",256));
+    }
+    private static CompoundTag accessLot(NativeStorefrontEndpoint.AccessLot value){
+        var tag=new CompoundTag();tag.putInt("x",value.x());tag.putInt("z",value.z());tag.putString("id",value.id());return tag;
+    }
+    private static NativeStorefrontEndpoint.PlazaAccess plaza(CompoundTag tag){
+        exact(tag,"version","lots","road");if(!tag.contains("road",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Missing original plaza road");
+        var lots=new ArrayList<NativeStorefrontEndpoint.AccessLot>();for(var row:list(tag,"lots",2))lots.add(accessLot((CompoundTag)row));
+        return new NativeStorefrontEndpoint.PlazaAccess(integer(tag,"version"),lots,accessLot(tag.getCompound("road")));
+    }
+    private static CompoundTag plaza(NativeStorefrontEndpoint.PlazaAccess value){
+        var tag=new CompoundTag();tag.putInt("version",value.version());var lots=new ListTag();value.lots().forEach(lot->lots.add(accessLot(lot)));
+        tag.put("lots",lots);tag.put("road",accessLot(value.road()));return tag;
+    }
     private static NativeStorefrontEndpoint.Workshop workshop(CompoundTag tag){
         exact(tag,"version","crafting","furnace","anvil");
         for(String kind:List.of("crafting","furnace","anvil"))if(!tag.contains(kind,Tag.TAG_COMPOUND))throw new IllegalArgumentException("Missing native workshop station");

@@ -51,6 +51,9 @@ public final class NativeStorefrontObservation {
         try{
             var b=bind(level,chunkX,chunkZ,kind);if(b==null)return Optional.empty();
             var chunk=loaded(level,chunkX,chunkZ);int attempts=0;
+            // A direct-road shop keeps its original observer and byte receipts.
+            // Only four known nonroad neighbors may select the distinct plaza policy.
+            boolean plaza=kind==FacilityKind.WORKSHOP&&plazaOnly(b,level);
             int minY=Math.max(level.getMinBuildHeight()+1,b.lot.streetLevel()+1),maxY=Math.min(level.getMaxBuildHeight()-6,minY+7);
             for(int y=minY;y<=maxY;y++)for(int z=chunkZ*16;z<chunkZ*16+16;z++)for(int x=chunkX*16;x<chunkX*16+16;x++){
                 var at=new BlockPos(x,y,z);var state=chunk.getBlockState(at);
@@ -59,10 +62,19 @@ public final class NativeStorefrontObservation {
                     if(outward.getAxis()!=state.getValue(DoorBlock.FACING).getAxis())continue;
                     if(++attempts>16)return Optional.empty();
                     if(!door(level,at,outward)||!roofedInside(level,at,outward))continue;
-                    var reader=new Reader(level,b,256,y);
+                    var reader=new Reader(level,b,256,y,plaza,null);
                     var start=at.relative(outward);var inside=reader.read(at.relative(outward.getOpposite()).getX(),at.relative(outward.getOpposite()).getZ());
                     var first=reader.read(start.getX(),start.getZ());
                     if(inside==null||first==null||inside.surface16()!=y*16||first.surface16()!=y*16)continue;
+                    if(plaza){
+                        var columns=plazaColumns(reader,new Point(start.getX(),start.getZ()));
+                        if(columns==null)continue;
+                        var access=plazaReceipt(reader,columns);if(access==null)continue;
+                        var endpoint=endpoint(level,b,at,outward,inside,columns,null,access);
+                        var qualifier=workshop(level,b,endpoint,null);
+                        if(qualifier!=null)return Optional.of(endpoint.withWorkshop(qualifier));
+                        continue;
+                    }
                     var from=new Point(start.getX(),start.getZ());var queue=new ArrayDeque<Point>();var parents=new LinkedHashMap<Point,Point>();var depths=new HashMap<Point,Integer>();
                     queue.add(from);depths.put(from,0);
                     while(!queue.isEmpty()){
@@ -103,7 +115,7 @@ public final class NativeStorefrontObservation {
         try{
             var b=bind(level,saved.chunkX(),saved.chunkZ(),saved.facilityKind());
             if(b==null||!door(level,saved.door(),saved.outward())||!roofedInside(level,saved.door(),saved.outward()))return false;
-            var reader=new Reader(level,b,NativeStorefrontEndpoint.MAX_CONNECTOR+1,saved.door().getY());
+            var reader=new Reader(level,b,NativeStorefrontEndpoint.MAX_CONNECTOR+1,saved.door().getY(),saved.plaza()!=null,saved.plaza());
             var inside=reader.read(saved.inside().x(),saved.inside().z());if(!saved.inside().equals(inside))return false;
             var columns=new ArrayList<NativeParkingEndpoint.Column>();
             for(var column:saved.connector()){
@@ -111,7 +123,7 @@ public final class NativeStorefrontObservation {
             }
             NativeBuildingUse use=null;
             if(saved.use()!=null){use=buildingUse(level,b,saved.door(),inside,saved.facilityKind(),saved.use());if(use==null)return false;}
-            var observed=endpoint(level,b,saved.door(),saved.outward(),inside,columns,use);
+            var observed=endpoint(level,b,saved.door(),saved.outward(),inside,columns,use,saved.plaza());
             if(saved.workshop()!=null){
                 var qualifier=workshop(level,b,observed,saved.workshop());if(qualifier==null)return false;
                 observed=observed.withWorkshop(qualifier);
@@ -139,11 +151,71 @@ public final class NativeStorefrontObservation {
     }
     private static NativeStorefrontEndpoint endpoint(ServerLevel level,Bound b,BlockPos door,Direction outward,
             NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> columns,NativeBuildingUse use){
+        return endpoint(level,b,door,outward,inside,columns,use,null);
+    }
+    private static NativeStorefrontEndpoint endpoint(ServerLevel level,Bound b,BlockPos door,Direction outward,
+            NativeParkingEndpoint.Column inside,List<NativeParkingEndpoint.Column> columns,NativeBuildingUse use,NativeStorefrontEndpoint.PlazaAccess plaza){
         var lot=b.lot;var last=columns.getLast();var road=b.provider.peekLot(level,new ChunkPos(last.x()>>4,last.z()>>4)).orElse(null);
         if(road==null||!road.road())throw new IllegalArgumentException("Storefront access does not reach native road metadata");
         if(use!=null&&(!use.nativeType().equals(lot.nativeType())||!use.interior().equals(lot.interior())))throw new IllegalArgumentException("Native building use changed its original metadata");
         return new NativeStorefrontEndpoint(NativeRoadNavigation.providerFingerprint(b.binding),lot.id(),lot.district(),
-                lot.chunk().x,lot.chunk().z,lot.streetLevel(),b.site,use==null?lot.retail().orElseThrow():null,door,outward,facade(level,door,outward),inside,columns,null,use);
+                lot.chunk().x,lot.chunk().z,lot.streetLevel(),b.site,use==null?lot.retail().orElseThrow():null,door,outward,facade(level,door,outward),inside,columns,null,use,plaza);
+    }
+    private static boolean plazaOnly(Bound b,ServerLevel level){
+        for(var d:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+            var cp=new ChunkPos(b.lot.chunk().x+d.getStepX(),b.lot.chunk().z+d.getStepZ());
+            var neighbor=b.provider.peekLot(level,cp).orElse(null);
+            if(neighbor==null||neighbor.road())return false;
+        }
+        return true;
+    }
+    private record AccessNode(Point point,int depth,int remaining){}
+    /** One unchanged 256-column search. Native road-box distance only orders
+     * hypotheses; every successful step is still read from a loaded full chunk. */
+    private static List<NativeParkingEndpoint.Column> plazaColumns(Reader reader,Point start){
+        var roads=new ArrayList<ChunkPos>();var origin=reader.b.lot.chunk();
+        for(int z=origin.z-3;z<=origin.z+3;z++)for(int x=origin.x-3;x<=origin.x+3;x++){
+            var cp=new ChunkPos(x,z);if(loaded(reader.level,x,z)==null)continue;
+            var lot=reader.lot(cp);if(lot!=null&&lot.road())roads.add(cp);
+        }
+        if(roads.isEmpty())return null;
+        java.util.function.ToIntFunction<Point> lower=p->{int best=Integer.MAX_VALUE;for(var road:roads){
+            int dx=Math.max(0,Math.max(road.getMinBlockX()-p.x(),p.x()-road.getMaxBlockX()));
+            int dz=Math.max(0,Math.max(road.getMinBlockZ()-p.z(),p.z()-road.getMaxBlockZ()));best=Math.min(best,dx+dz);
+        }return best;};
+        var queue=new PriorityQueue<AccessNode>(Comparator.comparingInt((AccessNode n)->n.depth()+n.remaining())
+                .thenComparingInt(AccessNode::remaining).thenComparingInt(n->n.point().x()).thenComparingInt(n->n.point().z()));
+        var parents=new HashMap<Point,Point>();var depths=new HashMap<Point,Integer>();var expanded=new HashSet<Point>();
+        depths.put(start,0);queue.add(new AccessNode(start,0,lower.applyAsInt(start)));
+        while(!queue.isEmpty()&&!reader.exhausted){
+            var node=queue.remove();var point=node.point();
+            if(node.depth()!=depths.get(point)||!expanded.add(point))continue;
+            var lot=reader.lot(new ChunkPos(point.x()>>4,point.z()>>4));
+            if(lot!=null&&lot.road()){
+                var columns=new ArrayList<NativeParkingEndpoint.Column>();
+                for(var cursor=point;cursor!=null;cursor=parents.get(cursor))columns.add(reader.read(cursor.x(),cursor.z()));
+                Collections.reverse(columns);return columns;
+            }
+            for(var d:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+                var next=new Point(point.x()+d.getStepX(),point.z()+d.getStepZ());int depth=node.depth()+1,remaining=lower.applyAsInt(next);
+                if(depth+remaining>=NativeStorefrontEndpoint.MAX_CONNECTOR||depth>=depths.getOrDefault(next,Integer.MAX_VALUE))continue;
+                var column=reader.read(next.x(),next.z());if(reader.exhausted)break;
+                if(column==null||Math.abs(column.surface16()-reader.read(point.x(),point.z()).surface16())>16)continue;
+                depths.put(next,depth);parents.put(next,point);queue.add(new AccessNode(next,depth,remaining));
+            }
+        }
+        return null;
+    }
+    private static NativeStorefrontEndpoint.PlazaAccess plazaReceipt(Reader reader,List<NativeParkingEndpoint.Column> columns){
+        var lots=new LinkedHashMap<ChunkPos,NativeStorefrontEndpoint.AccessLot>();var end=columns.getLast();
+        var road=reader.lot(new ChunkPos(end.x()>>4,end.z()>>4));if(road==null||!road.road())return null;
+        for(var column:columns){
+            var cp=new ChunkPos(column.x()>>4,column.z()>>4);if(cp.equals(reader.b.lot.chunk())||cp.equals(road.chunk()))continue;
+            var lot=reader.lot(cp);if(lot==null||!reader.b.provider.nativePlazaLot(lot))return null;
+            lots.putIfAbsent(cp,new NativeStorefrontEndpoint.AccessLot(cp.x,cp.z,lot.id()));
+        }
+        if(lots.isEmpty()||lots.size()>2)return null;
+        return new NativeStorefrontEndpoint.PlazaAccess(1,List.copyOf(lots.values()),new NativeStorefrontEndpoint.AccessLot(road.chunk().x,road.chunk().z,road.id()));
     }
     private static boolean door(ServerLevel level,BlockPos pos,Direction outward){
         var chunk=loaded(level,pos.getX()>>4,pos.getZ()>>4);if(chunk==null)return false;
@@ -279,17 +351,33 @@ public final class NativeStorefrontObservation {
     private static final class Reader{
         final ServerLevel level;final Bound b;final int maximum,feetY;boolean exhausted;
         final java.util.function.Predicate<BlockState> streetMaterials;
+        final boolean plaza;final NativeStorefrontEndpoint.PlazaAccess expected;
+        final Map<ChunkPos,Optional<CityGenerationProvider.Lot>> metadata=new HashMap<>();
         final Map<Point,Optional<NativeParkingEndpoint.Column>> cache=new HashMap<>();
-        Reader(ServerLevel level,Bound b,int maximum,int feetY){this.level=level;this.b=b;this.maximum=maximum;this.feetY=feetY;streetMaterials=b.provider.nativeParkingAccessMaterials(level,false);}
+        Reader(ServerLevel level,Bound b,int maximum,int feetY){this(level,b,maximum,feetY,false,null);}
+        Reader(ServerLevel level,Bound b,int maximum,int feetY,boolean plaza,NativeStorefrontEndpoint.PlazaAccess expected){
+            this.level=level;this.b=b;this.maximum=maximum;this.feetY=feetY;this.plaza=plaza;this.expected=expected;
+            streetMaterials=b.provider.nativeParkingAccessMaterials(level,false);
+        }
+        CityGenerationProvider.Lot lot(ChunkPos cp){return metadata.computeIfAbsent(cp,c->b.provider.peekLot(level,c)).orElse(null);}
+        boolean plazaLot(CityGenerationProvider.Lot lot){
+            if(!plaza||!b.provider.nativePlazaLot(lot))return false;
+            if(expected!=null&&expected.lots().stream().noneMatch(ref->ref.x()==lot.chunk().x&&ref.z()==lot.chunk().z&&ref.id().equals(lot.id())))return false;
+            // No registered building, private plot or commissioned endpoint is
+            // converted into a public connector by its paving or lot label.
+            return InfrastructureServer.planFor(level).stream().flatMap(plan->plan.facilities().stream())
+                    .noneMatch(f->f.footprint().intersects(new InfrastructurePlan.Footprint(lot.chunk().getMinBlockX(),lot.chunk().getMinBlockZ(),lot.chunk().getMaxBlockX(),lot.chunk().getMaxBlockZ()),0));
+        }
         NativeParkingEndpoint.Column read(int x,int z){
             var point=new Point(x,z);if(cache.containsKey(point))return cache.get(point).orElse(null);
             if(cache.size()>=maximum){exhausted=true;return null;}
             NativeParkingEndpoint.Column result=null;var cp=new ChunkPos(x>>4,z>>4);
             var chunk=loaded(level,cp.x,cp.z);
             if(chunk!=null&&b.country.bounds().contains(x,z)&&level.getWorldBorder().isWithinBounds(new BlockPos(x,b.lot.streetLevel(),z))
-                    &&Math.abs(cp.x-b.lot.chunk().x)+Math.abs(cp.z-b.lot.chunk().z)<=1){
-                var lot=b.provider.peekLot(level,cp).orElse(null);
-                if(lot!=null&&cp.equals(lot.chunk())&&(cp.equals(b.lot.chunk())?lot.equals(b.lot):lot.road())){
+                    &&Math.abs(cp.x-b.lot.chunk().x)+Math.abs(cp.z-b.lot.chunk().z)<=(plaza?3:1)){
+                var lot=lot(cp);
+                boolean road=lot!=null&&lot.road()&&(expected==null||expected.road().x()==cp.x&&expected.road().z()==cp.z&&expected.road().id().equals(lot.id()));
+                if(lot!=null&&cp.equals(lot.chunk())&&(cp.equals(b.lot.chunk())?lot.equals(b.lot):road||plazaLot(lot))){
                     result=pedestrianColumn(chunk,x,z,feetY,lot.id(),state->cp.equals(b.lot.chunk())||streetMaterials.test(state));
                 }
             }

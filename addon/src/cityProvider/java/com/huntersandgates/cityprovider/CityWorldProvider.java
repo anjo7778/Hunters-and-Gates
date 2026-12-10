@@ -102,6 +102,10 @@ public final class CityWorldProvider implements CityGenerationProvider {
         return lot!=null&&!lot.road()&&lot.nativeType().equals("StoreBuildingLot")
                 &&lot.schematic().isEmpty()&&lot.retail().isPresent();
     }
+    @Override public boolean nativePlazaLot(Lot lot){
+        return lot!=null&&!lot.road()&&lot.nativeType().equals("ConcreteLot")
+                &&lot.schematic().isEmpty()&&lot.retail().isEmpty()&&lot.interior().isEmpty();
+    }
     @Override public boolean nativeHomeLot(Lot lot){
         // Pinned Rural.HouseLot is one isolated generated house. Floating,
         // flooded, dune and generic apartment lots need their own admission.

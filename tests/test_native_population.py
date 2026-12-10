@@ -572,5 +572,71 @@ class FrozenInputControls(unittest.TestCase):
             self.assertNotEqual(first["addon/src/main/java/Original.java"], proof.digest(repo / "addon/src/main/java/Original.java"))
 
 
+class PlazaAccessControls(unittest.TestCase):
+    """Synthetic receipt controls only; no block, navigation or wage evidence."""
+    def fixture(self):
+        provider = "b" * 64
+        row = endpoint("WORKSHOP", (3, 0), provider)
+        row["connector"] = tag([{"x": x, "z": 8, "surface16": 1120, "physical": "e" * 64} for x in range(49, 30, -1)])
+        prefix = "huntersgates:cityworld/minecraft:overworld/9/lot/"
+        row["plaza"] = tag({"version": 1, "lots": [{"x": 2, "z": 0, "id": prefix + "2/0"}],
+                            "road": {"x": 1, "z": 0, "id": prefix + "1/0"}})
+        return row, provider
+
+    def test_exact_plaza_receipt_keeps_business_identity_and_requires_its_explicit_policy(self):
+        row, provider = self.fixture()
+        current = proof.endpoint(row, provider)
+        original = proof.endpoint(endpoint("WORKSHOP", (3, 0), provider), provider)
+        self.assertEqual(current["id"], original["id"])
+        self.assertNotEqual(current["canonical"], original["canonical"])
+        self.assertTrue(current["canonical"].startswith("native_storefront_workshop_plaza_v1\n"))
+        self.assertIn("native_plaza_access_v1\n", current["canonical"])
+        row.pop("plaza")
+        with self.assertRaises(ValueError): proof.endpoint(row, provider)
+
+    def test_unknown_untraversed_duplicate_foreign_and_overlong_access_is_rejected(self):
+        for defect in ("unknown", "version", "duplicate", "foreign", "road_is_plaza", "unused", "wrong_road", "gap", "overlong", "home"):
+            row, provider = self.fixture(); access = row["plaza"].value
+            if defect == "unknown": access["approved"] = NbtTag(1, 1)
+            elif defect == "version": access["version"] = tag(2)
+            elif defect == "duplicate": access["lots"].value.append(deepcopy(access["lots"].value[0]))
+            elif defect == "foreign": access["lots"].value[0].value["id"] = tag("foreign/lot/2/0")
+            elif defect == "road_is_plaza": access["road"] = deepcopy(access["lots"].value[0])
+            elif defect == "unused": access["lots"].value.append(tag({"x": 4, "z": 0, "id": "huntersgates:cityworld/minecraft:overworld/9/lot/4/0"}))
+            elif defect == "wrong_road": access["road"].value["x"] = tag(0)
+            elif defect == "gap": row["connector"].value.pop(4)
+            elif defect == "overlong": row["connector"] = tag([{"x": x, "z": 8, "surface16": 1120, "physical": "e" * 64} for x in range(49, 14, -1)])
+            elif defect == "home":
+                home = endpoint("HOUSE", (3, 0), provider); home["plaza"] = row["plaza"]; row = home
+            with self.subTest(defect=defect), self.assertRaises(ValueError): proof.endpoint(row, provider)
+
+    def test_native_type_scene_and_property_boundaries_are_required_in_both_processes(self):
+        raw, provider = self.fixture()
+        endpoints = {"WORKSHOP": proof.endpoint(raw, provider),
+                     "HOUSE": proof.endpoint(endpoint("HOUSE", (0, 0), provider), provider),
+                     "POLICE": proof.endpoint(endpoint("POLICE", (1, 1), provider), provider)}
+        report = {"declared_furniture": [], "chunks": [[0, 0], [1, 1], [3, 0], [2, 0], [1, 0]],
+                  "observed_native_doors": [{"kind": kind, "position": list(e["door"]), "site": "SiteKey[countryId=0, cityId=0]",
+                       "actual_home_distance_squared": sum((a-b)**2 for a, b in zip(e["door"], endpoints["HOUSE"]["door"]))} for kind, e in endpoints.items()],
+                  "observed_plaza_access": [{"chunk": list(cell), "id": identity, "type": "RoadLot" if index else "ConcreteLot",
+                       "road": bool(index), "schematic": "", "interior": "High Street" if index else "", "retail": ""}
+                       for index, (cell, identity) in enumerate(endpoints["WORKSHOP"]["plaza"]["lots"] + [endpoints["WORKSHOP"]["plaza"]["road"]])]}
+        proof.geometry(report, endpoints, False)
+        for defect in ("type", "road", "schematic", "retail", "interior", "identity", "missing", "duplicate", "unknown", "scene", "property"):
+            changed = deepcopy(report); owners = deepcopy(endpoints); row = changed["observed_plaza_access"][0]
+            if defect == "type": row["type"] = "HouseLot"
+            elif defect == "road": row["road"] = True
+            elif defect == "schematic": row["schematic"] = "private_building"
+            elif defect == "retail": row["retail"] = "CORNER_SHOP:HARDWARE"
+            elif defect == "interior": row["interior"] = "School"
+            elif defect == "identity": row["id"] = "foreign"
+            elif defect == "missing": changed.pop("observed_plaza_access")
+            elif defect == "duplicate": changed["observed_plaza_access"][1] = deepcopy(row)
+            elif defect == "unknown": row["approved"] = True
+            elif defect == "scene": changed["chunks"].remove([2, 0])
+            elif defect == "property": owners["HOUSE"]["chunk"] = (2, 0)
+            with self.subTest(defect=defect), self.assertRaises(ValueError): proof.geometry(changed, owners, False)
+
+
 if __name__ == "__main__":
     unittest.main()

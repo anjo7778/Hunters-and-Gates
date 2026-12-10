@@ -704,6 +704,13 @@ public final class NativePopulationProof {
                 doors.add(Map.of("kind",endpoint.facilityKind().name(),"position",point(endpoint.door()),"site",endpoint.site().toString(),
                         "actual_home_distance_squared",home==null?-1:home.door().distSqr(endpoint.door())));
             report.put("observed_native_doors",doors);
+            if(workshop!=null&&workshop.plaza()!=null){
+                var refs=new ArrayList<>(workshop.plaza().lots());refs.add(workshop.plaza().road());var observed=new ArrayList<Map<String,Object>>();
+                for(var ref:refs){var lot=provider.peekLot(level,new ChunkPos(ref.x(),ref.z())).orElseThrow();
+                    observed.add(Map.of("chunk",List.of(ref.x(),ref.z()),"id",lot.id(),"type",lot.nativeType(),"road",lot.road(),
+                            "schematic",lot.schematic().orElse(""),"interior",lot.interior(),"retail",lot.retail().map(r->r.scale()+":"+r.trade()).orElse("")));
+                }report.put("observed_plaza_access",observed);
+            }
             if(server!=null){report.put("city_json",CityLifeCodec.encode(city()));report.put("initial_capital",city().initialCapital());report.put("total_gold",city().totalGold());}
             if(failure!=null)report.put("failure",failure.toString());Files.writeString(directory.resolve("population-"+phase+".json"),JSON.toJson(report)+"\n");
             if(passed)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_POPULATION_PASSED phase={} checks={}",phase,checks);

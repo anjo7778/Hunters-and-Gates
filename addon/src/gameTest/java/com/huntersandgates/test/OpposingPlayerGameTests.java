@@ -112,7 +112,9 @@ public final class OpposingPlayerGameTests {
         AABB chamberVolume(){return new AABB(Vec3.atLowerCornerOf(origin.offset(-1,-1,-1)),Vec3.atLowerCornerOf(origin.offset(2,3,5)));}
         AABB chamberInterior(){return new AABB(Vec3.atLowerCornerOf(origin),Vec3.atLowerCornerOf(origin.offset(1,2,4)));}
         void prepareChamber(){
-            // Own only this 64-block shell inside the original open template.
+            // Own only this 64-block shell: 18 existing stone floor cells and
+            // 46 original air cells. The helper origin is the structure block,
+            // one below the template's NBT origin, so helper y=1 is its floor.
             // Its opaque roof also places fresh heightmap-based native Hunter
             // spawns above the chamber. No entity, policy or spawn setting changes.
             h.assertTrue(h.getLevel().getEntities((Entity)null,chamberVolume(),entity->true).isEmpty(),
@@ -120,10 +122,12 @@ public final class OpposingPlayerGameTests {
             for(int x=-1;x<=1;x++)for(int y=-1;y<=2;y++)for(int z=-1;z<=4;z++){
                 if(x==0&&y>=0&&y<=1&&z>=0&&z<=3)continue;
                 BlockPos pos=origin.offset(x,y,z);
-                h.assertTrue(h.getLevel().hasChunkAt(pos)&&h.getLevel().getBlockEntity(pos)==null
-                                &&h.getLevel().getBlockState(pos).isAir(),
-                        "The chamber owns only loaded original template air at "+pos);
-                chamber.put(pos,h.getLevel().getBlockState(pos));
+                h.assertTrue(h.getLevel().hasChunkAt(pos),"The chamber owns only loaded original template cells at "+pos);
+                var original=h.getLevel().getBlockState(pos);
+                var expected=(y==-1?Blocks.STONE:Blocks.AIR).defaultBlockState();
+                h.assertTrue(h.getLevel().getBlockEntity(pos)==null&&original.equals(expected),
+                        "The chamber preserves the exact original template state at "+pos+": expected="+expected+" actual="+original);
+                chamber.put(pos,original);
             }
             h.assertTrue(chamber.size()==64,"The original PvP chamber owns exactly 64 shell blocks");
             for(var pos:chamber.keySet())h.getLevel().setBlock(pos,Blocks.STONE.defaultBlockState(),3);

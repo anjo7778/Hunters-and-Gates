@@ -72,6 +72,7 @@
     "CityEntitySectionsAccessor",
     "CityCivilianViewPersistenceMixin",
     "CityForestryGrowthMixin",
+    "CityForestrySaplingMixin",
     "CityForestryLeavesMixin",
     "CityRoadNativeDeathMixin",
     "CityRoadNativeToolDeathMixin",

@@ -39,7 +39,7 @@ def accepted(native, lifecycle, pid):
     require(native.get('pid') == pid and native.get('status') == 'passed'
             and native.get('native_stop_returned') is True
             and native.get('natural_native_test_passed') is True, 'No actual normal native acceptance')
-    require(native.get('tick_rate') == 20 and native.get('random_tick_speed') == 3
+    require(native.get('world_seed') == 606 and native.get('tick_rate') == 20 and native.get('random_tick_speed') == 3
             and native.get('daylight_cycle') is True and native.get('weather_cycle') is True,
             'Original vanilla rates/rules changed')
     require(lifecycle.get('passed') is True and lifecycle.get('natural_growth') is True
@@ -48,7 +48,7 @@ def accepted(native, lifecycle, pid):
     require(start >= 0 and 0 <= end-start < 8000, 'Original work budget changed')
     require(lifecycle['actual_firm_with_wages_stock'] == lifecycle['baseline_firm_with_wages_stock']+1
             and lifecycle['actual_sales'] == lifecycle['baseline_sales']
-            and lifecycle['market_problem'] is None, 'Original fee/market boundary failed')
+            and lifecycle.get('market_problem') is None, 'Original fee/market boundary failed')
 
 
 def main():
@@ -111,6 +111,8 @@ def main():
     require(sha(manifest_path) == record['prepared_sha256'], 'Prepared manifest changed')
     accepted(json.loads((case/'natural-forestry-result.json').read_text()),
              json.loads((case/'road-custody-evidence/native-natural-forestry-bench.json').read_text()), child.pid)
+    record.update(source_unchanged=True, native_acceptance=True)
+    (case/'process.json').write_text(json.dumps(record, indent=2)+'\n')
     print(json.dumps({'passed': True, 'source': record['source'], 'pid': child.pid, 'native_normal_stop': True}))
 
 

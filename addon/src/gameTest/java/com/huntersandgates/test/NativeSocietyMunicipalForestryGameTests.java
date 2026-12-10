@@ -34,6 +34,27 @@ public final class NativeSocietyMunicipalForestryGameTests {
                 &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(j.level.getServer())&&j.society.data.isWorldAgeInitialized(),2400,
             ()->{try{scene.tick();}catch(Exception|Error error){scene.receipt(false,error.toString());scene.close();throw new IllegalStateException(error);}},scene::close,scene::describe);
     }
+    @GameTest(template="empty",batch="huntersgates_native_forestry_stage",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+2400)
+    public static void originalNativeSaplingStageIsNotAColdEditPermit(GameTestHelper h)throws Exception{
+        var j=new NativeSocietyMunicipalJourneyGameTests.Journey(h,false,false,"native-forestry-stage-scene.json",true,false,false,null,true);
+        final Scene scene;try{scene=new Scene(h,j);}catch(Exception|Error error){j.close();throw error;}
+        NativeFixtureReadiness.run(h,"native_forestry_stage",()->NativeFixtureReadiness.ready(j.level,j.chunks,j.source.groundY()+1)
+                &&com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(j.level.getServer())&&j.society.data.isWorldAgeInitialized(),2400,
+            ()->{try{
+                var districts=(Map<?,?>)value(j.state,"municipalDistricts");scene.forest=value(districts.get(j.source.id()),"forestry");
+                var bed=MunicipalForestryYard.bed(j.source);var seed=j.level.getBlockState(bed);
+                h.assertTrue(seed.is(Blocks.OAK_SAPLING)&&seed.getValue(SaplingBlock.STAGE)==0&&"GROWING".equals(value(scene.forest,"phase").toString()),"One original stage0 native seed is declared before publication");
+                ((SaplingBlock)Blocks.OAK_SAPLING).advanceTree(j.level,bed,seed,j.level.random);
+                h.assertTrue(j.level.getBlockState(bed).equals(seed.setValue(SaplingBlock.STAGE,1))&&"GROWING".equals(value(scene.forest,"phase").toString()),"The actual original native maturation alone retains the same seed receipt");
+                h.assertTrue(j.level.setBlock(bed,seed,3)&&"UNCERTAIN".equals(value(scene.forest,"phase").toString()),"An external same-sapling stage reset cannot reuse that consumed native-call permit");
+                ((SaplingBlock)Blocks.OAK_SAPLING).advanceTree(j.level,bed,seed,j.level.random);
+                h.assertTrue("UNCERTAIN".equals(value(scene.forest,"phase").toString())&&((Map<?,?>)value(scene.forest,"standing")).isEmpty()
+                        &&((List<?>)value(scene.forest,"pending")).isEmpty()&&((Map<?,?>)value(scene.forest,"published")).isEmpty()&&scene.count(Items.OAK_LOG)==0,
+                    "A later real maturation cannot heal cold ownership or invent tree cells/native stock");
+                scene.receiptName="native-forestry-stage-control.json";scene.receiptScope="Actual native stage0-to1 observation and external cold-stage refusal only; no elapsed growth, harvest, finance or lifecycle acceptance";
+                scene.receipt(true,"");j.passed=true;scene.close();h.succeed();
+            }catch(Exception|Error error){scene.receipt(false,error.toString());scene.close();throw new IllegalStateException(error);}},scene::close,scene::describe);
+    }
     static final class Scene implements AutoCloseable {
         final GameTestHelper h;final NativeSocietyMunicipalJourneyGameTests.Journey j;final boolean natural;
         Runnable inputFinished;String receiptName="native-forestry-component.json",receiptScope="Native growth-call/attended harvest/drop denial/actual source-stock component only; no natural elapsed-growth or downstream/restart acceptance";
@@ -91,6 +112,8 @@ public final class NativeSocietyMunicipalForestryGameTests {
                     h.assertTrue(j.level.getBlockState(bed).is(Blocks.OAK_LOG),"The original naturally elapsed grower owns the real native trunk");
                 }else{
                     h.assertTrue(j.level.getBlockState(bed).is(Blocks.OAK_SAPLING)&&j.level.getBlockState(bed.below()).is(Blocks.DIRT),"The declared original native commissioning sapling and soil physically exist");
+                    ((SaplingBlock)Blocks.OAK_SAPLING).advanceTree(j.level,bed,j.level.getBlockState(bed),j.level.random);
+                    h.assertTrue(j.level.getBlockState(bed).getValue(SaplingBlock.STAGE)==1&&"GROWING".equals(value(forest,"phase").toString()),"Only the actual original native stage0-to1 maturation retains its original seed receipt");
                     h.assertTrue(TreeGrower.OAK.growTree(j.level,j.level.getChunkSource().getGenerator(),bed,j.level.getBlockState(bed),j.level.random),"One original unmodified native feature invocation grows the declared tree; there is no feature reroll");
                 }
                 h.assertTrue("STANDING".equals(value(forest,"phase").toString())&&((Map<?,?>)value(forest,"standing")).size()>1,"Only this observed successful native call admits its real tree cells");

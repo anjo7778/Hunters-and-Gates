@@ -22,6 +22,7 @@ public final class MunicipalForestryNative {
     private record Growth(Binding binding,BlockPos bed,Map<BlockPos,BlockState> before){}
     private record Mutation(MunicipalForestryState forest,BlockPos position,BlockState before,BlockState after){}
     private static final Map<ServerLevel,Mutation> MUTATION=new WeakHashMap<>();
+    private static final Map<ServerLevel,Mutation> SAPLING_STAGE=new WeakHashMap<>();
     private record Joined(ItemEntity entity,EntityJoinLevelEvent event){}
     private record Leaf(Binding binding,BlockPos position,RepairBlock before,boolean decay,List<Joined> drops){}
     private static final Map<ServerLevel,Growth> GROWTH=new WeakHashMap<>();
@@ -57,6 +58,20 @@ public final class MunicipalForestryNative {
     }
     static void changed(ServerLevel level,CityLifeState state){state.changed();SocietyServices.changed(level.getServer());}
     private static boolean bound(ServerLevel level,Binding b){return b!=null&&bound(level,b.state,b.source,b.forest);}
+    /** Only the actual original SaplingBlock.advanceTree call may mature
+     * its own original stage0 seed. This is not a generic sapling edit permit
+     * and it does not observe/generate a tree or create another seed receipt. */
+    public static void beforeSaplingStage(ServerLevel level,BlockPos bed,BlockState sapling){
+        if(SAPLING_STAGE.containsKey(level)||!sapling.is(Blocks.OAK_SAPLING)
+                ||sapling.getValue(SaplingBlock.STAGE)!=0||!level.getBlockState(bed).equals(sapling))return;
+        var b=at(level,bed,true);
+        if(b==null||b.state.reconstructionCommit||b.forest.phase!=MunicipalForestryState.Phase.GROWING)return;
+        SAPLING_STAGE.put(level,new Mutation(b.forest,bed.immutable(),sapling,sapling.setValue(SaplingBlock.STAGE,1)));
+    }
+    public static void afterSaplingStage(ServerLevel level,BlockPos bed){
+        var stage=SAPLING_STAGE.get(level);
+        if(stage!=null&&stage.position.equals(bed))SAPLING_STAGE.remove(level,stage);
+    }
     public static void beforeGrowth(ServerLevel level,BlockPos bed,BlockState sapling){
         if(GROWTH.containsKey(level)||!sapling.is(Blocks.OAK_SAPLING)||!level.getBlockState(bed).equals(sapling))return;
         var b=at(level,bed,true);if(b==null||b.state.reconstructionCommit||b.forest.phase!=MunicipalForestryState.Phase.GROWING)return;
@@ -136,6 +151,10 @@ public final class MunicipalForestryNative {
         // Its real repair must not invalidate a separate observed tree.
         if(!f.bed.equals(position(p))&&!f.standing.containsKey(position(p))
                 &&!after.is(Blocks.OAK_LOG)&&!after.is(Blocks.OAK_LEAVES)&&!after.is(Blocks.OAK_SAPLING))return;
+        var stage=SAPLING_STAGE.get(level);
+        if(stage!=null&&stage.forest==f&&stage.position.equals(p)&&stage.before.equals(before)&&stage.after.equals(after)){
+            SAPLING_STAGE.remove(level,stage);return; // Exact native stage0->1, single use.
+        }
         var growth=GROWTH.get(level);
         if(growth!=null&&growth.binding.forest==f&&growth.before.containsKey(p))return;
         var leaf=LEAF.get(level);
@@ -146,5 +165,5 @@ public final class MunicipalForestryNative {
         }
         f.phase=MunicipalForestryState.Phase.UNCERTAIN;changed(level,state);
     }
-    static void stopped(ServerLevel level){GROWTH.remove(level);LEAF.remove(level);MUTATION.remove(level);}
+    static void stopped(ServerLevel level){GROWTH.remove(level);LEAF.remove(level);MUTATION.remove(level);SAPLING_STAGE.remove(level);}
 }

@@ -207,6 +207,8 @@ jobs:
           ./gradlew --no-daemon --no-parallel --max-workers=2 --no-build-cache -Dorg.gradle.jvmargs=-Xmx1024m -PfullPackRuntime=true -PcurrencyBackend=preserve -PcityRuntime=true -PtransportRuntime=true :prepareMunicipalConduitRestartEnvironment 2>&1 | tee ../citylife-natural-forestry-prepare.log
       - name: Observe one untouched native sapling through real bench repair
         run: python tools/run_citylife_natural_forestry_ci.py --case '${{ runner.temp }}/citylife-natural-forestry/completion-native-natural-forestry'
+      - name: Independently verify the stopped native tree barrel tool and bench
+        run: python tools/verify_native_forestry_lifecycle.py --folder '${{ runner.temp }}/citylife-natural-forestry/completion-native-natural-forestry' --output '${{ runner.temp }}/citylife-natural-forestry/lifecycle-independent.json'
       - name: Preserve natural growth successes failures and original world
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

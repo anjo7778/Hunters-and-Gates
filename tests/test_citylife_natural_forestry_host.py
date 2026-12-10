@@ -16,7 +16,7 @@ class NaturalForestryHostControls(unittest.TestCase):
     def setUp(self):
         self.native={'pid':37,'status':'passed','native_stop_returned':True,
                      'natural_native_test_passed':True,'tick_rate':20,'random_tick_speed':3,
-                     'daylight_cycle':True,'weather_cycle':True}
+                     'daylight_cycle':True,'weather_cycle':True,'world_seed':606}
         self.life={'passed':True,'natural_growth':True,'work_limit':8000,
                    'work_started':9000,'finished_tick':9703,
                    'actual_firm_with_wages_stock':5001,'baseline_firm_with_wages_stock':5000,
@@ -31,7 +31,7 @@ class NaturalForestryHostControls(unittest.TestCase):
     def test_changed_native_rules_process_and_stop_are_refused(self):
         changes={'pid':38,'status':'running','native_stop_returned':False,
                  'natural_native_test_passed':False,'tick_rate':200,'random_tick_speed':0,
-                 'daylight_cycle':False,'weather_cycle':False}
+                 'daylight_cycle':False,'weather_cycle':False,'world_seed':607}
         for key,value in changes.items():
             with self.subTest(key=key):
                 native=self.native.copy();native[key]=value
@@ -47,6 +47,10 @@ class NaturalForestryHostControls(unittest.TestCase):
                 with self.assertRaises(RuntimeError):host.accepted(self.native,life,37)
 
     def test_original_boundary_allows_reader_to_evaluate_complete_receipt(self):
+        host.accepted(self.native,self.life,37)
+
+    def test_native_gson_null_omission_is_not_a_market_error(self):
+        del self.life['market_problem']
         host.accepted(self.native,self.life,37)
 
     def test_compiled_input_and_main_authority_are_pinned(self):

@@ -130,6 +130,22 @@ public final class CityWorldProvider implements CityGenerationProvider {
         return lot!=null&&!lot.road()&&lot.nativeType().equals("StoreBuildingLot")
                 &&lot.schematic().isEmpty()&&lot.retail().isPresent();
     }
+    @Override public boolean nativePlazaLot(Lot lot){
+        return lot!=null&&!lot.road()&&lot.nativeType().equals("ConcreteLot")
+                &&lot.schematic().isEmpty()&&lot.retail().isEmpty()&&lot.interior().isEmpty();
+    }
+    @Override public Predicate<BlockState> nativePlazaAccessMaterials(ServerLevel level){
+        if(!supports(level))return state->false;
+        var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+        var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var encoded=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().getAsJsonObject();
+        var style=encoded.has("style")?Optional.of(encoded.get("style").getAsString()):Optional.<String>empty();
+        if(CityWorldGenerator.parseStyle(style)!=CityWorldGenerator.WorldStyle.MODERN)return state->false;
+        Set<Block> sidewalk=palette("palette/modern/street/sidewalk");
+        if(sidewalk.isEmpty())sidewalk=palette("palette/street/sidewalk");
+        if(sidewalk.isEmpty())sidewalk.add(Blocks.STONE_SLAB);
+        var accepted=Set.copyOf(sidewalk);return state->state!=null&&accepted.contains(state.getBlock());
+    }
     @Override public boolean nativeHomeLot(Lot lot){
         // Pinned Rural.HouseLot is one isolated generated house. Floating,
         // flooded, dune and generic apartment lots need their own admission.

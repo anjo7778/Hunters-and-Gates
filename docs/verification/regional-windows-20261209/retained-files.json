@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "purpose": "Original diagnostic evidence; incomplete regional economy acceptance",
+  "files": [
+    {
+      "path": "baseline-be9d72b-ordinary-original.tar.gz",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\baseline-be9d72b\\ordinary\\test-results",
+      "source": "be9d72b0ff7a16560690a424bc06109483f6ca8e",
+      "scope": "Original complete ordinary JUnit reports, including binary files",
+      "bytes": 154211,
+      "sha256": "32951db4a253cbef1dfa34aa3a802352262763859ad96b86be533c8d36a8a133"
+    },
+    {
+      "path": "baseline-be9d72b-ordinary-build.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\baseline-be9d72b\\ordinary\\build.log",
+      "source": "be9d72b0ff7a16560690a424bc06109483f6ca8e",
+      "scope": "Original ordinary build log",
+      "bytes": 29537,
+      "sha256": "9acea0097aacaca19d6132f84ef8ea1d4947d5224c6b5e7b3d9f57cd58b92596"
+    },
+    {
+      "path": "b69d88b-ordinary-original.tar.gz",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\b69d88b\\ordinary\\test-results",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Original complete ordinary JUnit reports, including binary files",
+      "bytes": 153381,
+      "sha256": "c1cb69ceed2ac64b604cd64fbb8ede5589772829ed41eb087b94f99991c10670"
+    },
+    {
+      "path": "b69d88b-ordinary-build.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\b69d88b\\ordinary\\build.log",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Original ordinary build log",
+      "bytes": 33725,
+      "sha256": "b95808dd284a579d7874a8795bff306c99f80e4f11d45fb95e4f3bccd5a3515c"
+    },
+    {
+      "path": "snow-stairs/native-stair-columns.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\gametest-world\\pedestrian-evidence\\native-stair-columns.json",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Actual two selected native component GameTests; no whole-economy acceptance",
+      "bytes": 649,
+      "sha256": "9123c5a8c441cbe9d4e0e5fb88e84adb5540a137d41e0a22936397a79469c0d2"
+    },
+    {
+      "path": "snow-stairs/native-stair-walk.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\gametest-world\\pedestrian-evidence\\native-stair-walk.json",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Actual two selected native component GameTests; no whole-economy acceptance",
+      "bytes": 2379,
+      "sha256": "85a6388f5efd75a80e73fe909adaed3d605cf2a14e237d4d044fe4f7a5158729"
+    },
+    {
+      "path": "snow-stairs/gametest-results.xml",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\gametest-world\\gametest-results.xml",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Original selected native GameTest XML",
+      "bytes": 396,
+      "sha256": "c1d11aa00ef0e0fd4c86da0bba2bb8a089e14d687c377b3b0050d3616d8517be"
+    },
+    {
+      "path": "population-01/population-source.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-b69-population-01\\population-source.json",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-b69-population-01\\world",
+      "bytes": 1228079,
+      "sha256": "8b2400d6a68b69972a16f21429083c8529d281b01684d113745d20a943a66752"
+    },
+    {
+      "path": "population-01/population-fresh.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-b69-population-01\\population-fresh.json",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-b69-population-01\\world",
+      "bytes": 44857,
+      "sha256": "45b4013c643fb804a5ed5000d9b2e908bd313c0a808350cdcfdee8f23b33e6d0"
+    },
+    {
+      "path": "population-01/population-fresh-stopped.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-b69-population-01\\population-fresh-stopped.json",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-b69-population-01\\world",
+      "bytes": 946,
+      "sha256": "841b64a1e1e79b8da6e73238caf5eec44ea3ab3577329075286b1e5938eb6168"
+    },
+    {
+      "path": "population-01/build.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\native-b69-snow-population.log",
+      "source": "b69d88bba3f4dd744004ffb905eacdb65796e078",
+      "scope": "Original native invocation log; Gradle success does not override failed fixture",
+      "bytes": 154584,
+      "sha256": "537610f7f6d4dd7040c8ba4da77f207aa01ff7d80de58bf88000486e69b633f3"
+    },
+    {
+      "path": "population-02/population-source.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-02\\population-source.json",
+      "source": "fe43835fca9ede222357337a34507d63d7a01d8b",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-02\\world",
+      "bytes": 1228079,
+      "sha256": "7c9f6897df1a5abaa6e4533a5864c7f3e40930bd3050c07216498daa93a2b4a3"
+    },
+    {
+      "path": "population-02/population-fresh.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-02\\population-fresh.json",
+      "source": "fe43835fca9ede222357337a34507d63d7a01d8b",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-02\\world",
+      "bytes": 39464,
+      "sha256": "75ca06db4c396e5412822aa5a742f60d03b4cc1757ad26fca9efcb54afb65063"
+    },
+    {
+      "path": "population-02/population-fresh-stopped.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-02\\population-fresh-stopped.json",
+      "source": "fe43835fca9ede222357337a34507d63d7a01d8b",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-02\\world",
+      "bytes": 946,
+      "sha256": "6e4731e81c165124174d20751b01781a70f7f31f9cc781a86380323a5dee25f8"
+    },
+    {
+      "path": "population-02/build.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\population-02-fresh.log",
+      "source": "fe43835fca9ede222357337a34507d63d7a01d8b",
+      "scope": "Original native invocation log; Gradle success does not override failed fixture",
+      "bytes": 84142,
+      "sha256": "c4e10cb982b883e96c11ce3bdf96bb9acdb4a6beab4073d9f762f2de0414cf44"
+    },
+    {
+      "path": "population-03/population-source.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-03\\population-source.json",
+      "source": "c7cca4b8ff453ced5a4270dbe8d258e97a5187fd",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-03\\world",
+      "bytes": 1228079,
+      "sha256": "c60c604abf48f6225ff5c07ea51743837653cee48364f2b22d8073df7088cdf8"
+    },
+    {
+      "path": "population-03/population-fresh.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-03\\population-fresh.json",
+      "source": "c7cca4b8ff453ced5a4270dbe8d258e97a5187fd",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-03\\world",
+      "bytes": 398307,
+      "sha256": "6face8191a5899ba31f4f59f15e6f52fcccad2b6e6caa7e75256f695e035c8c8"
+    },
+    {
+      "path": "population-03/population-fresh-stopped.json",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-03\\population-fresh-stopped.json",
+      "source": "c7cca4b8ff453ced5a4270dbe8d258e97a5187fd",
+      "scope": "Original failed native fresh result and normal stop; world retained at E:\\CodexWork\\Regional-Economy-20261209\\build\\city-population-native-windows-population-03\\world",
+      "bytes": 946,
+      "sha256": "33cd653e6fa38bd573a8117f1e2923fbc111b0288c01a64b44b5602f88d15d75"
+    },
+    {
+      "path": "population-03/build.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\population-03-fresh.log",
+      "source": "c7cca4b8ff453ced5a4270dbe8d258e97a5187fd",
+      "scope": "Original native invocation log; Gradle success does not override failed fixture",
+      "bytes": 84530,
+      "sha256": "1ed350117995d7e6583495e8eefed05ed71115223e675c9a4bf7aa2d63bea8a9"
+    },
+    {
+      "path": "python/python-baseline-be9d72b.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\python-baseline-be9d72b.log",
+      "source": "be9d72b0ff7a16560690a424bc06109483f6ca8e",
+      "scope": "Complete original Windows baseline; failed",
+      "bytes": 333448,
+      "sha256": "83ce3d1dab2c699ff616d04ffb8a9d9b86a7b4f6de70c99d84172a37ba27ac0e"
+    },
+    {
+      "path": "python/python-full-fe43835.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\python-full-fe43835.log",
+      "source": "fe43835fca9ede222357337a34507d63d7a01d8b..c7cca4b8ff453ced5a4270dbe8d258e97a5187fd",
+      "scope": "Diagnostic complete suite began at fe43835; c7 native Java comparison committed during execution, so NOT immutable single-commit acceptance",
+      "bytes": 328236,
+      "sha256": "2ee1fd0b700e727995657e7c11be739d85fff76b4205046e115b408b13a755d1"
+    },
+    {
+      "path": "python/python-exact-bytes-fixtures.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\python-exact-bytes-fixtures.log",
+      "source": "6f4e00d41674f5eda3e6e91045f326978a5afc4a",
+      "scope": "All 26 affected byte-preservation fixture tests passed",
+      "bytes": 5686,
+      "sha256": "3cc3a7d218c3e069f407c60da84bcfe4b4887a8f98f40ae385a62a163853414c"
+    },
+    {
+      "path": "python/python-city-food-portability.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\python-city-food-portability.log",
+      "source": "d36b8166e",
+      "scope": "All 18 city-food reader tests passed",
+      "bytes": 3842,
+      "sha256": "42e657898f63c39552a48ffa110cb8dfea14ce09d64319dccbda76064eb3596b"
+    },
+    {
+      "path": "python/python-focused-population-02.log",
+      "original": "E:\\CodexWork\\Regional-Economy-20261209\\python-focused-population-02.log",
+      "source": "fe43835fca9ede222357337a34507d63d7a01d8b",
+      "scope": "73 focused tests, two Windows symlink privilege errors; synthetic reader controls only",
+      "bytes": 17818,
+      "sha256": "6c3ef63e4115d8c131a20a599be18739f78b23664de6259e8afa79205b92b945"
+    }
+  ]
+}

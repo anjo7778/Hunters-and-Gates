@@ -34,6 +34,12 @@ public interface CityGenerationProvider {
     default boolean nativeParkingLot(Lot lot) { return false; }
     /** Typed, separately admitted ground-floor retail capability. */
     default boolean nativeStorefrontLot(Lot lot) { return false; }
+    /** Explicit original public-paving metadata only; every actual column and
+     * the final original road still need independent physical admission. */
+    default boolean nativePlazaLot(Lot lot){return false;}
+    /** Bound native sidewalk paving only; road markings and plaza foundations
+     * cannot substitute for the generator's pedestrian surface palette. */
+    default Predicate<BlockState> nativePlazaAccessMaterials(ServerLevel level){return state->false;}
     /** Typed native residence candidate. This metadata grants no household,
      * beds, usable doorway or property; the original owners prove those. */
     default boolean nativeHomeLot(Lot lot) { return false; }

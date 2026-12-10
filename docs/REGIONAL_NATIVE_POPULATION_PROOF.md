@@ -275,3 +275,16 @@ Successful compilation of these profiles is not an executed population
 qualification. Actual result reports, source identity and limitations must be
 retained separately. This scene also does not establish a native vehicle
 accident, police dispatch to that accident or funded towing.
+
+
+## Versioned workshop plaza access (qualification pending)
+
+The Windows seed-9 failure retained in `verification/regional-windows-20261209` found real workshop doors facing a native `ConcreteLot` plaza, with no road adjacent to those shop chunks. The direct-road observer continues to use its original algorithm and receipts whenever a cardinal neighbor is an original road or remains unknown. Only four known nonroad neighbors select the separate plaza policy for a workshop.
+
+The new receipt names one or two actually traversed native plaza lots and one actual terminal road lot. The provider capability defaults to denial. The pinned adapter admits only nonschematic, nonretail, nonroad `ConcreteLot` metadata with no interior label. Off-lot plaza columns must use the bound native sidewalk palette, retain actual dry support and head clearance, and intersect no registered facility. Arbitrary foundations, roads, private buildings and unknown metadata cannot substitute for a plaza. A bounded 7-by-7 read of already cached, loaded metadata orders road hypotheses without planning native lots or requesting terrain.
+
+The actual connector still has at most 33 contiguous columns, one step of vertical change per column, a 256-column physical read budget and at most 16 doorway attempts. It must traverse every declared plaza, no undeclared land, and end at the exact declared original road. The original 196-chunk scene cap, 96-block actual home/workplace doorway limit, furniture bounds and fixture heaps remain unchanged. A new access policy cannot move or reclassify an existing registered business. Legacy direct-road canonical forms and save schemas 1–3 remain unchanged; schema 4 is used only when the registry contains a versioned plaza receipt.
+
+Before original economic registration, a new native plaza qualification briefly places one stone head obstruction at the first actual saved plaza column. The exact same endpoint must match before placement, fail with the real obstruction, and match after the exact original air state is restored in `finally`. The native report records the actual position, block identities, before/blocked/restored outcomes, unchanged loaded/forced chunk ownership and still-empty original economic owners. The cold process must not repeat this control. This is a temporary rejection control, not terrain clearing or a constructed access route.
+
+The independent population reader reconstructs the exact saved access identities and canonical form, rejects untraversed/duplicate/foreign lots, requires matching native plaza/road observations inside the original frozen scene, and checks the obstruction witness against the first saved plaza column. Synthetic reader and save tests are controls only. Actual fresh/reopen, original identity, physical navigation and conserved wage requirements remain mandatory; this implementation paragraph does not claim those runs have passed.

@@ -264,8 +264,9 @@ public final class TournamentSuppressionGameTests {
                             && !AbilityCooldowns.isOnCooldown(actor, "huntersgates", com.huntersandgates.families.sans.SansSpatialReversal.REVERSAL),
                     "Rejected extensions and reaction inputs create no receipt, cost, movement or recovery clock");
             helper.assertTrue(!com.huntersandgates.families.sans.SansPassiveRules.awakened(actor)
-                            && TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("bone_barrage")),
-                    "New slot-free combat effects are suppressed while reviewed legacy starters retain their existing approval");
+                            && !TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("bone_barrage"))
+                            &&TournamentSuppression.allowsAbility(actor,PowerCatalog.get().abilities().get("super_strength_1")),
+                    "The low division suppresses advanced-job techniques and slot-free passives while retaining this native Fighter class starter");
             TournamentSuppression.end(actor);
             helper.assertTrue(com.huntersandgates.families.sans.SansPassiveRules.qualified(actor, 50,
                                 com.huntersandgates.policy.PowerMastery.ADVANCED)

@@ -544,7 +544,7 @@ public final class JudgmentRoomReachabilityGameTests {
             }
             h.assertTrue(handled&&HunterMana.current(p)<before,
                     "Actual native paid room technique "+id+"; "+JudgmentHallTestAccess.status(p)
-                            +"; handled="+handled+", mana="+before+"->"+HunterMana.current(p)+"; admission="+admission);castAt=p.level().getGameTime();
+                            +"; handled="+handled+", mana="+before+"->"+HunterMana.current(p)+"; admission="+admission+"; formation="+com.huntersandgates.entity.PowerFormationEntity.lastRejection(p));castAt=p.level().getGameTime();
             if(room()==3&&id.equals("shortcut")){
                 spacePaidCasts++;
                 traceSpace("paid shortcut "+spacePaidCasts+" from "+beforePosition+" to "+p.position()

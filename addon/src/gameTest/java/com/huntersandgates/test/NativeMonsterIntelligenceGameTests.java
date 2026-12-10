@@ -518,7 +518,9 @@ public final class NativeMonsterIntelligenceGameTests {
         helper.assertTrue(level.addFreshEntity(arrow), "The actual owned native projectile enters ordinary ticking");
         helper.runAfterDelay(12, () -> {
             helper.assertTrue(observer.getHealth() < healthBefore && observer.getLastHurtByMob() == shooter,
-                    "Native projectile collision actually applies the attributed hit");
+                    "Native projectile collision actually applies the attributed hit; health="+healthBefore+"->"+observer.getHealth()
+                            +", observerTicks="+observer.tickCount+", observer="+observer.position()+", arrow="+arrow.position()+", motion="+arrow.getDeltaMovement()
+                            +", arrowTicks="+arrow.tickCount+", removed="+arrow.isRemoved()+", ticking="+level.isPositionEntityTicking(observer.blockPosition()));
             helper.assertTrue(!MonsterIntelligenceRuntime.canSee(observer, shooter),
                     "The shooter's actual native invisibility remains active through impact");
             long now = level.getServer().overworld().getGameTime();
@@ -547,7 +549,8 @@ public final class NativeMonsterIntelligenceGameTests {
         observer.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
         observer.startUsingItem(InteractionHand.OFF_HAND);
         helper.runAfterDelay(6, () -> {
-            helper.assertTrue(observer.isBlocking(), "The real native equipped shield has completed its activation delay");
+            helper.assertTrue(observer.isBlocking(), "The real native equipped shield has completed its activation delay; ticks="+observer.tickCount+", using="+observer.isUsingItem()
+                            +", remaining="+observer.getUseItemRemainingTicks()+", offhand="+observer.getOffhandItem()+", ticking="+helper.getLevel().isPositionEntityTicking(observer.blockPosition()));
             helper.assertTrue(observer.invulnerableTime <= 10 && MonsterIntelligenceRuntime.canSee(observer, attacker),
                     "The actual visible shield source reaches a defender ready for a new native impact; immunity="
                             + observer.invulnerableTime + " fire=" + observer.getRemainingFireTicks()

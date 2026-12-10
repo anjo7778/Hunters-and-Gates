@@ -406,7 +406,9 @@ public final class NativeSocietyCityLifeGameTests {
             var sources=fixture.level.getEntitiesOfClass(com.huntersandgates.families.sans.SansStanceController.class,fixture.training.usableBounds().inflate(16),e->e.ownedBy(actor.player));
             boolean cooldown=net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id);
             helper.assertTrue(joined[0]==1,"The actual native cast attempts exactly one counted stance admission");
-            if(drain)helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the external spend and leaves no stance or cast cooldown");
+            if(drain)helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the external spend and leaves no stance or cast cooldown; mana="+net.solocraft.api.HunterMana.current(actor.player)
+                    +", before="+before+", sources="+sources.stream().map(e->e.getUUID()+":removed="+e.isRemoved()+":pending="+e.pendingFunding()+":active="+e.fundedActive()).toList()
+                    +", cooldown="+net.solocraft.api.AbilityCooldowns.remainingTicks(actor.player,"huntersgates",id));
             else helper.assertTrue(sources.size()==1&&cooldown&&Math.abs(net.solocraft.api.HunterMana.current(actor.player)-(before-Math.ceil(net.solocraft.api.HunterMana.maximum(actor.player)*.1)))<.001,"One funded stance pays its exact native ten-percent price before cooldown and laboratory evidence");
             TrainingService.stop(actor.player,true,"Funded laboratory integration complete");
             var report=fixture.state.reports().stream().filter(r->r.actor().equals(actor.player.getUUID())&&r.scenario()==CityLifeState.Equipment.LABORATORY).findFirst().orElseThrow();

@@ -172,12 +172,21 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             source.setPos(owner.getEyePosition());
         }
     }
+    /** The live private Job Change trial lends only its exact canonical kit.
+     * No research, class, job, claim or persistent capacity is created. The same
+     * attempt-bound query is repeated during ticks, so departure revokes it. */
+    private static int nodeCapacity(LivingEntity actor,PowerCatalog.Ability ability){
+        int earned=FormationLayout.capacity(PowerProgression.effective(actor,ability.family()).ordinal());
+        if(actor instanceof ServerPlayer player&&com.huntersandgates.families.sans.JudgmentHall.trialSkills(player).contains(ability.id()))
+            return Math.max(earned,FormationLayout.capacity(ability.requiredMastery().ordinal()));
+        return earned;
+    }
     public static boolean spawn(LivingEntity actor,String abilityId,PowerCatalog.Step step){
         if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
         REJECTIONS.remove(actor);
         var ability=PowerCombat.operationAbility(abilityId);
         if(ability==null||!PowerCombat.canUseStep(actor,abilityId,step)||PowerOperations.suppressed(actor)
-                ||!PowerEvolution.canUse(actor,ability)||!PowerProgression.owns(actor,ability.family()))return reject(actor,"ability admission");
+                ||!PowerEvolution.canUse(actor,ability)||!com.huntersandgates.classes.HunterClassAccess.permits(actor,ability.id()))return reject(actor,"ability admission");
         int requested=step.integer("node_count",1);
         boolean autonomous=step.text("behavior","").equals("absolute_judgment");
         if(autonomous&&actor instanceof net.minecraft.server.level.ServerPlayer player
@@ -187,7 +196,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                 +(int)level.getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(96),e->e.ownedBy(actor)&&e.kind()==PowerConstructEntity.BLASTER).size();
         if(autonomous&&nearby.stream().anyMatch(e->e.ownedBy(actor)&&e.isAutonomous()))return reject(actor,"autonomous stance already active");
         if(requested<1||requested>MAX_NODES||autonomous&&requested>JudgmentAllocation.MAXIMUM
-                ||!autonomous&&allocated+requested>FormationLayout.capacity(PowerProgression.effective(actor,ability.family()).ordinal())
+                ||!autonomous&&allocated+requested>nodeCapacity(actor,ability)
                 ||nearby.stream().mapToInt(e->e.isAutonomous()?JudgmentAllocation.MAXIMUM:e.nodeCount()).sum()+requested>REGION_NODE_BUDGET)return reject(actor,"node allocation: requested="+requested+", allocated="+allocated+", mastery="+PowerProgression.effective(actor,ability.family()));
         Vec3 aim=PowerTargets.aim(actor);if(aim.lengthSqr()<.5)return reject(actor,"no aim");
         var entity=new PowerFormationEntity(PowerEntities.FORMATION.get(),level);
@@ -318,7 +327,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         if(!(owner instanceof LivingEntity actor)||ability==null||!PowerCombat.eligible(actor,PowerFamily.fromId(family()).orElse(null))
                 ||lease==null||!lease.valid(actor)||!PowerCombat.canUseAbility(actor,sourceAbility())||!PowerEvolution.canUse(actor,ability)||!PowerPolicyServer.healthy(actor.getServer())
                 ||PowerOperations.suppressed(actor)||!PowerCombat.isCurrentSession(actor,session)||actor.distanceToSqr(this)>96*96
-                ||count>FormationLayout.capacity(PowerProgression.effective(actor,family()).ordinal())
+                ||count>nodeCapacity(actor,ability)
                 ||age>maximumCharge+duration+FormationLayout.offsetTicks(mode,count-1,gap)+2){discard();return;}
         if(age%4==0)targets=profiled?SansBlasterProfiles.targets(actor,isAutonomous()?Math.min(range,controls(actor).range()):range,16):PowerTargets.hostiles(actor,isAutonomous()?controls(actor).range():range,16);
         if(lastThreat!=null&&level.getEntity(lastThreat) instanceof LivingEntity threat&&NativeHunterAccess.isValidTarget(actor,threat)

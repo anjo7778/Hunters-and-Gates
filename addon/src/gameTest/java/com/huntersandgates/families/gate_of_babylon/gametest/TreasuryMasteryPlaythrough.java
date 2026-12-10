@@ -76,7 +76,9 @@ public final class TreasuryMasteryPlaythrough {
             helper.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&NativeHunterAccess.hasLearned(fixture.player,ability.name()),"Earned stage naturally teaches an available native skill: "+id);
             HunterAbilityRegistry.cast(fixture.player,ability.name());
             int cost=HunterMana.cost(fixture.player,ability.cost());
-            helper.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&HunterMana.current(fixture.player)==before-cost,"A real survival cast pays exactly one native initial cost: "+id+" outcome="+outcomes+" mana="+before+" -> "+HunterMana.current(fixture.player)+" cost="+cost+" alive="+fixture.player.isAlive()+" admitted="+PowerCombat.canUseAbility(fixture.player,id));
+            helper.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&HunterMana.current(fixture.player)==before-cost,"A real survival cast pays exactly one native initial cost: "+id+" outcome="+outcomes+" mana="+before+" -> "+HunterMana.current(fixture.player)+" cost="+cost+" alive="+fixture.player.isAlive()+" admitted="+PowerCombat.canUseAbility(fixture.player,id)+" action="+com.huntersandgates.integration.NativeActionCastGate.reason(fixture.player)
+                    +" mastery="+PowerProgression.effective(fixture.player,"spirit_arsenal")+" constructs="+PowerCombat.activeConstructs(fixture.player)
+                    +" nearbyFormations="+helper.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,fixture.player.getBoundingBox().inflate(128)).stream().map(e->e.getUUID()+":"+e.sourceAbility()+":owned="+e.ownedBy(fixture.player)).toList());
             spent+=cost;
         }
         void next(){

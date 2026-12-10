@@ -116,7 +116,7 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
     }
     @GameTest(template="empty",batch=BATCH+"_development",timeoutTicks=160)
     public static void deceasedBuilderReleasesFiniteCargoWithoutChangingConstructionEscrow(GameTestHelper h)throws Exception{
-        var fixture=create("NativeSocietyDevelopmentWriteGameTests",h);
+        var fixture=createSupportedDevelopmentDeath(h);
         var level=(ServerLevel)read(fixture,"level");var state=(CityLifeState)read(fixture,"state");var project=state.development();
         var body=(Villager)read(fixture,"body");
         var stock=(BarrelBlockEntity)read(fixture,"stock");var company=(CityLifeState.Business)read(fixture,"company");
@@ -423,6 +423,10 @@ public final class NativeSocietyWorkCargoRecoveryGameTests {
         }
     }
     private static int drops(ServerLevel level,AABB area,Item item){return level.getEntitiesOfClass(ItemEntity.class,area,e->e.getItem().is(item)).stream().mapToInt(e->e.getItem().getCount()).sum();}
+    private static AutoCloseable createSupportedDevelopmentDeath(GameTestHelper h)throws Exception{
+        var constructor=Class.forName("com.huntersandgates.test.NativeSocietyDevelopmentWriteGameTests$Fixture").getDeclaredConstructor(GameTestHelper.class,boolean.class);
+        constructor.setAccessible(true);return (AutoCloseable)constructor.newInstance(h,true);
+    }
     private static AutoCloseable create(String owner,GameTestHelper h)throws Exception{var c=Class.forName("com.huntersandgates.test."+owner+"$Fixture").getDeclaredConstructor(GameTestHelper.class);c.setAccessible(true);return (AutoCloseable)c.newInstance(h);}
     private static Object read(Object target,String name)throws Exception{var f=target.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(target);}
     private static Object call(Object target,String name)throws Exception{var m=target.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(target);}

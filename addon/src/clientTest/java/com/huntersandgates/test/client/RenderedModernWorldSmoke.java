@@ -254,6 +254,25 @@ public final class RenderedModernWorldSmoke {
         });
         capture("property_owned",true);action("close property terminal",()->click("Close"));
 
+        // The ordinary retail gate requires the actual original civic feed
+        // and cistern. Visit that saved footprint through the same bounded
+        // exploration owner; native FEATURES and normal CityLife ticks alone
+        // commission it. No utility mask, stock, employee or ready flag is set.
+        serverAction("select the original civic utility source",p->select(p,FacilityKind.GOVERNMENT));
+        serverAwait("explore the original civic utility footprint",this::explore);
+        serverAwait("observe actual civic power and water for retail",p->{
+            var civic=selected.get(FacilityKind.GOVERNMENT);var retail=selected.get(FacilityKind.SUPERMARKET);
+            if(!InfrastructureServer.isReady(p.serverLevel(),civic.id()))return false;
+            var power=com.huntersandgates.citylife.MunicipalPowerService.reading(p.server,retail.id());
+            var water=com.huntersandgates.citylife.MunicipalWaterService.reading(p.server,retail.id());
+            if(!power.available()||!water.available())return false;
+            var updated=new LinkedHashMap<String,Object>(serviceEvidence);
+            updated.put("original_retail_utilities",Map.of("civic",civic.id(),"retail",retail.id(),
+                    "power_status",power.status().name(),"power_capacity",power.capacity(),"power_allocated",power.allocated(),
+                    "water_status",water.status().name(),"water_capacity",water.capacity(),"water_allocated",water.allocated()));
+            serviceEvidence=Map.copyOf(updated);return true;
+        });
+
         openTerminal(FacilityKind.SUPERMARKET);
         action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
         serverAction("record original customer inventory and wallet",p->{walletBefore=PlayerGuildFunds.balance(p);breadBefore=p.getInventory().countItem(Items.BREAD);});

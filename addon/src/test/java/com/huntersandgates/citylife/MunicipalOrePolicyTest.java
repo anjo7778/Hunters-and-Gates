@@ -20,6 +20,18 @@ final class MunicipalOrePolicyTest {
         assertFalse(MunicipalOrePolicy.preservesReplacementWear(200,8,80,-1));
     }
 
+    @Test void originalQuarrySoilWearCannotBeHiddenByTheFinishedStoneCount(){
+        assertFalse(MunicipalOrePolicy.preservesReplacementWear(250,9,0,0),"The original eight-cell founding policy is unchanged");
+        assertTrue(MunicipalOrePolicy.preservesExcavationWear(18,14,4,0),"Four soil and ten original stone uses leave all four actual replacement uses");
+        assertFalse(MunicipalOrePolicy.preservesExcavationWear(17,14,4,0),"Soil cannot be ignored when retaining the last real replacement path");
+        assertTrue(MunicipalOrePolicy.preservesExcavationWear(14,14,4,4),"A distinct sufficient ordinary tool may retain the replacement wear");
+        assertFalse(MunicipalOrePolicy.preservesExcavationWear(14,14,4,3));
+        assertFalse(MunicipalOrePolicy.preservesExcavationWear(13,14,0,250),"A spare future path cannot lend wear to the selected current tool");
+        assertFalse(MunicipalOrePolicy.preservesExcavationWear(1000,513,0,0),"At most sixteen desired stone units each have one original32-cell face");
+        assertFalse(MunicipalOrePolicy.preservesExcavationWear(250,0,0,0));
+        assertFalse(MunicipalOrePolicy.preservesExcavationWear(250,14,129,0));
+    }
+
     @Test void everyAuthoredCellCanBeConsumedOnlyOnceAndUnknownBitsAreRejected(){
         var random=new Random(6026);
         for(int n=0;n<100;n++){

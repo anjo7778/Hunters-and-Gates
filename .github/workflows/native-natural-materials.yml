@@ -80,7 +80,7 @@ jobs:
               assert len(selected) == 1 and int(selected[0].attrib['tests']) >= 5, name
           for suite_name, required in {
               'MunicipalNaturalDepositCensusTest': {'prospectiveQuarryRetainsItsExactOriginalSoilAndResourceAuthorityAcrossRetirement', 'quarryCannotAuthorizeABroaderOrDeeperFaceOrOnlyUnrelatedSoil'},
-              'MunicipalOrePolicyTest': {'lastViableOriginalPickaxeRetainsTheEntireNaturalReplacementWear'}
+              'MunicipalOrePolicyTest': {'lastViableOriginalPickaxeRetainsTheEntireNaturalReplacementWear', 'originalQuarrySoilWearCannotBeHiddenByTheFinishedStoneCount'}
           }.items():
               selected = [s for s in suites if s.attrib['name'].endswith('.' + suite_name)]
               assert len(selected) == 1

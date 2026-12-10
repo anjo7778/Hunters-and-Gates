@@ -135,10 +135,13 @@ final class MunicipalRegionalStoneSupply {
      * Actual finished hardware or eight held cobblestones need no tool hold;
      * only the remaining native-cell shortage needs usable tool durability. */
     private static int constructionSurplus(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,BlockPos removed){
+        return constructionSurplusAfter(level,donor,stock,removed==null?java.util.Set.of():java.util.Set.of(removed));
+    }
+    private static int constructionSurplusAfter(ServerLevel level,InfrastructurePlan.Facility donor,List<ItemStack> stock,java.util.Set<BlockPos> removed){
         int cobble=MunicipalRawSupply.count(stock,Items.COBBLESTONE);
         if(MunicipalRawSupply.count(stock,Items.FURNACE)>0)return cobble;
         int harvestable=0;
-        var cells=MunicipalRegionalStoneYard.cells(donor).stream().filter(p->!p.equals(removed)&&safe(level,donor,p)).toList();
+        var cells=MunicipalRegionalStoneYard.cells(donor).stream().filter(p->!removed.contains(p)&&safe(level,donor,p)).toList();
         for(var tool:stock){
             if(!MunicipalRawSupply.ordinaryPickaxe(tool))continue;
             int usable=(int)cells.stream().filter(p->tool.isCorrectToolForDrops(level.getBlockState(p))).count();
@@ -167,20 +170,25 @@ final class MunicipalRegionalStoneSupply {
                 ||MunicipalRegionalProduction.workpoint(level,donor,Items.FURNACE)==null)return null;
         int available=constructionSurplus(level,donor,stock,null);
         if(available>=demand.count())return null;
-        var cells=cells(level,donor,Blocks.STONE);
+        // At most sixteen desired stone units: the original eight-unit
+        // recovery hold plus bounded positive progress for this current
+        // construction shortage. All original soil/resource wear is real.
+        var steps=stoneSteps(level,donor,16);if(steps.isEmpty())return null;
         int replacementWear=naturalReplacementWear(level,donor,stock,true);
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);if(!MunicipalRawSupply.ordinaryPickaxe(tool))continue;
-            int backup=0;
-            for(int other=0;other<stock.size();other++)if(other!=slot&&MunicipalRawSupply.ordinaryPickaxe(stock.get(other)))
-                backup=Math.max(backup,stock.get(other).getMaxDamage()-stock.get(other).getDamageValue());
-            if(!MunicipalOrePolicy.preservesReplacementWear(tool.getMaxDamage()-tool.getDamageValue(),1,replacementWear,backup))continue;
-            for(var cell:cells){
-                if(!tool.isCorrectToolForDrops(level.getBlockState(cell)))continue;
-                var after=new ArrayList<>(stock);after.set(slot,worn(tool,1));
-                if(MunicipalRawSupply.insert(after,new ItemStack(Items.COBBLESTONE))
-                        &&constructionSurplus(level,donor,after,cell)>available)
-                    return new Extraction(cell,slot,Blocks.STONE,Items.COBBLESTONE);
+            int remaining=tool.getMaxDamage()-tool.getDamageValue(),backup=backupWear(stock,slot);
+            var after=new ArrayList<>(stock);var removed=new java.util.HashSet<BlockPos>();int wear=0;
+            for(var step:steps){
+                if(++wear>remaining||step.block().defaultBlockState().requiresCorrectToolForDrops()
+                        &&!tool.isCorrectToolForDrops(step.block().defaultBlockState()))break;
+                after.set(slot,worn(tool,wear));removed.add(step.position());
+                if(!MunicipalRawSupply.insert(after,new ItemStack(step.drop())))break;
+                if(constructionSurplusAfter(level,donor,after,removed)>available
+                        &&MunicipalOrePolicy.preservesExcavationWear(remaining,wear,replacementWear,backup)){
+                    var first=steps.getFirst();
+                    if(safe(level,donor,first.position(),first.block()))return new Extraction(first.position(),slot,first.block(),first.drop());
+                }
             }
         }
         return null;
@@ -211,30 +219,24 @@ final class MunicipalRegionalStoneSupply {
                 ||MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,stock)!=null)return null;
         int missing=8-MunicipalRawSupply.count(stock,Items.COBBLESTONE);
         if(missing<=0||missing>8)return null;
-        var cells=cells(level,f,Blocks.STONE);
-        if(cells.size()<missing)return null;
-        // Do not let an insufficiently durable earlier slot conceal a
-        // suitable later pickaxe. Keep all unrelated or worn tools intact.
+        var steps=stoneSteps(level,f,missing);
+        if(steps.stream().filter(step->step.drop()==Items.COBBLESTONE).count()<missing)return null;
         int replacementWear=naturalReplacementWear(level,f,stock);
         for(int slot=0;slot<stock.size();slot++){
             var tool=stock.get(slot);
-            if(!MunicipalRawSupply.ordinaryPickaxe(tool)||tool.getMaxDamage()-tool.getDamageValue()<missing)continue;
-            int reserveInOtherTool=0;
-            for(int other=0;other<stock.size();other++)if(other!=slot&&MunicipalRawSupply.ordinaryPickaxe(stock.get(other)))
-                reserveInOtherTool=Math.max(reserveInOtherTool,stock.get(other).getMaxDamage()-stock.get(other).getDamageValue());
-            // Only a fully proved natural replacement path preempts current
-            // work. The same live demand then owns real ore/soil extraction,
-            // native smelting and original pickaxe recipes before work resumes.
-            if(!MunicipalOrePolicy.preservesReplacementWear(tool.getMaxDamage()-tool.getDamageValue(),missing,replacementWear,reserveInOtherTool))continue;
-            var eligible=cells.stream().filter(pos->tool.isCorrectToolForDrops(level.getBlockState(pos))).toList();
-            if(eligible.size()<missing)continue;
-            var projected=new ArrayList<>(stock);boolean fits=true;
-            for(int n=1;n<=missing;n++){
-                projected.set(slot,worn(tool,n));
-                if(!MunicipalRawSupply.insert(projected,new ItemStack(Items.COBBLESTONE))){fits=false;break;}
+            if(!MunicipalRawSupply.ordinaryPickaxe(tool)
+                    ||!MunicipalOrePolicy.preservesExcavationWear(tool.getMaxDamage()-tool.getDamageValue(),steps.size(),replacementWear,backupWear(stock,slot))
+                    ||steps.stream().anyMatch(step->step.block().defaultBlockState().requiresCorrectToolForDrops()
+                        &&!tool.isCorrectToolForDrops(step.block().defaultBlockState())))continue;
+            var projected=new ArrayList<>(stock);boolean fits=true;int wear=0;
+            for(var step:steps){
+                projected.set(slot,worn(tool,++wear));
+                if(!MunicipalRawSupply.insert(projected,new ItemStack(step.drop()))){fits=false;break;}
             }
-            if(fits&&MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,projected)!=null)
-                return new Extraction(eligible.getFirst(),slot,Blocks.STONE,Items.COBBLESTONE);
+            if(fits&&MunicipalRepairProduction.regionalHardwareFirstBatch(level,Items.FURNACE,projected)!=null){
+                var first=steps.getFirst();
+                if(safe(level,f,first.position(),first.block()))return new Extraction(first.position(),slot,first.block(),first.drop());
+            }
         }
         return null;
     }
@@ -344,6 +346,41 @@ final class MunicipalRegionalStoneSupply {
             if(MunicipalRepairProduction.regionalPickaxePath(level,projected)!=null)return steps.size();
         }
         return 0;
+    }
+
+    private static int backupWear(List<ItemStack> stock,int selected){
+        int result=0;
+        for(int n=0;n<stock.size();n++)if(n!=selected&&MunicipalRawSupply.ordinaryPickaxe(stock.get(n)))
+            result=Math.max(result,stock.get(n).getMaxDamage()-stock.get(n).getDamageValue());
+        return result;
+    }
+    /** Same existing witnessed faces, including their original overburden.
+     * No new census, target kind or generation read is added. Only after
+     * exposed/founding stock falls short, use the existing bounded query
+     * cache's prospectiveSTONEkey. All per-query/global bounds stay fixed.
+     * Stop at the requested real cobblestone count, never a projected grant.
+     * A partial finite result may still support positive construction work. */
+    private static List<MunicipalNaturalSupply.MiningCell> stoneSteps(ServerLevel level,InfrastructurePlan.Facility f,int wanted){
+        if(wanted<1||wanted>16)return List.of();
+        var result=new java.util.LinkedHashMap<BlockPos,MunicipalNaturalSupply.MiningCell>();
+        var seen=new java.util.HashSet<BlockPos>();int stone=0;
+        for(int phase=0;phase<2;phase++){
+            var candidates=phase==0?cells(level,f,Blocks.STONE):MunicipalNaturalSupply.prospectiveCells(level,f,Blocks.STONE);
+            for(var at:candidates){
+                if(!seen.add(at))continue;
+                var prefix=MunicipalNaturalSupply.quarryPrefix(level,f,at,Blocks.STONE);
+                if(prefix.isEmpty()){
+                    if(MunicipalNaturalSupply.quarryCell(level,f,at)||!safe(level,f,at,Blocks.STONE))continue;
+                    prefix=List.of(new MunicipalNaturalSupply.MiningCell(at,Blocks.STONE,Items.COBBLESTONE));
+                }
+                for(var step:prefix){
+                    var previous=result.putIfAbsent(step.position(),step);
+                    if(previous!=null){if(!previous.equals(step))return List.of();continue;}
+                    if(step.drop()==Items.COBBLESTONE&&++stone==wanted)return List.copyOf(result.values());
+                }
+            }
+        }
+        return List.copyOf(result.values());
     }
 
     /** Coal retains priority. One original cell shared by multiple finite

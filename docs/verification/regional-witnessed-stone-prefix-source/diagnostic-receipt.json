@@ -1,0 +1,25 @@
+{
+  "scope": "FOCUSED_PURE_WEAR_POLICY_BOUNDARY_DEBUG_ONLY_NO_NATIVE_OR_BROAD_BUILD",
+  "source_files_sha256": {
+    "addon/src/main/java/com/huntersandgates/citylife/MunicipalOrePolicy.java": "38fbd0ed121b3190fdc114e787d5ad590f3b8c71d4328acf4f2f0ed0b5a8d506",
+    "addon/src/test/java/com/huntersandgates/citylife/MunicipalOrePolicyTest.java": "467cc5542510cb0c3e36d6515a56e4c2477fc3a37d38619c077d94dae8692d95"
+  },
+  "compile_exit": 0,
+  "test_exit": 0,
+  "heap_mib": 128,
+  "classpath_originals": [
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter\\5.11.4\\a699f024a4a4706b36bddbeb42d499aff9e09379\\junit-jupiter-5.11.4.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-api\\5.11.4\\308315b28e667db4091b2ba1f7aa220d1ddadb97\\junit-jupiter-api-5.11.4.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-engine\\5.11.4\\dc10ec209623986a68ea07f67cdc7d2a65a60355\\junit-jupiter-engine-5.11.4.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.junit.jupiter\\junit-jupiter-params\\5.11.4\\e4c86fbe2a39c60c6b87260ef7f7e7c1a1906481\\junit-jupiter-params-5.11.4.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-commons\\1.11.4\\8898eea3ed0da2641548d602c3e308804f166303\\junit-platform-commons-1.11.4.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-engine\\1.11.4\\21f61b123ad6ac8f7e73971bff3a096c8d8e1cd0\\junit-platform-engine-1.11.4.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.junit.platform\\junit-platform-launcher\\1.11.4\\3d83c201899d8c5e74e1a5d628eab900342a0e48\\junit-platform-launcher-1.11.4.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.opentest4j\\opentest4j\\1.3.0\\152ea56b3a72f655d4fd677fc0ef2596c3dd5e6e\\opentest4j-1.3.0.jar",
+    "E:\\CodexBuildCache\\gradle\\caches\\modules-2\\files-2.1\\org.apiguardian\\apiguardian-api\\1.1.2\\a231e0d844d2721b0fa1b238006d15c6ded6842a\\apiguardian-api-1.1.2.jar"
+  ],
+  "original_log": {
+    "bytes": 1154,
+    "sha256": "0d7c1bfd8bd921cc03d9d2bc19ce704f99ab68bbc2ddd9c9afc7d766863616fc"
+  }
+}

@@ -17,7 +17,13 @@ final class MunicipalOrePolicy {
     /** Four desired ore/fuel cells may each require one32-cell original face.
      * Unknown/incomplete bootstrap proofs pass reserve0; no new tool is assumed. */
     static boolean preservesReplacementWear(int remaining,int current,int replacement,int backup){
-        return remaining>=0&&current>0&&current<=8&&remaining>=current&&replacement>=0&&replacement<=4*32&&backup>=0
+        return current<=8&&preservesExcavationWear(remaining,current,replacement,backup);
+    }
+    /** Eight current cobblestones, or the same eight-unit recovery hold
+     * plus construction progress, may each have a32-cell original prefix.
+     * The actual single original tool still bounds usable wear at commit. */
+    static boolean preservesExcavationWear(int remaining,int current,int replacement,int backup){
+        return remaining>=0&&current>0&&current<=16*32&&remaining>=current&&replacement>=0&&replacement<=4*32&&backup>=0
                 &&(replacement==0||remaining-current>=replacement||backup>=replacement);
     }
     record Work(long last,int ticks){

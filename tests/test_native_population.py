@@ -609,11 +609,22 @@ class PlazaAccessControls(unittest.TestCase):
         row.pop("plaza")
         with self.assertRaises(ValueError): proof.endpoint(row, provider)
 
+    def test_ground_stability_version_is_explicit_and_keeps_original_business_identity(self):
+        row, provider = self.fixture()
+        old = proof.endpoint(row, provider)
+        row["plaza"].value["version"] = tag(2)
+        current = proof.endpoint(row, provider)
+        self.assertEqual(old["id"], current["id"])
+        self.assertNotEqual(old["canonical"], current["canonical"])
+        self.assertTrue(current["canonical"].startswith("native_storefront_workshop_plaza_v2\n"))
+        self.assertIn("native_plaza_access_v2\n", current["canonical"])
+        self.assertEqual(2, current["plaza"]["version"])
+
     def test_unknown_untraversed_duplicate_foreign_and_overlong_access_is_rejected(self):
         for defect in ("unknown", "version", "duplicate", "foreign", "road_is_plaza", "unused", "wrong_road", "gap", "overlong", "home"):
             row, provider = self.fixture(); access = row["plaza"].value
             if defect == "unknown": access["approved"] = NbtTag(1, 1)
-            elif defect == "version": access["version"] = tag(2)
+            elif defect == "version": access["version"] = tag(3)
             elif defect == "duplicate": access["lots"].value.append(deepcopy(access["lots"].value[0]))
             elif defect == "foreign": access["lots"].value[0].value["id"] = tag("foreign/lot/2/0")
             elif defect == "road_is_plaza": access["road"] = deepcopy(access["lots"].value[0])

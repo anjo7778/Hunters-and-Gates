@@ -221,6 +221,51 @@ public final class NativePedestrianStairGameTests {
         },scene::close,scene::diagnostic);
     }
 
+    /** The unchanged native slab stays physical support while Minecraft
+     * itself turns its covered grass substrate into dirt. Component only. */
+    @GameTest(template="empty",batch="huntersgates_native_plaza_ground",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+8)
+    public static void nativePlazaPavingRetainsReceiptAcrossCoveredGrassDecay(GameTestHelper h){
+        var scene=new Scene(h,COLUMN_ORIGIN.offset(0,0,64));boolean[] finished={false};
+        NativeFixtureReadiness.run(h,"native_plaza_covered_grass",scene::ready,8,()->{
+            if(finished[0])return;
+            var at=scene.origin.offset(4,0,0);scene.clearColumn(at);
+            scene.set(at.below(),Blocks.GRASS_BLOCK.defaultBlockState());
+            var paving=Blocks.STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.BOTTOM);
+            scene.set(at,paving);
+            java.util.function.Predicate<BlockState> material=state->state.is(Blocks.STONE_SLAB);
+            var legacy=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,material);
+            var stable=NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material);
+            h.assertTrue(legacy!=null&&stable!=null&&legacy.surface16()==stable.surface16()
+                    &&stable.surface16()==at.getY()*16+8,"Both receipt versions observe the same actual original dry half-slab geometry");
+            scene.level.getBlockState(at.below()).randomTick(scene.level,at.below(),scene.level.random);
+            h.assertTrue(scene.level.getBlockState(at.below()).is(Blocks.DIRT)&&scene.level.getBlockState(at).equals(paving),
+                    "The actual native grass random tick turns only the covered substrate into dirt");
+            var raw=NativePedestrianColumnTestAccess.column(scene.level,at.above(),LOT,material);
+            h.assertTrue(!legacy.equals(raw)&&stable.equals(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)),
+                    "The original strict receipt still notices its substrate bytes; explicit version two retains exactly the same paved column");
+            scene.set(at.below(),Blocks.GRAVEL.defaultBlockState());
+            h.assertTrue(!stable.equals(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)),
+                    "Another physically solid substrate is not included in the declared grass/dirt equivalence");
+            scene.set(at.below(),Blocks.DIRT.defaultBlockState());scene.set(at,paving.setValue(SlabBlock.WATERLOGGED,true));
+            h.assertTrue(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)==null,
+                    "Wet paving remains physically refused");
+            scene.set(at,paving);scene.set(at.above(),Blocks.STONE.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)==null,
+                    "Actual standing obstruction remains physically refused");
+            scene.set(at.above(),Blocks.AIR.defaultBlockState());scene.set(at,Blocks.AIR.defaultBlockState());
+            h.assertTrue(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material)==null,
+                    "Removing the exact approved native paving cannot retain a receipt");
+            scene.set(at,paving);
+            h.assertTrue(stable.equals(NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,material))
+                    &&NativePedestrianColumnTestAccess.coveredColumn(scene.level,at.above(),LOT,state->false)==null,
+                    "Exact dry paving restoration succeeds and the original material refusal remains mandatory");
+            report(scene.level,"covered-soil",Map.of("substrate_before","minecraft:grass_block","substrate_after","minecraft:dirt",
+                    "paving_unchanged",true,"legacy_before",legacy.physicalFingerprint(),"legacy_after",raw.physicalFingerprint(),
+                    "version_two_physical",stable.physicalFingerprint(),"negative_controls",5));
+            finished[0]=true;h.succeed();
+        },scene::close,scene::diagnostic);
+    }
+
     private static int standingControls(GameTestHelper h,Scene scene,BlockPos at){
         int checks=0;var feet=at.above();
         scene.clearColumn(at);scene.set(at,Blocks.STONE.defaultBlockState());

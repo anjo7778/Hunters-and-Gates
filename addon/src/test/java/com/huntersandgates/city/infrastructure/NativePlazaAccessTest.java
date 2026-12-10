@@ -38,7 +38,7 @@ class NativePlazaAccessTest {
         assertThrows(IllegalArgumentException.class,()->endpoint(new NativeStorefrontEndpoint.PlazaAccess(1,List.of(lot(4)),lot(1)),31));
         assertThrows(IllegalArgumentException.class,()->endpoint(new NativeStorefrontEndpoint.PlazaAccess(1,List.of(new NativeStorefrontEndpoint.AccessLot(2,0,"foreign/lot/2/0")),lot(1)),31));
         assertThrows(IllegalArgumentException.class,()->endpoint(new NativeStorefrontEndpoint.PlazaAccess(1,List.of(lot(1),lot(2)),lot(0)),15));
-        assertThrows(IllegalArgumentException.class,()->new NativeStorefrontEndpoint.PlazaAccess(2,List.of(lot(2)),lot(1)));
+        assertThrows(IllegalArgumentException.class,()->new NativeStorefrontEndpoint.PlazaAccess(3,List.of(lot(2)),lot(1)));
         assertThrows(IllegalArgumentException.class,()->new NativeStorefrontEndpoint.PlazaAccess(1,List.of(lot(2),lot(2)),lot(1)));
         assertThrows(IllegalArgumentException.class,()->new NativeStorefrontEndpoint.PlazaAccess(1,List.of(lot(2)),lot(2)));
     }
@@ -55,6 +55,21 @@ class NativePlazaAccessTest {
         var changed=saved.copy();changed.putInt("schema",3);var malformed=NativeStorefrontSavedData.load(changed,null);
         assertFalse(malformed.healthy());assertEquals(changed,malformed.save(new CompoundTag(),null));
     }
+    @Test void coveredSoilVersionRoundTripsWithoutUpgradingAnyOriginalEntry(){
+        var old=workshop();var original=access();
+        var access=new NativeStorefrontEndpoint.PlazaAccess(2,original.lots(),original.road());
+        var current=endpoint(access,31).withWorkshop(old.workshop());
+        assertEquals(old.facilityId(),current.facilityId());assertNotEquals(old.fingerprint(),current.fingerprint());
+        assertEquals(NativeStorefrontEndpoint.PLAZA_GROUND_WORKSHOP_POLICY,current.policy());
+        var data=NativeStorefrontSavedData.create(NativeParkingEndpointTest.BINDING,NativeParkingEndpointTest.plan().fingerprint());
+        var actor=UUID.randomUUID();data.prepare(old,actor);var before=data.save(new CompoundTag(),null);
+        assertThrows(IllegalArgumentException.class,()->data.prepare(current,actor));assertEquals(before,data.save(new CompoundTag(),null));
+        var fresh=NativeStorefrontSavedData.create(NativeParkingEndpointTest.BINDING,NativeParkingEndpointTest.plan().fingerprint());
+        fresh.prepare(current,actor);fresh.commit(current.facilityId());var saved=fresh.save(new CompoundTag(),null);
+        assertEquals(4,saved.getInt("schema"));var restored=NativeStorefrontSavedData.load(saved,null);
+        assertTrue(restored.healthy());assertEquals(saved,restored.save(new CompoundTag(),null));
+        assertEquals(current,restored.entry(current.facilityId()).endpoint());
+    }
     @Test void malformedAccessCannotBeLoadedOrSilentlyDiscarded(){
         var data=NativeStorefrontSavedData.create(NativeParkingEndpointTest.BINDING,NativeParkingEndpointTest.plan().fingerprint());
         data.prepare(workshop(),UUID.randomUUID());var original=data.save(new CompoundTag(),null);
@@ -62,7 +77,7 @@ class NativePlazaAccessTest {
             var changed=original.copy();var access=changed.getList("storefronts",Tag.TAG_COMPOUND).getCompound(0).getCompound("plaza");
             switch(defect){
                 case "unknown"->access.putBoolean("approved",true);
-                case "version"->access.putInt("version",2);
+                case "version"->access.putInt("version",3);
                 case "missing_road"->access.remove("road");
                 case "foreign_id"->access.getCompound("road").putString("id","foreign/lot/1/0");
                 case "unlisted_lot"->access.getList("lots",Tag.TAG_COMPOUND).getCompound(0).putInt("x",4);

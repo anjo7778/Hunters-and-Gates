@@ -215,7 +215,7 @@ public final class NativeStorefrontObservation {
             lots.putIfAbsent(cp,new NativeStorefrontEndpoint.AccessLot(cp.x,cp.z,lot.id()));
         }
         if(lots.isEmpty()||lots.size()>2)return null;
-        return new NativeStorefrontEndpoint.PlazaAccess(1,List.copyOf(lots.values()),new NativeStorefrontEndpoint.AccessLot(road.chunk().x,road.chunk().z,road.id()));
+        return new NativeStorefrontEndpoint.PlazaAccess(reader.plazaVersion,List.copyOf(lots.values()),new NativeStorefrontEndpoint.AccessLot(road.chunk().x,road.chunk().z,road.id()));
     }
     private static boolean door(ServerLevel level,BlockPos pos,Direction outward){
         var chunk=loaded(level,pos.getX()>>4,pos.getZ()>>4);if(chunk==null)return false;
@@ -351,12 +351,17 @@ public final class NativeStorefrontObservation {
     private static final class Reader{
         final ServerLevel level;final Bound b;final int maximum,feetY;boolean exhausted;
         final java.util.function.Predicate<BlockState> streetMaterials,plazaMaterials;
-        final boolean plaza;final NativeStorefrontEndpoint.PlazaAccess expected;
+        final boolean plaza;final int plazaVersion;final NativeStorefrontEndpoint.PlazaAccess expected;
         final Map<ChunkPos,Optional<CityGenerationProvider.Lot>> metadata=new HashMap<>();
         final Map<Point,Optional<NativeParkingEndpoint.Column>> cache=new HashMap<>();
         Reader(ServerLevel level,Bound b,int maximum,int feetY){this(level,b,maximum,feetY,false,null);}
         Reader(ServerLevel level,Bound b,int maximum,int feetY,boolean plaza,NativeStorefrontEndpoint.PlazaAccess expected){
             this.level=level;this.b=b;this.maximum=maximum;this.feetY=feetY;this.plaza=plaza;this.expected=expected;
+            // An existing entry retains its original version; registration
+            // replay must never silently upgrade its physical receipt.
+            plazaVersion=!plaza?0:expected!=null?expected.version():InfrastructureServer.planFor(level).stream()
+                    .flatMap(plan->plan.facilities().stream()).filter(f->f.nativeStorefront()&&f.storefront().lotId().equals(b.lot.id())
+                        &&f.storefront().plaza()!=null).mapToInt(f->f.storefront().plaza().version()).findFirst().orElse(2);
             streetMaterials=b.provider.nativeParkingAccessMaterials(level,false);plazaMaterials=plaza?b.provider.nativePlazaAccessMaterials(level):state->false;
         }
         CityGenerationProvider.Lot lot(ChunkPos cp){return metadata.computeIfAbsent(cp,c->b.provider.peekLot(level,c)).orElse(null);}
@@ -378,7 +383,8 @@ public final class NativeStorefrontObservation {
                 var lot=lot(cp);
                 boolean road=lot!=null&&lot.road()&&(expected==null||expected.road().x()==cp.x&&expected.road().z()==cp.z&&expected.road().id().equals(lot.id()));
                 if(lot!=null&&cp.equals(lot.chunk())&&(cp.equals(b.lot.chunk())?lot.equals(b.lot):road||plazaLot(lot))){
-                    result=pedestrianColumn(chunk,x,z,feetY,lot.id(),state->cp.equals(b.lot.chunk())||(lot.road()?streetMaterials:plazaMaterials).test(state));
+                    result=pedestrianColumn(chunk,x,z,feetY,lot.id(),state->cp.equals(b.lot.chunk())||(lot.road()?streetMaterials:plazaMaterials).test(state),
+                            plazaVersion==2&&!cp.equals(b.lot.chunk()));
                 }
             }
             cache.put(point,Optional.ofNullable(result));return result;
@@ -388,6 +394,10 @@ public final class NativeStorefrontObservation {
      * country, material and column-count gate before admitting a column. */
     static NativeParkingEndpoint.Column pedestrianColumn(BlockGetter chunk,int x,int z,int feetY,String lotId,
             java.util.function.Predicate<BlockState> material){
+        return pedestrianColumn(chunk,x,z,feetY,lotId,material,false);
+    }
+    static NativeParkingEndpoint.Column pedestrianColumn(BlockGetter chunk,int x,int z,int feetY,String lotId,
+            java.util.function.Predicate<BlockState> material,boolean coveredSoil){
         NativeParkingEndpoint.Column result=null;
         // Preserve both original flat scans, choices, break behavior and
         // receipt bytes before considering any newly supported stair shape.
@@ -414,7 +424,16 @@ public final class NativeStorefrontObservation {
                 var s=new StringBuilder("native_storefront_column_v1\n").append(lotId).append('\n');
                 // A transient collision-free snow layer is equivalent to ordinary
                 // air here, so snowfall or melting cannot revoke the same premises.
-                for(int dy=-1;dy<=2;dy++)append(s,dy==1&&harmlessSnow?Blocks.AIR.defaultBlockState():chunk.getBlockState(at.above(dy)));
+                for(int dy=-1;dy<=2;dy++){
+                    var sample=dy==1&&harmlessSnow?Blocks.AIR.defaultBlockState():chunk.getBlockState(at.above(dy));
+                    // Version two public paving only: covered native grass
+                    // naturally becomes dirt beneath an unchanged dry slab.
+                    // This non-support layer supplies no standing clearance;
+                    // every slab/material/fluid/head/geometry gate stays exact.
+                    if(coveredSoil&&dy==-1&&state.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+                            &&(sample.is(Blocks.GRASS_BLOCK)||sample.is(Blocks.DIRT)))sample=Blocks.DIRT.defaultBlockState();
+                    append(s,sample);
+                }
                 result=new NativeParkingEndpoint.Column(x,z,y*16+top,InfrastructurePlan.hash(s.toString()));break;
             }
         }

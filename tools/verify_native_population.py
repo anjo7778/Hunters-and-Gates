@@ -344,7 +344,7 @@ def endpoint(row, provider):
     if "plaza" in row:
         require(not building and kind == "WORKSHOP", "Plaza policy cannot reclassify a native home or civic building")
         plaza, plaza_text = plaza_access(tag(row, "plaza", 10), lot, (x, z), connector)
-        policy = "native_storefront_workshop_plaza_v1"
+        policy = "native_storefront_workshop_plaza_v" + str(plaza["version"])
     positions = {f["position"] for f in fixtures}
     require(len(positions) == len(fixtures) and all((a // 16, c // 16) == (x, z) and b == dy
             and (a, b, c) not in {(dx, dy, dz), (dx - ox, dy, dz - oz)} and (a, c) not in {v[:2] for v in connector}
@@ -362,7 +362,8 @@ def endpoint(row, provider):
 def plaza_access(value, own_id, own, connector):
     """Independent exact manifest reconstruction, never physical admission."""
     fields(value, {"version", "lots", "road"})
-    require(tag(value, "version", 3) == 1, "Unsupported plaza access policy")
+    version = tag(value, "version", 3)
+    require(version in (1, 2), "Unsupported plaza access policy")
     entries = tag(value, "lots", 9)
     require(1 <= len(entries) <= 2 and all(v.kind == 10 for v in entries), "Plaza access exceeds its two original lots")
     prefix = own_id.rsplit("/lot/", 1)[0] + "/lot/"
@@ -382,7 +383,7 @@ def plaza_access(value, own_id, own, connector):
             "Plaza connector omitted a traversed lot, crosses undeclared land or lacks its actual road endpoint")
     length = lambda text: len(text.encode("utf-16-be")) // 2
     line = lambda r: f"{r[0][0]}|{r[0][1]}|{length(r[1])}:{r[1]}\n"
-    return {"lots": lots, "road": road}, "native_plaza_access_v1\n" + "".join(line(r) for r in lots) + "road\n" + line(road)
+    return {"version": version, "lots": lots, "road": road}, f"native_plaza_access_v{version}\n" + "".join(line(r) for r in lots) + "road\n" + line(road)
 
 
 def premises(folder, report):

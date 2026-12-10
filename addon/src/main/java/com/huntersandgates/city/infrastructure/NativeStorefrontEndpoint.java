@@ -16,6 +16,7 @@ public record NativeStorefrontEndpoint(String providerFingerprint,String lotId,S
     public static final String WORKSHOP_POLICY="native_storefront_workshop_v1";
     public static final int MAX_STOREFRONTS=64,MAX_CONNECTOR=33;
     public static final String PLAZA_POLICY="native_storefront_plaza_v1",PLAZA_WORKSHOP_POLICY="native_storefront_workshop_plaza_v1";
+    public static final String PLAZA_GROUND_POLICY="native_storefront_plaza_v2",PLAZA_GROUND_WORKSHOP_POLICY="native_storefront_workshop_plaza_v2";
     /** Exact original metadata identities, not public property or construction grants. */
     public record AccessLot(int x,int z,String id){
         public AccessLot{
@@ -28,14 +29,14 @@ public record NativeStorefrontEndpoint(String providerFingerprint,String lotId,S
      * original road. Every column still fits the unchanged 33-column bound. */
     public record PlazaAccess(int version,List<AccessLot> lots,AccessLot road){
         public PlazaAccess{
-            if(version!=1||lots==null||lots.isEmpty()||lots.size()>2||road==null||lots.stream().anyMatch(Objects::isNull))
+            if((version!=1&&version!=2)||lots==null||lots.isEmpty()||lots.size()>2||road==null||lots.stream().anyMatch(Objects::isNull))
                 throw new IllegalArgumentException("Invalid bounded plaza access");
             lots=lots.stream().sorted(Comparator.comparingInt(AccessLot::x).thenComparingInt(AccessLot::z)).toList();
             var cells=new HashSet<String>();for(var lot:lots)if(!cells.add(lot.x()+":"+lot.z()))throw new IllegalArgumentException("Duplicate plaza lot");
             if(cells.contains(road.x()+":"+road.z()))throw new IllegalArgumentException("A plaza cannot substitute for the native road");
         }
         boolean contains(int x,int z){return lots.stream().anyMatch(l->l.x()==x&&l.z()==z);}
-        String canonical(){var s=new StringBuilder("native_plaza_access_v1\n");lots.forEach(l->s.append(l.canonical()));return s.append("road\n").append(road.canonical()).toString();}
+        String canonical(){var s=new StringBuilder("native_plaza_access_v"+version+"\n");lots.forEach(l->s.append(l.canonical()));return s.append("road\n").append(road.canonical()).toString();}
     }
     /** One observed physical block, never its inventory or production state. */
     public record Station(BlockPos position,String block,String physicalFingerprint){
@@ -140,7 +141,7 @@ public record NativeStorefrontEndpoint(String providerFingerprint,String lotId,S
     public InfrastructurePlan.Footprint footprint(){return new InfrastructurePlan.Footprint(chunkX*16,chunkZ*16,chunkX*16+15,chunkZ*16+15);}
     public BlockPos entrance(){return door.relative(outward);}
     public FacilityKind facilityKind(){return use!=null?use.facilityKind():workshop==null?FacilityKind.SHOP:FacilityKind.WORKSHOP;}
-    public String policy(){return plaza!=null?(workshop==null?PLAZA_POLICY:PLAZA_WORKSHOP_POLICY):use!=null?use.policy():workshop==null?POLICY:WORKSHOP_POLICY;}
+    public String policy(){return plaza!=null?(plaza.version()==1?(workshop==null?PLAZA_POLICY:PLAZA_WORKSHOP_POLICY):(workshop==null?PLAZA_GROUND_POLICY:PLAZA_GROUND_WORKSHOP_POLICY)):use!=null?use.policy():workshop==null?POLICY:WORKSHOP_POLICY;}
     public NativeStorefrontEndpoint withWorkshop(Workshop qualifier){
         return new NativeStorefrontEndpoint(providerFingerprint,lotId,district,chunkX,chunkZ,streetHint,site,retail,door,outward,
                 facadeFingerprint,inside,connector,Objects.requireNonNull(qualifier),null,plaza);

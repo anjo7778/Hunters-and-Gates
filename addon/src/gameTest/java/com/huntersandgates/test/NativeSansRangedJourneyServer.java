@@ -559,10 +559,31 @@ public final class NativeSansRangedJourneyServer {
             }
             if(p.distanceToSqr(target)<9&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
                 var away=p.position().subtract(target.position()).multiply(1,0,1);if(away.lengthSqr()<1e-5)return;
+                // Choose a currently visible, loaded landing direction before
+                // sending ONE ordinary quick-Shortcut request. Repeatedly
+                // looking straight into the nearest corridor wall is not a
+                // meaningful use of the already learned native mobility root.
+                var level=p.serverLevel();double range=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans")).quickShortcutRange;
+                var threats=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
+                        m->m.isAlive()&&p.hasLineOfSight(m)&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID()))));
+                check(threats.size()<=64,"Actual local Shortcut steering stays bounded");
+                double best=-Double.MAX_VALUE;Vec3 chosen=null;var originalAway=away.normalize();
+                for(int i=0;i<16;i++){
+                    var direction=originalAway.yRot((float)(i*Math.PI/8));var delta=direction.scale(range);var at=p.position().add(delta);var feet=BlockPos.containing(at);
+                    if(!level.hasChunkAt(feet)||!level.getWorldBorder().isWithinBounds(p.getBoundingBox().move(delta))
+                            ||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(delta))
+                            ||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))continue;
+                    var sight=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),at.add(0,p.getEyeHeight(),0),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+                    if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)continue;
+                    double clearance=threats.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElse(p.distanceToSqr(target));
+                    double score=clearance+.01*direction.dot(originalAway);
+                    if(score>best){best=score;chosen=direction;}
+                }
+                if(chosen==null)return;away=chosen;
                 float yaw=(float)Math.toDegrees(Math.atan2(-away.x,away.z));p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,0,p.onGround()));
                 var origin=p.position();double mana=HunterMana.current(p);
                 long gesture=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,9,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));
-                s.report.put("native_job_last_defensive_shortcut",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"after_request",p.position(),"mana_before",mana,"mana_after",HunterMana.current(p),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()));
+                s.report.put("native_job_last_defensive_shortcut",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"after_request",p.position(),"mana_before",mana,"mana_after",HunterMana.current(p),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext(),"ordinary_selected_direction",chosen,"actual_earned_quick_range",range));
             }
         }
         void persistent(ServerPlayer p){

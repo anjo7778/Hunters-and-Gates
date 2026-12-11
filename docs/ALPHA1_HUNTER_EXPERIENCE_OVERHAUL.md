@@ -109,8 +109,13 @@ accent pixels remained visible at GUI scale 2. The correction moves the panel;
 it retains the independent 90% framebuffer visibility requirement. Viewports
 smaller than 390 by 240 GUI units suppress the compact overlay, while the
 assignment screen remains available. The required rendered views remain
-1280 by 720 physical pixels at GUI scales 2 and 3. This diagnosis and code
-correction are not a claim that the corrected source has passed rendering.
+1280 by 720 physical pixels at GUI scales 2 and 3. At source `9bb50b8598ea20d2057076bfdbc37ebfdad1e687`, the original
+[Alpha 1 run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48724189087)
+passed the 12 original frames and all 11 navigation/Home frames with 23
+navigation attestations. Review of the original scale-2 and scale-3 compass
+images confirmed the actual native class HUD no longer obscured it. This is
+source-bound development-client component evidence, not ordinary Survival
+or packaged Windows gameplay acceptance.
 The navigation evidence reader accepts the native unawakened level of zero,
 as recorded in that original fixture and initialized by the pinned native
 player owner. It still rejects negative levels and any before/after change;
@@ -204,10 +209,40 @@ outside the first increment.
 
 | Increment | Concrete scope | Exit evidence | Status |
 | --- | --- | --- | --- |
-| 1. Registered Gate guidance | Native destination projection, compact direction/distance guidance, valid/empty/unavailable states and Home/action continuity. | Actual registration through the supported native screen; correct entrance guidance and invalidation; targeted native/persistence/rendered evidence plus ordinary Survival use. | In development; no pass claimed by this plan. |
-| 2. Assignment continuation | Task-focused ordinary Hunter Home; direct native Operations/Career routes; return to the real entrance for current readiness; truthful clear/progression and balance presentation; retained member/invite flows. | Current-source rendered route/control evidence and native owner regressions. An ordinary accepted run through return and original payment remains separate Survival qualification. | Bounded implementation on the overhaul branch; verification pending. No new reward receipt or payment owner. |
+| 1. Registered Gate guidance | Native destination projection, compact direction/distance guidance, valid/empty/unavailable states and Home/action continuity. | Actual registration through the supported native screen; correct entrance guidance and invalidation; targeted native/persistence/rendered evidence plus ordinary Survival use. | Implemented; all four navigation native cases and the rendered supplement passed at the source checkpoint below. Ordinary Survival use remains unexecuted. |
+| 2. Assignment continuation | Task-focused ordinary Hunter Home; direct native Operations/Career routes; return to the real entrance for current readiness; truthful clear/progression and balance presentation; retained member/invite flows. | Current-source rendered route/control evidence and native owner regressions. An ordinary accepted run through return and original payment remains separate Survival qualification. | Implemented; the bounded rendered routes and controls passed at the source checkpoint below. Ordinary earned clear/payment remains unexecuted. No new reward receipt or payment owner. |
 | 3. Gameplay corrections | Fix demonstrated combat/class/reward/recovery problems in the existing loop, one bounded correction at a time. | Repeated real Gate runs, useful earned equipment, ordinary death/recovery and unchanged native progression/ownership. | Priorities identified; fixes depend on observed defects. |
 | 4. Selected depth | Evaluate a small mission/encounter variation or local consequence and any remaining native-team reliability work. | A separately specified, playable and source-qualified addition using existing owners. | Candidate work; not implied completion or mandatory scope expansion. |
+
+### Verified source checkpoint and remaining diagnostics
+
+The original [Alpha 1 run at `9bb50b8`](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48724189087)
+finished with five of six jobs passing: source/build (1,692 Python tests and
+1,534 JVM cases), actual packaged two-process save/reopen, rendered components,
+all 170 legacy class cases, and optional-Society absence. Native components
+finished all 78 cases with 77 passes; the existing civilian walking-custody
+case reached its unchanged 500-tick deadline. All four navigation cases passed.
+Its original failure has no phase or body/path snapshots, so whether physical
+arrival or the later offscreen return stalled remains unknown. Bounded passive
+observations are added to that fixture without changing its deadline,
+geometry, admission, movements or arrival assertions. Its source compiles. A
+local single-case flat-world diagnostic selected the intended case but stopped
+during startup because the original Alpha settlement guard requires its normal
+generated settlement plan. That attempt executed no walking case and supplies
+no reproduction or acceptance evidence; the guard remains unchanged.
+
+The separate [broad run at the same source](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48724189160)
+recorded 24 failures among 1,196 native cases; those failures are neither waived
+nor counted as passes. Its remote-caster rendering reached all five captures,
+then the owner-menu probe ran after the original host had released its native
+Sans qualification. This checkpoint moves that existing menu probe before the
+original Constellation cast, within the host's live qualification scope, and
+checks actual eligibility/channel readiness before opening it. It does not
+create another owner or change production eligibility. The changed test
+lifecycle needs its own actual rendered execution.
+
+These are historical results tied to `9bb50b8`, not a pass assigned to later
+commits. No whole-overhaul or release acceptance follows from this checkpoint.
 
 Inspect and reuse existing implementations before each increment. Commit and
 review cohesive changes separately; do not import unrelated branches solely

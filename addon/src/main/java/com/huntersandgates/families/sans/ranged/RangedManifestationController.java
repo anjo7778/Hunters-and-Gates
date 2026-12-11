@@ -194,6 +194,66 @@ public final class RangedManifestationController extends LeasedFamilyController 
         if(owner==null||!owner.server.isSameThread())return Optional.empty();
         var source=SOURCES.get(owner);return source!=null&&source.lowActive()?Optional.of(source.paidIntensity):Optional.empty();
     }
+    /** Opaque original paid source observation. It supplies neither a native
+     * debit nor a cast: the requesting action still needs its own original
+     * admission, exact positive payment and activation. No replacement source
+     * or later intensity may satisfy this same observation. */
+    public static final class ActionBenefit {
+        private final RangedManifestationController source;
+        private final ServerPlayer owner;
+        private final int tick,paidTick;
+        private final RangedManifestationRules.Intensity intensity;
+        private ActionBenefit(RangedManifestationController source){
+            this.source=source;owner=source.plan.owner();tick=owner.server.getTickCount();
+            paidTick=source.window.paidTick();intensity=source.paidIntensity;
+        }
+        public RangedManifestationRules.Intensity intensity(){return intensity;}
+        /** Same original interval and native tick for prepayment/activation. */
+        public boolean current(ServerPlayer actor){return active(actor)&&owner.server.getTickCount()==tick
+                &&source.window.paidTick()==paidTick;}
+        /** A retained charge may continue across genuine paid renewals only
+         * while this exact source and this exact intensity remain active. */
+        public boolean active(ServerPlayer actor){return actor==owner&&owner.server.isSameThread()
+                &&SOURCES.get(owner)==source&&source.plan!=null&&source.plan.owner()==owner
+                &&source.paidIntensity==intensity&&source.lowActive();}
+        /** Emergency spending that would retire Manifestation cannot depend
+         * on its discount at the post-debit activation boundary. This reads
+         * the one native bank; it does not protect or create another balance. */
+        boolean survivesDebit(int amount){
+            if(amount<1||!current(owner))return false;
+            var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
+            if(choices==null||HunterMana.isFree(owner))return false;
+            int emergency=HunterMana.cost(owner,AbilityCost.LOW);
+            double before=HunterMana.current(owner),after=before-amount,reserve=Math.max(choices.reserveMana(),2.0*emergency);
+            return emergency>0&&Double.isFinite(before)&&Double.isFinite(after)&&Double.isFinite(reserve)
+                    &&after<before&&Math.abs(before-after-amount)<1e-6&&after>=reserve;
+        }
+    }
+    public static Optional<ActionBenefit> actionBenefit(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread())return Optional.empty();var source=SOURCES.get(owner);
+        return source!=null&&source.lowActive()?Optional.of(new ActionBenefit(source)):Optional.empty();
+    }
+    /** Opaque source-owned sustained Medium witness, never an activation or
+     * award. Completion also requires each original paid attack's real loss. */
+    static final class CompletionSupport {
+        private final RangedManifestationController source;
+        private final com.huntersandgates.policy.JudgmentCompletion.Support history;
+        private CompletionSupport(RangedManifestationController source){
+            this.source=source;
+            long at=source.getServer().overworld().getGameTime()-(source.getServer().getTickCount()-source.window.paidTick());
+            history=new com.huntersandgates.policy.JudgmentCompletion.Support(source.getUUID(),
+                    source.execution.lease().nativeCastIdentity(),at,source.lastPrice);
+        }
+        boolean current(ServerPlayer owner){return source.plan!=null&&source.plan.owner()==owner&&SOURCES.get(owner)==source
+                &&source.lowActive()&&source.maintenancePayments>0&&source.paidIntensity==RangedManifestationRules.Intensity.MEDIUM;}
+        boolean sameSource(CompletionSupport other){return other!=null&&other.source==source;}
+        com.huntersandgates.policy.JudgmentCompletion.Support history(){return history;}
+    }
+    static CompletionSupport completionSupport(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread())return null;var source=SOURCES.get(owner);
+        return source!=null&&source.lowActive()&&source.maintenancePayments>0
+                &&source.paidIntensity==RangedManifestationRules.Intensity.MEDIUM?new CompletionSupport(source):null;
+    }
     @Override public Map<UUID,Double> committedDamage(){return Map.of();}
     @Override public List<RangedManaForecast.Demand> manaDemands(){
         if(!retained()||window==null||lastPrice<1)return List.of();

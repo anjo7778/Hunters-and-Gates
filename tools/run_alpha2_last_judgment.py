@@ -39,7 +39,8 @@ def inventory(root: Path=ROOT) -> tuple[list[str],dict[str,str]]:
     holders=value['native_holders']
     discovered={str(p.relative_to(root)) for p in (root/'addon/src/gameTest/java/com/huntersandgates/test').glob('NativeLastJudgment*GameTests.java')}
     discovered.update('addon/src/gameTest/java/com/huntersandgates/test/'+name for name in (
-        'NativeRangedAuthorityGameTests.java','NativeRangedManifestationTimingGameTests.java'))
+        'NativeRangedAuthorityGameTests.java','NativeRangedManifestationTimingGameTests.java',
+        'NativeRangedManifestationBenefitGameTests.java'))
     require(set(holders)==discovered,'Every new configured native holder must remain in the inventory')
     hashes={};cases=[]
     for path,selected in sorted(holders.items()):
@@ -68,6 +69,50 @@ def validate_profile(console: str) -> dict:
     return {'actual_profile':'alpha2-age-of-monarchs-v1','fresh_world':True,'shared_progression_version':1,
             'sans_ranged_version':1,'monarch_mode':'LIVING_WORLD','native_seed':9,
             'historical_job_starting_records':True,'first_job_qualified':False,'four_trial_campaign_qualified':False}
+
+
+def observe_pending_shutdown(process: subprocess.Popen, output: Path) -> list[dict]:
+    """Read only this launcher's Java stacks after the original XML is written.
+
+    A successful XML does not excuse a stuck process. Capture once, preserve
+    the original deadline, and let the ordinary final exit checks decide.
+    """
+    if os.name=='nt' or process.poll() is not None:
+        return []
+    java_home=os.environ.get('JAVA_HOME')
+    jcmd=Path(java_home)/'bin/jcmd' if java_home else None
+    if jcmd is None or not jcmd.is_file():
+        return []
+    observations=[]
+    try:
+        group=os.getpgid(process.pid)
+        candidates=[]
+        for entry in Path('/proc').iterdir():
+            if not entry.name.isdecimal():
+                continue
+            try:
+                if (entry/'comm').read_text().strip()=='java' and os.getpgid(int(entry.name))==group:
+                    candidates.append(int(entry.name))
+            except (OSError,ValueError):
+                continue
+        for pid in sorted(candidates)[:3]:
+            if process.poll() is not None or os.getpgid(pid)!=group:
+                break
+            path=output/f'native-shutdown-{pid}.threads.original.txt'
+            result={'pid':pid,'path':path.name}
+            try:
+                with path.open('xb') as stream:
+                    dump=subprocess.run([str(jcmd),str(pid),'Thread.print','-l'],stdout=stream,
+                                        stderr=subprocess.STDOUT,timeout=8,check=False)
+                result['exit']=dump.returncode
+            except (OSError,subprocess.TimeoutExpired) as failure:
+                result['failure']=type(failure).__name__
+            if path.is_file():
+                result['sha256']=digest(path);result['bytes']=path.stat().st_size
+            observations.append(result)
+    except (OSError,ValueError) as unavailable:
+        observations.append({'failure':type(unavailable).__name__})
+    return observations
 
 
 def main() -> int:
@@ -107,9 +152,16 @@ def main() -> int:
             env=os.environ.copy();env['GITHUB_SHA']=source
             process=subprocess.Popen(command,cwd=ROOT/'addon',env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=os.name!='nt')
             record['native_launcher_pid']=process.pid;deadline=time.monotonic()+args.timeout
+            report_seen=None;shutdown_observed=False
             try:
                 while process.poll() is None:
-                    original.reserve(build);require(time.monotonic()<deadline,'Bounded native process timeout');time.sleep(1)
+                    original.reserve(build);require(time.monotonic()<deadline,'Bounded native process timeout')
+                    if (world/'gametest-results.xml').is_file():
+                        if report_seen is None:report_seen=time.monotonic()
+                        if not shutdown_observed and time.monotonic()-report_seen>=90:
+                            shutdown_observed=True
+                            record['pending_shutdown_observation']=observe_pending_shutdown(process,output)
+                    time.sleep(1)
             finally:original.stop(process,log)
         record['native_process_exit']=process.returncode
         report=world/'gametest-results.xml';require(report.stat().st_size<=4*1024*1024,'Native XML exceeds its read budget')

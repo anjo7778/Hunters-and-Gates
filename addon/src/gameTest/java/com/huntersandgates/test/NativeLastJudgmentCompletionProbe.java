@@ -1,0 +1,320 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.equipment.NativeOreTrial;
+import com.huntersandgates.families.sans.ranged.*;
+import com.huntersandgates.monarch.input.MonarchInputArbiter;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.extensions.FamilyDamageObservations;
+import com.huntersandgates.platform.extensions.FamilyExecution;
+import com.huntersandgates.policy.*;
+import com.huntersandgates.power.NativeCastCommits;
+import com.huntersandgates.power.PowerCombat;
+import com.nexshey.huntersociety.gate.GateEntryManager;
+import fr.saruki.slrdungeons.api.DungeonRank;
+import fr.saruki.slrdungeons.compat.solocraft.GateOpener;
+import java.nio.file.Files;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.*;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.solocraft.api.HunterMana;
+import net.solocraft.api.skill.HunterAbilityRegistry;
+import net.solocraft.api.skill.HunterSkills;
+import net.solocraft.dungeon.DatapackDungeonGateHandler;
+import net.solocraft.dungeon.ProceduralDungeonRank;
+import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
+import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
+import net.solocraft.entity.DatapackGateEntity;
+import net.solocraft.util.VesselClaimSavedData;
+
+/** Continues the genuinely defeated and durably returned Last Judge actor.
+ * Only the prior native Job is a declared historical fixture. Gate generation,
+ * original bodies, damage, native clear and both Authority checkpoints belong
+ * to production owners. No HP, mana, AI, membership or award is seeded. */
+final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameTests.Continuation {
+    private static final NativeOreTrial.Trial GALLERY=NativeOreTrial.trials().stream()
+            .filter(t->t.rank()==ProceduralDungeonRank.C).findFirst().orElseThrow();
+    private static final String GASTER=RangedLegacyRoutes.Destination.GASTER_DOMINION.canonicalRoot;
+    private static final String BONES=RangedLegacyRoutes.Destination.BONE_DOMINION.canonicalRoot;
+    private static final String GRAVITY=RangedLegacyRoutes.Destination.SOUL_GRAVITY.canonicalRoot;
+    private static final String DOMAIN=RangedLegacyRoutes.Destination.JUDGMENT_HALL.canonicalRoot;
+    private static final String GATE=RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot;
+    private static final WeakHashMap<net.minecraft.server.MinecraftServer,Integer> SITES=new WeakHashMap<>();
+    private final GameTestHelper h;
+    private final NativeLastJudgmentFixtures f;
+    private final LastJudgmentInheritance parent;
+    private final AuthorityLedger originalAuthority;
+    private final CompoundTag originalClaims;
+    private final RangedPreferences originalChoices;
+    private final IdentityHashMap<LivingEntity,UUID> originalBodies=new IdentityHashMap<>();
+    private final List<FamilyExecution.PaidDamage> paid=new ArrayList<>();
+    private FamilyDamageObservations.Subscription observation;
+    private ServerLevel dungeon;
+    private DatapackGateEntity gate;
+    private DungeonInstanceSavedData.Instance instance;
+    private Vec3 anchor;
+    private UUID domainSource,gateSource,manifestationSource;
+    private int age,step,stepAt,gravityAt=-1,lastCastAt=-20,casts;
+    private long gesture,paidMana;
+    private boolean closed,completed,fullOutput;
+
+    NativeLastJudgmentCompletionProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture){
+        h=helper;f=fixture;
+        h.assertTrue(f.returned()&&RangedLastJudgmentQualification.earnedStage(f.player).orElse(null)==AuthorityLedger.Stage.PARTIAL,
+                "The original returned Partial actor starts ordinary dungeon achievements");
+        originalAuthority=PowerPolicyServer.authorityLedger(f.player.server);
+        parent=originalAuthority.lastJudgmentInheritance(PowerHolder.player(f.player.getUUID())).orElseThrow();
+        h.assertTrue(PowerPolicyServer.judgmentCompletion(f.player.server,f.player.getUUID()).isEmpty(),
+                "No prepared achievement, native victory or Complete history enters this continuation");
+        originalClaims=VesselClaimSavedData.get(f.player.server.overworld()).save(new CompoundTag(),f.player.server.registryAccess()).copy();
+        originalChoices=RangedPreferencesStore.read(f.player).preferences().orElseThrow();
+    }
+
+    @Override public boolean tick(){
+        if(completed)return true;
+        h.assertTrue(!closed&&++age<=10_000&&f.player.isAlive()&&!f.player.isRemoved(),
+                "The same Survival actor must finish without a refill or resurrection; "+diagnostic());
+        h.assertTrue(!f.player.isCreative()&&!f.player.isSpectator()&&!f.player.isInvulnerable()
+                        &&!f.player.noPhysics&&!HunterMana.isFree(f.player),"The native actor remains vulnerable and pays for work");
+        var stage=RangedLastJudgmentQualification.earnedStage(f.player).orElse(null);
+        h.assertTrue(stage==AuthorityLedger.Stage.PARTIAL||stage==AuthorityLedger.Stage.COMPLETE,
+                "The exact returned Partial parent remains owned throughout travel and combat");
+        if(step==0){enterGallery();next();return false;}
+        if(step==1){
+            if(f.player.serverLevel()!=dungeon||f.player.isChangingDimension())return false;
+            String id=f.player.getPersistentData().getString("slr_dungeon_instance");if(id.isBlank())return false;
+            instance=DungeonInstanceSavedData.get(dungeon).getInstance(UUID.fromString(id)).orElseThrow();
+            h.assertTrue(instance.dungeonId().equals(GALLERY.dungeon())&&instance.dimension().equals(dungeon.dimension())
+                            &&instance.participants().contains(f.player.getUUID())&&instance.rooms().size()==1&&!instance.completed()
+                            &&id.equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))&&DatapackDungeonGateHandler.isGenerated(gate),
+                    "Original generation/admission own the authored gallery, participant and active instance");
+            anchor=f.player.position().add(0,0,3);
+            observation=FamilyDamageObservations.open(f.player,()->!closed&&instance!=null,originalBodies::containsKey,fact->{
+                h.assertTrue(paid.size()<256&&fact.current()&&fact.actor()==f.player
+                                &&fact.entryManaPaid()>0&&fact.actualHealthAndAbsorptionLost()>0,
+                        "Bounded original paid positive native hit observer");paid.add(fact);
+            }).orElseThrow();next();return false;
+        }
+        h.assertTrue(f.player.serverLevel()==dungeon&&DungeonInstanceSavedData.get(dungeon).getInstance(instance.id()).orElse(null)==instance,
+                "The original native instance remains the encounter owner");
+        var targets=originalTargets();var record=PowerPolicyServer.judgmentCompletion(f.player.server,f.player.getUUID()).orElse(null);
+        if(record!=null&&record.completed())return verifyComplete(record);
+        h.assertTrue(stage==AuthorityLedger.Stage.PARTIAL,"Achievements cannot skip native victory and saved completion");
+        if(targets.isEmpty()){
+            // Production waits at least one native tick after the exact death.
+            // Its pending original witness is deliberately private to that owner.
+            h.assertTrue(!instance.completed()||record!=null&&record.portfolioReady(),
+                    "Native clear cannot substitute for the original paid portfolio; "+diagnostic());return false;
+        }
+        var target=chooseTarget(targets);face(target);
+        if(f.player.position().distanceToSqr(anchor)>1&&age-stepAt<24)moveToward(anchor,target);
+        if(!PowerCombat.hasLoadedLineOfSight(f.player,target)){moveToward(target.position(),target);return false;}
+        focus(target);
+        if(step==2){
+            if(has(record,JudgmentCompletion.Mechanic.TERRITORIAL_CONTROL)){
+                RangedAuthorityController.dismiss(f.player,RangedAuthorityRules.Mode.DOMAIN);next();return false;
+            }
+            var domain=RangedAuthorityController.observe(f.player,RangedAuthorityRules.Mode.DOMAIN).orElse(null);
+            if(domain==null){domainSource=null;cast(DOMAIN);return false;}
+            if(domainSource==null)domainSource=domain.source();
+            h.assertTrue(domain.source().equals(domainSource)&&domain.active(),"One original paid anchored Domain assists the work");
+            if(domain.upkeepPayments()<1)return false;
+            h.assertTrue(domain.upkeepMana()>0,"The Domain actually pays native continuation before assisting gravity");
+            if(gravityAt<0||age-gravityAt>90){if(cast(GRAVITY))gravityAt=age;return false;}
+            if(age-gravityAt>=6)cast(GASTER);
+        }else if(step==3){
+            if(has(record,JudgmentCompletion.Mechanic.GATE_COORDINATION)){
+                RangedAuthorityController.dismiss(f.player,RangedAuthorityRules.Mode.GATE);next();return false;
+            }
+            var source=RangedAuthorityController.observe(f.player,RangedAuthorityRules.Mode.GATE).orElse(null);
+            if(source==null){gateSource=null;cast(GATE);return false;}
+            if(gateSource==null)gateSource=source.source();
+            h.assertTrue(source.source().equals(gateSource)&&source.paidWaves()<=10,
+                    "One finite original Gate owns each bounded attempt and its actual native children");
+            var last=paid.stream().filter(p->source.nativeWaveInvocations().contains(p.nativeInvocation())).reduce((a,b)->b).orElse(null);
+            if(last!=null)targets.stream().filter(t->t!=last.originalTarget()).findFirst().ifPresent(this::focus);
+        }else if(step==4){
+            if(has(record,JudgmentCompletion.Mechanic.SUSTAINED_MANIFESTATION)){
+                h.assertTrue(record.portfolioReady(),"The third mechanic retains three distinct original dungeon bodies");
+                RangedManifestationController.dismiss(f.player);chooseOutput(1);fullOutput=true;next();return false;
+            }
+            var source=RangedManifestationController.observe(f.player).orElse(null);
+            if(source==null){manifestationSource=null;cast(RangedManifestationRules.ROOT);return false;}
+            if(manifestationSource==null)manifestationSource=source.source();
+            h.assertTrue(source.source().equals(manifestationSource)
+                            &&RangedManifestationController.observedIntensity(f.player).orElse(null)==RangedManifestationRules.Intensity.MEDIUM,
+                    "Genuine Partial admits Medium; one actual source must support both techniques");
+            if(source.continuingPayments()<1)return false;
+            h.assertTrue(source.continuingMana()>0,"Medium actually pays its own continuing native cost");
+            var last=paid.stream().filter(p->p.manifestation().filter(b->b.source().equals(manifestationSource)).isPresent()).reduce((a,b)->b).orElse(null);
+            cast(last!=null&&RangedLegacyRoutes.route(last.abilityId()).filter(r->r.destination()==RangedLegacyRoutes.Destination.GASTER_DOMINION).isPresent()?BONES:GASTER);
+        }else if(step==5){
+            h.assertTrue(fullOutput&&record!=null&&record.portfolioReady(),"Original achievements precede the qualifying boss clear");
+            cast((casts&1)==0?GASTER:BONES);
+        }
+        h.assertTrue(age-stepAt<=3_000,"A mechanic must finish within its bounded original combat attempt; "+diagnostic());return false;
+    }
+
+    private void enterGallery(){
+        h.assertTrue(NativeOreTrial.definitionMatches(GALLERY),"Exact shipped gallery with two ordinary guards and terminal boss");
+        dungeon=f.player.server.getLevel(ResourceKey.create(Registries.DIMENSION,GALLERY.dimension()));
+        h.assertTrue(dungeon!=null,"Configured profile exposes the original shipped gallery dimension");chooseOutput(.02);
+        var home=f.player.serverLevel();var site=BlockPos.containing(f.player.position()).offset(1,0,1);var box=new AABB(site).inflate(3);
+        h.assertTrue(home.getEntitiesOfClass(DatapackGateEntity.class,box).isEmpty(),"Bounded entry site contains no previous gate");
+        h.assertTrue(GateOpener.openAt(home,site,0,GALLERY.dungeon(),DungeonRank.C),"Original public opener creates the native C-rank gallery gate");
+        var opened=home.getEntitiesOfClass(DatapackGateEntity.class,box);
+        h.assertTrue(opened.size()==1,"Exactly one original native gate opened");gate=opened.getFirst();
+        int ordinal=SITES.getOrDefault(f.player.server,0);h.assertTrue(ordinal<4,"Four disjoint native gallery sites at most");SITES.put(f.player.server,ordinal+1);
+        // Declared pre-generation site only. Native owners create the plan,
+        // structure, instance, participants, markers, original mobs and exit.
+        gate.getPersistentData().putDouble("tpx",34_000+ordinal*256);gate.getPersistentData().putDouble("tpy",80);gate.getPersistentData().putDouble("tpz",34_000);
+        gate.mobInteract(f.player,InteractionHand.MAIN_HAND);
+        var snapshot=GateEntryManager.buildSnapshot(f.player,gate,"");
+        h.assertTrue(snapshot.getBoolean("soloAllowed")||snapshot.getBoolean("soloPermitAffordable"),
+                "Actual prior ownership and existing resources must satisfy original gate entry: "+snapshot);
+        GateEntryManager.handleAction(f.player,gate.getStringUUID(),snapshot.getBoolean("soloAllowed")?"solo":"solo_permit");
+        h.assertTrue(f.player.getPersistentData().hasUUID("hs_active_gate")&&gate.getUUID().equals(f.player.getPersistentData().getUUID("hs_active_gate")),
+                "Original Society entry authorizes the exact Hunter; no participant is installed by this helper");
+    }
+    private List<LivingEntity> originalTargets(){
+        h.assertTrue(instance.rooms().size()==1&&instance.encounters().size()<=4,"Bounded authored encounter inventory");
+        var targets=new ArrayList<LivingEntity>();
+        for(var encounter:instance.encounters()){
+            h.assertTrue(encounter.trackedMobs().size()<=3,"No unbounded native encounter scan");
+            for(var id:encounter.trackedMobs()){
+                var body=dungeon.getEntity(id);if(!(body instanceof LivingEntity living)||!living.isAlive()||living.isRemoved())continue;
+                h.assertTrue(living instanceof Mob mob&&!mob.isNoAi()&&!living.noPhysics&&!living.isInvulnerable()
+                                &&living.getPersistentData().getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                                &&instance.id().toString().equals(living.getPersistentData().getString(DungeonMobLevelAdapter.INSTANCE_TAG))
+                                &&encounter.key().equals(living.getPersistentData().getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)),
+                        "Only actual registered gallery enemies retain their original AI, physics and vulnerability");
+                originalBodies.putIfAbsent(living,id);h.assertTrue(originalBodies.size()<=3,"Exactly three authored original bodies, never replacements");targets.add(living);
+            }
+        }
+        targets.sort(Comparator.comparingDouble(f.player::distanceToSqr));return List.copyOf(targets);
+    }
+    private LivingEntity chooseTarget(List<LivingEntity> targets){
+        var current=RangedCombatRuntime.current(f.player).flatMap(RangedCombatRuntime::focus).orElse(null);
+        if(current!=null)for(var target:targets)if(target.getUUID().equals(current))return target;return targets.getFirst();
+    }
+    private void face(LivingEntity target){
+        var direction=target.getEyePosition().subtract(f.player.getEyePosition());
+        float yaw=(float)Math.toDegrees(Math.atan2(-direction.x,direction.z));
+        float pitch=(float)-Math.toDegrees(Math.atan2(direction.y,Math.sqrt(direction.x*direction.x+direction.z*direction.z)));
+        f.player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Rot(yaw,pitch,f.player.onGround()));
+    }
+    private void focus(LivingEntity target){
+        face(target);var runtime=RangedCombatRuntime.current(f.player).orElseThrow();
+        if(runtime.focus().filter(target.getUUID()::equals).isPresent())return;
+        if(runtime.focus().isPresent())RangedPlayerControls.intent(f.player,new MonarchInputArbiter.Intent(MonarchInputArbiter.Action.FOCUS,MonarchInputArbiter.Kind.PRESS,++gesture));
+        RangedPlayerControls.intent(f.player,new MonarchInputArbiter.Intent(MonarchInputArbiter.Action.FOCUS,MonarchInputArbiter.Kind.PRESS,++gesture));
+    }
+    private void moveToward(Vec3 destination,LivingEntity target){
+        var offset=destination.subtract(f.player.position()).multiply(1,0,1);
+        if(offset.lengthSqr()<.04||!PowerCombat.hasLoadedBlockSupport(dungeon,f.player))return;
+        var delta=offset.normalize().scale(.24);var next=f.player.position().add(delta);
+        if(!dungeon.noCollision(f.player,f.player.getBoundingBox().move(delta)))return;
+        face(target);f.player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x,next.y,next.z,f.player.getYRot(),f.player.getXRot(),true));
+    }
+
+    private boolean cast(String root){
+        if(age-lastCastAt<8||net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",root)>0)return false;
+        var ability=PowerCatalog.get().abilities().get(root);if(ability==null||!HunterSkills.hasLearned(f.player,ability.name()))return false;
+        var receipts=new ArrayList<NativeCastCommits.Receipt>();double before=HunterMana.current(f.player);
+        var watch=NativeCastCommits.observe(f.player,1,()->!closed,receipts::add).orElseThrow();
+        try{HunterAbilityRegistry.cast(f.player,ability.name());}finally{watch.close();}lastCastAt=age;
+        if(receipts.isEmpty()){
+            h.assertTrue(before==HunterMana.current(f.player),"Native admission refusal cannot silently debit or supply a source");
+            return false; // Only ordinary native regeneration/cooldowns continue. Never refill or replay.
+        }
+        h.assertTrue(receipts.size()==1&&receipts.getFirst().ability()==ability
+                        &&receipts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                        &&receipts.getFirst().paidAmount()>0&&before-HunterMana.current(f.player)==receipts.getFirst().paidAmount(),
+                "Successful original input spends one exact native payment on the learned root: "+root);
+        casts++;paidMana+=receipts.getFirst().paidAmount();return true;
+    }
+    private void chooseOutput(double output){
+        var old=RangedPreferencesStore.read(f.player).preferences().orElseThrow();
+        var selected=new RangedPreferences(old.revision(),
+                new RangedPreferences.Gaster(RangedPreferences.Formation.WING,RangedPreferences.Firing.SINGLE,
+                        RangedPreferences.BlasterType.STANDARD,1,output,RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW),
+                new RangedPreferences.Bones(RangedPreferences.BonePattern.BARRAGE,RangedPreferences.RandomStyle.TACTICAL,
+                        RangedPreferences.BoneSize.STANDARD,RangedPreferences.BoneColor.WHITE,1,output),
+                new RangedPreferences.Gravity(RangedPreferences.GravityAction.WELL,1,.5,24),old.utility(),old.authority(),
+                RangedPreferences.Spending.CONSERVATIVE,old.reserveMana(),old.automaticDodge());
+        h.assertTrue(RangedPreferencesStore.update(f.player,old.revision(),selected).status()==RangedPreferencesStore.Status.SAVED,
+                "Only normal character-owned count/output/technique choices change; no price, mana or result is supplied");
+    }
+    private boolean verifyComplete(JudgmentCompletion record){
+        h.assertTrue(instance.completed()&&record.portfolioReady()&&record.completed()&&originalBodies.size()==3
+                        &&record.matches(parent)&&record.victory().isPresent()&&record.completion().isPresent()
+                        &&RangedLastJudgmentQualification.earnedStage(f.player).orElse(null)==AuthorityLedger.Stage.COMPLETE,
+                "Only the actual portfolio, original paid fatal boss clear and exact saved receipts qualify Complete Authority");
+        var victory=record.victory().orElseThrow();
+        h.assertTrue(victory.fatal().instance().equals(instance.id())&&paid.stream().anyMatch(p->p.event().equals(victory.fatal().event())
+                        &&p.originalTarget().getUUID().equals(victory.fatal().target())&&!p.originalTarget().isAlive()
+                        &&p.nativeInvocation().equals(victory.fatal().cast())&&p.actualHealthAndAbsorptionLost()==victory.fatal().damage()),
+                "Completed instance belongs to the exact observed original-body paid fatal attack, not a copied clear archive");
+        var now=PowerPolicyServer.authorityLedger(f.player.server);
+        h.assertTrue(now.lastJudgments().get(parent.attempt())==parent&&now.progress().equals(originalAuthority.progress())
+                        &&now.fragments().equals(originalAuthority.fragments())&&now.transactions().equals(originalAuthority.transactions())
+                        &&originalClaims.equals(VesselClaimSavedData.get(f.player.server.overworld()).save(new CompoundTag(),f.player.server.registryAccess())),
+                "Exact returned parent, all legacy fragment data and every native claim survive the achievement upgrade");
+        try{
+            var root=f.player.server.getWorldPath(LevelResource.ROOT);
+            var disk=read(root.resolve("data").resolve(PowerPolicySavedData.NAME+".dat")).getCompound("data");
+            h.assertTrue(AuthorityLedgerCodec.write(now).equals(disk.getCompound(AuthorityLedgerCodec.TAG_KEY)),
+                    "Exact completed Authority owner is genuinely present in the original native world checkpoint");
+            var player=read(root.resolve("playerdata").resolve(f.player.getStringUUID()+".dat"));
+            var receipt=player.getCompound("NeoForgeData").getCompound("PlayerPersisted").getCompound("huntersgates:judgment_completion");
+            h.assertTrue(receipt.hasUUID("receipt")&&record.completion().orElseThrow().receipt().equals(receipt.getUUID("receipt"))
+                            &&record.identity().equals(receipt.getUUID("portfolio"))&&parent.attempt().equals(receipt.getUUID("parent")),
+                    "Same original native player save carries the matching completion receipt; no test installed it");
+        }catch(java.io.IOException failed){throw new IllegalStateException("Original Complete checkpoints must be readable",failed);}
+        System.out.println("HG_LAST_JUDGMENT_COMPLETE_RESULT "+new com.google.gson.Gson().toJson(Map.ofEntries(
+                Map.entry("scope","synthetic_prior_job_then_actual_last_judge_return_and_native_dungeon_achievements"),
+                Map.entry("owner",f.player.getStringUUID()),Map.entry("parent_attempt",parent.attempt().toString()),
+                Map.entry("portfolio",record.identity().toString()),Map.entry("instance",instance.id().toString()),
+                Map.entry("dungeon",GALLERY.dungeon().toString()),Map.entry("mechanics",record.achievements().size()),
+                Map.entry("original_native_bodies",originalBodies.size()),Map.entry("actual_paid_hits",paid.size()),
+                Map.entry("direct_native_casts",casts),Map.entry("direct_native_mana",paidMana),
+                Map.entry("fatal_paid_event",victory.fatal().event().toString()),
+                Map.entry("completion_receipt",record.completion().orElseThrow().receipt().toString()),
+                Map.entry("stage","COMPLETE"),Map.entry("earned_first_job_campaign",false))));
+        completed=true;return true;
+    }
+    private static CompoundTag read(java.nio.file.Path path)throws java.io.IOException{
+        if(!Files.isRegularFile(path)||Files.size(path)<=0||Files.size(path)>64L*1024*1024)throw new java.io.IOException("Missing or oversized checkpoint");
+        try(var stream=Files.newInputStream(path)){return NbtIo.readCompressed(stream,NbtAccounter.create(64L*1024*1024));}
+    }
+    private static boolean has(JudgmentCompletion record,JudgmentCompletion.Mechanic kind){return record!=null&&record.achievements().containsKey(kind);}
+    private void next(){step++;stepAt=age;}
+    private String diagnostic(){return "phase="+step+", ticks="+age+", casts="+casts+", positiveHits="+paid.size()
+            +", originalBodies="+originalBodies.size()+", mana="+HunterMana.current(f.player)+", progress="+RangedCompletionAchievements.status(f.player);}
+    /** A following mechanism probe may observe the same earned actor without
+     * removing its native gate, restoring preferences or closing its fixture. */
+    void finishObservation(){
+        if(!completed)throw new IllegalStateException("Actual saved Complete qualification must finish first");
+        if(observation!=null){observation.close();observation=null;}
+    }
+    @Override public void close(){
+        if(closed)return;closed=true;if(observation!=null)observation.close();
+        for(var mode:RangedAuthorityRules.Mode.values())RangedAuthorityController.dismiss(f.player,mode);
+        RangedManifestationController.dismiss(f.player);
+        var old=RangedPreferencesStore.read(f.player).preferences().orElse(null);
+        if(old!=null)RangedPreferencesStore.update(f.player,old.revision(),new RangedPreferences(old.revision(),originalChoices.gaster(),
+                originalChoices.bones(),originalChoices.gravity(),originalChoices.utility(),originalChoices.authority(),
+                originalChoices.spending(),originalChoices.reserveMana(),originalChoices.automaticDodge()));
+        if(gate!=null)gate.discard();
+    }
+}

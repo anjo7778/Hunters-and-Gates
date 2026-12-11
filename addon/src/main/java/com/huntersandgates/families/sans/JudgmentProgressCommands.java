@@ -73,6 +73,7 @@ public final class JudgmentProgressCommands {
             tell(source,"Native Job Change: level "+nativeJob.level()+"/"+nativeJob.jobLevel()+", earned points met="+nativeJob.nativePointsMet()+", selection pending="+nativeJob.selectionPending()+".");
             tell(source,"Soul Warden: "+(nativeJob.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
             tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.status(owner));
+            tell(source,com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.status(owner));
             tell(source,"/hunterjudgment enter job|last_judgment | leave | abandon | claim. Last Judgment requires the earned native Job and grants initial Authority only after actual victory and safe return.");return 1;
         }
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){

@@ -15,5 +15,7 @@ public final class RangedManifestationClientRegistration {
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(RangedManifestationRegistration.TYPE.get(),NoopRenderer::new);
         event.registerEntityRenderer(com.huntersandgates.families.sans.ranged.RangedAuthorityRegistration.TYPE.get(),NoopRenderer::new);
+        event.registerEntityRenderer(com.huntersandgates.families.sans.ranged.RangedVerdictRegistration.TYPE.get(),NoopRenderer::new);
+        event.registerEntityRenderer(com.huntersandgates.families.sans.ranged.RangedFlightRegistration.TYPE.get(),NoopRenderer::new);
     }
 }

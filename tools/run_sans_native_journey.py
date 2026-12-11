@@ -169,6 +169,7 @@ def verify_post_job_learning_results(output,host):
     require(len({(r['pid'],r['process_started']) for r in rows})==3,'Learning requires three distinct native JVMs')
     baseline={'Bone Barrage','Gaster Blaster','Hunter Shortcut','Hunter Soul Grip','Hunter Emergency Shortcut'}
     core={'Bone Barrage','Gaster Blaster','Hunter Shortcut'}
+    flight='Soul Levitation'
     def names(raw):
         require(isinstance(raw,str) and len(raw)<65536,'Bounded original native learned string required')
         values=[v for v in re.split('[.,]',raw) if v]
@@ -187,13 +188,18 @@ def verify_post_job_learning_results(output,host):
         before=names(row['learning_before']);after=names(row['learning_after'])
         if stage=='seed':
             require(row.get('learning_seed_uses_original_owner_only') is True and row.get('seed_original_periodic_learning_settled') is True
-                    and row['seed_original_learning_native_ticks']>=40 and before==after and core<=after and not (baseline-core)&after,
-                    'Legacy seed uses the original learning owner and must not pregrant missing consolidated roots')
+                    and row['seed_original_learning_native_ticks']>=40 and before==after and core<=after and not (baseline-core)&after
+                    and flight not in after and row.get('controlled_historical_flight_name')is not True,
+                    'Legacy learning seed uses the original owner and may pregrant neither missing consolidated roots nor completed-Job Flight')
         else:
-            require(row['initial_ready_tick']>0 and 0<=row['learning_elapsed_native_ticks']<100 and before==previous and before<=after and baseline<=after and after-before<=baseline,
-                    'Original cadence must learn missing roots, preserve unrelated original skills and keep exact reopen custody')
+            require(row['initial_ready_tick']>0 and 0<=row['learning_elapsed_native_ticks']<100 and before==previous and before<=after
+                    and baseline<=after and flight in after and after-before<=baseline|{flight},
+                    'Original cadence may add only consolidated roots and canonical completed-Job Flight while preserving exact unrelated/reopen custody')
             require(all(row.get(k) is True for k in ('learning_original_periodic_owner','learning_original_skills_preserved','learning_only_consolidated_additions','learning_baseline_usable_after_job','learning_native_job_retained','learning_no_trial_or_authority_grant')),
                     'Normal current native learning must preserve the prior job and grant no new trial or Authority')
+            require(row.get('learning_flight_root')=='sans_soul_levitation'and row.get('learning_flight_name')==flight
+                    and row.get('learning_flight_completed_native_job')is True and row.get('learning_flight_original_periodic_owner')is True,
+                    'Only the original completed native Job and original periodic learning may authorize the canonical Flight addition')
             require(row['learning_actual_skill_points']==7 and row['learning_actual_level']==40,'Learning cannot alter original native SP/level')
             require(re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (archive is None or row['archive_sha256']==archive),'Learning changed its immutable legacy archive')
             archive=row['archive_sha256']
@@ -228,6 +234,10 @@ def verify_native_job_results(output,host):
         require(row.get('native_job_live_enemy_scan_limit')==64 and row.get('native_job_cumulative_enemy_record_limit')==256,
                 'Keep the original64 live scan while bounding the separate cumulative two-phase native identity record')
         if stage=='adopted':
+            require(row.get('native_job_input_strategy')=='ready_domain_reserve_and_continuous_tangent_candidate'
+                    and row.get('native_job_projectile_budget_controller')=='original_ready_domain_quote'
+                    and row.get('native_job_retreat_controller')=='current_supported_continuous_tangent',
+                    'The ordinary-input strategy candidate must retain explicit original resource and movement owners')
             require(all(row.get(k) is True for k in ('native_job_original_entry','native_job_original_quest_defeated','native_job_original_return_portal','native_job_no_premature_claim')),'Actual original quest entry/boss/advancement/return must precede replacement admission')
             require(row['native_job_original_quest_points']>=row['native_job_original_required_points']>0 and row['native_job_actual_paid_hits']>0 and row['native_job_actual_paid_damage']>0,'Original native quest must earn real required points and attributable paid damage')
             require(row['native_job_observations'][0]['points']==0,'Native quest points cannot be preseeded')
@@ -315,6 +325,20 @@ def verify_native_job_results(output,host):
                         and cast['receipt_actor']==row['owner'],
                         'Staggered input requires its original native receipt, exact positive debit and unchanged paid cooldown owner')
                 native_receipts.add(cast['native_receipt'])
+                budget=cast['domain_budget'];prior_domains=[d for d in row['native_job_original_domain_inputs']if d['native_tick']<cast['native_tick']]
+                require(budget['ability']==('ice_2'if len(prior_domains)%2==0 else'fire_2')
+                        and type(budget['learned'])is bool and type(budget['ready'])is bool
+                        and type(budget['nativeQuote'])is int and budget['nativeQuote']>0
+                        and type(budget['nativeCooldown'])is int and budget['nativeCooldown']>=0
+                        and isinstance(budget['world'],str)and re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]+',budget['world'])
+                        and type(budget['worldTick'])is int and budget['worldTick']>=0,
+                        'A projectile reserve must observe the next actually learned original domain and native quote/cooldown/world clock')
+                same_world=[d for d in prior_domains if d['world']==budget['world']]
+                require(budget['priorPaidUntil']==(same_world[-1]['paid_until']if same_world else 0)
+                        and budget['ready']==(budget['learned']and budget['nativeCooldown']==0 and budget['worldTick']>=budget['priorPaidUntil'])
+                        and type(budget['reserve'])is int and budget['reserve']==(budget['nativeQuote']if budget['ready']else 0)
+                        and cast['mana_after']>=budget['reserve'],
+                        'An optional paid projectile cannot consume a ready domain quote or hide an existing full paid lifetime')
                 preceding=[choice for choice in focus if choice['native_tick']<=cast['native_tick']]
                 require(preceding and preceding[-1]['target']==cast['target'] and cast['movement_threat']in enemies and cast['target_current_ray']is True
                         and cast['target_first_observed_body']==cast['target']
@@ -370,7 +394,32 @@ def verify_native_job_results(output,host):
                         'A handled-but-refused input cannot supply a paid domain lifetime, native receipt or cooldown')
                 native_receipts.add(domain['native_receipt']);deadlines[world]=domain['paid_until'];prior_domain_tick=domain['native_tick']
                 require(len(deadlines)<=4,'Native domain evidence cannot expand its bounded world record')
-            require(len(row['native_job_retained_retreat_inputs'])<=128,'Ordinary retained retreat observations must remain bounded')
+            retreat=row['native_job_retained_retreat_inputs'];require(len(retreat)<=128,'Ordinary retained retreat observations must remain bounded')
+            prior_retreat=None
+            for move in retreat:
+                require(type(move['native_tick'])is int and move['native_tick']>0 and (prior_retreat is None or move['native_tick']>prior_retreat)
+                        and move['maximum_directions']==16 and move['maximum_supported_steps']==8
+                        and type(move['observed_original_bodies'])is int and 0<=move['observed_original_bodies']<=64
+                        and type(move['continued_tangent'])is bool and move['native_step']in(.18,.28),
+                        'Continuous steering keeps the original sixteen-direction/eight-step/sixty-four-body search and ordinary input speed')
+                for key in('origin','supported_goal','heading','previous_heading'):
+                    point=move[key];require(type(point)is dict and set(point)=={'x','y','z'}
+                            and all(type(v)in(int,float)and math.isfinite(v)and abs(v)<=30_000_000 for v in point.values()),
+                            'A steering observation must contain finite original native coordinates and direction')
+                delta=[move['supported_goal'][k]-move['origin'][k]for k in('x','y','z')]
+                heading=[move['heading'][k]for k in('x','y','z')];previous=[move['previous_heading'][k]for k in('x','y','z')]
+                actual=math.sqrt(sum(v*v for v in delta));length=sum(v*v for v in heading);prior_length=sum(v*v for v in previous)
+                require(all(type(move[k])in(int,float)and math.isfinite(move[k])for k in('travel','nearest_original_enemy_squared'))
+                        and 0<move['travel']<=8*move['native_step']+1e-6 and abs(actual-move['travel'])<1e-6
+                        and move['nearest_original_enemy_squared']>=4 and abs(length-1)<1e-6 and abs(heading[1])<1e-9
+                        and (prior_length==0 or abs(prior_length-1)<1e-6)
+                        and sum(a*b for a,b in zip(delta,heading))>=actual-1e-6,
+                        'The selected original supported tangent cannot teleport, reverse its declared path or discard current hostile clearance')
+                if move['continued_tangent']:
+                    require(abs(prior_length-1)<1e-6 and sum(a*b for a,b in zip(previous,heading))>.999999
+                            and abs(move['travel']-8*move['native_step'])<1e-6,
+                            'A continued tangent must retain its real previous direction for one fully checked ordinary stretch')
+                prior_retreat=move['native_tick']
             outcomes=row['native_job_original_class_paid_outcomes'];require(0<len(outcomes)<=512 and row['native_job_actual_paid_hits']>=len(outcomes),'Native class quest needs actual paid source outcomes')
             events=set()
             for fact in outcomes:
@@ -385,6 +434,14 @@ def verify_native_job_results(output,host):
             historical=row['archive_sha256']
             require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant','native_job_completed_certificate_rejected_during_custody_retirement','native_job_actual_claim_after_fresh_custody')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
             require(row.get('native_job_completed_native_proof') is True and row.get('native_job_temporary_loan_revoked') is True,'Completed actual native Job and settled temporary loan required')
+            before_flight=row['native_job_preclaim_learned'];after_flight=row['native_job_postclaim_learned']
+            require(all(type(names)is list and 0<len(names)<=256 and all(isinstance(n,str)and n for n in names)
+                        and len(names)==len(set(names))for names in(before_flight,after_flight))
+                    and 'Soul Levitation'not in before_flight and 'Soul Levitation'in after_flight
+                    and set(before_flight)<=set(after_flight)
+                    and set(after_flight)-set(before_flight)<={'Bone Barrage','Gaster Blaster','Hunter Shortcut','Hunter Soul Grip','Hunter Emergency Shortcut','Hunter Sans Authority','Soul Levitation'}
+                    and row.get('native_job_flight_root')=='sans_soul_levitation'and row.get('native_job_flight_original_periodic_owner')is True,
+                    'A real first native Job may learn canonical Flight only after claim, without losing old skills or adding unearned later roots')
             require(row['native_job_actual_identity']=='huntersgates:soul_warden' and row['native_job_actual_job']>0,'Actual original stable native Vessel assignment required')
             required={'GASTER':2,'BONES':2,'GRAVITY':1,'EVASION':1,'COMBINED':3,'GUARDIAN':1}
             require(set(row['native_job_actual_chambers'])==set(required) and set(row['native_job_original_chamber_enemies'])==set(required),'Each genuine chamber must retain its actual original bodies')
@@ -414,6 +471,31 @@ def verify_melee_results(output,host):
         require(row.get('melee_default_runtime_present_before_payment') is True,'Automatic native defense must be armed without a prior ranged cast or diagnostic runtime creation')
         require(row.get('ordinary_mastery_no_optional_observer') is True and row['ordinary_mastery_actual_health_lost']>0 and row['ordinary_mastery_paid_native_mana']>0
                 and row['ordinary_mastery_after_tick']>row['ordinary_mastery_before_tick'] and row.get('ordinary_mastery_original_evidence_changed') is True,'Actual useful paid ordinary combat must change the existing native mastery evidence without installing an optional observer')
+        require(row.get('ordinary_mastery_input_controller')=='native_white_barrage_settings'
+                and row.get('ordinary_mastery_selected_pattern')=='BARRAGE' and row.get('ordinary_mastery_selected_color')=='WHITE'
+                and row.get('ordinary_mastery_settings_preserved_native_owners')is True and row.get('ordinary_mastery_original_settings_restored')is True,
+                'The ordinary mastery input must select existing White/Barrage through native settings and restore unrelated original custody')
+        source=row.get('ordinary_mastery_original_source');cast_tick=row.get('ordinary_mastery_original_cast_tick')
+        require(isinstance(source,str)and str(uuid.UUID(source))==source and type(cast_tick)is int and cast_tick>0,
+                'One original actually paid native Bone source and its original cast tick are required')
+        frames=row.get('ordinary_mastery_actual_bone_frames');require(type(frames)is list and 0<len(frames)<=16,'Actual bounded native primitive frames are required')
+        prior_frame_tick=cast_tick;prior_revision=-1;fired=False
+        for frame in frames:
+            require(frame['source']==source and frame['original_target']==enemy and type(frame['native_tick'])is int
+                    and prior_frame_tick<frame['native_tick']<=cast_tick+104 and type(frame['revision'])is int and frame['revision']>prior_revision,
+                    'A displayed primitive must belong to the original paid body/target and an increasing native source tick')
+            nodes=frame['nodes'];require(type(nodes)is list and 0<len(nodes)<=384 and len({n['id']for n in nodes})==len(nodes),'Original finite Bone primitive identities must not be duplicated')
+            for node in nodes:
+                require(type(node['id'])is int and 0<=node['id']<384 and node['kind']=='STANDARD' and node['color']=='WHITE' and type(node['charging'])is bool,
+                        'The actual ordinary baseline source must retain its selected original White Standard primitive')
+                for key in('base','tip'):
+                    require(type(node[key])is dict and set(node[key])=={'x','y','z'}and all(type(v)in(int,float)and math.isfinite(v)for v in node[key].values()),
+                            'Original native primitive geometry must remain finite')
+                if not node['charging']:
+                    require(frame['native_tick']-cast_tick>=8,'An ordinary White primitive cannot bypass the original native charge')
+                    fired=True
+            prior_frame_tick=frame['native_tick'];prior_revision=frame['revision']
+        require(fired,'A charging display alone cannot replace an actual fired primitive and useful native damage')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee perception, actual paid escape/disabled-defense hit, and existing mastery owner receiving real unobserved paid damage. Controlled starting character and vanilla regression target; not earned level/trial history, all attacks, rendered or full Sans acceptance.'}
 
 def verify_results(output,host):

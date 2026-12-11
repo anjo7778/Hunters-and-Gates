@@ -17,6 +17,7 @@ public final class RangedGravityController extends LeasedFamilyController implem
     private static final class Control {
         final RangedGravityProgram.Target original;final LivingEntity body;final Object interval=new Object();final int end;
         double peak;final double initialY;boolean rose,slammed,hit,ended,masteryReported;int impulses,forceTick;Vec3 forceOrigin,lastImpulse;
+        RangedAuthorityController.CompletionSupport completionDomain;RangedCompletionEncounter completionEncounter;long forceAt;
         Control(RangedGravityProgram.Target original,LivingEntity body,int end){this.original=original;this.body=body;this.end=end;initialY=peak=body.getY();}
     }
     private RangedNativeAdmission.Prepared plan;private FamilyExecution execution;private FamilyExecution.Exposure exposure;
@@ -67,6 +68,9 @@ public final class RangedGravityController extends LeasedFamilyController implem
                     &&body.position().subtract(control.forceOrigin).dot(control.lastImpulse)>1e-5){
                 control.masteryReported=true;com.huntersandgates.progression.PowerMasteryEvents.control(e.actor(),body,e.lease(),true);
                 if(e.actor() instanceof net.minecraft.server.level.ServerPlayer player)RangedJobTrial.gravityOutcome(player,this);
+                if(e.actor() instanceof net.minecraft.server.level.ServerPlayer player&&control.completionDomain!=null
+                        &&control.completionEncounter!=null&&control.completionDomain.current(player))
+                    RangedCompletionAchievements.gravityObserved(player,new CompletionMotion(this,control));
             }
             if(program.action()==RangedPreferences.GravityAction.CRUSH&&control.slammed&&!control.hit&&control.rose&&body.onGround()
                     &&PowerCombat.hasLoadedBlockSupport(execution.level(),body)){
@@ -91,12 +95,38 @@ public final class RangedGravityController extends LeasedFamilyController implem
             if(combined!=RangedLoadedSpace.Result.CLEAR&&combined!=RangedLoadedSpace.Result.BLOCKED)continue;
             var additional=body.getBoundingBox().minmax(body.getBoundingBox().move(delta));
             if(RangedLoadedSpace.inspect(body,additional)!=RangedLoadedSpace.Result.CLEAR)continue;
+            if(e.actor() instanceof net.minecraft.server.level.ServerPlayer player&&!control.masteryReported){
+                control.completionDomain=RangedAuthorityController.completionDomain(player,body);
+                control.completionEncounter=control.completionDomain==null?null:RangedCompletionEncounter.capture(player,body);
+                control.forceAt=player.server.overworld().getGameTime();
+            }
             body.setDeltaMovement(motion);body.hurtMarked=true;control.impulses++;
             if(delta.y<0)control.slammed=true;
             control.forceOrigin=body.position();control.lastImpulse=delta;control.forceTick=execution.level().getServer().getTickCount();
             if(age%4==0)e.effect(PowerEffectEntity.TETHER,program.center().add(0,.4,0),body.getBoundingBox().getCenter(),.1f,3);
         }
         if(!active||age>=program.chargeTicks()+program.durationTicks())discard();
+    }
+    /** Produced at the existing observed directional-motion boundary. A copy
+     * of a diagnostic TargetObservation cannot construct this witness. */
+    static final class CompletionMotion {
+        final RangedGravityController source;final Control original;final int tick;
+        final com.huntersandgates.policy.JudgmentCompletion.Control history;
+        private CompletionMotion(RangedGravityController source,Control original){
+            this.source=source;this.original=original;tick=source.getServer().getTickCount();
+            history=new com.huntersandgates.policy.JudgmentCompletion.Control(UUID.randomUUID(),source.getUUID(),
+                    source.execution.lease().nativeCastIdentity(),original.body.getUUID(),original.forceAt,
+                    source.getServer().overworld().getGameTime(),original.body.position().distanceTo(original.forceOrigin));
+        }
+        boolean current(net.minecraft.server.level.ServerPlayer owner){return source.plan!=null&&source.plan.owner()==owner
+                &&source.fundedActive()&&source.leaseValid()&&source.getServer().getTickCount()==tick
+                &&source.controls.contains(original)&&original.masteryReported&&original.body.isAlive()
+                &&original.completionDomain!=null&&original.completionDomain.current(owner)
+                &&original.completionEncounter!=null&&original.completionEncounter.currentOwner()
+                &&source.execution.level().getEntity(original.body.getUUID())==original.body;}
+        LivingEntity target(){return original.body;}
+        RangedCompletionEncounter encounter(){return original.completionEncounter;}
+        RangedAuthorityController.CompletionSupport support(){return original.completionDomain;}
     }
     public record TargetObservation(UUID id,int impulses,int end,boolean ended,double initialY,double peakY,Vec3 position,Vec3 velocity,boolean noAi,boolean noGravity,boolean lifted,boolean slammed,boolean damageAttempted,boolean actualDirectionalMotionObserved){}
     /** Read-only bounded original-source diagnostics, including a retired

@@ -18,6 +18,7 @@ public final class AuthorityLedger {
     public static final int MAX_FRAGMENTS = 4096, MAX_DISCOVERIES = 16384, MAX_TRANSACTIONS = 16384;
     public static final int MAX_ATTEMPTS = 8192, MAX_FACTS_PER_ATTEMPT = 128, MAX_FACTS = 65536;
     public static final int MAX_LAST_JUDGMENTS = 8192;
+    public static final int MAX_JUDGMENT_COMPLETIONS = 8192, MAX_COMPLETION_EVENTS = 65536;
     public enum Stage { ATTUNED, PARTIAL, COMPLETE }
     public enum CustodyKind { PLAYER_INVENTORY, PLAYER_LOT, HUNTER_LOT, GUILD_LOT }
     public enum TxKind { ISSUE, TRANSFER, CONSUME }
@@ -126,6 +127,7 @@ public final class AuthorityLedger {
     private final Map<Key, Progress> progress;
     private final int schema;
     private final Map<UUID, LastJudgmentInheritance> lastJudgments;
+    private final Map<UUID, JudgmentCompletion> judgmentCompletions;
     // Derived from this immutable snapshot only; not a saved or independent discovery owner.
     private volatile Map<PowerHolder, List<KnownDiscovery>> knownDiscoveryIndex;
 
@@ -139,12 +141,20 @@ public final class AuthorityLedger {
                     Map<UUID, Transaction> transactions, Map<UUID, Discovery> discoveries,
                     Map<UUID, Attempt> attempts, Map<Key, Progress> progress, int schema,
                     Map<UUID, LastJudgmentInheritance> lastJudgments) {
+        this(revision, settings, fragments, transactions, discoveries, attempts, progress, schema, lastJudgments, Map.of());
+    }
+    AuthorityLedger(long revision, AuthoritySettings settings, Map<UUID, Fragment> fragments,
+                    Map<UUID, Transaction> transactions, Map<UUID, Discovery> discoveries,
+                    Map<UUID, Attempt> attempts, Map<Key, Progress> progress, int schema,
+                    Map<UUID, LastJudgmentInheritance> lastJudgments, Map<UUID, JudgmentCompletion> judgmentCompletions) {
         nonnegative(revision); this.revision = revision; this.settings = Objects.requireNonNull(settings);
         this.fragments = bounded(fragments, MAX_FRAGMENTS); this.transactions = bounded(transactions, MAX_TRANSACTIONS);
         this.discoveries = bounded(discoveries, MAX_DISCOVERIES); this.attempts = bounded(attempts, MAX_ATTEMPTS);
         this.progress = bounded(progress, MAX_ATTEMPTS);
         this.lastJudgments = bounded(lastJudgments, MAX_LAST_JUDGMENTS);
-        if (schema < 1 || schema > 2 || schema == 1 && !this.lastJudgments.isEmpty()) throw invalid("Unknown encounter history schema");
+        this.judgmentCompletions = bounded(judgmentCompletions, MAX_JUDGMENT_COMPLETIONS);
+        if (schema < 1 || schema > 3 || schema == 1 && !this.lastJudgments.isEmpty()
+                || schema < 3 && !this.judgmentCompletions.isEmpty()) throw invalid("Unknown encounter history schema");
         this.schema = schema;
         validate();
     }
@@ -158,6 +168,7 @@ public final class AuthorityLedger {
     int schema() { return schema; }
     /** Immutable history only. No public DTO creates or advances an encounter award. */
     public Map<UUID, LastJudgmentInheritance> lastJudgments() { return lastJudgments; }
+    public Map<UUID, JudgmentCompletion> judgmentCompletions() { return judgmentCompletions; }
     public Optional<LastJudgmentInheritance> lastJudgmentInheritance(PowerHolder holder) {
         if (holder == null || holder.kind() != PowerHolder.Kind.PLAYER) return Optional.empty();
         return lastJudgments.values().stream().filter(h -> h.owner().equals(holder.id()) && h.returnedVictory()).findFirst();
@@ -168,14 +179,23 @@ public final class AuthorityLedger {
     }
     /** Generic fragment transactions may retain these exact original objects, never import a decoded copy. */
     boolean preservesLastJudgmentHistory(AuthorityLedger next) {
-        return next != null && schema == next.schema && lastJudgments.equals(next.lastJudgments);
+        return next != null && schema == next.schema && lastJudgments.equals(next.lastJudgments)
+                && judgmentCompletions.equals(next.judgmentCompletions);
     }
     AuthorityLedger advanceLastJudgment(com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.NativeChange change) {
         if (change == null || !change.authenticates(change.server(), this)) throw invalid("No original current native encounter writer");
         long nextRevision = increment(revision);
         var history = copy(lastJudgments);
         history.put(change.attempt(), LastJudgmentInheritance.advance(change, history.get(change.attempt()), nextRevision));
-        return new AuthorityLedger(nextRevision, settings, fragments, transactions, discoveries, attempts, progress, 2, history);
+        return new AuthorityLedger(nextRevision, settings, fragments, transactions, discoveries, attempts, progress,
+                Math.max(2, schema), history, judgmentCompletions);
+    }
+    AuthorityLedger advanceJudgmentCompletion(com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.NativeChange change) {
+        if (change == null || !change.authenticates(change.server(), this)) throw invalid("No original current completion observer");
+        long nextRevision = increment(revision); var history = copy(judgmentCompletions);
+        history.put(change.owner(), JudgmentCompletion.advance(change, history.get(change.owner()), nextRevision));
+        return new AuthorityLedger(nextRevision, settings, fragments, transactions, discoveries, attempts, progress,
+                3, lastJudgments, history);
     }
     public Optional<Fragment> fragment(UUID id) { return Optional.ofNullable(fragments.get(id)); }
 
@@ -409,7 +429,7 @@ public final class AuthorityLedger {
     }
     private AuthorityLedger next(AuthoritySettings settings, Map<UUID, Fragment> fs, Map<UUID, Transaction> ts,
                                   Map<UUID, Discovery> ds, Map<UUID, Attempt> as, Map<Key, Progress> ps) {
-        return new AuthorityLedger(increment(revision), settings, fs, ts, ds, as, ps, schema, lastJudgments);
+        return new AuthorityLedger(increment(revision), settings, fs, ts, ds, as, ps, schema, lastJudgments, judgmentCompletions);
     }
 
     private void validate() {
@@ -526,6 +546,22 @@ public final class AuthorityLedger {
                 previous = h;
             }
         }
+        int completionEvents = 0; var castOwners = new java.util.HashMap<UUID, UUID>();
+        for (var entry : judgmentCompletions.entrySet()) {
+            var completion = entry.getValue();
+            if (completion == null || !entry.getKey().equals(completion.owner()) || completion.revision() > revision
+                    || !completion.matches(lastJudgments.get(completion.parentAttempt())))
+                throw invalid("Complete Authority has no exact original returned parent");
+            for (var event : completion.originalEvents()) {
+                if (!originalEvents.add(event)) throw invalid("Replayed Complete Authority native event");
+                if (++completionEvents > MAX_COMPLETION_EVENTS) throw invalid("Complete Authority history is full");
+            }
+            for (var cast : completion.nativeCasts()) {
+                var previousOwner = castOwners.putIfAbsent(cast, completion.owner());
+                if (previousOwner != null && !previousOwner.equals(completion.owner())) throw invalid("Foreign paid completion source");
+            }
+        }
+        if (castOwners.keySet().stream().anyMatch(originalEvents::contains)) throw invalid("Native cast reused as an earned event");
     }
     private void verifyStage(Progress p, UUID id, Stage stage) {
         var a = required(attempts, id); var tx = required(transactions, a.consumedBy());

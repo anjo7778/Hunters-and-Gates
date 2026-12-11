@@ -27,6 +27,13 @@ import net.solocraft.api.skill.HunterSkills;
  * deliberately unpaid native damage; no case seeds a permit, journal or stage. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class NativeLastJudgmentGameTests {
+    /** Test-only continuation of the same actually returned native actor. It
+     * is reached after all original victory and paid Authority assertions. */
+    public interface Continuation extends AutoCloseable { boolean tick(); @Override void close(); }
+    public static void startPaidVictoryThen(GameTestHelper h,
+            java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuation) {
+        new Encounter(h,Mode.VICTORY,Objects.requireNonNull(continuation)).start();
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=6_000,batch="alpha2_last_judgment_paid_victory")
     public static void actualPaidNativeDefeatAndDurableReturnGrantOnlyPartialAuthority(GameTestHelper h) {
         new Encounter(h, Mode.VICTORY).start();
@@ -129,9 +136,16 @@ public final class NativeLastJudgmentGameTests {
         RangedLastJudgeBossEntity boss; RangedLastJudgmentTrial.BossPermit permit;
         NativeLastJudgmentAuthorityProbe authorityProbe;
         Map<String,Object> victoryReport;
+        final java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuationFactory;
+        Continuation continuation;
         Encounter(GameTestHelper h, Mode mode) {
+            this(h,mode,null);
+        }
+        Encounter(GameTestHelper h, Mode mode,
+                java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuationFactory) {
             this.h=h; this.mode=mode; f=NativeLastJudgmentFixtures.open(h,
                     mode==Mode.RETIRED_ACTOR?NativeLastJudgmentFixtures.Start.PILOT40:NativeLastJudgmentFixtures.Start.ENDGAME_COMPONENT);
+            this.continuationFactory=continuationFactory;
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,LivingDeathEvent.class,deathObserver);
             cleanup(h,this::close);
         }
@@ -145,11 +159,15 @@ public final class NativeLastJudgmentGameTests {
         void tick() {
             ticks++; f.tick();
             h.assertTrue(f.player.isAlive()&&!f.player.isRemoved(), "The real prepared Survival actor must survive this bounded component: "+diagnostic());
+            if (continuation!=null) {
+                if (continuation.tick()) { victoryReport.put("post_partial_continuation",true);emit(victoryReport);close();h.succeed(); }
+                return;
+            }
             if (authorityProbe!=null) {
                 h.assertTrue(!RangedLastJudgmentTrial.active(f.player)
                                 &&RangedLastJudgmentQualification.earnedStage(f.player).orElse(null)==AuthorityLedger.Stage.PARTIAL,
                         "Later original player controls retain their already earned returned Partial qualification");
-                if (authorityProbe.tick()) { victoryReport.put("original_paid_player_authority_probe",true); emit(victoryReport); close(); h.succeed(); }
+                if (authorityProbe.tick()) finishAuthorityProbe();
                 return;
             }
             if (!entered) {
@@ -219,8 +237,7 @@ public final class NativeLastJudgmentGameTests {
                     authorityProbe=new NativeLastJudgmentAuthorityProbe(h,f);
                 }
                 if (!authorityProbe.tick()) return;
-                victoryReport.put("original_paid_player_authority_probe",true);
-                emit(victoryReport);
+                finishAuthorityProbe();return;
             } else {
                 h.assertTrue(fault&&original.state()==LastJudgmentInheritance.State.FAILED_RETURNED&&original.death().isEmpty()
                                 &&PowerPolicyServer.lastJudgmentInheritance(f.player.server,f.player.getUUID()).isEmpty()
@@ -235,6 +252,11 @@ public final class NativeLastJudgmentGameTests {
                         "declared_start",f.startingRecord()));
             }
             close(); h.succeed();
+        }
+        void finishAuthorityProbe() {
+            victoryReport.put("original_paid_player_authority_probe",true);
+            if(continuationFactory!=null)continuation=Objects.requireNonNull(continuationFactory.apply(h,f));
+            else {emit(victoryReport);close();h.succeed();}
         }
         void choices() {
             var old=RangedPreferencesStore.read(f.player).preferences().orElseThrow();
@@ -356,6 +378,7 @@ public final class NativeLastJudgmentGameTests {
             if (closed) return; closed=true;
             try {
                 NeoForge.EVENT_BUS.unregister(deathObserver);
+                if (continuation!=null) continuation.close();
                 if (authorityProbe!=null) authorityProbe.close();
             } finally { f.close(); }
         }

@@ -243,13 +243,15 @@ class SansPostJobLearningEvidenceTests(unittest.TestCase):
         self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
         self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='post-job-learning'
         original='.Bone Barrage,Hunter Shortcut,Gaster Blaster,Existing Fighter Technique,'
-        complete=original+'Hunter Soul Grip,Hunter Emergency Shortcut,'
+        complete=original+'Hunter Soul Grip,Hunter Emergency Shortcut,Soul Levitation,'
         for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
             log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-current-learning-'+stage).encode());process['log_sha256']=gate.digest(log)
             row.update(qualification_scenario='post-job-learning',learning_before=complete if stage=='reopened' else original,
                        learning_after=original if stage=='seed' else complete,learning_seed_uses_original_owner_only=True,
                        learning_original_periodic_owner=True,learning_original_skills_preserved=True,learning_only_consolidated_additions=True,
                        learning_baseline_usable_after_job=True,learning_native_job_retained=True,learning_no_trial_or_authority_grant=True,
+                       learning_flight_root='sans_soul_levitation',learning_flight_name='Soul Levitation',
+                       learning_flight_completed_native_job=True,learning_flight_original_periodic_owner=True,
                        learning_actual_skill_points=7,learning_actual_level=40,learning_elapsed_native_ticks=20)
         self.base.save()
     def rejected(self):
@@ -267,6 +269,13 @@ class SansPostJobLearningEvidenceTests(unittest.TestCase):
     def test_learning_cannot_grant_authority(self):self.rows['adopted']['learning_no_trial_or_authority_grant']=False;self.rejected()
     def test_original_periodic_owner_must_do_the_learning(self):self.rows['adopted']['learning_original_periodic_owner']=False;self.rejected()
     def test_unchanged_native_level_and_points(self):self.rows['reopened']['learning_actual_skill_points']=8;self.rejected()
+    def test_learning_cannot_seed_the_new_completed_job_flight_name(self):
+        self.rows['seed']['learning_before']+='Soul Levitation,';self.rows['seed']['learning_after']+='Soul Levitation,';self.rejected()
+    def test_historical_payment_fixture_is_not_periodic_flight_learning(self):self.rows['seed']['controlled_historical_flight_name']=True;self.rejected()
+    def test_canonical_flight_requires_actual_completed_native_job(self):self.rows['adopted']['learning_flight_completed_native_job']=False;self.rejected()
+    def test_flight_addition_requires_original_periodic_learning(self):self.rows['reopened']['learning_flight_original_periodic_owner']=False;self.rejected()
+    def test_a_different_root_cannot_substitute_for_canonical_flight(self):self.rows['adopted']['learning_flight_root']='sans_colossus';self.rejected()
+    def test_completed_job_flight_does_not_allow_an_unearned_later_root(self):self.rows['adopted']['learning_after']+='Final Verdict,';self.rejected()
     def test_unknown_original_archive_bytes_fail_closed(self):
         (self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.rows['seed']['owner']+'.dat')).write_bytes(b'changed');self.rejected()
 
@@ -288,9 +297,13 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_prejob_has_no_sans_custody=True,native_job_original_enemy_ids=[enemies['GASTER'][0]],
                        native_job_original_class_paid_outcomes=[{'event':str(__import__('uuid').UUID(int=500)),'target':enemies['GASTER'][0],'ability':'ice_1','actual':10,'native_tick':100}],
                        native_job_trial_loan_original_class='sololeveling:combat_mage',native_job_completed_native_proof=True,native_job_temporary_loan_revoked=True,
+                       native_job_preclaim_learned=['Flame Weaving'],native_job_postclaim_learned=['Flame Weaving','Soul Levitation'],
+                       native_job_flight_root='sans_soul_levitation',native_job_flight_original_periodic_owner=True,
                        native_job_seed_recovery_owner='original_native_mana_regen',native_job_seed_artificial_recovery_suppression=False,
                        native_job_seed_mana_refresh_remaining=0,native_job_input_controller='loaded_local_walk_retained_native_doorway_visible_cast',
                        native_job_live_enemy_scan_limit=64,native_job_cumulative_enemy_record_limit=256,native_job_class_shot_spacing=12,
+                       native_job_input_strategy='ready_domain_reserve_and_continuous_tangent_candidate',
+                       native_job_projectile_budget_controller='original_ready_domain_quote',native_job_retreat_controller='current_supported_continuous_tangent',
                        native_job_basic_slot_setup={'skill':'Flame Weaving','slot':1,'raw_learned_index':1,'already_equipped':False,
                            'learned_before':['Flame Weaving'],'learned_after':['Flame Weaving'],'slots_before':['']*16,'slots_after':['Flame Weaving']+['']*15,
                            'mana_before':1000,'mana_after':1000,'input_owner':'native_equip_buttons_and_use_skill_message'},
@@ -310,9 +323,13 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                            'duration_ticks':120,'pulse_ticks':20,'mana_before':1000,'mana_after':560,'native_quote':440,'native_cooldown_after':160,
                            'native_receipt':str(__import__('uuid').UUID(int=501+i)),'receipt_actor':row['owner'],'receipt_paid':440}
                            for i,ability in enumerate(['ice_2','fire_2'])],
-                       native_job_retained_retreat_inputs=[],native_job_original_class_cast_inputs=[{'native_tick':88,'ability':'ice_1','target':enemies['GASTER'][0],
+                       native_job_retained_retreat_inputs=[{'native_tick':89+i*8,'origin':{'x':i*2.24,'y':64,'z':0},'supported_goal':{'x':(i+1)*2.24,'y':64,'z':0},
+                           'travel':2.24,'nearest_original_enemy_squared':9,'heading':{'x':1,'y':0,'z':0},'previous_heading':{'x':i,'y':0,'z':0},
+                           'continued_tangent':bool(i),'native_step':.28,'maximum_directions':16,'maximum_supported_steps':8,'observed_original_bodies':1}for i in range(2)],
+                       native_job_original_class_cast_inputs=[{'native_tick':88,'ability':'ice_1','target':enemies['GASTER'][0],
                            'target_native_invulnerable_time':0,'mana_before':1000,'mana_after':960,'native_cooldown_after':100,
                            'native_quote':40,'native_receipt':str(__import__('uuid').UUID(int=503)),'receipt_actor':row['owner'],'receipt_paid':40,
+                           'domain_budget':{'ability':'ice_2','learned':True,'ready':True,'nativeQuote':440,'nativeCooldown':0,'world':'sololeveling:job_change','worldTick':88,'priorPaidUntil':0,'reserve':440},
                            'target_native_ranged':True,'target_native_target_owner':True,'target_health':20,'target_current_ray':True,
                            'target_first_observed_body':enemies['GASTER'][0],'movement_threat':enemies['GASTER'][0]}])
             if stage=='adopted':row.pop('initial_ready_tick');row.pop('archive_sha256')
@@ -443,6 +460,25 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_native_basic_can_reuse_its_original_existing_slot(self):
         setup=self.rows['adopted']['native_job_basic_slot_setup'];setup['slots_before'][0]='Flame Weaving';setup['already_equipped']=True
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_optional_projectile_cannot_spend_the_ready_domain_budget(self):
+        cast=self.rows['adopted']['native_job_original_class_cast_inputs'][0];cast.update(mana_before=440,mana_after=400);self.rejected()
+    def test_projectile_budget_cannot_claim_no_reserve_for_a_ready_domain(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['reserve']=0;self.rejected()
+    def test_projectile_budget_cannot_hide_native_domain_readiness(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['ready']=False;self.rejected()
+    def test_projectile_reserve_cannot_invent_a_free_native_domain_quote(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['nativeQuote']=0;self.rejected()
+    def test_projectile_budget_must_track_the_original_next_domain(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['ability']='fire_2';self.rejected()
+    def test_existing_native_domain_cooldown_can_make_its_input_unready(self):
+        self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget'].update(nativeCooldown=1,ready=False,reserve=0)
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_continuous_tangent_cannot_enlarge_original_geometry_search(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['maximum_directions']=32;self.rejected()
+    def test_continuous_tangent_cannot_enlarge_the_actual_input_step(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['native_step']=1;self.rejected()
+    def test_steering_cannot_hide_an_unchecked_hostile_endpoint(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['nearest_original_enemy_squared']=3.99;self.rejected()
+    def test_continued_tangent_requires_its_actual_prior_direction(self):self.rows['adopted']['native_job_retained_retreat_inputs'][1]['previous_heading']={'x':0,'y':0,'z':0};self.rejected()
+    def test_a_reversal_is_not_a_continued_tangent(self):
+        move=self.rows['adopted']['native_job_retained_retreat_inputs'][1];move.update(heading={'x':-1,'y':0,'z':0},supported_goal={'x':0,'y':64,'z':0});self.rejected()
+    def test_continuous_tangent_cannot_claim_uninspected_original_bodies(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['observed_original_bodies']=65;self.rejected()
+    def test_first_job_temporary_loan_cannot_pregrant_flight(self):self.rows['reopened']['native_job_preclaim_learned'].append('Soul Levitation');self.rejected()
+    def test_first_job_new_flight_cannot_erase_original_native_learning(self):self.rows['reopened']['native_job_postclaim_learned'].remove('Flame Weaving');self.rejected()
+    def test_first_job_new_flight_cannot_grant_a_later_attack(self):self.rows['reopened']['native_job_postclaim_learned'].append('Final Verdict');self.rejected()
 
 class SansNativeMeleeEvidenceTests(unittest.TestCase):
     """Synthetic rejection controls only; native attacks are required on CI."""
@@ -458,6 +494,13 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
                        melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
                        melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
                        melee_actual_paid_movement={'moved':True,'result':'CURRENT','originalThreatSources':[enemy]})
+            source=str(__import__('uuid').UUID(int=10000+index))
+            row.update(ordinary_mastery_input_controller='native_white_barrage_settings',ordinary_mastery_selected_pattern='BARRAGE',ordinary_mastery_selected_color='WHITE',
+                       ordinary_mastery_settings_preserved_native_owners=True,ordinary_mastery_original_settings_restored=True,
+                       ordinary_mastery_original_source=source,ordinary_mastery_original_cast_tick=90,
+                       ordinary_mastery_actual_bone_frames=[{'native_tick':native_tick,'source':source,'original_target':enemy,'revision':i+1,
+                           'nodes':[{'id':0,'kind':'STANDARD','color':'WHITE','charging':i==0,'base':{'x':0,'y':64,'z':1},'tip':{'x':0,'y':64,'z':2.25}}]}
+                           for i,native_tick in enumerate((92,98))])
         self.base.save()
     def rejected(self):
         self.base.save()
@@ -478,5 +521,12 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_mastery_tick_alone_cannot_substitute_for_existing_evidence(self):self.rows['adopted']['ordinary_mastery_original_evidence_changed']=False;self.rejected()
     def test_mastery_proof_requires_actual_paid_useful_damage(self):self.rows['reopened']['ordinary_mastery_actual_health_lost']=0;self.rejected()
     def test_mastery_proof_requires_new_native_outcome_tick(self):self.rows['adopted']['ordinary_mastery_after_tick']=-1;self.rejected()
+    def test_mastery_component_requires_explicit_original_white_input(self):self.rows['adopted']['ordinary_mastery_selected_color']='AUTO';self.rejected()
+    def test_mastery_input_cannot_leave_an_unrelated_preference_change(self):self.rows['reopened']['ordinary_mastery_original_settings_restored']=False;self.rejected()
+    def test_mastery_display_cannot_replace_the_original_paid_source(self):self.rows['adopted']['ordinary_mastery_actual_bone_frames'][0]['source']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_mastery_display_cannot_copy_a_different_native_target(self):self.rows['reopened']['ordinary_mastery_actual_bone_frames'][0]['original_target']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_mastery_component_requires_an_actual_primitive_frame(self):self.rows['adopted']['ordinary_mastery_actual_bone_frames']=[];self.rejected()
+    def test_mastery_frame_cannot_fire_before_original_charge(self):self.rows['reopened']['ordinary_mastery_actual_bone_frames'][0]['nodes'][0]['charging']=False;self.rejected()
+    def test_mastery_frame_cannot_hide_a_motion_conditional_color(self):self.rows['adopted']['ordinary_mastery_actual_bone_frames'][0]['nodes'][0]['color']='ORANGE';self.rejected()
 
 if __name__=='__main__':unittest.main()

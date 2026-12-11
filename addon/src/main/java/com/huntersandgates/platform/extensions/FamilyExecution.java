@@ -270,6 +270,37 @@ public final class FamilyExecution {
             return new AuthorityDebit(this,amount,before,after);
         }finally{spending=false;}
     }
+    /** Original movement-source upkeep; this receipt cannot grant damage or a new source. */
+    public static final class FlightDebit {
+        private final java.util.UUID source;
+        private final int tick,amount;
+        private final double before,after;
+        private FlightDebit(FamilyExecution owner,int amount,double before,double after){
+            source=owner.controller.getUUID();tick=owner.level().getServer().getTickCount();this.amount=amount;this.before=before;this.after=after;
+        }
+        public java.util.UUID source(){return source;}
+        public int nativeTick(){return tick;}
+        public int paidMana(){return amount;}
+        public double beforeMana(){return before;}
+        public double afterMana(){return after;}
+    }
+    public FlightDebit spendFlight(com.huntersandgates.families.sans.ranged.RangedFlightController.Continuation request){
+        if(request==null||spending||step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.FLIGHT
+                ||!(controller instanceof com.huntersandgates.families.sans.ranged.RangedFlightController)
+                ||!level().getServer().isSameThread()||!paidSource()||net.solocraft.api.HunterMana.isFree(actor))return null;
+        var terms=request.consume(this,controller);if(terms==null)return null;
+        double before=net.solocraft.api.HunterMana.current(actor);int amount=terms.nativeMana();
+        if(amount<1||!Double.isFinite(before)||before-amount<terms.protectedMana()
+                ||before-(before-amount)!=amount||!net.solocraft.api.HunterMana.canAfford(actor,amount))return null;
+        spending=true;
+        try{
+            if(!net.solocraft.api.HunterMana.spend(actor,amount))return null;
+            double after=net.solocraft.api.HunterMana.current(actor);
+            if(!paidSource()||!request.afterNativeDebitCurrent(this,controller)||!Double.isFinite(after)
+                    ||before-after!=amount||after<terms.protectedMana())return null;
+            return new FlightDebit(this,amount,before,after);
+        }finally{spending=false;}
+    }
     /** An indivisible source-owned allocation. It stores exposure accounting, never a refundable resource balance. */
     public static final class Exposure {
         private final FamilyExecution source;private final double nativeBudget;private final GasterDebit continuingDebit;
@@ -346,6 +377,8 @@ public final class FamilyExecution {
         public double submittedNativeDamageMaximum(){return submittedMaximum;}
         public java.util.Optional<com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost> manifestation(){return java.util.Optional.ofNullable(manifestation);}
         public int nativeServerTick(){return tick;}
+        /** Read-only original producer identity; this cannot create a paid fact. */
+        public boolean from(FamilyExecution original){return source==original;}
         public boolean current(){return actor.level()==world&&world.getServer().isSameThread()
                 &&world.getServer().getTickCount()==tick&&PowerCombat.isCurrentSession(actor,session)
                 &&source.paidSource()&&entryMana>0&&invocation!=null&&(manifestation==null||manifestation.current());}
@@ -366,7 +399,8 @@ public final class FamilyExecution {
         if(share<=.000001)return false;
         // Consume an attempted exposure before native callbacks; invulnerability or a block cannot bank extra later damage.
         exposure.allocated.put(target.getUUID(),previous+share);
-        try(var observation=FamilyDamageObservations.capture(this,target)){
+        try(var observation=FamilyDamageObservations.capture(this,target);
+                var completion=com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.beforeHit(this,target)){
             double amount=exposure.nativeBudget*share;
             if(!Double.isFinite(amount)||amount<=0||!lease.permits(actor,step()))return false;
             // A live paid attack and a separately current funded Low source
@@ -382,8 +416,13 @@ public final class FamilyExecution {
             if(observation!=null&&paidSource()){
                 double actual=observation.confirmedDamage();
                 if(actual>0){
-                    var paid=new PaidDamage(this,target,actual,exposure,amount,maximum,manifestation);FamilyDamageObservations.complete(observation,paid);
-                    if(ranged&&paid.current())com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,step(),lease,(float)Math.min(Float.MAX_VALUE,actual),true);
+                    var paid=new PaidDamage(this,target,actual,exposure,amount,maximum,manifestation);
+                    if(completion!=null)completion.confirm(paid);
+                    FamilyDamageObservations.complete(observation,paid);
+                    if(ranged&&paid.current()){
+                        com.huntersandgates.families.sans.ranged.RangedKarma.observe(paid);
+                        com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,step(),lease,(float)Math.min(Float.MAX_VALUE,actual),true);
+                    }
                 }
             }
         }

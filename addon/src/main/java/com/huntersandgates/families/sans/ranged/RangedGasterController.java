@@ -51,6 +51,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             if(!choices.equals(live)||!maintenance.current(source.plan.owner(),live)
                     ||volley!=null&&(source.paused||!volley.current(source.plan.owner(),live)))return null;
             if(volley==null&&source.elapsedNativePaidTicks()<source.nextMaintenance)return null;
+            if(volley!=null&&!volley.chargeBenefitCurrent())return null;
             if(volley!=null&&(source.elapsedNativePaidTicks()-source.cycleStart<source.program.expiresAtTick()
                     ||source.elapsedNativePaidTicks()<source.nextVolleyAttempt))return null;
             double damage=0;if(program!=null)for(var shot:program.shots())damage+=program.nativeDamage(shot);
@@ -66,7 +67,8 @@ public final class RangedGasterController extends LeasedFamilyController impleme
                     ||source.getServer().getTickCount()!=tick)return false;
             var live=RangedPreferencesStore.read(source.plan.owner()).preferences().orElse(null);
             return choices.equals(live)&&maintenance.selectionCurrent(source.plan.owner(),live)
-                    &&(volley==null||volley.resource().selectionCurrent(source.plan.owner(),live)&&volley.geometry().currentObservation(source.plan.owner()));
+                    &&(volley==null||volley.resource().selectionCurrent(source.plan.owner(),live)&&volley.geometry().currentObservation(source.plan.owner())
+                    &&volley.chargeBenefitCurrent());
         }
     }
     /** Read-only actual debit receipts; no request or new effect authority. */
@@ -150,6 +152,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     @Override protected void serverTick(FamilyExecution e,int age){
         if(plan==null||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice()){discard();return;}
         int paidAge=elapsedNativePaidTicks();if(paidAge<0){discard();return;}
+        if(program.accelerated()&&!volley.chargeBenefitActive())program=program.originalTiming(emitted);
         if(persistent()&&paidAge>=nextMaintenance&&!payMaintenance(paidAge)){discard();return;}
         age=paidAge-cycleStart;
         if(!tracked){
@@ -205,12 +208,17 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         entityData.set(FRAME,new RangedBlasterFrame(++revision,position(),nodes).encode());
     }
     record ObservedCharge(int afterTicks,Vec3 origin,Vec3 end,double width){}
+    /** Read-only forecasts use the same slower fallback even when another
+     * original entity queries this source before its own native tick. */
+    private RangedGasterEmissionProgram.Program observedProgram(){
+        return program!=null&&program.accelerated()&&!volley.chargeBenefitActive()?program.originalTiming(emitted):program;
+    }
     /** Actual paid preparation only. The cosmetic frame cannot issue this
      * observation and a caller-created source has no native effect lease. */
     List<ObservedCharge> observedCharges(net.minecraft.server.level.ServerPlayer observer){
         if(plan==null||observer==null||observer.level()!=level()||plan.owner()==observer||!fundedActive()||!leaseValid()
                 ||!plan.capacityActive(getUUID())||!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(plan.owner(),observer))return List.of();
-        var result=new ArrayList<ObservedCharge>();var shots=program.shots();
+        var result=new ArrayList<ObservedCharge>();var shots=observedProgram().shots();
         int paidAge=elapsedNativePaidTicks()-cycleStart;if(paidAge<0)return List.of();
         for(int i=0;i<shots.size();i++){
             var shot=shots.get(i);int after=shot.fireTick()-paidAge;if(after<1||after>4||emitted.contains(i))continue;
@@ -229,8 +237,8 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     @Override public Map<UUID,Double> committedDamage(){
         if(plan==null||!fundedActive()||!leaseValid())return Map.of();var work=new HashMap<UUID,Double>();
         int paidAge=elapsedNativePaidTicks()-cycleStart;if(paidAge<0)return Map.of();
-        var shots=program.shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>paidAge){
-            var shot=shots.get(i);volley.geometry().originalTarget(shot.node()).ifPresent(target->work.merge(target.getUUID(),(double)program.nativeDamage(shot),Double::sum));
+        var observed=observedProgram();var shots=observed.shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>paidAge){
+            var shot=shots.get(i);volley.geometry().originalTarget(shot.node()).ifPresent(target->work.merge(target.getUUID(),(double)observed.nativeDamage(shot),Double::sum));
         }
         return Map.copyOf(work);
     }

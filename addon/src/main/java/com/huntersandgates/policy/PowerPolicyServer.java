@@ -70,6 +70,21 @@ public final class PowerPolicyServer {
         if (owner == null || !authorityHealthy(server)) return java.util.Optional.empty();
         return data(server).authority().lastJudgmentInheritance(PowerHolder.player(owner));
     }
+    /** Original bounded post-Partial combat history, never player-supplied stages. */
+    public static java.util.Optional<JudgmentCompletion> judgmentCompletion(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : java.util.Optional.ofNullable(data(server).authority().judgmentCompletions().get(owner));
+    }
+    public static boolean publishJudgmentCompletion(com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.NativeChange change) {
+        if (change == null) return false;
+        var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server, expected)) return false;
+        try { return saved.changeJudgmentCompletion(saved.revision(), expected, change) && checkpointAuthority(server); }
+        catch (IllegalArgumentException | IllegalStateException denied) { return false; }
+    }
 
     /** Unknown custody blocks admission rather than pretending that the actor has returned. */
     public static boolean lastJudgmentReturnPending(MinecraftServer server, UUID owner) {

@@ -25,7 +25,25 @@ public final class RangedExecutionDefinitions {
             "handler",new JsonPrimitive("sans:ranged_manifestation"),"range",new JsonPrimitive(4),"duration_ticks",new JsonPrimitive(40)));
     public static final PowerCatalog.Step AUTHORITY=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_authority"),"range",new JsonPrimitive(64),"duration_ticks",new JsonPrimitive(200)));
+    public static final PowerCatalog.Step VERDICT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_verdict"),"damage",new JsonPrimitive(24),
+            "range",new JsonPrimitive(RangedVerdictPlanning.RANGE),"duration_ticks",new JsonPrimitive(RangedVerdictPlanning.LIFETIME_TICKS)));
+    public static final PowerCatalog.Step FLIGHT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_flight"),"range",new JsonPrimitive(4),"duration_ticks",new JsonPrimitive(40)));
     private RangedExecutionDefinitions(){}
+    static PowerCatalog.Ability flight(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||!RangedFlightRules.ROOT.equals(original.id()))throw new IllegalArgumentException("Original registered personal flight root required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),
+                original.cost(),original.cooldown(),original.tier(),List.of(FLIGHT),original.requiredMastery());
+    }
+    static PowerCatalog.Ability verdict(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.FINAL_VERDICT)
+            throw new IllegalArgumentException("Original registered Final Verdict root required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),
+                original.cost(),original.cooldown(),original.tier(),List.of(VERDICT),original.requiredMastery());
+    }
     static PowerCatalog.Ability authority(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
                 ||RangedAuthorityRules.mode(original.id()).isEmpty())throw new IllegalArgumentException("Original registered Authority root required");

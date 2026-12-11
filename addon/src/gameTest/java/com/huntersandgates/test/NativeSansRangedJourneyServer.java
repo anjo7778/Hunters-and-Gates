@@ -193,6 +193,8 @@ public final class NativeSansRangedJourneyServer {
         Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;
         com.huntersandgates.progression.FamilyProgress ordinaryBefore;float ordinaryTargetHealth;double ordinaryMana;int ordinaryPaid;
         final List<Map<String,Object>> nativeSamples=new ArrayList<>();
+        final List<Map<String,Object>> ordinaryFrames=new ArrayList<>();
+        RangedPreferences ordinarySettings;RangedBoneController ordinarySource;int ordinaryCastAt;
         MeleeJourney(Scenario s){
             this.s=s;s.custody();var p=s.player.p;
             check(p.onGround()&&!p.isNoGravity()&&!p.noPhysics&&!p.isInvulnerable(),"Original grounded survival body required for actual melee observation");
@@ -241,6 +243,33 @@ public final class NativeSansRangedJourneyServer {
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,8,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,8,gesture,saved.revision(),RangedManualFields.AUTOMATIC_DODGE.wireId(),value?1:0)));
             check(RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge()==value,"Native settings-only lease must save the actual defense toggle");
+        }
+        void boneChoice(int field,long value){
+            var p=s.player.p;var saved=RangedPreferencesStore.read(p).preferences().orElseThrow();long gesture=++sequence;
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,7,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,7,gesture,saved.revision(),field,value)));
+        }
+        void ordinaryBoneSettings(boolean restore){
+            var p=s.player.p;var before=RangedPreferencesStore.read(p).preferences().orElseThrow();double mana=HunterMana.current(p);
+            var learned=List.copyOf(HunterSkills.learned(p));int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","bone_barrage");
+            if(!restore)ordinarySettings=before;
+            var pattern=restore?ordinarySettings.bones().pattern():RangedPreferences.BonePattern.BARRAGE;
+            var color=restore?ordinarySettings.bones().color():RangedPreferences.BoneColor.WHITE;
+            boneChoice(RangedWheelFields.BONES.ordinal(),pattern.ordinal());boneChoice(RangedManualFields.BONE_COLOR.wireId(),color.ordinal());
+            var after=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            var expected=RangedManualFields.BONE_COLOR.apply(RangedWheelFields.BONES.apply(before,pattern.ordinal()),color.ordinal()).nextRevision().nextRevision();
+            check(after.equals(expected)&&HunterMana.current(p)==mana&&HunterSkills.learned(p).equals(learned)
+                            &&AbilityCooldowns.remainingTicks(p,"huntersgates","bone_barrage")==cooldown,
+                    "Ordinary White/Barrage settings use actual saved leases and preserve every other choice, learned skill, native bank and clock");
+            if(restore){
+                check(after.equals(ordinarySettings.nextRevision().nextRevision().nextRevision().nextRevision()),"Ordinary mastery settings restore their original saved choices after actual useful combat");
+                s.report.put("ordinary_mastery_original_settings_restored",true);
+            }else{
+                s.report.put("ordinary_mastery_input_controller","native_white_barrage_settings");
+                s.report.put("ordinary_mastery_actual_bone_frames",ordinaryFrames);
+                s.report.put("ordinary_mastery_selected_pattern",after.bones().pattern());s.report.put("ordinary_mastery_selected_color",after.bones().color());
+                s.report.put("ordinary_mastery_settings_preserved_native_owners",true);
+            }
         }
         void approachOrdinarily(){
             var p=s.player.p;if(!p.onGround()||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;
@@ -303,6 +332,11 @@ public final class NativeSansRangedJourneyServer {
             automatic(true);s.report.put("melee_original_automatic_preference_restored",true);s.report.put("melee_disabled_no_payment_or_free_defense",true);s.report.put("melee_original_ai_physics_and_damage_preserved",true);
             noOutcomeObserver();ordinaryBefore=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow().families().get("sans");ordinaryTargetHealth=enemy.getHealth();
             check(ordinaryBefore!=null&&!enemy.getPersistentData().getBoolean("huntersgates_mastery_farm"),"Controlled ordinary mastery regression must use the actual existing native portfolio and a non-trial target");
+            // The preserved5200 reopened run paid one AUTO-colored attack,
+            // then waited despite changing original target motion. This
+            // mastery-owner component deliberately chooses an already learned
+            // unconditional color; all real collision/payment checks remain.
+            ordinaryBoneSettings(false);
             watch=NativeCastCommits.observe(p,200,receipt->{if(receipt.ability()==PowerCatalog.get().abilities().get("bone_barrage")){
                 ordinaryPaid+=receipt.paidAmount();check(ordinaryMana-HunterMana.current(p)==receipt.paidAmount(),"Ordinary unobserved attack still pays its original native mana before effects");
             }}).orElseThrow();phaseAt=ticks;phase=3;
@@ -313,17 +347,33 @@ public final class NativeSansRangedJourneyServer {
         }
         void ordinaryMastery()throws Exception{
             var p=s.player.p;noOutcomeObserver();check(ticks-phaseAt<180,"An ordinary paid native outcome must reach the existing mastery owner without an optional watch");
+            if(ordinarySource!=null&&!ordinarySource.isRemoved()&&ordinaryFrames.size()<16){
+                var frame=ordinarySource.frame().orElse(null);
+                if(frame!=null&&!frame.nodes().isEmpty()){
+                    check(ordinarySource.ownedBy(p)&&ordinarySource.fundedActive()&&ordinarySource.leaseValid()
+                                    &&frame.nodes().stream().allMatch(node->node.color()==RangedBoneProgram.Color.WHITE),
+                            "The actual original paid body must publish its selected White primitives before useful native damage");
+                    ordinaryFrames.add(Map.of("native_tick",s.server.getTickCount(),"source",ordinarySource.getUUID(),"revision",frame.revision(),
+                            "anchor",frame.anchor(),"nodes",frame.nodes(),"original_target",enemy.getUUID(),"target_position",enemy.position(),"target_health",enemy.getHealth()));
+                }
+            }
             var now=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow().families().get("sans");
             if(enemy.getHealth()<ordinaryTargetHealth&&now.lastOutcomeTick()>ordinaryBefore.lastOutcomeTick()&&!now.evidence().equals(ordinaryBefore.evidence())){
-                check(ordinaryPaid>0,"Ordinary useful mastery must follow actual native payment");
+                check(ordinaryPaid>0&&!ordinaryFrames.isEmpty()&&ordinaryFrames.stream().anyMatch(row->((List<?>)row.get("nodes")).stream().anyMatch(node->!((RangedBoneFrame.Node)node).charging())),
+                        "Ordinary useful mastery must follow actual native payment and the original fired White primitive");
                 s.report.put("ordinary_mastery_no_optional_observer",true);s.report.put("ordinary_mastery_actual_health_lost",ordinaryTargetHealth-enemy.getHealth());s.report.put("ordinary_mastery_paid_native_mana",ordinaryPaid);
                 s.report.put("ordinary_mastery_before_tick",ordinaryBefore.lastOutcomeTick());s.report.put("ordinary_mastery_after_tick",now.lastOutcomeTick());
-                s.report.put("ordinary_mastery_original_evidence_changed",true);watch.close();enemy.discard();s.finish();return;
+                s.report.put("ordinary_mastery_original_evidence_changed",true);ordinaryBoneSettings(true);watch.close();enemy.discard();s.finish();return;
             }
             if(ordinaryPaid>0||ticks%10!=0)return;
             var aim=enemy.getEyePosition().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z)),pitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
             var ability=PowerCatalog.get().abilities().get("bone_barrage");check(HunterSkills.hasLearned(p,ability.name()),"Ordinary source must already be natively learned");ordinaryMana=HunterMana.current(p);HunterAbilityRegistry.cast(p,ability.name());
+            if(ordinaryPaid>0){
+                var sources=p.serverLevel().getEntitiesOfClass(RangedBoneController.class,p.getBoundingBox().inflate(128),source->source.ownedBy(p));
+                check(sources.size()==1,"One actual paid ordinary Bone input must retain its original native source");ordinarySource=sources.getFirst();ordinaryCastAt=s.server.getTickCount();
+                s.report.put("ordinary_mastery_original_source",ordinarySource.getUUID());s.report.put("ordinary_mastery_original_cast_tick",ordinaryCastAt);
+            }
         }
     }
     private static final class JobJourney {
@@ -346,7 +396,7 @@ public final class NativeSansRangedJourneyServer {
         final Map<net.minecraft.resources.ResourceKey<Level>,Long> domainDeadlines=new HashMap<>();
         UUID offensiveFocus,movementThreat;
         int nativeBasicSlot,nextDomain;
-        Vec3 retreatGoal;int retreatAt,lastClassShot=-CLASS_SHOT_SPACING,nextClassShot;
+        Vec3 retreatGoal,retreatHeading;int retreatAt,lastClassShot=-CLASS_SHOT_SPACING,nextClassShot;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
             this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);
@@ -360,6 +410,9 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_original_domain_inputs",domainInputs);
             s.report.put("native_job_live_enemy_scan_limit",LIVE_ENEMY_LIMIT);s.report.put("native_job_cumulative_enemy_record_limit",ORIGINAL_ENEMY_RECORD_LIMIT);
             s.report.put("native_job_class_shot_spacing",CLASS_SHOT_SPACING);
+            s.report.put("native_job_input_strategy","ready_domain_reserve_and_continuous_tangent_candidate");
+            s.report.put("native_job_projectile_budget_controller","original_ready_domain_quote");
+            s.report.put("native_job_retreat_controller","current_supported_continuous_tangent");
             s.report.put("native_job_original_class_paid_outcomes",classOutcomes);int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
@@ -450,6 +503,8 @@ public final class NativeSansRangedJourneyServer {
                 check(ready!=claimCustodyBefore&&ready.current(p)&&!claimCustodyBefore.current(p),"Original actual saved actor must reacquire fresh opaque native custody before claim");
                 s.report.put("native_job_actual_claim_after_fresh_custody",true);
                 check(com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p),"Original native claim must accept genuine completed chamber custody");
+                check(!HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(RangedFlightRules.ROOT).name()),"Temporary arena roots cannot pregrant the completed-Job Flight root");
+                s.report.put("native_job_preclaim_learned",List.copyOf(HunterSkills.learned(p)));
                 net.solocraft.util.JobChangeQuestManager.selectVessel(p,net.solocraft.api.vessel.Vessel.Kind.MONARCH.legacyType(),com.huntersandgates.families.sans.JudgmentNativeAccess.SOUL_WARDEN.toString());claimAt=ticks;return;
             }
         }
@@ -463,6 +518,11 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_actual_chambers",chambers);s.report.put("native_job_original_chamber_enemies",chamberEnemies);
             s.report.put("native_job_actual_identity",state(p).vesselIdentity);s.report.put("native_job_actual_job",state(p).JOB);
             s.report.put("native_job_completed_native_proof",true);s.report.put("native_job_temporary_loan_revoked",true);
+            var flight=PowerCatalog.get().abilities().get(RangedFlightRules.ROOT);
+            if(!HunterSkills.hasLearned(p,flight.name())){check(ticks-claimAt<100,"Only original periodic learning may supply Flight after the actual native Job claim");return;}
+            check(com.huntersandgates.platform.PowerEvolution.canUse(p,flight),"Normally learned Flight still needs its actual completed native Job owner");
+            s.report.put("native_job_postclaim_learned",List.copyOf(HunterSkills.learned(p)));
+            s.report.put("native_job_flight_root",RangedFlightRules.ROOT);s.report.put("native_job_flight_original_periodic_owner",true);
             if(manifestation==null){if(damage!=null){damage.close();damage=null;}manifestation=NativeRangedManifestationProbe.start(p,s.report);}
             if(manifestation.tick())finish();
         }
@@ -661,13 +721,14 @@ public final class NativeSansRangedJourneyServer {
                 var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();
                 int nativeQuote=HunterMana.cost(p,nativeAbility.cost());
                 check(nativeQuote>0,"The original paid class attack must retain a positive native quote");
+                var domain=domainBudget(p);
                 // The pinned registry returns true for a recognized input even
                 // when it refuses insufficient mana. Wait for its real bank;
                 // a handled input must never be mistaken for a paid cast.
-                if(!HunterMana.canAfford(p,nativeQuote)){
-                    s.report.put("native_job_last_paid_input_recovery_pause",Map.of("native_tick",s.server.getTickCount(),
-                            "ability",id,"mana",before,"native_quote",nativeQuote,
-                            "native_recovery_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh")));
+                if(!HunterMana.canAfford(p,nativeQuote)||before-nativeQuote<domain.reserve()){
+                    var pause=new LinkedHashMap<String,Object>();pause.put("native_tick",s.server.getTickCount());pause.put("ability",id);
+                    pause.put("mana",before);pause.put("native_quote",nativeQuote);pause.put("native_recovery_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh"));
+                    pause.put("domain_budget",domain);s.report.put("native_job_last_paid_input_recovery_pause",pause);
                     continue;
                 }
                 var receipts=new ArrayList<NativeCastCommits.Receipt>();
@@ -687,9 +748,27 @@ public final class NativeSansRangedJourneyServer {
                 input.put("target_health",targetHealth);input.put("target_current_ray",currentRay);input.put("movement_threat",movementThreat);
                 input.put("target_first_observed_body",target.getUUID());input.put("native_quote",nativeQuote);input.put("native_receipt",receipts.getFirst().eventId());
                 input.put("receipt_actor",receipts.getFirst().actorId());input.put("receipt_paid",receipts.getFirst().paidAmount());
+                input.put("domain_budget",domain);
+                check(after>=domain.reserve(),"An optional ordinary projectile cannot spend the current ready domain's original native quote");
                 classCastInputs.add(input);
                 lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return;
             }
+        }
+        record DomainBudget(String ability,boolean learned,boolean ready,int nativeQuote,int nativeCooldown,
+                String world,long worldTick,long priorPaidUntil,int reserve){}
+        DomainBudget domainBudget(ServerPlayer p){
+            String id=List.of("ice_2","fire_2").get(nextDomain);var ability=PowerCatalog.get().abilities().get(id);
+            check(ability!=null,"The next ordinary domain must retain its original registered definition");
+            boolean learned=HunterSkills.hasLearned(p,ability.name());
+            var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();int quote=HunterMana.cost(p,nativeAbility.cost());
+            check(quote>0,"An input-only reserve must use the actual positive registered native domain quote");
+            int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);long now=p.level().getGameTime();
+            long until=domainDeadlines.getOrDefault(p.level().dimension(),0L);boolean ready=learned&&cooldown==0&&now>=until;
+            // Strategy candidate from the preserved5200 failure: its optional
+            // single-target shots consumed11,000MP while the six actual area
+            // sources cost2,640MP. Keep one already-ready original domain's
+            // real quote; this is a decision to wait, never another MP owner.
+            return new DomainBudget(id,learned,ready,quote,cooldown,p.level().dimension().location().toString(),now,until,ready?quote:0);
         }
         void classDomain(ServerPlayer p,net.minecraft.world.entity.Mob nearby){
             var world=p.level().dimension();long now=p.level().getGameTime(),previousUntil=domainDeadlines.getOrDefault(world,0L);
@@ -878,9 +957,10 @@ public final class NativeSansRangedJourneyServer {
                     if(supportedWalk(p,candidate)&&observedClearance(nearby,p.position().add(candidate))>=4)return candidate;
                 }
             }
-            retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;
+            retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;var previous=retreatHeading;boolean continued=false;
+            var basis=previous==null?lateral:previous;
             for(int i=0;i<16;i++){
-                var heading=lateral.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
+                var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
                 for(int n=1;n<=8;n++){
                     var offset=heading.scale(step*n);
                     if(!supportedWalk(p,offset)||observedClearance(nearby,p.position().add(offset))<4)break;
@@ -892,13 +972,20 @@ public final class NativeSansRangedJourneyServer {
                 // run in one corner for680 ticks. Prefer a real supported
                 // stretch of lateral floor, and retain it for several ordinary
                 // steps; every subsequent packet still rechecks actual space.
-                double score=4*travel+.1*Math.min(clearance,64)+heading.dot(lateral);
+                double score=4*travel+.1*Math.min(clearance,64)+heading.dot(lateral)+(previous==null?0:heading.dot(previous));
                 if(score>best){best=score;selected=heading.scale(step);retreatGoal=goal;}
+                // Completing a waypoint is not a reason to reverse a safe
+                // tangent. Reuse its next full supported stretch, but retain
+                // all current original-body/loaded-floor checks on every step.
+                // Same16 directions/eight cells; no larger geometry search.
+                if(previous!=null&&i==0&&travel>=8*step-1e-7){continued=true;break;}
             }
             if(selected!=null){
-                retreatAt=ticks;
-                var row=Map.<String,Object>of("native_tick",s.server.getTickCount(),"origin",p.position(),"supported_goal",retreatGoal,
-                        "travel",p.position().distanceTo(retreatGoal),"nearest_original_enemy_squared",observedClearance(nearby,retreatGoal));
+                retreatAt=ticks;retreatHeading=selected.normalize();
+                var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("origin",p.position());row.put("supported_goal",retreatGoal);
+                row.put("travel",p.position().distanceTo(retreatGoal));row.put("nearest_original_enemy_squared",observedClearance(nearby,retreatGoal));
+                row.put("heading",retreatHeading);row.put("previous_heading",previous==null?Vec3.ZERO:previous);row.put("continued_tangent",continued);
+                row.put("native_step",step);row.put("maximum_directions",16);row.put("maximum_supported_steps",8);row.put("observed_original_bodies",nearby.size());
                 if(retreatInputs.size()<128)retreatInputs.add(row);s.report.put("native_job_last_retained_retreat",row);
             }
             return selected;
@@ -915,7 +1002,7 @@ public final class NativeSansRangedJourneyServer {
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
             if(!p.level().dimension().equals(walkingWorld)){
-                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;walkingWorld=p.level().dimension();
+                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;retreatHeading=null;walkingWorld=p.level().dimension();
             }
             if(continueDoorway(p))return;
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
@@ -1243,7 +1330,8 @@ public final class NativeSansRangedJourneyServer {
                 check(after.containsAll(before),"Ordinary learning must preserve every original native learned skill");
                 check(after.stream().allMatch(n->before.contains(n)||List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)
                         ||jobRequested&&com.huntersandgates.classes.HunterClassAccess.role(p).orElseThrow().skills().stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)
-                        ||jobRequested&&RangedJobTrial.completedNativeJob(p)&&PowerCatalog.get().abilities().get("sans_authority").name().equals(n)),"Normal learning preserves original native skills and adds only authorized class/trial baseline roots or completed-Job Low Manifestation, never a later Authority stage");
+                        ||jobRequested&&RangedJobTrial.completedNativeJob(p)&&PowerCatalog.get().abilities().get("sans_authority").name().equals(n)
+                        ||RangedJobTrial.completedNativeJob(p)&&PowerCatalog.get().abilities().get(RangedFlightRules.ROOT).name().equals(n)),"Normal learning preserves original native skills and adds only authorized class/trial baseline roots or actual completed-Job Low Manifestation/Flight, never a later Authority stage");
             }
         }
         void tick()throws Exception{
@@ -1275,6 +1363,14 @@ public final class NativeSansRangedJourneyServer {
                         // and retained original certificate before any debit.
                         HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_authority").name());
                         report.put("controlled_historical_manifestation_name",true);
+                        if(!learningRequested){
+                            // Explicit retained historical name for payment
+                            // components only. Learning/first-Job journeys
+                            // must obtain Flight from the actual periodic owner
+                            // after completedNativeJob; this name grants no cast.
+                            HunterSkills.learn(p,PowerCatalog.get().abilities().get(RangedFlightRules.ROOT).name());
+                            report.put("controlled_historical_flight_name",true);
+                        }
                     }
                     if(jobRequested){
                         // Controlled starting level remains explicit, but its
@@ -1970,12 +2066,18 @@ public final class NativeSansRangedJourneyServer {
             var roots=List.of("gaster_blaster","bone_barrage","shortcut","sans_soul_grip","sans_emergency_shortcut");
             if(!roots.stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())))return;
             check(roots.stream().allMatch(id->com.huntersandgates.platform.PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(id))),"Every normally learned baseline root is usable under the already authenticated native Judgment job");
+            var flight=PowerCatalog.get().abilities().get(RangedFlightRules.ROOT);
+            check(RangedJobTrial.completedNativeJob(p),"Flight learning requires the original completed native Job proof separately from baseline roots");
+            if(!HunterSkills.hasLearned(p,flight.name()))return;
+            check(com.huntersandgates.platform.PowerEvolution.canUse(p,flight),"The canonical normally learned Flight root must pass actual native Job eligibility");
             custody();check(FamilyConstructs.count(p)==0,"Learning cannot create paid or free combat sources");
             check(!RangedJobTrial.certified(p)&&!com.huntersandgates.families.sans.SansQualification.trueAuthority(p)
                             &&com.huntersandgates.classes.HunterAdvancements.definition(p).filter(d->d.id().equals("judgment")).isPresent(),
                     "Normal post-Job learning retains native ownership without inventing a new chamber certificate or Authority");
             report.put("learning_before",learned);report.put("learning_after",state(p).Plist);report.put("learning_original_periodic_owner",true);
             report.put("learning_original_skills_preserved",true);report.put("learning_only_consolidated_additions",true);
+            report.put("learning_flight_root",RangedFlightRules.ROOT);report.put("learning_flight_name",flight.name());
+            report.put("learning_flight_completed_native_job",true);report.put("learning_flight_original_periodic_owner",true);
             report.put("learning_baseline_usable_after_job",true);report.put("learning_native_job_retained",true);report.put("learning_no_trial_or_authority_grant",true);
             report.put("learning_actual_skill_points",state(p).SkillPoints);report.put("learning_actual_level",state(p).Level);
             report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();

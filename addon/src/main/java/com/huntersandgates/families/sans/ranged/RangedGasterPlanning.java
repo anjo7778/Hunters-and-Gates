@@ -34,23 +34,34 @@ public final class RangedGasterPlanning {
         private final RangedBlasterGeometryPlan.Plan geometry;
         private final RangedPreferences.Firing firing;
         private final List<Charge> charges;
+        private final List<Charge> originalCharges;
+        private final RangedManifestationController.ActionBenefit chargeBenefit;
         private Prepared(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger capacity,
                 RangedCapacityLedger.Occupied occupied,RangedManaPlanner.Quote resource,
-                RangedBlasterGeometryPlan.Plan geometry,RangedPreferences.Firing firing,List<Charge> charges){
+                RangedBlasterGeometryPlan.Plan geometry,RangedPreferences.Firing firing,List<Charge> charges,List<Charge> originalCharges,
+                RangedManifestationController.ActionBenefit chargeBenefit){
             this.owner=owner;session=PowerCombat.castSession(owner);this.choices=choices;this.capacity=capacity;
             this.occupied=occupied;this.resource=resource;this.geometry=geometry;this.firing=firing;this.charges=List.copyOf(charges);
+            this.originalCharges=List.copyOf(originalCharges);this.chargeBenefit=chargeBenefit;
         }
         public RangedManaPlanner.Quote resource(){return resource;}
         public RangedBlasterGeometryPlan.Plan geometry(){return geometry;}
         public RangedPreferences.Firing firing(){return firing;}
         public List<Charge> charges(){return charges;}
+        List<Charge> originalCharges(){return originalCharges;}
+        RangedManifestationRules.Intensity chargeIntensity(){return chargeBenefit==null?null:chargeBenefit.intensity();}
+        /** Exact original source/interval at native prepayment and activation. */
+        public boolean chargeBenefitCurrent(){return chargeBenefit==null||chargeBenefit.current(owner);}
+        /** Continuing paid charges may use later genuinely paid intervals of
+         * this same source only while its exact paid intensity is unchanged. */
+        boolean chargeBenefitActive(){return chargeBenefit==null||chargeBenefit.active(owner);}
         /** Before capacity reservation and original native debit only. The
          * native invocation must own the exact prepared object and its output;
          * a matching record, UUID or successful decoder cannot fund effects. */
         public boolean current(ServerPlayer actor,RangedPreferences liveChoices){
             return actor==owner&&PowerCombat.isCurrentSession(owner,session)&&resource.current(owner,liveChoices)
                     &&choices.equals(liveChoices)&&capacity.matches(owner.getUUID(),session)
-                    &&capacity.occupied().equals(occupied)&&geometry.currentObservation(owner);
+                    &&capacity.occupied().equals(occupied)&&geometry.currentObservation(owner)&&chargeBenefitCurrent();
         }
     }
     private RangedGasterPlanning(){}
@@ -184,16 +195,25 @@ public final class RangedGasterPlanning {
             firing=RangedPreferences.Firing.VOLLEY;
         var placed=RangedBlasterGeometryPlan.prepare(owner,observation,g,kinds,nativeReach,assignment,placement);
         if(placed.plan().isEmpty())return new Result(Denial.GEOMETRY,Optional.empty(),RangedManaPlanner.Denial.NONE,placed.denial());
+        var benefit=RangedManifestationController.actionBenefit(owner).orElse(null);
+        var originalCharges=chargeSchedule(firing,kinds,null);
+        var charges=benefit==null?originalCharges:chargeSchedule(firing,kinds,benefit.intensity());
+        var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges,originalCharges,benefit);
+        return prepared.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.NONE):denied(Denial.STALE);
+    }
+    /** Pure bounded scheduling, never source, payment or activation rights. */
+    static List<Charge> chargeSchedule(RangedPreferences.Firing firing,List<RangedBlasterGeometryPlan.Kind> kinds,RangedManifestationRules.Intensity intensity){
+        if(firing==null||firing==RangedPreferences.Firing.AUTO||kinds==null||kinds.isEmpty()||kinds.size()>72||kinds.stream().anyMatch(java.util.Objects::isNull)
+                ||firing==RangedPreferences.Firing.SINGLE&&kinds.size()!=1)throw new IllegalArgumentException("Resolved bounded original firing mode required");
         var charges=new ArrayList<Charge>(kinds.size());
-        int sharedCharge=kinds.stream().mapToInt(kind->kind.chargeTicks).max().orElseThrow();
+        int sharedCharge=kinds.stream().mapToInt(kind->RangedManifestationRules.gasterCharge(kind.chargeTicks,kind==RangedBlasterGeometryPlan.Kind.TITAN,intensity)).max().orElseThrow();
         for(int i=0;i<kinds.size();i++){
-            int ready=kinds.get(i).chargeTicks;
+            var kind=kinds.get(i);int ready=RangedManifestationRules.gasterCharge(kind.chargeTicks,kind==RangedBlasterGeometryPlan.Kind.TITAN,intensity);
             int delay=switch(firing){case VOLLEY->sharedCharge-ready;case SEQUENTIAL->i*3;case RAPID->i;
                 case CHARGED->8;case DELAYED->20;case SWEEPING->i*2;default->0;};
             charges.add(new Charge(i,ready+delay));
         }
-        var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges);
-        return prepared.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.NONE):denied(Denial.STALE);
+        return List.copyOf(charges);
     }
     private static int targetsNearby(RangedCombatObservation.Target center,RangedCombatObservation observation){
         int count=0;for(var other:observation.targets())if(center.position().distanceToSqr(other.position())<=16)count++;return count;

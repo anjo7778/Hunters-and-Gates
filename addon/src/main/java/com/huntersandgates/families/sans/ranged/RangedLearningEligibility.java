@@ -25,6 +25,8 @@ public final class RangedLearningEligibility {
     public static boolean available(ServerPlayer p,PowerCatalog.Ability original){
         if(!adopted(p))return false;
         if(RangedAuthorityEligibility.available(p,original))return true;
+        if(RangedVerdictEligibility.available(p,original))return true;
+        if(RangedFlightPlanning.available(p,original))return true;
         var route=baseline(original);
         return route!=null&&(original.id().equals(route.destination().canonicalRoot)||HunterSkills.hasLearned(p,original.name()))
                 &&RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent();
@@ -39,6 +41,8 @@ public final class RangedLearningEligibility {
         if(RangedJobTrial.trialSkills(p).contains(original.id()))return true;
         if(RangedManifestationEligibility.available(p,original))return true;
         if(RangedAuthorityEligibility.available(p,original))return true;
+        if(RangedVerdictEligibility.available(p,original))return true;
+        if(RangedFlightPlanning.available(p,original))return true;
         var route=baseline(original);
         if(route==null||!original.id().equals(route.destination().canonicalRoot)||!available(p,original))return false;
         if(HunterSkills.hasLearned(p,original.name()))return true;

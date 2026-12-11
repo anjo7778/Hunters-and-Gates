@@ -13,6 +13,11 @@ public final class RangedLastJudgmentQualification {
     private RangedLastJudgmentQualification() {}
 
     public static Optional<AuthorityLedger.Stage> earnedStage(ServerPlayer player) {
+        return returnedParent(player).map(parent -> RangedCompletionAchievements.qualified(player, parent)
+                ? AuthorityLedger.Stage.COMPLETE : AuthorityLedger.Stage.PARTIAL);
+    }
+    /** Exact original returned inheritance, independent of later achievements. */
+    static Optional<com.huntersandgates.policy.LastJudgmentInheritance> returnedParent(ServerPlayer player) {
         if (player == null || player.server == null || !player.server.isSameThread()
                 || !PowerPolicyServer.authorityHealthy(player.server) || !RangedJobTrial.adopted(player)
                 || !RangedJobTrial.completedNativeJob(player)
@@ -23,7 +28,7 @@ public final class RangedLastJudgmentQualification {
                 || original.returned().filter(r -> r.at() <= player.server.overworld().getGameTime()).isEmpty()
                 || !LastJudgmentNativeCheckpoint.ownsCertificate(player, original)
                 || !RangedLastJudgmentTrial.supportsCertificate(player.server, original)) return Optional.empty();
-        return Optional.of(AuthorityLedger.Stage.PARTIAL);
+        return Optional.of(original);
     }
 
     public static boolean hasInitialAuthority(ServerPlayer player) {

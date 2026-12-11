@@ -60,4 +60,40 @@ class RangedManifestationRulesTest {
         for(double invalid:new double[]{0,-1,Double.NaN,Double.POSITIVE_INFINITY,Double.MAX_VALUE})
             assertThrows(IllegalArgumentException.class,()->RangedManifestationRules.enhancedDamage(invalid));
     }
+    @Test void actualPaidIntensityBoundsDodgeReductionAtTwentyFivePercent(){
+        assertEquals(370,RangedManifestationRules.dodgeCost(400,RangedManifestationRules.Intensity.LOW));
+        assertEquals(340,RangedManifestationRules.dodgeCost(400,RangedManifestationRules.Intensity.MEDIUM));
+        assertEquals(300,RangedManifestationRules.dodgeCost(400,RangedManifestationRules.Intensity.FULL));
+        assertEquals(400,RangedManifestationRules.dodgeCost(400,null));
+        assertEquals(93,RangedManifestationRules.dodgeCost(100,RangedManifestationRules.Intensity.LOW));
+    }
+    @Test void roundingAndPositiveFloorCannotTurnTinyOrLargeNativeDodgesFree(){
+        for(var intensity:RangedManifestationRules.Intensity.values())for(int original:new int[]{1,2,3,4,19,20,101,Integer.MAX_VALUE}){
+            int actual=RangedManifestationRules.dodgeCost(original,intensity);
+            assertTrue(actual>=1&&actual<=original);
+            assertTrue(actual>=original*.75);
+        }
+        assertEquals(1,RangedManifestationRules.dodgeCost(1,RangedManifestationRules.Intensity.FULL));
+        assertEquals(2,RangedManifestationRules.dodgeCost(2,RangedManifestationRules.Intensity.FULL));
+        assertEquals(1_610_612_736,RangedManifestationRules.dodgeCost(Integer.MAX_VALUE,RangedManifestationRules.Intensity.FULL));
+        assertThrows(IllegalArgumentException.class,()->RangedManifestationRules.dodgeCost(0,RangedManifestationRules.Intensity.FULL));
+        assertThrows(IllegalArgumentException.class,()->RangedManifestationRules.dodgeCost(-1,RangedManifestationRules.Intensity.FULL));
+    }
+    @Test void standardAndTitanKeepDistinctExplicitChargeFloors(){
+        assertEquals(7,RangedManifestationRules.gasterCharge(8,false,RangedManifestationRules.Intensity.LOW));
+        assertEquals(6,RangedManifestationRules.gasterCharge(8,false,RangedManifestationRules.Intensity.MEDIUM));
+        assertEquals(4,RangedManifestationRules.gasterCharge(8,false,RangedManifestationRules.Intensity.FULL));
+        assertEquals(21,RangedManifestationRules.gasterCharge(24,true,RangedManifestationRules.Intensity.LOW));
+        assertEquals(17,RangedManifestationRules.gasterCharge(24,true,RangedManifestationRules.Intensity.MEDIUM));
+        assertEquals(12,RangedManifestationRules.gasterCharge(24,true,RangedManifestationRules.Intensity.FULL));
+        assertEquals(8,RangedManifestationRules.gasterCharge(8,false,null));
+        assertEquals(24,RangedManifestationRules.gasterCharge(24,true,null));
+        for(var intensity:RangedManifestationRules.Intensity.values()){
+            assertEquals(4,RangedManifestationRules.gasterCharge(4,false,intensity));
+            assertEquals(12,RangedManifestationRules.gasterCharge(12,true,intensity));
+        }
+        assertThrows(IllegalArgumentException.class,()->RangedManifestationRules.gasterCharge(3,false,RangedManifestationRules.Intensity.FULL));
+        assertThrows(IllegalArgumentException.class,()->RangedManifestationRules.gasterCharge(11,true,RangedManifestationRules.Intensity.FULL));
+        assertThrows(IllegalArgumentException.class,()->RangedManifestationRules.gasterCharge(241,true,RangedManifestationRules.Intensity.FULL));
+    }
 }

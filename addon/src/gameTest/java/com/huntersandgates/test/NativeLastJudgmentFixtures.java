@@ -42,7 +42,8 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
     private final VesselClaimSavedData claims;
     private final CompoundTag originalClaims;
     private boolean closed,entered,healthPrepared;
-    private int ticks;
+    private int ticks,traceCount,lastTraceAt;
+    private String lastTrace="";
     private RangedLastJudgmentTrial.BossPermit issued;
 
     private NativeLastJudgmentFixtures(GameTestHelper helper,Start start){
@@ -119,6 +120,31 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
             if(!entered&&!healthPrepared&&ticks>=20){player.setHealth(player.getMaxHealth());healthPrepared=true;}
         }
         if(issued==null)boss().flatMap(RangedLastJudgmentTrial::bossPermit).ifPresent(p->issued=p);
+        if(entered)trace("tick",false);
+    }
+    /** Bounded original live observations, including the last state before a
+     * native timeout listener performs its mandatory cleanup. No readiness,
+     * cast, progression writer or public diagnostic-as-proof path is called. */
+    private void trace(String event,boolean terminal){
+        if(!player.server.isSameThread()||!terminal&&traceCount>=96)return;
+        var state=RangedLastJudgmentTrial.observe(player).orElse(null);
+        String phase=state==null?"absent":state.step()+":"+state.reason();
+        if(!terminal&&phase.equals(lastTrace)&&ticks-lastTraceAt<200)return;
+        lastTrace=phase;lastTraceAt=ticks;traceCount++;
+        var row=new java.util.LinkedHashMap<String,Object>();
+        row.put("event",event);row.put("owner",player.getStringUUID());row.put("tick",ticks);
+        row.put("native_tick",player.server.getTickCount());row.put("dimension",player.level().dimension().location().toString());
+        row.put("position",player.position().toString());row.put("health",Float.toString(player.getHealth()));
+        row.put("mana",Double.toString(net.solocraft.api.HunterMana.current(player)));
+        row.put("changing_dimension",player.isChangingDimension());row.put("actor_custody",RangedPlayerSessions.pendingReason(player));
+        row.put("encounter",state);row.put("original_return_pending",PowerPolicyServer.lastJudgmentReturnPending(player.server,player.getUUID()));
+        if(issued!=null){
+            var body=issued.boss();row.put("boss_health",Float.toString(body.getHealth()));
+            row.put("boss_position",body.position().toString());row.put("boss_alive",body.isAlive());row.put("boss_removed",body.isRemoved());
+            row.put("permit_current",issued.current());row.put("permit_may_act",issued.mayAct());
+            row.put("boss",RangedLastJudgeBoss.observe(issued).orElse(null));
+        }
+        System.out.println("HG_LAST_JUDGMENT_NATIVE_TRACE "+new com.google.gson.Gson().toJson(row));
     }
     public boolean ready(){return !closed&&healthPrepared&&RangedJobTrial.completedNativeJob(player)
             &&RangedPlayerSessions.ready(player).filter(r->r.current(player)).isPresent();}
@@ -152,12 +178,22 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
         player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(destination.x,destination.y,destination.z,yaw,pitch,true));
     }
     public void requestReturn(){RangedLastJudgmentTrial.leave(player,true);}
+    /** Actual native logout/save and transport retirement exactly once. The
+     * declared historical claim remains until this fixture's final cleanup,
+     * allowing a distinct native login to reopen the same saved owner. */
+    public void disconnectNativeBody(){if(!closed)original.close();}
     public boolean returned(){return !RangedLastJudgmentTrial.active(player)&&!PowerPolicyServer.lastJudgmentReturnPending(player.server,player.getUUID())
             &&player.serverLevel()==player.server.overworld()&&player.position().distanceToSqr(home)<.01;}
     @Override public void close(){
         if(closed)return;closed=true;
-        try{if(RangedLastJudgmentTrial.active(player))RangedLastJudgmentTrial.leave(player,true);}
-        finally{try{original.close();}finally{claims.release(player.getUUID());}}
+        try{trace("cleanup",true);}
+        finally{
+            try{if(RangedLastJudgmentTrial.active(player))RangedLastJudgmentTrial.leave(player,true);}
+            finally{try{original.close();}finally{claims.release(player.getUUID());}}
+        }
+        helper.assertTrue(!RangedLastJudgmentTrial.active(player)
+                        &&(issued==null||issued.boss().isRemoved()&&!issued.current()&&!issued.mayAct()),
+                "Actual native fixture cleanup retires its exact original actor, boss and arena capability even after timeout");
         helper.assertTrue(originalClaims.equals(claims.save(new CompoundTag(),player.server.registryAccess())),
                 "Disposable historical-holder setup preserves every original unrelated native claim");
     }

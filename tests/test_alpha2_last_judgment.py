@@ -13,7 +13,22 @@ import run_alpha2_last_judgment as runner
 class LastJudgmentEvidenceChecks(unittest.TestCase):
     def test_every_new_native_component_is_retained_without_replacing_the_original_sans_inventory(self):
         cases,hashes=runner.inventory()
-        self.assertEqual(12,len(cases))
+        self.assertEqual(25,len(cases))
+        original_cases={
+            'unownedlastjudgebodycannotacquireprivateresourceorcastingrights',
+            'originalpaidjudgechargeactuallydamagesanexposednativebody',
+            'originalpaidjudgechargecanbeevadedandretireswithoutarefund',
+            'actualpaidnativedefeatanddurablereturngrantonlypartialauthority',
+            'earlierpaidchipcannotauthorizeanunpaidplayerfatalhit',
+            'canceledoriginalnativedeathcannotgrantencounterinheritance',
+            'retiredoriginalactorsessionreturnswithoutrespawningoraward',
+            'prearenaabandonmentmayretrywithoutresettingtheoriginalsession',
+            'originalconfiguredalpha2worldownsthelastjudgmentcomponents',
+            'copiedchoiceandunfundedbodycannotgrantauthorityeffects',
+            'realrenewalprecedesolderpersistentworkusingbonuscapacity',
+            'realreserverefusalendsthesourcebeforedependentworkwithoutrefund',
+        }
+        self.assertTrue(original_cases.issubset(set(cases)))
         self.assertIn('actualpaidnativedefeatanddurablereturngrantonlypartialauthority',cases)
         self.assertIn('earlierpaidchipcannotauthorizeanunpaidplayerfatalhit',cases)
         self.assertIn('realrenewalprecedesolderpersistentworkusingbonuscapacity',cases)

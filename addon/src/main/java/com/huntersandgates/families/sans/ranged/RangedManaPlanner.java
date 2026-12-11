@@ -68,13 +68,20 @@ public final class RangedManaPlanner {
         private final RangedJudgmentBudget.Spending spending;
         private final double intelligence,reserve,projectedNetSecond;
         private final RetainedObservation retained;
+        private final RangedManifestationController.ActionBenefit dodgeBenefit;
         private WorkQuote(ServerPlayer owner,RangedNativeRecovery.Snapshot resource,RangedPreferences choices,
                 RangedJudgmentBudget.WorkPlan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double net){
             this(owner,resource,choices,numerical,spending,intelligence,reserve,net,null);
         }
         private WorkQuote(ServerPlayer owner,RangedNativeRecovery.Snapshot resource,RangedPreferences choices,
                 RangedJudgmentBudget.WorkPlan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double net,RetainedObservation retained){
+            this(owner,resource,choices,numerical,spending,intelligence,reserve,net,retained,null);
+        }
+        private WorkQuote(ServerPlayer owner,RangedNativeRecovery.Snapshot resource,RangedPreferences choices,
+                RangedJudgmentBudget.WorkPlan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double net,
+                RetainedObservation retained,RangedManifestationController.ActionBenefit dodgeBenefit){
             this.retained=retained;
+            this.dodgeBenefit=dodgeBenefit;
             this.owner=owner;this.resource=resource;this.choices=choices;this.numerical=numerical;this.spending=spending;
             this.intelligence=intelligence;this.reserve=reserve;projectedNetSecond=net;
         }
@@ -83,8 +90,10 @@ public final class RangedManaPlanner {
         public double reserveMana(){return reserve;}
         public double projectedNetSecond(){return projectedNetSecond;}
         public long preferencesRevision(){return choices.revision();}
+        public boolean benefitCurrent(ServerPlayer actor){return actor==owner&&(dodgeBenefit==null||dodgeBenefit.current(actor));}
         boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)
-                &&Double.compare(TemporaryStatBonusManager.effectiveIntelligence(actor),intelligence)==0&&(retained==null||retained.current(actor));}
+                &&Double.compare(TemporaryStatBonusManager.effectiveIntelligence(actor),intelligence)==0&&(retained==null||retained.current(actor))
+                &&benefitCurrent(actor);}
         public boolean current(ServerPlayer actor,RangedPreferences liveChoices){return selectionCurrent(actor,liveChoices)&&resource.current(actor);}
     }
     public static Result blasters(ServerPlayer owner,RangedPreferences choices,
@@ -173,7 +182,27 @@ public final class RangedManaPlanner {
         double horizonAllowance=Math.max(0,(resource.nativeMana()-reserve+5*recovered-forecast.dueFiveSeconds())/5);
         double automaticAllowance=Math.min(discretionary,Math.max(0,Math.min(discretionary*rateShare,horizonAllowance)));
         boolean manual=outputFraction>0;Optional<RangedJudgmentBudget.WorkPlan> plan;
-        if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
+        // Only actual evasion spends the emergency pool. Ordinary Shortcut,
+        // flight, utility and attacks never inherit this dodge-only discount.
+        var dodgeBenefit=defensive&&fixedMotion&&pool==Pool.UTILITY?RangedManifestationController.actionBenefit(owner).orElse(null):null;
+        Optional<RangedJudgmentBudget.WorkPlan> discounted=Optional.empty();
+        if(dodgeBenefit!=null){
+            var original=UncappedProgressionRules.quote(band,com.huntersandgates.progression.UncappedStatChannels.linearChannel(intelligence),0,weight*firingLoad);
+            if(original.isEmpty())return workDenied(Denial.BAD_CONTEXT);
+            int price=RangedManifestationRules.dodgeCost(original.getAsInt(),dodgeBenefit.intensity());
+            // The same source must survive this planned debit to authorize
+            // the benefit at activation. Otherwise ordinary unboosted defense
+            // may still spend its original emergency bank without the aura.
+            if(!dodgeBenefit.survivesDebit(price))dodgeBenefit=null;
+            else{
+                double after=resource.nativeMana()-price;
+                if(price>0&&after>=protectedNow&&after<resource.nativeMana()
+                        &&Math.abs(resource.nativeMana()-after-price)<1e-6)
+                    discounted=Optional.of(new RangedJudgmentBudget.WorkPlan(weight,0,price));
+            }
+        }
+        if(dodgeBenefit!=null)plan=discounted;
+        else if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
         else{
             var automatic=new RangedJudgmentBudget.Snapshot(intelligence,resource.nativeMana(),resource.nativeMana()-automaticAllowance,capacity,used,recovered);
             plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,intelligence,firingLoad,band);
@@ -187,7 +216,7 @@ public final class RangedManaPlanner {
         }
         if(plan.isEmpty())return workDenied(manual?Denial.MANUAL_UNAFFORDABLE:Denial.NO_PAYABLE_OUTPUT);
         if(!resource.current(owner))return workDenied(Denial.BAD_CONTEXT);
-        return new WorkResult(Denial.NONE,Optional.of(new WorkQuote(owner,resource,choices,plan.orElseThrow(),spending,intelligence,protectedNow,recovered-forecast.continuingPerSecond(),retained==null?null:new RetainedObservation(retained,limits))));
+        return new WorkResult(Denial.NONE,Optional.of(new WorkQuote(owner,resource,choices,plan.orElseThrow(),spending,intelligence,protectedNow,recovered-forecast.continuingPerSecond(),retained==null?null:new RetainedObservation(retained,limits),dodgeBenefit)));
     }
     /** Source-owned upkeep pricing only. A native original paid source must
      * still separately issue the exact real positive debit before continuing. */

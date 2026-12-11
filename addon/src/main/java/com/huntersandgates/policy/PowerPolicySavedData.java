@@ -85,6 +85,13 @@ public final class PowerPolicySavedData extends SavedData {
         var next = expected.advanceLastJudgment(change);
         authority = next; authorityPresent = true; changed(); return true;
     }
+    boolean changeJudgmentCompletion(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(), expected)) return false;
+        authority = expected.advanceJudgmentCompletion(change); authorityPresent = true; changed(); return true;
+    }
 
     void changePolicy(PowerPolicy next) {
         writable();

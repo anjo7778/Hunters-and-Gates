@@ -182,6 +182,13 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         double domain=source!=null&&source.allows(target)?RangedAuthorityRules.gravityMultiplier(RangedLastJudgmentQualification.earnedStage(owner).orElse(null)):1;
         return RangedManifestationRules.combinedGravity(RangedManifestationController.observedIntensity(owner).orElse(null),domain);
     }
+    /** Same funded original territory; marks still require a separate useful
+     * paid hit and share the target's one finite accumulation window. */
+    public static double karmaMultiplier(ServerPlayer owner,LivingEntity target){
+        if(owner==null||!owner.server.isSameThread())return 1;
+        var modes=SOURCES.get(owner);var source=modes==null?null:modes.get(RangedAuthorityRules.Mode.DOMAIN);
+        return source!=null&&source.allows(target)?RangedAuthorityRules.gravityMultiplier(RangedLastJudgmentQualification.earnedStage(owner).orElse(null)):1;
+    }
     public record Observation(UUID source,RangedAuthorityRules.Mode mode,Vec3 anchor,int radius,int entryMana,
             int upkeepPayments,long upkeepMana,int paidWaves,long waveMana,int originalTargets,List<UUID> nativeWaveInvocations,boolean active){
         public Observation{nativeWaveInvocations=List.copyOf(nativeWaveInvocations);}
@@ -193,6 +200,33 @@ public final class RangedAuthorityController extends LeasedFamilyController impl
         return Optional.of(new Observation(source.getUUID(),mode,source.plan.authority().center(),source.plan.authority().radius(),
                 source.committedPlayerMana(),source.continuations,source.upkeepMana,source.paidWaves,source.waveMana,source.paidTargets.size(),
                 List.copyOf(source.waveReceipts),source.active()));
+    }
+    /** The original territory alone can bind a completion observation to its
+     * real paid continuation and, for a Gate, its actual native child cast. */
+    static final class CompletionSupport {
+        private final RangedAuthorityController source;
+        private final com.huntersandgates.policy.JudgmentCompletion.Support history;
+        private CompletionSupport(RangedAuthorityController source){
+            this.source=source;
+            long at=source.getServer().overworld().getGameTime()-(source.getServer().getTickCount()-source.window.paidTick());
+            history=new com.huntersandgates.policy.JudgmentCompletion.Support(source.getUUID(),
+                    source.execution.lease().nativeCastIdentity(),at,source.lastPrice);
+        }
+        boolean current(ServerPlayer owner){return source.plan!=null&&source.plan.owner()==owner&&source.originalSource()
+                &&source.active()&&source.continuations>0;}
+        boolean sameSource(CompletionSupport other){return other!=null&&other.source==source;}
+        com.huntersandgates.policy.JudgmentCompletion.Support history(){return history;}
+    }
+    static CompletionSupport completionDomain(ServerPlayer owner,LivingEntity original){
+        if(owner==null||!owner.server.isSameThread())return null;var modes=SOURCES.get(owner);
+        var source=modes==null?null:modes.get(RangedAuthorityRules.Mode.DOMAIN);
+        return source!=null&&source.continuations>0&&source.allows(original)?new CompletionSupport(source):null;
+    }
+    static CompletionSupport completionGate(ServerPlayer owner,LivingEntity original,UUID child){
+        if(owner==null||child==null||!owner.server.isSameThread())return null;var modes=SOURCES.get(owner);
+        var source=modes==null?null:modes.get(RangedAuthorityRules.Mode.GATE);
+        return source!=null&&source.continuations>0&&source.waveReceipts.contains(child)&&source.allows(original)
+                ?new CompletionSupport(source):null;
     }
     @Override public Map<UUID,Double> committedDamage(){return Map.of();}
     @Override public List<RangedManaForecast.Demand> manaDemands(){

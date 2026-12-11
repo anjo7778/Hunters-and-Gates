@@ -32,6 +32,8 @@ public final class SansModule implements FamilyModule {
         com.huntersandgates.families.sans.ranged.RangedShortcutRegistration.register(registrar);
         com.huntersandgates.families.sans.ranged.RangedManifestationRegistration.register(registrar);
         com.huntersandgates.families.sans.ranged.RangedAuthorityRegistration.register(registrar);
+        com.huntersandgates.families.sans.ranged.RangedVerdictRegistration.register(registrar);
+        com.huntersandgates.families.sans.ranged.RangedFlightRegistration.register(registrar);
         SansDimensionalShortcut.register(registrar);
         SansCorridorController.register(registrar);
     }

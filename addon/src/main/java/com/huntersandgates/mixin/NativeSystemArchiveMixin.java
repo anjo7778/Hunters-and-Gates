@@ -13,6 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class NativeSystemArchiveMixin {
     @Inject(method="onLivingDeath",at=@At("RETURN"))
     private static void hg$observeNativeClear(LivingDeathEvent event,CallbackInfo callback){
-        if(!event.isCanceled())PrivateSystemArchive.afterNativeDeath(event.getEntity());
+        if(!event.isCanceled()){
+            PrivateSystemArchive.afterNativeDeath(event.getEntity());
+            com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.nativeDeathHandled(event.getEntity());
+        }
     }
 }

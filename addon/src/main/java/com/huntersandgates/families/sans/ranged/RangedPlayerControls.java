@@ -19,7 +19,7 @@ public final class RangedPlayerControls {
     private record Notice(int tick,String reason){}
     private static final WeakHashMap<ServerPlayer,Notice> NOTICES=new WeakHashMap<>();
     private RangedPlayerControls(){}
-    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY||field==RangedWheelFields.AUTHORITY;}
+    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY||field==RangedWheelFields.UTILITY||field==RangedWheelFields.AUTHORITY;}
     public static void feedback(ServerPlayer p,String reason){
         if(p==null||!p.server.isSameThread()||reason==null||reason.isBlank())return;
         int tick=p.server.getTickCount();var old=NOTICES.get(p);
@@ -94,15 +94,48 @@ public final class RangedPlayerControls {
                 else feedback(p,"Learn an available native evasion skill before requesting an emergency dodge.");
             }
             case FOCUS->focus(p,runtime);
+            case UTILITY->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
+                var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
+                if(choices.utility()==RangedPreferences.Utility.EYE){
+                    var result=com.huntersandgates.immersion.ManaPerceptionService.sense(p);feedback(p,result.message());return;
+                }
+                if(choices.utility()==RangedPreferences.Utility.PRESENCE){
+                    var mode=RangedPresence.cycle(p).orElse(null);
+                    feedback(p,mode==null?"Complete the Judgment Job before choosing presence; unreadable saved settings are preserved."
+                            :switch(mode){case CONCEALED->"Mana presence concealed. Visible attacks and existing witnesses still count.";
+                                case NATURAL->"Mana presence concealed at rest, readable during actual combat or Manifestation.";
+                                case UNRESTRICTED->"Mana presence openly readable by nearby visible observers. Your identity remains private.";});return;
+                }
+                if(choices.utility()==RangedPreferences.Utility.RESISTANCE){
+                    if(!RangedJobTrial.completedNativeJob(p)){feedback(p,"Complete the Judgment Job to earn passive control resistance.");return;}
+                    var intensity=RangedManifestationController.observedIntensity(p).orElse(null);
+                    int retained=RangedManifestationRules.resistedControl(100,intensity);
+                    feedback(p,"Passive control resistance: "+(100-retained)+"% shorter supported control effects. Paid break-free is not available yet.");return;
+                }
+                if(RangedFlightController.dismiss(p)){feedback(p,"Personal flight ended.");return;}
+                var ability=PowerCatalog.get().abilities().get(RangedFlightRules.ROOT);
+                if(!RangedFlightPlanning.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
+                    feedback(p,"Complete the Judgment Job and learn personal flight before using it.");return;
+                }
+                HunterAbilityRegistry.cast(p,ability.name());
+            }
             case AUTHORITY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);
                 if(choices==null)return;
+                if(choices.authority()==RangedPreferences.Authority.FINAL_VERDICT){
+                    var ability=PowerCatalog.get().abilities().get(RangedLegacyRoutes.Destination.FINAL_VERDICT.canonicalRoot);
+                    if(!RangedVerdictEligibility.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
+                        feedback(p,"Earn Complete Authority and learn Final Verdict before using it.");return;
+                    }
+                    HunterAbilityRegistry.cast(p,ability.name());return;
+                }
                 if(choices.authority()!=RangedPreferences.Authority.MANIFESTATION){
                     var mode=switch(choices.authority()){
                         case DOMAIN->RangedAuthorityRules.Mode.DOMAIN;case GATE->RangedAuthorityRules.Mode.GATE;default->null;
                     };
-                    if(mode==null){feedback(p,"Final Verdict is not available in this build.");return;}
+                    if(mode==null)return;
                     if(RangedAuthorityController.dismiss(p,mode)){feedback(p,mode==RangedAuthorityRules.Mode.DOMAIN?"Judgment Hall ended.":"Gate of Judgment ended.");return;}
                     var ability=PowerCatalog.get().abilities().get(mode.destination.canonicalRoot);
                     if(!RangedAuthorityEligibility.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){

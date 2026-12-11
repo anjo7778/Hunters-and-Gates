@@ -152,12 +152,19 @@ public final class RangedLastJudgmentTrial {
         var original = ACTIVE.get(p.server); return original != null && original.owner == p;
     }
     public record Observation(String step, UUID attempt, UUID boss, String checkpoint, boolean paidDamage,
-                              boolean deathObserved, boolean originalBodyPresent) {}
+                              boolean deathObserved, boolean originalBodyPresent, String reason) {}
+    public record HomeObservation(UUID attempt, int heldChunks, List<Long> originalChunks, String status) {}
+    /** Read-only native custody diagnostics; never a request to load a place. */
+    public static Optional<HomeObservation> observeHome(ServerPlayer p) {
+        if (!active(p)) return Optional.empty(); var s=ACTIVE.get(p.server);
+        return s.homeCustody==null?Optional.empty():Optional.of(new HomeObservation(s.attempt,s.homeCustody.heldChunks(),
+                s.homeCustody.chunks().stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),s.homeCustody.reason()));
+    }
     /** Diagnostics only. No writer or callback accepts this readout as evidence. */
     public static Optional<Observation> observe(ServerPlayer p) {
         if (!active(p)) return Optional.empty(); var s = ACTIVE.get(p.server);
         return Optional.of(new Observation(s.step.name(), s.attempt, s.bossId, s.checkpoint == null ? "" : s.checkpoint.state().name(),
-                s.paid != null, s.death != null, s.boss != null && s.level.getEntity(s.bossId) == s.boss));
+                s.paid != null, s.death != null, s.boss != null && s.level.getEntity(s.bossId) == s.boss, s.reason));
     }
     public static boolean ownsReturn(ServerPlayer p) {
         return p != null && p.server != null && p.server.isSameThread() && (active(p)
@@ -178,7 +185,7 @@ public final class RangedLastJudgmentTrial {
         if (level == null || level.getDifficulty() == Difficulty.PEACEFUL) return "The native hostile Judgment arena is unavailable.";
         if (ACTIVE.containsKey(p.server) || RangedJudgmentArena.busy(p.server) || !level.players().isEmpty()) return "A solo Judgment encounter or return already owns the arena.";
         var session = new Session(p, level, null);
-        if (!session.acquire()) return "The original Judgment arena could not be reserved.";
+        if (!session.acquire()) return "The original arena and already-loaded home return custody could not be reserved.";
         ACTIVE.put(p.server, session);
         if (!LastJudgmentNativeCheckpoint.player(p) || !session.publish(Change.RESERVE)) {
             session.close(); return "Original admission checkpoints did not settle; no encounter or inheritance was granted.";
@@ -223,6 +230,7 @@ public final class RangedLastJudgmentTrial {
         UUID actorSession;
         LastJudgmentInheritance checkpoint;
         RangedJudgmentArena.Lease arena;
+        RangedJudgmentHomeCustody.Lease homeCustody;
         Step step = Step.RESERVE;
         Mob boss;
         BossPermit permit;
@@ -246,7 +254,15 @@ public final class RangedLastJudgmentTrial {
         boolean acquire() {
             arena = RangedJudgmentArena.acquire(owner, attempt, RangedJudgmentArena.Kind.LAST_JUDGMENT,
                     body -> live() && boss == body && body.getUUID().equals(bossId)).orElse(null);
-            return arena != null;
+            if (arena==null) return false;
+            try {
+                homeCustody=(checkpoint==null?RangedJudgmentHomeCustody.admit(owner,attempt,home)
+                        :RangedJudgmentHomeCustody.recover(owner,checkpoint)).orElse(null);
+            } catch(RuntimeException failure) {
+                LOG.log(System.Logger.Level.WARNING,"Original home custody could not be retained; no admission was created",failure);
+            }
+            if(homeCustody!=null)return true;
+            arena.close();arena=null;return false;
         }
         boolean live() { return !closed && server.isSameThread() && ACTIVE.get(server) == this && arena != null && arena.current(); }
         boolean solo() { return owner.serverLevel() == level && level.players().size() == 1 && level.players().getFirst() == owner; }
@@ -300,6 +316,7 @@ public final class RangedLastJudgmentTrial {
             switch (step) {
                 case RESERVE -> returning("Admission was interrupted before original custody settled.");
                 case BUILD -> {
+                    if(!homeCustody.ready()) { reason=homeCustody.reason();return; }
                     if (!level.players().isEmpty()) { returning("Solo arena custody changed during preparation."); return; }
                     buildCursor = RangedJobTrial.build(level, buildCursor);
                     if (buildCursor < (2 * RangedJobTrial.RADIUS + 1) * (2 * RangedJobTrial.RADIUS + 1) * 18) return;
@@ -323,11 +340,17 @@ public final class RangedLastJudgmentTrial {
                         permit = new BossPermit(this, boss); actorSession = PowerCombat.castSession(owner);
                     }
                     if (checkpoint.state() == LastJudgmentInheritance.State.RESERVED && !publish(Change.ARM)) { close(); return; }
-                    if (checkpoint.state() != LastJudgmentInheritance.State.ARMED || !PowerCombat.isCurrentSession(owner, actorSession)
-                            || !RangedLastJudgeBoss.initialize(permit) || !level.noCollision(boss, boss.getBoundingBox())
-                            || level.containsAnyLiquid(boss.getBoundingBox()) || !level.addFreshEntity(boss)) {
-                        returning("Original Last Judge native initialization failed."); return;
-                    }
+                    // Preserve the original short-circuit order, including
+                    // the one resource initialization and one native join.
+                    // A refused gate identifies the real missing condition;
+                    // none of these readouts can grant or retry admission.
+                    String denied = checkpoint.state() != LastJudgmentInheritance.State.ARMED ? "original armed checkpoint"
+                            : !PowerCombat.isCurrentSession(owner, actorSession) ? "original actor session"
+                            : !RangedLastJudgeBoss.initialize(permit) ? "original body resource initialization"
+                            : !level.noCollision(boss, boss.getBoundingBox()) ? "original spawn collision"
+                            : level.containsAnyLiquid(boss.getBoundingBox()) ? "original spawn liquid"
+                            : !level.addFreshEntity(boss) ? "original native entity join" : null;
+                    if (denied != null) { returning("Original Last Judge native initialization refused: " + denied + "."); return; }
                     bossAdded = true; step = Step.COMBAT; started = now;
                     outcomes = FamilyDamageObservations.open(owner, this::combatCurrent, target -> target == boss, this::paid).orElse(null);
                     if (outcomes == null || !permit.mayAct()) { returning("Original paid encounter observation is unavailable."); return; }
@@ -362,6 +385,7 @@ public final class RangedLastJudgmentTrial {
                 if (!publish(Change.FAIL)) { close(); return; }
             }
             if (owner.serverLevel() == level) {
+                if(!homeCustody.ready()) { reason=homeCustody.reason();return; }
                 Vec3 at = RangedJobTrial.returnPosition(server.overworld(), owner, home);
                 if (at == null) { reason = "No loaded safe native return location; original custody retained."; return; }
                 owner.stopRiding(); owner.teleportTo(server.overworld(), at.x, at.y, at.z, yaw, pitch);
@@ -402,7 +426,10 @@ public final class RangedLastJudgmentTrial {
                         owner.setDeltaMovement(Vec3.ZERO); owner.fallDistance = 0; LastJudgmentNativeCheckpoint.player(owner);
                     }
                 }
-            } finally { if (arena != null) arena.close(); }
+            } finally {
+                try { if(homeCustody!=null)homeCustody.close(); }
+                finally { if (arena != null) arena.close(); }
+            }
         }
     }
 

@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.Map;
+import java.util.Set;
+import java.util.HashMap;
 
 /** Finite, prepaid firing workload for one exact prepared Gaster batch.
  * Native admission/funding and the actual source still own every activation.
@@ -20,17 +23,29 @@ public final class RangedGasterEmissionProgram {
     }
     public static final class Program {
         private final List<Shot> shots;
+        private final List<Shot> originalShots;
         private final List<RangedBlasterGeometryPlan.Kind> kinds;
         private final double selectedRawOutput;
         private final int nativeEntryPrice,lastTick;
-        private Program(List<Shot> shots,List<RangedBlasterGeometryPlan.Kind> kinds,double selectedRawOutput,int nativeEntryPrice){
+        private Program(List<Shot> shots,List<Shot> originalShots,List<RangedBlasterGeometryPlan.Kind> kinds,double selectedRawOutput,int nativeEntryPrice){
             this.shots=List.copyOf(shots);this.kinds=List.copyOf(kinds);this.selectedRawOutput=selectedRawOutput;this.nativeEntryPrice=nativeEntryPrice;
+            this.originalShots=List.copyOf(originalShots);
             lastTick=shots.stream().mapToInt(s->s.fireTick()+s.readableTicks()+8).max().orElseThrow();
         }
         public List<Shot> shots(){return shots;}
         public double selectedRawOutput(){return selectedRawOutput;}
         public int nativeEntryPrice(){return nativeEntryPrice;}
         public int expiresAtTick(){return lastTick;}
+        boolean accelerated(){return !shots.equals(originalShots);}
+        /** Preserve every shot's stable index and every already attempted
+         * emission. Only un-fired work returns to its original later schedule;
+         * missed deadlines are still skipped by the same native tick equality.
+         * This never changes price, damage, count, cooldown or shot ownership. */
+        Program originalTiming(Set<Integer> emitted){
+            if(!accelerated())return this;
+            var retained=restoreOriginalTiming(shots,originalShots,emitted);
+            return new Program(retained,retained,kinds,selectedRawOutput,nativeEntryPrice);
+        }
         /** This is the selected output's one original square-root curve.
          * The source must not add full actor INT or legacy stage multipliers.
          * A Titan uses the same curve at2.5x; no lower1024 cap can make it weaker
@@ -51,11 +66,46 @@ public final class RangedGasterEmissionProgram {
                 ||resource.nativeManaCost()<1||!Double.isFinite(resource.outputRawIntelligence())||resource.outputRawIntelligence()<0
                 ||prepared.charges().size()!=nodes.size())throw new IllegalArgumentException("Exact native-priced Gaster batch required");
         var kinds=nodes.stream().map(RangedBlasterGeometryPlan.Node::kind).toList();
-        var shots=schedule(prepared.firing(),kinds,prepared.charges());
-        return new Program(shots,kinds,resource.outputRawIntelligence(),resource.nativeManaCost());
+        var shots=schedule(prepared.firing(),kinds,prepared.charges(),prepared.chargeIntensity());
+        var originals=schedule(prepared.firing(),kinds,prepared.originalCharges());
+        // Acceleration can change cross-node order. Align original deadlines
+        // by(node,pulse), not sorted-list position, so fallback never repeats
+        // a previously emitted shot or borrows another node's work.
+        var aligned=alignOriginalTiming(shots,originals);
+        return new Program(shots,aligned,kinds,resource.outputRawIntelligence(),resource.nativeManaCost());
+    }
+    /** Pure identities/timing only. Neither a prepared program nor these
+     * arithmetic values can issue native effects without original funding. */
+    static List<Shot> alignOriginalTiming(List<Shot> shots,List<Shot> originals){
+        if(shots==null||originals==null||shots.isEmpty()||shots.size()>216||shots.size()!=originals.size())
+            throw new IllegalArgumentException("Exact bounded original shot identities required");
+        Map<Integer,Shot> originalByIdentity=new HashMap<>();
+        for(var shot:originals)if(originalByIdentity.put(shot.node()*3+shot.pulse(),shot)!=null)
+            throw new IllegalArgumentException("One original identity per finite Gaster shot required");
+        var aligned=new ArrayList<Shot>(shots.size());
+        for(var shot:shots){
+            var original=originalByIdentity.remove(shot.node()*3+shot.pulse());
+            if(original==null||original.fireTick()<shot.fireTick()||original.readableTicks()!=shot.readableTicks()
+                    ||original.damageShare()!=shot.damageShare()||original.sweepYaw()!=shot.sweepYaw())
+                throw new IllegalArgumentException("Acceleration cannot replace the original paid workload");
+            aligned.add(original);
+        }
+        if(!originalByIdentity.isEmpty())throw new IllegalArgumentException("No original paid Gaster shot may be omitted");
+        return List.copyOf(aligned);
+    }
+    static List<Shot> restoreOriginalTiming(List<Shot> shots,List<Shot> originals,Set<Integer> emitted){
+        if(emitted==null||emitted.size()>shots.size()||emitted.stream().anyMatch(i->i==null||i<0||i>=shots.size()))
+            throw new IllegalArgumentException("Bounded original emission indexes required");
+        var aligned=alignOriginalTiming(shots,originals);var restored=new ArrayList<Shot>(shots.size());
+        for(int i=0;i<shots.size();i++)restored.add(emitted.contains(i)?shots.get(i):aligned.get(i));
+        return List.copyOf(restored);
     }
     /** Shared arithmetic only; no emission here can authorize a native hit. */
     static List<Shot> schedule(RangedPreferences.Firing mode,List<RangedBlasterGeometryPlan.Kind> kinds,List<RangedGasterPlanning.Charge> charges){
+        return schedule(mode,kinds,charges,null);
+    }
+    static List<Shot> schedule(RangedPreferences.Firing mode,List<RangedBlasterGeometryPlan.Kind> kinds,List<RangedGasterPlanning.Charge> charges,
+            RangedManifestationRules.Intensity intensity){
         if(mode==null||mode==RangedPreferences.Firing.AUTO||kinds==null||charges==null||kinds.isEmpty()||kinds.size()>72||charges.size()!=kinds.size())
             throw new IllegalArgumentException("Resolved bounded firing program required");
         if(mode==RangedPreferences.Firing.SINGLE&&kinds.size()!=1)
@@ -63,7 +113,8 @@ public final class RangedGasterEmissionProgram {
         var shots=new ArrayList<Shot>();boolean[] seen=new boolean[kinds.size()];
         for(var charge:charges){
             int node=charge.node();
-            if(node<0||node>=kinds.size()||seen[node]||kinds.get(node)==null||charge.firstFireInTicks()<kinds.get(node).chargeTicks)
+            if(node<0||node>=kinds.size()||seen[node]||kinds.get(node)==null
+                    ||charge.firstFireInTicks()<RangedManifestationRules.gasterCharge(kinds.get(node).chargeTicks,kinds.get(node)==RangedBlasterGeometryPlan.Kind.TITAN,intensity))
                 throw new IllegalArgumentException("Every real node must finish its paid charge");
             seen[node]=true;int first=charge.firstFireInTicks();
             switch(mode){

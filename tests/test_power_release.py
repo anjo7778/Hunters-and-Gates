@@ -549,6 +549,21 @@ class ReleaseTests(unittest.TestCase):
                     release.ReleaseError, "unexpected bundled file"):
                 release.inspect_jar(make_jar({unknown: b"unreviewed"}), VERSION)
 
+    def test_alpha2_original_notice_keeps_unknown_notice_and_archive_bounds_closed(self):
+        name = "META-INF/licenses/Monarch-Original.txt"
+        notice = Path(__file__).resolve().parents[1] / "asset-library/licenses/Monarch-Original.txt"
+        release.inspect_jar(make_jar({name: notice.read_bytes()}), VERSION)
+        for unknown in ("META-INF/licenses/Monarch-Unverified.txt",
+                        "META-INF/licenses/extra/Monarch-Original.txt",
+                        "META-INF/licenses/Monarch-Original.jar"):
+            with self.subTest(name=unknown), self.assertRaisesRegex(
+                    release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unknown: b"unreviewed"}), VERSION)
+        with self.assertRaisesRegex(release.ReleaseError, "Unexpected addon JAR size"):
+            release.inspect_jar(bytes(22 * 1024 * 1024 + 1), VERSION)
+        with self.assertRaisesRegex(release.ReleaseError, "mixin configuration size"):
+            release.inspect_jar(make_jar({"huntersgates.mixins.json": " " * 4097}), VERSION)
+
     def test_archive_accepts_both_combined_original_notices(self):
         root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
         names = ("META-INF/licenses/Appearance-Original.txt", "META-INF/licenses/Immersion-Original.txt")

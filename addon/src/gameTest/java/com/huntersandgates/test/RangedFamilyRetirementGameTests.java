@@ -9,6 +9,8 @@ import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.BeforeBatch;
+import net.minecraft.gametest.framework.AfterBatch;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.api.AbilityCooldowns;
@@ -19,14 +21,27 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
  * controlled legacy certificates do not earn any new ranged Authority. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class RangedFamilyRetirementGameTests {
+    private static final String VISUAL_OWNERS="alpha2_ranged_originalvisualindexesretireonlythespecifiedownerandfamily";
+    @BeforeBatch(batch=VISUAL_OWNERS) public static void prepareVisualOwners(net.minecraft.server.level.ServerLevel level){PvpBatchFixture.enableSharedJobs(level);}
+    @AfterBatch(batch=VISUAL_OWNERS) public static void restoreVisualOwners(net.minecraft.server.level.ServerLevel level){PvpBatchFixture.restoreSharedJobs(level);}
+    /** Two original native selectors in the existing finite shared-job test
+     * world; no unique acquisition or progression playthrough is asserted. */
+    private static TestHunters visualOwner(GameTestHelper h){
+        var f=TestHunters.opposing(h);
+        try{
+            f.qualifyUnrestrictedJob(h,"judgment");
+            h.getLevel().addNewPlayer(f.player);
+            for(int i=0;i<61;i++)f.player.tick();
+            PowerProfiles.ensureAwakening(f.player);return f;
+        }catch(RuntimeException|Error failure){try{f.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}throw failure;}
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="alpha2_ranged_originalvisualindexesretireonlythespecifiedownerandfamily")
     public static void originalVisualIndexesRetireOnlyTheSpecifiedOwnerAndFamily(GameTestHelper h){
-        try(var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var other=TestHunters.opposing(h)){
-            h.getLevel().addNewPlayer(other.player);
+        try(var f=visualOwner(h);var other=visualOwner(h)){
             var from=f.player.getEyePosition();var to=from.add(0,0,1);
             var own=com.huntersandgates.entity.PowerEffectEntity.spawn(f.player,"gaster_blaster",0,from,to,1,30);
             var foreign=com.huntersandgates.entity.PowerEffectEntity.spawn(other.player,"gaster_blaster",0,from,to,1,30);
-            var different=com.huntersandgates.entity.PowerEffectEntity.spawn(f.player,"kinetic_release",0,from,to,1,30);
+            var different=com.huntersandgates.entity.PowerEffectEntity.spawn(f.player,"reinforcement_1",0,from,to,1,30);
             h.assertTrue(own!=null&&foreign!=null&&different!=null&&!own.isRemoved()&&!foreign.isRemoved()&&!different.isRemoved(),
                     "Three actual indexed native cosmetic sources exist before retirement");
             var session=PowerCombat.castSession(f.player);var otherSession=PowerCombat.castSession(other.player);

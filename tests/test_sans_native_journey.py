@@ -17,7 +17,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         path=self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat');path.parent.mkdir(parents=True);path.write_bytes(original)
         for i,stage in enumerate(gate.STAGES):
             player=self.output/'player-files'/stage/(self.owner+'.dat');player.parent.mkdir(parents=True);player.write_bytes(('synthetic-player-'+stage).encode())
-            row={'native_connection_registered':True,'native_connection_current_listener':True,'native_actual_player_ticks':20,'native_source_arena_real_enclosure':True,'native_source_arena_feet_y':64,'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
+            row={'seed_original_periodic_learning_settled':True,'seed_original_learning_native_ticks':40,'native_connection_registered':True,'native_connection_current_listener':True,'native_actual_player_ticks':40,'native_source_arena_real_enclosure':True,'native_source_arena_feet_y':64,'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
                  'pid':i+1,'process_started':f'2026-12-10T20:00:0{i}Z','world':str(self.output/'native-world'),'learned':'original-native-skill',
                  'initial_ready_tick':12,'replacement_ready_tick':90,'archive_sha256':archive,'paid_native_mana':20,'paid_native_debit':20,
                  'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
@@ -280,11 +280,18 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_actual_paid_hits=20,native_job_actual_paid_damage=1000,native_job_original_eligibility_reopened=True,native_job_six_real_chambers=True,
                        native_job_original_selection_and_finish=True,native_job_no_authority_grant=True,native_job_actual_identity='huntersgates:soul_warden',native_job_actual_job=2,
                        native_job_actual_chambers=list(enemies),native_job_original_chamber_enemies=deepcopy(enemies))
+            row.update(controlled_mastery_fixture=False,controlled_native_job_fixture=False,qualification_path='native_class_first_job',
+                       native_job_setup='controlled_native_class_level_resources_only',native_job_prejob_class='sololeveling:combat_mage',
+                       native_job_prejob_has_no_sans_custody=True,native_job_original_enemy_ids=[enemies['GASTER'][0]],
+                       native_job_original_class_paid_outcomes=[{'event':str(__import__('uuid').UUID(int=500)),'target':enemies['GASTER'][0],'ability':'ice_1','actual':10,'native_tick':100}],
+                       native_job_trial_loan_original_class='sololeveling:combat_mage',native_job_completed_native_proof=True,native_job_temporary_loan_revoked=True)
+            if stage=='adopted':row.pop('initial_ready_tick');row.pop('archive_sha256')
         self.base.save()
     def rejected(self):
         self.base.save()
         with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
-    def test_historical_standalone_job_control_cannot_qualify_current_native_classes(self):self.rejected()
+    def test_complete_current_class_synthetic_control_only(self):self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_historical_standalone_job_control_cannot_qualify_current_native_classes(self):self.rows['adopted']['qualification_path']='post_job_migration';self.rejected()
     def test_old_combat_cannot_replace_original_native_job(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
     def test_preseeded_native_points_cannot_pass(self):self.rows['adopted']['native_job_observations'][0]['points']=30;self.rejected()
     def test_native_quest_requires_original_entry(self):self.rows['adopted']['native_job_original_entry']=False;self.rejected()
@@ -301,6 +308,12 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_claim_requires_new_actual_native_custody_after_retirement(self):self.rows['reopened']['native_job_actual_claim_after_fresh_custody']=False;self.rejected()
     def test_level_field_without_original_automatic_stats_is_not_a_valid_profile(self):self.rows['seed']['native_job_seed_original_level_owner']=False;self.rejected()
     def test_stat_fixture_cannot_mint_available_points(self):self.rows['seed']['native_job_seed_real_stat_budget']['unspent_points']=120;self.rejected()
+    def test_prejob_sans_custody_cannot_replace_an_original_native_class(self):self.rows['adopted']['initial_ready_tick']=2;self.rejected()
+    def test_prejob_sans_cast_cannot_replace_paid_mage_outcome(self):self.rows['adopted']['native_job_original_class_paid_outcomes'][0]['ability']='gaster_blaster';self.rejected()
+    def test_copied_class_outcome_cannot_replace_original_quest_body(self):self.rows['adopted']['native_job_original_class_paid_outcomes'][0]['target']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_original_class_must_survive_temporary_trial_loan(self):self.rows['reopened']['native_job_trial_loan_original_class']='sololeveling:fighter';self.rejected()
+    def test_returned_native_claim_requires_released_loan(self):self.rows['reopened']['native_job_temporary_loan_revoked']=False;self.rejected()
+    def test_paid_source_counts_require_native_outcomes(self):self.rows['adopted']['native_job_original_class_paid_outcomes']=[];self.rejected()
 
 class SansNativeMeleeEvidenceTests(unittest.TestCase):
     """Synthetic rejection controls only; native attacks are required on CI."""

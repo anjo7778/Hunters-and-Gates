@@ -52,7 +52,7 @@ public final class RangedPlayerSessions {
         }
         public boolean current(ServerPlayer p){
             return original.player==p&&ACTIVE.get(p)==original&&original.step==Step.READY&&physical(p)
-                    &&p.level()==world&&adopted(p)&&PowerProgression.owns(p,"sans")
+                    &&p.level()==world&&adopted(p)&&RangedJobTrial.custodyEligible(p)
                     &&PowerCombat.isCurrentSession(p,session)&&PowerCombat.isCurrentFamilySession(p,PowerFamily.SANS,familySession)
                     &&PowerCatalog.fingerprint().equals(catalogue)&&RangedActorJournal.read(p).filter(saved::equals).isPresent();
         }
@@ -63,7 +63,7 @@ public final class RangedPlayerSessions {
     }
     private static boolean adopted(ServerPlayer p){return PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1;}
     public static Optional<Ready> ready(ServerPlayer p){
-        if(!physical(p)||!adopted(p)||!PowerProgression.owns(p,"sans"))return Optional.empty();
+        if(!physical(p)||!adopted(p)||!RangedJobTrial.custodyEligible(p))return Optional.empty();
         var context=ACTIVE.get(p);
         if(context==null){
             if(ACTIVE.size()>=64)return Optional.empty();
@@ -94,7 +94,7 @@ public final class RangedPlayerSessions {
             saved=RangedActorJournal.read(p).orElse(null);
             if(RangedActorJournal.exists(p)&&saved==null)quarantine("Unknown or malformed original Sans migration record was preserved.");
         }
-        boolean live(){return physical(player)&&player.server==server&&player.level()==expectedWorld&&adopted(player)&&PowerProgression.owns(player,"sans");}
+        boolean live(){return physical(player)&&player.server==server&&player.level()==expectedWorld&&adopted(player)&&RangedJobTrial.custodyEligible(player);}
         void quarantine(String message){step=Step.QUARANTINED;reason=message;ready=null;}
         void save(RangedActorJournal.Saved next,Step awaiting){
             if(!RangedActorJournal.write(player,saved,next)){quarantine("Original migration record changed; preserved without overwrite.");return;}

@@ -1,4 +1,4 @@
-name: Alpha 2 Sans post-Job components
+name: Alpha 2 Sans components and Job journey
 
 on:
   push:
@@ -12,9 +12,10 @@ concurrency:
   group: sans-ranged-components-${{ github.ref }}
   cancel-in-progress: false
 
-# This is the adapted post-Job component inventory only. Original pre-Job
-# learning and native-job journeys are still incomplete Alpha 2 campaign gates;
-# see docs/ALPHA2_INTEGRATION_STATUS.md. No pass here grants release acceptance.
+# Component and controlled native Job journeys are separate evidence scopes.
+# The Job journey must earn the original quest and all six chamber outcomes;
+# its controlled starting class/level/resources are not natural progression.
+# See docs/ALPHA2_INTEGRATION_STATUS.md. No pass here grants release acceptance.
 jobs:
   components:
     if: ${{ github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/feature/alpha2-monarch-integration-') }}
@@ -23,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [unit, native, journey, journey-advanced, journey-lifecycle, journey-gravity, journey-post-job-learning, journey-melee]
+        mode: [unit, native, journey, journey-advanced, journey-lifecycle, journey-gravity, journey-post-job-learning, journey-melee, journey-native-job]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -47,6 +48,7 @@ jobs:
             if [ '${{ matrix.mode }}' = 'journey-gravity' ]; then development=advanced; scenario=gravity; fi
             if [ '${{ matrix.mode }}' = 'journey-post-job-learning' ]; then scenario=post-job-learning; fi
             if [ '${{ matrix.mode }}' = 'journey-melee' ]; then scenario=melee; fi
+            if [ '${{ matrix.mode }}' = 'journey-native-job' ]; then scenario=native-job; fi
             timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_native_journey.py --source '${{ github.sha }}' --development "$development" --scenario "$scenario"
           else
             timeout --signal=TERM --kill-after=30s 30m python tools/run_sans_component_checks.py '${{ matrix.mode }}'

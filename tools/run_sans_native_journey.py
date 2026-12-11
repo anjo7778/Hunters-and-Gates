@@ -1,5 +1,5 @@
-"""Sans-only ordinary native save/adopt/reopen/death and paid-source proof.
-Never selects a user save, earns a trial, or runs city/transport fixtures.
+"""Ordinary native Sans custody and separately selected first-Job proof.
+Only explicit disposable worlds; original quest/trial owners earn any first Job.
 """
 from pathlib import Path
 import argparse,hashlib,json,os,re,shutil,subprocess,time,uuid
@@ -209,20 +209,36 @@ def verify_native_job_results(output,host):
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong native Job Change process/source/run')
         require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign native job process/world')
-        require(row['development']=='beginner' and row['controlled_mastery_fixture'] is False and row['qualification_scenario']=='native-job','Native Job Change cannot use seeded earned mastery or replace another journey')
+        require(row['development']=='beginner' and row['controlled_mastery_fixture'] is False and row['controlled_native_job_fixture'] is False
+                and row['qualification_scenario']=='native-job' and row['qualification_path']=='native_class_first_job'
+                and row['native_job_setup']=='controlled_native_class_level_resources_only' and row['native_job_prejob_class']=='sololeveling:combat_mage',
+                'Native Job Change needs an original ordinary class and may not seed earned mastery/job/certificates or replace another journey')
         require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Original native job player/log bytes changed')
         if stage=='seed':
             require(row.get('native_job_seed_original_level_owner') is True and row['native_job_seed_original_point_investment']==113 and row['native_job_seed_real_stat_budget']=={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},'Controlled level40 fixture must use original native automatic growth and debit its real available stat points')
             continue
-        require(row['initial_ready_tick']>0 and row.get('native_job_weaponless') is True and 0<len(row['native_job_observations'])<=256,'Actual original custody, empty native hand and bounded native quest observation required')
-        require(re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Original native job migration archive changed')
-        historical=row['archive_sha256']
+        require(row.get('native_job_weaponless') is True and 0<len(row['native_job_observations'])<=256,'Actual empty native hand and bounded native quest observation required')
         if stage=='adopted':
             require(all(row.get(k) is True for k in ('native_job_original_entry','native_job_original_quest_defeated','native_job_original_return_portal','native_job_no_premature_claim')),'Actual original quest entry/boss/advancement/return must precede replacement admission')
             require(row['native_job_original_quest_points']>=row['native_job_original_required_points']>0 and row['native_job_actual_paid_hits']>0 and row['native_job_actual_paid_damage']>0,'Original native quest must earn real required points and attributable paid damage')
             require(row['native_job_observations'][0]['points']==0,'Native quest points cannot be preseeded')
+            require(row.get('native_job_prejob_has_no_sans_custody') is True and 'initial_ready_tick' not in row and 'archive_sha256' not in row,
+                    'Original pre-Job class must not have standalone Sans migration custody or a temporary trial grant')
+            enemies=row['native_job_original_enemy_ids'];require(0<len(enemies)<=64 and len(set(enemies))==len(enemies) and all(str(uuid.UUID(v))==v for v in enemies),'Original native quest bodies must be retained')
+            outcomes=row['native_job_original_class_paid_outcomes'];require(0<len(outcomes)<=512 and row['native_job_actual_paid_hits']>=len(outcomes),'Native class quest needs actual paid source outcomes')
+            events=set()
+            for fact in outcomes:
+                require(str(uuid.UUID(fact['event']))==fact['event'] and fact['event'] not in events and fact['target'] in enemies
+                        and fact['ability'] in ('fire_1','fire_2','ice_1','ice_2','wind_1','earth_1') and fact['actual']>0 and fact['native_tick']>0,
+                        'Actual ordinary native class lease/receipt outcomes required; pre-Job Sans casts and copied targets are forbidden')
+                events.add(fact['event'])
+            require(sum(fact['actual'] for fact in outcomes)<=row['native_job_actual_paid_damage']+.000001,'Observed original native class damage cannot exceed actual paid outcomes')
         else:
+            require(row['initial_ready_tick']>0 and re.fullmatch('[0-9a-f]{64}',row['archive_sha256'])
+                    and row['native_job_trial_loan_original_class']=='sololeveling:combat_mage','Actual arena must establish fresh native Sans custody without replacing the original class')
+            historical=row['archive_sha256']
             require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant','native_job_completed_certificate_rejected_during_custody_retirement','native_job_actual_claim_after_fresh_custody')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
+            require(row.get('native_job_completed_native_proof') is True and row.get('native_job_temporary_loan_revoked') is True,'Completed actual native Job and settled temporary loan required')
             require(row['native_job_actual_identity']=='huntersgates:soul_warden' and row['native_job_actual_job']>0,'Actual original stable native Vessel assignment required')
             required={'GASTER':2,'BONES':2,'GRAVITY':1,'EVASION':1,'COMBINED':3,'GUARDIAN':1}
             require(set(row['native_job_actual_chambers'])==set(required) and set(row['native_job_original_chamber_enemies'])==set(required),'Each genuine chamber must retain its actual original bodies')
@@ -230,6 +246,7 @@ def verify_native_job_results(output,host):
             for chamber,count in required.items():
                 actors=row['native_job_original_chamber_enemies'][chamber];require(len(actors)==count and all(str(uuid.UUID(a))==a for a in actors),'Wrong original chamber enemy custody');ids+=actors
             require(len(ids)==len(set(ids))==10,'No copied/replaced original body can certify another chamber')
+    require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==historical,'Original first-Job arena custody archive bytes changed')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'native-job','scope':'Actual original native quest and replacement six chambers/original Vessel selection only. Initial awakening/level40/resources are controlled; no earned level/mastery history, later Authority/trial/rendered/full Sans acceptance.'}
 
 def verify_melee_results(output,host):
@@ -254,11 +271,13 @@ def verify_melee_results(output,host):
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee perception, actual paid escape/disabled-defense hit, and existing mastery owner receiving real unobserved paid damage. Controlled starting character and vanilla regression target; not earned level/trial history, all attacks, rendered or full Sans acceptance.'}
 
 def verify_results(output,host):
-    require(host.get('scenario','combat') not in ('learning','native-job'),
-            'The current native class model does not implement the old pre-job standalone Sans campaign; historical verifier controls cannot qualify it.')
+    require(host.get('scenario','combat')!='learning',
+            'The old standalone pre-Job Sans learning scenario cannot qualify current native classes; the current first-Job path has its own strict evidence.')
     for stage in STAGES:
         row=read_json(output/(stage+'-result.json'))
-        require(row.get('qualification_path')=='post_job_migration' and row.get('controlled_native_job_fixture') is True
+        if stage=='seed':require(row.get('seed_original_periodic_learning_settled') is True and row.get('seed_original_learning_native_ticks',0)>=40,
+                'Freeze the original learned list only after two actual native periodic class-owner cadences and a stable cadence')
+        if host.get('scenario')!='native-job':require(row.get('qualification_path')=='post_job_migration' and row.get('controlled_native_job_fixture') is True
                 and row.get('native_job_setup')=='synthetic_prerequisites_native_selector'
                 and row.get('native_job_identity')=='huntersgates:soul_warden' and row.get('native_job_custody') is True,
                 'Actual current native Judgment job/claim custody and explicit synthetic prerequisite disclosure required in every process')
@@ -350,9 +369,9 @@ def verify_results(output,host):
             'scope':'Controlled post-Job native save/adopt/reopen/death, original Judgment job/claim custody and paid finite Gaster/Bone sources. Synthetic initial quest prerequisites and historical research, not naturally earned Job/mastery/trial/Authority, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','post-job-learning','melee'],default='combat');args=parser.parse_args()
-    require(args.scenario in ('combat','post-job-learning','melee') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
-    require(args.scenario not in ('post-job-learning','melee') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','post-job-learning','native-job','melee'],default='combat');args=parser.parse_args()
+    require(args.scenario in ('combat','post-job-learning','native-job','melee') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
+    require(args.scenario not in ('post-job-learning','native-job','melee') or args.development=='beginner','Learning/first Job cannot use a controlled Advanced mastery fixture')
     exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-melee' if args.scenario=='melee' else '-native-job' if args.scenario=='native-job' else '-post-job-learning' if args.scenario=='post-job-learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:

@@ -2,7 +2,12 @@ package com.huntersandgates.families.sans.ranged;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.families.sans.JudgmentNativeAccess;
+import com.huntersandgates.families.sans.JudgmentTrialProgress;
+import com.huntersandgates.families.sans.JudgmentTrialStore;
 import com.huntersandgates.families.sans.RangedLegacyHallCustody;
+import com.huntersandgates.classes.HunterAdvancements;
+import com.huntersandgates.classes.HunterClassAccess;
+import com.huntersandgates.mixin.RangedPlayerSaveAccess;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEvolution;
 import com.huntersandgates.platform.extensions.FamilyDamageObservations;
@@ -57,17 +62,62 @@ public final class RangedJobTrial {
             &&!HunterMana.isFree(p)&&p.server.getPlayerList().getPlayer(p.getUUID())==p&&p.serverLevel().getEntity(p.getUUID())==p;}
     private static boolean nativeReady(ServerPlayer p){return physical(p)&&adopted(p)&&JudgmentNativeAccess.view(p).filter(v->v.ownsSans()&&v.system()&&v.vacant()
             &&v.selectionPending()&&v.nativePointsMet()&&!v.nativeFinished()&&v.jobLevel()>0&&v.level()>=v.jobLevel()).isPresent();}
+    /** Private current-body custody may prepare/recover a candidate without
+     * granting a family, native job or an out-of-arena skill permission. */
+    static boolean custodyEligible(ServerPlayer p){
+        if(p==null||!p.server.isSameThread()||!adopted(p))return false;
+        if(com.huntersandgates.progression.PowerProgression.owns(p,"sans"))return true;
+        if(!physical(p))return false;
+        var active=ACTIVE.get(p.server);
+        if(active!=null&&active.owner==p&&active.journal.matches(active.checkpoint)){
+            if(active.step==Step.RETURN||active.step==Step.RETURN_SAVE)return true;
+            return nativeReady(p)&&active.checkpoint.loan()!=null
+                    &&(active.step!=Step.ENTER||active.journal.durable());
+        }
+        // Completed custody can be revalidated for the native one-use final
+        // selection. It exposes no temporary casts or learning outside arena.
+        return nativeReady(p)&&returnedCertificate(p);
+    }
+    /** Temporary skills are authenticated by the live private arena, exact
+     * original body and reserved journal, never by a saved tag or copied name. */
+    public static List<String> trialSkills(ServerPlayer p){
+        if(!nativeReady(p))return List.of();var s=ACTIVE.get(p.server);
+        if(s==null||s.owner!=p||s.checkpoint.loan()==null||!s.journal.matches(s.checkpoint)||!s.solo()||!inside(p.position())
+                ||s.step!=Step.CUSTODY&&s.step!=Step.COMBAT&&s.step!=Step.CHECKPOINT)return List.of();
+        return RangedTrialSkills.ROOTS;
+    }
+    private static boolean returnedCertificate(ServerPlayer p){
+        var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());
+        if(saved==null||saved.pendingReturn()||saved.completed()!=6||!journal.durable())return false;
+        var active=ACTIVE.get(p.server);return active==null||active.owner!=p;
+    }
+    /** Unknown original custody fails closed, including historical Job claims. */
+    public static boolean pendingReturn(ServerPlayer p){
+        if(p==null||!p.server.isSameThread())return true;
+        var journal=RangedJobJournal.get(p.server);if(!journal.healthy())return true;
+        var saved=journal.read(p.getUUID());var active=ACTIVE.get(p.server);
+        return saved!=null&&saved.pendingReturn()||active!=null&&active.owner==p;
+    }
+    /** Finished native identity/claim and actual owned completed trial, not a
+     * vacant selection gate. This grants no Authority or later trial stage. */
+    public static boolean completedNativeJob(ServerPlayer p){
+        if(!physical(p)||!adopted(p)||HunterAdvancements.definition(p).filter(job->job.id().equals("judgment")).isEmpty()
+                ||JudgmentNativeAccess.view(p).filter(v->v.ownsSans()&&v.system()&&v.soulWarden()&&v.nativeFinished()&&!v.selectionPending()).isEmpty()
+                ||RangedLegacyHallCustody.inspect(p).status()!=RangedLegacyHallCustody.Status.NONE)return false;
+        var active=ACTIVE.get(p.server);if(active!=null&&active.owner==p)return false;
+        var journal=RangedJobJournal.get(p.server);if(!journal.healthy())return false;
+        var saved=journal.read(p.getUUID());if(saved!=null&&saved.pendingReturn())return false;
+        return returnedCertificate(p)||JudgmentTrialStore.read(p).filter(state->state.certified(JudgmentTrialProgress.Trial.JOB_CHANGE)).isPresent();
+    }
     private static boolean learned(ServerPlayer p,RangedLegacyRoutes.Destination destination){
         return RangedLegacyRoutes.legacyIds().stream().filter(id->RangedLegacyRoutes.route(id).orElseThrow().destination()==destination)
                 .map(id->PowerCatalog.get().abilities().get(id)).anyMatch(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a));
     }
     public static String enter(ServerPlayer p){
+        if(!com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement("judgment"))return "The Trial of Judgment is reserved for a later release. Existing records are preserved.";
         if(!nativeReady(p))return "Complete the native Job Change quest, level and points requirements before entering.";
         if(!p.level().dimension().equals(Level.OVERWORLD)||p.isPassenger()||p.isVehicle()||!safe(p.serverLevel(),p,p.position()))return "Enter from safe supported Overworld ground.";
         if(RangedLegacyHallCustody.inspect(p).status()!=RangedLegacyHallCustody.Status.NONE)return "Original return custody must settle before a new trial.";
-        if(RangedPlayerSessions.ready(p).isEmpty())return RangedPlayerSessions.pendingReason(p);
-        if(!learned(p,RangedLegacyRoutes.Destination.GASTER_DOMINION)||!learned(p,RangedLegacyRoutes.Destination.BONE_DOMINION)
-                ||!learned(p,RangedLegacyRoutes.Destination.SOUL_GRAVITY)||RangedPlayerControls.learnedEvasion(p)==null)return "Learn an available native Gaster, Bone, gravity and evasion skill first.";
         var level=p.server.getLevel(DIMENSION);if(level==null)return "The replacement Judgment trial dimension is unavailable.";
         if(level.getDifficulty()==Difficulty.PEACEFUL)return "The Judgment trial requires native hostile mobs.";
         if(ACTIVE.containsKey(p.server)||!level.players().isEmpty())return "A solo Judgment encounter or return is already active.";
@@ -92,11 +142,7 @@ public final class RangedJobTrial {
     public static boolean certified(ServerPlayer p){
         if(!nativeReady(p)||!p.level().dimension().equals(Level.OVERWORLD)
                 ||RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isEmpty())return false;
-        var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());
-        if(saved==null||saved.pendingReturn()||saved.completed()!=6||!journal.durable())return false;
-        // A saved-data load proves original durable custody. In-process writes
-        // wait for the session's readback before exposing this gate.
-        var session=ACTIVE.get(p.server);return session==null||session.owner!=p;
+        return returnedCertificate(p);
     }
     public static boolean isTrialEntity(Entity entity){return entity!=null&&entity.level().dimension().equals(DIMENSION)&&entity.getPersistentData().contains(TAG);}
     /** Read-only original encounter diagnostics. No method accepts this DTO as
@@ -117,7 +163,7 @@ public final class RangedJobTrial {
         final List<Mob> enemies=new ArrayList<>();final List<Death> deaths=new ArrayList<>();
         FamilyDamageObservations.Subscription outcomes;
         RangedJobJournal.DiskProof proof;CompletableFuture<Boolean> reading;
-        Step step=Step.ENTER;int started,nextRead,buildCursor;String reason="";
+        Step step=Step.ENTER;int started,nextRead,buildCursor;String reason="";boolean loanRestored;
         Session(ServerPlayer owner,ServerLevel level,RangedJobJournal journal,RangedJobJournal.Checkpoint checkpoint){this.owner=owner;this.level=level;this.journal=journal;this.checkpoint=checkpoint;started=owner.server.getTickCount();}
         void save(Step next){proof=journal.flush(owner.server);reading=null;nextRead=owner.server.getTickCount();step=next;started=owner.server.getTickCount();}
         boolean durable(){
@@ -144,9 +190,10 @@ public final class RangedJobTrial {
                     if(!level.players().isEmpty()){returning("Solo arena custody changed during preparation.");return;}
                     buildCursor=build(level,buildCursor);if(buildCursor<(2*RADIUS+1)*(2*RADIUS+1)*18)return;
                     if(owner.serverLevel()!=owner.server.overworld()||owner.position().distanceToSqr(checkpoint.home().position())>.0025
-                            ||!safe(owner.serverLevel(),owner,owner.position())||RangedPlayerSessions.ready(owner).isEmpty()){
+                            ||!safe(owner.serverLevel(),owner,owner.position())){
                         returning("Admission position changed; return preserved.");return;
                     }
+                    if(RangedPlayerSessions.ready(owner).isEmpty())return;
                     PowerCombat.clear(owner);owner.stopRiding();owner.teleportTo(level,.5,FEET,-10.5,0,0);
                     if(owner.serverLevel()!=level){returning("Native trial travel did not complete.");return;}
                     owner.setDeltaMovement(Vec3.ZERO);owner.fallDistance=0;step=Step.CUSTODY;started=now;
@@ -154,6 +201,9 @@ public final class RangedJobTrial {
                 case CUSTODY->{
                     if(!solo()){returning("Solo arena custody changed.");return;}
                     if(RangedPlayerSessions.ready(owner).isEmpty())return;
+                    HunterClassAccess.ensurePlayer(owner);
+                    if(!learned(owner,RangedLegacyRoutes.Destination.GASTER_DOMINION)||!learned(owner,RangedLegacyRoutes.Destination.BONE_DOMINION)
+                            ||!learned(owner,RangedLegacyRoutes.Destination.SOUL_GRAVITY)||RangedPlayerControls.learnedEvasion(owner)==null)return;
                     attempt=RangedJobAttempt.begin(owner,checkpoint).orElse(null);
                     if(attempt==null){returning("Actual native trial readiness changed.");return;}
                     startRoom();
@@ -181,6 +231,7 @@ public final class RangedJobTrial {
                 }
                 case CHECKPOINT->{if(durable()){if(attempt.complete())returning("All six chambers completed. Return and select the native Vessel.");else startRoom();}}
                 case RETURN->{
+                    if(!restoreLoan()){reason="Original temporary skill custody could not settle; return retained.";return;}
                     if(owner.serverLevel()==level){
                         var destination=owner.server.overworld();var home=checkpoint.home();Vec3 at=returnPosition(destination,owner,home.position());
                         if(at==null){reason="No loaded safe return position; original journal retained.";return;}
@@ -191,7 +242,7 @@ public final class RangedJobTrial {
                     // its actual destination. Never rewind a surviving body.
                     var next=journal.returned(checkpoint);if(next==null){close(false);return;}checkpoint=next;save(Step.RETURN_SAVE);
                 }
-                case RETURN_SAVE->{if(durable()&&RangedPlayerSessions.ready(owner).filter(ready->ready.current(owner)).isPresent()){tell(owner,reason);close(false);}}
+                case RETURN_SAVE->{if(durable()&&restoreLoan()&&RangedPlayerSessions.ready(owner).filter(ready->ready.current(owner)).isPresent()){tell(owner,reason);close(false);}}
             }
         }
         boolean solo(){return owner.serverLevel()==level&&level.players().size()==1&&level.players().getFirst()==owner;}
@@ -243,11 +294,17 @@ public final class RangedJobTrial {
         }
         void clearEnemies(){for(var body:List.copyOf(enemies))if(!body.isRemoved())body.discard();enemies.clear();deaths.clear();}
         void returning(String message){
-            reason=message;clearEnemies();if(outcomes!=null){outcomes.close();outcomes=null;}if(attempt!=null){attempt.close();attempt=null;}
-            PowerCombat.clear(owner);step=Step.RETURN;started=owner.server.getTickCount();
+            step=Step.RETURN;reason=message;clearEnemies();if(outcomes!=null){outcomes.close();outcomes=null;}if(attempt!=null){attempt.close();attempt=null;}
+            PowerCombat.clear(owner);restoreLoan();started=owner.server.getTickCount();
+        }
+        boolean restoreLoan(){
+            if(loanRestored)return true;
+            if(checkpoint.loan()!=null&&!checkpoint.loan().restore(owner))return false;
+            ((RangedPlayerSaveAccess)owner.server.getPlayerList()).huntersgates$saveRangedActor(owner);loanRestored=true;return true;
         }
         void close(boolean recover){
-            clearEnemies();if(outcomes!=null)outcomes.close();if(attempt!=null)attempt.close();ACTIVE.remove(owner.server,this);
+            ACTIVE.remove(owner.server,this);clearEnemies();if(outcomes!=null)outcomes.close();if(attempt!=null)attempt.close();
+            PowerCombat.clear(owner);restoreLoan();
             if(recover&&physical(owner))RangedJobTrial.recover(owner);
         }
     }
@@ -282,7 +339,12 @@ public final class RangedJobTrial {
     }
     private static void recover(ServerPlayer p){
         if(!physical(p)||!adopted(p)||ACTIVE.containsKey(p.server))return;
-        var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());if(saved==null||!saved.pendingReturn())return;
+        var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());if(saved==null)return;
+        if(!saved.pendingReturn()){
+            // The small loan stays in the journal after return, so a crash
+            // between player and world saves cannot resurrect temporary skills.
+            if(saved.loan()!=null)saved.loan().restore(p);return;
+        }
         var level=p.server.getLevel(DIMENSION);if(level==null)return;
         var session=new Session(p,level,journal,saved);session.step=Step.RETURN;session.reason="Interrupted Judgment encounter recovered; completed chambers preserved.";ACTIVE.put(p.server,session);
     }

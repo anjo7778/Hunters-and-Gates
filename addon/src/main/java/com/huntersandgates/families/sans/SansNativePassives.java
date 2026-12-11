@@ -148,7 +148,7 @@ public final class SansNativePassives {
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void rescue(LivingDeathEvent event) {
         if(!(event.getEntity() instanceof ServerPlayer p))return;
         var candidate=RESCUES.remove(p);
-        if(candidate==null||!SansPassiveRules.qualified(p,90,PowerMastery.MASTER)
+        if(candidate==null||!SansPassiveRules.qualifiedAtDeath(p,90,PowerMastery.MASTER)
                 ||candidate.source()!=event.getSource()||candidate.tick()!=p.serverLevel().getGameTime()
                 ||!PowerCombat.isCurrentSession(p,candidate.session())||!SansReactionPreferences.enabled(p,"survival")
                 ||p.isRemoved()||com.huntersandgates.tournament.TournamentSuppression.limited(p)

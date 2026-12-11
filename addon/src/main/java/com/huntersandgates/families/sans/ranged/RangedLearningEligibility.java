@@ -34,6 +34,8 @@ public final class RangedLearningEligibility {
         if(original==null)return false;
         if(!original.family().equals("sans")||RangedLegacyRoutes.nativeShadowOwned(original.id())||!adopted(p))return true;
         if(com.huntersandgates.families.sans.JudgmentHall.trialSkills(p).contains(original.id()))return true;
+        if(RangedJobTrial.trialSkills(p).contains(original.id()))return true;
+        if(RangedManifestationEligibility.available(p,original))return true;
         var route=baseline(original);
         if(route==null||!original.id().equals(route.destination().canonicalRoot)||!available(p,original))return false;
         if(HunterSkills.hasLearned(p,original.name()))return true;

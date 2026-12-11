@@ -41,8 +41,8 @@ public final class MonarchInputHost {
     }
     private static boolean supported(ServerPlayer p){return p!=null&&p.connection!=null&&p.connection.player==p&&p.server.isSameThread()&&p.isAlive()&&!p.isRemoved()
             &&!p.isCreative()&&!p.isSpectator()&&p.server.getPlayerList().getPlayer(p.getUUID())==p
-            &&PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1&&PowerProgression.owns(p,"sans")
-            &&PowerProfiles.family(p).orElse(null)==PowerFamily.SANS;}
+            &&PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1
+            &&(PowerProgression.owns(p,"sans")&&PowerProfiles.family(p).orElse(null)==PowerFamily.SANS||!RangedJobTrial.trialSkills(p).isEmpty());}
     private static final class Host {
         final ServerPlayer owner;final ServerGamePacketListenerImpl connection;final UUID nonce=UUID.randomUUID(),session;
         final MonarchInputSession input;

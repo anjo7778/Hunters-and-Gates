@@ -77,14 +77,17 @@ public final class RangedRuntimeRetirementGameTests {
 
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110,batch="alpha2_ranged_originalpaidstatusremovalvetostayspendingandretainsforeigncontribution")
     public static void originalPaidStatusRemovalVetoStaysPendingAndRetainsForeignContribution(GameTestHelper h){
-        var fixture=FamilyTestFixture.awakened(h);fixture.qualifyNativeJobIdentity(h,"fire");var actor=fixture.player;
+        // The native class model has no independent Fire job or Ash Veil
+        // entitlement. Exercise the same original owned-status retirement
+        // through a real Frost selection and its paid winter-domain slowness.
+        var fixture=FamilyTestFixture.awakened(h);fixture.qualifyNativeJobIdentity(h,"frost");var actor=fixture.player;
         actor.setPos(h.absoluteVec(new net.minecraft.world.phys.Vec3(8.5,2,8.5)));actor.setYRot(0);actor.setXRot(0);actor.setNoGravity(true);
         h.getLevel().addNewPlayer(actor);for(int i=0;i<61;i++)actor.tick();fixture.state().Intelligence=100;
         var target=FamilyTestFixture.enemy(h);target.setPos(actor.position().add(0,0,3));
-        var family=PowerFamily.fromId("fire").orElseThrow();String id="fire_ash_veil";
-        var portfolio=PowerProgression.get(actor).orElseThrow();var old=portfolio.families().get("fire");
-        var next=portfolio.progress("fire",old.preserveLegacy(PowerMastery.TRANSCENDENT,old.legacyAbilities()));
-        if(!next.equals(portfolio))h.assertTrue(PowerProgression.updatePlayer(actor,portfolio.revision(),next),"Original legacy fixture admits actual Ash Veil");
+        var family=PowerFamily.fromId("ice").orElseThrow();String id="monarch_frost_domain";
+        var portfolio=PowerProgression.get(actor).orElseThrow();var old=portfolio.families().get("ice");
+        var next=portfolio.progress("ice",old.preserveLegacy(PowerMastery.TRANSCENDENT,old.legacyAbilities()));
+        if(!next.equals(portfolio))h.assertTrue(PowerProgression.updatePlayer(actor,portfolio.revision(),next),"Original legacy fixture admits its actual native Frost technique");
         PowerProfiles.ensureAwakening(actor);fixture.state().MP=HunterMana.maximum(actor);CooldownManager.set(actor,"mana_refresh",12000);
         AbilityCooldowns.clear(actor,"huntersgates",id);
         boolean[] veto={false},started={false},closed={false};PowerCombat.FamilyRetirement[] held={null};
@@ -104,20 +107,20 @@ public final class RangedRuntimeRetirementGameTests {
         });
         Consumer<MobEffectEvent.Added> added=event->{
             if(started[0]||event.getEntity()!=target||event.getEffectSource()!=actor
-                    ||!event.getEffectInstance().getEffect().equals(MobEffects.BLINDNESS))return;
+                    ||!event.getEffectInstance().getEffect().equals(MobEffects.MOVEMENT_SLOWDOWN))return;
             started[0]=true;h.runAfterDelay(1,()->{
                 try{
                     double paid=HunterMana.current(actor);var session=PowerCombat.castSession(actor);
                     held[0]=PowerCombat.retireFamilySession(actor,family).orElseThrow();veto[0]=true;
                     h.assertTrue(PowerRuntime.retireFamily(actor,family)==PowerRuntime.StatusRelease.PENDING
-                                    &&target.hasEffect(MobEffects.BLINDNESS),
+                                    &&target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
                             "A real native removal veto remains physically present and cannot be certified as settled");
-                    var foreign=new MobEffectInstance(MobEffects.BLINDNESS,60,2);
+                    var foreign=new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,2);
                     h.assertTrue(target.addEffect(foreign,target),"An actual independent native foreign contribution enters during pending cleanup");
                     veto[0]=false;
                     h.runAfterDelay(12,()->{
                         try{
-                            var current=target.getEffect(MobEffects.BLINDNESS);
+                            var current=target.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
                             h.assertTrue(PowerRuntime.retireFamily(actor,family)!=PowerRuntime.StatusRelease.PENDING
                                             &&current!=null&&current.getAmplifier()==2
                                             &&!((CompoundTag)current.save()).contains("hidden_effect",Tag.TAG_COMPOUND),

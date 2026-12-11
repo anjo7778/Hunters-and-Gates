@@ -203,6 +203,41 @@ public final class FamilyExecution {
             return new GasterDebit(this,amount,before,after,terms.nativeDamage());
         }finally{spending=false;}
     }
+    /** Exact current native upkeep receipt for Low Manifestation. It cannot
+     * be spent, copied into an exposure or used as a later-stage certificate. */
+    public static final class ManifestationDebit {
+        private final java.util.UUID source;
+        private final int tick,amount;
+        private final double before,after;
+        private ManifestationDebit(FamilyExecution owner,int amount,double before,double after){
+            source=owner.controller.getUUID();tick=owner.level().getServer().getTickCount();this.amount=amount;this.before=before;this.after=after;
+        }
+        public java.util.UUID source(){return source;}
+        public int nativeTick(){return tick;}
+        public int paidMana(){return amount;}
+        public double beforeMana(){return before;}
+        public double afterMana(){return after;}
+    }
+    /** The same native resource owner as other source continuations. Only
+     * the exact paid controller can issue its one-use workload; no caller
+     * amount, alternate bank, refund or per-hit payment is accepted. */
+    public ManifestationDebit spendManifestation(com.huntersandgates.families.sans.ranged.RangedManifestationController.Continuation request){
+        if(request==null||spending||step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.MANIFESTATION
+                ||!(controller instanceof com.huntersandgates.families.sans.ranged.RangedManifestationController)
+                ||!level().getServer().isSameThread()||!paidSource()||net.solocraft.api.HunterMana.isFree(actor))return null;
+        var terms=request.consume(this,controller);if(terms==null)return null;
+        double before=net.solocraft.api.HunterMana.current(actor);int amount=terms.nativeMana();
+        if(amount<1||!Double.isFinite(before)||before-amount<terms.protectedMana()
+                ||before-(before-amount)!=amount||!net.solocraft.api.HunterMana.canAfford(actor,amount))return null;
+        spending=true;
+        try{
+            if(!net.solocraft.api.HunterMana.spend(actor,amount))return null;
+            double after=net.solocraft.api.HunterMana.current(actor);
+            if(!paidSource()||!request.afterNativeDebitCurrent(this,controller)||!Double.isFinite(after)
+                    ||before-after!=amount||after<terms.protectedMana())return null;
+            return new ManifestationDebit(this,amount,before,after);
+        }finally{spending=false;}
+    }
     /** An indivisible source-owned allocation. It stores exposure accounting, never a refundable resource balance. */
     public static final class Exposure {
         private final FamilyExecution source;private final double nativeBudget;private final GasterDebit continuingDebit;
@@ -253,9 +288,12 @@ public final class FamilyExecution {
         private final ServerLevel world;
         private final int tick,entryMana;
         private final GasterDebit continuingDebit;
-        private final double actual;
-        private PaidDamage(FamilyExecution source,LivingEntity target,double actual,Exposure exposure){
+        private final double actual,originalAllocation,submittedMaximum;
+        private final com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost manifestation;
+        private PaidDamage(FamilyExecution source,LivingEntity target,double actual,Exposure exposure,double originalAllocation,double submittedMaximum,
+                com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost manifestation){
             continuingDebit=exposure.continuingDebit;
+            this.originalAllocation=originalAllocation;this.submittedMaximum=submittedMaximum;this.manifestation=manifestation;
             this.source=source;actor=source.actor;this.target=target;world=source.level();
             session=PowerCombat.castSession(actor);invocation=source.lease.nativeCastIdentity();
             controller=source.controller.getUUID();entryMana=source.funding.committedPlayerMana(source.controller);
@@ -272,10 +310,13 @@ public final class FamilyExecution {
         public int entryManaPaid(){return entryMana;}
         public java.util.Optional<GasterDebit> continuingDebit(){return java.util.Optional.ofNullable(continuingDebit);}
         public double actualHealthAndAbsorptionLost(){return actual;}
+        public double originalAllocatedDamage(){return originalAllocation;}
+        public double submittedNativeDamageMaximum(){return submittedMaximum;}
+        public java.util.Optional<com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost> manifestation(){return java.util.Optional.ofNullable(manifestation);}
         public int nativeServerTick(){return tick;}
         public boolean current(){return actor.level()==world&&world.getServer().isSameThread()
                 &&world.getServer().getTickCount()==tick&&PowerCombat.isCurrentSession(actor,session)
-                &&source.paidSource()&&entryMana>0&&invocation!=null;}
+                &&source.paidSource()&&entryMana>0&&invocation!=null&&(manifestation==null||manifestation.current());}
         boolean matches(FamilyExecution expected,LivingEntity body,int observedTick){
             return source==expected&&target==body&&tick==observedTick&&current();
         }
@@ -296,14 +337,20 @@ public final class FamilyExecution {
         try(var observation=FamilyDamageObservations.capture(this,target)){
             double amount=exposure.nativeBudget*share;
             if(!Double.isFinite(amount)||amount<=0||!lease.permits(actor,step()))return false;
-            boolean hit=ranged?paidSource()&&com.huntersandgates.integration.NativeHunterAccess.hurt(actor,target,(float)Math.min(Float.MAX_VALUE,amount))
+            // A live paid attack and a separately current funded Low source
+            // jointly authorize this capped contribution. The original share
+            // is consumed once above; no extra hit/exposure is manufactured.
+            var manifestation=ranged&&paidSource()?PowerCombat.manifestationBoost(actor,amount).orElse(null):null;
+            double maximum=manifestation==null?amount:manifestation.maximumNativeDamage();
+            if(manifestation!=null&&!manifestation.current())return false;
+            boolean hit=ranged?paidSource()&&com.huntersandgates.integration.NativeHunterAccess.hurt(actor,target,(float)Math.min(Float.MAX_VALUE,maximum))
                     :PowerTargets.hit(actor,target,(float)amount,step(),lease);
             if(!hit)return false;
             FormationCombatBudget.hit(actor,target.getUUID());
             if(observation!=null&&paidSource()){
                 double actual=observation.confirmedDamage();
                 if(actual>0){
-                    var paid=new PaidDamage(this,target,actual,exposure);FamilyDamageObservations.complete(observation,paid);
+                    var paid=new PaidDamage(this,target,actual,exposure,amount,maximum,manifestation);FamilyDamageObservations.complete(observation,paid);
                     if(ranged&&paid.current())com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,step(),lease,(float)Math.min(Float.MAX_VALUE,actual),true);
                 }
             }

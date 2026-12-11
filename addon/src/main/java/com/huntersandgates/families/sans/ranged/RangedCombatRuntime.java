@@ -178,7 +178,7 @@ public final class RangedCombatRuntime {
         // current() still requires original saved native actor readiness; it
         // creates no source, native payment, learned skill or free movement.
         for(var p:event.getServer().getPlayerList().getPlayers())if(ACTIVE.size()<64&&!ACTIVE.containsKey(p)
-                &&com.huntersandgates.power.PowerProfiles.family(p).orElse(null)==com.huntersandgates.power.PowerFamily.SANS
+                &&(com.huntersandgates.power.PowerProfiles.family(p).orElse(null)==com.huntersandgates.power.PowerFamily.SANS||!RangedJobTrial.trialSkills(p).isEmpty())
                 &&PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS))current(p);
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&entry.getValue().live())entry.getValue().automaticEvasion();
     }

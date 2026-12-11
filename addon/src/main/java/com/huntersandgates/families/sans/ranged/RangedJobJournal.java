@@ -1,6 +1,8 @@
 package com.huntersandgates.families.sans.ranged;
 
 import com.huntersandgates.integration.SaveCheckpointGuard;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
 import java.nio.file.*;
@@ -35,14 +37,18 @@ final class RangedJobJournal extends SavedData {
         private final int completed;
         private final Return home;
         private final boolean pendingReturn;
-        private Checkpoint(UUID owner,UUID attempt,int completed,Return home,boolean pendingReturn){
+        private final RangedTrialSkills.Loan loan;
+        private Checkpoint(UUID owner,UUID attempt,int completed,Return home,boolean pendingReturn,RangedTrialSkills.Loan loan){
             this.owner=Objects.requireNonNull(owner);this.attempt=Objects.requireNonNull(attempt);this.completed=completed;this.home=Objects.requireNonNull(home);this.pendingReturn=pendingReturn;
+            this.loan=loan;
             if(completed<0||completed>RangedJobAttempt.Chamber.values().length)throw new IllegalArgumentException("Invalid chamber checkpoint");
         }
         UUID owner(){return owner;} UUID attempt(){return attempt;} int completed(){return completed;}
         Return home(){return home;} boolean pendingReturn(){return pendingReturn;}
+        RangedTrialSkills.Loan loan(){return loan;}
     }
     private final Map<UUID,Checkpoint> owners=new HashMap<>();
+    private int schema=1;
     private long revision;
     private long durableRevision=-1;
     private CompoundTag quarantined;
@@ -57,18 +63,26 @@ final class RangedJobJournal extends SavedData {
     Checkpoint enter(ServerPlayer owner){
         if(!healthy())return null;var old=owners.get(owner.getUUID());
         if(old!=null&&(old.pendingReturn||old.completed==6)||old==null&&owners.size()>=MAX_OWNERS)return null;
-        var next=new Checkpoint(owner.getUUID(),old==null?UUID.randomUUID():old.attempt,old==null?0:old.completed,Return.capture(owner),true);
-        owners.put(owner.getUUID(),next);revision++;setDirty();return next;
+        var loan=RangedTrialSkills.capture(owner).orElse(null);if(loan==null)return null;
+        var next=new Checkpoint(owner.getUUID(),old==null?UUID.randomUUID():old.attempt,old==null?0:old.completed,Return.capture(owner),true,loan);
+        var proposed=new ArrayList<>(owners.values());if(old!=null)proposed.remove(old);proposed.add(next);
+        // Test the exact next native payload before changing any original
+        // owner, revision or dirty flag. The actual disk proof keeps its same
+        // four-MiB parser budget; a long original selected name cannot make a
+        // successful reservation unreadable at the following native restart.
+        var candidate=encode(new CompoundTag(),proposed,revision+1,schema);
+        if(!withinReadBudget(candidate))return null;
+        owners.put(owner.getUUID(),next);schema=candidate.getInt("schema");revision++;setDirty();return next;
     }
     Checkpoint checkpoint(Checkpoint expected,RangedJobAttempt actual){
         if(!matches(expected)||!expected.pendingReturn||actual==null||!actual.current()||!actual.id().equals(expected.attempt)
                 ||!actual.ownerId().equals(expected.owner)||actual.completed()!=expected.completed+1)return null;
-        var next=new Checkpoint(expected.owner,expected.attempt,actual.completed(),expected.home,true);
+        var next=new Checkpoint(expected.owner,expected.attempt,actual.completed(),expected.home,true,expected.loan);
         owners.put(expected.owner,next);revision++;setDirty();return next;
     }
     Checkpoint returned(Checkpoint expected){
         if(!matches(expected)||!expected.pendingReturn)return null;
-        var next=new Checkpoint(expected.owner,expected.attempt,expected.completed,expected.home,false);
+        var next=new Checkpoint(expected.owner,expected.attempt,expected.completed,expected.home,false,expected.loan);
         owners.put(expected.owner,next);revision++;setDirty();return next;
     }
     static RangedJobJournal get(MinecraftServer server){
@@ -93,18 +107,20 @@ final class RangedJobJournal extends SavedData {
     }
     private static RangedJobJournal load(CompoundTag root,HolderLookup.Provider ignored){
         try{
-            if(!root.getAllKeys().equals(Set.of("schema","revision","owners"))||!root.contains("schema",Tag.TAG_INT)||root.getInt("schema")!=1
+            if(!root.getAllKeys().equals(Set.of("schema","revision","owners"))||!root.contains("schema",Tag.TAG_INT)||(root.getInt("schema")!=1&&root.getInt("schema")!=2)
                     ||!root.contains("revision",Tag.TAG_LONG)||root.getLong("revision")<0||!(root.get("owners") instanceof ListTag rows)
                     ||rows.size()>MAX_OWNERS||!rows.isEmpty()&&rows.getElementType()!=Tag.TAG_COMPOUND)throw new IllegalArgumentException("Unknown native Job checkpoint");
-            var result=new RangedJobJournal();result.revision=root.getLong("revision");
+            var result=new RangedJobJournal();result.revision=root.getLong("revision");result.schema=root.getInt("schema");boolean loans=result.schema==2;
             for(var raw:rows){var row=(CompoundTag)raw;
-                if(!row.getAllKeys().equals(Set.of("owner","attempt","completed","dimension","x","y","z","yaw","pitch","return"))
+                var keys=new HashSet<>(Set.of("owner","attempt","completed","dimension","x","y","z","yaw","pitch","return"));if(loans)keys.add("loan");
+                if(!row.getAllKeys().equals(keys)||loans&&!row.contains("loan",Tag.TAG_COMPOUND)
                         ||!row.hasUUID("owner")||!row.hasUUID("attempt")||!row.contains("completed",Tag.TAG_INT)||!row.contains("dimension",Tag.TAG_STRING)
                         ||!row.contains("x",Tag.TAG_DOUBLE)||!row.contains("y",Tag.TAG_DOUBLE)||!row.contains("z",Tag.TAG_DOUBLE)
                         ||!row.contains("yaw",Tag.TAG_FLOAT)||!row.contains("pitch",Tag.TAG_FLOAT)||!row.contains("return",Tag.TAG_BYTE)
                         ||row.getByte("return")<0||row.getByte("return")>1)throw new IllegalArgumentException("Invalid native return custody");
                 var home=new Return(row.getString("dimension"),new Vec3(row.getDouble("x"),row.getDouble("y"),row.getDouble("z")),row.getFloat("yaw"),row.getFloat("pitch"));
-                var checkpoint=new Checkpoint(row.getUUID("owner"),row.getUUID("attempt"),row.getInt("completed"),home,row.getBoolean("return"));
+                var loan=loans&&!row.getCompound("loan").isEmpty()?RangedTrialSkills.Loan.decode(row.getCompound("loan")):null;
+                var checkpoint=new Checkpoint(row.getUUID("owner"),row.getUUID("attempt"),row.getInt("completed"),home,row.getBoolean("return"),loan);
                 if(result.owners.putIfAbsent(checkpoint.owner,checkpoint)!=null)throw new IllegalArgumentException("Duplicate original owner");
             }
             result.durableRevision=result.revision;return result;
@@ -115,11 +131,27 @@ final class RangedJobJournal extends SavedData {
         if(storageDirectory!=null&&(!regularDirectory(storageDirectory)||linkedCheckpoint(storageDirectory.resolve(NAME+".dat"))||linkedCheckpoint(storageDirectory.resolve(NAME+".dat_old")))){
             unreadable=true;setDirty(false);throw new IllegalStateException("Original Job checkpoint path changed; cached writes blocked and record retained");
         }
-        var rows=new ListTag();owners.values().stream().sorted(Comparator.comparing(Checkpoint::owner)).forEach(value->{
+        return encode(root,owners.values(),revision,schema);
+    }
+    private static CompoundTag encode(CompoundTag root,Collection<Checkpoint> checkpoints,long revision,int schema){
+        boolean loans=schema==2||checkpoints.stream().anyMatch(value->value.loan!=null);
+        var rows=new ListTag();checkpoints.stream().sorted(Comparator.comparing(Checkpoint::owner)).forEach(value->{
             var row=new CompoundTag();row.putUUID("owner",value.owner);row.putUUID("attempt",value.attempt);row.putInt("completed",value.completed);
             row.putString("dimension",value.home.dimension);row.putDouble("x",value.home.position.x);row.putDouble("y",value.home.position.y);row.putDouble("z",value.home.position.z);
-            row.putFloat("yaw",value.home.yaw);row.putFloat("pitch",value.home.pitch);row.putBoolean("return",value.pendingReturn);rows.add(row);
-        });root.putInt("schema",1);root.putLong("revision",revision);root.put("owners",rows);return root;
+            row.putFloat("yaw",value.home.yaw);row.putFloat("pitch",value.home.pitch);row.putBoolean("return",value.pendingReturn);
+            if(loans)row.put("loan",value.loan==null?new CompoundTag():value.loan.encode());rows.add(row);
+        });root.putInt("schema",loans?2:1);root.putLong("revision",revision);root.put("owners",rows);return root;
+    }
+    /** Exact native encoding/readback preflight, not an estimated string/row
+     * count and not a larger parser allowance. No actor or journal mutation. */
+    private static boolean withinReadBudget(CompoundTag data){
+        try{
+            var wrapper=new CompoundTag();wrapper.put("data",data.copy());
+            NbtUtils.addCurrentDataVersion(wrapper);
+            var output=new ByteArrayOutputStream();NbtIo.writeCompressed(wrapper,output);
+            if(output.size()<1||output.size()>MAX_BYTES)return false;
+            return wrapper.equals(NbtIo.readCompressed(new ByteArrayInputStream(output.toByteArray()),NbtAccounter.create(MAX_BYTES)));
+        }catch(Exception invalid){return false;}
     }
     /** Immutable native-save readback input; never access an actor off-thread. */
     record DiskProof(Path directory,CompoundTag expected){

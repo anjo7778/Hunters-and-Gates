@@ -115,9 +115,11 @@ REVIEWED_MIXIN_DECLARATIONS = {
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
 RECEIPT = "release.json"
-# The Phase 6 + food production archive exceeds 20 MiB; retain a bounded 21 MiB
-# limit and the independent expanded-size/content checks below.
-MAX_JAR = 21 * 1024 * 1024
+# The reviewed Alpha 2 integration produces a 22,358,996-byte production archive:
+# the retained native staff/runtime source pair plus additional owned classes.
+# Admit that growth within 22 MiB; the independent 100 MiB expanded-size,
+# 10,000-entry, 4 KiB mixin and exact provider/content checks remain unchanged.
+MAX_JAR = 22 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
@@ -238,6 +240,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "META-INF/licenses/Quaternius-Animated-Animals-CC0.txt",
                                  "META-INF/licenses/Wings-MIT.txt",
                                  "META-INF/licenses/Civic-Original.txt",
+                                 "META-INF/licenses/Monarch-Original.txt",
                                  "META-INF/licenses/Inter-OFL.txt",
                                  "META-INF/licenses/Rajdhani-OFL.txt",
                                  "META-INF/licenses/Orbitron-OFL.txt",

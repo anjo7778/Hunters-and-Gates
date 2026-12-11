@@ -31,7 +31,7 @@ public final class JudgmentProgressCommands {
                 .then(Commands.literal("claim").requires(JudgmentProgressCommands::mayEnter).executes(c->claim(c.getSource()))));
     }
     private static boolean mayEnter(CommandSourceStack source){
-        return !com.huntersandgates.release.Alpha1Profile.scopedAcquisitions()
+        return com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement("judgment")
                 || com.huntersandgates.monarch.MonarchNativeAccess.identity(source.getEntity())
                         .filter("judgment"::equals).isPresent();
     }
@@ -59,6 +59,14 @@ public final class JudgmentProgressCommands {
     }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
+            var nativeJob=JudgmentNativeAccess.view(owner).orElse(null);
+            if(nativeJob==null||!nativeJob.ownsSans()){source.sendFailure(Component.literal("A survival hunter with a native class is required."));return 0;}
+            tell(source,JudgmentHall.status(owner));
+            tell(source,"Native Job Change: level "+nativeJob.level()+"/"+nativeJob.jobLevel()+", earned points met="+nativeJob.nativePointsMet()+", selection pending="+nativeJob.selectionPending()+".");
+            tell(source,"Soul Warden: "+(nativeJob.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
+            tell(source,"/hunterjudgment enter job | leave | abandon | claim. Higher redesigned trials retain their separate earned requirements.");return 1;
+        }
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
             source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;
         }

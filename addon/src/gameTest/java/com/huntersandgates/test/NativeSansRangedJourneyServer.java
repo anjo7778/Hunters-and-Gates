@@ -310,16 +310,22 @@ public final class NativeSansRangedJourneyServer {
         int ticks,entryAt,trialAt,claimAt,sequence;boolean entered,questComplete,ordinaryControlsStarted;
         final Set<UUID> nativeEnemies=new HashSet<>();int paidHits;double paidDamage;
         final Set<String> chambers=new LinkedHashSet<>();final Map<String,List<UUID>> chamberEnemies=new LinkedHashMap<>();
-        FamilyDamageObservations.Subscription damage;RangedPlayerSessions.Ready watched;
+        NativeJobDamageProbe damage;
+        net.minecraft.server.level.ServerLevel watchedWorld;UUID watchedSession;
+        final List<Map<String,Object>> classOutcomes=new ArrayList<>();
+        NativeRangedManifestationProbe manifestation;
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking;int breakingAt;boolean breakStopped;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
-            this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);int empty=-1;
+            this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);
+            s.report.put("native_job_original_class_paid_outcomes",classOutcomes);int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
             s.player.p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
             check(s.player.p.getMainHandItem().isEmpty(),"Normal native hotbar input must select the real empty hand without changing owned items");s.report.put("native_job_weaponless",true);
+            trace.add(Map.of("tick",s.server.getTickCount(),"points",net.solocraft.util.JobChangeQuestManager.advancementPoints(s.player.p),
+                    "world",s.player.p.level().dimension().location().toString(),"hp",s.player.p.getHealth(),"mp",HunterMana.current(s.player.p)));
         }
         void tick()throws Exception{
             ticks++;check(ticks<5000,"Separate original native Job Change path exceeded its bounded challenge");s.player.acknowledge();var p=s.player.p;
@@ -336,9 +342,20 @@ public final class NativeSansRangedJourneyServer {
             }
             if(PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p)&&p.getDeltaMovement().y<=.01)p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot(),true));
             var ready=RangedPlayerSessions.ready(p).orElse(null);
-            if(ready!=watched){if(damage!=null)damage.close();damage=null;watched=ready;}
-            if(s.stage.equals("adopted")&&ready!=null&&damage==null)damage=FamilyDamageObservations.open(p,()->watched!=null&&watched.current(p),
-                    target->target instanceof net.minecraft.world.entity.Mob&&nativeEnemies.contains(target.getUUID()),fact->{paidHits++;paidDamage+=fact.actualHealthAndAbsorptionLost();}).orElseThrow();
+            if(s.stage.equals("adopted")){
+                check(ready==null&&RangedJobTrial.trialSkills(p).isEmpty()&&!com.huntersandgates.progression.PowerProgression.owns(p,"sans"),"Ordinary pre-Job combat cannot borrow Sans custody or trial skills");
+                if(watchedWorld!=p.serverLevel()||!PowerCombat.isCurrentSession(p,watchedSession)){
+                    if(damage!=null)damage.close();damage=null;watchedWorld=p.serverLevel();watchedSession=PowerCombat.castSession(p);
+                }
+                if(damage==null)damage=NativeJobDamageProbe.open(p,
+                        ()->p.isAlive()&&p.serverLevel()==watchedWorld&&PowerCombat.isCurrentSession(p,watchedSession),
+                        target->target instanceof net.minecraft.world.entity.Mob&&nativeEnemies.contains(target.getUUID()),fact->{
+                            if(fact.kind()!=com.huntersandgates.families.sans.JudgmentTrialEvidence.Kind.DAMAGE)return;
+                            check(com.huntersandgates.classes.HunterClassAccess.role(p).orElseThrow().permits(fact.ability()),"Only actual ordinary class outcomes can fund native quest proof");
+                            paidHits++;paidDamage+=fact.amount();if(classOutcomes.size()<512)classOutcomes.add(Map.of("event",fact.event(),"target",fact.target(),"ability",fact.ability(),"actual",fact.amount(),"native_tick",s.server.getTickCount()));
+                        });
+                check(damage.tick(),"Original native paid outcome observer must remain attached to the actual class body");
+            }
             if(ticks%20==0&&trace.size()<256){var row=new LinkedHashMap<String,Object>();row.put("tick",s.server.getTickCount());row.put("world",p.level().dimension().location().toString());row.put("player_ticks",p.tickCount);
                 row.put("position",p.position());row.put("hp",p.getHealth());row.put("mp",HunterMana.current(p));row.put("points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));row.put("required",net.solocraft.util.JobChangeQuestManager.requiredPoints(p));
                 row.put("maximum_hp",p.getMaxHealth());row.put("native_vitality",state(p).Vitality);row.put("native_agility",state(p).Speed);row.put("native_perception",state(p).perception);row.put("native_durability",state(p).Durability);
@@ -355,7 +372,6 @@ public final class NativeSansRangedJourneyServer {
                         &&state(p).JOB==0&&!com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p),"Original earned native prerequisites must persist, without a new chamber certificate or premature job");
                 questComplete=true;s.report.put("native_job_original_eligibility_reopened",true);
             }
-            if(ready==null||!baselineLearned(p))return;
             if(trialAt==0){
                 check(p.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)&&p.onGround()&&!p.isNoGravity(),"Ordinary supported native body required before replacement trial");
                 var result=RangedJobTrial.enter(p);s.report.put("native_job_trial_entry",result);check(RangedJobTrial.observe(p).isPresent(),"Actual original eligible owner must reserve replacement trial");trialAt=ticks;return;
@@ -363,6 +379,11 @@ public final class NativeSansRangedJourneyServer {
             var trial=RangedJobTrial.observe(p).orElse(null);
             if(trial!=null){
                 if(!trial.step().equals("COMBAT"))return;
+                check(ready!=null&&ready.current(p)&&baselineLearned(p),"Actual arena requires fresh native custody and original periodic temporary learning");
+                if(!s.report.containsKey("initial_ready_tick")){
+                    s.report.put("initial_ready_tick",ticks);String hash=journal(p).getString("archive_sha256");check(hash.matches("[0-9a-f]{64}"),"Original trial native custody archive required");s.report.put("archive_sha256",hash);
+                    s.report.put("native_job_trial_loan_original_class",com.huntersandgates.integration.NativeHunterAccess.hunterClass(p).toString());
+                }
                 chambers.add(trial.chamber());chamberEnemies.putIfAbsent(trial.chamber(),trial.originalEnemies());
                 var enemies=trial.originalEnemies().stream().map(p.serverLevel()::getEntity).filter(e->e instanceof net.minecraft.world.entity.Mob m&&m.isAlive()).map(e->(net.minecraft.world.entity.Mob)e).toList();
                 check(!p.isNoGravity()&&!p.isInvulnerable()&&enemies.stream().allMatch(e->!e.isNoAi()&&!e.isNoGravity()&&!e.noPhysics&&!e.isInvulnerable()),"Original authored chamber and player bodies retain normal native AI/gravity/collision/damage");
@@ -372,6 +393,8 @@ public final class NativeSansRangedJourneyServer {
                 if((trial.chamber().equals("GASTER")||trial.chamber().equals("COMBINED"))&&!trial.gaster()){cast(p,"gaster_blaster");return;}
                 cast(p,"bone_barrage");if(trial.chamber().equals("GUARDIAN"))cast(p,"gaster_blaster");return;
             }
+            if(claimAt!=0){finishNativeClaim(p);return;}
+            if(ready==null)return;
             check(p.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)&&RangedJobTrial.certified(p),"All six actual chambers and durable return must precede original native claim");
             if(!claimCustodyRetired){
                 claimCustodyBefore=ready;
@@ -387,18 +410,24 @@ public final class NativeSansRangedJourneyServer {
                 check(com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p),"Original native claim must accept genuine completed chamber custody");
                 net.solocraft.util.JobChangeQuestManager.selectVessel(p,net.solocraft.api.vessel.Vessel.Kind.MONARCH.legacyType(),com.huntersandgates.families.sans.JudgmentNativeAccess.SOUL_WARDEN.toString());claimAt=ticks;return;
             }
+        }
+        void finishNativeClaim(ServerPlayer p)throws Exception{
             check(net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()
                     &&state(p).JOB>0&&net.solocraft.util.JobChangeQuestManager.isFinished(p),"Original native selection, assignment and quest finish must issue the real stable job");
+            check(RangedJobTrial.completedNativeJob(p)&&RangedJobTrial.trialSkills(p).isEmpty()&&!RangedJobTrial.pendingReturn(p),"Finished native Job owns its durable returned proof, without a temporary arena grant");
             check(!com.huntersandgates.families.sans.SansQualification.trueAuthority(p),"Job Change cannot issue Last Judgment Authority");
             check(chambers.equals(Set.of("GASTER","BONES","GRAVITY","EVASION","COMBINED","GUARDIAN")),"Every actual original replacement chamber must be observed, not inferred from a copied certificate");
             s.report.put("native_job_six_real_chambers",true);s.report.put("native_job_original_selection_and_finish",true);s.report.put("native_job_no_authority_grant",true);
             s.report.put("native_job_actual_chambers",chambers);s.report.put("native_job_original_chamber_enemies",chamberEnemies);
-            s.report.put("native_job_actual_identity",state(p).vesselIdentity);s.report.put("native_job_actual_job",state(p).JOB);finish();
+            s.report.put("native_job_actual_identity",state(p).vesselIdentity);s.report.put("native_job_actual_job",state(p).JOB);
+            s.report.put("native_job_completed_native_proof",true);s.report.put("native_job_temporary_loan_revoked",true);
+            if(manifestation==null){if(damage!=null){damage.close();damage=null;}manifestation=NativeRangedManifestationProbe.start(p,s.report);}
+            if(manifestation.tick())finish();
         }
         boolean baselineLearned(ServerPlayer p){return List.of("gaster_blaster","bone_barrage","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name()));}
         void nativeQuest(ServerPlayer p,RangedPlayerSessions.Ready ready)throws Exception{
             if(!entered){
-                if(ready==null||!baselineLearned(p))return;
+                if(!List.of("fire_1","fire_2","ice_1","ice_2","wind_1","earth_1").stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())))return;
                 check(state(p).JOB==0&&!RangedJobTrial.certified(p),"Normal learning is not earned Job Change");
                 int level=p.serverLevel().getGameRules().getInt(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL);
                 // The same public native eligibility owner used by normal
@@ -415,12 +444,13 @@ public final class NativeSansRangedJourneyServer {
                     check(!exits.isEmpty(),"Original successful native quest must retain its real return portal");var portal=exits.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow();move(p,portal,true);
                     if(p.distanceToSqr(portal)<9)p.connection.handleInteract(net.minecraft.network.protocol.game.ServerboundInteractPacket.createInteractionPacket(portal,false,net.minecraft.world.InteractionHand.MAIN_HAND));return;
                 }
-                if(ready==null||!p.onGround())return;
+                if(!p.onGround())return;
                 check(!com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p)&&!RangedJobTrial.certified(p)&&state(p).JOB==0,"Earned native quest points still cannot bypass six replacement chambers");
                 s.report.put("native_job_original_quest_points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));s.report.put("native_job_original_required_points",net.solocraft.util.JobChangeQuestManager.requiredPoints(p));
-                s.report.put("native_job_actual_paid_hits",paidHits);s.report.put("native_job_actual_paid_damage",paidDamage);s.report.put("native_job_original_quest_defeated",true);s.report.put("native_job_original_return_portal",true);s.report.put("native_job_no_premature_claim",true);finish();return;
+                s.report.put("native_job_actual_paid_hits",paidHits);s.report.put("native_job_actual_paid_damage",paidDamage);s.report.put("native_job_original_quest_defeated",true);s.report.put("native_job_original_return_portal",true);s.report.put("native_job_no_premature_claim",true);
+                s.report.put("native_job_original_enemy_ids",nativeEnemies);
+                s.report.put("native_job_prejob_has_no_sans_custody",ready==null&&RangedJobTrial.trialSkills(p).isEmpty());finish();return;
             }
-            if(ready==null)return;
             var mobs=p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->m.isAlive()
                     &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,m)&&!(m instanceof net.solocraft.entity.Portal12Entity)
                     &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
@@ -433,10 +463,12 @@ public final class NativeSansRangedJourneyServer {
             }
             var target=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
                     .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());move(p,target,false);
-            if(breaking!=null)return;defend(p,target);
-            // A real defensive Shortcut changes the camera deliberately.
-            // Restore ordinary aiming before requesting offensive controls.
-            aim(p,target);cast(p,"bone_barrage");persistent(p);
+            if(breaking!=null)return;
+            aim(p,target);
+            // Actual pre-Job Mage learning, normal registry debits and ordinary
+            // physical footwork. No pre-Job Sans family or trial-loan grant.
+            cast(p,"ice_1");cast(p,"wind_1");cast(p,"fire_1");
+            if(p.distanceToSqr(target)<25){cast(p,"ice_2");cast(p,"fire_2");}
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;
@@ -780,7 +812,7 @@ public final class NativeSansRangedJourneyServer {
         int shortcutAt;double shortcutBeforeMana;net.minecraft.world.phys.Vec3 shortcutOrigin;net.minecraft.server.level.ServerLevel shortcutWorld;
         final List<NativeCastCommits.Receipt> shortcutReceipts=new ArrayList<>();boolean shortcutReplaySent,shortcutObservedBeforeMove;
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
-        String learned,archive;boolean pendingObserved,finished;
+        String learned,archive,seedObservedList;int seedListStableSince;boolean pendingObserved,finished;
         Scenario(MinecraftServer server)throws Exception{
             this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             run=System.getProperty("huntersgates.sansRangedJourneyRun","");source=System.getProperty("huntersgates.sansRangedJourneySource","");stage=System.getProperty("huntersgates.sansRangedJourneyStage","");
@@ -790,7 +822,6 @@ public final class NativeSansRangedJourneyServer {
             check(!Boolean.getBoolean("huntersgates.workshopRestart")&&!Boolean.getBoolean("huntersgates.progressionJourney"),"Other native scenarios must remain inactive");
             owner=UUID.nameUUIDFromBytes(("HG-Sans-disk-"+run).getBytes(StandardCharsets.UTF_8));
             check((lifecycleRequested?1:0)+(gravityRequested?1:0)+(learningRequested?1:0)+(jobRequested?1:0)<=1,"One separate native scenario at a time");
-            check(!jobRequested,"The replacement first-Job campaign is not implemented against current native class ownership; post-job component scenarios cannot qualify it.");
             check(!learningRequested||!advanced,"Learning journey uses ordinary Beginner mastery only");
             check(!jobRequested||!advanced,"Actual native Job Change uses no seeded earned mastery");
             check(!gravityRequested||advanced,"Separate gravity requires controlled Advanced native seed");
@@ -800,8 +831,9 @@ public final class NativeSansRangedJourneyServer {
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));
-            report.put("development",development);report.put("controlled_mastery_fixture",true);report.put("controlled_native_job_fixture",true);
-            report.put("native_job_setup","synthetic_prerequisites_native_selector");report.put("qualification_path","post_job_migration");
+            report.put("development",development);report.put("controlled_mastery_fixture",!jobRequested);report.put("controlled_native_job_fixture",!jobRequested);
+            report.put("native_job_setup",jobRequested?"controlled_native_class_level_resources_only":"synthetic_prerequisites_native_selector");
+            report.put("qualification_path",jobRequested?"native_class_first_job":"post_job_migration");
             report.put("scope","Controlled post-Job native Sans migration, original saved custody and paid source proof. The fresh seed supplies synthetic native quest prerequisites, commits Judgment through the original selector/claim, and installs an explicit historical Beginner level40 or Advanced level50 research checkpoint. No naturally earned Job Change/mastery, Authority, trials, rendered or full redesign acceptance.");
             if(jobRequested)report.put("scope","Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.");
             check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
@@ -820,13 +852,18 @@ public final class NativeSansRangedJourneyServer {
                         "Migration preserves the genuinely selected native Judgment job/claim and exact fixture points/rank");
                 report.put("native_job_identity",nativeJob.nativeVesselId());report.put("native_job_custody",true);
             }
-            else check(Double.isFinite(state(p).SkillPoints)&&state(p).SkillPoints>=0&&(state(p).JOB==0||net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()),"Only the actual original native quest/selection owners can advance this native Job Change actor");
+            else {
+                check(Double.isFinite(state(p).SkillPoints)&&state(p).SkillPoints>=0&&(state(p).JOB==0||net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()),"Only the actual original native quest/selection owners can advance this native Job Change actor");
+                report.put("native_job_prejob_class",com.huntersandgates.integration.NativeHunterAccess.hunterClass(p).toString());
+            }
             if(!learningRequested&&!jobRequested)check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
             else {
                 var before=java.util.Arrays.stream(learned.split("[.,]" )).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
                 var after=new java.util.HashSet<>(HunterSkills.learned(p));
                 check(after.containsAll(before),"Ordinary learning must preserve every original native learned skill");
-                check(after.stream().allMatch(n->before.contains(n)||List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)),"Normal learning preserves original native skills and adds only consolidated Sans baseline roots, never retired aliases/Authority");
+                check(after.stream().allMatch(n->before.contains(n)||List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)
+                        ||jobRequested&&com.huntersandgates.classes.HunterClassAccess.role(p).orElseThrow().skills().stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)
+                        ||jobRequested&&RangedJobTrial.completedNativeJob(p)&&PowerCatalog.get().abilities().get("sans_authority").name().equals(n)),"Normal learning preserves original native skills and adds only authorized class/trial baseline roots or completed-Job Low Manifestation, never a later Authority stage");
             }
         }
         void tick()throws Exception{
@@ -834,7 +871,7 @@ public final class NativeSansRangedJourneyServer {
             if(ticks==1){
                 player=new Player(server,owner);var p=player.p;var file=world.resolve("playerdata").resolve(owner+".dat");
                 if(stage.equals("seed")){
-                    check(!Files.exists(file),"Never seed an existing actor");check(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Controlled native class fixture");
+                    check(!Files.exists(file),"Never seed an existing actor");check(HunterClassRegistry.assign(p,jobRequested?HunterClassRegistry.COMBAT_MAGE:HunterClassRegistry.FIGHTER),"Controlled native class fixture");
                     var s=state(p);s.Player=true;s.Level=advanced?50:40;s.prevLevel=s.Level;s.Intelligence=100;s.Mana=jobRequested?10000:advanced?10000:1000;s.MP=jobRequested?8000:advanced?5000:800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
                     if(!jobRequested){
                         seedJob=com.huntersandgates.test.monarch.MonarchQualificationFixture.prepareJob(p,"judgment");
@@ -852,6 +889,12 @@ public final class NativeSansRangedJourneyServer {
                             if(com.huntersandgates.classes.HunterAdvancements.supports(job,ability)
                                     &&!com.huntersandgates.platform.PowerEvolution.canUse(p,ability))
                                 com.huntersandgates.integration.NativeHunterAccess.forget(p,ability.name());
+                        // Explicit historical learned-name fixture only. It
+                        // cannot issue an Authority stage; adopted Low
+                        // Manifestation still validates the actual native job
+                        // and retained original certificate before any debit.
+                        HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_authority").name());
+                        report.put("controlled_historical_manifestation_name",true);
                     }
                     if(jobRequested){
                         // Controlled starting level remains explicit, but its
@@ -900,13 +943,26 @@ public final class NativeSansRangedJourneyServer {
                     if(learningRequested){report.put("learning_before",learned);report.put("learning_after",state(player.p).Plist);report.put("learning_seed_uses_original_owner_only",true);}
                     check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");return;
                 }
+                if(jobRequested){
+                    check(RangedPlayerSessions.ready(player.p).isEmpty()&&RangedJobTrial.trialSkills(player.p).isEmpty(),"Original native class has no pre-Job Sans or trial custody");
+                    double before=HunterMana.current(player.p);check(!HunterAbilityRegistry.cast(player.p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&HunterMana.current(player.p)==before,"Actual pre-Job class rejects Sans without a debit");
+                    report.put("native_job_prejob_class",com.huntersandgates.integration.NativeHunterAccess.hunterClass(player.p).toString());jobJourney=new JobJourney(this);return;
+                }
                 check(RangedPlayerSessions.ready(player.p).isEmpty(),"Saved metadata must not immediately grant fresh body readiness");pendingObserved=true;
                 check(!PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"Native Sans admission stays paused during original custody settlement");
                 double before=HunterMana.current(player.p);check(!HunterAbilityRegistry.cast(player.p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&HunterMana.current(player.p)==before,"A pending actor cannot execute or pay for old/new Sans");
             }
             player.acknowledge();
             if(stage.equals("seed")){
-                if(player.p.tickCount-player.playerTicksAtJoin<2)return;
+                String current=state(player.p).Plist;
+                if(!current.equals(seedObservedList)){seedObservedList=current;seedListStableSince=player.p.tickCount;}
+                // Freeze custody only after two original periodic class-owner
+                // cadences and a full unchanged cadence. No fixture re-learning
+                // can manufacture the expected list after migration.
+                if(player.p.tickCount-player.playerTicksAtJoin<40||player.p.tickCount-seedListStableSince<20)return;
+                var before=java.util.Arrays.stream(learned.split("[.,]")).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
+                check(new java.util.HashSet<>(HunterSkills.learned(player.p)).containsAll(before),"Native seed learning cannot lose an original controlled skill");
+                learned=current;report.put("seed_original_periodic_learning_settled",true);report.put("seed_original_learning_native_ticks",player.p.tickCount-player.playerTicksAtJoin);
                 check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"Native periodic ticks cannot adopt legacy metadata");finish();return;
             }
             if(ready==null){

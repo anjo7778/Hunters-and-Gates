@@ -28,6 +28,8 @@ def main():
     record={'source':os.environ['GITHUB_SHA'],'mode':args.mode,'native_process_exit':result.returncode,'prepared_native_sources':sources,
             'scope':'Sans player-first component checks only. No city/transport/Waystones tests or NPC availability runs. Controlled native fixtures do not earn redesigned trials or prove a complete playable redesign.'}
     if args.mode=='native':
+        record['inventory_sha256']=hashlib.sha256(inventory_path.read_bytes()).hexdigest()
+        record['native_owner_adaptations']=inventory.get('native_owner_adaptations',{})
         report=repo/'addon/build/gametest-world/gametest-results.xml'
         if report.exists():
             data=report.read_bytes();assert len(data)<8*1024*1024 and b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()

@@ -20,7 +20,11 @@ public final class RangedNativeAdmissionGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="alpha2_ranged_acallercannotuseprivaterangedgeometryasnativefunding")
     public static void aCallerCannotUsePrivateRangedGeometryAsNativeFunding(GameTestHelper h){
         try(var f=TestHunters.unawakened(h)){
-            f.observeNativePresences();h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Native class fixture");
+            f.observeNativePresences();
+            // A real GameTest login inherits its Creative default. This paid
+            // native admission fixture must explicitly use ordinary Survival.
+            f.player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Native class fixture");
             f.qualifyJobIdentity(h,"judgment");f.state().Intelligence=100;f.state().Mana=1000;f.state().MP=800;
             var original=PowerCatalog.get().abilities().get("gaster_blaster");
             h.assertTrue(NativeCastCommits.executionDefinition(f.player,original)==original,"Legacy worlds retain their original definition without adoption");

@@ -87,7 +87,7 @@ final class RangedNativeCooldownMigration {
         if(owner==null||!owner.server.isSameThread()||!owner.isAlive()||owner.isRemoved()||owner.isSpectator()
                 ||owner.getAbilities().instabuild||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner
                 ||owner.serverLevel().getEntity(owner.getUUID())!=owner
-                ||!com.huntersandgates.progression.PowerProgression.owns(owner,"sans")
+                ||!RangedJobTrial.custodyEligible(owner)
                 ||!com.huntersandgates.policy.PowerPolicyServer.healthy(owner.server)
                 ||com.huntersandgates.policy.PowerPolicyServer.sansRangedVersion(owner.server)!=1
                 ||PowerCombat.familyAdmissionOpen(owner,PowerFamily.SANS))

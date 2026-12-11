@@ -94,6 +94,20 @@ public final class RangedPlayerControls {
                 else feedback(p,"Learn an available native evasion skill before requesting an emergency dodge.");
             }
             case FOCUS->focus(p,runtime);
+            case AUTHORITY->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
+                var choices=RangedPreferencesStore.read(p).preferences().orElse(null);
+                if(choices==null)return;
+                if(choices.authority()!=RangedPreferences.Authority.MANIFESTATION){
+                    feedback(p,"This later Authority action is not available yet.");return;
+                }
+                if(RangedManifestationController.dismiss(p)){feedback(p,"Low Manifestation ended.");return;}
+                var ability=PowerCatalog.get().abilities().get(RangedManifestationRules.ROOT);
+                if(!RangedManifestationEligibility.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
+                    feedback(p,"Complete and claim the native Judgment Job before using Low Manifestation.");return;
+                }
+                if(HunterAbilityRegistry.cast(p,ability.name()))feedback(p,"Low Manifestation active; native upkeep preserves your survival reserve.");
+            }
             default->feedback(p,"This redesigned Sans action is not available yet.");
         }
     }

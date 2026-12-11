@@ -280,6 +280,12 @@ public final class PowerCombat {
                 (float) Math.min(1024.0, base + Math.sqrt(NativeHunterAccess.intelligence(player)) * 0.65));
     }
 
+    /** Read-only output contribution, applied only by the original paid
+     * ranged exposure path. Ordinary scaling never applies it a second time. */
+    public static java.util.Optional<com.huntersandgates.families.sans.ranged.RangedManifestationController.DamageBoost> manifestationBoost(LivingEntity actor,double originalAllocation){
+        return com.huntersandgates.families.sans.ranged.RangedManifestationController.damageBoost(actor,originalAllocation);
+    }
+
     /** NPC constructs follow their validated combat target; player constructs retain live look aim. */
     public static Vec3 aim(LivingEntity actor) {
         if(actor instanceof HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)){

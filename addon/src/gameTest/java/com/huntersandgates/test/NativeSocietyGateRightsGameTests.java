@@ -1204,8 +1204,13 @@ public final class NativeSocietyGateRightsGameTests {
         final List<GuildData> createdGuilds = new ArrayList<>();
         final List<Entity> gates = new ArrayList<>();
 
-        @SuppressWarnings("unchecked")
         Fixture(GameTestHelper helper) throws Exception {
+            this(helper, null);
+        }
+
+        /** Explicit already-prepared arena anchor; historical callers retain their exact capital fixture. */
+        @SuppressWarnings("unchecked")
+        Fixture(GameTestHelper helper, BlockPos preparedOrigin) throws Exception {
             this.helper = helper;
             server = helper.getLevel().getServer();
             data = HunterSocietySavedData.get(server.overworld());
@@ -1225,9 +1230,13 @@ public final class NativeSocietyGateRightsGameTests {
             countries = new CountryState(56, new CountryConfig(1, 65_536, 0));
             countryCache.put(server, new CountrySavedData(countries));
             var capital = countries.country(0).cities().getFirst();
-            // Keep every distinct-UUID gate in the same fully tracked capital chunk;
+            // Keep every distinct-UUID gate in the same fully tracked fixture chunk;
             // neighboring FULL chunks can still be awaiting their entity visibility update.
-            fixtureOrigin = new ChunkPos(new BlockPos(capital.x(), 80, capital.z())).getMiddleBlockPosition(80);
+            fixtureOrigin = preparedOrigin == null
+                    ? new ChunkPos(new BlockPos(capital.x(), 80, capital.z())).getMiddleBlockPosition(80)
+                    : preparedOrigin.immutable();
+            helper.assertTrue(countries.countryAt(fixtureOrigin.getX(), fixtureOrigin.getZ()) == 0,
+                    "The selected native fixture anchor remains inside its unchanged synthetic country");
             previousCleared = SololevelingModVariables.MapVariables.get(server.overworld()).GatesCleared;
             previousSoloRequirement = HunterSocietyGameRules.soloPowerRequirement(helper.getLevel());
             helper.getLevel().getGameRules().getRule(HunterSocietyGameRules.SOLO_POWER_REQUIREMENT).set(true, server);

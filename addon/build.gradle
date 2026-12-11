@@ -479,6 +479,7 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            java.exclude '**/NativeGateNavigationGameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
             java.exclude '**/NativeTransportDriverVisibilityGameTests.java'

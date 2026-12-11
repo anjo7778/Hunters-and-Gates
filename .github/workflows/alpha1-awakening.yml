@@ -2,7 +2,7 @@ name: Alpha 1 Awakening candidate
 
 on:
   push:
-    branches: ['release/alpha1-awakening']
+    branches: ['release/alpha1-awakening', 'feature/alpha1-hunter-experience-*']
   workflow_dispatch:
 
 permissions:
@@ -56,7 +56,7 @@ jobs:
         working-directory: addon
         run: ./gradlew --no-daemon -Palpha1Runtime=true :verifyGameTestRuntimeIsolation
       - name: Prepare unpublished candidate from actual built bytes
-        run: python tools/alpha1_profile.py --candidate addon/build/alpha1-candidate --addon addon/build/libs/huntersgates-0.7.0-alpha.1.jar
+        run: python tools/alpha1_profile.py --candidate addon/build/alpha1-candidate --addon addon/build/libs/huntersgates-0.7.1-alpha.1.jar
       - name: Bind downstream jobs to the original source and actual candidate bytes
         id: candidate-identity
         shell: python

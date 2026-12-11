@@ -223,6 +223,11 @@ public final class Alpha1NativeRunner {
                 "retiredTransportAndPhoneActionsPreserveNativeRecords",
                 "retiredTerminalVerbsRefuseWhileFiniteLocalTradeStillWorks",
                 "brokenNativeServiceBlocksRevokeAlphaReadinessWithoutErasingReceipts");
+        add(cases, "NativeGateNavigationGameTests",
+                "registrationTracksOnlyTheSelectedNativeGateWithoutChangingRights",
+                "hiddenNativeEntranceKeepsLastKnownPositionAndRemovalNeverClaimsClear",
+                "preferencesCancellationAndLogoutCannotCreateRegistrationOrRights",
+                "nativeEntryAndRecordedClearBoundariesAdvanceOnlyTheSelectedAssignment");
         return List.copyOf(cases);
     }
 
@@ -326,7 +331,7 @@ public final class Alpha1NativeRunner {
                 selected.add(Map.of("holder", holder.getName(), "method", item.method(), "name", name,
                         "template", test.structureName(), "batch", test.batchName(), "timeout_ticks", test.maxTicks()));
             }
-            require(functions.size() == 74, "The reviewed Alpha 1 component inventory is exactly 74 native cases");
+            require(functions.size() == 78, "The reviewed Alpha 1 component inventory is exactly 78 native cases");
 
             // Singleton native batches serialize temporary fixture owners. Every original
             // before/after batch hook still executes through the original batch factory.

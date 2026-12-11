@@ -38,6 +38,7 @@ public final class HunterTabletScreen extends Screen {
         font=CivicTypography.body();
         layout=new CivicLayout(width,height,true,37,40);
         var apps=List.of(
+            new App("My assignment","Your registered Gate, entrance directions and compass settings",9,this::openAssignment),
             new App("Hunters","Public Hunter identities and careers",1,()->SocietyClient.open(this,Page.HUNTERS)),
             new App("Guild roster","Original authorized roster. Alt+Home returns; Alt+F toggles optional frame.",0,this::openGuildRoster),
             new App("Market","Actual auctions and escrow",3,()->SocietyClient.open(this,Page.MARKET)),
@@ -57,7 +58,7 @@ public final class HunterTabletScreen extends Screen {
         for(int i=0;i<apps.size();i++){
             var app=apps.get(i);
             var button=addRenderableWidget(CivicTheme.button(Component.literal(app.title()),ignored->app.action().run())
-                    .bounds(grid.x(i),grid.y(i),grid.tileWidth,grid.tileHeight).icon(app.icon()).app().build());
+                    .bounds(grid.x(i),grid.y(i),grid.tileWidth,grid.tileHeight).icon(app.icon()).selected(i==0).app().build());
             button.setTooltip(Tooltip.create(Component.literal(app.title()+" • "+app.description())));
         }
         int closeW=Math.min(118,layout.width/3),refreshW=Math.min(110,layout.width/3);
@@ -194,6 +195,9 @@ public final class HunterTabletScreen extends Screen {
             }
         }
         CivicTheme.line(g,font,"News app • full public records",x+7,layout.bottom-13,w-14,CivicTheme.MUTED);
+    }
+    private void openAssignment(){
+        minecraft.setScreen(new GateAssignmentScreen(this,this::openNativeHub));
     }
     private void openNativeHub(){
         NativeTabletShell.open(this,nativeHub);

@@ -106,6 +106,7 @@ public final class HunterClassAccess {
             for(String name:offClassRunes)changed|=NativeHunterAccess.clearEquippedSkill(player,name);
         if (!player.isAlive() || player.isRemoved() || player.isSpectator() || !NativeHunterAccess.isAwakened(player)) return changed;
         for (var ability : skills(player)) {
+            if(!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(player,ability))continue;
             if(!com.huntersandgates.platform.PowerEvolution.canUse(player,ability))continue;
             if (NativeHunterAccess.learn(player, ability.name())) {
                 NativeHunterAccess.equipFirstFree(player, ability.name());

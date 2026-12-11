@@ -1,0 +1,340 @@
+"""Synthetic verifier controls only; these never create native qualification."""
+from pathlib import Path
+from copy import deepcopy
+import hashlib,importlib.util,json,sys,tempfile,unittest
+
+TOOLS=Path(__file__).resolve().parents[1]/'tools'
+sys.path.insert(0,str(TOOLS))
+import run_sans_native_journey as gate
+
+class SansNativeJourneyEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        temporary=Path.cwd()/'work';temporary.mkdir(exist_ok=True)
+        self.temp=tempfile.TemporaryDirectory(dir=temporary);self.addCleanup(self.temp.cleanup);self.output=Path(self.temp.name).resolve()
+        self.owner='ce45d197-8531-4895-92ef-8155d541464b';self.source='a'*40
+        self.host={'status':'passed','source':self.source,'run':'a9681f73-1270-41e5-a4c6-af49234bf2da','processes':[],'development':'beginner'};self.rows={}
+        original=b'synthetic historical archive';archive=hashlib.sha256(original).hexdigest()
+        path=self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat');path.parent.mkdir(parents=True);path.write_bytes(original)
+        for i,stage in enumerate(gate.STAGES):
+            player=self.output/'player-files'/stage/(self.owner+'.dat');player.parent.mkdir(parents=True);player.write_bytes(('synthetic-player-'+stage).encode())
+            row={'native_connection_registered':True,'native_connection_current_listener':True,'native_actual_player_ticks':20,'native_source_arena_real_enclosure':True,'native_source_arena_feet_y':64,'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
+                 'pid':i+1,'process_started':f'2026-12-10T20:00:0{i}Z','world':str(self.output/'native-world'),'learned':'original-native-skill',
+                 'initial_ready_tick':12,'replacement_ready_tick':90,'archive_sha256':archive,'paid_native_mana':20,'paid_native_debit':20,
+                 'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
+                 'settings_only_native_wheel':True,'settings_revision_before':0,'settings_revision_after':1,
+                 'controls_session':str(__import__('uuid').UUID(int=i+1)),
+                 'gaster_retained_preparation_only':True,'gaster_retained_points':1,'gaster_retained_next_volley_price':39,'gaster_retained_maintenance_price':20,
+                 'gaster_persistent_paused_native_idle_frame':True,'gaster_persistent_actual_dismiss_input':True,'gaster_persistent_low_mp_retired_without_payment':True,'gaster_persistent_low_mp_fixture_native_debit':200,'gaster_persistent_low_mp_bank':159,'gaster_persistent_low_mp_protected_reserve':160,
+                 'gaster_persistent_shared_upkeep_forecast_only':True,'gaster_persistent_forecast_due_second':20,'gaster_persistent_native_recovery_wait_ticks':1,
+                 'gaster_persistent_entry_price':39,'gaster_persistent_upkeep_debit':80,'gaster_persistent_firing_debit':78,'gaster_persistent_actual_debit':197,
+                 'gaster_persistent_continued_native_hits':2,'gaster_persistent_elapsed_native_ticks':95,'gaster_persistent_min_charge_ticks':8,'gaster_persistent_requested_mode':'STATION',
+                 'gaster_persistent_pause_paid_finish_only':True,'gaster_persistent_manual_mode_and_paid_recall':True,'gaster_persistent_one_root_receipt':True,
+                 'gaster_persistent_shared_capacity_retained':True,'gaster_persistent_exact_cleanup':True,'gaster_persistent_no_free_resurrection':True,
+                 'bone_naturally_stationary_ticks_before_cast':8,'bone_natural_settling_ticks':8,'bone_natural_setup_no_motion_or_payment':True,
+                 'bone_preparation_only':True,'bone_preparation_native_price':10,'bone_preparation_points':4,
+                 'bone_paid_native_mana':12,'bone_paid_native_debit':12,'bone_paid_damage_facts':1,'bone_actual_health_lost':6,
+                 'bone_earliest_damage_after_native_ticks':18,'bone_source_expired_and_capacity_released':True,'bone_input_replay_rejected':True,
+                 'development':'beginner','controlled_mastery_fixture':True,
+                 'qualification_path':'post_job_migration','controlled_native_job_fixture':True,'native_job_setup':'synthetic_prerequisites_native_selector','native_job_identity':'huntersgates:soul_warden','native_job_custody':True,
+                 'gravity_paid_native_mana':20,'gravity_paid_native_debit':20,'gravity_actual_body_displacement':1.2,'gravity_first_motion_after_native_ticks':7,
+                 'gravity_source_and_control_released':True,'gravity_input_replay_rejected':True,'gravity_original_ai_and_flags_preserved':True,
+                 'prison_paid_native_mana':100,'prison_paid_native_debit':100,'prison_native_counter_hit':True,
+                 'prison_source_control_capacity_released':True,'prison_blocked_muzzle_rejected_without_payment':True,'prison_living_death_events':0,'prison_core_native_health_before':60,
+                 'shortcut_paid_native_mana':20,'shortcut_paid_native_debit':20,'shortcut_actual_displacement':3,'shortcut_observer_saw_pre_movement_position':True,
+                 'shortcut_source_and_capacity_released':True,'shortcut_original_world_preserved':True,'shortcut_input_replay_rejected':True,
+                 'evasion_preparation_only':True,'evasion_preparation_native_price':20,'evasion_preparation_kind':'STEP','evasion_retired_projectile_invalidates_snapshot':True,
+                 'evasion_paid_native_mana':20,'evasion_paid_native_debit':20,'evasion_actual_displacement':1.25,'evasion_native_recovery_ticks':20,
+                 'evasion_observer_saw_pre_movement_position':True,'evasion_real_arrow_passed_old_body':True,'evasion_source_and_capacity_released':True,
+                 'evasion_disabled_real_arrow_health_lost':2,'evasion_disabled_no_free_defense_or_payment':True,
+                 'evasion_native_walking_input_displacement':.2,'evasion_native_walking_direction_preserved':True,'evasion_changed_world_geometry_veto_without_effect':True,
+                 'evasion_original_learned_root':'sans_emergency_shortcut','evasion_original_alias_clock_preserved':True,
+                 'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
+                 'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
+            row.update(manual_settings_original_lease_without_cast=True,manual_settings_replay_and_unknown_rejected=True,manual_settings_exact_choices_restored=True,manual_settings_native_menu_uses_current_session=True,replacement_controls_fresh_nonce_before_settings=True)
+            self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
+        self.save()
+    def save(self):
+        for stage,row in self.rows.items():gate.write(self.output/(stage+'-result.json'),row)
+    def test_native_job_identity_cannot_be_replaced_by_a_family(self):self.rows['adopted']['native_job_identity']='sans';self.rejected()
+    def test_native_claim_custody_must_persist_after_actual_reopen(self):self.rows['reopened']['native_job_custody']=False;self.rejected()
+    def test_synthetic_native_job_prerequisites_cannot_be_presented_as_earned(self):self.rows['seed']['controlled_native_job_fixture']=False;self.rejected()
+    def test_source_scene_needs_its_real_enclosed_physical_arena(self):self.rows['reopened']['native_source_arena_real_enclosure']=False;self.rejected()
+    def test_manual_settings_need_actual_native_lease_and_no_cast(self):self.rows['adopted']['manual_settings_original_lease_without_cast']=False;self.rejected()
+    def test_manual_settings_cannot_drop_unknown_field_or_replay_checks(self):self.rows['reopened']['manual_settings_replay_and_unknown_rejected']=False;self.rejected()
+    def test_manual_settings_cannot_silently_reset_other_choices(self):self.rows['adopted']['manual_settings_exact_choices_restored']=False;self.rejected()
+    def test_adopted_menu_cannot_use_retired_legacy_controls(self):self.rows['reopened']['manual_settings_native_menu_uses_current_session']=False;self.rejected()
+    def test_new_body_custody_cannot_replace_fresh_controls_nonce(self):self.rows['reopened']['replacement_controls_fresh_nonce_before_settings']=False;self.rejected()
+    def test_advanced_stationary_bone_fixture_must_naturally_settle(self):self.advanced();self.rows['reopened']['bone_naturally_stationary_ticks_before_cast']=0;self.rejected()
+    def test_low_mp_source_must_retire_without_payment_or_free_work(self):self.rows['reopened']['gaster_persistent_low_mp_retired_without_payment']=False;self.rejected()
+    def test_nominal_low_mp_flag_cannot_substitute_for_actual_low_native_bank(self):self.rows['reopened']['gaster_persistent_low_mp_bank']=160;self.rejected()
+    def test_other_workloads_must_protect_actual_source_upkeep(self):self.rows['adopted']['gaster_persistent_shared_upkeep_forecast_only']=False;self.rejected()
+    def test_retained_preparation_is_required(self):self.rows['adopted']['gaster_retained_preparation_only']=False;self.rejected()
+    def test_entry_debit_cannot_substitute_for_continuing_firing(self):self.rows['adopted']['gaster_persistent_firing_debit']=0;self.rejected()
+    def test_ongoing_upkeep_cannot_be_free(self):self.rows['reopened']['gaster_persistent_upkeep_debit']=0;self.rejected()
+    def test_each_sustained_charge_needs_native_elapsed_ticks(self):self.rows['adopted']['gaster_persistent_min_charge_ticks']=7;self.rejected()
+    def test_sustained_real_damage_beyond_entry_is_required(self):self.rows['reopened']['gaster_persistent_continued_native_hits']=0;self.rejected()
+    def test_manual_persistent_choice_cannot_silently_change(self):self.rows['adopted']['gaster_persistent_requested_mode']='FOLLOW';self.rejected()
+    def test_sustained_source_cannot_resurrect_after_dismissal(self):self.rows['reopened']['gaster_persistent_no_free_resurrection']=False;self.rejected()
+    def test_paid_evasion_requires_actual_native_debit(self):self.rows['adopted']['evasion_paid_native_debit']=0;self.rejected()
+    def test_predicted_route_is_not_actual_evasion(self):self.rows['adopted']['evasion_actual_displacement']=0;self.rejected()
+    def test_actual_projectile_miss_and_negative_hit_are_required(self):self.rows['reopened']['evasion_disabled_real_arrow_health_lost']=0;self.rejected()
+    def test_actual_native_evasion_source_must_release(self):self.rows['reopened']['evasion_source_and_capacity_released']=False;self.rejected()
+    def test_native_walking_packet_must_actually_move_the_original_body(self):self.rows['adopted']['evasion_native_walking_input_displacement']=0;self.rejected()
+    def test_paid_evasion_must_not_reverse_native_walking_input(self):self.rows['reopened']['evasion_native_walking_direction_preserved']=False;self.rejected()
+    def test_native_manual_key_requires_an_actual_matching_debit(self):self.rows['adopted']['manual_evasion_paid_native_debit']=0;self.rejected()
+    def test_legacy_alias_requires_preserved_native_group_clock(self):self.rows['reopened']['evasion_original_alias_clock_preserved']=False;self.rejected()
+    def test_manual_key_must_work_with_auto_disabled_and_reject_replay(self):self.rows['adopted']['manual_evasion_input_replay_rejected']=False;self.rejected()
+    def test_unchanged_identity_cannot_bypass_changed_native_world_geometry(self):self.rows['reopened']['evasion_changed_world_geometry_veto_without_effect']=False;self.rejected()
+    def rejected(self):
+        self.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_control_only(self):self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)
+    def test_failed_or_timed_out_native_process_cannot_pass(self):
+        self.host['processes'][1]['timed_out']=True;self.rejected()
+    def test_reordered_processes_cannot_pass(self):self.host['processes'].reverse();self.rejected()
+    def test_different_source_cannot_pass(self):self.rows['reopened']['source']='b'*40;self.rejected()
+    def test_same_jvm_cannot_be_called_a_restart(self):
+        for stage in gate.STAGES:self.rows[stage].update(pid=1,process_started='2026-12-10T20:00:00Z')
+        for p in self.host['processes']:p['pid']=1
+        self.rejected()
+    def test_ready_metadata_without_actual_new_body_proof_cannot_pass(self):
+        self.rows['reopened']['replacement_ready_tick']=self.rows['reopened']['initial_ready_tick'];self.rejected()
+    def test_unpaid_or_early_effect_cannot_pass(self):
+        self.rows['adopted']['earliest_damage_after_native_ticks']=7;self.rejected()
+    def test_debit_must_equal_the_native_receipt(self):self.rows['adopted']['paid_native_debit']=19;self.rejected()
+    def test_settings_wheel_must_have_its_own_native_revision(self):self.rows['adopted']['settings_revision_after']=0;self.rejected()
+    def test_native_control_session_must_rotate_after_reopen(self):self.rows['reopened']['controls_session']=self.rows['adopted']['controls_session'];self.rejected()
+    def test_bone_preparation_without_actual_pricing_cannot_pass(self):self.rows['adopted']['bone_preparation_native_price']=0;self.rejected()
+    def test_bone_payment_cannot_be_inferred_from_preparation(self):self.rows['adopted']['bone_paid_native_mana']=0;self.rejected()
+    def test_bone_debit_must_match_its_actual_native_receipt(self):self.rows['reopened']['bone_paid_native_debit']=13;self.rejected()
+    def test_bone_geometry_alone_is_not_actual_native_damage(self):self.rows['adopted']['bone_paid_damage_facts']=0;self.rejected()
+    def test_bone_source_must_release_capacity_and_reject_replay(self):self.rows['adopted']['bone_input_replay_rejected']=False;self.rejected()
+    def advanced(self):
+        self.host['development']='advanced'
+        for row in self.rows.values():row['gaster_persistent_requested_mode']='PURSUE'
+        for row in self.rows.values():row.update(development='advanced',controlled_mastery_fixture=True,evasion_original_learned_root='sans_instinctive_dodge')
+    def test_advanced_synthetic_control_does_not_claim_earned_mastery(self):
+        self.advanced();self.save();self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)
+    def test_gravity_velocity_without_actual_native_displacement_cannot_pass(self):self.advanced();self.rows['adopted']['gravity_actual_body_displacement']=0;self.rejected()
+    def test_gravity_payment_must_match_actual_native_debit(self):self.advanced();self.rows['adopted']['gravity_paid_native_debit']=19;self.rejected()
+    def test_gravity_cannot_change_original_ai_or_native_gravity_flags(self):self.advanced();self.rows['reopened']['gravity_original_ai_and_flags_preserved']=False;self.rejected()
+    def test_development_fixture_cannot_change_after_reopen(self):self.rows['reopened']['controlled_mastery_fixture']=False;self.rejected()
+    def test_prison_core_visibility_alone_is_not_native_counterplay(self):self.advanced();self.rows['adopted']['prison_native_counter_hit']=False;self.rejected()
+    def test_prison_break_must_release_its_original_control_and_capacity(self):self.advanced();self.rows['reopened']['prison_source_control_capacity_released']=False;self.rejected()
+    def test_prison_cannot_be_an_xp_farming_mob_death(self):self.advanced();self.rows['adopted']['prison_living_death_events']=1;self.rejected()
+    def test_prison_break_cannot_refund_its_actual_native_debit(self):self.advanced();self.rows['adopted']['prison_paid_native_debit']=99;self.rejected()
+    def test_prison_positive_counterplay_does_not_replace_solid_muzzle_rejection(self):self.advanced();self.rows['adopted']['prison_blocked_muzzle_rejected_without_payment']=False;self.rejected()
+    def test_shortcut_pose_change_without_native_debit_cannot_pass(self):self.rows['adopted']['shortcut_paid_native_debit']=0;self.rejected()
+    def test_shortcut_cannot_move_before_original_native_commit_observers(self):self.rows['adopted']['shortcut_observer_saw_pre_movement_position']=False;self.rejected()
+    def test_shortcut_cannot_switch_world_or_keep_a_source(self):self.rows['reopened']['shortcut_original_world_preserved']=False;self.rejected()
+    def test_evasion_geometry_alone_does_not_prove_actual_native_preparation(self):self.rows['adopted']['evasion_preparation_native_price']=0;self.rejected()
+    def test_retired_projectile_cannot_retain_an_evasion_snapshot(self):self.rows['reopened']['evasion_retired_projectile_invalidates_snapshot']=False;self.rejected()
+    def test_native_learned_history_cannot_change(self):self.rows['reopened']['learned']='substituted-native-skill';self.rejected()
+    def test_changed_native_player_file_cannot_pass(self):
+        (self.output/'player-files/reopened'/(self.owner+'.dat')).write_bytes(b'changed');self.rejected()
+    def test_changed_original_archive_cannot_pass(self):
+        (self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat')).write_bytes(b'changed');self.rejected()
+
+
+
+
+class SansNativeLifecycleEvidenceTests(unittest.TestCase):
+    """Synthetic rejection controls only; never create native lifecycle proof."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.base.advanced();self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='lifecycle'
+        for i,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-lifecycle-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='lifecycle',gaster_lifecycle_native_entry_price=116,gaster_lifecycle_entry_native_debit=116,
+                gaster_lifecycle_native_cooldown_at_entry=240,gaster_lifecycle_no_source_before_entry=True,
+                gaster_lifecycle_source=str(__import__('uuid').UUID(int=20+i)),gaster_lifecycle_last_live_elapsed_native_ticks=1023,
+                gaster_lifecycle_last_live_source_age=1023,gaster_lifecycle_expired_elapsed_native_ticks=1024,
+                gaster_lifecycle_upkeep_payments=51,gaster_lifecycle_actual_upkeep_mana=3060,gaster_lifecycle_paid_charge_hits=1,
+                gaster_lifecycle_exact_finite_expiry=True,gaster_lifecycle_no_post_expiry_debits=True,
+                gaster_lifecycle_death_elapsed_native_ticks=1,gaster_lifecycle_death_during_paid_charge=True,
+                gaster_lifecycle_old_session_cannot_recast=True,gaster_lifecycle_actual_death_source_cleanup=True,
+                gaster_lifecycle_new_body_fresh_custody=True,gaster_lifecycle_unfinished_charge_revoked=True)
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_lifecycle_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'lifecycle')
+    def test_lifecycle_cannot_replace_combat_evidence(self):self.host['scenario']='combat';self.rejected()
+    def test_wrong_native_entry_debit_cannot_qualify_a_lifetime(self):self.rows['adopted']['gaster_lifecycle_entry_native_debit']=0;self.rejected()
+    def test_early_source_loss_cannot_qualify_finite_lifetime(self):self.rows['adopted']['gaster_lifecycle_last_live_elapsed_native_ticks']=200;self.rejected()
+    def test_unbounded_lifetime_cannot_qualify_expiry(self):self.rows['adopted']['gaster_lifecycle_expired_elapsed_native_ticks']=1100;self.rejected()
+    def test_upkeep_count_cannot_omit_actual_paid_cycles(self):self.rows['adopted']['gaster_lifecycle_upkeep_payments']=50;self.rejected()
+    def test_an_inert_paid_shell_is_not_a_real_gaster_charge(self):self.rows['adopted']['gaster_lifecycle_paid_charge_hits']=0;self.rejected()
+    def test_saved_source_cannot_resurrect_across_original_world_reopen(self):self.rows['reopened']['gaster_lifecycle_source']=self.rows['adopted']['gaster_lifecycle_source'];self.rejected()
+    def test_death_must_revoke_the_original_unfinished_paid_charge(self):self.rows['reopened']['gaster_lifecycle_unfinished_charge_revoked']=False;self.rejected()
+    def test_death_after_a_completed_charge_is_not_interruption_proof(self):self.rows['reopened']['gaster_lifecycle_death_elapsed_native_ticks']=8;self.rejected()
+    def test_new_body_must_repeat_original_disk_custody(self):self.rows['reopened']['gaster_lifecycle_new_body_fresh_custody']=False;self.rejected()
+
+
+
+class SansNativeGravityEvidenceTests(unittest.TestCase):
+    """Synthetic gravity evidence controls; no native effects or qualification."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.base.advanced();self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='gravity'
+        for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-gravity-'+stage).encode());process['log_sha256']=gate.digest(log)
+            actions=[]
+            for i,action in enumerate(('WELL','CRUSH','REPULSION','GRIP')):
+                actions.append({'action':action,'native_entry_price':47,'native_debit':47,'original_target':str(__import__('uuid').UUID(int=60+i)),
+                    'first_motion_after_native_ticks':7,'actual_displacement':1.2,'samples':[{'synthetic_control_only':True}],
+                    'original_flags_preserved':True,'source_control_capacity_released':True,'native_input_replay_rejected':True,
+                    'actual_health_lost':12,'paid_native_damage_facts':1,'actual_lift_and_slam_before_damage':True,'peak_lift':1.3,
+                    'directional_displacement':1.2,'no_hidden_damage':True})
+            row.update(qualification_scenario='gravity',native_gravity_full_resistance_rejected_without_payment=True,native_gravity_all_four_actions=True,native_gravity_actions=actions)
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_gravity_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'gravity')
+    def test_actual_full_native_resistance_must_reject_without_payment(self):self.rows['reopened']['native_gravity_full_resistance_rejected_without_payment']=False;self.rejected()
+    def test_gravity_cannot_replace_combat(self):self.host['scenario']='combat';self.rejected()
+    def test_missing_deliberate_action_cannot_pass(self):self.rows['adopted']['native_gravity_actions'].pop();self.rejected()
+    def test_each_action_needs_real_native_debit(self):self.rows['reopened']['native_gravity_actions'][2]['native_debit']=0;self.rejected()
+    def test_predicted_force_is_not_actual_body_translation(self):self.rows['adopted']['native_gravity_actions'][3]['actual_displacement']=0;self.rejected()
+    def test_charge_cannot_be_skipped_for_gravity(self):self.rows['reopened']['native_gravity_actions'][0]['first_motion_after_native_ticks']=5;self.rejected()
+    def test_crush_needs_real_lift_and_slam(self):self.rows['adopted']['native_gravity_actions'][1]['actual_lift_and_slam_before_damage']=False;self.rejected()
+    def test_crush_needs_original_paid_native_damage_fact(self):self.rows['reopened']['native_gravity_actions'][1]['paid_native_damage_facts']=0;self.rejected()
+    def test_force_must_honor_deliberate_direction(self):self.rows['adopted']['native_gravity_actions'][3]['directional_displacement']=0;self.rejected()
+    def test_gravity_cannot_install_hidden_damage(self):self.rows['reopened']['native_gravity_actions'][2]['no_hidden_damage']=False;self.rejected()
+    def test_all_source_control_and_shared_capacity_must_release(self):self.rows['adopted']['native_gravity_actions'][0]['source_control_capacity_released']=False;self.rejected()
+
+class SansNativeLearningEvidenceTests(unittest.TestCase):
+    """Synthetic rejection controls only, never native learning evidence."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='learning'
+        original='.Bone Barrage,Hunter Shortcut,Gaster Blaster,';complete=original+'Hunter Soul Grip,Hunter Emergency Shortcut,'
+        for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-learning-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='learning',learning_before=complete if stage=='reopened' else original,learning_after=original if stage=='seed' else complete,
+                       learning_seed_uses_original_owner_only=True,learning_original_periodic_owner=True,learning_original_skills_preserved=True,
+                       learning_only_five_consolidated_roots=True,learning_baseline_usable_before_job=True,learning_native_job_still_locked=True,
+                       learning_actual_skill_points=7,learning_actual_level=10,learning_elapsed_native_ticks=20,
+                       learning_native_denial='Complete the native Job Change quest, level and points requirements before entering.')
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_historical_standalone_learning_control_cannot_qualify_current_native_classes(self):self.rejected()
+    def test_learning_cannot_replace_original_combat_evidence(self):self.host['scenario']='combat';self.rejected()
+    def test_seed_cannot_pregrant_the_missing_roots(self):self.rows['seed']['learning_after']+='Hunter Soul Grip,';self.rejected()
+    def test_only_original_periodic_owner_can_supply_missing_roots(self):self.rows['adopted']['learning_original_periodic_owner']=False;self.rejected()
+    def test_learning_cannot_issue_a_native_job(self):self.rows['adopted']['learning_native_job_still_locked']=False;self.rejected()
+    def test_native_points_must_stay_owned(self):self.rows['reopened']['learning_actual_skill_points']=8;self.rejected()
+    def test_learning_requires_all_five_usable_baseline_roots(self):self.rows['adopted']['learning_after']=self.rows['adopted']['learning_before'];self.rejected()
+    def test_retired_aliases_are_not_new_baseline_skills(self):self.rows['adopted']['learning_after']+='Hunter Colossus,';self.rejected()
+    def test_new_learning_must_survive_original_reopen(self):self.rows['reopened']['learning_before']=self.rows['adopted']['learning_before'];self.rejected()
+    def test_mastery_fixture_cannot_replace_normal_learning(self):self.rows['adopted']['controlled_mastery_fixture']=True;self.rejected()
+    def test_native_player_list_membership_is_not_an_original_network_tick(self):self.rows['adopted']['native_connection_registered']=False;self.rejected()
+    def test_registered_connection_must_tick_the_actual_native_player(self):self.rows['reopened']['native_actual_player_ticks']=0;self.rejected()
+    def test_native_learning_requires_exact_original_player_bytes(self):
+        p=self.output/'player-files'/'adopted'/(self.rows['adopted']['owner']+'.dat');p.write_bytes(b'substituted');self.rejected()
+
+class SansPostJobLearningEvidenceTests(unittest.TestCase):
+    """Current controlled native-class proof retains every unrelated skill."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='post-job-learning'
+        original='.Bone Barrage,Hunter Shortcut,Gaster Blaster,Existing Fighter Technique,'
+        complete=original+'Hunter Soul Grip,Hunter Emergency Shortcut,'
+        for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-current-learning-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='post-job-learning',learning_before=complete if stage=='reopened' else original,
+                       learning_after=original if stage=='seed' else complete,learning_seed_uses_original_owner_only=True,
+                       learning_original_periodic_owner=True,learning_original_skills_preserved=True,learning_only_consolidated_additions=True,
+                       learning_baseline_usable_after_job=True,learning_native_job_retained=True,learning_no_trial_or_authority_grant=True,
+                       learning_actual_skill_points=7,learning_actual_level=40,learning_elapsed_native_ticks=20)
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_current_path_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'post-job-learning')
+    def test_cannot_erase_existing_class_skill(self):self.rows['adopted']['learning_after']=self.rows['adopted']['learning_after'].replace('Existing Fighter Technique,','');self.rejected()
+    def test_cannot_learn_retired_alias(self):self.rows['adopted']['learning_after']+='Hunter Colossus,';self.rejected()
+    def test_seed_cannot_pregrant_missing_root(self):self.rows['seed']['learning_after']+='Hunter Soul Grip,';self.rejected()
+    def test_reopen_must_retain_actual_new_learning(self):self.rows['reopened']['learning_before']=self.rows['seed']['learning_after'];self.rejected()
+    def test_native_job_claim_must_remain_authorized(self):self.rows['reopened']['native_job_custody']=False;self.rejected()
+    def test_learning_is_not_first_job_acquisition(self):self.rows['adopted']['learning_native_job_retained']=False;self.rejected()
+    def test_learning_cannot_grant_authority(self):self.rows['adopted']['learning_no_trial_or_authority_grant']=False;self.rejected()
+    def test_original_periodic_owner_must_do_the_learning(self):self.rows['adopted']['learning_original_periodic_owner']=False;self.rejected()
+    def test_unchanged_native_level_and_points(self):self.rows['reopened']['learning_actual_skill_points']=8;self.rejected()
+    def test_unknown_original_archive_bytes_fail_closed(self):
+        (self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.rows['seed']['owner']+'.dat')).write_bytes(b'changed');self.rejected()
+
+class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
+    """Synthetic gate negatives only; never create a real quest/certificate."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='native-job'
+        ids=iter(str(__import__('uuid').UUID(int=n)) for n in range(100,110));enemies={name:[next(ids) for _ in range(count)] for name,count in [('GASTER',2),('BONES',2),('GRAVITY',1),('EVASION',1),('COMBINED',3),('GUARDIAN',1)]}
+        for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-native-job-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(native_job_seed_original_level_owner=True,native_job_seed_original_point_investment=113,native_job_seed_real_stat_budget={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},qualification_scenario='native-job',native_job_weaponless=True,native_job_completed_certificate_rejected_during_custody_retirement=True,native_job_actual_claim_after_fresh_custody=True,native_job_observations=[{'points':0}],native_job_original_entry=True,native_job_original_quest_defeated=True,
+                       native_job_original_return_portal=True,native_job_no_premature_claim=True,native_job_original_quest_points=30,native_job_original_required_points=30,
+                       native_job_actual_paid_hits=20,native_job_actual_paid_damage=1000,native_job_original_eligibility_reopened=True,native_job_six_real_chambers=True,
+                       native_job_original_selection_and_finish=True,native_job_no_authority_grant=True,native_job_actual_identity='huntersgates:soul_warden',native_job_actual_job=2,
+                       native_job_actual_chambers=list(enemies),native_job_original_chamber_enemies=deepcopy(enemies))
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_historical_standalone_job_control_cannot_qualify_current_native_classes(self):self.rejected()
+    def test_old_combat_cannot_replace_original_native_job(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
+    def test_preseeded_native_points_cannot_pass(self):self.rows['adopted']['native_job_observations'][0]['points']=30;self.rejected()
+    def test_native_quest_requires_original_entry(self):self.rows['adopted']['native_job_original_entry']=False;self.rejected()
+    def test_native_quest_requires_actual_paid_damage(self):self.rows['adopted']['native_job_actual_paid_damage']=0;self.rejected()
+    def test_native_points_must_reach_original_required_count(self):self.rows['adopted']['native_job_original_quest_points']=29;self.rejected()
+    def test_reopen_must_retain_actual_original_eligibility(self):self.rows['reopened']['native_job_original_eligibility_reopened']=False;self.rejected()
+    def test_every_replacement_chamber_is_required(self):self.rows['reopened']['native_job_actual_chambers'].pop();self.rejected()
+    def test_copied_chamber_enemy_cannot_certify_a_second_room(self):
+        self.rows['reopened']['native_job_original_chamber_enemies']['GUARDIAN'][0]=self.rows['reopened']['native_job_original_chamber_enemies']['GRAVITY'][0];self.rejected()
+    def test_actual_original_native_selection_is_required(self):self.rows['reopened']['native_job_actual_job']=0;self.rejected()
+    def test_job_cannot_issue_last_judgment_authority(self):self.rows['reopened']['native_job_no_authority_grant']=False;self.rejected()
+    def test_job_path_must_be_weaponless_without_deleting_owned_items(self):self.rows['adopted']['native_job_weaponless']=False;self.rejected()
+    def test_real_certificate_cannot_bypass_retired_original_actor_custody(self):self.rows['reopened']['native_job_completed_certificate_rejected_during_custody_retirement']=False;self.rejected()
+    def test_claim_requires_new_actual_native_custody_after_retirement(self):self.rows['reopened']['native_job_actual_claim_after_fresh_custody']=False;self.rejected()
+    def test_level_field_without_original_automatic_stats_is_not_a_valid_profile(self):self.rows['seed']['native_job_seed_original_level_owner']=False;self.rejected()
+    def test_stat_fixture_cannot_mint_available_points(self):self.rows['seed']['native_job_seed_real_stat_budget']['unspent_points']=120;self.rejected()
+
+class SansNativeMeleeEvidenceTests(unittest.TestCase):
+    """Synthetic rejection controls only; native attacks are required on CI."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='melee'
+        for index,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
+            enemy=str(__import__('uuid').UUID(int=900+index));log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-melee-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
+                       melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
+                       ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
+                       melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
+                       melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
+                       melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
+                       melee_actual_paid_movement={'moved':True,'result':'CURRENT','originalThreatSources':[enemy]})
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises(ValueError):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_melee_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'melee')
+    def test_old_arrow_scene_cannot_replace_actual_melee(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
+    def test_future_clock_outside_the_observed_window_cannot_qualify(self):self.rows['adopted']['melee_original_attack_clock']=20;self.rejected()
+    def test_observation_without_real_native_debit_cannot_qualify(self):self.rows['adopted']['melee_paid_native_debit']=0;self.rejected()
+    def test_paid_escape_must_really_move(self):self.rows['reopened']['melee_actual_displacement']=0;self.rejected()
+    def test_copied_other_original_enemy_cannot_qualify_the_movement(self):self.rows['adopted']['melee_actual_paid_movement']['originalThreatSources']=[];self.rejected()
+    def test_frozen_opponent_cannot_supply_the_negative_control(self):self.rows['adopted']['melee_actual_native_enemy_ticks']=0;self.rejected()
+    def test_disabled_defense_must_take_actual_native_damage(self):self.rows['reopened']['melee_disabled_actual_health_lost']=0;self.rejected()
+    def test_hp_change_without_original_enemy_event_is_not_enough(self):self.rows['reopened']['melee_disabled_original_incoming_events']=0;self.rejected()
+    def test_defense_toggle_must_preserve_original_saved_choice(self):self.rows['adopted']['melee_original_automatic_preference_restored']=False;self.rejected()
+    def test_native_ai_and_physics_cannot_be_disabled(self):self.rows['reopened']['melee_original_ai_physics_and_damage_preserved']=False;self.rejected()
+    def test_default_defense_cannot_depend_on_a_prior_manual_cast(self):self.rows['adopted']['melee_default_runtime_present_before_payment']=False;self.rejected()
+    def test_mastery_proof_cannot_install_the_optional_observer(self):self.rows['reopened']['ordinary_mastery_no_optional_observer']=False;self.rejected()
+    def test_mastery_tick_alone_cannot_substitute_for_existing_evidence(self):self.rows['adopted']['ordinary_mastery_original_evidence_changed']=False;self.rejected()
+    def test_mastery_proof_requires_actual_paid_useful_damage(self):self.rows['reopened']['ordinary_mastery_actual_health_lost']=0;self.rejected()
+    def test_mastery_proof_requires_new_native_outcome_tick(self):self.rows['adopted']['ordinary_mastery_after_tick']=-1;self.rejected()
+
+if __name__=='__main__':unittest.main()

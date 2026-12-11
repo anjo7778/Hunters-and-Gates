@@ -27,6 +27,8 @@ public final class PowerEvolution {
         if(actor instanceof ServerPlayer player&&com.huntersandgates.families.sans.JudgmentHall.trialSkills(player).contains(ability.id()))return true;
         if(com.huntersandgates.classes.HunterClassAccess.role(actor).filter(r->r.permits(ability.id())).isPresent())return true;
         if(!com.huntersandgates.classes.HunterAdvancements.permits(actor,ability))return false;
+        if(actor instanceof ServerPlayer player&&com.huntersandgates.families.sans.ranged.RangedLearningEligibility.available(player,ability))return true;
+        if(actor instanceof ServerPlayer player&&com.huntersandgates.families.sans.ranged.RangedEvasionEligibility.available(player,ability))return true;
         if(ability.id().startsWith("monarch_"))return com.huntersandgates.monarch.MonarchTechniques.canUse(actor,ability);
         if(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id()))return actor instanceof ServerPlayer player
                 &&com.huntersandgates.families.sans.SansRoadmapRules.eligible(player,ability);

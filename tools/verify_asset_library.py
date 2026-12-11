@@ -47,6 +47,10 @@ OSTEOFORGE_KEYS = {
 
 PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
 PHASE6_LANGUAGE_KEYS_SHA256 = "e4ad271b551a521802715e12530667608f84086df5425f7c22063ffe4eeb1ff2"
+SANS_RANGED_LANGUAGE_KEYS = "asset-library/sans-ranged-localization-keys.json"
+SANS_RANGED_LANGUAGE_KEYS_SHA256 = "96c959544a1962591673324a597e70500fbd900d37b01004ef22ff541b9272cc"
+AUTHORITY_LANGUAGE_KEYS = "asset-library/authority-localization-keys.json"
+AUTHORITY_LANGUAGE_KEYS_SHA256 = "1ff9edaf6923ad9c86d03a35fa3b0516cfbc6cbbbb1331c1091d4be9e57999f1"
 FOOD_LANGUAGE_KEYS = "asset-library/food-localization-keys.json"
 FOOD_LANGUAGE_KEYS_SHA256 = "b9db9f97f0ab36639b4934e0f7a56172e306530b3826860855cb2f6c4bb3ec14"
 
@@ -74,6 +78,24 @@ def verify_osteoforge_language(root):
                      "Food localization key catalog integrity mismatch")
         food_keys.update(json.loads(declared)["keys"])
         expected.update(food_keys)
+    ranged_path = root / SANS_RANGED_LANGUAGE_KEYS
+    ranged_host = root / "addon/src/main/java/com/huntersandgates/monarch/input/MonarchInputHost.java"
+    # Removing the catalog cannot silently remove the operational host's labels.
+    has_ranged = ranged_path.exists() or ranged_path.is_symlink() or ranged_host.exists()
+    if has_ranged:
+        declared = art_bytes(root, SANS_RANGED_LANGUAGE_KEYS)
+        checked_hash(declared, SANS_RANGED_LANGUAGE_KEYS_SHA256,
+                     "Sans ranged localization key catalog integrity mismatch")
+        expected.update(json.loads(declared)["keys"])
+    authority_path = root / AUTHORITY_LANGUAGE_KEYS
+    authority_host = root / "addon/src/main/java/com/huntersandgates/equipment/AuthorityFragmentItem.java"
+    # Operational content cannot silently downgrade its closed localization contract.
+    has_authority = authority_path.exists() or authority_path.is_symlink() or authority_host.exists()
+    if has_authority:
+        declared = art_bytes(root, AUTHORITY_LANGUAGE_KEYS)
+        checked_hash(declared, AUTHORITY_LANGUAGE_KEYS_SHA256,
+                     "Authority localization key catalog integrity mismatch")
+        expected.update(json.loads(declared)["keys"])
     if len(data) > (65536 if has_phase6 else 4096 if has_food else 2048):
         raise ValueError("Oversized Osteoforge localization")
 
@@ -202,6 +224,10 @@ FOOD_PATHS.add(PREFIX + "assets/huntersgates/blockstates/coffee_crop.json")
 FOOD_PATHS.update(PREFIX + "assets/huntersgates/models/block/coffee_crop_age" + str(age) + ".json" for age in range(8))
 PROJECT_ORIGINALS[FOOD_SOURCE] = FOOD_PATHS
 NOTICES[FOOD_SOURCE] = "Food-Original.txt"
+MONARCH_SOURCE = "Hunters & Gates original Monarch resources"
+MONARCH_FRAGMENT_MODEL = PREFIX + "assets/huntersgates/models/item/authority_fragment.json"
+PROJECT_ORIGINALS[MONARCH_SOURCE] = {MONARCH_FRAGMENT_MODEL}
+NOTICES[MONARCH_SOURCE] = "Monarch-Original.txt"
 
 
 def original_asset_allowed(record, path):

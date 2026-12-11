@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "original_source": "af2f6ca6f898b97c5daee42a0d31050cc422ebbf",
+  "scope": "Original native component inventory, not the separate original pre-Job learning/native-job campaign journeys.",
+  "original_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedActorModeGameTests.java": {
+      "sha256": "744c547e56dcf111c49f016424dbad2988de7b4b3cf0477b391c46fbf4fcd6be",
+      "cases": [
+        "legacyworldcannotcreateactormigrationorpauseitsnativesanssession"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedControlWireGameTests.java": {
+      "sha256": "fdb335187d7a4d452588a0c8a1461a75e1651994ab33187d87be599578c364e4",
+      "cases": [
+        "nativecontrolwirepreservesexactnoncesequencegestureandmanualrevision"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedFamilyRetirementGameTests.java": {
+      "sha256": "964bee602c3b647c8c3e1ae3e0d8e26137039fd6d34afe39fdb87de2fff23a8e",
+      "cases": [
+        "originalvisualindexesretireonlythespecifiedownerandfamily",
+        "retiringsansinvalidatesarealpaidlegacysourcewithoutrefundorsessionreset"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedJobJournalGameTests.java": {
+      "sha256": "48a52bb14f9742b5c28091943396567f71ab5315206b5c135da08bf3550ee989",
+      "cases": [
+        "originaljobjournalpreservesfutureandmalformedrecordswithoutreplacement",
+        "originaljobjournalrejectsduplicateownersnonfinitereturnandimpossibleprogress",
+        "originaljobjournalroundtripdetachessavedrowswithoutgrantinganactor",
+        "originaljobnativesaveproofrequiresexactregularfileandrejectslinkedorchangeddata",
+        "originaljobjournalblocksqueuedwriteswhenoriginalcheckpointpathchanges"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedNativeAdmissionGameTests.java": {
+      "sha256": "d1a40eefb46fca91c5423d43657df26d28b9a7c014554d380e4c636588022d97",
+      "cases": [
+        "acallercannotuseprivaterangedgeometryasnativefunding"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedPaidEvidenceGameTests.java": {
+      "sha256": "e7ff14949201788091bc0ca0ca4f3592faefc943d7b8eed488515f0f44259530",
+      "cases": [
+        "paidevidencerequiresoneactualnativedamagesequence",
+        "reentrantdamagecannotbecometheouterpaidsourceoutcome"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedRecoveryObservationGameTests.java": {
+      "sha256": "f70e0e3549ff1383f1d35483b484bc22ae6b57b96268507538e0cadf607b52f4",
+      "cases": [
+        "onlytherealnativecallbackcanpublishrangedrecoveryobservations",
+        "recoverywarmupkeepsnativecashavailableandactualpaymentstalesoldquotes"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedReturnCustodyGameTests.java": {
+      "sha256": "3aaeb6fd05a8558788957328a6a72fec0bc2decdb3a5a320746015e0566bb92d",
+      "cases": [
+        "reallegacyreturnsnapshotisdetachedandrecoverykeepsoutsidehallposition",
+        "unknownforeignormistypednativereturnrecordsremainuntouchedbymigrationrecovery"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedRuntimeRetirementGameTests.java": {
+      "sha256": "d4278854bd39803f39a8dc5e4412f3b962ccff233f972c036018da9861db0976",
+      "cases": [
+        "familycontrolretirementpreservesanotheractualcaster",
+        "originalpaidstatusremovalvetostayspendingandretainsforeigncontribution"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RangedWeaponGameTests.java": {
+      "sha256": "f069d08c1dbc0f13b4f36d982ff704059c7990b79b96ae8b606522422176fbdc",
+      "cases": [
+        "nativebowandcrossbowshotsusepaidprojectilebonuses"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/ranged/RangedBlasterPlacementGameTests.java": {
+      "sha256": "2f6a4a7c6814c55322a25978f2713151d7eb7c0930d60fc9db6e4ff556b197c8",
+      "cases": [
+        "autocanfindclearwallwhileexplicitblockedwingremainsexact",
+        "nativemixedbatchusesonegridandcannotoverlapanearliertitan"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/ranged/RangedCombatObservationGameTests.java": {
+      "sha256": "a926ce7db48ae504771cd1237c4bd1d9544513f4b8dcde8bf992b349716937c0",
+      "cases": [
+        "actualsmalltargetsubsetpreservesfocusandsavesoriginalworkwithoutgrantingunseenbodies",
+        "observedhostilesexcluderealnativesecretaryciviliansandunprovokedneutrals",
+        "nativeuuidreplacementcannotbecomethetargetofanoldersnapshot"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/ranged/RangedCooldownMigrationGameTests.java": {
+      "sha256": "19f275b4626000aeb48ad3fd811ff5ae4cbff5509359177f75059c089198cc2b",
+      "cases": [
+        "nativealiasdeadlineextendscanonicaloncewithoutresourceoraliaschanges",
+        "shorterfulldurationaliaspreservesflagonlongercanonicaldeadline",
+        "malformednativealiasispreservedbeforeanycanonicalwrite",
+        "overflowingnativedeadlineisnotnarrowedorreset",
+        "creativemigrationneverqueriesorclearsoriginalnativeclocks",
+        "mergedaliasadmissionreadsthelongestnativeclockwithoutanywrite",
+        "malformedotheraliascannotlooklikeareadymergednativeclock"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/ranged/RangedCrowdedSpaceGameTests.java": {
+      "sha256": "5824286aac570435f84825c272fabb0e317151f1ed96156bd642a3841422099d",
+      "cases": [
+        "acrowdcannotturnanincompletespatialreadintoclearspace",
+        "asmallloadednativequerycanproveitsactualcompleteness"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/ranged/RangedLoadedBeamGameTests.java": {
+      "sha256": "0da7768a98bdfffa56ca899a0ca136d5b9d45c73ab1422ca7a611f0deb7b3d47",
+      "cases": [
+        "nativewidebeamstopsbeforeitsedgereachesstone",
+        "nativediagonalcornerdoesnotbecomeafalsetitanwall",
+        "nativepartialslabshapeisusedinsteadofitsfullblockbox"
+      ]
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/ranged/RangedMobilityRouteGameTests.java": {
+      "sha256": "b37736e779f498eeba75b8b48e3c9f86640dd56321b4af25c967e7dcfc508fa7",
+      "cases": [
+        "rangedmovementcannotskipaninterveningwallorgroundgap",
+        "rangedshortcutchecksoriginalboundaryandactuallandinghazards",
+        "nativeforecastfullfloorproofstillrejectsaninteriorgapandhazard",
+        "nativeforecastpartialfloorusesactualcollisionsupport"
+      ]
+    }
+  },
+  "required_cases": [
+    "acallercannotuseprivaterangedgeometryasnativefunding",
+    "acrowdcannotturnanincompletespatialreadintoclearspace",
+    "actualsmalltargetsubsetpreservesfocusandsavesoriginalworkwithoutgrantingunseenbodies",
+    "asmallloadednativequerycanproveitsactualcompleteness",
+    "autocanfindclearwallwhileexplicitblockedwingremainsexact",
+    "creativemigrationneverqueriesorclearsoriginalnativeclocks",
+    "familycontrolretirementpreservesanotheractualcaster",
+    "legacyworldcannotcreateactormigrationorpauseitsnativesanssession",
+    "malformednativealiasispreservedbeforeanycanonicalwrite",
+    "malformedotheraliascannotlooklikeareadymergednativeclock",
+    "mergedaliasadmissionreadsthelongestnativeclockwithoutanywrite",
+    "nativealiasdeadlineextendscanonicaloncewithoutresourceoraliaschanges",
+    "nativebowandcrossbowshotsusepaidprojectilebonuses",
+    "nativecontrolwirepreservesexactnoncesequencegestureandmanualrevision",
+    "nativediagonalcornerdoesnotbecomeafalsetitanwall",
+    "nativeforecastfullfloorproofstillrejectsaninteriorgapandhazard",
+    "nativeforecastpartialfloorusesactualcollisionsupport",
+    "nativemixedbatchusesonegridandcannotoverlapanearliertitan",
+    "nativepartialslabshapeisusedinsteadofitsfullblockbox",
+    "nativeuuidreplacementcannotbecomethetargetofanoldersnapshot",
+    "nativewidebeamstopsbeforeitsedgereachesstone",
+    "observedhostilesexcluderealnativesecretaryciviliansandunprovokedneutrals",
+    "onlytherealnativecallbackcanpublishrangedrecoveryobservations",
+    "originaljobjournalblocksqueuedwriteswhenoriginalcheckpointpathchanges",
+    "originaljobjournalpreservesfutureandmalformedrecordswithoutreplacement",
+    "originaljobjournalrejectsduplicateownersnonfinitereturnandimpossibleprogress",
+    "originaljobjournalroundtripdetachessavedrowswithoutgrantinganactor",
+    "originaljobnativesaveproofrequiresexactregularfileandrejectslinkedorchangeddata",
+    "originalpaidstatusremovalvetostayspendingandretainsforeigncontribution",
+    "originalvisualindexesretireonlythespecifiedownerandfamily",
+    "overflowingnativedeadlineisnotnarrowedorreset",
+    "paidevidencerequiresoneactualnativedamagesequence",
+    "rangedmovementcannotskipaninterveningwallorgroundgap",
+    "rangedshortcutchecksoriginalboundaryandactuallandinghazards",
+    "reallegacyreturnsnapshotisdetachedandrecoverykeepsoutsidehallposition",
+    "recoverywarmupkeepsnativecashavailableandactualpaymentstalesoldquotes",
+    "reentrantdamagecannotbecometheouterpaidsourceoutcome",
+    "retiringsansinvalidatesarealpaidlegacysourcewithoutrefundorsessionreset",
+    "shorterfulldurationaliaspreservesflagonlongercanonicaldeadline",
+    "unknownforeignormistypednativereturnrecordsremainuntouchedbymigrationrecovery"
+  ],
+  "additional_cases": []
+}

@@ -46,6 +46,12 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 /** Shared world operations with bounded lifetimes, native damage/target rules and explicit cleanup. */
 public final class PowerRuntime {
     private static final Map<LivingEntity,List<Active>> ACTIVE=new WeakHashMap<>();
+    // Original owned states awaiting native settlement; never active sources.
+    // Moving an existing state here creates no new effects or private resources.
+    private static final Map<LivingEntity,List<Active>> RETIRING=new IdentityHashMap<>();
+    private static final Map<LivingEntity,Long> RETIRE_RETRY=new IdentityHashMap<>();
+    private static final System.Logger RETIRE_LOG=System.getLogger(PowerRuntime.class.getName()+".retirement");
+
     public enum StatusRelease { NONE,RELEASED,PENDING }
     private static final int MAX_STATUSES=512,MAX_STATUSES_PER_ACTOR=32,STATUS_RETRY_TICKS=10,MAX_STATUS_RESTORE_ADDS=8;
     private static final class OwnedStatus {
@@ -639,6 +645,7 @@ public final class PowerRuntime {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         refreshStatuses(null);
+        retryRetiring(event.getServer());
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             LivingEntity actor=entry.getKey();var states=entry.getValue();long now=actor.level().getGameTime();
             for(var state:List.copyOf(states)){
@@ -747,6 +754,56 @@ public final class PowerRuntime {
         }
     }
     @SubscribeEvent public static void experience(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setDroppedExperience(0);}
+    /** Retire this owner's family through the original native cleanup. A
+     * removal veto stays PENDING; neither a tick nor a callback may convert it
+     * into migration readiness. Other owners/families and incoming effects
+     * keep their original source ownership. */
+    public static StatusRelease retireFamily(LivingEntity actor,PowerFamily family){
+        if(actor==null||family==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||PowerCombat.familyAdmissionOpen(actor,family))
+            throw new IllegalStateException("Runtime cleanup requires held family retirement");
+        boolean found=false;
+        var states=ACTIVE.get(actor);
+        if(states!=null)for(var state:List.copyOf(states))if(state.lease.family().equals(family)){
+            found=true;
+            var pending=RETIRING.computeIfAbsent(actor,key->new ArrayList<>());
+            if(!pending.contains(state))pending.add(state);
+            states.remove(state);
+        }
+        if(states!=null&&states.isEmpty())ACTIVE.remove(actor,states);
+        boolean pending=false;
+        RuntimeException failure=null;
+        for(var status:List.copyOf(STATUSES.getOrDefault(actor,List.of())))if(status.lease.family().equals(family)){
+            found=true;
+            try{if(!settleStatus(actor,status))pending=true;}
+            catch(RuntimeException ex){pending=true;if(failure==null)failure=new IllegalStateException("Original native status settlement remains pending");failure.addSuppressed(ex);}
+        }
+        try{if(!settleRetiring(actor,family))pending=true;}
+        catch(RuntimeException ex){pending=true;if(failure==null)failure=ex;else failure.addSuppressed(ex);}
+        if(failure!=null)throw failure;
+        return pending?StatusRelease.PENDING:found?StatusRelease.RELEASED:StatusRelease.NONE;
+    }
+    private static boolean settleRetiring(LivingEntity actor,PowerFamily family){
+        var states=RETIRING.get(actor);if(states==null)return true;
+        RuntimeException failure=null;boolean settled=true;
+        for(var state:List.copyOf(states))if(family==null||state.lease.family().equals(family))try{
+            if(cleanup(actor,state))states.remove(state);else settled=false;
+        }catch(RuntimeException ex){settled=false;if(failure==null)failure=new IllegalStateException("Original native runtime settlement remains pending");failure.addSuppressed(ex);}
+        if(states.isEmpty()){RETIRING.remove(actor,states);RETIRE_RETRY.remove(actor);}
+        if(failure!=null)throw failure;return settled;
+    }
+    private static void retryRetiring(MinecraftServer server){
+        long now=server.getTickCount();
+        for(var actor:List.copyOf(RETIRING.keySet()))if(actor.getServer()==server&&now>=RETIRE_RETRY.getOrDefault(actor,Long.MIN_VALUE)){
+            RETIRE_RETRY.put(actor,now+10);
+            try{settleRetiring(actor,null);}
+            catch(RuntimeException failure){
+                // Keep the actual source pending and visible instead of force
+                // removing a vetoed effect or pretending cleanup completed.
+                if(now%200<10)RETIRE_LOG.log(System.Logger.Level.WARNING,"Native family cleanup still pending for "+actor.getUUID(),failure);
+            }
+        }
+    }
     public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));retireStatuses(actor,null);PowerOperations.clear(actor);}
     public static void refreshClassSkills(ServerPlayer actor){
         if(actor==null||!actor.server.isSameThread())return;
@@ -774,19 +831,20 @@ public final class PowerRuntime {
                 &&(!MonarchTechniques.IRON_REBUKE.equals(state.lease.abilityId())||state.ironReserve>0)
                 &&(state.monarchField==null||state.monarchField.available());
     }
-    private static void cleanup(LivingEntity actor,Active state){
+    private static boolean cleanup(LivingEntity actor,Active state){
         if(state.protectiveIndexed){state.protectiveIndexed=false;protectiveSources=Math.max(0,protectiveSources-1);}
         if(state.frostState!=null)state.frostState.close();
         if(state.ironDefense!=null)state.ironDefense.close();
         PowerOperations.releaseControls(actor,state.lease);
-        retireStatuses(actor,state.lease);
+        boolean settled=retireStatuses(actor,state.lease)!=StatusRelease.PENDING;
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();
         state.summonIntelligence.clear();
         state.summons.forEach(Entity::discard);
         MonarchRetainers.release(actor,state.lease);
-        state.debuffs.forEach(PowerRuntime::cleanupDebuff);
+        for(var debuff:state.debuffs)if(!cleanupDebuff(debuff))settled=false;
+        return settled;
     }
 
     /** Vanilla merges into the existing object. Preserve other sources without retaining our hidden contribution. */
@@ -915,6 +973,11 @@ public final class PowerRuntime {
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))for(var state:List.copyOf(entry.getValue()))cleanup(entry.getKey(),state);
         ACTIVE.clear();
+        for(var actor:List.copyOf(RETIRING.keySet()))try{
+            if(!settleRetiring(actor,null))RETIRE_LOG.log(System.Logger.Level.WARNING,"Unsettled family cleanup at shutdown for "+actor.getUUID()+"; migration must remain pending");
+        }catch(RuntimeException failure){RETIRE_LOG.log(System.Logger.Level.WARNING,"Failed family cleanup at shutdown for "+actor.getUUID()+"; migration must remain pending",failure);}
+        // These transient sources cannot certify durable settlement at shutdown.
+        RETIRING.clear();RETIRE_RETRY.clear();
         protectiveSources=0;
         for(var actor:List.copyOf(STATUSES.keySet()))retireStatuses(actor,null);
         // A native veto cannot be force-removed or made durable by this transient owner.

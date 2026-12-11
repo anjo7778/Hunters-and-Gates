@@ -97,6 +97,10 @@ public final class JudgmentHall {
         if (!com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement("judgment")
                 && !com.huntersandgates.monarch.MonarchNativeAccess.identity(p).filter("judgment"::equals).isPresent())
             return "The Trial of Judgment is reserved for a later release. Your existing trial records are preserved.";
+        // Keep the original authenticated first-Job bridge until the ranged replacement
+        // can admit native class candidates. Old higher trials cannot certify the redesign.
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)&&trial!=Trial.JOB_CHANGE)
+            return "The redesigned higher Judgment trials are not yet available.";
         if(trial!=Trial.JOB_CHANGE&&trial!=Trial.TRANSCENDENCE)return SansQualification.lockReason(p,trial);
         if(!eligible(p)||p.isPassenger()||!p.level().dimension().equals(Level.OVERWORLD))return "Enter from supported Overworld ground as a survival hunter with a native class.";
         String reason=SansQualification.lockReason(p,trial);if(!practice&&!reason.isEmpty())return reason;
@@ -146,7 +150,7 @@ public final class JudgmentHall {
         if(recover&&s.owner.isAlive())JudgmentReturnStore.recover(s.owner);
         com.huntersandgates.power.PowerProfiles.ensureAwakening(s.owner);
     }
-    public static boolean isTrialEntity(Entity entity){return entity!=null&&hall(entity.level())&&entity.getPersistentData().contains(TAG);}
+    public static boolean isTrialEntity(Entity entity){return com.huntersandgates.families.sans.ranged.RangedJobTrial.isTrialEntity(entity)||entity!=null&&hall(entity.level())&&entity.getPersistentData().contains(TAG);}
     private static Vec3 position(Cell c){return new Vec3(c.x()+.5,c.y(),c.z()+.5);}
     static void build(ServerLevel level,int room){
         if(!hall(level))throw new IllegalArgumentException("Judgment geometry is restricted to its own dimension");

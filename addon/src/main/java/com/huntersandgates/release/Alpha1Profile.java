@@ -32,6 +32,7 @@ public final class Alpha1Profile {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.ConfigValue<Object> PROFILE;
     private static volatile String activeProfile;
+    private static volatile boolean newMonarchsWorld;
     static {
         var builder = new ModConfigSpec.Builder();
         PROFILE = builder.comment("Explicit release profile: legacy, alpha1-awakening-v1 or alpha2-age-of-monarchs-v1.",
@@ -47,6 +48,9 @@ public final class Alpha1Profile {
     /** Exact Alpha 1 identity; Alpha 1 evidence must not accept an Alpha 2 run. */
     public static boolean enabled() { return Alpha1Policy.AWAKENING.equals(selected()); }
     public static boolean monarchsDevelopment() { return Alpha1Policy.MONARCHS.equals(selected()); }
+    /** Frozen only after a genuinely new Alpha 2 world passes release preflight.
+     * Missing policy data in an existing save never permits numerical adoption. */
+    public static boolean newMonarchsWorld() { return monarchsDevelopment() && newMonarchsWorld; }
     public static boolean reducedRuntime() { return Alpha1Policy.reducedRuntime(selected()); }
     public static boolean scopedAcquisitions() { return Alpha1Policy.scopedAcquisitions(selected()); }
     public static String displayName() { return Alpha1Policy.displayName(selected()); }
@@ -93,6 +97,8 @@ public final class Alpha1Profile {
         }
         // Freeze after every refusal check. Config reloads cannot change a running
         // world's services, advancement admission or teleport restrictions.
+        newMonarchsWorld = Alpha1Policy.MONARCHS.equals(configured) && saved == null
+                && !server.getWorldData().overworldData().isInitialized() && !olderData;
         activeProfile = configured;
     }
 
@@ -113,7 +119,10 @@ public final class Alpha1Profile {
             throw new IllegalStateException("Saved release profile differs from the frozen preflight profile.");
         }
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { activeProfile = null; }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
+        newMonarchsWorld = false;
+        activeProfile = null;
+    }
 
     static final class Marker extends SavedData {
         private final String profile;

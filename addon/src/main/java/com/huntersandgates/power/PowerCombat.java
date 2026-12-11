@@ -73,6 +73,79 @@ public final class PowerCombat {
     }
 
     public static UUID castSession(LivingEntity player) { return state(player).session; }
+    /** Family-only source lifetime, kept within the existing transient owner.
+     * It carries no native payment, learning, Authority or migration readiness. */
+    public static UUID familyCastSession(LivingEntity actor,PowerFamily family){
+        if(actor==null||family==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())
+            throw new IllegalStateException("Family source lifetime requires its owning server thread");
+        var current=state(actor);
+        return current.familyRetirements.containsKey(family)?null:current.familySessions.computeIfAbsent(family,key->UUID.randomUUID());
+    }
+    public static boolean familyAdmissionOpen(LivingEntity actor,PowerFamily family){
+        if(actor==null||family==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        var current=STATES.get(actor);return current==null||!current.familyRetirements.containsKey(family);
+    }
+    public static boolean isCurrentFamilySession(LivingEntity actor,PowerFamily family,UUID identity){
+        if(identity==null||!familyAdmissionOpen(actor,family))return false;
+        var current=STATES.get(actor);return current!=null&&identity.equals(current.familySessions.get(family));
+    }
+    /** Original actor/family lifetime retirement. Keep this scope open while
+     * actual custody is pending; closing merely permits a fresh native request.
+     * Neither close nor a fresh UUID revives an old source or certifies cutover.
+     * Staged only: the migration owner still must clean original controllers,
+     * recover equipment and enforce its persisted actor-readiness gate. */
+    public static final class FamilyRetirement implements AutoCloseable {
+        private final State original;
+        private final java.lang.ref.WeakReference<LivingEntity> originalActor;
+        private final PowerFamily family;
+        private final MinecraftServer server;
+        private FamilyRetirement(State original,LivingEntity actor,PowerFamily family,MinecraftServer server){
+            this.original=original;this.originalActor=new java.lang.ref.WeakReference<>(actor);this.family=family;this.server=server;
+        }
+        @Override public void close(){
+            if(!server.isSameThread())throw new IllegalStateException("Family source retirement closes on its owning server thread");
+            original.familyRetirements.remove(family,this);
+            var actor=originalActor.get();var current=actor==null?null:STATES.get(actor);
+            if(current!=null)current.familyRetirements.remove(family,this);
+        }
+    }
+    public static java.util.Optional<FamilyRetirement> retireFamilySession(LivingEntity actor,PowerFamily family){
+        if(actor==null||family==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())
+            throw new IllegalStateException("Family source retirement requires its owning server thread");
+        var current=STATES.computeIfAbsent(actor,State::new);
+        if(current.familyRetirements.containsKey(family))return java.util.Optional.empty();
+        var retirement=new FamilyRetirement(current,actor,family,level.getServer());
+        current.familyRetirements.put(family,retirement);current.familySessions.remove(family);
+        return java.util.Optional.of(retirement);
+    }
+    /** Discard only this physical owner's indexed family sources, including
+     * pending native entities. The original remove methods release their own
+     * defenses, controls and funding. No global session, other-family index,
+     * resource, cooldown or saved progression is cleared. Keep retirement held
+     * until all other custody owners have completed too. */
+    public static int retireTrackedFamily(LivingEntity actor,PowerFamily family){
+        if(actor==null||family==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||familyAdmissionOpen(actor,family))
+            throw new IllegalStateException("Tracked family cleanup requires its held retirement on the owning thread");
+        var current=STATES.get(actor);if(current==null)return 0;
+        var candidates=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Entity,Boolean>());
+        for(var e:List.copyOf(current.constructs))if(e.ownedBy(actor)&&family.id().equals(e.family()))candidates.add(e);
+        for(var e:List.copyOf(current.effects))if(e.ownedBy(actor)&&family.id().equals(e.family()))candidates.add(e);
+        for(var e:List.copyOf(current.formations))if(e.ownedBy(actor)&&family.id().equals(e.family()))candidates.add(e);
+        for(var e:List.copyOf(current.fields))if(e.ownedBy(actor)&&family.id().equals(e.family()))candidates.add(e);
+        for(var e:List.copyOf(current.armaments))if(e.ownedBy(actor)&&family.id().equals(e.family()))candidates.add(e);
+        for(var e:List.copyOf(current.decoys)){
+            var definition=operationAbility(e.sourceAbility());
+            if(e.ownerId().equals(actor.getUUID())&&definition!=null&&family.id().equals(definition.family()))candidates.add(e);
+        }
+        RuntimeException failure=null;int retired=0;
+        for(var e:candidates)if(!e.isRemoved())try{e.discard();if(!e.isRemoved())throw new IllegalStateException("Native source refused retirement");retired++;}
+            catch(RuntimeException ex){if(failure==null)failure=new IllegalStateException("Some original family sources remain pending");failure.addSuppressed(ex);}
+        current.constructs.removeIf(Entity::isRemoved);current.effects.removeIf(Entity::isRemoved);
+        current.formations.removeIf(Entity::isRemoved);current.fields.removeIf(Entity::isRemoved);
+        current.armaments.removeIf(Entity::isRemoved);current.decoys.removeIf(Entity::isRemoved);
+        if(failure!=null)throw failure;return retired;
+    }
     public static void trackConstruct(LivingEntity owner,com.huntersandgates.entity.PowerConstructEntity construct){state(owner).constructs.add(construct);trackSharedConstruct(construct);}
     public static void trackEffect(LivingEntity owner,com.huntersandgates.entity.PowerEffectEntity effect){state(owner).effects.add(effect);}
     public static void trackFormation(LivingEntity owner,com.huntersandgates.entity.PowerFormationEntity formation){state(owner).formations.add(formation);trackSharedConstruct(formation);}
@@ -103,7 +176,8 @@ public final class PowerCombat {
         int frost=(int)SHARED_CONSTRUCTS.stream().filter(e->!e.isRemoved()
                 &&e instanceof com.huntersandgates.entity.FrostConstructEntity body&&body.ownedBy(owner)).count();
         return constructs.size()+formations.size()+fields.size()+armaments.size()+decoys.size()
-                +com.huntersandgates.platform.extensions.FamilyConstructs.count(owner)+frost;
+                +com.huntersandgates.platform.extensions.FamilyConstructs.count(owner)+frost
+                +(int)SHARED_CONSTRUCTS.stream().filter(e->!e.isRemoved()&&e instanceof com.huntersandgates.families.sans.ranged.RangedPrisonCore core&&core.ownedBy(owner)).count();
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
@@ -113,7 +187,7 @@ public final class PowerCombat {
     }
 
     public static boolean eligible(LivingEntity player, PowerFamily family) {
-        if(family==null||EntityDepartureCleanup.pending(player))return false;
+        if(family==null||EntityDepartureCleanup.pending(player)||!familyAdmissionOpen(player,family))return false;
         State current = STATES.get(player);
         if(current != null && current.retiring)return false;
         if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
@@ -131,7 +205,8 @@ public final class PowerCombat {
         if (EntityDepartureCleanup.pending(actor)) return false;
         if (!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, abilityId)) return false;
         var permitted = operationAbility(abilityId);
-        if (permitted == null || !com.huntersandgates.classes.HunterClassAccess.permits(actor, permitted.id())) return false;
+        if (permitted == null || !com.huntersandgates.classes.HunterClassAccess.permits(actor, permitted.id())
+                || !familyAdmissionOpen(actor, PowerFamily.fromId(permitted.family()).orElse(null))) return false;
         if (!(actor instanceof HunterEntity hunter)) return actor instanceof ServerPlayer player
                 && eligible(player, PowerFamily.fromId(permitted.family()).orElse(null))
                 && com.huntersandgates.platform.PowerEvolution.canUse(player, permitted);
@@ -150,7 +225,7 @@ public final class PowerCombat {
     public static boolean canUseAbilityAtDeath(LivingEntity actor,String abilityId,PowerFamily family){
         if(EntityDepartureCleanup.pending(actor)||!com.huntersandgates.classes.HunterClassAccess.permits(actor,abilityId))return false;
         if(com.huntersandgates.tournament.TournamentSuppression.limited(actor))return false;
-        if(actor==null||family==null||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
+        if(actor==null||family==null||!familyAdmissionOpen(actor,family)||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread())return false;
         var ability=abilityId==null?null:PowerCatalog.get().abilities().get(abilityId);
         if(actor instanceof HunterEntity hunter){
@@ -399,6 +474,15 @@ public final class PowerCombat {
                         ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, source)).getType() == HitResult.Type.MISS;
     }
 
+    /** Shared read-only native collision view for bounded wide-beam queries.
+     * Shape-neighbor reads retain the original loaded-only barrier policy.
+     * No chunk requests, world writes, action lease or effects are exposed. */
+    public static CollisionGetter loadedTerrainView(ServerLevel level) {
+        if(level==null||!level.getServer().isSameThread())
+            throw new IllegalStateException("Native terrain reads require the owning server thread");
+        return new LoadedTerrain(level);
+    }
+
     /** Whole-volume availability check for a temporary construct or destination. */
     public static boolean isLoadedAndUnobstructed(ServerLevel level, Entity context, AABB box) {
         LoadedTerrain terrain = new LoadedTerrain(level);
@@ -482,6 +566,13 @@ public final class PowerCombat {
         com.huntersandgates.platform.PowerRuntime.clear(actor);
         if(actor instanceof ServerPlayer player)clearMantle(player);
         State state=STATES.remove(actor);
+        // Native/global cleanup invalidates its session but must not reopen a
+        // migration pause during source-removal callbacks on this same body.
+        // Preserve only the held handles, never the old session or effects.
+        if(state!=null&&!state.familyRetirements.isEmpty()){
+            var replacement=new State(actor);replacement.familyRetirements.putAll(state.familyRetirements);
+            STATES.put(actor,replacement);
+        }
         if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);List.copyOf(state.fields).forEach(Entity::discard);List.copyOf(state.armaments).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
     }
 
@@ -676,6 +767,8 @@ public final class PowerCombat {
 
     private static final class State {
         final UUID session = UUID.randomUUID();
+        final java.util.Map<PowerFamily,UUID> familySessions=new java.util.HashMap<>();
+        final java.util.Map<PowerFamily,FamilyRetirement> familyRetirements=new java.util.HashMap<>();
         final java.util.Set<com.huntersandgates.entity.PowerConstructEntity> constructs=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerEffectEntity> effects=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerFormationEntity> formations=java.util.Collections.newSetFromMap(new WeakHashMap<>());

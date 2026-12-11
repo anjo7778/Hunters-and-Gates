@@ -1,6 +1,7 @@
 package com.huntersandgates.progression;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.citylife.TrainingService;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.power.PowerCombat;
@@ -23,7 +24,7 @@ public final class PowerMasteryEvents {
         long lastUseful,lastDefense=-10000;final Map<String,Sequence> sequences=new HashMap<>();
         Encounter(ServerLevel level,long tick){this.level=level;lastUseful=tick;}
     }
-    private record Wound(double remaining,long until,UUID aggressor){}
+    private record Wound(double remaining,long until,UUID aggressor,boolean training){}
     private static final Map<LivingEntity,Encounter> ENCOUNTERS=new WeakHashMap<>();
     private static final Map<LivingEntity,Wound> WOUNDS=new WeakHashMap<>();
     private PowerMasteryEvents(){}
@@ -37,7 +38,10 @@ public final class PowerMasteryEvents {
         if(temporary(victim)||temporary(attacker))return;
         if(NativeHunterAccess.isValidTarget(victim,attacker)){
             long now=clock(victim);var previous=WOUNDS.get(victim);
-            WOUNDS.put(victim,new Wound(Math.min(victim.getMaxHealth(),event.getNewDamage()+(previous!=null&&previous.until()>now?previous.remaining():0)),now+300,attacker.getUUID()));
+            boolean practice=training(victim,attacker);
+            // A simulation injury cannot become a real-wound certificate after leaving training.
+            double retained=previous!=null&&previous.until()>now&&previous.training()==practice?previous.remaining():0;
+            WOUNDS.put(victim,new Wound(Math.min(victim.getMaxHealth(),event.getNewDamage()+retained),now+300,attacker.getUUID(),practice));
         }
         if(event.getSource().getDirectEntity()==attacker&&NativeHunterAccess.isValidTarget(attacker,victim)
                 &&(event.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)||event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK))){
@@ -102,8 +106,8 @@ public final class PowerMasteryEvents {
         var wound=WOUNDS.get(patient);long now=clock(actor);
         if(wound==null||wound.until()<now||wound.remaining()<=0||!PowerCombat.hasLoadedLineOfSight(actor,patient))return;
         double restored=Math.min(actual,wound.remaining());
-        WOUNDS.put(patient,new Wound(wound.remaining()-restored,wound.until(),wound.aggressor()));
-        outcome(actor,patient,source,Kind.HEAL,restored,false);
+        WOUNDS.put(patient,new Wound(wound.remaining()-restored,wound.until(),wound.aggressor(),wound.training()));
+        outcome(actor,patient,source,Kind.HEAL,restored,false,Set.of(),wound.training());
     }
     public static void defended(LivingEntity actor,LivingEntity attacker,PowerEngine.StepLease lease,Kind kind,double prevented){
         if(lease==null)return;
@@ -118,7 +122,7 @@ public final class PowerMasteryEvents {
     public static void repaired(LivingEntity actor,String source,int restored){
         if(restored<=0||!(actor.level() instanceof ServerLevel))return;
         var wound=WOUNDS.get(actor);if(wound==null||wound.until()<clock(actor))return;
-        outcome(actor,actor,source,Kind.REPAIR,restored,false);
+        outcome(actor,actor,source,Kind.REPAIR,restored,false,Set.of(),wound.training());
     }
     /** A source-owned allied repair uses that patient's recent actual hostile wound, not an unrelated caster injury. */
     public static void repaired(LivingEntity actor,LivingEntity patient,PowerEngine.StepLease lease,int restored){
@@ -126,7 +130,7 @@ public final class PowerMasteryEvents {
                 ||!(actor.level() instanceof ServerLevel)||temporary(patient)||!PowerTargets.ally(actor,patient)
                 ||!PowerCombat.hasLoadedLineOfSight(actor,patient))return;
         var wound=WOUNDS.get(patient);if(wound==null||wound.until()<clock(actor)||wound.remaining()<=0)return;
-        outcome(actor,patient,lease.abilityId(),Kind.REPAIR,restored,false);
+        outcome(actor,patient,lease.abilityId(),Kind.REPAIR,restored,false,Set.of(),wound.training());
     }
     /** Family-scoped source validation precedes this observation; normal anti-farming and encounter ownership remain shared. */
     public static void nativeWeapon(net.minecraft.server.level.ServerPlayer actor,LivingEntity target,Kind kind,double magnitude,Tactic form){
@@ -142,6 +146,9 @@ public final class PowerMasteryEvents {
         outcome(actor,target,source,kind,magnitude,hostile,Set.of());
     }
     private static void outcome(LivingEntity actor,LivingEntity target,String source,Kind kind,double magnitude,boolean hostile,Set<Tactic> validatedTactics){
+        outcome(actor,target,source,kind,magnitude,hostile,validatedTactics,false);
+    }
+    private static void outcome(LivingEntity actor,LivingEntity target,String source,Kind kind,double magnitude,boolean hostile,Set<Tactic> validatedTactics,boolean inheritedTraining){
         if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||source==null||temporary(target))return;
         var ability=PowerCombat.operationAbility(source);if(ability==null||!PowerProgression.owns(actor,ability.family()))return;
         // Borrowing is credited to the owned Copy/Theft technique, never to an unacquired donor family.
@@ -157,7 +164,8 @@ public final class PowerMasteryEvents {
         if(ability.steps().stream().anyMatch(s->s.integer("node_count",0)>0))tactics.add(Tactic.FORMATION);
         var previous=encounter.sequences.put(ability.family(),new Sequence(ability.id(),now));
         if(previous!=null&&!previous.ability().equals(ability.id())&&now>=previous.tick()&&now-previous.tick()<=80)tactics.add(Tactic.COMBINATION);
-        var evidence=new MasteryEvidence(UUID.randomUUID(),encounter.id,target.getUUID(),ability.id(),kind,now,Math.min(1_000_000,magnitude),hostile,false,false,tactics);
+        boolean practice=inheritedTraining||training(actor,target);
+        var evidence=new MasteryEvidence(UUID.randomUUID(),encounter.id,target.getUUID(),ability.id(),kind,now,Math.min(1_000_000,magnitude),hostile,false,practice,tactics);
         var challenges=PowerMasteryCatalog.challenges(ability.family());
         // Optional Sans branch certifications use the same real, filtered outcomes
         // and durable progression owner, and cannot advance ordinary Master.
@@ -179,6 +187,12 @@ public final class PowerMasteryEvents {
         return previous;
     }
     private static long clock(LivingEntity actor){return actor.getServer().overworld().getGameTime();}
+    private static boolean training(LivingEntity actor,LivingEntity target){
+        return actor.getPersistentData().getBoolean(TrainingService.SIMULATION)
+                ||target.getPersistentData().getBoolean(TrainingService.SIMULATION)
+                ||net.neoforged.fml.ModList.get().isLoaded("hunter_society")
+                    &&(TrainingService.active(actor)||TrainingService.active(target));
+    }
     private static boolean temporary(LivingEntity target){
         return target instanceof com.huntersandgates.entity.PowerDecoyEntity||target.getPersistentData().contains("huntersgates_summoner")||target.getPersistentData().getBoolean("huntersgates_mastery_farm");
     }

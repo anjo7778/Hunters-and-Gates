@@ -23,7 +23,11 @@ remaining natural-play, human-control, full-client-restart or Windows gates.
 
 The opt-in profile is `alpha2-age-of-monarchs-v1`. The candidate addon version is
 `0.8.0-alpha.1`; this is an unpublished build identity, not a published pack pin.
-The default Gradle version and existing Alpha 1 preparer remain `0.7.0-alpha.1`.
+The retained Alpha 1 Hunter-experience revision uses `0.7.1-alpha.1` separately.
+The current integration is tracked in
+[Alpha 2 integration status](ALPHA2_INTEGRATION_STATUS.md). Its branch merges the
+Alpha 1 revision without changing the Alpha 2 dependency pins or development
+candidate identity.
 
 | Boundary | First-increment behavior |
 | --- | --- |
@@ -77,6 +81,17 @@ Do not install that standalone JAR in this candidate. Reuse suitable design or
 implementation only after adapting it to native progression and ownership.
 
 ## Integration order and invariants
+
+**Design update, 2026-12-11:** the approved
+[consolidated ranged specification](SANS_RANGED_REDESIGN_SPEC.md), from
+`af2f6ca6f898b97c5daee42a0d31050cc422ebbf`, supersedes the older Sans grouping and
+trial order below where they conflict. The four major trials are Job Change,
+The Last Judgment (initial/Partial Authority), Beyond the Sovereign (after earned
+Complete Authority achievements), and earned God qualification. The older
+Colossus/melee requirements and a separate attunement fifth trial must not become
+new redesigned requirements. Shared progression, current native class ownership
+and honest native qualification remain prerequisites. Read the integration
+status before using the historical source review below as an implementation plan.
 
 1. Qualify the explicit Alpha 2 profile, isolated candidate and genuine save/reopen
    foundation. Retain all original Alpha 1 regressions after shared-source changes.

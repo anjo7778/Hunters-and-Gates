@@ -58,6 +58,26 @@ final class NativeFixtureReadiness {
         }).thenFail(() -> new GameTestAssertException("Native fixture sequence backstop exceeded: " + name));
     }
 
+    /** Read-only preparation for a fixture that immediately ends a server run.
+     * Vanilla's completed-save-future/live-generation-claim unload loop cannot
+     * finish while its own main executor is trapped draining that same callback.
+     * Await original claims; never release them, replace futures, or run callbacks. */
+    static boolean generationQuiet(ServerLevel level) {
+        return pendingGeneration(level)==0;
+    }
+    private static int pendingGeneration(ServerLevel level) {
+        if(!level.getServer().isSameThread())throw new IllegalStateException("Native readiness requires the server thread");
+        var holders=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<net.minecraft.server.level.ChunkHolder,Boolean>());
+        var map=level.getChunkSource().chunkMap;
+        try {
+            for(String name:java.util.List.of("updatingChunkMap","pendingUnloads")){
+                var field=net.minecraft.server.level.ChunkMap.class.getDeclaredField(name);field.setAccessible(true);
+                for(Object value:((java.util.Map<?,?>)field.get(map)).values())holders.add((net.minecraft.server.level.ChunkHolder)value);
+            }
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native generation readiness changed",failure);}
+        return (int)holders.stream().filter(holder->!holder.isReadyForSaving()).count();
+    }
+
     static boolean ready(ServerLevel level, Collection<Long> chunks, int y) {
         return chunks.stream().allMatch(k -> level.areEntitiesLoaded(k)
                 && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(k) * 16 + 8, y, ChunkPos.getZ(k) * 16 + 8)));
@@ -68,6 +88,7 @@ final class NativeFixtureReadiness {
         long ticking = chunks.stream().filter(k -> level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(k) * 16 + 8, y, ChunkPos.getZ(k) * 16 + 8))).count();
         long distance = chunks.stream().filter(k -> level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(k)).count();
         return "chunks=" + chunks.size() + "/io=" + io + "/ticking=" + ticking + "/distance=" + distance
+                + "/generation_pending=" + pendingGeneration(level)
                 + "/wall_ms=" + (System.nanoTime() - started) / 1_000_000 + "/game_tick=" + level.getGameTime();
     }
 }

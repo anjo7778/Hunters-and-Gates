@@ -373,8 +373,8 @@ public final class SansRemoteCueClientProbe {
         Map<String,Object> details(String phase,boolean tracked){
             var volley=currentVolley;
             var result=new LinkedHashMap<String,Object>();result.put("phase",phase);result.put("source",ID);result.put("source_uuid",sourceUuid.toString());
-            result.put("native_job_fixture",nativeJob.evidence());
-            result.put("native_paid_deployment",deploymentPaid);result.put("native_paid_volley",volley==null?0:volley.paid().cost());result.put("qualification_fixture",qualification);
+            result.put("fixture",Map.of("native_job_fixture",nativeJob.evidence(),"qualification_fixture",qualification));
+            result.put("native_paid_deployment",deploymentPaid);result.put("native_paid_volley",volley==null?0:volley.paid().cost());
             result.put("real_client_observer",true);result.put("second_survival_server_player",true);result.put("allied_observer_hostile_husk_target",true);
             result.put("native_source_expected_present",tracked);result.put("source_owner_stationary",true);result.put("production_draws",FamilyRenderAudit.snapshot().getOrDefault(ID,Set.of()));
             result.put("native_view",nativeView);

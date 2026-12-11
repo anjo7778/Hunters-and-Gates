@@ -86,6 +86,7 @@ class FamilyResearchTests(unittest.TestCase):
             "assets:huntersgates/gui/civic_panorama.png",
             "assets:huntersgates/gui/civic_theme.png",
             "assets:huntersgates/lang/en_us.json",
+            "assets:huntersgates/models/item/authority_fragment.json",
             "assets:huntersgates/modern/ambulance.json",
             "assets:huntersgates/modern/city_bus.json",
             "assets:huntersgates/modern/city_car.json",

@@ -115,6 +115,19 @@ public final class FamilyExecution {
         target.setDeltaMovement(Vec3.ZERO);target.hurtMarked=true;
     }
     /** Intent is rechecked at the delayed movement boundary, not inferred from an old offensive slot. */
+    /** Exact original paid private evasion only. Native collision movement,
+     * followed by original connection synchronization; no velocity reset,
+     * noclip, damage cancellation or invulnerability is installed. */
+    public boolean rangedEvasionStep(Vec3 destination){
+        if(step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.EVASION||!paidSource()||!movementReady()
+                ||!(actor instanceof net.minecraft.server.level.ServerPlayer player)||destination==null||!Double.isFinite(destination.lengthSqr()))return false;
+        var delta=destination.subtract(actor.position());
+        if(delta.lengthSqr()<.0025||delta.lengthSqr()>64||Math.abs(delta.y)>.001)return false;
+        var origin=actor.position();actor.move(net.minecraft.world.entity.MoverType.SELF,delta);
+        if(actor.position().distanceToSqr(origin)<.0025)return false;
+        player.connection.teleport(actor.getX(),actor.getY(),actor.getZ(),actor.getYRot(),actor.getXRot());actor.hurtMarked=true;
+        return actor.position().distanceToSqr(destination)<.0001;
+    }
     public boolean teleport(Vec3 destination){
         return valid()&&!(actor instanceof net.minecraft.server.level.ServerPlayer player
                     &&com.huntersandgates.integration.ParCoolTraversalBridge.isActionLocked(player))
@@ -154,11 +167,48 @@ public final class FamilyExecution {
         }
         finally{spending=false;}
     }
+    /** An opaque receipt for an exact continuing Gaster native debit. It is
+     * never a new root invocation, a refundable balance or saved authority. */
+    public static final class GasterDebit {
+        private final FamilyExecution source;private final java.util.UUID event=java.util.UUID.randomUUID();
+        private final int tick,amount;private final double before,after;private final Exposure exposure;private boolean exposureClaimed;
+        private GasterDebit(FamilyExecution source,int amount,double before,double after,double damage){
+            this.source=source;this.amount=amount;this.before=before;this.after=after;tick=source.level().getServer().getTickCount();
+            exposure=damage>0?new Exposure(source,damage,this):null;
+        }
+        public java.util.UUID event(){return event;}public int nativeTick(){return tick;}public int paidMana(){return amount;}
+        public double beforeMana(){return before;}public double afterMana(){return after;}
+        public boolean damaging(){return exposure!=null;}
+        public Exposure claimExposure(LeasedFamilyController actual){
+            if(actual!=source.controller||exposureClaimed||!source.paidSource())return null;
+            exposureClaimed=true;return exposure;
+        }
+    }
+    /** Only the exact original paid final Gaster controller can privately
+     * prepare this one-use current-tick workload. No caller amount is accepted. */
+    public GasterDebit spendGaster(com.huntersandgates.families.sans.ranged.RangedGasterController.Continuation request){
+        if(request==null||spending||step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.GASTER
+                ||!(controller instanceof com.huntersandgates.families.sans.ranged.RangedGasterController)
+                ||!level().getServer().isSameThread()||!paidSource()||net.solocraft.api.HunterMana.isFree(actor))return null;
+        var terms=request.consume(this,controller);if(terms==null)return null;
+        double before=net.solocraft.api.HunterMana.current(actor);int amount=terms.nativeMana();
+        if(amount<1||!Double.isFinite(before)||before-amount<terms.protectedMana()
+                ||before-(before-amount)!=amount||!net.solocraft.api.HunterMana.canAfford(actor,amount))return null;
+        // Consumed request/cadence precedes all original native callbacks.
+        spending=true;
+        try{
+            if(!net.solocraft.api.HunterMana.spend(actor,amount))return null;
+            double after=net.solocraft.api.HunterMana.current(actor);
+            if(!paidSource()||!request.afterNativeDebitCurrent(this,controller)||!Double.isFinite(after)||before-after!=amount||after<terms.protectedMana())return null;
+            return new GasterDebit(this,amount,before,after,terms.nativeDamage());
+        }finally{spending=false;}
+    }
     /** An indivisible source-owned allocation. It stores exposure accounting, never a refundable resource balance. */
     public static final class Exposure {
-        private final FamilyExecution source;private final double nativeBudget;
+        private final FamilyExecution source;private final double nativeBudget;private final GasterDebit continuingDebit;
         private final java.util.Map<java.util.UUID,Double> allocated=new java.util.HashMap<>();
-        private Exposure(FamilyExecution source,double amount){this.source=source;nativeBudget=amount;}
+        private Exposure(FamilyExecution source,double amount){this(source,amount,null);}
+        private Exposure(FamilyExecution source,double amount,GasterDebit debit){this.source=source;nativeBudget=amount;continuingDebit=debit;}
         public double nativeBudget(){return nativeBudget;}
     }
     public Exposure claimExposure(String channel){
@@ -188,8 +238,47 @@ public final class FamilyExecution {
         if(multiple==null||!valid()||controller==null||funding==null||funding.committedPlayerMana(controller)<=0)return null;
         if(channel.equals("entry")){if(entryExposureClaimed)return null;entryExposureClaimed=true;}
         else if(!exposureCredits.remove(channel))return null;
-        double nativeBudget=PowerEngine.damage(actor,step().number("damage",0))*multiple*profileMultiplier;
+        double selected=funding.rangedNativeBudget(controller);
+        double nativeBudget=funding.rangedSource(controller)?selected:PowerEngine.damage(actor,step().number("damage",0))*multiple*profileMultiplier;
         return Double.isFinite(nativeBudget)&&nativeBudget>0?new Exposure(this,nativeBudget):null;
+    }
+    /** Opaque observation issued only by this original paid native hit path.
+     * No public constructor or caller-supplied paid/outcome flag exists. It is
+     * not an effect lease, Karma grant, trial witness or permission to replay.
+     * Entry payment is context only, not proof of a new upkeep payment. */
+    public static final class PaidDamage {
+        private final FamilyExecution source;
+        private final LivingEntity actor,target;
+        private final java.util.UUID event=java.util.UUID.randomUUID(),session,invocation,controller;
+        private final ServerLevel world;
+        private final int tick,entryMana;
+        private final GasterDebit continuingDebit;
+        private final double actual;
+        private PaidDamage(FamilyExecution source,LivingEntity target,double actual,Exposure exposure){
+            continuingDebit=exposure.continuingDebit;
+            this.source=source;actor=source.actor;this.target=target;world=source.level();
+            session=PowerCombat.castSession(actor);invocation=source.lease.nativeCastIdentity();
+            controller=source.controller.getUUID();entryMana=source.funding.committedPlayerMana(source.controller);
+            tick=world.getServer().getTickCount();this.actual=actual;
+        }
+        public java.util.UUID event(){return event;}
+        public java.util.UUID nativeInvocation(){return invocation;}
+        public java.util.UUID controller(){return controller;}
+        public LivingEntity actor(){return actor;}
+        /** Original physical body, including an actual newly defeated target.
+         * A replacement with the same UUID must never inherit its observation. */
+        public LivingEntity originalTarget(){return target;}
+        public String abilityId(){return source.abilityId();}
+        public int entryManaPaid(){return entryMana;}
+        public java.util.Optional<GasterDebit> continuingDebit(){return java.util.Optional.ofNullable(continuingDebit);}
+        public double actualHealthAndAbsorptionLost(){return actual;}
+        public int nativeServerTick(){return tick;}
+        public boolean current(){return actor.level()==world&&world.getServer().isSameThread()
+                &&world.getServer().getTickCount()==tick&&PowerCombat.isCurrentSession(actor,session)
+                &&source.paidSource()&&entryMana>0&&invocation!=null;}
+        boolean matches(FamilyExecution expected,LivingEntity body,int observedTick){
+            return source==expected&&target==body&&tick==observedTick&&current();
+        }
     }
     /** Aggregate same-frame intersecting nodes before calling: one native hit preserves the common exposure cadence. */
     public boolean hitExposure(Exposure exposure,LivingEntity target,double fraction){
@@ -198,13 +287,28 @@ public final class FamilyExecution {
                 ||!(entry.handler().extendedRange()&&family().equals("sans")
                     ?com.huntersandgates.families.sans.SansBlasterProfiles.observed(actor,target,limits().range()):PowerCombat.hasLoadedLineOfSight(actor,target))
                 ||!FormationCombatBudget.mayHit(actor,target.getUUID())||!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(actor,target))return false;
-        if(exposure.allocated.size()>=16&&!exposure.allocated.containsKey(target.getUUID()))return false;
+        boolean ranged=funding!=null&&controller!=null&&funding.rangedSource(controller);
+        if(exposure.allocated.size()>=(ranged?128:16)&&!exposure.allocated.containsKey(target.getUUID()))return false;
         double previous=exposure.allocated.getOrDefault(target.getUUID(),0.0),share=Math.min(fraction,1-previous);
         if(share<=.000001)return false;
         // Consume an attempted exposure before native callbacks; invulnerability or a block cannot bank extra later damage.
         exposure.allocated.put(target.getUUID(),previous+share);
-        if(!PowerTargets.hit(actor,target,(float)(exposure.nativeBudget*share),step(),lease))return false;
-        FormationCombatBudget.hit(actor,target.getUUID());return true;
+        try(var observation=FamilyDamageObservations.capture(this,target)){
+            double amount=exposure.nativeBudget*share;
+            if(!Double.isFinite(amount)||amount<=0||!lease.permits(actor,step()))return false;
+            boolean hit=ranged?paidSource()&&com.huntersandgates.integration.NativeHunterAccess.hurt(actor,target,(float)Math.min(Float.MAX_VALUE,amount))
+                    :PowerTargets.hit(actor,target,(float)amount,step(),lease);
+            if(!hit)return false;
+            FormationCombatBudget.hit(actor,target.getUUID());
+            if(observation!=null&&paidSource()){
+                double actual=observation.confirmedDamage();
+                if(actual>0){
+                    var paid=new PaidDamage(this,target,actual,exposure);FamilyDamageObservations.complete(observation,paid);
+                    if(ranged&&paid.current())com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,step(),lease,(float)Math.min(Float.MAX_VALUE,actual),true);
+                }
+            }
+        }
+        return true;
     }
     /** Exact actual-damage return from one bounded paid channel; pulses cannot each add full INT scaling. */
     public double hitAndRefund(LivingEntity target,double baseShare,double sourceDamageBudget){

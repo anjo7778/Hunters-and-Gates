@@ -104,6 +104,7 @@ public final class PowerSettingsClient {
     @SubscribeEvent
     public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event) {
         PowerPolicyNetwork.setClientReceiver(null);
+        com.huntersandgates.progression.SharedProgressionWorldPolicy.clearClient();
         // Do not clear the creation handoff: Minecraft.doWorldLoad disconnects
         // its old client before starting the newly confirmed integrated server.
     }

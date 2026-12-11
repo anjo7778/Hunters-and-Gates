@@ -15,6 +15,9 @@ import java.util.function.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.BackupConfirmScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -46,6 +49,8 @@ public final class SansRangedClientProof {
     private long stepStarted;
     private int ticks,frames,holdStarted;
     private boolean finished,inTick;
+    private boolean opening;
+    private final Set<Object> confirmedScreens=Collections.newSetFromMap(new IdentityHashMap<>());
     private String capture;
     private RangedBlasterFrame.Phase capturePhase;
     private int captureAfter;
@@ -104,6 +109,21 @@ public final class SansRangedClientProof {
                 nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity());
     }
     private void menu(){require(mc.getConnection()!=null,"Actual client connection required");mc.getConnection().sendCommand("huntersans menu");}
+    private void open(){opening=true;mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Normal verified-copy world open failed")));}
+    private boolean worldConfirmation(){
+        if(!opening||mc.screen==null||input==null||confirmedScreens.contains(mc.screen))return false;
+        String key=null;
+        if(mc.screen instanceof BackupConfirmScreen)key="selectWorld.backupJoinSkipButton";
+        else if(mc.screen instanceof ConfirmScreen&&(mc.screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
+                ||mc.screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title"))))key="gui.yes";
+        if(key==null)return false;
+        require(confirmedScreens.size()<8,"Verified-copy confirmation count exceeded its bound");
+        var label=Component.translatable(key).getString();
+        var button=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(b->b.active&&b.visible&&b.getMessage().getString().equals(label)).findFirst().orElseThrow();
+        evidence.put("verified_copy_confirmation_"+confirmedScreens.size(),Map.of("screen",mc.screen.getClass().getName(),"title",mc.screen.getTitle().getString(),"actual_button",label,"client_tick",ticks));
+        confirmedScreens.add(mc.screen);input.click(button.getX()+button.getWidth()/2.0,button.getY()+button.getHeight()/2.0);return true;
+    }
     private void screen(){
         require(mc.screen instanceof RangedSettingsScreen,"Production Sans settings screen required");
         require(mc.getWindow().getWidth()==1280&&mc.getWindow().getHeight()==720&&mc.getWindow().getGuiScale()==2
@@ -128,9 +148,9 @@ public final class SansRangedClientProof {
     }
     private void schedule(){
         waitFor("normal title screen",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
-        action("open original copied world",()->{input=new SansNativeClientInput(mc);input.focus();mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Normal world open failed")));});
+        action("open original copied world",()->{input=new SansNativeClientInput(mc);input.focus();open();});
         waitFor("actual client original owner and received READY",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&preferences()!=null);
-        action("record first actual input nonce",()->{firstNonce=state().session();beforeSettings=preferences();evidence.put("first_nonce",firstNonce.toString());});
+        action("record first actual input nonce",()->{opening=false;firstNonce=state().session();beforeSettings=preferences();evidence.put("first_nonce",firstNonce.toString());});
         server("wait for original natural mana recovery and idle sources",p->{before=sample(p);return before.mana()==before.maximum()&&before.sources()==0;});
         action("request production settings by normal client command",this::menu);
         waitFor("production settings visible",()->mc.screen instanceof RangedSettingsScreen);
@@ -178,8 +198,9 @@ public final class SansRangedClientProof {
             require(receipts.size()==1,"One physical gesture must have exactly one actual original native root receipt");subscription.close();evidence.put("receipts",List.copyOf(receipts));return true;});
         action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual integrated server stopped",()->mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
-        action("reopen same original copied world",()->mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Normal reopen failed"))));
+        action("reopen same original copied world",this::open);
         waitFor("new actual client body receives new READY nonce",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&!state().session().equals(firstNonce)&&preferences()!=null);
+        action("finish normal verified-copy reopen",()->opening=false);
         server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
             require(reopened.quantity()==1&&reopened.revision()==after.revision()&&reopened.body()!=after.body()&&reopened.owner().equals(owner)
                     &&reopened.level()==after.level()&&reopened.job()==after.job()&&reopened.points()==after.points()&&reopened.learned().equals(after.learned()),"New original native body must retain settings and progression custody");evidence.put("reopened",reopened);return true;});
@@ -191,6 +212,7 @@ public final class SansRangedClientProof {
         if(finished||inTick)return;inTick=true;
         try{
             ticks++;require(System.nanoTime()-started<300_000_000_000L,"Sans client exceeded original five-minute fixture bound");
+            if(worldConfirmation())return;
             if(current==null){current=steps.poll();if(current==null)return;stepStarted=System.nanoTime();report("running",null);}
             require(System.nanoTime()-stepStarted<90_000_000_000L,"Sans client step exceeded ninety seconds: "+current.name());
             if(current.action().getAsBoolean()){checks.add(current.name());current=null;}
@@ -223,6 +245,18 @@ public final class SansRangedClientProof {
         }catch(Exception error){throw new IllegalStateException("Cannot preserve original Sans rendered evidence",error);}
     }
     private void fail(Throwable failure){
-        if(finished)return;try{report("failed",failure);}finally{finished=true;try{if(input!=null)input.close();}finally{mc.stop();}}
+        if(finished)return;
+        try{
+            var state=new LinkedHashMap<String,Object>();
+            state.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());state.put("title",mc.screen==null?"":mc.screen.getTitle().getString());
+            state.put("buttons",mc.screen==null?List.of():mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                    .map(b->Map.of("label",b.getMessage().getString(),"active",b.active,"visible",b.visible,"x",b.getX(),"y",b.getY())).toList());
+            state.put("actual_client_owner",mc.player==null?"none":mc.player.getUUID().toString());state.put("actual_integrated_server_present",mc.getSingleplayerServer()!=null);
+            evidence.put("failure_native_ui",state);
+            try(var bitmap=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+                var file=output.resolve("failure-native-frame.png");if(!Files.exists(file)){bitmap.writeToFile(file);evidence.put("failure_frame_sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));}
+            }catch(Exception diagnostic){evidence.put("failure_frame_error",diagnostic.toString());}
+            report("failed",failure);
+        }finally{finished=true;try{if(input!=null)input.close();}finally{mc.stop();}}
     }
 }

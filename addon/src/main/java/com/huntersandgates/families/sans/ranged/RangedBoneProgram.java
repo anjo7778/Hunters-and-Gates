@@ -101,7 +101,7 @@ public final class RangedBoneProgram {
                     aim=origin.add(0,kind.length,0);velocity=new Vec3(0,.25,0);fire=kind.charge+(group%8)*3;
                 }
                 case WAVE->{
-                    int row=i/24,column=i%24;origin=ownerFeet.add(forward.scale(2)).add(right.scale((column-Math.min(23,kinds.size()-1)*.5)*.75)).add(0,.2+(row%3)*1.2,0);
+                    int row=i/24,column=i%24;origin=ownerFeet.add(forward.scale(2)).add(right.scale((column-Math.min(23,kinds.size()-1)*.5)*.75)).add(0,Math.max(.2,kind.radius+.02)+(row%3)*1.2,0);
                     aim=origin.add(forward.scale(kind.length));velocity=forward.scale(.45);fire=kind.charge+(row/3)*5;
                 }
                 case PRISON->{

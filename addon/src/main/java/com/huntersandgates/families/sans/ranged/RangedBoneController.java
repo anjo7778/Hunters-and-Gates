@@ -68,6 +68,11 @@ public final class RangedBoneController extends LeasedFamilyController implement
             var core=cores.get(bone.originalTarget());
             if(ended.get(bone.id())||core!=null&&core.isRemoved()){visible.remove(bone.id());continue;}
             if(age<bone.fireTick()){
+                // A real block can change after native entry. Never draw an
+                // unpaid replacement or keep a charging rod inside new solid
+                // terrain. The already committed cost is not refunded.
+                var space=RangedLoadedBeamTrace.clip(e.actor(),bone.origin(),bone.tipAt(age),bone.kind().radius*2).trace().orElse(null);
+                if(space==null||space.obstructed()){ended.set(bone.id());visible.remove(bone.id());continue;}
                 visible.put(bone.id(),new RangedBoneFrame.Node(bone.id(),bone.kind(),bone.color(),bone.origin(),bone.tipAt(age),true));continue;
             }
             if(age>bone.lastTick()){ended.set(bone.id());visible.remove(bone.id());continue;}

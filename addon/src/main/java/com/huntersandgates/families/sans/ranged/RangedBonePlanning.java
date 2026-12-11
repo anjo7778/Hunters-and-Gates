@@ -34,6 +34,7 @@ public final class RangedBonePlanning {
                     &&program.bones().stream().allMatch(b->originalTarget(b.originalTarget()).isPresent());
         }
         public boolean beforePayment(ServerPlayer p,RangedPreferences live){return choices.equals(live)&&resource.current(p,live)&&currentObservation(p);}
+        public boolean currentActivation(ServerPlayer p){return currentObservation(p)&&geometry(p,program)==Denial.NONE;}
         public Optional<net.minecraft.world.entity.LivingEntity> originalTarget(UUID id){
             var body=bodies.get(id);return body!=null&&body.level()==owner.level()&&body.isAlive()&&!body.isRemoved()&&owner.serverLevel().getEntity(id)==body?Optional.of(body):Optional.empty();
         }
@@ -122,12 +123,17 @@ public final class RangedBonePlanning {
         var geometry=geometry(owner,program);if(geometry!=Denial.NONE)return deny(geometry);
         var result=new Prepared(owner,choices,observed,resource,program);return result.beforePayment(owner,choices)?new Result(Denial.NONE,Optional.of(result)):deny(Denial.STALE);
     }
-    /** Same loaded native origin check for every proposal. No native payment,
+    /** Same complete loaded native rod check for every proposal. No payment,
      * body mutation, source, new target observation or work-budget reset. */
+    private record SpawnSpace(Vec3 from,Vec3 to,double width){}
     private static Denial geometry(ServerPlayer owner,RangedBoneProgram.Program program){
-        var checked=new HashSet<Vec3>();
-        for(var bone:program.bones())if(checked.add(bone.origin())){
-            var ray=RangedLoadedBeamTrace.clip(owner,bone.origin(),bone.origin().add(0,.01,0),bone.kind().radius*2);
+        var checked=new HashSet<SpawnSpace>();
+        for(var bone:program.bones()){
+            var space=new SpawnSpace(bone.origin(),bone.tipAt(0),bone.kind().radius*2);
+            // Repeated emitters can aim in DIFFERENT directions. Matching
+            // origins alone cannot prove another whole rod fits.
+            if(!checked.add(space))continue;
+            var ray=RangedLoadedBeamTrace.clip(owner,space.from(),space.to(),space.width());
             if(ray.trace().isEmpty())return switch(ray.denial()){
                 case WORK_BUDGET,CELL_BOUND,SHAPE_BOUND,NESTED_TRACE->Denial.WORK_BUDGET;
                 default->Denial.BAD_CONTEXT;

@@ -17,6 +17,58 @@ import net.solocraft.api.hunter.HunterClassRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class RangedBonePlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void repeatedBoneOriginCannotBorrowClearanceFromAnotherAim(GameTestHelper h){
+        for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
+        try(var f=TestHunters.unawakened(h)){
+            h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
+            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setNoGravity(true);f.player.setYRot(0);f.player.setXRot(0);
+            h.getLevel().addNewPlayer(f.player);
+            var first=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));var second=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(18,2,20));
+            try{
+                var one=new RangedBoneProgram.Target(first.getUUID(),first.position(),first.getEyePosition(),Vec3.ZERO);
+                var two=new RangedBoneProgram.Target(second.getUUID(),second.position(),second.getEyePosition(),Vec3.ZERO);
+                var assigned=new java.util.ArrayList<RangedBoneProgram.Target>();assigned.addAll(java.util.Collections.nCopies(8,one));assigned.addAll(java.util.Collections.nCopies(8,two));
+                var program=RangedBoneProgram.layout(f.player.position(),f.player.getEyePosition(),f.player.getLookAngle(),RangedPreferences.BonePattern.BARRAGE,
+                        java.util.Collections.nCopies(16,RangedBoneProgram.Kind.STANDARD),java.util.Collections.nCopies(16,RangedBoneProgram.Color.WHITE),assigned,100,40);
+                var original=RangedBoneProgram.layout(f.player.position(),f.player.getEyePosition(),f.player.getLookAngle(),RangedPreferences.BonePattern.BARRAGE,
+                        java.util.Collections.nCopies(8,RangedBoneProgram.Kind.STANDARD),java.util.Collections.nCopies(8,RangedBoneProgram.Color.WHITE),java.util.Collections.nCopies(8,one),100,40);
+                h.assertTrue(program.bones().get(0).origin().equals(program.bones().get(8).origin())
+                        &&!program.bones().get(0).tipAt(0).equals(program.bones().get(8).tipAt(0)),"Actual repeated emitter origin has two different authored rod directions");
+                h.getLevel().setBlockAndUpdate(BlockPos.containing(program.bones().get(8).tipAt(0)),Blocks.STONE.defaultBlockState());double mana=f.state().MP;
+                h.assertTrue(RangedNativeProbe.boneGeometry(f.player,original).equals("NONE"),"First complete native row is clear beside the actual stone");
+                h.assertTrue(RangedNativeProbe.boneGeometry(f.player,program).equals("TERRAIN")&&f.state().MP==mana,
+                        "Later different aim at the same origin must receive its OWN native full-width trace, without effects/payment");
+            }finally{first.discard();second.discard();}
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void clearBoneOriginCannotAdmitARodThroughActualNativeStone(GameTestHelper h){
+        for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
+        try(var f=TestHunters.unawakened(h)){
+            h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
+            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setNoGravity(true);f.player.setYRot(0);f.player.setXRot(0);
+            h.getLevel().addNewPlayer(f.player);
+            var body=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));
+            try{
+                var target=new RangedBoneProgram.Target(body.getUUID(),body.position(),body.getEyePosition(),Vec3.ZERO);
+                var program=RangedBoneProgram.layout(f.player.position(),f.player.getEyePosition(),f.player.getLookAngle(),RangedPreferences.BonePattern.BARRAGE,
+                        List.of(RangedBoneProgram.Kind.STANDARD),List.of(RangedBoneProgram.Color.WHITE),List.of(target),100,40);
+                var bone=program.bones().getFirst();var wall=BlockPos.containing(bone.tipAt(0));double mana=f.state().MP;
+                h.getLevel().setBlockAndUpdate(wall,Blocks.STONE.defaultBlockState());
+                var origin=RangedLoadedBeamTrace.clip(f.player,bone.origin(),bone.origin().add(0,.01,0),bone.kind().radius*2).trace().orElseThrow();
+                h.assertTrue(!origin.obstructed(),"Old origin-only check is actually clear while the complete rod enters stone");
+                h.assertTrue(RangedNativeProbe.boneGeometry(f.player,program).equals("TERRAIN"),"Native preparation must reject the complete actual rod, including its tip and width");
+                h.getLevel().setBlockAndUpdate(wall,Blocks.AIR.defaultBlockState());
+                h.assertTrue(RangedNativeProbe.boneGeometry(f.player,program).equals("NONE")&&f.state().MP==mana,
+                        "Fresh full native rod check can prove the now-clear shape without native debit/refill or source");
+            }finally{body.discard();}
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void blockedBarrageAndClearEruptionRemainDifferentLoadedProposals(GameTestHelper h){
         for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
         try(var f=TestHunters.unawakened(h)){

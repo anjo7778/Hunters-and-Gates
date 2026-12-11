@@ -65,6 +65,13 @@ final class RangedBoneProgramTest {
             assertEquals(count,p.weightedPoints());assertEquals(40,p.nativeEntryPrice());
         }
     }
+    @Test void heavyAndColossalWaveRadiiCannotStartInsideTheirOwnSupportingFloor(){
+        for(var kind:RangedBoneProgram.Kind.values()){
+            var wave=program(RangedPreferences.BonePattern.WAVE,3,kind);
+            assertTrue(wave.bones().stream().allMatch(b->b.origin().y-b.kind().radius>1));
+            assertEquals(3*kind.points,wave.weightedPoints());assertEquals(3,wave.bones().size());
+        }
+    }
     private RangedBoneProgram.Program program(RangedPreferences.BonePattern pattern,int count,RangedBoneProgram.Kind kind){
         var target=new RangedBoneProgram.Target(UUID.fromString("cd026b8d-ad8a-4a04-92ec-aedc3b066842"),new Vec3(0,1,12),new Vec3(0,2.6,12),Vec3.ZERO);
         return RangedBoneProgram.layout(new Vec3(0,1,0),new Vec3(0,2.6,0),new Vec3(0,0,1),pattern,

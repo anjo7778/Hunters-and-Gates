@@ -282,9 +282,10 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
         resources={'level':10,'points':7,'job':0,'mp':800,'maximum':1100}
         self.rows['seed']['native_seed_skill_canonicalization']={'original_owner':'JobSkillManager.syncJobSkills',
                 'before_format':'.'+serialized,'after_format':serialized,'before_skills':skills.copy(),'after_skills':skills.copy(),
-                'before_resources':resources.copy(),'after_resources':resources.copy()}
+                'before_resources':resources.copy(),'after_resources':resources.copy(),
+                'post_join_format':'.'+serialized,'saved_format':'.'+serialized,'post_join_skills':skills.copy()}
         for index,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
-            row['learned']=serialized
+            row['learned']='.'+serialized
             enemy=str(__import__('uuid').UUID(int=900+index));log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-melee-'+stage).encode());process['log_sha256']=gate.digest(log)
             row.update(qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
                        melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
@@ -307,6 +308,8 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_seed_formatting_cannot_add_or_remove_a_native_skill(self):self.rows['seed']['native_seed_skill_canonicalization']['after_skills'].append('unearned');self.rejected()
     def test_seed_formatting_cannot_change_native_resources(self):self.rows['seed']['native_seed_skill_canonicalization']['after_resources']['points']=8;self.rejected()
     def test_seed_formatting_cannot_change_more_than_the_original_sentinel(self):self.rows['seed']['native_seed_skill_canonicalization']['before_format']='foreign';self.rejected()
+    def test_seed_native_login_cannot_change_exact_skill_bytes(self):self.rows['seed']['native_seed_skill_canonicalization']['post_join_format']='foreign';self.rejected()
+    def test_seed_saved_bytes_cannot_borrow_an_earlier_serializer_snapshot(self):self.rows['seed']['native_seed_skill_canonicalization']['saved_format']=self.rows['seed']['native_seed_skill_canonicalization']['after_format'];self.rejected()
     def test_old_arrow_scene_cannot_replace_actual_melee(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
     def test_future_clock_outside_the_observed_window_cannot_qualify(self):self.rows['adopted']['melee_original_attack_clock']=20;self.rejected()
     def test_observation_without_real_native_debit_cannot_qualify(self):self.rows['adopted']['melee_paid_native_debit']=0;self.rejected()

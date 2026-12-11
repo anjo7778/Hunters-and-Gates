@@ -207,14 +207,16 @@ def verify_melee_results(output,host):
             expected={'Bone Barrage','Hunter Shortcut','Gaster Blaster','Hunter Emergency Shortcut','Hunter Soul Grip'}
             resources=canonical['after_resources']
             require(canonical['original_owner']=='JobSkillManager.syncJobSkills'
-                    and canonical['before_format']=='.'+canonical['after_format'] and canonical['after_format']==row['learned']
+                    and canonical['before_format']=='.'+canonical['after_format']
+                    and canonical['post_join_format']==canonical['saved_format']==row['learned']==canonical['before_format']
                     and canonical['before_skills']==canonical['after_skills'] and len(canonical['after_skills'])==5
+                    and canonical['post_join_skills']==canonical['after_skills']
                     and set(canonical['after_skills'])==expected
-                    and canonical['after_skills']==[name for name in row['learned'].split(',') if name]
+                    and canonical['after_skills']==[name for name in row['learned'][1:].split(',') if name]
                     and canonical['before_resources']==resources and set(resources)=={'level','points','job','mp','maximum'}
                     and all(type(value) in (int,float) and math.isfinite(value) for value in resources.values())
                     and resources['level']==10 and resources['points']==7 and resources['job']==0 and 0<=resources['mp']<=resources['maximum'] and resources['maximum']>0,
-                    'Fresh native melee seed must use its original alias owner to settle only the formatting sentinel; exact later skill bytes and resource/skill custody remain mandatory')
+                    'Fresh native melee seed must prove the original serializer and actual native login/save bytes; exact later skill bytes and resource/skill custody remain mandatory')
             continue
         require(row['initial_ready_tick']>0 and re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Actual original saved actor custody/archive required')
         historical=row['archive_sha256'];enemy=row['melee_original_enemy'];require(str(uuid.UUID(enemy))==enemy and enemy not in enemies,'Original distinct live native enemy required in each process');enemies.add(enemy)

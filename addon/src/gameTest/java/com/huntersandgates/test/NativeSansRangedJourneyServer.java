@@ -1014,6 +1014,7 @@ public final class NativeSansRangedJourneyServer {
         final List<NativeCastCommits.Receipt> shortcutReceipts=new ArrayList<>();boolean shortcutReplaySent,shortcutObservedBeforeMove;
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
+        Map<String,Object> seedSkillSerialization;
         Scenario(MinecraftServer server)throws Exception{
             this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             run=System.getProperty("huntersgates.sansRangedJourneyRun","");source=System.getProperty("huntersgates.sansRangedJourneySource","");stage=System.getProperty("huntersgates.sansRangedJourneyStage","");
@@ -1101,16 +1102,17 @@ public final class NativeSansRangedJourneyServer {
                     if(meleeRequested){
                         // Both original native APIs own valid serializations:
                         // HunterSkills writes a leading '.', native job-skill
-                        // synchronization removes it every40ticks. Settle the FRESH seed
-                        // through that original owner before its snapshot,
-                        // rather than weakening later exact-byte custody.
+                        // synchronization removes it every40ticks. Observe
+                        // this FRESH seed's original serializer separately
+                        // from the subsequent native login/save snapshots.
                         var skillsBefore=List.copyOf(HunterSkills.learned(p));var formatBefore=s.Plist;
                         var resourcesBefore=Map.of("level",s.Level,"points",s.SkillPoints,"job",s.JOB,"mp",s.MP,"maximum",HunterMana.maximum(p));
                         net.solocraft.util.JobSkillManager.syncJobSkills(p);
                         var skillsAfter=List.copyOf(HunterSkills.learned(p));
                         var resourcesAfter=Map.of("level",s.Level,"points",s.SkillPoints,"job",s.JOB,"mp",s.MP,"maximum",HunterMana.maximum(p));
-                        report.put("native_seed_skill_canonicalization",Map.of("original_owner","JobSkillManager.syncJobSkills","before_format",formatBefore,"after_format",s.Plist,
+                        seedSkillSerialization=new LinkedHashMap<>(Map.of("original_owner","JobSkillManager.syncJobSkills","before_format",formatBefore,"after_format",s.Plist,
                                 "before_skills",skillsBefore,"after_skills",skillsAfter,"before_resources",resourcesBefore,"after_resources",resourcesAfter));
+                        report.put("native_seed_skill_canonicalization",seedSkillSerialization);
                         check(skillsBefore.equals(skillsAfter)&&resourcesBefore.equals(resourcesAfter)&&formatBefore.equals("."+s.Plist),
                                 "Original native seed job-skill serializer may remove ONLY its formatting sentinel, with no skill or resource grant");
                     }
@@ -1121,6 +1123,7 @@ public final class NativeSansRangedJourneyServer {
                 custody();player.join();if(!jobRequested&&!meleeRequested)player.p.setNoGravity(true);
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
+                    if(meleeRequested){seedSkillSerialization.put("post_join_format",learned);seedSkillSerialization.put("post_join_skills",List.copyOf(HunterSkills.learned(player.p)));}
                     if(learningRequested){report.put("learning_before",learned);report.put("learning_after",state(player.p).Plist);report.put("learning_seed_uses_original_owner_only",true);}
                     check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");return;
                 }
@@ -1757,6 +1760,7 @@ public final class NativeSansRangedJourneyServer {
                     &&!Boolean.getBoolean("huntersgates.sansGasterLifecycle")&&!Boolean.getBoolean("huntersgates.sansGravityJourney"))manualSettings();
             check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
+            if(stage.equals("seed")&&meleeRequested)seedSkillSerialization.put("saved_format",state(player.p).Plist);
             custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
             report.put("status","passed");report.put("learned",learned);report.put("finished_tick",server.overworld().getGameTime());
             Files.writeString(directory.resolve(stage+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");finished=true;server.halt(false);

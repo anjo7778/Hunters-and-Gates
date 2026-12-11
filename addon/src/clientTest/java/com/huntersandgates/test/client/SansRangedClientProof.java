@@ -111,14 +111,16 @@ public final class SansRangedClientProof {
     }
     private void menu(){require(mc.getConnection()!=null,"Actual client connection required");mc.getConnection().sendCommand("huntersans menu");}
     private void open(){opening=true;mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Normal verified-copy world open failed")));}
-    private boolean slsWelcome(){
-        if(mc.screen==null||input==null||mc.player==null||!mc.player.getUUID().equals(owner)
-                ||!mc.screen.getClass().getName().equals("com.nexs.sls.client.SLSTutorialWelcomeScreen")||confirmedScreens.contains(mc.screen))return false;
+    private boolean nativeWelcome(){
+        if(mc.screen==null||input==null||mc.player==null||!mc.player.getUUID().equals(owner)||confirmedScreens.contains(mc.screen))return false;
+        String type=mc.screen.getClass().getName();
+        boolean sls=type.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");
+        if(!sls&&!type.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen"))return false;
         require(confirmedScreens.size()<8,"Verified-copy welcome count exceeded its bound");
-        // Exact original pinned SLS mouseClicked layout, also observed in the
-        // retained real failure frame. Select LATER, whose native action is
-        // postponeForSession(); never disable prompts or rewrite SLS config.
-        int panel=Math.min(590,mc.screen.width-36),height=Math.min(318,mc.screen.height-36);
+        // Exact original pinned SLS/Society mouseClicked layouts, both also
+        // observed in retained real failure frames. Their LATER buttons call
+        // postponeForSession(); no prompt/config setter or menu-guard bypass.
+        int panel=Math.min(sls?590:560,mc.screen.width-36),height=Math.min(sls?318:300,mc.screen.height-36);
         int left=(mc.screen.width-panel)/2,top=(mc.screen.height-height)/2,button=(panel-44-16)/3;
         require(button>=60&&height>=200,"Original native welcome must fit this actual framebuffer");
         double x=left+14+button+8+button/2.0,y=top+height-42+13;
@@ -238,7 +240,7 @@ public final class SansRangedClientProof {
         if(finished||inTick)return;inTick=true;
         try{
             ticks++;require(System.nanoTime()-started<300_000_000_000L,"Sans client exceeded original five-minute fixture bound");
-            if(slsWelcome()||worldConfirmation())return;
+            if(nativeWelcome()||worldConfirmation())return;
             if(current==null){current=steps.poll();if(current==null)return;stepStarted=System.nanoTime();report("running",null);}
             require(System.nanoTime()-stepStarted<90_000_000_000L,"Sans client step exceeded ninety seconds: "+current.name());
             if(current.action().getAsBoolean()){checks.add(current.name());current=null;}

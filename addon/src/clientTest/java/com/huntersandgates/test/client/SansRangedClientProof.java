@@ -233,6 +233,10 @@ public final class SansRangedClientProof {
         });
         waitFor("actual server revision acknowledged",()->preferences()!=null&&preferences().revision()==beforeSettings.revision()+1&&preferences().gaster().quantity()==1);
         server("settings edit cannot grant resource/source or progression",p->{after=sample(p);
+            // Preserve the exact assertion-time native snapshot even when
+            // custody fails. A later ordinary world save can differ from the
+            // value which actually caused rejection and cannot replace it.
+            evidence.put("settings_custody_actual_before",before);evidence.put("settings_custody_actual_after",after);
             require(after.mana()==before.mana()&&after.maximum()==before.maximum()&&after.sources()==before.sources()
                     &&after.level()==before.level()&&after.job()==before.job()&&after.points()==before.points()&&after.learned().equals(before.learned())
                     &&after.revision()==before.revision()+1&&after.quantity()==1,"Original settings acknowledgement changed gameplay custody");evidence.put("after_settings",after);return true;});

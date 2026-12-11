@@ -189,7 +189,7 @@ public final class NativeSansRangedJourneyServer {
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();NativeCastCommits.Subscription watch;
         final Vec3 startingPosition;final float startingHealth;final double startingMana;final int enemyStarted;
         int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming;long sequence=20000;
-        Vec3 paidOrigin;int actualClock=-1,recovery;float negativeHealth;double negativeMana;
+        Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;
         com.huntersandgates.progression.FamilyProgress ordinaryBefore;float ordinaryTargetHealth;double ordinaryMana;int ordinaryPaid;
         final List<Map<String,Object>> nativeSamples=new ArrayList<>();
         MeleeJourney(Scenario s){
@@ -202,7 +202,7 @@ public final class NativeSansRangedJourneyServer {
             enemy=new net.minecraft.world.entity.monster.Husk(EntityType.HUSK,p.serverLevel());enemy.setPos(p.position().add(0,0,4));enemy.setTarget(p);
             check(p.serverLevel().addFreshEntity(enemy),"Actual original vanilla melee opponent joins the native world");enemyStarted=enemy.tickCount;
             s.target=enemy;s.report.put("melee_original_native_samples",nativeSamples);
-            startingPosition=p.position();startingHealth=p.getHealth();startingMana=HunterMana.current(p);
+            startingPosition=p.position();lastVoluntaryPosition=startingPosition;startingHealth=p.getHealth();startingMana=HunterMana.current(p);
             watch=NativeCastCommits.observe(p,200,receipt->{
                 check(RangedLegacyRoutes.route(receipt.ability().id()).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,"Only the original learned paid native evasion may fund a melee escape");
                 receipts.add(receipt);paidAt=s.server.getTickCount();paidOrigin=p.position();
@@ -220,7 +220,7 @@ public final class NativeSansRangedJourneyServer {
                     }
                 }
                 recovery=AbilityCooldowns.remainingTicks(p,"huntersgates",receipt.ability().id());
-                check(actualClock>=0&&actualClock<=4&&enemy.getTarget()==p&&p.position().equals(startingPosition),"Actual running original melee goal/clock and unmoved original body must precede payment");
+                check(actualClock>=0&&actualClock<=4&&enemy.getTarget()==p&&p.position().equals(lastVoluntaryPosition),"Actual running original melee goal/clock and actual last ordinary input position must precede paid correction");
                 check(startingMana-HunterMana.current(p)==receipt.paidAmount(),"Actual native melee evasion debit must precede movement");
             }).orElseThrow();s.report.put("melee_original_enemy",enemy.getUUID().toString());
         }
@@ -229,6 +229,19 @@ public final class NativeSansRangedJourneyServer {
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,8,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,8,gesture,saved.revision(),RangedManualFields.AUTOMATIC_DODGE.wireId(),value?1:0)));
             check(RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge()==value,"Native settings-only lease must save the actual defense toggle");
+        }
+        void approachOrdinarily(){
+            var p=s.player.p;if(!p.onGround()||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;
+            var toward=enemy.position().subtract(p.position()).multiply(1,0,1);
+            if(toward.lengthSqr()<=1.6*1.6)return;
+            var delta=toward.normalize().scale(Math.min(.18,Math.sqrt(toward.lengthSqr())-1.6));
+            var destination=p.position().add(delta);var floor=BlockPos.containing(destination).below();
+            if(!p.serverLevel().hasChunkAt(floor)||!p.serverLevel().getBlockState(floor).isFaceSturdy(p.serverLevel(),floor,net.minecraft.core.Direction.UP)
+                    ||!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox().expandTowards(delta)))return;
+            var aim=enemy.getEyePosition().subtract(p.getEyePosition());
+            float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z)),pitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
+            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(destination.x,destination.y,destination.z,yaw,pitch,p.onGround()));
+            lastVoluntaryPosition=p.position();s.report.put("melee_actual_ordinary_approach_inputs",++approachInputs);
         }
         void tick()throws Exception{
             ticks++;check(ticks<600,"Separate actual native melee proof exceeded its unchanged bounded challenge");s.player.acknowledge();var p=s.player.p;
@@ -244,7 +257,7 @@ public final class NativeSansRangedJourneyServer {
             if(phase==3){ordinaryMastery();return;}
             if(phase==0){
                 check(ticks<180,"Actual native melee approach must expose a perceivable original attack before its bounded deadline");
-                if(receipts.isEmpty())return;if(s.server.getTickCount()-paidAt<5)return;
+                if(receipts.isEmpty()){approachOrdinarily();return;}if(s.server.getTickCount()-paidAt<5)return;
                 check(receipts.size()==1&&recovery>0&&actualClock>=0&&actualClock<=4&&p.getHealth()==startingHealth&&enemy.tickCount-enemyStarted>=5,"One real paid defense must escape actual native melee preparation without suppressing native opponent ticks");
                 var movement=RangedCombatRuntime.current(p).orElseThrow().observation().lastMovement();
                 check(movement!=null&&movement.moved()&&movement.result().equals("CURRENT")&&movement.originalThreatSources().contains(enemy.getUUID())
@@ -261,7 +274,7 @@ public final class NativeSansRangedJourneyServer {
                 negativeHealth=p.getHealth();negativeMana=HunterMana.current(p);negativeIncoming=originalIncoming;phaseAt=ticks;phase=2;return;
             }
             check(ticks-phaseAt<180,"Same real active native melee opponent must be able to damage undefended original owner");
-            if(p.getHealth()>=negativeHealth)return;
+            if(p.getHealth()>=negativeHealth){approachOrdinarily();return;}
             check(originalIncoming>negativeIncoming&&!RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge()&&HunterMana.current(p)==negativeMana&&receipts.size()==1,
                     "Disabled defense takes actual original opponent damage without a new debit/source/immunity");
             s.report.put("melee_disabled_actual_health_lost",negativeHealth-p.getHealth());s.report.put("melee_disabled_original_incoming_events",originalIncoming-negativeIncoming);

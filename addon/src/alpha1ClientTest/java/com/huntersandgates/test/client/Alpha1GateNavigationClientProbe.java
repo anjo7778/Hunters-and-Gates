@@ -40,6 +40,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -135,7 +136,7 @@ final class Alpha1GateNavigationClientProbe {
             check(originalScale == 2 && !mc.options.hideGui, "Retain the original scale-2 visible-HUD baseline");
             started = true; report("running", null);
         });
-        host.serverAction("navigation declare temporary native tablet and Gate", this::prepare);
+        host.serverAwait("navigation declare temporary native tablet and Gate", this::prepare);
         host.waitFor("navigation temporary tablet synchronized", () -> mc.player != null
                 && mc.player.getMainHandItem().is(HunterSocietyItems.HUNTER_TABLET.get()) && GateNavigationClient.hasFreshView());
         openTablet("first");
@@ -301,7 +302,7 @@ final class Alpha1GateNavigationClientProbe {
         });
     }
 
-    private void prepare(ServerPlayer p) {
+    private boolean prepare(ServerPlayer p) {
         check(p.serverLevel().dimension().equals(Level.OVERWORLD) && p.gameMode.getGameModeForPlayer() == GameType.SURVIVAL && !p.hasPermissions(2),
                 "Retain the baseline ordinary Survival player and dimension");
         var registration = SocietyServices.state(p.server).civic().registration(p.getUUID());
@@ -310,11 +311,14 @@ final class Alpha1GateNavigationClientProbe {
                 "Baseline evaluation and Association registration must precede this component");
         check(!p.getPersistentData().hasUUID("hs_raid_finder_gate") && !p.getPersistentData().hasUUID("hs_active_gate"),
                 "Do not replace an existing assignment or raid");
+        var position = loadedFixtureSite(p);
+        // Reopen readiness uses the existing step deadline; inspecting a site
+        // must not request chunks or mutate any fixture input while it waits.
+        if (position == null) return false;
         originalPreference = p.getData(GateNavigationService.HUD_ENABLED);
         check(originalPreference, "A fresh baseline player must retain the default enabled preference");
         playerId = p.getUUID(); originalPosition = p.position(); before = state(p);
         originalInventory = inventory(p); originalSlot = p.getInventory().selected; originalHand = p.getMainHandItem().copy();
-        var position = p.blockPosition().offset(8, 0, 6);
         check(p.serverLevel().hasChunkAt(position) && p.serverLevel().isPositionEntityTicking(position),
                 "Use an already loaded nearby fixture site without a chunk request");
         Alpha1NaturalJourneyObservation.recordFixtureInput(p,
@@ -337,6 +341,23 @@ final class Alpha1GateNavigationClientProbe {
                         "count", 1, "slot", originalSlot, "earned", false, "restoration_required", true),
                 Map.of("kind", "temporary_native_gate", "entity", BuiltInRegistries.ENTITY_TYPE.getKey(gate.getType()).toString(),
                         "gate", target.gate().toString(), "position", position(target), "naturally_generated", false, "removal_required", true));
+        return true;
+    }
+
+    private static BlockPos loadedFixtureSite(ServerPlayer p) {
+        var origin = p.blockPosition();
+        int inwardX = (origin.getX() & 15) < 8 ? 1 : -1;
+        int inwardZ = (origin.getZ() & 15) < 8 ? 1 : -1;
+        // At most four nearby candidates; the first stays in the player's own
+        // chunk even when the reopened position is at a chunk boundary.
+        for (int dx : new int[] { 8 * inwardX, -8 * inwardX }) {
+            for (int dz : new int[] { 6 * inwardZ, -6 * inwardZ }) {
+                var position = origin.offset(dx, 0, dz);
+                if (p.serverLevel().getChunkSource().getChunkNow(position.getX() >> 4, position.getZ() >> 4) != null
+                        && p.serverLevel().hasChunkAt(position) && p.serverLevel().isPositionEntityTicking(position)) return position;
+            }
+        }
+        return null;
     }
 
     private boolean reopened(ServerPlayer p) {

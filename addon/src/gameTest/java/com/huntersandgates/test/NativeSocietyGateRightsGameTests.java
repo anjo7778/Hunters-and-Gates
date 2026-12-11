@@ -1212,6 +1212,15 @@ public final class NativeSocietyGateRightsGameTests {
         @SuppressWarnings("unchecked")
         Fixture(GameTestHelper helper, BlockPos preparedOrigin) throws Exception {
             this.helper = helper;
+            countries = new CountryState(56, new CountryConfig(1, 65_536, 0));
+            var capital = countries.country(0).cities().getFirst();
+            // Validate all placement before replacing any shared owner. A failed
+            // constructor is not acquired by the caller's try-with-resources.
+            fixtureOrigin = preparedOrigin == null
+                    ? new ChunkPos(new BlockPos(capital.x(), 80, capital.z())).getMiddleBlockPosition(80)
+                    : preparedOrigin.immutable();
+            helper.assertTrue(countries.countryAt(fixtureOrigin.getX(), fixtureOrigin.getZ()) == 0,
+                    "The selected native fixture anchor remains inside its unchanged synthetic country");
             server = helper.getLevel().getServer();
             data = HunterSocietySavedData.get(server.overworld());
             guilds = GuildSavedData.get(server.overworld());
@@ -1219,27 +1228,37 @@ public final class NativeSocietyGateRightsGameTests {
             carrier = (SocietyServicesCarrier) (Object) data;
             previous = carrier.hg$getServices();
             quarantine = carrier.hg$getQuarantinedServices();
-            carrier.hg$setServices(new SocietyServicesState());
-            carrier.hg$setQuarantinedServices(null);
-            state = SocietyServices.state(server).civic();
-            SocietyServices.state(server).life().settings(false, true);
             Field countriesField = CountryServer.class.getDeclaredField("ACTIVE");
             countriesField.setAccessible(true);
             countryCache = (Map<MinecraftServer, CountrySavedData>) countriesField.get(null);
             previousCountries = CountryServer.data(server);
-            countries = new CountryState(56, new CountryConfig(1, 65_536, 0));
-            countryCache.put(server, new CountrySavedData(countries));
-            var capital = countries.country(0).cities().getFirst();
-            // Keep every distinct-UUID gate in the same fully tracked fixture chunk;
-            // neighboring FULL chunks can still be awaiting their entity visibility update.
-            fixtureOrigin = preparedOrigin == null
-                    ? new ChunkPos(new BlockPos(capital.x(), 80, capital.z())).getMiddleBlockPosition(80)
-                    : preparedOrigin.immutable();
-            helper.assertTrue(countries.countryAt(fixtureOrigin.getX(), fixtureOrigin.getZ()) == 0,
-                    "The selected native fixture anchor remains inside its unchanged synthetic country");
             previousCleared = SololevelingModVariables.MapVariables.get(server.overworld()).GatesCleared;
             previousSoloRequirement = HunterSocietyGameRules.soloPowerRequirement(helper.getLevel());
-            helper.getLevel().getGameRules().getRule(HunterSocietyGameRules.SOLO_POWER_REQUIREMENT).set(true, server);
+            var services = new SocietyServicesState();
+            services.life().settings(false, true);
+            state = services.civic();
+            try {
+                carrier.hg$setServices(services);
+                carrier.hg$setQuarantinedServices(null);
+                countryCache.put(server, new CountrySavedData(countries));
+                SocietyServices.state(server);
+                helper.getLevel().getGameRules().getRule(HunterSocietyGameRules.SOLO_POWER_REQUIREMENT).set(true, server);
+            } catch (RuntimeException | Error failure) {
+                restoreOwnerReferences();
+                try {
+                    helper.getLevel().getGameRules().getRule(HunterSocietyGameRules.SOLO_POWER_REQUIREMENT)
+                            .set(previousSoloRequirement, server);
+                } catch (RuntimeException | Error restorationFailure) {
+                    failure.addSuppressed(restorationFailure);
+                }
+                throw failure;
+            }
+        }
+
+        private void restoreOwnerReferences() {
+            countryCache.put(server, previousCountries);
+            carrier.hg$setServices(previous);
+            carrier.hg$setQuarantinedServices(quarantine);
         }
 
         TestHunters player(boolean qualified) {
@@ -1392,15 +1411,16 @@ public final class NativeSocietyGateRightsGameTests {
                 }
                 for (TestHunters player : players) data.allPlayerProfiles().removeIf(profile -> profile.playerId.equals(player.player.getUUID()));
             } finally {
-                for (TestHunters player : players) player.close();
-                SololevelingModVariables.MapVariables.get(server.overworld()).GatesCleared = previousCleared;
-                helper.getLevel().getGameRules().getRule(HunterSocietyGameRules.SOLO_POWER_REQUIREMENT).set(previousSoloRequirement, server);
-                cycle(initialCycle);
-                countryCache.put(server, previousCountries);
-                carrier.hg$setServices(previous);
-                carrier.hg$setQuarantinedServices(quarantine);
-                data.setDirty();
-                guilds.markDirty();
+                try {
+                    for (TestHunters player : players) player.close();
+                    SololevelingModVariables.MapVariables.get(server.overworld()).GatesCleared = previousCleared;
+                    helper.getLevel().getGameRules().getRule(HunterSocietyGameRules.SOLO_POWER_REQUIREMENT).set(previousSoloRequirement, server);
+                    cycle(initialCycle);
+                } finally {
+                    restoreOwnerReferences();
+                    data.setDirty();
+                    guilds.markDirty();
+                }
             }
         }
     }

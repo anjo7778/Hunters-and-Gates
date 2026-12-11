@@ -1,5 +1,7 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.country.CountryConfig;
+import com.huntersandgates.country.CountryState;
 import com.huntersandgates.mixin.NativeEntitySectionsAccessor;
 import com.huntersandgates.navigation.GateNavigation;
 import com.huntersandgates.navigation.GateNavigation.Status;
@@ -8,13 +10,16 @@ import com.huntersandgates.society.civic.GateRightsState.Mode;
 import com.huntersandgates.society.gate.GateAccessService;
 import com.huntersandgates.society.gate.NativeGateNavigation;
 import com.nexshey.huntersociety.gate.GateEntryManager;
+import com.nexshey.huntersociety.gameplay.HunterSocietyGameRules;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.lang.reflect.Method;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.entity.Visibility;
@@ -33,10 +38,13 @@ public final class NativeGateNavigationGameTests {
     private static final String BATCH = "huntersgates_gate_navigation";
     private static final int TIMEOUT = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 200;
     private static final String OVERWORLD = "minecraft:overworld";
+    private static final TicketType<UUID> FIXTURE_TICKET =
+            TicketType.create("huntersgates_gate_navigation_fixture", UUID::compareTo);
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = TIMEOUT)
     public static void registrationTracksOnlyTheSelectedNativeGateWithoutChangingRights(GameTestHelper helper) {
         withFixture(helper, "registered_identity", f -> {
+            assertRejectedAnchorPreservesOwners(helper, f);
             var hunter = f.player(true);
             var observer = f.player(true);
             Entity selected = f.gate();
@@ -264,25 +272,75 @@ public final class NativeGateNavigationGameTests {
     }
 
     private static void withFixture(GameTestHelper helper, String name, PreparedTest test) {
-        // The original native structure owner already prepares this arena. Observe its entity readiness;
-        // never synchronously generate a distant legacy capital from a normal-world BeforeBatch hook.
         var level = helper.getLevel();
         var position = helper.absolutePos(new BlockPos(1, 1, 1));
-        var chunk = new ChunkPos(position);
-        var origin = chunk.getMiddleBlockPosition(position.getY());
-        NativeFixtureReadiness.run(helper, name,
-                () -> level.areEntitiesLoaded(chunk.toLong()) && level.isPositionEntityTicking(origin),
-                200, () -> {
-                    try (var fixture = new NativeSocietyGateRightsGameTests.Fixture(helper, origin)) {
-                        try { test.run(fixture); }
-                        finally {
-                            for (var hunter : fixture.players) NativeGateNavigation.loggedOut(hunter.player);
+        var arena = new ChunkPos(position).getMiddleBlockPosition(position.getY());
+        var countries = new CountryState(56, new CountryConfig(1, 65_536, 0));
+        boolean useArena = countries.countryAt(arena.getX(), arena.getZ()) == 0;
+        var capital = countries.country(0).cities().getFirst();
+        // Near-origin Alpha 1 keeps its already prepared arena. Broad runners
+        // may place structures beyond national bounds: prepare one legitimate
+        // capital chunk instead of changing geography or synchronously loading it.
+        var origin = useArena ? arena
+                : new ChunkPos(new BlockPos(capital.x(), 80, capital.z())).getMiddleBlockPosition(80);
+        var chunk = new ChunkPos(origin);
+        UUID ticketOwner = UUID.randomUUID();
+        boolean[] ticketHeld = {false};
+        Runnable release = () -> {
+            if (!ticketHeld[0]) return;
+            ticketHeld[0] = false;
+            level.getChunkSource().removeRegionTicket(FIXTURE_TICKET, chunk, 2, ticketOwner, true);
+        };
+        try {
+            if (!useArena) {
+                ticketHeld[0] = true;
+                level.getChunkSource().addRegionTicket(FIXTURE_TICKET, chunk, 2, ticketOwner, true);
+            }
+            NativeFixtureReadiness.run(helper, name,
+                    () -> level.areEntitiesLoaded(chunk.toLong()) && level.isPositionEntityTicking(origin),
+                    200, () -> {
+                        try (var fixture = new NativeSocietyGateRightsGameTests.Fixture(helper, origin)) {
+                            try { test.run(fixture); }
+                            finally {
+                                for (var hunter : fixture.players) NativeGateNavigation.loggedOut(hunter.player);
+                            }
                         }
-                    } catch (RuntimeException | Error failure) { throw failure; }
-                    catch (Exception failure) { throw new IllegalStateException("Native navigation fixture failed", failure); }
-                    helper.succeed();
-                }, () -> {}, () -> "arena=" + chunk + "/entities_loaded=" + level.areEntitiesLoaded(chunk.toLong())
-                        + "/entity_ticking=" + level.isPositionEntityTicking(origin));
+                        catch (RuntimeException | Error failure) { throw failure; }
+                        catch (Exception failure) { throw new IllegalStateException("Native navigation fixture failed", failure); }
+                        helper.succeed();
+                    }, release, () -> "fixture=" + chunk + "/uses_arena=" + useArena
+                            + "/entities_loaded=" + level.areEntitiesLoaded(chunk.toLong())
+                            + "/entity_ticking=" + level.isPositionEntityTicking(origin));
+        } catch (RuntimeException | Error failure) {
+            try { release.run(); }
+            catch (RuntimeException | Error cleanupFailure) { failure.addSuppressed(cleanupFailure); }
+            throw failure;
+        }
+    }
+
+    private static void assertRejectedAnchorPreservesOwners(GameTestHelper helper,
+            NativeSocietyGateRightsGameTests.Fixture fixture) throws Exception {
+        var countries = fixture.countryCache.get(fixture.server);
+        var services = fixture.carrier.hg$getServices();
+        var quarantine = fixture.carrier.hg$getQuarantinedServices();
+        var variables = SololevelingModVariables.MapVariables.get(helper.getLevel());
+        String cleared = variables.GatesCleared;
+        boolean soloRequirement = HunterSocietyGameRules.soloPowerRequirement(helper.getLevel());
+        boolean rejected = false;
+        try (var unexpected = new NativeSocietyGateRightsGameTests.Fixture(helper,
+                new BlockPos(2_000_000, 80, 2_000_000))) {
+            throw new AssertionError("An out-of-country fixture must reject its anchor before installing shared owners");
+        } catch (GameTestAssertException expected) {
+            if (!expected.getMessage().equals("The selected native fixture anchor remains inside its unchanged synthetic country"))
+                throw expected;
+            rejected = true;
+        }
+        helper.assertTrue(rejected && fixture.countryCache.get(fixture.server) == countries
+                        && fixture.carrier.hg$getServices() == services
+                        && fixture.carrier.hg$getQuarantinedServices() == quarantine
+                        && cleared.equals(variables.GatesCleared)
+                        && HunterSocietyGameRules.soloPowerRequirement(helper.getLevel()) == soloRequirement,
+                "A rejected fixture constructor preserves the exact country, services, quarantine, clear tokens and native gate rule");
     }
 
     private static void confirm(ServerPlayer player, Entity gate, GuildSavedData guilds, long tick) throws Exception {

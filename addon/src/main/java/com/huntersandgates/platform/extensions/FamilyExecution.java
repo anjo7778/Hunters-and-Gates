@@ -199,7 +199,7 @@ public final class FamilyExecution {
         try{
             if(!net.solocraft.api.HunterMana.spend(actor,amount))return null;
             double after=net.solocraft.api.HunterMana.current(actor);
-            if(!paidSource()||!Double.isFinite(after)||before-after!=amount||after<terms.protectedMana())return null;
+            if(!paidSource()||!request.afterNativeDebitCurrent(this,controller)||!Double.isFinite(after)||before-after!=amount||after<terms.protectedMana())return null;
             return new GasterDebit(this,amount,before,after,terms.nativeDamage());
         }finally{spending=false;}
     }

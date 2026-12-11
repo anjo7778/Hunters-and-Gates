@@ -46,10 +46,11 @@ public final class RangedManaPlanner {
         /** Pre-payment validity only. After an actual native debit the resource
          * observation must be stale; retained native funding proves that later
          * transition rather than demanding an unchanged bank. */
-        public boolean current(ServerPlayer actor,RangedPreferences liveChoices){
-            return actor==owner&&resource.current(actor)&&choices.equals(liveChoices)
+        boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){
+            return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)
                     &&Double.compare(TemporaryStatBonusManager.effectiveIntelligence(actor),intelligence)==0&&(retained==null||retained.current(actor));
         }
+        public boolean current(ServerPlayer actor,RangedPreferences liveChoices){return selectionCurrent(actor,liveChoices)&&resource.current(actor);}
     }
     private RangedManaPlanner(){}
     private static Result denied(Denial reason){return new Result(reason,Optional.empty());}
@@ -82,8 +83,9 @@ public final class RangedManaPlanner {
         public double reserveMana(){return reserve;}
         public double projectedNetSecond(){return projectedNetSecond;}
         public long preferencesRevision(){return choices.revision();}
-        public boolean current(ServerPlayer actor,RangedPreferences liveChoices){return actor==owner&&resource.current(actor)&&choices.equals(liveChoices)
+        boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)
                 &&Double.compare(TemporaryStatBonusManager.effectiveIntelligence(actor),intelligence)==0&&(retained==null||retained.current(actor));}
+        public boolean current(ServerPlayer actor,RangedPreferences liveChoices){return selectionCurrent(actor,liveChoices)&&resource.current(actor);}
     }
     public static Result blasters(ServerPlayer owner,RangedPreferences choices,
                                   RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
@@ -111,7 +113,11 @@ public final class RangedManaPlanner {
      * must still be owned, learned, mechanically qualified, paid and funded. */
     public static WorkResult motion(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
             int weight,int emergencyNativePrice,RangedJudgmentBudget.Spending previous){
-        return workInternal(owner,choices,ledger,limits,Pool.UTILITY,weight,1,1,emergencyNativePrice,List.of(),previous,UncappedProgressionRules.Band.NOMINAL,true);
+        return motion(owner,choices,ledger,limits,weight,emergencyNativePrice,previous,List.of());
+    }
+    static WorkResult motion(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
+            int weight,int emergencyNativePrice,RangedJudgmentBudget.Spending previous,List<RangedManaForecast.Demand> committed){
+        return workInternal(owner,choices,ledger,limits,Pool.UTILITY,weight,1,1,emergencyNativePrice,committed,previous,UncappedProgressionRules.Band.NOMINAL,true);
     }
     /** Defense is what the emergency reserve was protected for. It can use
      * that original native bank, with the same positive representable price;
@@ -187,8 +193,12 @@ public final class RangedManaPlanner {
      * still separately issue the exact real positive debit before continuing. */
     static WorkResult retainedMaintenance(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
             RangedCapacityLedger.Retained retained,int emergencyNativePrice,RangedJudgmentBudget.Spending previous){
+        return retainedMaintenance(owner,choices,ledger,limits,retained,emergencyNativePrice,previous,List.of());
+    }
+    static WorkResult retainedMaintenance(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
+            RangedCapacityLedger.Retained retained,int emergencyNativePrice,RangedJudgmentBudget.Spending previous,List<RangedManaForecast.Demand> committed){
         if(retained==null||retained.blasters()<1)return workDenied(Denial.BAD_CONTEXT);
-        return workInternal(owner,choices,ledger,limits,Pool.BLASTERS,retained.blasters(),1,1,emergencyNativePrice,List.of(),previous,UncappedProgressionRules.Band.NOMINAL,true,false,retained);
+        return workInternal(owner,choices,ledger,limits,Pool.BLASTERS,retained.blasters(),1,1,emergencyNativePrice,committed,previous,UncappedProgressionRules.Band.NOMINAL,true,false,retained);
     }
     private static WorkResult workDenied(Denial denial){return new WorkResult(denial,Optional.empty());}
     private static RangedJudgmentBudget.Spending hysteresis(RangedJudgmentBudget.Spending previous,

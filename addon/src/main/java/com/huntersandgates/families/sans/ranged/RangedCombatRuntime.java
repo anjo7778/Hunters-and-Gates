@@ -20,7 +20,10 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * bookkeeping; MP, cooldowns and effect funding remain their original owners. */
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class RangedCombatRuntime {
-    public interface PendingWork {Map<UUID,Double> committedDamage();}
+    public interface PendingWork {
+        Map<UUID,Double> committedDamage();
+        default List<RangedManaForecast.Demand> manaDemands(){return List.of();}
+    }
     private static final IdentityHashMap<ServerPlayer,RangedCombatRuntime> ACTIVE=new IdentityHashMap<>();
     private final ServerPlayer owner;
     private final RangedPlayerSessions.Ready readiness;
@@ -105,7 +108,7 @@ public final class RangedCombatRuntime {
     public RangedJudgmentBudget.Spending spending(){return spending;}
     void spending(RangedJudgmentBudget.Spending chosen){spending=java.util.Objects.requireNonNull(chosen);}
     public void track(LeasedFamilyController source,PendingWork work){
-        if(!live()||source==null||work==null||source.level()!=owner.level()||!source.ownedBy(owner)
+        if(!live()||source==null||work!=source||source.level()!=owner.level()||!source.ownedBy(owner)
                 ||!source.sourceFamily().equals("sans")||!source.fundedActive()||!source.leaseValid()||sources.size()>=64)
             throw new IllegalStateException("Only a genuine current native paid source can join the coordinator");
         sources.put(source,work);
@@ -124,6 +127,19 @@ public final class RangedCombatRuntime {
         for(var source:List.copyOf(sources.keySet()))if(source instanceof RangedGasterController)source.discard();
     }}
     public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;}
+    /** Original live source estimates only; this never grants resources,
+     * continuation, a debit or a future effect. Defense may consume its reserve. */
+    public List<RangedManaForecast.Demand> manaDemands(){return manaDemands(null);}
+    List<RangedManaForecast.Demand> manaDemands(LeasedFamilyController payingItsOwnUpkeep){
+        if(!live())return List.of();var result=new java.util.ArrayList<RangedManaForecast.Demand>();
+        for(var entry:List.copyOf(sources.entrySet())){
+            var source=entry.getKey();
+            if(source==payingItsOwnUpkeep||source.isRemoved()||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())continue;
+            var demands=entry.getValue().manaDemands();if(demands.size()>8||demands.stream().anyMatch(java.util.Objects::isNull))throw new IllegalStateException("Bounded original-source mana demands required");
+            result.addAll(demands);
+        }
+        if(result.size()>512)throw new IllegalStateException("Shared original-source forecast limit exceeded");return List.copyOf(result);
+    }
     public Map<UUID,Double> committedDamage(){
         if(!live())return Map.of();var result=new HashMap<UUID,Double>();
         for(var entry:List.copyOf(sources.entrySet())){

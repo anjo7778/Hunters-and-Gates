@@ -101,10 +101,11 @@ def verify_results(output,host):
                     'An original real paid source must price future work without freeing occupied capacity or granting effects')
             require(row['gaster_persistent_entry_price']>0 and row['gaster_persistent_upkeep_debit']>0 and row['gaster_persistent_firing_debit']>0
                     and row['gaster_persistent_actual_debit']==row['gaster_persistent_entry_price']+row['gaster_persistent_upkeep_debit']+row['gaster_persistent_firing_debit']
+                    and row['gaster_persistent_forecast_due_second']>0 and row['gaster_persistent_native_recovery_wait_ticks']>=1
                     and row['gaster_persistent_continued_native_hits']>=2 and row['gaster_persistent_elapsed_native_ticks']>40 and row['gaster_persistent_min_charge_ticks']>=8
                     and row['gaster_persistent_requested_mode']==('PURSUE' if host.get('development','beginner')=='advanced' else 'STATION')
                     and all(row.get(k) is True for k in ('gaster_persistent_pause_paid_finish_only','gaster_persistent_manual_mode_and_paid_recall',
-                        'gaster_persistent_one_root_receipt','gaster_persistent_shared_capacity_retained','gaster_persistent_exact_cleanup','gaster_persistent_no_free_resurrection')),
+                        'gaster_persistent_one_root_receipt','gaster_persistent_shared_capacity_retained','gaster_persistent_exact_cleanup','gaster_persistent_no_free_resurrection','gaster_persistent_shared_upkeep_forecast_only')),
                     'Actual explicit sustained Gaster must pay separate upkeep/firing, charge and hit beyond finite entry, retain shared capacity, honor mode/pause/recall, and dismiss without resurrection')
             require(row.get('bone_preparation_only') is True and row['bone_preparation_native_price']>0 and 0<row['bone_preparation_points']<=384,
                     'Actual native bone preparation must remain bounded and priced; this is not proof of a bone attack')

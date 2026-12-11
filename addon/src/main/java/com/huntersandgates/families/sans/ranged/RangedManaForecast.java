@@ -6,7 +6,8 @@ import java.util.Objects;
 /** Non-spendable rolling demand estimate for one coordinator. Values describe
  * exact planned native prices, not a private resource bank or permission to
  * renew a source. The owning coordinator must bind each source to its genuine
- * paid native controller before including it. Staged, not yet integrated. */
+ * paid native controller before including it. Active ranged source maintenance is
+ * integrated; estimates never stand in for an actual native debit. */
 public final class RangedManaForecast {
     public enum Channel { BLASTER,BONE,GRAVITY,EVASION,FLIGHT,MANIFESTATION,DOMAIN,GATE }
     public record Demand(Channel channel,int nativePrice,int nextInTicks,int intervalTicks,int remainingPayments){

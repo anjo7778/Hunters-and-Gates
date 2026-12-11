@@ -73,10 +73,12 @@ public final class RangedNativeRecovery {
          * bank20native ticks ago. This is a bank change, not an inference of
          * regeneration or a claim that every debit/refund has been classified. */
         public OptionalDouble observedManaChangeLastSecond(){return net;}
-        public boolean current(ServerPlayer owner){return owner==body&&valid(owner)&&owner.serverLevel()==world
+        /** Original native observation context after an actual debit. This
+         * deliberately excludes only the changed bank; never proves payment. */
+        boolean contextCurrent(ServerPlayer owner){return owner==body&&valid(owner)&&owner.serverLevel()==world
                 &&owner.server.getTickCount()==tick&&PowerCombat.isCurrentSession(owner,session)
-                &&HISTORY.get(owner)==history&&history.revision==revision
-                &&Double.compare(HunterMana.current(owner),bank)==0&&Double.compare(HunterMana.maximum(owner),maximum)==0;}
+                &&HISTORY.get(owner)==history&&history.revision==revision&&Double.compare(HunterMana.maximum(owner),maximum)==0;}
+        public boolean current(ServerPlayer owner){return contextCurrent(owner)&&Double.compare(HunterMana.current(owner),bank)==0;}
     }
     private RangedNativeRecovery(){}
     private static boolean finite(double value){return Double.isFinite(value)&&value>=0;}

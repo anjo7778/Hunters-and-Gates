@@ -44,7 +44,7 @@ public final class RangedGravityPlanning {
         targets=targets.subList(0,count);int duration=choice.durationTicks()==0?switch(choice.action()){case WELL->24;case REPULSION->6;case CRUSH->32;case GRIP->20;}:choice.durationTicks();
         if(duration<4||choice.action()==RangedPreferences.GravityAction.CRUSH&&duration<16)return deny(Denial.DURATION);
         var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),new RangedCapacityLedger.Limits(stage.blasterPoints,stage.bonePoints),RangedManaPlanner.Pool.UTILITY,
-                count,choice.intensity(),Math.max(1,duration/20.0),emergency,List.of(),runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
+                count,choice.intensity(),Math.max(1,duration/20.0),emergency,runtime.manaDemands(),runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
         if(priced.quote().isEmpty())return deny(Denial.RESOURCE);
         var resource=priced.quote().orElseThrow();var bodies=new LinkedHashMap<UUID,LivingEntity>();var workload=new ArrayList<RangedGravityProgram.Target>();Vec3 center=Vec3.ZERO;
         for(var observedTarget:targets){

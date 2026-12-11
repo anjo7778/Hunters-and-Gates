@@ -35,7 +35,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         private final RangedPreferences choices;private final int tick;
         private final RangedGasterPlanning.Prepared volley;
         private final RangedGasterEmissionProgram.Program program;
-        private final RangedManaPlanner.WorkQuote maintenance;
+        private final RangedManaPlanner.WorkQuote maintenance;private boolean consumed;
         private Continuation(RangedGasterController source,RangedPreferences choices,RangedGasterPlanning.Prepared volley,
                 RangedGasterEmissionProgram.Program program,RangedManaPlanner.WorkQuote maintenance){
             this.source=source;execution=source.execution;this.choices=choices;this.volley=volley;this.program=program;this.maintenance=maintenance;
@@ -46,7 +46,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
                     ||source.getServer().getTickCount()!=tick||source.lastDebitTick==tick)return null;
             // Remove exact request and cadence before native callbacks. Failure
             // cannot replay a plan or reserve a paid damage allowance later.
-            source.pending=null;source.lastDebitTick=tick;
+            source.pending=null;source.lastDebitTick=tick;consumed=true;
             var live=RangedPreferencesStore.read(source.plan.owner()).preferences().orElse(null);
             if(!choices.equals(live)||!maintenance.current(source.plan.owner(),live)
                     ||volley!=null&&(source.paused||!volley.current(source.plan.owner(),live)))return null;
@@ -56,8 +56,17 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             double damage=0;if(program!=null)for(var shot:program.shots())damage+=program.nativeDamage(shot);
             if(!Double.isFinite(damage)||damage<0)return null;
             int price=program==null?maintenance.numerical().nativeManaCost():program.nativeEntryPrice();
-            double reserve=program==null?maintenance.reserveMana():Math.max(maintenance.reserveMana(),volley.resource().reserveMana())+maintenance.numerical().nativeManaCost();
+            double reserve=program==null?maintenance.reserveMana():Math.max(maintenance.reserveMana(),volley.resource().reserveMana());
             return new ContinuationTerms(price,reserve,damage);
+        }
+        /** Exact post-debit context only. The original FamilyExecution still
+         * must independently prove native spend and its exact bank delta. */
+        public boolean afterNativeDebitCurrent(FamilyExecution caller,LeasedFamilyController actual){
+            if(!consumed||caller!=execution||actual!=source||source.lastDebitTick!=tick||!source.continuationReady()
+                    ||source.getServer().getTickCount()!=tick)return false;
+            var live=RangedPreferencesStore.read(source.plan.owner()).preferences().orElse(null);
+            return choices.equals(live)&&maintenance.selectionCurrent(source.plan.owner(),live)
+                    &&(volley==null||volley.resource().selectionCurrent(source.plan.owner(),live)&&volley.geometry().currentObservation(source.plan.owner()));
         }
     }
     /** Read-only actual debit receipts; no request or new effect authority. */
@@ -90,8 +99,8 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         var observed=RangedCombatObservation.capture(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox())).orElse(null);
         if(observed==null)return Optional.empty();int emergency=net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW);
         var next=RangedGasterPlanning.prepareRetained(owner,choices,observed,runtime.capacity(),retained,development,
-                development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),List.of(),runtime.committedDamage(),runtime.spending(),emergency,128).plan().orElse(null);
-        var maintenance=RangedManaPlanner.retainedMaintenance(owner,choices,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),retained,emergency,runtime.spending()).quote().orElse(null);
+                development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),emergency,128).plan().orElse(null);
+        var maintenance=RangedManaPlanner.retainedMaintenance(owner,choices,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),retained,emergency,runtime.spending(),runtime.manaDemands(this)).quote().orElse(null);
         if(next==null||maintenance==null||!next.current(owner,choices)||!maintenance.current(owner,choices))return Optional.empty();
         return Optional.of(new RetainedPlanningObservation(retained.blasters(),next.resource().numerical().nativeManaCost(),maintenance.numerical().nativeManaCost(),before.equals(runtime.capacity().occupied())));
     }
@@ -108,7 +117,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         var retained=plan.retainedCapacity(getUUID()).orElse(null);if(retained==null)return null;
         var d=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(plan.owner(),"sans"));
         return RangedManaPlanner.retainedMaintenance(plan.owner(),choices,plan.runtime().capacity(),new RangedCapacityLedger.Limits(d.blasterPoints,d.bonePoints),retained,
-                net.solocraft.api.HunterMana.cost(plan.owner(),net.solocraft.api.AbilityCost.LOW),plan.runtime().spending()).quote().orElse(null);
+                net.solocraft.api.HunterMana.cost(plan.owner(),net.solocraft.api.AbilityCost.LOW),plan.runtime().spending(),plan.runtime().manaDemands(this)).quote().orElse(null);
     }
     private boolean payMaintenance(int paidAge){
         var choices=RangedPreferencesStore.read(plan.owner()).preferences().orElse(null);if(choices==null)return false;
@@ -127,7 +136,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             case FOLLOW->null;case STATION->new RangedBlasterGeometryPlan.Placement(stationed,false);case PURSUE->new RangedBlasterGeometryPlan.Placement(null,true);
         };
         var prepared=RangedGasterPlanning.prepareRetained(owner,choices,observed,runtime.capacity(),retained,d,d.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),
-                List.of(),runtime.committedDamage(),runtime.spending(),net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW),128,placement).plan().orElse(null);
+                runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW),128,placement).plan().orElse(null);
         if(prepared==null)return false;var selected=RangedGasterEmissionProgram.prepare(prepared);
         pending=new Continuation(this,choices,prepared,selected,upkeep);
         var paid=execution.spendGaster(pending);pending=null;
@@ -209,6 +218,13 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             result.add(new ObservedCharge(after,node.origin(),node.origin().add(delta),node.kind().beamWidth));
         }
         return List.copyOf(result);
+    }
+    @Override public List<RangedManaForecast.Demand> manaDemands(){
+        if(!continuationReady())return List.of();int paidAge=elapsedNativePaidTicks();if(paidAge<0||paidAge>=1024)return List.of();
+        int next=Math.max(0,nextMaintenance-paidAge);if(next>1024-paidAge)return List.of();
+        int price=com.huntersandgates.progression.UncappedProgressionRules.quote(com.huntersandgates.progression.UncappedProgressionRules.Band.NOMINAL,0,0,
+                plan.gaster().geometry().weightedPoints()).orElseThrow();
+        return List.of(new RangedManaForecast.Demand(RangedManaForecast.Channel.BLASTER,price,next,20,1+(1024-paidAge-next)/20));
     }
     @Override public Map<UUID,Double> committedDamage(){
         if(plan==null||!fundedActive()||!leaseValid())return Map.of();var work=new HashMap<UUID,Double>();

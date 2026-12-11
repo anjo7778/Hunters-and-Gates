@@ -24,6 +24,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'settings_only_native_wheel':True,'settings_revision_before':0,'settings_revision_after':1,
                  'controls_session':str(__import__('uuid').UUID(int=i+1)),
                  'gaster_retained_preparation_only':True,'gaster_retained_points':1,'gaster_retained_next_volley_price':39,'gaster_retained_maintenance_price':20,
+                 'gaster_persistent_shared_upkeep_forecast_only':True,'gaster_persistent_forecast_due_second':20,'gaster_persistent_native_recovery_wait_ticks':1,
                  'gaster_persistent_entry_price':39,'gaster_persistent_upkeep_debit':80,'gaster_persistent_firing_debit':78,'gaster_persistent_actual_debit':197,
                  'gaster_persistent_continued_native_hits':2,'gaster_persistent_elapsed_native_ticks':95,'gaster_persistent_min_charge_ticks':8,'gaster_persistent_requested_mode':'STATION',
                  'gaster_persistent_pause_paid_finish_only':True,'gaster_persistent_manual_mode_and_paid_recall':True,'gaster_persistent_one_root_receipt':True,
@@ -50,6 +51,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         self.save()
     def save(self):
         for stage,row in self.rows.items():gate.write(self.output/(stage+'-result.json'),row)
+    def test_other_workloads_must_protect_actual_source_upkeep(self):self.rows['adopted']['gaster_persistent_shared_upkeep_forecast_only']=False;self.rejected()
     def test_retained_preparation_is_required(self):self.rows['adopted']['gaster_retained_preparation_only']=False;self.rejected()
     def test_entry_debit_cannot_substitute_for_continuing_firing(self):self.rows['adopted']['gaster_persistent_firing_debit']=0;self.rejected()
     def test_ongoing_upkeep_cannot_be_free(self):self.rows['reopened']['gaster_persistent_upkeep_debit']=0;self.rejected()

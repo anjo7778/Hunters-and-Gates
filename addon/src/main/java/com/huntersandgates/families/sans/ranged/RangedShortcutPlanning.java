@@ -44,7 +44,7 @@ public final class RangedShortcutPlanning {
         // Motion spends by actual displacement workload, without pretending
         // to select damaging INT output or reducing displacement for Auto MP.
         int weight=Math.max(1,(int)Math.ceil(owner.position().distanceTo(destination)/3));
-        var priced=RangedManaPlanner.motion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),weight,emergency,runtime.spending());
+        var priced=RangedManaPlanner.motion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),weight,emergency,runtime.spending(),runtime.manaDemands());
         if(priced.quote().isEmpty())return deny(Denial.RESOURCE);
         var result=new Prepared(owner,route,priced.quote().orElseThrow());return result.currentObservation(owner)&&result.resource.current(owner,preferences)?new Result(Denial.NONE,Optional.of(result)):deny(Denial.GEOMETRY);
     }

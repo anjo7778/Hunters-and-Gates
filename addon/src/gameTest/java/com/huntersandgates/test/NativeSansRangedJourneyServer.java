@@ -128,7 +128,7 @@ public final class NativeSansRangedJourneyServer {
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
         boolean retainedPlanningObserved;
-        int persistentAt,persistentNativeTick,pauseAt,resumeAt,dismissAt;double persistentMana,dismissMana;
+        int persistentQueuedAt,persistentAt,persistentNativeTick,pauseAt,resumeAt,dismissAt;double persistentMana,dismissMana;
         boolean recallObserved;int pausedPaidVolleys;RangedGasterController persistentSource;RangedCapacityLedger.Occupied persistentOccupied;
         List<net.minecraft.world.phys.Vec3> originalDeployment;
         final List<NativeCastCommits.Receipt> persistentReceipts=new ArrayList<>();
@@ -231,6 +231,11 @@ public final class NativeSansRangedJourneyServer {
                     gravitySettlingAt=0;beginGravity();
                 }
                 return;
+            }
+            if(persistentQueuedAt>0){
+                check(ticks-persistentQueuedAt<300,"Original Gaster cooldown must expire within its native bound before a new deployment");
+                if(AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")>0)return;
+                report.put("gaster_persistent_native_recovery_wait_ticks",ticks-persistentQueuedAt);persistentQueuedAt=0;beginPersistent();return;
             }
             if(persistentAt>0){tickPersistent();return;}
             if(evasionQueuedAt>0){if(ticks>evasionQueuedAt){evasionQueuedAt=0;beginEvasion();}return;}
@@ -590,7 +595,7 @@ public final class NativeSansRangedJourneyServer {
             check(p.getHealth()<unprotectedHealth,"The same actual native arrow must damage the original body when no evasion is authorized; no blanket hurt cancellation");
             report.put("evasion_disabled_real_arrow_health_lost",unprotectedHealth-p.getHealth());report.put("evasion_disabled_no_free_defense_or_payment",true);
             evasionArrow.discard();automaticDodge(true);evasionAt=0;
-            beginPersistent();
+            persistentQueuedAt=ticks;
         }
         void afterPersistent()throws Exception{
             if(stage.equals("adopted")){finish();return;}
@@ -637,7 +642,7 @@ public final class NativeSansRangedJourneyServer {
             }
             if(dismissAt>0){
                 check(persistentSource.isRemoved()&&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Dismissal releases the exact real source and shared capacity");
-                check(HunterMana.current(p)==dismissMana,"Dismissed source cannot continue taking upkeep or firing payments");
+                check(HunterMana.current(p)==dismissMana&&RangedCombatRuntime.current(p).orElseThrow().manaDemands().isEmpty(),"Dismissed source cannot continue taking upkeep/firing payments or holding another source budget");
                 if(ticks-dismissAt<5)return;
                 castWatch.close();damageWatch.close();target.discard();persistentAt=0;
                 report.put("gaster_persistent_exact_cleanup",true);report.put("gaster_persistent_no_free_resurrection",true);afterPersistent();return;
@@ -657,6 +662,16 @@ public final class NativeSansRangedJourneyServer {
                 else check(frame.nodes().stream().map(RangedBlasterFrame.Node::origin).toList().equals(originalDeployment),"Actual Station paid cycle keeps original world origins");
                 double before=HunterMana.current(p);persistentInput(21,4,MonarchInputArbiter.Kind.PRESS);
                 check(persistentSource.paused()&&HunterMana.current(p)==before,"Pause is an input state change, never a free new cast or extra debit");
+                var runtime=RangedCombatRuntime.current(p).orElseThrow();var choices=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                var demands=runtime.manaDemands();check(demands.size()==1&&demands.getFirst().nativePrice()>0,"Original live persistent source publishes its real bounded upkeep estimate");
+                var forecast=RangedManaForecast.estimate(demands);int emergency=HunterMana.cost(p,AbilityCost.LOW);
+                var d=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans"));
+                var quote=RangedManaPlanner.work(p,choices,runtime.capacity(),new RangedCapacityLedger.Limits(d.blasterPoints,d.bonePoints),RangedManaPlanner.Pool.UTILITY,
+                        1,1,1,emergency,demands,runtime.spending(),com.huntersandgates.progression.UncappedProgressionRules.Band.NOMINAL).quote().orElseThrow();
+                check(quote.current(p,choices)&&quote.reserveMana()>=Math.max(choices.reserveMana(),2.0*emergency)+forecast.dueSecond()
+                        &&forecast.dueSecond()>0&&HunterMana.current(p)==before&&persistentOccupied.equals(runtime.capacity().occupied()),
+                        "A different planned workload protects the real source upkeep without spending its forecast or changing the bank/capacity");
+                report.put("gaster_persistent_shared_upkeep_forecast_only",true);report.put("gaster_persistent_forecast_due_second",forecast.dueSecond());
                 pauseAt=ticks;pausedPaidVolleys=(int)debits.stream().filter(FamilyExecution.GasterDebit::damaging).count();return;
             }
             if(pauseAt>0&&resumeAt==0){

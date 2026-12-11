@@ -186,7 +186,7 @@ public final class RangedNativeAdmission {
                 var focus=runtime.focus().orElse(null);
                 var observed=RangedCombatObservation.capture(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElse(null);
                 if(observed==null||focus!=null&&observed.targets().stream().noneMatch(RangedCombatObservation.Target::focused))return deny(Denial.OBSERVATION,"No current legal bone target observation.");
-                var result=RangedBonePlanning.prepare(owner,choices,observed,runtime,development,List.of(),emergency,runtime.recentBones());
+                var result=RangedBonePlanning.prepare(owner,choices,observed,runtime,development,runtime.manaDemands(),emergency,runtime.recentBones());
                 if(result.prepared().isEmpty())return deny(Denial.PLAN,"Bone Dominion cannot honor the request: "+result.denial());
                 var prepared=new Prepared(owner,canonical,runtime,choices,development,null,result.prepared().orElseThrow());
                 return prepared.beforePayment()?new Result(Denial.NONE,Optional.of(prepared),""):deny(Denial.PLAN,"The bone plan changed; request again.");
@@ -199,7 +199,7 @@ public final class RangedNativeAdmission {
             if(focus!=null&&observed.targets().stream().noneMatch(RangedCombatObservation.Target::focused))
                 return deny(Denial.OBSERVATION,"The focused target is outside the current legal visible observation.");
             var plan=RangedGasterPlanning.prepare(owner,choices,observed,runtime.capacity(),development,
-                    development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),List.of(),runtime.committedDamage(),runtime.spending(),emergency,reach);
+                    development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),emergency,reach);
             if(plan.plan().isEmpty())return deny(Denial.PLAN,"Gaster cannot honor the current request: "+plan.denial());
             var prepared=new Prepared(owner,canonical,runtime,choices,development,plan.plan().orElseThrow());
             if(!prepared.beforePayment())return deny(Denial.PLAN,"The native resource or target plan changed; request again.");

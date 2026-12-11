@@ -3,12 +3,13 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from sans_remote_evidence import CAPTURES, PREFIX, SOURCE, STAGES, verify_sans_remote_cues
+from sans_remote_evidence import CAPTURES, MAX_PHASE_FIELDS, PREFIX, SOURCE, STAGES, verify_sans_remote_cues
 from verify_client_smoke import CATALOG_SHA, verify
 
 
@@ -49,11 +50,21 @@ def receipt():
             phase = {
                 "phase": ("remote_paid_firing_" if firing else "remote_charge_warning_") + str(distance),
                 "source": SOURCE, "source_uuid": source_uuid,
+                "fixture": {
+                    "native_job_fixture": {"setup": "synthetic_earned_state", "progression_playthrough": False,
+                                           "monarch_id": "judgment", "native_selection_committed": True,
+                                           "native_unique_claim": True, "restores_original_native_state": True},
+                    "qualification_fixture": {"setup": "synthetic_earned_state", "progression_playthrough": False,
+                                              "new_transcendent_qualified": True, "master_certificates": 6,
+                                              "transcendence_trial_certified": True, "true_authority_qualified": False,
+                                              "god_qualified": False, "native_state_preserved": True}},
                 "native_paid_deployment": 1100.0, "native_paid_volley": 605.0,
                 "native_volley_identity": deepcopy(identity), "native_volley_admission": deepcopy(admission),
                 "real_client_observer": True, "second_survival_server_player": True,
                 "allied_observer_hostile_husk_target": True, "source_owner_stationary": True,
                 "native_source_expected_present": distance == 110,
+                "production_draws": ["remote_cue_heads", "remote_cue_warning"]
+                                    + (["long_beam_geometry"] if firing or serial == 2 else []),
                 "native_view": {"render_chunks": 8, "server_requested_chunks": 8,
                                 "server_limit_chunks": 8, "entity_native_range_blocks": 160,
                                 "effective_tracking_blocks": 128},
@@ -91,6 +102,39 @@ class SansRemoteEvidenceTests(unittest.TestCase):
         warning = self.phase(self.good, firing=False)["remote_draw"]
         self.assertGreater(warning["nodes"][0]["first_ray_quads"], 0)
         self.assertEqual(warning["nodes"][3]["first_ray_quads"], 0)
+
+    def test_metadata_fixture_covers_the_actual_bounded_producer_envelope(self):
+        # Omitting producer fields from synthetic receipts previously hid the
+        # renderer's 17-field rejection. Keep this envelope tied to the emitter.
+        source = (Path(__file__).resolve().parents[1] / "addon/src/clientTest/java/com/huntersandgates"
+                  / "families/sans/clienttest/SansRemoteCueClientProbe.java").read_text(encoding="utf-8")
+        details = source.split("Map<String,Object> details(", 1)[1].split("void close(", 1)[0]
+        producer_fields = re.findall(r'\bresult\.put\("([^"]+)"', details)
+        self.assertEqual(len(producer_fields), len(set(producer_fields)))
+        self.assertEqual(len(producer_fields), MAX_PHASE_FIELDS)
+        for name in CAPTURES:
+            phase = self.good["screenshots"][name]["family_phase"]
+            with self.subTest(capture=name):
+                self.assertEqual(set(phase), set(producer_fields))
+                self.assertEqual(set(phase["fixture"]), {"native_job_fixture", "qualification_fixture"})
+                for fixture in phase["fixture"].values():
+                    self.assertEqual(fixture["setup"], "synthetic_earned_state")
+                    self.assertIs(fixture["progression_playthrough"], False)
+
+    def test_overfull_metadata_and_split_or_missing_fixture_records_are_rejected(self):
+        def old_split_shape(value):
+            phase = self.phase(value)
+            phase.update(phase.pop("fixture"))
+            self.assertEqual(len(phase), MAX_PHASE_FIELDS + 1)
+
+        self.reject(old_split_shape)
+        self.reject(lambda value: self.phase(value).update(extra_observation=True))
+        self.reject(lambda value: self.phase(value).pop("fixture"))
+        self.reject(lambda value: self.phase(value)["fixture"].pop("native_job_fixture"))
+        self.reject(lambda value: self.phase(value)["fixture"].pop("qualification_fixture"))
+        self.reject(lambda value: self.phase(value)["fixture"].update(qualification_fixture=[]))
+        self.reject(lambda value: self.phase(value).pop("production_draws"))
+        self.reject(lambda value: self.phase(value).update(production_draws=[True]))
 
     def test_each_of_the_four_actual_phase_captures_is_required(self):
         for name in CAPTURES:

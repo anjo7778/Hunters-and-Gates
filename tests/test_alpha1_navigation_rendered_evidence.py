@@ -19,9 +19,11 @@ def chunk(kind, payload):
     return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload) & 0xffffffff)
 
 
-def framebuffer(index, scale, visible):
+def framebuffer(index, scale, visible, covered_rows=None):
     """Produce unique synthetic RGB patterns, with an optional exact HUD stripe."""
     width, height = 1280, 720
+    gui_width = (width + scale - 1) // scale
+    hud_x = gui_width - min(184, gui_width // 2 - 16) - 8
     pattern = bytes(channel for x in range(width) for channel in (
         (x * 17 + index * 3) % 256, (x * 5 + index * 11) % 256, (x * 3 + index * 7) % 256))
     colors, rows, accent = set(), [], 0
@@ -29,9 +31,11 @@ def framebuffer(index, scale, visible):
         shift = (y * 3) % len(pattern)
         row = bytearray(pattern[shift:] + pattern[:shift])
         if visible and 66 * scale <= y < 114 * scale:
-            row[8 * scale * 3:10 * scale * 3] = b"\x77\xd9\xe9" * (2 * scale)
+            row[hud_x * scale * 3:(hud_x + 2) * scale * 3] = b"\x77\xd9\xe9" * (2 * scale)
+            if covered_rows is not None and covered_rows[0] * scale <= y < covered_rows[1] * scale:
+                row[hud_x * scale * 3:(hud_x + 2) * scale * 3] = b"\x0b\x15\x24" * (2 * scale)
         if 66 * scale <= y < 114 * scale:
-            accent += sum(row[x * 3:x * 3 + 3] == b"\x77\xd9\xe9" for x in range(8 * scale, 10 * scale))
+            accent += sum(row[x * 3:x * 3 + 3] == b"\x77\xd9\xe9" for x in range(hud_x * scale, (hud_x + 2) * scale))
         if y % 11 == 0:
             colors.update(bytes(row[x * 3:x * 3 + 3]) for x in range(0, width, 11))
         rows.append(b"\0" + row)
@@ -182,6 +186,15 @@ class Alpha1NavigationRenderedEvidenceTests(unittest.TestCase):
 
     def test_rejects_missing_compass_pixels_despite_success_receipt(self):
         self.replace_image("06-compass-scale2", framebuffer(50, 2, False))
+        with self.assertRaisesRegex(ValueError, "compass visibility"):
+            self.verify()
+
+    def test_rejects_partial_native_hud_occlusion_despite_success_receipt(self):
+        # The original Ranger overlap hid GUI rows76..102 and left168/384
+        # stripe pixels. A truthful pixel receipt must still fail visibility.
+        partial = framebuffer(52, 2, True, covered_rows=(76, 103))
+        self.assertEqual(168, partial[2])
+        self.replace_image("06-compass-scale2", partial)
         with self.assertRaisesRegex(ValueError, "compass visibility"):
             self.verify()
 

@@ -100,6 +100,8 @@ def _inputs(report, target):
 def _pixels(data, width, height, scale):
     """Canonical RGB identity and exact HUD stripe after bounded PNG validation."""
     channels = 3 if data[25] == 2 else 4
+    gui_width = (width + scale - 1) // scale
+    hud_x = gui_width - min(184, gui_width // 2 - 16) - 8
     offset, compressed = 8, bytearray()
     while offset < len(data):
         length = struct.unpack_from(">I", data, offset)[0]
@@ -120,7 +122,7 @@ def _pixels(data, width, height, scale):
                 predictor = left if mode == 1 else up if mode == 2 else (left + up) // 2 if mode == 3 else _paeth(left, up, upper_left)
                 row[index] = (row[index] + predictor) & 255
         if 66 * scale <= y < 114 * scale:
-            accent += sum(row[x * channels:x * channels + 3] == b"\x77\xd9\xe9" for x in range(8 * scale, 10 * scale))
+            accent += sum(row[x * channels:x * channels + 3] == b"\x77\xd9\xe9" for x in range(hud_x * scale, (hud_x + 2) * scale))
         if channels == 3:
             result.update(row)
         else:

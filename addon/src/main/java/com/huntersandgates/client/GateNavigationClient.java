@@ -106,9 +106,12 @@ public final class GateNavigationClient {
         var guidance = GateNavigation.guidance(current.target(), mc.player.getX(), mc.player.getY(),
                 mc.player.getZ(), mc.player.getYRot());
         var g = event.getGuiGraphics();
-        // Stay below the existing watch, left of the crosshair and away from boss bars.
-        int x = 8, y = 66, w = Math.min(184, g.guiWidth() / 2 - 16), h = 48;
-        if (w < 136 || g.guiHeight() < 168) return;
+        // Native class passives stack below the left-hand vitals at z=210.
+        // Reserve the right side below status effects and above combat controls;
+        // drawing later cannot make an overlapping native panel readable.
+        if (g.guiWidth() < 425 || g.guiHeight() < 216) return;
+        int w = Math.min(184, g.guiWidth() / 2 - 16), h = 48;
+        int x = g.guiWidth() - w - 8, y = 66;
         boolean lastKnown = current.status() == GateNavigation.Status.LAST_KNOWN;
         int accent = lastKnown ? 0xffe2b365 : 0xff77d9e9;
         g.fill(x, y, x + w, y + h, 0xc80b1524);

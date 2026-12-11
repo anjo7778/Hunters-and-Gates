@@ -6,6 +6,26 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 final class RangedBoneProgramTest {
+    @Test void prisonsRequireCompleteDistinctTargetGroupsAndFullWeightedCapacity(){
+        assertTrue(RangedBoneProgram.prisonCount(384,RangedBoneProgram.Kind.STANDARD,2,9).isEmpty());
+        assertTrue(RangedBoneProgram.prisonCount(384,RangedBoneProgram.Kind.STANDARD,1,16).isEmpty());
+        assertTrue(RangedBoneProgram.prisonCount(23,RangedBoneProgram.Kind.HEAVY,2,8).isEmpty());
+        assertEquals(8,RangedBoneProgram.prisonCount(24,RangedBoneProgram.Kind.HEAVY,2,0).orElseThrow());
+        assertEquals(16,RangedBoneProgram.prisonCount(128,RangedBoneProgram.Kind.COLOSSAL,2,16).orElseThrow());
+        assertEquals(128,RangedBoneProgram.prisonCount(384,RangedBoneProgram.Kind.STANDARD,32,0).orElseThrow());
+        assertThrows(IllegalArgumentException.class,()->program(RangedPreferences.BonePattern.PRISON,9,RangedBoneProgram.Kind.STANDARD));
+        assertThrows(IllegalArgumentException.class,()->program(RangedPreferences.BonePattern.PRISON,16,RangedBoneProgram.Kind.STANDARD));
+    }
+    @Test void smallBarrageKeepsActualLanesCenteredInsteadOfUsingPhantomBones(){
+        for(int count:new int[]{1,2,3,4,7,8,9,12}){
+            var p=program(RangedPreferences.BonePattern.BARRAGE,count,RangedBoneProgram.Kind.STANDARD);
+            for(int group=0;group<=(count-1)/8;group++){
+                int selected=group;var row=p.bones().stream().filter(b->b.emitter()==selected).toList();
+                assertEquals(0,row.stream().mapToDouble(b->b.origin().x).average().orElseThrow(),1e-12);
+            }
+            assertEquals(count,p.weightedPoints());assertEquals(40,p.nativeEntryPrice());
+        }
+    }
     private RangedBoneProgram.Program program(RangedPreferences.BonePattern pattern,int count,RangedBoneProgram.Kind kind){
         var target=new RangedBoneProgram.Target(UUID.fromString("cd026b8d-ad8a-4a04-92ec-aedc3b066842"),new Vec3(0,1,12),new Vec3(0,2.6,12),Vec3.ZERO);
         return RangedBoneProgram.layout(new Vec3(0,1,0),new Vec3(0,2.6,0),new Vec3(0,0,1),pattern,

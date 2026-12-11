@@ -99,6 +99,19 @@ public final class RangedBlasterGeometryPlan {
     }
     static Result prepare(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
             List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement){
+        var result=prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,placement,null);
+        if(settings==null||settings.formation()!=RangedPreferences.Formation.AUTO||placement!=null&&placement.fixed()!=null)return result;
+        // At most two alternatives, charged to the same original work budget.
+        // Explicit formations and already stationed origins are never moved.
+        for(var alternative:List.of(RangedPreferences.Formation.WALL,RangedPreferences.Formation.CROSSFIRE)){
+            if(result.plan().isPresent()||!retryGeometry(result.denial()))return result;
+            result=prepareFormation(owner,observation,settings,kinds,nativeReach,assigned,placement,alternative);
+        }
+        return result;
+    }
+    private static boolean retryGeometry(Denial denial){return denial==Denial.NO_CLEAR_MUZZLE||denial==Denial.NODE_OVERLAP||denial==Denial.OBSTRUCTED_TARGET||denial==Denial.OUT_OF_REACH;}
+    private static Result prepareFormation(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
+            List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement,RangedPreferences.Formation automaticAlternative){
         if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||!owner.isAlive()||owner.isRemoved()||settings==null)return denied(Denial.BAD_CONTEXT);
         if(observation==null||!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
@@ -121,9 +134,7 @@ public final class RangedBlasterGeometryPlan {
         }
         var formation=settings.formation();
         if(formation==RangedPreferences.Formation.AUTO){
-            // Geometry default only. Later combat scoring may change only this
-            // Auto value; manual choices keep their exact requested formation.
-            formation=kinds.size()<=(titan?4:8)||owner.position().distanceTo(targets.getFirst().position())>nativeReach-4
+            formation=automaticAlternative!=null?automaticAlternative:kinds.size()<=(titan?4:8)||owner.position().distanceTo(targets.getFirst().position())>nativeReach-4
                     ?RangedPreferences.Formation.WING:RangedPreferences.Formation.CIRCLE;
         }
         var chosen=new ArrayList<Node>(kinds.size());var hulls=new ArrayList<AABB>(kinds.size());

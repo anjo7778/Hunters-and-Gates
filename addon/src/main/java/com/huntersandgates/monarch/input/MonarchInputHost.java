@@ -39,7 +39,7 @@ public final class MonarchInputHost {
         long now=p.server.getTickCount();if(now<host.nextOpen)return false;host.nextOpen=now+4;
         host.publish(true);PacketDistributor.sendToPlayer(p,new MonarchSettingsOpenPacket(host.nonce));return true;
     }
-    private static boolean supported(ServerPlayer p){return p!=null&&p.connection!=null&&p.server.isSameThread()&&p.isAlive()&&!p.isRemoved()
+    private static boolean supported(ServerPlayer p){return p!=null&&p.connection!=null&&p.connection.player==p&&p.server.isSameThread()&&p.isAlive()&&!p.isRemoved()
             &&!p.isCreative()&&!p.isSpectator()&&p.server.getPlayerList().getPlayer(p.getUUID())==p
             &&PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1&&PowerProgression.owns(p,"sans")
             &&PowerProfiles.family(p).orElse(null)==PowerFamily.SANS;}

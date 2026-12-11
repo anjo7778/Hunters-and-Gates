@@ -54,6 +54,15 @@ public final class RangedBoneProgram {
         public double totalNativeDamage(){double sum=0;for(var bone:bones)sum+=nativeDamage(bone);return sum;}
     }
     private RangedBoneProgram(){}
+    /** Complete eight-bone groups, each for one genuinely observed body.
+     * A manual request is exact; insufficient capacity never truncates it. */
+    static OptionalInt prisonCount(int freePoints,Kind kind,int targets,int requested){
+        if(freePoints<0||kind==null||targets<1||requested<0||requested>384)return OptionalInt.empty();
+        int groups=Math.min(Math.min(16,targets),Math.min(384,freePoints)/(8*kind.points));
+        if(groups<1)return OptionalInt.empty();
+        if(requested>0)return requested%8==0&&requested/8<=groups?OptionalInt.of(requested):OptionalInt.empty();
+        return OptionalInt.of(groups*8);
+    }
     private static boolean point(Vec3 value){return value!=null&&Double.isFinite(value.lengthSqr());}
     private static Vec3 flat(Vec3 direction){var value=new Vec3(direction.x,0,direction.z);return value.lengthSqr()<1e-9?new Vec3(0,0,1):value.normalize();}
     /** Pure layout. Native preparation must resolve only genuinely unlocked
@@ -66,13 +75,24 @@ public final class RangedBoneProgram {
             throw new IllegalArgumentException("Resolved bounded actual-priced bone workload required");
         var forward=flat(facing);var right=new Vec3(-forward.z,0,forward.x);var bones=new ArrayList<Bone>(kinds.size());
         if(kinds.stream().mapToLong(k->Objects.requireNonNull(k).points).sum()>384)throw new IllegalArgumentException("Bone points exceed the shared mechanical envelope");
+        if(pattern==RangedPreferences.BonePattern.PRISON){
+            if(kinds.size()%8!=0||kinds.size()>128)throw new IllegalArgumentException("Complete bounded prison groups required");
+            var originals=new HashSet<UUID>();
+            for(int group=0;group<kinds.size();group+=8){
+                var original=Objects.requireNonNull(assigned.get(group)).original();
+                if(!originals.add(original))throw new IllegalArgumentException("One prison per original body required");
+                for(int lane=1;lane<8;lane++)if(!original.equals(Objects.requireNonNull(assigned.get(group+lane)).original()))
+                    throw new IllegalArgumentException("One original target per complete prison group required");
+            }
+        }
         for(int i=0;i<kinds.size();i++){
             var kind=Objects.requireNonNull(kinds.get(i));var color=Objects.requireNonNull(colors.get(i));var target=Objects.requireNonNull(assigned.get(i));
             int lane=i%8,group=i/8,fire=kind.charge+group*2;Vec3 origin,aim,velocity;
             Vec3 predicted=target.eye().add(target.observedVelocity().scale(Math.min(4,kind.charge/4.0)));
             switch(pattern){
                 case BARRAGE->{
-                    origin=ownerEye.add(right.scale((lane-3.5)*.32)).add(forward.scale(.8)).add(0,(lane%2)*.25,0);
+                    int columns=Math.min(8,kinds.size()-group*8);
+                    origin=ownerEye.add(right.scale((lane-(columns-1)*.5)*.32)).add(forward.scale(.8)).add(0,(lane%2)*.25,0);
                     aim=predicted;velocity=aim.subtract(origin).normalize().scale(.8);
                 }
                 case ERUPTION->{

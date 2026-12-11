@@ -21,6 +21,37 @@ import net.solocraft.api.hunter.HunterClassRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class RangedBlasterPlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void autoCanFindClearWallWhileExplicitBlockedWingRemainsExact(GameTestHelper h){
+        for(var p:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(p,Blocks.AIR);
+        try(var f=TestHunters.unawakened(h)){
+            h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Native awakening fixture");
+            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setYRot(0);f.player.setXRot(0);
+            f.player.setNoGravity(true);h.getLevel().addNewPlayer(f.player);
+            var target=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));
+            try{
+                h.setBlock(new BlockPos(10,3,10),Blocks.STONE);
+                double mana=f.state().MP;
+                var observation=RangedCombatObservation.capture(f.player,32,target.getUUID(),body->body==target).orElseThrow();
+                var auto=new RangedPreferences.Gaster(RangedPreferences.Formation.AUTO,RangedPreferences.Firing.AUTO,
+                        RangedPreferences.BlasterType.STANDARD,1,0,RangedPreferences.Targeting.FOCUS,RangedPreferences.Persistence.FOLLOW);
+                var kinds=List.of(RangedBlasterGeometryPlan.Kind.STANDARD);
+                var wall=RangedBlasterGeometryPlan.prepare(f.player,observation,auto,kinds,32);
+                h.assertTrue(wall.plan().isPresent(),"Auto must find clear alternate loaded geometry: "+wall.denial());
+                var plan=wall.plan().orElseThrow();
+                h.assertTrue(plan.requested().equals(auto)&&plan.actualFormation()==RangedPreferences.Formation.WALL
+                        &&plan.nodes().size()==1&&plan.weightedPoints()==1&&plan.originalTarget(0).orElseThrow()==target,
+                        "Fallback preserves Auto intent, exact point count and original target");
+                var explicit=new RangedPreferences.Gaster(RangedPreferences.Formation.WING,auto.firing(),auto.type(),1,0,auto.targeting(),auto.persistence());
+                var blocked=RangedBlasterGeometryPlan.prepare(f.player,observation,explicit,kinds,32);
+                h.assertTrue(blocked.plan().isEmpty()&&blocked.denial()==RangedBlasterGeometryPlan.Denial.NO_CLEAR_MUZZLE,
+                        "An explicit blocked Wing never silently changes formation");
+                h.assertTrue(f.state().MP==mana&&plan.currentObservation(f.player),"Read-only planning grants no payment or source");
+            }finally{target.discard();}
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void nativeMixedBatchUsesOneGridAndCannotOverlapAnEarlierTitan(GameTestHelper h){
         for(var p:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(p,Blocks.AIR);
         try(var f=TestHunters.unawakened(h)){

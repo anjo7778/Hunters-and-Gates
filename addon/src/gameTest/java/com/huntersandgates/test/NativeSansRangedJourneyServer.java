@@ -138,6 +138,14 @@ public final class NativeSansRangedJourneyServer {
             p.connection=new ServerGamePacketListenerImpl(server,transport,p,cookie);survival();p.setPos(.5,ARENA_FEET,.5);
         }
         void survival(){p.setGameMode(GameType.SURVIVAL);p.getAbilities().instabuild=false;p.getAbilities().invulnerable=false;}
+        void respawn(){
+            var old=p;check(!old.isAlive()&&old.connection.player==old,"Original dead body must own the real native listener before respawn");
+            old.connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+            p=old.server.getPlayerList().getPlayer(old.getUUID());
+            check(p!=null&&p!=old&&p.connection.player==p&&transport.getPacketListener()==p.connection,
+                    "Normal native respawn packet must replace the body and original listener owner together");
+            survival();acknowledge();
+        }
         void join(){
             p.server.getPlayerList().placeNewPlayer(transport,p,cookie);joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;
             check(transport.isConnected()&&transport.getPacketListener()==p.connection,"Original placed native listener must own this connected transport");
@@ -678,7 +686,7 @@ public final class NativeSansRangedJourneyServer {
                 check(source.fundedActive()&&source.leaseValid()&&elapsed<8,"Actual native death must interrupt an already paid but unfinished original charge");
                 s.priorBodyReady=s.ready;s.ready=null;var old=p;
                 old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Lifecycle must use real native player death");
-                s.player.p=s.server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);s.player.survival();s.player.acknowledge();
+                s.player.respawn();
                 check(s.player.p!=old&&!s.priorBodyReady.current(s.player.p)&&RangedPlayerSessions.ready(s.player.p).isEmpty()&&!source.leaseValid(),
                         "Native replacement body cannot inherit original readiness, source lease or paid charge");
                 double before=HunterMana.current(s.player.p);input(s.player.p,oldControls,3,MonarchInputArbiter.Kind.PRESS);
@@ -1266,7 +1274,7 @@ public final class NativeSansRangedJourneyServer {
             if(stage.equals("adopted")){finish();return;}
             priorBodyReady=ready;ready=null;var old=player.p;
             old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Actual native death is required");
-            player.p=server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);player.survival();player.acknowledge();
+            player.respawn();
             check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
             respawnAt=ticks;castAt=0;
         }

@@ -87,7 +87,7 @@ def verify_lifecycle_results(output,host):
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong lifecycle native process/source/run')
         require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign lifecycle native process/world')
-        require(row['development']=='advanced' and row['controlled_mastery_fixture'] is True and row['qualification_scenario']=='lifecycle','Lifecycle fixture is explicit controlled native work, never earned progress')
+        require(row['development']=='advanced' and row['controlled_mastery_fixture'] is True and row['qualification_scenario']=='lifecycle' and row.get('native_source_arena_real_enclosure') is True and row['native_source_arena_feet_y']==64,'Lifecycle fixture is explicit controlled native work, never earned progress')
         require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Lifecycle original player/log bytes changed')
         if stage=='seed':continue
         require(row['initial_ready_tick']>0 and row['gaster_lifecycle_native_entry_price']==row['gaster_lifecycle_entry_native_debit']>0 and row['gaster_lifecycle_native_cooldown_at_entry']>0 and row.get('gaster_lifecycle_no_source_before_entry') is True,'Actual original custody and paid native lifecycle admission required')
@@ -114,10 +114,10 @@ def verify_gravity_results(output,host):
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong gravity native process/source/run')
         require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign gravity native process/world')
-        require(row['development']=='advanced' and row['controlled_mastery_fixture'] is True and row['qualification_scenario']=='gravity','Gravity fixture is explicit controlled native work, never earned progress')
+        require(row['development']=='advanced' and row['controlled_mastery_fixture'] is True and row['qualification_scenario']=='gravity' and row.get('native_source_arena_real_enclosure') is True and row['native_source_arena_feet_y']==64,'Gravity fixture is explicit controlled native work, never earned progress')
         require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Gravity original player/log bytes changed')
         if stage=='seed':continue
-        require(row['initial_ready_tick']>0 and row.get('native_gravity_all_four_actions') is True,'Original fresh physical body readiness and all four actual gravity actions required')
+        require(row['initial_ready_tick']>0 and row.get('native_gravity_all_four_actions') is True and row.get('native_gravity_full_resistance_rejected_without_payment') is True,'Original fresh physical body readiness and all four actual gravity actions required')
         if archive is None:archive=row['archive_sha256']
         require(row['archive_sha256']==archive and re.fullmatch('[0-9a-f]{64}',archive),'Gravity historical archive custody changed')
         actions=row['native_gravity_actions'];require([x['action'] for x in actions]==['WELL','CRUSH','REPULSION','GRIP'],'Every actual deliberately selected native gravity action required')
@@ -143,6 +143,7 @@ def verify_results(output,host):
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==stage and row['source']==host['source'] and row['run']==host['run'],'Wrong or failed native process evidence')
         require(row.get('qualification_scenario','combat')=='combat','Lifecycle cannot replace the original combat journey')
+        require(row.get('native_source_arena_real_enclosure') is True and row['native_source_arena_feet_y']==64,'Physical enclosed disposable source arena required; ambient combat cannot substitute for a native source')
         require(process['stage']==stage and row['pid']==process['pid'] and process['exit_code']==0 and not process['timed_out'],'Host/native process identities or exit outcomes disagree')
         identity=(row['pid'],row['process_started']);require(identity not in identities,'Must use distinct native JVMs');identities.add(identity)
         require(row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'] and str(uuid.UUID(row['owner']))==row['owner'],'Native world and original owner must persist')

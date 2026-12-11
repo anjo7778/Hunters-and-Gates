@@ -17,7 +17,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         path=self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat');path.parent.mkdir(parents=True);path.write_bytes(original)
         for i,stage in enumerate(gate.STAGES):
             player=self.output/'player-files'/stage/(self.owner+'.dat');player.parent.mkdir(parents=True);player.write_bytes(('synthetic-player-'+stage).encode())
-            row={'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
+            row={'native_source_arena_real_enclosure':True,'native_source_arena_feet_y':64,'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
                  'pid':i+1,'process_started':f'2026-12-10T20:00:0{i}Z','world':str(self.output/'native-world'),'learned':'original-native-skill',
                  'initial_ready_tick':12,'replacement_ready_tick':90,'archive_sha256':archive,'paid_native_mana':20,'paid_native_debit':20,
                  'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
@@ -53,6 +53,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         self.save()
     def save(self):
         for stage,row in self.rows.items():gate.write(self.output/(stage+'-result.json'),row)
+    def test_source_scene_needs_its_real_enclosed_physical_arena(self):self.rows['reopened']['native_source_arena_real_enclosure']=False;self.rejected()
     def test_advanced_stationary_bone_fixture_must_naturally_settle(self):self.advanced();self.rows['reopened']['bone_naturally_stationary_ticks_before_cast']=0;self.rejected()
     def test_low_mp_source_must_retire_without_payment_or_free_work(self):self.rows['reopened']['gaster_persistent_low_mp_retired_without_payment']=False;self.rejected()
     def test_nominal_low_mp_flag_cannot_substitute_for_actual_low_native_bank(self):self.rows['reopened']['gaster_persistent_low_mp_bank']=160;self.rejected()
@@ -175,12 +176,13 @@ class SansNativeGravityEvidenceTests(unittest.TestCase):
                     'original_flags_preserved':True,'source_control_capacity_released':True,'native_input_replay_rejected':True,
                     'actual_health_lost':12,'paid_native_damage_facts':1,'actual_lift_and_slam_before_damage':True,'peak_lift':1.3,
                     'directional_displacement':1.2,'no_hidden_damage':True})
-            row.update(qualification_scenario='gravity',native_gravity_all_four_actions=True,native_gravity_actions=actions)
+            row.update(qualification_scenario='gravity',native_gravity_full_resistance_rejected_without_payment=True,native_gravity_all_four_actions=True,native_gravity_actions=actions)
         self.base.save()
     def rejected(self):
         self.base.save()
         with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
     def test_complete_synthetic_gravity_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'gravity')
+    def test_actual_full_native_resistance_must_reject_without_payment(self):self.rows['reopened']['native_gravity_full_resistance_rejected_without_payment']=False;self.rejected()
     def test_gravity_cannot_replace_combat(self):self.host['scenario']='combat';self.rejected()
     def test_missing_deliberate_action_cannot_pass(self):self.rows['adopted']['native_gravity_actions'].pop();self.rejected()
     def test_each_action_needs_real_native_debit(self):self.rows['reopened']['native_gravity_actions'][2]['native_debit']=0;self.rejected()

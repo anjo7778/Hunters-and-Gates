@@ -50,7 +50,18 @@ import net.solocraft.util.CooldownManager;
  * proves custody/payment only; never an earned trial, boss or Authority grant. */
 @EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
 public final class NativeSansRangedJourneyServer {
+    private static final int ARENA_FEET=64;
     private static Scenario active;
+    /** Real blocks in this marker-validated disposable world isolate source
+     * physics from ambient combat. No external entity/AI/damage is modified. */
+    private static void prepareArena(net.minecraft.server.level.ServerLevel level){
+        for(int x=-12;x<=12;x++)for(int z=-12;z<=44;z++)for(int y=ARENA_FEET-1;y<=ARENA_FEET+16;y++){
+            boolean boundary=x==-12||x==12||z==-12||z==44||y==ARENA_FEET-1||y==ARENA_FEET+16;
+            var pos=new BlockPos(x,y,z);
+            if(boundary)level.setBlockAndUpdate(pos,Blocks.STONE.defaultBlockState());
+            else check(level.getBlockState(pos).isAir(),"Disposable enclosed arena interior must remain original clear space");
+        }
+    }
     private NativeSansRangedJourneyServer(){}
     private static void check(boolean condition,String reason){if(!condition)throw new AssertionError(reason);}
     @SubscribeEvent public static void started(ServerStartedEvent e){
@@ -106,7 +117,7 @@ public final class NativeSansRangedJourneyServer {
             cookie=new CommonListenerCookie(profile,0,initial.clientInformation(),false,ConnectionType.NEOFORGE);
             p=new ServerPlayer(server,server.overworld(),profile,cookie.clientInformation());transport=new Connection(PacketFlow.SERVERBOUND);
             channel=new EmbeddedChannel(new UnconfiguredPipelineHandler.Inbound(),transport);NetworkRegistry.configureMockConnection(transport);
-            p.connection=new ServerGamePacketListenerImpl(server,transport,p,cookie);survival();p.setPos(.5,-59,.5);
+            p.connection=new ServerGamePacketListenerImpl(server,transport,p,cookie);survival();p.setPos(.5,ARENA_FEET,.5);
         }
         void survival(){p.setGameMode(GameType.SURVIVAL);p.getAbilities().instabuild=false;p.getAbilities().invulnerable=false;}
         void join(){p.server.getPlayerList().placeNewPlayer(transport,p,cookie);joined=true;survival();acknowledge();}
@@ -140,13 +151,28 @@ public final class NativeSansRangedJourneyServer {
     private static final class GravityJourney {
         final Scenario s;final List<Map<String,Object>> actions=new ArrayList<>();
         final RangedPreferences.GravityAction[] order={RangedPreferences.GravityAction.WELL,RangedPreferences.GravityAction.CRUSH,RangedPreferences.GravityAction.REPULSION,RangedPreferences.GravityAction.GRIP};
-        int ticks,index,requestedAt,nativeTick,firstMotion;double beforeMana,maxDisplacement;float beforeHealth;Vec3 origin,direction;
+        int ticks,index,requestedAt,nativeTick,firstMotion,resistanceAt;double resistanceMana;int resistanceCooldown;double beforeMana,maxDisplacement;float beforeHealth;Vec3 origin,direction;
         RangedGravityController source;NativeCastCommits.Subscription watch;FamilyDamageObservations.Subscription damage;
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
         final List<Map<String,Object>> samples=new ArrayList<>();
         GravityJourney(Scenario s){this.s=s;s.custody();s.report.put("native_gravity_actions",actions);}
         void tick()throws Exception{
             ticks++;check(ticks<1100,"Separate bounded native gravity journey timed out");s.player.acknowledge();var p=s.player.p;
+            if(index==order.length){
+                if(resistanceAt==0){
+                    if(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")>0)return;
+                    s.target=new PhysicsTarget(s.server.overworld());s.target.setPos(.5,ARENA_FEET,10.5);s.target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+                    check(s.server.overworld().addFreshEntity(s.target)&&s.target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).getValue()==1,"Actual native fully resistant original body required");
+                    resistanceAt=ticks;resistanceMana=HunterMana.current(p);resistanceCooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip");
+                    var input=new MonarchControlPacket.Input(s.player.controls.session(),5,8,MonarchInputArbiter.Kind.TAP.ordinal(),5);
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(input));return;
+                }
+                check(HunterMana.current(p)==resistanceMana&&AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")==resistanceCooldown
+                        &&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,
+                        "Original full native resistance must reject ineffective gravity before payment/cooldown/source or shared capacity");
+                if(ticks-resistanceAt<4)return;
+                s.target.discard();s.report.put("native_gravity_full_resistance_rejected_without_payment",true);s.report.put("native_gravity_all_four_actions",true);s.finish();return;
+            }
             if(requestedAt==0){
                 check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Next gravity action starts without inherited capacity/source");
                 if(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")>0)return;
@@ -186,7 +212,6 @@ public final class NativeSansRangedJourneyServer {
                 if(action==RangedPreferences.GravityAction.REPULSION)check(source.observations().getFirst().impulses()==1,"Repulsion is one real separately paid push, not repeated free forces");
             }
             actions.add(row);watch.close();damage.close();target.discard();source=null;requestedAt=0;receipts.clear();facts.clear();samples.clear();firstMotion=0;maxDisplacement=0;index++;
-            if(index==order.length){s.report.put("native_gravity_all_four_actions",true);s.finish();}
         }
         double receiptBankAfter;
         void begin(){
@@ -195,9 +220,9 @@ public final class NativeSansRangedJourneyServer {
             var request=new RangedPreferences(selected.revision(),selected.gaster(),selected.bones(),new RangedPreferences.Gravity(gr.action(),1,gr.intensity(),gr.durationTicks()),selected.utility(),selected.authority(),selected.spending(),selected.reserveMana(),selected.automaticDodge());
             check(RangedPreferencesStore.update(p,old.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Deliberate manual gravity action must use original saved revision check");
             check(RangedPreferencesStore.read(p).preferences().orElseThrow().gravity().action()==action,"Native cast must honor exact saved gravity action");
-            for(int x=-8;x<=8;x++)for(int z=-8;z<=32;z++)s.server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
-            p.teleportTo(.5,-59,.5);p.setYRot(action==RangedPreferences.GravityAction.GRIP?90:0);p.setXRot(0);s.player.acknowledge();direction=p.getLookAngle();
-            s.target=new PhysicsTarget(s.server.overworld());s.target.setPos(.5,-59,10.5);s.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);s.target.setHealth(5000);
+            for(int x=-8;x<=8;x++)for(int z=-8;z<=32;z++)s.server.overworld().setBlockAndUpdate(new BlockPos(x,ARENA_FEET-1,z),Blocks.STONE.defaultBlockState());
+            p.teleportTo(.5,ARENA_FEET,.5);p.setYRot(action==RangedPreferences.GravityAction.GRIP?90:0);p.setXRot(0);s.player.acknowledge();direction=p.getLookAngle();
+            s.target=new PhysicsTarget(s.server.overworld());s.target.setPos(.5,ARENA_FEET,10.5);s.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);s.target.setHealth(5000);
             check(s.server.overworld().addFreshEntity(s.target),"Fresh actual original native body isolates this paid action");origin=s.target.position();beforeHealth=s.target.getHealth();beforeMana=HunterMana.current(p);requestedAt=ticks;
             watch=NativeCastCommits.observe(p,80,r->{check(r.ability()==PowerCatalog.get().abilities().get("sans_soul_grip")&&r.paidAmount()>0&&AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")>0,
                     "Original learned native gravity root/cooldown/positive debit required");receipts.add(r);nativeTick=s.server.getTickCount();receiptBankAfter=HunterMana.current(p);}).orElseThrow();
@@ -220,9 +245,9 @@ public final class NativeSansRangedJourneyServer {
             check(RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent()&&FamilyConstructs.count(p)==0,
                     "Lifecycle starts with actual fresh body readiness and no inherited paid source");
             check(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")==0,"Lifecycle cannot clear or bypass original native root recovery");
-            for(int x=-8;x<=8;x++)for(int z=-8;z<=24;z++)s.server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
-            p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);s.player.acknowledge();
-            s.target=new PhysicsTarget(s.server.overworld());s.target.setPos(.5,-59,10.5);
+            for(int x=-8;x<=8;x++)for(int z=-8;z<=24;z++)s.server.overworld().setBlockAndUpdate(new BlockPos(x,ARENA_FEET-1,z),Blocks.STONE.defaultBlockState());
+            p.teleportTo(.5,ARENA_FEET,.5);p.setYRot(0);p.setXRot(0);s.player.acknowledge();
+            s.target=new PhysicsTarget(s.server.overworld());s.target.setPos(.5,ARENA_FEET,10.5);
             s.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);s.target.setHealth(5000);
             check(!s.target.isNoAi()&&!s.target.isNoGravity()&&s.server.overworld().addFreshEntity(s.target),"Original ordinary-physics lifecycle target required");
             nativeBefore=HunterMana.current(p);oldControls=s.player.controls.session();
@@ -349,6 +374,7 @@ public final class NativeSansRangedJourneyServer {
             report.put("development",development);report.put("controlled_mastery_fixture",advanced);
             report.put("scope","Controlled native Sans migration, original saved custody and paid source proof. Advanced variant seeds explicit level50/advanced mastery only in its fresh seed process; NOT earned mastery, Job Change, Authority, trials, rendered or full redesign acceptance.");
             check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
+            prepareArena(server.overworld());report.put("native_source_arena_real_enclosure",true);report.put("native_source_arena_feet_y",ARENA_FEET);
             server.overworld().getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
             server.overworld().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true,server);
             server.overworld().getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false,server);server.overworld().setDayTime(18000);
@@ -824,7 +850,7 @@ public final class NativeSansRangedJourneyServer {
                     old.bones(),old.gravity(),old.utility(),old.authority(),old.spending(),old.reserveMana(),old.automaticDodge());
             check(RangedPreferencesStore.update(p,old.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Explicit persistent manual choice uses the original saved revision check");
             target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());
-            target.setPos(p.getX(),-59,p.getZ()+10);target.setNoAi(!advanced);target.setNoGravity(!advanced);
+            target.setPos(p.getX(),ARENA_FEET,p.getZ()+10);target.setNoAi(!advanced);target.setNoGravity(!advanced);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Original real persistent target joins the disposable world");
             persistentAt=ticks;persistentMana=HunterMana.current(p);
             castWatch=NativeCastCommits.observe(p,140,receipt->{
@@ -961,9 +987,9 @@ public final class NativeSansRangedJourneyServer {
         }
         void cast(){
             var p=player.p;custody();
-            for(int x=-8;x<=8;x++)for(int z=-8;z<=40;z++)server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
-            p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
-            target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,-59,10.5);target.setNoAi(!advanced);target.setNoGravity(!advanced);
+            for(int x=-8;x<=8;x++)for(int z=-8;z<=40;z++)server.overworld().setBlockAndUpdate(new BlockPos(x,ARENA_FEET-1,z),Blocks.STONE.defaultBlockState());
+            p.teleportTo(.5,ARENA_FEET,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
+            target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,ARENA_FEET,10.5);target.setNoAi(!advanced);target.setNoGravity(!advanced);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();
             var runtime=RangedCombatRuntime.current(p).orElseThrow();var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
             double beforeQuote=HunterMana.current(p);var occupied=runtime.capacity().occupied();

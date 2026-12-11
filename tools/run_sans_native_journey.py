@@ -133,7 +133,36 @@ def verify_gravity_results(output,host):
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,'scenario':'gravity',
             'scope':'Separate controlled original-native four gravity actions/paid physical bodies/real Crush landing. Does not replace combat/lifecycle or qualify earned Job/trials/rendered/full Sans.'}
 
+def verify_learning_results(output,host):
+    rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
+    require(host['status']=='passed' and host['development']=='beginner' and host['scenario']=='learning' and len(host['processes'])==3,'Separate ordinary Beginner native learning journey required')
+    require(len({(r['pid'],r['process_started']) for r in rows})==3,'Learning needs three original distinct native JVMs')
+    expected={'Bone Barrage','Gaster Blaster','Hunter Shortcut','Hunter Soul Grip','Hunter Emergency Shortcut'}
+    original={'Bone Barrage','Gaster Blaster','Hunter Shortcut'}
+    def names(raw):
+        require(isinstance(raw,str) and len(raw)<65536,'Bounded original native learned string required')
+        values=[v for v in re.split('[.,]',raw) if v]
+        require(len(values)==len(set(values)),'Duplicate native baseline learning')
+        return set(values)
+    archive=None
+    for stage,row,process in zip(STAGES,rows,host['processes']):
+        require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong original learning process/source/run')
+        require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'] and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign native learning player/world')
+        require(row['development']=='beginner' and row['controlled_mastery_fixture'] is False and row['qualification_scenario']=='learning' and row.get('native_source_arena_real_enclosure') is True and row['native_source_arena_feet_y']==64,'Learning cannot use Advanced mastery fixtures or replace another scenario')
+        require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Original native learning player/log bytes changed')
+        before=names(row['learning_before']);after=names(row['learning_after'])
+        if stage=='seed':
+            require(row.get('learning_seed_uses_original_owner_only') is True and before==after==original,'Seed must use only the original normal owner for the three legacy awakening roots')
+        else:
+            require(row['initial_ready_tick']>0 and 0<=row['learning_elapsed_native_ticks']<100 and after==expected and before==(original if stage=='adopted' else expected),'Normal original periodic learning and exact reopen custody required')
+            require(all(row.get(k) is True for k in ('learning_original_periodic_owner','learning_original_skills_preserved','learning_only_five_consolidated_roots','learning_baseline_usable_before_job','learning_native_job_still_locked')),'Baseline roots must be normally learned/usable without issuing a job/trial/Authority')
+            require(row['learning_actual_skill_points']==7 and row['learning_actual_level']==10 and row['learning_native_denial']=='Complete the native Job Change quest, level and points requirements before entering.','Normal learning must retain native SP/level and the genuine native Job Change gate')
+            require(re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (archive is None or row['archive_sha256']==archive),'Learning must preserve the original migration archive')
+            archive=row['archive_sha256']
+    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,'scenario':'learning','scope':'Actual original periodic native starter learning, preservation/reopen and locked native Job Change only; controlled awakening/level10, not earned level/mastery, six-chamber combat or Authority acceptance.'}
+
 def verify_results(output,host):
+    if host.get('scenario')=='learning':return verify_learning_results(output,host)
     if host.get('scenario')=='gravity':return verify_gravity_results(output,host)
     if host.get('scenario')=='lifecycle':return verify_lifecycle_results(output,host)
     require(host.get('scenario','combat')=='combat','Unknown native Sans qualification scenario')
@@ -217,9 +246,10 @@ def verify_results(output,host):
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity'],default='combat');args=parser.parse_args()
-    require(args.scenario=='combat' or args.development=='advanced','Lifecycle uses its explicit controlled Advanced native seed')
-    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning'],default='combat');args=parser.parse_args()
+    require(args.scenario in ('combat','learning') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
+    require(args.scenario!='learning' or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
@@ -242,7 +272,7 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     '-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
             began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)

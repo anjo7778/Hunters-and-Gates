@@ -326,6 +326,7 @@ public final class NativeSansRangedJourneyServer {
         RangedGasterController gasterSource;
         GravityJourney gravityJourney;
         final boolean gravityRequested=Boolean.getBoolean("huntersgates.sansGravityJourney");
+        final boolean learningRequested=Boolean.getBoolean("huntersgates.sansLearningJourney");
         Lifecycle lifecycle;
         final boolean lifecycleRequested=Boolean.getBoolean("huntersgates.sansGasterLifecycle");
         boolean retainedPlanningObserved;
@@ -363,10 +364,11 @@ public final class NativeSansRangedJourneyServer {
             check(world.getParent().equals(directory)&&world.getFileName().toString().equals("native-world")&&Files.readString(directory.resolve("sans-ranged-journey.marker")).trim().equals(run),"Only this explicitly marked new disposable world is in scope");
             check(!Boolean.getBoolean("huntersgates.workshopRestart")&&!Boolean.getBoolean("huntersgates.progressionJourney"),"Other native scenarios must remain inactive");
             owner=UUID.nameUUIDFromBytes(("HG-Sans-disk-"+run).getBytes(StandardCharsets.UTF_8));
-            check(!(lifecycleRequested&&gravityRequested),"One separate native scenario at a time");
+            check((lifecycleRequested?1:0)+(gravityRequested?1:0)+(learningRequested?1:0)<=1,"One separate native scenario at a time");
+            check(!learningRequested||!advanced,"Learning journey uses ordinary Beginner mastery only");
             check(!gravityRequested||advanced,"Separate gravity requires controlled Advanced native seed");
             check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
-            report.put("qualification_scenario",gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
+            report.put("qualification_scenario",learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
@@ -383,7 +385,13 @@ public final class NativeSansRangedJourneyServer {
             var p=player.p;var item=p.getInventory().getItem(0);var marker=item.get(DataComponents.CUSTOM_DATA);
             check(item.is(Items.IRON_SWORD)&&item.getDamageValue()==37&&marker!=null&&marker.copyTag().getUUID("original").equals(owner),"Exact original native item custody must survive");
             check(state(p).JOB==0&&state(p).SkillPoints==7&&state(p).HunterRank==0,"No native job, rank or skill points are granted by migration");
-            check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
+            if(!learningRequested)check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
+            else {
+                var before=java.util.Arrays.stream(learned.split("[.,]" )).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
+                var after=new java.util.HashSet<>(HunterSkills.learned(p));
+                check(after.containsAll(before),"Ordinary learning must preserve every original native learned skill");
+                check(after.stream().allMatch(n->List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)),"Normal learning adds only the five consolidated baseline roots, never retired aliases/Authority");
+            }
         }
         void tick()throws Exception{
             ticks++;check(ticks<600,"Bounded actual native Sans journey timed out");
@@ -392,9 +400,11 @@ public final class NativeSansRangedJourneyServer {
                 if(stage.equals("seed")){
                     check(!Files.exists(file),"Never seed an existing actor");check(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Controlled native class fixture");PowerProfiles.assignForTest(p,PowerFamily.SANS);
                     var s=state(p);s.Player=true;s.Level=advanced?50:10;s.prevLevel=s.Level;s.Intelligence=100;s.Mana=advanced?10000:1000;s.MP=advanced?5000:800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
+                    if(!learningRequested){
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get("gaster_blaster").name());
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get("bone_barrage").name());
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get(advanced?"sans_instinctive_dodge":"sans_emergency_shortcut").name());
+                    HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_soul_grip").name());
                     if(advanced){
                         // Controlled native fixture, not earned evidence. Only
                         // the absent-player-file seed branch can write it.
@@ -407,6 +417,7 @@ public final class NativeSansRangedJourneyServer {
                                 preferences.gravity(),preferences.utility(),preferences.authority(),preferences.spending(),preferences.reserveMana(),preferences.automaticDodge());
                         check(RangedPreferencesStore.update(p,preferences.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled original manual Barrage selection");
                     }
+                    }
                     var item=new ItemStack(Items.IRON_SWORD);item.setDamageValue(37);var marker=new CompoundTag();marker.putUUID("original",owner);item.set(DataComponents.CUSTOM_DATA,CustomData.of(marker));p.getInventory().setItem(0,item);
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
@@ -414,6 +425,7 @@ public final class NativeSansRangedJourneyServer {
                 custody();player.join();player.p.setNoGravity(true);
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
+                    if(learningRequested){report.put("learning_before",learned);report.put("learning_after",state(player.p).Plist);report.put("learning_seed_uses_original_owner_only",true);}
                     check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");finish();return;
                 }
                 check(RangedPlayerSessions.ready(player.p).isEmpty(),"Saved metadata must not immediately grant fresh body readiness");pendingObserved=true;
@@ -431,6 +443,7 @@ public final class NativeSansRangedJourneyServer {
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
                 if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
             }
+            if(learningRequested){tickLearning();return;}
             if(gravityRequested){
                 if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)gravityJourney=new GravityJourney(this);
                 return;
@@ -1010,6 +1023,22 @@ public final class NativeSansRangedJourneyServer {
             var nonce=player.controls.session();settingsAt=ticks;wheelRevision=RangedPreferencesStore.read(p).preferences().orElseThrow().revision();
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,1,2,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),1)));
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,2,2,1,wheelRevision,RangedWheelFields.FORMATION.ordinal(),RangedPreferences.Formation.WING.ordinal())));
+        }
+        void tickLearning()throws Exception{
+            var p=player.p;check(!advanced,"No mastery fixture is admitted into the normal learning proof");
+            check(ticks-readyAt<100,"Original periodic learning must supply baseline roots within its bounded native cadence");
+            var roots=List.of("gaster_blaster","bone_barrage","shortcut","sans_soul_grip","sans_emergency_shortcut");
+            if(!roots.stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())))return;
+            check(roots.stream().allMatch(id->com.huntersandgates.platform.PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(id))),"Every normally learned baseline root is actually usable before native Job Change");
+            custody();check(FamilyConstructs.count(p)==0,"Learning cannot create paid or free combat sources");
+            var denied=RangedJobTrial.enter(p);
+            check(!RangedJobTrial.certified(p)&&!com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p)&&state(p).JOB==0,
+                    "Normal starter learning cannot satisfy native Job Change or issue a trial/job/Authority");
+            report.put("learning_before",learned);report.put("learning_after",state(p).Plist);report.put("learning_original_periodic_owner",true);
+            report.put("learning_original_skills_preserved",true);report.put("learning_only_five_consolidated_roots",HunterSkills.learned(p).size()==5);
+            report.put("learning_baseline_usable_before_job",true);report.put("learning_native_job_still_locked",true);report.put("learning_native_denial",denied);
+            report.put("learning_actual_skill_points",state(p).SkillPoints);report.put("learning_actual_level",state(p).Level);
+            report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();
         }
         void finish()throws Exception{
             custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();

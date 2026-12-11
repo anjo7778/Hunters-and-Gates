@@ -63,6 +63,7 @@ public final class PowerProfiles {
         var owned=portfolio.map(p->p.families().keySet()).orElseGet(()->family(player).map(f->java.util.Set.of(f.id())).orElse(java.util.Set.of()));
         owned.forEach(family->PowerPolicyServer.observeExisting(player.server,holder,family));
         owned.stream().map(PowerFamily::fromId).flatMap(Optional::stream).forEach(family -> PowerAbilities.forFamily(family).forEach(ability -> {
+            if(!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id())))return;
             if(!com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id())))return;
             if (NativeHunterAccess.learn(player, ability.name())) {
                 NativeHunterAccess.equipFirstFree(player, ability.name());

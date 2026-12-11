@@ -194,4 +194,34 @@ class SansNativeGravityEvidenceTests(unittest.TestCase):
     def test_gravity_cannot_install_hidden_damage(self):self.rows['reopened']['native_gravity_actions'][2]['no_hidden_damage']=False;self.rejected()
     def test_all_source_control_and_shared_capacity_must_release(self):self.rows['adopted']['native_gravity_actions'][0]['source_control_capacity_released']=False;self.rejected()
 
+class SansNativeLearningEvidenceTests(unittest.TestCase):
+    """Synthetic rejection controls only, never native learning evidence."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='learning'
+        original='.Bone Barrage,Hunter Shortcut,Gaster Blaster,';complete=original+'Hunter Soul Grip,Hunter Emergency Shortcut,'
+        for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-learning-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='learning',learning_before=complete if stage=='reopened' else original,learning_after=original if stage=='seed' else complete,
+                       learning_seed_uses_original_owner_only=True,learning_original_periodic_owner=True,learning_original_skills_preserved=True,
+                       learning_only_five_consolidated_roots=True,learning_baseline_usable_before_job=True,learning_native_job_still_locked=True,
+                       learning_actual_skill_points=7,learning_actual_level=10,learning_elapsed_native_ticks=20,
+                       learning_native_denial='Complete the native Job Change quest, level and points requirements before entering.')
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_learning_control_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'learning')
+    def test_learning_cannot_replace_original_combat_evidence(self):self.host['scenario']='combat';self.rejected()
+    def test_seed_cannot_pregrant_the_missing_roots(self):self.rows['seed']['learning_after']+='Hunter Soul Grip,';self.rejected()
+    def test_only_original_periodic_owner_can_supply_missing_roots(self):self.rows['adopted']['learning_original_periodic_owner']=False;self.rejected()
+    def test_learning_cannot_issue_a_native_job(self):self.rows['adopted']['learning_native_job_still_locked']=False;self.rejected()
+    def test_native_points_must_stay_owned(self):self.rows['reopened']['learning_actual_skill_points']=8;self.rejected()
+    def test_learning_requires_all_five_usable_baseline_roots(self):self.rows['adopted']['learning_after']=self.rows['adopted']['learning_before'];self.rejected()
+    def test_retired_aliases_are_not_new_baseline_skills(self):self.rows['adopted']['learning_after']+='Hunter Colossus,';self.rejected()
+    def test_new_learning_must_survive_original_reopen(self):self.rows['reopened']['learning_before']=self.rows['adopted']['learning_before'];self.rejected()
+    def test_mastery_fixture_cannot_replace_normal_learning(self):self.rows['adopted']['controlled_mastery_fixture']=True;self.rejected()
+    def test_native_learning_requires_exact_original_player_bytes(self):
+        p=self.output/'player-files'/'adopted'/(self.rows['adopted']['owner']+'.dat');p.write_bytes(b'substituted');self.rejected()
+
 if __name__=='__main__':unittest.main()

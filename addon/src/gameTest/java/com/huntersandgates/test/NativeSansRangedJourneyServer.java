@@ -271,7 +271,25 @@ public final class NativeSansRangedJourneyServer {
             check(mobs.size()<=64,"Original native quest observation remains bounded");mobs.forEach(m->nativeEnemies.add(m.getUUID()));
             if(mobs.isEmpty()){check(ticks-entryAt<800,"Original native quest must produce its real original enemies");return;}
             var target=mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow();move(p,target,false);
-            if(breaking!=null)return;cast(p,"bone_barrage");persistent(p);
+            if(breaking!=null)return;cast(p,"bone_barrage");persistent(p);defend(p,target);
+        }
+        void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
+            if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;
+            var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            if(preferences.gravity().action()!=RangedPreferences.GravityAction.REPULSION){
+                long gesture=++sequence;double before=HunterMana.current(p);
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,8,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,8,gesture,preferences.revision(),RangedWheelFields.GRAVITY.ordinal(),RangedPreferences.GravityAction.REPULSION.ordinal())));
+                check(HunterMana.current(p)==before,"Actual native gravity wheel changes only its saved preference, never grants a source or debit");return;
+            }
+            if(p.distanceToSqr(target)<36&&AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")==0){
+                long gesture=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,8,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));
+            }
+            if(p.distanceToSqr(target)<9&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
+                var away=p.position().subtract(target.position()).multiply(1,0,1);if(away.lengthSqr()<1e-5)return;
+                float yaw=(float)Math.toDegrees(Math.atan2(-away.x,away.z));p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,0,p.onGround()));
+                long gesture=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,9,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));
+            }
         }
         void persistent(ServerPlayer p){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
@@ -301,6 +319,11 @@ public final class NativeSansRangedJourneyServer {
             }
             check(ticks-breakingAt<700,"Ordinary native bare-hand gate interaction must finish or refuse within its bounded observation");return true;
         }
+        void stopMining(ServerPlayer p){
+            if(breaking==null)return;
+            p.connection.handlePlayerAction(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK,breaking,net.minecraft.core.Direction.UP,++sequence));
+            if(blockInputs.size()<16)blockInputs.add(Map.of("native_tick",s.server.getTickCount(),"block",breaking.toShortString(),"action","ABORT_DESTROY_BLOCK","reason","actual_visible_hostile"));breaking=null;
+        }
         void cast(ServerPlayer p,String id){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)return;
             var ability=PowerCatalog.get().abilities().get(id);check(ability!=null&&HunterSkills.hasLearned(p,ability.name()),"Only normally learned native roots may enter the original cast registry");
@@ -313,7 +336,21 @@ public final class NativeSansRangedJourneyServer {
             var offset=direction.scale(.18);var destination=p.position().add(offset);var level=p.serverLevel();var feet=BlockPos.containing(destination);
             if(breaking!=null&&!level.getBlockState(breaking).is(Blocks.IRON_BARS))breaking=null;
             boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
-            if(blocked&&direction.lengthSqr()>0){
+            boolean visibleThreat=!approach&&p.hasLineOfSight(target);
+            if(visibleThreat){
+                stopMining(p);
+                // Walk around actual collision rather than beginning another
+                // long mining action while a visible enemy is attacking.
+                if(blocked){
+                    for(double angle:new double[]{Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,3*Math.PI/4,-3*Math.PI/4,Math.PI}){
+                        var alternate=offset.yRot((float)angle);var at=p.position().add(alternate);var support=BlockPos.containing(at);
+                        if(!level.hasChunkAt(support)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(alternate))
+                                ||!level.getBlockState(support.below()).isFaceSturdy(level,support.below(),net.minecraft.core.Direction.UP))continue;
+                        destination=at;feet=support;blocked=false;break;
+                    }
+                }
+            }
+            if(blocked&&!visibleThreat&&direction.lengthSqr()>0){
                 var moved=p.getBoundingBox().move(offset);BlockPos obstacle=null;
                 for(int y=(int)Math.floor(moved.minY);y<=(int)Math.floor(moved.maxY)&&obstacle==null;y++)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){
                     var at=new BlockPos(x,y,z);if(!level.hasChunkAt(at)||!level.getBlockState(at).is(Blocks.IRON_BARS))continue;

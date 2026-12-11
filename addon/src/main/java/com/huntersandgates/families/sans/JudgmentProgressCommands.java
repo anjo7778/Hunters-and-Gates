@@ -31,16 +31,23 @@ public final class JudgmentProgressCommands {
                 .then(Commands.literal("claim").executes(c->claim(c.getSource()))));
     }
     private static int enter(CommandSourceStack source)throws CommandSyntaxException{
-        tell(source,JudgmentHall.enter(source.getPlayerOrException()));return 1;
+        var p=source.getPlayerOrException();
+        tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)?com.huntersandgates.families.sans.ranged.RangedJobTrial.enter(p):JudgmentHall.enter(p));return 1;
     }
     private static int enter(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
-        tell(source,JudgmentHall.enter(source.getPlayerOrException(),trial));return 1;
+        var p=source.getPlayerOrException();
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)){
+            tell(source,trial==JudgmentTrialProgress.Trial.JOB_CHANGE?com.huntersandgates.families.sans.ranged.RangedJobTrial.enter(p):"This redesigned trial remains locked pending its authored native qualification.");return 1;
+        }
+        tell(source,JudgmentHall.enter(p,trial));return 1;
     }
     private static int practice(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
-        tell(source,JudgmentHall.practice(source.getPlayerOrException(),trial));return 1;
+        var p=source.getPlayerOrException();
+        tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)?"Redesigned practice remains locked pending its native qualification.":JudgmentHall.practice(p,trial));return 1;
     }
     private static int leave(CommandSourceStack source,boolean abandon)throws CommandSyntaxException{
-        tell(source,JudgmentHall.leave(source.getPlayerOrException(),abandon));return 1;
+        var p=source.getPlayerOrException();
+        tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(p)?com.huntersandgates.families.sans.ranged.RangedJobTrial.leave(p,abandon):JudgmentHall.leave(p,abandon));return 1;
     }
     private static int claim(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
@@ -56,6 +63,11 @@ public final class JudgmentProgressCommands {
         var owner=source.getPlayerOrException();
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
             source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;
+        }
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
+            tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.status(owner));
+            JudgmentNativeAccess.view(owner).ifPresent(job->tell(source,"Native Job Change: level "+job.level()+"/"+job.jobLevel()+"; selection pending="+job.selectionPending()+"; native points met="+job.nativePointsMet()+"."));
+            tell(source,"/hunterjudgment enter job | leave | abandon | claim. Authority requires its separate earned trial; no legacy trial grants it.");return 1;
         }
         var progress=PowerProgression.get(owner).map(p->p.families().get("sans"));
         var trial=JudgmentTrialStore.read(owner);

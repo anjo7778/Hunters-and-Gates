@@ -38,6 +38,7 @@ public final class RangedThreatObservation {
             this.runtime=runtime;this.translation=translation;velocity=owner.getDeltaMovement();
         }
         public List<RangedThreatTrajectory> trajectories(){return threats;}
+        public List<UUID> stationaryThreatSources(){return threats.stream().filter(t->t.threatensStationary(body)).map(RangedThreatTrajectory::originalSource).distinct().toList();}
         public Vec3 observedTranslation(){return translation;}
         public Vec3 nativeVelocity(){return velocity;}
         public boolean currentlyThreatened(){return threats.stream().anyMatch(t->t.threatensStationary(body));}

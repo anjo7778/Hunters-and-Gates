@@ -66,6 +66,7 @@ public final class RangedGravityController extends LeasedFamilyController implem
             if(!control.masteryReported&&control.forceOrigin!=null&&execution.level().getServer().getTickCount()>control.forceTick
                     &&body.position().subtract(control.forceOrigin).dot(control.lastImpulse)>1e-5){
                 control.masteryReported=true;com.huntersandgates.progression.PowerMasteryEvents.control(e.actor(),body,e.lease(),true);
+                if(e.actor() instanceof net.minecraft.server.level.ServerPlayer player)RangedJobTrial.gravityOutcome(player,this);
             }
             if(program.action()==RangedPreferences.GravityAction.CRUSH&&control.slammed&&!control.hit&&control.rose&&body.onGround()
                     &&PowerCombat.hasLoadedBlockSupport(execution.level(),body)){
@@ -95,12 +96,12 @@ public final class RangedGravityController extends LeasedFamilyController implem
         }
         if(!active||age>=program.chargeTicks()+program.durationTicks())discard();
     }
-    public record TargetObservation(UUID id,int impulses,int end,boolean ended,double initialY,double peakY,Vec3 position,Vec3 velocity,boolean noAi,boolean noGravity,boolean lifted,boolean slammed,boolean damageAttempted){}
+    public record TargetObservation(UUID id,int impulses,int end,boolean ended,double initialY,double peakY,Vec3 position,Vec3 velocity,boolean noAi,boolean noGravity,boolean lifted,boolean slammed,boolean damageAttempted,boolean actualDirectionalMotionObserved){}
     /** Read-only bounded original-source diagnostics, including a retired
      * retained source. No source/funding/movement rights can be reconstructed. */
     public List<TargetObservation> observations(){
         if(!(level() instanceof net.minecraft.server.level.ServerLevel l)||!l.getServer().isSameThread())return List.of();
-        return controls.stream().map(c->new TargetObservation(c.body.getUUID(),c.impulses,c.end,c.ended,c.initialY,c.peak,c.body.position(),c.body.getDeltaMovement(),c.body instanceof Mob m&&m.isNoAi(),c.body.isNoGravity(),c.rose,c.slammed,c.hit)).toList();
+        return controls.stream().map(c->new TargetObservation(c.body.getUUID(),c.impulses,c.end,c.ended,c.initialY,c.peak,c.body.position(),c.body.getDeltaMovement(),c.body instanceof Mob m&&m.isNoAi(),c.body.isNoGravity(),c.rose,c.slammed,c.hit,c.masteryReported)).toList();
     }
     private void end(Control control){if(!control.ended){control.ended=true;NewControlAdmission.ended(control.body,control.interval);}}
     @Override public Map<UUID,Double> committedDamage(){return Map.of();} // No promised landing/damage from predicted motion.

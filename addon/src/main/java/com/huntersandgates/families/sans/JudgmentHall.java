@@ -126,7 +126,7 @@ public final class JudgmentHall {
         s.clearRoom();PowerCombat.clear(s.owner);JudgmentTrialStore.interrupted(s.owner);
         if(recover&&s.owner.isAlive())JudgmentReturnStore.recover(s.owner);
     }
-    public static boolean isTrialEntity(Entity entity){return entity!=null&&hall(entity.level())&&entity.getPersistentData().contains(TAG);}
+    public static boolean isTrialEntity(Entity entity){return com.huntersandgates.families.sans.ranged.RangedJobTrial.isTrialEntity(entity)||(entity!=null&&hall(entity.level())&&entity.getPersistentData().contains(TAG));}
     private static Vec3 position(Cell c){return new Vec3(c.x()+.5,c.y(),c.z()+.5);}
     static void build(ServerLevel level,int room){
         if(!hall(level))throw new IllegalArgumentException("Judgment geometry is restricted to its own dimension");

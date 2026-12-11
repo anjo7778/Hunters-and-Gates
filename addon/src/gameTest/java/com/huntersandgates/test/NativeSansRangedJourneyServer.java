@@ -399,7 +399,7 @@ public final class NativeSansRangedJourneyServer {
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking,openedGateColumn;int breakingAt;boolean breakStopped;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
-        final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingPlannedAt;boolean walkingForward;
+        final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;BlockPos walkingGate;int walkingPlannedAt;boolean walkingForward;
         Vec3 ordinaryEntry,corridorForward;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
@@ -656,19 +656,29 @@ public final class NativeSansRangedJourneyServer {
                     &&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP);
         }
         Vec3 ordinaryRoute(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean exploring){
+            return ordinaryRoute(p,target,exploring,null);
+        }
+        Vec3 ordinaryRoute(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean exploring,BlockPos gate){
             // Test-driver navigation only: bounded queries of actual loaded
             // blocks, followed solely by normal native movement packets. A
             // straight line through a wall must not strand the player beside
             // an already-open doorway. No native mob navigation/AI is changed.
-            if(exploring!=walkingForward||!target.getUUID().equals(walkingTarget)||ticks-walkingPlannedAt>=20){
-                walkingRoute.clear();walkingTarget=target.getUUID();walkingPlannedAt=ticks;walkingForward=exploring;
+            if(exploring!=walkingForward||!Objects.equals(gate,walkingGate)||!target.getUUID().equals(walkingTarget)||ticks-walkingPlannedAt>=20){
+                walkingRoute.clear();walkingTarget=target.getUUID();walkingGate=gate;walkingPlannedAt=ticks;walkingForward=exploring;
                 var start=p.blockPosition();var parents=new LinkedHashMap<BlockPos,BlockPos>();
                 var queue=new ArrayDeque<BlockPos>();parents.put(start,start);queue.add(start);BlockPos goal=null;
                 double goalDistance=Math.min(18,Math.max(3,Math.sqrt(p.distanceToSqr(target))-2));
                 while(!queue.isEmpty()&&parents.size()<=1024){
                     var cell=queue.removeFirst();var at=new Vec3(cell.getX()+.5,p.getY(),cell.getZ()+.5);
-                    if(exploring&&!cell.equals(start)&&at.subtract(p.position()).dot(corridorForward)>=3){goal=cell;break;}
-                    if(!exploring&&!cell.equals(start)&&at.distanceToSqr(target.position())<=goalDistance*goalDistance){
+                    if(gate!=null){
+                        var eye=at.add(0,p.getEyeHeight(),0);
+                        if(eye.distanceToSqr(gate.getCenter())<=16){
+                            var ray=p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye,gate.getCenter(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+                            if(ray.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&ray.getBlockPos().equals(gate)){goal=cell;break;}
+                        }
+                    }
+                    if(gate==null&&exploring&&!cell.equals(start)&&at.subtract(p.position()).dot(corridorForward)>=3){goal=cell;break;}
+                    if(gate==null&&!exploring&&!cell.equals(start)&&at.distanceToSqr(target.position())<=goalDistance*goalDistance){
                         var eye=at.add(0,p.getEyeHeight(),0);
                         var ray=p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye,target.getEyePosition(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
                         if(ray.getType()==net.minecraft.world.phys.HitResult.Type.MISS){goal=cell;break;}
@@ -733,6 +743,35 @@ public final class NativeSansRangedJourneyServer {
                     s.report.put("native_job_observed_gate_column",Map.of("native_tick",s.server.getTickCount(),"actual_mined_gate",breaking.toShortString(),"actual_foot_column",openedGateColumn.toShortString()));
                 }
                 breaking=null;
+            }
+            if(!approach&&openedGateColumn!=null&&level.dimension().equals(openedGateWorld)){
+                // Seeing a hostile through the actually mined upper bar does
+                // not make the unfinished lower bar traversable. Finish this
+                // actor's observed passage with the SAME native reach/ray and
+                // progressive bare-hand mining, even if partial enemy sight
+                // becomes available. No unseen doorway/boss coordinate is used.
+                BlockPos remaining=null;
+                for(int height=0;height<2;height++){
+                    var at=openedGateColumn.above(height);
+                    if(level.hasChunkAt(at)&&level.getBlockState(at).is(Blocks.IRON_BARS)){remaining=at;break;}
+                }
+                if(remaining!=null){
+                    if(breakNativeBars(p,remaining)){
+                        s.report.put("native_job_known_gate_completion",Map.of("native_tick",s.server.getTickCount(),"actual_remaining_bar",remaining.toShortString(),"actual_eye_distance",p.getEyePosition().distanceTo(remaining.getCenter()),"native_progress_only",true));
+                        return;
+                    }
+                    var waypoint=ordinaryRoute(p,target,false,remaining);
+                    if(waypoint!=null){
+                        var toward=waypoint.subtract(p.position());var advance=toward.length()>step?toward.normalize().scale(step):toward;
+                        var next=p.position().add(advance);
+                        if(walkable(p,next)&&walkable(p,p.position().add(advance.scale(.5)))){
+                            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(next.x,next.y,next.z,yaw,pitch,p.onGround()));
+                            s.report.put("native_job_known_gate_approach",Map.of("native_tick",s.server.getTickCount(),"actual_remaining_bar",remaining.toShortString(),"requested",next,"after_packet",p.position(),"native_packet_movement_only",true));
+                            return;
+                        }
+                        walkingRoute.clear();
+                    }
+                }
             }
             boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);

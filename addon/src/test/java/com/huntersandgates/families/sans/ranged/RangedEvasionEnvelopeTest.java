@@ -4,6 +4,49 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 import net.minecraft.world.phys.*;
 final class RangedEvasionEnvelopeTest {
+    private static boolean encloses(AABB outer,AABB inner){double e=1e-8;return outer.minX<=inner.minX+e&&outer.minY<=inner.minY+e&&outer.minZ<=inner.minZ+e
+            &&outer.maxX+e>=inner.maxX&&outer.maxY+e>=inner.maxY&&outer.maxZ+e>=inner.maxZ;}
+    @Test void airborneEnvelopesIncludeEveryNativeGravityIntervalAndObservedMotionSample(){
+        var original=new AABB(-.3,10,-.3,.3,11.8,.3);var delta=new Vec3(1.25,0,0);
+        for(double gravity:new double[]{.08,.2})for(double vy:new double[]{.42,-.4})for(double previousY:new double[]{.36,-.2}){
+            var velocity=new Vec3(.2,vy,.1);var translation=new Vec3(.1,previousY,.05);
+            var forecast=RangedEvasionEnvelope.airborne(original,delta,velocity,translation,8,gravity);
+            assertEquals(8,forecast.size());assertTrue(encloses(forecast.getFirst(),original));
+            for(double initial:new double[]{vy,previousY}){
+                double y=0,v=initial;var previous=original.move(delta);
+                for(int tick=1;tick<=8;tick++){
+                    y+=v;var current=original.move(delta).move(.2*tick,y,.1*tick);
+                    assertTrue(encloses(forecast.get(tick-1),previous)&&encloses(forecast.get(tick-1),current));
+                    previous=current;v=(v-gravity)*.9800000190734863;
+                }
+            }
+        }
+    }
+    @Test void upwardNativeMotionCannotBorrowAFlatGroundForecastAndMalformedAirIsDenied(){
+        var original=new AABB(-.3,10,-.3,.3,11.8,.3);var delta=new Vec3(1.25,0,0);var velocity=new Vec3(0,.42,0);
+        var air=RangedEvasionEnvelope.airborne(original,delta,velocity,velocity,4,.08);
+        var flat=RangedEvasionEnvelope.forecast(original,delta,velocity,velocity,4,true);
+        var high=air.get(2);var hit=new AABB(high.minX,12,high.minZ,high.maxX,high.maxY,high.maxZ);
+        var threat=new RangedThreatTrajectory(new UUID(0,91),List.of(RangedThreatTrajectory.Segment.volume(3,hit)));
+        assertTrue(RangedThreatTrajectory.avoidsAll(List.of(threat),flat));assertFalse(RangedThreatTrajectory.avoidsAll(List.of(threat),air));
+        for(double gravity:new double[]{0,-.1,Double.NaN,Double.POSITIVE_INFINITY,1.1})
+            assertThrows(IllegalArgumentException.class,()->RangedEvasionEnvelope.airborne(original,delta,velocity,velocity,4,gravity));
+        assertThrows(IllegalArgumentException.class,()->RangedEvasionEnvelope.airborne(original,new Vec3(1,1,0),velocity,velocity,4,.08));
+        assertThrows(IllegalArgumentException.class,()->RangedEvasionEnvelope.airborne(original,delta,new Vec3(0,5,0),velocity,4,.08));
+    }
+    @Test void airborneIncludesNextGravityPhaseAndHeldAcceptedPacketHeight(){
+        var original=new AABB(-.3,10,-.3,.3,11.8,.3);var delta=new Vec3(1.25,0,0);
+        for(double vy:new double[]{.42,-.4}){
+            var motion=new Vec3(0,vy,0);var boxes=RangedEvasionEnvelope.airborne(original,delta,motion,motion,8,.08);
+            double y=0,v=(vy-.08)*.9800000190734863;
+            for(int tick=1;tick<=8;tick++){
+                y+=v;
+                assertTrue(encloses(boxes.get(tick-1),original.move(delta).move(0,y,0)),"Next native gravity phase is not assumed to match the prior accepted position sample");
+                assertTrue(encloses(boxes.get(tick-1),original.move(delta)),"A held accepted packet pose cannot disappear from a future threat/collision interval");
+                v=(v-.08)*.9800000190734863;
+            }
+        }
+    }
     @Test void collisionCoverageRetainsOriginalBoxesAndTheWholeTimedForecast(){
         var original=new AABB(-.3,0,-.3,.3,1.8,.3);
         var physical=RangedEvasionEnvelope.forecast(original,new Vec3(2.5,0,0),new Vec3(.2,0,.1),Vec3.ZERO,8,true);

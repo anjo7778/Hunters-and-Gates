@@ -145,6 +145,15 @@ public final class RangedMobilityRoute {
      * is monotonic under containment; floor sampling is NOT. Keep every
      * original floor check, including different heights and partial shapes. */
     static boolean supportedForecasts(LivingEntity owner,List<AABB> envelopes){
+        return forecastChecks(owner,envelopes,true);
+    }
+    /** Only the separately admitted ordinary airborne evasion caller uses
+     * this: every body collision/hazard remains, while its real nearby landing
+     * is separately revalidated instead of requiring a floor in midair. */
+    static boolean airborneForecasts(LivingEntity owner,List<AABB> envelopes){
+        return forecastChecks(owner,envelopes,false);
+    }
+    private static boolean forecastChecks(LivingEntity owner,List<AABB> envelopes,boolean floorRequired){
         if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||envelopes==null||envelopes.isEmpty()||envelopes.size()>8)return false;
         final List<AABB> cover;
@@ -156,8 +165,10 @@ public final class RangedMobilityRoute {
         // Only immutable basic full-cube floor facts are shared inside this
         // one synchronous read-only boundary. Every original height/extent
         // condition still runs. Partial/custom shapes keep their old probes.
-        var fullFloor=new HashSet<BlockPos>();
-        for(var box:unique)if(!forecastFloor(owner,box,fullFloor))return false;
+        if(floorRequired){
+            var fullFloor=new HashSet<BlockPos>();
+            for(var box:unique)if(!forecastFloor(owner,box,fullFloor))return false;
+        }
         return true;
     }
     private static boolean forecastSpace(LivingEntity owner,AABB envelope){

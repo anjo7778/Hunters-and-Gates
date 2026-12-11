@@ -192,11 +192,30 @@ def verify_native_job_results(output,host):
             require(len(ids)==len(set(ids))==10,'No copied/replaced original body can certify another chamber')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'native-job','scope':'Actual original native quest and replacement six chambers/original Vessel selection only. Initial awakening/level40/resources are controlled; no earned level/mastery history, later Authority/trial/rendered/full Sans acceptance.'}
 
+def verify_melee_results(output,host):
+    rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
+    require(host['status']=='passed' and host['development']=='beginner' and host['scenario']=='melee' and len(host['processes'])==3,'Separate actual native melee proof requires three completed original processes')
+    require(len({(r['pid'],r['process_started']) for r in rows})==3 and len({r['owner'] for r in rows})==len({r['world'] for r in rows})==len({r['learned'] for r in rows})==1,'Original owner/world/learned list must persist across separate native melee processes')
+    historical=None;enemies=set()
+    for stage,row,process in zip(STAGES,rows,host['processes']):
+        require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong original melee process identity/source')
+        require(row['qualification_scenario']=='melee' and row['development']=='beginner' and row['controlled_mastery_fixture'] is False and process['exit_code']==0 and not process['timed_out'],'No other journey/mastery fixture can stand in for actual native melee')
+        require(row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'] and digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Original native melee player/log/world bytes changed')
+        if stage=='seed':continue
+        require(row['initial_ready_tick']>0 and re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Actual original saved actor custody/archive required')
+        historical=row['archive_sha256'];enemy=row['melee_original_enemy'];require(str(uuid.UUID(enemy))==enemy and enemy not in enemies,'Original distinct live native enemy required in each process');enemies.add(enemy)
+        require(row['melee_paid_native_mana']==row['melee_paid_native_debit']>0 and row['melee_actual_displacement']>.5 and 0<=row['melee_original_attack_clock']<=4 and row['melee_original_recovery']>0,'Actual native melee readiness, paid original bank and actual movement required')
+        move=row['melee_actual_paid_movement'];require(move['moved'] is True and move['result']=='CURRENT' and enemy in move['originalThreatSources'],'Actual original melee source must belong to the paid native movement')
+        require(row['melee_actual_native_enemy_ticks']>=5 and row['melee_positive_no_native_health_loss'] is True and row['melee_disabled_actual_health_lost']>0 and row['melee_disabled_original_incoming_events']>0,'Real native opponent ticks/escape and real damage with defense disabled required')
+        require(row['melee_original_ai_physics_and_damage_preserved'] is True and row['melee_original_automatic_preference_restored'] is True and row['melee_disabled_no_payment_or_free_defense'] is True,'No AI/physics/damage bypass, new debit/immunity or silent saved preference reset in negative control')
+    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee goal perception and actual paid escape/disabled-defense hit only; controlled starting character, not all attacks, earned trials, rendered or full Sans acceptance.'}
+
 def verify_results(output,host):
     for stage in STAGES:
         row=read_json(output/(stage+'-result.json'))
         require(row.get('native_connection_registered') is True and row.get('native_connection_current_listener') is True and row.get('native_actual_player_ticks',0)>=2,'Original native server connection/current listener must actually tick the physical player body in every process')
     if host.get('scenario')=='native-job':return verify_native_job_results(output,host)
+    if host.get('scenario')=='melee':return verify_melee_results(output,host)
     if host.get('scenario')=='learning':return verify_learning_results(output,host)
     if host.get('scenario')=='gravity':return verify_gravity_results(output,host)
     if host.get('scenario')=='lifecycle':return verify_lifecycle_results(output,host)
@@ -276,16 +295,16 @@ def verify_results(output,host):
             require(row['prison_paid_native_mana']>0 and row['prison_paid_native_debit']==row['prison_paid_native_mana'] and row.get('prison_native_counter_hit') is True
                     and row.get('prison_source_control_capacity_released') is True and row.get('prison_blocked_muzzle_rejected_without_payment') is True and row['prison_living_death_events']==0 and row['prison_core_native_health_before']>0,
                     'Actual paid native prison must admit a real enemy counter-hit and immediately release its own control/capacity without a mob death or refund')
-        if stage=='reopened':require(row['replacement_ready_tick']>row['initial_ready_tick'],'Actual native death/new-body custody proof required')
+        if stage=='reopened':require(row['replacement_ready_tick']>row['initial_ready_tick'] and row.get('replacement_controls_fresh_nonce_before_settings') is True,'Actual native death/new-body custody and fresh controls nonce before settings required')
     require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==archive,'Original historical archive bytes must match native saved proof')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job'],default='combat');args=parser.parse_args()
-    require(args.scenario in ('combat','learning','native-job') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
-    require(args.scenario not in ('learning','native-job') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
-    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job','melee'],default='combat');args=parser.parse_args()
+    require(args.scenario in ('combat','learning','native-job','melee') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
+    require(args.scenario not in ('learning','native-job','melee') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-melee' if args.scenario=='melee' else '-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
@@ -308,7 +327,7 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.sansNativeJobJourney='+str(args.scenario=='native-job').lower(),'-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     '-Dhuntersgates.sansMeleeJourney='+str(args.scenario=='melee').lower(),'-Dhuntersgates.sansNativeJobJourney='+str(args.scenario=='native-job').lower(),'-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
             began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)

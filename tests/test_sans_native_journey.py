@@ -49,7 +49,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'evasion_original_learned_root':'sans_emergency_shortcut','evasion_original_alias_clock_preserved':True,
                  'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
                  'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
-            row.update(manual_settings_original_lease_without_cast=True,manual_settings_replay_and_unknown_rejected=True,manual_settings_exact_choices_restored=True,manual_settings_native_menu_uses_current_session=True)
+            row.update(manual_settings_original_lease_without_cast=True,manual_settings_replay_and_unknown_rejected=True,manual_settings_exact_choices_restored=True,manual_settings_native_menu_uses_current_session=True,replacement_controls_fresh_nonce_before_settings=True)
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
@@ -59,6 +59,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_manual_settings_cannot_drop_unknown_field_or_replay_checks(self):self.rows['reopened']['manual_settings_replay_and_unknown_rejected']=False;self.rejected()
     def test_manual_settings_cannot_silently_reset_other_choices(self):self.rows['adopted']['manual_settings_exact_choices_restored']=False;self.rejected()
     def test_adopted_menu_cannot_use_retired_legacy_controls(self):self.rows['reopened']['manual_settings_native_menu_uses_current_session']=False;self.rejected()
+    def test_new_body_custody_cannot_replace_fresh_controls_nonce(self):self.rows['reopened']['replacement_controls_fresh_nonce_before_settings']=False;self.rejected()
     def test_advanced_stationary_bone_fixture_must_naturally_settle(self):self.advanced();self.rows['reopened']['bone_naturally_stationary_ticks_before_cast']=0;self.rejected()
     def test_low_mp_source_must_retire_without_payment_or_free_work(self):self.rows['reopened']['gaster_persistent_low_mp_retired_without_payment']=False;self.rejected()
     def test_nominal_low_mp_flag_cannot_substitute_for_actual_low_native_bank(self):self.rows['reopened']['gaster_persistent_low_mp_bank']=160;self.rejected()
@@ -265,5 +266,33 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_claim_requires_new_actual_native_custody_after_retirement(self):self.rows['reopened']['native_job_actual_claim_after_fresh_custody']=False;self.rejected()
     def test_level_field_without_original_automatic_stats_is_not_a_valid_profile(self):self.rows['seed']['native_job_seed_original_level_owner']=False;self.rejected()
     def test_stat_fixture_cannot_mint_available_points(self):self.rows['seed']['native_job_seed_real_stat_budget']['unspent_points']=120;self.rejected()
+
+class SansNativeMeleeEvidenceTests(unittest.TestCase):
+    """Synthetic rejection controls only; native attacks are required on CI."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='melee'
+        for index,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
+            enemy=str(__import__('uuid').UUID(int=900+index));log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-melee-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
+                       melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
+                       melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
+                       melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
+                       melee_actual_paid_movement={'moved':True,'result':'CURRENT','originalThreatSources':[enemy]})
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises(ValueError):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_melee_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'melee')
+    def test_old_arrow_scene_cannot_replace_actual_melee(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
+    def test_future_clock_outside_the_observed_window_cannot_qualify(self):self.rows['adopted']['melee_original_attack_clock']=20;self.rejected()
+    def test_observation_without_real_native_debit_cannot_qualify(self):self.rows['adopted']['melee_paid_native_debit']=0;self.rejected()
+    def test_paid_escape_must_really_move(self):self.rows['reopened']['melee_actual_displacement']=0;self.rejected()
+    def test_copied_other_original_enemy_cannot_qualify_the_movement(self):self.rows['adopted']['melee_actual_paid_movement']['originalThreatSources']=[];self.rejected()
+    def test_frozen_opponent_cannot_supply_the_negative_control(self):self.rows['adopted']['melee_actual_native_enemy_ticks']=0;self.rejected()
+    def test_disabled_defense_must_take_actual_native_damage(self):self.rows['reopened']['melee_disabled_actual_health_lost']=0;self.rejected()
+    def test_hp_change_without_original_enemy_event_is_not_enough(self):self.rows['reopened']['melee_disabled_original_incoming_events']=0;self.rejected()
+    def test_defense_toggle_must_preserve_original_saved_choice(self):self.rows['adopted']['melee_original_automatic_preference_restored']=False;self.rejected()
+    def test_native_ai_and_physics_cannot_be_disabled(self):self.rows['reopened']['melee_original_ai_physics_and_damage_preserved']=False;self.rejected()
 
 if __name__=='__main__':unittest.main()

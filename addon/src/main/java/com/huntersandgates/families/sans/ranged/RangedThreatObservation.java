@@ -9,14 +9,15 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.phys.*;
 
-/** Perceived launched native arrows and real paid Gaster preparation. No hurt hook, health or
+/** Perceived launched native arrows, audited native melee readiness and real paid Gaster preparation. No hurt hook, health or
  * resource write, movement, source, cooldown or immunity is created. Other
- * native windups/bone preparation still need their actual adapters;
+ * custom native windups/bone preparation still need their actual adapters;
  * this explicitly does not claim complete coverage of all incoming attacks. */
 public final class RangedThreatObservation {
     public enum Denial { NONE,CONTEXT,CROWD,WORK_BUDGET,UNKNOWN_PROJECTILE,TOO_MANY,STALE }
     public record Result(Denial denial,Optional<Snapshot> snapshot){}
     private interface Source {boolean current(ServerPlayer observer);}
+    private record OriginalMelee(RangedMeleeThreat.Observation observation) implements Source {public boolean current(ServerPlayer owner){return observation.current(owner);}}
     private record OriginalBeam(RangedGasterController body,int age) implements Source {
         public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.fundedActive()&&body.leaseValid()
                 &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
@@ -105,6 +106,16 @@ public final class RangedThreatObservation {
                 var clip=ray.trace().orElseThrow();threats.add(new RangedThreatTrajectory(source.getUUID(),List.of(new RangedThreatTrajectory.Segment(charge.afterTicks(),clip.start(),clip.end(),clip.width()))));observed=true;
             }
             if(observed)originals.add(new OriginalBeam(source,source.controllerAge()));
+        }
+        for(var entity:query.entities())if(entity instanceof Mob mob&&mob.getTarget()==owner&&dangerousSource(owner,mob)){
+            var toward=mob.getEyePosition().subtract(owner.getEyePosition());
+            if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;
+            if(!RangedWorldWorkBudget.tryUse(owner,mob.getBoundingBox(),32))return deny(Denial.WORK_BUDGET);
+            var melee=RangedMeleeThreat.capture(owner,mob).orElse(null);if(melee==null)continue;
+            var sight=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),mob.getEyePosition(),.02);
+            if(sight.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(sight.trace().orElseThrow().obstructed())continue;
+            if(threats.size()>=32)return deny(Denial.TOO_MANY);
+            originals.add(new OriginalMelee(melee));threats.add(melee.trajectory());
         }
         var snapshot=new Snapshot(owner,ready,originals,threats,runtime,translation);return snapshot.current(owner)?new Result(Denial.NONE,Optional.of(snapshot)):deny(Denial.STALE);
     }

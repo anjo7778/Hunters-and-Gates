@@ -6,9 +6,12 @@ import net.minecraft.world.phys.*;
 /** Conservative observed geometry, never proof of a future hit or permission
  * to dodge. Time-indexed routes must escape every jointly observed segment. */
 public record RangedThreatTrajectory(UUID originalSource,List<Segment> segments) {
-    public record Segment(int afterTicks,Vec3 from,Vec3 to,double width){
-        public Segment {if(afterTicks<1||afterTicks>8||!point(from)||!point(to)||from.distanceToSqr(to)>128*128||!Double.isFinite(width)||width<=0||width>4)throw new IllegalArgumentException("Bounded observed trajectory required");}
-        public boolean intersects(AABB body){return RangedBeamGeometry.intersects(from,to,width,body);}
+    public record Segment(int afterTicks,Vec3 from,Vec3 to,double width,Optional<AABB> nativeVolume){
+        public Segment(int afterTicks,Vec3 from,Vec3 to,double width){this(afterTicks,from,to,width,Optional.empty());}
+        public Segment {if(afterTicks<1||afterTicks>8||!point(from)||!point(to)||from.distanceToSqr(to)>128*128||!Double.isFinite(width)||width<=0||width>4||nativeVolume==null)throw new IllegalArgumentException("Bounded observed trajectory required");
+            if(nativeVolume.isPresent()){var b=nativeVolume.orElseThrow();if(!point(new Vec3(b.minX,b.minY,b.minZ))||!point(new Vec3(b.maxX,b.maxY,b.maxZ))||b.getXsize()<=0||b.getYsize()<=0||b.getZsize()<=0||b.getXsize()>8||b.getYsize()>8||b.getZsize()>8)throw new IllegalArgumentException("Bounded original attack volume required");}}
+        public static Segment volume(int afterTicks,AABB body){Objects.requireNonNull(body);return new Segment(afterTicks,body.getCenter(),body.getCenter(),.01,Optional.of(body));}
+        public boolean intersects(AABB body){return nativeVolume.isPresent()?nativeVolume.orElseThrow().intersects(body):RangedBeamGeometry.intersects(from,to,width,body);}
     }
     public RangedThreatTrajectory {
         if(originalSource==null||segments==null||segments.isEmpty()||segments.size()>8)throw new IllegalArgumentException("Finite observed native trajectory required");

@@ -70,12 +70,13 @@ public final class NativeSansRangedJourneyServer {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         if(active==null||active.finished||active.server!=e.getServer())return;
-        try{if(active.jobJourney!=null)active.jobJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+        try{if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.jobJourney!=null)active.jobJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
     /** Read-only bounded actual native damage-call trace in this explicitly
      * marked disposable scenario. Never cancels/modifies any native event. */
     @SubscribeEvent public static void nativeDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
-        var s=active;if(s==null||s.finished||event.getEntity()!=s.target&&!(s.jobJourney!=null&&event.getEntity()==s.player.p))return;
+        var s=active;if(s==null||s.finished||event.getEntity()!=s.target&&!((s.jobJourney!=null||s.meleeJourney!=null)&&event.getEntity()==s.player.p))return;
+        if(s.meleeJourney!=null&&event.getSource().getEntity()==s.meleeJourney.enemy&&event.getAmount()>0)s.meleeJourney.originalIncoming++;
         if(s.damageTraces.size()>=64){s.report.put("native_damage_traces_omitted",++s.omittedDamageTraces);s.damageTraces.remove(32);}
         var row=new LinkedHashMap<String,Object>();var damage=event.getSource();var victim=event.getEntity();
         row.put("native_tick",s.server.getTickCount());row.put("scenario_tick",s.ticks);row.put("victim",victim.getUUID().toString());row.put("amount",event.getAmount());row.put("type",damage.getMsgId());
@@ -158,9 +159,73 @@ public final class NativeSansRangedJourneyServer {
     /** Genuine original native quest -> persisted eligibility -> replacement
      * chambers -> original selection. Never writes a quest phase, point,
      * selection tag, certificate, mastery or job outside the original owners. */
+    /** Separate original native melee preparation/paid escape/real hit proof.
+     * No manual AI tick, attack callback, cooldown reset or defensive immunity. */
+    private static final class MeleeJourney {
+        final Scenario s;final net.minecraft.world.entity.monster.Husk enemy;
+        final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();NativeCastCommits.Subscription watch;
+        final Vec3 startingPosition;final float startingHealth;final double startingMana;final int enemyStarted;
+        int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming;long sequence=20000;
+        Vec3 paidOrigin;int actualClock=-1,recovery;float negativeHealth;double negativeMana;
+        MeleeJourney(Scenario s){
+            this.s=s;s.custody();var p=s.player.p;
+            check(p.onGround()&&!p.isNoGravity()&&!p.noPhysics&&!p.isInvulnerable(),"Original grounded survival body required for actual melee observation");
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),"Actual saved automatic defense must be enabled");
+            p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(1));check(p.getMainHandItem().isEmpty(),"Native melee proof uses a real empty hand without deleting the sword");
+            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),0,0,p.onGround()));
+            enemy=new net.minecraft.world.entity.monster.Husk(EntityType.HUSK,p.serverLevel());enemy.setPos(p.position().add(0,0,4));enemy.setTarget(p);
+            check(p.serverLevel().addFreshEntity(enemy),"Actual original vanilla melee opponent joins the native world");enemyStarted=enemy.tickCount;
+            startingPosition=p.position();startingHealth=p.getHealth();startingMana=HunterMana.current(p);
+            watch=NativeCastCommits.observe(p,200,receipt->{
+                check(RangedLegacyRoutes.route(receipt.ability().id()).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,"Only the original learned paid native evasion may fund a melee escape");
+                receipts.add(receipt);paidAt=s.server.getTickCount();paidOrigin=p.position();
+                actualClock=enemy.goalSelector.getAvailableGoals().stream().filter(g->g.isRunning()&&g.getGoal() instanceof net.minecraft.world.entity.ai.goal.MeleeAttackGoal)
+                        .mapToInt(g->((com.huntersandgates.mixin.RangedMeleeGoalAccess)g.getGoal()).huntersgates$meleeRemaining()).min().orElse(-1);
+                recovery=AbilityCooldowns.remainingTicks(p,"huntersgates",receipt.ability().id());
+                check(actualClock>=0&&actualClock<=4&&enemy.getTarget()==p&&p.position().equals(startingPosition),"Actual running original melee goal/clock and unmoved original body must precede payment");
+                check(startingMana-HunterMana.current(p)==receipt.paidAmount(),"Actual native melee evasion debit must precede movement");
+            }).orElseThrow();s.report.put("melee_original_enemy",enemy.getUUID().toString());
+        }
+        void automatic(boolean value){
+            var p=s.player.p;var saved=RangedPreferencesStore.read(p).preferences().orElseThrow();long gesture=++sequence;
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,8,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,8,gesture,saved.revision(),RangedManualFields.AUTOMATIC_DODGE.wireId(),value?1:0)));
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge()==value,"Native settings-only lease must save the actual defense toggle");
+        }
+        void tick()throws Exception{
+            ticks++;check(ticks<600,"Separate actual native melee proof exceeded its unchanged bounded challenge");s.player.acknowledge();var p=s.player.p;
+            check(p.isAlive()&&!p.isNoGravity()&&!p.noPhysics&&!p.isInvulnerable()&&enemy.isAlive()&&!enemy.isNoAi()&&!enemy.isNoGravity()&&!enemy.noPhysics&&!enemy.isInvulnerable(),"Both original melee bodies retain real native physics/AI/vulnerability");
+            check(enemy.getTarget()==p,"Original actual native hostile target must remain this owner");
+            if(phase==0){
+                check(ticks<180,"Actual native melee approach must expose a perceivable original attack before its bounded deadline");
+                if(receipts.isEmpty())return;if(s.server.getTickCount()-paidAt<5)return;
+                check(receipts.size()==1&&recovery>0&&actualClock>=0&&actualClock<=4&&p.getHealth()==startingHealth&&enemy.tickCount-enemyStarted>=5,"One real paid defense must escape actual native melee preparation without suppressing native opponent ticks");
+                var movement=RangedCombatRuntime.current(p).orElseThrow().observation().lastMovement();
+                check(movement!=null&&movement.moved()&&movement.result().equals("CURRENT")&&movement.originalThreatSources().contains(enemy.getUUID())
+                        &&p.position().distanceToSqr(paidOrigin)>.25,"Actual original melee source must appear in the genuinely moved paid native escape");
+                s.report.put("melee_paid_native_mana",receipts.getFirst().paidAmount());s.report.put("melee_paid_native_debit",startingMana-HunterMana.current(p));s.report.put("melee_actual_displacement",p.position().distanceTo(paidOrigin));
+                s.report.put("melee_original_attack_clock",actualClock);s.report.put("melee_original_recovery",recovery);s.report.put("melee_actual_paid_movement",movement);
+                s.report.put("melee_actual_native_enemy_ticks",enemy.tickCount-enemyStarted);s.report.put("melee_positive_no_native_health_loss",true);
+                watch.close();automatic(false);phase=1;phaseAt=ticks;return;
+            }
+            if(phase==1){
+                check(ticks-phaseAt<100,"Original native recovery must expire normally before disabled-defense control");
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates",receipts.getFirst().ability().id())>0)return;
+                check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Original paid escape source must retire before native melee negative control");
+                negativeHealth=p.getHealth();negativeMana=HunterMana.current(p);negativeIncoming=originalIncoming;phaseAt=ticks;phase=2;return;
+            }
+            check(ticks-phaseAt<180,"Same real active native melee opponent must be able to damage undefended original owner");
+            if(p.getHealth()>=negativeHealth)return;
+            check(originalIncoming>negativeIncoming&&!RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge()&&HunterMana.current(p)==negativeMana&&receipts.size()==1,
+                    "Disabled defense takes actual original opponent damage without a new debit/source/immunity");
+            s.report.put("melee_disabled_actual_health_lost",negativeHealth-p.getHealth());s.report.put("melee_disabled_original_incoming_events",originalIncoming-negativeIncoming);
+            automatic(true);s.report.put("melee_original_automatic_preference_restored",true);s.report.put("melee_disabled_no_payment_or_free_defense",true);s.report.put("melee_original_ai_physics_and_damage_preserved",true);
+            enemy.discard();s.finish();
+        }
+    }
     private static final class JobJourney {
         final Scenario s;final List<Map<String,Object>> trace=new ArrayList<>();
-        int ticks,entryAt,trialAt,claimAt,sequence;boolean entered,questComplete;
+        int ticks,entryAt,trialAt,claimAt,sequence;boolean entered,questComplete,ordinaryControlsStarted;
         final Set<UUID> nativeEnemies=new HashSet<>();int paidHits;double paidDamage;
         final Set<String> chambers=new LinkedHashSet<>();final Map<String,List<UUID>> chamberEnemies=new LinkedHashMap<>();
         FamilyDamageObservations.Subscription damage;RangedPlayerSessions.Ready watched;
@@ -168,7 +233,7 @@ public final class NativeSansRangedJourneyServer {
         BlockPos breaking;int breakingAt;boolean breakStopped;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
-            this.s=s;s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);int empty=-1;
+            this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
             s.player.p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
@@ -183,7 +248,7 @@ public final class NativeSansRangedJourneyServer {
             }
             check(p.getMainHandItem().isEmpty(),"Weaponless native Job Change cannot depend on a held weapon");
             check(p.isAlive()&&!p.isRemoved()&&!p.getAbilities().instabuild&&!p.getAbilities().invulnerable&&!p.noPhysics,"Original native job actor must remain an ordinary living survival body");
-            if(p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()){
+            if(ordinaryControlsStarted&&p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()){
                 s.report.put("native_job_embedded_body",Map.of("native_tick",s.server.getTickCount(),"position",p.position(),"bounds",p.getBoundingBox(),"velocity",p.getDeltaMovement()));
                 throw new AssertionError("Original native body became embedded in actual blocks; preserve native movement and damage evidence");
             }
@@ -278,6 +343,11 @@ public final class NativeSansRangedJourneyServer {
                     &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
             check(mobs.size()<=64,"Original native quest observation remains bounded");mobs.forEach(m->nativeEnemies.add(m.getUUID()));
             if(mobs.isEmpty()){check(ticks-entryAt<800,"Original native quest must produce its real original enemies");return;}
+            if(!ordinaryControlsStarted){
+                check(ticks-entryAt<200,"Original native dungeon entry must supply its actual supported clear actor before normal controls");
+                if(p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;
+                ordinaryControlsStarted=true;s.report.put("native_job_original_entry_body_ready_tick",s.server.getTickCount());
+            }
             var target=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
                     .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());move(p,target,false);
             if(breaking!=null)return;defend(p,target);
@@ -588,6 +658,7 @@ public final class NativeSansRangedJourneyServer {
         final boolean gravityRequested=Boolean.getBoolean("huntersgates.sansGravityJourney");
         final boolean learningRequested=Boolean.getBoolean("huntersgates.sansLearningJourney");
         final boolean jobRequested=Boolean.getBoolean("huntersgates.sansNativeJobJourney");
+        final boolean meleeRequested=Boolean.getBoolean("huntersgates.sansMeleeJourney");MeleeJourney meleeJourney;
         JobJourney jobJourney;
         Lifecycle lifecycle;
         final boolean lifecycleRequested=Boolean.getBoolean("huntersgates.sansGasterLifecycle");
@@ -631,7 +702,7 @@ public final class NativeSansRangedJourneyServer {
             check(!jobRequested||!advanced,"Actual native Job Change uses no seeded earned mastery");
             check(!gravityRequested||advanced,"Separate gravity requires controlled Advanced native seed");
             check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
-            report.put("qualification_scenario",jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
+            report.put("qualification_scenario",meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
@@ -706,7 +777,7 @@ public final class NativeSansRangedJourneyServer {
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
                 learned=state(p).Plist;report.put("raw_loaded_mana",state(p).MP);report.put("raw_loaded_journal",journal(p).toString());
-                custody();player.join();if(!jobRequested)player.p.setNoGravity(true);
+                custody();player.join();if(!jobRequested&&!meleeRequested)player.p.setNoGravity(true);
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
                     if(learningRequested){report.put("learning_before",learned);report.put("learning_after",state(player.p).Plist);report.put("learning_seed_uses_original_owner_only",true);}
@@ -729,8 +800,14 @@ public final class NativeSansRangedJourneyServer {
                 String hash=saved.getString("archive_sha256");check(hash.matches("[0-9a-f]{64}"),"Historical archive digest required");
                 if(archive!=null)check(archive.equals(hash),"Death must reopen the same historical archive");archive=hash;readyAt=ticks;
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
-                if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
+                if(respawnAt!=0)check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");
             }
+            if(respawnAt!=0){
+                player.acknowledge();
+                if(player.controls==null||player.controls.status()!=MonarchControlStatePacket.Status.READY||player.controls.session().toString().equals(report.get("controls_session")))return;
+                report.put("replacement_controls_fresh_nonce_before_settings",true);finish();return;
+            }
+            if(meleeRequested){if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)meleeJourney=new MeleeJourney(this);return;}
             if(jobRequested){jobJourney=new JobJourney(this);return;}
             if(learningRequested){tickLearning();return;}
             if(gravityRequested){
@@ -1330,7 +1407,7 @@ public final class NativeSansRangedJourneyServer {
             report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();
         }
         void finish()throws Exception{
-            if(!stage.equals("seed")&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
+            if(!stage.equals("seed")&&!meleeRequested&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
                     &&!Boolean.getBoolean("huntersgates.sansGasterLifecycle")&&!Boolean.getBoolean("huntersgates.sansGravityJourney"))manualSettings();
             check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);

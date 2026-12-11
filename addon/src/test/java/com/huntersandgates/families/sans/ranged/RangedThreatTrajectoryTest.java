@@ -6,6 +6,15 @@ import net.minecraft.world.phys.*;
 import org.junit.jupiter.api.Test;
 
 final class RangedThreatTrajectoryTest {
+    @Test void nativeMeleeVolumeCannotBecomeATinyCenterLineOrDisappearFromJointEscape(){
+        var original=new AABB(-1,0,-1,1,2,1);var segment=RangedThreatTrajectory.Segment.volume(3,original);
+        var edge=new AABB(.7,0,.7,1.3,1.8,1.3);assertTrue(segment.intersects(edge));
+        var threat=new RangedThreatTrajectory(UUID.randomUUID(),List.of(segment));
+        assertFalse(RangedThreatTrajectory.avoidsAll(List.of(threat),List.of(edge,edge,edge)));
+        assertTrue(RangedThreatTrajectory.avoidsAll(List.of(threat),List.of(edge,edge,edge.move(2,0,0))));
+        assertThrows(IllegalArgumentException.class,()->RangedThreatTrajectory.Segment.volume(3,new AABB(0,0,0,9,2,1)));
+        assertThrows(IllegalArgumentException.class,()->RangedThreatTrajectory.Segment.volume(0,original));
+    }
     private RangedThreatTrajectory crossing(double z,int tick){return new RangedThreatTrajectory(UUID.randomUUID(),List.of(new RangedThreatTrajectory.Segment(tick,new Vec3(-3,1,z),new Vec3(3,1,z),1)));}
     private final AABB body=new AABB(-.3,0,-.3,.3,1.8,.3);
     @Test void oneEscapeMustAvoidBothActuallyObservedAttacksAtTheirNativeTicks(){

@@ -101,7 +101,10 @@
     "NativeShadowHealingManaQuoteMixin",
     "RangedAbilityCooldownKeyAccess",
     "RangedCooldownPrefixAccess",
-    "RangedPlayerSaveAccess"
+    "RangedPlayerSaveAccess",
+    "RangedMeleeGoalAccess",
+    "RangedMobAttackBoundsAccess",
+    "RangedLegacyMeleeReachAccess"
   ],
   "injectors": {
     "defaultRequire": 1

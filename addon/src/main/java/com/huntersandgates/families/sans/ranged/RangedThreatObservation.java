@@ -46,6 +46,11 @@ public final class RangedThreatObservation {
                 result.put(animated.observation().body.getUUID(),animated.observation().rootMotion.observedReach());
             return Map.copyOf(result);
         }
+        boolean terrainCurrent(ServerPlayer player){
+            if(player!=owner||player.level()!=world||tick!=player.server.getTickCount())return false;
+            for(var source:original)if(source instanceof OriginalAnimatedMelee animated&&!animated.observation().rootMotion.terrainCurrent(player))return false;
+            return true;
+        }
         public List<UUID> stationaryThreatSources(){return threats.stream().filter(t->t.threatensStationary(body)).map(RangedThreatTrajectory::originalSource).distinct().toList();}
         public Vec3 observedTranslation(){return translation;}
         public Vec3 nativeVelocity(){return velocity;}

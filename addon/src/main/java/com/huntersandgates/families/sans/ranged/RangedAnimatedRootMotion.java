@@ -47,8 +47,15 @@ final class RangedAnimatedRootMotion {
     }
     boolean current(ServerPlayer owner,Mob body,ZombiePatch<?> patch,AttackAnimation animation,float elapsed,float speed){
         if(!body.onGround()||!audited(animation)||animation.getCoord()!=sheet
-                ||!RangedWorldWorkBudget.tryUse(owner,region,cells.size()+32)
                 ||!coordinates.equals(coordinates(patch,sheet,elapsed,speed,reach.size())))return false;
+        return true;
+    }
+    /** World queries are charged and repeated at the final native geometry
+     * boundaries, before debit and after commit observers. Ordinary opaque
+     * identity/funding checks must remain metadata reads rather than spend
+     * the same terrain budget again after the bank was already debited. */
+    boolean terrainCurrent(ServerPlayer owner){
+        if(!RangedWorldWorkBudget.tryUse(owner,region,cells.size()))return false;
         var level=owner.serverLevel();
         for(var entry:cells.entrySet())if(!level.hasChunkAt(entry.getKey())||level.getBlockState(entry.getKey())!=entry.getValue())return false;
         return true;

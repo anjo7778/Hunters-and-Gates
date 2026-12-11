@@ -204,6 +204,7 @@ public final class NativeSansRangedJourneyServer {
         Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;
         com.huntersandgates.progression.FamilyProgress ordinaryBefore;float ordinaryTargetHealth;double ordinaryMana,ordinaryKarmaBefore;int ordinaryPaid;
         final List<Map<String,Object>> nativeSamples=new ArrayList<>();
+        final List<Map<String,Object>> paymentSamples=new ArrayList<>();
         MeleeJourney(Scenario s){
             this.s=s;s.custody();var p=s.player.p;
             check(p.onGround()&&!p.isNoGravity()&&!p.noPhysics&&!p.isInvulnerable(),"Original grounded survival body required for actual melee observation");
@@ -221,7 +222,11 @@ public final class NativeSansRangedJourneyServer {
             check(p.serverLevel().addFreshEntity(enemy),"Actual original vanilla melee opponent joins the native world");enemyStarted=enemy.tickCount;
             s.target=enemy;s.report.put("melee_original_native_samples",nativeSamples);
             startingPosition=p.position();lastVoluntaryPosition=startingPosition;startingHealth=p.getHealth();startingMana=HunterMana.current(p);
-            watch=NativeCastCommits.observe(p,200,receipt->{
+            s.report.put("melee_original_payment_observations",paymentSamples);
+            watch=NativeCastCommits.observe(p,200,receipt->{try{
+                check(paymentSamples.size()<8,"Original native melee payment diagnostics remain bounded");
+                paymentSamples.add(Map.of("native_tick",s.server.getTickCount(),"original_entry_bank",startingMana,"actual_bank",HunterMana.current(p),
+                        "actual_receipt_paid",receipt.paidAmount(),"current_work_units",RangedCombatRuntime.current(p).orElseThrow().observation().currentWorkUnits(),"actual_position",p.position(),"prior_receipts",receipts.size()));
                 check(RangedLegacyRoutes.route(receipt.ability().id()).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,"Only the original learned paid native evasion may fund a melee escape");
                 receipts.add(receipt);paidAt=s.server.getTickCount();paidOrigin=p.position();
                 check(!p.hurtMarked,"Positive momentum proof starts without an unrelated pending native hurt/knockback synchronization");motionPacketsAtPaid=s.player.ownMotionPackets;
@@ -250,7 +255,15 @@ public final class NativeSansRangedJourneyServer {
                 s.report.put("melee_root_motion_per_tick",travel);s.report.put("melee_root_motion_original_observation",true);
                 check(actualClock>=0&&actualClock<=4&&enemy.getTarget()==p&&p.position().equals(lastVoluntaryPosition),"Actual running original melee goal/clock and actual last ordinary input position must precede paid correction");
                 check(startingMana-HunterMana.current(p)==receipt.paidAmount(),"Actual native melee evasion debit must precede movement");
-            }).orElseThrow();s.report.put("melee_original_enemy",enemy.getUUID().toString());
+            }catch(Throwable failure){
+                // Keep the original failed native receipt/actor/work evidence
+                // even when a production tick invokes this observer outside
+                // the journey tick's normal assertion boundary.
+                fail(s.server,failure);
+                if(failure instanceof Error error)throw error;
+                if(failure instanceof RuntimeException error)throw error;
+                throw new IllegalStateException("Original native receipt observer failed",failure);
+            }}).orElseThrow();s.report.put("melee_original_enemy",enemy.getUUID().toString());
         }
         void automatic(boolean value){
             var p=s.player.p;var saved=RangedPreferencesStore.read(p).preferences().orElseThrow();long gesture=++sequence;

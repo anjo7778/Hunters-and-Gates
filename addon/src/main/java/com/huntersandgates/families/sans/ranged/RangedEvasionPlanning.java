@@ -31,7 +31,7 @@ public final class RangedEvasionPlanning {
         public Activation activationStatus(ServerPlayer p){
             if(p!=owner||!RangedShortcutPlanning.motionReady(p)||!observed.current(p))return Activation.OBSERVATION;
             if(!route.observationCurrent()||!route.boundaryCurrent())return Activation.ROUTE;
-            return futureClear(p,envelopes)?Activation.CURRENT:Activation.FORECAST;
+            return observed.terrainCurrent(p)&&futureClear(p,envelopes)?Activation.CURRENT:Activation.FORECAST;
         }
         public boolean currentActivation(ServerPlayer p){return activationStatus(p)==Activation.CURRENT;}
     }

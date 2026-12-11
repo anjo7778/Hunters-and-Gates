@@ -50,7 +50,7 @@ final class SansNativeClientInput implements AutoCloseable {
     }
     void number(String value){
         if(value==null||value.length()>32||!value.matches("-?[0-9]+(?:\\.[0-9]+)?"))throw new IllegalArgumentException("Bounded numeric native edit text required");
-        focus();command("key","ctrl+a");command("type","--clearmodifiers","--delay","1","--",value);
+        focus();command("type","--clearmodifiers","--delay","1","--",value);
     }
     @Override public void close(){
         RuntimeException first=null;

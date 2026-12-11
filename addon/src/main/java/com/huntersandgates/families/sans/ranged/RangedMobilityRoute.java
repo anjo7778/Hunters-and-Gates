@@ -4,6 +4,8 @@ import com.huntersandgates.power.PowerCombat;
 import java.util.Optional;
 import java.util.List;
 import java.util.LinkedHashSet;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
@@ -13,6 +15,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -136,7 +139,7 @@ public final class RangedMobilityRoute {
     /** Bounded conservative grounded drift envelope. Uses the same original
      * loaded collision, hazard and work guards; never enlarges their limits. */
     public static boolean supportedForecast(LivingEntity owner,AABB envelope){
-        return forecastSpace(owner,envelope)&&forecastFloor(owner,envelope);
+        return forecastSpace(owner,envelope)&&forecastFloor(owner,envelope,null);
     }
     /** Fresh within THIS validation boundary only. Collision/hazard coverage
      * is monotonic under containment; floor sampling is NOT. Keep every
@@ -150,7 +153,11 @@ public final class RangedMobilityRoute {
         var unique=new LinkedHashSet<>(envelopes);
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(8),8+unique.size()*unique.size()))return false;
         for(var box:cover)if(!forecastSpace(owner,box))return false;
-        for(var box:unique)if(!forecastFloor(owner,box))return false;
+        // Only immutable basic full-cube floor facts are shared inside this
+        // one synchronous read-only boundary. Every original height/extent
+        // condition still runs. Partial/custom shapes keep their old probes.
+        var fullFloor=new HashSet<BlockPos>();
+        for(var box:unique)if(!forecastFloor(owner,box,fullFloor))return false;
         return true;
     }
     private static boolean forecastSpace(LivingEntity owner,AABB envelope){
@@ -158,7 +165,7 @@ public final class RangedMobilityRoute {
         var terrain=PowerCombat.loadedTerrainView((ServerLevel)owner.level());
         return hazards(owner,terrain,envelope.expandTowards(0,-.05,0))==Denial.NONE;
     }
-    private static boolean forecastFloor(LivingEntity owner,AABB envelope){
+    private static boolean forecastFloor(LivingEntity owner,AABB envelope,Set<BlockPos> fullFloor){
         var terrain=PowerCombat.loadedTerrainView((ServerLevel)owner.level());
         // A full native collision cube proves support across its complete
         // floor cell. Charge/read each original cell once per revalidation,
@@ -169,9 +176,19 @@ public final class RangedMobilityRoute {
             int minX=(int)Math.floor(envelope.minX),maxX=(int)Math.floor(Math.nextDown(envelope.maxX));
             int minZ=(int)Math.floor(envelope.minZ),maxZ=(int)Math.floor(Math.nextDown(envelope.maxZ));
             int cells=(maxX-minX+1)*(maxZ-minZ+1);
-            if(!RangedWorldWorkBudget.tryUse(owner,envelope,cells*8))return false;
+            int reads=cells;
+            if(fullFloor!=null){
+                if(!RangedWorldWorkBudget.tryUse(owner,envelope,cells))return false;
+                reads=0;for(var pos:BlockPos.betweenClosed(minX,floorY,minZ,maxX,floorY,maxZ))if(!fullFloor.contains(pos))reads++;
+            }
+            if(reads>0&&!RangedWorldWorkBudget.tryUse(owner,envelope,reads*8))return false;
             boolean complete=true;
-            for(var pos:BlockPos.betweenClosed(minX,floorY,minZ,maxX,floorY,maxZ))if(!terrain.getBlockState(pos).isCollisionShapeFullBlock(terrain,pos)){complete=false;break;}
+            for(var pos:BlockPos.betweenClosed(minX,floorY,minZ,maxX,floorY,maxZ)){
+                if(fullFloor!=null&&fullFloor.contains(pos))continue;
+                var state=terrain.getBlockState(pos);
+                if(!state.isCollisionShapeFullBlock(terrain,pos)){complete=false;break;}
+                if(fullFloor!=null&&fullFloor.size()<256&&state.getBlock().getClass()==Block.class)fullFloor.add(pos.immutable());
+            }
             if(complete)return true;
         }
         int x=(int)Math.ceil(envelope.getXsize()/.5),z=(int)Math.ceil(envelope.getZsize()/.5);

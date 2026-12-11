@@ -84,6 +84,9 @@ public final class SansRangedClientProof {
     private void waitFor(String name,BooleanSupplier condition){steps.add(new Step(name,condition));}
     private void action(String name,Runnable action){waitFor(name,()->{action.run();return true;});}
     private void delay(String name,int count){int[] start={-1};waitFor(name,()->{if(start[0]<0)start[0]=ticks;return ticks-start[0]>=count;});}
+    // Several client ticks can share one render iteration. Physical X events
+    // must cross actual GLFW polls before testing focus or releasing a chord.
+    private void nativePolls(String name,int count){int[] start={-1};waitFor(name,()->{if(start[0]<0)start[0]=frames;return frames-start[0]>=count;});}
     private void server(String name,Function<ServerPlayer,Boolean> operation){
         class Poll implements BooleanSupplier {
             CompletableFuture<Boolean> pending;
@@ -200,10 +203,17 @@ public final class SansRangedClientProof {
         action("open native Bones tab",()->tab(1));delay("allow Bones native UI event",2);capture("settings-bones");
         action("open native Gravity tab",()->tab(2));delay("allow Gravity native UI event",2);capture("settings-gravity");
         action("open native Resources tab",()->tab(3));delay("allow Resources native UI event",2);capture("settings-resources");
-        action("return to native Gaster tab",()->tab(0));delay("allow Gaster native UI event",2);
-        action("edit actual quantity field with native X11",()->{
-            screen();var fields=mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).toList();require(fields.size()>=2,"Original quantity/output fields required");click(fields.getFirst());input.number("1");
-        });delay("allow actual numeric input",2);
+        action("return to native Gaster tab",()->tab(0));
+        waitFor("actual Gaster tab selected",()->{screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();return !buttons.getFirst().active&&buttons.get(3).active;});
+        nativePolls("allow Gaster native rendering and input poll",1);
+        action("focus actual quantity field with native X11",()->{
+            screen();var fields=mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).toList();require(fields.size()>=2,"Original quantity/output fields required");click(fields.getFirst());
+        });
+        waitFor("original quantity EditBox has native focus",()->{screen();return mc.isWindowActive()&&mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).findFirst().orElseThrow().isFocused();});
+        action("hold native select-all control",()->input.down("Control_L"));nativePolls("poll actual held Control",1);
+        action("hold native select-all A",()->input.down("a"));nativePolls("poll actual select-all chord",1);
+        action("release actual select-all chord",()->{input.up("a");input.up("Control_L");});nativePolls("poll actual chord release",1);
+        action("edit actual quantity field with native X11",()->input.number("1"));nativePolls("allow actual numeric input",1);
         action("click quantity Save with native X11",()->{
             screen();var box=mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).findFirst().orElseThrow();
             require(box.getValue().equals("1"),"Native numeric input did not reach original EditBox");

@@ -29,6 +29,11 @@ public final class RangedMobilityRouteGameTests {
             int batched=RangedNativeProbe.workUse(body)-before;
             h.assertTrue(batched>0&&batched<reference&&RangedNativeProbe.workUse(body)<=4096,
                     "Actual original same-owner native work falls without any budget reset/raised guard: reference="+reference+", batch="+batched);
+            var floor=BlockPos.containing(boxes.getLast().getCenter()).below();
+            h.getLevel().setBlockAndUpdate(floor,Blocks.AIR.defaultBlockState());
+            h.assertTrue(!RangedNativeProbe.forecastBatch(body,boxes),"A fresh boundary cannot retain the previous full-cube floor fact after its real block is removed");
+            h.getLevel().setBlockAndUpdate(floor,Blocks.STONE.defaultBlockState());
+            h.assertTrue(RangedNativeProbe.forecastBatch(body,boxes),"The actual restored floor must be freshly observed, without any actor movement or cached denial");
             h.getLevel().setBlockAndUpdate(BlockPos.containing(boxes.getLast().getCenter()),Blocks.STONE.defaultBlockState());
             h.assertTrue(!RangedNativeProbe.forecastBatch(body,boxes),"The next boundary must freshly reject actual newly placed stone; no cached earlier clearance");
         }finally{body.discard();}

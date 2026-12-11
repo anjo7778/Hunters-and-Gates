@@ -519,13 +519,21 @@ public final class NativeSansRangedJourneyServer {
             if(breaking!=null)return;defend(p,target);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
-            var ranged=p.distanceToSqr(target)<16?target:visibleBoss!=null?visibleBoss:mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18
+            // Keep the actual body selected by the native focus key while it
+            // remains legal and visible. Repeatedly clearing it for another
+            // nearby body strands attacks behind a stale manual focus and
+            // wastes the original paid group's useful contact windows.
+            var retainedFocus=RangedCombatRuntime.current(p).orElseThrow().focus().map(p.serverLevel()::getEntity)
+                    .filter(body->body instanceof net.minecraft.world.entity.Mob&&mobs.contains(body)&&body.isAlive()&&p.hasLineOfSight(body)&&p.distanceToSqr(body)<=18*18)
+                    .map(body->(net.minecraft.world.entity.Mob)body).orElse(null);
+            var ranged=retainedFocus!=null&&(p.distanceToSqr(retainedFocus)<16||p.distanceToSqr(target)>=16)?retainedFocus
+                    :p.distanceToSqr(target)<16?target:visibleBoss!=null?visibleBoss:mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18
                     &&(m.getMainHandItem().getItem() instanceof BowItem||m.getMainHandItem().getItem() instanceof CrossbowItem))
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(target);
             aim(p,ranged);focusOrdinarily(p,ranged);cast(p,"bone_barrage");persistent(p);
         }
         void focusOrdinarily(ServerPlayer p,net.minecraft.world.entity.Mob target){
-            if(ticks%10!=1||!p.hasLineOfSight(target)||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+            if(ticks%5!=1||!p.hasLineOfSight(target)||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
             var runtime=RangedCombatRuntime.current(p).orElseThrow();if(runtime.focus().filter(target.getUUID()::equals).isPresent())return;
             double before=HunterMana.current(p);int workBefore=runtime.observation().currentWorkUnits();long input=++sequence;
             // The ordinary focus key may clear an old focus or acquire the

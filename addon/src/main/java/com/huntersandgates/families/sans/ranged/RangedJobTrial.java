@@ -98,7 +98,17 @@ public final class RangedJobTrial {
         var session=ACTIVE.get(p.server);return session==null||session.owner!=p;
     }
     public static boolean isTrialEntity(Entity entity){return entity!=null&&entity.level().dimension().equals(DIMENSION)&&entity.getPersistentData().contains(TAG);}
-    private enum Step { ENTER,CUSTODY,COMBAT,CHECKPOINT,RETURN,RETURN_SAVE }
+    /** Read-only original encounter diagnostics. No method accepts this DTO as
+     * a witness, checkpoint, native selection permission or effect token. */
+    public record Observation(String step,String chamber,int completed,List<UUID> originalEnemies,boolean gaster,boolean bones,boolean gravity,boolean evasion){
+        public Observation{originalEnemies=List.copyOf(originalEnemies);}
+    }
+    public static Optional<Observation> observe(ServerPlayer p){
+        if(p==null||!p.server.isSameThread())return Optional.empty();var s=ACTIVE.get(p.server);if(s==null||s.owner!=p)return Optional.empty();
+        var a=s.attempt;return Optional.of(new Observation(s.step.name(),a==null||a.completed()>=6?"":a.chamber().name(),s.checkpoint.completed(),s.enemies.stream().map(Entity::getUUID).toList(),
+                a!=null&&a.gasterObserved(),a!=null&&a.bonesObserved(),a!=null&&a.gravityObserved(),a!=null&&a.evasionObserved()));
+    }
+    private enum Step { ENTER,BUILD,CUSTODY,COMBAT,CHECKPOINT,RETURN,RETURN_SAVE }
     private record Death(Mob original,LivingDeathEvent event){}
     private static final class Session {
         final ServerPlayer owner;final ServerLevel level;final RangedJobJournal journal;
@@ -106,7 +116,7 @@ public final class RangedJobTrial {
         final List<Mob> enemies=new ArrayList<>();final List<Death> deaths=new ArrayList<>();
         FamilyDamageObservations.Subscription outcomes;
         RangedJobJournal.DiskProof proof;CompletableFuture<Boolean> reading;
-        Step step=Step.ENTER;int started,nextRead;String reason="";
+        Step step=Step.ENTER;int started,nextRead,buildCursor;String reason="";
         Session(ServerPlayer owner,ServerLevel level,RangedJobJournal journal,RangedJobJournal.Checkpoint checkpoint){this.owner=owner;this.level=level;this.journal=journal;this.checkpoint=checkpoint;started=owner.server.getTickCount();}
         void save(Step next){proof=journal.flush(owner.server);reading=null;nextRead=owner.server.getTickCount();step=next;started=owner.server.getTickCount();}
         boolean durable(){
@@ -121,17 +131,22 @@ public final class RangedJobTrial {
             if(ACTIVE.get(owner.server)!=this)return;
             if(!physical(owner)){close(false);return;}
             int now=owner.server.getTickCount();
-            if(!journal.matches(checkpoint)){returning("Original checkpoint changed; encounter interrupted.");return;}
+            if(step!=Step.RETURN&&step!=Step.RETURN_SAVE&&!journal.matches(checkpoint)){returning("Original checkpoint changed; encounter interrupted.");return;}
             if(step!=Step.RETURN&&step!=Step.RETURN_SAVE&&!nativeReady(owner)){returning("Native Job Change eligibility changed.");return;}
             if(step!=Step.COMBAT&&step!=Step.RETURN&&now-started>CUSTODY_TICKS){returning("Native checkpoint custody did not settle; return retained.");return;}
             switch(step){
                 case ENTER->{
                     if(!durable())return;
+                    step=Step.BUILD;buildCursor=0;
+                }
+                case BUILD->{
+                    if(!level.players().isEmpty()){returning("Solo arena custody changed during preparation.");return;}
+                    buildCursor=build(level,buildCursor);if(buildCursor<(2*RADIUS+1)*(2*RADIUS+1)*18)return;
                     if(owner.serverLevel()!=owner.server.overworld()||owner.position().distanceToSqr(checkpoint.home().position())>.0025
                             ||!safe(owner.serverLevel(),owner,owner.position())||RangedPlayerSessions.ready(owner).isEmpty()){
                         returning("Admission position changed; return preserved.");return;
                     }
-                    build(level);PowerCombat.clear(owner);owner.stopRiding();owner.teleportTo(level,.5,FEET,-10.5,0,0);
+                    PowerCombat.clear(owner);owner.stopRiding();owner.teleportTo(level,.5,FEET,-10.5,0,0);
                     if(owner.serverLevel()!=level){returning("Native trial travel did not complete.");return;}
                     owner.setDeltaMovement(Vec3.ZERO);owner.fallDistance=0;step=Step.CUSTODY;started=now;
                 }
@@ -205,7 +220,15 @@ public final class RangedJobTrial {
         }
         <T extends Mob> void spawn(EntityType<T> type,int x,int z,boolean guardian){
             var body=type.create(level);if(body==null)throw new IllegalStateException("Native chamber mob unavailable");
-            body.moveTo(x+.5,FEET,z+.5,180,0);
+            boolean placed=false;
+            for(var offset:List.of(new BlockPos(0,0,0),new BlockPos(-4,0,0),new BlockPos(4,0,0),new BlockPos(0,0,-4),new BlockPos(-4,0,-4),new BlockPos(4,0,-4))){
+                body.moveTo(x+offset.getX()+.5,FEET,z+offset.getZ()+.5,180,0);
+                var box=body.getBoundingBox();var feet=body.blockPosition();
+                if(inside(body.position())&&level.hasChunkAt(feet)&&level.noCollision(body,box)&&!level.containsAnyLiquid(box)
+                        &&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP)
+                        &&level.getEntitiesOfClass(LivingEntity.class,box,e->e.isAlive()).isEmpty()){placed=true;break;}
+            }
+            if(!placed)throw new IllegalStateException("No loaded unobstructed supported authored enemy placement");
             body.finalizeSpawn(level,level.getCurrentDifficultyAt(body.blockPosition()),MobSpawnType.EVENT,null);
             if(guardian){body.setCustomName(Component.literal("Judgment Guardian"));body.setCustomNameVisible(true);
                 Objects.requireNonNull(body.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(120);body.setHealth(body.getMaxHealth());
@@ -243,15 +266,18 @@ public final class RangedJobTrial {
         for(int y=0;y<=4;y++)for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++){var at=home.add(x,y,z);if(safe(level,p,at))return at;}
         return null; // Do not load a distant chunk, erase terrain or replace a journal.
     }
-    private static void build(ServerLevel level){
+    private static int build(ServerLevel level,int cursor){
         if(!level.dimension().equals(DIMENSION))throw new IllegalStateException("Owned trial dimension only");
         // Fixed authored geometry only. Never write to an ordinary world or
         // accept player-selected coordinates/radii; no world terrain powers.
-        for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++)for(int y=FEET-1;y<=FEET+16;y++){
+        int side=2*RADIUS+1,total=side*side*18,end=Math.min(total,cursor+512);
+        for(;cursor<end;cursor++){
+            int y=FEET-1+cursor%18,z=-RADIUS+(cursor/18)%side,x=-RADIUS+cursor/(18*side);
             boolean wall=Math.abs(x)==RADIUS||Math.abs(z)==RADIUS||y==FEET+16;
             var block=wall?Blocks.BEDROCK:y==FEET-1?((x%6==0&&z%6==0)?Blocks.SEA_LANTERN:Blocks.DEEPSLATE_TILES):Blocks.AIR;
-            level.setBlock(new BlockPos(x,y,z),block.defaultBlockState(),3);
+            var pos=new BlockPos(x,y,z);if(!level.getBlockState(pos).is(block))level.setBlock(pos,block.defaultBlockState(),3);
         }
+        return cursor;
     }
     private static void recover(ServerPlayer p){
         if(!physical(p)||!adopted(p)||ACTIVE.containsKey(p.server))return;

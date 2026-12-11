@@ -226,4 +226,35 @@ class SansNativeLearningEvidenceTests(unittest.TestCase):
     def test_native_learning_requires_exact_original_player_bytes(self):
         p=self.output/'player-files'/'adopted'/(self.rows['adopted']['owner']+'.dat');p.write_bytes(b'substituted');self.rejected()
 
+class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
+    """Synthetic gate negatives only; never create a real quest/certificate."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='native-job'
+        ids=iter(str(__import__('uuid').UUID(int=n)) for n in range(100,110));enemies={name:[next(ids) for _ in range(count)] for name,count in [('GASTER',2),('BONES',2),('GRAVITY',1),('EVASION',1),('COMBINED',3),('GUARDIAN',1)]}
+        for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-native-job-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='native-job',native_job_weaponless=True,native_job_observations=[{'points':0}],native_job_original_entry=True,native_job_original_quest_defeated=True,
+                       native_job_original_return_portal=True,native_job_no_premature_claim=True,native_job_original_quest_points=30,native_job_original_required_points=30,
+                       native_job_actual_paid_hits=20,native_job_actual_paid_damage=1000,native_job_original_eligibility_reopened=True,native_job_six_real_chambers=True,
+                       native_job_original_selection_and_finish=True,native_job_no_authority_grant=True,native_job_actual_identity='huntersgates:soul_warden',native_job_actual_job=2,
+                       native_job_actual_chambers=list(enemies),native_job_original_chamber_enemies=deepcopy(enemies))
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_native_job_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'native-job')
+    def test_old_combat_cannot_replace_original_native_job(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
+    def test_preseeded_native_points_cannot_pass(self):self.rows['adopted']['native_job_observations'][0]['points']=30;self.rejected()
+    def test_native_quest_requires_original_entry(self):self.rows['adopted']['native_job_original_entry']=False;self.rejected()
+    def test_native_quest_requires_actual_paid_damage(self):self.rows['adopted']['native_job_actual_paid_damage']=0;self.rejected()
+    def test_native_points_must_reach_original_required_count(self):self.rows['adopted']['native_job_original_quest_points']=29;self.rejected()
+    def test_reopen_must_retain_actual_original_eligibility(self):self.rows['reopened']['native_job_original_eligibility_reopened']=False;self.rejected()
+    def test_every_replacement_chamber_is_required(self):self.rows['reopened']['native_job_actual_chambers'].pop();self.rejected()
+    def test_copied_chamber_enemy_cannot_certify_a_second_room(self):
+        self.rows['reopened']['native_job_original_chamber_enemies']['GUARDIAN'][0]=self.rows['reopened']['native_job_original_chamber_enemies']['GRAVITY'][0];self.rejected()
+    def test_actual_original_native_selection_is_required(self):self.rows['reopened']['native_job_actual_job']=0;self.rejected()
+    def test_job_cannot_issue_last_judgment_authority(self):self.rows['reopened']['native_job_no_authority_grant']=False;self.rejected()
+    def test_job_path_must_be_weaponless_without_deleting_owned_items(self):self.rows['adopted']['native_job_weaponless']=False;self.rejected()
+
 if __name__=='__main__':unittest.main()

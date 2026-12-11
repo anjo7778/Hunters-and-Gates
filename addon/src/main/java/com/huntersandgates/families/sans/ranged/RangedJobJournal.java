@@ -47,6 +47,7 @@ final class RangedJobJournal extends SavedData {
     private long durableRevision=-1;
     private CompoundTag quarantined;
     private boolean unreadable;
+    private Path storageDirectory;
     private RangedJobJournal(){}
     boolean healthy(){return !unreadable&&quarantined==null&&revision<Long.MAX_VALUE;}
     Checkpoint read(UUID owner){return healthy()?owners.get(owner):null;}
@@ -76,9 +77,9 @@ final class RangedJobJournal extends SavedData {
         if(!regularDirectory(directory)||linkedCheckpoint(directory.resolve(NAME+".dat"))||linkedCheckpoint(directory.resolve(NAME+".dat_old")))return blocked();
         var storage=server.overworld().getDataStorage();
         var factory=new SavedData.Factory<RangedJobJournal>(RangedJobJournal::blocked,RangedJobJournal::load,null);
-        var result=storage.get(factory,NAME);if(result!=null)return result;
+        var result=storage.get(factory,NAME);if(result!=null){result.storageDirectory=directory;return result;}
         if(SaveCheckpointGuard.mayHaveCheckpoint(directory,NAME))return blocked();
-        result=new RangedJobJournal();storage.set(NAME,result);return result;
+        result=new RangedJobJournal();result.storageDirectory=directory;storage.set(NAME,result);return result;
     }
     private static RangedJobJournal blocked(){var result=new RangedJobJournal();result.unreadable=true;return result;}
     private static boolean regularDirectory(Path directory){
@@ -111,6 +112,9 @@ final class RangedJobJournal extends SavedData {
     }
     @Override public CompoundTag save(CompoundTag root,HolderLookup.Provider ignored){
         if(quarantined!=null)return quarantined.copy();if(unreadable)throw new IllegalStateException("Original unreadable Job checkpoint preserved");
+        if(storageDirectory!=null&&(!regularDirectory(storageDirectory)||linkedCheckpoint(storageDirectory.resolve(NAME+".dat"))||linkedCheckpoint(storageDirectory.resolve(NAME+".dat_old")))){
+            unreadable=true;setDirty(false);throw new IllegalStateException("Original Job checkpoint path changed; cached writes blocked and record retained");
+        }
         var rows=new ListTag();owners.values().stream().sorted(Comparator.comparing(Checkpoint::owner)).forEach(value->{
             var row=new CompoundTag();row.putUUID("owner",value.owner);row.putUUID("attempt",value.attempt);row.putInt("completed",value.completed);
             row.putString("dimension",value.home.dimension);row.putDouble("x",value.home.position.x);row.putDouble("y",value.home.position.y);row.putDouble("z",value.home.position.z);
@@ -137,6 +141,7 @@ final class RangedJobJournal extends SavedData {
     }
     DiskProof flush(MinecraftServer server){
         if(!server.isSameThread()||!healthy())throw new IllegalStateException("Healthy original native checkpoint required");
+        if(get(server)!=this){unreadable=true;setDirty(false);throw new IllegalStateException("Original native Job checkpoint custody changed before saving");}
         var proof=new DiskProof(server.getWorldPath(LevelResource.ROOT).resolve("data"),save(new CompoundTag(),server.registryAccess()));
         server.overworld().getDataStorage().save();return proof;
     }

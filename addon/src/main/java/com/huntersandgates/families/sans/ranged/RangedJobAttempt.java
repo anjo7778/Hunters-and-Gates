@@ -37,6 +37,10 @@ final class RangedJobAttempt {
     UUID id(){return id;}
     UUID ownerId(){return owner.getUUID();}
     int completed(){return chamber;}
+    boolean gasterObserved(){return roots.contains(RangedLegacyRoutes.Destination.GASTER_DOMINION);}
+    boolean bonesObserved(){return roots.contains(RangedLegacyRoutes.Destination.BONE_DOMINION);}
+    boolean gravityObserved(){return motion;}
+    boolean evasionObserved(){return evasion;}
     Chamber chamber(){if(chamber>=Chamber.values().length)throw new IllegalStateException("Attempt complete");return Chamber.values()[chamber];}
     boolean current(){return !closed&&owner.server.isSameThread()&&owner.serverLevel()==world&&ready.current(owner)&&PowerCombat.isCurrentSession(owner,session);}
     boolean beginChamber(List<? extends Mob> actual){

@@ -161,10 +161,40 @@ def verify_learning_results(output,host):
             archive=row['archive_sha256']
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,'scenario':'learning','scope':'Actual original periodic native starter learning, preservation/reopen and locked native Job Change only; controlled awakening/level10, not earned level/mastery, six-chamber combat or Authority acceptance.'}
 
+def verify_native_job_results(output,host):
+    rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
+    require(host['status']=='passed' and host['development']=='beginner' and host['scenario']=='native-job' and len(host['processes'])==3,'Separate original native Job Change path with no seeded mastery required')
+    require(len({(r['pid'],r['process_started']) for r in rows})==3 and len({r['owner'] for r in rows})==len({r['world'] for r in rows})==1,'Original native quest must retain one player/world across three distinct Main JVMs')
+    historical=None
+    for stage,row,process in zip(STAGES,rows,host['processes']):
+        require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong native Job Change process/source/run')
+        require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign native job process/world')
+        require(row['development']=='beginner' and row['controlled_mastery_fixture'] is False and row['qualification_scenario']=='native-job','Native Job Change cannot use seeded earned mastery or replace another journey')
+        require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Original native job player/log bytes changed')
+        if stage=='seed':continue
+        require(row['initial_ready_tick']>0 and row.get('native_job_weaponless') is True and 0<len(row['native_job_observations'])<=256,'Actual original custody, empty native hand and bounded native quest observation required')
+        require(re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Original native job migration archive changed')
+        historical=row['archive_sha256']
+        if stage=='adopted':
+            require(all(row.get(k) is True for k in ('native_job_original_entry','native_job_original_quest_defeated','native_job_original_return_portal','native_job_no_premature_claim')),'Actual original quest entry/boss/advancement/return must precede replacement admission')
+            require(row['native_job_original_quest_points']>=row['native_job_original_required_points']>0 and row['native_job_actual_paid_hits']>0 and row['native_job_actual_paid_damage']>0,'Original native quest must earn real required points and attributable paid damage')
+            require(row['native_job_observations'][0]['points']==0,'Native quest points cannot be preseeded')
+        else:
+            require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
+            require(row['native_job_actual_identity']=='huntersgates:soul_warden' and row['native_job_actual_job']>0,'Actual original stable native Vessel assignment required')
+            required={'GASTER':2,'BONES':2,'GRAVITY':1,'EVASION':1,'COMBINED':3,'GUARDIAN':1}
+            require(set(row['native_job_actual_chambers'])==set(required) and set(row['native_job_original_chamber_enemies'])==set(required),'Each genuine chamber must retain its actual original bodies')
+            ids=[]
+            for chamber,count in required.items():
+                actors=row['native_job_original_chamber_enemies'][chamber];require(len(actors)==count and all(str(uuid.UUID(a))==a for a in actors),'Wrong original chamber enemy custody');ids+=actors
+            require(len(ids)==len(set(ids))==10,'No copied/replaced original body can certify another chamber')
+    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'native-job','scope':'Actual original native quest and replacement six chambers/original Vessel selection only. Initial awakening/level40/resources are controlled; no earned level/mastery history, later Authority/trial/rendered/full Sans acceptance.'}
+
 def verify_results(output,host):
     for stage in STAGES:
         row=read_json(output/(stage+'-result.json'))
         require(row.get('native_connection_registered') is True and row.get('native_connection_current_listener') is True and row.get('native_actual_player_ticks',0)>=2,'Original native server connection/current listener must actually tick the physical player body in every process')
+    if host.get('scenario')=='native-job':return verify_native_job_results(output,host)
     if host.get('scenario')=='learning':return verify_learning_results(output,host)
     if host.get('scenario')=='gravity':return verify_gravity_results(output,host)
     if host.get('scenario')=='lifecycle':return verify_lifecycle_results(output,host)
@@ -249,10 +279,10 @@ def verify_results(output,host):
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning'],default='combat');args=parser.parse_args()
-    require(args.scenario in ('combat','learning') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
-    require(args.scenario!='learning' or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
-    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity','learning','native-job'],default='combat');args=parser.parse_args()
+    require(args.scenario in ('combat','learning','native-job') or args.development=='advanced','Lifecycle/gravity use their explicit controlled Advanced native seed')
+    require(args.scenario not in ('learning','native-job') or args.development=='beginner','Learning cannot use a controlled Advanced mastery fixture')
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-native-job' if args.scenario=='native-job' else '-learning' if args.scenario=='learning' else '-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
@@ -275,7 +305,7 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     '-Dhuntersgates.sansNativeJobJourney='+str(args.scenario=='native-job').lower(),'-Dhuntersgates.sansLearningJourney='+str(args.scenario=='learning').lower(),'-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
             began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)

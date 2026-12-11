@@ -27,6 +27,10 @@ public final class RangedJobJournalGameTests {
         row.putFloat("yaw",0);row.putFloat("pitch",0);row.putBoolean("return",true);return row;
     }
     private static CompoundTag fixture(){var root=new CompoundTag();root.putInt("schema",1);root.putLong("revision",4);var rows=new ListTag();rows.add(row(UUID.randomUUID()));root.put("owners",rows);return root;}
+    private static Path fixtureDirectory()throws Exception{
+        var evidence=net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().toAbsolutePath().normalize().getParent().resolve("sans-ranged-evidence").resolve("native-job-journal-fixtures");
+        Files.createDirectories(evidence);return Files.createTempDirectory(evidence,"original-").toRealPath();
+    }
     private static Object load(CompoundTag root){return call(type(),"load",new Class<?>[]{CompoundTag.class,HolderLookup.Provider.class},root,null);}
     private static boolean healthy(Object journal){return (Boolean)call(journal,"healthy",new Class<?>[]{});}
     private static CompoundTag saved(Object journal){return (CompoundTag)call(journal,"save",new Class<?>[]{CompoundTag.class,HolderLookup.Provider.class},new CompoundTag(),null);}
@@ -63,7 +67,7 @@ public final class RangedJobJournalGameTests {
     public static void originalJobNativeSaveProofRequiresExactRegularFileAndRejectsLinkedOrChangedData(GameTestHelper h){
         Path directory=null;
         try{
-            directory=Files.createTempDirectory("hg-sans-job-proof-").toRealPath();var file=directory.resolve("huntersgates_sans_ranged_job.dat");
+            directory=fixtureDirectory();var file=directory.resolve("huntersgates_sans_ranged_job.dat");
             var expected=fixture();var wrapper=new CompoundTag();wrapper.put("data",expected.copy());NbtIo.writeCompressed(wrapper,file);
             var proofType=Class.forName(NAME+"$DiskProof");var constructor=proofType.getDeclaredConstructor(Path.class,CompoundTag.class);constructor.setAccessible(true);
             var proof=constructor.newInstance(directory,expected);expected.putInt("schema",999);
@@ -75,6 +79,22 @@ public final class RangedJobJournalGameTests {
             h.assertTrue(!(Boolean)call(proof,"matches",new Class<?>[]{}),"Linked native journal cannot authorize progression or be followed");
             Files.delete(file);Files.delete(target);Files.delete(directory);directory=null;
         }catch(Exception failure){throw new AssertionError("Native checkpoint proof failed; fixture retained at "+directory,failure);}
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",timeoutTicks=80)
+    public static void originalJobJournalBlocksQueuedWritesWhenOriginalCheckpointPathChanges(GameTestHelper h){
+        Path directory=null;
+        try{
+            directory=fixtureDirectory();var target=directory.resolve("original.dat");var file=directory.resolve("huntersgates_sans_ranged_job.dat");var linked=directory.resolve("huntersgates_sans_ranged_job.dat_old");
+            var original=fixture();var wrapper=new CompoundTag();wrapper.put("data",original.copy());NbtIo.writeCompressed(wrapper,target);NbtIo.writeCompressed(wrapper,file);
+            var bytes=Files.readAllBytes(target);var journal=load(original);var path=type().getDeclaredField("storageDirectory");path.setAccessible(true);path.set(journal,directory);
+            ((net.minecraft.world.level.saveddata.SavedData)journal).setDirty();Files.createSymbolicLink(linked,target);
+            var save=type().getDeclaredMethod("save",CompoundTag.class,HolderLookup.Provider.class);save.setAccessible(true);boolean denied=false;
+            try{save.invoke(journal,new CompoundTag(),null);}catch(InvocationTargetException failure){denied=failure.getCause() instanceof IllegalStateException;}
+            h.assertTrue(denied&&!healthy(journal)&&!((net.minecraft.world.level.saveddata.SavedData)journal).isDirty()&&Arrays.equals(bytes,Files.readAllBytes(target)),
+                    "A changed linked original checkpoint blocks the cached native write and all eligibility, without overwriting the original target");
+            Files.delete(linked);Files.delete(file);Files.delete(target);Files.delete(directory);directory=null;
+        }catch(Exception failure){throw new AssertionError("Original changed-path fixture retained at "+directory,failure);}
         h.succeed();
     }
 }

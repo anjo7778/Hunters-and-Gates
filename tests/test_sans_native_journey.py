@@ -23,6 +23,11 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
                  'settings_only_native_wheel':True,'settings_revision_before':0,'settings_revision_after':1,
                  'controls_session':str(__import__('uuid').UUID(int=i+1)),
+                 'gaster_retained_preparation_only':True,'gaster_retained_points':1,'gaster_retained_next_volley_price':39,'gaster_retained_maintenance_price':20,
+                 'gaster_persistent_entry_price':39,'gaster_persistent_upkeep_debit':80,'gaster_persistent_firing_debit':78,'gaster_persistent_actual_debit':197,
+                 'gaster_persistent_continued_native_hits':2,'gaster_persistent_elapsed_native_ticks':95,'gaster_persistent_min_charge_ticks':8,'gaster_persistent_requested_mode':'STATION',
+                 'gaster_persistent_pause_paid_finish_only':True,'gaster_persistent_manual_mode_and_paid_recall':True,'gaster_persistent_one_root_receipt':True,
+                 'gaster_persistent_shared_capacity_retained':True,'gaster_persistent_exact_cleanup':True,'gaster_persistent_no_free_resurrection':True,
                  'bone_preparation_only':True,'bone_preparation_native_price':10,'bone_preparation_points':4,
                  'bone_paid_native_mana':12,'bone_paid_native_debit':12,'bone_paid_damage_facts':1,'bone_actual_health_lost':6,
                  'bone_earliest_damage_after_native_ticks':18,'bone_source_expired_and_capacity_released':True,'bone_input_replay_rejected':True,
@@ -45,6 +50,13 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         self.save()
     def save(self):
         for stage,row in self.rows.items():gate.write(self.output/(stage+'-result.json'),row)
+    def test_retained_preparation_is_required(self):self.rows['adopted']['gaster_retained_preparation_only']=False;self.rejected()
+    def test_entry_debit_cannot_substitute_for_continuing_firing(self):self.rows['adopted']['gaster_persistent_firing_debit']=0;self.rejected()
+    def test_ongoing_upkeep_cannot_be_free(self):self.rows['reopened']['gaster_persistent_upkeep_debit']=0;self.rejected()
+    def test_each_sustained_charge_needs_native_elapsed_ticks(self):self.rows['adopted']['gaster_persistent_min_charge_ticks']=7;self.rejected()
+    def test_sustained_real_damage_beyond_entry_is_required(self):self.rows['reopened']['gaster_persistent_continued_native_hits']=0;self.rejected()
+    def test_manual_persistent_choice_cannot_silently_change(self):self.rows['adopted']['gaster_persistent_requested_mode']='FOLLOW';self.rejected()
+    def test_sustained_source_cannot_resurrect_after_dismissal(self):self.rows['reopened']['gaster_persistent_no_free_resurrection']=False;self.rejected()
     def test_paid_evasion_requires_actual_native_debit(self):self.rows['adopted']['evasion_paid_native_debit']=0;self.rejected()
     def test_predicted_route_is_not_actual_evasion(self):self.rows['adopted']['evasion_actual_displacement']=0;self.rejected()
     def test_actual_projectile_miss_and_negative_hit_are_required(self):self.rows['reopened']['evasion_disabled_real_arrow_health_lost']=0;self.rejected()
@@ -81,6 +93,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_bone_source_must_release_capacity_and_reject_replay(self):self.rows['adopted']['bone_input_replay_rejected']=False;self.rejected()
     def advanced(self):
         self.host['development']='advanced'
+        for row in self.rows.values():row['gaster_persistent_requested_mode']='PURSUE'
         for row in self.rows.values():row.update(development='advanced',controlled_mastery_fixture=True,evasion_original_learned_root='sans_instinctive_dodge')
     def test_advanced_synthetic_control_does_not_claim_earned_mastery(self):
         self.advanced();self.save();self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)

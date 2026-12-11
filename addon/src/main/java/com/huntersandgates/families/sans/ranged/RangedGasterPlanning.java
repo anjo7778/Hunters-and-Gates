@@ -63,19 +63,24 @@ public final class RangedGasterPlanning {
             RangedCapacityLedger capacity,RangedDevelopmentLimits development,boolean titanUnlocked,
             List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,
             RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach){
-        return prepareInternal(owner,choices,observation,capacity,development,titanUnlocked,commitments,committedDamage,previous,emergencyNativePrice,nativeReach,null);
+        return prepareInternal(owner,choices,observation,capacity,development,titanUnlocked,commitments,committedDamage,previous,emergencyNativePrice,nativeReach,null,null);
     }
     /** Read-only continued-work planning for exactly one original occupied
      * source. It cannot create a lease, release capacity, debit MP or fire. */
     static Result prepareRetained(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,
             RangedCapacityLedger capacity,RangedCapacityLedger.Retained retained,RangedDevelopmentLimits development,boolean titanUnlocked,
             List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach){
+        return prepareRetained(owner,choices,observation,capacity,retained,development,titanUnlocked,commitments,committedDamage,previous,emergencyNativePrice,nativeReach,null);
+    }
+    static Result prepareRetained(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,
+            RangedCapacityLedger capacity,RangedCapacityLedger.Retained retained,RangedDevelopmentLimits development,boolean titanUnlocked,
+            List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach,RangedBlasterGeometryPlan.Placement placement){
         if(retained==null)return denied(Denial.BAD_CONTEXT);
-        return prepareInternal(owner,choices,observation,capacity,development,titanUnlocked,commitments,committedDamage,previous,emergencyNativePrice,nativeReach,retained);
+        return prepareInternal(owner,choices,observation,capacity,development,titanUnlocked,commitments,committedDamage,previous,emergencyNativePrice,nativeReach,retained,placement);
     }
     private static Result prepareInternal(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,
             RangedCapacityLedger capacity,RangedDevelopmentLimits development,boolean titanUnlocked,
-            List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach,RangedCapacityLedger.Retained retained){
+            List<RangedManaForecast.Demand> commitments,Map<UUID,Double> committedDamage,RangedJudgmentBudget.Spending previous,int emergencyNativePrice,double nativeReach,RangedCapacityLedger.Retained retained,RangedBlasterGeometryPlan.Placement placement){
         if(owner==null||!owner.server.isSameThread()||choices==null||capacity==null||development==null
                 ||committedDamage==null||committedDamage.size()>256)return denied(Denial.BAD_CONTEXT);
         if(observation==null||!observation.belongsTo(owner))return denied(Denial.STALE);
@@ -177,7 +182,7 @@ public final class RangedGasterPlanning {
         }
         if(g.firing()==RangedPreferences.Firing.AUTO&&new java.util.HashSet<>(assignment).size()<assignment.size())
             firing=RangedPreferences.Firing.VOLLEY;
-        var placed=RangedBlasterGeometryPlan.prepare(owner,observation,g,kinds,nativeReach,assignment);
+        var placed=RangedBlasterGeometryPlan.prepare(owner,observation,g,kinds,nativeReach,assignment,placement);
         if(placed.plan().isEmpty())return new Result(Denial.GEOMETRY,Optional.empty(),RangedManaPlanner.Denial.NONE,placed.denial());
         var charges=new ArrayList<Charge>(kinds.size());
         int sharedCharge=kinds.stream().mapToInt(kind->kind.chargeTicks).max().orElseThrow();

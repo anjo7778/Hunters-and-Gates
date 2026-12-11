@@ -11,7 +11,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 
-/** One native paid finite group; logical skulls never tick as entities.
+/** One native paid bounded group; logical skulls never tick as entities.
  * Aim/output are committed at native entry. Missed ticks are never replayed. */
 public final class RangedGasterController extends LeasedFamilyController implements RangedCombatRuntime.PendingWork {
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(RangedGasterController.class,EntityDataSerializers.COMPOUND_TAG);
@@ -19,6 +19,56 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     private static final EntityDataAccessor<Optional<UUID>> OWNER=SynchedEntityData.defineId(RangedGasterController.class,EntityDataSerializers.OPTIONAL_UUID);
     private RangedNativeAdmission.Prepared plan;
     private FamilyExecution.Exposure exposure;
+    private FamilyExecution execution;
+    private RangedGasterPlanning.Prepared volley;
+    private RangedGasterEmissionProgram.Program program;
+    private int cycleStart,nextMaintenance=20,nextVolleyAttempt,lastDebitTick=-1;
+    private boolean paused,recalling;
+    private List<Vec3> stationed=List.of();
+    private Continuation pending;
+    private final List<FamilyExecution.GasterDebit> debitHistory=new ArrayList<>();
+    public record ContinuationTerms(int nativeMana,double protectedMana,double nativeDamage){}
+    /** Private-constructor, original-controller-owned one-use request. An
+     * ordinary caller cannot issue a workload or choose a native debit amount. */
+    public static final class Continuation {
+        private final RangedGasterController source;private final FamilyExecution execution;
+        private final RangedPreferences choices;private final int tick;
+        private final RangedGasterPlanning.Prepared volley;
+        private final RangedGasterEmissionProgram.Program program;
+        private final RangedManaPlanner.WorkQuote maintenance;
+        private Continuation(RangedGasterController source,RangedPreferences choices,RangedGasterPlanning.Prepared volley,
+                RangedGasterEmissionProgram.Program program,RangedManaPlanner.WorkQuote maintenance){
+            this.source=source;execution=source.execution;this.choices=choices;this.volley=volley;this.program=program;this.maintenance=maintenance;
+            tick=source.getServer().getTickCount();
+        }
+        public ContinuationTerms consume(FamilyExecution caller,LeasedFamilyController actual){
+            if(caller!=execution||actual!=source||source.pending!=this||!source.continuationReady()
+                    ||source.getServer().getTickCount()!=tick||source.lastDebitTick==tick)return null;
+            // Remove exact request and cadence before native callbacks. Failure
+            // cannot replay a plan or reserve a paid damage allowance later.
+            source.pending=null;source.lastDebitTick=tick;
+            var live=RangedPreferencesStore.read(source.plan.owner()).preferences().orElse(null);
+            if(!choices.equals(live)||!maintenance.current(source.plan.owner(),live)
+                    ||volley!=null&&(source.paused||!volley.current(source.plan.owner(),live)))return null;
+            if(volley==null&&source.elapsedNativePaidTicks()<source.nextMaintenance)return null;
+            if(volley!=null&&(source.elapsedNativePaidTicks()-source.cycleStart<source.program.expiresAtTick()
+                    ||source.elapsedNativePaidTicks()<source.nextVolleyAttempt))return null;
+            double damage=0;if(program!=null)for(var shot:program.shots())damage+=program.nativeDamage(shot);
+            if(!Double.isFinite(damage)||damage<0)return null;
+            int price=program==null?maintenance.numerical().nativeManaCost():program.nativeEntryPrice();
+            double reserve=program==null?maintenance.reserveMana():Math.max(maintenance.reserveMana(),volley.resource().reserveMana())+maintenance.numerical().nativeManaCost();
+            return new ContinuationTerms(price,reserve,damage);
+        }
+    }
+    /** Read-only actual debit receipts; no request or new effect authority. */
+    public List<FamilyExecution.GasterDebit> continuingDebits(){return List.copyOf(debitHistory);}
+    private boolean continuationReady(){return execution!=null&&plan!=null&&plan.persistent()&&fundedActive()&&leaseValid()
+            &&committedPlayerMana()==plan.nativePrice()&&plan.capacityActive(getUUID());}
+    public boolean persistent(){return plan!=null&&plan.persistent();}
+    public boolean paused(){return paused;}
+    boolean recall(){if(!continuationReady())return false;recalling=true;return true;}
+    boolean togglePause(){if(!continuationReady())return false;paused=!paused;return true;}
+
     private final Map<Integer,Vec3> clipped=new HashMap<>();
     private final Set<Integer> emitted=new HashSet<>();
     private boolean tracked;
@@ -46,23 +96,68 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         return Optional.of(new RetainedPlanningObservation(retained.blasters(),next.resource().numerical().nativeManaCost(),maintenance.numerical().nativeManaCost(),before.equals(runtime.capacity().occupied())));
     }
     @Override protected boolean initialize(FamilyExecution e){
-        plan=NativeCastCommits.rangedPlan(e);
+        execution=e;plan=NativeCastCommits.rangedPlan(e);
         if(plan==null||!plan.reserve(e.lease().nativeCastIdentity(),getUUID()))return false;
+        if(plan.persistent()&&!plan.runtime().stagePersistent(this))return false;
+        volley=plan.gaster();program=plan.program();stationed=volley.geometry().nodes().stream().map(RangedBlasterGeometryPlan.Node::origin).toList();
         entityData.set(APPEARANCE,AppearanceProfiles.snapshotForCast(e.actor()).encode());entityData.set(OWNER,Optional.of(e.actor().getUUID()));
         return true;
+    }
+    @Override protected boolean followsOwner(){return persistent();}
+    private RangedManaPlanner.WorkQuote maintenance(RangedPreferences choices){
+        var retained=plan.retainedCapacity(getUUID()).orElse(null);if(retained==null)return null;
+        var d=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(plan.owner(),"sans"));
+        return RangedManaPlanner.retainedMaintenance(plan.owner(),choices,plan.runtime().capacity(),new RangedCapacityLedger.Limits(d.blasterPoints,d.bonePoints),retained,
+                net.solocraft.api.HunterMana.cost(plan.owner(),net.solocraft.api.AbilityCost.LOW),plan.runtime().spending()).quote().orElse(null);
+    }
+    private boolean payMaintenance(int paidAge){
+        var choices=RangedPreferencesStore.read(plan.owner()).preferences().orElse(null);if(choices==null)return false;
+        var upkeep=maintenance(choices);if(upkeep==null)return false;
+        pending=new Continuation(this,choices,null,null,upkeep);
+        var paid=execution.spendGaster(pending);pending=null;if(paid==null)return false;
+        debitHistory.add(paid);nextMaintenance=paidAge+20;return true;
+    }
+    private boolean nextVolley(int paidAge){
+        var owner=plan.owner();var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);if(choices==null)return false;
+        var upkeep=maintenance(choices);var retained=plan.retainedCapacity(getUUID()).orElse(null);if(upkeep==null||retained==null)return false;
+        var d=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        var runtime=plan.runtime();var observed=RangedCombatObservation.capture(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox())).orElse(null);
+        if(observed==null)return false;
+        var placement=recalling?null:switch(choices.gaster().persistence()){
+            case FOLLOW->null;case STATION->new RangedBlasterGeometryPlan.Placement(stationed,false);case PURSUE->new RangedBlasterGeometryPlan.Placement(null,true);
+        };
+        var prepared=RangedGasterPlanning.prepareRetained(owner,choices,observed,runtime.capacity(),retained,d,d.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),
+                List.of(),runtime.committedDamage(),runtime.spending(),net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW),128,placement).plan().orElse(null);
+        if(prepared==null)return false;var selected=RangedGasterEmissionProgram.prepare(prepared);
+        pending=new Continuation(this,choices,prepared,selected,upkeep);
+        var paid=execution.spendGaster(pending);pending=null;
+        if(paid==null){discard();return false;}
+        var allowance=paid.claimExposure(this);if(allowance==null){discard();return false;}
+        debitHistory.add(paid);volley=prepared;program=selected;exposure=allowance;cycleStart=paidAge;clipped.clear();emitted.clear();
+        stationed=volley.geometry().nodes().stream().map(RangedBlasterGeometryPlan.Node::origin).toList();recalling=false;
+        runtime.spending(prepared.resource().spending());return true;
     }
     @Override protected boolean validateFundedPlan(FamilyExecution e){return plan!=null&&plan.validatePending(getUUID());}
     @Override protected void serverTick(FamilyExecution e,int age){
         if(plan==null||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice()){discard();return;}
-        age=elapsedNativePaidTicks();if(age<0){discard();return;}
+        int paidAge=elapsedNativePaidTicks();if(paidAge<0){discard();return;}
+        if(persistent()&&paidAge>=nextMaintenance&&!payMaintenance(paidAge)){discard();return;}
+        age=paidAge-cycleStart;
         if(!tracked){
             exposure=e.claimExposure("entry");if(exposure==null){discard();return;}
             plan.runtime().track(this,this);tracked=true;
         }
-        var amounts=new IdentityHashMap<LivingEntity,Double>();var shots=plan.program().shots();
+        if(persistent()&&age>=program.expiresAtTick()&&!paused&&paidAge>=nextVolleyAttempt){
+            // A due upkeep already consumed this native tick. Wait for a fresh
+            // real tick, without replaying missed volleys or shortening charge.
+            if(lastDebitTick!=getServer().getTickCount()){
+                boolean started=nextVolley(paidAge);nextVolleyAttempt=paidAge+20;if(isRemoved())return;if(started)age=0;
+            }
+        }
+        var amounts=new IdentityHashMap<LivingEntity,Double>();var shots=program.shots();
         for(int i=0;i<shots.size();i++){
             var shot=shots.get(i);if(age!=shot.fireTick()||!emitted.add(i))continue;
-            var node=plan.gaster().geometry().nodes().get(shot.node());
+            var node=volley.geometry().nodes().get(shot.node());
             Vec3 delta=node.committedAim().subtract(node.origin()).yRot((float)Math.toRadians(shot.sweepYaw()));
             Vec3 requested=node.origin().add(delta);
             var ray=RangedLoadedBeamTrace.clip(e.actor(),node.origin(),requested,node.kind().beamWidth).trace().orElse(null);
@@ -74,19 +169,19 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             if(found.denial()!=RangedNativeEntities.Denial.NONE)continue;
             // This is an offensive bounded subset, never proof that space is clear.
             for(var entity:found.entities())if(entity instanceof LivingEntity target
-                    &&RangedHostility.allowed(e.actor(),target,plan.gaster().geometry().originalFocus(target))
+                    &&RangedHostility.allowed(e.actor(),target,volley.geometry().originalFocus(target))
                     &&e.level().getWorldBorder().isWithinBounds(target.getBoundingBox())
                     &&RangedBeamGeometry.intersects(ray.start(),ray.end(),ray.width(),target.getBoundingBox()))
-                amounts.merge(target,(double)plan.program().nativeDamage(shot),Double::sum);
+                amounts.merge(target,(double)program.nativeDamage(shot),Double::sum);
         }
         // One actual native hit per enemy for same-frame overlapping nodes.
         for(var entry:amounts.entrySet())if(e.valid())e.hitExposure(exposure,entry.getKey(),Math.min(1,entry.getValue()/exposure.nativeBudget()));
         publish(age);
-        if(age>=plan.program().expiresAtTick())discard();
+        if(!persistent()&&age>=program.expiresAtTick())discard();
     }
     private void publish(int age){
-        var nodes=new ArrayList<RangedBlasterFrame.Node>();var shots=plan.program().shots();
-        for(var node:plan.gaster().geometry().nodes()){
+        var nodes=new ArrayList<RangedBlasterFrame.Node>();var shots=program.shots();
+        for(var node:volley.geometry().nodes()){
             int selected=-1;
             for(int i=0;i<shots.size();i++)if(shots.get(i).node()==node.index()){
                 if(selected<0)selected=i;
@@ -97,6 +192,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
                     age>=shot.fireTick()&&age<shot.fireTick()+shot.readableTicks()&&clipped.containsKey(selected)?RangedBlasterFrame.Phase.FIRING:RangedBlasterFrame.Phase.DISSIPATING;
             nodes.add(new RangedBlasterFrame.Node(node.index(),node.kind(),node.origin(),clipped.getOrDefault(selected,node.terrainEnd()),age,first,phase));
         }
+        if(nodes.stream().anyMatch(node->position().distanceToSqr(node.origin())>128*128||position().distanceToSqr(node.end())>128*128)){discard();return;}
         entityData.set(FRAME,new RangedBlasterFrame(++revision,position(),nodes).encode());
     }
     record ObservedCharge(int afterTicks,Vec3 origin,Vec3 end,double width){}
@@ -105,23 +201,23 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     List<ObservedCharge> observedCharges(net.minecraft.server.level.ServerPlayer observer){
         if(plan==null||observer==null||observer.level()!=level()||plan.owner()==observer||!fundedActive()||!leaseValid()
                 ||!plan.capacityActive(getUUID())||!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(plan.owner(),observer))return List.of();
-        var result=new ArrayList<ObservedCharge>();var shots=plan.program().shots();
-        int paidAge=elapsedNativePaidTicks();if(paidAge<0)return List.of();
+        var result=new ArrayList<ObservedCharge>();var shots=program.shots();
+        int paidAge=elapsedNativePaidTicks()-cycleStart;if(paidAge<0)return List.of();
         for(int i=0;i<shots.size();i++){
             var shot=shots.get(i);int after=shot.fireTick()-paidAge;if(after<1||after>4||emitted.contains(i))continue;
-            var node=plan.gaster().geometry().nodes().get(shot.node());var delta=node.committedAim().subtract(node.origin()).yRot((float)Math.toRadians(shot.sweepYaw()));
+            var node=volley.geometry().nodes().get(shot.node());var delta=node.committedAim().subtract(node.origin()).yRot((float)Math.toRadians(shot.sweepYaw()));
             result.add(new ObservedCharge(after,node.origin(),node.origin().add(delta),node.kind().beamWidth));
         }
         return List.copyOf(result);
     }
     @Override public Map<UUID,Double> committedDamage(){
         if(plan==null||!fundedActive()||!leaseValid())return Map.of();var work=new HashMap<UUID,Double>();
-        int paidAge=elapsedNativePaidTicks();if(paidAge<0)return Map.of();
-        var shots=plan.program().shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>paidAge){
-            var shot=shots.get(i);plan.gaster().geometry().originalTarget(shot.node()).ifPresent(target->work.merge(target.getUUID(),(double)plan.program().nativeDamage(shot),Double::sum));
+        int paidAge=elapsedNativePaidTicks()-cycleStart;if(paidAge<0)return Map.of();
+        var shots=program.shots();for(int i=0;i<shots.size();i++)if(!emitted.contains(i)&&shots.get(i).fireTick()>paidAge){
+            var shot=shots.get(i);volley.geometry().originalTarget(shot.node()).ifPresent(target->work.merge(target.getUUID(),(double)program.nativeDamage(shot),Double::sum));
         }
         return Map.copyOf(work);
     }
-    @Override protected void cleanup(FamilyExecution e){if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}}
+    @Override protected void cleanup(FamilyExecution e){if(plan!=null)try{pending=null;plan.runtime().removed(this);}finally{plan.close();}}
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(128);}
 }

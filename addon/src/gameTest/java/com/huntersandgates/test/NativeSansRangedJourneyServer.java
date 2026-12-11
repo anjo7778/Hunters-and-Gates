@@ -128,6 +128,11 @@ public final class NativeSansRangedJourneyServer {
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
         boolean retainedPlanningObserved;
+        int persistentAt,persistentNativeTick,pauseAt,resumeAt,dismissAt;double persistentMana,dismissMana;
+        boolean recallObserved;int pausedPaidVolleys;RangedGasterController persistentSource;RangedCapacityLedger.Occupied persistentOccupied;
+        List<net.minecraft.world.phys.Vec3> originalDeployment;
+        final List<NativeCastCommits.Receipt> persistentReceipts=new ArrayList<>();
+        final List<FamilyExecution.PaidDamage> persistentFacts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
@@ -227,6 +232,7 @@ public final class NativeSansRangedJourneyServer {
                 }
                 return;
             }
+            if(persistentAt>0){tickPersistent();return;}
             if(evasionQueuedAt>0){if(ticks>evasionQueuedAt){evasionQueuedAt=0;beginEvasion();}return;}
             if(evasionAt>0){tickEvasion();return;}
             if(shortcutAt>0){tickShortcut();return;}
@@ -584,12 +590,100 @@ public final class NativeSansRangedJourneyServer {
             check(p.getHealth()<unprotectedHealth,"The same actual native arrow must damage the original body when no evasion is authorized; no blanket hurt cancellation");
             report.put("evasion_disabled_real_arrow_health_lost",unprotectedHealth-p.getHealth());report.put("evasion_disabled_no_free_defense_or_payment",true);
             evasionArrow.discard();automaticDodge(true);evasionAt=0;
+            beginPersistent();
+        }
+        void afterPersistent()throws Exception{
             if(stage.equals("adopted")){finish();return;}
             priorBodyReady=ready;ready=null;var old=player.p;
             old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Actual native death is required");
             player.p=server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);player.survival();player.acknowledge();
             check(player.p!=old&&!priorBodyReady.current(player.p)&&RangedPlayerSessions.ready(player.p).isEmpty(),"Replacement body must repeat saved custody proof");
             respawnAt=ticks;castAt=0;
+        }
+        void persistentInput(int sequence,int action,MonarchInputArbiter.Kind kind){
+            player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(player.controls.session(),sequence,action,kind.ordinal(),sequence)));
+        }
+        void beginPersistent(){
+            var p=player.p;check(FamilyConstructs.count(p)==0,"Persistent deployment starts with no free inherited source");
+            check(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")==0,"Original Gaster recovery must expire normally before deployment");
+            var old=RangedPreferencesStore.read(p).preferences().orElseThrow();var g=old.gaster();
+            var mode=advanced?RangedPreferences.Persistence.PURSUE:RangedPreferences.Persistence.STATION;
+            var request=new RangedPreferences(old.revision(),new RangedPreferences.Gaster(g.formation(),g.firing(),g.type(),g.quantity(),g.outputFraction(),g.targeting(),mode),
+                    old.bones(),old.gravity(),old.utility(),old.authority(),old.spending(),old.reserveMana(),old.automaticDodge());
+            check(RangedPreferencesStore.update(p,old.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Explicit persistent manual choice uses the original saved revision check");
+            target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());
+            target.setPos(p.getX(),-59,p.getZ()+10);target.setNoAi(!advanced);target.setNoGravity(!advanced);
+            target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Original real persistent target joins the disposable world");
+            persistentAt=ticks;persistentMana=HunterMana.current(p);
+            castWatch=NativeCastCommits.observe(p,140,receipt->{
+                check(receipt.ability()==PowerCatalog.get().abilities().get("gaster_blaster"),"Original learned Gaster root owns persistent admission");
+                persistentReceipts.add(receipt);persistentNativeTick=server.getTickCount();
+            }).orElseThrow();
+            damageWatch=FamilyDamageObservations.open(p,()->true,body->body==target,persistentFacts::add).orElseThrow();
+            persistentInput(20,4,MonarchInputArbiter.Kind.PRESS);
+            persistentInput(20,4,MonarchInputArbiter.Kind.PRESS);
+            report.put("gaster_persistent_requested_mode",mode.name());
+        }
+        void tickPersistent()throws Exception{
+            var p=player.p;int elapsed=server.getTickCount()-persistentNativeTick;
+            if(persistentReceipts.isEmpty()){check(ticks-persistentAt<10,"Actual key4 deployment must commit promptly");return;}
+            check(persistentReceipts.size()==1,"A continuing volley or input replay must not create another root cast");
+            if(persistentSource==null){
+                var sources=server.overworld().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(8),source->source.ownedBy(p));
+                check(sources.size()==1&&sources.getFirst().persistent()&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),"One exact original funded persistent source required");
+                persistentSource=sources.getFirst();persistentOccupied=RangedCombatRuntime.current(p).orElseThrow().capacity().occupied();
+                originalDeployment=persistentSource.frame().orElseThrow().nodes().stream().map(RangedBlasterFrame.Node::origin).toList();
+            }
+            if(dismissAt>0){
+                check(persistentSource.isRemoved()&&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Dismissal releases the exact real source and shared capacity");
+                check(HunterMana.current(p)==dismissMana,"Dismissed source cannot continue taking upkeep or firing payments");
+                if(ticks-dismissAt<5)return;
+                castWatch.close();damageWatch.close();target.discard();persistentAt=0;
+                report.put("gaster_persistent_exact_cleanup",true);report.put("gaster_persistent_no_free_resurrection",true);afterPersistent();return;
+            }
+            check(!persistentSource.isRemoved()&&persistentSource.fundedActive()&&persistentSource.leaseValid()&&FamilyConstructs.count(p)==1,"Sustained work must retain its original live native-funded body");
+            check(persistentOccupied.equals(RangedCombatRuntime.current(p).orElseThrow().capacity().occupied()),"Persistent and temporary work share the original still-occupied capacity; renewal cannot free or create points");
+            var debits=persistentSource.continuingDebits();
+            check(debits.stream().allMatch(d->d.paidMana()>0&&d.beforeMana()-d.afterMana()==d.paidMana()),"Every continuing debit must be actual exact positive original native MP loss");
+            check(persistentMana-HunterMana.current(p)==persistentReceipts.getFirst().paidAmount()+debits.stream().mapToInt(FamilyExecution.GasterDebit::paidMana).sum(),"Original bank delta must equal initial native cast plus all actual upkeep/firing debits");
+            var continued=persistentFacts.stream().filter(f->f.continuingDebit().isPresent()).toList();
+            check(continued.stream().allMatch(f->f.originalTarget()==target&&f.actor()==p&&f.nativeInvocation().equals(persistentReceipts.getFirst().eventId())
+                    &&f.nativeServerTick()-f.continuingDebit().orElseThrow().nativeTick()>=8
+                    &&debits.stream().anyMatch(d->d==f.continuingDebit().orElseThrow()&&d.damaging())),"A later real hit needs its own original native debit/exposure and full elapsed charge; entry payment cannot stand in for upkeep");
+            if(pauseAt==0&&!continued.isEmpty()&&elapsed>=35){
+                var frame=persistentSource.frame().orElseThrow();
+                if(advanced)check(frame.nodes().stream().anyMatch(node->node.origin().distanceToSqr(p.position())>16),"Actual Pursue paid cycle repositions bounded heads toward the observed enemy");
+                else check(frame.nodes().stream().map(RangedBlasterFrame.Node::origin).toList().equals(originalDeployment),"Actual Station paid cycle keeps original world origins");
+                double before=HunterMana.current(p);persistentInput(21,4,MonarchInputArbiter.Kind.PRESS);
+                check(persistentSource.paused()&&HunterMana.current(p)==before,"Pause is an input state change, never a free new cast or extra debit");
+                pauseAt=ticks;pausedPaidVolleys=(int)debits.stream().filter(FamilyExecution.GasterDebit::damaging).count();return;
+            }
+            if(pauseAt>0&&resumeAt==0){
+                check(debits.stream().filter(FamilyExecution.GasterDebit::damaging).count()==pausedPaidVolleys,"Paused group finishes paid charges without authorizing any new firing cycle");
+                if(ticks-pauseAt<35)return;
+                double before=HunterMana.current(p);var frame=persistentSource.frame().orElseThrow();
+                persistentInput(22,5,MonarchInputArbiter.Kind.TAP);
+                check(persistentSource.frame().orElseThrow().equals(frame)&&HunterMana.current(p)==before,"Recall intent cannot freely relocate a previously committed charge");
+                persistentInput(23,4,MonarchInputArbiter.Kind.PRESS);check(!persistentSource.paused()&&HunterMana.current(p)==before,"Resume cannot mint funding or resurrect a source");resumeAt=ticks;return;
+            }
+            if(resumeAt>0&&!recallObserved&&ticks-resumeAt>=10){
+                check(persistentSource.frame().orElseThrow().nodes().stream().allMatch(node->node.origin().distanceToSqr(p.position())<=9),"Paid recalled Wing must really return near the original player");recallObserved=true;
+            }
+            if(resumeAt>0&&ticks-resumeAt>=25){
+                check(continued.stream().anyMatch(f->f.continuingDebit().orElseThrow().nativeTick()>=persistentNativeTick+resumeAt-persistentAt),"Resumed group must actually pay and hit again after its fresh charge");
+                check(recallObserved,"Actual paid recall must precede sustained acceptance");
+                check(elapsed>40&&debits.stream().anyMatch(d->!d.damaging()),"Sustained source must outlive its finite entry program and pay native maintenance");
+                report.put("gaster_persistent_actual_debit",persistentMana-HunterMana.current(p));report.put("gaster_persistent_entry_price",persistentReceipts.getFirst().paidAmount());
+                report.put("gaster_persistent_upkeep_debit",debits.stream().filter(d->!d.damaging()).mapToInt(FamilyExecution.GasterDebit::paidMana).sum());
+                report.put("gaster_persistent_firing_debit",debits.stream().filter(FamilyExecution.GasterDebit::damaging).mapToInt(FamilyExecution.GasterDebit::paidMana).sum());
+                report.put("gaster_persistent_continued_native_hits",continued.size());report.put("gaster_persistent_elapsed_native_ticks",elapsed);
+                report.put("gaster_persistent_min_charge_ticks",continued.stream().mapToInt(f->f.nativeServerTick()-f.continuingDebit().orElseThrow().nativeTick()).min().orElseThrow());
+                report.put("gaster_persistent_pause_paid_finish_only",true);report.put("gaster_persistent_manual_mode_and_paid_recall",true);report.put("gaster_persistent_one_root_receipt",true);report.put("gaster_persistent_shared_capacity_retained",true);
+                persistentInput(24,5,MonarchInputArbiter.Kind.DISMISS_ALL);dismissAt=ticks;dismissMana=HunterMana.current(p);
+                persistentInput(24,5,MonarchInputArbiter.Kind.DISMISS_ALL);
+            }
+            check(ticks-persistentAt<130,"Persistent payment/pause/resume/recall proof keeps its original bounded native scenario");
         }
         void beginManualEvasion(){
             var p=player.p;player.acknowledge();manualEvasionAt=ticks;manualBeforeMana=HunterMana.current(p);manualBeforeHealth=p.getHealth();manualOrigin=p.position();manualEye=p.getEyePosition();

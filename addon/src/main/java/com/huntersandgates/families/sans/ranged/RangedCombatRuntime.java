@@ -29,6 +29,7 @@ public final class RangedCombatRuntime {
     private RangedJudgmentBudget.Spending spending=RangedJudgmentBudget.Spending.BALANCED;
     private final java.util.ArrayDeque<RangedPreferences.BonePattern> recentBones=new java.util.ArrayDeque<>();
     private boolean closed;
+    private RangedGasterController persistent;
     private final RangedDodgeCadence evasion=new RangedDodgeCadence();
     private int lastEvasionAttempt=-1;
     private int lastPersonalMovement=-1;
@@ -109,7 +110,20 @@ public final class RangedCombatRuntime {
             throw new IllegalStateException("Only a genuine current native paid source can join the coordinator");
         sources.put(source,work);
     }
-    public void removed(LeasedFamilyController source){sources.remove(source);}
+    RangedGasterController persistentGaster(){
+        if(!live())return null;
+        if(persistent!=null&&(persistent.isRemoved()||!persistent.ownedBy(owner)||!persistent.pendingFunding()&&(!persistent.fundedActive()||!persistent.leaseValid())))persistent=null;
+        return persistent;
+    }
+    boolean stagePersistent(RangedGasterController source){
+        if(!live()||source==null||!source.persistent()||!source.ownedBy(owner)||!source.pendingFunding()||persistentGaster()!=null)return false;
+        persistent=source;return true;
+    }
+    void dismissGasters(){if(live()){
+        var staged=persistentGaster();if(staged!=null)staged.discard();
+        for(var source:List.copyOf(sources.keySet()))if(source instanceof RangedGasterController)source.discard();
+    }}
+    public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;}
     public Map<UUID,Double> committedDamage(){
         if(!live())return Map.of();var result=new HashMap<UUID,Double>();
         for(var entry:List.copyOf(sources.entrySet())){

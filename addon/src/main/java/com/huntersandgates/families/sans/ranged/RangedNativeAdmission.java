@@ -34,6 +34,7 @@ public final class RangedNativeAdmission {
         private RangedCapacityLedger.Lease lease;
         private UUID source;
         private boolean closed;
+        private final boolean persistent;
         private Prepared(ServerPlayer owner,PowerCatalog.Ability original,RangedCombatRuntime runtime,RangedPreferences choices,
                 RangedDevelopmentLimits development,RangedGasterPlanning.Prepared plan){
             this(owner,original,runtime,choices,development,plan,null);
@@ -54,11 +55,13 @@ public final class RangedNativeAdmission {
                 RangedDevelopmentLimits development,RangedGasterPlanning.Prepared plan,RangedBonePlanning.Prepared bones,RangedGravityPlanning.Prepared gravity,RangedShortcutPlanning.Prepared shortcut,RangedEvasionPlanning.Prepared evasion){
             if((plan==null?0:1)+(bones==null?0:1)+(gravity==null?0:1)+(shortcut==null?0:1)+(evasion==null?0:1)!=1)throw new IllegalArgumentException("Exactly one native action plan required");
             this.shortcut=shortcut;this.evasion=evasion;
+            persistent=plan!=null&&RangedGasterIntent.requested(owner);
             this.gravity=gravity;
             this.owner=owner;this.original=original;this.runtime=runtime;this.choices=choices;this.development=development;this.plan=plan;this.bones=bones;
             definition=evasion!=null?RangedExecutionDefinitions.evasion(original):shortcut!=null?RangedExecutionDefinitions.shortcut(original):plan!=null?RangedExecutionDefinitions.gaster(original):bones!=null?RangedExecutionDefinitions.bones(original):RangedExecutionDefinitions.gravity(original);
             program=plan==null?null:RangedGasterEmissionProgram.prepare(plan);before=runtime.capacity().occupied();
         }
+        public boolean persistent(){return persistent;}
         public ServerPlayer owner(){return owner;}
         public PowerCatalog.Ability original(){return original;}
         public PowerCatalog.Ability definition(){return definition;}

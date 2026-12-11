@@ -30,6 +30,9 @@ public final class RangedBlasterGeometryPlan {
     }
     public enum Denial { NONE,BAD_CONTEXT,STALE_OBSERVATION,NO_TARGET,FOCUS_REQUIRED,
         INVALID_BATCH,OUT_OF_REACH,NO_CLEAR_MUZZLE,NODE_OVERLAP,OBSTRUCTED_TARGET,WORK_BUDGET }
+    /** Read-only placement intent; every origin still passes the original
+     * loaded, collision, reach, muzzle, target and work checks below. */
+    record Placement(List<Vec3> fixed,boolean pursue){Placement{if(fixed!=null)fixed=List.copyOf(fixed);}}
     public record Node(int index,Kind kind,UUID originalTarget,Vec3 origin,Vec3 committedAim,Vec3 terrainEnd){}
     public record Result(Denial denial,Optional<Plan> plan){}
     public static final class Plan {
@@ -92,6 +95,10 @@ public final class RangedBlasterGeometryPlan {
      * observed bodies. It cannot introduce a new target or bypass a focus. */
     static Result prepare(LivingEntity owner,RangedCombatObservation observation,
                            RangedPreferences.Gaster settings,List<Kind> kinds,double nativeReach,List<UUID> assigned){
+        return prepare(owner,observation,settings,kinds,nativeReach,assigned,null);
+    }
+    static Result prepare(LivingEntity owner,RangedCombatObservation observation,RangedPreferences.Gaster settings,
+            List<Kind> kinds,double nativeReach,List<UUID> assigned,Placement placement){
         if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||!owner.isAlive()||owner.isRemoved()||settings==null)return denied(Denial.BAD_CONTEXT);
         if(observation==null||!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
@@ -100,6 +107,8 @@ public final class RangedBlasterGeometryPlan {
                 ||settings.quantity()!=0&&settings.quantity()!=kinds.size())return denied(Denial.INVALID_BATCH);
         if(kinds.stream().mapToInt(kind->kind.points).sum()>72)return denied(Denial.INVALID_BATCH);
         if(assigned!=null&&(assigned.size()!=kinds.size()||assigned.stream().anyMatch(id->id==null)))return denied(Denial.INVALID_BATCH);
+        if(placement!=null&&placement.fixed()!=null&&(placement.pursue()||placement.fixed().size()<kinds.size()
+                ||placement.fixed().size()>72||placement.fixed().stream().anyMatch(point->!finite(point))))return denied(Denial.INVALID_BATCH);
         boolean standard=kinds.contains(Kind.STANDARD),titan=kinds.contains(Kind.TITAN);
         if(settings.type()==RangedPreferences.BlasterType.STANDARD&&titan
                 ||settings.type()==RangedPreferences.BlasterType.TITAN&&standard
@@ -133,10 +142,11 @@ public final class RangedBlasterGeometryPlan {
             if(body==null)body=observation.resolve(target.id()).orElse(null);
             if(body==null)return denied(Denial.STALE_OBSERVATION);
             bodies.put(target.id(),body);
-            Vec3 origin=origin(owner,target,formation,titan,i,kinds.size(),forward,right);
+            Vec3 center=placement!=null&&placement.pursue()?target.position():owner.position();
+            Vec3 origin=placement!=null&&placement.fixed()!=null?placement.fixed().get(i):origin(owner,center,target,formation,titan,i,kinds.size(),forward,right);
             if(!finite(origin)||owner.getEyePosition().distanceToSqr(origin)>nativeReach*nativeReach)
                 return denied(Denial.OUT_OF_REACH);
-            if((formation==RangedPreferences.Formation.WING||formation==RangedPreferences.Formation.WALL)
+            if(placement==null&&(formation==RangedPreferences.Formation.WING||formation==RangedPreferences.Formation.WALL)
                     &&owner.getEyePosition().distanceToSqr(origin)>9)return denied(Denial.NO_CLEAR_MUZZLE);
             var hull=new AABB(origin,origin).inflate(kind.skullRadius);
             if(hulls.stream().anyMatch(other->other.intersects(hull)))return denied(Denial.NODE_OVERLAP);
@@ -165,7 +175,7 @@ public final class RangedBlasterGeometryPlan {
         if(!observation.belongsTo(owner))return denied(Denial.STALE_OBSERVATION);
         return new Result(Denial.NONE,Optional.of(new Plan(owner,observation,settings,formation,chosen,bodies)));
     }
-    private static Vec3 origin(LivingEntity owner,RangedCombatObservation.Target target,
+    private static Vec3 origin(LivingEntity owner,Vec3 center,RangedCombatObservation.Target target,
                                RangedPreferences.Formation formation,boolean largeGrid,int index,int total,Vec3 forward,Vec3 right){
         // One physical grid for the entire immutable batch. Giving Standard
         // and Titan nodes different row/column systems can overlap a later
@@ -178,9 +188,9 @@ public final class RangedBlasterGeometryPlan {
         double across=(column-(columns-1)*.5)*spacing;
         double angle=2*Math.PI*column/columns;
         return switch(formation){
-            case WING -> owner.position().add(right.scale((index%2==0?-1:1)*1.6))
+            case WING -> center.add(right.scale((index%2==0?-1:1)*1.6))
                     .add(forward.scale(-(index/2)*spacing)).add(0,height,0);
-            case WALL -> owner.position().add(forward.scale(1.5)).add(right.scale(across)).add(0,height+row*spacing,0);
+            case WALL -> center.add(forward.scale(1.5)).add(right.scale(across)).add(0,height+row*spacing,0);
             case OVERHEAD -> target.position().add(right.scale(Math.cos(angle)*2.5))
                     .add(forward.scale(Math.sin(angle)*2.5)).add(0,height+2+row*spacing,0);
             case CIRCLE,ENCIRCLEMENT -> target.position().add(targetRight.scale(Math.cos(angle)*3))

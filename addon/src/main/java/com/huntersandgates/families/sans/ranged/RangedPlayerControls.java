@@ -39,6 +39,22 @@ public final class RangedPlayerControls {
                 if(ability==null){feedback(p,"Learn an available native Gaster skill before casting.");return;}
                 HunterAbilityRegistry.cast(p,ability.name());
             }
+            case PERSISTENT->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.PRESS)return;
+                var existing=runtime.persistentGaster();
+                if(existing!=null){existing.togglePause();feedback(p,existing.paused()?"Gaster deployment paused; paid charges finish.":"Gaster deployment resumed.");return;}
+                var choices=RangedPreferencesStore.read(p).preferences().orElse(null);
+                if(choices==null)return;
+                if(RangedNativeCooldownMigration.currentGroupRemaining(p,"gaster_blaster")>0)return;
+                var ability=learnedGaster(p);if(ability==null){feedback(p,"Learn an available native Gaster skill before deploying.");return;}
+                RangedGasterIntent.invoke(p,()->HunterAbilityRegistry.cast(p,ability.name()));
+            }
+            case RECALL->{
+                if(intent.kind()==MonarchInputArbiter.Kind.DISMISS_ALL){runtime.dismissGasters();feedback(p,"Gaster groups dismissed.");}
+                else if(intent.kind()==MonarchInputArbiter.Kind.TAP){
+                    var group=runtime.persistentGaster();if(group!=null&&group.recall())feedback(p,"Gaster recall requested; the paid charge finishes before return.");
+                }
+            }
             case SECONDARY_CAST->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var destination=RangedLegacyRoutes.Destination.BONE_DOMINION;String root=destination.canonicalRoot;
@@ -80,6 +96,11 @@ public final class RangedPlayerControls {
             case FOCUS->focus(p,runtime);
             default->feedback(p,"This redesigned Sans action is not available yet.");
         }
+    }
+    private static PowerCatalog.Ability learnedGaster(ServerPlayer p){
+        var roots=new java.util.ArrayList<String>();roots.add("gaster_blaster");
+        RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals("gaster_blaster")&&RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.GASTER_DOMINION).sorted().forEach(roots::add);
+        return roots.stream().map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
     }
     static PowerCatalog.Ability learnedEvasion(ServerPlayer p){
         var roots=new java.util.ArrayList<String>();roots.add("sans_emergency_shortcut");

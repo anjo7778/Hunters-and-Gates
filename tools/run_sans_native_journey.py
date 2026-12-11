@@ -208,7 +208,10 @@ def verify_melee_results(output,host):
         move=row['melee_actual_paid_movement'];require(move['moved'] is True and move['result']=='CURRENT' and enemy in move['originalThreatSources'],'Actual original melee source must belong to the paid native movement')
         require(row['melee_actual_native_enemy_ticks']>=5 and row['melee_positive_no_native_health_loss'] is True and row['melee_disabled_actual_health_lost']>0 and row['melee_disabled_original_incoming_events']>0,'Real native opponent ticks/escape and real damage with defense disabled required')
         require(row['melee_original_ai_physics_and_damage_preserved'] is True and row['melee_original_automatic_preference_restored'] is True and row['melee_disabled_no_payment_or_free_defense'] is True,'No AI/physics/damage bypass, new debit/immunity or silent saved preference reset in negative control')
-    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee goal perception and actual paid escape/disabled-defense hit only; controlled starting character, not all attacks, earned trials, rendered or full Sans acceptance.'}
+        require(row.get('melee_default_runtime_present_before_payment') is True,'Automatic native defense must be armed without a prior ranged cast or diagnostic runtime creation')
+        require(row.get('ordinary_mastery_no_optional_observer') is True and row['ordinary_mastery_actual_health_lost']>0 and row['ordinary_mastery_paid_native_mana']>0
+                and row['ordinary_mastery_after_tick']>row['ordinary_mastery_before_tick'] and row.get('ordinary_mastery_original_evidence_changed') is True,'Actual useful paid ordinary combat must change the existing native mastery evidence without installing an optional observer')
+    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee perception, actual paid escape/disabled-defense hit, and existing mastery owner receiving real unobserved paid damage. Controlled starting character and vanilla regression target; not earned level/trial history, all attacks, rendered or full Sans acceptance.'}
 
 def verify_results(output,host):
     for stage in STAGES:

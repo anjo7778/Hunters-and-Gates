@@ -275,6 +275,8 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
         for index,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
             enemy=str(__import__('uuid').UUID(int=900+index));log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-melee-'+stage).encode());process['log_sha256']=gate.digest(log)
             row.update(qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
+                       melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
+                       ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
                        melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
                        melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
                        melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
@@ -294,5 +296,10 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_hp_change_without_original_enemy_event_is_not_enough(self):self.rows['reopened']['melee_disabled_original_incoming_events']=0;self.rejected()
     def test_defense_toggle_must_preserve_original_saved_choice(self):self.rows['adopted']['melee_original_automatic_preference_restored']=False;self.rejected()
     def test_native_ai_and_physics_cannot_be_disabled(self):self.rows['reopened']['melee_original_ai_physics_and_damage_preserved']=False;self.rejected()
+    def test_default_defense_cannot_depend_on_a_prior_manual_cast(self):self.rows['adopted']['melee_default_runtime_present_before_payment']=False;self.rejected()
+    def test_mastery_proof_cannot_install_the_optional_observer(self):self.rows['reopened']['ordinary_mastery_no_optional_observer']=False;self.rejected()
+    def test_mastery_tick_alone_cannot_substitute_for_existing_evidence(self):self.rows['adopted']['ordinary_mastery_original_evidence_changed']=False;self.rejected()
+    def test_mastery_proof_requires_actual_paid_useful_damage(self):self.rows['reopened']['ordinary_mastery_actual_health_lost']=0;self.rejected()
+    def test_mastery_proof_requires_new_native_outcome_tick(self):self.rows['adopted']['ordinary_mastery_after_tick']=-1;self.rejected()
 
 if __name__=='__main__':unittest.main()

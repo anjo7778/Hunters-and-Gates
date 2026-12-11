@@ -50,7 +50,8 @@ public final class MonarchInputHost {
         MonarchControlStatePacket.State last;boolean closed;long nextState,nextOpen;
         Host(ServerPlayer p){owner=p;connection=p.connection;session=PowerCombat.castSession(p);
             input=new MonarchInputSession(nonce,this::current,this::intent);}
-        boolean current(){return !closed&&supported(owner)&&owner.connection==connection&&PowerCombat.isCurrentSession(owner,session)
+        boolean epochCurrent(){return !closed&&supported(owner)&&owner.connection==connection&&PowerCombat.isCurrentSession(owner,session);}
+        boolean current(){return epochCurrent()
                 &&ready!=null&&ready.current(owner)&&owner.containerMenu==owner.inventoryMenu;}
         void intent(MonarchInputArbiter.Intent intent){
             switch(intent.kind()){
@@ -80,14 +81,17 @@ public final class MonarchInputHost {
             }catch(IllegalArgumentException invalid){return false;}
         }
         void tick(){
-            if(!supported(owner)||connection!=owner.connection||!PowerCombat.isCurrentSession(owner,session)){close();return;}
-            ready=RangedPlayerSessions.ready(owner).orElse(null);input.tick(owner.server.getTickCount());publish(false);
+            if(!epochCurrent()){close();return;}
+            ready=RangedPlayerSessions.ready(owner).orElse(null);
+            if(!epochCurrent()){close();return;}
+            input.tick(owner.server.getTickCount());if(!epochCurrent()){close();return;}publish(false);
         }
         void publish(boolean force){
             long now=owner.server.getTickCount();if(!force&&now<nextState)return;nextState=now+10;
-            var settings=ready==null?null:RangedPreferencesStore.read(owner).preferences().orElse(null);
-            var status=closed?MonarchControlStatePacket.Status.UNAVAILABLE:ready==null?MonarchControlStatePacket.Status.PENDING:settings==null?MonarchControlStatePacket.Status.UNAVAILABLE:MonarchControlStatePacket.Status.READY;
-            String reason=closed?"Native controls session ended.":ready==null?RangedPlayerSessions.pendingReason(owner):settings==null?"Saved Sans settings require custody review.":"";
+            boolean readyNow=ready!=null&&epochCurrent()&&ready.current(owner),menu=owner.containerMenu==owner.inventoryMenu;
+            var settings=readyNow?RangedPreferencesStore.read(owner).preferences().orElse(null):null;
+            var status=closed?MonarchControlStatePacket.Status.UNAVAILABLE:!readyNow?MonarchControlStatePacket.Status.PENDING:settings==null||!menu?MonarchControlStatePacket.Status.UNAVAILABLE:MonarchControlStatePacket.Status.READY;
+            String reason=closed?"Native controls session ended.":!readyNow?"Current native controls are revalidating saved actor custody.":settings==null?"Saved Sans settings require custody review.":!menu?"Close the native container to use these controls.":"";
             if(reason.length()>256)reason=reason.substring(0,256);
             int mask=0;for(var field:RangedWheelFields.values())if(RangedPlayerControls.editable(field))mask|=1<<field.ordinal();
             var state=new MonarchControlStatePacket.State(nonce,owner.getUUID(),"sans",status,mask,settings==null?"":settings.encode().toString(),reason);

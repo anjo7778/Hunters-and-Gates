@@ -24,10 +24,12 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 
-/** One observer for a future actor coordinator, not another damage or reward
+/** One optional observer for an actor coordinator, not another damage or reward
  * owner. Only original FamilyExecution can issue the opaque paid fact after
  * native damage. A source's real funding and consumed exposure remain mandatory.
- * Staged/unintegrated: no Karma, trial certificate or ability is granted here. */
+ * Native sequence capture also works without an optional observer, so normal
+ * paid combat can reach the existing mastery owner. No Karma, certificate,
+ * ability, independent progression or resource owner is granted here. */
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class FamilyDamageObservations {
     public interface Subscription extends AutoCloseable { @Override void close(); }
@@ -134,27 +136,29 @@ public final class FamilyDamageObservations {
             if(!Float.isFinite(capture.healthDamage)||capture.healthDamage<0||!Float.isFinite(capture.absorbed)||capture.absorbed<0)capture.invalid=true;
         }
     }
-    /** Fix the observing registration and permitted original body BEFORE the
-     * actual native hit. Damage callbacks cannot arm a retroactive observer. */
+    /** Fix the optional observing registration and permitted original body
+     * BEFORE the actual native hit. Actual native damage confirmation does
+     * not depend on that optional watch. Callbacks cannot arm a retroactive
+     * observer or replace the original single incoming/pre/post sequence. */
     static Capture capture(FamilyExecution source,LivingEntity target){
-        var registration=source==null?null:ACTIVE.get(source.actor());
-        if(registration==null||target==null||!source.family().equals("sans")||!source.paidSource()||!registration.live()
+        if(source==null||target==null||!source.family().equals("sans")||!source.paidSource()
                 ||target.level()!=source.level()||!target.isAlive()||target.isRemoved()
                 ||source.level().getEntity(target.getUUID())!=target
                 ||!Float.isFinite(target.getHealth())||target.getHealth()<=0
                 ||!Float.isFinite(target.getAbsorptionAmount())||target.getAbsorptionAmount()<0
                 ||source.lease().nativeCastIdentity()==null)return null;
+        var registration=ACTIVE.get(source.actor());
         try{
-            if(!registration.boundary.test(target))return null;
-            var stack=IN_FLIGHT.get();
-            if(stack!=null&&stack.size()>=16){for(var capture:stack)capture.invalid=true;return null;}
-            if(stack==null){stack=new ArrayDeque<>();IN_FLIGHT.set(stack);}
-            var capture=new Capture(registration,source,target);stack.addLast(capture);return capture;
+            if(registration!=null&&(!registration.live()||!registration.boundary.test(target)))registration=null;
         }
-        catch(RuntimeException invalid){LOG.log(System.Logger.Level.ERROR,"Paid damage observation boundary failed closed",invalid);registration.close();return null;}
+        catch(RuntimeException invalid){LOG.log(System.Logger.Level.ERROR,"Optional paid damage observation boundary failed closed",invalid);registration.close();registration=null;}
+        var stack=IN_FLIGHT.get();
+        if(stack!=null&&stack.size()>=16){for(var capture:stack)capture.invalid=true;return null;}
+        if(stack==null){stack=new ArrayDeque<>();IN_FLIGHT.set(stack);}
+        var capture=new Capture(registration,source,target);stack.addLast(capture);return capture;
     }
     static void complete(Capture capture,FamilyExecution.PaidDamage fact){
-        if(capture==null||fact==null||!capture.registration.live()||!fact.matches(capture.source,capture.target,capture.tick))return;
+        if(capture==null||fact==null||capture.registration==null||!capture.registration.live()||!fact.matches(capture.source,capture.target,capture.tick))return;
         // Observers receive facts only. Their exceptions cannot refund a real
         // payment, retry a consumed exposure or alter already applied damage.
         try{capture.registration.sink.accept(fact);}catch(RuntimeException invalid){

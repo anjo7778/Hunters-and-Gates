@@ -172,7 +172,15 @@ public final class RangedCombatRuntime {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&!entry.getValue().live()){
             entry.getValue().close();ACTIVE.remove(entry.getKey(),entry.getValue());
-        }else if(entry.getKey().server==event.getServer())entry.getValue().automaticEvasion();
+        }
+        // Automatic defense is an opted-in baseline, not a side effect of
+        // first casting an offensive skill or opening the optional client UI.
+        // current() still requires original saved native actor readiness; it
+        // creates no source, native payment, learned skill or free movement.
+        for(var p:event.getServer().getPlayerList().getPlayers())if(ACTIVE.size()<64&&!ACTIVE.containsKey(p)
+                &&com.huntersandgates.power.PowerProfiles.family(p).orElse(null)==com.huntersandgates.power.PowerFamily.SANS
+                &&PowerCombat.eligible(p,com.huntersandgates.power.PowerFamily.SANS))current(p);
+        for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()&&entry.getValue().live())entry.getValue().automaticEvasion();
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()){

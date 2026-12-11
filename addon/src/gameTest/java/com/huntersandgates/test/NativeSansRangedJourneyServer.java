@@ -699,6 +699,28 @@ public final class NativeSansRangedJourneyServer {
             }
             boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);
+            if(!visibleThreat&&!approach){
+                // Observe an actual bar through the ordinary eye ray while
+                // it is already in the SAME four-block interaction reach.
+                // Waiting for a body collision first made the actor mine for
+                //499 native ticks while pressed against the hostile gate.
+                // Start at normal reach and retain that position instead.
+                BlockPos observed=breaking;
+                if(observed==null&&direction.lengthSqr()>0){
+                    for(var end:List.of(p.getEyePosition().add(direction.scale(4)),p.getEyePosition().add(direction.scale(3.7)).add(0,-1.2,0))){
+                        var hit=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),end,
+                                net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+                        if(hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&level.getBlockState(hit.getBlockPos()).is(Blocks.IRON_BARS)){
+                            observed=hit.getBlockPos();break;
+                        }
+                    }
+                }
+                if(observed!=null&&breakNativeBars(p,observed)){
+                    s.report.put("native_job_last_ordinary_gate_interaction",Map.of("native_tick",s.server.getTickCount(),"actual_visible_block",observed.toShortString(),
+                            "actual_eye_distance",p.getEyePosition().distanceTo(observed.getCenter()),"position",p.position(),"original_native_progress_only",true));
+                    return;
+                }
+            }
             if(visibleThreat){
                 stopMining(p);
                 if(horizontal.lengthSqr()<64){

@@ -193,7 +193,7 @@ public final class CityLifeService {
         }
         if(now%20==0){
             processIncidents(server, state, cycle, plan, Math.min(2, work));
-            if(!com.huntersandgates.release.Alpha1Profile.enabled()){
+            if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime()){
                 CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);
             }
         }
@@ -272,7 +272,7 @@ public final class CityLifeService {
         }
         if(person.trip==null&&person.routine==Routine.SHOPPING){
             state.purchaseNecessities(person.id,person.location,cycle);
-            if(!com.huntersandgates.release.Alpha1Profile.enabled()){
+            if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime()){
                 if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
                 else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
             }
@@ -637,7 +637,7 @@ public final class CityLifeService {
         try{good=Good.valueOf(offer.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return fail("Choose an advertised shop item.");}
         if(!player.isAlive()||player.isRemoved()||player.isSpectator()||shop==null||property==null
                 ||!(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
-                    ||com.huntersandgates.release.Alpha1Profile.enabled()&&property.kind.equals("WORKSHOP"))||!good.admitted(property.kind)
+                    ||com.huntersandgates.release.Alpha1Profile.reducedRuntime()&&property.kind.equals("WORKSHOP"))||!good.admitted(property.kind)
                 ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
                 ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
@@ -913,7 +913,7 @@ public final class CityLifeService {
             Incident incident=incidents.get(state.incidentCursor++);
             CityHistoryEvents.incident(server,incident,cycle);
             if (incident.status==IncidentStatus.CLOSED) continue;
-            if(com.huntersandgates.release.Alpha1Profile.enabled()){
+            if(com.huntersandgates.release.Alpha1Profile.reducedRuntime()){
                 // Keep the native Gate incident's real observation and resolution.
                 // This profile does not dispatch the deferred municipal services.
                 if(incident.nativeResolved){incident.status=IncidentStatus.CLOSED;incident.changedCycle=cycle;state.changed();}

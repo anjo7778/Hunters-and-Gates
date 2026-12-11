@@ -69,7 +69,7 @@ public final class Alpha1Waystones {
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void beforeStart(WaystoneTeleportEvent.Pre event) {
-        if (!Alpha1Profile.enabled()) return;
+        if (!Alpha1Profile.reducedRuntime()) return;
         String refusal = reason(event.getContext(), false);
         if (refusal != null) {
             event.setCanceled(true);
@@ -80,7 +80,7 @@ public final class Alpha1Waystones {
     /** Waystones' Prepare cancellation flag is not consumed. Its supported task result is. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void beforePreparation(WaystoneTeleportEvent.Prepare event) {
-        if (!Alpha1Profile.enabled()) return;
+        if (!Alpha1Profile.reducedRuntime()) return;
         var context = event.getContext();
         String initialRefusal = reason(context, false);
         if (initialRefusal != null) {
@@ -140,7 +140,7 @@ public final class Alpha1Waystones {
         for (var pending : ready) {
             try {
                 // A clock rollback is a refusal, never permission to run in the enqueue tick.
-                String issue = tick <= pending.queuedTick() || !server.isRunning() || server.isStopped() || !Alpha1Profile.enabled()
+                String issue = tick <= pending.queuedTick() || !server.isRunning() || server.isStopped() || !Alpha1Profile.reducedRuntime()
                         ? "Your Waystone request is no longer current. Try again."
                         : preparedReason(pending);
                 pending.result().complete(issue == null ? pending.previous() : refusal(pending.context(), issue));
@@ -195,7 +195,7 @@ public final class Alpha1Waystones {
     /** Recheck the actual entity and final position, including forceTeleport API calls. */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public static void beforeEntity(WaystoneTeleportEntityEvent.Pre event) {
-        if (!Alpha1Profile.enabled()) return;
+        if (!Alpha1Profile.reducedRuntime()) return;
         var context = event.getContext();
         String issue = reason(context, true);
         if (issue == null && (event.getEntity() != context.getEntity()
@@ -387,7 +387,7 @@ public final class Alpha1Waystones {
     /** Bind a genuinely ready Association forecourt to the provider's own persistent identity. */
     public static Optional<UUID> ensureHub(ServerLevel level, String facilityId, BlockPos pos,
                                            UUID facilityOwner, UUID expectedNativeId, String label) {
-        if (!Alpha1Profile.enabled() || level == null || !level.getServer().isSameThread()
+        if (!Alpha1Profile.reducedRuntime() || level == null || !level.getServer().isSameThread()
                 || !Level.OVERWORLD.equals(level.dimension()) || facilityId == null || pos == null
                 || facilityOwner == null || label == null || label.isBlank() || label.length() > 96) return Optional.empty();
         var plan = InfrastructureServer.planFor(level).orElse(null);

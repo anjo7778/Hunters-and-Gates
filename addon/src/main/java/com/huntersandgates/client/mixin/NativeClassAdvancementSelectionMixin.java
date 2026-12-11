@@ -21,14 +21,14 @@ abstract class NativeClassAdvancementSelectionMixin {
 
     @Inject(method = "buildListedVessels()Ljava/util/List;", at = @At("RETURN"), cancellable = true)
     private static void huntersgates$availableClassRoutes(CallbackInfoReturnable<List<VesselManager.VesselDefinition>> callback) {
-        if (!Alpha1Profile.enabled()) return;
+        if (!Alpha1Profile.scopedAcquisitions()) return;
         callback.setReturnValue(callback.getReturnValue().stream().filter(definition ->
                 HunterAdvancements.permitsNewVessel(VesselRegistry.byStoredIdentity(definition.identity()).orElse(null))).toList());
     }
 
     @Inject(method = "claimCount(I)I", at = @At("HEAD"), cancellable = true)
     private void huntersgates$originalClaimIndex(int index, CallbackInfoReturnable<Integer> callback) {
-        if (!Alpha1Profile.enabled()) return;
+        if (!Alpha1Profile.scopedAcquisitions()) return;
         // SLR's server sends counts in its original definitions order. A filtered
         // display index must never read some other job's count or free its slot.
         int original = index >= 0 && index < listedVessels.size()

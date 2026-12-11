@@ -19,7 +19,7 @@ abstract class Alpha1VesselAdmissionMixin {
             at = @At("HEAD"), cancellable = true)
     private static void huntersgates$releaseAdmission(ServerPlayer player, VesselManager.VesselDefinition definition,
             boolean enforceLimit, boolean grantEntitlements, CallbackInfoReturnable<VesselManager.AssignmentResult> callback) {
-        if (!Alpha1Profile.enabled()) return;
+        if (!Alpha1Profile.scopedAcquisitions()) return;
         var vessel = definition == null ? null : VesselRegistry.byStoredIdentity(definition.identity()).orElse(null);
         if (!HunterAdvancements.permitsAssignment(player, vessel)) callback.setReturnValue(VesselManager.AssignmentResult.INVALID);
     }

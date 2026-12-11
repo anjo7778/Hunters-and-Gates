@@ -14,8 +14,10 @@ public final class PowerCreationTab extends GridLayoutTab {
         var rows = layout.rowSpacing(8).createRowHelper(1);
         var font = Minecraft.getInstance().font;
         rows.addChild(new StringWidget(Component.literal("Hunters awaken a native class and a separate rank."), font));
-        if(com.huntersandgates.release.Alpha1Profile.enabled())
-            rows.addChild(new StringWidget(Component.literal("Awakening world setup: seed 9 · Normal Overworld"),font));
+        if(com.huntersandgates.release.Alpha1Profile.reducedRuntime())
+            rows.addChild(new StringWidget(Component.literal(com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
+                    ?"Age of Monarchs development world: seed 9 · Normal Overworld"
+                    :"Awakening world setup: seed 9 · Normal Overworld"),font));
         rows.addChild(Button.builder(Component.literal(PowerSettingsClient.ENTRY_LABEL),
                 button -> PowerSettingsClient.openCreation(parent)).width(210).build());
         rows.addChild(new StringWidget(Component.literal("Tank, Fighter, Mage, Assassin, Ranger and Healer"), font));

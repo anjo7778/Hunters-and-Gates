@@ -12,7 +12,6 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import tomllib
 import zipfile
@@ -131,18 +130,30 @@ def definition(root: Path) -> tuple[dict, dict, dict[str, bytes]]:
 
 
 def prepare_candidate(root: Path, destination: Path, addon: Path) -> dict:
-    root, destination, addon = Path(root).resolve(), Path(destination).resolve(), Path(addon).resolve()
+    return _prepare_candidate(root, destination, addon, profile=PROFILE, version=VERSION,
+                              definition_builder=definition, runtime_pins_builder=runtime_pins)
+
+
+def _prepare_candidate(root: Path, destination: Path, addon: Path, *, profile: str, version: str,
+                       definition_builder, runtime_pins_builder) -> dict:
+    """Prepare one explicitly selected source definition, never a descriptor-selected profile."""
+    root = Path(root).resolve()
+    destination, addon = Path(destination).absolute(), Path(addon).absolute()
     require(destination.is_relative_to(root/"addon/build") and not destination.exists(),
             "Candidate output must be a new directory under addon/build; existing profiles and saves are never touched.")
     require(addon.is_relative_to(root/"addon/build/libs") and addon.is_file() and not addon.is_symlink(),
             "Use the actual newly built addon from addon/build/libs.")
+    destination, addon = packlib.inside(root, destination), packlib.inside(root, addon)
+    require(addon.name == "huntersgates-" + version + ".jar",
+            "Use the exact versioned production addon filename.")
     import publish_power_release as publication
-    publication.inspect_jar(addon.read_bytes(), VERSION, require_provider=True)
+    addon_bytes = addon.read_bytes()
+    publication.inspect_jar(addon_bytes, version, require_provider=True)
     source = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     tree = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD^{tree}"], text=True).strip()
     require(not subprocess.check_output(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=all"]),
             "Candidate preparation requires clean committed source.")
-    manifest, lock, files = definition(root)
+    manifest, lock, files = definition_builder(root)
     destination.mkdir(parents=True)
     for name, data in {"manifest.json":encoded(manifest), "pack.lock.json":encoded(lock), **files}.items():
         target = destination/name
@@ -151,12 +162,12 @@ def prepare_candidate(root: Path, destination: Path, addon: Path) -> dict:
     packlib.validate(destination)
     local = destination/"local-addon"/addon.name
     local.parent.mkdir()
-    shutil.copyfile(addon, local)
-    record = {"schema":1, "profile":PROFILE, "status":"prepared-not-accepted", "source_commit":source, "source_tree":tree,
-              "version":VERSION, "publication_allowed":False, "studio_activation_allowed":False,
+    local.write_bytes(addon_bytes)
+    record = {"schema":1, "profile":profile, "status":"prepared-not-accepted", "source_commit":source, "source_tree":tree,
+              "version":version, "publication_allowed":False, "studio_activation_allowed":False,
               "new_world_only":True, "local_addon":{"path":local.relative_to(destination).as_posix(),
                   "sha256":packlib.file_hash(local), "size":local.stat().st_size},
-              "third_party":runtime_pins(root), "definition_sha256":{
+              "third_party":runtime_pins_builder(root), "definition_sha256":{
                   name:packlib.file_hash(destination/name) for name in ("manifest.json", "pack.lock.json")},
               "pending":["native_reduced_runtime", "natural_survival", "same_world_reopen", "rendered", "windows_singleplayer", "final_acceptance"]}
     (destination/"candidate.json").write_bytes(encoded(record))

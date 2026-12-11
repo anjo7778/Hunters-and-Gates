@@ -21,7 +21,7 @@ public final class AwakeningSettlementEvents {
     private AwakeningSettlementEvents() {}
 
     @SubscribeEvent public static void spawn(LevelEvent.CreateSpawnPosition event) {
-        if(!Alpha1Profile.enabled()||!(event.getLevel() instanceof ServerLevel level)
+        if(!Alpha1Profile.reducedRuntime()||!(event.getLevel() instanceof ServerLevel level)
                 ||!Level.OVERWORLD.equals(level.dimension())||event.getSettings().isInitialized())return;
         var plan=InfrastructureServer.planFor(level).orElseThrow(()->new IllegalStateException("Alpha 1 needs an admitted settlement before selecting its initial spawn"));
         var hub=plan.facilities().stream().filter(f->f.kind()==FacilityKind.ASSOCIATION)
@@ -44,7 +44,7 @@ public final class AwakeningSettlementEvents {
     }
 
     @SubscribeEvent public static void tick(LevelTickEvent.Post event){
-        if(!Alpha1Profile.enabled()||!(event.getLevel() instanceof ServerLevel level)
+        if(!Alpha1Profile.reducedRuntime()||!(event.getLevel() instanceof ServerLevel level)
                 ||!Level.OVERWORLD.equals(level.dimension())||level.getGameTime()%20!=0)return;
         var saved=InfrastructureServer.checkpointFor(level).orElse(null);
         if(saved==null||!saved.awakening())return;

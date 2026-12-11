@@ -40,7 +40,7 @@ public final class ClassAdvancementsScreen extends Screen {
 
     @Override protected void init(){
         int span=Math.min(460,width-32),left=(width-span)/2;
-        if (com.huntersandgates.release.Alpha1Profile.enabled()) {
+        if (com.huntersandgates.release.Alpha1Profile.scopedAcquisitions()) {
             addRenderableWidget(Button.builder(Component.literal("Done"), b -> onClose())
                     .bounds(width/2-70,height-28,140,20).build());
             return;
@@ -117,13 +117,16 @@ public final class ClassAdvancementsScreen extends Screen {
         renderBackground(graphics,mouseX,mouseY,partialTick);super.render(graphics,mouseX,mouseY,partialTick);
         int span=Math.min(460,width-32),left=(width-span)/2;
         graphics.drawCenteredString(font,title,width/2,16,CivicTheme.TEXT);
-        if (com.huntersandgates.release.Alpha1Profile.enabled()) {
+        if (com.huntersandgates.release.Alpha1Profile.scopedAcquisitions()) {
             String routes=String.join(", ",MonarchRoster.definitions().stream()
                     .filter(job->com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement(job.id()))
                     .map(MonarchRoster.Definition::name).toList());
             String description=(routes.isEmpty()?"No new advanced class route is enabled in this release."
                     :"Available route: "+routes+". Complete the native Job Change quest, trial and advancement requirements to select it.")
-                    +" Additional campaigns belong to later releases. Existing earned jobs and research remain preserved.";
+                    +(com.huntersandgates.release.Alpha1Profile.monarchsDevelopment()
+                            ?" The other Alpha 2 campaigns remain closed while their progression is being completed."
+                            :" Additional campaigns belong to later releases.")
+                    +" Existing earned jobs and research remain preserved.";
             int y=48;
             for(var line:font.split(Component.literal(description),span)){
                 if(y+font.lineHeight>height-40)break;

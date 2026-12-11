@@ -1,0 +1,100 @@
+name: Alpha 2 Age of Monarchs foundation
+
+on:
+  push:
+    branches: ['release/alpha2-age-of-monarchs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alpha2-age-of-monarchs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Record exact development source
+        run: |
+          mkdir -p test-results/alpha2/build
+          git rev-parse HEAD > test-results/alpha2/build/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > test-results/alpha2/build/source-tree.txt
+          git status --porcelain --untracked-files=all > test-results/alpha2/build/source-status.txt
+      - name: Verify profile and candidate regressions
+        run: python -m unittest discover -s tests -p 'test_alpha*.py' -v
+      - name: Prepare authenticated compile dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify native resource contracts and asset permissions
+        run: |
+          python tools/audit_phase6_native_resources.py
+          python tools/verify_asset_library.py
+      - name: Build actual Alpha 2 addon and run JVM tests
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -Pmod_version=0.8.0-alpha.1 :build
+      - name: Prepare unpublished candidate from the original build bytes
+        run: python tools/alpha2_profile.py --candidate addon/build/alpha2-candidate --addon addon/build/libs/huntersgates-0.8.0-alpha.1.jar
+      - name: Bind installed proof to the exact source and original build
+        id: candidate-identity
+        shell: python
+        run: |
+          from pathlib import Path
+          import os, sys
+          sys.path.insert(0, str(Path('tools').resolve()))
+          import alpha1_candidate_delivery as delivery
+          import alpha2_candidate_delivery as alpha2
+          import packlib
+          root = Path.cwd()
+          candidate = alpha2.read_candidate(root, root / 'addon/build/alpha2-candidate', os.environ['GITHUB_SHA'])
+          local = candidate.record['local_addon']
+          built = root / 'addon/build/libs' / Path(local['path']).name
+          delivery.require(built.is_file() and built.stat().st_size == local['size']
+                           and packlib.file_hash(built) == local['sha256'], 'Prepared candidate differs from original build output.')
+          evidence = root / 'test-results/alpha2/build'
+          for filename, expected in [('source-commit.txt', candidate.record['source_commit']),
+                                     ('source-tree.txt', candidate.record['source_tree']), ('source-status.txt', '')]:
+              delivery.require((evidence / filename).read_text().strip() == expected, 'Original build source identity changed.')
+          fields = {'source-commit': candidate.record['source_commit'], 'source-tree': candidate.record['source_tree'],
+                    'addon-sha256': local['sha256'], 'addon-size': str(local['size']),
+                    'candidate-sha256': packlib.file_hash(candidate.folder / 'candidate.json')}
+          packlib.write_json(evidence / 'candidate-build-identity.json',
+                             {'schema': 1, 'qualification': False, 'publication_allowed': False,
+                              'studio_activation_allowed': False, 'original_build': fields})
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              for key, value in fields.items():
+                  output.write(key + '=' + value + '\n')
+      - name: Observe actual Alpha 2 save, process restart and profile refusals
+        run: >-
+          python tools/alpha2_candidate_delivery.py
+          --candidate addon/build/alpha2-candidate
+          --output addon/build/alpha2-installed
+          --source '${{ github.sha }}'
+          --addon-sha256 '${{ steps.candidate-identity.outputs.addon-sha256 }}'
+          --accept-eula --timeout 600 --java "$JAVA_HOME/bin/java"
+      - name: Preserve original build and installed evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alpha2-foundation-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            test-results/alpha2/
+            addon/build/libs/
+            addon/build/test-results/test/
+            addon/build/reports/tests/test/
+            addon/build/alpha2-candidate/
+            addon/build/alpha2-installed/
+          if-no-files-found: error
+          retention-days: 30

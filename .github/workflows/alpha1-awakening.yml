@@ -2,7 +2,7 @@ name: Alpha 1 Awakening candidate
 
 on:
   push:
-    branches: ['release/alpha1-awakening']
+    branches: ['release/alpha1-awakening', 'release/alpha2-age-of-monarchs']
   workflow_dispatch:
 
 permissions:

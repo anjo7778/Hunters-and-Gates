@@ -59,13 +59,13 @@ public final class TransportService {
     public static Trip trip(MinecraftServer server, UUID id) { var state = state(server); return state == null ? null : state.trip(id); }
 
     public static Quote quote(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes) {
-        if(Alpha1Profile.enabled()&&(modes==null||!modes.contains(Mode.WALK)))return unavailable("Activate discovered Waystones for player travel; NPC journeys use ordinary walking.");
+        if(Alpha1Profile.reducedRuntime()&&(modes==null||!modes.contains(Mode.WALK)))return unavailable("Activate discovered Waystones for player travel; NPC journeys use ordinary walking.");
         var state = state(server); if (state == null) return unavailable("Transport records are unavailable.");
         var facilities = InfrastructureServer.planFor(server.overworld()).orElse(null);
         if (facilities == null) return unavailable("This world has no active modern infrastructure.");
         var from = facilities.facility(origin).orElse(null); var to = facilities.facility(destination).orElse(null);
         if (from == null || to == null) return unavailable("Both stops must belong to the saved infrastructure plan.");
-        if(Alpha1Profile.enabled()){
+        if(Alpha1Profile.reducedRuntime()){
             if(!InfrastructureServer.isReady(server.overworld(),origin)||!InfrastructureServer.isReady(server.overworld(),destination))
                 return unavailable("Both settlement entrances must be physically complete.");
             modes=EnumSet.of(Mode.WALK);
@@ -109,7 +109,7 @@ public final class TransportService {
     /** Validate the exact displayed legs rather than searching a new path
      * after consent. A public booking never consumes a charter or rescue route. */
     public static Quote quoteRegisteredPassenger(ServerPlayer player,List<Route> legs){
-        if(Alpha1Profile.enabled())return unavailable("Use a discovered Waystone for player travel in Awakening.");
+        if(Alpha1Profile.reducedRuntime())return unavailable("Use a discovered Waystone for player travel in Awakening.");
         CountryServer.requireThread(player.server);
         if(player.serverLevel()!=player.server.overworld()||!player.isAlive()||player.isRemoved()||player.isSpectator()
                 ||player.isPassenger()||legs==null||legs.isEmpty()||legs.size()>PHONE_MAX_LEGS)
@@ -161,7 +161,7 @@ public final class TransportService {
 
     /** Preview an ordinary direct road route without registering services or constructing chunks. */
     public static Route previewMedicalRoad(ServerLevel level,InfrastructurePlan.Facility from,InfrastructurePlan.Facility to){
-        if(Alpha1Profile.enabled())return null;
+        if(Alpha1Profile.reducedRuntime())return null;
         CountryServer.requireThread(level.getServer());
         if(from==null||to==null||from.id().equals(to.id())||!from.site().equals(to.site())||!ModList.get().isLoaded("automobility"))return null;
         var state=state(level.getServer());var geometry=geometry(level);
@@ -191,7 +191,7 @@ public final class TransportService {
     }
     /** Two frozen private roads between the player's actual local road and a real hospital. */
     public static List<Route> previewRoadsideMedical(ServerPlayer patient,InfrastructurePlan.Facility hospital){
-        if(Alpha1Profile.enabled())return List.of();
+        if(Alpha1Profile.reducedRuntime())return List.of();
         CountryServer.requireThread(patient.server);
         var level=patient.serverLevel();var geometry=geometry(level);var state=state(patient.server);
         if(hospital==null||geometry==null||state==null||!ModList.get().isLoaded("automobility"))return List.of();
@@ -228,7 +228,7 @@ public final class TransportService {
         return true;
     }
     public static TripResult requestMedicalDispatch(ServerPlayer player,CityMedicalResponse.DispatchQuote expected){
-        if(Alpha1Profile.enabled())return fail("Visit the local clinic for treatment in Awakening.");
+        if(Alpha1Profile.reducedRuntime())return fail("Visit the local clinic for treatment in Awakening.");
         CountryServer.requireThread(player.server);
         if(expected==null||player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated dispatch request.");
         var quote=CityMedicalResponse.dispatchQuote(player);
@@ -254,7 +254,7 @@ public final class TransportService {
 
     /** Exactly one native ticket; the original wallet and native transport escrow remain authoritative. */
     public static TripResult requestMedicalTransport(ServerPlayer player,CityMedicalResponse.AmbulanceQuote expected){
-        if(Alpha1Profile.enabled())return fail("Visit the local clinic for treatment in Awakening.");
+        if(Alpha1Profile.reducedRuntime())return fail("Visit the local clinic for treatment in Awakening.");
         CountryServer.requireThread(player.server);
         if(expected==null||player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated medical transport request.");
         var current=CityMedicalResponse.ambulanceQuote(player);
@@ -309,7 +309,7 @@ public final class TransportService {
     }
 
     private static TripResult request(MinecraftServer server, UUID actorId, ActorKind kind, String origin, String destination, Purpose purpose, long budget, String cargo, Set<Mode> requestedModes) {
-        if(Alpha1Profile.enabled()&&(purpose==Purpose.FREIGHT||kind!=ActorKind.HUNTER&&kind!=ActorKind.CIVILIAN))
+        if(Alpha1Profile.reducedRuntime()&&(purpose==Purpose.FREIGHT||kind!=ActorKind.HUNTER&&kind!=ActorKind.CIVILIAN))
             return fail("Awakening admits only native NPC walking journeys; player travel uses discovered Waystones.");
         var state = state(server); if (state == null) return fail("Transport records are unavailable.");
         var infrastructure=InfrastructureServer.planFor(server.overworld()).orElse(null);
@@ -317,14 +317,14 @@ public final class TransportService {
                 ||purpose!=Purpose.PERSONAL&&purpose!=Purpose.FREIGHT))
             return fail("These native parking endpoints currently admit authenticated passenger and exact player-parcel services only.");
         Actor actor = new Actor(kind, actorId); long available = Math.min(Math.max(0, budget), balance(server, actor));
-        if(!Alpha1Profile.enabled()&&requestedModes==null&&(kind==ActorKind.CIVILIAN||kind==ActorKind.HUNTER)){
+        if(!Alpha1Profile.reducedRuntime()&&requestedModes==null&&(kind==ActorKind.CIVILIAN||kind==ActorKind.HUNTER)){
             var owned=NpcVehicleTrips.tryRequest(server,actor,origin,destination,purpose,available);if(owned!=null)return owned;
         }
         Set<Mode> allowed = purpose == Purpose.FREIGHT ? EnumSet.of(Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR)
                 : kind == ActorKind.PLAYER ? EnumSet.complementOf(EnumSet.of(Mode.WALK, Mode.CAR, Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR))
                 : EnumSet.complementOf(EnumSet.of(Mode.CAR,Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR));
         if(requestedModes!=null)allowed=requestedModes;
-        if(Alpha1Profile.enabled())allowed=EnumSet.of(Mode.WALK);
+        if(Alpha1Profile.reducedRuntime())allowed=EnumSet.of(Mode.WALK);
         boolean emergency = purpose == Purpose.EMERGENCY && kind != ActorKind.PLAYER;
         Quote quote = quote(server, origin, destination, emergency ? TransportState.MAX_MONEY : available, allowed);
         if (emergency && quote.available()) {
@@ -377,7 +377,7 @@ public final class TransportService {
     }
 
     public static TripResult board(ServerPlayer player, UUID tripId) {
-        if(Alpha1Profile.enabled())return fail("Use discovered Waystones for player travel in Awakening.");
+        if(Alpha1Profile.reducedRuntime())return fail("Use discovered Waystones for player travel in Awakening.");
         var state = state(player.server); Trip trip = state == null ? null : state.trip(tripId);
         if (trip == null || !trip.actor().equals(new Actor(ActorKind.PLAYER, player.getUUID()))) return fail("That ticket does not belong to you.");
         Route route=state.route(trip.currentRoute());
@@ -397,7 +397,7 @@ public final class TransportService {
         for (UUID id : state.work(cycle, budget)) {
             Trip trip = state.trip(id);
             if (trip == null || trip.terminal()) continue;
-            if(Alpha1Profile.enabled()){
+            if(Alpha1Profile.reducedRuntime()){
                 Route walking=state.route(trip.currentRoute());
                 if(walking==null||walking.mode()!=Mode.WALK||trip.purpose()==Purpose.FREIGHT
                         ||trip.actor().kind()!=ActorKind.HUNTER&&trip.actor().kind()!=ActorKind.CIVILIAN){
@@ -473,7 +473,7 @@ public final class TransportService {
     }
 
     public static TripResult purchaseVehicle(ServerPlayer player, String dealership, String garage, String model) {
-        if(Alpha1Profile.enabled())return fail("Physical vehicle ownership is unavailable in Awakening.");
+        if(Alpha1Profile.reducedRuntime())return fail("Physical vehicle ownership is unavailable in Awakening.");
         var state = state(player.server); if (state == null) return fail("Vehicle ownership records are unavailable.");
         Offer offer = OFFERS.stream().filter(o -> o.model.equals(model)).findFirst().orElse(null);
         var dealer = InfrastructureServer.facility(player.serverLevel(), dealership).orElse(null);
@@ -506,14 +506,14 @@ public final class TransportService {
         if(state.changes()!=before)SocietyServices.changed(server);
     }
     public static TripResult configure(ServerPlayer player,int trafficDensity,boolean internationalTravel) {
-        if(Alpha1Profile.enabled())return fail("Awakening uses local walking and discovered Waystones.");
+        if(Alpha1Profile.reducedRuntime())return fail("Awakening uses local walking and discovered Waystones.");
         if(!player.hasPermissions(2)&&!player.server.isSingleplayerOwner(player.getGameProfile()))return fail("Only the world owner or an operator may change transport policy.");
         var state=state(player.server);if(state==null||trafficDensity<0||trafficDensity>64)return fail("Choose a traffic density from 0 to 64.");
         var o=state.options();state.configure(new Options(trafficDensity,internationalTravel,o.skipTravel(),o.fuel(),o.maintenance(),o.licenses(),o.theft()));SocietyServices.changed(player.server);
         return new TripResult(true,"Transport policy updated: traffic density "+trafficDensity+", international travel "+(internationalTravel?"open":"closed")+".",null);
     }
 
-    public static TripResult rentVehicle(ServerPlayer player,String garage,String model,int days) { return Alpha1Profile.enabled()?fail("Physical vehicle rentals are unavailable in Awakening."):VehicleOwnershipService.rent(player,garage,model,days); }
+    public static TripResult rentVehicle(ServerPlayer player,String garage,String model,int days) { return Alpha1Profile.reducedRuntime()?fail("Physical vehicle rentals are unavailable in Awakening."):VehicleOwnershipService.rent(player,garage,model,days); }
     public static TripResult returnRental(ServerPlayer player,UUID vehicle) { return VehicleOwnershipService.returnRental(player,vehicle); }
     public static TripResult vehicleKeys(ServerPlayer player,UUID vehicle,boolean locked,UUID guest,boolean grant) { return VehicleOwnershipService.keys(player,vehicle,locked,guest,grant); }
     public static TripResult repairVehicle(ServerPlayer player,UUID vehicle) { return VehicleOwnershipService.repair(player,vehicle); }
@@ -585,9 +585,9 @@ public final class TransportService {
         state.trimUnusedRoadServices();
         var path = geometry.router.route(point(from), point(to), state.closedRoadEdges()).orElse(null);
         if (path == null || path.references().size() > 512) return;
-        List<Mode> modes = new ArrayList<>(Alpha1Profile.enabled()?List.of():List.of(Mode.TAXI, Mode.FREIGHT_ROAD));
-        if (Alpha1Profile.enabled()?AwakeningSettlementPolicy.walkingDistance(path.distance()):path.distance() <= 192) modes.add(Mode.WALK);
-        if (!Alpha1Profile.enabled()&&(from.kind() == FacilityKind.BUS_STOP || from.kind() == FacilityKind.BUS_TERMINAL)
+        List<Mode> modes = new ArrayList<>(Alpha1Profile.reducedRuntime()?List.of():List.of(Mode.TAXI, Mode.FREIGHT_ROAD));
+        if (Alpha1Profile.reducedRuntime()?AwakeningSettlementPolicy.walkingDistance(path.distance()):path.distance() <= 192) modes.add(Mode.WALK);
+        if (!Alpha1Profile.reducedRuntime()&&(from.kind() == FacilityKind.BUS_STOP || from.kind() == FacilityKind.BUS_TERMINAL)
                 && (to.kind() == FacilityKind.BUS_STOP || to.kind() == FacilityKind.BUS_TERMINAL)) modes.add(Mode.BUS);
         for (Mode mode : modes) {
             if (mode != Mode.WALK && !ModList.get().isLoaded("automobility")) continue;

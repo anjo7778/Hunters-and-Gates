@@ -101,7 +101,7 @@ public final class CityLifeEvents {
             var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);var property=facility==null?null:state.property(facility.id());
             return property!=null&&(property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null);
         });
-        if(!com.huntersandgates.release.Alpha1Profile.enabled())CityReconstruction.observe(level,DestructionCityBridge.legacyObservationCandidates(
+        if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime())CityReconstruction.observe(level,DestructionCityBridge.legacyObservationCandidates(
                 level,event.getAffectedBlocks(),pos->DestructionService.excludesLegacyRepair(level,pos)));
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)

@@ -31,7 +31,7 @@ public final class JudgmentProgressCommands {
                 .then(Commands.literal("claim").requires(JudgmentProgressCommands::mayEnter).executes(c->claim(c.getSource()))));
     }
     private static boolean mayEnter(CommandSourceStack source){
-        return !com.huntersandgates.release.Alpha1Profile.enabled()
+        return !com.huntersandgates.release.Alpha1Profile.scopedAcquisitions()
                 || com.huntersandgates.monarch.MonarchNativeAccess.identity(source.getEntity())
                         .filter("judgment"::equals).isPresent();
     }

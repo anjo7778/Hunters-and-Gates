@@ -91,7 +91,7 @@ public final class CountryScreen extends Screen {
         if (commit != null) {
             resetCreationInputs();
             resultStatus = "draft";
-            message = com.huntersandgates.release.Alpha1Profile.enabled()
+            message = com.huntersandgates.release.Alpha1Profile.reducedRuntime()
                     ?"Awakening includes two settlements and discovered Waystone travel in this new world."
                     :"Choose country boundaries and planned city sites before creating this world.";
         }
@@ -547,11 +547,12 @@ public final class CountryScreen extends Screen {
     }
 
     private void populateCreation() {
-        if(com.huntersandgates.release.Alpha1Profile.enabled()){
-            list.row(new InfoRow("Awakening settlements","Included automatically: one country, 1,024 blocks across, with a capital and one regional settlement."));
+        if(com.huntersandgates.release.Alpha1Profile.reducedRuntime()){
+            boolean monarchs=com.huntersandgates.release.Alpha1Profile.monarchsDevelopment();
+            list.row(new InfoRow(monarchs?"Age of Monarchs settlements":"Awakening settlements","Included automatically: one country, 1,024 blocks across, with a capital and one regional settlement."));
             list.row(new InfoRow("Hunter services","Each admitted settlement reserves an Association, guild office, equipment workshop, shop, clinic, training center, auction, laboratory, restaurant and homes."));
             list.row(new InfoRow("Discover your Waystones","Start at the first Association. Visit and activate each settlement's Waystone to unlock native travel."));
-            list.row(new InfoRow("Alpha 1 world setup","Use seed 9 and the Normal Overworld with structures enabled. Unsupported creation choices offer a correction before a world is created. Both sites still need genuine suitable terrain."));
+            list.row(new InfoRow(monarchs?"Alpha 2 development world setup":"Alpha 1 world setup","Use seed 9 and the Normal Overworld with structures enabled. Unsupported creation choices offer a correction before a world is created. Both sites still need genuine suitable terrain."));
             return;
         }
         list.row(new NumberRow("Countries", "count", 1, 32,

@@ -74,16 +74,26 @@ class Candidate:
 
 def read_candidate(root: Path, folder: Path, source: str, addon_sha256: str | None = None) -> Candidate:
     """Bind the local build descriptor to independent source and original bytes."""
+    return _read_profile_candidate(root, folder, source, addon_sha256, release=alpha, label="Alpha 1")
+
+
+def _read_profile_candidate(root: Path, folder: Path, source: str, addon_sha256: str | None,
+                            *, release, label: str) -> Candidate:
+    """Shared byte checks; callers explicitly select their reviewed definition.
+
+    The public Alpha 1 entry point stays fixed to Alpha 1. The descriptor never
+    selects a profile implementation or broadens the accepted release identity.
+    """
     root, folder = plain_path(root), plain_path(folder)
     require(bool(SOURCE.fullmatch(source)), "An independent full candidate source SHA is required.")
-    require(folder.is_dir(), "The actual prepared Alpha 1 candidate directory is required.")
+    require(folder.is_dir(), f"The actual prepared {label} candidate directory is required.")
     record = packlib.read_native_json(packlib.inside(folder, folder / "candidate.json"))
     require(type(record) is dict and type(record.get("schema")) is int and record["schema"] == 1
-            and record.get("profile") == alpha.PROFILE and record.get("version") == alpha.VERSION
+            and record.get("profile") == release.PROFILE and record.get("version") == release.VERSION
             and record.get("status") == "prepared-not-accepted"
             and record.get("publication_allowed") is False and record.get("studio_activation_allowed") is False
             and record.get("new_world_only") is True and record.get("source_commit") == source,
-            "Only the exact prepared, unpublished and unaccepted Alpha 1 candidate is admitted.")
+            f"Only the exact prepared, unpublished and unaccepted {label} candidate is admitted.")
     head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     tree = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD^{tree}"], text=True).strip()
     require(head == source and record.get("source_tree") == tree,
@@ -91,16 +101,16 @@ def read_candidate(root: Path, folder: Path, source: str, addon_sha256: str | No
     require(not subprocess.check_output(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=all"]),
             "Candidate qualification requires clean committed source.")
     manifest, lock = packlib.validate(folder)
-    expected_manifest, expected_lock, configs = alpha.definition(root)
-    require(tomllib.loads(configs.get("overrides/config/huntersgates-release.toml", b"").decode()).get("profile") == alpha.PROFILE
+    expected_manifest, expected_lock, configs = release.definition(root)
+    require(tomllib.loads(configs.get("overrides/config/huntersgates-release.toml", b"").decode()).get("profile") == release.PROFILE
             and tomllib.loads(configs.get("overrides/config/waystones-common.toml", b"").decode()).get("teleports", {}).get("enableCosts") is False,
-            "The source must contain the actual reviewed Alpha 1 runtime configuration.")
+            f"The source must contain the actual reviewed {label} runtime configuration.")
     require(manifest == expected_manifest and lock == expected_lock and not lock.get("first_party"),
-            "Candidate definition must match the reviewed Alpha 1 profile with no fictional published addon pin.")
+            f"Candidate definition must match the reviewed {label} profile with no fictional published addon pin.")
     require(record.get("definition_sha256") == {name: packlib.file_hash(folder / name)
                                                for name in ("manifest.json", "pack.lock.json")},
             "Original candidate definition hashes do not match.")
-    pins = alpha.runtime_pins(root)
+    pins = release.runtime_pins(root)
     ordered = lambda values: sorted(values, key=lambda value: value["filename"].casefold())
     require(record.get("third_party") == pins and ordered(packlib.all_mods(lock)) == ordered(pins)
             and len(pins) == RUNTIME_COUNT and all(pin["side"] == "both" for pin in pins),
@@ -113,7 +123,7 @@ def read_candidate(root: Path, folder: Path, source: str, addon_sha256: str | No
             and type(local.get("size")) is int and 0 < local["size"] <= publication.MAX_JAR,
             "The candidate must describe bounded actual local addon bytes.")
     relative = packlib.relative(local["path"])
-    require(relative.parts == ("local-addon", "huntersgates-" + alpha.VERSION + ".jar"),
+    require(relative.parts == ("local-addon", "huntersgates-" + release.VERSION + ".jar"),
             "Only the actual prepared production addon path is admitted.")
     path = packlib.inside(folder, folder.joinpath(*relative.parts))
     require(path.is_file() and path.stat().st_size == local["size"] and packlib.file_hash(path) == local["sha256"],
@@ -122,28 +132,36 @@ def read_candidate(root: Path, folder: Path, source: str, addon_sha256: str | No
         require(bool(DIGEST.fullmatch(addon_sha256)) and addon_sha256 == local["sha256"],
                 "The candidate addon differs from the independently supplied build digest.")
     addon = path.read_bytes()
-    embedded = publication.inspect_jar(addon, alpha.VERSION, require_provider=True)
+    embedded = publication.inspect_jar(addon, release.VERSION, require_provider=True)
     with zipfile.ZipFile(io.BytesIO(addon)) as jar:
         require({"com/huntersandgates/release/Alpha1Profile.class",
                  "com/huntersandgates/release/Alpha1Policy.class",
                  "com/huntersandgates/integration/waystones/Alpha1Waystones.class"}.issubset(jar.namelist()),
-                "The built production addon must actually contain its Alpha 1 admission and travel owners.")
+                f"The built production addon must actually contain its {label} admission and travel owners.")
     return Candidate(root, folder, record, manifest, lock, configs, addon, embedded)
 
 
 def install_payload(candidate: Candidate, destination: Path, cache: Path, *, fetch=packlib.download) -> dict:
     """Populate a caller-owned new directory, retaining exact downloaded identities."""
+    return _install_profile_payload(candidate, destination, cache, release=alpha, fetch=fetch)
+
+
+def _install_profile_payload(candidate: Candidate, destination: Path, cache: Path,
+                             *, release, fetch=packlib.download) -> dict:
+    """Use the same explicit definition for candidate admission and installation."""
     destination, cache = plain_path(destination), plain_path(cache)
     require(destination.is_dir() and not any(destination.iterdir()),
             "Payload installation requires the newly claimed, empty destination.")
+    require(candidate.record.get("profile") == release.PROFILE and candidate.record.get("version") == release.VERSION,
+            "Candidate identity differs from the explicit delivery profile.")
     mods = destination / "mods"
     mods.mkdir()
-    receipt = {"profile": alpha.PROFILE, "source_commit": candidate.record["source_commit"],
-               "source_tree": candidate.record["source_tree"], "version": alpha.VERSION,
+    receipt = {"profile": release.PROFILE, "source_commit": candidate.record["source_commit"],
+               "source_tree": candidate.record["source_tree"], "version": release.VERSION,
                "candidate_descriptor_sha256": packlib.file_hash(candidate.folder / "candidate.json"),
                "definition_sha256": candidate.record["definition_sha256"], "mods": [], "files": {},
                "publication_allowed": False, "studio_activation_allowed": False, "new_world_only": True}
-    audit = alpha.audit(candidate.root)
+    audit = release.audit(candidate.root)
     for pin in packlib.all_mods(candidate.lock):
         data = packlib.mod_bytes(pin, cache, fetch=fetch)
         path = packlib.inside(destination, mods / pin["filename"])
@@ -156,9 +174,9 @@ def install_payload(candidate: Candidate, destination: Path, cache: Path, *, fet
                                 "mod_ids": [item["modId"] for item in metadata.get("mods", [])]})
         for audited in audit["mods"]:
             if audited["filename"] == pin["filename"]:
-                alpha.verify_archive(path, audited, audit)
+                release.verify_archive(path, audited, audit)
         receipt["files"]["mods/" + pin["filename"]] = {"sha256": packlib.file_hash(path), "size": path.stat().st_size}
-    filename = "huntersgates-" + alpha.VERSION + ".jar"
+    filename = "huntersgates-" + release.VERSION + ".jar"
     packlib.atomic(mods / filename, candidate.addon)
     receipt["local_addon"] = {"filename": filename, "sha256": packlib.file_hash(mods / filename),
                                "size": (mods / filename).stat().st_size, "embedded_provider": candidate.embedded_provider}

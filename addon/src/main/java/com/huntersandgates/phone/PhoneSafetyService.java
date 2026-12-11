@@ -56,7 +56,7 @@ final class PhoneSafetyService {
     /** Standalone controller never exposes other vehicles, contacts or unrelated services. */
     static PhoneSafety.View openKey(ServerPlayer player,UUID registration){
         CountryServer.requireThread(player.server);invalidate(player);
-        if(com.huntersandgates.release.Alpha1Profile.enabled())
+        if(com.huntersandgates.release.Alpha1Profile.reducedRuntime())
             return PhoneSafety.unavailable("Vehicle controls are unavailable in Alpha 1.");
         var services=state(player);
         if(services==null)return PhoneSafety.unavailable("Native vehicle registry unavailable.");
@@ -86,7 +86,7 @@ final class PhoneSafetyService {
         if(hunter!=null)evidence.add(hunter);
         var medical=medicalEvidence(player,authorize);
         if(medical!=null)evidence.add(medical);
-        if(authorize && !com.huntersandgates.release.Alpha1Profile.enabled()){
+        if(authorize && !com.huntersandgates.release.Alpha1Profile.reducedRuntime()){
             var treatment=sceneEvidence(player);
             if(treatment!=null)evidence.add(treatment);
             var assist=stretcherEvidence(player);
@@ -189,7 +189,7 @@ final class PhoneSafetyService {
         return null;
     }
     private static PhoneSafety.Evidence fireEvidence(ServerPlayer player,SocietyServicesState services){
-        if(com.huntersandgates.release.Alpha1Profile.enabled())return null;
+        if(com.huntersandgates.release.Alpha1Profile.reducedRuntime())return null;
         var pos=witnessedFire(player);
         if(pos==null)return null;
         var level=player.serverLevel();
@@ -336,7 +336,7 @@ final class PhoneSafetyService {
     }
     static PhoneNetwork.SafetyReply act(ServerPlayer player,PhoneNetwork.SafetyRequest request){
         CountryServer.requireThread(player.server);
-        if (com.huntersandgates.release.Alpha1Profile.enabled() && switch (request.action()) {
+        if (com.huntersandgates.release.Alpha1Profile.reducedRuntime() && switch (request.action()) {
             case REQUEST_AMBULANCE, DISPATCH_AMBULANCE, TREAT_ON_SCENE, ASSIST_BOARDING, RECOVER, LOCK, UNLOCK, REPORT_FIRE -> true;
             default -> false;
         }) {

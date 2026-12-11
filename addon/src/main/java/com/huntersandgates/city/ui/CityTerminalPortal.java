@@ -53,7 +53,7 @@ public final class CityTerminalPortal {
                 Math.max(0,PlayerGuildFunds.balance(player)),property==null?0:property.version(),offset,rows.size(),rows.subList(offset,Math.min(rows.size(),offset+CityTerminalNetwork.PAGE_SIZE)));
     }
     private static String action(ServerPlayer player,Request r,InfrastructurePlan.Facility f,CityLifeState state){
-        if(com.huntersandgates.release.Alpha1Profile.enabled()&&!AwakeningSettlementPolicy.permitsAction(r.verb()))
+        if(com.huntersandgates.release.Alpha1Profile.reducedRuntime()&&!AwakeningSettlementPolicy.permitsAction(r.verb()))
             return "This action belongs to the physical transport profile. Activate discovered Association Waystones for travel.";
         return switch(r.verb()){
             case "buy_property" -> CityLifeService.purchase(player,f.id(),r.revision()).message();
@@ -172,7 +172,7 @@ public final class CityTerminalPortal {
         }return rows;
     }
     private static List<Row> travel(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan,int offset){
-        if(com.huntersandgates.release.Alpha1Profile.enabled())return List.of(row("Discovered Waystones",List.of(
+        if(com.huntersandgates.release.Alpha1Profile.reducedRuntime())return List.of(row("Discovered Waystones",List.of(
                 "Activate the Waystone beside each Hunter Association entrance.",
                 "Use an activated Waystone to select another discovered settlement.",
                 "Walk to local services using this terminal's directory.")));
@@ -252,7 +252,7 @@ public final class CityTerminalPortal {
         return VehicleRecoveryService.request(player,UUID.fromString(request.target()),quote[0],Long.parseLong(quote[1])).message();
     }
     private static List<Row> garage(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan){
-        if(com.huntersandgates.release.Alpha1Profile.enabled())return List.of(row("Waystone travel",List.of("Vehicle services are unavailable in Awakening.","Activate discovered Association Waystones and walk to nearby services.")));
+        if(com.huntersandgates.release.Alpha1Profile.reducedRuntime())return List.of(row("Waystone travel",List.of("Vehicle services are unavailable in Awakening.","Activate discovered Association Waystones and walk to nearby services.")));
         List<Row> rows=new ArrayList<>();var state=TransportService.state(player.server);UUID selected=vehicleOwner(player);
         boolean aircraft=net.neoforged.fml.ModList.get().isLoaded("simpleplanes");
         if(f.kind()==FacilityKind.DEALERSHIP||f.kind()==FacilityKind.HANGAR||f.kind()==FacilityKind.HELIPAD||f.kind()==FacilityKind.ISLAND_ESTATE||f.kind()==FacilityKind.AIRPORT){
@@ -322,12 +322,12 @@ public final class CityTerminalPortal {
             else if(parcel.status()==ParcelStatus.READY||parcel.status()==ParcelStatus.RETURNED)details.add("Collect at "+parcel.collectionFacility());
             rows.add(new Row("Parcel · "+label(parcel.status().name()),details,actions));
         }
-        if(!com.huntersandgates.release.Alpha1Profile.enabled()&&f.kind()==FacilityKind.FREIGHT_TERMINAL){
+        if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime()&&f.kind()==FacilityKind.FREIGHT_TERMINAL){
             var plan=InfrastructureServer.planFor(player.serverLevel()).orElseThrow();
             for(var destination:plan.facilities())if(!destination.id().equals(f.id())&&destination.kind()==FacilityKind.FREIGHT_TERMINAL&&state.property(destination.id())!=null)
                 rows.add(new Row("Delivery to "+destination.address(),List.of("Send the exact stack held in your main hand.","Collect at the destination after its paid freight journey."),List.of(new Action("Send held item","freight_send",destination.id(),""))));
         }
-        if(!com.huntersandgates.release.Alpha1Profile.enabled()&&f.kind()==FacilityKind.GOVERNMENT&&(player.hasPermissions(2)||player.server.isSingleplayerOwner(player.getGameProfile()))){
+        if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime()&&f.kind()==FacilityKind.GOVERNMENT&&(player.hasPermissions(2)||player.server.isSingleplayerOwner(player.getGameProfile()))){
             var transport=TransportService.state(player.server);if(transport!=null){
                 var options=transport.options();rows.add(new Row("Visible road traffic",List.of("Current density: "+options.trafficDensity()+" vehicles","Households and public services continue their daily schedules."),List.of(new Action("Disabled","traffic_density","","0"),new Action("Normal","traffic_density","","12"),new Action("Busy","traffic_density","","32"))));
                 rows.add(new Row("International passenger services",List.of(options.internationalTravel()?"Cross-border services enabled":"Cross-border passenger services suspended","National access policies still apply."),List.of(new Action(options.internationalTravel()?"Suspend":"Enable","international_travel","",Boolean.toString(!options.internationalTravel())))));

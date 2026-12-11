@@ -22,7 +22,7 @@ public final class HunterAdvancements {
 
     /** Release discovery never unregisters a Vessel or changes its native saved identity. */
     public static boolean permitsNewVessel(Vessel vessel) {
-        if (!com.huntersandgates.release.Alpha1Profile.enabled()) return true;
+        if (!com.huntersandgates.release.Alpha1Profile.scopedAcquisitions()) return true;
         return vessel != null && MonarchRoster.byVesselId(vessel.id().toString())
                 .filter(job -> com.huntersandgates.release.Alpha1Profile.permitsNewAdvancement(job.id())).isPresent();
     }
@@ -30,7 +30,7 @@ public final class HunterAdvancements {
     /** Native login/respawn reconciliation may restore the same earned job and its claim.
      * New acquisitions still pass through the native quest/claim owner after this scope check. */
     public static boolean permitsAssignment(Entity actor, Vessel vessel) {
-        if (!com.huntersandgates.release.Alpha1Profile.enabled()) return true;
+        if (!com.huntersandgates.release.Alpha1Profile.scopedAcquisitions()) return true;
         if (actor == null || vessel == null) return false;
         return VesselRegistry.of(actor).filter(existing -> existing.id().equals(vessel.id())).isPresent()
                 || permitsNewVessel(vessel);

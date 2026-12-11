@@ -76,7 +76,7 @@ public final class InfrastructureServer {
         if(saved==null&&exists)saved=InfrastructureSavedData.unreadableFile();
         if(saved==null){
             if(!freshAuthorized)throw new IllegalStateException("Existing world has no authorized infrastructure checkpoint");
-            if(Alpha1Profile.enabled()){
+            if(Alpha1Profile.reducedRuntime()){
                 var planned=InfrastructurePlan.createAwakening(level.getSeed(),countries.state().countries(),cities,terrain,roads);
                 planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
                 saved=InfrastructureSavedData.createAwakening(planned);
@@ -95,7 +95,7 @@ public final class InfrastructureServer {
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);
         }else{
             if(!saved.healthy())throw new IllegalStateException("Saved infrastructure is unreadable; original data is preserved");
-            if(saved.awakening()!=Alpha1Profile.enabled())throw new IllegalStateException("Saved settlement profile differs; use its original supported release");
+            if(saved.awakening()!=Alpha1Profile.reducedRuntime())throw new IllegalStateException("Saved settlement profile differs; use its original supported release");
             if(saved.awakening()){
                 var expected=InfrastructurePlan.createAwakening(level.getSeed(),countries.state().countries(),cities,terrain,roads);
                 expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());

@@ -30,29 +30,40 @@ public final class Alpha1Profile {
     public static final String FILE = "huntersgates-release.toml";
     public static final String SAVE_NAME = "huntersgates_release_profile";
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.ConfigValue<String> PROFILE;
+    private static final ModConfigSpec.ConfigValue<Object> PROFILE;
     private static volatile String activeProfile;
     static {
         var builder = new ModConfigSpec.Builder();
-        PROFILE = builder.comment("Explicit release profile: legacy or alpha1-awakening-v1.",
-                        "Alpha 1 uses new worlds and the separately pinned candidate pack.",
+        PROFILE = builder.comment("Explicit release profile: legacy, alpha1-awakening-v1 or alpha2-age-of-monarchs-v1.",
+                        "Scoped releases use new worlds and their separately pinned candidate packs.",
+                        "Alpha 2 is an opt-in development foundation; its new advanced campaigns remain closed.",
                         "Existing saves are never converted. Changing this setting requires restarting Minecraft.")
-                .define("profile", Alpha1Policy.LEGACY, Alpha1Policy::valid);
+                // Default only a missing setting. Preserve present invalid raw values
+                // for preflight; a restrictive validator would correct them to legacy.
+                .define("profile", (Object) Alpha1Policy.LEGACY, value -> value != null);
         SPEC = builder.build();
     }
     private Alpha1Profile() {}
+    /** Exact Alpha 1 identity; Alpha 1 evidence must not accept an Alpha 2 run. */
     public static boolean enabled() { return Alpha1Policy.AWAKENING.equals(selected()); }
+    public static boolean monarchsDevelopment() { return Alpha1Policy.MONARCHS.equals(selected()); }
+    public static boolean reducedRuntime() { return Alpha1Policy.reducedRuntime(selected()); }
+    public static boolean scopedAcquisitions() { return Alpha1Policy.scopedAcquisitions(selected()); }
+    public static String displayName() { return Alpha1Policy.displayName(selected()); }
     private static String selected() {
-        return activeProfile != null ? activeProfile : SPEC.isLoaded() ? PROFILE.get() : Alpha1Policy.LEGACY;
+        String frozen = activeProfile;
+        return frozen != null ? frozen : Alpha1Policy.configured(SPEC.isLoaded() ? PROFILE.get() : Alpha1Policy.LEGACY);
     }
     public static boolean permitsNewAdvancement(String rosterId) {
         return Alpha1Policy.permitsNewAdvancement(selected(), rosterId);
     }
-    public static boolean permitsNewNpcAdvancement(String rosterId) { return !enabled(); }
+    public static boolean permitsNewNpcAdvancement(String rosterId) {
+        return Alpha1Policy.permitsNewNpcAdvancement(selected(), rosterId);
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void starting(ServerAboutToStartEvent event) {
-        String configured = PROFILE.get();
+        String configured = Alpha1Policy.configured(PROFILE.get());
         var server = event.getServer();
         var directory = server.getWorldPath(LevelResource.ROOT).resolve("data");
         String saved = null;
@@ -65,20 +76,20 @@ public final class Alpha1Profile {
             }
         }
         boolean olderData = false;
-        if (Alpha1Policy.AWAKENING.equals(configured) && saved == null && Files.exists(directory, LinkOption.NOFOLLOW_LINKS)) {
+        if (Alpha1Policy.reducedRuntime(configured) && saved == null && Files.exists(directory, LinkOption.NOFOLLOW_LINKS)) {
             try (var files = Files.list(directory)) {
                 olderData = files.findAny().isPresent();
             } catch (IOException invalid) {
-                throw new IllegalStateException("Cannot verify a fresh Alpha 1 world; existing data is preserved.", invalid);
+                throw new IllegalStateException("Cannot verify a fresh scoped-release world; existing data is preserved.", invalid);
             }
         }
         Alpha1Policy.requireCompatible(configured, saved, server.getWorldData().overworldData().isInitialized(), olderData);
-        if (Alpha1Policy.AWAKENING.equals(configured)) {
+        if (Alpha1Policy.reducedRuntime(configured)) {
             var mods = ModList.get();
             for (String id : Alpha1Policy.REQUIRED) if (!mods.isLoaded(id))
-                throw new IllegalStateException("Alpha 1: Awakening requires its pinned " + id + " provider.");
+                throw new IllegalStateException(Alpha1Policy.displayName(configured) + " requires its pinned " + id + " provider.");
             for (String id : Alpha1Policy.PHYSICAL_TRANSPORT) if (mods.isLoaded(id))
-                throw new IllegalStateException("Alpha 1: Awakening requires the isolated pack without physical transport: " + id);
+                throw new IllegalStateException(Alpha1Policy.displayName(configured) + " requires the isolated pack without physical transport: " + id);
         }
         // Freeze after every refusal check. Config reloads cannot change a running
         // world's services, advancement admission or teleport restrictions.
@@ -87,29 +98,33 @@ public final class Alpha1Profile {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void loaded(LevelEvent.Load event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || !Level.OVERWORLD.equals(level.dimension()) || !enabled()) return;
-        if (!Alpha1Policy.AWAKENING.equals(activeProfile))
-            throw new IllegalStateException("Alpha 1 world initialization requires release preflight.");
+        if (!(event.getLevel() instanceof ServerLevel level) || !Level.OVERWORLD.equals(level.dimension()) || !reducedRuntime()) return;
+        String profile = activeProfile;
+        if (!Alpha1Policy.reducedRuntime(profile))
+            throw new IllegalStateException("Scoped-release world initialization requires release preflight.");
         var storage = level.getDataStorage();
-        var factory = new SavedData.Factory<Marker>(() -> new Marker(Alpha1Policy.AWAKENING), Marker::load, null);
+        var factory = new SavedData.Factory<Marker>(() -> new Marker(profile), Marker::load, null);
         var existing = storage.get(factory, SAVE_NAME);
         if (existing == null) {
-            var marker = new Marker(Alpha1Policy.AWAKENING);
+            var marker = new Marker(profile);
             marker.setDirty();
             storage.set(SAVE_NAME, marker);
-        } else if (!Alpha1Policy.AWAKENING.equals(existing.profile)) {
-            throw new IllegalStateException("Unsupported Alpha 1 save marker.");
+        } else if (!profile.equals(existing.profile)) {
+            throw new IllegalStateException("Saved release profile differs from the frozen preflight profile.");
         }
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { activeProfile = null; }
 
     static final class Marker extends SavedData {
         private final String profile;
-        private Marker(String profile) { this.profile = profile; }
+        private Marker(String profile) {
+            if (!Alpha1Policy.reducedRuntime(profile)) throw new IllegalArgumentException("Unsupported release profile marker.");
+            this.profile = profile;
+        }
         static Marker read(CompoundTag tag) {
-            if (!tag.getAllKeys().equals(Set.of("schema", "profile")) || !tag.contains("schema", Tag.TAG_INT)
+            if (tag == null || !tag.getAllKeys().equals(Set.of("schema", "profile")) || !tag.contains("schema", Tag.TAG_INT)
                     || tag.getInt("schema") != Alpha1Policy.SCHEMA || !tag.contains("profile", Tag.TAG_STRING)
-                    || !Alpha1Policy.AWAKENING.equals(tag.getString("profile")))
+                    || !Alpha1Policy.reducedRuntime(tag.getString("profile")))
                 throw new IllegalArgumentException("Unsupported release profile marker.");
             return new Marker(tag.getString("profile"));
         }

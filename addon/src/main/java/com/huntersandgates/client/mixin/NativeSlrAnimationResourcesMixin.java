@@ -18,7 +18,7 @@ abstract class NativeSlrAnimationResourcesMixin {
             at = @At("RETURN"), cancellable = true, require = 1)
     private static void huntersgates$originalAnimationChannels(ResourceLocation resource, ResourceManager resources,
                                                                CallbackInfoReturnable<String> callback) {
-        if (!Alpha1Profile.enabled() || !NativeSlrAnimationRepair.isTarget(resource.toString())) return;
+        if (!Alpha1Profile.reducedRuntime() || !NativeSlrAnimationRepair.isTarget(resource.toString())) return;
         var result = NativeSlrAnimationRepair.repair(true, resource.toString(), callback.getReturnValue(), () -> {
             try (var input = resources.getResourceOrThrow(ResourceLocation.parse(NativeSlrAnimationRepair.BERU_DONOR_RESOURCE)).open()) {
                 // The donor is exactly 91,029 bytes. An oversized or replaced resource cannot qualify.

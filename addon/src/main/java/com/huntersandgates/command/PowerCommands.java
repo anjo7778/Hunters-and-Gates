@@ -55,7 +55,7 @@ public final class PowerCommands {
         success(source,"Use native hunter combat controls and skill pages. /hunterclasses status shows your class, rank and slots.");
         success(source,"Use Toggle Combat Mode and the native equipped skill pages before casting with normal controls.");
         if(source.hasPermission(2))success(source,"Operator locator: /locate structure sololeveling:evaluator finds the native assessment building.");
-        success(source,com.huntersandgates.release.Alpha1Profile.enabled()
+        success(source,com.huntersandgates.release.Alpha1Profile.reducedRuntime()
                 ?"Available class advancements keep the native Job Change quest and claim rules. View the release's available route in Hunters & Gates Settings."
                 :"Rare class advancements keep the native Job Change quest and claim rules. Class advancement world rules are in Hunters & Gates Settings.");
         success(source,"/hunterclasses equip <1-16> <ability> changes a learned class-skill slot; /hunterclasses cast <ability> uses native payment and cooldowns.");

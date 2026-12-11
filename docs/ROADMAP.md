@@ -26,10 +26,19 @@ scheduled restock/travel abstractions without adding parallel money, progression
 population or property owners.
 
 The active implementation target is the isolated branch
-`release/alpha1-awakening`. Read [Alpha 1 scope and handoff](ALPHA1_AWAKENING_HANDOFF.md)
-before changing runtime or release requirements. Only the already-qualified
-native advancement routes should be exposed; the full Monarch and Sans redesigns
-are not release blockers. Preserve all future work rather than delete it.
+`release/alpha2-age-of-monarchs`, starting from the immutable Alpha 1 candidate
+`a89f47c6b653d4cc88a5a9d4824aea2809e4c234`. Read the
+[Alpha 2 scope and handoff](ALPHA2_AGE_OF_MONARCHS_HANDOFF.md) before continuing.
+The first Alpha 2 increment establishes an explicit development profile, exact
+save identity and candidate qualification; its other new Monarch campaigns
+remain closed until their native progression is integrated and verified.
+
+The existing `release/alpha1-awakening` branch and its
+[Alpha 1 scope and handoff](ALPHA1_AWAKENING_HANDOFF.md) remain separate. The full
+Monarch and Sans redesigns are not Alpha 1 release blockers. Alpha 1's automated
+candidate evidence does not replace natural Survival progression, physical
+human controls, a full client restart or actual Windows performance acceptance.
+Preserve all future work rather than delete it.
 Any further scope expansion, main merge, publication or managed-pack activation
 requires the applicable reviewed acceptance and explicit authorization.
 

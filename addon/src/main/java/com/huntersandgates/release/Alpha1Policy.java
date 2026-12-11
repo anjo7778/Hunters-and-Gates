@@ -6,24 +6,54 @@ import java.util.Set;
 public final class Alpha1Policy {
     public static final String LEGACY = "legacy";
     public static final String AWAKENING = "alpha1-awakening-v1";
+    public static final String MONARCHS = "alpha2-age-of-monarchs-v1";
     public static final int SCHEMA = 1;
     public static final Set<String> REQUIRED = Set.of("waystones", "balm", "lostcities", "hunter_society");
     public static final Set<String> PHYSICAL_TRANSPORT = Set.of("automobility", "mtr", "simpleplanes");
 
     private Alpha1Policy() {}
-    public static boolean valid(Object value) { return LEGACY.equals(value) || AWAKENING.equals(value); }
+    public static boolean valid(Object value) {
+        return LEGACY.equals(value) || AWAKENING.equals(value) || MONARCHS.equals(value);
+    }
+    /** Validate the raw setting before any profile-dependent action. Do not trim,
+     * coerce or let an unknown value silently fall back to the legacy runtime. */
+    public static String configured(Object value) {
+        if (!(value instanceof String profile) || !valid(profile))
+            throw new IllegalStateException("Unknown Hunters & Gates release profile. Use its exact supported identifier.");
+        return profile;
+    }
+    /** Shared settlement/travel foundation, independent of advanced-content admission. */
+    public static boolean reducedRuntime(String profile) {
+        return AWAKENING.equals(profile) || MONARCHS.equals(profile);
+    }
+    /** Both scoped releases enforce a closed new-acquisition inventory. */
+    public static boolean scopedAcquisitions(String profile) {
+        return AWAKENING.equals(profile) || MONARCHS.equals(profile);
+    }
+    public static String displayName(String profile) {
+        return switch (configured(profile)) {
+            case AWAKENING -> "Alpha 1: Awakening";
+            case MONARCHS -> "Alpha 2: Age of Monarchs";
+            default -> "Legacy";
+        };
+    }
     public static boolean permitsNewAdvancement(String profile, String rosterId) {
-        // Native Shadow advancement is the retained Alpha 1 route. Existing earned
-        // identities never pass through this new-acquisition policy.
-        return LEGACY.equals(profile) || AWAKENING.equals(profile) && "shadow".equals(rosterId);
+        // The Alpha 2 foundation retains only the existing native Shadow route.
+        // A named development profile does not qualify the other campaigns.
+        // Existing earned identities never pass through this new-acquisition policy.
+        return LEGACY.equals(profile) || scopedAcquisitions(profile) && "shadow".equals(rosterId);
+    }
+    public static boolean permitsNewNpcAdvancement(String profile, String rosterId) {
+        // New NPC ascension remains closed until its Alpha 2 integration qualifies.
+        return LEGACY.equals(profile);
     }
     public static void requireCompatible(String configured, String saved, boolean initialized, boolean hasOlderData) {
-        if (!valid(configured)) throw new IllegalStateException("Unknown Hunters & Gates release profile.");
-        if (saved != null && !AWAKENING.equals(saved))
+        configured(configured);
+        if (saved != null && !reducedRuntime(saved))
             throw new IllegalStateException("Unsupported saved Hunters & Gates release profile. Preserve this save and use its original release.");
         if (saved != null && !saved.equals(configured))
-            throw new IllegalStateException("This save requires Alpha 1: Awakening. Reopen it with the matching candidate profile.");
-        if (AWAKENING.equals(configured) && saved == null && (initialized || hasOlderData))
-            throw new IllegalStateException("Alpha 1: Awakening requires a new world. Reopen existing worlds with their original pack; no conversion was performed.");
+            throw new IllegalStateException("This save requires " + displayName(saved) + ". Reopen it with the matching candidate profile.");
+        if (reducedRuntime(configured) && saved == null && (initialized || hasOlderData))
+            throw new IllegalStateException(displayName(configured) + " requires a new world. Reopen existing worlds with their original pack; no conversion was performed.");
     }
 }

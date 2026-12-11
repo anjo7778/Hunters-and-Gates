@@ -114,7 +114,7 @@ public final class WorldCityServer {
 
         // A saved/corrupt checkpoint or an imported country ledger must never be
         // treated as fresh just because a world-init flag or revision is zero.
-        if (fresh && (request.orElse(false)||Alpha1Profile.enabled()) && newGeography && saved == null && !checkpointFileExists) {
+        if (fresh && (request.orElse(false)||Alpha1Profile.reducedRuntime()) && newGeography && saved == null && !checkpointFileExists) {
             // Reject before the pause/fallback catch: a failed writer may have
             // left changed blocks at CARVERS, which ordinary FEATURES must not retry.
             CityGenerationQuarantineSavedData.requireUsable(level);

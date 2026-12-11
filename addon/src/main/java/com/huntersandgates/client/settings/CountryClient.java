@@ -47,16 +47,17 @@ public final class CountryClient {
 
     /** Defaults only an untouched new-world seed; explicit choices are reviewed before creation. */
     public static void prepareCreationDefaults(CreateWorldScreen world) {
-        if(!com.huntersandgates.release.Alpha1Profile.enabled()||!INITIALIZED.add(world))return;
+        if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime()||!INITIALIZED.add(world))return;
         if(world.getUiState().getSeed().isBlank())world.getUiState().setSeed(Long.toString(AwakeningSettlementPolicy.NEW_WORLD_SEED));
     }
 
     /** Runs before a world directory or one-shot handoff exists. No saved world is modified. */
     public static boolean readyToCreate(CreateWorldScreen world) {
-        if(!com.huntersandgates.release.Alpha1Profile.enabled())return true;
+        if(!com.huntersandgates.release.Alpha1Profile.reducedRuntime())return true;
         var state=world.getUiState();var preset=state.getWorldType().preset();
         if(state.getSettings().options().seed()==AwakeningSettlementPolicy.NEW_WORLD_SEED&&preset!=null&&preset.is(WorldPresets.NORMAL)
                 &&state.getSettings().options().generateStructures())return true;
+        boolean monarchs=com.huntersandgates.release.Alpha1Profile.monarchsDevelopment();
         Minecraft.getInstance().setScreen(new ConfirmScreen(useSetup->{
             if(useSetup){
                 state.setSeed(Long.toString(AwakeningSettlementPolicy.NEW_WORLD_SEED));
@@ -64,14 +65,15 @@ public final class CountryClient {
                 state.setGenerateStructures(true);
             }
             Minecraft.getInstance().setScreen(world);
-        },Component.literal("Alpha 1 world setup"),Component.literal(
-                "Awakening uses seed 9, the Normal Overworld and generated structures for its two settlements. Apply this setup, then review your world settings before creating the world."),
-                Component.literal("Use Alpha 1 setup"),Component.literal("Back")));
+        },Component.literal(monarchs?"Alpha 2 development world setup":"Alpha 1 world setup"),Component.literal(
+                (monarchs?"The Age of Monarchs development profile":"Awakening")
+                        +" uses seed 9, the Normal Overworld and generated structures for its two settlements. Apply this setup, then review your world settings before creating the world."),
+                Component.literal(monarchs?"Use Alpha 2 setup":"Use Alpha 1 setup"),Component.literal("Back")));
         return false;
     }
 
     public static void openCreation(Screen parent, CreateWorldScreen world) {
-        boolean awakening=com.huntersandgates.release.Alpha1Profile.enabled();
+        boolean awakening=com.huntersandgates.release.Alpha1Profile.reducedRuntime();
         var config = CREATION.computeIfAbsent(world, ignored -> awakening?AwakeningSettlementPolicy.newWorldConfig():CountryConfig.defaults());
         boolean cities = CREATION_CITIES.computeIfAbsent(world, ignored -> awakening);
         boolean available = LostCitiesIntegration.available();
@@ -81,7 +83,7 @@ public final class CountryClient {
 
     public static void stageCreation(CreateWorldScreen world, LevelStorageSource.LevelStorageAccess access) {
         CountryConfig config = CREATION.remove(world);
-        boolean awakening=com.huntersandgates.release.Alpha1Profile.enabled();
+        boolean awakening=com.huntersandgates.release.Alpha1Profile.reducedRuntime();
         boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world))||awakening;
         if(awakening)config=AwakeningSettlementPolicy.newWorldConfig();
         boolean cities = requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();

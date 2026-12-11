@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 /** Read-only original-body and common native mana preparation. No RNG action
  * selection, control interval, motion, native payment or damage is created. */
 public final class RangedGravityPlanning {
-    public enum Denial { NONE,CONTEXT,STALE,NO_TARGET,COUNT,DURATION,LOCKED,RESOURCE,MASS }
+    public enum Denial { NONE,CONTEXT,STALE,NO_TARGET,COUNT,DURATION,LOCKED,RESOURCE,MASS,WORK_BUDGET }
     public record Result(Denial denial,Optional<Prepared> prepared){}
     public static final class Prepared {
         private final ServerPlayer owner;private final UUID session;private final Vec3 ownerPosition;
@@ -45,7 +45,7 @@ public final class RangedGravityPlanning {
         if(duration<4||choice.action()==RangedPreferences.GravityAction.CRUSH&&duration<16)return deny(Denial.DURATION);
         var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),new RangedCapacityLedger.Limits(stage.blasterPoints,stage.bonePoints),RangedManaPlanner.Pool.UTILITY,
                 count,choice.intensity(),Math.max(1,duration/20.0),emergency,runtime.manaDemands(),runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
-        if(priced.quote().isEmpty())return deny(Denial.RESOURCE);
+        if(priced.quote().isEmpty())return deny(priced.denial()==RangedManaPlanner.Denial.WORK_BUDGET?Denial.WORK_BUDGET:Denial.RESOURCE);
         var resource=priced.quote().orElseThrow();var bodies=new LinkedHashMap<UUID,LivingEntity>();var workload=new ArrayList<RangedGravityProgram.Target>();Vec3 center=Vec3.ZERO;
         for(var observedTarget:targets){
             var body=observed.resolve(observedTarget.id()).orElse(null);if(body==null)return deny(Denial.STALE);

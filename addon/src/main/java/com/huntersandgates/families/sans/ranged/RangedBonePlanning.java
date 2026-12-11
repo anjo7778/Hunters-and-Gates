@@ -87,7 +87,7 @@ public final class RangedBonePlanning {
         if(count>maximum)return deny(Denial.CAPACITY);
         var limits=new RangedCapacityLedger.Limits(stage.blasterPoints,stage.bonePoints);
         var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),limits,RangedManaPlanner.Pool.BONES,count*kind.points,b.outputFraction(),1,emergency,committed,runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
-        if(priced.quote().isEmpty())return deny(Denial.RESOURCE);
+        if(priced.quote().isEmpty())return deny(priced.denial()==RangedManaPlanner.Denial.WORK_BUDGET?Denial.WORK_BUDGET:Denial.RESOURCE);
         var resource=priced.quote().orElseThrow();var kinds=new ArrayList<RangedBoneProgram.Kind>(count);var colors=new ArrayList<RangedBoneProgram.Color>(count);var assigned=new ArrayList<RangedBoneProgram.Target>(count);
         for(int i=0;i<count;i++){
             var target=targets.get((pattern==RangedPreferences.BonePattern.PRISON?i/8:i)%(pattern==RangedPreferences.BonePattern.PRISON?Math.min(16,targets.size()):targets.size()));kinds.add(kind);

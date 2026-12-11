@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 /** Loaded grounded personal Shortcut preparation. No travel network, dimension
  * change, passenger, flight, source, native debit or position write. */
 public final class RangedShortcutPlanning {
-    public enum Denial { NONE,CONTEXT,ACTION_LOCK,GEOMETRY,LANDING,RESOURCE }
+    public enum Denial { NONE,CONTEXT,ACTION_LOCK,GEOMETRY,LANDING,RESOURCE,WORK_BUDGET }
     public record Result(Denial denial,Optional<Prepared> prepared){}
     public static final class Prepared {
         private final ServerPlayer owner;private final RangedMobilityRoute.Plan route;private final RangedManaPlanner.WorkQuote resource;
@@ -38,14 +38,15 @@ public final class RangedShortcutPlanning {
             if(floor==null||!floor.obstructed())return deny(Denial.LANDING);
             destination=floor.end().add(0,.005,0);
         }
-        var route=RangedMobilityRoute.prepare(owner,destination,RangedMobilityRoute.Mode.SHORTCUT,reach,
-                box->owner.serverLevel().getWorldBorder().isWithinBounds(box)).plan().orElse(null);
-        if(route==null)return deny(Denial.LANDING);
+        var routing=RangedMobilityRoute.prepare(owner,destination,RangedMobilityRoute.Mode.SHORTCUT,reach,
+                box->owner.serverLevel().getWorldBorder().isWithinBounds(box));
+        var route=routing.plan().orElse(null);
+        if(route==null)return deny(routing.denial()==RangedMobilityRoute.Denial.WORK_BUDGET?Denial.WORK_BUDGET:Denial.LANDING);
         // Motion spends by actual displacement workload, without pretending
         // to select damaging INT output or reducing displacement for Auto MP.
         int weight=Math.max(1,(int)Math.ceil(owner.position().distanceTo(destination)/3));
         var priced=RangedManaPlanner.motion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),weight,emergency,runtime.spending(),runtime.manaDemands());
-        if(priced.quote().isEmpty())return deny(Denial.RESOURCE);
+        if(priced.quote().isEmpty())return deny(priced.denial()==RangedManaPlanner.Denial.WORK_BUDGET?Denial.WORK_BUDGET:Denial.RESOURCE);
         var result=new Prepared(owner,route,priced.quote().orElseThrow());return result.currentObservation(owner)&&result.resource.current(owner,preferences)?new Result(Denial.NONE,Optional.of(result)):deny(Denial.GEOMETRY);
     }
 }

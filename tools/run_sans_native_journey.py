@@ -220,6 +220,10 @@ def verify_melee_results(output,host):
         require(row.get('melee_default_runtime_present_before_payment') is True,'Automatic native defense must be armed without a prior ranged cast or diagnostic runtime creation')
         require(row.get('ordinary_mastery_no_optional_observer') is True and row['ordinary_mastery_actual_health_lost']>0 and row['ordinary_mastery_paid_native_mana']>0
                 and row['ordinary_mastery_after_tick']>row['ordinary_mastery_before_tick'] and row.get('ordinary_mastery_original_evidence_changed') is True,'Actual useful paid ordinary combat must change the existing native mastery evidence without installing an optional observer')
+        require(row.get('ordinary_karma_original_confirmed_damage_only') is True and row['ordinary_karma_before']==0
+                and type(row['ordinary_karma_after']) in (int,float) and math.isfinite(row['ordinary_karma_after'])
+                and 0<row['ordinary_karma_after']<=min(2,row['ordinary_mastery_actual_health_lost']*.1)+1e-6,
+                'Only actual confirmed original paid damage can create finite native Karma, without optional observers or fabricated evasion marks')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee perception, actual paid escape/disabled-defense hit, and existing mastery owner receiving real unobserved paid damage. Controlled starting character and vanilla regression target; not earned level/trial history, all attacks, rendered or full Sans acceptance.'}
 
 def verify_results(output,host):

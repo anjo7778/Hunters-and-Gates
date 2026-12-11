@@ -283,6 +283,7 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
             row.update(qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
                        melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
                        ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
+                       ordinary_karma_before=0,ordinary_karma_after=1.2,ordinary_karma_original_confirmed_damage_only=True,
                        melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
                        melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
                        melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
@@ -317,5 +318,9 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_nonfinite_motion_cannot_qualify(self):self.rows['adopted']['melee_actual_paid_movement']['positionAfter']['x']=float('nan');self.rejected()
     def test_paid_sync_cannot_leak_into_the_next_native_teleport(self):self.rows['reopened']['melee_paid_sync_scope_retired']=False;self.rejected()
     def test_step_must_not_overwrite_owner_velocity_after_relative_sync(self):self.rows['adopted']['melee_paid_step_no_owner_velocity_packet']=False;self.rejected()
+    def test_native_karma_must_have_actual_confirmed_damage(self):self.rows['adopted']['ordinary_karma_original_confirmed_damage_only']=False;self.rejected()
+    def test_evasion_cannot_fabricate_paid_damage_karma(self):self.rows['adopted']['ordinary_karma_before']=2;self.rejected()
+    def test_karma_cannot_exceed_actual_paid_health_lost(self):self.rows['reopened']['ordinary_karma_after']=3;self.rejected()
+    def test_native_karma_cannot_be_nonfinite(self):self.rows['reopened']['ordinary_karma_after']=float('inf');self.rejected()
 
 if __name__=='__main__':unittest.main()

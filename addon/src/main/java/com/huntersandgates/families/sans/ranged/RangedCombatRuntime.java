@@ -34,6 +34,41 @@ public final class RangedCombatRuntime {
     private boolean closed;
     private RangedGasterController persistent;
     private final RangedDodgeCadence evasion=new RangedDodgeCadence();
+    private final RangedKarmaLedger karma=new RangedKarmaLedger();
+    /** Pure pre-damage classification captured by the private native paid
+     * fact. A genuinely defeated original target may already be dying when
+     * the confirmed actual HP delta is delivered; it is never reclassified
+     * as a different body or granted a damage/progression right here. */
+    public static boolean acceptsPaidKarmaTarget(ServerPlayer owner,net.minecraft.world.entity.LivingEntity target){
+        var runtime=ACTIVE.get(owner);
+        return runtime!=null&&runtime.live()&&target!=null&&target!=owner&&target.level()==owner.level()
+                &&owner.serverLevel().getEntity(target.getUUID())==target&&target.isAlive()&&!target.isRemoved()
+                &&!(target instanceof net.minecraft.world.entity.Mob mob&&mob.isNoAi())
+                &&!(target instanceof net.minecraft.world.entity.OwnableEntity)&&!target.getPersistentData().contains("huntersgates_summoner")
+                &&RangedHostility.allowed(owner,target,runtime.focus().filter(target.getUUID()::equals).isPresent());
+    }
+    /** Opaque actual positive paid HP loss only, never a public number/DTO
+     * admission. Shared target/source/event caps prevent overlap farming.
+     * Marks grant no damage, native XP, mastery or Authority by themselves. */
+    public static void confirmedPaidKarma(com.huntersandgates.platform.extensions.FamilyExecution.PaidDamage fact){
+        if(fact==null||!fact.current()||!fact.karmaHostileBeforeDamage()||!(fact.actor() instanceof ServerPlayer owner))return;
+        var runtime=ACTIVE.get(owner);var target=fact.originalTarget();
+        if(runtime==null||!runtime.live()||target==null||target.level()!=owner.level()||target.isRemoved()
+                ||owner.serverLevel().getEntity(target.getUUID())!=target)return;
+        var route=RangedLegacyRoutes.route(fact.abilityId()).orElse(null);
+        if(route==null||route.destination()!=RangedLegacyRoutes.Destination.GASTER_DOMINION
+                &&route.destination()!=RangedLegacyRoutes.Destination.BONE_DOMINION&&route.destination()!=RangedLegacyRoutes.Destination.SOUL_GRAVITY)return;
+        // Includes the bounded worst-case128-target expiry sweep and16 live
+        // source windows. The original common work ceilings are unchanged.
+        if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(target.getBoundingBox()),192))return;
+        runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
+    }
+    /** Read-only transient observation of this exact original native body.
+     * No consumers may turn a copied UUID/value into a gameplay right. */
+    public double karmaOn(net.minecraft.world.entity.LivingEntity target){
+        if(!live()||target==null||target.level()!=owner.level()||target.isRemoved()||owner.serverLevel().getEntity(target.getUUID())!=target)return 0;
+        return karma.amount(target,owner.server.getTickCount());
+    }
     private int lastEvasionAttempt=-1;
     private int lastPersonalMovement=-1;
     private final RangedOwnerMotion motion=new RangedOwnerMotion();
@@ -43,9 +78,15 @@ public final class RangedCombatRuntime {
         public MovementObservation{originalThreatSources=List.copyOf(originalThreatSources);if(originalThreatSources.size()>32||originalThreatSources.stream().anyMatch(java.util.Objects::isNull))throw new IllegalArgumentException("Bounded observed original threats required");}
     }
     private MovementObservation lastMovement;
-    public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome,MovementObservation lastMovement){}
+    public record ThreatSourceObservation(UUID source,String nativeType,net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 velocity,
+                                          net.minecraft.world.phys.AABB bounds,List<RangedThreatTrajectory.Segment> frames){
+        public ThreatSourceObservation{frames=List.copyOf(frames);}
+    }
+    private List<ThreatSourceObservation> lastThreats=List.of();private int lastThreatTick=-1;
+    public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome,MovementObservation lastMovement,
+                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts){}
     /** Read-only original owner diagnostics, no plan/source/funding or rights. */
-    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement);}
+    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats);}
     void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved,List<UUID> originalThreatSources){
         if(!live()||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original tracked paid source required for movement observation");
         lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved,originalThreatSources);
@@ -91,6 +132,14 @@ public final class RangedCombatRuntime {
         if(ability==null)return;
         var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
         if(observed!=null&&observed.currentlyThreatened()){
+            // Retain only already-computed original geometry for failed native
+            // proof diagnosis. No second capture, trace, plan or world query.
+            var diagnostic=new java.util.ArrayList<ThreatSourceObservation>();
+            for(var trajectory:observed.trajectories()){
+                var body=owner.serverLevel().getEntity(trajectory.originalSource());
+                if(body!=null)diagnostic.add(new ThreatSourceObservation(body.getUUID(),body.getType().toString(),body.position(),body.getDeltaMovement(),body.getBoundingBox(),trajectory.segments()));
+            }
+            lastThreats=List.copyOf(diagnostic);lastThreatTick=tick;
             boolean accepted=net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());
             lastEvasionOutcome=accepted?"NATIVE_ACCEPTED":"NATIVE_REJECTED";
             if(!accepted){rejectedEvasionTick=tick;rejectedEvasionWork=RangedWorldWorkBudget.observedOwnerUse(owner);}
@@ -163,7 +212,7 @@ public final class RangedCombatRuntime {
         return Map.copyOf(result);
     }
     private void close(){
-        if(closed)return;closed=true;focused.clear();
+        if(closed)return;closed=true;focused.clear();karma.clear();
         try{
             for(var source:List.copyOf(sources.keySet()))try{source.discard();}
             catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans source cleanup remains failed",failure);}

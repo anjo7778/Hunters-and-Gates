@@ -276,7 +276,9 @@ public final class FamilyExecution {
         private final int tick,entryMana;
         private final GasterDebit continuingDebit;
         private final double actual;
-        private PaidDamage(FamilyExecution source,LivingEntity target,double actual,Exposure exposure){
+        private final boolean karmaHostileBeforeDamage;
+        private PaidDamage(FamilyExecution source,LivingEntity target,double actual,Exposure exposure,boolean karmaHostileBeforeDamage){
+            this.karmaHostileBeforeDamage=karmaHostileBeforeDamage;
             continuingDebit=exposure.continuingDebit;
             this.source=source;actor=source.actor;this.target=target;world=source.level();
             session=PowerCombat.castSession(actor);invocation=source.lease.nativeCastIdentity();
@@ -295,6 +297,7 @@ public final class FamilyExecution {
         public java.util.Optional<GasterDebit> continuingDebit(){return java.util.Optional.ofNullable(continuingDebit);}
         public double actualHealthAndAbsorptionLost(){return actual;}
         public int nativeServerTick(){return tick;}
+        public boolean karmaHostileBeforeDamage(){return karmaHostileBeforeDamage;}
         public boolean current(){return actor.level()==world&&world.getServer().isSameThread()
                 &&world.getServer().getTickCount()==tick&&PowerCombat.isCurrentSession(actor,session)
                 &&source.paidSource()&&entryMana>0&&invocation!=null;}
@@ -318,6 +321,8 @@ public final class FamilyExecution {
         try(var observation=FamilyDamageObservations.capture(this,target)){
             double amount=exposure.nativeBudget*share;
             if(!Double.isFinite(amount)||amount<=0||!lease.permits(actor,step()))return false;
+            boolean karmaHostile=ranged&&actor instanceof net.minecraft.server.level.ServerPlayer player
+                    &&com.huntersandgates.families.sans.ranged.RangedCombatRuntime.acceptsPaidKarmaTarget(player,target);
             boolean hit=ranged?paidSource()&&com.huntersandgates.integration.NativeHunterAccess.hurt(actor,target,(float)Math.min(Float.MAX_VALUE,amount))
                     :PowerTargets.hit(actor,target,(float)amount,step(),lease);
             if(!hit)return false;
@@ -325,7 +330,9 @@ public final class FamilyExecution {
             if(observation!=null&&paidSource()){
                 double actual=observation.confirmedDamage();
                 if(actual>0){
-                    var paid=new PaidDamage(this,target,actual,exposure);FamilyDamageObservations.complete(observation,paid);
+                    var paid=new PaidDamage(this,target,actual,exposure,karmaHostile);
+                    if(ranged)com.huntersandgates.families.sans.ranged.RangedCombatRuntime.confirmedPaidKarma(paid);
+                    FamilyDamageObservations.complete(observation,paid);
                     if(ranged&&paid.current())com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,step(),lease,(float)Math.min(Float.MAX_VALUE,actual),true);
                 }
             }

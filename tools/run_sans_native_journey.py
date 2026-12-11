@@ -2,7 +2,7 @@
 Only explicit disposable worlds; original quest/trial owners earn any first Job.
 """
 from pathlib import Path
-import argparse,hashlib,json,os,re,shutil,subprocess,time,uuid
+import argparse,hashlib,json,math,os,re,shutil,subprocess,time,uuid
 import world_backup
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -225,13 +225,27 @@ def verify_native_job_results(output,host):
         require(row.get('native_job_weaponless') is True and 0<len(row['native_job_observations'])<=256,'Actual empty native hand and bounded native quest observation required')
         require(row.get('native_job_input_controller')=='loaded_local_walk_retained_native_doorway_visible_cast',
                 'Original native movement/mining and current visible casting inputs must remain distinct from encounter or progression grants')
+        require(row.get('native_job_live_enemy_scan_limit')==64 and row.get('native_job_cumulative_enemy_record_limit')==256,
+                'Keep the original64 live scan while bounding the separate cumulative two-phase native identity record')
         if stage=='adopted':
             require(all(row.get(k) is True for k in ('native_job_original_entry','native_job_original_quest_defeated','native_job_original_return_portal','native_job_no_premature_claim')),'Actual original quest entry/boss/advancement/return must precede replacement admission')
             require(row['native_job_original_quest_points']>=row['native_job_original_required_points']>0 and row['native_job_actual_paid_hits']>0 and row['native_job_actual_paid_damage']>0,'Original native quest must earn real required points and attributable paid damage')
             require(row['native_job_observations'][0]['points']==0,'Native quest points cannot be preseeded')
             require(row.get('native_job_prejob_has_no_sans_custody') is True and 'initial_ready_tick' not in row and 'archive_sha256' not in row,
                     'Original pre-Job class must not have standalone Sans migration custody or a temporary trial grant')
-            enemies=row['native_job_original_enemy_ids'];require(0<len(enemies)<=64 and len(set(enemies))==len(enemies) and all(str(uuid.UUID(v))==v for v in enemies),'Original native quest bodies must be retained')
+            enemies=row['native_job_original_enemy_ids'];require(0<len(enemies)<=256 and len(set(enemies))==len(enemies) and all(str(uuid.UUID(v))==v for v in enemies),'Original two-phase native quest bodies must be retained within the finite cumulative recording budget')
+            casts=row['native_job_original_class_cast_inputs'];require(row.get('native_job_class_shot_spacing')==12 and 0<len(casts)<=512,'Bounded original paid projectile timing required')
+            prior_tick=None
+            for cast in casts:
+                require(type(cast['native_tick'])is int and cast['native_tick']>0 and (prior_tick is None or cast['native_tick']-prior_tick>=12)
+                        and cast['ability']in('ice_1','wind_1','fire_1') and cast['target']in enemies
+                        and type(cast['target_native_invulnerable_time'])is int and 0<=cast['target_native_invulnerable_time']<=10,
+                        'One registered original class projectile per observed native hurt window; no copied targets or overlapping fixture casts')
+                require(all(isinstance(cast[k],(int,float))and math.isfinite(cast[k])for k in('mana_before','mana_after'))
+                        and cast['mana_before']>cast['mana_after']>=0 and type(cast['native_cooldown_after'])is int and cast['native_cooldown_after']>0,
+                        'Staggered input cannot refund native mana or reset its paid cooldown')
+                prior_tick=cast['native_tick']
+            require(len(row['native_job_retained_retreat_inputs'])<=128,'Ordinary retained retreat observations must remain bounded')
             outcomes=row['native_job_original_class_paid_outcomes'];require(0<len(outcomes)<=512 and row['native_job_actual_paid_hits']>=len(outcomes),'Native class quest needs actual paid source outcomes')
             events=set()
             for fact in outcomes:

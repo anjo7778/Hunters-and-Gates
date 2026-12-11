@@ -327,6 +327,7 @@ public final class NativeSansRangedJourneyServer {
         }
     }
     private static final class JobJourney {
+        static final int LIVE_ENEMY_LIMIT=64,ORIGINAL_ENEMY_RECORD_LIMIT=256,CLASS_SHOT_SPACING=12;
         final Scenario s;final List<Map<String,Object>> trace=new ArrayList<>();
         int ticks,entryAt,trialAt,claimAt,sequence;boolean entered,questComplete,ordinaryControlsStarted;
         final Set<UUID> nativeEnemies=new HashSet<>();int paidHits;double paidDamage;
@@ -340,11 +341,16 @@ public final class NativeSansRangedJourneyServer {
         final ArrayDeque<BlockPos> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingRouteAt;
         net.minecraft.resources.ResourceKey<Level> walkingWorld;
         final List<Map<String,Object>> doorwayInputs=new ArrayList<>();
+        final List<Map<String,Object>> classCastInputs=new ArrayList<>(),retreatInputs=new ArrayList<>();
+        Vec3 retreatGoal;int retreatAt,lastClassShot=-CLASS_SHOT_SPACING,nextClassShot;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
             this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);
             s.report.put("native_job_original_doorway_inputs",doorwayInputs);
             s.report.put("native_job_input_controller","loaded_local_walk_retained_native_doorway_visible_cast");
+            s.report.put("native_job_original_class_cast_inputs",classCastInputs);s.report.put("native_job_retained_retreat_inputs",retreatInputs);
+            s.report.put("native_job_live_enemy_scan_limit",LIVE_ENEMY_LIMIT);s.report.put("native_job_cumulative_enemy_record_limit",ORIGINAL_ENEMY_RECORD_LIMIT);
+            s.report.put("native_job_class_shot_spacing",CLASS_SHOT_SPACING);
             s.report.put("native_job_original_class_paid_outcomes",classOutcomes);int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
@@ -480,8 +486,13 @@ public final class NativeSansRangedJourneyServer {
             }
             var mobs=p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->m.isAlive()
                     &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,m)&&!(m instanceof net.solocraft.entity.Portal12Entity)
-                    &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
-            check(mobs.size()<=64,"Original native quest observation remains bounded");mobs.forEach(m->nativeEnemies.add(m.getUUID()));
+                    &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.SpawnerPortalEntity)
+                    &&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
+            check(mobs.size()<=LIVE_ENEMY_LIMIT,"Original native quest observation remains bounded");mobs.forEach(m->nativeEnemies.add(m.getUUID()));
+            // The pinned original template owns55 knights+Igris before the
+            // separate50-kill advancement phase. Keep the original64 live
+            // scan guard; cumulative identity history has its own finite cap.
+            check(nativeEnemies.size()<=ORIGINAL_ENEMY_RECORD_LIMIT,"Original two-phase native enemy identity history exceeded its finite recording budget");
             if(mobs.isEmpty()){check(ticks-entryAt<800,"Original native quest must produce its real original enemies");return;}
             if(!ordinaryControlsStarted){
                 check(ticks-entryAt<200,"Original native dungeon entry must supply its actual supported clear actor before normal controls");
@@ -494,8 +505,29 @@ public final class NativeSansRangedJourneyServer {
             aim(p,target);
             // Actual pre-Job Mage learning, normal registry debits and ordinary
             // physical footwork. No pre-Job Sans family or trial-loan grant.
-            cast(p,"ice_1");cast(p,"wind_1");cast(p,"fire_1");
+            classProjectile(p,target);
             if(p.distanceToSqr(target)<25){cast(p,"ice_2");cast(p,"fire_2");}
+        }
+        void classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target){
+            // Pinned native LivingEntity.hurt compares invulnerableTime>10:
+            // overlapping equal hits are refused and stronger hits retain
+            // only their difference. Observe that original window; never
+            // reset it, force damage, refund a shot or skip a native cooldown.
+            if(ticks-lastClassShot<CLASS_SHOT_SPACING||target.invulnerableTime>10)return;
+            var rotation=List.of("ice_1","wind_1","fire_1");
+            for(int n=0;n<rotation.size();n++){
+                int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)continue;
+                var ability=PowerCatalog.get().abilities().get(id);check(HunterSkills.hasLearned(p,ability.name()),"Ordinary class projectile must remain natively learned");
+                double before=HunterMana.current(p);int originalWindow=target.invulnerableTime;
+                if(!HunterAbilityRegistry.cast(p,ability.name()))continue;
+                double after=HunterMana.current(p);int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
+                check(before>after&&cooldown>0,"Accepted ordinary projectile input must pay native mana and keep its actual cooldown");
+                check(classCastInputs.size()<512,"Actual ordinary projectile input timing stays bounded");
+                classCastInputs.add(Map.of("native_tick",s.server.getTickCount(),"ability",id,"target",target.getUUID(),
+                        "target_native_invulnerable_time",originalWindow,"mana_before",before,"mana_after",after,"native_cooldown_after",cooldown));
+                lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return;
+            }
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;
@@ -621,6 +653,47 @@ public final class NativeSansRangedJourneyServer {
             }
             return Vec3.ZERO;
         }
+        boolean supportedWalk(ServerPlayer p,Vec3 offset){
+            var level=p.serverLevel();var feet=BlockPos.containing(p.position().add(offset));
+            return level.hasChunkAt(feet)&&PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset))
+                    &&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP);
+        }
+        double observedClearance(List<net.minecraft.world.entity.Mob> nearby,Vec3 point){
+            return nearby.stream().mapToDouble(m->m.position().distanceToSqr(point)).min().orElse(64);
+        }
+        Vec3 retainedRetreat(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
+            if(retreatGoal!=null&&ticks-retreatAt<12){
+                var to=retreatGoal.subtract(p.position()).multiply(1,0,1);
+                if(to.lengthSqr()>.01){
+                    var candidate=to.normalize().scale(Math.min(step,to.length()));
+                    if(supportedWalk(p,candidate)&&observedClearance(nearby,p.position().add(candidate))>=4)return candidate;
+                }
+            }
+            retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;
+            for(int i=0;i<16;i++){
+                var heading=lateral.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
+                for(int n=1;n<=8;n++){
+                    var offset=heading.scale(step*n);
+                    if(!supportedWalk(p,offset)||observedClearance(nearby,p.position().add(offset))<4)break;
+                    travel=step*n;
+                }
+                if(travel==0)continue;
+                var goal=p.position().add(heading.scale(travel));double clearance=observedClearance(nearby,goal);
+                // Immediate-distance maximization trapped the previous actual
+                // run in one corner for680 ticks. Prefer a real supported
+                // stretch of lateral floor, and retain it for several ordinary
+                // steps; every subsequent packet still rechecks actual space.
+                double score=4*travel+.1*Math.min(clearance,64)+heading.dot(lateral);
+                if(score>best){best=score;selected=heading.scale(step);retreatGoal=goal;}
+            }
+            if(selected!=null){
+                retreatAt=ticks;
+                var row=Map.<String,Object>of("native_tick",s.server.getTickCount(),"origin",p.position(),"supported_goal",retreatGoal,
+                        "travel",p.position().distanceTo(retreatGoal),"nearest_original_enemy_squared",observedClearance(nearby,retreatGoal));
+                if(retreatInputs.size()<128)retreatInputs.add(row);s.report.put("native_job_last_retained_retreat",row);
+            }
+            return selected;
+        }
         void cast(ServerPlayer p,String id){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)return;
             var ability=PowerCatalog.get().abilities().get(id);check(ability!=null&&HunterSkills.hasLearned(p,ability.name()),"Only normally learned native roots may enter the original cast registry");
@@ -633,7 +706,7 @@ public final class NativeSansRangedJourneyServer {
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
             if(!p.level().dimension().equals(walkingWorld)){
-                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();walkingWorld=p.level().dimension();
+                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;walkingWorld=p.level().dimension();
             }
             if(continueDoorway(p))return;
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
@@ -659,15 +732,7 @@ public final class NativeSansRangedJourneyServer {
                     var nearby=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
                             m->m.isAlive()&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID())))&&p.hasLineOfSight(m));
                     check(nearby.size()<=64,"Current native retreat observation remains bounded");
-                    double best=-Double.MAX_VALUE;Vec3 selected=null;
-                    for(int i=0;i<16;i++){
-                        var candidate=direction.yRot((float)(i*Math.PI/8)).scale(step);var at=p.position().add(candidate);var support=BlockPos.containing(at);
-                        if(!level.hasChunkAt(support)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(candidate))
-                                ||!level.getBlockState(support.below()).isFaceSturdy(level,support.below(),net.minecraft.core.Direction.UP))continue;
-                        double clearance=nearby.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElse(horizontal.lengthSqr());
-                        double score=clearance+.01*candidate.dot(direction);
-                        if(score>best){best=score;selected=candidate;}
-                    }
+                    Vec3 selected=retainedRetreat(p,direction,step,nearby);
                     if(selected!=null){offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;}
                 }
                 // Walk around actual collision rather than beginning another

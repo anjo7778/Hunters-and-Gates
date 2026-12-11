@@ -50,7 +50,7 @@ including requirements that are not implemented yet.
 | --- | --- | --- |
 | Alpha 2 world identity | Exact new-world-only profile, same-profile reopen, cross-profile refusal and original saved-data ownership. Installed production evidence at `0c96e7f5` proves fresh schema 2/shared 1/ranged 1, unchanged policy bytes after restart, and refusal under Alpha 1/legacy/unknown profiles. Missing metadata in existing worlds cannot silently adopt the redesign. | Ordinary campaign and client acceptance; the installed foundation does not prove advanced gameplay. |
 | Advanced numerical progression | Bounded native level batching, exact raw stat ownership, projected native outputs and checked mana payments. Legacy behavior remains gated separately. All 31 native progression cases pass in the controlled component run. | Campaign-level resource/balance comparisons. Numerical stress tests alone do not qualify endgame gameplay. |
-| Ranged core | Paid Gaster and Bone controllers, four gravity actions, Shortcut/evasion, shared capacity/work/resource planning, preferences and input transport. All 46 declared native components pass; advanced combat, gravity and lifecycle journeys also pass on the second uploaded source. Historical roots and current class admission are retained. | Corrected beginner/learning journeys, actual melee regression, rendered controls and ordinary play. |
+| Ranged core | Paid Gaster and Bone controllers, four gravity actions, Shortcut/evasion, shared capacity/work/resource planning, preferences and input transport. All 46 declared native components pass; advanced combat, gravity and lifecycle journeys also pass on the second uploaded source. Corrected beginner combat passes at `aacffa31`; learning and actual melee pass at `bcf48ec7`. Historical roots and current class admission are retained. | Combined latest-source qualification, rendered controls and ordinary play. |
 | Job Change | Private, body/arena/journal-scoped five-root loan adapts the ranged trial to current native classes. Original skill/slot custody is retained; original selection and one-use claim remain authoritative. | Prove the original Igris prerequisites, all six actual chambers, legitimate final claim and return/restart custody. The strict native-job journey is restored to CI; implementation is not a passed journey. |
 | Authority Fragments | Native exceptional-boss discovery is Alpha 2-only; original finder, physical item, player/NPC Commerce custody, save/readback, replay recovery and privacy-aware public disclosure are integrated. All eight controlled custody/profile cases pass. | Natural discovery and an earned trial owner. The controlled custody cases explicitly use synthetic starting provenance. |
 | Authority/God progression | Strict bounded ledger exists; unavailable stages remain refused. | Authored Last Judge, legitimate Complete Authority achievements, Beyond the Sovereign and divine qualification/opponent; no metadata-only advancement. |
@@ -138,6 +138,16 @@ Those same policy bytes and the release marker remain unchanged in all three
 refusal controls. This establishes the production save/profile boundary, not
 earned combat or Windows/client acceptance.
 
+All six [Alpha 1 compatibility jobs at the same uploaded source](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48824503270)
+pass: source/build, native components, rendered components including registered-
+Gate navigation, installed candidate save/reopen, original class regressions,
+and optional-Society absence. The broader powers suite is a different gate:
+its completed core native report has 1,280 cases and 21 failures, all of whose
+identities also failed at the 1,196-case / 23-failure Alpha 1 baseline. This is
+not a green broader suite or proof that every preexisting failure is harmless.
+The original core artifact is `16545377980`, ZIP SHA-256
+`846cf18d2bfc5eee5452dac4c745af862dedce89398fa3e44010802a3bde42a9`.
+
 Concrete follow-up corrections preserve existing combat and custody requirements:
 
 - The actual melee fixture initially placed the player behind the Husk's 135°
@@ -174,15 +184,41 @@ Concrete follow-up corrections preserve existing combat and custody requirements
   and independently retargeted mining left mismatched doorway cells. The
   correction retains original regeneration, uses bounded loaded-cell walking and
   one original two-high doorway mined through ordinary inputs, and requests Mage
-  casts only with clear current rays. Its 155 Python evidence controls pass;
-  actual native replay remains required. There are no grants of mana, health,
-  quest points, enemy defeat or trial completion.
+  casts only with clear current rays. The replay at `56dcd697` actually opens
+  that doorway and receives original native mana recovery, but dies near tick
+  1,966 with zero earned advancement points: 24 real arrow hits and three melee
+  paths are retained. Its immediate-distance retreat oscillated in one corner,
+  and simultaneous class projectiles overlapped the original damage-immunity
+  window. Checkpoint `e857ad7e` retains a short, supported lateral walking route
+  and spaces single paid projectiles using the observed original hurt window.
+  It excludes the native encounter-spawner entity from offensive targets and
+  records two-phase enemy history in a separate finite 256-identity budget;
+  the original 64 live-mob scan remains unchanged. The 106-identity positive
+  control is a synthetic recording-bound test, not earned quest evidence.
+  Its 161 Python evidence controls pass; the new strict native replay remains
+  required. There are no grants of mana, health, quest points, enemy defeat or
+  trial completion, or changes to enemy AI, actor stats or the challenge deadline.
 - The release allowlist alone did not enforce the new Judgment route:
   `JudgmentTrialStore` still accepted a legacy certificate in adopted worlds.
   New adopted acquisition now requires the actual returned ranged journal;
   unadopted legacy acquisition and already-owned native-holder compatibility stay
-  separate. This production boundary needs its native rejection and earned-route
-  evidence, not only an allowlist unit test.
+  separate. The version switch also refuses unreadable and unsupported future
+  world policies. Two native admission components pass at `56dcd697`, including
+  the actual selection and claim owners. Their class, quest and certificate
+  starting records are explicitly synthetic. Controlled version/quarantine
+  checks retain and synchronously restore the exact original SavedData owner;
+  they establish admission rejection, not a genuine Alpha 2 first-Job campaign.
+
+The `56dcd697` production/GameTest/client build and 281-holder linkage check pass.
+Its complete JVM suite reports **1,740 tests, zero failures/errors/skips**;
+231 Sans Python controls and 135 Alpha Python controls pass. Its actual
+22,390,515-byte JAR, SHA-256
+`31020c4f8653ce2e96f46c2126bd4775fc01a9a4a1ee31c1767f8c37157200a0`,
+also passes the production archive/provider inspector. The two original native
+admission cases finish without failures, errors or skips, XML SHA-256
+`72f0175d57e0ee191cf7001e2b1b047129f864f06edf27ed2057a0c4cad190fe`.
+These results retain their actual tested source; later fixture or Monarch-route
+changes require their own evidence and do not inherit that qualification.
 
 The shared/Authority native inventory is separate from the full powers suite.
 Its ordinary legacy/unadopted fixture configuration permits the original

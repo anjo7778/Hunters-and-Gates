@@ -289,7 +289,10 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_original_class_paid_outcomes=[{'event':str(__import__('uuid').UUID(int=500)),'target':enemies['GASTER'][0],'ability':'ice_1','actual':10,'native_tick':100}],
                        native_job_trial_loan_original_class='sololeveling:combat_mage',native_job_completed_native_proof=True,native_job_temporary_loan_revoked=True,
                        native_job_seed_recovery_owner='original_native_mana_regen',native_job_seed_artificial_recovery_suppression=False,
-                       native_job_seed_mana_refresh_remaining=0,native_job_input_controller='loaded_local_walk_retained_native_doorway_visible_cast')
+                       native_job_seed_mana_refresh_remaining=0,native_job_input_controller='loaded_local_walk_retained_native_doorway_visible_cast',
+                       native_job_live_enemy_scan_limit=64,native_job_cumulative_enemy_record_limit=256,native_job_class_shot_spacing=12,
+                       native_job_retained_retreat_inputs=[],native_job_original_class_cast_inputs=[{'native_tick':88,'ability':'ice_1','target':enemies['GASTER'][0],
+                           'target_native_invulnerable_time':0,'mana_before':1000,'mana_after':960,'native_cooldown_after':100}])
             if stage=='adopted':row.pop('initial_ready_tick');row.pop('archive_sha256')
         self.base.save()
     def rejected(self):
@@ -322,6 +325,16 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_native_job_cannot_disable_original_recovery_for_the_entire_challenge(self):self.rows['seed']['native_job_seed_mana_refresh_remaining']=12000;self.rejected()
     def test_native_job_cannot_replace_recovery_with_a_fixture_resource_owner(self):self.rows['seed']['native_job_seed_recovery_owner']='fixture_refill';self.rejected()
     def test_native_job_cannot_hide_created_recovery_suppression(self):self.rows['seed']['native_job_seed_artificial_recovery_suppression']=True;self.rejected()
+    def test_two_phase_original_identity_history_is_distinct_from_a_live_scan(self):
+        self.rows['adopted']['native_job_original_enemy_ids']+=[str(__import__('uuid').UUID(int=n))for n in range(1000,1105)]
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_cumulative_original_identity_history_still_has_a_finite_limit(self):
+        self.rows['adopted']['native_job_original_enemy_ids']+=[str(__import__('uuid').UUID(int=n))for n in range(1000,1256)];self.rejected()
+    def test_cumulative_budget_cannot_expand_the_original_live_scan(self):self.rows['adopted']['native_job_live_enemy_scan_limit']=256;self.rejected()
+    def test_projectile_stagger_cannot_bypass_observed_native_hurt_window(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['target_native_invulnerable_time']=11;self.rejected()
+    def test_overlapping_paid_projectile_inputs_are_not_staggered(self):
+        cast=deepcopy(self.rows['adopted']['native_job_original_class_cast_inputs'][0]);cast['native_tick']+=1;self.rows['adopted']['native_job_original_class_cast_inputs'].append(cast);self.rejected()
+    def test_staggering_cannot_refund_a_real_native_payment(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['mana_after']=1000;self.rejected()
 
 class SansNativeMeleeEvidenceTests(unittest.TestCase):
     """Synthetic rejection controls only; native attacks are required on CI."""

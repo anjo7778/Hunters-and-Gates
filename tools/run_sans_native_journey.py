@@ -2,7 +2,7 @@
 Never selects a user save, earns a trial, or runs city/transport fixtures.
 """
 from pathlib import Path
-import argparse,hashlib,json,os,re,shutil,subprocess,time,uuid
+import argparse,hashlib,json,math,os,re,shutil,subprocess,time,uuid
 import world_backup
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -207,6 +207,14 @@ def verify_melee_results(output,host):
         historical=row['archive_sha256'];enemy=row['melee_original_enemy'];require(str(uuid.UUID(enemy))==enemy and enemy not in enemies,'Original distinct live native enemy required in each process');enemies.add(enemy)
         require(row['melee_paid_native_mana']==row['melee_paid_native_debit']>0 and row['melee_actual_displacement']>.5 and 0<=row['melee_original_attack_clock']<=4 and row['melee_original_recovery']>0,'Actual native melee readiness, paid original bank and actual movement required')
         move=row['melee_actual_paid_movement'];require(move['moved'] is True and move['result']=='CURRENT' and enemy in move['originalThreatSources'],'Actual original melee source must belong to the paid native movement')
+        packet=row['melee_native_relative_step_packet'];wire=packet['wire_delta'];actual=packet['actual_delta']
+        require(row.get('melee_ordinary_native_sync_unmodified') is True and row.get('melee_paid_sync_scope_retired') is True and row.get('melee_paid_step_no_owner_velocity_packet') is True and move['kind']=='STEP' and packet['relative_axes']==['X','Y','Z']
+                and type(packet['teleport_id']) is int and 0<=packet['teleport_id']<2147483647 and packet['original_native_acknowledged'] is True,
+                'Paid native step must preserve XYZ relative packet semantics and original ACK; ordinary native synchronization must remain unchanged')
+        require(all(type(v.get(axis)) in (int,float) and math.isfinite(v[axis]) for v in (wire,actual,move['origin'],move['positionAfter']) for axis in ('x','y','z'))
+                and sum(wire[a]**2 for a in ('x','y','z'))>.25
+                and all(abs(wire[a]-actual[a])<1e-6 and abs(wire[a]-(move['positionAfter'][a]-move['origin'][a]))<1e-6 for a in ('x','y','z')),
+                'Original relative wire displacement must equal actual paid body movement, never zero offsets or a copied unrelated packet')
         require(row['melee_actual_native_enemy_ticks']>=5 and row['melee_positive_no_native_health_loss'] is True and row['melee_disabled_actual_health_lost']>0 and row['melee_disabled_original_incoming_events']>0,'Real native opponent ticks/escape and real damage with defense disabled required')
         require(row['melee_original_ai_physics_and_damage_preserved'] is True and row['melee_original_automatic_preference_restored'] is True and row['melee_disabled_no_payment_or_free_defense'] is True,'No AI/physics/damage bypass, new debit/immunity or silent saved preference reset in negative control')
         require(row.get('melee_default_runtime_present_before_payment') is True,'Automatic native defense must be armed without a prior ranged cast or diagnostic runtime creation')

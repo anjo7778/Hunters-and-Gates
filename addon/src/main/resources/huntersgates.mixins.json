@@ -107,7 +107,8 @@
     "RangedLegacyMeleeReachAccess",
     "RangedEpicColliderBoundsAccess",
     "RangedEpicMultiColliderAccess",
-    "RangedEpicObbVerticesAccess"
+    "RangedEpicObbVerticesAccess",
+    "RangedPaidEvasionSyncMixin"
   ],
   "injectors": {
     "defaultRequire": 1

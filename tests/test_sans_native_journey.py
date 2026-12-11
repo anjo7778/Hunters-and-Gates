@@ -286,7 +286,9 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
                        melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
                        melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
                        melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
-                       melee_actual_paid_movement={'moved':True,'result':'CURRENT','originalThreatSources':[enemy]})
+                       melee_ordinary_native_sync_unmodified=True,melee_paid_sync_scope_retired=True,melee_paid_step_no_owner_velocity_packet=True,
+                       melee_native_relative_step_packet={'teleport_id':3,'relative_axes':['X','Y','Z'],'wire_delta':{'x':1.25,'y':0,'z':0},'actual_delta':{'x':1.25,'y':0,'z':0},'original_native_acknowledged':True},
+                       melee_actual_paid_movement={'kind':'STEP','origin':{'x':.5,'y':64,'z':.5},'positionAfter':{'x':1.75,'y':64,'z':.5},'moved':True,'result':'CURRENT','originalThreatSources':[enemy]})
         self.base.save()
     def rejected(self):
         self.base.save()
@@ -307,5 +309,13 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_mastery_tick_alone_cannot_substitute_for_existing_evidence(self):self.rows['adopted']['ordinary_mastery_original_evidence_changed']=False;self.rejected()
     def test_mastery_proof_requires_actual_paid_useful_damage(self):self.rows['reopened']['ordinary_mastery_actual_health_lost']=0;self.rejected()
     def test_mastery_proof_requires_new_native_outcome_tick(self):self.rows['adopted']['ordinary_mastery_after_tick']=-1;self.rejected()
+    def test_absolute_sync_cannot_claim_preserved_client_momentum(self):self.rows['adopted']['melee_native_relative_step_packet']['relative_axes']=[];self.rejected()
+    def test_relative_zero_offsets_cannot_claim_real_client_displacement(self):self.rows['reopened']['melee_native_relative_step_packet']['wire_delta']['x']=0;self.rejected()
+    def test_copied_other_motion_packet_cannot_qualify(self):self.rows['adopted']['melee_native_relative_step_packet']['wire_delta']['x']=2.5;self.rejected()
+    def test_sync_must_keep_original_native_ack(self):self.rows['reopened']['melee_native_relative_step_packet']['original_native_acknowledged']=False;self.rejected()
+    def test_ordinary_native_teleports_cannot_be_rewritten(self):self.rows['adopted']['melee_ordinary_native_sync_unmodified']=False;self.rejected()
+    def test_nonfinite_motion_cannot_qualify(self):self.rows['adopted']['melee_actual_paid_movement']['positionAfter']['x']=float('nan');self.rejected()
+    def test_paid_sync_cannot_leak_into_the_next_native_teleport(self):self.rows['reopened']['melee_paid_sync_scope_retired']=False;self.rejected()
+    def test_step_must_not_overwrite_owner_velocity_after_relative_sync(self):self.rows['adopted']['melee_paid_step_no_owner_velocity_packet']=False;self.rejected()
 
 if __name__=='__main__':unittest.main()

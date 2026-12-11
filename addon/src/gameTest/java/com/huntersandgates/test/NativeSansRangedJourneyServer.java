@@ -138,6 +138,8 @@ public final class NativeSansRangedJourneyServer {
         ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;int playerTicksAtJoin;
         MonarchControlStatePacket.State controls;
         UUID settingsOpened;boolean legacyMenuObserved;
+        net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket lastPositionPacket;
+        int ownMotionPackets;
         final ArrayDeque<String> feedback=new ArrayDeque<>();
         Player(MinecraftServer server,UUID id){
             var profile=new GameProfile(id,"HG_Sans_Disk");var initial=CommonListenerCookie.createInitial(profile,false);
@@ -168,7 +170,8 @@ public final class NativeSansRangedJourneyServer {
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchControlStatePacket.State s)controls=s;
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchSettingsOpenPacket opened)settingsOpened=opened.session();
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof com.huntersandgates.families.sans.SansMenuNetwork.State)legacyMenuObserved=true;
-                if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+                if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move){lastPositionPacket=move;p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));}
+                if(next instanceof net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket motion&&motion.getId()==p.getId())ownMotionPackets++;
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keep)p.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keep.getId()));
             }
         }
@@ -197,7 +200,7 @@ public final class NativeSansRangedJourneyServer {
         final Scenario s;final net.minecraft.world.entity.monster.Husk enemy;
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();NativeCastCommits.Subscription watch;
         final Vec3 startingPosition;final float startingHealth;final double startingMana;final int enemyStarted;
-        int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming;long sequence=20000;
+        int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming,motionPacketsAtPaid;long sequence=20000;
         Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;
         com.huntersandgates.progression.FamilyProgress ordinaryBefore;float ordinaryTargetHealth;double ordinaryMana;int ordinaryPaid;
         final List<Map<String,Object>> nativeSamples=new ArrayList<>();
@@ -205,6 +208,12 @@ public final class NativeSansRangedJourneyServer {
             this.s=s;s.custody();var p=s.player.p;
             check(p.onGround()&&!p.isNoGravity()&&!p.noPhysics&&!p.isInvulnerable(),"Original grounded survival body required for actual melee observation");
             check(RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),"Actual saved automatic defense must be enabled");
+            var originalPosition=p.position();var originalVelocity=p.getDeltaMovement();double originalMana=HunterMana.current(p);
+            p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());s.player.acknowledge();
+            check(s.player.lastPositionPacket!=null&&s.player.lastPositionPacket.getRelativeArguments().isEmpty()
+                    &&p.position().equals(originalPosition)&&p.getDeltaMovement().equals(originalVelocity)&&HunterMana.current(p)==originalMana,
+                    "An ordinary same-position native synchronization outside paid evasion keeps its original absolute flags/body/velocity/resources");
+            s.report.put("melee_ordinary_native_sync_unmodified",true);
             int empty=-1;for(int slot=0;slot<9;slot++)if(p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"An actual empty native slot is required without deleting owned loot");p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));check(p.getMainHandItem().isEmpty(),"Native melee proof uses a real empty hand without deleting the sword");
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),0,0,p.onGround()));
@@ -215,6 +224,7 @@ public final class NativeSansRangedJourneyServer {
             watch=NativeCastCommits.observe(p,200,receipt->{
                 check(RangedLegacyRoutes.route(receipt.ability().id()).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,"Only the original learned paid native evasion may fund a melee escape");
                 receipts.add(receipt);paidAt=s.server.getTickCount();paidOrigin=p.position();
+                check(!p.hurtMarked,"Positive momentum proof starts without an unrelated pending native hurt/knockback synchronization");motionPacketsAtPaid=s.player.ownMotionPackets;
                 actualClock=enemy.goalSelector.getAvailableGoals().stream().filter(g->g.isRunning()&&(g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.MeleeAttackGoal.class||g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.ZombieAttackGoal.class))
                         .mapToInt(g->((com.huntersandgates.mixin.RangedMeleeGoalAccess)g.getGoal()).huntersgates$meleeRemaining()).min().orElse(-1);
                 if(actualClock<0&&net.neoforged.fml.ModList.get().isLoaded("epicfight")){
@@ -286,6 +296,21 @@ public final class NativeSansRangedJourneyServer {
                 var movement=RangedCombatRuntime.current(p).orElseThrow().observation().lastMovement();
                 check(movement!=null&&movement.moved()&&movement.result().equals("CURRENT")&&movement.originalThreatSources().contains(enemy.getUUID())
                         &&p.position().distanceToSqr(paidOrigin)>.25,"Actual original melee source must appear in the genuinely moved paid native escape");
+                var packet=s.player.lastPositionPacket;var expected=movement.positionAfter().subtract(movement.origin());
+                check(movement.kind().equals("STEP")&&packet!=null&&packet.getRelativeArguments().equals(EnumSet.of(RelativeMovement.X,RelativeMovement.Y,RelativeMovement.Z))
+                        &&new Vec3(packet.getX(),packet.getY(),packet.getZ()).distanceToSqr(expected)<1e-12,
+                        "Actual native paid step packet must contain its real displacement and all XYZ relative flags; a zero-offset or absolute correction would strand/reset the client");
+                check(s.player.ownMotionPackets==motionPacketsAtPaid,"Paid native step must not inject an owner velocity packet that overwrites the client's native momentum");
+                s.report.put("melee_paid_step_no_owner_velocity_packet",true);
+                s.report.put("melee_native_relative_step_packet",Map.of("teleport_id",packet.getId(),"relative_axes",packet.getRelativeArguments().stream().map(Enum::name).sorted().toList(),
+                        "wire_delta",new Vec3(packet.getX(),packet.getY(),packet.getZ()),"actual_delta",expected,"original_native_acknowledged",true));
+                var afterStep=p.position();var afterVelocity=p.getDeltaMovement();double afterMana=HunterMana.current(p);
+                p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot(),EnumSet.of(RelativeMovement.X,RelativeMovement.Y,RelativeMovement.Z));s.player.acknowledge();
+                var ordinary=s.player.lastPositionPacket;
+                check(ordinary!=null&&ordinary.getId()!=packet.getId()&&ordinary.getX()==0&&ordinary.getY()==0&&ordinary.getZ()==0
+                        &&p.position().equals(afterStep)&&p.getDeltaMovement().equals(afterVelocity)&&HunterMana.current(p)==afterMana&&receipts.size()==1,
+                        "A following ordinary relative synchronization must not replay the private paid offset or change body/velocity/resources");
+                s.report.put("melee_paid_sync_scope_retired",true);
                 s.report.put("melee_paid_native_mana",receipts.getFirst().paidAmount());s.report.put("melee_paid_native_debit",startingMana-HunterMana.current(p));s.report.put("melee_actual_displacement",p.position().distanceTo(paidOrigin));
                 s.report.put("melee_original_attack_clock",actualClock);s.report.put("melee_original_recovery",recovery);s.report.put("melee_actual_paid_movement",movement);
                 s.report.put("melee_actual_native_enemy_ticks",enemy.tickCount-enemyStarted);s.report.put("melee_positive_no_native_health_loss",true);

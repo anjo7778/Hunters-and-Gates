@@ -20,6 +20,19 @@ public final class FamilyExecution {
     private final java.util.Set<String> exposureCredits=new java.util.HashSet<>();
     private final java.util.Map<String,int[]> blasterCredits=new java.util.HashMap<>();
     private boolean entryExposureClaimed;
+    private record EvasionSync(net.minecraft.server.level.ServerPlayer player,net.minecraft.server.network.ServerGamePacketListenerImpl connection,
+                               ServerLevel level,int tick,Vec3 origin,Vec3 actual){}
+    private static final ThreadLocal<EvasionSync> EVASION_SYNC=new ThreadLocal<>();
+    /** Read-only native packet offset adapter. Only the private synchronous
+     * scope below can select an origin; callers cannot open or retain it. */
+    public static double nativeEvasionRelativeOrigin(net.minecraft.server.level.ServerPlayer player,int axis,double nativeValue){
+        var sync=EVASION_SYNC.get();
+        if(sync==null||sync.player()!=player||player.connection!=sync.connection()||sync.connection().player!=player
+                ||player.level()!=sync.level()||player.server.getTickCount()!=sync.tick()||!player.position().equals(sync.actual()))return nativeValue;
+        return switch(axis){case 0->nativeValue==sync.actual().x?sync.origin().x:nativeValue;
+            case 1->nativeValue==sync.actual().y?sync.origin().y:nativeValue;
+            case 2->nativeValue==sync.actual().z?sync.origin().z:nativeValue;default->nativeValue;};
+    }
     private boolean spending;
     private boolean finished;private double submittedDamage,confirmedDamage,refundedMana,refundBudget=-1;
     FamilyExecution(LivingEntity actor,PowerEngine.StepLease lease,FamilyModuleRegistry.Entry entry){this.actor=actor;this.lease=lease;this.entry=entry;}
@@ -120,12 +133,21 @@ public final class FamilyExecution {
      * noclip, damage cancellation or invulnerability is installed. */
     public boolean rangedEvasionStep(Vec3 destination){
         if(step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.EVASION||!paidSource()||!movementReady()
-                ||!(actor instanceof net.minecraft.server.level.ServerPlayer player)||destination==null||!Double.isFinite(destination.lengthSqr()))return false;
+                ||!(actor instanceof net.minecraft.server.level.ServerPlayer player)||player.connection.player!=player||EVASION_SYNC.get()!=null
+                ||destination==null||!Double.isFinite(destination.lengthSqr()))return false;
         var delta=destination.subtract(actor.position());
         if(delta.lengthSqr()<.0025||delta.lengthSqr()>64||Math.abs(delta.y)>.001)return false;
         var origin=actor.position();actor.move(net.minecraft.world.entity.MoverType.SELF,delta);
         if(actor.position().distanceToSqr(origin)<.0025)return false;
-        player.connection.teleport(actor.getX(),actor.getY(),actor.getZ(),actor.getYRot(),actor.getXRot());actor.hurtMarked=true;
+        // Native move has already clipped the real body. Native teleport still
+        // owns the absolute awaiting destination, ID, ACK and synchronization.
+        // Its relative packet subtracts the true pre-step origin, not the
+        // already-moved body, so the client applies this displacement while
+        // preserving its own current XYZ velocity. No client velocity is set.
+        EVASION_SYNC.set(new EvasionSync(player,player.connection,level(),player.server.getTickCount(),origin,actor.position()));
+        try{player.connection.teleport(actor.getX(),actor.getY(),actor.getZ(),actor.getYRot(),actor.getXRot(),
+                java.util.EnumSet.of(net.minecraft.world.entity.RelativeMovement.X,net.minecraft.world.entity.RelativeMovement.Y,net.minecraft.world.entity.RelativeMovement.Z));}
+        finally{EVASION_SYNC.remove();}
         return actor.position().distanceToSqr(destination)<.0001;
     }
     public boolean teleport(Vec3 destination){

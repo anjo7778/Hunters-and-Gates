@@ -159,4 +159,37 @@ class SansNativeLifecycleEvidenceTests(unittest.TestCase):
     def test_death_after_a_completed_charge_is_not_interruption_proof(self):self.rows['reopened']['gaster_lifecycle_death_elapsed_native_ticks']=8;self.rejected()
     def test_new_body_must_repeat_original_disk_custody(self):self.rows['reopened']['gaster_lifecycle_new_body_fresh_custody']=False;self.rejected()
 
+
+
+class SansNativeGravityEvidenceTests(unittest.TestCase):
+    """Synthetic gravity evidence controls; no native effects or qualification."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.base.advanced();self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='gravity'
+        for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-gravity-'+stage).encode());process['log_sha256']=gate.digest(log)
+            actions=[]
+            for i,action in enumerate(('WELL','CRUSH','REPULSION','GRIP')):
+                actions.append({'action':action,'native_entry_price':47,'native_debit':47,'original_target':str(__import__('uuid').UUID(int=60+i)),
+                    'first_motion_after_native_ticks':7,'actual_displacement':1.2,'samples':[{'synthetic_control_only':True}],
+                    'original_flags_preserved':True,'source_control_capacity_released':True,'native_input_replay_rejected':True,
+                    'actual_health_lost':12,'paid_native_damage_facts':1,'actual_lift_and_slam_before_damage':True,'peak_lift':1.3,
+                    'directional_displacement':1.2,'no_hidden_damage':True})
+            row.update(qualification_scenario='gravity',native_gravity_all_four_actions=True,native_gravity_actions=actions)
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_gravity_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'gravity')
+    def test_gravity_cannot_replace_combat(self):self.host['scenario']='combat';self.rejected()
+    def test_missing_deliberate_action_cannot_pass(self):self.rows['adopted']['native_gravity_actions'].pop();self.rejected()
+    def test_each_action_needs_real_native_debit(self):self.rows['reopened']['native_gravity_actions'][2]['native_debit']=0;self.rejected()
+    def test_predicted_force_is_not_actual_body_translation(self):self.rows['adopted']['native_gravity_actions'][3]['actual_displacement']=0;self.rejected()
+    def test_charge_cannot_be_skipped_for_gravity(self):self.rows['reopened']['native_gravity_actions'][0]['first_motion_after_native_ticks']=5;self.rejected()
+    def test_crush_needs_real_lift_and_slam(self):self.rows['adopted']['native_gravity_actions'][1]['actual_lift_and_slam_before_damage']=False;self.rejected()
+    def test_crush_needs_original_paid_native_damage_fact(self):self.rows['reopened']['native_gravity_actions'][1]['paid_native_damage_facts']=0;self.rejected()
+    def test_force_must_honor_deliberate_direction(self):self.rows['adopted']['native_gravity_actions'][3]['directional_displacement']=0;self.rejected()
+    def test_gravity_cannot_install_hidden_damage(self):self.rows['reopened']['native_gravity_actions'][2]['no_hidden_damage']=False;self.rejected()
+    def test_all_source_control_and_shared_capacity_must_release(self):self.rows['adopted']['native_gravity_actions'][0]['source_control_capacity_released']=False;self.rejected()
+
 if __name__=='__main__':unittest.main()

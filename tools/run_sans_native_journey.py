@@ -106,7 +106,35 @@ def verify_lifecycle_results(output,host):
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,'scenario':'lifecycle',
             'scope':'Separate controlled original-native finite Gaster lifetime/paid upkeep/real death and fresh body custody. Does not replace combat journeys or qualify earned Job/trials/rendered/full Sans.'}
 
+def verify_gravity_results(output,host):
+    rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
+    require(host['status']=='passed' and host['development']=='advanced' and host['scenario']=='gravity' and len(host['processes'])==3,'Separate original controlled Advanced gravity processes required')
+    require(len({(r['pid'],r['process_started']) for r in rows})==3 and len({r['owner'] for r in rows})==len({r['world'] for r in rows})==len({r['learned'] for r in rows})==1,'Gravity needs original distinct processes with unchanged world/owner/learned custody')
+    archive=None
+    for stage,row,process in zip(STAGES,rows,host['processes']):
+        require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong gravity native process/source/run')
+        require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign gravity native process/world')
+        require(row['development']=='advanced' and row['controlled_mastery_fixture'] is True and row['qualification_scenario']=='gravity','Gravity fixture is explicit controlled native work, never earned progress')
+        require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Gravity original player/log bytes changed')
+        if stage=='seed':continue
+        require(row['initial_ready_tick']>0 and row.get('native_gravity_all_four_actions') is True,'Original fresh physical body readiness and all four actual gravity actions required')
+        if archive is None:archive=row['archive_sha256']
+        require(row['archive_sha256']==archive and re.fullmatch('[0-9a-f]{64}',archive),'Gravity historical archive custody changed')
+        actions=row['native_gravity_actions'];require([x['action'] for x in actions]==['WELL','CRUSH','REPULSION','GRIP'],'Every actual deliberately selected native gravity action required')
+        require(len({x['original_target'] for x in actions})==4,'Each action isolates its own real original native body')
+        for action in actions:
+            require(action['native_entry_price']==action['native_debit']>0 and 6<=action['first_motion_after_native_ticks']<40 and action['actual_displacement']>.01
+                    and all(action.get(k) is True for k in ('original_flags_preserved','source_control_capacity_released','native_input_replay_rejected')),
+                    'Actual native gravity requires positive exact debit, charged physical movement, original flags, native source/control/capacity release and no replay')
+            require(action['samples'] and len(action['samples'])<=80,'Bounded original native physics samples required')
+            if action['action']=='CRUSH':require(action['actual_health_lost']>0 and action['paid_native_damage_facts']>0 and action['peak_lift']>.5 and action.get('actual_lift_and_slam_before_damage') is True,'Crush requires real lift/downward native impulse/supported landing and attributable paid damage')
+            else:require(action['directional_displacement']>.1 and action.get('no_hidden_damage') is True,'Native gravity displacement must follow the selected direction without hidden damage')
+    require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==archive,'Gravity original archive bytes changed')
+    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,'scenario':'gravity',
+            'scope':'Separate controlled original-native four gravity actions/paid physical bodies/real Crush landing. Does not replace combat/lifecycle or qualify earned Job/trials/rendered/full Sans.'}
+
 def verify_results(output,host):
+    if host.get('scenario')=='gravity':return verify_gravity_results(output,host)
     if host.get('scenario')=='lifecycle':return verify_lifecycle_results(output,host)
     require(host.get('scenario','combat')=='combat','Unknown native Sans qualification scenario')
     rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
@@ -188,9 +216,9 @@ def verify_results(output,host):
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle'],default='combat');args=parser.parse_args()
-    require(args.scenario!='lifecycle' or args.development=='advanced','Lifecycle uses its explicit controlled Advanced native seed')
-    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-lifecycle' if args.scenario=='lifecycle' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle','gravity'],default='combat');args=parser.parse_args()
+    require(args.scenario=='combat' or args.development=='advanced','Lifecycle uses its explicit controlled Advanced native seed')
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-lifecycle' if args.scenario=='lifecycle' else '-gravity' if args.scenario=='gravity' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
     host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
@@ -213,7 +241,7 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     '-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansGravityJourney='+str(args.scenario=='gravity').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
             began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)

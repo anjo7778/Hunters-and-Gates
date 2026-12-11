@@ -27,6 +27,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.*;
@@ -58,7 +59,7 @@ public final class NativeSansRangedJourneyServer {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         if(active==null||active.finished||active.server!=e.getServer())return;
-        try{if(active.lifecycle!=null)active.lifecycle.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+        try{if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
     /** Read-only bounded actual native damage-call trace in this explicitly
      * marked disposable scenario. Never cancels/modifies any native event. */
@@ -132,6 +133,78 @@ public final class NativeSansRangedJourneyServer {
             goalSelector.removeAllGoals(goal->true);targetSelector.removeAllGoals(goal->true);
             getNavigation().stop();setTarget(null);setJumping(false);xxa=0;yya=0;zza=0;
             super.aiStep();
+        }
+    }
+    /** Independent four-action physics proof; no additional combat-journey
+     * time or exception to native cooldown/resource/collision/control guards. */
+    private static final class GravityJourney {
+        final Scenario s;final List<Map<String,Object>> actions=new ArrayList<>();
+        final RangedPreferences.GravityAction[] order={RangedPreferences.GravityAction.WELL,RangedPreferences.GravityAction.CRUSH,RangedPreferences.GravityAction.REPULSION,RangedPreferences.GravityAction.GRIP};
+        int ticks,index,requestedAt,nativeTick,firstMotion;double beforeMana,maxDisplacement;float beforeHealth;Vec3 origin,direction;
+        RangedGravityController source;NativeCastCommits.Subscription watch;FamilyDamageObservations.Subscription damage;
+        final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
+        final List<Map<String,Object>> samples=new ArrayList<>();
+        GravityJourney(Scenario s){this.s=s;s.custody();s.report.put("native_gravity_actions",actions);}
+        void tick()throws Exception{
+            ticks++;check(ticks<1100,"Separate bounded native gravity journey timed out");s.player.acknowledge();var p=s.player.p;
+            if(requestedAt==0){
+                check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Next gravity action starts without inherited capacity/source");
+                if(AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")>0)return;
+                begin();return;
+            }
+            if(receipts.isEmpty()){check(ticks-requestedAt<10,"Original native gravity input must commit promptly");return;}
+            if(source==null){
+                var found=s.server.overworld().getEntitiesOfClass(RangedGravityController.class,p.getBoundingBox().inflate(8),e->e.ownedBy(p));
+                check(found.size()==1&&found.getFirst().fundedActive()&&found.getFirst().leaseValid(),"One original genuinely paid gravity source required");source=found.getFirst();
+                check(beforeMana-HunterMana.current(p)==receipts.getFirst().paidAmount()&&s.target.position().distanceToSqr(origin)<1e-8&&s.target.getHealth()==beforeHealth,
+                        "Original native debit precedes every gravity impulse/damage");
+            }
+            int elapsed=s.server.getTickCount()-nativeTick;var target=s.target;
+            check(!target.isNoAi()&&!target.isNoGravity()&&!target.noPhysics&&!target.isInvulnerable(),"Gravity cannot install NoAI/NoGravity/noclip/immunity");
+            var sample=new LinkedHashMap<String,Object>();sample.put("native_tick",s.server.getTickCount());sample.put("elapsed",elapsed);sample.put("position",target.position());sample.put("velocity",target.getDeltaMovement());sample.put("on_ground",target.onGround());sample.put("health",target.getHealth());sample.put("controls",source.observations());samples.add(sample);
+            double moved=target.position().distanceTo(origin);maxDisplacement=Math.max(maxDisplacement,moved);if(moved>.01&&firstMotion==0)firstMotion=elapsed;
+            if(elapsed<6)check(moved<.001&&target.getHealth()==beforeHealth,"Original gravity preparation must precede native motion and damage");
+            check(receipts.size()==1,"Native input replay cannot fund another gravity source");
+            if(elapsed<64)return;
+            check(source.isRemoved()&&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,
+                    "Finite action releases actual source and original shared utility capacity");
+            check(firstMotion>=6&&firstMotion<40&&source.observations().size()==1&&source.observations().getFirst().id().equals(target.getUUID())&&source.observations().getFirst().ended(),"Real original body must move after charge and its exact source-owned control interval must end");
+            var action=order[index];var row=new LinkedHashMap<String,Object>();row.put("action",action.name());row.put("native_entry_price",receipts.getFirst().paidAmount());row.put("native_debit",beforeMana-receiptBankAfter);
+            row.put("original_target",target.getUUID().toString());row.put("native_entry_tick",nativeTick);row.put("first_motion_after_native_ticks",firstMotion);row.put("actual_displacement",maxDisplacement);row.put("terminal_displacement",moved);row.put("samples",List.copyOf(samples));
+            row.put("original_flags_preserved",true);row.put("source_control_capacity_released",true);row.put("native_input_replay_rejected",true);
+            if(action==RangedPreferences.GravityAction.CRUSH){
+                var control=source.observations().getFirst();
+                check(control.lifted()&&control.slammed()&&control.damageAttempted()&&control.peakY()-control.initialY()>.5,
+                        "Crush damage requires actual original lift, native downward impulse and real supported landing");
+                check(!facts.isEmpty()&&target.getHealth()<beforeHealth&&facts.stream().allMatch(f->f.originalTarget()==target&&f.actor()==p&&f.nativeInvocation().equals(receipts.getFirst().eventId())
+                        &&f.entryManaPaid()==receipts.getFirst().paidAmount()&&f.nativeServerTick()-nativeTick>=6),"Actual native Crush landing must cause attributable original paid damage");
+                row.put("actual_health_lost",beforeHealth-target.getHealth());row.put("paid_native_damage_facts",facts.size());row.put("actual_lift_and_slam_before_damage",true);row.put("peak_lift",control.peakY()-control.initialY());
+            }else{
+                check(facts.isEmpty()&&target.getHealth()==beforeHealth,"Positional gravity must not add a hidden damage budget");
+                double projection=target.position().subtract(origin).dot(action==RangedPreferences.GravityAction.WELL?new Vec3(0,0,-1):direction);
+                check(projection>.1,"Native actual displacement must follow the deliberately selected force direction");row.put("directional_displacement",projection);row.put("no_hidden_damage",true);
+                if(action==RangedPreferences.GravityAction.REPULSION)check(source.observations().getFirst().impulses()==1,"Repulsion is one real separately paid push, not repeated free forces");
+            }
+            actions.add(row);watch.close();damage.close();target.discard();source=null;requestedAt=0;receipts.clear();facts.clear();samples.clear();firstMotion=0;maxDisplacement=0;index++;
+            if(index==order.length){s.report.put("native_gravity_all_four_actions",true);s.finish();}
+        }
+        double receiptBankAfter;
+        void begin(){
+            var p=s.player.p;var action=order[index];var old=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            var selected=RangedWheelFields.GRAVITY.apply(old,action.ordinal());var gr=selected.gravity();
+            var request=new RangedPreferences(selected.revision(),selected.gaster(),selected.bones(),new RangedPreferences.Gravity(gr.action(),1,gr.intensity(),gr.durationTicks()),selected.utility(),selected.authority(),selected.spending(),selected.reserveMana(),selected.automaticDodge());
+            check(RangedPreferencesStore.update(p,old.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Deliberate manual gravity action must use original saved revision check");
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().gravity().action()==action,"Native cast must honor exact saved gravity action");
+            for(int x=-8;x<=8;x++)for(int z=-8;z<=32;z++)s.server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
+            p.teleportTo(.5,-59,.5);p.setYRot(action==RangedPreferences.GravityAction.GRIP?90:0);p.setXRot(0);s.player.acknowledge();direction=p.getLookAngle();
+            s.target=new PhysicsTarget(s.server.overworld());s.target.setPos(.5,-59,10.5);s.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);s.target.setHealth(5000);
+            check(s.server.overworld().addFreshEntity(s.target),"Fresh actual original native body isolates this paid action");origin=s.target.position();beforeHealth=s.target.getHealth();beforeMana=HunterMana.current(p);requestedAt=ticks;
+            watch=NativeCastCommits.observe(p,80,r->{check(r.ability()==PowerCatalog.get().abilities().get("sans_soul_grip")&&r.paidAmount()>0&&AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")>0,
+                    "Original learned native gravity root/cooldown/positive debit required");receipts.add(r);nativeTick=s.server.getTickCount();receiptBankAfter=HunterMana.current(p);}).orElseThrow();
+            damage=FamilyDamageObservations.open(p,()->true,target->target==s.target,facts::add).orElseThrow();
+            var input=new MonarchControlPacket.Input(s.player.controls.session(),index+1,8,MonarchInputArbiter.Kind.TAP.ordinal(),index+1);
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(input));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(input));
         }
     }
     /** Separate ordinary-world actual-source lifecycle qualification. It is
@@ -226,6 +299,8 @@ public final class NativeSansRangedJourneyServer {
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
+        GravityJourney gravityJourney;
+        final boolean gravityRequested=Boolean.getBoolean("huntersgates.sansGravityJourney");
         Lifecycle lifecycle;
         final boolean lifecycleRequested=Boolean.getBoolean("huntersgates.sansGasterLifecycle");
         boolean retainedPlanningObserved;
@@ -263,8 +338,10 @@ public final class NativeSansRangedJourneyServer {
             check(world.getParent().equals(directory)&&world.getFileName().toString().equals("native-world")&&Files.readString(directory.resolve("sans-ranged-journey.marker")).trim().equals(run),"Only this explicitly marked new disposable world is in scope");
             check(!Boolean.getBoolean("huntersgates.workshopRestart")&&!Boolean.getBoolean("huntersgates.progressionJourney"),"Other native scenarios must remain inactive");
             owner=UUID.nameUUIDFromBytes(("HG-Sans-disk-"+run).getBytes(StandardCharsets.UTF_8));
+            check(!(lifecycleRequested&&gravityRequested),"One separate native scenario at a time");
+            check(!gravityRequested||advanced,"Separate gravity requires controlled Advanced native seed");
             check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
-            report.put("qualification_scenario",lifecycleRequested?"lifecycle":"combat");
+            report.put("qualification_scenario",gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
@@ -327,6 +404,10 @@ public final class NativeSansRangedJourneyServer {
                 if(archive!=null)check(archive.equals(hash),"Death must reopen the same historical archive");archive=hash;readyAt=ticks;
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
                 if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
+            }
+            if(gravityRequested){
+                if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)gravityJourney=new GravityJourney(this);
+                return;
             }
             if(lifecycleRequested){
                 if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)lifecycle=new Lifecycle(this);

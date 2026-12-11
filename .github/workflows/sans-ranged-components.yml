@@ -51,6 +51,7 @@ jobs:
             if [ '${{ matrix.mode }}' = 'unit' ]; then
               python -m unittest discover -s tests -p test_sans_native_journey.py -v > addon/build/sans-ranged-evidence/journey-evidence-controls.log 2>&1
               python -m unittest discover -s tests -p test_sans_control_localization.py -v > addon/build/sans-ranged-evidence/localization-controls.log 2>&1
+              python -m unittest discover -s tests -p test_sans_rendered_client.py -v > addon/build/sans-ranged-evidence/rendered-evidence-controls.log 2>&1
               python -m unittest discover -s tests -p 'test_asset*.py' -v > addon/build/sans-ranged-evidence/asset-provenance-regressions.log 2>&1
             fi
           fi
@@ -70,5 +71,43 @@ jobs:
             addon/build/test-results/test/
             addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-world/logs/latest.log
+          if-no-files-found: warn
+          retention-days: 14
+  rendered:
+    if: ${{ always() && github.repository == 'anjo7778/Hunters-and-Gates' && github.ref == 'refs/heads/development/sans-ranged-redesign-20261210' }}
+    needs: components
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download this source's original ordinary native world
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v7
+        with:
+          name: sans-ranged-journey-${{ github.sha }}
+          path: addon/build
+      - name: Install real isolated display and native input
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare pinned native client dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Render only the verified same-source Sans actor
+        run: timeout --signal=TERM --kill-after=30s 25m python tools/run_sans_rendered_client.py --source '${{ github.sha }}'
+      - name: Retain original Sans client and every failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: sans-ranged-rendered-${{ github.sha }}
+          path: |
+            addon/build/sans-ranged-client-ci/
+            addon/build/classes/java/clientTest/
+            addon/build/resources/clientTest/
           if-no-files-found: warn
           retention-days: 14

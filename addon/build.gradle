@@ -785,6 +785,18 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.workshopRestart', 'true'
         }
+        sansRangedClient {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('sans-ranged-client-ci').get().asFile
+            jvmArgument '-Xms512m'
+            jvmArgument '-Xmx3072m'
+            systemProperty 'huntersgates.sansRangedClient', 'true'
+            systemProperty 'huntersgates.sansRangedClientSource', providers.environmentVariable('GITHUB_SHA').getOrElse('unqualified')
+            def sansOwner = providers.gradleProperty('sansRangedClientOwner').getOrElse('unqualified')
+            programArguments.addAll('--username', 'HG_Sans_Disk', '--uuid', sansOwner, '--width', '1280', '--height', '720')
+        }
         clientSmoke {
             client()
             sourceSet = sourceSets.clientTest

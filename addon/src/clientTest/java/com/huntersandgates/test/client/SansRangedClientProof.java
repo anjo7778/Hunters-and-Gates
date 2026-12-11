@@ -1,0 +1,228 @@
+package com.huntersandgates.test.client;
+
+import com.google.gson.*;
+import com.huntersandgates.families.sans.ranged.*;
+import com.huntersandgates.monarch.input.*;
+import com.huntersandgates.monarch.input.client.*;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.extensions.FamilyConstructs;
+import com.huntersandgates.power.*;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.ModList;
+import net.solocraft.api.*;
+import net.solocraft.api.skill.*;
+import net.solocraft.network.SololevelingModVariables;
+
+/** Dedicated actual-client fixture on a byte-verified copy of this source's
+ * ordinary native Sans world. No generic smoke/NPC/retired-kit probes, fake
+ * connection, manual body tick, progression/resource/terrain mutation or audio.
+ * The one vanilla NoAI visual target is not earned combat/trial evidence. */
+public final class SansRangedClientProof {
+    private static final Gson JSON=new GsonBuilder().setPrettyPrinting().create();
+    private final Minecraft mc=Minecraft.getInstance();
+    private final Path output;
+    private final UUID owner;
+    private final String source;
+    private final Queue<Step> steps=new ArrayDeque<>();
+    private final Map<String,Object> evidence=new LinkedHashMap<>(),captures=new LinkedHashMap<>();
+    private final List<String> checks=new ArrayList<>();
+    private final long started=System.nanoTime();
+    private final Queue<Map<String,Object>> receipts=new ConcurrentLinkedQueue<>();
+    private SansNativeClientInput input;
+    private Step current;
+    private long stepStarted;
+    private int ticks,frames,holdStarted;
+    private boolean finished,inTick;
+    private String capture;
+    private RangedBlasterFrame.Phase capturePhase;
+    private int captureAfter;
+    private UUID firstNonce;
+    private RangedPreferences beforeSettings;
+    private Sample before,after;
+    private NativeCastCommits.Subscription subscription;
+    private record Step(String name,BooleanSupplier action){}
+    private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
+                          double level,double job,double points,String learned,long revision,int quantity){}
+
+    public SansRangedClientProof(){
+        try{
+            require("true".equals(System.getenv("CI"))&&Boolean.getBoolean("huntersgates.sansRangedClient"),"Dedicated CI-only profile required");
+            var marker=JsonParser.parseString(Files.readString(mc.gameDirectory.toPath().resolve("sans-ranged-client.marker.json"))).getAsJsonObject();
+            source=marker.get("source").getAsString();owner=UUID.fromString(marker.get("owner").getAsString());
+            require(source.matches("[0-9a-f]{40}")&&source.equals(System.getProperty("huntersgates.sansRangedClientSource")),"Exact verified input source required");
+            output=mc.gameDirectory.toPath().resolve("sans-ranged-client-evidence");Files.createDirectory(output);
+            evidence.put("input",marker);evidence.put("source",source);evidence.put("owner",owner.toString());
+            evidence.put("mods",ModList.get().getMods().stream().map(m->m.getModId()).sorted().toList());
+            evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid Standard Gaster render/reopen on a copy. Controlled vanilla visual target; no earned level, mastery, Job/trial, Titan, full integration or complete Sans proof.");
+            NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::render);
+            schedule();report("running",null);
+        }catch(Exception failure){throw new IllegalStateException("Cannot initialize isolated Sans client proof",failure);}
+    }
+    private static void require(boolean value,String reason){if(!value)throw new IllegalStateException(reason);}
+    private void waitFor(String name,BooleanSupplier condition){steps.add(new Step(name,condition));}
+    private void action(String name,Runnable action){waitFor(name,()->{action.run();return true;});}
+    private void delay(String name,int count){int[] start={-1};waitFor(name,()->{if(start[0]<0)start[0]=ticks;return ticks-start[0]>=count;});}
+    private void server(String name,Function<ServerPlayer,Boolean> operation){
+        class Poll implements BooleanSupplier {
+            CompletableFuture<Boolean> pending;
+            public boolean getAsBoolean(){
+                if(pending==null){var server=mc.getSingleplayerServer();require(server!=null,"Actual integrated server required");
+                    pending=server.submit(()->{var p=server.getPlayerList().getPlayer(owner);require(p!=null&&p.isAlive()&&p.connection.player==p,"Actual original living listener/body required");return operation.apply(p);});return false;}
+                if(!pending.isDone())return false;boolean result=pending.join();pending=null;return result;
+            }
+        }
+        waitFor(name,new Poll());
+    }
+    private MonarchControlStatePacket.State state(){
+        try{
+            var field=MonarchInputClient.class.getDeclaredField("state");field.setAccessible(true);
+            var value=(MonarchControlStatePacket.State)field.get(null);
+            return value!=null&&value.owner().equals(owner)&&value.status()==MonarchControlStatePacket.Status.READY?value:null;
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Original client state API changed",failure);}
+    }
+    private RangedPreferences preferences(){
+        try{var value=state();return value==null?null:RangedPreferences.decode(TagParser.parseTag(value.settings())).orElse(null);}
+        catch(Exception failure){throw new IllegalStateException("Actual received settings are malformed",failure);}
+    }
+    private Sample sample(ServerPlayer p){
+        var nativeState=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
+        return new Sample(p.getUUID(),System.identityHashCode(p),p.tickCount,HunterMana.current(p),HunterMana.maximum(p),FamilyConstructs.count(p),
+                nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity());
+    }
+    private void menu(){require(mc.getConnection()!=null,"Actual client connection required");mc.getConnection().sendCommand("huntersans menu");}
+    private void screen(){
+        require(mc.screen instanceof RangedSettingsScreen,"Production Sans settings screen required");
+        require(mc.getWindow().getWidth()==1280&&mc.getWindow().getHeight()==720&&mc.getWindow().getGuiScale()==2
+                &&mc.screen.width==640&&mc.screen.height==360,"Actual GUI2 native framebuffer/scaled bounds required");
+    }
+    private void click(AbstractWidget widget){screen();require(widget.active&&widget.visible,"Original widget must be enabled and visible");
+        require(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=mc.screen.width&&widget.getY()+widget.getHeight()<=mc.screen.height,"Widget is outside actual GUI2 bounds");
+        input.click(widget.getX()+widget.getWidth()/2.0,widget.getY()+widget.getHeight()/2.0);
+    }
+    private void tab(int index){screen();var buttons=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();require(buttons.size()>index,"Original tab widget absent");click(buttons.get(index));}
+    private void capture(String name){steps.add(new Step("capture "+name,()->{
+        if(capture==null&&!captures.containsKey(name)){capture=name;capturePhase=null;captureAfter=frames+3;}
+        return captures.containsKey(name);
+    }));}
+    private void phase(String name,RangedBlasterFrame.Phase phase){steps.add(new Step("render "+name,()->{
+        if(!captures.containsKey(name)){capture=name;capturePhase=phase;captureAfter=frames;return false;}return true;
+    }));}
+    private RangedGasterController visibleSource(){
+        if(mc.level==null||mc.player==null)return null;
+        return mc.level.getEntitiesOfClass(RangedGasterController.class,mc.player.getBoundingBox().inflate(64),
+                body->body.visualOwner().filter(owner::equals).isPresent()&&body.frame().isPresent()).stream().findFirst().orElse(null);
+    }
+    private void schedule(){
+        waitFor("normal title screen",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
+        action("open original copied world",()->{input=new SansNativeClientInput(mc);input.focus();mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Normal world open failed")));});
+        waitFor("actual client original owner and received READY",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&preferences()!=null);
+        action("record first actual input nonce",()->{firstNonce=state().session();beforeSettings=preferences();evidence.put("first_nonce",firstNonce.toString());});
+        server("wait for original natural mana recovery and idle sources",p->{before=sample(p);return before.mana()==before.maximum()&&before.sources()==0;});
+        action("request production settings by normal client command",this::menu);
+        waitFor("production settings visible",()->mc.screen instanceof RangedSettingsScreen);
+        action("validate GUI2 production widgets",()->{screen();evidence.put("before_settings",before);evidence.put("framebuffer",List.of(1280,720));evidence.put("scaled",List.of(640,360));evidence.put("gui_scale",2);});
+        capture("settings-gaster");
+        action("open native Bones tab",()->tab(1));delay("allow Bones native UI event",2);capture("settings-bones");
+        action("open native Gravity tab",()->tab(2));delay("allow Gravity native UI event",2);capture("settings-gravity");
+        action("open native Resources tab",()->tab(3));delay("allow Resources native UI event",2);capture("settings-resources");
+        action("return to native Gaster tab",()->tab(0));delay("allow Gaster native UI event",2);
+        action("edit actual quantity field with native X11",()->{
+            screen();var fields=mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).toList();require(fields.size()>=2,"Original quantity/output fields required");click(fields.getFirst());input.number("1");
+        });delay("allow actual numeric input",2);
+        action("click quantity Save with native X11",()->{
+            screen();var box=mc.screen.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).findFirst().orElseThrow();
+            require(box.getValue().equals("1"),"Native numeric input did not reach original EditBox");
+            var save=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getY()==box.getY()&&b.getX()>box.getX()+box.getWidth()).findFirst().orElseThrow();click(save);
+        });
+        waitFor("actual server revision acknowledged",()->preferences()!=null&&preferences().revision()==beforeSettings.revision()+1&&preferences().gaster().quantity()==1);
+        server("settings edit cannot grant resource/source or progression",p->{after=sample(p);
+            require(after.mana()==before.mana()&&after.maximum()==before.maximum()&&after.sources()==before.sources()
+                    &&after.level()==before.level()&&after.job()==before.job()&&after.points()==before.points()&&after.learned().equals(before.learned())
+                    &&after.revision()==before.revision()+1&&after.quantity()==1,"Original settings acknowledgement changed gameplay custody");evidence.put("after_settings",after);return true;});
+        capture("settings-saved");
+        action("close settings normally",()->mc.screen.onClose());delay("physical input unsuppressed after menu",3);
+        action("ordinary client third person camera",()->{mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);mc.player.setYRot(0);mc.player.setXRot(0);});
+        server("create only owned controlled vanilla visual target and arm actual receipt",p->{
+            require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("gaster_blaster").name()),"Only original already learned Gaster may render");
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")!=0||HunterMana.current(p)!=HunterMana.maximum(p))return false;
+            var at=p.position().add(0,0,6);var target=EntityType.HUSK.create(p.serverLevel());require(target!=null,"Vanilla visual target required");target.setPos(at);target.setNoAi(true);
+            require(p.serverLevel().hasChunkAt(target.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),target,target.getBoundingBox())&&p.hasLineOfSight(target),"Original visual scene must already have loaded clear geometry");
+            require(p.serverLevel().addFreshEntity(target),"Native vanilla target registration required");evidence.put("controlled_visual_target",target.getUUID().toString());
+            before=sample(p);evidence.put("before_input",before);
+            subscription=NativeCastCommits.observe(p,200,r->{
+                require(r.abilityId().equals("gaster_blaster")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,"Actual original learned player-mana Gaster receipt required");
+                double bank=HunterMana.current(p);require(bank==before.mana()-r.paidAmount(),"Actual original native entry debit must match one receipt");
+                receipts.add(Map.of("event",r.eventId().toString(),"source_ability",r.abilityId(),"actor",r.actorId().toString(),"paid",r.paidAmount(),"bank_before",before.mana(),"bank_after",bank,"native_tick",r.tick()));
+            }).orElseThrow();return true;
+        });
+        action("press actual default primary F13",()->{require(MonarchKeyBindings.mapping(MonarchInputArbiter.Action.PRIMARY_CAST).saveString().equals("key.keyboard.f13"),"Original rebindable primary mapping must match tested native input");input.down("F13");holdStarted=ticks;evidence.put("input_press_client_tick",ticks);});
+        waitFor("hold physical key across two client polls",()->ticks-holdStarted>=2);
+        action("release actual primary F13",()->{input.up("F13");evidence.put("input_release_client_tick",ticks);});
+        phase("gaster-charging",RangedBlasterFrame.Phase.CHARGING);
+        phase("gaster-firing",RangedBlasterFrame.Phase.FIRING);
+        server("finish paid source under original native lifetime",p->{if(FamilyConstructs.count(p)!=0)return false;
+            require(receipts.size()==1,"One physical gesture must have exactly one actual original native root receipt");subscription.close();evidence.put("receipts",List.copyOf(receipts));return true;});
+        action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("actual integrated server stopped",()->mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
+        action("reopen same original copied world",()->mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Normal reopen failed"))));
+        waitFor("new actual client body receives new READY nonce",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&!state().session().equals(firstNonce)&&preferences()!=null);
+        server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
+            require(reopened.quantity()==1&&reopened.revision()==after.revision()&&reopened.body()!=after.body()&&reopened.owner().equals(owner)
+                    &&reopened.level()==after.level()&&reopened.job()==after.job()&&reopened.points()==after.points()&&reopened.learned().equals(after.learned()),"New original native body must retain settings and progression custody");evidence.put("reopened",reopened);return true;});
+        action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();});
+        waitFor("reopened production settings visible",()->mc.screen instanceof RangedSettingsScreen);capture("settings-reopened");
+        action("finish actual Sans client proof",()->{report("passed",null);finished=true;input.close();mc.stop();});
+    }
+    private void tick(ClientTickEvent.Post event){
+        if(finished||inTick)return;inTick=true;
+        try{
+            ticks++;require(System.nanoTime()-started<300_000_000_000L,"Sans client exceeded original five-minute fixture bound");
+            if(current==null){current=steps.poll();if(current==null)return;stepStarted=System.nanoTime();report("running",null);}
+            require(System.nanoTime()-stepStarted<90_000_000_000L,"Sans client step exceeded ninety seconds: "+current.name());
+            if(current.action().getAsBoolean()){checks.add(current.name());current=null;}
+        }catch(Throwable failure){fail(failure);}finally{inTick=false;}
+    }
+    private void render(RenderFrameEvent.Post event){
+        if(finished)return;frames++;if(capture==null||frames<captureAfter)return;
+        try{
+            var metadata=new LinkedHashMap<String,Object>();
+            if(capturePhase!=null){
+                var body=visibleSource();if(body==null)return;var frame=body.frame().orElseThrow();
+                if(frame.nodes().stream().noneMatch(n->n.phase()==capturePhase))return;
+                metadata.put("actual_source_uuid",body.getUUID().toString());metadata.put("actual_visual_owner",body.visualOwner().orElseThrow().toString());
+                metadata.put("actual_phase",capturePhase.name());metadata.put("actual_frame",frame);metadata.put("camera","THIRD_PERSON_BACK");
+            }else screen();
+            String name=capture;var file=output.resolve(name+".png");require(!Files.exists(file),"Preserve earlier rendered evidence");
+            try(var bitmap=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+                require(bitmap.getWidth()==1280&&bitmap.getHeight()==720,"Original native framebuffer size changed");bitmap.writeToFile(file);
+                metadata.put("width",bitmap.getWidth());metadata.put("height",bitmap.getHeight());
+            }
+            metadata.put("file",file.getFileName().toString());metadata.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
+            metadata.put("source",source);metadata.put("client_tick",ticks);metadata.put("render_frame",frames);captures.put(name,metadata);capture=null;capturePhase=null;report("running",null);
+        }catch(Throwable failure){fail(failure);}
+    }
+    private void report(String status,Throwable failure){
+        try{
+            var result=new LinkedHashMap<String,Object>(evidence);result.put("status",status);result.put("checks",List.copyOf(checks));result.put("captures",captures);
+            result.put("client_ticks",ticks);result.put("render_frames",frames);result.put("current_step",current==null?"":current.name());
+            if(failure!=null)result.put("failure",failure.toString());Files.writeString(output.resolve("result.json"),JSON.toJson(result)+"\n");
+        }catch(Exception error){throw new IllegalStateException("Cannot preserve original Sans rendered evidence",error);}
+    }
+    private void fail(Throwable failure){
+        if(finished)return;try{report("failed",failure);}finally{finished=true;try{if(input!=null)input.close();}finally{mc.stop();}}
+    }
+}

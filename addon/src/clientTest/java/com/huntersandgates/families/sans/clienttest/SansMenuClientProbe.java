@@ -3,6 +3,8 @@ package com.huntersandgates.families.sans.clienttest;
 import com.huntersandgates.families.sans.SansMenuNetwork;
 import com.huntersandgates.families.sans.SansQualification;
 import com.huntersandgates.families.sans.client.SansControlScreen;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import com.huntersandgates.test.client.extensions.FamilyClientProbe.Host;
 import java.util.*;
@@ -56,7 +58,11 @@ final class SansMenuClientProbe {
     private SansMenuClientProbe() {}
     static void plan(Host host){
         CompoundTag[] progression={null};
-        host.serverAction("retain actual qualification before opening Sans controls",p->progression[0]=p.getData(PowerProfiles.PROGRESSION).copy());
+        host.serverAction("retain actual qualification before opening Sans controls",p->{
+            host.check(PowerCombat.eligible(p,PowerFamily.SANS)&&p.connection!=null&&p.connection.hasChannel(SansMenuNetwork.State.TYPE.id()),
+                    "The original gallery's native Sans owner and compatible client precede menu capture");
+            progression[0]=p.getData(PowerProfiles.PROGRESSION).copy();
+        });
         host.action("open production Sans controls with the owner command",()->Minecraft.getInstance().player.connection.sendCommand("huntersans menu"));
         host.await("actual owner menu packet opens its production screen",()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT
                 &&screen().observedState().owner().equals(Minecraft.getInstance().player.getUUID()));

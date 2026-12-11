@@ -43,6 +43,7 @@ import net.solocraft.init.SololevelingModBlocks;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class Alpha1TransportPolicyGameTests {
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     private Alpha1TransportPolicyGameTests() {}
 
     @GameTest(template="formation_arena",batch="alpha1_transport_policy",timeoutTicks=500)
@@ -78,18 +79,22 @@ public final class Alpha1TransportPolicyGameTests {
             long gold=fixture.nativeFixture.state.totalGold(); UUID owner=person.id(); Vec3 start=body.position();
             fixture.cage(true);
             int[] ticks={0},phase={0}; UUID[] second={null}; long[] distantStart={-1};
+            Runnable observe=()->observeWalking(fixture,person,body,transport,first,second[0],
+                    distantStart[0],ticks[0],phase[0]);
             helper.onEachTick(()->{
                 try {
                     ticks[0]++;
                     TransportService.advance(fixture.serverPlayer().server,fixture.nativeFixture.data,
                             CityLifeService.cycle(fixture.serverPlayer().server),32);
+                    // At most nine passive snapshots within the original deadline, including transitions.
+                    if(ticks[0]<=500&&(ticks[0]==1||ticks[0]%100==0))observe.run();
                     if(phase[0]==0){
                         check(helper,!CityLifeService.mayAdvanceOffscreen(fixture.serverPlayer().server,first),
                                 "A real nearby observer keeps this original civilian under physical custody");
                         check(helper,!transport.trip(first).terminal()&&body.getUUID().equals(owner)
                                         &&fixture.level().getEntity(owner)==body&&!body.isPassenger(),
                                 "Elapsed scheduling cannot finish an observed walker blocked at its source");
-                        if(ticks[0]>=60){fixture.cage(false);phase[0]=1;}
+                        if(ticks[0]>=60){fixture.cage(false);phase[0]=1;observe.run();}
                     }else if(phase[0]==1){
                         if(transport.trip(first).status()!=TransportState.Status.ARRIVED)return;
                         check(helper,body.position().distanceToSqr(start)>64
@@ -110,6 +115,7 @@ public final class Alpha1TransportPolicyGameTests {
                                         &&CityLifeService.mayAdvanceOffscreen(fixture.serverPlayer().server,second[0]),
                                 "The same saved civilian may use the existing distant owner only after its observer leaves");
                         distantStart[0]=TransportService.clock(fixture.serverPlayer().server);phase[0]=2;
+                        observe.run();
                     }else{
                         var trip=transport.trip(second[0]);
                         if(trip.status()!=TransportState.Status.ARRIVED)return;
@@ -118,11 +124,52 @@ public final class Alpha1TransportPolicyGameTests {
                                         &&fixture.level().getEntity(owner)==null&&transport.vehicles().isEmpty()
                                         &&fixture.nativeFixture.state.totalGold()==gold,
                                 "Only elapsed native offscreen scheduling completes the same finite, unobserved WALK ticket");
+                        observe.run();
                         fixture.close();helper.succeed();
                     }
                 }catch(Throwable failure){fixture.close();helper.fail("Alpha walking component: "+failure);}
             });
         }catch(Throwable failure){fixture.close();throw failure;}
+    }
+
+    /** Reads original owners only; these bounded observations never qualify an outcome. */
+    private static void observeWalking(Fixture fixture,CityLifeState.Civilian person,Villager body,
+                                       TransportState transport,UUID first,UUID second,long distantStart,
+                                       int tick,int phase){
+        new NativeFailureObservation("alpha1_walking/phase_"+phase+"/tick_"+tick,LOGGER::info).capture(()->{
+            var facts=new LinkedHashMap<String,Object>();
+            facts.put("phase",switch(phase){case 0->"observed_blocked";case 1->"physical_walk";default->"distant_walk";});
+            facts.put("fixture_tick",tick);
+            facts.put("game_time",fixture.level().getGameTime());
+            facts.put("transport_clock",TransportService.clock(fixture.level().getServer()));
+            facts.put("distant_start_clock",distantStart);
+            facts.put("first_ticket",walkingTicket(transport.trip(first)));
+            facts.put("second_ticket",walkingTicket(second==null?null:transport.trip(second)));
+            facts.put("saved_civilian_trip",String.valueOf(person.trip()));
+            facts.put("saved_civilian_location",person.location());
+            facts.put("association_entrance",fixture.association.entrance().toShortString());
+            facts.put("shop_entrance",fixture.shop.entrance().toShortString());
+            facts.put("body_id",body.getUUID().toString());
+            facts.put("body_present",fixture.level().getEntity(body.getUUID())==body);
+            facts.put("body_position",body.position().toString());
+            facts.put("body_delta",body.getDeltaMovement().toString());
+            facts.put("body_alive",body.isAlive());
+            facts.put("body_removed",body.isRemoved());
+            facts.put("body_tick_count",body.tickCount);
+            facts.put("body_on_ground",body.onGround());
+            facts.put("navigation_done",body.getNavigation().isDone());
+            var path=body.getNavigation().getPath();
+            facts.put("navigation_path",path==null?"none":Map.of("target",path.getTarget().toShortString(),
+                    "nodes",path.getNodeCount(),"next",path.getNextNodeIndex(),"reaches",path.canReach(),"done",path.isDone()));
+            return facts;
+        });
+    }
+
+    private static Map<String,?> walkingTicket(TransportState.Trip ticket){
+        return ticket==null?Map.of("present",false):Map.of("id",ticket.id().toString(),
+                "actor",ticket.actor().id().toString(),"status",ticket.status().name(),
+                "departure_clock",ticket.departureCycle(),"last_clock",ticket.lastCycle(),
+                "elapsed",ticket.elapsed(),"completed_clock",ticket.completedCycle());
     }
 
     @GameTest(template="formation_arena",batch="alpha1_transport_policy",timeoutTicks=100)

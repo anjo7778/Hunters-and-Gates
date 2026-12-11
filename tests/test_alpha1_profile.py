@@ -28,7 +28,7 @@ class AwakeningDefinitionTests(unittest.TestCase):
         before = {p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ("manifest.json", "pack.lock.json")}
         manifest, lock, configs = alpha.definition(ROOT)
         self.assertEqual(lock["first_party"], [])
-        self.assertEqual(manifest["version"], "0.7.0-alpha.1")
+        self.assertEqual(manifest["version"], "0.7.1-alpha.1")
         self.assertIn(b'profile = "alpha1-awakening-v1"', configs["overrides/config/huntersgates-release.toml"])
         self.assertIn(b'enableCosts = false', configs["overrides/config/waystones-common.toml"])
         with tempfile.TemporaryDirectory() as directory:

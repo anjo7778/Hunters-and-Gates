@@ -14,6 +14,11 @@ public final class SansPlayableClientProbe implements FamilyClientProbe {
     public String familyId(){return "sans";}
     public boolean supports(PowerCatalog.Ability ability){return IDS.contains(ability.id());}
     public void beforeCast(Host host,PowerCatalog.Ability ability){
+        if(ability.id().equals("sans_gaster_constellation")){
+            // Reuse the host's actual native owner while its qualification
+            // scope is live, before it is released for the remote caster.
+            SansMenuClientProbe.plan(host);
+        }
         if(ability.id().equals("sans_phantom_step"))host.serverAction("prepare actual native Phantom action",player->{
             var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(player);
             if(patch!=null){patch.toEpicFightMode(false);patch.setStamina(patch.getMaxStamina());}
@@ -57,7 +62,6 @@ public final class SansPlayableClientProbe implements FamilyClientProbe {
         if(ability.id().equals("sans_gaster_constellation")){
             host.awaitCapture("family_"+ability.id());
             SansRemoteCueClientProbe.plan(host);
-            SansMenuClientProbe.plan(host);
         }
     }
 }

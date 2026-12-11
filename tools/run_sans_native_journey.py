@@ -171,7 +171,9 @@ def verify_native_job_results(output,host):
         require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign native job process/world')
         require(row['development']=='beginner' and row['controlled_mastery_fixture'] is False and row['qualification_scenario']=='native-job','Native Job Change cannot use seeded earned mastery or replace another journey')
         require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Original native job player/log bytes changed')
-        if stage=='seed':continue
+        if stage=='seed':
+            require(row.get('native_job_seed_original_level_owner') is True and row['native_job_seed_original_point_investment']==113 and row['native_job_seed_real_stat_budget']=={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},'Controlled level40 fixture must use original native automatic growth and debit its real available stat points')
+            continue
         require(row['initial_ready_tick']>0 and row.get('native_job_weaponless') is True and 0<len(row['native_job_observations'])<=256,'Actual original custody, empty native hand and bounded native quest observation required')
         require(re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Original native job migration archive changed')
         historical=row['archive_sha256']

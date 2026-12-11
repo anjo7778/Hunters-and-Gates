@@ -187,6 +187,7 @@ public final class NativeSansRangedJourneyServer {
                     target->target instanceof net.minecraft.world.entity.Mob&&nativeEnemies.contains(target.getUUID()),fact->{paidHits++;paidDamage+=fact.actualHealthAndAbsorptionLost();}).orElseThrow();
             if(ticks%20==0&&trace.size()<256){var row=new LinkedHashMap<String,Object>();row.put("tick",s.server.getTickCount());row.put("world",p.level().dimension().location().toString());row.put("player_ticks",p.tickCount);
                 row.put("position",p.position());row.put("hp",p.getHealth());row.put("mp",HunterMana.current(p));row.put("points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));row.put("required",net.solocraft.util.JobChangeQuestManager.requiredPoints(p));
+                row.put("maximum_hp",p.getMaxHealth());row.put("native_vitality",state(p).Vitality);row.put("native_agility",state(p).Speed);row.put("native_perception",state(p).perception);row.put("native_durability",state(p).Durability);
                 row.put("selection",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));row.put("paid_hits",paidHits);row.put("paid_damage",paidDamage);row.put("trial",RangedJobTrial.observe(p).orElse(null));
                 row.put("on_ground",p.onGround());row.put("no_gravity",p.isNoGravity());row.put("invulnerable",p.isInvulnerable());row.put("no_physics",p.noPhysics);row.put("mining",breaking==null?"":breaking.toShortString());
                 row.put("native_targets",p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->nativeEnemies.contains(m.getUUID())).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(8)
@@ -560,6 +561,7 @@ public final class NativeSansRangedJourneyServer {
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));
             report.put("development",development);report.put("controlled_mastery_fixture",advanced);
             report.put("scope","Controlled native Sans migration, original saved custody and paid source proof. Advanced variant seeds explicit level50/advanced mastery only in its fresh seed process; NOT earned mastery, Job Change, Authority, trials, rendered or full redesign acceptance.");
+            if(jobRequested)report.put("scope","Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.");
             check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
             prepareArena(server.overworld());report.put("native_source_arena_real_enclosure",true);report.put("native_source_arena_feet_y",ARENA_FEET);
             server.overworld().getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
@@ -576,7 +578,7 @@ public final class NativeSansRangedJourneyServer {
                 var before=java.util.Arrays.stream(learned.split("[.,]" )).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
                 var after=new java.util.HashSet<>(HunterSkills.learned(p));
                 check(after.containsAll(before),"Ordinary learning must preserve every original native learned skill");
-                check(after.stream().allMatch(n->List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)),"Normal learning adds only the five consolidated baseline roots, never retired aliases/Authority");
+                check(after.stream().allMatch(n->jobRequested&&before.contains(n)||List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)),"Normal learning preserves original native skills and adds only consolidated Sans baseline roots, never retired aliases/Authority");
             }
         }
         void tick()throws Exception{
@@ -586,6 +588,25 @@ public final class NativeSansRangedJourneyServer {
                 if(stage.equals("seed")){
                     check(!Files.exists(file),"Never seed an existing actor");check(HunterClassRegistry.assign(p,HunterClassRegistry.FIGHTER),"Controlled native class fixture");PowerProfiles.assignForTest(p,PowerFamily.SANS);
                     var s=state(p);s.Player=true;s.Level=jobRequested?40:advanced?50:10;s.prevLevel=s.Level;s.Intelligence=100;s.Mana=jobRequested?10000:advanced?10000:1000;s.MP=jobRequested?8000:advanced?5000:800;s.SkillPoints=7;s.JOB=0;s.HunterRank=0;
+                    if(jobRequested){
+                        // Controlled starting level remains explicit, but its
+                        // real automatic stats/point budget must come from the
+                        // original native level owner, not level40 with zero
+                        // vitality/agility/perception/durability. No earned XP
+                        // history, mastery, quest point or job is claimed here.
+                        check(s.Strength==0&&s.Speed==0&&s.perception==0&&s.Vitality==0&&s.Durability==0,"Original fresh native class baseline required");
+                        s.Level=0;s.prevLevel=0;s.Intelligence=0;s.SkillPoints=0;
+                        s.Xp=com.huntersandgates.progression.UncappedProgressionRules.requiredBetween(0,40).doubleValue()+.125;
+                        net.solocraft.procedures.LevelUpProcedure.execute(p.level(),p.getX(),p.getY(),p.getZ(),p);
+                        check(s.Level==40&&s.Xp==.125&&s.SkillPoints==120&&s.Strength==40&&s.Speed==40&&s.perception==40&&s.Vitality==40&&s.Intelligence==40&&s.Durability==40,
+                                "Original native owner must commit exactly40 automatic points per channel and120 spendable points");
+                        net.solocraft.util.StatInvestmentHelper.invest(p,net.solocraft.util.StatInvestmentHelper.Stat.INTELLIGENCE,60);
+                        net.solocraft.util.StatInvestmentHelper.invest(p,net.solocraft.util.StatInvestmentHelper.Stat.VITALITY,53);
+                        check(s.Intelligence==100&&s.Vitality==93&&s.SkillPoints==7&&s.Strength==40&&s.Speed==40&&s.perception==40&&s.Durability==40,
+                                "Original native investment must debit only113 real available points; no stat/point mint");
+                        report.put("native_job_seed_original_level_owner",true);report.put("native_job_seed_original_point_investment",113);
+                        report.put("native_job_seed_real_stat_budget",Map.of("level",s.Level,"strength",s.Strength,"agility",s.Speed,"perception",s.perception,"vitality",s.Vitality,"intelligence",s.Intelligence,"durability",s.Durability,"unspent_points",s.SkillPoints));
+                    }
                     if(!learningRequested&&!jobRequested){
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get("gaster_blaster").name());
                     HunterSkills.learn(p,PowerCatalog.get().abilities().get("bone_barrage").name());

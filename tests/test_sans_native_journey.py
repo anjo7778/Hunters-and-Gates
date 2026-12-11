@@ -234,7 +234,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         ids=iter(str(__import__('uuid').UUID(int=n)) for n in range(100,110));enemies={name:[next(ids) for _ in range(count)] for name,count in [('GASTER',2),('BONES',2),('GRAVITY',1),('EVASION',1),('COMBINED',3),('GUARDIAN',1)]}
         for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
             log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-native-job-'+stage).encode());process['log_sha256']=gate.digest(log)
-            row.update(qualification_scenario='native-job',native_job_weaponless=True,native_job_completed_certificate_rejected_during_custody_retirement=True,native_job_actual_claim_after_fresh_custody=True,native_job_observations=[{'points':0}],native_job_original_entry=True,native_job_original_quest_defeated=True,
+            row.update(native_job_seed_original_level_owner=True,native_job_seed_original_point_investment=113,native_job_seed_real_stat_budget={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},qualification_scenario='native-job',native_job_weaponless=True,native_job_completed_certificate_rejected_during_custody_retirement=True,native_job_actual_claim_after_fresh_custody=True,native_job_observations=[{'points':0}],native_job_original_entry=True,native_job_original_quest_defeated=True,
                        native_job_original_return_portal=True,native_job_no_premature_claim=True,native_job_original_quest_points=30,native_job_original_required_points=30,
                        native_job_actual_paid_hits=20,native_job_actual_paid_damage=1000,native_job_original_eligibility_reopened=True,native_job_six_real_chambers=True,
                        native_job_original_selection_and_finish=True,native_job_no_authority_grant=True,native_job_actual_identity='huntersgates:soul_warden',native_job_actual_job=2,
@@ -258,5 +258,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_job_path_must_be_weaponless_without_deleting_owned_items(self):self.rows['adopted']['native_job_weaponless']=False;self.rejected()
     def test_real_certificate_cannot_bypass_retired_original_actor_custody(self):self.rows['reopened']['native_job_completed_certificate_rejected_during_custody_retirement']=False;self.rejected()
     def test_claim_requires_new_actual_native_custody_after_retirement(self):self.rows['reopened']['native_job_actual_claim_after_fresh_custody']=False;self.rejected()
+    def test_level_field_without_original_automatic_stats_is_not_a_valid_profile(self):self.rows['seed']['native_job_seed_original_level_owner']=False;self.rejected()
+    def test_stat_fixture_cannot_mint_available_points(self):self.rows['seed']['native_job_seed_real_stat_budget']['unspent_points']=120;self.rejected()
 
 if __name__=='__main__':unittest.main()

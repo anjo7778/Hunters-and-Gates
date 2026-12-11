@@ -28,6 +28,7 @@ import net.neoforged.fml.ModList;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.*;
 import net.solocraft.network.SololevelingModVariables;
+import org.lwjgl.glfw.GLFW;
 
 /** Dedicated actual-client fixture on a byte-verified copy of this source's
  * ordinary native Sans world. No generic smoke/NPC/retired-kit probes, fake
@@ -44,6 +45,8 @@ public final class SansRangedClientProof {
     private final List<String> checks=new ArrayList<>();
     private final long started=System.nanoTime();
     private final Queue<Map<String,Object>> receipts=new ConcurrentLinkedQueue<>();
+    private final List<Map<String,Object>> physicalPolls=new ArrayList<>();
+    private long sequenceBeforePhysicalInput;
     private SansNativeClientInput input;
     private Step current;
     private long stepStarted;
@@ -128,6 +131,26 @@ public final class SansRangedClientProof {
                 "actual_button","LATER","client_tick",ticks,"native_gui_x",x,"native_gui_y",y));
         confirmedScreens.add(mc.screen);input.close();input.click(x,y);return true;
     }
+    /** Actual GLFW/production-owner reads only; never presses a binding,
+     * fabricates intent, changes focus flags or bypasses native input gates. */
+    private Map<String,Object> physicalInputObservation(){
+        try{
+            var row=new LinkedHashMap<String,Object>();long window=mc.getWindow().getWindow();
+            row.put("client_tick",ticks);row.put("window_active",mc.isWindowActive());
+            row.put("native_screen",mc.screen==null?"none":mc.screen.getClass().getName());
+            row.put("native_overlay",mc.getOverlay()==null?"none":mc.getOverlay().getClass().getName());
+            row.put("glfw_scancode",GLFW.glfwGetKeyScancode(GLFW.GLFW_KEY_F13));
+            row.put("glfw_down",GLFW.glfwGetKey(window,GLFW.GLFW_KEY_F13)==GLFW.GLFW_PRESS);
+            row.put("mapping_down",MonarchKeyBindings.mapping(MonarchInputArbiter.Action.PRIMARY_CAST).isDown());
+            var current=MonarchInputClient.class.getDeclaredMethod("current");current.setAccessible(true);row.put("production_current",current.invoke(null));
+            var sequence=MonarchInputClient.class.getDeclaredField("sequence");sequence.setAccessible(true);row.put("production_sequence",sequence.getLong(null));
+            var field=MonarchInputClient.class.getDeclaredField("arbiter");field.setAccessible(true);var arbiter=field.get(null);
+            var active=MonarchInputArbiter.class.getDeclaredField("active");active.setAccessible(true);
+            row.put("primary_active",((Map<?,?>)active.get(arbiter)).containsKey(MonarchInputArbiter.Action.PRIMARY_CAST));
+            var suppressed=MonarchInputArbiter.class.getDeclaredField("suppressed");suppressed.setAccessible(true);
+            row.put("primary_suppressed",((Set<?>)suppressed.get(arbiter)).contains(MonarchInputArbiter.Action.PRIMARY_CAST));return row;
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Original physical input owner API changed",failure);}
+    }
     private boolean worldConfirmation(){
         if(!opening||mc.screen==null||input==null||confirmedScreens.contains(mc.screen))return false;
         String key=null;
@@ -209,9 +232,18 @@ public final class SansRangedClientProof {
                 receipts.add(Map.of("event",r.eventId().toString(),"source_ability",r.abilityId(),"actor",r.actorId().toString(),"paid",r.paidAmount(),"bank_before",before.mana(),"bank_after",bank,"native_tick",r.tick()));
             }).orElseThrow();return true;
         });
+        action("focus actual native gameplay",()->input.focus());delay("allow original native focus event",3);
+        waitFor("production focused input is ready",()->{var observed=physicalInputObservation();return Boolean.TRUE.equals(observed.get("window_active"))&&Boolean.TRUE.equals(observed.get("production_current"))&&!Boolean.TRUE.equals(observed.get("primary_suppressed"));});
         action("press actual default primary F13",()->{require(mc.screen==null&&mc.getOverlay()==null,"Original gameplay must be unobstructed before physical casting; no menu guard bypass");
             require(MonarchKeyBindings.mapping(MonarchInputArbiter.Action.PRIMARY_CAST).saveString().equals("key.keyboard.f13"),"Original rebindable primary mapping must match tested native input");
+            var before=physicalInputObservation();sequenceBeforePhysicalInput=((Number)before.get("production_sequence")).longValue();evidence.put("before_physical_input",before);
             watchGasterFrames=true;input.down("F13");holdStarted=ticks;evidence.put("input_press_client_tick",ticks);evidence.put("input_press_native_screen","none");});
+        waitFor("actual GLFW key and original primary intent",()->{
+            var observed=physicalInputObservation();if(physicalPolls.size()<8)physicalPolls.add(observed);evidence.put("physical_primary_polls",physicalPolls);
+            boolean accepted=Boolean.TRUE.equals(observed.get("glfw_down"))&&Boolean.TRUE.equals(observed.get("primary_active"))
+                    &&((Number)observed.get("production_sequence")).longValue()>sequenceBeforePhysicalInput;
+            if(accepted){evidence.put("actual_glfw_primary_press_observed",true);evidence.put("actual_native_primary_intent_observed",true);}return accepted;
+        });
         waitFor("hold physical key across two client polls",()->ticks-holdStarted>=2);
         action("release actual primary F13",()->{input.up("F13");evidence.put("input_release_client_tick",ticks);});
         phase("gaster-charging",RangedBlasterFrame.Phase.CHARGING);
@@ -307,6 +339,7 @@ public final class SansRangedClientProof {
                     .map(b->Map.of("label",b.getMessage().getString(),"active",b.active,"visible",b.visible,"x",b.getX(),"y",b.getY())).toList());
             state.put("actual_client_owner",mc.player==null?"none":mc.player.getUUID().toString());state.put("actual_integrated_server_present",mc.getSingleplayerServer()!=null);
             evidence.put("failure_native_ui",state);
+            try{evidence.put("failure_physical_input",physicalInputObservation());}catch(RuntimeException diagnostic){evidence.put("failure_physical_input_error",diagnostic.toString());}
             evidence.put("receipts_at_failure",List.copyOf(receipts));
             try(var bitmap=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
                 var file=output.resolve("failure-native-frame.png");if(!Files.exists(file)){bitmap.writeToFile(file);evidence.put("failure_frame_sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));}

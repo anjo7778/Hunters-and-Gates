@@ -97,7 +97,7 @@ jobs:
           name: sans-ranged-journey-${{ github.sha }}
           path: addon/build
       - name: Install real isolated display and native input
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool libgl1-mesa-dri libglx-mesa0 libopenal1
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool x11-xserver-utils libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare pinned native client dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Render only the verified same-source Sans actor

@@ -57,6 +57,10 @@ final class RangedNativeProbe {
         return (java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation>)call("RangedCombatObservation","captureForAction",
                 new Class<?>[]{LivingEntity.class,double.class,java.util.UUID.class,java.util.function.Predicate.class,int.class},owner,range,focus,boundary,limit);
     }
+    @SuppressWarnings("unchecked")
+    static List<net.minecraft.world.phys.Vec3> evasionDirections(net.minecraft.world.phys.Vec3 incoming){
+        return (List<net.minecraft.world.phys.Vec3>)call("RangedEvasionPlanning","escapeDirections",new Class<?>[]{net.minecraft.world.phys.Vec3.class},incoming);
+    }
     static String boneGeometry(ServerPlayer owner,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program program){
         return ((Enum<?>)call("RangedBonePlanning","geometry",new Class<?>[]{ServerPlayer.class,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program.class},owner,program)).name();
     }

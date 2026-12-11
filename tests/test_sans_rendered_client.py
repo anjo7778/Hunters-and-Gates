@@ -5,6 +5,7 @@ import importlib.util,struct,sys,tempfile,unittest,zlib
 TOOLS=Path(__file__).resolve().parents[1]/'tools'
 sys.path.insert(0,str(TOOLS))
 import run_sans_rendered_client as rendered
+import prepare_sans_x11_keys as xkeys
 
 def chunk(kind,data):return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
 
@@ -37,5 +38,19 @@ class OriginalRenderedPngControls(unittest.TestCase):
     def test_missing_file_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):rendered.png(Path(directory)/'absent.png')
+
+class OriginalXFunctionKeyControls(unittest.TestCase):
+    def table(self):return '\n'.join(f'keycode {code} = {name}' for code,name in xkeys.EXPECTED.items())
+    def test_complete_synthetic_layout_is_only_a_parser_control(self):self.assertEqual(len(xkeys.verify(self.table())),12)
+    def test_missing_original_function_key_is_rejected(self):
+        with self.assertRaises(ValueError):xkeys.verify('\n'.join(self.table().splitlines()[1:]))
+    def test_wrong_key_symbol_is_rejected(self):
+        with self.assertRaises(ValueError):xkeys.verify(self.table().replace('= F13','= XF86Tools'))
+    def test_duplicate_native_keycode_is_rejected(self):
+        with self.assertRaises(ValueError):xkeys.verify(self.table()+'\nkeycode 191 = F13')
+    def test_out_of_range_native_keycode_is_rejected(self):
+        with self.assertRaises(ValueError):xkeys.keymap('keycode 999 = F13')
+    def test_error_output_cannot_be_a_keymap(self):
+        with self.assertRaises(ValueError):xkeys.keymap('xmodmap: unable to open display')
 
 if __name__=='__main__':unittest.main()

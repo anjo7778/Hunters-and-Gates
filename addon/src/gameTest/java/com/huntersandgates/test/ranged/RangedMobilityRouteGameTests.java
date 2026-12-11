@@ -14,6 +14,24 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Prepared native terrain-only cases, not paid movement/evasion acceptance. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class RangedMobilityRouteGameTests {
+    @GameTest(template="formation_arena",timeoutTicks=80)
+    public static void proposedDiagonalStillRequiresTheEntireOriginalLoadedRoute(GameTestHelper h){
+        var body=body(h);
+        try{
+            var origin=body.position();var direction=RangedNativeProbe.evasionDirections(new net.minecraft.world.phys.Vec3(0,0,1)).stream()
+                    .filter(v->v.x>0&&v.z>0).findFirst().orElseThrow();
+            var delta=direction.scale(2.5);var destination=origin.add(delta);
+            var clear=RangedMobilityRoute.prepare(body,destination,RangedMobilityRoute.Mode.GROUND_STEP,3,box->true);
+            h.assertTrue(clear.plan().isPresent()&&clear.plan().orElseThrow().current(),"Actual full diagonal body sweep and supporting floor must be clear");
+            var obstruction=BlockPos.containing(origin.add(delta.scale(.5)));
+            h.getLevel().setBlockAndUpdate(obstruction,Blocks.STONE.defaultBlockState());
+            var blocked=RangedMobilityRoute.prepare(body,destination,RangedMobilityRoute.Mode.GROUND_STEP,3,box->true);
+            h.assertTrue(blocked.plan().isEmpty()&&blocked.denial()==RangedMobilityRoute.Denial.BLOCKED&&body.position().equals(origin),
+                    "A diagonal cannot skip the real intervening stone, move a native body, bypass support or issue free evasion");
+        }finally{body.discard();}
+        h.succeed();
+    }
+
     private static Zombie body(GameTestHelper h){
         for(int x=2;x<=9;x++)for(int z=2;z<=5;z++){
             h.setBlock(new BlockPos(x,2,z),Blocks.STONE);

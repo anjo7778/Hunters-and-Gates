@@ -11,7 +11,7 @@ public final class RangedEvasionPlanning {
     public enum Activation { CURRENT,OBSERVATION,ROUTE,FORECAST }
     public enum Denial { NONE,CONTEXT,NO_PERCEIVED_THREAT,ACTION_LOCK,WORK_BUDGET,NO_JOINT_ROUTE,RESOURCE }
     public record Result(Denial denial,Optional<Prepared> prepared){}
-    private record Candidate(Kind kind,Vec3 destination,int work,List<AABB> envelopes){}
+    private record Candidate(Kind kind,Vec3 destination,int work,List<AABB> envelopes,boolean diagonal){}
     public static final class Prepared {
         private final ServerPlayer owner;private final RangedThreatObservation.Snapshot observed;
         private final RangedMobilityRoute.Plan route;private final RangedManaPlanner.WorkQuote resource;private final Kind kind;
@@ -41,6 +41,16 @@ public final class RangedEvasionPlanning {
         for(var envelope:new LinkedHashSet<>(envelopes))if(!owner.serverLevel().getWorldBorder().isWithinBounds(envelope)||!RangedMobilityRoute.supportedForecast(owner,envelope))return false;
         return true;
     }
+    static List<Vec3> escapeDirections(Vec3 incoming){
+        if(incoming==null||!Double.isFinite(incoming.lengthSqr()))throw new IllegalArgumentException("Observed finite direction required");
+        var flat=new Vec3(incoming.x,0,incoming.z);if(flat.lengthSqr()<1e-8)throw new IllegalArgumentException("Horizontal direction required");
+        var forward=flat.normalize();var side=new Vec3(-forward.z,0,forward.x);
+        // Preserve original cardinal priority, then admit the four missing
+        // diagonal proposals. All still need the SAME full joint forecasts,
+        // one of at most six original world routes, and native paid admission.
+        return List.of(side,side.scale(-1),forward,forward.scale(-1),side.add(forward).normalize(),
+                side.scale(-1).add(forward).normalize(),side.subtract(forward).normalize(),side.scale(-1).subtract(forward).normalize());
+    }
     public static Result prepare(ServerPlayer owner,RangedPreferences preferences,RangedCombatRuntime runtime,RangedDevelopmentLimits development,
             RangedThreatObservation.Snapshot observed,int emergency){
         if(owner==null||preferences==null||runtime==null||development==null||!runtime.live()||observed==null||!observed.current(owner))return deny(Denial.CONTEXT);
@@ -49,17 +59,18 @@ public final class RangedEvasionPlanning {
         if(!runtime.evasionAvailable())return deny(Denial.ACTION_LOCK);
         if(observed.nativeVelocity().horizontalDistanceSqr()>64||observed.observedTranslation().horizontalDistanceSqr()>64)return deny(Denial.NO_JOINT_ROUTE);
         var threats=observed.trajectories();int segments=threats.stream().mapToInt(t->t.segments().size()).sum();
-        if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(8),32+3*segments))return deny(Denial.WORK_BUDGET);
+        if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(8),32+6*segments))return deny(Denial.WORK_BUDGET);
         int horizon=threats.stream().flatMap(t->t.segments().stream()).mapToInt(RangedThreatTrajectory.Segment::afterTicks).max().orElse(1);
         var first=threats.stream().flatMap(t->t.segments().stream()).filter(s->s.intersects(owner.getBoundingBox())).min(Comparator.comparingInt(RangedThreatTrajectory.Segment::afterTicks)).orElseThrow();
         var incoming=first.to().subtract(first.from()).multiply(1,0,1);
         if(incoming.lengthSqr()<1e-8)incoming=owner.getLookAngle().multiply(1,0,1);
         if(incoming.lengthSqr()<1e-8)incoming=new Vec3(0,0,1);incoming=incoming.normalize();
-        var side=new Vec3(-incoming.z,0,incoming.x);var directions=List.of(side,side.scale(-1),incoming,incoming.scale(-1));
+        var directions=escapeDirections(incoming);
         var candidates=new ArrayList<Candidate>();var body=owner.getBoundingBox();double maximum=Math.min(8,development.quickShortcutRange);
         for(double distance:new double[]{1.25,2.5,maximum}){
             if(distance>maximum)continue;
-            for(var direction:directions)for(var kind:Kind.values()){
+            for(int directionIndex=0;directionIndex<directions.size();directionIndex++)for(var kind:Kind.values()){
+                var direction=directions.get(directionIndex);
                 var delta=direction.scale(distance);
                 // Respect current voluntary horizontal input. Defense may
                 // sidestep it, but must not reverse its actual direction.
@@ -68,10 +79,13 @@ public final class RangedEvasionPlanning {
                 if(voluntary.lengthSqr()>.01&&voluntary.normalize().dot(delta.normalize())<-.1)continue;
                 var destination=owner.position().add(delta);
                 var envelopes=RangedEvasionEnvelope.forecast(body,delta,observed.nativeVelocity(),observed.observedTranslation(),horizon,kind==Kind.STEP);
-                if(RangedThreatTrajectory.avoidsAll(threats,envelopes))candidates.add(new Candidate(kind,destination,Math.max(1,(int)Math.ceil(distance/1.25))*(kind==Kind.SHORTCUT?2:1),List.copyOf(envelopes)));
+                if(RangedThreatTrajectory.avoidsAll(threats,envelopes))candidates.add(new Candidate(kind,destination,Math.max(1,(int)Math.ceil(distance/1.25))*(kind==Kind.SHORTCUT?2:1),List.copyOf(envelopes),directionIndex>=4));
             }
         }
-        candidates.sort(Comparator.comparingInt(Candidate::work).thenComparing(Candidate::kind).thenComparingDouble(c->c.destination().distanceToSqr(owner.position())));
+        // New alternatives cannot crowd an existing cardinal route out of
+        // the unchanged six expensive world checks. Preserve original order
+        // first, then consider diagonals where that bounded search permits.
+        candidates.sort(Comparator.comparing(Candidate::diagonal).thenComparingInt(Candidate::work).thenComparing(Candidate::kind).thenComparingDouble(c->c.destination().distanceToSqr(owner.position())));
         boolean clear=false;int checked=0;
         // Analytic joint filtering precedes costly world queries. No native
         // guard is raised to search an unbounded crowd or dozens of routes.

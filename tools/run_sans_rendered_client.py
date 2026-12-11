@@ -1,6 +1,6 @@
 """Dedicated CI Sans client; preserves native input and every failed output."""
 from pathlib import Path
-import argparse,hashlib,json,os,re,shutil,signal,struct,subprocess,time,zlib
+import argparse,hashlib,json,os,re,shutil,signal,struct,subprocess,sys,time,zlib
 import prepare_sans_rendered_client as prepare
 import run_sans_native_journey as native
 
@@ -37,6 +37,11 @@ def verify(directory,source,marker):
     require(result['first_nonce']!=result['reopened_nonce'],'Actual READY nonce must change after normal disconnect/reopen')
     require(result['input_release_client_tick']-result['input_press_client_tick']>=2,'Physical key must span actual client polls')
     require(result.get('input_press_native_screen')=='none','Actual native gameplay must be unobstructed before physical casting; menus cannot be bypassed')
+    require(result.get('actual_glfw_primary_press_observed') is True and result.get('actual_native_primary_intent_observed') is True,'Real GLFW polling and original production arbiter must observe the physical primary key')
+    layout=native.read_json(directory/'x11-function-key-layout.json')
+    require(layout['source']==source and layout['status']=='configured_only','Original disposable native X layout receipt required')
+    import prepare_sans_x11_keys as xkeys
+    require(layout['verified']==xkeys.verify(layout['after']),'Original native F13-F24 mapping must verify from the retained actual X server table')
     before,after,saved,reopened=(result[key] for key in ('before_settings','after_settings','after_paid_visual_native_save_baseline','reopened'))
     require(before['owner']==after['owner']==saved['owner']==reopened['owner']==marker['owner'] and before['body']==after['body']==saved['body']!=reopened['body'],'Actual original native owner/body epochs required')
     require(after['revision']==before['revision']+1==saved['revision']==reopened['revision'] and after['quantity']==saved['quantity']==reopened['quantity']==1,'Saved real quantity/revision must survive native reopen')
@@ -74,7 +79,7 @@ def main():
         native.reserve(build)
         available=next(int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
         require(available>=5*1024**3,'Five GiB available memory required before the isolated Gradle/client launch')
-        for tool in ('Xvfb','xvfb-run','xdotool'):require(shutil.which(tool),'Required real-client input/display tool missing: '+tool)
+        for tool in ('Xvfb','xvfb-run','xdotool','xmodmap'):require(shutil.which(tool),'Required real-client input/display tool missing: '+tool)
         directory=build/'sans-ranged-client-ci';marker=prepare.prepare(args.source,directory);native.reserve(build)
     except BaseException as failure:
         native.write(preflight,{'source':args.source,'status':'failed','failure':str(failure),'scope':'Stopped before client launch; not rendered acceptance.'});raise
@@ -83,7 +88,7 @@ def main():
     original=build/'sans-ranged-journey/native-world';before=native.tree_hashes(original)
     receipt={'source':args.source,'status':'running','input':marker,'original_native_world_files':len(before)}
     native.write(directory/'launch-result.json',receipt)
-    command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24','./gradlew','--no-daemon','--max-workers=2',
+    command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--','./gradlew','--no-daemon','--max-workers=2',
              '-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',
              '-PsansRangedClientOwner='+marker['owner'],':runSansRangedClient']
     env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE='1',ALSOFT_DRIVERS='null')

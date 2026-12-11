@@ -52,6 +52,11 @@ final class RangedNativeProbe {
                 (Boolean)field(actual,"complete"),(Integer)field(actual,"rootInspected"),(Integer)field(actual,"partsInspected"));
     }
     static int workUse(LivingEntity owner){return (Integer)call("RangedWorldWorkBudget","observedOwnerUse",new Class<?>[]{LivingEntity.class},owner);}
+    static boolean forecastBatch(LivingEntity owner,List<AABB> boxes){return (Boolean)call("RangedMobilityRoute","supportedForecasts",new Class<?>[]{LivingEntity.class,List.class},owner,boxes);}
+    @SuppressWarnings("unchecked")
+    static List<AABB> evasionForecast(AABB body,net.minecraft.world.phys.Vec3 delta,net.minecraft.world.phys.Vec3 velocity,net.minecraft.world.phys.Vec3 translation,int ticks,boolean physical){
+        return (List<AABB>)call("RangedEvasionEnvelope","forecast",new Class<?>[]{AABB.class,net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,int.class,boolean.class},body,delta,velocity,translation,ticks,physical);
+    }
     @SuppressWarnings("unchecked")
     static java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation> actionObservation(LivingEntity owner,double range,java.util.UUID focus,java.util.function.Predicate<LivingEntity> boundary,int limit){
         return (java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation>)call("RangedCombatObservation","captureForAction",

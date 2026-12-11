@@ -2,6 +2,8 @@ package com.huntersandgates.families.sans.ranged;
 
 import com.huntersandgates.power.PowerCombat;
 import java.util.Optional;
+import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.UUID;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
@@ -134,9 +136,30 @@ public final class RangedMobilityRoute {
     /** Bounded conservative grounded drift envelope. Uses the same original
      * loaded collision, hazard and work guards; never enlarges their limits. */
     public static boolean supportedForecast(LivingEntity owner,AABB envelope){
+        return forecastSpace(owner,envelope)&&forecastFloor(owner,envelope);
+    }
+    /** Fresh within THIS validation boundary only. Collision/hazard coverage
+     * is monotonic under containment; floor sampling is NOT. Keep every
+     * original floor check, including different heights and partial shapes. */
+    static boolean supportedForecasts(LivingEntity owner,List<AABB> envelopes){
+        if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||envelopes==null||envelopes.isEmpty()||envelopes.size()>8)return false;
+        final List<AABB> cover;
+        try{cover=RangedEvasionEnvelope.collisionCover(envelopes);}catch(IllegalArgumentException invalid){return false;}
+        if(cover.isEmpty())return false;
+        var unique=new LinkedHashSet<>(envelopes);
+        if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(8),8+unique.size()*unique.size()))return false;
+        for(var box:cover)if(!forecastSpace(owner,box))return false;
+        for(var box:unique)if(!forecastFloor(owner,box))return false;
+        return true;
+    }
+    private static boolean forecastSpace(LivingEntity owner,AABB envelope){
         if(RangedLoadedSpace.inspect(owner,envelope)!=RangedLoadedSpace.Result.CLEAR)return false;
         var terrain=PowerCombat.loadedTerrainView((ServerLevel)owner.level());
-        if(hazards(owner,terrain,envelope.expandTowards(0,-.05,0))!=Denial.NONE)return false;
+        return hazards(owner,terrain,envelope.expandTowards(0,-.05,0))==Denial.NONE;
+    }
+    private static boolean forecastFloor(LivingEntity owner,AABB envelope){
+        var terrain=PowerCombat.loadedTerrainView((ServerLevel)owner.level());
         // A full native collision cube proves support across its complete
         // floor cell. Charge/read each original cell once per revalidation,
         // instead of querying the same stone block at many sample points.

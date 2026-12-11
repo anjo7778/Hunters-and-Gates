@@ -88,7 +88,7 @@ def main():
     original=build/'sans-ranged-journey/native-world';before=native.tree_hashes(original)
     receipt={'source':args.source,'status':'running','input':marker,'original_native_world_files':len(before)}
     native.write(directory/'launch-result.json',receipt)
-    command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--','./gradlew','--no-daemon','--max-workers=2',
+    command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24 -noreset',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--','./gradlew','--no-daemon','--max-workers=2',
              '-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',
              '-PsansRangedClientOwner='+marker['owner'],':runSansRangedClient']
     env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE='1',ALSOFT_DRIVERS='null')

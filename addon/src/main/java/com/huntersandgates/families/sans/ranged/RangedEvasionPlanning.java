@@ -38,8 +38,8 @@ public final class RangedEvasionPlanning {
     private RangedEvasionPlanning(){}
     private static Result deny(Denial reason){return new Result(reason,Optional.empty());}
     private static boolean futureClear(ServerPlayer owner,List<AABB> envelopes){
-        for(var envelope:new LinkedHashSet<>(envelopes))if(!owner.serverLevel().getWorldBorder().isWithinBounds(envelope)||!RangedMobilityRoute.supportedForecast(owner,envelope))return false;
-        return true;
+        for(var envelope:new LinkedHashSet<>(envelopes))if(!owner.serverLevel().getWorldBorder().isWithinBounds(envelope))return false;
+        return RangedMobilityRoute.supportedForecasts(owner,envelopes);
     }
     static List<Vec3> escapeDirections(Vec3 incoming){
         if(incoming==null||!Double.isFinite(incoming.lengthSqr()))throw new IllegalArgumentException("Observed finite direction required");
@@ -92,10 +92,13 @@ public final class RangedEvasionPlanning {
         for(var candidate:candidates){
             if(++checked>6)break;
             var mode=candidate.kind()==Kind.STEP?RangedMobilityRoute.Mode.GROUND_STEP:RangedMobilityRoute.Mode.SHORTCUT;
-            var route=RangedMobilityRoute.prepare(owner,candidate.destination(),mode,maximum,box->owner.serverLevel().getWorldBorder().isWithinBounds(box)).plan().orElse(null);
-            if(route==null)continue;clear=true;
-            var resource=RangedManaPlanner.emergencyMotion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending()).quote().orElse(null);
-            if(resource==null)continue;
+            var routing=RangedMobilityRoute.prepare(owner,candidate.destination(),mode,maximum,box->owner.serverLevel().getWorldBorder().isWithinBounds(box));
+            if(routing.denial()==RangedMobilityRoute.Denial.WORK_BUDGET)return deny(Denial.WORK_BUDGET);
+            var route=routing.plan().orElse(null);if(route==null)continue;clear=true;
+            var priced=RangedManaPlanner.emergencyMotion(owner,preferences,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),Math.multiplyExact(candidate.work(),runtime.evasionWeight()),emergency,runtime.spending());
+            if(priced.denial()==RangedManaPlanner.Denial.WORK_BUDGET)return deny(Denial.WORK_BUDGET);
+            if(priced.denial()==RangedManaPlanner.Denial.BAD_CONTEXT||priced.denial()==RangedManaPlanner.Denial.NO_RECOVERY_WINDOW)return deny(Denial.CONTEXT);
+            var resource=priced.quote().orElse(null);if(resource==null)continue;
             var prepared=new Prepared(owner,observed,route,resource,candidate.kind(),candidate.envelopes());
             if(prepared.currentActivation(owner)&&resource.current(owner,preferences))return new Result(Denial.NONE,Optional.of(prepared));
         }

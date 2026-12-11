@@ -4,6 +4,26 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 import net.minecraft.world.phys.*;
 final class RangedEvasionEnvelopeTest {
+    @Test void collisionCoverageRetainsOriginalBoxesAndTheWholeTimedForecast(){
+        var original=new AABB(-.3,0,-.3,.3,1.8,.3);
+        var physical=RangedEvasionEnvelope.forecast(original,new Vec3(2.5,0,0),new Vec3(.2,0,.1),Vec3.ZERO,8,true);
+        var cover=RangedEvasionEnvelope.collisionCover(physical);
+        assertEquals(8,physical.size());assertEquals(2,cover.size());assertTrue(cover.stream().allMatch(physical::contains));
+        for(var box:physical)assertTrue(cover.stream().anyMatch(c->c.minX<=box.minX&&c.minY<=box.minY&&c.minZ<=box.minZ&&c.maxX>=box.maxX&&c.maxY>=box.maxY&&c.maxZ>=box.maxZ));
+        var shortcut=RangedEvasionEnvelope.forecast(original,new Vec3(2.5,0,0),new Vec3(.2,0,.1),Vec3.ZERO,8,false);
+        assertEquals(List.of(shortcut.getLast()),RangedEvasionEnvelope.collisionCover(shortcut));
+        var last=physical.getLast();var late=new RangedThreatTrajectory(new UUID(0,17),List.of(RangedThreatTrajectory.Segment.volume(8,last)));
+        assertFalse(RangedThreatTrajectory.avoidsAll(List.of(late),physical));
+        assertFalse(RangedThreatTrajectory.avoidsAll(List.of(late),physical.subList(0,4)),"Collision coverage never shortens or substitutes for the complete timed contact forecast");
+    }
+    @Test void collisionCoverageRejectsMalformedOrUnboundedInput(){
+        var box=new AABB(0,0,0,1,2,1);
+        assertEquals(List.of(box),RangedEvasionEnvelope.collisionCover(List.of(box,box)));
+        assertEquals(1,RangedEvasionEnvelope.collisionCover(List.of(new AABB(-0.0,0,0,1,2,1),box)).size(),"Equivalent signed-zero boxes must retain one real collision check");
+        assertThrows(IllegalArgumentException.class,()->RangedEvasionEnvelope.collisionCover(List.of()));
+        assertThrows(IllegalArgumentException.class,()->RangedEvasionEnvelope.collisionCover(Collections.nCopies(9,box)));
+        assertThrows(IllegalArgumentException.class,()->RangedEvasionEnvelope.collisionCover(List.of(new AABB(Double.NaN,0,0,1,2,1))));
+    }
     @Test void completeJointCrossfireCanRequireADiagonalWithoutChangingReachOrForecasts(){
         var directions=RangedEvasionPlanning.escapeDirections(new Vec3(0,0,1));
         assertEquals(8,directions.size());assertEquals(8,new HashSet<>(directions).size());

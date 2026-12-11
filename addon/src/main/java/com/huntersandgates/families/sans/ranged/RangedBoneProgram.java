@@ -85,6 +85,7 @@ public final class RangedBoneProgram {
                     throw new IllegalArgumentException("One original target per complete prison group required");
             }
         }
+        var eruptionCenters=new HashSet<UUID>();
         for(int i=0;i<kinds.size();i++){
             var kind=Objects.requireNonNull(kinds.get(i));var color=Objects.requireNonNull(colors.get(i));var target=Objects.requireNonNull(assigned.get(i));
             int lane=i%8,group=i/8,fire=kind.charge+group*2;Vec3 origin,aim,velocity;
@@ -97,7 +98,15 @@ public final class RangedBoneProgram {
                 }
                 case ERUPTION->{
                     double angle=2*Math.PI*lane/8;double radius=.7+(group%3)*.55;
-                    origin=target.feet().add(Math.cos(angle)*radius,kind.radius+.02,Math.sin(angle)*radius);
+                    // A ring alone never touched a stationary standard-width
+                    // body, making orange eruption ineffective at its stated
+                    // condition. Commit one telegraphed center per observed
+                    // body, then preserve the surrounding attack pattern.
+                    // Horizontal lead is bounded; native grounded downward
+                    // velocity must not bury its origin under the real floor.
+                    var center=target.feet().add(target.observedVelocity().multiply(1,0,1).scale(Math.min(4,kind.charge/4.0)));
+                    origin=eruptionCenters.add(target.original())?center.add(0,kind.radius+.02,0)
+                            :center.add(Math.cos(angle)*radius,kind.radius+.02,Math.sin(angle)*radius);
                     aim=origin.add(0,kind.length,0);velocity=new Vec3(0,.25,0);fire=kind.charge+(group%8)*3;
                 }
                 case WAVE->{

@@ -17,6 +17,35 @@ import net.solocraft.api.hunter.HunterClassRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class RangedBonePlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void centeredEruptionKeepsTheActualNativeFloorRodAndTelegraphGuards(GameTestHelper h){
+        for(int x=2;x<=22;x++)for(int z=2;z<=22;z++){
+            h.setBlock(new BlockPos(x,2,z),Blocks.STONE);
+            for(int y=3;y<=9;y++)h.setBlock(new BlockPos(x,y,z),Blocks.AIR);
+        }
+        try(var f=TestHunters.unawakened(h)){
+            h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
+            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);f.player.setPos(h.absoluteVec(new Vec3(8.5,3,8.5)));f.player.setNoGravity(true);
+            h.getLevel().addNewPlayer(f.player);var body=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,3,16));
+            try{
+                var target=new RangedBoneProgram.Target(body.getUUID(),body.position(),body.getEyePosition(),new Vec3(0,-.0784,0));
+                var program=RangedBoneProgram.layout(f.player.position(),f.player.getEyePosition(),new Vec3(0,0,1),RangedPreferences.BonePattern.ERUPTION,
+                        java.util.Collections.nCopies(8,RangedBoneProgram.Kind.STANDARD),java.util.Collections.nCopies(8,RangedBoneProgram.Color.ORANGE),java.util.Collections.nCopies(8,target),100,40);
+                double mana=f.state().MP;float health=body.getHealth();var first=program.bones().getFirst();
+                h.assertTrue(first.fireTick()>=8&&RangedBoneProgram.condition(first.color(),0)
+                        &&RangedBeamGeometry.intersects(first.baseAt(first.fireTick()),first.tipAt(first.fireTick()),first.kind().radius*2,body.getBoundingBox()),
+                        "The actual original stationary body is in its fully telegraphed committed orange center; no instantaneous damage is issued");
+                h.assertTrue(RangedNativeProbe.boneGeometry(f.player,program).equals("NONE"),"Every actual full rod remains above the real loaded native floor");
+                var obstruction=BlockPos.containing(first.tipAt(0));var original=h.getLevel().getBlockState(obstruction);
+                try{
+                    h.getLevel().setBlockAndUpdate(obstruction,Blocks.STONE.defaultBlockState());
+                    h.assertTrue(RangedNativeProbe.boneGeometry(f.player,program).equals("TERRAIN"),"A centered target never overrides the new actual solid full-rod obstruction");
+                }finally{h.getLevel().setBlockAndUpdate(obstruction,original);}
+                h.assertTrue(f.state().MP==mana&&body.getHealth()==health,"Native preparation changes no original bank or HP, creates no paid hit and grants no progress");
+            }finally{body.discard();}
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void smallerAutoBarrageMustProveItsWholeRodFitsTheRealOneBlockOpening(GameTestHelper h){
         for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
         try(var f=TestHunters.unawakened(h)){

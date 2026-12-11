@@ -6,6 +6,36 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 final class RangedBoneProgramTest {
+    @Test void eruptionThreatensEachStationaryBodyAfterItsFullChargeAndLeavesAnEscape(){
+        for(var kind:RangedBoneProgram.Kind.values()){
+            var assigned=new ArrayList<RangedBoneProgram.Target>();var targets=new ArrayList<RangedBoneProgram.Target>();
+            for(int i=0;i<3;i++){var feet=new Vec3(i*8,64,16);targets.add(new RangedBoneProgram.Target(new UUID(0,i+1),feet,feet.add(0,1.6,0),new Vec3(0,-.0784,0)));}
+            for(int i=0;i<12;i++)assigned.add(targets.get(i%3));
+            var p=RangedBoneProgram.layout(new Vec3(0,64,0),new Vec3(0,65.6,0),new Vec3(0,0,1),RangedPreferences.BonePattern.ERUPTION,
+                    Collections.nCopies(12,kind),Collections.nCopies(12,RangedBoneProgram.Color.ORANGE),assigned,100,40);
+            assertEquals(12,p.bones().size());assertEquals(12*kind.points,p.weightedPoints());
+            for(var target:targets){
+                var feet=target.feet();var body=new net.minecraft.world.phys.AABB(feet.x-.3,feet.y,feet.z-.3,feet.x+.3,feet.y+1.8,feet.z+.3);
+                var first=p.bones().stream().filter(b->b.originalTarget().equals(target.original())).findFirst().orElseThrow();
+                assertEquals(feet.x,first.origin().x);assertEquals(feet.z,first.origin().z);assertEquals(feet.y+kind.radius+.02,first.origin().y,1e-9);
+                assertTrue(first.fireTick()>=kind.charge);
+                assertTrue(RangedBeamGeometry.intersects(first.baseAt(first.fireTick()),first.tipAt(first.fireTick()),kind.radius*2,body));
+                assertFalse(p.bones().stream().anyMatch(b->RangedBeamGeometry.intersects(b.baseAt(b.fireTick()),b.tipAt(b.fireTick()),kind.radius*2,body.move(0,0,3))),
+                        "A committed center is not tracking or an unavoidable full-area hit; leaving its visible charge area stays possible");
+            }
+            assertTrue(RangedBoneProgram.condition(RangedBoneProgram.Color.ORANGE,0));assertFalse(RangedBoneProgram.condition(RangedBoneProgram.Color.BLUE,0));
+        }
+    }
+    @Test void movingEruptionUsesOnlyBoundedObservedHorizontalLead(){
+        var feet=new Vec3(0,64,16);var target=new RangedBoneProgram.Target(new UUID(0,1),feet,feet.add(0,1.6,0),new Vec3(.2,-.0784,.1));
+        for(var kind:RangedBoneProgram.Kind.values()){
+            var p=RangedBoneProgram.layout(new Vec3(0,64,0),new Vec3(0,65.6,0),new Vec3(0,0,1),RangedPreferences.BonePattern.ERUPTION,
+                    List.of(kind),List.of(RangedBoneProgram.Color.BLUE),List.of(target),100,40);
+            var first=p.bones().getFirst();double lead=Math.min(4,kind.charge/4.0);
+            assertEquals(.2*lead,first.origin().x,1e-9);assertEquals(16+.1*lead,first.origin().z,1e-9);
+            assertEquals(64+kind.radius+.02,first.origin().y,1e-9);assertEquals(kind.charge,first.fireTick());
+        }
+    }
     @Test void automaticQuantityHasBoundedDescendingProposalsWhileManualStaysExact(){
         for(var pattern:RangedPreferences.BonePattern.values())for(int count=1;count<=384;count++){
             if(pattern==RangedPreferences.BonePattern.PRISON&&count%8!=0)continue;

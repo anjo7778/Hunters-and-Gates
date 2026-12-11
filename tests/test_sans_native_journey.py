@@ -280,7 +280,7 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
         self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='melee'
         skills=['Bone Barrage','Hunter Shortcut','Gaster Blaster','Hunter Emergency Shortcut','Hunter Soul Grip'];serialized=','.join(skills)+','
         resources={'level':10,'points':7,'job':0,'mp':800,'maximum':1100}
-        self.rows['seed']['native_seed_skill_canonicalization']={'original_owner':'ClassProgressionHelper.reconcileAliases',
+        self.rows['seed']['native_seed_skill_canonicalization']={'original_owner':'JobSkillManager.syncJobSkills',
                 'before_format':'.'+serialized,'after_format':serialized,'before_skills':skills.copy(),'after_skills':skills.copy(),
                 'before_resources':resources.copy(),'after_resources':resources.copy()}
         for index,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):

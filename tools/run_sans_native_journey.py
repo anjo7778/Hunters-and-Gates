@@ -206,7 +206,7 @@ def verify_melee_results(output,host):
             canonical=row['native_seed_skill_canonicalization']
             expected={'Bone Barrage','Hunter Shortcut','Gaster Blaster','Hunter Emergency Shortcut','Hunter Soul Grip'}
             resources=canonical['after_resources']
-            require(canonical['original_owner']=='ClassProgressionHelper.reconcileAliases'
+            require(canonical['original_owner']=='JobSkillManager.syncJobSkills'
                     and canonical['before_format']=='.'+canonical['after_format'] and canonical['after_format']==row['learned']
                     and canonical['before_skills']==canonical['after_skills'] and len(canonical['after_skills'])==5
                     and set(canonical['after_skills'])==expected

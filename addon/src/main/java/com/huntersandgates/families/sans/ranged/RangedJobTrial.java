@@ -53,7 +53,7 @@ public final class RangedJobTrial {
     private static final System.Logger LOG=System.getLogger(RangedJobTrial.class.getName());
     private RangedJobTrial(){}
     public static boolean adopted(ServerPlayer p){return p!=null&&p.server.isSameThread()&&PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1;}
-    private static boolean physical(ServerPlayer p){return p!=null&&p.server.isSameThread()&&p.isAlive()&&!p.isRemoved()&&!p.isCreative()&&!p.isSpectator()
+    private static boolean physical(ServerPlayer p){return p!=null&&p.server.isSameThread()&&p.isAlive()&&!p.isRemoved()&&!p.isCreative()&&!p.isSpectator()&&!p.isInvulnerable()&&!p.noPhysics
             &&!HunterMana.isFree(p)&&p.server.getPlayerList().getPlayer(p.getUUID())==p&&p.serverLevel().getEntity(p.getUUID())==p;}
     private static boolean nativeReady(ServerPlayer p){return physical(p)&&adopted(p)&&JudgmentNativeAccess.view(p).filter(v->v.ownsSans()&&v.system()&&v.vacant()
             &&v.selectionPending()&&v.nativePointsMet()&&!v.nativeFinished()&&v.jobLevel()>0&&v.level()>=v.jobLevel()).isPresent();}
@@ -90,7 +90,8 @@ public final class RangedJobTrial {
     }
     /** Read-only eligibility. Never writes native job, quest, points or skills. */
     public static boolean certified(ServerPlayer p){
-        if(!nativeReady(p)||!p.level().dimension().equals(Level.OVERWORLD))return false;
+        if(!nativeReady(p)||!p.level().dimension().equals(Level.OVERWORLD)
+                ||RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isEmpty())return false;
         var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());
         if(saved==null||saved.pendingReturn()||saved.completed()!=6||!journal.durable())return false;
         // A saved-data load proves original durable custody. In-process writes
@@ -190,7 +191,7 @@ public final class RangedJobTrial {
                     // its actual destination. Never rewind a surviving body.
                     var next=journal.returned(checkpoint);if(next==null){close(false);return;}checkpoint=next;save(Step.RETURN_SAVE);
                 }
-                case RETURN_SAVE->{if(durable()){tell(owner,reason);close(false);}}
+                case RETURN_SAVE->{if(durable()&&RangedPlayerSessions.ready(owner).filter(ready->ready.current(owner)).isPresent()){tell(owner,reason);close(false);}}
             }
         }
         boolean solo(){return owner.serverLevel()==level&&level.players().size()==1&&level.players().getFirst()==owner;}

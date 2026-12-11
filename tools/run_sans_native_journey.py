@@ -180,7 +180,7 @@ def verify_native_job_results(output,host):
             require(row['native_job_original_quest_points']>=row['native_job_original_required_points']>0 and row['native_job_actual_paid_hits']>0 and row['native_job_actual_paid_damage']>0,'Original native quest must earn real required points and attributable paid damage')
             require(row['native_job_observations'][0]['points']==0,'Native quest points cannot be preseeded')
         else:
-            require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
+            require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant','native_job_completed_certificate_rejected_during_custody_retirement','native_job_actual_claim_after_fresh_custody')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
             require(row['native_job_actual_identity']=='huntersgates:soul_warden' and row['native_job_actual_job']>0,'Actual original stable native Vessel assignment required')
             required={'GASTER':2,'BONES':2,'GRAVITY':1,'EVASION':1,'COMBINED':3,'GUARDIAN':1}
             require(set(row['native_job_actual_chambers'])==set(required) and set(row['native_job_original_chamber_enemies'])==set(required),'Each genuine chamber must retain its actual original bodies')

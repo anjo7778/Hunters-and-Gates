@@ -161,8 +161,11 @@ public final class NativeSansRangedJourneyServer {
         final Set<UUID> nativeEnemies=new HashSet<>();int paidHits;double paidDamage;
         final Set<String> chambers=new LinkedHashSet<>();final Map<String,List<UUID>> chamberEnemies=new LinkedHashMap<>();
         FamilyDamageObservations.Subscription damage;RangedPlayerSessions.Ready watched;
+        boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
+        BlockPos breaking;int breakingAt;boolean breakStopped;
+        final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
-            this.s=s;s.report.put("native_job_observations",trace);int empty=-1;
+            this.s=s;s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
             s.player.p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
@@ -170,6 +173,11 @@ public final class NativeSansRangedJourneyServer {
         }
         void tick()throws Exception{
             ticks++;check(ticks<5000,"Separate original native Job Change path exceeded its bounded challenge");s.player.acknowledge();var p=s.player.p;
+            if(!p.getMainHandItem().isEmpty()){
+                int empty=-1;for(int slot=0;slot<9;slot++)if(p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
+                check(empty>=0,"An actual empty native hotbar slot is required; ordinary collected loot is never erased");
+                p.connection.handleSetCarriedItem(new net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket(empty));
+            }
             check(p.getMainHandItem().isEmpty(),"Weaponless native Job Change cannot depend on a held weapon");
             check(p.isAlive()&&!p.isRemoved()&&!p.getAbilities().instabuild&&!p.getAbilities().invulnerable&&!p.noPhysics,"Original native job actor must remain an ordinary living survival body");
             if(PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p)&&p.getDeltaMovement().y<=.01)p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot(),true));
@@ -179,7 +187,10 @@ public final class NativeSansRangedJourneyServer {
                     target->target instanceof net.minecraft.world.entity.Mob&&nativeEnemies.contains(target.getUUID()),fact->{paidHits++;paidDamage+=fact.actualHealthAndAbsorptionLost();}).orElseThrow();
             if(ticks%20==0&&trace.size()<256){var row=new LinkedHashMap<String,Object>();row.put("tick",s.server.getTickCount());row.put("world",p.level().dimension().location().toString());row.put("player_ticks",p.tickCount);
                 row.put("position",p.position());row.put("hp",p.getHealth());row.put("mp",HunterMana.current(p));row.put("points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));row.put("required",net.solocraft.util.JobChangeQuestManager.requiredPoints(p));
-                row.put("selection",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));row.put("paid_hits",paidHits);row.put("paid_damage",paidDamage);row.put("trial",RangedJobTrial.observe(p).orElse(null));trace.add(row);}
+                row.put("selection",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));row.put("paid_hits",paidHits);row.put("paid_damage",paidDamage);row.put("trial",RangedJobTrial.observe(p).orElse(null));
+                row.put("on_ground",p.onGround());row.put("no_gravity",p.isNoGravity());row.put("invulnerable",p.isInvulnerable());row.put("no_physics",p.noPhysics);row.put("mining",breaking==null?"":breaking.toShortString());
+                row.put("native_targets",p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->nativeEnemies.contains(m.getUUID())).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(8)
+                        .map(m->Map.of("id",m.getUUID().toString(),"type",m.getType().toString(),"hp",m.getHealth(),"position",m.position(),"no_ai",m.isNoAi(),"invulnerable",m.isInvulnerable(),"native_los",p.hasLineOfSight(m),"target_owner",m.getTarget()==p)).toList());trace.add(row);}
             if(s.stage.equals("adopted")){nativeQuest(p,ready);return;}
             check(s.stage.equals("reopened"),"Only original adopted/reopened native job phases");
             if(!questComplete){
@@ -197,7 +208,7 @@ public final class NativeSansRangedJourneyServer {
                 if(!trial.step().equals("COMBAT"))return;
                 chambers.add(trial.chamber());chamberEnemies.putIfAbsent(trial.chamber(),trial.originalEnemies());
                 var enemies=trial.originalEnemies().stream().map(p.serverLevel()::getEntity).filter(e->e instanceof net.minecraft.world.entity.Mob m&&m.isAlive()).map(e->(net.minecraft.world.entity.Mob)e).toList();
-                check(!p.isNoGravity()&&enemies.stream().allMatch(e->!e.isNoAi()&&!e.isNoGravity()&&!e.noPhysics&&!e.isInvulnerable()),"Original authored chamber and player bodies retain normal native AI/gravity/collision/damage");
+                check(!p.isNoGravity()&&!p.isInvulnerable()&&enemies.stream().allMatch(e->!e.isNoAi()&&!e.isNoGravity()&&!e.noPhysics&&!e.isInvulnerable()),"Original authored chamber and player bodies retain normal native AI/gravity/collision/damage");
                 if(enemies.isEmpty())return;var target=enemies.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow();move(p,target,false);
                 if((trial.chamber().equals("GRAVITY")||trial.chamber().equals("COMBINED"))&&!trial.gravity()){cast(p,"sans_soul_grip");return;}
                 if((trial.chamber().equals("EVASION")||trial.chamber().equals("COMBINED"))&&!trial.evasion())return;
@@ -205,7 +216,17 @@ public final class NativeSansRangedJourneyServer {
                 cast(p,"bone_barrage");if(trial.chamber().equals("GUARDIAN"))cast(p,"gaster_blaster");return;
             }
             check(p.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)&&RangedJobTrial.certified(p),"All six actual chambers and durable return must precede original native claim");
+            if(!claimCustodyRetired){
+                claimCustodyBefore=ready;
+                try(var held=PowerCombat.retireFamilySession(p,PowerFamily.SANS).orElseThrow()){
+                    check(!claimCustodyBefore.current(p)&&!RangedJobTrial.certified(p)&&!com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p),
+                            "A real completed certificate cannot bypass retired original native actor custody");
+                }
+                claimCustodyRetired=true;s.report.put("native_job_completed_certificate_rejected_during_custody_retirement",true);return;
+            }
             if(claimAt==0){
+                check(ready!=claimCustodyBefore&&ready.current(p)&&!claimCustodyBefore.current(p),"Original actual saved actor must reacquire fresh opaque native custody before claim");
+                s.report.put("native_job_actual_claim_after_fresh_custody",true);
                 check(com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p),"Original native claim must accept genuine completed chamber custody");
                 net.solocraft.util.JobChangeQuestManager.selectVessel(p,net.solocraft.api.vessel.Vessel.Kind.MONARCH.legacyType(),com.huntersandgates.families.sans.JudgmentNativeAccess.SOUL_WARDEN.toString());claimAt=ticks;return;
             }
@@ -248,7 +269,36 @@ public final class NativeSansRangedJourneyServer {
                     &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
             check(mobs.size()<=64,"Original native quest observation remains bounded");mobs.forEach(m->nativeEnemies.add(m.getUUID()));
             if(mobs.isEmpty()){check(ticks-entryAt<800,"Original native quest must produce its real original enemies");return;}
-            var target=mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow();move(p,target,false);cast(p,"bone_barrage");cast(p,"gaster_blaster");
+            var target=mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow();move(p,target,false);
+            if(breaking!=null)return;cast(p,"bone_barrage");persistent(p);
+        }
+        void persistent(ServerPlayer p){
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+            if(!p.serverLevel().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(128),g->g.ownedBy(p)&&g.fundedActive()&&g.leaseValid()).isEmpty())return;
+            if(ticks%20!=0)return;long input=++sequence;
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),input,4,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
+        }
+        boolean breakNativeBars(ServerPlayer p,BlockPos at){
+            var level=p.serverLevel();if(!level.getBlockState(at).is(Blocks.IRON_BARS)||p.getEyePosition().distanceToSqr(at.getCenter())>16)return false;
+            var aim=at.getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z)),pitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
+            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
+            var hit=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),at.getCenter(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+            if(hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK||!hit.getBlockPos().equals(at))return false;
+            if(breaking!=null&&!breaking.equals(at))p.connection.handlePlayerAction(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK,breaking,net.minecraft.core.Direction.UP,++sequence));
+            if(!at.equals(breaking)){
+                breaking=at.immutable();breakingAt=ticks;breakStopped=false;
+                if(blockInputs.size()<16)blockInputs.add(Map.of("native_tick",s.server.getTickCount(),"block",at.toShortString(),"action","START_DESTROY_BLOCK","original_state",level.getBlockState(at).toString()));
+                p.connection.handlePlayerAction(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK,at,hit.getDirection(),++sequence));
+            }
+            // The original ServerPlayerGameMode.tick owns actual progressive
+            // mining and all break vetoes. No destroyBlock/setBlock/fast tool,
+            // game rule, artificial progress or through-wall cast is used.
+            if(!level.getBlockState(at).is(Blocks.IRON_BARS)){breaking=null;return false;}
+            if(!breakStopped&&(ticks-breakingAt+1)*level.getBlockState(at).getDestroyProgress(p,level,at)>=1){
+                p.connection.handlePlayerAction(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK,at,hit.getDirection(),++sequence));breakStopped=true;
+                if(blockInputs.size()<16)blockInputs.add(Map.of("native_tick",s.server.getTickCount(),"block",at.toShortString(),"action","STOP_DESTROY_BLOCK","elapsed_native_ticks",ticks-breakingAt));
+            }
+            check(ticks-breakingAt<700,"Ordinary native bare-hand gate interaction must finish or refuse within its bounded observation");return true;
         }
         void cast(ServerPlayer p,String id){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)return;
@@ -260,7 +310,20 @@ public final class NativeSansRangedJourneyServer {
             var horizontal=target.position().subtract(p.position()).multiply(1,0,1);var direction=horizontal.lengthSqr()<1e-6?Vec3.ZERO:horizontal.normalize();
             if(!approach&&horizontal.lengthSqr()<=18*18&&p.hasLineOfSight(target))direction=horizontal.lengthSqr()<64?direction.scale(-.7).add(direction.z,0,-direction.x).normalize():Vec3.ZERO;
             var offset=direction.scale(.18);var destination=p.position().add(offset);var level=p.serverLevel();var feet=BlockPos.containing(destination);
-            if(!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset))||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))destination=p.position();
+            if(breaking!=null&&!level.getBlockState(breaking).is(Blocks.IRON_BARS))breaking=null;
+            boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
+            if(blocked&&direction.lengthSqr()>0){
+                var moved=p.getBoundingBox().move(offset);BlockPos obstacle=null;
+                for(int y=(int)Math.floor(moved.minY);y<=(int)Math.floor(moved.maxY)&&obstacle==null;y++)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){
+                    var at=new BlockPos(x,y,z);if(!level.hasChunkAt(at)||!level.getBlockState(at).is(Blocks.IRON_BARS))continue;
+                    for(var shape:level.getBlockState(at).getCollisionShape(level,at).toAabbs())if(shape.move(x,y,z).intersects(moved)){obstacle=at;break;}
+                }
+                if(obstacle!=null){
+                    var aim=obstacle.getCenter().subtract(p.getEyePosition());yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));pitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
+                    breakNativeBars(p,obstacle);
+                }
+            }
+            if(blocked||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))destination=p.position();
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(destination.x,destination.y,destination.z,yaw,pitch,p.onGround()));
         }
         void finish()throws Exception{if(damage!=null){damage.close();damage=null;}s.finish();}

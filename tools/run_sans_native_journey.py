@@ -240,6 +240,9 @@ def verify_melee_results(output,host):
         require(row['melee_actual_native_enemy_ticks']>=5 and row['melee_positive_no_native_health_loss'] is True and row['melee_disabled_actual_health_lost']>0 and row['melee_disabled_original_incoming_events']>0,'Real native opponent ticks/escape and real damage with defense disabled required')
         require(row['melee_original_ai_physics_and_damage_preserved'] is True and row['melee_original_automatic_preference_restored'] is True and row['melee_disabled_no_payment_or_free_defense'] is True,'No AI/physics/damage bypass, new debit/immunity or silent saved preference reset in negative control')
         require(row.get('melee_default_runtime_present_before_payment') is True,'Automatic native defense must be armed without a prior ranged cast or diagnostic runtime creation')
+        require(row.get('legacy_native_chance_dodge_retired') is True and row.get('legacy_native_chance_dodge_caller_entry_rejected') is True
+                and type(row.get('legacy_native_chance_dodge_actual_calls')) is int and row['legacy_native_chance_dodge_actual_calls']>0,
+                'Actual native incoming hit must retire the adopted Sans unpaid random cancellation/unchecked teleport; caller observations cannot substitute')
         require(row.get('ordinary_mastery_no_optional_observer') is True and row['ordinary_mastery_actual_health_lost']>0 and row['ordinary_mastery_paid_native_mana']>0
                 and row['ordinary_mastery_after_tick']>row['ordinary_mastery_before_tick'] and row.get('ordinary_mastery_original_evidence_changed') is True,'Actual useful paid ordinary combat must change the existing native mastery evidence without installing an optional observer')
         require(row.get('ordinary_karma_original_confirmed_damage_only') is True and row['ordinary_karma_before']==0

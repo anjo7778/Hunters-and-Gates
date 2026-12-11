@@ -1,11 +1,11 @@
 """Dedicated CI Sans client; preserves native input and every failed output."""
 from pathlib import Path
-import argparse,hashlib,json,os,re,shutil,signal,struct,subprocess,sys,time,zlib
+import argparse,hashlib,json,math,os,re,shutil,signal,struct,subprocess,sys,time,uuid,zlib
 import prepare_sans_rendered_client as prepare
 import run_sans_native_journey as native
 
 ROOT=Path(__file__).resolve().parents[1]
-CAPTURES={'settings-gaster','settings-bones','settings-gravity','settings-resources','settings-saved','gaster-charging','gaster-firing','settings-reopened'}
+CAPTURES={'settings-gaster','settings-bones','settings-gravity','settings-resources','settings-saved','gaster-charging','gaster-firing','aerial-dodge','settings-reopened'}
 
 def require(value,reason):native.require(value,reason)
 
@@ -30,6 +30,51 @@ def png(path):
     require(len(set(raw))>8,'Uniform/empty framebuffer cannot qualify a rendered frame')
     return hashlib.sha256(data).hexdigest()
 
+def verify_aerial(result,owner):
+    """Immutable original observations only. Synthetic controls cannot qualify gameplay."""
+    def number(value):return type(value) in (int,float) and math.isfinite(value)
+    def vector(value):
+        require(isinstance(value,dict) and set(value)=={'x','y','z'} and all(number(v) and abs(v)<30_000_000 for v in value.values()),'Finite original native motion vector required')
+        return value
+    def distance(a,b):return sum((a[k]-b[k])**2 for k in ('x','y','z'))
+    arrow=result['aerial_original_arrow'];uuid.UUID(arrow['uuid'])
+    require(arrow['no_gravity'] is False and number(arrow['gravity']) and 0<arrow['gravity']<=1,'Original native arrow must retain ordinary gravity')
+    vector(arrow['position']);vector(arrow['velocity'])
+    moved=result['aerial_movement'];frame=result['captures']['aerial-dodge']
+    require(frame['actual_movement']==moved and frame['original_arrow_uuid']==arrow['uuid'],'Rendered aerial image must retain the SAME original native movement/arrow')
+    require(moved['kind']=='AERIAL_STEP' and moved['result']=='CURRENT' and moved['moved'] is True and arrow['uuid'] in moved['originalThreatSources'],'Actual paid completed aerial step must observe the real original arrow')
+    require(arrow['native_tick']<=moved['nativeTick']<=arrow['native_tick']+8,'Actual bounded native arrow/movement chronology required')
+    origin,destination,actual=(vector(moved[k]) for k in ('origin','destination','positionAfter'))
+    require(origin['y']==destination['y'] and .0025<distance(origin,actual)<=64 and distance(destination,actual)<.0001,'Original native evasion must complete only horizontal movement inside its unchanged reach')
+    initial,final=(moved[k] for k in ('motionBefore','motionAfter'))
+    for sample in (initial,final):
+        vector(sample['velocity'])
+        require(sample['grounded'] is False and sample['noGravity'] is False and sample['noPhysics'] is False and sample['invulnerable'] is False and number(sample['gravity']) and 0<sample['gravity']<=1,'Actual original airborne native gravity/collision/damage required at both movement boundaries')
+    require(initial==final and abs(initial['velocity']['y'])<=4,'Actual native aerial movement must preserve all original motion and physics')
+    receipts=result['aerial_receipts'];require(len(receipts)==1,'Exactly one separate actual native aerial receipt required')
+    receipt=receipts[0];uuid.UUID(receipt['event'])
+    require(receipt['event'] not in {r['event'] for r in result['receipts']},'The original Gaster receipt cannot be replayed as a second aerial debit')
+    require(receipt['source_ability']=='sans_emergency_shortcut' and receipt['actor']==owner and receipt['native_tick']==moved['nativeTick']
+            and all(number(receipt[k]) for k in ('paid','bank_before','bank_after')) and receipt['paid']>0 and receipt['bank_after']>=0
+            and receipt['bank_before']-receipt['bank_after']==receipt['paid'],'Actual same-tick original learned player-mana Emergency debit required')
+    require(vector(receipt['native_position_at_payment'])==origin and vector(receipt['native_velocity_at_payment'])==initial['velocity'],'Original native payment must precede this exact unchanged-motion displacement')
+    require(result['aerial_actual_glfw_jump'] is True and result['aerial_jump_release_client_tick']>=result['aerial_jump_press_client_tick']
+            and frame['client_tick']>=result['aerial_jump_release_client_tick'],'Actual GLFW/native Space jump and release must precede the real airborne frame')
+    ground=result['aerial_ground_y'];require(number(ground),'Actual original ground height required')
+    client=vector(frame['actual_client_position']);vector(frame['actual_client_velocity'])
+    require(frame['actual_client_on_ground'] is False and ground+.05<client['y']<ground+4
+            and sum((client[k]-actual[k])**2 for k in ('x','z'))<.01,'Actual rendered client must really be airborne AFTER native horizontal movement synchronization')
+    require(frame['actual_client_no_gravity'] is False and frame['actual_client_no_physics'] is False and frame['actual_client_flying'] is False and frame['actual_client_invulnerable'] is False
+            and frame['actual_client_gravity']==initial['gravity'] and frame['camera']=='THIRD_PERSON_BACK' and frame['native_screen']=='none','Actual unobstructed native client physics must remain unchanged')
+    landing=result['aerial_natural_landing'];at=vector(landing['position']);vector(landing['velocity'])
+    require(landing['native_tick']>moved['nativeTick'] and landing['on_ground'] is True and abs(at['y']-ground)<.001
+            and landing['no_gravity'] is False and landing['no_physics'] is False and landing['flying'] is False and landing['invulnerable'] is False and landing['gravity']==initial['gravity']
+            and number(landing['health']) and landing['health']==result['aerial_health_before']>0,'Original native gravity must naturally land the same unharmed owner without flight/hover')
+    before,saved=(result[k] for k in ('after_paid_visual_native_save_baseline','after_aerial_native_save_baseline'))
+    for key in ('owner','body','level','job','points','learned','revision','quantity'):
+        require(before[key]==saved[key],'Actual aerial evasion changed native custody: '+key)
+    return {'native_receipts':1,'original_arrow':arrow['uuid'],'actual_paid_aerial_movement':True,'actual_natural_landing':True}
+
 def verify(directory,source,marker):
     result=native.read_json(directory/'sans-ranged-client-evidence/result.json')
     require(result['status']=='passed' and result['source']==source and result['owner']==marker['owner'],'Original exact-source client must actually pass')
@@ -42,7 +87,7 @@ def verify(directory,source,marker):
     require(layout['source']==source and layout['status']=='configured_only','Original disposable native X layout receipt required')
     import prepare_sans_x11_keys as xkeys
     require(layout['verified']==xkeys.verify(layout['after']),'Original native F13-F24 mapping must verify from the retained actual X server table')
-    before,after,saved,reopened=(result[key] for key in ('before_settings','after_settings','after_paid_visual_native_save_baseline','reopened'))
+    before,after,saved,reopened=(result[key] for key in ('before_settings','after_settings','after_aerial_native_save_baseline','reopened'))
     require(before['owner']==after['owner']==saved['owner']==reopened['owner']==marker['owner'] and before['body']==after['body']==saved['body']!=reopened['body'],'Actual original native owner/body epochs required')
     require(after['revision']==before['revision']+1==saved['revision']==reopened['revision'] and after['quantity']==saved['quantity']==reopened['quantity']==1,'Saved real quantity/revision must survive native reopen')
     require(before['mana']==before['maximum']==after['mana']==after['maximum'] and before['sources']==after['sources']==0,'Native settings edit cannot grant mana or sources')
@@ -66,7 +111,8 @@ def verify(directory,source,marker):
     for row in (charge,fire):
         require(row.get('native_screen')=='none' and row.get('original_render_admitted') is True,'Native rendered frame must be admitted and unobstructed by another menu')
         nodes=row['actual_frame']['nodes'];require(len(nodes)==1 and nodes[0]['kind']=='STANDARD' and nodes[0]['phase']==row['actual_phase'],'One actual paid Standard source frame required')
-    return {'status':'passed','source':source,'owner':marker['owner'],'actual_client_body_epochs':2,'captures':len(captures),'native_receipts':1,
+    aerial=verify_aerial(result,marker['owner'])
+    return {'status':'passed','source':source,'owner':marker['owner'],'actual_client_body_epochs':2,'captures':len(captures),'native_receipts':2,'aerial':aerial,
             'scope':result['scope'],'manual_image_review_required':True}
 
 def main():

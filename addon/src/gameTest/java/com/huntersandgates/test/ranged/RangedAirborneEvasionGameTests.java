@@ -40,14 +40,21 @@ public final class RangedAirborneEvasionGameTests {
         var origin=h.absoluteVec(new Vec3(4.5,10,4.5));var motion=new Vec3(.2,.36,.1);
         body.setPos(origin);body.setNoAi(true);body.setDeltaMovement(motion);h.assertTrue(h.getLevel().addFreshEntity(body),"Actual original entity joins its native ticking world");
         int before=body.tickCount;var boxes=RangedNativeProbe.airborneForecast(body.getBoundingBox(),Vec3.ZERO,motion,motion,8,body.getGravity());
+        double[] peak={origin.y};
         h.onEachTick(()->{
             int elapsed=body.tickCount-before;if(elapsed==0)return;
             h.assertTrue(elapsed<=8,"Observe each original native body tick without manually ticking or replacing it");
+            peak[0]=Math.max(peak[0],body.getY());
             var outer=boxes.get(elapsed-1);var actual=body.getBoundingBox();double e=1e-5;
             h.assertTrue(outer.minX<=actual.minX+e&&outer.minY<=actual.minY+e&&outer.minZ<=actual.minZ+e
                     &&outer.maxX+e>=actual.maxX&&outer.maxY+e>=actual.maxY&&outer.maxZ+e>=actual.maxZ,
                     "Complete audited native gravity interval must enclose actual original body at native tick"+elapsed+": actual="+actual+", forecast="+outer);
-            if(elapsed==8){body.discard();h.succeed();}
+            if(elapsed==8){
+                h.assertTrue(!body.isNoGravity()&&body.getGravity()>0&&peak[0]>origin.y+.25&&body.getY()<peak[0]-.05&&body.getDeltaMovement().y<-.05,
+                        "The real native body must actually rise AND fall under positive original gravity; a stationary held box cannot stand in for native physics");
+                h.assertTrue(body.getX()>origin.x+.2&&body.getZ()>origin.z+.1,"The original native ticks must also carry actual horizontal drift without any manual body move");
+                body.discard();h.succeed();
+            }
         });
     }
 }

@@ -1,6 +1,6 @@
 """Parser controls only. Generated PNGs are not gameplay/render evidence."""
 from pathlib import Path
-import importlib.util,struct,sys,tempfile,unittest,zlib
+import copy,importlib.util,struct,sys,tempfile,unittest,zlib
 
 TOOLS=Path(__file__).resolve().parents[1]/'tools'
 sys.path.insert(0,str(TOOLS))
@@ -52,5 +52,53 @@ class OriginalXFunctionKeyControls(unittest.TestCase):
         with self.assertRaises(ValueError):xkeys.keymap('keycode 999 = F13')
     def test_error_output_cannot_be_a_keymap(self):
         with self.assertRaises(ValueError):xkeys.keymap('xmodmap: unable to open display')
+
+class OriginalAerialObservationControls(unittest.TestCase):
+    """Synthetic schema/negative controls ONLY, never actual payment/physics evidence."""
+    owner='00000000-0000-0000-0000-000000000001'
+    def fixture(self):
+        def vec(x=0,y=0,z=0):return dict(x=x,y=y,z=z)
+        arrow='00000000-0000-0000-0000-000000000002'
+        motion=dict(velocity=vec(y=.3332),grounded=False,gravity=.08,noGravity=False,noPhysics=False,invulnerable=False)
+        moved=dict(nativeTick=102,kind='AERIAL_STEP',result='CURRENT',workBefore=200,workAfter=400,origin=vec(y=81),destination=vec(1.25,81),positionAfter=vec(1.25,81),moved=True,originalThreatSources=[arrow],motionBefore=copy.deepcopy(motion),motionAfter=copy.deepcopy(motion))
+        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Emergency,',revision=13,quantity=1)
+        return dict(aerial_original_arrow=dict(uuid=arrow,position=vec(0,82,5),velocity=vec(0,0,-1.25),gravity=.05,no_gravity=False,native_tick=100),
+                    aerial_movement=moved,captures={'aerial-dodge':dict(actual_movement=copy.deepcopy(moved),original_arrow_uuid=arrow,client_tick=120,actual_client_position=vec(1.25,81.4),actual_client_velocity=vec(y=.1),actual_client_on_ground=False,actual_client_gravity=.08,actual_client_no_gravity=False,actual_client_no_physics=False,actual_client_flying=False,actual_client_invulnerable=False,camera='THIRD_PERSON_BACK',native_screen='none')},
+                    aerial_receipts=[dict(event='00000000-0000-0000-0000-000000000003',source_ability='sans_emergency_shortcut',actor=self.owner,paid=20,bank_before=100,bank_after=80,native_tick=102,native_position_at_payment=vec(y=81),native_velocity_at_payment=vec(y=.3332))],
+                    aerial_actual_glfw_jump=True,aerial_jump_press_client_tick=110,aerial_jump_release_client_tick=112,aerial_ground_y=80,aerial_health_before=20,
+                    aerial_natural_landing=dict(position=vec(1.25,80),velocity=vec(y=-.0784),on_ground=True,gravity=.08,no_gravity=False,no_physics=False,flying=False,invulnerable=False,health=20,native_tick=110),
+                    receipts=[dict(event='00000000-0000-0000-0000-000000000004')],
+                    after_paid_visual_native_save_baseline=copy.deepcopy(baseline),after_aerial_native_save_baseline=copy.deepcopy(baseline))
+    def check_rejected(self,change):
+        data=self.fixture();change(data)
+        with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_aerial(data,self.owner)
+    def change_move(self,data,change):
+        change(data['aerial_movement']);data['captures']['aerial-dodge']['actual_movement']=copy.deepcopy(data['aerial_movement'])
+    def test_complete_synthetic_observation_is_parser_only(self):
+        self.assertTrue(rendered.verify_aerial(self.fixture(),self.owner)['actual_natural_landing'])
+    def test_missing_paid_receipt_is_rejected(self):self.check_rejected(lambda d:d.update(aerial_receipts=[]))
+    def test_duplicate_native_payment_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'].append(copy.deepcopy(d['aerial_receipts'][0])))
+    def test_wrong_native_alias_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(source_ability='shortcut'))
+    def test_wrong_native_owner_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(actor='other'))
+    def test_replayed_gaster_receipt_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(event=d['receipts'][0]['event']))
+    def test_unmatched_debit_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(bank_after=100))
+    def test_nonfinite_price_is_rejected(self):self.check_rejected(lambda d:d['aerial_receipts'][0].update(paid=float('nan')))
+    def test_missing_real_arrow_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m.update(originalThreatSources=[])))
+    def test_ground_step_is_not_aerial_evidence(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m.update(kind='STEP')))
+    def test_failed_native_movement_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m.update(moved=False)))
+    def test_added_vertical_lift_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m['destination'].update(y=82)))
+    def test_velocity_reset_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m['motionAfter']['velocity'].update(y=0)))
+    def test_no_gravity_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m['motionBefore'].update(noGravity=True)))
+    def test_noclip_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m['motionAfter'].update(noPhysics=True)))
+    def test_native_invulnerability_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m['motionAfter'].update(invulnerable=True)))
+    def test_changed_native_gravity_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m['motionAfter'].update(gravity=.01)))
+    def test_grounded_client_image_is_rejected(self):self.check_rejected(lambda d:d['captures']['aerial-dodge'].update(actual_client_on_ground=True))
+    def test_unsynchronized_client_image_is_rejected(self):self.check_rejected(lambda d:d['captures']['aerial-dodge']['actual_client_position'].update(x=0))
+    def test_missing_physical_jump_is_rejected(self):self.check_rejected(lambda d:d.update(aerial_actual_glfw_jump=False))
+    def test_late_arrow_movement_is_rejected(self):self.check_rejected(lambda d:self.change_move(d,lambda m:m.update(nativeTick=120)))
+    def test_nonfinite_body_position_is_rejected(self):self.check_rejected(lambda d:d['captures']['aerial-dodge']['actual_client_position'].update(y=float('inf')))
+    def test_no_natural_landing_is_rejected(self):self.check_rejected(lambda d:d['aerial_natural_landing'].update(on_ground=False))
+    def test_damage_during_dodge_is_rejected(self):self.check_rejected(lambda d:d['aerial_natural_landing'].update(health=19))
+    def test_changed_saved_native_progression_is_rejected(self):self.check_rejected(lambda d:d['after_aerial_native_save_baseline'].update(job=1))
 
 if __name__=='__main__':unittest.main()

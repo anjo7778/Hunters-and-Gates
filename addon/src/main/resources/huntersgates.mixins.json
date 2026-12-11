@@ -105,6 +105,7 @@
     "RangedMeleeGoalAccess",
     "RangedArrowFlightAccess",
     "RangedHostileDamageMixin",
+    "RangedLegacyChanceDodgeMixin",
     "RangedMobAttackBoundsAccess",
     "RangedLegacyMeleeReachAccess",
     "RangedEpicColliderBoundsAccess",

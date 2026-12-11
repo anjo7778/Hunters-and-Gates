@@ -292,6 +292,7 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
                        ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
                        ordinary_karma_before=0,ordinary_karma_after=1.2,ordinary_karma_original_confirmed_damage_only=True,
                        hostile_karma_actual_native_hit=True,hostile_karma_after=.3,hostile_karma_paid_outgoing_after=0,hostile_karma_fabricated_entry_rejected=True,
+                       legacy_native_chance_dodge_retired=True,legacy_native_chance_dodge_actual_calls=1,legacy_native_chance_dodge_caller_entry_rejected=True,
                        melee_root_motion_native_tick=100,melee_root_motion_original_body=enemy,melee_root_motion_per_tick=[.1,.2,.3,.4],melee_root_motion_original_observation=True,
                        melee_full_observed_contact_ticks=4,melee_original_observation_scope_retired=True,
                        melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
@@ -322,6 +323,9 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_defense_toggle_must_preserve_original_saved_choice(self):self.rows['adopted']['melee_original_automatic_preference_restored']=False;self.rejected()
     def test_native_ai_and_physics_cannot_be_disabled(self):self.rows['reopened']['melee_original_ai_physics_and_damage_preserved']=False;self.rejected()
     def test_default_defense_cannot_depend_on_a_prior_manual_cast(self):self.rows['adopted']['melee_default_runtime_present_before_payment']=False;self.rejected()
+    def test_adopted_defense_cannot_retain_free_native_chance_immunity(self):self.rows['adopted']['legacy_native_chance_dodge_retired']=False;self.rejected()
+    def test_retirement_requires_an_actual_original_native_call(self):self.rows['reopened']['legacy_native_chance_dodge_actual_calls']=0;self.rejected()
+    def test_direct_call_cannot_fabricate_native_retirement(self):self.rows['adopted']['legacy_native_chance_dodge_caller_entry_rejected']=False;self.rejected()
     def test_mastery_proof_cannot_install_the_optional_observer(self):self.rows['reopened']['ordinary_mastery_no_optional_observer']=False;self.rejected()
     def test_mastery_tick_alone_cannot_substitute_for_existing_evidence(self):self.rows['adopted']['ordinary_mastery_original_evidence_changed']=False;self.rejected()
     def test_mastery_proof_requires_actual_paid_useful_damage(self):self.rows['reopened']['ordinary_mastery_actual_health_lost']=0;self.rejected()

@@ -201,7 +201,7 @@ public final class NativeSansRangedJourneyServer {
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();NativeCastCommits.Subscription watch;
         final Vec3 startingPosition;final float startingHealth;final double startingMana;final int enemyStarted;
         int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming,motionPacketsAtPaid,observedContactTicks;long sequence=20000;
-        Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;
+        Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;long legacyChanceBefore;
         com.huntersandgates.progression.FamilyProgress ordinaryBefore;float ordinaryTargetHealth;double ordinaryMana,ordinaryKarmaBefore;int ordinaryPaid;
         final List<Map<String,Object>> nativeSamples=new ArrayList<>();
         final List<Map<String,Object>> paymentSamples=new ArrayList<>();
@@ -344,6 +344,9 @@ public final class NativeSansRangedJourneyServer {
                 check(ticks-phaseAt<100,"Original native recovery must expire normally before disabled-defense control");
                 if(AbilityCooldowns.remainingTicks(p,"huntersgates",receipts.getFirst().ability().id())>0)return;
                 check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Original paid escape source must retire before native melee negative control");
+                legacyChanceBefore=RangedLegacyChanceDodge.observedNativeRetirements(p);
+                check(!RangedLegacyChanceDodge.retireNative(p)&&RangedLegacyChanceDodge.observedNativeRetirements(p)==legacyChanceBefore,
+                        "A caller outside the original native SenseEffect procedure cannot manufacture a retirement observation");
                 negativeHealth=p.getHealth();negativeMana=HunterMana.current(p);negativeIncoming=originalIncoming;phaseAt=ticks;phase=2;return;
             }
             check(ticks-phaseAt<180,"Same real active native melee opponent must be able to damage undefended original owner");
@@ -351,6 +354,9 @@ public final class NativeSansRangedJourneyServer {
             check(originalIncoming>negativeIncoming&&!RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge()&&HunterMana.current(p)==negativeMana&&receipts.size()==1,
                     "Disabled defense takes actual original opponent damage without a new debit/source/immunity");
             s.report.put("melee_disabled_actual_health_lost",negativeHealth-p.getHealth());s.report.put("melee_disabled_original_incoming_events",originalIncoming-negativeIncoming);
+            long retired=RangedLegacyChanceDodge.observedNativeRetirements(p)-legacyChanceBefore;
+            check(retired>0,"The actual original native incoming hit must retire unpaid chance cancellation/teleport before applying genuine damage");
+            s.report.put("legacy_native_chance_dodge_retired",true);s.report.put("legacy_native_chance_dodge_actual_calls",retired);s.report.put("legacy_native_chance_dodge_caller_entry_rejected",true);
             automatic(true);s.report.put("melee_original_automatic_preference_restored",true);s.report.put("melee_disabled_no_payment_or_free_defense",true);s.report.put("melee_original_ai_physics_and_damage_preserved",true);
             noOutcomeObserver();ordinaryBefore=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow().families().get("sans");ordinaryTargetHealth=enemy.getHealth();
             var karma=RangedCombatRuntime.current(p).orElseThrow();ordinaryKarmaBefore=karma.paidKarmaOn(enemy);
@@ -432,6 +438,7 @@ public final class NativeSansRangedJourneyServer {
                 row.put("position",p.position());row.put("hp",p.getHealth());row.put("mp",HunterMana.current(p));row.put("points",net.solocraft.util.JobChangeQuestManager.advancementPoints(p));row.put("required",net.solocraft.util.JobChangeQuestManager.requiredPoints(p));
                 row.put("maximum_hp",p.getMaxHealth());row.put("native_vitality",state(p).Vitality);row.put("native_agility",state(p).Speed);row.put("native_perception",state(p).perception);row.put("native_durability",state(p).Durability);
                 row.put("selection",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));row.put("paid_hits",paidHits);row.put("paid_damage",paidDamage);row.put("trial",RangedJobTrial.observe(p).orElse(null));
+                row.put("retired_native_unpaid_chance_dodge_calls",RangedLegacyChanceDodge.observedNativeRetirements(p));
                 row.put("on_ground",p.onGround());row.put("no_gravity",p.isNoGravity());row.put("invulnerable",p.isInvulnerable());row.put("no_physics",p.noPhysics);row.put("mining",breaking==null?"":breaking.toShortString());
                 row.put("native_feedback",List.copyOf(s.player.feedback));row.put("native_sprinting",p.isSprinting());
                 row.put("native_ready_current",ready!=null&&ready.current(p));row.put("native_listener_owns_body",p.connection.player==p);

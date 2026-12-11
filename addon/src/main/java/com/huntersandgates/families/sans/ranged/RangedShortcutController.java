@@ -23,11 +23,12 @@ public final class RangedShortcutController extends LeasedFamilyController imple
             if(plan.evasionAction()){
                 var escape=plan.evasion();var origin=e.actor().position();
                 int before=RangedWorldWorkBudget.observedOwnerUse(plan.owner());var status=escape.activationStatus(plan.owner());boolean moved=false;
+                var motionBefore=RangedCombatRuntime.NativeMotion.capture(plan.owner());
                 if(status==RangedEvasionPlanning.Activation.CURRENT){
                     moved=escape.kind()==RangedEvasionPlanning.Kind.STEP?e.rangedEvasionStep(escape.destination()):e.teleport(escape.destination());
                     if(moved&&e.actor().position().distanceToSqr(origin)>.0025){setPos(e.actor().position());plan.runtime().evaded(this,origin);}
                 }
-                plan.runtime().recordMovement(this,escape.airborne()?"AERIAL_STEP":escape.kind().name(),status==RangedEvasionPlanning.Activation.CURRENT&&!moved?"NATIVE_MOVEMENT_VETO":status.name(),before,origin,escape.destination(),moved,escape.observation().stationaryThreatSources());
+                plan.runtime().recordMovement(this,escape.airborne()?"AERIAL_STEP":escape.kind().name(),status==RangedEvasionPlanning.Activation.CURRENT&&!moved?"NATIVE_MOVEMENT_VETO":status.name(),before,origin,escape.destination(),moved,escape.observation().stationaryThreatSources(),motionBefore);
             }else if(plan.runtime().movementAvailable()&&plan.shortcut().currentObservation(plan.owner())){var origin=e.actor().position();if(e.teleport(plan.shortcut().destination())){setPos(e.actor().position());plan.runtime().personallyMoved(this,origin);}}
         });
     }

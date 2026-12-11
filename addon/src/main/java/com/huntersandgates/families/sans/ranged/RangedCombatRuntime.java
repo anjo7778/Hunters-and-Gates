@@ -99,7 +99,10 @@ public final class RangedCombatRuntime {
     private final RangedOwnerMotion motion=new RangedOwnerMotion();
     private int rejectedEvasionTick=-1,rejectedEvasionWork;
     private String lastEvasionOutcome="UNOBSERVED";
-    public record MovementObservation(int nativeTick,String kind,String result,int workBefore,int workAfter,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,net.minecraft.world.phys.Vec3 positionAfter,boolean moved,List<UUID> originalThreatSources){
+    public record NativeMotion(net.minecraft.world.phys.Vec3 velocity,boolean grounded,double gravity,boolean noGravity,boolean noPhysics,boolean invulnerable){
+        static NativeMotion capture(ServerPlayer owner){return new NativeMotion(owner.getDeltaMovement(),owner.onGround(),owner.getGravity(),owner.isNoGravity(),owner.noPhysics,owner.isInvulnerable());}
+    }
+    public record MovementObservation(int nativeTick,String kind,String result,int workBefore,int workAfter,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,net.minecraft.world.phys.Vec3 positionAfter,boolean moved,List<UUID> originalThreatSources,NativeMotion motionBefore,NativeMotion motionAfter){
         public MovementObservation{originalThreatSources=List.copyOf(originalThreatSources);if(originalThreatSources.size()>32||originalThreatSources.stream().anyMatch(java.util.Objects::isNull))throw new IllegalArgumentException("Bounded observed original threats required");}
     }
     private MovementObservation lastMovement;
@@ -124,9 +127,9 @@ public final class RangedCombatRuntime {
                               int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen,GasterPreparationObservation lastGasterPreparation){}
     /** Read-only original owner diagnostics, no plan/source/funding or rights. */
     public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null,lastGasterPreparation);}
-    void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved,List<UUID> originalThreatSources){
+    void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved,List<UUID> originalThreatSources,NativeMotion motionBefore){
         if(!live()||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original tracked paid source required for movement observation");
-        lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved,originalThreatSources);
+        lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved,originalThreatSources,motionBefore,NativeMotion.capture(owner));
         RangedJobTrial.evasionOutcome(owner);
     }
     private java.lang.ref.WeakReference<net.minecraft.world.entity.LivingEntity> focused=new java.lang.ref.WeakReference<>(null);

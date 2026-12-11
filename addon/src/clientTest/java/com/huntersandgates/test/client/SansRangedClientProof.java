@@ -62,6 +62,13 @@ public final class SansRangedClientProof {
     private UUID firstNonce;
     private RangedPreferences beforeSettings;
     private Sample before,after,afterCombat;
+    private Sample beforeAerial,afterAerial;
+    private float aerialHealth;
+    private double aerialGroundY;
+    private UUID aerialArrow;
+    private boolean watchAerialFrames,jumpHeld;
+    private volatile RangedCombatRuntime.MovementObservation aerialMovement;
+    private final Queue<Map<String,Object>> aerialReceipts=new ConcurrentLinkedQueue<>();
     private NativeCastCommits.Subscription subscription;
     private record Step(String name,BooleanSupplier action){}
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
@@ -76,7 +83,7 @@ public final class SansRangedClientProof {
             output=mc.gameDirectory.toPath().resolve("sans-ranged-client-evidence");Files.createDirectory(output);
             evidence.put("input",marker);evidence.put("source",source);evidence.put("owner",owner.toString());
             evidence.put("mods",ModList.get().getMods().stream().map(m->m.getModId()).sorted().toList());
-            evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid Standard Gaster render/reopen on a copy. Controlled vanilla visual target; no earned level, mastery, Job/trial, Titan, full integration or complete Sans proof.");
+            evidence.put("scope","Actual client GUI2/settings acknowledgement/one paid Standard Gaster, physical ordinary jump/one paid horizontal aerial dodge against a real native arrow/natural landing/nine rendered images/reopen on a copy. Controlled vanilla visual target and arrow; no earned level, Job/trial, Titan, full integration, flight/hover or complete Sans proof.");
             NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::render);
             schedule();report("running",null);
         }catch(Exception failure){throw new IllegalStateException("Cannot initialize isolated Sans client proof",failure);}
@@ -281,14 +288,67 @@ public final class SansRangedClientProof {
             require(afterCombat.revision()==after.revision()&&afterCombat.quantity()==1&&afterCombat.job()==after.job()
                     &&HunterSkills.learned(p).containsAll(originalSkills),"Paid visual casting cannot erase original skills, edit settings or claim a Job");
             evidence.put("after_paid_visual_native_save_baseline",afterCombat);return true;});
+        server("arm original paid airborne dodge without granting anything",p->{
+            require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("sans_emergency_shortcut").name())
+                    &&RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),"Original already learned Emergency root and saved automatic dodge must authorize aerial proof");
+            if(!p.onGround()||FamilyConstructs.count(p)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")!=0
+                    ||HunterMana.current(p)!=HunterMana.maximum(p))return false;
+            require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&!p.isCreative()&&!p.isSpectator()&&p.invulnerableTime==0,"Ordinary original native player physics/damage required");
+            beforeAerial=sample(p);aerialHealth=p.getHealth();aerialGroundY=p.getY();evidence.put("before_aerial",beforeAerial);evidence.put("aerial_ground_y",aerialGroundY);evidence.put("aerial_health_before",aerialHealth);
+            subscription=NativeCastCommits.observe(p,120,r->{
+                require(r.abilityId().equals("sans_emergency_shortcut")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,
+                        "One actual already learned original player-mana Emergency receipt required");
+                require(!p.onGround()&&p.getY()>aerialGroundY+.05&&!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,
+                        "Actual native airborne body must remain ordinary and unharmed at payment");
+                double bank=HunterMana.current(p);require(bank==beforeAerial.mana()-r.paidAmount(),"Actual aerial native debit must match exactly one original receipt");
+                aerialReceipts.add(Map.of("event",r.eventId().toString(),"source_ability",r.abilityId(),"actor",r.actorId().toString(),"paid",r.paidAmount(),"bank_before",beforeAerial.mana(),"bank_after",bank,"native_tick",r.tick(),"native_position_at_payment",p.position(),"native_velocity_at_payment",p.getDeltaMovement()));
+            }).orElseThrow();return true;
+        });
+        action("press physical default Space for an ordinary jump",()->{
+            require(mc.screen==null&&mc.getOverlay()==null&&mc.player.onGround()&&mc.options.keyJump.saveString().equals("key.keyboard.space"),"Actual unobstructed supported native client with its default jump key required");
+            watchAerialFrames=true;jumpHeld=true;input.down("space");evidence.put("aerial_jump_press_client_tick",ticks);
+        });
+        server("observe actual native jump arrow and paid aerial movement",p->{
+            if(aerialArrow==null){
+                if(p.onGround()||p.getY()<=aerialGroundY+.05)return false;
+                require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,"Physical jump must preserve normal native damage/gravity/collision");
+                var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,p.serverLevel());
+                arrow.setPos(p.getEyePosition().add(0,0,5));arrow.setDeltaMovement(0,0,-1.25);arrow.setBaseDamage(2);
+                require(p.serverLevel().hasChunkAt(arrow.blockPosition())&&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),arrow,arrow.getBoundingBox())&&p.hasLineOfSight(arrow),"Actual approaching arrow must originate in visible loaded native air");
+                require(p.serverLevel().addFreshEntity(arrow),"Original normally ticking native arrow registration required");aerialArrow=arrow.getUUID();
+                evidence.put("aerial_original_arrow",Map.of("uuid",aerialArrow,"position",arrow.position(),"velocity",arrow.getDeltaMovement(),"gravity",arrow.getGravity(),"no_gravity",arrow.isNoGravity(),"native_tick",p.server.getTickCount()));
+            }
+            var observation=RangedCombatRuntime.current(p).orElseThrow().observation();evidence.put("aerial_latest_native_observation",observation);
+            var moved=observation.lastMovement();if(moved==null||!moved.originalThreatSources().contains(aerialArrow))return false;
+            require(moved.kind().equals("AERIAL_STEP")&&moved.result().equals("CURRENT")&&moved.moved(),"Actual paid native aerial movement, not a ground step or teleport, must complete");
+            require(moved.origin().y==moved.destination().y&&moved.positionAfter().distanceToSqr(moved.destination())<.0001
+                    &&moved.origin().distanceToSqr(moved.positionAfter())>.0025,"Actual native movement must be a completed horizontal displacement");
+            var motion=moved.motionBefore();var actual=moved.motionAfter();
+            require(!motion.grounded()&&!actual.grounded()&&!motion.noGravity()&&!actual.noGravity()&&!motion.noPhysics()&&!actual.noPhysics()&&!motion.invulnerable()&&!actual.invulnerable()
+                    &&motion.gravity()>0&&motion.gravity()==actual.gravity()&&motion.velocity().equals(actual.velocity()),"Original native motion/gravity must survive the paid move unchanged");
+            require(aerialReceipts.size()==1&&p.getHealth()==aerialHealth,"One real receipt and unchanged actual native HP required");
+            evidence.put("aerial_movement",moved);evidence.put("aerial_receipts",List.copyOf(aerialReceipts));aerialMovement=moved;return true;
+        });
+        waitFor("actual paid airborne client frame",()->captures.containsKey("aerial-dodge"));
+        waitFor("actual client naturally landed after physical jump",()->!jumpHeld&&mc.player.onGround()&&Math.abs(mc.player.getY()-aerialGroundY)<.001);
+        server("actual original native gravity naturally lands the unharmed owner",p->{
+            if(!p.onGround()||FamilyConstructs.count(p)!=0)return false;
+            require(Math.abs(p.getY()-aerialGroundY)<.001&&!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,
+                    "Actual native normal gravity must naturally land the same unharmed player without hover/lift/physics grants");
+            require(aerialReceipts.size()==1,"Exactly one original aerial receipt must survive natural landing");subscription.close();afterAerial=sample(p);
+            require(afterAerial.job()==afterCombat.job()&&afterAerial.revision()==afterCombat.revision()&&afterAerial.quantity()==1
+                    &&afterAerial.level()==afterCombat.level()&&afterAerial.points()==afterCombat.points()&&afterAerial.learned().equals(afterCombat.learned()),"Aerial evasion cannot claim progression or rewrite native saved choices/skills");
+            evidence.put("aerial_natural_landing",Map.of("position",p.position(),"velocity",p.getDeltaMovement(),"on_ground",p.onGround(),"gravity",p.getGravity(),"no_gravity",p.isNoGravity(),"no_physics",p.noPhysics,"flying",p.getAbilities().flying,"health",p.getHealth(),"native_tick",p.server.getTickCount(),"invulnerable",p.isInvulnerable()));
+            evidence.put("after_aerial_native_save_baseline",afterAerial);return true;
+        });
         action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual integrated server stopped",()->mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
         action("reopen same original copied world",this::open);
         waitFor("new actual client body receives new READY nonce",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&!state().session().equals(firstNonce)&&preferences()!=null);
         action("finish normal verified-copy reopen",()->opening=false);
         server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
-            require(reopened.quantity()==1&&reopened.revision()==afterCombat.revision()&&reopened.body()!=afterCombat.body()&&reopened.owner().equals(owner)
-                    &&reopened.level()==afterCombat.level()&&reopened.job()==afterCombat.job()&&reopened.points()==afterCombat.points()&&reopened.learned().equals(afterCombat.learned()),
+            require(reopened.quantity()==1&&reopened.revision()==afterAerial.revision()&&reopened.body()!=afterAerial.body()&&reopened.owner().equals(owner)
+                    &&reopened.level()==afterAerial.level()&&reopened.job()==afterAerial.job()&&reopened.points()==afterAerial.points()&&reopened.learned().equals(afterAerial.learned()),
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});
         action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("reopened production settings visible",this::settingsOpened);capture("settings-reopened");
@@ -299,6 +359,11 @@ public final class SansRangedClientProof {
         try{
             ticks++;require(System.nanoTime()-started<300_000_000_000L,"Sans client exceeded original five-minute fixture bound");
             if(nativeWelcome()||worldConfirmation())return;
+            if(jumpHeld&&mc.player!=null&&!mc.player.onGround()&&mc.player.getY()>aerialGroundY+.05){
+                require(GLFW.glfwGetKey(mc.getWindow().getWindow(),GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS&&mc.options.keyJump.isDown(),"Actual GLFW Space and original native jump mapping must both observe the physical jump");
+                evidence.put("aerial_actual_glfw_jump",true);evidence.put("aerial_client_jump_position",mc.player.position());evidence.put("aerial_client_jump_velocity",mc.player.getDeltaMovement());
+                input.up("space");jumpHeld=false;evidence.put("aerial_jump_release_client_tick",ticks);
+            }
             if(current==null){current=steps.poll();if(current==null)return;stepStarted=System.nanoTime();report("running",null);}
             require(System.nanoTime()-stepStarted<90_000_000_000L,"Sans client step exceeded ninety seconds: "+current.name());
             if(current.action().getAsBoolean()){checks.add(current.name());current=null;}
@@ -307,6 +372,18 @@ public final class SansRangedClientProof {
     private void render(RenderFrameEvent.Post event){
         if(finished)return;frames++;
         try{
+            var moved=aerialMovement;
+            if(watchAerialFrames&&moved!=null&&!captures.containsKey("aerial-dodge")&&mc.player!=null&&!mc.player.onGround()
+                    &&mc.player.getY()>aerialGroundY+.05&&mc.player.position().subtract(moved.positionAfter()).horizontalDistanceSqr()<.01
+                    &&mc.screen==null&&mc.getOverlay()==null){
+                require(mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK&&!mc.player.isNoGravity()&&!mc.player.noPhysics&&!mc.player.getAbilities().flying&&!mc.player.isInvulnerable(),
+                        "Actual unhindered native aerial client must render without gravity/physics changes");
+                var metadata=new LinkedHashMap<String,Object>();metadata.put("actual_movement",moved);metadata.put("original_arrow_uuid",aerialArrow);
+                metadata.put("actual_client_position",mc.player.position());metadata.put("actual_client_velocity",mc.player.getDeltaMovement());metadata.put("actual_client_on_ground",mc.player.onGround());
+                metadata.put("actual_client_gravity",mc.player.getGravity());metadata.put("actual_client_no_gravity",mc.player.isNoGravity());metadata.put("actual_client_no_physics",mc.player.noPhysics);metadata.put("actual_client_flying",mc.player.getAbilities().flying);
+                metadata.put("actual_client_invulnerable",mc.player.isInvulnerable());
+                metadata.put("camera",mc.options.getCameraType().name());metadata.put("native_screen","none");writeCapture("aerial-dodge",metadata);
+            }
             // Observe actual rendered native charge frames immediately after
             // the physical press, including frames before the release step.
             // Slow software rendering must not miss a short genuine charge
@@ -367,6 +444,7 @@ public final class SansRangedClientProof {
             evidence.put("failure_native_ui",state);
             try{evidence.put("failure_physical_input",physicalInputObservation());}catch(RuntimeException diagnostic){evidence.put("failure_physical_input_error",diagnostic.toString());}
             evidence.put("receipts_at_failure",List.copyOf(receipts));
+            evidence.put("aerial_receipts_at_failure",List.copyOf(aerialReceipts));
             try(var bitmap=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
                 var file=output.resolve("failure-native-frame.png");if(!Files.exists(file)){bitmap.writeToFile(file);evidence.put("failure_frame_sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));}
             }catch(Exception diagnostic){evidence.put("failure_frame_error",diagnostic.toString());}

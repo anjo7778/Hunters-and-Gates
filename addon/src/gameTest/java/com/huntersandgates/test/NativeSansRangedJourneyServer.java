@@ -233,8 +233,22 @@ public final class NativeSansRangedJourneyServer {
         void approachOrdinarily(){
             var p=s.player.p;if(!p.onGround()||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;
             var toward=enemy.position().subtract(p.position()).multiply(1,0,1);
-            if(toward.lengthSqr()<=1.6*1.6)return;
-            var delta=toward.normalize().scale(Math.min(.18,Math.sqrt(toward.lengthSqr())-1.6));
+            boolean perceived=com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.canSee(enemy,p);
+            Vec3 delta;
+            if(!perceived&&toward.lengthSqr()<=2.25*2.25){
+                // Native voluntary AI cannot use an unseen target behind its
+                // head-facing cone. Walk around into actual view; never turn
+                // the opponent or install awareness/AI state on its behalf.
+                var outward=toward.scale(-1).normalize();
+                var face=Vec3.directionFromRotation(enemy.getXRot(),enemy.getYHeadRot()).multiply(1,0,1).normalize();
+                double turn=outward.x*face.z-outward.z*face.x;
+                var tangent=new Vec3(-outward.z,0,outward.x).scale(turn<0?-1:1);
+                double radius=outward.lengthSqr()>0?Math.sqrt(toward.lengthSqr()):0;
+                delta=tangent.add(outward.scale(Math.max(-.5,Math.min(.5,(1.8-radius)*.5)))).normalize().scale(.18);
+            }else{
+                if(toward.lengthSqr()<=1.6*1.6)return;
+                delta=toward.normalize().scale(Math.min(.18,Math.sqrt(toward.lengthSqr())-1.6));
+            }
             var destination=p.position().add(delta);var floor=BlockPos.containing(destination).below();
             if(!p.serverLevel().hasChunkAt(floor)||!p.serverLevel().getBlockState(floor).isFaceSturdy(p.serverLevel(),floor,net.minecraft.core.Direction.UP)
                     ||!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox().expandTowards(delta)))return;
@@ -248,6 +262,7 @@ public final class NativeSansRangedJourneyServer {
             if((ticks==1||ticks%10==0)&&nativeSamples.size()<60){var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("enemy_ticks",enemy.tickCount);row.put("position",enemy.position());row.put("phase",phase);
                 row.put("enemy_ticking_chunk",p.serverLevel().isPositionEntityTicking(enemy.blockPosition()));row.put("target_owner",enemy.getTarget()==p);row.put("navigation_done",enemy.getNavigation().isDone());
                 row.put("owner_los",p.hasLineOfSight(enemy));row.put("enemy_los",enemy.hasLineOfSight(p));row.put("owner_invisible",p.isInvisible());row.put("owner_ability_invulnerable",p.getAbilities().invulnerable);
+                row.put("enemy_y_head",enemy.getYHeadRot());row.put("enemy_perceives_owner",com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.canSee(enemy,p));
                 check(enemy.goalSelector.getAvailableGoals().size()<=32,"Original native goal observation stays bounded");
                 row.put("goals",enemy.goalSelector.getAvailableGoals().stream().map(g->Map.of("type",g.getGoal().getClass().getName(),"running",g.isRunning(),"clock",g.getGoal() instanceof net.minecraft.world.entity.ai.goal.MeleeAttackGoal?((com.huntersandgates.mixin.RangedMeleeGoalAccess)g.getGoal()).huntersgates$meleeRemaining():-1)).toList());
                 var existing=runtimeObservation(p);existing.ifPresent(observation->row.put("actual_runtime",observation));
@@ -447,7 +462,7 @@ public final class NativeSansRangedJourneyServer {
             // The ordinary focus key may clear an old focus or acquire the
             // nearest actual legal reticle body. Never write a target UUID.
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                    new MonarchControlPacket.Input(s.player.controls.session(),input,6,MonarchInputArbiter.Kind.TAP.ordinal(),input)));
+                    new MonarchControlPacket.Input(s.player.controls.session(),input,6,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
             check(HunterMana.current(p)==before,"Actual focus input changes neither resources nor a paid source");
             s.report.put("native_job_last_actual_focus_input",Map.of("native_tick",s.server.getTickCount(),"visible_requested_body",target.getUUID(),
                     "actual_native_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_visible_mainhand",target.getMainHandItem().getItem().toString()));

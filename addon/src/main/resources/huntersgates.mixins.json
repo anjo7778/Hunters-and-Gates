@@ -104,7 +104,9 @@
     "RangedPlayerSaveAccess",
     "RangedMeleeGoalAccess",
     "RangedMobAttackBoundsAccess",
-    "RangedLegacyMeleeReachAccess"
+    "RangedLegacyMeleeReachAccess",
+    "RangedEpicColliderBoundsAccess",
+    "RangedEpicMultiColliderAccess"
   ],
   "injectors": {
     "defaultRequire": 1

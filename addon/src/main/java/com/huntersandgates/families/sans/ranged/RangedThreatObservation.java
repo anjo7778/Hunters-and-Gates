@@ -18,6 +18,7 @@ public final class RangedThreatObservation {
     public record Result(Denial denial,Optional<Snapshot> snapshot){}
     private interface Source {boolean current(ServerPlayer observer);}
     private record OriginalMelee(RangedMeleeThreat.Observation observation) implements Source {public boolean current(ServerPlayer owner){return observation.current(owner);}}
+    private record OriginalAnimatedMelee(RangedAnimatedMeleeThreat.Observation observation) implements Source {public boolean current(ServerPlayer owner){return observation.current(owner);}}
     private record OriginalBeam(RangedGasterController body,int age) implements Source {
         public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.fundedActive()&&body.leaseValid()
                 &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
@@ -111,11 +112,15 @@ public final class RangedThreatObservation {
             var toward=mob.getEyePosition().subtract(owner.getEyePosition());
             if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;
             if(!RangedWorldWorkBudget.tryUse(owner,mob.getBoundingBox(),32))return deny(Denial.WORK_BUDGET);
-            var melee=RangedMeleeThreat.capture(owner,mob).orElse(null);if(melee==null)continue;
+            var melee=RangedMeleeThreat.capture(owner,mob).orElse(null);
+            var animated=melee==null&&net.neoforged.fml.ModList.get().isLoaded("epicfight")?RangedAnimatedMeleeThreat.capture(owner,mob):null;
+            if(animated!=null&&animated.workDenied())return deny(Denial.WORK_BUDGET);
+            if(melee==null&&(animated==null||animated.observation().isEmpty()))continue;
             var sight=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),mob.getEyePosition(),.02);
             if(sight.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(sight.trace().orElseThrow().obstructed())continue;
             if(threats.size()>=32)return deny(Denial.TOO_MANY);
-            originals.add(new OriginalMelee(melee));threats.add(melee.trajectory());
+            if(melee!=null){originals.add(new OriginalMelee(melee));threats.add(melee.trajectory());}
+            else{var original=animated.observation().orElseThrow();originals.add(new OriginalAnimatedMelee(original));threats.add(original.trajectory());}
         }
         var snapshot=new Snapshot(owner,ready,originals,threats,runtime,translation);return snapshot.current(owner)?new Result(Denial.NONE,Optional.of(snapshot)):deny(Denial.STALE);
     }

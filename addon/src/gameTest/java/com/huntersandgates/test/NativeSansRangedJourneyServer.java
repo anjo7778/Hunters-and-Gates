@@ -206,8 +206,19 @@ public final class NativeSansRangedJourneyServer {
             watch=NativeCastCommits.observe(p,200,receipt->{
                 check(RangedLegacyRoutes.route(receipt.ability().id()).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,"Only the original learned paid native evasion may fund a melee escape");
                 receipts.add(receipt);paidAt=s.server.getTickCount();paidOrigin=p.position();
-                actualClock=enemy.goalSelector.getAvailableGoals().stream().filter(g->g.isRunning()&&g.getGoal() instanceof net.minecraft.world.entity.ai.goal.MeleeAttackGoal)
+                actualClock=enemy.goalSelector.getAvailableGoals().stream().filter(g->g.isRunning()&&(g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.MeleeAttackGoal.class||g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.ZombieAttackGoal.class))
                         .mapToInt(g->((com.huntersandgates.mixin.RangedMeleeGoalAccess)g.getGoal()).huntersgates$meleeRemaining()).min().orElse(-1);
+                if(actualClock<0&&net.neoforged.fml.ModList.get().isLoaded("epicfight")){
+                    var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getEntityPatch(enemy,yesman.epicfight.world.capabilities.entitypatch.mob.ZombiePatch.class);
+                    if(patch!=null){var animationPlayer=patch.getServerAnimator().getPlayerFor(null);
+                        if(animationPlayer.getAnimation().get() instanceof yesman.epicfight.api.animation.types.AttackAnimation attack){
+                            float elapsed=animationPlayer.getElapsedTime(),speed=attack.getPlaySpeed(patch,attack);
+                            actualClock=Arrays.stream(attack.phases).filter(phase->phase.contact>=elapsed&&phase.preDelay-elapsed<=.2*speed)
+                                    .mapToInt(phase->(int)Math.max(0,Math.ceil((phase.preDelay-elapsed)/(.05*speed)))).min().orElse(-1);
+                            s.report.put("melee_original_animation_preparation",Map.of("animation",animationPlayer.getAnimation().toString(),"elapsed",elapsed,"speed",speed,"remaining",actualClock));
+                        }
+                    }
+                }
                 recovery=AbilityCooldowns.remainingTicks(p,"huntersgates",receipt.ability().id());
                 check(actualClock>=0&&actualClock<=4&&enemy.getTarget()==p&&p.position().equals(startingPosition),"Actual running original melee goal/clock and unmoved original body must precede payment");
                 check(startingMana-HunterMana.current(p)==receipt.paidAmount(),"Actual native melee evasion debit must precede movement");

@@ -1,6 +1,7 @@
 # Alpha 1 Hunter experience overhaul
 
-Started 2026-12-10 (America/Toronto). **Status: first increment in development.**
+Started 2026-12-10 (America/Toronto). **Status: registered guidance and the bounded
+Home/continuation increment are implemented; current-source qualification is in progress.**
 This document records the owner's authorization to start the overhaul and the
 priority direction discussed during the Alpha 1 playtest. It is a staged plan,
 not an implementation result, test receipt or release acceptance. Later
@@ -101,13 +102,45 @@ only useful if the existing providers can support it truthfully.
 
 ## 3. Subsequent interface work
 
-The implemented entry point for the first increment is a highlighted **My
-assignment** tile in the existing tablet. It opens the focused registration
-page and can return to the original Hunter Hub. The native Home dashboard and
-its world statistics have not yet been redesigned.
+The highlighted **My assignment** tile opens the registered destination and
+compass controls. Its original **Open Hunter Hub**, **Back**, and compass
+controls remain, with **Operations / Raids**, **Career record**, and **Return to
+world** as direct continuation actions. Compact windows shorten those labels
+without changing the action. Operations and Career first restore the actual
+native Hub supplied by the authorized tablet session, then send its existing
+page request. The server rechecks the device/session and chooses the allowed
+tab. A new local tab value or a copied native account is not used as proof of
+access. Leaving that connection or world closes the assignment page.
 
-After the first increment works, improve the rest of the same journey in small
-changes that reuse the current authorized actions:
+The bound native tablet's ordinary Hunter Home now leads with the current
+assignment and its next step. Its profile retains the server-provided rank,
+level and available public balance; the balance comes from the existing
+`PlayerGuildFunds` boundary, including its `WorldCredits` integration. Its guild
+panel retains membership, role, guild progression, directory/raid links and the
+original pending-invitation Accept/Decline actions. The layout used for those
+buttons is also used for hit testing. The server's `RANKER` mode includes
+ordinary guild members; owners, officers and vice masters use the unchanged
+management Home. Career-choice/founder screens and computer access remain
+under their original native presentation.
+
+Readiness is reviewed at the real entrance: **Return to world** closes the
+tablet, after which the player interacts with the Gate. That original entry
+flow supplies current eligibility, team options, terms and rejection feedback.
+The continuation UI does not poll the native entry snapshot, send an entry
+mutation merely to inspect it, create a reservation, or bypass the current
+dimension/distance, civic, ownership or readiness checks. The navigation
+projection remains read-only.
+
+For a witnessed clear, **Career record** opens the actual native progression
+page and **Operations / Raids** offers the next selection. A clear marker or
+current wallet balance is not presented as an individual reward receipt. The
+existing clear/contract/payment owners retain their own settlement behavior;
+this increment adds no claim button or second payment. An actual paid-run
+receipt remains part of the ordinary Survival qualification, not a result
+inferred from this Home layout.
+
+The following broader interface targets remain candidates for separately
+bounded follow-up work, selected from the native inventory:
 
 - Make Home answer what the Hunter is doing and what action is available next.
   Explain registration, travelling, readiness, active raid and completion from
@@ -127,8 +160,9 @@ changes that reuse the current authorized actions:
   and reward events where an existing owner supplies those events. Keep their
   scope local; this does not require a new messaging service.
 
-These are a direction for follow-up increments. Their exact screens and actions
-must be selected from the native inventory before being claimed as delivered.
+Only the Home, continuation and entrance-readiness explanation described above
+are implemented by this bounded second increment. The remaining targets are
+not claimed as delivered by that work.
 
 ## 4. Gameplay priorities beyond the menus
 
@@ -155,7 +189,7 @@ outside the first increment.
 | Increment | Concrete scope | Exit evidence | Status |
 | --- | --- | --- | --- |
 | 1. Registered Gate guidance | Native destination projection, compact direction/distance guidance, valid/empty/unavailable states and Home/action continuity. | Actual registration through the supported native screen; correct entrance guidance and invalidation; targeted native/persistence/rendered evidence plus ordinary Survival use. | In development; no pass claimed by this plan. |
-| 2. Assignment completion flow | Selected app labels/navigation, eligibility/readiness explanations, correct completion/reward presentation and role-aware actions. | A real accepted job can be followed from registration through return and its original payment without dead ends or duplicate transactions. | Planned; exact sub-scope follows the owner inventory. |
+| 2. Assignment continuation | Task-focused ordinary Hunter Home; direct native Operations/Career routes; return to the real entrance for current readiness; truthful clear/progression and balance presentation; retained member/invite flows. | Current-source rendered route/control evidence and native owner regressions. An ordinary accepted run through return and original payment remains separate Survival qualification. | Bounded implementation on the overhaul branch; verification pending. No new reward receipt or payment owner. |
 | 3. Gameplay corrections | Fix demonstrated combat/class/reward/recovery problems in the existing loop, one bounded correction at a time. | Repeated real Gate runs, useful earned equipment, ordinary death/recovery and unchanged native progression/ownership. | Priorities identified; fixes depend on observed defects. |
 | 4. Selected depth | Evaluate a small mission/encounter variation or local consequence and any remaining native-team reliability work. | A separately specified, playable and source-qualified addition using existing owners. | Candidate work; not implied completion or mandatory scope expansion. |
 

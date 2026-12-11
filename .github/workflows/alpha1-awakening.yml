@@ -199,6 +199,15 @@ jobs:
           python tools/verify_alpha1_rendered.py --source "$GITHUB_SHA" --seed 9 \
             --root addon/build/alpha1-client --output test-results/alpha1/rendered/result.json \
             2>&1 | tee test-results/alpha1/rendered/verifier-console.log
+      - name: Require Gate navigation controls, frames and saved preference evidence
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p test-results/alpha1/rendered
+          python tools/verify_alpha1_navigation_rendered.py --source "$GITHUB_SHA" \
+            --root addon/build/alpha1-client --output test-results/alpha1/rendered/navigation-result.json \
+            2>&1 | tee test-results/alpha1/rendered/navigation-verifier-console.log
       - name: Preserve original rendered evidence and failures without dependency archives or region data
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -209,6 +218,7 @@ jobs:
             addon/build/alpha1-client/*/alpha1-client.marker
             addon/build/alpha1-client/*/alpha1-runtime-inputs.json
             addon/build/alpha1-client/*/alpha1-client-evidence/
+            addon/build/alpha1-client/*/alpha1-navigation-evidence/
             addon/build/alpha1-client/*/logs/
             addon/build/alpha1-client/*/crash-reports/
             addon/build/alpha1-client/*/hs_err_pid*.log

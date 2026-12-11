@@ -197,10 +197,15 @@ public final class HunterTabletScreen extends Screen {
         CivicTheme.line(g,font,"News app • full public records",x+7,layout.bottom-13,w-14,CivicTheme.MUTED);
     }
     private void openAssignment(){
-        minecraft.setScreen(new GateAssignmentScreen(this,this::openNativeHub));
+        minecraft.setScreen(new GateAssignmentScreen(this,this::openNativeHub,
+                ()->openNativePage(HunterHubRoutes.Page.OPERATIONS),
+                ()->openNativePage(HunterHubRoutes.Page.CAREER)));
     }
     private void openNativeHub(){
         NativeTabletShell.open(this,nativeHub);
+    }
+    private void openNativePage(HunterHubRoutes.Page page){
+        if(NativeTabletShell.open(this,nativeHub))HunterHubRoutes.open(nativeHub,page);
     }
     private void openGuildRoster(){
         if(NativeTabletShell.open(this,nativeHub))

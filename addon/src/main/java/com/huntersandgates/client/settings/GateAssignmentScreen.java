@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -16,25 +17,32 @@ import net.minecraft.util.FormattedCharSequence;
 public final class GateAssignmentScreen extends Screen {
     private final Screen parent;
     private final Runnable openHunterHub;
+    private final Runnable openOperations;
+    private final Runnable openCareer;
     private final ClientPacketListener connection;
+    private final ClientLevel level;
     private CivicTheme.CivicButton compass;
-    private int x, y, w, h, footer, scroll, visibleLines, totalLines;
+    private int x, y, w, h, footer, actionRow, scroll, visibleLines, totalLines;
     private Boolean requestedEnabled;
     private long requestedRevision;
     private int pendingTicks;
     private String notice = "";
     private record Line(FormattedCharSequence text, int color) {}
 
-    public GateAssignmentScreen(Screen parent, Runnable openHunterHub) {
+    public GateAssignmentScreen(Screen parent, Runnable openHunterHub, Runnable openOperations, Runnable openCareer) {
         super(Component.literal("My assignment"));
         this.parent = parent;
         this.openHunterHub = openHunterHub;
+        this.openOperations = openOperations;
+        this.openCareer = openCareer;
         this.connection = Minecraft.getInstance().getConnection();
+        this.level = Minecraft.getInstance().level;
     }
 
     private boolean sameConnection() {
         var mc = Minecraft.getInstance();
-        return connection != null && connection == mc.getConnection() && mc.player != null && mc.level != null;
+        return connection != null && connection == mc.getConnection() && mc.player != null
+                && level != null && level == mc.level;
     }
 
     @Override protected void init() {
@@ -44,16 +52,23 @@ public final class GateAssignmentScreen extends Screen {
         x = (width - w) / 2;
         y = (height - h) / 2;
         footer = y + h - 28;
+        actionRow = footer - 26;
         compass = null;
         if (w < 220 || h < 136) {
             if (w >= 60 && h >= 50) button("Back", x + 8, footer, w - 16, this::onClose, "Return to the tablet");
             return;
         }
         int buttonWidth = (w - 32) / 3;
+        button(w < 380 ? "Operations" : "Operations / Raids", x + 8, actionRow, buttonWidth,
+                () -> openThroughParent(openOperations), "Open the authorized Operations page to review Gate registration and team options.");
+        button(w < 330 ? "Career" : "Career record", x + 16 + buttonWidth, actionRow, buttonWidth,
+                () -> openThroughParent(openCareer), "Review your recorded career progression in the Hunter Hub.");
+        button(w < 380 ? "Resume" : "Return to world", x + 24 + buttonWidth * 2, actionRow, buttonWidth,
+                this::returnToWorld, "Close the tablet. At the entrance, interact with the Gate to check current entry requirements.");
         compass = button("Compass", x + 8, footer, buttonWidth, this::toggleCompass,
                 "Show or hide directions to your registered Gate. This choice is remembered.");
         button(w < 380 ? "Hunter Hub" : "Open Hunter Hub", x + 16 + buttonWidth, footer, buttonWidth,
-                this::openHub, "Choose Operations / Raids to find and register a Gate.");
+                this::openHub, "Open the original authorized Hunter Hub.");
         button("Back", x + 24 + buttonWidth * 2, footer, buttonWidth, this::onClose, "Return to the tablet");
         updateCompass();
     }
@@ -86,10 +101,18 @@ public final class GateAssignmentScreen extends Screen {
     }
 
     private void openHub() {
+        openThroughParent(openHunterHub);
+    }
+
+    private void openThroughParent(Runnable action) {
         if (!sameConnection() || minecraft.screen != this) return;
         // The existing guarded opener requires its original tablet parent to be current.
         minecraft.setScreen(parent);
-        if (minecraft.screen == parent) openHunterHub.run();
+        if (minecraft.screen == parent) action.run();
+    }
+
+    private void returnToWorld() {
+        if (sameConnection() && minecraft.screen == this) minecraft.setScreen(null);
     }
 
     @Override public void tick() {
@@ -119,12 +142,13 @@ public final class GateAssignmentScreen extends Screen {
             return lines;
         }
         var view = GateNavigationClient.current();
-        append(lines, statusTitle(view.status()), CivicTheme.BLUE);
-        append(lines, statusDetail(view.status()), CivicTheme.TEXT);
+        var summary = HunterJourneySummary.of(true, view);
+        append(lines, summary.title(), CivicTheme.BLUE);
+        append(lines, summary.detail(), CivicTheme.TEXT);
         var target = view.target();
         if (target != null) {
             append(lines, " ", CivicTheme.TEXT);
-            append(lines, "Destination: " + dimensionName(target.dimension()), CivicTheme.TEXT);
+            append(lines, "Destination: " + HunterJourneySummary.dimensionName(target.dimension()), CivicTheme.TEXT);
             append(lines, "Entrance: X " + target.x() + "  Y " + target.y() + "  Z " + target.z(), CivicTheme.TEXT);
             String currentDimension = minecraft.level.dimension().location().toString();
             if (target.dimension().equals(currentDimension)
@@ -132,53 +156,26 @@ public final class GateAssignmentScreen extends Screen {
                 var player = minecraft.player;
                 var guide = GateNavigation.guidance(target, player.getX(), player.getY(), player.getZ(), player.getYRot());
                 append(lines, guide.blocks() + " blocks away · " + guide.cardinal(), CivicTheme.GREEN);
-            } else if (!target.dimension().equals(currentDimension)) {
-                append(lines, "Return to " + dimensionName(target.dimension()) + " to follow this entrance.", CivicTheme.GOLD);
+            } else if (!target.dimension().equals(currentDimension)
+                    && (view.status() == GateNavigation.Status.REGISTERED || view.status() == GateNavigation.Status.LAST_KNOWN)) {
+                append(lines, "Return to " + HunterJourneySummary.dimensionName(target.dimension()) + " to follow this entrance.", CivicTheme.GOLD);
             }
+        }
+        if (view.status() == GateNavigation.Status.REGISTERED || view.status() == GateNavigation.Status.LAST_KNOWN) {
+            append(lines, " ", CivicTheme.TEXT);
+            append(lines, "Entry readiness", CivicTheme.BLUE);
+            append(lines, "Return to the world and interact with the entrance. The Gate checks your current eligibility, team and entry terms; follow any reason it gives when entry is unavailable.", CivicTheme.TEXT);
         }
         append(lines, " ", CivicTheme.TEXT);
         append(lines, "Compass: " + (view.enabled() ? "On" : "Hidden")
                 + ". Directions appear while travelling toward a registered Gate in the same dimension.", CivicTheme.MUTED);
-        append(lines, "Operations / Raids in the Hunter Hub lets you find and register a Gate.", CivicTheme.MUTED);
+        append(lines, "Operations / Raids opens Gate registration and team options. Career record opens your recorded progression.", CivicTheme.MUTED);
         append(lines, "Leaving the world cancels Gate registration and team reservations. Your compass choice is remembered.", CivicTheme.MUTED);
         return lines;
     }
 
     private void append(List<Line> lines, String text, int color) {
         for (var line : font.split(Component.literal(text), Math.max(1, w - 24))) lines.add(new Line(line, color));
-    }
-
-    private static String dimensionName(String dimension) {
-        return switch (dimension) {
-            case "minecraft:overworld" -> "Overworld";
-            case "minecraft:the_nether" -> "Nether";
-            case "minecraft:the_end" -> "The End";
-            default -> dimension;
-        };
-    }
-
-    private static String statusTitle(GateNavigation.Status status) {
-        return switch (status) {
-            case NONE -> "No Gate registered";
-            case REGISTERED -> "Registered · travel to the Gate";
-            case LAST_KNOWN -> "Last known Gate location";
-            case PREPARING -> "Preparing for entry";
-            case ENTERED -> "Inside the dungeon";
-            case CLEARED -> "Gate cleared";
-            case UNAVAILABLE -> "Gate location unavailable";
-        };
-    }
-
-    private static String statusDetail(GateNavigation.Status status) {
-        return switch (status) {
-            case NONE -> "Open the Hunter Hub, choose Operations / Raids and register an available Gate.";
-            case REGISTERED -> "Reach the entrance and interact with the Gate. Your team, readiness and entry requirements still apply.";
-            case LAST_KNOWN -> "This Gate cannot currently be confirmed. Its last registered entrance is shown; check the location or choose another Gate.";
-            case PREPARING -> "Your accepted entry is being prepared. Wait for the Gate to admit you.";
-            case ENTERED -> "Complete the dungeon objective and use its return route. Overworld directions are hidden during the raid.";
-            case CLEARED -> "The Gate is marked cleared. Review the raid result in the Hunter Hub or register your next Gate.";
-            case UNAVAILABLE -> "Your registered Gate cannot currently be located or confirmed. Open the Hunter Hub to review the selection or register another Gate.";
-        };
     }
 
     @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
@@ -191,7 +188,7 @@ public final class GateAssignmentScreen extends Screen {
         }
         var lines = content();
         int top = y + 45, pitch = font.lineHeight + 3;
-        visibleLines = Math.max(1, (footer - top - 20) / pitch);
+        visibleLines = Math.max(1, (actionRow - top - 20) / pitch);
         totalLines = lines.size();
         scroll = Math.max(0, Math.min(scroll, Math.max(0, totalLines - visibleLines)));
         int end = Math.min(totalLines, scroll + visibleLines);
@@ -201,11 +198,11 @@ public final class GateAssignmentScreen extends Screen {
         }
         String footerHint = totalLines > visibleLines
                 ? (scroll + 1) + "–" + end + " of " + totalLines + " · Scroll for more" : notice;
-        CivicTheme.line(g, font, footerHint, x + 12, footer - 13, w - 24, CivicTheme.MUTED);
+        CivicTheme.line(g, font, footerHint, x + 12, actionRow - 13, w - 24, CivicTheme.MUTED);
     }
 
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double horizontal, double vertical) {
-        if (mouseX >= x && mouseX <= x + w && mouseY >= y + 37 && mouseY < footer) {
+        if (mouseX >= x && mouseX <= x + w && mouseY >= y + 37 && mouseY < actionRow) {
             scroll = Math.max(0, Math.min(Math.max(0, totalLines - visibleLines), scroll - (int) Math.signum(vertical) * 2));
             return true;
         }

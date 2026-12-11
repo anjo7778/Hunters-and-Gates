@@ -111,10 +111,12 @@ import org.slf4j.Logger;
  * Actual production generation and native interaction in one disposable normal
  * survival world. Observation relocations, funding and a hunger input are
  * explicitly retained; this is component/rendered evidence, not earned survival
- * progression. The fixture never places a facility, evaluator, item or Waystone,
+ * progression. The baseline never places a facility, evaluator, item or Waystone,
  * marks construction complete, activates a destination by API, or grants a class.
  * Initial awakening and registration use actual native client controls before
  * any controlled input; the later funded component is not a natural hunt.
+ * After the twelve baseline frames, a separately reported navigation component
+ * declares and restores its own temporary tablet and Gate entity inputs.
  */
 public final class RenderedAlpha1SettlementSmoke {
     private static final Logger LOG=LogUtils.getLogger();
@@ -446,6 +448,18 @@ public final class RenderedAlpha1SettlementSmoke {
         waitFor("view actual reopened destination",()->arrivalViewReady(hubs.getLast()));
         capture("12-reopened",false);
         action("check exact rendered inventory",()->check(screenshots.keySet().equals(new java.util.LinkedHashSet<>(FRAMES)),"Required rendered frames differ"));
+        // A separate declared component follows the original baseline, without
+        // changing its twelve frames, inputs, assertions or existing deadlines.
+        Alpha1GateNavigationClientProbe.schedule(new Alpha1GateNavigationClientProbe.Host(){
+            public void action(String name,Runnable action){RenderedAlpha1SettlementSmoke.this.action(name,action);}
+            public void waitFor(String name,BooleanSupplier done){RenderedAlpha1SettlementSmoke.this.waitFor(name,done);}
+            public void serverAction(String name,Consumer<ServerPlayer> action){RenderedAlpha1SettlementSmoke.this.serverAction(name,action);}
+            public void serverAwait(String name,Function<ServerPlayer,Boolean> done){RenderedAlpha1SettlementSmoke.this.serverAwait(name,done);}
+            public void disconnect(){RenderedAlpha1SettlementSmoke.this.disconnect();}
+            public boolean closed(){return RenderedAlpha1SettlementSmoke.this.closed();}
+            public void reopen(){mc.createWorldOpenFlows().openWorld(folder,()->fail(new IllegalStateException("Navigation reopen was cancelled")));}
+            public boolean joined(){return RenderedAlpha1SettlementSmoke.this.joined();}
+        },output.resolveSibling("alpha1-navigation-evidence"),source,run,this::fail);
         action("clean native shutdown",this::disconnect);
         waitFor("native server closed cleanly",this::closed);
         action("attest terminal result",()->{attest("clean_shutdown");check(REQUIRED.stream().allMatch(k->Boolean.TRUE.equals(attestations.get(k))),"A required native observation is absent");});

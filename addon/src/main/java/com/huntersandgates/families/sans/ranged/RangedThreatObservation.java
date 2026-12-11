@@ -9,7 +9,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.phys.*;
 
-/** Perceived launched native arrows, audited native melee readiness and real paid Gaster preparation. No hurt hook, health or
+/** Perceived launched native arrows, audited native melee readiness, real paid Gaster preparation and exact paid private-trial boss geometry. No hurt hook, health or
  * resource write, movement, source, cooldown or immunity is created. Other
  * custom native windups/bone preparation still need their actual adapters;
  * this explicitly does not claim complete coverage of all incoming attacks. */
@@ -19,6 +19,7 @@ public final class RangedThreatObservation {
     private interface Source {boolean current(ServerPlayer observer);}
     private record OriginalMelee(RangedMeleeThreat.Observation observation) implements Source {public boolean current(ServerPlayer owner){return observation.current(owner);}}
     private record OriginalAnimatedMelee(RangedAnimatedMeleeThreat.Observation observation) implements Source {public boolean current(ServerPlayer owner){return observation.current(owner);}}
+    private record OriginalTrialBoss(RangedLastJudgeBoss.Threat threat) implements Source {public boolean current(ServerPlayer observer){return threat.current(observer);}}
     private record OriginalBeam(RangedGasterController body,int age) implements Source {
         public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.fundedActive()&&body.leaseValid()
                 &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
@@ -108,7 +109,25 @@ public final class RangedThreatObservation {
             }
             if(observed)originals.add(new OriginalBeam(source,source.controllerAge()));
         }
-        for(var entity:query.entities())if(entity instanceof Mob mob&&mob.getTarget()==owner&&dangerousSource(owner,mob)){
+        for(var entity:query.entities())if(entity instanceof RangedLastJudgeBossEntity boss){
+            for(var original:RangedLastJudgeBoss.threats(owner,boss)){
+                if(!original.current(owner))return deny(Denial.STALE);
+                var toward=original.origin().subtract(owner.getEyePosition());
+                if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;
+                var sight=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),original.origin(),.02);
+                if(sight.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(sight.trace().orElseThrow().obstructed())continue;
+                if(threats.size()>=32)return deny(Denial.TOO_MANY);
+                var segments=new ArrayList<RangedThreatTrajectory.Segment>();
+                for(var segment:original.segments()){
+                    var ray=RangedLoadedBeamTrace.clip(owner,segment.from(),segment.to(),segment.width());
+                    if(ray.trace().isEmpty())return deny(Denial.WORK_BUDGET);var clip=ray.trace().orElseThrow();
+                    segments.add(new RangedThreatTrajectory.Segment(segment.afterTicks(),clip.start(),clip.end(),clip.width()));
+                }
+                if(!original.current(owner))return deny(Denial.STALE);
+                originals.add(new OriginalTrialBoss(original));threats.add(new RangedThreatTrajectory(original.originalBody(),segments));
+            }
+        }
+        for(var entity:query.entities())if(entity instanceof Mob mob&&!(mob instanceof RangedLastJudgeBossEntity)&&mob.getTarget()==owner&&dangerousSource(owner,mob)){
             var toward=mob.getEyePosition().subtract(owner.getEyePosition());
             if(toward.lengthSqr()>reach*reach||toward.lengthSqr()>1e-6&&toward.normalize().dot(owner.getLookAngle())<.25)continue;
             if(!RangedWorldWorkBudget.tryUse(owner,mob.getBoundingBox(),32))return deny(Denial.WORK_BUDGET);

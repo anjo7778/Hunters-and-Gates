@@ -10,6 +10,8 @@ public final class Alpha1Policy {
     public static final int SCHEMA = 1;
     public static final Set<String> REQUIRED = Set.of("waystones", "balm", "lostcities", "hunter_society");
     public static final Set<String> PHYSICAL_TRANSPORT = Set.of("automobility", "mtr", "simpleplanes");
+    private static final Set<String> MONARCH_PLAYER_JOBS = Set.of("shadow", "judgment", "destruction", "frost",
+            "evolution", "plague", "iron_body", "creation", "void");
 
     private Alpha1Policy() {}
     public static boolean valid(Object value) {
@@ -39,13 +41,13 @@ public final class Alpha1Policy {
     }
     public static boolean permitsNewAdvancement(String profile, String rosterId) {
         // This is only release scope, never native Job/claim or later-trial
-        // evidence. Alpha 2's Judgment route retains its original completed
-        // six-chamber/return and one-use native selection guards. Its other
-        // seven Monarch routes remain closed pending their own integration.
+        // evidence. Judgment retains its completed six-chamber/return owner;
+        // the other native jobs retain their class/System/level, one-use
+        // original selection and original claim guards. No later award is here.
         // Existing earned identities never pass through new-acquisition scope.
         return LEGACY.equals(profile)
                 || AWAKENING.equals(profile) && "shadow".equals(rosterId)
-                || MONARCHS.equals(profile) && ("shadow".equals(rosterId) || "judgment".equals(rosterId));
+                || MONARCHS.equals(profile) && rosterId != null && MONARCH_PLAYER_JOBS.contains(rosterId);
     }
     public static boolean permitsNewNpcAdvancement(String profile, String rosterId) {
         // New NPC ascension remains closed until its Alpha 2 integration qualifies.

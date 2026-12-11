@@ -238,6 +238,38 @@ public final class FamilyExecution {
             return new ManifestationDebit(this,amount,before,after);
         }finally{spending=false;}
     }
+    /** Original paid territory upkeep. It never becomes a damage exposure or
+     * grants free child attacks; Gate children each pay their original root. */
+    public static final class AuthorityDebit {
+        private final java.util.UUID source;
+        private final int tick,amount;
+        private final double before,after;
+        private AuthorityDebit(FamilyExecution owner,int amount,double before,double after){
+            source=owner.controller.getUUID();tick=owner.level().getServer().getTickCount();this.amount=amount;this.before=before;this.after=after;
+        }
+        public java.util.UUID source(){return source;}
+        public int nativeTick(){return tick;}
+        public int paidMana(){return amount;}
+        public double beforeMana(){return before;}
+        public double afterMana(){return after;}
+    }
+    public AuthorityDebit spendAuthority(com.huntersandgates.families.sans.ranged.RangedAuthorityController.Continuation request){
+        if(request==null||spending||step()!=com.huntersandgates.families.sans.ranged.RangedExecutionDefinitions.AUTHORITY
+                ||!(controller instanceof com.huntersandgates.families.sans.ranged.RangedAuthorityController)
+                ||!level().getServer().isSameThread()||!paidSource()||net.solocraft.api.HunterMana.isFree(actor))return null;
+        var terms=request.consume(this,controller);if(terms==null)return null;
+        double before=net.solocraft.api.HunterMana.current(actor);int amount=terms.nativeMana();
+        if(amount<1||!Double.isFinite(before)||before-amount<terms.protectedMana()
+                ||before-(before-amount)!=amount||!net.solocraft.api.HunterMana.canAfford(actor,amount))return null;
+        spending=true;
+        try{
+            if(!net.solocraft.api.HunterMana.spend(actor,amount))return null;
+            double after=net.solocraft.api.HunterMana.current(actor);
+            if(!paidSource()||!request.afterNativeDebitCurrent(this,controller)||!Double.isFinite(after)
+                    ||before-after!=amount||after<terms.protectedMana())return null;
+            return new AuthorityDebit(this,amount,before,after);
+        }finally{spending=false;}
+    }
     /** An indivisible source-owned allocation. It stores exposure accounting, never a refundable resource balance. */
     public static final class Exposure {
         private final FamilyExecution source;private final double nativeBudget;private final GasterDebit continuingDebit;

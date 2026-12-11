@@ -291,8 +291,30 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_seed_recovery_owner='original_native_mana_regen',native_job_seed_artificial_recovery_suppression=False,
                        native_job_seed_mana_refresh_remaining=0,native_job_input_controller='loaded_local_walk_retained_native_doorway_visible_cast',
                        native_job_live_enemy_scan_limit=64,native_job_cumulative_enemy_record_limit=256,native_job_class_shot_spacing=12,
+                       native_job_basic_slot_setup={'skill':'Flame Weaving','slot':1,'raw_learned_index':1,'already_equipped':False,
+                           'learned_before':['Flame Weaving'],'learned_after':['Flame Weaving'],'slots_before':['']*16,'slots_after':['Flame Weaving']+['']*15,
+                           'mana_before':1000,'mana_after':1000,'input_owner':'native_equip_buttons_and_use_skill_message'},
+                       native_job_original_basic_inputs=[{'native_tick':100,'skill':'Flame Weaving','native_slot':1,'target':enemies['GASTER'][0],
+                           'target_health':10,'target_current_ray':True,'target_first_observed_body':enemies['GASTER'][0],'target_native_invulnerable_time':0,'mana_before':1000,'mana_after':1000,
+                           'native_cooldown_after':9,'native_recovery_before':0,'native_recovery_after':40,'addon_paid_hits_before':1,'addon_paid_hits_after':1,
+                           'ordinary_spell_budget':880,'native_mode_before':False,'native_mode_after':False,'native_page_before':1,'native_page_after':1}],
+                       native_job_offensive_target_controller='retained_unobstructed_ranged_then_observed_frontline',
+                       native_job_original_focus_inputs=[{'native_tick':87,'target':enemies['GASTER'][0],'target_type':'synthetic native ranged actor',
+                           'target_health':20,'target_native_ranged':True,'target_native_target_owner':True,'target_current_ray':True,
+                           'target_first_observed_body':enemies['GASTER'][0],'previous':'none','previous_eligible':False,'previous_native_ranged':False,
+                           'previous_terrain_visible':False,'previous_first_observed_body':'none','visible_ranged_count':1,'terrain_visible_ranged_count':1,
+                           'reason':'unobstructed_ranged','movement_threat':enemies['GASTER'][0]}],
+                       native_job_domain_input_controller='original_paid_domains_full_lifetime_nonoverlap',
+                       native_job_original_domain_inputs=[{'native_tick':90+i*120,'world_tick':90+i*120,'world':'sololeveling:job_change','ability':ability,
+                           'nearby_original_body':enemies['GASTER'][0],'nearby_distance_squared':4,'previous_paid_until':0 if i==0 else 210,'paid_until':210+i*120,
+                           'duration_ticks':120,'pulse_ticks':20,'mana_before':1000,'mana_after':560,'native_quote':440,'native_cooldown_after':160,
+                           'native_receipt':str(__import__('uuid').UUID(int=501+i)),'receipt_actor':row['owner'],'receipt_paid':440}
+                           for i,ability in enumerate(['ice_2','fire_2'])],
                        native_job_retained_retreat_inputs=[],native_job_original_class_cast_inputs=[{'native_tick':88,'ability':'ice_1','target':enemies['GASTER'][0],
-                           'target_native_invulnerable_time':0,'mana_before':1000,'mana_after':960,'native_cooldown_after':100}])
+                           'target_native_invulnerable_time':0,'mana_before':1000,'mana_after':960,'native_cooldown_after':100,
+                           'native_quote':40,'native_receipt':str(__import__('uuid').UUID(int=503)),'receipt_actor':row['owner'],'receipt_paid':40,
+                           'target_native_ranged':True,'target_native_target_owner':True,'target_health':20,'target_current_ray':True,
+                           'target_first_observed_body':enemies['GASTER'][0],'movement_threat':enemies['GASTER'][0]}])
             if stage=='adopted':row.pop('initial_ready_tick');row.pop('archive_sha256')
         self.base.save()
     def rejected(self):
@@ -335,6 +357,92 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_overlapping_paid_projectile_inputs_are_not_staggered(self):
         cast=deepcopy(self.rows['adopted']['native_job_original_class_cast_inputs'][0]);cast['native_tick']+=1;self.rows['adopted']['native_job_original_class_cast_inputs'].append(cast);self.rejected()
     def test_staggering_cannot_refund_a_real_native_payment(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['mana_after']=1000;self.rejected()
+    def test_focus_cannot_replace_an_observed_archer_with_fresh_melee(self):self.rows['adopted']['native_job_original_focus_inputs'][0]['target_native_ranged']=False;self.rejected()
+    def test_visible_retained_archer_cannot_be_discarded(self):
+        choice=self.rows['adopted']['native_job_original_focus_inputs'][0];choice.update(previous=self.rows['adopted']['native_job_original_enemy_ids'][0],previous_eligible=True,previous_native_ranged=True);self.rejected()
+    def test_aim_cannot_claim_an_obstructed_original_target(self):self.rows['adopted']['native_job_original_focus_inputs'][0]['target_current_ray']=False;self.rejected()
+    def test_paid_shot_cannot_drop_its_current_center_ray_guard(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['target_current_ray']=False;self.rejected()
+    def test_focus_cannot_use_a_copied_native_target(self):self.rows['adopted']['native_job_original_focus_inputs'][0]['target']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_focus_cannot_change_the_original_live_observation_limit(self):self.rows['adopted']['native_job_original_focus_inputs'][0]['visible_ranged_count']=65;self.rejected()
+    def test_paid_cast_must_use_its_current_focus(self):self.rows['adopted']['native_job_original_focus_inputs'][0]['native_tick']=89;self.rejected()
+    def test_movement_cannot_depend_on_a_copied_threat(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['movement_threat']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def intercepted_frontline(self):
+        row=self.rows['adopted'];choice=row['native_job_original_focus_inputs'][0]
+        archer=str(__import__('uuid').UUID(int=800));fresh=str(__import__('uuid').UUID(int=801));row['native_job_original_enemy_ids'] += [archer,fresh]
+        choice.update(target_native_ranged=False,previous=archer,previous_native_ranged=True,previous_eligible=False,
+                      previous_terrain_visible=True,previous_first_observed_body=choice['target'],visible_ranged_count=0,terrain_visible_ranged_count=1,
+                      reason='intercepted_ranged_frontline',nearest_visible_distance=1.1,frontline_band=1.5,
+                      frontline_candidates=[{'id':choice['target'],'health':20,'distance':2},{'id':fresh,'health':40,'distance':1.1}])
+        row['native_job_original_class_cast_inputs'][0]['target_native_ranged']=False
+        return choice
+    def test_observed_living_interception_can_choose_a_low_health_visible_frontline(self):
+        self.intercepted_frontline();self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_first_observed_original_body_must_be_the_selected_focus(self):
+        choice=self.intercepted_frontline();choice['target_first_observed_body']=choice['previous'];self.rejected()
+    def test_paid_projectile_cannot_aim_through_a_different_original_body(self):
+        choice=self.intercepted_frontline();self.rows['adopted']['native_job_original_class_cast_inputs'][0]['target_first_observed_body']=choice['previous'];self.rejected()
+    def test_native_basic_cannot_aim_through_a_different_original_body(self):
+        choice=self.intercepted_frontline();self.rows['adopted']['native_job_original_basic_inputs'][0]['target_first_observed_body']=choice['previous'];self.rejected()
+    def test_frontline_exception_requires_a_real_intercepting_original(self):
+        choice=self.intercepted_frontline();choice['previous_first_observed_body']=choice['previous'];self.rejected()
+    def test_frontline_exception_cannot_invent_an_unseen_archer_ray(self):
+        self.intercepted_frontline()['previous_terrain_visible']=False;self.rejected()
+    def test_frontline_exception_cannot_bypass_a_genuinely_retained_archer(self):
+        self.intercepted_frontline()['previous_eligible']=True;self.rejected()
+    def test_frontline_finishing_choice_cannot_replace_a_lower_health_neighbor(self):
+        self.intercepted_frontline()['frontline_candidates'][1]['health']=1;self.rejected()
+    def test_frontline_finishing_choice_cannot_reach_outside_the_local_visible_band(self):
+        self.intercepted_frontline()['frontline_candidates'][0]['distance']=8;self.rejected()
+    def test_frontline_comparison_cannot_copy_an_original_identity(self):
+        choice=self.intercepted_frontline();choice['frontline_candidates'][1]['id']=choice['target'];self.rejected()
+    def test_native_paid_projectile_needs_its_own_exact_debit_receipt(self):
+        self.rows['adopted']['native_job_original_class_cast_inputs'][0]['receipt_paid']=0;self.rejected()
+    def test_native_paid_projectile_cannot_import_another_actor_receipt(self):
+        self.rows['adopted']['native_job_original_class_cast_inputs'][0]['receipt_actor']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_both_original_domains_need_actual_paid_inputs(self):
+        self.rows['adopted']['native_job_original_domain_inputs'].pop();self.rejected()
+    def test_short_domain_start_stagger_still_overlaps_world_time_pulses(self):
+        domain=self.rows['adopted']['native_job_original_domain_inputs'][1];domain.update(native_tick=102,world_tick=102,paid_until=222);self.rejected()
+    def test_domain_cannot_forget_its_previous_paid_lifetime(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][1]['previous_paid_until']=0;self.rejected()
+    def test_domain_input_cannot_shorten_the_original_duration(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][0]['duration_ticks']=20;self.rejected()
+    def test_domain_input_cannot_retime_the_native_pulse_clock(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][0]['pulse_ticks']=10;self.rejected()
+    def test_domain_handled_but_refused_input_is_not_a_paid_source(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][0]['mana_after']=1000;self.rejected()
+    def test_domain_cannot_reset_the_original_cooldown(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][0]['native_cooldown_after']=0;self.rejected()
+    def test_domain_cannot_reuse_a_projectile_payment_receipt(self):
+        row=self.rows['adopted'];row['native_job_original_domain_inputs'][0]['native_receipt']=row['native_job_original_class_cast_inputs'][0]['native_receipt'];self.rejected()
+    def test_domain_cannot_import_another_actor_payment(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][0]['receipt_actor']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_domain_requires_a_current_nearby_original_body(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][0]['nearby_distance_squared']=25;self.rejected()
+    def test_domain_may_wait_longer_without_shortening_native_work(self):
+        domain=self.rows['adopted']['native_job_original_domain_inputs'][1];domain.update(native_tick=220,world_tick=220,paid_until=340)
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_native_stone_spear_uses_the_same_actual_paid_cast_guards(self):
+        self.rows['adopted']['native_job_original_class_cast_inputs'][0]['ability']='earth_1';self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_native_basic_selection_cannot_grant_missing_learning(self):self.rows['adopted']['native_job_basic_slot_setup']['learned_before']=[];self.rejected()
+    def test_native_basic_selection_cannot_overwrite_an_occupied_slot(self):self.rows['adopted']['native_job_basic_slot_setup']['slots_before'][0]='Unrelated native skill';self.rejected()
+    def test_native_basic_selection_preserves_every_other_slot(self):self.rows['adopted']['native_job_basic_slot_setup']['slots_after'][1]='Changed native skill';self.rejected()
+    def test_native_basic_selection_requires_a_real_learned_list_index(self):self.rows['adopted']['native_job_basic_slot_setup']['raw_learned_index']=0;self.rejected()
+    def test_native_basic_selection_cannot_refill_mana(self):self.rows['adopted']['native_job_basic_slot_setup']['mana_after']=1001;self.rejected()
+    def test_native_basic_keeps_the_full_original_recovery_clock(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['native_recovery_after']=0;self.rejected()
+    def test_native_basic_keeps_its_original_cooldown(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['native_cooldown_after']=0;self.rejected()
+    def test_native_basic_cannot_refill_the_original_mana_bank(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['mana_after']=1001;self.rejected()
+    def test_native_basic_cannot_mint_a_paid_addon_outcome(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['addon_paid_hits_after']=2;self.rejected()
+    def test_native_basic_cannot_replace_required_actual_paid_damage(self):self.rows['adopted']['native_job_original_class_paid_outcomes'][0]['ability']='Flame Weaving';self.rejected()
+    def test_native_basic_cannot_leave_a_temporary_page_change(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['native_page_after']=2;self.rejected()
+    def test_native_basic_cannot_leave_a_temporary_mode_change(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['native_mode_after']=True;self.rejected()
+    def test_native_basic_shares_paid_projectile_input_spacing(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['native_tick']=89;self.rejected()
+    def test_native_basic_cannot_cast_through_the_observed_native_hurt_window(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['target_native_invulnerable_time']=11;self.rejected()
+    def test_native_basic_cannot_use_a_different_original_focus(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['target']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_native_basic_pauses_below_its_ordinary_recovery_budget(self):self.rows['adopted']['native_job_original_basic_inputs'][0]['ordinary_spell_budget']=1001;self.rejected()
+    def test_native_basic_can_reuse_its_original_existing_slot(self):
+        setup=self.rows['adopted']['native_job_basic_slot_setup'];setup['slots_before'][0]='Flame Weaving';setup['already_equipped']=True
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
 
 class SansNativeMeleeEvidenceTests(unittest.TestCase):
     """Synthetic rejection controls only; native attacks are required on CI."""

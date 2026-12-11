@@ -1,0 +1,166 @@
+"""Qualify the actual Alpha 2 native selection candidate, with controlled starts.
+
+Reuses the preserved 13 native owner regressions and adds seven configured
+original-selector cases plus the original configured lifecycle/Shadow pair.
+This cannot qualify a combat campaign or later Authority/God progression.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+
+import run_alpha2_monarch_acquisition as closed
+from run_alpha2_native_components import validate_report
+
+ROOT=closed.ROOT
+INVENTORY=Path('tools/alpha2_monarch_candidate_inventory.json')
+SELECTION_FILE='addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchSelectionGameTests.java'
+PHASES=('legacy-components','configured-alpha2-selections')
+PROFILE_PREFIX='HG_ALPHA2_MONARCH_SELECTION_PROFILE'
+SELECTION_PREFIX='HG_ALPHA2_MONARCH_SELECTED'
+PROFILE=re.compile(PROFILE_PREFIX+r' alpha2=(true|false) fresh=(true|false) shared=(\d+) ranged=(\d+) mode=([A-Z_]+)')
+SELECTED=re.compile(SELECTION_PREFIX+r' id=([a-z_]+) native=([a-z0-9_:]+) job=(\d+) claim=([a-z0-9_:]+) owner=([a-f0-9-]{36}) finished=(true|false) holders=(\d+)')
+EXPECTED={
+    'destruction':('sololeveling:antares',10,'monarch:antares'),
+    'frost':('sololeveling:sillad',3,'monarch:sillad'),
+    'evolution':('sololeveling:rakan',9,'monarch:rakan'),
+    'plague':('huntersgates:plague',1000,'vessel:huntersgates:plague'),
+    'iron_body':('huntersgates:iron_body',1000,'vessel:huntersgates:iron_body'),
+    'creation':('huntersgates:creation',1000,'vessel:huntersgates:creation'),
+    'void':('huntersgates:void',1000,'vessel:huntersgates:void')}
+require=closed.require
+digest=closed.digest
+
+
+def inventory(root: Path=ROOT) -> tuple[dict[str,list[str]],dict[str,str]]:
+    value=json.loads((root/INVENTORY).read_text(encoding='utf-8'))
+    require(value['schema']==1 and value['closed_guard_source']=='fd1ebadf409b464291de75d71f9415d6d667a44c'
+            and value['closed_guard_tree']=='5f669436043a137978c444059f401c63fd9aee5c','Original closed guard qualification identity changed')
+    require(value['native_prerequisites_are_controlled_starting_records'] is True
+            and value['player_native_admission_candidate_open'] is True and value['new_npc_advancement_open'] is False
+            and value['earned_campaign_qualified'] is False and value['later_authority_or_god_qualified'] is False,
+            'Component candidate cannot claim an earned campaign or later awards')
+    require(value['legacy_inventory']==str(closed.INVENTORY)
+            and digest(root/closed.INVENTORY)==value['legacy_inventory_sha256'],'Original 13/4 inventory was modified')
+    original,hashes=closed.inventory(root)
+    require(hashes[closed.CONFIGURED]==value['preserved_configured_source_sha256'],'Original configured lifecycle/Shadow source changed')
+    require(value['configured_selection_file']==SELECTION_FILE,'Native selector source inventory changed')
+    generated=closed.GENERATED.findall((root/SELECTION_FILE).read_text(encoding='utf-8'))
+    require(generated==value['configured_selection_cases'] and len(generated)==len(set(generated))==7,
+            'Exactly seven original configured selector cases are required')
+    preserved=value['preserved_configured_cases']
+    require(preserved==['huntersgates:alpha2_monarch_existing_native_owner_wiring',
+                        'huntersgates:alpha2_shadow_original_first_job_preserved']
+            and set(preserved)<=set(original[closed.PHASES[1]]),'Original actual-profile lifecycle and Shadow regressions are required')
+    cases=generated+preserved
+    require(len(set(cases))==9,'Configured native candidate selection is duplicated')
+    hashes[SELECTION_FILE]=digest(root/SELECTION_FILE)
+    return {PHASES[0]:original[closed.PHASES[0]],PHASES[1]:cases},hashes
+
+
+def validate_native_observations(console: str) -> dict:
+    require(console.count(PROFILE_PREFIX)==1 and PROFILE.findall(console)==[('true','true','1','1','LIVING_WORLD')],
+            'Exactly one original configured fresh Alpha 2 policy observation is required')
+    rows=SELECTED.findall(console)
+    require(console.count(SELECTION_PREFIX)==len(rows)==7 and {row[0] for row in rows}==set(EXPECTED),
+            'Exactly seven actual original-selector owner observations are required')
+    owners=set();observed=[]
+    for identity,native,job,key,owner,finished,holders in rows:
+        require((native,int(job),key)==EXPECTED[identity] and finished=='true' and holders=='1',
+                'Observed native identity, original claim, quest finish or owner count differs')
+        require(str(uuid.UUID(owner))==owner and owner not in owners,'Each disclosed native fixture must have its own canonical current owner')
+        owners.add(owner)
+        observed.append({'identity':identity,'native_vessel':native,'native_job':int(job),'native_claim_key':key,
+                         'native_owner':owner,'native_quest_finished':True,'native_claim_holder_count':1,
+                         'native_prerequisites_are_controlled_starting_records':True})
+    return {'actual_profile':'alpha2-age-of-monarchs-v1','fresh_world':True,'shared_progression_version':1,
+            'sans_ranged_version':1,'monarch_mode':'LIVING_WORLD','original_native_selections':sorted(observed,key=lambda row:row['identity']),
+            'earned_campaign_qualified':False,'later_authority_or_god_qualified':False}
+
+
+def main() -> int:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source',default=os.environ.get('GITHUB_SHA',''))
+    parser.add_argument('--gradle',default='gradlew.bat' if os.name=='nt' else './gradlew')
+    parser.add_argument('--timeout',type=int,default=1800)
+    args=parser.parse_args()
+    require(60<=args.timeout<=3600,'Native process timeout must be bounded')
+    source=closed.git('rev-parse','HEAD')
+    require(re.fullmatch('[a-f0-9]{40}',args.source) is not None and source==args.source,'Exact current committed candidate source is required')
+    require(not closed.git('status','--porcelain','--untracked-files=all'),'Native candidate evidence requires clean committed source')
+    cases,hashes=inventory();build=ROOT/'addon/build'
+    require(not build.is_symlink(),'Disposable build directory must not be linked');build.mkdir(exist_ok=True)
+    run=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8]
+    output=build/'alpha2-monarch-candidate'/run;output.mkdir(parents=True,exist_ok=False)
+    initial_free=closed.reserve(build);lock=build/'.alpha2-monarch-acquisition.lock'
+    with lock.open('x',encoding='utf-8') as stream:stream.write(run+'\n')
+    record={'schema':1,'source_commit':source,'source_tree':closed.git('rev-parse','HEAD^{tree}'),'run':run,'status':'failed',
+            'inventory_sha256':digest(ROOT/INVENTORY),'source_files':hashes,'phases':[],'initial_free_bytes':initial_free,
+            'native_prerequisites_are_controlled_starting_records':True,'player_native_admission_candidate_open':True,
+            'new_npc_advancement_open':False,'earned_campaign_qualified':False,'later_authority_or_god_qualified':False,
+            'limitations':['Only original native selection/claim/lifecycle components are qualified by controlled starts.',
+                           'No earned Igris/Job combat campaign, rendered rejoin, NPC ascension or later Authority/God is qualified.']}
+    try:
+        for phase in PHASES:
+            closed.reserve(build);directory=output/phase;directory.mkdir()
+            world=build/('gametest-world' if phase==PHASES[0] else 'alpha2-monarch-admission-world')
+            require(not world.is_symlink(),'Disposable native runtime must not be a link')
+            prior=directory/'prior-runtime';owns=False
+            expression='^(?:'+'|'.join(re.escape(name) for name in cases[phase])+')$'
+            require(len(expression)<=4096,'Fixed native selection exceeds the original filter bound')
+            command=[args.gradle,'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false']
+            command+=['-PfullPackRuntime=true'] if phase==PHASES[0] else ['-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true']
+            command+=['-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
+            item={'phase':phase,'status':'failed','required_cases':cases[phase],'command':command,'native_process_exit':None}
+            record['phases'].append(item);process=None
+            try:
+                if world.exists():require(world.is_dir(),'Existing runtime must be a directory');world.rename(prior)
+                owns=True;(directory/'prepared.json').write_text(json.dumps(item,indent=2)+'\n',encoding='utf-8')
+                print('Running '+phase+' ('+str(len(cases[phase]))+' exact cases): '+str(directory),flush=True)
+                with (directory/'console.original.log').open('xb') as log:
+                    env=os.environ.copy();env['GITHUB_SHA']=source
+                    process=subprocess.Popen(command,cwd=ROOT/'addon',env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=os.name!='nt')
+                    item['native_launcher_pid']=process.pid;deadline=time.monotonic()+args.timeout
+                    try:
+                        while process.poll() is None:
+                            closed.reserve(build);require(time.monotonic()<deadline,'Bounded native process timeout');time.sleep(1)
+                    finally:closed.stop(process,log)
+                item['native_process_exit']=process.returncode
+                report=world/'gametest-results.xml';require(report.stat().st_size<=4*1024*1024,'Native XML exceeds the read budget')
+                item['native']=validate_report(report.read_bytes(),cases[phase],process.returncode)
+                item['saved_policy']=closed.observe_saved(world,closed.PHASES[0] if phase==PHASES[0] else closed.PHASES[1])
+                if phase==PHASES[1]:
+                    console=directory/'console.original.log';require(console.stat().st_size<=64*1024*1024,'Native console exceeds the read budget')
+                    item['original_observations']=validate_native_observations(console.read_text(encoding='utf-8',errors='replace'))
+                require(closed.git('rev-parse','HEAD')==source and not closed.git('status','--porcelain','--untracked-files=all')
+                        and inventory()[1]==hashes,'Original source changed during native candidate qualification')
+                item['status']='passed'
+            finally:
+                if process is not None:item['native_process_exit']=process.returncode
+                if owns and world.exists():world.rename(directory/'runtime')
+                if prior.exists():prior.rename(world)
+                if (directory/'console.original.log').is_file():item['console_sha256']=digest(directory/'console.original.log')
+                (directory/'result.json').write_text(json.dumps(item,indent=2)+'\n',encoding='utf-8')
+        record['status']='passed'
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError) as failure:
+        record['failure']=type(failure).__name__+': '+str(failure)
+    finally:
+        lock.unlink();record['final_free_bytes']=shutil.disk_usage(build).free
+        (output/'result.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({'status':record['status'],'source':source,'evidence':str(output),'failure':record.get('failure')},indent=2),flush=True)
+    return 0 if record['status']=='passed' else 1
+
+
+if __name__=='__main__':
+    try:sys.exit(main())
+    except (OSError,ValueError,KeyError) as failure:
+        print(str(failure),file=sys.stderr);sys.exit(1)

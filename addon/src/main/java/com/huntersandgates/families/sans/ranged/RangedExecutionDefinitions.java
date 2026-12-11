@@ -23,7 +23,15 @@ public final class RangedExecutionDefinitions {
             "handler",new JsonPrimitive("sans:ranged_evasion"),"range",new JsonPrimitive(8),"duration_ticks",new JsonPrimitive(4)));
     public static final PowerCatalog.Step MANIFESTATION=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_manifestation"),"range",new JsonPrimitive(4),"duration_ticks",new JsonPrimitive(40)));
+    public static final PowerCatalog.Step AUTHORITY=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_authority"),"range",new JsonPrimitive(64),"duration_ticks",new JsonPrimitive(200)));
     private RangedExecutionDefinitions(){}
+    static PowerCatalog.Ability authority(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedAuthorityRules.mode(original.id()).isEmpty())throw new IllegalArgumentException("Original registered Authority root required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),
+                original.cost(),original.cooldown(),original.tier(),List.of(AUTHORITY),original.requiredMastery());
+    }
     static PowerCatalog.Ability manifestation(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
                 ||!original.id().equals(RangedManifestationRules.ROOT))

@@ -77,7 +77,7 @@ public final class RangedBonePlanning {
         var kind=switch(b.size()){case AUTO,STANDARD->RangedBoneProgram.Kind.STANDARD;case HEAVY->RangedBoneProgram.Kind.HEAVY;case COLOSSAL->RangedBoneProgram.Kind.COLOSSAL;};
         if(kind==RangedBoneProgram.Kind.HEAVY&&stage.ordinal()<RangedDevelopmentLimits.ADVANCED.ordinal()
                 ||kind==RangedBoneProgram.Kind.COLOSSAL&&stage.ordinal()<RangedDevelopmentLimits.MASTER.ordinal())return deny(Denial.LOCKED_SIZE);
-        runtime.capacity().tick(owner.server.getTickCount());int free=stage.bonePoints-runtime.capacity().occupied().bones();
+        runtime.capacity().tick(owner.server.getTickCount());int free=RangedEarnedDevelopment.limits(owner,stage).bones()-runtime.capacity().occupied().bones();
         int maximum=Math.min(384,free/kind.points);if(maximum<1)return deny(Denial.CAPACITY);
         boolean manual=b.quantity()>0;double full=UncappedStatChannels.legacyMagic(6,TemporaryStatBonusManager.effectiveIntelligence(owner))*kind.damageMultiplier;
         double unmet=0;var pending=runtime.committedDamage();for(var t:targets)unmet+=Math.max(0,(double)t.health()+t.absorption()-pending.getOrDefault(t.id(),0.0));
@@ -88,7 +88,7 @@ public final class RangedBonePlanning {
             if(prison.isEmpty())return deny(Denial.CAPACITY);count=prison.getAsInt();
         }
         if(count>maximum)return deny(Denial.CAPACITY);
-        var limits=new RangedCapacityLedger.Limits(stage.blasterPoints,stage.bonePoints);
+        var limits=RangedEarnedDevelopment.limits(owner,stage);
         var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),limits,RangedManaPlanner.Pool.BONES,count*kind.points,b.outputFraction(),1,emergency,committed,runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
         if(priced.quote().isEmpty())return deny(priced.denial()==RangedManaPlanner.Denial.WORK_BUDGET?Denial.WORK_BUDGET:Denial.RESOURCE);
         var resource=priced.quote().orElseThrow();var kinds=new ArrayList<RangedBoneProgram.Kind>(count);var colors=new ArrayList<RangedBoneProgram.Color>(count);var assigned=new ArrayList<RangedBoneProgram.Target>(count);

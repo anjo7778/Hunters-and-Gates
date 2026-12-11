@@ -51,7 +51,8 @@ public final class RangedJobTrial {
     // The dungeon suffix also preserves original route/dimension restrictions.
     public static final ResourceKey<Level> DIMENSION=ResourceKey.create(Registries.DIMENSION,ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_judgment_dungeon"));
     private static final String TAG="huntersgates_sans_ranged_trial";
-    private static final int FEET=64,RADIUS=18,ROOM_TICKS=6000,CUSTODY_TICKS=1200;
+    static final int FEET=64,RADIUS=18;
+    private static final int ROOM_TICKS=6000,CUSTODY_TICKS=1200;
     private static final IdentityHashMap<MinecraftServer,Session> ACTIVE=new IdentityHashMap<>();
     private static final ThreadPoolExecutor IO=new ThreadPoolExecutor(1,1,60,TimeUnit.SECONDS,new ArrayBlockingQueue<>(8),
             Thread.ofPlatform().daemon(true).name("HG-SansJobSaveProof-",0).factory(),new ThreadPoolExecutor.AbortPolicy());
@@ -120,12 +121,14 @@ public final class RangedJobTrial {
         if(RangedLegacyHallCustody.inspect(p).status()!=RangedLegacyHallCustody.Status.NONE)return "Original return custody must settle before a new trial.";
         var level=p.server.getLevel(DIMENSION);if(level==null)return "The replacement Judgment trial dimension is unavailable.";
         if(level.getDifficulty()==Difficulty.PEACEFUL)return "The Judgment trial requires native hostile mobs.";
-        if(ACTIVE.containsKey(p.server)||!level.players().isEmpty())return "A solo Judgment encounter or return is already active.";
+        if(ACTIVE.containsKey(p.server)||RangedJudgmentArena.busy(p.server)||!level.players().isEmpty())return "A solo Judgment encounter or return is already active.";
         var journal=RangedJobJournal.get(p.server);if(!journal.healthy())return "Original Judgment checkpoint is unavailable and has been preserved.";
         var old=journal.read(p.getUUID());if(old!=null&&old.pendingReturn())return "A saved return must settle before another trial entry.";
         if(old!=null&&old.completed()==6)return "All six chambers are certified. Use the native Vessel selection in the Overworld.";
         var checkpoint=journal.enter(p);if(checkpoint==null)return "The native trial checkpoint could not be reserved.";
-        var session=new Session(p,level,journal,checkpoint);ACTIVE.put(p.server,session);
+        var session=new Session(p,level,journal,checkpoint);
+        if(!session.acquire())return "The original arena is occupied; saved return custody is retained.";
+        ACTIVE.put(p.server,session);
         session.save(Step.ENTER);return "Judgment admission reserved. Waiting for the original native return save; ordinary costs and death apply.";
     }
     public static String leave(ServerPlayer p,boolean abandon){
@@ -161,10 +164,13 @@ public final class RangedJobTrial {
         final ServerPlayer owner;final ServerLevel level;final RangedJobJournal journal;
         RangedJobJournal.Checkpoint checkpoint;RangedJobAttempt attempt;
         final List<Mob> enemies=new ArrayList<>();final List<Death> deaths=new ArrayList<>();
+        RangedJudgmentArena.Lease arena;
         FamilyDamageObservations.Subscription outcomes;
         RangedJobJournal.DiskProof proof;CompletableFuture<Boolean> reading;
         Step step=Step.ENTER;int started,nextRead,buildCursor;String reason="";boolean loanRestored;
         Session(ServerPlayer owner,ServerLevel level,RangedJobJournal journal,RangedJobJournal.Checkpoint checkpoint){this.owner=owner;this.level=level;this.journal=journal;this.checkpoint=checkpoint;started=owner.server.getTickCount();}
+        boolean acquire(){arena=RangedJudgmentArena.acquire(owner,checkpoint.attempt(),RangedJudgmentArena.Kind.JOB_CHANGE,
+                body->ACTIVE.get(owner.server)==this&&enemies.stream().anyMatch(original->original==body)).orElse(null);return arena!=null;}
         void save(Step next){proof=journal.flush(owner.server);reading=null;nextRead=owner.server.getTickCount();step=next;started=owner.server.getTickCount();}
         boolean durable(){
             int now=owner.server.getTickCount();if(reading==null){
@@ -175,7 +181,7 @@ public final class RangedJobTrial {
             if(!result){nextRead=now+20;return false;}journal.confirm(proof);return journal.matches(checkpoint)&&journal.durable();
         }
         void tick(){
-            if(ACTIVE.get(owner.server)!=this)return;
+            if(ACTIVE.get(owner.server)!=this||arena==null||!arena.current())return;
             if(!physical(owner)){close(false);return;}
             int now=owner.server.getTickCount();
             if(step!=Step.RETURN&&step!=Step.RETURN_SAVE&&!journal.matches(checkpoint)){returning("Original checkpoint changed; encounter interrupted.");return;}
@@ -303,15 +309,16 @@ public final class RangedJobTrial {
             ((RangedPlayerSaveAccess)owner.server.getPlayerList()).huntersgates$saveRangedActor(owner);loanRestored=true;return true;
         }
         void close(boolean recover){
-            ACTIVE.remove(owner.server,this);clearEnemies();if(outcomes!=null)outcomes.close();if(attempt!=null)attempt.close();
-            PowerCombat.clear(owner);restoreLoan();
+            ACTIVE.remove(owner.server,this);
+            try{clearEnemies();if(outcomes!=null)outcomes.close();if(attempt!=null)attempt.close();PowerCombat.clear(owner);restoreLoan();}
+            finally{if(arena!=null)arena.close();}
             if(recover&&physical(owner))RangedJobTrial.recover(owner);
         }
     }
     static void gravityOutcome(ServerPlayer owner,RangedGravityController original){var session=ACTIVE.get(owner.server);if(session!=null&&session.owner==owner&&session.step==Step.COMBAT&&session.attempt!=null)session.attempt.gravityOutcome(original);}
     static void evasionOutcome(ServerPlayer owner){var session=ACTIVE.get(owner.server);if(session!=null&&session.owner==owner&&session.step==Step.COMBAT&&session.attempt!=null)session.attempt.evasionOutcome();}
-    private static boolean inside(Vec3 at){return Double.isFinite(at.lengthSqr())&&Math.abs(at.x)<RADIUS-1&&Math.abs(at.z)<RADIUS-1&&at.y>=FEET-1&&at.y<FEET+15;}
-    private static boolean safe(ServerLevel level,ServerPlayer owner,Vec3 at){
+    static boolean inside(Vec3 at){return Double.isFinite(at.lengthSqr())&&Math.abs(at.x)<RADIUS-1&&Math.abs(at.z)<RADIUS-1&&at.y>=FEET-1&&at.y<FEET+15;}
+    static boolean safe(ServerLevel level,ServerPlayer owner,Vec3 at){
         var feet=BlockPos.containing(at);var box=owner.getBoundingBox().move(at.subtract(owner.position()));
         return Double.isFinite(at.lengthSqr())&&level.hasChunkAt(feet)&&level.hasChunkAt(feet.below())&&level.getWorldBorder().isWithinBounds(box)
                 &&feet.getY()>level.getMinBuildHeight()&&feet.getY()<level.getMaxBuildHeight()-2
@@ -319,12 +326,12 @@ public final class RangedJobTrial {
                 &&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP)
                 &&level.getEntitiesOfClass(LivingEntity.class,box,e->e!=owner&&e.isAlive()).isEmpty();
     }
-    private static Vec3 returnPosition(ServerLevel level,ServerPlayer p,Vec3 home){
+    static Vec3 returnPosition(ServerLevel level,ServerPlayer p,Vec3 home){
         if(safe(level,p,home))return home;
         for(int y=0;y<=4;y++)for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++){var at=home.add(x,y,z);if(safe(level,p,at))return at;}
         return null; // Do not load a distant chunk, erase terrain or replace a journal.
     }
-    private static int build(ServerLevel level,int cursor){
+    static int build(ServerLevel level,int cursor){
         if(!level.dimension().equals(DIMENSION))throw new IllegalStateException("Owned trial dimension only");
         // Fixed authored geometry only. Never write to an ordinary world or
         // accept player-selected coordinates/radii; no world terrain powers.
@@ -338,7 +345,7 @@ public final class RangedJobTrial {
         return cursor;
     }
     private static void recover(ServerPlayer p){
-        if(!physical(p)||!adopted(p)||ACTIVE.containsKey(p.server))return;
+        if(!physical(p)||!adopted(p)||ACTIVE.containsKey(p.server)||RangedJudgmentArena.busy(p.server))return;
         var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());if(saved==null)return;
         if(!saved.pendingReturn()){
             // The small loan stays in the journal after return, so a crash
@@ -346,7 +353,8 @@ public final class RangedJobTrial {
             if(saved.loan()!=null)saved.loan().restore(p);return;
         }
         var level=p.server.getLevel(DIMENSION);if(level==null)return;
-        var session=new Session(p,level,journal,saved);session.step=Step.RETURN;session.reason="Interrupted Judgment encounter recovered; completed chambers preserved.";ACTIVE.put(p.server,session);
+        var session=new Session(p,level,journal,saved);if(!session.acquire())return;
+        session.step=Step.RETURN;session.reason="Interrupted Judgment encounter recovered; completed chambers preserved.";ACTIVE.put(p.server,session);
     }
     private static void tell(ServerPlayer p,String message){if(message!=null&&!message.isBlank())p.sendSystemMessage(Component.literal(message));}
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
@@ -362,7 +370,7 @@ public final class RangedJobTrial {
     @SubscribeEvent public static void xp(LivingExperienceDropEvent event){if(isTrialEntity(event.getEntity()))event.setDroppedExperience(0);}
     @SubscribeEvent public static void joined(EntityJoinLevelEvent event){
         if(!(event.getLevel() instanceof ServerLevel level)||!level.dimension().equals(DIMENSION)||!(event.getEntity() instanceof Mob mob))return;
-        var s=ACTIVE.get(level.getServer());if(s==null||s.enemies.stream().noneMatch(body->body==mob))event.setCanceled(true);
+        if(!RangedJudgmentArena.owns(mob))event.setCanceled(true);
     }
     @SubscribeEvent public static void broken(BlockEvent.BreakEvent event){if(event.getLevel() instanceof ServerLevel level&&level.dimension().equals(DIMENSION))event.setCanceled(true);}
     @SubscribeEvent public static void placed(BlockEvent.EntityPlaceEvent event){if(event.getLevel() instanceof ServerLevel level&&level.dimension().equals(DIMENSION))event.setCanceled(true);}

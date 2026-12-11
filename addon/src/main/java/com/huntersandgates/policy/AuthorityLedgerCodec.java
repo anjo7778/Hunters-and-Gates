@@ -18,7 +18,7 @@ public final class AuthorityLedgerCodec {
     private AuthorityLedgerCodec() {}
 
     public static CompoundTag write(AuthorityLedger ledger) {
-        var tag = new CompoundTag(); tag.putInt("schema", 1); tag.putLong("revision", ledger.revision());
+        var tag = new CompoundTag(); tag.putInt("schema", ledger.schema()); tag.putLong("revision", ledger.revision());
         tag.put("settings", settings(ledger.settings()));
         tag.put("discoveries", list(ledger.discoveries(), d -> {
             var t = new CompoundTag(); t.put("provenance", provenance(d.provenance()));
@@ -56,12 +56,17 @@ public final class AuthorityLedgerCodec {
                     t.putUUID("fragment", p.fragment()); t.putUUID("attunement", p.attunement());
                     optional(t, "partial", p.partial()); optional(t, "complete", p.complete()); progress.add(t);
                 });
-        tag.put("progress", progress); return tag;
+        tag.put("progress", progress);
+        if (ledger.schema() == 2) tag.put("last_judgments", list(ledger.lastJudgments(), LastJudgmentInheritance::write));
+        return tag;
     }
 
     public static AuthorityLedger read(CompoundTag tag) {
-        keys(tag, Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress"), Set.of());
-        require(tag, "schema", Tag.TAG_INT); if (tag.getInt("schema") != 1) throw invalid("Unknown Authority extension schema");
+        require(tag, "schema", Tag.TAG_INT); int schema = tag.getInt("schema");
+        if (schema != 1 && schema != 2) throw invalid("Unknown Authority extension schema");
+        keys(tag, schema == 1
+                ? Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress")
+                : Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress", "last_judgments"), Set.of());
         require(tag, "revision", Tag.TAG_LONG);
         var discoveries = new LinkedHashMap<UUID, Discovery>();
         for (var t : entries(tag, "discoveries", MAX_DISCOVERIES)) {
@@ -112,7 +117,12 @@ public final class AuthorityLedgerCodec {
                     uuid(t, "attunement"), optionalUuid(t, "partial"), optionalUuid(t, "complete"));
             put(progress, new Key(p.holder(), p.monarch()), p);
         }
-        return new AuthorityLedger(tag.getLong("revision"), settings(compound(tag, "settings")), fragments, transactions, discoveries, attempts, progress);
+        var lastJudgments = new LinkedHashMap<UUID, LastJudgmentInheritance>();
+        if (schema == 2) for (var t : entries(tag, "last_judgments", MAX_LAST_JUDGMENTS)) {
+            var history = LastJudgmentInheritance.read(t); put(lastJudgments, history.attempt(), history);
+        }
+        return new AuthorityLedger(tag.getLong("revision"), settings(compound(tag, "settings")), fragments, transactions,
+                discoveries, attempts, progress, schema, lastJudgments);
     }
 
     private static CompoundTag settings(AuthoritySettings settings) {
@@ -168,7 +178,7 @@ public final class AuthorityLedgerCodec {
     private static UUID uuid(CompoundTag tag, String key) { if (!tag.hasUUID(key)) throw invalid("Invalid Authority UUID: " + key); var id = tag.getUUID(key); AuthorityLedger.identity(id); return id; }
     private static UUID optionalUuid(CompoundTag tag, String key) { return tag.contains(key) ? uuid(tag, key) : null; }
     private static void optional(CompoundTag tag, String key, UUID id) { if (id != null) tag.putUUID(key, id); }
-    private static void require(CompoundTag tag, String key, int type) { if (!tag.contains(key, type)) throw invalid("Wrong Authority field type: " + key); }
+    private static void require(CompoundTag tag, String key, int type) { if (tag == null || !tag.contains(key, type)) throw invalid("Wrong Authority field type: " + key); }
     private static <K,V> void put(Map<K,V> map, K key, V value) { if (map.putIfAbsent(key, value) != null) throw invalid("Duplicate Authority record"); }
     private static IllegalArgumentException invalid(String message) { return new IllegalArgumentException(message); }
 }

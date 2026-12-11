@@ -53,9 +53,9 @@ including requirements that are not implemented yet.
 | Ranged core | Paid Gaster and Bone controllers, four gravity actions, Shortcut/evasion, shared capacity/work/resource planning, preferences and input transport. All 46 declared native components pass; advanced combat, gravity and lifecycle journeys also pass on the second uploaded source. Corrected beginner combat passes at `aacffa31`; learning and actual melee pass at `bcf48ec7`. Historical roots and current class admission are retained. | Combined latest-source qualification, rendered controls and ordinary play. |
 | Job Change | Private, body/arena/journal-scoped five-root loan adapts the ranged trial to current native classes. Original skill/slot custody is retained; original selection and one-use claim remain authoritative. | Prove the original Igris prerequisites, all six actual chambers, legitimate final claim and return/restart custody. The strict native-job journey is restored to CI; implementation is not a passed journey. |
 | Authority Fragments | Native exceptional-boss discovery is Alpha 2-only; original finder, physical item, player/NPC Commerce custody, save/readback, replay recovery and privacy-aware public disclosure are integrated. All eight controlled custody/profile cases pass. | Natural discovery and an earned trial owner. The controlled custody cases explicitly use synthetic starting provenance. |
-| Authority/God progression | Strict bounded ledger exists; unavailable stages remain refused. | Authored Last Judge, legitimate Complete Authority achievements, Beyond the Sovereign and divine qualification/opponent; no metadata-only advancement. |
-| Manifestation/domain/ultimates | Initial post-native-Job Low Manifestation has one paid source, workload-based upkeep, reserve-aware shutdown and a provisional non-stacking 15% paid ranged-damage bonus. No regeneration is added. | Native positive/cleanup evidence for Low; Medium/Full, anchored Judgment Hall domain, Gate of Judgment and Karma-consuming Final Verdict, plus rendered evidence. |
-| Nine Monarchs | The existing nine identities, core kits, claims and mastery owners are retained. Candidate release scope adds earned native Judgment alongside Shadow, with adopted new acquisition requiring its returned ranged-trial certificate. | Strict Judgment campaign acceptance, combined Authority/endgame integration and equal-development comparisons across all nine. The other seven new routes and new NPC ascension remain closed. |
+| Authority/God progression | The actual Last Judge coordinator, fixed vulnerable boss, finite paid attack reserve, private original-body evidence and durable player/world return journal are implemented. Only a qualifying paid fatal hit and completed original return can expose Partial Authority. | Native encounter qualification; normal non-spawn home return custody; legitimate Complete Authority achievements, Beyond the Sovereign and divine qualification/opponent. These later stages are still implementation work. |
+| Manifestation/domain/ultimates | Paid adaptive Low/Medium/Full rules, non-stacking damage/capacity/gravity/control resistance, anchored radius16 Partial Domain, radius32 finite Gate invoking the original paid Gaster/Bone roots. Real returned Partial permits Medium/Domain/Gate; Full remains inaccessible without real Complete qualification. Due upkeep runs before dependent world entities. No additional regeneration is added. | The new12-component actual-Alpha2 encounter inventory must pass, including positive paid territory/child damage and timing. Final Verdict/Karma, further Manifestation enhancements and rendered/balance evidence remain unfinished. |
+| Nine Monarchs | The development candidate now admits all nine through their original guarded native selection/claim owners. Seven original selectors plus existing-owner and Shadow controls pass in the isolated22-case candidate at85f0be72. Judgment retains its earned returned Job-certificate gate. Existing historical owners are preserved. | Combined latest-source qualification, strict Judgment campaign acceptance, Authority/endgame integration and equal-development comparisons. New NPC ascension remains closed. The controlled selection starts are not naturally earned campaigns. |
 
 ## Evidence boundaries
 
@@ -84,7 +84,7 @@ classes without changing their cleanup, payment or ownership assertions.
 
 The Sans workflow separates components, post-Job migration and the actual native
 Job journey. It retains all original **40** case identities plus **six** declared
-loan/Manifestation/journal-bound cases in `alpha2/sans-native-inventory.json`. Its
+loan/Manifestation/journal-bound cases in `docs/alpha2/sans-native-inventory.json`. Its
 controlled post-Job learning scenario cannot replace a completed native Job
 campaign. The old independent-family pre-Job `learning` dispatcher remains
 refused; the current native class owner and temporary Job kit determine actual
@@ -225,6 +225,79 @@ Its ordinary legacy/unadopted fixture configuration permits the original
 legacy-versus-adopted numerical comparisons. A false/false/0/0 native profile
 observation is not evidence that fresh Alpha 2 initialization passed. Only the
 installed Alpha 2 observer can establish that production profile boundary.
+
+### Native acquisition and Last Judgment continuation
+
+The actual configured native harness now uses an explicitly isolated normal
+seed9 world before startup. Original release and settlement validation remain
+active. The unchanged legacy component world is still separate. At
+`fd1ebadf409b464291de75d71f9415d6d667a44c`, all13 original owner components and
+four configured-profile components pass. The selection candidate at
+`85f0be7280b0732305a76a884d0d1955e74c1ca2`, tree
+`4c6358f6ff16b8aae0af46674398c9407cad4698`, passes the same13 plus nine
+actual-profile selection/lifecycle components. Both processes exit0; saved
+metadata remains schema2/shared1/ranged1/LIVING_WORLD and the original empty
+native claim ledger is restored. The seven selected characters have explicitly
+supplied prerequisites; this is selection and ownership proof, not combat or
+all-nine endgame qualification. Those four implementation commits are now
+integrated into this branch, ending at `6579297c`.
+
+Native Mage Flame Weaving intentionally costs zero mana. The original payment
+guard incorrectly rejected that valid native basic attack. `ef07c9cc` allows
+the genuine zero quote while retaining the checked raw-stat/bank and negative
+overflow refusal. The two new native basic-input controls and the existing
+overflow control pass at that exact source, with actual native9/40 cooldown and
+recovery behavior, unchanged banks and no unlearned input. These are three
+input/payment components, not a damage or Job-campaign pass.
+
+The strict first-Job journey remains failed. After the native registry's
+recognized-but-refused boolean was separated from actual payment, the
+`5c68dfb17a86eb9b7acd7732b3753f5041ab4ae8` actor still dies in real combat at
+tick1499. The final original report records75 paid outcomes,602.156 actual
+damage and2220 remaining MP, with zero native advancement points. It does not
+reach Igris, the six later chambers or a legitimate final claim. Its naked
+level40 start, stats, native AI, survival assertion and deadline remain intact.
+The original failed world and reports are preserved. Read-only diagnosis found
+front-line projectile interception and overlapping class-domain pulses; a
+future input correction requires a new strict source-bound run.
+
+The new Last Judge uses an original registered vulnerable physical body with
+600HP, fixed output180 and a finite19,000-unit first resource owner. Its six
+authored behaviors use loaded geometry, native damage, readable paid cues,
+shared capacity and real reserve depletion; low HP alone never creates
+Exhaustion, immunity or an HP floor. It is not a copied player, Society profile,
+second player mana bank or permanent Monarch claim. Original solo arena custody
+is shared with Job Change, and normal return/recovery owns terminal cleanup.
+
+`tools/alpha2_last_judgment_inventory.json` adds12 separate native components;
+it does not replace the fixed46 Sans cases. Its two historical starting records
+are explicitly disclosed: the existing level40 component holder, and a distinct
+level150 endgame component holder with six base150 stats, INT/VIT180,390 unspent
+points,19,000 starting MP and ordinary unenchanted diamond armor. No Last Judge
+permit, paid action, death, return receipt or Authority is seeded. The positive
+holder must actually win, persist its original return, learn the newly available
+roots through the native owner, and then pay for Medium Manifestation, Domain
+upkeep and a Gate child's actual attributed damage. It cannot qualify the failed
+naked first Job, a naturally earned endgame start, all six boss phases or a
+complete four-trial campaign. The combined new native run is still required.
+
+The current combined production, configured GameTest and client sources
+compile. The full build passes1,775 JVM cases with zero failures/errors/skips
+and links310 isolated configured-profile GameTest holders. All148 Alpha Python
+regression checks pass. The first build exposed one incorrect new test
+expectation: the authoritative weighted transaction rounds once after computing
+its full workload (133 for two units), rather than summing two separately rounded
+one-unit payments (67+67). Only that new assertion was corrected; production
+pricing was retained and the original failed XML preserved. These results are
+build/component evidence before the new native encounter run.
+
+The prior uploaded source `f5531c60` passes its
+[Alpha2 foundation](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48832698298)
+and [Alpha1 compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48832698306)
+workflows. Its [Sans workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48832698462)
+passes eight of nine jobs and fails the original first-Job journey. Later
+source changes require their own evidence; those earlier successful jobs do
+not qualify the new encounter or the complete Alpha2 release.
 
 ## Original failures that remain relevant
 

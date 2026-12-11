@@ -34,12 +34,12 @@ class Alpha2PolicyTest {
         }
     }
 
-    @Test void alpha2AddsOnlyJudgmentScopeAndAlpha1RetainsItsOriginalShadowRestriction() {
+    @Test void alpha2AddsOnlyTheExactNineNativeJobsAndAlpha1RetainsItsOriginalShadowRestriction() {
         for (String profile : SCOPED) {
             assertTrue(Alpha1Policy.permitsNewAdvancement(profile, "shadow"), profile);
             assertEquals(Alpha1Policy.MONARCHS.equals(profile),Alpha1Policy.permitsNewAdvancement(profile,"judgment"));
-            for (String id : OTHER_JOBS) if(!id.equals("judgment"))
-                assertFalse(Alpha1Policy.permitsNewAdvancement(profile, id), profile + ":" + id);
+            for (String id : OTHER_JOBS)
+                assertEquals(Alpha1Policy.MONARCHS.equals(profile),Alpha1Policy.permitsNewAdvancement(profile, id), profile + ":" + id);
             for (String id : new String[]{"sans", "authority", "god", "sololeveling:ashborn", "unknown", "", "Shadow", "shadow ", null})
                 assertFalse(Alpha1Policy.permitsNewAdvancement(profile, id), profile + ":" + id);
         }

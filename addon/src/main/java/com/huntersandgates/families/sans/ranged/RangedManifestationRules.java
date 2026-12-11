@@ -1,17 +1,45 @@
 package com.huntersandgates.families.sans.ranged;
 
-/** Provisional Low output only. Prices are quoted from this permitted work by
+/** Bounded paid output. Prices are quoted from this permitted work by
  * the existing ranged budget, never from the size of the mana reservoir. */
 public final class RangedManifestationRules {
     public static final String ROOT="sans_authority";
     public static final double LOW_OUTPUT=.15;
     public static final int WORK_WEIGHT=1, INTERVAL_TICKS=20;
+    public enum Intensity {
+        LOW(LOW_OUTPUT),MEDIUM(.30),FULL(.50);
+        public final double output;
+        Intensity(double output){this.output=output;}
+    }
     private RangedManifestationRules(){}
 
     public static double enhancedDamage(double original){
+        return enhancedDamage(original,Intensity.LOW);
+    }
+    public static double enhancedDamage(double original,Intensity intensity){
         if(!Double.isFinite(original)||original<=0||original>Float.MAX_VALUE)
             throw new IllegalArgumentException("Finite positive original native damage required");
-        return Math.min(Float.MAX_VALUE,original*(1+LOW_OUTPUT));
+        return Math.min(Float.MAX_VALUE,original*(1+java.util.Objects.requireNonNull(intensity).output));
+    }
+    /** ATTUNED and absent old lineage do not grant the redesigned fight. */
+    public static Intensity maximum(com.huntersandgates.policy.AuthorityLedger.Stage actualEarnedAuthority){
+        if(actualEarnedAuthority==com.huntersandgates.policy.AuthorityLedger.Stage.COMPLETE)return Intensity.FULL;
+        if(actualEarnedAuthority==com.huntersandgates.policy.AuthorityLedger.Stage.PARTIAL)return Intensity.MEDIUM;
+        return Intensity.LOW;
+    }
+    public static int enhancedCapacity(int original,int hardLimit,Intensity intensity){
+        if(original<1||hardLimit<original||hardLimit>384)throw new IllegalArgumentException("Bounded original capacity required");
+        return intensity==null?original:Math.min(hardLimit,original+(int)Math.floor(original*intensity.output));
+    }
+    public static double combinedGravity(Intensity manifestation,double domainMultiplier){
+        if(!Double.isFinite(domainMultiplier)||domainMultiplier<1||domainMultiplier>1.35)
+            throw new IllegalArgumentException("Bounded paid Domain contribution required");
+        return 1+Math.min(.50,(manifestation==null?0:manifestation.output)+domainMultiplier-1);
+    }
+    public static int resistedControl(int originalTicks,Intensity manifestation){
+        if(originalTicks<=0)return originalTicks;
+        double reduction=manifestation==null?.15:Math.min(.75,Math.max(.15,manifestation.output*1.5));
+        return Math.max(1,(int)Math.ceil(originalTicks*(1-reduction)));
     }
 
     /** The paid source owns one current interval, not saved power or a mana

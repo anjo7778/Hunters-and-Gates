@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "closed_guard_source": "fd1ebadf409b464291de75d71f9415d6d667a44c",
+  "closed_guard_tree": "5f669436043a137978c444059f401c63fd9aee5c",
+  "legacy_inventory": "tools/alpha2_monarch_native_inventory.json",
+  "legacy_inventory_sha256": "22bb4dbd5a393e009cf6a50c8433a26ba866eafe36ac164fe53f36697ba41833",
+  "preserved_configured_source_sha256": "8db5c53c967d9fe64bfb1857e9d346f0fb4fce028f3f107c07152033188bda71",
+  "configured_selection_file": "addon/src/gameTest/java/com/huntersandgates/test/Alpha2ConfiguredMonarchSelectionGameTests.java",
+  "configured_selection_cases": [
+    "huntersgates:alpha2_destruction_original_native_selection",
+    "huntersgates:alpha2_frost_original_native_selection",
+    "huntersgates:alpha2_evolution_original_native_selection",
+    "huntersgates:alpha2_plague_original_native_selection",
+    "huntersgates:alpha2_iron_body_original_native_selection",
+    "huntersgates:alpha2_creation_original_native_selection",
+    "huntersgates:alpha2_void_original_native_selection"
+  ],
+  "preserved_configured_cases": [
+    "huntersgates:alpha2_monarch_existing_native_owner_wiring",
+    "huntersgates:alpha2_shadow_original_first_job_preserved"
+  ],
+  "native_prerequisites_are_controlled_starting_records": true,
+  "player_native_admission_candidate_open": true,
+  "new_npc_advancement_open": false,
+  "earned_campaign_qualified": false,
+  "later_authority_or_god_qualified": false
+}

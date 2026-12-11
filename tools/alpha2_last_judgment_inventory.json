@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "profile": "alpha2-age-of-monarchs-v1",
+  "historical_job_starting_records": true,
+  "first_job_qualified": false,
+  "four_trial_campaign_qualified": false,
+  "native_holders": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentBossGameTests.java": [
+      "unownedlastjudgebodycannotacquireprivateresourceorcastingrights",
+      "originalpaidjudgechargeactuallydamagesanexposednativebody",
+      "originalpaidjudgechargecanbeevadedandretireswithoutarefund"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentGameTests.java": [
+      "actualpaidnativedefeatanddurablereturngrantonlypartialauthority",
+      "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+      "canceledoriginalnativedeathcannotgrantencounterinheritance",
+      "retiredoriginalactorsessionreturnswithoutrespawningoraward",
+      "prearenaabandonmentmayretrywithoutresettingtheoriginalsession"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentProfileGameTests.java": [
+      "originalconfiguredalpha2worldownsthelastjudgmentcomponents"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedAuthorityGameTests.java": [
+      "copiedchoiceandunfundedbodycannotgrantauthorityeffects"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedManifestationTimingGameTests.java": [
+      "realrenewalprecedesolderpersistentworkusingbonuscapacity",
+      "realreserverefusalendsthesourcebeforedependentworkwithoutrefund"
+    ]
+  },
+  "required_case_count": 12,
+  "supporting_sources": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAuthorityProbe.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",
+    "addon/build.gradle",
+    "tools/run_alpha2_last_judgment.py"
+  ],
+  "original_sans_inventory": "docs/alpha2/sans-native-inventory.json",
+  "original_sans_inventory_sha256": "daf28bd8d4ce1011c4c3e029e5aa1e8ba19c45c08b49f7d770297b6c9e09fbd6"
+}

@@ -20,6 +20,7 @@ public final class JudgmentProgressCommands {
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
                 .then(Commands.literal("enter").requires(JudgmentProgressCommands::mayEnter).executes(c->enter(c.getSource()))
                         .then(Commands.literal("job").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
+                        .then(Commands.literal("last_judgment").executes(c->lastJudgment(c.getSource())))
                         .then(Commands.literal("transcendent").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE)))
                         .then(Commands.literal("authority").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.AUTHORITY)))
                         .then(Commands.literal("ascension").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.ASCENSION))))
@@ -41,10 +42,16 @@ public final class JudgmentProgressCommands {
     private static int enter(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
         tell(source,JudgmentHall.enter(source.getPlayerOrException(),trial));return 1;
     }
+    private static int lastJudgment(CommandSourceStack source)throws CommandSyntaxException{
+        tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.enter(source.getPlayerOrException()));return 1;
+    }
     private static int practice(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
         tell(source,JudgmentHall.practice(source.getPlayerOrException(),trial));return 1;
     }
     private static int leave(CommandSourceStack source,boolean abandon)throws CommandSyntaxException{
+        if(com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.ownsReturn(source.getPlayerOrException())){
+            tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.leave(source.getPlayerOrException(),abandon));return 1;
+        }
         tell(source,JudgmentHall.leave(source.getPlayerOrException(),abandon));return 1;
     }
     private static int claim(CommandSourceStack source)throws CommandSyntaxException{
@@ -65,7 +72,8 @@ public final class JudgmentProgressCommands {
             tell(source,JudgmentHall.status(owner));
             tell(source,"Native Job Change: level "+nativeJob.level()+"/"+nativeJob.jobLevel()+", earned points met="+nativeJob.nativePointsMet()+", selection pending="+nativeJob.selectionPending()+".");
             tell(source,"Soul Warden: "+(nativeJob.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
-            tell(source,"/hunterjudgment enter job | leave | abandon | claim. Higher redesigned trials retain their separate earned requirements.");return 1;
+            tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.status(owner));
+            tell(source,"/hunterjudgment enter job|last_judgment | leave | abandon | claim. Last Judgment requires the earned native Job and grants initial Authority only after actual victory and safe return.");return 1;
         }
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
             source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;

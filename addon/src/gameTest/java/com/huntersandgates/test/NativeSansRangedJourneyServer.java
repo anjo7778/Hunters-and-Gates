@@ -328,6 +328,7 @@ public final class NativeSansRangedJourneyServer {
     }
     private static final class JobJourney {
         static final int LIVE_ENEMY_LIMIT=64,ORIGINAL_ENEMY_RECORD_LIMIT=256,CLASS_SHOT_SPACING=12;
+        static final String NATIVE_BASIC="Flame Weaving";
         final Scenario s;final List<Map<String,Object>> trace=new ArrayList<>();
         int ticks,entryAt,trialAt,claimAt,sequence;boolean entered,questComplete,ordinaryControlsStarted;
         final Set<UUID> nativeEnemies=new HashSet<>();int paidHits;double paidDamage;
@@ -341,7 +342,10 @@ public final class NativeSansRangedJourneyServer {
         final ArrayDeque<BlockPos> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingRouteAt;
         net.minecraft.resources.ResourceKey<Level> walkingWorld;
         final List<Map<String,Object>> doorwayInputs=new ArrayList<>();
-        final List<Map<String,Object>> classCastInputs=new ArrayList<>(),retreatInputs=new ArrayList<>();
+        final List<Map<String,Object>> classCastInputs=new ArrayList<>(),retreatInputs=new ArrayList<>(),focusInputs=new ArrayList<>(),basicInputs=new ArrayList<>(),domainInputs=new ArrayList<>();
+        final Map<net.minecraft.resources.ResourceKey<Level>,Long> domainDeadlines=new HashMap<>();
+        UUID offensiveFocus,movementThreat;
+        int nativeBasicSlot,nextDomain;
         Vec3 retreatGoal;int retreatAt,lastClassShot=-CLASS_SHOT_SPACING,nextClassShot;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
@@ -349,6 +353,11 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_original_doorway_inputs",doorwayInputs);
             s.report.put("native_job_input_controller","loaded_local_walk_retained_native_doorway_visible_cast");
             s.report.put("native_job_original_class_cast_inputs",classCastInputs);s.report.put("native_job_retained_retreat_inputs",retreatInputs);
+            s.report.put("native_job_offensive_target_controller","retained_unobstructed_ranged_then_observed_frontline");
+            s.report.put("native_job_original_focus_inputs",focusInputs);
+            s.report.put("native_job_original_basic_inputs",basicInputs);
+            s.report.put("native_job_domain_input_controller","original_paid_domains_full_lifetime_nonoverlap");
+            s.report.put("native_job_original_domain_inputs",domainInputs);
             s.report.put("native_job_live_enemy_scan_limit",LIVE_ENEMY_LIMIT);s.report.put("native_job_cumulative_enemy_record_limit",ORIGINAL_ENEMY_RECORD_LIMIT);
             s.report.put("native_job_class_shot_spacing",CLASS_SHOT_SPACING);
             s.report.put("native_job_original_class_paid_outcomes",classOutcomes);int empty=-1;
@@ -462,6 +471,7 @@ public final class NativeSansRangedJourneyServer {
             if(!entered){
                 if(!List.of("fire_1","fire_2","ice_1","ice_2","wind_1","earth_1").stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name())))return;
                 check(state(p).JOB==0&&!RangedJobTrial.certified(p),"Normal learning is not earned Job Change");
+                equipNativeBasic(p);
                 int level=p.serverLevel().getGameRules().getInt(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL);
                 // The same public native eligibility owner used by normal
                 // level progression, never forceTriggerQuest/operator tags.
@@ -493,41 +503,229 @@ public final class NativeSansRangedJourneyServer {
             // separate50-kill advancement phase. Keep the original64 live
             // scan guard; cumulative identity history has its own finite cap.
             check(nativeEnemies.size()<=ORIGINAL_ENEMY_RECORD_LIMIT,"Original two-phase native enemy identity history exceeded its finite recording budget");
+            if(ticks%20==0)s.report.put("native_job_last_live_original_bodies",mobs.stream().map(m->Map.of(
+                    "id",m.getUUID(),"type",m.getType().toString(),"health",m.getHealth(),"position",m.position(),
+                    "native_ranged",m instanceof net.minecraft.world.entity.monster.RangedAttackMob,"native_target_owner",m.getTarget()==p,
+                    "current_ray",clearClassShot(p,m))).toList());
             if(mobs.isEmpty()){check(ticks-entryAt<800,"Original native quest must produce its real original enemies");return;}
             if(!ordinaryControlsStarted){
                 check(ticks-entryAt<200,"Original native dungeon entry must supply its actual supported clear actor before normal controls");
                 if(p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;
                 ordinaryControlsStarted=true;s.report.put("native_job_original_entry_body_ready_tick",s.server.getTickCount());
             }
-            var target=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
-                    .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());move(p,target,false);
-            if(breaking!=null||!clearClassShot(p,target))return;
+            var nearest=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
+                    .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());
+            movementThreat=nearest.getUUID();move(p,nearest,false);
+            var target=offensiveTarget(p,mobs);
+            if(breaking!=null||target==null||!clearObservedClassShot(p,target,mobs))return;
             aim(p,target);
             // Actual pre-Job Mage learning, normal registry debits and ordinary
             // physical footwork. No pre-Job Sans family or trial-loan grant.
-            classProjectile(p,target);
-            if(p.distanceToSqr(target)<25){cast(p,"ice_2");cast(p,"fire_2");}
+            classProjectile(p,target,mobs);
+            nativeBasic(p,target,mobs);
+            if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);
         }
-        void classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target){
+        void equipNativeBasic(ServerPlayer p){
+            var learned=List.copyOf(HunterSkills.learned(p));var originalSlots=new ArrayList<String>();
+            for(int slot=1;slot<=16;slot++)originalSlots.add(net.solocraft.procedures.SkillSlotHelper.getSlot(state(p),slot));
+            int index=net.solocraft.util.SkillListHelper.skills(p).indexOf(NATIVE_BASIC)+1;
+            check(index>0&&index<=256&&HunterSkills.hasLearned(p,NATIVE_BASIC)&&net.solocraft.util.MageSpellProgression.canCastLearnedSkill(p,NATIVE_BASIC),
+                    "The native basic input must use an actually learned original Mage skill, without a fixture grant");
+            for(int slot=1;slot<=16;slot++)if(NATIVE_BASIC.equals(originalSlots.get(slot-1))){nativeBasicSlot=slot;break;}
+            boolean alreadyEquipped=nativeBasicSlot!=0;double before=HunterMana.current(p);
+            if(!alreadyEquipped){
+                for(int slot=1;slot<=16;slot++)if(originalSlots.get(slot-1).isBlank()||originalSlots.get(slot-1).equals("empty")){nativeBasicSlot=slot;break;}
+                check(nativeBasicSlot>0,"Ordinary native basic selection cannot overwrite an occupied skill slot");
+                var at=p.blockPosition();int button=nativeBasicSlot<=8?nativeBasicSlot-1:nativeBasicSlot+7;
+                net.solocraft.network.EquippedAbilitiesButtonMessage.handleButtonAction(p,button,at.getX(),at.getY(),at.getZ());
+                check(p.containerMenu instanceof net.solocraft.world.inventory.UnlockedSkillsTab1Menu,
+                        "The original equip button must open its actual native learned-skill selector");
+                net.solocraft.network.UnlockedSkillsTab1ButtonMessage.handleButtonAction(p,0,at.getX(),at.getY(),at.getZ(),index);
+                p.connection.handleContainerClose(new net.minecraft.network.protocol.game.ServerboundContainerClosePacket(p.containerMenu.containerId));
+            }
+            var actualSlots=new ArrayList<String>();
+            for(int slot=1;slot<=16;slot++){
+                var actual=net.solocraft.procedures.SkillSlotHelper.getSlot(state(p),slot);actualSlots.add(actual);
+                check(slot==nativeBasicSlot?NATIVE_BASIC.equals(actual):Objects.equals(originalSlots.get(slot-1),actual),
+                        "Native learned-skill selection must retain every unrelated original slot");
+            }
+            check(learned.equals(HunterSkills.learned(p))&&HunterMana.current(p)==before&&p.containerMenu==p.inventoryMenu,
+                    "Original basic equip input cannot learn a skill, debit/refill mana or leave a fixture menu open");
+            var setup=new LinkedHashMap<String,Object>();setup.put("skill",NATIVE_BASIC);setup.put("slot",nativeBasicSlot);setup.put("raw_learned_index",index);
+            setup.put("already_equipped",alreadyEquipped);setup.put("learned_before",learned);setup.put("learned_after",List.copyOf(HunterSkills.learned(p)));
+            setup.put("slots_before",originalSlots);setup.put("slots_after",actualSlots);setup.put("mana_before",before);setup.put("mana_after",HunterMana.current(p));
+            setup.put("input_owner","native_equip_buttons_and_use_skill_message");s.report.put("native_job_basic_slot_setup",setup);
+        }
+        void nativeBasic(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
+            if(ticks-lastClassShot<CLASS_SHOT_SPACING||target.invulnerableTime>10||CooldownManager.isOnCooldown(p,NATIVE_BASIC))return;
+            double reserve=2d*HunterMana.cost(p,AbilityCost.MEDIUM);
+            check(Double.isFinite(reserve)&&reserve>0,"A basic-input pause uses a valid original native mana quote");
+            // Original basics impose mana_refresh40 even though they cost0.
+            // Stop requesting them below the ordinary two-shot budget, so the
+            // existing native clock can expire and recovery can fund spells.
+            // No clock, bank, stats, source or deadline is changed by this wait.
+            if(HunterMana.current(p)<reserve){
+                s.report.put("native_job_last_basic_recovery_pause",Map.of("native_tick",s.server.getTickCount(),"mana",HunterMana.current(p),
+                        "ordinary_spell_budget",reserve,"native_recovery_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh")));return;
+            }
+            check(nativeBasicSlot>=1&&nativeBasicSlot<=16&&NATIVE_BASIC.equals(net.solocraft.procedures.SkillSlotHelper.getSlot(state(p),nativeBasicSlot))
+                    &&HunterSkills.hasLearned(p,NATIVE_BASIC)&&net.solocraft.util.MageSpellProgression.canCastLearnedSkill(p,NATIVE_BASIC),
+                    "Only the actually equipped learned native basic may enter its ordinary key handler");
+            boolean modeBefore=state(p).combatmode;int pageBefore=state(p).PskillPage>=2?2:1,page=nativeBasicSlot<=8?1:2;
+            double before=HunterMana.current(p);int originalWindow=target.invulnerableTime,paidBefore=paidHits;
+            float targetHealth=target.getHealth();int recoveryBefore=CooldownManager.getRemainingTicks(p,"mana_refresh");
+            try{
+                if(!state(p).combatmode)net.solocraft.network.SkillCycleButtonMessage.pressAction(p,0,0);
+                if((state(p).PskillPage>=2?2:1)!=page)net.solocraft.network.UseSkillMessage.pressAction(p,0,0);
+                check(state(p).combatmode&&(state(p).PskillPage>=2?2:1)==page&&clearObservedClassShot(p,target,mobs),
+                        "Native combat mode/page and original current shot ray must remain valid before basic input");
+                net.solocraft.network.UseSkillMessage.pressAction(p,10+(nativeBasicSlot-1)%8,0);
+            }finally{
+                if((state(p).PskillPage>=2?2:1)!=pageBefore)net.solocraft.network.UseSkillMessage.pressAction(p,0,0);
+                if(state(p).combatmode!=modeBefore)net.solocraft.network.SkillCycleButtonMessage.pressAction(p,0,0);
+            }
+            int cooldown=CooldownManager.getRemainingTicks(p,NATIVE_BASIC),recovery=CooldownManager.getRemainingTicks(p,"mana_refresh");
+            check(NATIVE_BASIC.equals(state(p).PselectedPower)&&HunterMana.current(p)==before&&cooldown==9&&recovery==40&&paidHits==paidBefore
+                    &&state(p).combatmode==modeBefore&&(state(p).PskillPage>=2?2:1)==pageBefore,
+                    "Original zero-cost basic keeps its native cooldown/recovery owner and cannot become a paid addon receipt");
+            check(basicInputs.size()<512,"Original native basic input evidence stays bounded");
+            var input=new LinkedHashMap<String,Object>();input.put("native_tick",s.server.getTickCount());input.put("skill",NATIVE_BASIC);input.put("native_slot",nativeBasicSlot);
+            input.put("target",target.getUUID());input.put("target_health",targetHealth);input.put("target_current_ray",true);input.put("target_native_invulnerable_time",originalWindow);
+            input.put("target_first_observed_body",target.getUUID());
+            input.put("mana_before",before);input.put("mana_after",HunterMana.current(p));input.put("native_cooldown_after",cooldown);
+            input.put("native_recovery_before",recoveryBefore);input.put("native_recovery_after",recovery);input.put("addon_paid_hits_before",paidBefore);input.put("addon_paid_hits_after",paidHits);
+            input.put("ordinary_spell_budget",reserve);input.put("native_mode_before",modeBefore);input.put("native_mode_after",state(p).combatmode);
+            input.put("native_page_before",pageBefore);input.put("native_page_after",state(p).PskillPage>=2?2:1);
+            basicInputs.add(input);lastClassShot=ticks;
+        }
+        net.minecraft.world.entity.Mob offensiveTarget(ServerPlayer p,List<net.minecraft.world.entity.Mob> mobs){
+            // The original e857 run finished bodies but left visible archers
+            // at2.774/2.450 HP while repeatedly aiming at nearer fresh melee.
+            // The preserved5c68 run then aimed through living frontline bodies
+            // at a terrain-visible archer: twelve paid shots, one archer hit.
+            // Use the native projectile's current inflated-body contact shape,
+            // within the SAME bounded originals. This is present geometry,
+            // never future motion, aim lock, damage authority or an AI change.
+            var terrainVisible=mobs.stream().filter(m->clearClassShot(p,m)).toList();
+            var firstBodies=new IdentityHashMap<net.minecraft.world.entity.Mob,net.minecraft.world.entity.Mob>();
+            terrainVisible.forEach(m->firstBodies.put(m,firstClassContact(p,m,mobs)));
+            var visible=terrainVisible.stream().filter(m->firstBodies.get(m)==m).toList();
+            var ranged=visible.stream().filter(m->m instanceof net.minecraft.world.entity.monster.RangedAttackMob).toList();
+            var previous=mobs.stream().filter(m->m.getUUID().equals(offensiveFocus)).findFirst().orElse(null);
+            boolean previousEligible=previous!=null&&visible.contains(previous);
+            boolean previousRanged=previous instanceof net.minecraft.world.entity.monster.RangedAttackMob;
+            var previousContact=firstBodies.get(previous);
+            boolean interceptedRanged=previousRanged&&terrainVisible.contains(previous)&&previousContact!=null&&previousContact!=previous;
+            double nearestDistance=visible.stream().mapToDouble(p::distanceTo).min().orElse(0);
+            var frontline=visible.stream().filter(m->p.distanceTo(m)<=nearestDistance+1.5).toList();
+            var healthOrder=Comparator.<net.minecraft.world.entity.Mob>comparingDouble(net.minecraft.world.entity.Mob::getHealth).thenComparingDouble(p::distanceTo);
+            net.minecraft.world.entity.Mob selected;String reason;
+            if(previousEligible&&(previousRanged||ranged.isEmpty())){selected=previous;reason="retained_unobstructed";}
+            else if(interceptedRanged&&!frontline.isEmpty()){selected=frontline.stream().min(healthOrder).orElseThrow();reason="intercepted_ranged_frontline";}
+            else if(!ranged.isEmpty()){selected=ranged.stream().min(healthOrder).orElseThrow();reason="unobstructed_ranged";}
+            else{selected=frontline.stream().min(healthOrder).orElse(null);reason="visible_frontline";}
+            if(selected==null){offensiveFocus=null;return null;}
+            if(!selected.getUUID().equals(offensiveFocus)){
+                check(focusInputs.size()<512,"Original visible offensive target changes remain bounded");
+                var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());
+                row.put("target",selected.getUUID());row.put("target_type",selected.getType().toString());row.put("target_health",selected.getHealth());
+                row.put("target_native_ranged",selected instanceof net.minecraft.world.entity.monster.RangedAttackMob);
+                row.put("target_native_target_owner",selected.getTarget()==p);row.put("target_current_ray",clearClassShot(p,selected));
+                row.put("previous",offensiveFocus==null?"none":offensiveFocus.toString());row.put("previous_eligible",previousEligible);row.put("previous_native_ranged",previousRanged);
+                row.put("target_first_observed_body",firstBodies.get(selected).getUUID());row.put("previous_terrain_visible",terrainVisible.contains(previous));
+                row.put("previous_first_observed_body",previousContact==null?"none":previousContact.getUUID().toString());
+                row.put("visible_ranged_count",ranged.size());row.put("terrain_visible_ranged_count",terrainVisible.stream().filter(m->m instanceof net.minecraft.world.entity.monster.RangedAttackMob).count());
+                row.put("movement_threat",movementThreat);row.put("reason",reason);
+                if(reason.endsWith("frontline")){
+                    row.put("nearest_visible_distance",nearestDistance);row.put("frontline_band",1.5);
+                    row.put("frontline_candidates",frontline.stream().map(m->Map.of("id",m.getUUID(),"health",m.getHealth(),"distance",p.distanceTo(m))).toList());
+                }
+                focusInputs.add(row);offensiveFocus=selected.getUUID();
+            }
+            return selected;
+        }
+        void classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
             // Pinned native LivingEntity.hurt compares invulnerableTime>10:
             // overlapping equal hits are refused and stronger hits retain
             // only their difference. Observe that original window; never
             // reset it, force damage, refund a shot or skip a native cooldown.
             if(ticks-lastClassShot<CLASS_SHOT_SPACING||target.invulnerableTime>10)return;
-            var rotation=List.of("ice_1","wind_1","fire_1");
+            var rotation=List.of("ice_1","earth_1","wind_1","fire_1");
             for(int n=0;n<rotation.size();n++){
                 int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
                 if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)continue;
                 var ability=PowerCatalog.get().abilities().get(id);check(HunterSkills.hasLearned(p,ability.name()),"Ordinary class projectile must remain natively learned");
-                double before=HunterMana.current(p);int originalWindow=target.invulnerableTime;
-                if(!HunterAbilityRegistry.cast(p,ability.name()))continue;
+                double before=HunterMana.current(p);int originalWindow=target.invulnerableTime;float targetHealth=target.getHealth();
+                boolean currentRay=clearObservedClassShot(p,target,mobs),targetOwner=target.getTarget()==p;
+                if(!currentRay)return;
+                var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();
+                int nativeQuote=HunterMana.cost(p,nativeAbility.cost());
+                check(nativeQuote>0,"The original paid class attack must retain a positive native quote");
+                // The pinned registry returns true for a recognized input even
+                // when it refuses insufficient mana. Wait for its real bank;
+                // a handled input must never be mistaken for a paid cast.
+                if(!HunterMana.canAfford(p,nativeQuote)){
+                    s.report.put("native_job_last_paid_input_recovery_pause",Map.of("native_tick",s.server.getTickCount(),
+                            "ability",id,"mana",before,"native_quote",nativeQuote,
+                            "native_recovery_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh")));
+                    continue;
+                }
+                var receipts=new ArrayList<NativeCastCommits.Receipt>();
+                try(var watch=NativeCastCommits.observe(p,1,receipts::add).orElseThrow()){
+                    HunterAbilityRegistry.cast(p,ability.name());
+                }
                 double after=HunterMana.current(p);int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
-                check(before>after&&cooldown>0,"Accepted ordinary projectile input must pay native mana and keep its actual cooldown");
+                if(receipts.isEmpty()&&before==after&&cooldown==0)continue;
+                check(receipts.size()==1&&receipts.getFirst().ability()==ability&&receipts.getFirst().actorId().equals(p.getUUID())
+                                &&receipts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!receipts.getFirst().borrowed()
+                                &&receipts.getFirst().paidAmount()==nativeQuote&&before-after==nativeQuote&&cooldown>0,
+                        "An actual original projectile receipt must match its positive native debit and cooldown; handled input is not payment");
                 check(classCastInputs.size()<512,"Actual ordinary projectile input timing stays bounded");
-                classCastInputs.add(Map.of("native_tick",s.server.getTickCount(),"ability",id,"target",target.getUUID(),
-                        "target_native_invulnerable_time",originalWindow,"mana_before",before,"mana_after",after,"native_cooldown_after",cooldown));
+                var input=new LinkedHashMap<String,Object>();input.put("native_tick",s.server.getTickCount());input.put("ability",id);input.put("target",target.getUUID());
+                input.put("target_native_invulnerable_time",originalWindow);input.put("mana_before",before);input.put("mana_after",after);input.put("native_cooldown_after",cooldown);
+                input.put("target_native_ranged",target instanceof net.minecraft.world.entity.monster.RangedAttackMob);input.put("target_native_target_owner",targetOwner);
+                input.put("target_health",targetHealth);input.put("target_current_ray",currentRay);input.put("movement_threat",movementThreat);
+                input.put("target_first_observed_body",target.getUUID());input.put("native_quote",nativeQuote);input.put("native_receipt",receipts.getFirst().eventId());
+                input.put("receipt_actor",receipts.getFirst().actorId());input.put("receipt_paid",receipts.getFirst().paidAmount());
+                classCastInputs.add(input);
                 lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return;
             }
+        }
+        void classDomain(ServerPlayer p,net.minecraft.world.entity.Mob nearby){
+            var world=p.level().dimension();long now=p.level().getGameTime(),previousUntil=domainDeadlines.getOrDefault(world,0L);
+            if(now<previousUntil)return;
+            var rotation=List.of("ice_2","fire_2");String id=rotation.get(nextDomain);
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)return;
+            var ability=PowerCatalog.get().abilities().get(id);
+            check(ability!=null&&HunterSkills.hasLearned(p,ability.name()),"Area input requires its actually learned original class root");
+            var steps=ability.steps().stream().filter(step->step.type()==PowerCatalog.Operator.DOMAIN).toList();
+            check(steps.size()==1,"One original native domain workload is required");
+            var step=steps.getFirst();int duration=Math.max(1,Math.min(1200,step.integer("duration_ticks",100))),pulse=Math.max(10,step.integer("pulse_ticks",20));
+            check(duration==120&&pulse==20,"Keep the pinned full domain lifetime and native world-time pulse clock");
+            var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();int quote=HunterMana.cost(p,nativeAbility.cost());
+            check(quote>0,"Original native domain input must retain its positive registered price");
+            if(!HunterMana.canAfford(p,quote))return;
+            double before=HunterMana.current(p);var receipts=new ArrayList<NativeCastCommits.Receipt>();
+            try(var watch=NativeCastCommits.observe(p,1,receipts::add).orElseThrow()){
+                HunterAbilityRegistry.cast(p,ability.name());
+            }
+            double after=HunterMana.current(p);int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
+            if(receipts.isEmpty()&&before==after&&cooldown==0)return;
+            check(receipts.size()==1&&receipts.getFirst().ability()==ability&&receipts.getFirst().actorId().equals(p.getUUID())
+                            &&receipts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!receipts.getFirst().borrowed()
+                            &&receipts.getFirst().paidAmount()==quote&&before-after==quote&&cooldown==ability.cooldown(),
+                    "Only an original positive native receipt/debit/cooldown can start the next observed domain lifetime");
+            check(domainInputs.size()<128&&(domainDeadlines.containsKey(world)||domainDeadlines.size()<4),"Original domain input/world evidence remains bounded");
+            // PowerRuntime pulses on worldTime%20, not cast-relative age.
+            // A short start stagger still overlaps every later pulse. Wait
+            // the ENTIRE original paid120-tick lifetime; never alter its clock.
+            var input=new LinkedHashMap<String,Object>();input.put("native_tick",s.server.getTickCount());input.put("world_tick",now);
+            input.put("world",world.location().toString());input.put("ability",id);input.put("nearby_original_body",nearby.getUUID());
+            input.put("nearby_distance_squared",p.distanceToSqr(nearby));input.put("previous_paid_until",previousUntil);input.put("paid_until",now+duration);
+            input.put("duration_ticks",duration);input.put("pulse_ticks",pulse);input.put("mana_before",before);input.put("mana_after",after);
+            input.put("native_quote",quote);input.put("native_cooldown_after",cooldown);input.put("native_receipt",receipts.getFirst().eventId());
+            input.put("receipt_actor",receipts.getFirst().actorId());input.put("receipt_paid",receipts.getFirst().paidAmount());
+            domainInputs.add(input);domainDeadlines.put(world,now+duration);nextDomain=(nextDomain+1)%rotation.size();
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;
@@ -590,6 +788,17 @@ public final class NativeSansRangedJourneyServer {
             // separate ray must also clear the current gate/wall before input.
             return p.serverLevel().clip(new ClipContext(p.getEyePosition(),target.getBoundingBox().getCenter(),
                     ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()==net.minecraft.world.phys.HitResult.Type.MISS;
+        }
+        net.minecraft.world.entity.Mob firstClassContact(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
+            check(mobs.size()<=LIVE_ENEMY_LIMIT,"Projectile interception reads only the existing bounded original-body observation");
+            var start=p.getEyePosition();var end=target.getBoundingBox().getCenter();
+            return mobs.stream().filter(m->m.level()==p.level()&&m.isAlive()&&!m.isRemoved()
+                            &&p.serverLevel().getEntity(m.getUUID())==m&&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(p,m)
+                            &&m.getBoundingBox().inflate(.18).clip(start,end).isPresent())
+                    .min(Comparator.comparingDouble(m->m.getBoundingBox().inflate(.18).clip(start,end).orElse(end).distanceToSqr(start))).orElse(null);
+        }
+        boolean clearObservedClassShot(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
+            return clearClassShot(p,target)&&firstClassContact(p,target,mobs)==target;
         }
         boolean continueDoorway(ServerPlayer p){
             if(doorway==null)return false;

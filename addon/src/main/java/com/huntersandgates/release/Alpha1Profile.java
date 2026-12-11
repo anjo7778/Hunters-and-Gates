@@ -37,7 +37,7 @@ public final class Alpha1Profile {
         var builder = new ModConfigSpec.Builder();
         PROFILE = builder.comment("Explicit release profile: legacy, alpha1-awakening-v1 or alpha2-age-of-monarchs-v1.",
                         "Scoped releases use new worlds and their separately pinned candidate packs.",
-                        "Alpha 2 development allows Shadow and earned native Judgment admission; later campaigns remain closed.",
+                        "Alpha 2 development uses guarded native Monarch admission; later Authority and God campaigns remain closed.",
                         "Existing saves are never converted. Changing this setting requires restarting Minecraft.")
                 // Default only a missing setting. Preserve present invalid raw values
                 // for preflight; a restrictive validator would correct them to legacy.

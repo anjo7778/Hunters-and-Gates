@@ -81,6 +81,12 @@ public final class SansNativePassives {
         if(Double.isFinite(next)&&next>after){state.get().MP=next;state.get().syncPlayerVariables(p);}
     }
     public static int incomingControl(LivingEntity target,String mode,int ticks) {
+        if(target instanceof ServerPlayer player&&com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(player)){
+            if(!com.huntersandgates.platform.extensions.NewControlAdmission.hard(mode)
+                    ||!com.huntersandgates.families.sans.ranged.RangedJobTrial.completedNativeJob(player))return ticks;
+            return com.huntersandgates.families.sans.ranged.RangedManifestationRules.resistedControl(ticks,
+                    com.huntersandgates.families.sans.ranged.RangedManifestationController.observedIntensity(player).orElse(null));
+        }
         return target instanceof ServerPlayer p&&com.huntersandgates.platform.extensions.NewControlAdmission.hard(mode)
                 &&SansPassiveRules.qualified(p,40,PowerMastery.INTERMEDIATE)?Math.max(1,(int)Math.floor(ticks*.85)):ticks;
     }

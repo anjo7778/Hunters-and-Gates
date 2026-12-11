@@ -11,13 +11,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.solocraft.api.AbilityCost;
 import net.solocraft.api.HunterMana;
 
-/** One original native paid Low source per actual player body. No native stat
+/** One original native paid manifestation per actual player body. No native stat
  * writes, extra regeneration, saved active flags or later-stage grants. */
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class RangedManifestationController extends LeasedFamilyController implements RangedCombatRuntime.PendingWork {
@@ -27,9 +29,10 @@ public final class RangedManifestationController extends LeasedFamilyController 
     private RangedManifestationRules.PaidWindow window;
     private Continuation pending;
     private PowerEffectEntity aura;
-    private boolean tracked;
+    private boolean tracked,advancingInterval;
     private int lastDebitTick=-1,lastPrice,maintenancePayments;
     private long maintenanceMana;
+    private RangedManifestationRules.Intensity paidIntensity;
     private final ArrayDeque<FamilyExecution.ManifestationDebit> debitHistory=new ArrayDeque<>();
 
     public RangedManifestationController(EntityType<? extends RangedManifestationController> type,Level level){super(type,level);}
@@ -51,6 +54,7 @@ public final class RangedManifestationController extends LeasedFamilyController 
         execution=value;plan=NativeCastCommits.rangedPlan(value);
         if(plan==null||!plan.manifestationAction()||!canAdmit(plan.owner())
                 ||!plan.reserve(value.lease().nativeCastIdentity(),getUUID()))return false;
+        paidIntensity=plan.manifestation().intensity();
         SOURCES.put(plan.owner(),this);setPos(plan.owner().position());return true;
     }
     @Override protected boolean validateFundedPlan(FamilyExecution value){
@@ -103,27 +107,50 @@ public final class RangedManifestationController extends LeasedFamilyController 
     }
     private boolean maintain(int now){
         var owner=plan.owner();var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);
-        var development=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans"));
-        var quote=RangedManifestationPlanning.quote(owner,choices,plan.runtime(),development,this).orElse(null);
-        if(quote==null)return false;
+        var development=RangedEarnedDevelopment.current(owner);
+        var choice=RangedManifestationPlanning.choose(owner,choices,plan.runtime(),development,this).orElse(null);
+        if(choice==null)return false;
+        var quote=choice.resource();
         pending=new Continuation(this,choices,quote);
         var debit=execution.spendManifestation(pending);pending=null;
         if(debit==null||!window.confirmPayment(now))return false;
-        lastPrice=debit.paidMana();maintenancePayments++;maintenanceMana+=lastPrice;
+        paidIntensity=choice.intensity();lastPrice=debit.paidMana();maintenancePayments++;maintenanceMana+=lastPrice;
         debitHistory.addLast(debit);while(debitHistory.size()>8)debitHistory.removeFirst();
         plan.runtime().spending(quote.spending());return true;
     }
-    @Override protected void serverTick(FamilyExecution value,int age){
-        if(!retained()||!reserveCurrent()){discard();return;}
-        int elapsed=elapsedNativePaidTicks(),now=getServer().getTickCount();
-        if(elapsed<0){discard();return;}
-        if(window==null){
-            int entry=now-elapsed;
-            if(entry<0||entry>Integer.MAX_VALUE-RangedManifestationRules.INTERVAL_TICKS){discard();return;}
-            window=new RangedManifestationRules.PaidWindow(entry);lastPrice=committedPlayerMana();
+    /** An explicit native work phase, never a side effect of reading limits or
+     * bonuses. The pinned server increments its native clock and emits Pre
+     * before ticking any player, controller or other world entity. */
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void beforeWorldTick(ServerTickEvent.Pre event){
+        for(var entry:List.copyOf(SOURCES.entrySet())){
+            var source=entry.getValue();
+            if(entry.getKey().server!=event.getServer()||source.pendingFunding()||source.advancingInterval)continue;
+            // This owner-attached source has the same position update as its
+            // ordinary entity lifecycle before its loaded lease is checked.
+            if(source.plan!=null&&source.plan.owner().level()==source.level())source.setPos(source.plan.owner().position());
+            if(!source.advancePaidInterval())source.discard();
         }
-        if(now>=window.dueTick()&&!maintain(now)){discard();return;}
-        if(!lowActive()){discard();return;}
+    }
+    /** A fresh cast may join after Pre. Its ordinary entity tick initializes
+     * the already-paid first interval; repeated calls cannot debit it twice. */
+    private boolean advancePaidInterval(){
+        if(advancingInterval||!retained()||!reserveCurrent())return false;
+        advancingInterval=true;
+        try{
+            int elapsed=elapsedNativePaidTicks(),now=getServer().getTickCount();
+            if(elapsed<0)return false;
+            if(window==null){
+                int entry=now-elapsed;
+                if(entry<0||entry>Integer.MAX_VALUE-RangedManifestationRules.INTERVAL_TICKS)return false;
+                window=new RangedManifestationRules.PaidWindow(entry);lastPrice=committedPlayerMana();
+            }
+            if(now>=window.dueTick()&&!maintain(now))return false;
+            return lowActive();
+        }finally{advancingInterval=false;}
+    }
+    @Override protected void serverTick(FamilyExecution value,int age){
+        if(!advancePaidInterval()){discard();return;}
         if(!tracked){plan.runtime().track(this,this);tracked=true;}
         if(aura==null||aura.isRemoved()){
             var owner=plan.owner();
@@ -139,7 +166,7 @@ public final class RangedManifestationController extends LeasedFamilyController 
         private final double original,maximum;
         private DamageBoost(RangedManifestationController source,double original){
             this.source=source;tick=source.getServer().getTickCount();paidTick=source.window.paidTick();
-            this.original=original;maximum=RangedManifestationRules.enhancedDamage(original);
+            this.original=original;maximum=RangedManifestationRules.enhancedDamage(original,source.paidIntensity);
         }
         public UUID source(){return source.getUUID();}
         public int paidNativeTick(){return paidTick;}
@@ -162,6 +189,10 @@ public final class RangedManifestationController extends LeasedFamilyController 
         if(source==null||!source.fundedActive()||source.window==null)return Optional.empty();
         return Optional.of(new Observation(source.getUUID(),source.committedPlayerMana(),source.maintenancePayments,
                 source.maintenanceMana,source.window.dueTick(),source.lowActive()));
+    }
+    public static Optional<RangedManifestationRules.Intensity> observedIntensity(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread())return Optional.empty();
+        var source=SOURCES.get(owner);return source!=null&&source.lowActive()?Optional.of(source.paidIntensity):Optional.empty();
     }
     @Override public Map<UUID,Double> committedDamage(){return Map.of();}
     @Override public List<RangedManaForecast.Demand> manaDemands(){

@@ -1,0 +1,164 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.classes.HunterAdvancements;
+import com.huntersandgates.classes.HunterClassAccess;
+import com.huntersandgates.families.sans.JudgmentNativeAccess;
+import com.huntersandgates.families.sans.gametest.JudgmentSelectionFixture;
+import com.huntersandgates.families.sans.ranged.*;
+import com.huntersandgates.monarch.MonarchNativeAccess;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.release.Alpha1Profile;
+import java.util.Optional;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.solocraft.api.hunter.HunterClassRegistry;
+import net.solocraft.api.vessel.VesselRegistry;
+import net.solocraft.util.JobChangeQuestManager;
+import net.solocraft.util.VesselClaimSavedData;
+
+/** Explicit synthetic pre-existing-holder component, never a Job acquisition
+ * or four-trial playthrough. Requires the real configured Alpha2 native world.
+ * Restores only a declared historical native Job/claim/certificate and starting
+ * stats. It never writes an adoption version, BossPermit, ranged readiness,
+ * Last Judgment record, Authority stage or live encounter resource. */
+public final class NativeLastJudgmentFixtures implements AutoCloseable {
+    public enum Start { PILOT40,ENDGAME_COMPONENT }
+    public final ServerPlayer player;
+    public final Vec3 home;
+    public final Start start;
+    private final GameTestHelper helper;
+    private final TestHunters original;
+    private final VesselClaimSavedData claims;
+    private final CompoundTag originalClaims;
+    private boolean closed,entered,healthPrepared;
+    private int ticks;
+    private RangedLastJudgmentTrial.BossPermit issued;
+
+    private NativeLastJudgmentFixtures(GameTestHelper helper,Start start){
+        this.helper=helper;this.start=java.util.Objects.requireNonNull(start);var server=helper.getLevel().getServer();
+        helper.assertTrue(server instanceof GameTestServer&&!server.isPublished()&&Alpha1Profile.monarchsDevelopment()
+                        &&PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==1
+                        &&PowerPolicyServer.sansRangedVersion(server)==1,
+                "Separate actual configured Alpha2 adopted native world required; this fixture never changes runtime policy");
+        helper.assertTrue(helper.getLevel()==server.overworld(),"Prepared holder starts in the actual normal-world Overworld");
+        claims=VesselClaimSavedData.get(server.overworld());originalClaims=claims.save(new CompoundTag(),server.registryAccess()).copy();
+        String claim="vessel:"+JudgmentNativeAccess.SOUL_WARDEN;
+        helper.assertTrue(claims.count(claim)==0,"Historical-holder component cannot steal an occupied native Soul Warden claim");
+        original=TestHunters.unawakened(helper);player=original.player;
+        try{
+            original.observeNativePresences();player.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());player.onUpdateAbilities();
+            helper.assertTrue(HunterClassRegistry.assign(player,HunterClassRegistry.FIGHTER),"Original class owner provides the declared historical Fighter");
+            boolean endgame=start==Start.ENDGAME_COMPONENT;
+            var state=original.state();state.Player=true;state.Level=endgame?150:40;state.prevLevel=state.Level;
+            state.Strength=state.Speed=state.perception=state.Durability=state.Level;
+            state.Vitality=endgame?180:93;state.Intelligence=endgame?180:100;state.SkillPoints=endgame?390:7;
+            state.Mana=endgame?19_000:11_000;state.MP=state.Mana;
+            if(endgame){
+                player.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.DIAMOND_HELMET));
+                player.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.DIAMOND_CHESTPLATE));
+                player.setItemSlot(EquipmentSlot.LEGS,new ItemStack(Items.DIAMOND_LEGGINGS));
+                player.setItemSlot(EquipmentSlot.FEET,new ItemStack(Items.DIAMOND_BOOTS));
+            }
+            // Exact pinned custom-Vessel storage and original quest token from
+            // a known earlier holder. No new Alpha2 selector is bypassed and no
+            // claim of naturally earning this supplied history is made.
+            state.JOB=VesselRegistry.CUSTOM_VESSEL_LEGACY_MIRROR;state.vesselIdentity=JudgmentNativeAccess.SOUL_WARDEN.toString();
+            state.vesselType=JudgmentNativeAccess.definition().kind().legacyType();
+            state.finished_quests=JobChangeQuestManager.QUEST_ID+",";state.jobtimer=JobChangeQuestManager.STATE_IDLE;
+            state.jobadvpoint=JobChangeQuestManager.requiredPoints(player);
+            claims.claimExisting(claim,player.getUUID());JudgmentSelectionFixture.certify(player);
+            helper.assertTrue(VesselRegistry.of(player).orElse(null)==JudgmentNativeAccess.definition()
+                            &&MonarchNativeAccess.holdsClaim(server,player.getUUID(),claim)
+                            &&JobChangeQuestManager.isFinished(player)&&!JobChangeQuestManager.isSelectionPending(player)
+                            &&HunterAdvancements.definition(player).filter(d->d.id().equals("judgment")).isPresent(),
+                    "Only the declared same-owner canonical historical native Job and completed certificate were supplied");
+            helper.assertTrue(PowerPolicyServer.lastJudgmentInheritance(server,player.getUUID()).isEmpty()
+                            &&!PowerPolicyServer.lastJudgmentReturnPending(server,player.getUUID()),
+                    "Prepared historical holder has no Last Judgment victory, return or later Authority");
+            // Local disposable structure setup, not trial terrain manipulation.
+            for(int x=2;x<=6;x++)for(int z=2;z<=6;z++){
+                helper.setBlock(new BlockPos(x,2,z),Blocks.STONE);
+                for(int y=3;y<=5;y++)helper.setBlock(new BlockPos(x,y,z),Blocks.AIR);
+            }
+            var p=helper.absolutePos(new BlockPos(4,3,4));home=new Vec3(p.getX()+.5,p.getY(),p.getZ()+.5);
+            player.teleportTo(server.overworld(),home.x,home.y,home.z,0,0);state.syncPlayerVariables(player);
+            helper.testInfo.addListener(new GameTestListener(){
+                public void testStructureLoaded(GameTestInfo info){}
+                public void testPassed(GameTestInfo info,GameTestRunner runner){close();}
+                public void testFailed(GameTestInfo info,GameTestRunner runner){close();}
+                public void testAddedForRerun(GameTestInfo prior,GameTestInfo next,GameTestRunner runner){close();}
+            });
+        }catch(RuntimeException|Error failure){claims.release(player.getUUID());original.close();throw failure;}
+    }
+    public static NativeLastJudgmentFixtures open(GameTestHelper helper){return open(helper,Start.PILOT40);}
+    public static NativeLastJudgmentFixtures open(GameTestHelper helper,Start start){return new NativeLastJudgmentFixtures(helper,start);}
+    /** Declared starting inputs, never earned-history or current-resource proof. */
+    public Map<String,Object> startingRecord(){boolean endgame=start==Start.ENDGAME_COMPONENT;return Map.ofEntries(
+            Map.entry("scope","synthetic_prior_job_component_not_earned_campaign"),Map.entry("start",start.name()),
+            Map.entry("level",endgame?150:40),Map.entry("automatic_each_stat",endgame?150:40),Map.entry("initial_skill_points",endgame?450:120),
+            Map.entry("allocated_intelligence",endgame?30:60),Map.entry("allocated_vitality",endgame?30:53),
+            Map.entry("remaining_points",endgame?390:7),Map.entry("initial_mana",endgame?19_000:11_000),
+            Map.entry("armor",endgame?"native_unenchanted_diamond_before_admission":"none"));}
+    public void tick(){
+        if(closed)return;ticks++;original.acknowledgeNativeKeepAlives();original.acknowledgeNativeTeleports();
+        helper.assertTrue(PowerPolicyServer.sharedProgressionVersion(player.server)==1&&PowerPolicyServer.sansRangedVersion(player.server)==1
+                        &&Alpha1Profile.monarchsDevelopment(),"The actual adopted release identity remains unchanged");
+        if(player.isAlive()&&!player.isRemoved()){
+            HunterClassAccess.ensurePlayer(player);RangedPlayerSessions.ready(player);
+            if(!entered&&!healthPrepared&&ticks>=20){player.setHealth(player.getMaxHealth());healthPrepared=true;}
+        }
+        if(issued==null)boss().flatMap(RangedLastJudgmentTrial::bossPermit).ifPresent(p->issued=p);
+    }
+    public boolean ready(){return !closed&&healthPrepared&&RangedJobTrial.completedNativeJob(player)
+            &&RangedPlayerSessions.ready(player).filter(r->r.current(player)).isPresent();}
+    /** Original persisted choice for a component; no manual UI acceptance or
+     * cast is inferred from using the server's guarded preference owner. */
+    public void automaticDodge(boolean enabled){
+        helper.assertTrue(ready()&&!entered,"Choose defense only during prepared-holder setup");
+        var old=RangedPreferencesStore.read(player).preferences().orElseThrow();
+        var requested=new RangedPreferences(old.revision(),old.gaster(),old.bones(),old.gravity(),old.utility(),old.authority(),
+                old.spending(),old.reserveMana(),enabled);
+        helper.assertTrue(RangedPreferencesStore.update(player,old.revision(),requested).status()==RangedPreferencesStore.Status.SAVED,
+                "The original owner stores only the declared automatic-dodge choice");
+    }
+    public String enter(){
+        helper.assertTrue(!closed&&!entered&&ready(),"Actual original actor archive and native save custody precede admission");
+        String result=RangedLastJudgmentTrial.enter(player);entered=RangedLastJudgmentTrial.active(player);
+        helper.assertTrue(entered,"Actual Last Judgment owner must reserve admission: "+result);return result;
+    }
+    public Optional<RangedLastJudgeBossEntity> boss(){
+        return RangedLastJudgmentTrial.observe(player).map(RangedLastJudgmentTrial.Observation::boss)
+                .map(id->player.serverLevel().getEntity(id)).filter(RangedLastJudgeBossEntity.class::isInstance).map(RangedLastJudgeBossEntity.class::cast);
+    }
+    /** Only returns the original coordinator-issued object; no reflection or constructor. */
+    public Optional<RangedLastJudgmentTrial.BossPermit> permit(){return Optional.ofNullable(issued);}
+    public void move(Vec3 destination){
+        helper.assertTrue(destination!=null&&destination.distanceToSqr(player.position())<=.35*.35
+                        &&PowerCombat.hasLoadedBlockSupport(player.serverLevel(),player),"Bounded ordinary supported movement input required");
+        var boss=boss().orElse(null);Vec3 toward=boss==null?new Vec3(0,0,1):boss.getEyePosition().subtract(player.getEyePosition());
+        float yaw=(float)Math.toDegrees(Math.atan2(-toward.x,toward.z));
+        float pitch=(float)-Math.toDegrees(Math.atan2(toward.y,Math.sqrt(toward.x*toward.x+toward.z*toward.z)));
+        player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(destination.x,destination.y,destination.z,yaw,pitch,true));
+    }
+    public void requestReturn(){RangedLastJudgmentTrial.leave(player,true);}
+    public boolean returned(){return !RangedLastJudgmentTrial.active(player)&&!PowerPolicyServer.lastJudgmentReturnPending(player.server,player.getUUID())
+            &&player.serverLevel()==player.server.overworld()&&player.position().distanceToSqr(home)<.01;}
+    @Override public void close(){
+        if(closed)return;closed=true;
+        try{if(RangedLastJudgmentTrial.active(player))RangedLastJudgmentTrial.leave(player,true);}
+        finally{try{original.close();}finally{claims.release(player.getUUID());}}
+        helper.assertTrue(originalClaims.equals(claims.save(new CompoundTag(),player.server.registryAccess())),
+                "Disposable historical-holder setup preserves every original unrelated native claim");
+    }
+}

@@ -86,8 +86,8 @@ public final class RangedGasterPlanning {
         if(observation==null||!observation.belongsTo(owner))return denied(Denial.STALE);
         if(!capacity.matches(owner.getUUID(),PowerCombat.castSession(owner)))return denied(Denial.BAD_CONTEXT);
         capacity.tick(owner.server.getTickCount());var occupied=capacity.occupied();
-        if(retained!=null&&(!retained.belongsTo(capacity)||!retained.current(new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),owner.server.getTickCount())))return denied(Denial.STALE);
-        int free=retained==null?development.blasterPoints-occupied.blasters():retained.blasters();if(free<1)return denied(Denial.CAPACITY);
+        if(retained!=null&&(!retained.belongsTo(capacity)||!retained.current(RangedEarnedDevelopment.limits(owner,development),owner.server.getTickCount())))return denied(Denial.STALE);
+        int free=retained==null?RangedEarnedDevelopment.limits(owner,development).blasters()-occupied.blasters():retained.blasters();if(free<1)return denied(Denial.CAPACITY);
         var g=choices.gaster();var targets=observation.targets();
         if(g.targeting()!=RangedPreferences.Targeting.AUTO||targets.stream().anyMatch(RangedCombatObservation.Target::focused)){
             targets=targets.stream().filter(RangedCombatObservation.Target::focused).toList();
@@ -141,7 +141,7 @@ public final class RangedGasterPlanning {
         var firing=g.firing()==RangedPreferences.Firing.AUTO?kinds.size()==1?RangedPreferences.Firing.SINGLE
                 :clustered?RangedPreferences.Firing.VOLLEY:RangedPreferences.Firing.SEQUENTIAL:g.firing();
         double work=switch(firing){case RAPID->2;case CONTINUOUS->3;case SWEEPING->1.5;case CHARGED->2;default->1;};
-        var limits=new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints);
+        var limits=RangedEarnedDevelopment.limits(owner,development);
         var priced=price(owner,choices,capacity,limits,kinds,work,emergencyNativePrice,commitments,previous,retained);
         // Type Auto may replace an unaffordable Titan selection with Standard;
         // explicit Standard/Titan/Mixed choices remain unchanged. No terrain

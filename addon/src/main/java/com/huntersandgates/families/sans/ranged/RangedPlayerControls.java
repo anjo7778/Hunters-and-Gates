@@ -19,7 +19,7 @@ public final class RangedPlayerControls {
     private record Notice(int tick,String reason){}
     private static final WeakHashMap<ServerPlayer,Notice> NOTICES=new WeakHashMap<>();
     private RangedPlayerControls(){}
-    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY;}
+    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY||field==RangedWheelFields.AUTHORITY;}
     public static void feedback(ServerPlayer p,String reason){
         if(p==null||!p.server.isSameThread()||reason==null||reason.isBlank())return;
         int tick=p.server.getTickCount();var old=NOTICES.get(p);
@@ -99,14 +99,23 @@ public final class RangedPlayerControls {
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);
                 if(choices==null)return;
                 if(choices.authority()!=RangedPreferences.Authority.MANIFESTATION){
-                    feedback(p,"This later Authority action is not available yet.");return;
+                    var mode=switch(choices.authority()){
+                        case DOMAIN->RangedAuthorityRules.Mode.DOMAIN;case GATE->RangedAuthorityRules.Mode.GATE;default->null;
+                    };
+                    if(mode==null){feedback(p,"Final Verdict is not available in this build.");return;}
+                    if(RangedAuthorityController.dismiss(p,mode)){feedback(p,mode==RangedAuthorityRules.Mode.DOMAIN?"Judgment Hall ended.":"Gate of Judgment ended.");return;}
+                    var ability=PowerCatalog.get().abilities().get(mode.destination.canonicalRoot);
+                    if(!RangedAuthorityEligibility.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
+                        feedback(p,"Defeat the Last Judge and learn this Authority before using it.");return;
+                    }
+                    HunterAbilityRegistry.cast(p,ability.name());return;
                 }
-                if(RangedManifestationController.dismiss(p)){feedback(p,"Low Manifestation ended.");return;}
+                if(RangedManifestationController.dismiss(p)){feedback(p,"Manifestation ended.");return;}
                 var ability=PowerCatalog.get().abilities().get(RangedManifestationRules.ROOT);
                 if(!RangedManifestationEligibility.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
-                    feedback(p,"Complete and claim the native Judgment Job before using Low Manifestation.");return;
+                    feedback(p,"Complete and claim the Judgment Job before using Manifestation.");return;
                 }
-                if(HunterAbilityRegistry.cast(p,ability.name()))feedback(p,"Low Manifestation active; native upkeep preserves your survival reserve.");
+                HunterAbilityRegistry.cast(p,ability.name());
             }
             default->feedback(p,"This redesigned Sans action is not available yet.");
         }

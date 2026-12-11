@@ -234,17 +234,142 @@ def verify_native_job_results(output,host):
             require(row.get('native_job_prejob_has_no_sans_custody') is True and 'initial_ready_tick' not in row and 'archive_sha256' not in row,
                     'Original pre-Job class must not have standalone Sans migration custody or a temporary trial grant')
             enemies=row['native_job_original_enemy_ids'];require(0<len(enemies)<=256 and len(set(enemies))==len(enemies) and all(str(uuid.UUID(v))==v for v in enemies),'Original two-phase native quest bodies must be retained within the finite cumulative recording budget')
+            basic_setup=row['native_job_basic_slot_setup']
+            require(basic_setup['skill']=='Flame Weaving' and basic_setup['input_owner']=='native_equip_buttons_and_use_skill_message'
+                    and type(basic_setup['slot'])is int and 1<=basic_setup['slot']<=16
+                    and type(basic_setup['raw_learned_index'])is int and 1<=basic_setup['raw_learned_index']<=256
+                    and basic_setup['learned_before']==basic_setup['learned_after'] and 'Flame Weaving'in basic_setup['learned_before']
+                    and 0<len(basic_setup['learned_before'])<=256 and type(basic_setup['already_equipped'])is bool,
+                    'The original native basic must be selected from its actual unchanged learned list through ordinary native equip inputs')
+            before_slots,after_slots=basic_setup['slots_before'],basic_setup['slots_after']
+            require(len(before_slots)==len(after_slots)==16 and all(isinstance(v,str)for v in before_slots+after_slots),
+                    'Native basic selection must retain all sixteen original slot values')
+            for slot,(before,after)in enumerate(zip(before_slots,after_slots),1):
+                require((after=='Flame Weaving' and (before=='Flame Weaving' if basic_setup['already_equipped']else not before.strip()or before=='empty'))
+                        if slot==basic_setup['slot']else before==after,
+                        'Selecting a learned basic cannot replace an unrelated occupied native skill slot')
+            require(all(isinstance(basic_setup[k],(int,float))and math.isfinite(basic_setup[k])for k in('mana_before','mana_after'))
+                    and basic_setup['mana_before']==basic_setup['mana_after']>=0,'Ordinary equip input cannot refill or debit original native mana')
+            focus=row['native_job_original_focus_inputs']
+            require(row.get('native_job_offensive_target_controller')=='retained_unobstructed_ranged_then_observed_frontline' and 0<len(focus)<=512,
+                    'Bounded ordinary aim must distinguish an unobstructed original ranged threat from a current living-body interception')
+            previous_focus_tick=None
+            for choice in focus:
+                require(type(choice['native_tick'])is int and choice['native_tick']>0 and (previous_focus_tick is None or choice['native_tick']>previous_focus_tick)
+                        and choice['target']in enemies and choice['movement_threat']in enemies and choice['target_current_ray']is True
+                        and choice['target_first_observed_body']==choice['target']
+                        and isinstance(choice['target_health'],(int,float))and math.isfinite(choice['target_health'])and choice['target_health']>0,
+                        'Only the actual visible living original body can become an offensive focus')
+                require(type(choice['target_native_ranged'])is bool and type(choice['target_native_target_owner'])is bool
+                        and type(choice['previous_eligible'])is bool and type(choice['previous_native_ranged'])is bool
+                        and choice['previous']in ['none',*enemies] and type(choice['previous_terrain_visible'])is bool
+                        and choice['previous_first_observed_body']in ['none',*enemies]
+                        and type(choice['visible_ranged_count'])is int and type(choice['terrain_visible_ranged_count'])is int
+                        and 0<=choice['visible_ranged_count']<=choice['terrain_visible_ranged_count']<=64,
+                        'Ranged priority must retain bounded observed native target identities and original classification')
+                require(not choice['previous_eligible']or choice['previous']!='none'and choice['previous_terrain_visible']
+                        and choice['previous_first_observed_body']==choice['previous'],
+                        'Retained eligibility requires the actual original body to be the first observed contact')
+                require(choice['previous_terrain_visible']or choice['previous_first_observed_body']=='none',
+                        'An unobserved ray cannot supply a claimed interception')
+                intercepted=(choice['previous_native_ranged']and choice['previous_terrain_visible']
+                             and choice['previous_first_observed_body']not in('none',choice['previous']))
+                require(not(choice['previous_eligible']and choice['previous_native_ranged'])
+                        and (not choice['previous_eligible']or choice['visible_ranged_count']>0),
+                        'A nearer fresh body cannot replace a retained genuinely unobstructed ranged threat or unfinished visible frontline')
+                reason=choice['reason']
+                require(reason in('unobstructed_ranged','intercepted_ranged_frontline','visible_frontline'),
+                        'An original aim change must explain its observed selection')
+                if reason=='unobstructed_ranged':
+                    require(choice['target_native_ranged']and choice['visible_ranged_count']>0 and not intercepted,
+                            'An unobstructed native ranged selection cannot conceal an intercepted prior ray')
+                else:
+                    require((reason=='intercepted_ranged_frontline'and intercepted and not choice['previous_eligible'])
+                            or(reason=='visible_frontline'and not intercepted and choice['visible_ranged_count']==0),
+                            'Frontline fallback requires the actual intercepted archer or no unobstructed ranged target')
+                    near=choice['nearest_visible_distance'];candidates=choice['frontline_candidates']
+                    require(isinstance(near,(int,float))and math.isfinite(near)and near>=0 and choice['frontline_band']==1.5
+                            and 0<len(candidates)<=64 and len({c['id']for c in candidates})==len(candidates),
+                            'The current visible frontline must have a finite local selection band and original identity limit')
+                    for candidate in candidates:
+                        require(candidate['id']in enemies and all(isinstance(candidate[k],(int,float))and math.isfinite(candidate[k])for k in('health','distance'))
+                                and candidate['health']>0 and near<=candidate['distance']<=near+1.5,
+                                'Only actual nearby visible living originals may be compared for a finishing input')
+                    selected=min(candidates,key=lambda c:(c['health'],c['distance']))
+                    require(abs(min(c['distance']for c in candidates)-near)<.000001
+                            and selected['id']==choice['target']and selected['health']==choice['target_health'],
+                            'A low-health local frontline choice cannot be replaced by a fresh distant body')
+                previous_focus_tick=choice['native_tick']
             casts=row['native_job_original_class_cast_inputs'];require(row.get('native_job_class_shot_spacing')==12 and 0<len(casts)<=512,'Bounded original paid projectile timing required')
-            prior_tick=None
+            prior_tick=None;native_receipts=set()
             for cast in casts:
                 require(type(cast['native_tick'])is int and cast['native_tick']>0 and (prior_tick is None or cast['native_tick']-prior_tick>=12)
-                        and cast['ability']in('ice_1','wind_1','fire_1') and cast['target']in enemies
+                        and cast['ability']in('ice_1','earth_1','wind_1','fire_1') and cast['target']in enemies
                         and type(cast['target_native_invulnerable_time'])is int and 0<=cast['target_native_invulnerable_time']<=10,
                         'One registered original class projectile per observed native hurt window; no copied targets or overlapping fixture casts')
                 require(all(isinstance(cast[k],(int,float))and math.isfinite(cast[k])for k in('mana_before','mana_after'))
-                        and cast['mana_before']>cast['mana_after']>=0 and type(cast['native_cooldown_after'])is int and cast['native_cooldown_after']>0,
-                        'Staggered input cannot refund native mana or reset its paid cooldown')
+                        and type(cast['native_quote'])is int and cast['native_quote']>0
+                        and cast['mana_before']-cast['mana_after']==cast['native_quote']==cast['receipt_paid']and cast['mana_after']>=0
+                        and type(cast['native_cooldown_after'])is int and cast['native_cooldown_after']>0
+                        and str(uuid.UUID(cast['native_receipt']))==cast['native_receipt']and cast['native_receipt']not in native_receipts
+                        and cast['receipt_actor']==row['owner'],
+                        'Staggered input requires its original native receipt, exact positive debit and unchanged paid cooldown owner')
+                native_receipts.add(cast['native_receipt'])
+                preceding=[choice for choice in focus if choice['native_tick']<=cast['native_tick']]
+                require(preceding and preceding[-1]['target']==cast['target'] and cast['movement_threat']in enemies and cast['target_current_ray']is True
+                        and cast['target_first_observed_body']==cast['target']
+                        and type(cast['target_native_ranged'])is bool and type(cast['target_native_target_owner'])is bool
+                        and cast['target_native_ranged']==preceding[-1]['target_native_ranged']
+                        and isinstance(cast['target_health'],(int,float))and math.isfinite(cast['target_health'])and cast['target_health']>0,
+                        'Paid input must aim at its current original visible living focus, independently of ordinary movement')
                 prior_tick=cast['native_tick']
+            basics=row['native_job_original_basic_inputs'];require(0<len(basics)<=512,'Bounded original unpaid native basic inputs must be distinct from paid addon receipts')
+            for basic in basics:
+                require(basic['skill']=='Flame Weaving' and basic['native_slot']==basic_setup['slot'] and basic['target']in enemies
+                        and type(basic['native_tick'])is int and basic['native_tick']>0 and basic['target_current_ray']is True
+                        and basic['target_first_observed_body']==basic['target']
+                        and type(basic['target_native_invulnerable_time'])is int and 0<=basic['target_native_invulnerable_time']<=10
+                        and isinstance(basic['target_health'],(int,float))and math.isfinite(basic['target_health'])and basic['target_health']>0,
+                        'Original native basic input still requires its learned slot and actual visible living target/hurt window')
+                preceding=[choice for choice in focus if choice['native_tick']<=basic['native_tick']]
+                require(preceding and preceding[-1]['target']==basic['target'],'Native basic input must use the same current original offensive focus')
+                require(all(isinstance(basic[k],(int,float))and math.isfinite(basic[k])for k in('mana_before','mana_after','ordinary_spell_budget'))
+                        and basic['mana_before']==basic['mana_after']>=basic['ordinary_spell_budget']>0
+                        and basic['native_cooldown_after']==9 and type(basic['native_recovery_before'])is int and basic['native_recovery_before']>=0
+                        and basic['native_recovery_after']==40,'Zero-cost native basic must retain its real cooldown and full original recovery delay, with ordinary budget pauses')
+                require(type(basic['addon_paid_hits_before'])is int and basic['addon_paid_hits_before']>=0 and basic['addon_paid_hits_before']==basic['addon_paid_hits_after']
+                        and type(basic['native_mode_before'])is bool and basic['native_mode_after']==basic['native_mode_before']
+                        and type(basic['native_page_before'])is int and basic['native_page_before']in(1,2)and basic['native_page_after']==basic['native_page_before'],
+                        'Native basic inputs cannot mint paid addon outcomes or leave unrelated native page/mode changes')
+            shot_ticks=sorted(cast['native_tick']for cast in [*casts,*basics])
+            require(all(right-left>=12 for left,right in zip(shot_ticks,shot_ticks[1:])),
+                    'Native basics and paid projectiles share the same observed stagger; free input cannot overlap a paid shot')
+            domains=row['native_job_original_domain_inputs'];deadlines={};prior_domain_tick=None
+            require(row.get('native_job_domain_input_controller')=='original_paid_domains_full_lifetime_nonoverlap'
+                    and 2<=len(domains)<=128 and {d['ability']for d in domains}=={'ice_2','fire_2'},
+                    'Both original paid domains must exercise bounded full-lifetime separation')
+            for index,domain in enumerate(domains):
+                world=domain['world'];now=domain['world_tick']
+                require(isinstance(world,str)and re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]+',world)
+                        and type(now)is int and now>=0 and type(domain['native_tick'])is int and domain['native_tick']>0
+                        and(prior_domain_tick is None or domain['native_tick']>prior_domain_tick)
+                        and domain['ability']==('ice_2'if index%2==0 else'fire_2'),
+                        'Domains must alternate through actual original inputs in ordered native worlds/ticks')
+                require(domain['duration_ticks']==120 and domain['pulse_ticks']==20
+                        and domain['previous_paid_until']==deadlines.get(world,0)
+                        and now>=domain['previous_paid_until']and domain['paid_until']==now+120,
+                        'World-time pulses require the full paid120-tick lifetime to finish; a short start stagger still overlaps')
+                require(domain['nearby_original_body']in enemies and isinstance(domain['nearby_distance_squared'],(int,float))
+                        and math.isfinite(domain['nearby_distance_squared'])and 0<=domain['nearby_distance_squared']<25,
+                        'Ordinary area input requires a current nearby original native body')
+                require(all(isinstance(domain[k],(int,float))and math.isfinite(domain[k])for k in('mana_before','mana_after'))
+                        and type(domain['native_quote'])is int and domain['native_quote']>0
+                        and domain['mana_before']-domain['mana_after']==domain['native_quote']==domain['receipt_paid']and domain['mana_after']>=0
+                        and domain['native_cooldown_after']==160 and domain['receipt_actor']==row['owner']
+                        and str(uuid.UUID(domain['native_receipt']))==domain['native_receipt']and domain['native_receipt']not in native_receipts,
+                        'A handled-but-refused input cannot supply a paid domain lifetime, native receipt or cooldown')
+                native_receipts.add(domain['native_receipt']);deadlines[world]=domain['paid_until'];prior_domain_tick=domain['native_tick']
+                require(len(deadlines)<=4,'Native domain evidence cannot expand its bounded world record')
             require(len(row['native_job_retained_retreat_inputs'])<=128,'Ordinary retained retreat observations must remain bounded')
             outcomes=row['native_job_original_class_paid_outcomes'];require(0<len(outcomes)<=512 and row['native_job_actual_paid_hits']>=len(outcomes),'Native class quest needs actual paid source outcomes')
             events=set()

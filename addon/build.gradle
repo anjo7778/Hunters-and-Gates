@@ -35,6 +35,14 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def alpha1Runtime = providers.gradleProperty('alpha1Runtime').map { it.toBoolean() }.getOrElse(false)
+// Separate disposable configured-profile qualification. Production and the
+// existing Alpha 1 launchers keep their original preparation unchanged.
+def alpha2MonarchAdmissionTests = providers.gradleProperty('alpha2MonarchAdmissionTests').map { it.toBoolean() }.getOrElse(false)
+if (alpha2MonarchAdmissionTests && !alpha1Runtime)
+    throw new GradleException('Alpha 2 admission qualification requires its pinned reduced Alpha runtime.')
+def alpha2LastJudgmentTests = providers.gradleProperty('alpha2LastJudgmentTests').map { it.toBoolean() }.getOrElse(false)
+if (alpha2LastJudgmentTests && !alpha2MonarchAdmissionTests)
+    throw new GradleException('Last Judgment qualification requires the actual configured Alpha 2 normal-world harness.')
 def alpha1Waystones = new JsonSlurper().parse(file('alpha1-waystones.lock.json'))
 if (alpha1Waystones.schema != 1 || alpha1Waystones.profile != 'alpha1-awakening-v1'
         || alpha1Waystones.minecraft != minecraft_version || alpha1Waystones.neoforge != neo_version
@@ -389,6 +397,14 @@ if (alpha1Runtime) {
     gameTestProfile = 'alpha1-awakening-v1-' + gameTestProfile
     smokeDirectory = 'alpha1-client-world'
 }
+if (alpha2MonarchAdmissionTests) {
+    gameTestDirectory = 'alpha2-monarch-admission-world'
+    gameTestProfile = 'alpha2-monarch-admission-' + gameTestProfile
+}
+if (alpha2LastJudgmentTests) {
+    gameTestDirectory = 'alpha2-last-judgment-world'
+    gameTestProfile = 'alpha2-last-judgment-' + gameTestProfile
+}
 def focusedClasses = 'gameTest-' + gameTestProfile
 def alpha1RunId = UUID.randomUUID().toString()
 def alpha1NativeDirectory = "alpha1-native/${alpha1RunId}"
@@ -459,6 +475,13 @@ sourceSets {
         java.srcDir 'src/nativeTestSupport/java'
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
         output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
+        // These declared historical-holder components require actual adopted
+        // world metadata. Never discover them in an unchanged legacy suite.
+        if (!alpha2LastJudgmentTests) {
+            java.exclude '**/NativeLastJudgment*.java'
+            java.exclude '**/NativeRangedAuthorityGameTests.java'
+            java.exclude '**/NativeRangedManifestationTimingGameTests.java'
+        }
         if (focusedEconomyTests) {
             java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/PvpBatchFixture.java', '**/monarch/MonarchQualificationFixture.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java'
             if (currencyTestsOnly) java.include '**/Credits*GameTests.java'
@@ -771,6 +794,8 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
+            systemProperty 'huntersgates.alpha2MonarchAdmissionTests', alpha2MonarchAdmissionTests.toString()
+            systemProperty 'huntersgates.alpha2LastJudgmentTests', alpha2LastJudgmentTests.toString()
             systemProperty 'huntersgates.roadHandlingSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             systemProperty 'huntersgates.fullPackRuntime', fullPackRuntime.toString()
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
@@ -1253,12 +1278,31 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
         }
         prepareCurrencyEnvironment(directory)
         prepareAlpha1Environment(directory)
+        if (alpha2MonarchAdmissionTests) {
+            def source = file('../profiles/alpha2-age-of-monarchs/overrides/config/huntersgates-release.toml')
+            if (!source.isFile() || java.nio.file.Files.isSymbolicLink(source.toPath()))
+                throw new GradleException('Missing original Alpha 2 development release configuration.')
+            def target = new File(directory, 'config/huntersgates-release.toml')
+            target.parentFile.mkdirs()
+            target.bytes = source.bytes
+            new File(directory, 'alpha2-monarch-admission-inputs.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    profile:'alpha2-age-of-monarchs-v1', source_commit:providers.environmentVariable('GITHUB_SHA').getOrElse('local'),
+                    game_test_profile:gameTestProfile, release_configuration_sha256:MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString(),
+                    scope:alpha2LastJudgmentTests ? 'configured-native-last-judgment-components' : 'configured-native-monarch-components',
+                    earned_campaign_qualified:false])) + '\n'
+        }
     }
 }
 
 tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
     if (slrAddonTrialEnabled) dependsOn verifyPinnedDependencies
+}
+if (alpha2MonarchAdmissionTests) {
+    gradle.taskGraph.whenReady { graph ->
+        if (graph.allTasks.any { it.project == project && it.name.startsWith('run') && it.name != 'runGameTestServer' })
+            throw new GradleException('Alpha 2 admission qualification supports only its isolated disposable GameTest launcher.')
+    }
 }
 // Only these two existing disposable runners are authorized to load trial
 // dependencies; no normal client, server, specialized world or release run.

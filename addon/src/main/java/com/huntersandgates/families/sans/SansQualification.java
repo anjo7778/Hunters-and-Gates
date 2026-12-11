@@ -56,6 +56,10 @@ public final class SansQualification {
     }
     public static boolean trueAuthority(ServerPlayer player) { return stage(player).ordinal() >= Stage.ABSOLUTE_JUDGMENT.ordinal(); }
     public static boolean godQualified(ServerPlayer player) { return stage(player) == Stage.GOD_OF_JUDGMENT; }
+    /** The redesigned inheritance is separate from the preserved legacy Transcendence-first lineage. */
+    public static java.util.Optional<com.huntersandgates.policy.AuthorityLedger.Stage> rangedAuthority(ServerPlayer player) {
+        return com.huntersandgates.families.sans.ranged.RangedLastJudgmentQualification.earnedStage(player);
+    }
     /** The pinned API has no verified family-specific fragment/attunement owner. Never fabricate one from level or an addon flag. */
     static boolean nativeAuthorityAttuned(ServerPlayer player) { return false; }
     static boolean nativeGodQualification(ServerPlayer player) { return false; }

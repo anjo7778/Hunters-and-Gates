@@ -75,6 +75,8 @@ public final class RangedGravityController extends LeasedFamilyController implem
             if((age-program.chargeTicks())%2!=0)continue;
             if(program.action()==RangedPreferences.GravityAction.REPULSION&&control.impulses>0)continue;
             var delta=program.impulse(control.original,body.position(),age);if(delta.lengthSqr()<1e-8)continue;
+            if(e.actor() instanceof net.minecraft.server.level.ServerPlayer owner)
+                delta=delta.scale(RangedAuthorityController.gravityMultiplier(owner,body));
             var previous=body.getDeltaMovement();var motion=previous.add(delta);
             // Never erase an external high velocity or silently cap ordinary
             // player movement. Deny this additional force if not representable.

@@ -2,7 +2,6 @@ package com.huntersandgates.mixin;
 
 import com.huntersandgates.progression.NativePaymentGuard;
 import com.huntersandgates.progression.NativeStatProjectionConfig;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,6 +15,10 @@ public abstract class NativeMagePaymentMixin {
             cancellable=true,require=1,allow=1)
     private static void hg$checkedSpellPayment(Entity actor,String skill,net.solocraft.util.QTEResult qte,
             CallbackInfoReturnable<Boolean> result,@com.llamalad7.mixinextras.sugar.Local(name="cost")int cost){
-        if(NativeStatProjectionConfig.enabled()&&(cost<=0||!NativePaymentGuard.payable(actor,cost)))result.setReturnValue(false);
+        // The pinned native Flame Weaving basic attack deliberately costs zero
+        // MP and still owns its cooldown/recovery delay. Zero is a valid quote;
+        // -1 is the checked overflow sentinel. The same original-bank/stat
+        // guard remains mandatory even when the native debit is zero.
+        if(NativeStatProjectionConfig.enabled()&&(cost<0||!NativePaymentGuard.payable(actor,cost)))result.setReturnValue(false);
     }
 }

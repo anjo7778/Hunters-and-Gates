@@ -17,6 +17,7 @@ import java.util.UUID;
 public final class AuthorityLedger {
     public static final int MAX_FRAGMENTS = 4096, MAX_DISCOVERIES = 16384, MAX_TRANSACTIONS = 16384;
     public static final int MAX_ATTEMPTS = 8192, MAX_FACTS_PER_ATTEMPT = 128, MAX_FACTS = 65536;
+    public static final int MAX_LAST_JUDGMENTS = 8192;
     public enum Stage { ATTUNED, PARTIAL, COMPLETE }
     public enum CustodyKind { PLAYER_INVENTORY, PLAYER_LOT, HUNTER_LOT, GUILD_LOT }
     public enum TxKind { ISSUE, TRANSFER, CONSUME }
@@ -123,6 +124,8 @@ public final class AuthorityLedger {
     private final Map<UUID, Discovery> discoveries;
     private final Map<UUID, Attempt> attempts;
     private final Map<Key, Progress> progress;
+    private final int schema;
+    private final Map<UUID, LastJudgmentInheritance> lastJudgments;
     // Derived from this immutable snapshot only; not a saved or independent discovery owner.
     private volatile Map<PowerHolder, List<KnownDiscovery>> knownDiscoveryIndex;
 
@@ -130,10 +133,19 @@ public final class AuthorityLedger {
     AuthorityLedger(long revision, AuthoritySettings settings, Map<UUID, Fragment> fragments,
                     Map<UUID, Transaction> transactions, Map<UUID, Discovery> discoveries,
                     Map<UUID, Attempt> attempts, Map<Key, Progress> progress) {
+        this(revision, settings, fragments, transactions, discoveries, attempts, progress, 1, Map.of());
+    }
+    AuthorityLedger(long revision, AuthoritySettings settings, Map<UUID, Fragment> fragments,
+                    Map<UUID, Transaction> transactions, Map<UUID, Discovery> discoveries,
+                    Map<UUID, Attempt> attempts, Map<Key, Progress> progress, int schema,
+                    Map<UUID, LastJudgmentInheritance> lastJudgments) {
         nonnegative(revision); this.revision = revision; this.settings = Objects.requireNonNull(settings);
         this.fragments = bounded(fragments, MAX_FRAGMENTS); this.transactions = bounded(transactions, MAX_TRANSACTIONS);
         this.discoveries = bounded(discoveries, MAX_DISCOVERIES); this.attempts = bounded(attempts, MAX_ATTEMPTS);
         this.progress = bounded(progress, MAX_ATTEMPTS);
+        this.lastJudgments = bounded(lastJudgments, MAX_LAST_JUDGMENTS);
+        if (schema < 1 || schema > 2 || schema == 1 && !this.lastJudgments.isEmpty()) throw invalid("Unknown encounter history schema");
+        this.schema = schema;
         validate();
     }
     public long revision() { return revision; }
@@ -143,6 +155,28 @@ public final class AuthorityLedger {
     public Map<UUID, Discovery> discoveries() { return discoveries; }
     public Map<UUID, Attempt> attempts() { return attempts; }
     public Map<Key, Progress> progress() { return progress; }
+    int schema() { return schema; }
+    /** Immutable history only. No public DTO creates or advances an encounter award. */
+    public Map<UUID, LastJudgmentInheritance> lastJudgments() { return lastJudgments; }
+    public Optional<LastJudgmentInheritance> lastJudgmentInheritance(PowerHolder holder) {
+        if (holder == null || holder.kind() != PowerHolder.Kind.PLAYER) return Optional.empty();
+        return lastJudgments.values().stream().filter(h -> h.owner().equals(holder.id()) && h.returnedVictory()).findFirst();
+    }
+    public boolean lastJudgmentReturnPending(PowerHolder holder) {
+        return holder != null && holder.kind() == PowerHolder.Kind.PLAYER
+                && lastJudgments.values().stream().anyMatch(h -> h.owner().equals(holder.id()) && h.returnPending());
+    }
+    /** Generic fragment transactions may retain these exact original objects, never import a decoded copy. */
+    boolean preservesLastJudgmentHistory(AuthorityLedger next) {
+        return next != null && schema == next.schema && lastJudgments.equals(next.lastJudgments);
+    }
+    AuthorityLedger advanceLastJudgment(com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.NativeChange change) {
+        if (change == null || !change.authenticates(change.server(), this)) throw invalid("No original current native encounter writer");
+        long nextRevision = increment(revision);
+        var history = copy(lastJudgments);
+        history.put(change.attempt(), LastJudgmentInheritance.advance(change, history.get(change.attempt()), nextRevision));
+        return new AuthorityLedger(nextRevision, settings, fragments, transactions, discoveries, attempts, progress, 2, history);
+    }
     public Optional<Fragment> fragment(UUID id) { return Optional.ofNullable(fragments.get(id)); }
 
     /** Private historical projection. Committed original issuance, not present ownership,
@@ -375,7 +409,7 @@ public final class AuthorityLedger {
     }
     private AuthorityLedger next(AuthoritySettings settings, Map<UUID, Fragment> fs, Map<UUID, Transaction> ts,
                                   Map<UUID, Discovery> ds, Map<UUID, Attempt> as, Map<Key, Progress> ps) {
-        return new AuthorityLedger(increment(revision), settings, fs, ts, ds, as, ps);
+        return new AuthorityLedger(increment(revision), settings, fs, ts, ds, as, ps, schema, lastJudgments);
     }
 
     private void validate() {
@@ -457,6 +491,40 @@ public final class AuthorityLedger {
         for (var a : attempts.values()) if (a.status() == AttemptStatus.COMPLETED) {
             var p = required(progress, new Key(a.holder(), a.monarch()));
             if (!(a.id().equals(p.attunement()) || a.id().equals(p.partial()) || a.id().equals(p.complete()))) throw invalid("Unreferenced Authority award");
+        }
+        validateLastJudgments(nativeReceipts, factEvents);
+    }
+    private void validateLastJudgments(Set<UUID> nativeReceipts, Set<UUID> factEvents) {
+        var originalEvents = new java.util.HashSet<UUID>(nativeReceipts);
+        originalEvents.addAll(factEvents); originalEvents.addAll(discoveries.keySet());
+        originalEvents.addAll(transactions.keySet()); originalEvents.addAll(attempts.keySet());
+        for (var attempt : attempts.values()) for (var fact : attempt.facts().values())
+            if (fact.nativeCast() != null) originalEvents.add(fact.nativeCast());
+        var pending = new java.util.HashSet<UUID>(); var awarded = new java.util.HashSet<UUID>();
+        var sessionOwners = new java.util.HashMap<UUID, UUID>();
+        var histories = new java.util.HashMap<UUID, java.util.List<LastJudgmentInheritance>>();
+        for (var entry : lastJudgments.entrySet()) {
+            var h = entry.getValue();
+            if (h == null || !entry.getKey().equals(h.attempt()) || h.reservedRevision() > revision
+                    || h.returned().filter(r -> r.revision() > revision).isPresent()) throw invalid("Foreign encounter checkpoint revision");
+            for (var event : h.originalEvents()) if (!originalEvents.add(event)) throw invalid("Replayed Last Judgment original event");
+            var sessionOwner = sessionOwners.putIfAbsent(h.session(), h.owner());
+            if (sessionOwner != null && !sessionOwner.equals(h.owner())) throw invalid("Foreign Last Judgment native session");
+            if (h.returnPending() && !pending.add(h.owner()) || h.returnedVictory() && !awarded.add(h.owner()))
+                throw invalid("Repeated active encounter or Last Judgment inheritance");
+            histories.computeIfAbsent(h.owner(), ignored -> new java.util.ArrayList<>()).add(h);
+        }
+        if (sessionOwners.keySet().stream().anyMatch(originalEvents::contains)) throw invalid("Native session reused as a Last Judgment event");
+        for (var history : histories.values()) {
+            history.sort(java.util.Comparator.comparingLong(LastJudgmentInheritance::reservedRevision));
+            LastJudgmentInheritance previous = null;
+            for (var h : history) {
+                if (previous != null && (previous.returnPending() || previous.returnedVictory()
+                        || h.reservedRevision() <= previous.returned().orElseThrow().revision()
+                        || h.admittedAt() < previous.returned().orElseThrow().at()))
+                    throw invalid("Overlapping or repeated Last Judgment encounter");
+                previous = h;
+            }
         }
     }
     private void verifyStage(Progress p, UUID id, Stage stage) {

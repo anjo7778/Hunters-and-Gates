@@ -64,6 +64,35 @@ public final class PowerPolicyServer {
         return data(server).authority();
     }
 
+    /** Read-only original world history. A decoded DTO or a player tag is never consulted. */
+    public static java.util.Optional<LastJudgmentInheritance> lastJudgmentInheritance(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        if (owner == null || !authorityHealthy(server)) return java.util.Optional.empty();
+        return data(server).authority().lastJudgmentInheritance(PowerHolder.player(owner));
+    }
+
+    /** Unknown custody blocks admission rather than pretending that the actor has returned. */
+    public static boolean lastJudgmentReturnPending(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server)
+                || data(server).authority().lastJudgmentReturnPending(PowerHolder.player(owner));
+    }
+
+    /** Only the real private encounter can create this one-use capability. The
+     * existing fragment publisher remains unable to import encounter history. */
+    public static boolean publishLastJudgment(com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.NativeChange change) {
+        if (change == null) return false;
+        var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server, expected)) return false;
+        try {
+            return saved.changeLastJudgment(saved.revision(), expected, change) && checkpointAuthority(server);
+        } catch (IllegalArgumentException | IllegalStateException denied) {
+            return false;
+        }
+    }
+
     /** Trusted native adapters only. Client and command paths must validate their own actual actor and operation first. */
     public static boolean updateAuthorityLedger(MinecraftServer server, long expectedWorldRevision,
                                                 AuthorityLedger expected, AuthorityLedger next) {
@@ -72,6 +101,10 @@ public final class PowerPolicyServer {
         var saved = data(server);
         if (saved.revision() != expectedWorldRevision || saved.authority() != expected) return false;
         if (next == expected) return true;
+        // This public adapter only publishes existing fragment/custody operations.
+        // A future private real encounter writer must authenticate paid death and
+        // durable return; importing decoded/copyable encounter DTOs is forbidden.
+        if (!expected.preservesLastJudgmentHistory(next)) return false;
         try {
             if (!saved.changeAuthority(expectedWorldRevision, expected, next)) return false;
             // PREPARED must reach this exact native save owner before a caller changes any physical item or lot.
@@ -296,9 +329,8 @@ public final class PowerPolicyServer {
                 data = PowerPolicySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable saved policy file untouched and disabled new acquisition.");
             } else {
-                var initial = fresh && creation.isPresent() ? validate(creation.get()) : PowerPolicy.defaults();
-                data = fresh && com.huntersandgates.release.Alpha1Profile.newMonarchsWorld()
-                        ? PowerPolicySavedData.newAlpha2Policy(initial) : new PowerPolicySavedData(initial, !fresh);
+                data = PowerPolicySavedData.newWorldPolicy(fresh,
+                        com.huntersandgates.release.Alpha1Profile.newMonarchsWorld(),creation);
                 storage.set(PowerPolicySavedData.NAME, data);
             }
         }

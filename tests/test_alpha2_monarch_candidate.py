@@ -1,0 +1,55 @@
+from pathlib import Path
+import sys
+import unittest
+import uuid
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import run_alpha2_monarch_candidate as runner
+
+
+class Alpha2MonarchCandidateChecks(unittest.TestCase):
+    def observations(self):
+        result=[runner.PROFILE_PREFIX+' alpha2=true fresh=true shared=1 ranged=1 mode=LIVING_WORLD']
+        for index,(identity,(native,job,key)) in enumerate(runner.EXPECTED.items(),1):
+            result.append(f'{runner.SELECTION_PREFIX} id={identity} native={native} job={job} claim={key} owner={uuid.UUID(int=index)} finished=true holders=1')
+        return '\n'.join(result)
+
+    def test_fixed_original_components_and_nine_real_profile_cases_are_required(self):
+        cases,hashes=runner.inventory()
+        self.assertEqual([13,9],[len(cases[phase]) for phase in runner.PHASES])
+        self.assertEqual(22,len(set(cases[runner.PHASES[0]]+cases[runner.PHASES[1]])))
+        self.assertEqual(6,len(hashes))
+        self.assertIn('huntersgates:alpha2_shadow_original_first_job_preserved',cases[runner.PHASES[1]])
+
+    def test_original_observations_require_all_seven_distinct_native_owners(self):
+        original=self.observations();result=runner.validate_native_observations(original)
+        self.assertEqual(7,len(result['original_native_selections']))
+        self.assertFalse(result['earned_campaign_qualified']);self.assertFalse(result['later_authority_or_god_qualified'])
+        rows=original.splitlines()
+        for invalid in ('\n'.join(rows[:-1]),original+'\n'+rows[-1],original.replace('id=void','id=unknown'),
+                        original.replace(str(uuid.UUID(int=2)),str(uuid.UUID(int=1))),original.replace('native=sololeveling:sillad','native=sololeveling:antares'),
+                        original.replace('job=1000','job=10'),original.replace('finished=true','finished=false'),
+                        original.replace('holders=1','holders=2'),original.replace('claim=monarch:rakan','claim=monarch:sillad')):
+            with self.assertRaises(ValueError):runner.validate_native_observations(invalid)
+
+    def test_missing_malformed_duplicate_or_old_profile_cannot_qualify_native_selection(self):
+        original=self.observations();header=original.splitlines()[0]
+        for invalid in ('\n'.join(original.splitlines()[1:]),original+'\n'+header,original.replace('fresh=true','fresh=false'),
+                        original.replace('shared=1','shared=0'),original.replace('ranged=1','ranged=2'),original.replace('mode=LIVING_WORLD','mode=LEGACY'),
+                        original+'\n'+runner.SELECTION_PREFIX+' malformed record',original+'\n'+runner.PROFILE_PREFIX+' malformed record'):
+            with self.assertRaises(ValueError):runner.validate_native_observations(invalid)
+
+    def test_xml_inventory_cannot_hide_missing_or_failed_configured_selection(self):
+        cases=runner.inventory()[0][runner.PHASES[1]]
+        def xml(names,failed=False):
+            return ('<testsuite>'+''.join('<testcase name="'+name+'">'+('<failure/>' if failed and index==0 else '')+'</testcase>'
+                                         for index,name in enumerate(names))+'</testsuite>').encode()
+        self.assertEqual(cases,runner.validate_report(xml(cases),cases,0)['actual_cases'])
+        for invalid in (cases[:-1],cases+[cases[0]],['substituted']+cases[1:]):
+            with self.assertRaises(ValueError):runner.validate_report(xml(invalid),cases,0)
+        with self.assertRaises(ValueError):runner.validate_report(xml(cases,True),cases,0)
+        with self.assertRaises(ValueError):runner.validate_report(xml(cases),cases,1)
+
+
+if __name__=='__main__':unittest.main()

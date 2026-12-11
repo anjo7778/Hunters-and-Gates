@@ -41,6 +41,18 @@ public final class PowerPolicySavedData extends SavedData {
         return data;
     }
 
+    /** Called only after the native storage lookup found no existing checkpoint.
+     * A confirmed creation choice wins even when it explicitly selects legacy
+     * rules. Authenticated fresh Alpha 2 defaults alone select the revised mode. */
+    static PowerPolicySavedData newWorldPolicy(boolean fresh,boolean authenticatedAlpha2,
+                                               java.util.Optional<PowerPolicy> creation) {
+        boolean alpha2=fresh&&authenticatedAlpha2;
+        var defaults=PowerPolicy.defaults();
+        var initial=fresh&&creation.isPresent()?PowerPolicyServer.validate(creation.orElseThrow())
+                :alpha2?defaults.withMonarchs(com.huntersandgates.monarch.MonarchRules.recommended()):defaults;
+        return alpha2?newAlpha2Policy(initial):new PowerPolicySavedData(initial,!fresh);
+    }
+
     public PowerPolicy policy() { return policy; }
     public int sharedProgressionVersion() { return sharedProgressionVersion; }
     /** Metadata only; every actor still needs completed native custody and migration. */
@@ -58,6 +70,19 @@ public final class PowerPolicySavedData extends SavedData {
         if (next == expected) return false;
         if (next == null || expected.revision() == Long.MAX_VALUE || next.revision() != expected.revision() + 1)
             throw new IllegalArgumentException("Authority mutation must advance its exact current ledger once");
+        if (!expected.preservesLastJudgmentHistory(next))
+            throw new IllegalArgumentException("Generic Authority mutation cannot publish encounter inheritance");
+        authority = next; authorityPresent = true; changed(); return true;
+    }
+
+    /** The opaque private encounter capability is the input; no proposed ledger
+     * or caller-created certificate is accepted by this separate native path. */
+    boolean changeLastJudgment(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(), expected)) return false;
+        var next = expected.advanceLastJudgment(change);
         authority = next; authorityPresent = true; changed(); return true;
     }
 

@@ -483,12 +483,16 @@ public final class NativeSocietyMonarchCombatGameTests {
                 rejectedSovereign(main);
 
                 // Explicit earlier native character history, before any paid
-                // combat in this scene. No independent family stage is seeded.
+                // combat in this scene. The saved native level projection owns
+                // this checkpoint; an ordinary class has no family portfolio.
+                // No independent family stage is seeded or read as permission.
                 for(var fixture:fixtures){
                     fixture.profile().level=80;
                     fixture.profile().xp=HunterProgressionRules.xpForNextLevel(80)-4;
                     com.huntersandgates.society.NativeSocietyPowerBridge.observeMastery(fixture.profile());
-                    helper.assertTrue(PowerProgression.earned(fixture.hunter(),family)==PowerMastery.EXPERT
+                    helper.assertTrue(NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.EXPERT
+                                    &&PowerProgression.get(fixture.hunter()).isEmpty()
+                                    &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty()
                                     &&NativeSocietyMonarchAccess.identity(fixture.hunter()).isEmpty(),
                             "The declared earlier native checkpoint is below Master and grants no rare job");
                 }
@@ -525,7 +529,7 @@ public final class NativeSocietyMonarchCombatGameTests {
 
         void awaitConfirmedMastery(long firstPaidCast) {
             boolean confirmed=fixtures.stream().allMatch(fixture->confirmedClassOutcomes.getOrDefault(fixture.profile().hunterId,0)==4
-                    &&fixture.profile().level==81&&PowerProgression.earned(fixture.hunter(),family)==PowerMastery.MASTER);
+                    &&fixture.profile().level==81&&NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.MASTER);
             long now = server.overworld().getGameTime();
             if (!confirmed) {
                 if (now - firstPaidCast >= 120) {
@@ -675,7 +679,7 @@ public final class NativeSocietyMonarchCombatGameTests {
             for (var fixture : fixtures) {
                 helper.assertTrue(confirmedClassOutcomes.getOrDefault(fixture.profile().hunterId,0)==4
                                 &&fixture.profile().level==81&&fixture.profile().xp==0
-                                &&PowerProgression.earned(fixture.hunter(),family)==PowerMastery.MASTER
+                                &&NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.MASTER
                                 &&NativePowerStorage.state(fixture.hunter()).orElseThrow().portfolio().families().isEmpty()
                                 &&!PowerCombat.canUseAbility(fixture.hunter(),sovereign)
                                 &&!PowerCombat.canUseAbility(fixture.hunter(),manifestation),

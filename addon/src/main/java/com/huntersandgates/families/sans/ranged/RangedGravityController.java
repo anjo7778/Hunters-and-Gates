@@ -67,7 +67,10 @@ public final class RangedGravityController extends LeasedFamilyController implem
             if(!control.masteryReported&&control.forceOrigin!=null&&execution.level().getServer().getTickCount()>control.forceTick
                     &&body.position().subtract(control.forceOrigin).dot(control.lastImpulse)>1e-5){
                 control.masteryReported=true;com.huntersandgates.progression.PowerMasteryEvents.control(e.actor(),body,e.lease(),true);
-                if(e.actor() instanceof net.minecraft.server.level.ServerPlayer player)RangedJobTrial.gravityOutcome(player,this);
+                if(e.actor() instanceof net.minecraft.server.level.ServerPlayer player){
+                    RangedJobTrial.gravityOutcome(player,this);
+                    RangedAscensionTrials.gravityOutcome(player,new AscensionMotion(this,control));
+                }
                 if(e.actor() instanceof net.minecraft.server.level.ServerPlayer player&&control.completionDomain!=null
                         &&control.completionEncounter!=null&&control.completionDomain.current(player))
                     RangedCompletionAchievements.gravityObserved(player,new CompletionMotion(this,control));
@@ -127,6 +130,32 @@ public final class RangedGravityController extends LeasedFamilyController implem
         LivingEntity target(){return original.body;}
         RangedCompletionEncounter encounter(){return original.completionEncounter;}
         RangedAuthorityController.CompletionSupport support(){return original.completionDomain;}
+    }
+    /** Issued only after the original resisted impulse produced real native
+     * displacement. It neither requests another force nor borrows the dungeon
+     * achievement's territorial support requirement. */
+    static final class AscensionMotion {
+        private final RangedGravityController source;
+        private final Control original;
+        private final int tick;
+        private final com.huntersandgates.policy.JudgmentAscension.Control history;
+        private AscensionMotion(RangedGravityController source,Control original){
+            this.source=source;this.original=original;tick=source.getServer().getTickCount();
+            history=new com.huntersandgates.policy.JudgmentAscension.Control(UUID.randomUUID(),source.getUUID(),
+                    source.execution.lease().nativeCastIdentity(),original.body.getUUID(),source.committedPlayerMana(),
+                    original.forceAt,source.getServer().overworld().getGameTime(),original.body.position().distanceTo(original.forceOrigin));
+        }
+        boolean current(net.minecraft.server.level.ServerPlayer owner){
+            return source.plan!=null&&source.plan.owner()==owner&&source.fundedActive()&&source.leaseValid()
+                    &&source.committedPlayerMana()>0&&source.committedPlayerMana()==source.plan.nativePrice()
+                    &&source.getServer().getTickCount()==tick&&source.controls.contains(original)&&original.masteryReported
+                    &&original.forceOrigin!=null&&original.lastImpulse!=null&&tick>original.forceTick
+                    &&original.body.isAlive()&&!original.body.isRemoved()&&source.legal(original.body)
+                    &&original.body.position().subtract(original.forceOrigin).dot(original.lastImpulse)>1e-5
+                    &&source.execution.level().getEntity(original.body.getUUID())==original.body;
+        }
+        LivingEntity target(){return original.body;}
+        com.huntersandgates.policy.JudgmentAscension.Control history(){return history;}
     }
     public record TargetObservation(UUID id,int impulses,int end,boolean ended,double initialY,double peakY,Vec3 position,Vec3 velocity,boolean noAi,boolean noGravity,boolean lifted,boolean slammed,boolean damageAttempted,boolean actualDirectionalMotionObserved){}
     /** Read-only bounded original-source diagnostics, including a retired

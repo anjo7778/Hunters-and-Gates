@@ -28,6 +28,7 @@ public final class PowerCommands {
                 .executes(c->help(c.getSource()))
                 .then(Commands.literal("help").executes(c->help(c.getSource())))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
+                .then(PowerControlCommands.tree())
                 .then(Commands.literal("cast").then(Commands.argument("ability",StringArgumentType.word())
                         .suggests((c,b)->SharedSuggestionProvider.suggest(HunterClassAccess.skills(c.getSource().getPlayerOrException())
                                 .stream().map(a->a.id()),b))

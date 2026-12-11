@@ -19,6 +19,8 @@ public final class AuthorityLedger {
     public static final int MAX_ATTEMPTS = 8192, MAX_FACTS_PER_ATTEMPT = 128, MAX_FACTS = 65536;
     public static final int MAX_LAST_JUDGMENTS = 8192;
     public static final int MAX_JUDGMENT_COMPLETIONS = 8192, MAX_COMPLETION_EVENTS = 65536;
+    public static final int MAX_JUDGMENT_ASCENSIONS = 8192, MAX_ASCENSION_EVENTS = 65536;
+    public static final int MAX_MONARCH_JOURNEYS = 8192, MAX_MONARCH_EVENTS = 65536;
     public enum Stage { ATTUNED, PARTIAL, COMPLETE }
     public enum CustodyKind { PLAYER_INVENTORY, PLAYER_LOT, HUNTER_LOT, GUILD_LOT }
     public enum TxKind { ISSUE, TRANSFER, CONSUME }
@@ -128,8 +130,13 @@ public final class AuthorityLedger {
     private final int schema;
     private final Map<UUID, LastJudgmentInheritance> lastJudgments;
     private final Map<UUID, JudgmentCompletion> judgmentCompletions;
+    private final Map<UUID, JudgmentAscension> judgmentAscensions;
+    private final Map<UUID, MonarchAuthorityJourney> monarchJourneys;
+    private volatile Map<UUID, java.util.List<MonarchAuthorityJourney>> monarchJourneyIndex;
     // Derived from this immutable snapshot only; not a saved or independent discovery owner.
     private volatile Map<PowerHolder, List<KnownDiscovery>> knownDiscoveryIndex;
+    private record AscensionReadout(JudgmentAscension beyond, JudgmentAscension divine, JudgmentAscension pending) {}
+    private volatile Map<UUID, AscensionReadout> ascensionIndex;
 
     public static AuthorityLedger empty() { return new AuthorityLedger(0, AuthoritySettings.defaults(), Map.of(), Map.of(), Map.of(), Map.of(), Map.of()); }
     AuthorityLedger(long revision, AuthoritySettings settings, Map<UUID, Fragment> fragments,
@@ -147,14 +154,32 @@ public final class AuthorityLedger {
                     Map<UUID, Transaction> transactions, Map<UUID, Discovery> discoveries,
                     Map<UUID, Attempt> attempts, Map<Key, Progress> progress, int schema,
                     Map<UUID, LastJudgmentInheritance> lastJudgments, Map<UUID, JudgmentCompletion> judgmentCompletions) {
+        this(revision, settings, fragments, transactions, discoveries, attempts, progress, schema, lastJudgments, judgmentCompletions, Map.of());
+    }
+    AuthorityLedger(long revision, AuthoritySettings settings, Map<UUID, Fragment> fragments,
+                    Map<UUID, Transaction> transactions, Map<UUID, Discovery> discoveries,
+                    Map<UUID, Attempt> attempts, Map<Key, Progress> progress, int schema,
+                    Map<UUID, LastJudgmentInheritance> lastJudgments, Map<UUID, JudgmentCompletion> judgmentCompletions,
+                    Map<UUID, JudgmentAscension> judgmentAscensions) {
+        this(revision, settings, fragments, transactions, discoveries, attempts, progress, schema, lastJudgments,
+                judgmentCompletions, judgmentAscensions, Map.of());
+    }
+    AuthorityLedger(long revision, AuthoritySettings settings, Map<UUID, Fragment> fragments,
+                    Map<UUID, Transaction> transactions, Map<UUID, Discovery> discoveries,
+                    Map<UUID, Attempt> attempts, Map<Key, Progress> progress, int schema,
+                    Map<UUID, LastJudgmentInheritance> lastJudgments, Map<UUID, JudgmentCompletion> judgmentCompletions,
+                    Map<UUID, JudgmentAscension> judgmentAscensions, Map<UUID, MonarchAuthorityJourney> monarchJourneys) {
         nonnegative(revision); this.revision = revision; this.settings = Objects.requireNonNull(settings);
         this.fragments = bounded(fragments, MAX_FRAGMENTS); this.transactions = bounded(transactions, MAX_TRANSACTIONS);
         this.discoveries = bounded(discoveries, MAX_DISCOVERIES); this.attempts = bounded(attempts, MAX_ATTEMPTS);
         this.progress = bounded(progress, MAX_ATTEMPTS);
         this.lastJudgments = bounded(lastJudgments, MAX_LAST_JUDGMENTS);
         this.judgmentCompletions = bounded(judgmentCompletions, MAX_JUDGMENT_COMPLETIONS);
-        if (schema < 1 || schema > 3 || schema == 1 && !this.lastJudgments.isEmpty()
-                || schema < 3 && !this.judgmentCompletions.isEmpty()) throw invalid("Unknown encounter history schema");
+        this.judgmentAscensions = bounded(judgmentAscensions, MAX_JUDGMENT_ASCENSIONS);
+        this.monarchJourneys = bounded(monarchJourneys, MAX_MONARCH_JOURNEYS);
+        if (schema < 1 || schema > 5 || schema == 1 && !this.lastJudgments.isEmpty()
+                || schema < 3 && !this.judgmentCompletions.isEmpty() || schema < 4 && !this.judgmentAscensions.isEmpty() || schema < 5 && !this.monarchJourneys.isEmpty())
+            throw invalid("Unknown encounter history schema");
         this.schema = schema;
         validate();
     }
@@ -169,6 +194,53 @@ public final class AuthorityLedger {
     /** Immutable history only. No public DTO creates or advances an encounter award. */
     public Map<UUID, LastJudgmentInheritance> lastJudgments() { return lastJudgments; }
     public Map<UUID, JudgmentCompletion> judgmentCompletions() { return judgmentCompletions; }
+    public Map<UUID, JudgmentAscension> judgmentAscensions() { return judgmentAscensions; }
+    public Map<UUID, MonarchAuthorityJourney> monarchJourneys() { return monarchJourneys; }
+    public java.util.List<MonarchAuthorityJourney> monarchJourneys(UUID owner) {
+        if (owner == null) return java.util.List.of();
+        var index = monarchJourneyIndex;
+        if (index == null) {
+            var rows = new java.util.HashMap<UUID,java.util.List<MonarchAuthorityJourney>>();
+            for (var h : monarchJourneys.values()) rows.computeIfAbsent(h.owner(), ignored -> new java.util.ArrayList<>()).add(h);
+            var frozen = new java.util.HashMap<UUID,java.util.List<MonarchAuthorityJourney>>();
+            rows.forEach((id,list) -> frozen.put(id,list.stream().sorted(java.util.Comparator.comparingLong(MonarchAuthorityJourney::reservedRevision)).toList()));
+            monarchJourneyIndex = index = Map.copyOf(frozen);
+        }
+        return index.getOrDefault(owner,java.util.List.of());
+    }
+    public Optional<MonarchAuthorityJourney> monarchJourney(UUID owner, String monarch, MonarchAuthorityJourney.Kind kind) {
+        return monarchJourneys(owner).stream().filter(h -> h.returnedVictory() && h.kind() == kind && h.monarch().equals(monarch)).findFirst();
+    }
+    public Optional<MonarchAuthorityJourney> pendingMonarchJourney(UUID owner) {
+        return monarchJourneys(owner).stream().filter(MonarchAuthorityJourney::returnPending).findFirst();
+    }
+    /** Derived in-memory original references. No per-cast disk reads or history scan. */
+    public Optional<JudgmentAscension> judgmentAscension(PowerHolder holder, JudgmentAscension.Kind kind) {
+        if (holder == null || holder.kind() != PowerHolder.Kind.PLAYER || kind == null) return Optional.empty();
+        var row = ascensions().get(holder.id());
+        return row == null ? Optional.empty() : Optional.ofNullable(kind == JudgmentAscension.Kind.DIVINE ? row.divine() : row.beyond());
+    }
+    public Optional<JudgmentAscension> highestJudgmentAscension(PowerHolder holder) {
+        if (holder == null || holder.kind() != PowerHolder.Kind.PLAYER) return Optional.empty();
+        var row = ascensions().get(holder.id());
+        return row == null ? Optional.empty() : Optional.ofNullable(row.divine() == null ? row.beyond() : row.divine());
+    }
+    public Optional<JudgmentAscension> pendingJudgmentAscension(PowerHolder holder) {
+        if (holder == null || holder.kind() != PowerHolder.Kind.PLAYER) return Optional.empty();
+        var row = ascensions().get(holder.id()); return row == null ? Optional.empty() : Optional.ofNullable(row.pending());
+    }
+    public boolean judgmentAscensionReturnPending(PowerHolder holder) { return pendingJudgmentAscension(holder).isPresent(); }
+    private synchronized Map<UUID, AscensionReadout> ascensions() {
+        if (ascensionIndex != null) return ascensionIndex;
+        var rows = new LinkedHashMap<UUID, AscensionReadout>();
+        for (var h : judgmentAscensions.values()) {
+            if (!h.returnPending() && !h.returnedVictory()) continue;
+            var before = rows.getOrDefault(h.owner(), new AscensionReadout(null, null, null));
+            rows.put(h.owner(), new AscensionReadout(h.returnedVictory() && h.kind() == JudgmentAscension.Kind.BEYOND_SOVEREIGN ? h : before.beyond(),
+                    h.returnedVictory() && h.kind() == JudgmentAscension.Kind.DIVINE ? h : before.divine(), h.returnPending() ? h : before.pending()));
+        }
+        ascensionIndex = Map.copyOf(rows); return ascensionIndex;
+    }
     public Optional<LastJudgmentInheritance> lastJudgmentInheritance(PowerHolder holder) {
         if (holder == null || holder.kind() != PowerHolder.Kind.PLAYER) return Optional.empty();
         return lastJudgments.values().stream().filter(h -> h.owner().equals(holder.id()) && h.returnedVictory()).findFirst();
@@ -180,7 +252,8 @@ public final class AuthorityLedger {
     /** Generic fragment transactions may retain these exact original objects, never import a decoded copy. */
     boolean preservesLastJudgmentHistory(AuthorityLedger next) {
         return next != null && schema == next.schema && lastJudgments.equals(next.lastJudgments)
-                && judgmentCompletions.equals(next.judgmentCompletions);
+                && judgmentCompletions.equals(next.judgmentCompletions) && judgmentAscensions.equals(next.judgmentAscensions)
+                && monarchJourneys.equals(next.monarchJourneys) && protectedDiscoveries().equals(next.protectedDiscoveries());
     }
     AuthorityLedger advanceLastJudgment(com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.NativeChange change) {
         if (change == null || !change.authenticates(change.server(), this)) throw invalid("No original current native encounter writer");
@@ -188,15 +261,87 @@ public final class AuthorityLedger {
         var history = copy(lastJudgments);
         history.put(change.attempt(), LastJudgmentInheritance.advance(change, history.get(change.attempt()), nextRevision));
         return new AuthorityLedger(nextRevision, settings, fragments, transactions, discoveries, attempts, progress,
-                Math.max(2, schema), history, judgmentCompletions);
+                Math.max(2, schema), history, judgmentCompletions, judgmentAscensions, monarchJourneys);
     }
     AuthorityLedger advanceJudgmentCompletion(com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.NativeChange change) {
         if (change == null || !change.authenticates(change.server(), this)) throw invalid("No original current completion observer");
         long nextRevision = increment(revision); var history = copy(judgmentCompletions);
         history.put(change.owner(), JudgmentCompletion.advance(change, history.get(change.owner()), nextRevision));
         return new AuthorityLedger(nextRevision, settings, fragments, transactions, discoveries, attempts, progress,
-                3, lastJudgments, history);
+                Math.max(3, schema), lastJudgments, history, judgmentAscensions, monarchJourneys);
     }
+    AuthorityLedger advanceJudgmentAscension(com.huntersandgates.families.sans.ranged.RangedAscensionTrials.NativeChange change) {
+        if (change == null || !change.authenticates(change.server(), this)
+                || judgmentCompletions.get(change.owner()) != change.completionParent()
+                || change.beyondParent() != null && judgmentAscensions.get(change.beyondParent().attempt()) != change.beyondParent())
+            throw invalid("No original current ascension writer and retained native parents");
+        long nextRevision = increment(revision); var history = copy(judgmentAscensions);
+        history.put(change.attempt(), JudgmentAscension.advance(change, history.get(change.attempt()), nextRevision));
+        return new AuthorityLedger(nextRevision, settings, fragments, transactions, discoveries, attempts, progress,
+                Math.max(4, schema), lastJudgments, judgmentCompletions, history, monarchJourneys);
+    }
+
+    private Map<UUID, Discovery> protectedDiscoveries() {
+        var rows = new java.util.HashMap<UUID, Discovery>();
+        discoveries.forEach((key,value) -> { if (value.provenance().source().equals("native_monarch_first_s_v1")) rows.put(key,value); });
+        return Map.copyOf(rows);
+    }
+    /** Only the synchronous private coordinator capability may publish a new
+     * native journey or promote its physically returned original into progress. */
+    AuthorityLedger advanceMonarchJourney(com.huntersandgates.monarch.MonarchAuthorityTrials.NativeChange change) {
+        if (change == null || !change.authenticates(change.server(), this)) throw invalid("No original native Monarch writer");
+        long nextRevision = increment(revision); var history = copy(monarchJourneys);
+        var before = history.get(change.attempt());
+        var h = MonarchAuthorityJourney.advance(change,before,nextRevision); history.put(h.attempt(),h);
+        var holder = PowerHolder.player(h.owner()); var kind = h.kind();
+        var fs=copy(fragments);var ts=copy(transactions);var ds=copy(discoveries);var as=copy(attempts);var ps=copy(progress);
+        if (change.operation() == com.huntersandgates.monarch.MonarchAuthorityTrials.Change.RESERVE
+                && (kind == MonarchAuthorityJourney.Kind.ATTUNEMENT || kind == MonarchAuthorityJourney.Kind.PARTIAL || kind == MonarchAuthorityJourney.Kind.COMPLETE)) {
+            Stage stage = kind == MonarchAuthorityJourney.Kind.ATTUNEMENT ? Stage.ATTUNED
+                    : kind == MonarchAuthorityJourney.Kind.PARTIAL ? Stage.PARTIAL : Stage.COMPLETE;
+            var f=required(fs,h.fragment());var facts=new LinkedHashMap<UUID,Fact>();
+            if(kind==MonarchAuthorityJourney.Kind.ATTUNEMENT){
+                if(!f.available()||!f.custody().holder().filter(holder::equals).isPresent())throw invalid("Original physical fragment is unavailable");
+                var fact=new Fact(change.awardEvent(),"original_fragment_attunement_v1",h.instance(),h.fragment(),null,change.now());facts.put(fact.event(),fact);
+                if(ts.containsKey(h.transaction()))throw invalid("Repeated native consumption transaction");
+                ts.put(h.transaction(),new Transaction(h.transaction(),TxKind.CONSUME,f.id(),f.custody(),null,f.revision(),h.attempt(),TxStatus.PREPARED,null,change.now(),-1));
+                fs.put(f.id(),new Fragment(f.id(),f.monarch(),f.provenance(),f.custody(),f.revision(),h.transaction(),f.issued(),false));
+            }
+            if(as.containsKey(h.attempt()))throw invalid("Repeated native Authority attempt");
+            as.put(h.attempt(),new Attempt(h.attempt(),holder,h.monarch(),stage,h.fragment(),change.now(),facts,AttemptStatus.ACTIVE,-1,Set.of(),null));
+        }
+        if (change.operation() == com.huntersandgates.monarch.MonarchAuthorityTrials.Change.FAIL
+                && (kind == MonarchAuthorityJourney.Kind.PARTIAL || kind == MonarchAuthorityJourney.Kind.COMPLETE)) {
+            var a=required(as,h.attempt());if(a.status()!=AttemptStatus.ACTIVE)throw invalid("No active original attempt to abandon");
+            as.put(a.id(),new Attempt(a.id(),a.holder(),a.monarch(),a.stage(),a.fragment(),a.startedAt(),a.facts(),AttemptStatus.ABANDONED,change.now(),Set.of(),null));
+        }
+        if (change.operation() == com.huntersandgates.monarch.MonarchAuthorityTrials.Change.RETURN && h.returnedVictory()) {
+            if (kind == MonarchAuthorityJourney.Kind.DISCOVERY) {
+                if(fs.containsKey(h.fragment())||ts.containsKey(h.transaction())||ds.containsKey(change.awardEvent()))throw invalid("Repeated first fragment reservation");
+                var provenance = new Provenance(change.awardEvent(),"native_monarch_first_s_v1",h.dimension(),h.instance(),change.now());
+                var destination=new Custody(CustodyKind.PLAYER_INVENTORY,h.owner(),h.owner());
+                fs.put(h.fragment(),new Fragment(h.fragment(),h.monarch(),provenance,destination,0,h.transaction(),false,false));
+                ts.put(h.transaction(),new Transaction(h.transaction(),TxKind.ISSUE,h.fragment(),null,destination,0,null,TxStatus.PREPARED,null,change.now(),-1));
+                ds.put(provenance.event(),new Discovery(provenance,h.fragment(),h.transaction()));
+            } else if (kind != MonarchAuthorityJourney.Kind.DIVINE) {
+                var a=required(as,h.attempt());var consumed=required(ts,h.transaction());
+                if(a.status()!=AttemptStatus.ACTIVE||consumed.kind()!=TxKind.CONSUME||consumed.status()!=TxStatus.COMMITTED
+                        ||!consumed.fragment().equals(h.fragment())||!consumed.source().holder().filter(holder::equals).isPresent())
+                    throw invalid("Missing original committed fragment consumption");
+                var facts=copy(a.facts());
+                if(kind!=MonarchAuthorityJourney.Kind.ATTUNEMENT){var fact=new Fact(change.awardEvent(),"original_monarch_"+kind.name().toLowerCase(java.util.Locale.ROOT)+"_returned_v1",
+                        h.instance(),h.owner(),h.returned().orElseThrow().receipt(),change.now());if(facts.put(fact.event(),fact)!=null)throw invalid("Repeated returned award");}
+                as.put(a.id(),new Attempt(a.id(),a.holder(),a.monarch(),a.stage(),a.fragment(),a.startedAt(),facts,AttemptStatus.COMPLETED,change.now(),facts.keySet(),h.transaction()));
+                var key=new Key(holder,h.monarch());var prior=ps.get(key);
+                if(kind==MonarchAuthorityJourney.Kind.ATTUNEMENT){if(prior!=null)throw invalid("Attunement was already earned");ps.put(key,new Progress(holder,h.monarch(),h.fragment(),h.attempt(),null,null));}
+                else if(kind==MonarchAuthorityJourney.Kind.PARTIAL){if(prior==null||prior.stage()!=Stage.ATTUNED)throw invalid("Original attunement parent is absent");ps.put(key,new Progress(holder,h.monarch(),h.fragment(),prior.attunement(),h.attempt(),null));}
+                else{if(prior==null||prior.stage()!=Stage.PARTIAL)throw invalid("Original Partial parent is absent");ps.put(key,new Progress(holder,h.monarch(),h.fragment(),prior.attunement(),prior.partial(),h.attempt()));}
+            }
+        }
+        return new AuthorityLedger(nextRevision,settings,fs,ts,ds,as,ps,
+                5,lastJudgments,judgmentCompletions,judgmentAscensions,history);
+    }
+
     public Optional<Fragment> fragment(UUID id) { return Optional.ofNullable(fragments.get(id)); }
 
     /** Private historical projection. Committed original issuance, not present ownership,
@@ -429,7 +574,7 @@ public final class AuthorityLedger {
     }
     private AuthorityLedger next(AuthoritySettings settings, Map<UUID, Fragment> fs, Map<UUID, Transaction> ts,
                                   Map<UUID, Discovery> ds, Map<UUID, Attempt> as, Map<Key, Progress> ps) {
-        return new AuthorityLedger(increment(revision), settings, fs, ts, ds, as, ps, schema, lastJudgments, judgmentCompletions);
+        return new AuthorityLedger(increment(revision), settings, fs, ts, ds, as, ps, schema, lastJudgments, judgmentCompletions, judgmentAscensions, monarchJourneys);
     }
 
     private void validate() {
@@ -513,6 +658,7 @@ public final class AuthorityLedger {
             if (!(a.id().equals(p.attunement()) || a.id().equals(p.partial()) || a.id().equals(p.complete()))) throw invalid("Unreferenced Authority award");
         }
         validateLastJudgments(nativeReceipts, factEvents);
+        validateMonarchJourneys(nativeReceipts, factEvents);
     }
     private void validateLastJudgments(Set<UUID> nativeReceipts, Set<UUID> factEvents) {
         var originalEvents = new java.util.HashSet<UUID>(nativeReceipts);
@@ -562,7 +708,128 @@ public final class AuthorityLedger {
             }
         }
         if (castOwners.keySet().stream().anyMatch(originalEvents::contains)) throw invalid("Native cast reused as an earned event");
+        validateJudgmentAscensions(originalEvents, sessionOwners, castOwners);
     }
+    private void validateJudgmentAscensions(Set<UUID> originalEvents, Map<UUID, UUID> sessionOwners, Map<UUID, UUID> castOwners) {
+        if (judgmentAscensions.isEmpty()) return;
+        int ascensionEvents = 0;
+        // These earlier body IDs remain contextual in their own old records;
+        // none may be respawned or relabelled as a new descendant opponent.
+        originalEvents.addAll(fragments.keySet());
+        for (var attempt : attempts.values()) for (var fact : attempt.facts().values())
+            if (fact.target() != null) originalEvents.add(fact.target());
+        for (var completion : judgmentCompletions.values()) {
+            for (var achievement : completion.achievements().values()) for (var hit : achievement.hits()) originalEvents.add(hit.target());
+            completion.victory().ifPresent(victory -> originalEvents.add(victory.fatal().target()));
+        }
+        var histories = new java.util.HashMap<UUID, java.util.List<JudgmentAscension>>();
+        var contextOwners = new java.util.HashMap<UUID, UUID>(sessionOwners);
+        for (var entry : castOwners.entrySet()) {
+            var owner = contextOwners.putIfAbsent(entry.getKey(), entry.getValue());
+            if (owner != null && !owner.equals(entry.getValue()))
+                throw invalid("Foreign inherited native source context");
+        }
+        for (var entry : judgmentAscensions.entrySet()) {
+            var h = entry.getValue();
+            var beyond = h == null ? null : h.beyondAttempt().map(judgmentAscensions::get).orElse(null);
+            if (h == null || !entry.getKey().equals(h.attempt()) || h.revision() > revision
+                    || !h.matches(judgmentCompletions.get(h.owner()), beyond))
+                throw invalid("Ascension lacks its exact original completed parents");
+            for (var event : h.originalEvents()) {
+                if (!originalEvents.add(event)) throw invalid("Replayed ascension original event or body");
+                if (++ascensionEvents > MAX_ASCENSION_EVENTS) throw invalid("Ascension evidence history is full");
+            }
+            for (var context : h.nativeContext()) {
+                var owner = contextOwners.putIfAbsent(context, h.owner());
+                if (owner != null && !owner.equals(h.owner())) throw invalid("Foreign original ascension source context");
+            }
+            histories.computeIfAbsent(h.owner(), ignored -> new java.util.ArrayList<>()).add(h);
+        }
+        if (contextOwners.keySet().stream().anyMatch(originalEvents::contains))
+            throw invalid("Native context reused as an ascension event");
+        for (var history : histories.values()) {
+            history.sort(java.util.Comparator.comparingLong(JudgmentAscension::reservedRevision));
+            var won = java.util.EnumSet.noneOf(JudgmentAscension.Kind.class); JudgmentAscension previous = null;
+            for (var h : history) {
+                if (won.contains(h.kind()) || previous != null && (previous.returnPending()
+                        || h.reservedRevision() <= previous.returned().orElseThrow().revision()
+                        || h.admittedAt() < previous.returned().orElseThrow().at()))
+                    throw invalid("Repeated, overlapping or unreturned ascension attempt");
+                if (h.returnedVictory()) won.add(h.kind());
+                previous = h;
+            }
+        }
+    }
+
+    private void validateMonarchJourneys(Set<UUID> nativeReceipts, Set<UUID> factEvents) {
+        var events = new java.util.HashSet<UUID>(nativeReceipts); events.addAll(factEvents); events.addAll(discoveries.keySet());
+        for (var h : lastJudgments.values()) events.addAll(h.originalEvents());
+        for (var h : judgmentCompletions.values()) events.addAll(h.originalEvents());
+        for (var h : judgmentAscensions.values()) events.addAll(h.originalEvents());
+        var pending = new java.util.HashSet<UUID>(); var first = new java.util.HashSet<UUID>();
+        var awards = new java.util.HashSet<java.util.List<Object>>();
+        var bodies = new java.util.HashSet<UUID>(); var contexts = new java.util.HashMap<UUID,UUID>(); int count = 0;
+        for (var entry : monarchJourneys.entrySet()) {
+            var h = entry.getValue();
+            if (h == null || !entry.getKey().equals(h.attempt()) || h.revision() > revision)
+                throw invalid("Foreign Monarch history key or revision");
+            if (h.returnPending() && !pending.add(h.owner())) throw invalid("Overlapping original Monarch custody");
+            if (h.returnedVictory() && !awards.add(java.util.List.of(h.owner(),h.monarch(),h.kind()))) throw invalid("Repeated earned Monarch stage");
+            if (h.kind() == MonarchAuthorityJourney.Kind.DISCOVERY && h.returnedVictory() && !first.add(h.owner()))
+                throw invalid("First matching fragment was already earned by this original holder");
+            for (var event : h.originalEvents()) { if (!events.add(event)) throw invalid("Replayed Monarch observation/death/return"); if (++count > MAX_MONARCH_EVENTS) throw invalid("Monarch history is full"); }
+            if (h.state() == MonarchAuthorityJourney.State.DEFEATED || h.returnedVictory())
+                for (var body : h.roster()) if (!bodies.add(body)) throw invalid("Reused original Monarch opponent");
+            var context = new java.util.ArrayList<UUID>(); context.add(h.session()); h.useful().forEach(p -> context.add(p.cast())); h.fatal().forEach(p -> context.add(p.cast()));
+            for (var id : context) { var old = contexts.putIfAbsent(id,h.owner()); if (old != null && !old.equals(h.owner())) throw invalid("Foreign native Monarch source context"); }
+            if (h.kind() == MonarchAuthorityJourney.Kind.DISCOVERY) {
+                if (h.returnedVictory()) {
+                    var f = required(fragments,h.fragment()); var issue = required(transactions,h.transaction());
+                    if (!f.monarch().equals(h.monarch()) || !f.provenance().source().equals("native_monarch_first_s_v1")
+                            || !f.provenance().encounter().equals(h.instance()) || issue.kind() != TxKind.ISSUE
+                            || !issue.destination().equals(new Custody(CustodyKind.PLAYER_INVENTORY,h.owner(),h.owner()))
+                            || issue.nativeReceipt() != null && !issue.nativeReceipt().equals(h.issueReceipt()))
+                        throw invalid("Unbound original first-fragment issuance");
+                }
+            } else {
+                var f = required(fragments,h.fragment());
+                if (!f.monarch().equals(h.monarch())) throw invalid("Wrong physical Monarch fragment");
+                if (h.kind() == MonarchAuthorityJourney.Kind.ATTUNEMENT) {
+                    if (!h.parent().orElseThrow().equals(f.id()) || transactions.values().stream().noneMatch(t -> t.fragment().equals(f.id())
+                            && t.kind() != TxKind.CONSUME && t.state() == TxStatus.COMMITTED && h.parentReceipt().orElseThrow().equals(t.nativeReceipt())))
+                        throw invalid("Attunement lacks original physical custody parent");
+                } else {
+                    var parent = required(monarchJourneys,h.parent().orElseThrow());
+                    var expected = h.kind() == MonarchAuthorityJourney.Kind.PARTIAL ? MonarchAuthorityJourney.Kind.ATTUNEMENT
+                            : h.kind() == MonarchAuthorityJourney.Kind.COMPLETE ? MonarchAuthorityJourney.Kind.PARTIAL : MonarchAuthorityJourney.Kind.COMPLETE;
+                    if (!parent.returnedVictory() || parent.kind() != expected || !parent.owner().equals(h.owner()) || !parent.monarch().equals(h.monarch())
+                            || !parent.claim().equals(h.claim()) || !parent.fragment().equals(h.fragment()) || !parent.transaction().equals(h.transaction())
+                            || !parent.returned().orElseThrow().receipt().equals(h.parentReceipt().orElseThrow())
+                            || parent.returned().orElseThrow().at() > h.admittedAt() || parent.revision() >= h.reservedRevision())
+                        throw invalid("Monarch journey lacks its exact prior returned stage");
+                }
+                if (h.kind() != MonarchAuthorityJourney.Kind.DIVINE) {
+                    var a = required(attempts,h.attempt());
+                    if (!a.holder().equals(PowerHolder.player(h.owner())) || !a.monarch().equals(h.monarch()) || !a.fragment().equals(h.fragment())
+                            || h.returnedVictory() && a.status() != AttemptStatus.COMPLETED || !h.returnedVictory() && a.status() == AttemptStatus.COMPLETED)
+                        throw invalid("Native returned journey and fragment progress disagree");
+                }
+            }
+        }
+        for (var d : protectedDiscoveries().values()) if (monarchJourneys.values().stream().noneMatch(h -> h.kind()==MonarchAuthorityJourney.Kind.DISCOVERY
+                && h.returnedVictory() && h.fragment().equals(d.fragment()) && h.transaction().equals(d.transaction()) && h.instance().equals(d.provenance().encounter())))
+            throw invalid("Protected first-fragment discovery lacks its original returned native expedition");
+        if (contexts.keySet().stream().anyMatch(events::contains)) throw invalid("Native Monarch context reused as an event");
+        for (var owner : monarchJourneys.values().stream().map(MonarchAuthorityJourney::owner).collect(java.util.stream.Collectors.toSet())) {
+            var records = monarchJourneys(owner); MonarchAuthorityJourney previous = null;
+            for (var h : records) {
+                if (previous != null && (previous.returnPending() || h.reservedRevision() <= previous.revision() || h.admittedAt() < previous.updatedAt()))
+                    throw invalid("Overlapping or reordered Monarch journey");
+                previous = h;
+            }
+        }
+    }
+
     private void verifyStage(Progress p, UUID id, Stage stage) {
         var a = required(attempts, id); var tx = required(transactions, a.consumedBy());
         if (a.status() != AttemptStatus.COMPLETED || a.stage() != stage || !a.holder().equals(p.holder()) || !a.monarch().equals(p.monarch())

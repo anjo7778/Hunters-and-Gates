@@ -24,6 +24,7 @@ public final class RangedLearningEligibility {
     }
     public static boolean available(ServerPlayer p,PowerCatalog.Ability original){
         if(!adopted(p))return false;
+        if(RangedUtilityPlanning.available(p,original))return true;
         if(RangedAuthorityEligibility.available(p,original))return true;
         if(RangedVerdictEligibility.available(p,original))return true;
         if(RangedFlightPlanning.available(p,original))return true;
@@ -36,6 +37,7 @@ public final class RangedLearningEligibility {
      * consolidated root merely because its canonical name is different. */
     public static boolean automaticLearningAllowed(ServerPlayer p,PowerCatalog.Ability original){
         if(original==null)return false;
+        if(RangedUtilityRules.mode(original.id()).isPresent())return RangedUtilityPlanning.available(p,original);
         if(!original.family().equals("sans")||RangedLegacyRoutes.nativeShadowOwned(original.id())||!adopted(p))return true;
         if(com.huntersandgates.families.sans.JudgmentHall.trialSkills(p).contains(original.id()))return true;
         if(RangedJobTrial.trialSkills(p).contains(original.id()))return true;

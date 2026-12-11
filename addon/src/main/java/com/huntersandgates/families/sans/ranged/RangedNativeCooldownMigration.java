@@ -53,6 +53,11 @@ final class RangedNativeCooldownMigration {
      * read-only veto proposal, never native cast/payment authorization. */
     static int currentGroupRemaining(ServerPlayer owner,String legacyRoot){
         long now=nativeNow(owner);
+        if(RangedUtilityRules.mode(legacyRoot).isPresent()){
+            var current=RangedCurrentRoutes.route(com.huntersandgates.policy.PowerPolicyServer.sansRangedVersion(owner.server),legacyRoot).orElse(null);
+            if(current==null||current.utility()==null||!RangedJobTrial.adopted(owner))throw new IllegalArgumentException("New utility requires the original adopted owner");
+            return Math.toIntExact(Math.max(0,read(owner,current.canonicalRoot(),now).expiry-now));
+        }
         var destination=RangedLegacyRoutes.route(legacyRoot).orElseThrow(()->new IllegalArgumentException("Unknown ranged root")).destination();
         if(!destination.castRequest())throw new IllegalArgumentException("Archived/passive roots cannot request a merged cast");
         long until=read(owner,destination.canonicalRoot,now).expiry;
@@ -72,6 +77,11 @@ final class RangedNativeCooldownMigration {
                 ||receipt.paymentKind()!=NativeCastCommits.PaymentKind.PLAYER_MANA||receipt.paidAmount()<1
                 ||!receipt.ability().family().equals("sans")
                 ||com.huntersandgates.platform.PowerCatalog.get().abilities().get(receipt.abilityId())!=receipt.ability())return 0;
+        if(RangedUtilityRules.mode(receipt.abilityId()).isPresent()){
+            if(!RangedJobTrial.adopted(owner)||receipt.tick()!=now)return 0;
+            if(read(owner,receipt.abilityId(),now).expiry<=now)throw new IllegalStateException("Actual committed native utility clock missing");
+            return 0; // No aliases or historical migration writes for new roots.
+        }
         var route=RangedLegacyRoutes.route(receipt.abilityId()).orElse(null);
         if(route==null||!route.destination().castRequest()||receipt.tick()!=now)return 0;
         if(read(owner,receipt.abilityId(),now).expiry<=now)

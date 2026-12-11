@@ -53,6 +53,7 @@ def make_jar(extra=None, metadata=METADATA, bytecode=CLASS):
 
 
 SLR_COMPAT_PROVIDERS = {
+    "huntersgates.god_compat.mixins.json": ["slrdungeons"],
     "huntersgates.mca_revive.mixins.json": ["mcacrime", "playerrevive"],
     "huntersgates.mca_population.mixins.json": ["mca", "hunter_society"],
     "huntersgates.hunterlife.mixins.json": ["hunterbond", "hunter_society"],
@@ -63,7 +64,8 @@ SLR_COMPAT_PROVIDERS = {
 def compatibility_fixture(name):
     resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
     config = json.loads((resources / name).read_bytes())
-    classes = [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]
+    classes = ([config["plugin"]] if "plugin" in config else []) + [
+        config["package"] + "." + item for item in config["mixins"]]
     files = {item.replace(".", "/") + ".class": CLASS for item in classes}
     files[name] = json.dumps(config)
     metadata = (METADATA + '\n[[mixins]]\nconfig="' + name + '"\nrequiredMods='
@@ -343,7 +345,7 @@ class ReleaseTests(unittest.TestCase):
         for name in SLR_COMPAT_PROVIDERS:
             files, metadata, config = compatibility_fixture(name)
             changes = (dict(config, required=False), dict(config, required=1),
-                       dict(config, plugin=config["plugin"] + "Other"),
+                       dict(config, plugin=config.get("plugin", "Unreviewed") + "Other"),
                        dict(config, mixins=config["mixins"] + ["UnreviewedMixin"]),
                        dict(config, client=["UnreviewedClientMixin"]),
                        dict(config, injectors={"defaultRequire": 0}),
@@ -357,8 +359,8 @@ class ReleaseTests(unittest.TestCase):
     def test_slr_compatibility_configs_reject_changed_or_duplicate_provider_conditions(self):
         for name, providers in SLR_COMPAT_PROVIDERS.items():
             files, metadata, _ = compatibility_fixture(name)
-            conditions = ([], providers[:1], providers + ["unexpected"], providers + providers[:1],
-                          ["unexpected", providers[1]], providers[0])
+            conditions = ([], providers[:-1], providers[1:], providers + ["unexpected"], providers + providers[:1],
+                          ["unexpected", *providers[1:]], providers[0])
             for changed in conditions:
                 altered = metadata.replace(json.dumps(providers), json.dumps(changed))
                 with self.subTest(config=name, providers=changed), self.assertRaisesRegex(

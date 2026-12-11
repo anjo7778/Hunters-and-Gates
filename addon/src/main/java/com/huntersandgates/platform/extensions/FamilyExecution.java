@@ -421,6 +421,7 @@ public final class FamilyExecution {
                     FamilyDamageObservations.complete(observation,paid);
                     if(ranged&&paid.current()){
                         com.huntersandgates.families.sans.ranged.RangedKarma.observe(paid);
+                        com.huntersandgates.families.sans.ranged.RangedUtilityController.observePaidDamage(paid);
                         com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,step(),lease,(float)Math.min(Float.MAX_VALUE,actual),true);
                     }
                 }

@@ -46,16 +46,27 @@ public final class FamilyDamageObservations {
         final Predicate<LivingEntity> boundary;
         final Consumer<FamilyExecution.PaidDamage> sink;
         boolean closed;
+        String refusal="none";
         Registration(LivingEntity actor,BooleanSupplier context,Predicate<LivingEntity> boundary,Consumer<FamilyExecution.PaidDamage> sink){
             this.actor=actor;world=(ServerLevel)actor.level();session=PowerCombat.castSession(actor);
             this.context=context;this.boundary=boundary;this.sink=sink;
         }
         boolean live(){
-            if(closed||ACTIVE.get(actor)!=this||actor.level()!=world||!world.getServer().isSameThread()
-                    ||!actor.isAlive()||actor.isRemoved()||!PowerCombat.isCurrentSession(actor,session)
-                    ||world.getEntity(actor.getUUID())!=actor
-                    ||actor instanceof ServerPlayer p&&p.server.getPlayerList().getPlayer(p.getUUID())!=p)return false;
-            try{return PowerCombat.eligible(actor,PowerFamily.SANS)&&context.getAsBoolean();}
+            // Preserve the original order and evaluate every owned predicate
+            // at most once. This reason is diagnostic only; it cannot open or
+            // restore a subscription or certify a paid outcome.
+            String denied=closed?"closed subscription":ACTIVE.get(actor)!=this?"original subscription ownership"
+                    :actor.level()!=world?"original world":!world.getServer().isSameThread()?"native server thread"
+                    :!actor.isAlive()?"living actor":actor.isRemoved()?"removed actor"
+                    :!PowerCombat.isCurrentSession(actor,session)?"original cast session"
+                    :world.getEntity(actor.getUUID())!=actor?"original physical body"
+                    :actor instanceof ServerPlayer p&&p.server.getPlayerList().getPlayer(p.getUUID())!=p?"original player connection":null;
+            if(denied!=null){refusal=denied;return false;}
+            try{
+                if(!PowerCombat.eligible(actor,PowerFamily.SANS)){refusal="native Sans eligibility";return false;}
+                if(!context.getAsBoolean()){refusal="original encounter context";return false;}
+                refusal="none";return true;
+            }
             catch(RuntimeException invalid){LOG.log(System.Logger.Level.ERROR,"Paid damage observation context failed closed",invalid);close();return false;}
         }
         @Override public void close(){
@@ -69,7 +80,11 @@ public final class FamilyDamageObservations {
                 ||nativeContext==null||nativeBoundary==null||sink==null||ACTIVE.containsKey(actor)||ACTIVE.size()>=MAX_OWNERS)
             return Optional.empty();
         var registered=new Registration(actor,nativeContext,nativeBoundary,sink);ACTIVE.put(actor,registered);
-        if(!registered.live()){registered.close();return Optional.empty();}return Optional.of(registered);
+        if(!registered.live()){
+            LOG.log(System.Logger.Level.WARNING,"Original paid damage observation refused for "+actor.getUUID()
+                    +" at native tick "+level.getServer().getTickCount()+": "+registered.refusal);
+            registered.close();return Optional.empty();
+        }return Optional.of(registered);
     }
     static final class Capture implements AutoCloseable {
         final Registration registration;

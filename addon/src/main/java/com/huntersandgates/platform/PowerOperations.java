@@ -572,6 +572,43 @@ public final class PowerOperations {
         CONTROLS.entrySet().removeIf(e->{var control=e.getValue();if(control.owner==owner&&control.lease==lease){restore(e.getKey(),control);return true;}return false;});
         RETRIBUTIONS.entrySet().removeIf(e->{var control=e.getValue();if(control.owner==owner&&control.lease==lease){restore(e.getKey(),control);return true;}return false;});
     }
+    /** One observed native control, not permission to cleanse an actor. The
+     * private paid utility request is required to release the exact source. */
+    public static final class ResistedRelease {
+        private final net.minecraft.server.level.ServerPlayer target;private final Control original;
+        private final int tick,work;private final double pressure,resistance;
+        private ResistedRelease(net.minecraft.server.level.ServerPlayer target,Control original){
+            this.target=target;this.original=original;tick=target.server.getTickCount();
+            pressure=sourcePressure(original);resistance=nativeResistance(target);
+            work=com.huntersandgates.families.sans.ranged.RangedUtilityRules.releaseWork(original.until-original.level.getGameTime());
+        }
+        public int work(){return work;}
+        public String mode(){return original.mode;}
+        public boolean current(net.minecraft.server.level.ServerPlayer actor){return actor==target&&actor.server.isSameThread()
+                &&actor.server.getTickCount()==tick&&actor.serverLevel()==original.level
+                &&actor.server.getPlayerList().getPlayer(actor.getUUID())==actor&&original.level.getEntity(actor.getUUID())==actor
+                &&CONTROLS.get(actor)==original&&valid(actor,original)&&!suppressed(actor)
+                &&original.owner.isAlive()&&!original.owner.isRemoved()&&original.level.getEntity(original.owner.getUUID())==original.owner
+                &&com.huntersandgates.families.sans.ranged.RangedUtilityRules.supportedControl(original.mode)&&work>0
+                &&Double.compare(pressure,sourcePressure(original))==0&&Double.compare(resistance,nativeResistance(actor))==0;}
+        public boolean resistedBy(double selectedSoul){return current(target)
+                &&com.huntersandgates.families.sans.ranged.RangedUtilityRules.overcomes(selectedSoul,pressure,resistance);}
+        public boolean release(com.huntersandgates.families.sans.ranged.RangedUtilityController.ReleaseRequest request){
+            if(request==null||!request.current(target,this)||!resistedBy(request.selectedSoul())||!CONTROLS.remove(target,original))return false;
+            restore(target,original);return true;
+        }
+    }
+    private static double sourcePressure(Control original){return Math.max(NativeHunterAccess.intelligence(original.owner),NativeHunterAccess.strength(original.owner)*.5);}
+    private static double nativeResistance(LivingEntity target){var attribute=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);return attribute==null?0:attribute.getValue();}
+    public static java.util.Optional<ResistedRelease> observeResistedRelease(net.minecraft.server.level.ServerPlayer target){
+        if(target==null||!target.server.isSameThread()||!target.isAlive()||target.isRemoved()||target.isCreative()||target.isSpectator()
+                ||suppressed(target)||target.noPhysics||target.isInvulnerable())return java.util.Optional.empty();
+        var control=CONTROLS.get(target);
+        if(control==null||control.owner==target||!valid(target,control)
+                ||!com.huntersandgates.families.sans.ranged.RangedUtilityRules.supportedControl(control.mode))return java.util.Optional.empty();
+        var observed=new ResistedRelease(target,control);
+        return observed.current(target)?java.util.Optional.of(observed):java.util.Optional.empty();
+    }
     /** Clears only this engine's eligible movement restraint; native immunity and unrelated states remain owned by their source. */
     public static boolean cleanseMovement(LivingEntity target){
         if(target==null||target.level().isClientSide)return false;

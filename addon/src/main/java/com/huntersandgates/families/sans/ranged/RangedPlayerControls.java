@@ -97,8 +97,16 @@ public final class RangedPlayerControls {
             case UTILITY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
-                if(choices.utility()==RangedPreferences.Utility.EYE){
+                if(choices.utility()==RangedPreferences.Utility.MANA_SENSE){
                     var result=com.huntersandgates.immersion.ManaPerceptionService.sense(p);feedback(p,result.message());return;
+                }
+                if(choices.utility()==RangedPreferences.Utility.EYE){
+                    if(RangedUtilityController.dismissEye(p)){feedback(p,"Awakened Eye ended.");return;}
+                    var ability=PowerCatalog.get().abilities().get(RangedUtilityRules.EYE);
+                    if(!RangedUtilityPlanning.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
+                        feedback(p,"Complete the Judgment Job and learn Awakened Eye. Ordinary Mana Sense remains available without mana payment.");return;
+                    }
+                    HunterAbilityRegistry.cast(p,ability.name());return;
                 }
                 if(choices.utility()==RangedPreferences.Utility.PRESENCE){
                     var mode=RangedPresence.cycle(p).orElse(null);
@@ -109,9 +117,16 @@ public final class RangedPlayerControls {
                 }
                 if(choices.utility()==RangedPreferences.Utility.RESISTANCE){
                     if(!RangedJobTrial.completedNativeJob(p)){feedback(p,"Complete the Judgment Job to earn passive control resistance.");return;}
-                    var intensity=RangedManifestationController.observedIntensity(p).orElse(null);
-                    int retained=RangedManifestationRules.resistedControl(100,intensity);
-                    feedback(p,"Passive control resistance: "+(100-retained)+"% shorter supported control effects. Paid break-free is not available yet.");return;
+                    var ability=PowerCatalog.get().abilities().get(RangedUtilityRules.BREAK_FREE);
+                    if(!RangedUtilityPlanning.available(p,ability)||!HunterSkills.hasLearned(p,ability.name())){
+                        feedback(p,"Learn Sovereign Break-Free before requesting a paid control release.");return;
+                    }
+                    if(com.huntersandgates.platform.PowerOperations.observeResistedRelease(p).isEmpty()){
+                        var intensity=RangedManifestationController.observedIntensity(p).orElse(null);
+                        int retained=RangedManifestationRules.resistedControl(100,intensity);
+                        feedback(p,"Passive control resistance: "+(100-retained)+"% shorter supported control effects. No supported original control is available to release.");return;
+                    }
+                    HunterAbilityRegistry.cast(p,ability.name());return;
                 }
                 if(RangedFlightController.dismiss(p)){feedback(p,"Personal flight ended.");return;}
                 var ability=PowerCatalog.get().abilities().get(RangedFlightRules.ROOT);

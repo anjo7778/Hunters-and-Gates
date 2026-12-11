@@ -303,10 +303,21 @@ public final class FamilyKitGameTests {
                 monarchQualification=MonarchQualificationFixture.prepareJob(fixture.player,job.id());
                 var portfolio=com.huntersandgates.progression.PowerProgression.get(fixture.player).orElseThrow();
                 var progress=portfolio.families().get(family);
-                h.assertTrue(progress!=null,"The actual earned native job owns the requested technique group");
-                var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
-                if(!next.equals(portfolio))h.assertTrue(com.huntersandgates.progression.PowerProgression.updatePlayer(fixture.player,portfolio.revision(),next),
-                        "Explicit synthetic advanced research isolates mechanics after genuine native job selection; this is not an earning playthrough");
+                h.assertTrue(portfolio.families().keySet().equals(job.supportedFamilies())
+                                &&com.huntersandgates.classes.HunterAdvancements.definition(fixture.player).filter(job::equals).isPresent(),
+                        "The actual native job owns exactly its own research groups");
+                if(progress==null){
+                    // This stable Sans catalogue ID is an explicit Shadow
+                    // Exchange adapter. Its native owner cannot acquire Sans
+                    // research merely because the matrix is grouped by family.
+                    h.assertTrue(ability.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)
+                                    &&job.id().equals("shadow")&&!portfolio.owns("sans"),
+                            "Only the exact native Shadow route may cross the catalogue family boundary");
+                }else{
+                    var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+                    if(!next.equals(portfolio))h.assertTrue(com.huntersandgates.progression.PowerProgression.updatePlayer(fixture.player,portfolio.revision(),next),
+                            "Explicit synthetic advanced research isolates mechanics after genuine native job selection; this is not an earning playthrough");
+                }
             }
             if(!npc){PowerProfiles.ensureAwakening(fixture.player);h.assertTrue(!fixture.player.hasData(PowerProfiles.FAMILY),
                     "Native class/job fixtures create no independent family assignment");}
@@ -376,6 +387,14 @@ public final class FamilyKitGameTests {
         }
         boolean unavailableNativeQualification(PowerCatalog.Ability ability){
             if(!ability.family().equals("sans"))return false;
+            if(com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(ability.id()).isPresent()){
+                h.assertTrue(PowerPolicyServer.healthy(fixture.player.server)&&PowerPolicyServer.sansRangedVersion(fixture.player.server)==0,
+                        "The legacy matrix must retain its actual healthy unadopted world for new utility denials");
+                h.assertTrue(!com.huntersandgates.families.sans.ranged.RangedUtilityPlanning.available(fixture.player,ability)
+                                &&!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(fixture.player,ability),
+                        "A legacy native Job and mastery cannot enable or automatically learn an adopted-only utility");
+                return true;
+            }
             return com.huntersandgates.families.sans.SansRoadmapRules.requiresTrueAuthority(ability.id())
                     &&!com.huntersandgates.families.sans.SansQualification.trueAuthority(fixture.player)
                     ||com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(ability.id())
@@ -390,6 +409,7 @@ public final class FamilyKitGameTests {
             NativeHunterAccess.learn(player,nativeAbility.name());
             h.assertTrue(NativeHunterAccess.hasLearned(player,nativeAbility.name()),"The unavailable-stage fixture retains its native learned root");
             double mana=HunterMana.current(player);var at=player.position();float health=player.getHealth();
+            var nativeState=fixture.state().serializeNBT(player.registryAccess());int constructs=PowerCombat.activeConstructs(player);
             h.assertTrue(!PowerEvolution.canUse(player,ability),"Actual native qualification gate must deny "+ability.id());
             var commits=new ArrayList<NativeCastCommits.Receipt>();
             h.assertTrue(HunterAbilityRegistry.byName(nativeAbility.name()).isPresent(),"Unavailable root must exist in the actual native registry");
@@ -402,8 +422,11 @@ public final class FamilyKitGameTests {
             h.assertTrue(!AbilityCooldowns.isOnCooldown(player,"huntersgates",ability.id()),"Denied qualification cannot start a cooldown: "+ability.id());
             h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(player).equals(nativeRank)
                     &&NativeHunterAccess.hunterClass(player).toString().equals(nativeClass),"Denied roots preserve actual native level, rank and class");
+            h.assertTrue(nativeState.equals(fixture.state().serializeNBT(player.registryAccess()))&&PowerCombat.activeConstructs(player)==constructs,
+                    "Denied roots preserve every original native variable and owned effect: "+ability.id());
             PLAYER_NATIVE_QUALIFICATION_DENIED.put(ability.id(),
-                    ability.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)?"native discovered route unavailable in fixture"
+                    com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(ability.id()).isPresent()?"native adopted ranged utility unavailable in legacy fixture"
+                    :ability.id().equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)?"native discovered route unavailable in fixture"
                     :com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(ability.id())?"native God qualification unavailable":"native true Authority qualification unavailable");
         }
         void castPrepared(int index,PowerCatalog.Ability ability,boolean preservePrerequisites){

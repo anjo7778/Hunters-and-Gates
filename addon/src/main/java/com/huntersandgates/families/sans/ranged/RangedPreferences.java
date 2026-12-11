@@ -24,7 +24,7 @@ public record RangedPreferences(long revision,Gaster gaster,Bones bones,Gravity 
     public enum BoneSize { AUTO,STANDARD,HEAVY,COLOSSAL }
     public enum BoneColor { AUTO,WHITE,BLUE,ORANGE,MIXED }
     public enum GravityAction { WELL,CRUSH,REPULSION,GRIP }
-    public enum Utility { EYE,LEVITATION,PRESENCE,RESISTANCE }
+    public enum Utility { EYE,LEVITATION,PRESENCE,RESISTANCE,MANA_SENSE }
     public enum Authority { MANIFESTATION,DOMAIN,GATE,FINAL_VERDICT }
     public enum Spending { AUTO,CONSERVATIVE,BALANCED,AGGRESSIVE,OVERWHELMING }
 

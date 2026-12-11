@@ -24,7 +24,57 @@ merely because it contains the earlier source.
 
 ## Current source and remaining gates
 
-The latest original uploaded CI source reviewed here is
+### Continued implementation and original native observations
+
+The continued source adds the shared earned endgame for Destruction, Frost,
+Evolution, Plague, Iron Body, Creation and Void. Their native jobs, resources,
+research and claims retain their existing owners. The new route observes an
+actual solo S-rank expedition, reserves one matching physical Fragment after
+the original boss defeat and saved return, consumes that same Fragment for
+attunement, and records exact-parent Partial, Complete and Divine trials.
+Shadow and Judgment retain their own progression. This implementation still
+requires its seven positive native journeys; source integration does not
+certify their completion.
+
+Earned Divine compatibility is scoped to actual original native attacks and
+paid Monarch sources against the donor's protected God body. It neither grants
+Shadow identity nor supplies a maximum-health damage floor. The planned native
+continuations must prove real ward-preserving damage, paid-source custody and
+replay refusal; that narrower combat proof cannot be reported as a God victory.
+
+The continuation also repairs boss tracking admission after native insertion,
+the returned Partial check during dimension travel, manual Reflex's separate
+Intermediate qualification, retained NPC mastery-cap admission, and several
+native fixtures that observed the wrong class, item or preparation state.
+These changes require combined current-source regression results.
+
+The latest completed first Job replay at
+`5aca41476f043088dff287cf8260a598c70c78fa` **failed**. The actual seed process
+passed; the adopted Survival actor died before Igris and the six ranged
+chambers. It retained 7,650 MP after 101 native basic inputs, one paid class
+projectile and ten paid domains. Its 106 observed paid useful outcomes caused
+766.418 damage; 30 original enemies remained in the final observation. No
+reopened stage ran. Prior seed resources remain an explicit controlled start,
+not earned ordinary-play evidence.
+
+The two separate five-case utility diagnostics each finished **4 passed,
+1 failed, zero skipped**. At `695998b0`, awakened Eye passed its five real paid
+samples and native Gaster hit, while break-free exposed an incorrectly zeroed
+native mana capacity in its opponent fixture. At `3becb85d`, the corrected
+break-free case passed both actual 200-MP releases and the stale-control
+protection; Eye instead failed its first scene-dependent visible-hostile
+sample. Bounded observations were added for the next Eye replay. These runs
+cannot be combined into a passing suite or a 32-case Last Judgment acceptance.
+The [original continuation record](verification/alpha2-continuation-original-20261211.json)
+retains actual source identities, cases, process results and evidence hashes.
+
+The original 32-case Last Judgment run at `aed34723` was interrupted before its
+final XML/result. Its partial observations include successful original paid
+Partial/return and home/relogin cases, but are not a completed inventory.
+Current full Last Judgment, first Job, shared Monarch journeys, native class
+regressions, rendered controls and ordinary Survival acceptance remain open.
+
+The earlier original uploaded CI source
 `5200da5fe8c46d05ffef12bbc21da7585e6a705e`, tree
 `7296be45e43e92269932ff0f42250df84a28a44d` (identical to local
 `e2ae4b21d87885bcde431e04f2c34b7b33ed60f4`). It passes all 39 controlled
@@ -34,15 +84,71 @@ advanced, gravity, lifecycle and post-Job learning journeys. Its Last Judge,
 first Job and melee jobs fail. Original failures are preserved in
 [the source-bound evidence record](verification/alpha2-ci-5200-original.json).
 
-The later local checkpoint `03667ce67b652adc37cda3745104b90b8bc8e18a`
+The uploaded continuation `c4f34a8416551eb38521ca7337ff51aec7b8bddc`, tree
+`17ea5477f9a2ee0fe2bcbeb6b2a4905e5bc0fc22`, is identical to local
+`59423874ddc961aa582625fe3ffef15dfab303de`. Its foundation, all 22 configured
+Monarch acquisition cases, all 39 controlled progression/Authority cases, all
+46 original Sans components and the melee, beginner, advanced, gravity,
+lifecycle and post-Job learning journeys pass. The actual first Job and Last
+Judgment jobs fail. The original Last Judgment inventory is **20/25 passed,
+five failed, zero skipped, native process exit 1**. All three dedicated Flight
+cases pass. Its evasion, Partial and Complete holders fail before real combat
+at the original combined observation/permit gate; two home cases time out.
+Original artifact, XML and console hashes are retained in the
+[source-bound c4f record](verification/alpha2-ci-c4f-original.json).
+It adds genuine Complete-achievement ownership, Karma/Final Verdict, bounded
+home custody, Manifestation action benefits, paid personal Flight, presence
+preferences and original visible mana-sense input. It declares 25 native cases,
+including three dedicated Flight cases; those three did not run in the earlier
+22-case source below.
+
+The earlier local checkpoint `03667ce67b652adc37cda3745104b90b8bc8e18a`
 compiles production, client and configured GameTest sources and passes 1,810 JVM
-cases with no failures/errors/skips. Its actual 22-case Last Judgment profile is
-running separately; compilation is not an encounter result. It adds genuine
-Complete-achievement ownership, Karma/Final Verdict, bounded home custody,
-Manifestation action benefits and native paid personal flight. The subsequent
-candidate adds three separate flight mechanisms (25 cases total), presence
-privacy/preferences and the original visible mana-sense input. Those additions
-require their own native source qualification.
+cases with no failures/errors/skips. Its original native run finished **19/22
+passed, three failed, zero skipped, process exit 1**. The original source-bound
+[record and hashes](verification/alpha2-native-03667ce6-original.json) are retained.
+Both actual boss damage/evasion cases, all four Low Manifestation benefits,
+both Karma controls and the unloaded-home/relogin return case pass. The Complete
+holder genuinely defeats Last Judge and returns with Partial, but then its
+prerequisite Domain probe is below the original world boundary and is legally
+refused. Complete achievements and Final Verdict have therefore not been
+exercised by that run. The separate paid-victory case fails during initial
+observation admission before combat; the other home case times out before its
+own setup/admission. None of these failures is recast as a passed encounter.
+
+The local checkpoint `2fceccdd8d23e29371c01d96baec7160a30eb6d9`, tree
+`02dbf1ba5ef5830379f51509218a587443172794`, compiles production, client and
+configured GameTest sources and passes **1,846 JVM tests, zero
+failures/errors/skips**. Its original native run finished **21/25 passed,
+four failed, zero skipped, native process exit 1**; the
+[source-bound original record](verification/alpha2-native-2fceccdd-original.json)
+retains every case and hash. It adds the actual Beyond the Sovereign and Divine
+coordinators, fixed original opponents, immutable exact-parent history, useful
+paid technique/evasion/fatal evidence and durable native return receipts. Only
+those returned descendants project Transcendent/Divine capacity and display
+titles over the unchanged native Soul Warden identity. Those coordinators have
+not yet completed an actual native campaign. Three dedicated later-trial cases
+and four paid-utility cases now extend the required inventory to 32, retaining
+all 25 original case identities and the independent 46-case Sans inventory.
+Two disposable
+probe corrections/diagnostics preserve the original admission and assertions;
+no native enemy, resource, deadline or custody predicate is relaxed.
+
+At 2fce, the same Complete holder genuinely defeats Last Judge, returns with
+Partial and passes the paid Medium/Domain/Gate checks, then the original C-Rank
+dungeon refuses entry because its historical registration is E and it has no
+credits. The prepared component start explicitly obtains its historical C
+license through the pinned native owner before any Last Judge admission;
+ordinary solo/permit admission and exact no-debit checks remain. The separate
+Partial holder performs real paid combat but exceeds its unchanged 6,000-tick
+test deadline. The evasion holder's original subscription opens, then its
+post-join BossPermit gate refuses; current diagnostics preserve that guard.
+The home/relogin case passes with two existing saved chunks loaded, zero new
+generation and no retained home tickets. The other home case completes its
+original return and releases its tickets, then waits on ordinary unload. Its
+prepared test-client correction supplies the missing normal movement packet
+after its existing teleport acknowledgement so native player tracking follows
+the actual body; the original unload assertion and deadline remain unchanged.
 
 Complete uses the original returned Partial parent, three distinct useful paid
 techniques in an actual native dungeon, an original paid fatal boss outcome,
@@ -52,7 +158,8 @@ charges 12 native ticks and retains its native 2,400-tick cooldown. These are
 implemented candidates; the full positive Complete→Verdict native sequence is
 not yet accepted. Native flight uses the original movement attribute/inputs,
 prepaid speed and one real upkeep debit per 20 ticks; its speed/height bounds are
-provisional and dedicated movement/cleanup checks remain pending.
+provisional. The c4f original dedicated movement/upkeep/cleanup cases pass;
+rendered controls and ordinary campaign balance remain unqualified.
 
 Last Judge at 5200 is 7/12 passed and 5 failed, zero skipped, native process exit 1.
 The current configured-world dimension/profile assertion passes. The positive
@@ -72,15 +179,74 @@ production bug fix. In the melee journey both original paid dodges and disabled
 defense controls pass; reopen fails a later ordinary Bone/mastery-hit proof.
 That input now selects the unlocked WHITE/BARRAGE settings and records the
 actual primitive, preserving damage, movement, payment and mastery assertions.
-All 210 existing Python journey controls remain, with 28 new controls passing.
+All 210 existing Python journey controls remain, with 28 new controls passing
+in c4f's source. Its actual melee journey now passes.
 
-Beyond the Sovereign, earned divine qualification/opponent, paid awakened Eye
-and break-free, wider nine-Monarch balance and full rendered/ordinary Survival
-acceptance are still implementation or qualification work. The current
+The c4f first Job still dies at native tick 2,707. Its retained doorway-mining
+input continues while an exact original hostile is visible 1.023 blocks away
+at tick 2,688, suppressing combat until death. The prepared input correction
+sends the normal `ABORT_DESTROY_BLOCK` packet and releases only that stale
+mining/path state. The abort requires unchanged block, position, health and
+mana. It changes no native cost, resource, enemy, deadline or quest assertion.
+The three journey files pass 258 Python evidence controls, including all 238
+previous cases and 20 added controls; a completed first Job remains unproven.
+
+The c4f broader rendered client reaches the public NPC presentation fixture
+but times out. The original screenshot contains four actual rendered hunters
+and their new public `Trained Fighter` labels. Its fixture still expects the
+older exact label suffix and pre-adoption growth record. The correction must
+wait for actual native policy adoption and verify the exact current public
+label, skin and full saved growth; it cannot seed adoption or relax equality.
+
+Beyond the Sovereign and earned Divine now have an unqualified implementation
+candidate. Paid awakened Eye and break-free have a prepared implementation and
+need compilation and native payment/control qualification. Wider nine-Monarch
+balance and full rendered/ordinary Survival acceptance remain qualification
+work. The current
 presence preference changes only the existing visible mana signal; it neither
 hides physical attacks nor erases an actual witness or native identity record.
 No merge, public release, installation activation or user-save conversion is
 performed by these development checkpoints.
+
+## Current utility build and shared endgame gaps
+
+The subsequent local source `65d7b2427ed408f80495ec2ccc985f2ad658792e`
+compiles production, client and all configured GameTest holders and passes
+**1,857 JVM tests, zero failures/errors/skips**. This includes the two new paid
+utilities and original 32-case inventory; the focused native startup diagnostic
+is not a full-inventory acceptance run. The first combined Python run preserved
+three failures: an incomplete design inventory and two legacy-gallery
+classification expectations. The correction retains all original 160 native
+player admissions, 156 paid rendered cases and 176 retired denials, and adds two
+mandatory real legacy-mode denials for the adopted-only utilities. Its 181
+focused parser/content controls pass. Its Java collectors require a new
+current-source build and native/rendered run.
+
+A separate breadth audit found the implementation gap described below. Seven
+non-Shadow, non-Judgment player Monarchs have core kits and outcome-based
+specializations, but that audited source had no playable attunement or
+later-trial writer. Its distinct earned God qualification was also absent.
+Native Shadow retains its original progression; Judgment uses the separate
+returned history implemented here. The donor God combat boundary remains
+Shadow-specific and cannot be widened by granting Shadow identity, heart flags,
+invulnerability or a percentage-of-maximum-health damage floor. A scoped
+compatibility owner and shared native trial implementation are now integrated
+as described above; they are not qualified by those older test results.
+
+The existing exceptional matching-fragment roll alone is not a practical
+pre-God progression route. The selected implementation direction is one matching
+first fragment from a genuine native S-rank expedition with useful paid kit
+outcomes, original boss death, completed instance and durable return. This must
+remain once-per-original-holder and replay-safe; the existing additional-loot
+roll and physical custody/trade rules remain separate. This is an implementation
+decision under the Alpha 2 task, not a claimed earlier user-specified reward rule.
+The new path now has the implementation above; native acceptance remains open.
+
+New NPC Monarch acquisition remains explicitly closed in Alpha 2, and the new
+wheel still adapts only Judgment. Existing native skills, Sovereigns and original
+NPC careers remain present. Broader army development, shared controls, the
+remaining player campaigns, equal-development balance and ordinary Survival
+acceptance must not be described as complete by the selector or JVM passes.
 
 ## Authoritative design and selected source
 
@@ -113,8 +279,8 @@ including requirements that are not implemented yet.
 | Ranged core | Paid Gaster and Bone controllers, four gravity actions, Shortcut/evasion, shared capacity/work/resource planning, preferences and input transport. All 46 declared native components pass; advanced combat, gravity and lifecycle journeys also pass on the second uploaded source. Corrected beginner combat passes at `aacffa31`; learning and actual melee pass at `bcf48ec7`. Historical roots and current class admission are retained. | Combined latest-source qualification, rendered controls and ordinary play. |
 | Job Change | Private, body/arena/journal-scoped five-root loan adapts the ranged trial to current native classes. Original skill/slot custody is retained; original selection and one-use claim remain authoritative. | Prove the original Igris prerequisites, all six actual chambers, legitimate final claim and return/restart custody. The strict native-job journey is restored to CI; implementation is not a passed journey. |
 | Authority Fragments | Native exceptional-boss discovery is Alpha 2-only; original finder, physical item, player/NPC Commerce custody, save/readback, replay recovery and privacy-aware public disclosure are integrated. All eight controlled custody/profile cases pass. | Natural discovery and an earned trial owner. The controlled custody cases explicitly use synthetic starting provenance. |
-| Authority/God progression | The actual Last Judge coordinator, fixed vulnerable boss, finite paid attack reserve, private original-body evidence and durable player/world return journal are implemented. Only a qualifying paid fatal hit and completed original return can expose Partial Authority. | Native encounter and home-return qualification; real Complete portfolio/clear/receipt qualification. Beyond the Sovereign and divine qualification/opponent remain implementation work. |
-| Manifestation/domain/ultimates | Paid adaptive Low/Medium/Full rules, non-stacking damage/capacity/gravity/control resistance, anchored radius16 Partial Domain, radius32 finite Gate invoking the original paid Gaster/Bone roots. Real returned Partial permits Medium/Domain/Gate; Full remains inaccessible without real Complete qualification. Due upkeep runs before dependent world entities. No additional regeneration is added. | The expanded actual-Alpha2 encounter inventory must pass, including original paid territory/child damage, Complete→Verdict, Karma, Manifestation action benefits and return custody. Later trial integration, paid awakened Eye/break-free and rendered/balance evidence remain unfinished. |
+| Authority/God progression | The actual Last Judge coordinator, fixed vulnerable boss, finite paid attack reserve, private original-body evidence and durable player/world return journal are implemented. Only a qualifying paid fatal hit and completed original return can expose Partial Authority. | Native encounter and home-return qualification; real Complete portfolio/clear/receipt qualification. Beyond the Sovereign and Divine have compiled original-owner coordinators and still require actual campaign qualification. |
+| Manifestation/domain/ultimates | Paid adaptive Low/Medium/Full rules, non-stacking damage/capacity/gravity/control resistance, anchored radius16 Partial Domain, radius32 finite Gate invoking the original paid Gaster/Bone roots. Real returned Partial permits Medium/Domain/Gate; Full remains inaccessible without real Complete qualification. Due upkeep runs before dependent world entities. No additional regeneration is added. | The expanded actual-Alpha2 encounter inventory must pass, including original paid territory/child damage, Complete→Verdict, Karma, Manifestation action benefits and return custody. Later trials, the prepared paid awakened Eye/break-free and rendered/balance evidence remain unqualified. |
 | Nine Monarchs | The development candidate now admits all nine through their original guarded native selection/claim owners. Seven original selectors plus existing-owner and Shadow controls pass in the isolated22-case candidate at85f0be72. Judgment retains its earned returned Job-certificate gate. Existing historical owners are preserved. | Combined latest-source qualification, strict Judgment campaign acceptance, Authority/endgame integration and equal-development comparisons. New NPC ascension remains closed. The controlled selection starts are not naturally earned campaigns. |
 
 ## Evidence boundaries

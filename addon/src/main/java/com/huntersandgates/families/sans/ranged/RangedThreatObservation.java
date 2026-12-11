@@ -41,6 +41,12 @@ public final class RangedThreatObservation {
             this.runtime=runtime;this.translation=translation;velocity=owner.getDeltaMovement();
         }
         public List<RangedThreatTrajectory> trajectories(){return threats;}
+        /** Exact opaque trial primitives retained by this original perceived
+         * snapshot. Only the actual paid movement owner consumes these; the
+         * public geometry/UUID readouts remain non-authoritative. */
+        List<RangedLastJudgeBoss.Threat> originalTrialThreats(){return original.stream()
+                .filter(OriginalTrialBoss.class::isInstance).map(OriginalTrialBoss.class::cast)
+                .map(OriginalTrialBoss::threat).toList();}
         public List<UUID> stationaryThreatSources(){return threats.stream().filter(t->t.threatensStationary(body)).map(RangedThreatTrajectory::originalSource).distinct().toList();}
         public Vec3 observedTranslation(){return translation;}
         public Vec3 nativeVelocity(){return velocity;}

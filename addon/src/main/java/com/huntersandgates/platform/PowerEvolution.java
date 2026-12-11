@@ -12,6 +12,7 @@ public final class PowerEvolution {
     public static boolean playerOnly(PowerCatalog.Ability ability){
         return ability!=null&&(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id())
                 ||com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id())
+                ||com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(ability.id()).isPresent()
                 ||ability.family().equals("sans")&&com.huntersandgates.families.sans.SansTechniqueRules.playerOnly(ability.id()));
     }
     public static int minimumLevel(PowerCatalog.Ability ability){
@@ -24,6 +25,10 @@ public final class PowerEvolution {
     }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
         if(ability==null)return false;
+        // These are new adopted-only roots, never a legacy mastery/name or
+        // trial-loan fallback. Original71 compatibility remains unchanged.
+        if(com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(ability.id()).isPresent())
+            return actor instanceof ServerPlayer player&&com.huntersandgates.families.sans.ranged.RangedUtilityPlanning.available(player,ability);
         if(actor instanceof ServerPlayer player&&(com.huntersandgates.families.sans.JudgmentHall.trialSkills(player).contains(ability.id())
                 ||com.huntersandgates.families.sans.ranged.RangedJobTrial.trialSkills(player).contains(ability.id())))return true;
         if(com.huntersandgates.classes.HunterClassAccess.role(actor).filter(r->r.permits(ability.id())).isPresent())return true;

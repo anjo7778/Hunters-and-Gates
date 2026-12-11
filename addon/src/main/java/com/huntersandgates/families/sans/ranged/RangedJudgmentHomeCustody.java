@@ -1,6 +1,7 @@
 package com.huntersandgates.families.sans.ranged;
 
 import com.huntersandgates.policy.LastJudgmentInheritance;
+import com.huntersandgates.policy.JudgmentAscension;
 import com.huntersandgates.policy.PowerPolicyServer;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -127,6 +128,18 @@ final class RangedJudgmentHomeCustody {
                 ||!original.owner().equals(owner.getUUID())||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner
                 ||!PowerPolicyServer.authorityHealthy(owner.server)
                 ||PowerPolicyServer.authorityLedger(owner.server).lastJudgments().get(original.attempt())!=original)return Optional.empty();
+        var homes=homeChunks(new Vec3(original.homeX(),original.homeY(),original.homeZ()));
+        var required=requirements(homes);if(required.isEmpty())return Optional.empty();
+        return Optional.of(new Lease(owner.server.overworld(),original.attempt(),homes,required));
+    }
+
+    /** The exact pending ascension owner is a separate authenticated input;
+     * a caller cannot turn an arbitrary remembered coordinate into a load. */
+    static Optional<Lease> recover(ServerPlayer owner,JudgmentAscension original) {
+        if(owner==null||original==null||!owner.server.isSameThread()||!original.returnPending()
+                ||!original.owner().equals(owner.getUUID())||owner.server.getPlayerList().getPlayer(owner.getUUID())!=owner
+                ||!PowerPolicyServer.authorityHealthy(owner.server)
+                ||PowerPolicyServer.authorityLedger(owner.server).judgmentAscensions().get(original.attempt())!=original)return Optional.empty();
         var homes=homeChunks(new Vec3(original.homeX(),original.homeY(),original.homeZ()));
         var required=requirements(homes);if(required.isEmpty())return Optional.empty();
         return Optional.of(new Lease(owner.server.overworld(),original.attempt(),homes,required));

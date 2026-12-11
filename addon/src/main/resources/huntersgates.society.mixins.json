@@ -77,6 +77,7 @@
     "TournamentSocietyEventsMixin",
     "TournamentRelationMixin",
     "TournamentNpcSkillsMixin",
+    "TournamentNpcMovementMixin",
     "MonsterGateIncidentAccessor",
     "MonsterGateBreakMixin"
   ],

@@ -12,9 +12,16 @@ public final class RangedEarnedDevelopment {
     public static RangedDevelopmentLimits current(ServerPlayer player) {
         var baseline=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(player,"sans"));
         var authority=RangedLastJudgmentQualification.earnedStage(player).orElse(null);
-        if(authority==AuthorityLedger.Stage.COMPLETE)return RangedDevelopmentLimits.COMPLETE_AUTHORITY;
+        if(authority==AuthorityLedger.Stage.COMPLETE)return RangedAscensionQualification.earned(player)
+                .orElse(RangedDevelopmentLimits.COMPLETE_AUTHORITY);
         if(authority==AuthorityLedger.Stage.PARTIAL)return RangedDevelopmentLimits.PARTIAL_AUTHORITY;
         return baseline;
+    }
+    /** Presentation only. The stable native Soul Warden identity, claim and
+     * learned history remain with their original owners. */
+    public static java.util.Optional<String> title(ServerPlayer player){
+        return RangedJobTrial.completedNativeJob(player)
+                ? java.util.Optional.of(current(player).title()) : java.util.Optional.empty();
     }
     /** The existing paid manifestation is one non-stacking capacity source.
      * Every new attack still reserves these points and pays its own work. */

@@ -8,6 +8,7 @@ import java.util.*;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -37,7 +38,8 @@ public final class NativeLastJudgmentHomeGameTests {
         final ServerLevel world;final UUID setup=UUID.randomUUID();final ChunkPos center;
         final Vec3 home;final BlockPos floor;final Consumer<ChunkEvent.Load> loads=this::loaded;
         List<ChunkPos> homeChunks=List.of();TestHunters reopened;UUID attempt;
-        int phase,ticks,blockedAt,originalLoads,newLoads;boolean setupHeld,closed,originalRemoved,tracking;
+        int phase,ticks,blockedAt,originalLoads,newLoads;boolean setupHeld,closed,originalRemoved,tracking,departurePositionSent;
+        Boolean lastSetupActorReady;
         Home(GameTestHelper h,boolean recovery) {
             this.h=h;this.recovery=recovery;f=NativeLastJudgmentFixtures.open(h);world=f.player.server.overworld();
             var initial=new ChunkPos(BlockPos.containing(f.home));center=new ChunkPos(initial.x+80,initial.z);
@@ -91,7 +93,8 @@ public final class NativeLastJudgmentHomeGameTests {
             if(!originalRemoved||reopened!=null)h.assertTrue(actor().isAlive(),"Native return custody cannot waive actual actor death");
             switch(phase) {
                 case 0 -> {
-                    if(!loadedSetup()||!f.ready())return;
+                    if(!loadedSetup())return;
+                    lastSetupActorReady=f.ready();if(!lastSetupActorReady)return;
                     prepareHome();f.player.teleportTo(world,home.x,home.y,home.z,0,0);phase=1;
                 }
                 case 1 -> {
@@ -159,6 +162,22 @@ public final class NativeLastJudgmentHomeGameTests {
                     p.teleportTo(world,f.home.x,f.home.y,f.home.z,0,0);phase=7;
                 }
                 case 7 -> {
+                    if(!departurePositionSent){
+                        var p=actor();
+                        // The original same-world teleport and its native
+                        // acknowledgement do not update vanilla chunk-player
+                        // tracking. A real idle client next sends its current
+                        // position; only that original handler moves tracking.
+                        var before=p.getLastSectionPos();var position=p.position();
+                        p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(position.x,position.y,position.z,
+                                p.getYRot(),p.getXRot(),p.onGround()));
+                        h.assertTrue(p.position().equals(position)&&p.getLastSectionPos().chunk().equals(p.chunkPosition()),
+                                "An ordinary current-position packet updates original native tracking after the acknowledged test departure");
+                        departurePositionSent=true;
+                        System.out.println("HG_LAST_JUDGMENT_HOME_DEPARTURE "+new com.google.gson.Gson().toJson(Map.of(
+                                "owner",p.getStringUUID(),"before_section",before.toString(),"after_section",p.getLastSectionPos().toString(),
+                                "actual_position",position.toString(),"home_tickets",homeTickets())));
+                    }
                     if(!homesUnloaded())return;
                     h.assertTrue(homeTickets()==0,"A completed original return cannot retain a hidden native home lease");finish();
                 }
@@ -183,6 +202,27 @@ public final class NativeLastJudgmentHomeGameTests {
             }catch(ReflectiveOperationException unavailable){throw new IllegalStateException("Read-only native ticket observation required",unavailable);}
         }
         void releaseSetup() {if(setupHeld){world.getChunkSource().removeRegionTicket(SETUP,center,2,setup,true);setupHeld=false;}}
+        void setupTrace() {
+            var missing=new ArrayList<String>();
+            for(int x=center.x-2;x<=center.x+2;x++)for(int z=center.z-2;z<=center.z+2;z++)
+                if(world.getChunkSource().getChunkNow(x,z)==null)missing.add(x+","+z);
+            int nativeSetupTickets=0;
+            try {
+                var field=DistanceManager.class.getDeclaredField("tickets");field.setAccessible(true);
+                var key=Ticket.class.getDeclaredField("key");key.setAccessible(true);
+                var values=(Map<?,?>)field.get(world.getChunkSource().chunkMap.getDistanceManager());
+                if(values.get(center.toLong()) instanceof Iterable<?> tickets)for(var item:tickets)
+                    if(item instanceof Ticket<?> ticket&&ticket.getType()==SETUP&&setup.equals(key.get(ticket)))nativeSetupTickets++;
+            }catch(ReflectiveOperationException unavailable){nativeSetupTickets=-1;}
+            var out=new LinkedHashMap<String,Object>();out.put("scope","Read-only disposable home setup diagnostics; no admission or return proof.");
+            out.put("phase",phase);out.put("ticks",ticks);out.put("recovery",recovery);out.put("setup_held",setupHeld);
+            out.put("native_setup_tickets",nativeSetupTickets);out.put("setup_center",center.toLong());out.put("missing_full_chunks",missing);
+            out.put("last_setup_actor_ready",lastSetupActorReady);out.put("actor_custody",RangedPlayerSessions.pendingReason(actor()));
+            out.put("departure_position_sent",departurePositionSent);out.put("native_player_section",actor().getLastSectionPos().toString());
+            out.put("actor_dimension",actor().level().dimension().location().toString());out.put("actor_position",actor().position().toString());
+            out.put("attempt",attempt==null?null:attempt.toString());
+            System.out.println("HG_LAST_JUDGMENT_HOME_SETUP "+new com.google.gson.Gson().toJson(out));
+        }
         void finish() {
             System.out.println("HG_LAST_JUDGMENT_HOME_RESULT "+new com.google.gson.Gson().toJson(Map.of(
                     "scope","Prepared historical Job holder; original native home retention/unload/return only, no earned campaign or victory.",
@@ -193,6 +233,7 @@ public final class NativeLastJudgmentHomeGameTests {
         }
         @Override public void close() {
             if(closed)return;closed=true;
+            try {setupTrace();}catch(RuntimeException diagnostic){System.out.println("HG_LAST_JUDGMENT_HOME_SETUP_DIAGNOSTIC_ERROR "+diagnostic);}
             try {NeoForge.EVENT_BUS.unregister(loads);releaseSetup();}
             finally {try{if(reopened!=null)reopened.close();}finally{f.close();}}
         }

@@ -46,31 +46,48 @@ public final class RangedLastJudgmentTrial {
     private static final System.Logger LOG = System.getLogger(RangedLastJudgmentTrial.class.getName());
     private RangedLastJudgmentTrial() {}
 
-    private enum Step { RESERVE, BUILD, CUSTODY, COMBAT, RETURN }
+    private enum Step { RESERVE, BUILD, CUSTODY, JOIN, COMBAT, RETURN }
     public enum Change { RESERVE, ARM, DEFEAT, FAIL, RETURN }
 
     /** Opaque body capability. Cleanup may use a previously issued instance;
      * initialization and every action must separately require current/mayAct. */
-    public static final class BossPermit {
+    public static final class BossPermit implements RangedJudgmentOpponentPermit {
         private final Session original;
         private final Mob body;
+        private String refusal = "none";
         private BossPermit(Session original, Mob body) { this.original = original; this.body = body; }
         public Mob boss() { return body; }
         public ServerPlayer challenger() { return original.owner; }
         public UUID attempt() { return original.attempt; }
         public int baseline() { return LastJudgmentInheritance.BASELINE_VERSION; }
         public boolean current() {
-            return original.live() && original.boss == body && original.permit == this && physical(original.owner)
-                    && original.owner.serverLevel() == original.level && body.level() == original.level
-                    && body.getUUID().equals(original.bossId) && body.isAlive() && !body.isRemoved()
-                    && !body.noPhysics && !body.isInvulnerable() && !body.isNoAi()
-                    && RangedJobTrial.completedNativeJob(original.owner)
-                    && (original.step == Step.CUSTODY || original.step == Step.COMBAT)
-                    && (!original.bossAdded || original.level.getEntity(body.getUUID()) == body);
+            // Retain the original short-circuit order. This diagnostic cannot
+            // grant ownership, retry initialization, or revive a retired body.
+            refusal = !original.live() ? "original arena lease"
+                    : original.boss != body ? "original body identity"
+                    : original.permit != this ? "original permit identity"
+                    : !physical(original.owner) ? "original physical player"
+                    : original.owner.serverLevel() != original.level ? "original player world"
+                    : body.level() != original.level ? "original body world"
+                    : !body.getUUID().equals(original.bossId) ? "original body UUID"
+                    : !body.isAlive() ? "living original body"
+                    : body.isRemoved() ? "removed original body"
+                    : body.noPhysics ? "ordinary body physics"
+                    : body.isInvulnerable() ? "ordinary body vulnerability"
+                    : body.isNoAi() ? "ordinary body AI"
+                    : !RangedJobTrial.completedNativeJob(original.owner) ? "original completed Job"
+                    : original.step != Step.CUSTODY && original.step != Step.JOIN && original.step != Step.COMBAT ? "original encounter phase"
+                    : original.bossAdded && original.level.getEntity(body.getUUID()) != body ? "original tracked native body"
+                    : "none";
+            return refusal.equals("none");
         }
         public boolean mayAct() {
-            return current() && original.step == Step.COMBAT && original.bossAdded && original.combatCurrent()
-                    && RangedJobTrial.inside(body.position());
+            if (!current()) return false;
+            refusal = original.step != Step.COMBAT ? "original combat phase"
+                    : !original.bossAdded ? "original native join"
+                    : !original.combatCurrent() ? "original actor combat custody"
+                    : !RangedJobTrial.inside(body.position()) ? "original arena boundary" : "none";
+            return refusal.equals("none");
         }
     }
 
@@ -351,11 +368,13 @@ public final class RangedLastJudgmentTrial {
                             : level.containsAnyLiquid(boss.getBoundingBox()) ? "original spawn liquid"
                             : !level.addFreshEntity(boss) ? "original native entity join" : null;
                     if (denied != null) { returning("Original Last Judge native initialization refused: " + denied + "."); return; }
-                    bossAdded = true; step = Step.COMBAT; started = now;
-                    outcomes = FamilyDamageObservations.open(owner, this::combatCurrent, target -> target == boss, this::paid).orElse(null);
-                    if (outcomes == null || !permit.mayAct()) { returning("Original paid encounter observation is unavailable."); return; }
-                    tell(owner, "The Last Judgment begins. Defeat the original Judge through ordinary paid combat; no resources are reset.");
+                    // A successful native insertion can precede the chunk's
+                    // tracked-entity lookup. Keep the one initialized body and
+                    // its original custody deadline while that real join
+                    // settles; never repeat initialization or addFreshEntity.
+                    bossAdded = true; step = Step.JOIN; finishJoin(now);
                 }
+                case JOIN -> finishJoin(now);
                 case COMBAT -> {
                     if (!combatCurrent()) { returning("Original solo actor or combat custody changed."); return; }
                     if (death != null && death.event.isCanceled()) death = null;
@@ -375,6 +394,29 @@ public final class RangedLastJudgmentTrial {
                 }
                 case RETURN -> finishReturn();
             }
+        }
+        void finishJoin(int now) {
+            if (!solo() || !RangedJobTrial.inside(owner.position()) || !PowerCombat.isCurrentSession(owner, actorSession)) {
+                returning("Original actor custody changed while its Judge joined."); return;
+            }
+            if (!bossAdded || boss == null || boss.isRemoved() || !boss.isAlive()
+                    || boss.level() != level || !RangedJobTrial.inside(boss.position())) {
+                returning("The original Judge did not retain its native join custody."); return;
+            }
+            var tracked = level.getEntity(bossId);
+            if (tracked != null && tracked != boss) { returning("The original Judge body was replaced during native join."); return; }
+            if (tracked == null) { reason = "Waiting for the original Judge's native entity tracking."; return; }
+            if (!ready()) { reason = "Waiting for original actor custody after the Judge's native join."; return; }
+            if (!permit.current()) { returning("Original Judge custody changed after native tracking: " + permit.refusal + "."); return; }
+            step = Step.COMBAT; started = now; reason = "";
+            outcomes = FamilyDamageObservations.open(owner, this::combatCurrent, target -> target == boss, this::paid).orElse(null);
+            if (outcomes == null) { returning("Original paid encounter observation is unavailable."); return; }
+            if (!permit.mayAct()) {
+                LOG.log(System.Logger.Level.WARNING,"Original Judge action custody refused for " + owner.getUUID()
+                        + " at native tick " + now + ": " + permit.refusal);
+                returning("Original Judge action custody changed after its native join."); return;
+            }
+            tell(owner, "The Last Judgment begins. Defeat the original Judge through ordinary paid combat; no resources are reset.");
         }
         void returning(String message) {
             if (!live()) return;

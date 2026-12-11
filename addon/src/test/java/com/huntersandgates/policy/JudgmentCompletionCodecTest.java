@@ -55,6 +55,8 @@ final class JudgmentCompletionCodecTest {
         var t = journal(AuthorityLedgerFixtures.complete(), encounter(LastJudgmentInheritance.State.RETURNED, 0));
         t.putInt("schema", 3); var rows = new ListTag(); if (record != null) rows.add(record); t.put("judgment_completions", rows); return t;
     }
+    /** Shared codec specimen only; no private native publication capability. */
+    static CompoundTag completeJournalSpecimen() { return history(specimen(3, true, true)); }
     private static CompoundTag achievement(CompoundTag record, int index) { return record.getList("achievements", Tag.TAG_COMPOUND).getCompound(index); }
     private static CompoundTag hit(CompoundTag record, int row, int index) { return achievement(record, row).getList("hits", Tag.TAG_COMPOUND).getCompound(index); }
     private static void rejected(CompoundTag history) {
@@ -208,7 +210,7 @@ final class JudgmentCompletionCodecTest {
         var over = history(null); var rows = over.getList("judgment_completions", Tag.TAG_COMPOUND);
         for (int i = 0; i <= AuthorityLedger.MAX_JUDGMENT_COMPLETIONS; i++) rows.add(new CompoundTag()); rejected(over);
         var old = history(specimen(1, false, false)); old.putInt("schema", 2); rejected(old);
-        var future = history(null); future.putInt("schema", 4); rejected(future);
+        var future = history(null); future.putInt("schema", 5); rejected(future);
         var missing = history(null); missing.remove("judgment_completions"); rejected(missing);
         var duplicate = history(specimen(1, false, false)); duplicate.getList("judgment_completions", Tag.TAG_COMPOUND).add(specimen(1, false, false)); rejected(duplicate);
     }

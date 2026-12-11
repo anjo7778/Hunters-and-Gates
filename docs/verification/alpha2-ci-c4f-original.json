@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "source_commit": "c4f34a8416551eb38521ca7337ff51aec7b8bddc",
+  "source_tree": "17ea5477f9a2ee0fe2bcbeb6b2a4905e5bc0fc22",
+  "equivalent_local_commit": "59423874ddc961aa582625fe3ffef15dfab303de",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "scope": "Original completed CI observations; not Alpha 2 release acceptance",
+  "last_judgment": {
+    "run_id": 48861888270,
+    "job_id": 150254719062,
+    "artifact_id": 16563708604,
+    "artifact_sha256": "736da52224196c0cb4ea658fe5efd7caaf08ec621c0f9c3460d6e7e703932744",
+    "result_sha256": "3686031955b3b5e894e09dec00d7d4d8b64e41fd0ff6aa2117b0a30838a82290",
+    "console_sha256": "d7cdf9120021d1239982158703ca1de1cdde0dd650071a151e419ec117e07d37",
+    "xml_sha256": "2e966a37cde3684ebfc2744539525057fc6b2dbaefebc7b969da265c424aa915",
+    "native_process_exit": 1,
+    "tests": 25,
+    "passed": 20,
+    "failed": 5,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "originalpendingreturnreopenssavedunloadedhomeafternativerelogin",
+        "status": "failed",
+        "seconds": 39.987,
+        "original_message": "(11480354, -60, 13856938) Didn't succeed or fail within 16000 ticks"
+      },
+      {
+        "name": "originallowmanifestationpaysdiscountednativedodge",
+        "status": "passed",
+        "seconds": 0.843
+      },
+      {
+        "name": "realreserverefusalendsthesourcebeforedependentworkwithoutrefund",
+        "status": "passed",
+        "seconds": 1.118
+      },
+      {
+        "name": "copiedchoiceandunfundedbodycannotgrantauthorityeffects",
+        "status": "passed",
+        "seconds": 0.041
+      },
+      {
+        "name": "earlierpaidchipcannotauthorizeanunpaidplayerfatalhit",
+        "status": "passed",
+        "seconds": 4.643
+      },
+      {
+        "name": "originalpaidjudgechargeactuallydamagesanexposednativebody",
+        "status": "passed",
+        "seconds": 1.815
+      },
+      {
+        "name": "originalpaidjudgechargecanbeevadedandretireswithoutarefund",
+        "status": "failed",
+        "seconds": 5.591,
+        "original_message": "(11480576, -60, 13856938) Didn't succeed or fail within 1800 ticks"
+      },
+      {
+        "name": "protectingnativemanaretiresonlytheoriginalflightpermission",
+        "status": "passed",
+        "seconds": 0.823
+      },
+      {
+        "name": "originalhomesurvivesabsentplayerandunloadsafteritsrealreturn",
+        "status": "failed",
+        "seconds": 227.257,
+        "original_message": "(11480354, -60, 13856976) Didn't succeed or fail within 16000 ticks"
+      },
+      {
+        "name": "originallowchargeusesactualfasterserverandclientframe",
+        "status": "passed",
+        "seconds": 0.718
+      },
+      {
+        "name": "postdebitmanifestationdismissalcannotauthorizediscountedmovement",
+        "status": "passed",
+        "seconds": 0.564
+      },
+      {
+        "name": "realrenewalprecedesolderpersistentworkusingbonuscapacity",
+        "status": "passed",
+        "seconds": 0.836
+      },
+      {
+        "name": "copiedverdictshapeandunfundedbodycannotspendorkill",
+        "status": "passed",
+        "seconds": 0.065
+      },
+      {
+        "name": "actualreturnedpartialandpaidnativedungeonachievementsearncompleteauthority",
+        "status": "failed",
+        "seconds": 13.315,
+        "original_message": "(11480539, -60, 13856976) The original body and capability retire before a completed real safe return"
+      },
+      {
+        "name": "unownedlastjudgebodycannotacquireprivateresourceorcastingrights",
+        "status": "passed",
+        "seconds": 0.015
+      },
+      {
+        "name": "dismissedoriginalmanifestationrestorespaidunfiredcharge",
+        "status": "passed",
+        "seconds": 0.869
+      },
+      {
+        "name": "copiedflightshapeandunfundedbodycannotgrantnativeflight",
+        "status": "passed",
+        "seconds": 0.027
+      },
+      {
+        "name": "actualpaidnativedefeatanddurablereturngrantonlypartialauthority",
+        "status": "failed",
+        "seconds": 3.851,
+        "original_message": "(11480391, -60, 13857014) The original body and capability retire before a completed real safe return"
+      },
+      {
+        "name": "prearenaabandonmentmayretrywithoutresettingtheoriginalsession",
+        "status": "passed",
+        "seconds": 1.207
+      },
+      {
+        "name": "originalpaiddamageaddskarmaonceandsessionretirementremovesit",
+        "status": "passed",
+        "seconds": 0.443
+      },
+      {
+        "name": "copiedplayercompletionreceiptcannotupgradearealhistoricaljobowner",
+        "status": "passed",
+        "seconds": 0.221
+      },
+      {
+        "name": "retiredoriginalactorsessionreturnswithoutrespawningoraward",
+        "status": "passed",
+        "seconds": 10.59
+      },
+      {
+        "name": "originalconfiguredalpha2worldownsthelastjudgmentcomponents",
+        "status": "passed",
+        "seconds": 0.013
+      },
+      {
+        "name": "canceledoriginalnativedeathcannotgrantencounterinheritance",
+        "status": "passed",
+        "seconds": 17.191
+      },
+      {
+        "name": "originalpaidflightusesnativemovementandrenewsbeforerelease",
+        "status": "passed",
+        "seconds": 1.102
+      }
+    ],
+    "interpretation": [
+      "All three original paid Flight movement/upkeep/cleanup and copied/unfunded controls pass.",
+      "The evasion, Partial and Complete holders return before a real encounter: the original combined observation/permit gate refuses. This source cannot distinguish its two predicates.",
+      "Both home cases time out; later diagnostics belong to their own source and do not replace these original failures.",
+      "No Complete achievement, Final Verdict or later-trial positive campaign is accepted from this failed inventory."
+    ]
+  },
+  "first_job": {
+    "run_id": 48861888840,
+    "job_id": 150254722030,
+    "artifact_id": 16562978994,
+    "artifact_sha256": "c761b43eb48fbb1c871d2820bf7b28de78235844f88fe2e171b23bb3277cdf6e",
+    "status": "failed",
+    "interpretation": [
+      "The ordinary Survival actor dies at native tick2707 before Igris and original advancement completion.",
+      "An original hostile is visible 1.023 blocks away at tick2688 while a retained doorway-mining input suppresses combat.",
+      "The prepared correction aborts only that stale original mining action through the normal native packet; it is not a passing first Job campaign."
+    ]
+  },
+  "rendered_client": {
+    "run_id": 48861888683,
+    "job_id": 150254922164,
+    "artifact_id": 16565330282,
+    "artifact_sha256": "b4784fc7fa74cfaec6bdd0cd9bffb0174499f23cb8ee5e73c717ed7cd65e69d4",
+    "result_sha256": "739785f9f992796f313b50027d9957a2ae0be691ddfa660cf04fab6b0ca9478c",
+    "status": "failed",
+    "original_error": "java.lang.IllegalStateException: Timed out: extended registered nameplates and native skins synchronize; screen=none",
+    "interpretation": [
+      "The original failure frame renders all four fixture hunters and public Trained Fighter labels.",
+      "The fixture expected the older name suffix and pre-adoption growth snapshot; production now appends the policy-owned public progression descriptor.",
+      "A correction must observe the real native adoption and exact current label/skin without writing adoption or weakening the later full-record save/reopen equality."
+    ]
+  },
+  "limitations": [
+    "Historical completed-Job starting records in Last Judge components are declared fixtures, not a naturally earned first Job.",
+    "Successful Flight components do not establish rendered input, ordinary Survival balance, or the entire Alpha 2 milestone.",
+    "This record preserves failed originals and makes no current-source or all-workflow pass claim."
+  ]
+}

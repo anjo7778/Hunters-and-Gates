@@ -58,17 +58,21 @@ public final class AuthorityLedgerCodec {
                 });
         tag.put("progress", progress);
         if (ledger.schema() >= 2) tag.put("last_judgments", list(ledger.lastJudgments(), LastJudgmentInheritance::write));
-        if (ledger.schema() == 3) tag.put("judgment_completions", list(ledger.judgmentCompletions(), JudgmentCompletion::write));
+        if (ledger.schema() >= 3) tag.put("judgment_completions", list(ledger.judgmentCompletions(), JudgmentCompletion::write));
+        if (ledger.schema() >= 4) tag.put("judgment_ascensions", list(ledger.judgmentAscensions(), JudgmentAscension::write));
+        if (ledger.schema() >= 5) tag.put("monarch_journeys", list(ledger.monarchJourneys(), MonarchAuthorityJourney::write));
         return tag;
     }
 
     public static AuthorityLedger read(CompoundTag tag) {
         require(tag, "schema", Tag.TAG_INT); int schema = tag.getInt("schema");
-        if (schema < 1 || schema > 3) throw invalid("Unknown Authority extension schema");
+        if (schema < 1 || schema > 5) throw invalid("Unknown Authority extension schema");
         keys(tag, schema == 1
                 ? Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress")
                 : schema == 2 ? Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress", "last_judgments")
-                : Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress", "last_judgments", "judgment_completions"), Set.of());
+                : schema == 3 ? Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress", "last_judgments", "judgment_completions")
+                : schema == 4 ? Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress", "last_judgments", "judgment_completions", "judgment_ascensions")
+                : Set.of("schema", "revision", "settings", "discoveries", "fragments", "transactions", "attempts", "progress", "last_judgments", "judgment_completions", "judgment_ascensions", "monarch_journeys"), Set.of());
         require(tag, "revision", Tag.TAG_LONG);
         var discoveries = new LinkedHashMap<UUID, Discovery>();
         for (var t : entries(tag, "discoveries", MAX_DISCOVERIES)) {
@@ -124,11 +128,19 @@ public final class AuthorityLedgerCodec {
             var history = LastJudgmentInheritance.read(t); put(lastJudgments, history.attempt(), history);
         }
         var completions = new LinkedHashMap<UUID, JudgmentCompletion>();
-        if (schema == 3) for (var t : entries(tag, "judgment_completions", MAX_JUDGMENT_COMPLETIONS)) {
+        if (schema >= 3) for (var t : entries(tag, "judgment_completions", MAX_JUDGMENT_COMPLETIONS)) {
             var completion = JudgmentCompletion.read(t); put(completions, completion.owner(), completion);
         }
+        var ascensions = new LinkedHashMap<UUID, JudgmentAscension>();
+        if (schema >= 4) for (var t : entries(tag, "judgment_ascensions", MAX_JUDGMENT_ASCENSIONS)) {
+            var ascension = JudgmentAscension.read(t); put(ascensions, ascension.attempt(), ascension);
+        }
+        var monarchs = new LinkedHashMap<UUID, MonarchAuthorityJourney>();
+        if (schema >= 5) for (var t : entries(tag,"monarch_journeys",MAX_MONARCH_JOURNEYS)) {
+            var h = MonarchAuthorityJourney.read(t); put(monarchs,h.attempt(),h);
+        }
         return new AuthorityLedger(tag.getLong("revision"), settings(compound(tag, "settings")), fragments, transactions,
-                discoveries, attempts, progress, schema, lastJudgments, completions);
+                discoveries, attempts, progress, schema, lastJudgments, completions, ascensions, monarchs);
     }
 
     private static CompoundTag settings(AuthoritySettings settings) {

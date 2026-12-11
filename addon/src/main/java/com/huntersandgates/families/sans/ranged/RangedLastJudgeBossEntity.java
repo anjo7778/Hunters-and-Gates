@@ -19,7 +19,7 @@ import net.solocraft.api.AbilityCooldowns;
 public final class RangedLastJudgeBossEntity extends Skeleton {
     private static final EntityDataAccessor<Integer> RESERVE=SynchedEntityData.defineId(RangedLastJudgeBossEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<CompoundTag> CUES=SynchedEntityData.defineId(RangedLastJudgeBossEntity.class,EntityDataSerializers.COMPOUND_TAG);
-    private RangedLastJudgmentTrial.BossPermit custody;
+    private RangedJudgmentOpponentPermit custody;
     private boolean initialized,closed,paying;
     private int spent,paidActions;
     RangedLastJudgeBoss.State engine;
@@ -33,9 +33,9 @@ public final class RangedLastJudgeBossEntity extends Skeleton {
     }
     /** Opaque paid action identity. A public observation never exposes one. */
     static final class Debit {
-        final RangedLastJudgeBossEntity body;final RangedLastJudgmentTrial.BossPermit permit;
+        final RangedLastJudgeBossEntity body;final RangedJudgmentOpponentPermit permit;
         final UUID source;final RangedLastJudgeRules.Action action;final int amount,tick,serial;
-        private Debit(RangedLastJudgeBossEntity body,RangedLastJudgmentTrial.BossPermit permit,UUID source,
+        private Debit(RangedLastJudgeBossEntity body,RangedJudgmentOpponentPermit permit,UUID source,
                 RangedLastJudgeRules.Action action,int amount,int tick,int serial){
             this.body=body;this.permit=permit;this.source=source;this.action=action;this.amount=amount;this.tick=tick;this.serial=serial;
         }
@@ -53,17 +53,18 @@ public final class RangedLastJudgeBossEntity extends Skeleton {
     public int remainingReserve(){return entityData.get(RESERVE);}
     public int spentReserve(){return spent;}
     public int paidActions(){return paidActions;}
-    boolean initializeResource(RangedLastJudgmentTrial.BossPermit permit){
-        if(initialized||closed||permit==null||permit.boss()!=this||!permit.current()||permit.baseline()!=RangedLastJudgeRules.BASELINE
+    boolean initializeResource(RangedJudgmentOpponentPermit permit){
+        var fixed=permit==null?null:RangedLastJudgeRules.opponent(permit.baseline()).orElse(null);
+        if(initialized||closed||fixed==null||permit.boss()!=this||!permit.current()
                 ||isAddedToLevel()||isRemoved()||!isAlive())return false;
-        custody=permit;initialized=true;entityData.set(RESERVE,RangedLastJudgeRules.capacity());
-        getAttribute(Attributes.MAX_HEALTH).setBaseValue(RangedLastJudgeRules.MAX_HEALTH);setHealth(getMaxHealth());setPersistenceRequired();return true;
+        custody=permit;initialized=true;entityData.set(RESERVE,fixed.capacity());
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(fixed.health());setHealth(getMaxHealth());setPersistenceRequired();return true;
     }
-    boolean owns(RangedLastJudgmentTrial.BossPermit permit){return initialized&&custody==permit&&permit!=null&&permit.boss()==this;}
-    boolean canAct(RangedLastJudgmentTrial.BossPermit permit){return owns(permit)&&!closed&&permit.mayAct()&&isAlive()&&!isRemoved()
+    boolean owns(RangedJudgmentOpponentPermit permit){return initialized&&custody==permit&&permit!=null&&permit.boss()==this;}
+    boolean canAct(RangedJudgmentOpponentPermit permit){return owns(permit)&&!closed&&permit.mayAct()&&isAlive()&&!isRemoved()
             &&isAddedToLevel()&&!isNoAi()&&!isNoGravity()&&!noPhysics&&!isInvulnerable();}
     static String clock(RangedLastJudgeRules.Action action){return "last_judge_"+action.name().toLowerCase(Locale.ROOT);}
-    Debit debit(RangedLastJudgmentTrial.BossPermit permit,UUID source,RangedLastJudgeRules.Action action,int amount){
+    Debit debit(RangedJudgmentOpponentPermit permit,UUID source,RangedLastJudgeRules.Action action,int amount){
         if(source==null||action==null||amount<1||paying||!canAct(permit)||paidActions>=4096
                 ||remainingReserve()<amount||AbilityCooldowns.remainingTicks(this,HuntersGates.ID,clock(action))>0)return null;
         paying=true;
@@ -74,9 +75,9 @@ public final class RangedLastJudgeBossEntity extends Skeleton {
             return new Debit(this,permit,source,action,amount,getServer().getTickCount(),paidActions);
         }finally{paying=false;}
     }
-    boolean funded(RangedLastJudgmentTrial.BossPermit permit,Debit paid){return canAct(permit)&&paid!=null&&paid.body==this&&paid.permit==permit
+    boolean funded(RangedJudgmentOpponentPermit permit,Debit paid){return canAct(permit)&&paid!=null&&paid.body==this&&paid.permit==permit
             &&paid.amount>0&&paid.serial>0&&paid.serial<=paidActions&&spent>=paid.amount;}
-    void closeResource(RangedLastJudgmentTrial.BossPermit permit){if(owns(permit)){closed=true;getNavigation().stop();setTarget(null);publish(List.of());}}
+    void closeResource(RangedJudgmentOpponentPermit permit){if(owns(permit)){closed=true;getNavigation().stop();setTarget(null);publish(List.of());}}
     void publish(List<Cue> values){
         if(values==null||values.size()>RangedLastJudgeRules.MAX_CUES)throw new IllegalArgumentException("Bounded current boss cues required");
         var list=new ListTag();

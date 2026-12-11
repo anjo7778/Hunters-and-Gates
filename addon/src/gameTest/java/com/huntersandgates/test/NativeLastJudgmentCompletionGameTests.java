@@ -21,7 +21,8 @@ import net.solocraft.util.VesselClaimSavedData;
 public final class NativeLastJudgmentCompletionGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=18_000,batch="alpha2_completion_paid_native_gallery")
     public static void actualReturnedPartialAndPaidNativeDungeonAchievementsEarnCompleteAuthority(GameTestHelper helper) {
-        NativeLastJudgmentGameTests.startPaidVictoryThen(helper, (h, fixture) -> new NativeLastJudgmentGameTests.Continuation() {
+        NativeLastJudgmentGameTests.startPaidVictoryThen(helper, NativeLastJudgmentFixtures.Start.ENDGAME_C_LICENSE_COMPONENT,
+                (h, fixture) -> new NativeLastJudgmentGameTests.Continuation() {
             final NativeLastJudgmentCompletionProbe complete = new NativeLastJudgmentCompletionProbe(h, fixture);
             NativeLastJudgmentVerdictProbe verdict;
             public boolean tick() {

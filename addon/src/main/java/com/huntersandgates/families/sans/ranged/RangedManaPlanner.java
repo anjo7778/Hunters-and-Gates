@@ -128,6 +128,12 @@ public final class RangedManaPlanner {
             int weight,int emergencyNativePrice,RangedJudgmentBudget.Spending previous,List<RangedManaForecast.Demand> committed){
         return workInternal(owner,choices,ledger,limits,Pool.UTILITY,weight,1,1,emergencyNativePrice,committed,previous,UncappedProgressionRules.Band.NOMINAL,true);
     }
+    /** Finite prepaid observational work has no offensive output or dodge
+     * discount. It still shares the original reserve, recovery and demand view. */
+    static WorkResult utility(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger ledger,RangedCapacityLedger.Limits limits,
+            int weight,int emergencyNativePrice,RangedJudgmentBudget.Spending previous,List<RangedManaForecast.Demand> committed){
+        return workInternal(owner,choices,ledger,limits,Pool.UTILITY,weight,1,1,emergencyNativePrice,committed,previous,UncappedProgressionRules.Band.NOMINAL,true);
+    }
     /** Defense is what the emergency reserve was protected for. It can use
      * that original native bank, with the same positive representable price;
      * this read-only quote supplies no debit, cast or movement authority. */

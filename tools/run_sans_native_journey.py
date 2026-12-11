@@ -7,6 +7,7 @@ import world_backup
 
 ROOT=Path(__file__).resolve().parents[1]
 STAGES=('seed','adopted','reopened')
+COMPLETED_JOB_UTILITIES={'sans_awakened_eye':'Awakened Eye of Judgment','sans_sovereign_break_free':'Sovereign Break-Free'}
 
 def require(value,reason):
     if not value:raise ValueError(reason)
@@ -55,6 +56,57 @@ def tree_hashes(world):
 
 def reserve(directory):
     require(shutil.disk_usage(directory).free>=4*1024**3,'Unchanged 4GiB native disk reserve required')
+
+def verify_crowded_native_inputs(row,enemies):
+    require(row.get('native_job_crowd_escape_controller')=='original_supported_input_increases_observed_clearance',
+            'Crowded native footwork must remain distinct from a qualified two-block safe retreat')
+    moves=row['native_job_crowd_escape_inputs']
+    require(type(moves)is list and len(moves)<=256,'Crowded native input observations must remain bounded')
+    def finite(value):return type(value)in(int,float)and math.isfinite(value)
+    def point(value):return type(value)is dict and set(value)=={'x','y','z'}and all(finite(v)and abs(v)<=30_000_000 for v in value.values())
+    def distance_squared(left,right):return sum((left[k]-right[k])**2 for k in('x','y','z'))
+    previous_tick=None
+    for move in moves:
+        tick=move['native_tick'];step=move['native_step']
+        require(type(tick)is int and tick>0 and(previous_tick is None or tick>previous_tick)
+                and move['input']=='ServerboundMovePlayerPacket.PosRot'and step in(.18,.28)
+                and move['maximum_directions']==16 and move['maximum_supported_steps']==8,
+                'Only the bounded original walking input and existing direction/step budgets can escape a crowd')
+        require(all(point(move[k])for k in('origin','requested','actual','heading','previous_heading')),
+                'Crowded native input coordinates and directions must be finite original observations')
+        bodies=move['bodies']
+        require(type(bodies)is list and 0<len(bodies)<=64 and len({b['id']for b in bodies})==len(bodies)
+                and all(b['id']in enemies and point(b['position'])and b['visible']is True and b['current']is True and b['alive']is True for b in bodies),
+                'Crowded escape requires the actual current visible original living opponents, without synthetic or duplicate bodies')
+        values={key:min(distance_squared(move[key],b['position'])for b in bodies)for key in('origin','requested','actual')}
+        for key,field in [('origin','before'),('requested','requested'),('actual','after')]:
+            observed=move['nearest_original_enemy_squared_'+field]
+            require(finite(observed)and abs(observed-values[key])<=1e-6,'Crowd clearance must agree with the actual frozen original-body positions')
+        require(0<=values['origin']<4 and values['requested']>values['origin']+1e-7,
+                'This fallback is only an improving input from an already crowded body; it does not weaken safe-retreat clearance')
+        requested=math.sqrt(distance_squared(move['origin'],move['requested']));actual=math.sqrt(distance_squared(move['origin'],move['actual']))
+        require(abs(requested-step)<=1e-6 and finite(move['actual_travel'])and abs(move['actual_travel']-actual)<=1e-6
+                and actual<=step+1e-6 and abs(move['requested']['y']-move['origin']['y'])<1e-7
+                and abs(move['actual']['y']-move['origin']['y'])<1e-7,
+                'Crowded escape must observe the actual bounded horizontal native step rather than teleportation or requested motion alone')
+        require(type(move['native_moved'])is bool and move['native_moved']==(actual>1e-7)
+                and(not move['native_moved']or values['actual']>values['origin']+1e-7),
+                'A refused movement is not physical escape; actual accepted movement must improve current clearance')
+        require(move['loaded_supported_request']is True and move['loaded_supported_actual']is True and move['actual_block_collision']is False,
+                'Requested and actual crowded positions both require loaded support and original body collision checks')
+        heading=move['heading'];previous=move['previous_heading']
+        require(abs(sum(v*v for v in heading.values())-1)<=1e-6 and abs(heading['y'])<1e-7
+                and(abs(sum(v*v for v in previous.values()))<=1e-7 or abs(sum(v*v for v in previous.values())-1)<=1e-6)
+                and all(abs(move['requested'][k]-move['origin'][k]-step*heading[k])<=1e-6 for k in('x','y','z')),
+                'The reported crowd heading must match the actual ordinary requested input')
+        require(finite(move['planned_travel'])and step-1e-6<=move['planned_travel']<=8*step+1e-6
+                and finite(move['planned_clearance_squared'])and move['planned_clearance_squared']>=values['requested']-1e-6,
+                'Crowded lookahead remains bounded and cannot claim a worse endpoint as improving escape')
+        for resource in('health','mana'):
+            before,after=move[resource+'_before'],move[resource+'_after']
+            require(finite(before)and finite(after)and before==after and(before>0 if resource=='health'else before>=0),
+                    'Ordinary crowded walking cannot heal the original actor or change its native mana')
+        previous_tick=tick
 
 def native_adopt(kind,world,backup,java,launch,output):
     helper,marker=(('com.huntersandgates.progression.SharedProgressionAdoption','HG_SHARED_PROGRESSION_ADOPTION ')
@@ -170,6 +222,7 @@ def verify_post_job_learning_results(output,host):
     baseline={'Bone Barrage','Gaster Blaster','Hunter Shortcut','Hunter Soul Grip','Hunter Emergency Shortcut'}
     core={'Bone Barrage','Gaster Blaster','Hunter Shortcut'}
     flight='Soul Levitation'
+    utilities=set(COMPLETED_JOB_UTILITIES.values())
     def names(raw):
         require(isinstance(raw,str) and len(raw)<65536,'Bounded original native learned string required')
         values=[v for v in re.split('[.,]',raw) if v]
@@ -189,17 +242,21 @@ def verify_post_job_learning_results(output,host):
         if stage=='seed':
             require(row.get('learning_seed_uses_original_owner_only') is True and row.get('seed_original_periodic_learning_settled') is True
                     and row['seed_original_learning_native_ticks']>=40 and before==after and core<=after and not (baseline-core)&after
-                    and flight not in after and row.get('controlled_historical_flight_name')is not True,
-                    'Legacy learning seed uses the original owner and may pregrant neither missing consolidated roots nor completed-Job Flight')
+                    and flight not in after and not utilities&after and row.get('controlled_historical_flight_name')is not True
+                    and row.get('controlled_historical_utility_names')is not True,
+                    'Legacy learning seed uses the original owner and may pregrant neither missing consolidated roots nor completed-Job Flight/utilities')
         else:
             require(row['initial_ready_tick']>0 and 0<=row['learning_elapsed_native_ticks']<100 and before==previous and before<=after
-                    and baseline<=after and flight in after and after-before<=baseline|{flight},
-                    'Original cadence may add only consolidated roots and canonical completed-Job Flight while preserving exact unrelated/reopen custody')
+                    and baseline<=after and flight in after and utilities<=after and after-before<=baseline|{flight}|utilities,
+                    'Original cadence may add only consolidated roots and canonical completed-Job Flight/utilities while preserving exact unrelated/reopen custody')
             require(all(row.get(k) is True for k in ('learning_original_periodic_owner','learning_original_skills_preserved','learning_only_consolidated_additions','learning_baseline_usable_after_job','learning_native_job_retained','learning_no_trial_or_authority_grant')),
                     'Normal current native learning must preserve the prior job and grant no new trial or Authority')
             require(row.get('learning_flight_root')=='sans_soul_levitation'and row.get('learning_flight_name')==flight
                     and row.get('learning_flight_completed_native_job')is True and row.get('learning_flight_original_periodic_owner')is True,
                     'Only the original completed native Job and original periodic learning may authorize the canonical Flight addition')
+            require(row.get('learning_utility_roots')==COMPLETED_JOB_UTILITIES
+                    and row.get('learning_utilities_completed_native_job')is True and row.get('learning_utilities_original_periodic_owner')is True,
+                    'Only exact canonical utility roots from original periodic completed-Job learning are authorized additions')
             require(row['learning_actual_skill_points']==7 and row['learning_actual_level']==40,'Learning cannot alter original native SP/level')
             require(re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (archive is None or row['archive_sha256']==archive),'Learning changed its immutable legacy archive')
             archive=row['archive_sha256']
@@ -234,7 +291,7 @@ def verify_native_job_results(output,host):
         require(row.get('native_job_live_enemy_scan_limit')==64 and row.get('native_job_cumulative_enemy_record_limit')==256,
                 'Keep the original64 live scan while bounding the separate cumulative two-phase native identity record')
         if stage=='adopted':
-            require(row.get('native_job_input_strategy')=='ready_domain_reserve_and_continuous_tangent_candidate'
+            require(row.get('native_job_input_strategy')=='paid_opening_then_free_native_basic_candidate'
                     and row.get('native_job_projectile_budget_controller')=='original_ready_domain_quote'
                     and row.get('native_job_retreat_controller')=='current_supported_continuous_tangent',
                     'The ordinary-input strategy candidate must retain explicit original resource and movement owners')
@@ -244,6 +301,40 @@ def verify_native_job_results(output,host):
             require(row.get('native_job_prejob_has_no_sans_custody') is True and 'initial_ready_tick' not in row and 'archive_sha256' not in row,
                     'Original pre-Job class must not have standalone Sans migration custody or a temporary trial grant')
             enemies=row['native_job_original_enemy_ids'];require(0<len(enemies)<=256 and len(set(enemies))==len(enemies) and all(str(uuid.UUID(v))==v for v in enemies),'Original two-phase native quest bodies must be retained within the finite cumulative recording budget')
+            interruptions=row['native_job_original_mining_interruptions']
+            require(row.get('native_job_mining_preemption')=='current_original_visible_hostile_before_continuation'
+                    and type(interruptions)is list and len(interruptions)<=128,
+                    'A retained mining input must yield to a current visible original hostile before continuing its old doorway')
+            prior_interruption=None
+            for interruption in interruptions:
+                tick=interruption['native_tick']
+                require(type(tick)is int and tick>0 and(prior_interruption is None or tick>prior_interruption)
+                        and type(interruption['elapsed_native_ticks'])is int and 0<=interruption['elapsed_native_ticks']<700
+                        and interruption['input']=='ABORT_DESTROY_BLOCK'
+                        and interruption['target']in enemies and interruption['target_native_visible']is True
+                        and interruption['original_body_current']is True,
+                        'Mining interruption must use an ordinary native abort and its actual current original visible opponent')
+                require(type(interruption['target_distance_squared'])in(int,float)
+                        and math.isfinite(interruption['target_distance_squared'])and interruption['target_distance_squared']>=0
+                        and isinstance(interruption['original_mining_block'],str)
+                        and re.fullmatch(r'-?\d+, -?\d+, -?\d+',interruption['original_mining_block'])
+                        and isinstance(interruption['original_block_before'],str)and interruption['original_block_before']
+                        and interruption['original_block_after']==interruption['original_block_before'],
+                        'An input-only interruption cannot remove or replace the native mining block')
+                for resource in('health','mana'):
+                    before,after=interruption[resource+'_before'],interruption[resource+'_after']
+                    require(type(before)in(int,float)and type(after)in(int,float)and math.isfinite(before)and math.isfinite(after)
+                            and before==after and(before>0 if resource=='health'else before>=0),
+                            'Interrupting a mining input cannot heal the player or change the native resource bank')
+                for key in('position_before','position_after'):
+                    point=interruption[key]
+                    require(type(point)is dict and set(point)=={'x','y','z'}
+                            and all(type(v)in(int,float)and math.isfinite(v)and abs(v)<=30_000_000 for v in point.values()),
+                            'Original mining interruption coordinates must be finite native observations')
+                require(interruption['position_before']==interruption['position_after']
+                        and interruption['mining_active_after']is False and interruption['doorway_active_after']is False,
+                        'The abort must release the old mining input without moving the body or retaining its doorway')
+                prior_interruption=tick
             basic_setup=row['native_job_basic_slot_setup']
             require(basic_setup['skill']=='Flame Weaving' and basic_setup['input_owner']=='native_equip_buttons_and_use_skill_message'
                     and type(basic_setup['slot'])is int and 1<=basic_setup['slot']<=16
@@ -313,6 +404,12 @@ def verify_native_job_results(output,host):
             casts=row['native_job_original_class_cast_inputs'];require(row.get('native_job_class_shot_spacing')==12 and 0<len(casts)<=512,'Bounded original paid projectile timing required')
             prior_tick=None;native_receipts=set()
             for cast in casts:
+                require(type(cast['native_basic_cooldown_before'])is int and cast['native_basic_cooldown_before']>=0
+                        and (cast['input_reason']=='opening_paid_control' and prior_tick is None
+                             and not any(b['native_tick']<cast['native_tick'] for b in row['native_job_original_basic_inputs'])
+                             or cast['input_reason']=='native_basic_cooldown' and prior_tick is not None
+                             and cast['native_basic_cooldown_before']>0),
+                        'After one paid opening control, a ready zero-cost native basic cannot be starved by optional paid projectiles')
                 require(type(cast['native_tick'])is int and cast['native_tick']>0 and (prior_tick is None or cast['native_tick']-prior_tick>=12)
                         and cast['ability']in('ice_1','earth_1','wind_1','fire_1') and cast['target']in enemies
                         and type(cast['target_native_invulnerable_time'])is int and 0<=cast['target_native_invulnerable_time']<=10,
@@ -357,10 +454,10 @@ def verify_native_job_results(output,host):
                         'Original native basic input still requires its learned slot and actual visible living target/hurt window')
                 preceding=[choice for choice in focus if choice['native_tick']<=basic['native_tick']]
                 require(preceding and preceding[-1]['target']==basic['target'],'Native basic input must use the same current original offensive focus')
-                require(all(isinstance(basic[k],(int,float))and math.isfinite(basic[k])for k in('mana_before','mana_after','ordinary_spell_budget'))
-                        and basic['mana_before']==basic['mana_after']>=basic['ordinary_spell_budget']>0
+                require(all(isinstance(basic[k],(int,float))and math.isfinite(basic[k])for k in('mana_before','mana_after'))
+                        and basic['mana_before']==basic['mana_after']>=0 and type(basic['native_quote'])is int and basic['native_quote']==0
                         and basic['native_cooldown_after']==9 and type(basic['native_recovery_before'])is int and basic['native_recovery_before']>=0
-                        and basic['native_recovery_after']==40,'Zero-cost native basic must retain its real cooldown and full original recovery delay, with ordinary budget pauses')
+                        and basic['native_recovery_after']==40,'Zero-cost native basic must retain its real cooldown, exact zero quote and full original recovery delay even at low mana')
                 require(type(basic['addon_paid_hits_before'])is int and basic['addon_paid_hits_before']>=0 and basic['addon_paid_hits_before']==basic['addon_paid_hits_after']
                         and type(basic['native_mode_before'])is bool and basic['native_mode_after']==basic['native_mode_before']
                         and type(basic['native_page_before'])is int and basic['native_page_before']in(1,2)and basic['native_page_after']==basic['native_page_before'],
@@ -394,6 +491,7 @@ def verify_native_job_results(output,host):
                         'A handled-but-refused input cannot supply a paid domain lifetime, native receipt or cooldown')
                 native_receipts.add(domain['native_receipt']);deadlines[world]=domain['paid_until'];prior_domain_tick=domain['native_tick']
                 require(len(deadlines)<=4,'Native domain evidence cannot expand its bounded world record')
+            verify_crowded_native_inputs(row,enemies)
             retreat=row['native_job_retained_retreat_inputs'];require(len(retreat)<=128,'Ordinary retained retreat observations must remain bounded')
             prior_retreat=None
             for move in retreat:
@@ -435,13 +533,18 @@ def verify_native_job_results(output,host):
             require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant','native_job_completed_certificate_rejected_during_custody_retirement','native_job_actual_claim_after_fresh_custody')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
             require(row.get('native_job_completed_native_proof') is True and row.get('native_job_temporary_loan_revoked') is True,'Completed actual native Job and settled temporary loan required')
             before_flight=row['native_job_preclaim_learned'];after_flight=row['native_job_postclaim_learned']
+            utility_names=set(COMPLETED_JOB_UTILITIES.values())
             require(all(type(names)is list and 0<len(names)<=256 and all(isinstance(n,str)and n for n in names)
                         and len(names)==len(set(names))for names in(before_flight,after_flight))
                     and 'Soul Levitation'not in before_flight and 'Soul Levitation'in after_flight
+                    and not utility_names&set(before_flight) and utility_names<=set(after_flight)
                     and set(before_flight)<=set(after_flight)
-                    and set(after_flight)-set(before_flight)<={'Bone Barrage','Gaster Blaster','Hunter Shortcut','Hunter Soul Grip','Hunter Emergency Shortcut','Hunter Sans Authority','Soul Levitation'}
+                    and set(after_flight)-set(before_flight)<={'Bone Barrage','Gaster Blaster','Hunter Shortcut','Hunter Soul Grip','Hunter Emergency Shortcut','Hunter Sans Authority','Soul Levitation'}|utility_names
                     and row.get('native_job_flight_root')=='sans_soul_levitation'and row.get('native_job_flight_original_periodic_owner')is True,
-                    'A real first native Job may learn canonical Flight only after claim, without losing old skills or adding unearned later roots')
+                    'A real first native Job may learn canonical Flight/utilities only after claim, without losing old skills or adding unearned later roots')
+            require(row.get('native_job_utility_roots')==COMPLETED_JOB_UTILITIES
+                    and row.get('native_job_utilities_completed_native_job')is True and row.get('native_job_utilities_original_periodic_owner')is True,
+                    'First-Job utilities need actual completed native ownership and the original periodic learner, not historical names')
             require(row['native_job_actual_identity']=='huntersgates:soul_warden' and row['native_job_actual_job']>0,'Actual original stable native Vessel assignment required')
             required={'GASTER':2,'BONES':2,'GRAVITY':1,'EVASION':1,'COMBINED':3,'GUARDIAN':1}
             require(set(row['native_job_actual_chambers'])==set(required) and set(row['native_job_original_chamber_enemies'])==set(required),'Each genuine chamber must retain its actual original bodies')

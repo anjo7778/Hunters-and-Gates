@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.monarch.god.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NativeGodPaidHitMixin",
+    "NativeGodMonarchHitMixin",
+    "NativeGodFrostGuardianMixin",
+    "NativeGodMeleeMixin",
+    "NativeGodHurtMixin",
+    "NativeGodDominionMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

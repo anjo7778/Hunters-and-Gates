@@ -26,6 +26,7 @@
     "GateOriginalOreMutationMixin",
     "ContributedCastCommitMixin",
     "ChargedDamageCommitMixin",
+    "MonarchAuthorityMeleeMixin",
     "JudgmentVesselSelectionMixin",
     "JudgmentVesselAssignmentMixin",
     "MonarchVesselSelectionMixin",
@@ -113,12 +114,6 @@
     "AuthorityLevelStorageAccess",
     "AuthorityPlayerSaveAccess"
   ],
-  "injectors": {
-    "defaultRequire": 1
-  },
-  "client": [
-    "client.HumanoidCastPoseMixin",
-    "client.OsteoforgeHeldItemMixin",
-    "client.OsteoforgeMoonlessHeldMixin"
-  ]
+  "injectors": {"defaultRequire": 1},
+  "client": ["client.HumanoidCastPoseMixin", "client.OsteoforgeHeldItemMixin", "client.OsteoforgeMoonlessHeldMixin", "client.RangedSkillDescriptionsMixin"]
 }

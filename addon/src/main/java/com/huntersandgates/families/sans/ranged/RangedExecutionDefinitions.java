@@ -30,7 +30,19 @@ public final class RangedExecutionDefinitions {
             "range",new JsonPrimitive(RangedVerdictPlanning.RANGE),"duration_ticks",new JsonPrimitive(RangedVerdictPlanning.LIFETIME_TICKS)));
     public static final PowerCatalog.Step FLIGHT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_flight"),"range",new JsonPrimitive(4),"duration_ticks",new JsonPrimitive(40)));
+    public static final PowerCatalog.Step UTILITY_EYE=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_utility"),"mode",new JsonPrimitive("eye"),
+            "range",new JsonPrimitive(RangedUtilityRules.EYE_RANGE),"duration_ticks",new JsonPrimitive(RangedUtilityRules.EYE_TICKS)));
+    public static final PowerCatalog.Step UTILITY_RELEASE=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_utility"),"mode",new JsonPrimitive("break_free"),"range",new JsonPrimitive(4),"duration_ticks",new JsonPrimitive(2)));
     private RangedExecutionDefinitions(){}
+    static PowerCatalog.Step utilityStep(RangedUtilityRules.Mode mode){return switch(mode){case EYE->UTILITY_EYE;case BREAK_FREE->UTILITY_RELEASE;};}
+    static PowerCatalog.Ability utility(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||RangedUtilityRules.mode(original.id()).isEmpty())throw new IllegalArgumentException("Original registered new utility root required");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),
+                original.cost(),original.cooldown(),original.tier(),List.of(utilityStep(RangedUtilityRules.mode(original.id()).orElseThrow())),original.requiredMastery());
+    }
     static PowerCatalog.Ability flight(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
                 ||!RangedFlightRules.ROOT.equals(original.id()))throw new IllegalArgumentException("Original registered personal flight root required");

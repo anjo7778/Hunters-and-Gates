@@ -34,6 +34,12 @@ public final class NativeLastJudgmentGameTests {
             java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuation) {
         new Encounter(h,Mode.VICTORY,Objects.requireNonNull(continuation)).start();
     }
+    /** A continuation may disclose a different historical component start;
+     * all encounter combat, payment, victory and return assertions are shared. */
+    public static void startPaidVictoryThen(GameTestHelper h,NativeLastJudgmentFixtures.Start start,
+            java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuation) {
+        new Encounter(h,Mode.VICTORY,Objects.requireNonNull(start),Objects.requireNonNull(continuation)).start();
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=6_000,batch="alpha2_last_judgment_paid_victory")
     public static void actualPaidNativeDefeatAndDurableReturnGrantOnlyPartialAuthority(GameTestHelper h) {
         new Encounter(h, Mode.VICTORY).start();
@@ -143,8 +149,12 @@ public final class NativeLastJudgmentGameTests {
         }
         Encounter(GameTestHelper h, Mode mode,
                 java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuationFactory) {
-            this.h=h; this.mode=mode; f=NativeLastJudgmentFixtures.open(h,
-                    mode==Mode.RETIRED_ACTOR?NativeLastJudgmentFixtures.Start.PILOT40:NativeLastJudgmentFixtures.Start.ENDGAME_COMPONENT);
+            this(h,mode,mode==Mode.RETIRED_ACTOR?NativeLastJudgmentFixtures.Start.PILOT40
+                    :NativeLastJudgmentFixtures.Start.ENDGAME_COMPONENT,continuationFactory);
+        }
+        Encounter(GameTestHelper h, Mode mode,NativeLastJudgmentFixtures.Start start,
+                java.util.function.BiFunction<GameTestHelper,NativeLastJudgmentFixtures,Continuation> continuationFactory) {
+            this.h=h; this.mode=mode; f=NativeLastJudgmentFixtures.open(h,Objects.requireNonNull(start));
             this.continuationFactory=continuationFactory;
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,LivingDeathEvent.class,deathObserver);
             cleanup(h,this::close);
@@ -261,11 +271,18 @@ public final class NativeLastJudgmentGameTests {
         void choices() {
             var old=RangedPreferencesStore.read(f.player).preferences().orElseThrow();
             double output=mode==Mode.VICTORY?1:.25;
+            // The previous positive pilot ended at 15583 of its declared
+            // 19000 MP after 6000 ticks while leaving the original boss alive.
+            // Use actual beginner capacity: one Standard node's three paid
+            // pulses and four Standard bones. No level-derived mastery,
+            // additional point grant or shortened native cooldown is assumed.
+            var firing=mode==Mode.VICTORY?RangedPreferences.Firing.CONTINUOUS:RangedPreferences.Firing.SINGLE;
+            int bones=mode==Mode.VICTORY?4:1;
             var requested=new RangedPreferences(old.revision(),
-                    new RangedPreferences.Gaster(RangedPreferences.Formation.AUTO,RangedPreferences.Firing.SINGLE,
+                    new RangedPreferences.Gaster(RangedPreferences.Formation.AUTO,firing,
                             RangedPreferences.BlasterType.STANDARD,1,output,RangedPreferences.Targeting.AUTO,RangedPreferences.Persistence.FOLLOW),
                     new RangedPreferences.Bones(RangedPreferences.BonePattern.BARRAGE,RangedPreferences.RandomStyle.TACTICAL,
-                            RangedPreferences.BoneSize.STANDARD,RangedPreferences.BoneColor.WHITE,1,output),
+                            RangedPreferences.BoneSize.STANDARD,RangedPreferences.BoneColor.WHITE,bones,output),
                     old.gravity(),old.utility(),old.authority(),old.spending(),old.reserveMana(),old.automaticDodge());
             h.assertTrue(RangedPreferencesStore.update(f.player,old.revision(),requested).status()==RangedPreferencesStore.Status.SAVED,
                     "Ordinary owned manual output/quantity preferences never grant a cast or resource");

@@ -6,20 +6,26 @@ import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.extensions.FamilyDamageObservations;
 import com.huntersandgates.platform.extensions.FamilyExecution;
 import com.huntersandgates.policy.AuthorityLedger;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import java.util.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 import net.solocraft.api.skill.HunterSkills;
+import net.solocraft.util.VesselClaimSavedData;
 
 /** Continues only the actual native victory actor. No fixture can install the
  * required certificate, grant the newly available roots or fund their sources. */
@@ -31,13 +37,14 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
     private final List<NativeCastCommits.Receipt> children=new ArrayList<>();
     private FamilyDamageObservations.Subscription observation;
     private NativeCastCommits.Subscription childWatch;
-    private Vec3 anchor,domainAnchor,gateAnchor;
+    private Vec3 anchor,domainAnchor,gateAnchor,componentHome;
+    private float componentYaw,componentPitch;
     private UUID gateSource,manifestationSource;
     private RangedAuthorityController.Observation domain,gate;
     private RangedManifestationController.Observation manifestation;
     private int age,step,gateAt;
     private double domainEntry,gateEntry,manifestationEntry;
-    private boolean closed,completed;
+    private boolean closed,completed,sitePrepared;
 
     NativeLastJudgmentAuthorityProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture){
         this.helper=helper;this.fixture=fixture;
@@ -64,14 +71,8 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
             if(!learned(RangedLegacyRoutes.Destination.JUDGMENT_HALL.canonicalRoot)
                     ||!learned(RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot)
                     ||!learned(RangedManifestationRules.ROOT))return false;
-            anchor=player.position();
-            // A declared disposable Overworld combat floor, outside the trial.
-            // Production Authority itself must never write terrain.
-            var origin=BlockPos.containing(anchor);
-            for(int x=-2;x<=2;x++)for(int z=-1;z<=8;z++){
-                var floor=origin.offset(x,-1,z);player.serverLevel().setBlockAndUpdate(floor,Blocks.STONE.defaultBlockState());
-                for(int y=0;y<3;y++)player.serverLevel().setBlockAndUpdate(origin.offset(x,y,z),Blocks.AIR.defaultBlockState());
-            }
+            if(!sitePrepared){prepareComponentSite();return false;}
+            if(player.isChangingDimension()||!componentSiteReady())return false;
             for(int i=0;i<2;i++){
                 var enemy=new Husk(EntityType.HUSK,player.serverLevel());enemy.setPos(anchor.add(i==0?-.7:.7,0,6+i));
                 enemy.setTarget(player);enemy.setPersistenceRequired();
@@ -147,14 +148,80 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
                             &&RangedManifestationController.observedIntensity(player).isEmpty()
                             &&RangedAuthorityController.gravityMultiplier(player,targets.getFirst())==1,
                     "Dismissed original sources retain no Authority assist, capacity bonus or autonomous wave permission");
-            System.out.println("HG_LAST_JUDGMENT_AUTHORITY_RESULT "+new com.google.gson.Gson().toJson(Map.of(
+            var report=new LinkedHashMap<String,Object>(Map.of(
                     "owner",player.getStringUUID(),"stage","PARTIAL","manifestation","MEDIUM",
                     "manifestation_entry_mana",manifestationEntry,"domain_entry_mana",domainEntry,"domain_upkeep_mana",domain.upkeepMana(),
                     "gate_entry_mana",gateEntry,"gate_wave_mana",gate.waveMana(),"actual_paid_hits",damage.size(),
-                    "observed_gate_ticks",age-gateAt)));
+                    "observed_gate_ticks",age-gateAt));
+            report.put("scope","post_return_paid_authority_component_not_ordinary_travel");
+            report.put("original_return_position",componentHome.toString());report.put("declared_component_position",anchor.toString());
+            report.put("component_territory_loaded",componentSiteReady());
+            returnFromComponentSite();
+            System.out.println("HG_LAST_JUDGMENT_AUTHORITY_RESULT "+new com.google.gson.Gson().toJson(report));
             completed=true;close();return true;
         }
         return false;
+    }
+    /** This is an explicitly arranged post-return component, after the real
+     * fight/return assertions. The ordinary seed can place a GameTest home at
+     * Y=-57, below the legal full territory volume. Keep that original home and
+     * native receipt intact; place only this disposable combat floor at a valid
+     * height and return the same actor afterward. No resource or history reset. */
+    private void prepareComponentSite(){
+        var player=fixture.player;var world=player.serverLevel();
+        helper.assertTrue(fixture.returned()&&world==player.server.overworld(),"The original completed return precedes component arrangement");
+        componentHome=player.position();componentYaw=player.getYRot();componentPitch=player.getXRot();
+        double y=Math.ceil(Math.max(world.getMinBuildHeight()+16,Math.min(world.getMaxBuildHeight()-16,componentHome.y)));
+        anchor=new Vec3(componentHome.x,y,componentHome.z);
+        var bounds=componentBounds(anchor);
+        helper.assertTrue(bounds.minY>=world.getMinBuildHeight()&&bounds.maxY<=world.getMaxBuildHeight()
+                        &&world.getWorldBorder().isWithinBounds(bounds),"Full Domain and Gate volume lies inside the original native world");
+        int minX=SectionPos.blockToSectionCoord((int)Math.floor(bounds.minX)),maxX=SectionPos.blockToSectionCoord((int)Math.floor(bounds.maxX));
+        int minZ=SectionPos.blockToSectionCoord((int)Math.floor(bounds.minZ)),maxZ=SectionPos.blockToSectionCoord((int)Math.floor(bounds.maxZ));
+        helper.assertTrue((maxX-minX+1)*(maxZ-minZ+1)<=25,"Only the bounded original Gate territory chunks may be prepared");
+        var inventory=player.getInventory().save(new ListTag());double mana=HunterMana.current(player);float health=player.getHealth();
+        var session=PowerCombat.castSession(player);var ledger=PowerPolicyServer.authorityLedger(player.server);
+        var claims=VesselClaimSavedData.get(world).save(new CompoundTag(),player.server.registryAccess()).copy();
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)world.getChunk(x,z);
+        // The same small disposable floor/air arrangement as before, at a
+        // supported height. Production Authority still never writes terrain.
+        var origin=BlockPos.containing(anchor);
+        for(int x=-2;x<=2;x++)for(int z=-1;z<=8;z++){
+            world.setBlockAndUpdate(origin.offset(x,-1,z),Blocks.STONE.defaultBlockState());
+            for(int height=0;height<3;height++)world.setBlockAndUpdate(origin.offset(x,height,z),Blocks.AIR.defaultBlockState());
+        }
+        player.teleportTo(world,anchor.x,anchor.y,anchor.z,componentYaw,componentPitch);
+        helper.assertTrue(player.getHealth()==health&&HunterMana.current(player)==mana
+                        &&inventory.equals(player.getInventory().save(new ListTag()))&&PowerCombat.isCurrentSession(player,session)
+                        &&PowerPolicyServer.authorityLedger(player.server)==ledger
+                        &&claims.equals(VesselClaimSavedData.get(world).save(new CompoundTag(),player.server.registryAccess())),
+                "Declared component placement preserves the exact actual resources, inventory, session, claims and earned history");
+        sitePrepared=true;
+        helper.assertTrue(componentSiteReady(),"The supported actor and all original territory chunks are actually ready before paid input");
+    }
+    private static AABB componentBounds(Vec3 center){
+        int radius=RangedAuthorityRules.radius(RangedAuthorityRules.Mode.GATE,AuthorityLedger.Stage.PARTIAL);
+        return new AABB(center.x-radius,center.y-8,center.z-radius,center.x+radius,center.y+12,center.z+radius);
+    }
+    private boolean componentSiteReady(){
+        if(!sitePrepared||anchor==null)return false;
+        var player=fixture.player;var world=player.serverLevel();var bounds=componentBounds(player.position());
+        if(world!=player.server.overworld()||bounds.minY<world.getMinBuildHeight()||bounds.maxY>world.getMaxBuildHeight()
+                ||!world.getWorldBorder().isWithinBounds(bounds)||!PowerCombat.hasLoadedBlockSupport(world,player))return false;
+        int minX=SectionPos.blockToSectionCoord((int)Math.floor(bounds.minX)),maxX=SectionPos.blockToSectionCoord((int)Math.floor(bounds.maxX));
+        int minZ=SectionPos.blockToSectionCoord((int)Math.floor(bounds.minZ)),maxZ=SectionPos.blockToSectionCoord((int)Math.floor(bounds.maxZ));
+        if((maxX-minX+1)*(maxZ-minZ+1)>25)return false;
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(world.getChunkSource().getChunkNow(x,z)==null)return false;
+        return true;
+    }
+    private void returnFromComponentSite(){
+        var player=fixture.player;double mana=HunterMana.current(player);float health=player.getHealth();
+        var inventory=player.getInventory().save(new ListTag());var session=PowerCombat.castSession(player);
+        helper.assertTrue(componentHome!=null&&player.isAlive()&&!player.isRemoved(),"Only the same live completed component actor returns");
+        player.teleportTo(player.server.overworld(),componentHome.x,componentHome.y,componentHome.z,componentYaw,componentPitch);
+        helper.assertTrue(fixture.returned()&&player.getHealth()==health&&HunterMana.current(player)==mana
+                        &&inventory.equals(player.getInventory().save(new ListTag()))&&PowerCombat.isCurrentSession(player,session),
+                "Explicit component travel restores only the original position, never resources, cooldowns or a cast session");
     }
     private boolean learned(String root){return HunterSkills.hasLearned(fixture.player,PowerCatalog.get().abilities().get(root).name());}
     private void faceTargets(){
@@ -172,7 +239,10 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
         try{HunterAbilityRegistry.cast(player,ability.name());}finally{watch.close();}
         helper.assertTrue(paid.size()==1&&paid.getFirst().ability()==ability&&paid.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
                         &&paid.getFirst().paidAmount()>0&&before-HunterMana.current(player)==paid.getFirst().paidAmount(),
-                "Recognized input is insufficient; actual exact native debit and original paid receipt required for "+root);
+                "Recognized input is insufficient; actual exact native debit and original paid receipt required for "+root
+                        +"; nativeTick="+player.server.getTickCount()+" step="+step+" receipts="+paid.size()
+                        +" manaBefore="+before+" manaAfter="+HunterMana.current(player)+" territoryReady="+componentSiteReady()
+                        +" position="+player.position());
         return paid.getFirst().paidAmount();
     }
     @Override public void close(){

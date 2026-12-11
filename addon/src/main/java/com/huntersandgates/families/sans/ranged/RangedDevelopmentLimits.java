@@ -33,6 +33,15 @@ public enum RangedDevelopmentLimits {
     public static Optional<RangedDevelopmentLimits> byId(String id){
         return Arrays.stream(values()).filter(value->value.id.equals(id)).findFirst();
     }
+    /** Ordinary mastery alone cannot display an inherited Monarch title. */
+    public String title(){
+        return switch(this){
+            case PARTIAL_AUTHORITY,COMPLETE_AUTHORITY -> "Monarch of Judgment";
+            case TRANSCENDENT -> "Transcendent Monarch of Judgment";
+            case DIVINE -> "God of Judgment";
+            default -> "Soul Mage";
+        };
+    }
     public boolean fitsBlasters(int occupied,int standard,int titan){
         if(occupied<0||standard<0||titan<0)return false;
         long requested=(long)standard+3L*titan;

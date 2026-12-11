@@ -86,6 +86,37 @@ public final class PowerPolicyServer {
         catch (IllegalArgumentException | IllegalStateException denied) { return false; }
     }
 
+    /** Separate descendant history; the original three Authority stages do not change. */
+    public static java.util.Optional<JudgmentAscension> judgmentAscension(MinecraftServer server, UUID owner, JudgmentAscension.Kind kind) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : data(server).authority().judgmentAscension(PowerHolder.player(owner), kind);
+    }
+    public static java.util.Optional<JudgmentAscension> judgmentAscension(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : data(server).authority().highestJudgmentAscension(PowerHolder.player(owner));
+    }
+    public static java.util.Optional<JudgmentAscension> pendingJudgmentAscension(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server) ? java.util.Optional.empty()
+                : data(server).authority().pendingJudgmentAscension(PowerHolder.player(owner));
+    }
+    public static boolean judgmentAscensionReturnPending(MinecraftServer server, UUID owner) {
+        requireThread(server);
+        return owner == null || !authorityHealthy(server)
+                || data(server).authority().judgmentAscensionReturnPending(PowerHolder.player(owner));
+    }
+    public static boolean publishJudgmentAscension(com.huntersandgates.families.sans.ranged.RangedAscensionTrials.NativeChange change) {
+        if (change == null) return false;
+        var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server, expected)) return false;
+        try { return saved.changeJudgmentAscension(saved.revision(), expected, change) && checkpointAuthority(server); }
+        catch (IllegalArgumentException | IllegalStateException denied) { return false; }
+    }
+
     /** Unknown custody blocks admission rather than pretending that the actor has returned. */
     public static boolean lastJudgmentReturnPending(MinecraftServer server, UUID owner) {
         requireThread(server);
@@ -106,6 +137,15 @@ public final class PowerPolicyServer {
         } catch (IllegalArgumentException | IllegalStateException denied) {
             return false;
         }
+    }
+
+    public static boolean publishMonarchJourney(com.huntersandgates.monarch.MonarchAuthorityTrials.NativeChange change) {
+        if (change == null) return false; var server = change.server();
+        if (server == null || !server.isSameThread() || !authorityHealthy(server)) return false;
+        var saved = data(server); var expected = saved.authority();
+        if (!change.authenticates(server,expected)) return false;
+        try { return saved.changeMonarchJourney(saved.revision(),expected,change) && checkpointAuthority(server); }
+        catch (IllegalArgumentException | IllegalStateException denied) { return false; }
     }
 
     /** Trusted native adapters only. Client and command paths must validate their own actual actor and operation first. */

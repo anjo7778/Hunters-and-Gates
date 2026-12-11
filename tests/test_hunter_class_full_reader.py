@@ -5,6 +5,7 @@ import test_hunter_class_full_evidence as metadata
 from test_hunter_class_family_evidence import synthetic_class_receipt
 import verify_client_smoke as client
 from hunter_class_full_evidence import CLASS_CHECKS,REPLACED_CHECKS
+from hunter_class_contract import ADOPTED_ONLY_PLAYER_SKILLS
 
 
 class FullClassReaderTests(unittest.TestCase):
@@ -33,6 +34,9 @@ class FullClassReaderTests(unittest.TestCase):
             result['family_native_qualification_denied'][key]={'reason':reason,'native_dispatch_recognized':True,
                 'committed_casts':0,'cooldown_started':False,'native_qualification_available':False,
                 'native_state_preserved':True,'screen_capture':name,'mana_before':1000,'mana_after':1000}
+            if key in ADOPTED_ONLY_PLAYER_SKILLS:
+                result['family_native_qualification_denied'][key].update(world_sans_ranged_version=0,
+                    automatic_learning_available=False,no_effects=True)
             shots[name]={'construct_kind':-2,'source_ability':key,'render_frame':100,
                 'family_screen':{'ability':key,'reason':reason,'native_qualification_available':False,'committed_casts':0,'drawn_frames':3}}
         fields=metadata.receipt()
@@ -75,5 +79,18 @@ class FullClassReaderTests(unittest.TestCase):
                        lambda r:r['screenshots']['native_combat_hud_page1'].update(native_scoped_font=False)):
             self.result=copy.deepcopy(original);mutate(self.result);self.save()
             with self.assertRaises(ValueError):client.verify(self.evidence,'abc123')
+
+    def test_adopted_utility_negative_cannot_skip_its_actual_mode_or_screen(self):
+        original=copy.deepcopy(self.result)
+        for key in ADOPTED_ONLY_PLAYER_SKILLS:
+            for mutate in (
+                lambda r:r['family_native_qualification_denied'][key].update(world_sans_ranged_version=1),
+                lambda r:r['family_native_qualification_denied'][key].update(automatic_learning_available=True),
+                lambda r:r['family_native_qualification_denied'][key].update(no_effects=False),
+                lambda r:r['screenshots'].pop('probe_'+key+'_native_gate'),
+            ):
+                with self.subTest(key=key,mutation=mutate):
+                    self.result=copy.deepcopy(original);mutate(self.result);self.save()
+                    with self.assertRaises(ValueError):client.verify(self.evidence,'abc123')
 
 if __name__=='__main__':unittest.main()

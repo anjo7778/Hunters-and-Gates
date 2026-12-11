@@ -30,10 +30,11 @@ import net.solocraft.util.VesselClaimSavedData;
 /** Explicit synthetic pre-existing-holder component, never a Job acquisition
  * or four-trial playthrough. Requires the real configured Alpha2 native world.
  * Restores only a declared historical native Job/claim/certificate and starting
- * stats. It never writes an adoption version, BossPermit, ranged readiness,
+ * stats and, only for the declared dungeon continuation, a historical C
+ * licence through the original native licence owner. It never writes an adoption version, BossPermit, ranged readiness,
  * Last Judgment record, Authority stage or live encounter resource. */
 public final class NativeLastJudgmentFixtures implements AutoCloseable {
-    public enum Start { PILOT40,ENDGAME_COMPONENT }
+    public enum Start { PILOT40,ENDGAME_COMPONENT,ENDGAME_C_LICENSE_COMPONENT }
     public final ServerPlayer player;
     public final Vec3 home;
     public final Start start;
@@ -60,7 +61,7 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
         try{
             original.observeNativePresences();player.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());player.onUpdateAbilities();
             helper.assertTrue(HunterClassRegistry.assign(player,HunterClassRegistry.FIGHTER),"Original class owner provides the declared historical Fighter");
-            boolean endgame=start==Start.ENDGAME_COMPONENT;
+            boolean endgame=start!=Start.PILOT40;
             var state=original.state();state.Player=true;state.Level=endgame?150:40;state.prevLevel=state.Level;
             state.Strength=state.Speed=state.perception=state.Durability=state.Level;
             state.Vitality=endgame?180:93;state.Intelligence=endgame?180:100;state.SkillPoints=endgame?390:7;
@@ -70,6 +71,16 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
                 player.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.DIAMOND_CHESTPLATE));
                 player.setItemSlot(EquipmentSlot.LEGS,new ItemStack(Items.DIAMOND_LEGGINGS));
                 player.setItemSlot(EquipmentSlot.FEET,new ItemStack(Items.DIAMOND_BOOTS));
+            }
+            if(start==Start.ENDGAME_C_LICENSE_COMPONENT){
+                // The actual Society C-gate contract separately requires an
+                // existing C licence. Declaring it here, before any encounter,
+                // does not earn it and supplies no funds or later Authority.
+                helper.assertTrue(fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat.raiseLicence(player,
+                                fr.saruki.slrdungeons.api.DungeonRank.C)
+                                &&com.nexshey.huntersociety.gate.GateEntryManager.playerRankScore(player)==3
+                                &&state.Level==150&&state.Mana==19_000&&state.MP==19_000&&state.golds==0,
+                        "The explicit historical C licence changes no declared native level, mana or empty wallet");
             }
             // Exact pinned custom-Vessel storage and original quest token from
             // a known earlier holder. No new Alpha2 selector is bypassed and no
@@ -105,11 +116,12 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
     public static NativeLastJudgmentFixtures open(GameTestHelper helper){return open(helper,Start.PILOT40);}
     public static NativeLastJudgmentFixtures open(GameTestHelper helper,Start start){return new NativeLastJudgmentFixtures(helper,start);}
     /** Declared starting inputs, never earned-history or current-resource proof. */
-    public Map<String,Object> startingRecord(){boolean endgame=start==Start.ENDGAME_COMPONENT;return Map.ofEntries(
+    public Map<String,Object> startingRecord(){boolean endgame=start!=Start.PILOT40;return Map.ofEntries(
             Map.entry("scope","synthetic_prior_job_component_not_earned_campaign"),Map.entry("start",start.name()),
             Map.entry("level",endgame?150:40),Map.entry("automatic_each_stat",endgame?150:40),Map.entry("initial_skill_points",endgame?450:120),
             Map.entry("allocated_intelligence",endgame?30:60),Map.entry("allocated_vitality",endgame?30:53),
             Map.entry("remaining_points",endgame?390:7),Map.entry("initial_mana",endgame?19_000:11_000),
+            Map.entry("historical_native_license",start==Start.ENDGAME_C_LICENSE_COMPONENT?"C":"E"),Map.entry("initial_gold",0),
             Map.entry("armor",endgame?"native_unenchanted_diamond_before_admission":"none"));}
     public void tick(){
         if(closed)return;ticks++;original.acknowledgeNativeKeepAlives();original.acknowledgeNativeTeleports();
@@ -164,7 +176,11 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
         helper.assertTrue(entered,"Actual Last Judgment owner must reserve admission: "+result);return result;
     }
     public Optional<RangedLastJudgeBossEntity> boss(){
-        return RangedLastJudgmentTrial.observe(player).map(RangedLastJudgmentTrial.Observation::boss)
+        // Combat assertions begin only after the production owner has observed
+        // its native join. A tracked body during JOIN is not combat admission;
+        // the same original test deadline still bounds this wait.
+        return RangedLastJudgmentTrial.observe(player).filter(state->state.step().equals("COMBAT"))
+                .map(RangedLastJudgmentTrial.Observation::boss)
                 .map(id->player.serverLevel().getEntity(id)).filter(RangedLastJudgeBossEntity.class::isInstance).map(RangedLastJudgeBossEntity.class::cast);
     }
     /** Only returns the original coordinator-issued object; no reflection or constructor. */

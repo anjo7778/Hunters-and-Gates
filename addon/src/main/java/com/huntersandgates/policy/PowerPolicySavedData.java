@@ -92,6 +92,21 @@ public final class PowerPolicySavedData extends SavedData {
                 || !change.authenticates(change.server(), expected)) return false;
         authority = expected.advanceJudgmentCompletion(change); authorityPresent = true; changed(); return true;
     }
+    boolean changeJudgmentAscension(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.families.sans.ranged.RangedAscensionTrials.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(), expected)) return false;
+        authority = expected.advanceJudgmentAscension(change); authorityPresent = true; changed(); return true;
+    }
+
+    boolean changeMonarchJourney(long expectedWorldRevision, AuthorityLedger expected,
+            com.huntersandgates.monarch.MonarchAuthorityTrials.NativeChange change) {
+        writable();
+        if (expectedWorldRevision != revision || expected != authority || change == null
+                || !change.authenticates(change.server(),expected)) return false;
+        authority = expected.advanceMonarchJourney(change); authorityPresent = true; changed(); return true;
+    }
 
     void changePolicy(PowerPolicy next) {
         writable();

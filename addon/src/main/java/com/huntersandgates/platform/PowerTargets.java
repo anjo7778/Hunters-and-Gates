@@ -100,6 +100,7 @@ public final class PowerTargets {
         float nativeDamage=com.huntersandgates.families.sans.SansNativePassives.magicDamage(actor,(float)(damage*(1+bonus)),lease);
         if("sans_karmic_retribution".equals(lease.abilityId()))nativeDamage=Math.min(nativeDamage,Math.max(0,target.getHealth()-1));
         if(nativeDamage<=0)return false;
+        try(var authority=com.huntersandgates.monarch.MonarchAuthorityDamage.begin(actor,target,lease)){
         if(!NativeHunterAccess.hurt(actor,target,(float)Math.min(1024,nativeDamage)))return false;
         if(!lease.valid(actor))return true;
         effects(actor,target,spec,lease);
@@ -109,6 +110,7 @@ public final class PowerTargets {
         if(life>0)actor.heal((float)Math.min(8,actual*life));
         double force=spec.number("knockback",0);if(force>0)target.knockback(Math.min(1.5,force),actor.getX()-target.getX(),actor.getZ()-target.getZ());
         return true;
+        }
     }
     public static void effects(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec){
         effects(actor,target,spec,PowerEngine.lease(actor,PowerCombat.abilityForStep(actor,spec),spec));

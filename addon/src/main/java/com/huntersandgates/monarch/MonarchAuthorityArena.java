@@ -1,0 +1,109 @@
+package com.huntersandgates.monarch;
+
+import com.huntersandgates.policy.MonarchAuthorityJourney.Kind;
+import com.huntersandgates.policy.PowerPolicyServer;
+import com.huntersandgates.power.PowerCombat;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.*;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
+import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
+
+/** A bounded private native chamber, independent of the Judgment Job arena.
+ * Native spawn scaling, real mob AI and actual original instance death own combat. */
+final class MonarchAuthorityArena implements AutoCloseable {
+    static final ResourceKey<Level> DIMENSION=ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse("huntersgates:monarch_trials"));
+    static final ResourceLocation DUNGEON=ResourceLocation.parse("huntersgates:monarch_authority_trial");
+    static final Vec3 ENTRY=new Vec3(16.5,81,4.5);
+    private static final TicketType<UUID> TICKET=TicketType.create("huntersgates_monarch_chamber",UUID::compareTo);
+    private static final IdentityHashMap<MinecraftServer,MonarchAuthorityArena> ACTIVE=new IdentityHashMap<>();
+    final ServerPlayer owner;final ServerLevel level;final UUID attempt;
+    private final Set<ChunkPos> chunks=new LinkedHashSet<>();
+    private final List<Mob> bodies=new ArrayList<>();
+    private boolean closed;private int built;
+    private MonarchAuthorityArena(ServerPlayer owner,ServerLevel level,UUID attempt){this.owner=owner;this.level=level;this.attempt=attempt;}
+    static Optional<MonarchAuthorityArena> acquire(ServerPlayer owner,UUID attempt){
+        if(owner==null||attempt==null||!owner.server.isSameThread()||ACTIVE.containsKey(owner.server))return Optional.empty();
+        if(!PowerPolicyServer.authorityHealthy(owner.server)||PowerPolicyServer.authorityLedger(owner.server).monarchJourneys().values().stream()
+                .anyMatch(h->h.returnPending()&&MonarchAuthorityRules.combat(h.kind())&&!h.attempt().equals(attempt)))return Optional.empty();
+        var level=owner.server.getLevel(DIMENSION);if(level==null||level.players().stream().anyMatch(p->p!=owner))return Optional.empty();
+        var arena=new MonarchAuthorityArena(owner,level,attempt);ACTIVE.put(owner.server,arena);
+        for(int x=0;x<2;x++)for(int z=0;z<2;z++){var at=new ChunkPos(x,z);level.getChunkSource().addRegionTicket(TICKET,at,2,attempt);arena.chunks.add(at);}
+        return Optional.of(arena);
+    }
+    static void cleanupRecovered(ServerPlayer owner,com.huntersandgates.policy.MonarchAuthorityJourney original){
+        if(owner==null||original==null||!MonarchAuthorityRules.combat(original.kind())||!original.owner().equals(owner.getUUID())
+                ||!PowerPolicyServer.authorityHealthy(owner.server)
+                ||PowerPolicyServer.authorityLedger(owner.server).monarchJourneys().get(original.attempt())!=original)return;
+        var level=owner.server.getLevel(DIMENSION);if(level==null)return;
+        var instance=DungeonInstanceSavedData.get(level).getInstance(original.instance()).orElse(null);
+        if(instance==null||!instance.dungeonId().equals(DUNGEON)||!instance.participants().equals(Set.of(owner.getUUID())))return;
+        for(var encounter:instance.encounters())for(var id:List.copyOf(encounter.trackedMobs())){
+            var body=level.getEntity(id);if(body instanceof Mob&&original.instance().toString().equals(body.getPersistentData().getString(DungeonMobLevelAdapter.INSTANCE_TAG))
+                    &&encounter.key().equals(body.getPersistentData().getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)))body.discard();
+        }
+    }
+    boolean current(){return !closed&&owner.server.isSameThread()&&ACTIVE.get(owner.server)==this;}
+    boolean prepare(){
+        if(!current())return false;
+        for(var c:chunks)if(level.getChunkSource().getChunkNow(c.x,c.z)==null)return false;
+        // Construction is restricted to this registered private realm and bounded per native tick.
+        int limit=Math.min(32*32*13,built+512);
+        for(;built<limit;built++){int x=built%32,z=(built/32)%32,y=80+built/(32*32);
+            boolean shell=x==0||x==31||z==0||z==31||y==80||y==92;
+            var block=shell?Blocks.BEDROCK:Blocks.AIR;
+            if(y==91&&(x==4||x==27)&&(z==4||z==27))block=Blocks.SEA_LANTERN;
+            level.setBlock(new BlockPos(x,y,z),block.defaultBlockState(),2);
+        }
+        return built==32*32*13&&safe(level,owner,ENTRY)&&level.isPositionEntityTicking(new BlockPos(16,81,25));
+    }
+    boolean inside(ServerPlayer p){return p.serverLevel()==level&&p.getX()>1&&p.getX()<31&&p.getZ()>1&&p.getZ()<31&&p.getY()>=80.8&&p.getY()<91;}
+    List<Mob> spawn(Kind kind){
+        if(!current()||!bodies.isEmpty()||!inside(owner)||!MonarchAuthorityRules.combat(kind))return List.of();
+        int nativeLevel=MonarchAuthorityRules.nativeLevel(kind),count=MonarchAuthorityRules.opponents(kind);
+        var result=DungeonInstanceSavedData.get(level).create(attempt,DUNGEON,DIMENSION,level.getSeed(),nativeLevel,level.getGameTime());
+        if(!result.success())return List.of();var instance=result.value();instance.setReturnPortalSuppressed(true);instance.setReturnPortalDeferred(true);
+        instance.addParticipant(owner.getUUID());instance.setPlayerStart(BlockPos.containing(ENTRY));
+        instance.addRoom("authority",DUNGEON,net.minecraft.world.level.block.Rotation.NONE,new DungeonInstanceSavedData.Bounds(new BlockPos(0,80,0),new BlockPos(31,92,31)));
+        var encounter=instance.createEncounter("original_guardians",DUNGEON,true,true,nativeLevel,nativeLevel);
+        if(!encounter.success()||!encounter.value().activate())return List.of();
+        for(int i=0;i<count;i++){
+            var at=new BlockPos(8+(i%3)*8,81,17+(i/3)*8);
+            if(!level.isPositionEntityTicking(at))return List.of();
+            String marker="original_"+i;boolean boss=i==count-1;encounter.value().addMarker(marker,boss?"boss":"elite",at);
+            var spec=new DungeonMobLevelAdapter.SpawnSpec(attempt.toString(),"original_guardians",marker,
+                    boss?DungeonMobLevelAdapter.MobRole.BOSS:DungeonMobLevelAdapter.MobRole.ELITE,nativeLevel,attempt.toString(),0);
+            var spawned=DungeonMobLevelAdapter.spawnExact(level,boss?EntityType.RAVAGER:EntityType.VINDICATOR,at,180,spec);
+            if(!spawned.succeeded())return List.of();var mob=spawned.mob();
+            mob.setPersistenceRequired();mob.setTarget(owner);bodies.add(mob);encounter.value().trackMob(mob.getUUID());
+        }
+        return List.copyOf(bodies);
+    }
+    boolean completedOriginal(){var instance=DungeonInstanceSavedData.get(level).getInstance(attempt).orElse(null);
+        return current()&&instance!=null&&instance.completed()&&instance.participants().equals(Set.of(owner.getUUID()));}
+    List<Mob> bodies(){return List.copyOf(bodies);}
+    static boolean safe(ServerLevel level,ServerPlayer owner,Vec3 destination){
+        if(level==null||owner==null||destination==null||!Double.isFinite(destination.lengthSqr()))return false;
+        var feet=BlockPos.containing(destination);var box=owner.getBoundingBox().move(destination.subtract(owner.position()));
+        return feet.getY()>level.getMinBuildHeight()&&feet.getY()<level.getMaxBuildHeight()-3
+                &&PowerCombat.isLoadedAndUnobstructed(level,owner,box)&&!level.containsAnyLiquid(box)
+                &&level.hasChunkAt(feet.below())&&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);
+    }
+    static boolean insideRealm(Entity e){return e!=null&&e.level().dimension().equals(DIMENSION);}
+    static boolean owns(Entity e){var a=e==null||e.getServer()==null?null:ACTIVE.get(e.getServer());return a!=null&&a.current()&&(a.owner==e||a.bodies.stream().anyMatch(b->b==e));}
+    @Override public void close(){
+        if(!owner.server.isSameThread())throw new IllegalStateException("Native chamber closes on original server thread");
+        if(closed)return;closed=true;ACTIVE.remove(owner.server,this);
+        for(var body:bodies)if(!body.isRemoved())body.discard();bodies.clear();
+        for(var c:List.copyOf(chunks)){level.getChunkSource().removeRegionTicket(TICKET,c,2,attempt);chunks.remove(c);}
+    }
+}

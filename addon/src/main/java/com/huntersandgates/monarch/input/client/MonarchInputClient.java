@@ -29,6 +29,13 @@ public final class MonarchInputClient {
     private static Action wheelAction;
     private static long tick,sequence;
     private MonarchInputClient(){}
+    /** A server-supplied adopted-profile observation for this exact client
+     * connection. It changes descriptions only, never admission or skill names.
+     * A container may suspend controls while its descriptions stay current. */
+    public static boolean rangedPresentation(){
+        var mc=Minecraft.getInstance();return state!=null&&connection!=null&&mc.getConnection()==connection
+                &&mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(state.owner())&&state.family().equals("sans");
+    }
     static void receive(MonarchControlStatePacket.State next){
         var mc=Minecraft.getInstance();
         if(mc.player==null||mc.getConnection()==null||!mc.player.getUUID().equals(next.owner())||!next.family().equals("sans"))return;

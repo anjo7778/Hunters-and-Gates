@@ -230,6 +230,21 @@ public final class NativeCastCommits {
                 &&r.paymentKind()==PaymentKind.PLAYER_MANA&&r.paidAmount()>0&&!r.borrowed()&&r.level()==actor.level()
                 &&now>=r.tick()&&now-r.tick()<=1200&&PowerCombat.isCurrentSession(actor,r.castSession()));
     }
+    /** The retained receipt of this exact live player lease, for a synchronous
+     * outcome observer. This read-only identity grants neither an effect nor a
+     * second payment; callers cannot supply a receipt or manufacture its key. */
+    public static Optional<Receipt> paidReceipt(LivingEntity actor,PowerEngine.StepLease lease){
+        if(!(actor instanceof ServerPlayer player)||!owningThread(player)||lease==null
+                ||lease.nativeCastIdentity()==null||!lease.valid(player))return Optional.empty();
+        var proofs=PAID_PROOFS.get(player);if(proofs==null)return Optional.empty();
+        long now=player.serverLevel().getGameTime();
+        return proofs.stream().filter(r->r.eventId().equals(lease.nativeCastIdentity())
+                &&r.abilityId().equals(lease.abilityId())&&r.actorId().equals(player.getUUID())
+                &&r.paymentKind()==PaymentKind.PLAYER_MANA&&r.paidAmount()>0&&!r.borrowed()
+                &&r.level()==player.level()&&Objects.equals(r.holder(),holder(player))
+                &&r.catalogueFingerprint().equals(PowerCatalog.fingerprint())
+                &&now>=r.tick()&&now-r.tick()<=1200&&PowerCombat.isCurrentSession(player,r.castSession())).findFirst();
+    }
     /** Adopted Sans casts use their exact private ranged definition. The stable
      * native Shadow route and the authenticated original first-Job arena kit keep
      * their native owners; neither exception grants ordinary pre-job abilities.
@@ -404,12 +419,12 @@ public final class NativeCastCommits {
     /** Stage only during the same real native execution; no work runs until its original useful action is paid and committed. */
     public static boolean afterCommit(LivingEntity actor,PowerEngine.StepLease lease,Consumer<Receipt> action){
         var frame=current();
-        // Only the exact new paid personal Shortcut can stage its effect with
-        // its pending scoped lease. Delivery still requires that SAME lease to
-        // be genuinely funded/valid after original MP and cooldown commit.
-        boolean pendingShortcut=frame!=null&&frame.ranged!=null&&frame.ranged.movementAction()&&frame.funding!=null&&frame.funding.pending()
+        // Only the exact paid movement or optional utility plan may stage its
+        // private callback with this pending scoped lease. Delivery still
+        // requires that SAME lease after original positive MP/cooldown commit.
+        boolean pendingAction=frame!=null&&frame.ranged!=null&&(frame.ranged.movementAction()||frame.ranged.utilityAction())&&frame.funding!=null&&frame.funding.pending()
                 &&lease!=null&&lease.planningValid(actor)&&frame.eventId.equals(lease.nativeCastIdentity());
-        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)&&!pendingShortcut
+        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)&&!pendingAction
                 ||!frame.ability.id().equals(PowerEngine.currentAbility(actor))
                 ||!frame.ability.id().equals(lease.abilityId())||frame.definition.steps().stream().noneMatch(s->s==lease.step())
                 ||frame.deferred.size()>=MAX_DEFERRED||frame.payment==PaymentKind.PLAYER_MANA&&!frame.executing)return false;

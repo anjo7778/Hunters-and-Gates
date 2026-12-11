@@ -120,6 +120,19 @@ public final class PowerRuntime {
         return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->state.lease==lease
                 &&state.nativePaid&&valid(actor,state,level.getGameTime()));
     }
+    /** Original paid transformation attribution for an actual native melee hit.
+     * This readout supplies no new payment, source or movement permission. */
+    public static PowerEngine.StepLease paidMonarchManifestationLease(LivingEntity actor,String abilityId){
+        // A lease can drive native operators. Expose it only to the original
+        // melee capture owner, never as a public diagnostic capability.
+        if(StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass()
+                !=com.huntersandgates.monarch.MonarchAuthorityDamage.class)return null;
+        if(actor==null||abilityId==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||MonarchTechniques.requiredIdentity(abilityId).isEmpty())return null;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().filter(state->state.nativePaid
+                &&state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&abilityId.equals(state.lease.abilityId())
+                &&valid(actor,state,level.getGameTime())).map(state->state.lease).findFirst().orElse(null);
+    }
     /** Attribution for a completed outcome, including the hit which just exhausted a paid reserve.
      * This does not authorize another effect: live effects must use ownsPaidMonarchLease. */
     public static boolean hasPaidMonarchOutcomeSource(LivingEntity actor,String abilityId){

@@ -11,7 +11,7 @@ import net.minecraft.world.entity.Mob;
 /** One live owner of the shared native Job/Last Judgment arena. Tags and saved
  * UUIDs never authorize an entity join or displace an original live session. */
 final class RangedJudgmentArena {
-    enum Kind { JOB_CHANGE, LAST_JUDGMENT }
+    enum Kind { JOB_CHANGE, LAST_JUDGMENT, BEYOND_SOVEREIGN, DIVINE }
     private static final IdentityHashMap<MinecraftServer, Lease> ACTIVE = new IdentityHashMap<>();
     private RangedJudgmentArena() {}
 

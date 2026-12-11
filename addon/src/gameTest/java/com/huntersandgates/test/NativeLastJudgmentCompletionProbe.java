@@ -10,6 +10,7 @@ import com.huntersandgates.policy.*;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import com.nexshey.huntersociety.gate.GateEntryManager;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import fr.saruki.slrdungeons.api.DungeonRank;
 import fr.saruki.slrdungeons.compat.solocraft.GateOpener;
 import java.nio.file.Files;
@@ -38,7 +39,8 @@ import net.solocraft.entity.DatapackGateEntity;
 import net.solocraft.util.VesselClaimSavedData;
 
 /** Continues the genuinely defeated and durably returned Last Judge actor.
- * Only the prior native Job is a declared historical fixture. Gate generation,
+ * The prior native Job and separately declared C licence are historical
+ * fixture inputs, installed before the first encounter. Gate generation,
  * original bodies, damage, native clear and both Authority checkpoints belong
  * to production owners. No HP, mana, AI, membership or award is seeded. */
 final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameTests.Continuation {
@@ -86,12 +88,21 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
                 "The same Survival actor must finish without a refill or resurrection; "+diagnostic());
         h.assertTrue(!f.player.isCreative()&&!f.player.isSpectator()&&!f.player.isInvulnerable()
                         &&!f.player.noPhysics&&!HunterMana.isFree(f.player),"The native actor remains vulnerable and pays for work");
+        h.assertTrue(PowerPolicyServer.authorityHealthy(f.player.server)
+                        &&PowerPolicyServer.authorityLedger(f.player.server).lastJudgments().get(parent.attempt())==parent
+                        &&PowerPolicyServer.lastJudgmentInheritance(f.player.server,f.player.getUUID()).orElse(null)==parent
+                        &&parent.returnedVictory()&&!PowerPolicyServer.lastJudgmentReturnPending(f.player.server,f.player.getUUID()),
+                "The exact original returned Partial history survives every native travel and combat tick");
+        // Real dungeon travel retires the prior cast context. Keep checking
+        // the exact saved parent while native migration establishes the
+        // destination Ready capability; no effect or observer starts before it.
+        // The same original 10,000-tick continuation deadline includes waiting.
+        if(step==1&&(f.player.serverLevel()!=dungeon||f.player.isChangingDimension()||!f.ready()))return false;
         var stage=RangedLastJudgmentQualification.earnedStage(f.player).orElse(null);
         h.assertTrue(stage==AuthorityLedger.Stage.PARTIAL||stage==AuthorityLedger.Stage.COMPLETE,
                 "The exact returned Partial parent remains owned throughout travel and combat");
         if(step==0){enterGallery();next();return false;}
         if(step==1){
-            if(f.player.serverLevel()!=dungeon||f.player.isChangingDimension())return false;
             String id=f.player.getPersistentData().getString("slr_dungeon_instance");if(id.isBlank())return false;
             instance=DungeonInstanceSavedData.get(dungeon).getInstance(UUID.fromString(id)).orElseThrow();
             h.assertTrue(instance.dungeonId().equals(GALLERY.dungeon())&&instance.dimension().equals(dungeon.dimension())
@@ -180,11 +191,22 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         gate.getPersistentData().putDouble("tpx",34_000+ordinal*256);gate.getPersistentData().putDouble("tpy",80);gate.getPersistentData().putDouble("tpz",34_000);
         gate.mobInteract(f.player,InteractionHand.MAIN_HAND);
         var snapshot=GateEntryManager.buildSnapshot(f.player,gate,"");
+        System.out.println("HG_LAST_JUDGMENT_COMPLETE_ENTRY "+new com.google.gson.Gson().toJson(Map.of(
+                "scope","original_native_gate_snapshot_after_actual_returned_partial_with_declared_historical_C_license",
+                "declared_start",f.startingRecord(),"snapshot",snapshot.toString())));
         h.assertTrue(snapshot.getBoolean("soloAllowed")||snapshot.getBoolean("soloPermitAffordable"),
-                "Actual prior ownership and existing resources must satisfy original gate entry: "+snapshot);
+                "Actual prior ownership and existing resources must satisfy original gate entry: rank="+snapshot.getString("hunterRank")
+                        +", level="+snapshot.getInt("hunterLevel")+", state="+snapshot.getString("soloState")
+                        +", reason="+snapshot.getString("soloReason")+", gold="+snapshot.getLong("playerGold"));
+        long wallet=PlayerGuildFunds.balance(f.player);
+        h.assertTrue(f.start==NativeLastJudgmentFixtures.Start.ENDGAME_C_LICENSE_COMPONENT
+                        &&snapshot.getInt("hunterRankScore")==3&&snapshot.getBoolean("soloAllowed")&&wallet==0,
+                "The explicitly supplied historical C licence and surviving original level qualify through normal free solo entry");
         GateEntryManager.handleAction(f.player,gate.getStringUUID(),snapshot.getBoolean("soloAllowed")?"solo":"solo_permit");
         h.assertTrue(f.player.getPersistentData().hasUUID("hs_active_gate")&&gate.getUUID().equals(f.player.getPersistentData().getUUID("hs_active_gate")),
                 "Original Society entry authorizes the exact Hunter; no participant is installed by this helper");
+        h.assertTrue(PlayerGuildFunds.balance(f.player)==wallet&&!f.player.getPersistentData().getBoolean("hs_active_gate_permit_refund_pending"),
+                "Genuine licence-based admission creates no paid permit or synthetic credit balance");
     }
     private List<LivingEntity> originalTargets(){
         h.assertTrue(instance.rooms().size()==1&&instance.encounters().size()<=4,"Bounded authored encounter inventory");

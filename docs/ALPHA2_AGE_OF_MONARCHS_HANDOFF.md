@@ -36,7 +36,7 @@ candidate identity.
 | Save ownership | The original `huntersgates_release_profile` saved-data owner stores the exact Alpha 2 identifier under schema 1. No parallel world owner is introduced. |
 | World admission | New worlds only; exact same-profile reopen is allowed. Alpha 1, legacy and unknown profiles cannot adopt an Alpha 2 save. Alpha 2 cannot adopt Alpha 1 or existing unmarked worlds. |
 | Raw configuration | Missing selection retains the legacy default. Present unknown identifiers and wrong types are explicitly refused, never silently corrected to legacy. |
-| New advancement | Candidate release scope admits the existing native Shadow route and earned native Judgment. The latter requires actual native quest eligibility, returned six-chamber ranged proof and the original one-use claim; campaign acceptance remains pending. The other seven new Monarch routes and new NPC ascension remain closed. |
+| New advancement | Current development integration admits all nine Monarch identities through their guarded native selection and claim owners. Judgment requires actual native quest eligibility, returned six-chamber ranged proof and the original one-use claim; its full campaign acceptance remains pending. All 22 controlled acquisition cases pass at c4f34a84; synthetic starting prerequisites are not naturally earned campaigns. New NPC ascension remains closed. |
 | Earned state | Existing identity reconciliation, native claims, class portfolios and earned state keep their existing owners. Retired family-acquisition entry points remain retired. |
 | Dependencies | The same 24 pinned Alpha 1 dependencies and settings, with an explicit Alpha 2 release config. The build contributes its actual inspected addon bytes as the 25th archive. |
 | Evidence | Candidates remain `prepared-not-accepted`, new-world-only, with publication and activation disabled. A build or server launch does not qualify advanced gameplay. |
@@ -98,9 +98,11 @@ status before using the historical source review below as an implementation plan
 2. Reconcile Authority fragment provenance, custody, ledgers, attunement and trials
    from the reviewed candidates. Existing SLR XP, mana, rank, class and ownership
    remain authoritative; no second wallet or progression store is permitted.
-3. Add earned God qualification through that integrated progression. The current
-   `SansQualification.nativeAuthorityAttuned` and `nativeGodQualification` return
-   false; implement their real evidence path before opening those gates.
+3. Qualify earned God progression through the integrated returned histories.
+   The initial source had stubbed Authority and God observations; the continued
+   candidate now implements Judgment and seven shared Monarch routes. Read the
+   current integration status and original source-bound native results before
+   treating any route as verified.
 4. Integrate the Sans V2 projection over retained native technique IDs: Bone
    Manipulation, Bone Construction, Osteoforge, Gaster Blaster Manipulation, Blue
    Soul Manipulation, Shortcut, Soul Restoration, Last Corridor, Final Judgment

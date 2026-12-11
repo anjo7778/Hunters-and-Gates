@@ -21,6 +21,8 @@ public final class JudgmentProgressCommands {
                 .then(Commands.literal("enter").requires(JudgmentProgressCommands::mayEnter).executes(c->enter(c.getSource()))
                         .then(Commands.literal("job").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.JOB_CHANGE)))
                         .then(Commands.literal("last_judgment").executes(c->lastJudgment(c.getSource())))
+                        .then(Commands.literal("beyond_sovereign").executes(c->ascension(c.getSource(),com.huntersandgates.policy.JudgmentAscension.Kind.BEYOND_SOVEREIGN)))
+                        .then(Commands.literal("divine").executes(c->ascension(c.getSource(),com.huntersandgates.policy.JudgmentAscension.Kind.DIVINE)))
                         .then(Commands.literal("transcendent").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.TRANSCENDENCE)))
                         .then(Commands.literal("authority").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.AUTHORITY)))
                         .then(Commands.literal("ascension").executes(c->enter(c.getSource(),JudgmentTrialProgress.Trial.ASCENSION))))
@@ -40,7 +42,14 @@ public final class JudgmentProgressCommands {
         tell(source,JudgmentHall.enter(source.getPlayerOrException()));return 1;
     }
     private static int enter(CommandSourceStack source,JudgmentTrialProgress.Trial trial)throws CommandSyntaxException{
+        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(source.getPlayerOrException())){
+            if(trial==JudgmentTrialProgress.Trial.TRANSCENDENCE)return ascension(source,com.huntersandgates.policy.JudgmentAscension.Kind.BEYOND_SOVEREIGN);
+            if(trial==JudgmentTrialProgress.Trial.ASCENSION)return ascension(source,com.huntersandgates.policy.JudgmentAscension.Kind.DIVINE);
+        }
         tell(source,JudgmentHall.enter(source.getPlayerOrException(),trial));return 1;
+    }
+    private static int ascension(CommandSourceStack source,com.huntersandgates.policy.JudgmentAscension.Kind kind)throws CommandSyntaxException{
+        tell(source,com.huntersandgates.families.sans.ranged.RangedAscensionTrials.enter(source.getPlayerOrException(),kind));return 1;
     }
     private static int lastJudgment(CommandSourceStack source)throws CommandSyntaxException{
         tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.enter(source.getPlayerOrException()));return 1;
@@ -49,6 +58,9 @@ public final class JudgmentProgressCommands {
         tell(source,JudgmentHall.practice(source.getPlayerOrException(),trial));return 1;
     }
     private static int leave(CommandSourceStack source,boolean abandon)throws CommandSyntaxException{
+        if(com.huntersandgates.families.sans.ranged.RangedAscensionTrials.ownsReturn(source.getPlayerOrException())){
+            tell(source,com.huntersandgates.families.sans.ranged.RangedAscensionTrials.leave(source.getPlayerOrException(),abandon));return 1;
+        }
         if(com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.ownsReturn(source.getPlayerOrException())){
             tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.leave(source.getPlayerOrException(),abandon));return 1;
         }
@@ -72,9 +84,12 @@ public final class JudgmentProgressCommands {
             tell(source,JudgmentHall.status(owner));
             tell(source,"Native Job Change: level "+nativeJob.level()+"/"+nativeJob.jobLevel()+", earned points met="+nativeJob.nativePointsMet()+", selection pending="+nativeJob.selectionPending()+".");
             tell(source,"Soul Warden: "+(nativeJob.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
+            com.huntersandgates.families.sans.ranged.RangedEarnedDevelopment.title(owner)
+                    .ifPresent(title->tell(source,"Judgment title: "+title));
             tell(source,com.huntersandgates.families.sans.ranged.RangedLastJudgmentTrial.status(owner));
             tell(source,com.huntersandgates.families.sans.ranged.RangedCompletionAchievements.status(owner));
-            tell(source,"/hunterjudgment enter job|last_judgment | leave | abandon | claim. Last Judgment requires the earned native Job and grants initial Authority only after actual victory and safe return.");return 1;
+            tell(source,com.huntersandgates.families.sans.ranged.RangedAscensionTrials.status(owner));
+            tell(source,"/hunterjudgment enter job|last_judgment|beyond_sovereign|divine | leave | abandon | claim. Each major trial requires its earned original predecessor and actual safe return.");return 1;
         }
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
             source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;

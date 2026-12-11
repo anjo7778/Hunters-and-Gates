@@ -909,6 +909,7 @@ public final class RenderedClientSmoke {
         if (ModList.get().isLoaded("hunter_society")) {
             serverAwait("native society initialization completes", NativeSocietyClientProbe::ready);
             serverFixture("prepare registered native presentation identities", NativePresentationClientProbe::prepare);
+            serverAwait("original native presentation policy adoption completes", NativePresentationClientProbe::serverReady);
             waitFor("extended registered nameplates and native skins synchronize", NativePresentationClientProbe::clientReady);
             action("observe synchronized public native nameplates", NativePresentationClientProbe::observeClientNames);
             screenshot("native_registered_nameplates", -1);
@@ -2218,7 +2219,8 @@ public final class RenderedClientSmoke {
             boolean projectionFormation=id.equals("weapon_projection_authority");
             if(com.huntersandgates.families.sans.SansRoadmapRules.requiresTrueAuthority(id)
                     ||com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(id)
-                    ||id.equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)){
+                    ||id.equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID)
+                    ||com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(id).isPresent()){
                 planNativeQualificationDenied(skill);continue;
             }
             var familyProbe=com.huntersandgates.test.client.extensions.FamilyClientProbes.find(skill);
@@ -2516,7 +2518,8 @@ public final class RenderedClientSmoke {
 
     private void planNativeQualificationDenied(PowerCatalog.Ability skill){
         String id=skill.id();boolean route=id.equals(com.huntersandgates.families.sans.SansDimensionalRoutes.ID);
-        String reason=route?"native discovered route unavailable in fixture"
+        boolean adoptedOnly=com.huntersandgates.families.sans.ranged.RangedUtilityRules.mode(id).isPresent();
+        String reason=adoptedOnly?"native adopted ranged utility unavailable in legacy fixture":route?"native discovered route unavailable in fixture"
                 :com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(id)?"native God qualification unavailable":"native true Authority qualification unavailable";
         var host=familyProbeHost(skill);String capture="probe_"+id+"_native_gate";
         host.action("clear prior family observers before native gate "+id,()->familyFrameObservers.clear());
@@ -2525,11 +2528,20 @@ public final class RenderedClientSmoke {
             vars(p).Player=true;vars(p).Level=100;vars(p).prevLevel=100;
             closeMonarchQualification();prepareGalleryClassAdmission(p,skill);
             NativeHunterAccess.learn(p,ability(id));AbilityCooldowns.clear(p,"huntersgates",id);refill(p);
-            boolean qualified=route?com.huntersandgates.families.sans.SansDimensionalRoutes.nativeAuthorized(p)
+            if(adoptedOnly){
+                host.check(PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==0,
+                        "The legacy full gallery retains its actual healthy unadopted world");
+                host.check(!com.huntersandgates.families.sans.ranged.RangedLearningEligibility.automaticLearningAllowed(p,skill)
+                                &&!PowerEvolution.canUse(p,skill),
+                        "Retained utility names and a legacy native Job cannot enable adopted-only learning or casts");
+            }
+            boolean qualified=adoptedOnly?com.huntersandgates.families.sans.ranged.RangedUtilityPlanning.available(p,skill)
+                    :route?com.huntersandgates.families.sans.SansDimensionalRoutes.nativeAuthorized(p)
                     :com.huntersandgates.families.sans.SansRoadmapRules.requiresGodQualification(id)?com.huntersandgates.families.sans.SansQualification.godQualified(p)
                     :com.huntersandgates.families.sans.SansQualification.trueAuthority(p);
             host.check(!qualified,"Pinned native prerequisite is unavailable for this actual gallery owner: "+id);
             double mana=HunterMana.current(p),level=vars(p).Level;var job=net.solocraft.api.vessel.VesselRegistry.of(p);String rank=NativeHunterAccess.rank(p);
+            var nativeState=vars(p).serializeNBT(p.registryAccess());int constructs=PowerCombat.activeConstructs(p);
             var commits=new ArrayList<com.huntersandgates.power.NativeCastCommits.Receipt>();
             host.check(net.solocraft.api.skill.HunterAbilityRegistry.byName(ability(id)).isPresent(),"The actual native registry retains this root: "+id);
             try(var watch=com.huntersandgates.power.NativeCastCommits.observe(p,20,()->true,commits::add).orElseThrow()){
@@ -2539,8 +2551,14 @@ public final class RenderedClientSmoke {
             host.check(HunterMana.current(p)==mana&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",id),"Unavailable native qualification spends no mana and starts no cooldown: "+id);
             host.check(vars(p).Level==level&&net.solocraft.api.vessel.VesselRegistry.of(p).equals(job)&&NativeHunterAccess.rank(p).equals(rank)
                     &&NativeHunterAccess.hasLearned(p,ability(id)),"Denied root preserves the native level, job, rank and retained learned skill: "+id);
-            galleryNativeDenied.put(id,Map.of("reason",reason,"native_dispatch_recognized",true,"committed_casts",commits.size(),"mana_before",mana,
+            host.check(nativeState.equals(vars(p).serializeNBT(p.registryAccess()))&&PowerCombat.activeConstructs(p)==constructs,
+                    "Unavailable native root preserves every original native variable and owned effect: "+id);
+            var denial=new LinkedHashMap<String,Object>();
+            denial.putAll(Map.of("reason",reason,"native_dispatch_recognized",true,"committed_casts",commits.size(),"mana_before",mana,
                     "mana_after",HunterMana.current(p),"cooldown_started",false,"native_qualification_available",false,"screen_capture",capture,"native_state_preserved",true));
+            if(adoptedOnly){denial.put("world_sans_ranged_version",PowerPolicyServer.sansRangedVersion(p.server));
+                denial.put("automatic_learning_available",false);denial.put("no_effects",true);}
+            galleryNativeDenied.put(id,denial);
         });
         host.action("display actual native qualification reason "+id,()->mc.setScreen(new NativeQualificationSmokeScreen(id,skill.name(),reason)));
         host.captureScreen(capture,id,()->mc.screen instanceof NativeQualificationSmokeScreen screen&&screen.ability.equals(id)&&screen.frames()>1,

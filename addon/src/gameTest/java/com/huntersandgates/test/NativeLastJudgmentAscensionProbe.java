@@ -1,0 +1,418 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.families.sans.ranged.*;
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.monarch.input.MonarchInputArbiter;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.policy.*;
+import com.huntersandgates.power.NativeCastCommits;
+import com.huntersandgates.power.PowerCombat;
+import java.nio.file.Files;
+import java.util.*;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.*;
+import net.minecraft.network.protocol.game.ServerboundInteractPacket;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.api.HunterMana;
+import net.solocraft.api.skill.HunterAbilityRegistry;
+import net.solocraft.api.skill.HunterSkills;
+import net.solocraft.entity.Portal12Entity;
+import net.solocraft.util.VesselClaimSavedData;
+
+/** Continues the same actually earned Complete actor after its real Verdict
+ * mechanism. No later history, opponent capability, HP/MP or skill is seeded.
+ * Deliberately unpaid damage belongs only to the explicit negative attempt. */
+final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTests.Continuation {
+    private enum Step { EXIT, ABANDON_ENTER, ABANDON_RETURN, FAULT_ENTER, FAULT_COMBAT, FAULT_RETURN,
+        BEYOND_ENTER, BEYOND_COMBAT, BEYOND_RETURN, DIVINE_ENTER, DIVINE_COMBAT, DIVINE_RETURN }
+    private static final String GASTER=RangedLegacyRoutes.Destination.GASTER_DOMINION.canonicalRoot;
+    private static final String BONES=RangedLegacyRoutes.Destination.BONE_DOMINION.canonicalRoot;
+    private static final String GRAVITY=RangedLegacyRoutes.Destination.SOUL_GRAVITY.canonicalRoot;
+    private static final String VERDICT=RangedLegacyRoutes.Destination.FINAL_VERDICT.canonicalRoot;
+    private final GameTestHelper h;private final NativeLastJudgmentFixtures f;
+    private final JudgmentCompletion completion;private final LastJudgmentInheritance inherited;
+    private final AuthorityLedger originalAuthority;private final CompoundTag originalClaims;
+    private final Map<UUID,Mob> originals=new LinkedHashMap<>();
+    private final Map<UUID,RangedAscensionTrials.EnemyPermit> permits=new LinkedHashMap<>();
+    private final Map<UUID,NativeCastCommits.Receipt> payments=new LinkedHashMap<>();
+    private final Set<UUID> actualDeaths=new HashSet<>();
+    private final Consumer<LivingDeathEvent> deaths=this::died;
+    private NativeCastCommits.Subscription watch;private ServerLevel watchedWorld;private UUID watchedSession;
+    private Step step=Step.EXIT;private int age,stepAt,lastCastAt=-20,watchUntil,lastTrace=-500,room=-1,casts;
+    private UUID attempt,abandoned,failed,beyondAttempt,divineAttempt,preSession;
+    private Mob target;private JudgmentAscension beyond,divine;private double output=-1,committedMana;
+    private long gesture;private boolean closed,done,fault,exitRequested;
+
+    NativeLastJudgmentAscensionProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture){
+        h=helper;f=fixture;var server=f.player.server;
+        completion=PowerPolicyServer.judgmentCompletion(server,f.player.getUUID()).orElseThrow();
+        inherited=PowerPolicyServer.lastJudgmentInheritance(server,f.player.getUUID()).orElseThrow();
+        originalAuthority=PowerPolicyServer.authorityLedger(server);
+        originalClaims=VesselClaimSavedData.get(server.overworld()).save(new CompoundTag(),server.registryAccess()).copy();
+        h.assertTrue(completion.completed()&&completion.matches(inherited)&&completion.victory().isPresent()
+                        &&RangedLastJudgmentQualification.earnedStage(f.player).orElse(null)==AuthorityLedger.Stage.COMPLETE
+                        &&RangedAscensionQualification.earned(f.player).isEmpty(),
+                "Only the same original completed native dungeon achievement actor starts the ordered ascension continuation");
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDeathEvent.class,deaths);
+    }
+    @Override public boolean tick(){
+        if(done)return true;
+        h.assertTrue(!closed&&++age<=82_000&&f.player.isAlive()&&!f.player.isRemoved(),
+                "The same actual actor must survive the ordered paid continuation; "+diagnostic());
+        h.assertTrue(PowerPolicyServer.authorityHealthy(f.player.server)
+                        &&PowerPolicyServer.judgmentCompletion(f.player.server,f.player.getUUID()).orElse(null)==completion
+                        &&PowerPolicyServer.lastJudgmentInheritance(f.player.server,f.player.getUUID()).orElse(null)==inherited,
+                "No later trial can replace either original earned parent");
+        if(step==Step.EXIT){exitDungeon();trace();return false;}
+        if(!f.ready())return false;watchPayments();trace();
+        switch(step){
+            case ABANDON_ENTER->{
+                preSession=PowerCombat.castSession(f.player);enter(JudgmentAscension.Kind.BEYOND_SOVEREIGN);abandoned=attempt;
+                h.assertTrue(RangedAscensionTrials.observe(f.player).orElseThrow().roster().isEmpty(),"Abandonment precedes every original opponent");
+                RangedAscensionTrials.leave(f.player,true);next(Step.ABANDON_RETURN);
+            }
+            case ABANDON_RETURN->{if(returned()){
+                var record=record(abandoned);h.assertTrue(record.state()==JudgmentAscension.State.FAILED_RETURNED&&record.rooms().isEmpty()
+                                &&PowerCombat.isCurrentSession(f.player,preSession)&&RangedAscensionQualification.earned(f.player).isEmpty(),
+                        "Actual pre-arena abandonment is durable, awards nothing and preserves the original native cast context");
+                refuseDivine();next(Step.FAULT_ENTER);
+            }}
+            case FAULT_ENTER->{choose(.15);enter(JudgmentAscension.Kind.BEYOND_SOVEREIGN);failed=attempt;next(Step.FAULT_COMBAT);}
+            case FAULT_COMBAT->fault();
+            case FAULT_RETURN->{if(returned()){
+                var record=record(failed);h.assertTrue(record.state()==JudgmentAscension.State.FAILED_RETURNED&&record.rooms().isEmpty()
+                                &&fault&&target!=null&&!target.isAlive()&&actualDeaths.contains(target.getUUID())
+                                &&RangedAscensionQualification.earned(f.player).isEmpty(),
+                        "Actual unpaid fatal damage cannot consume an earlier paid hit as an ascension room victory");
+                target=null;next(Step.BEYOND_ENTER);
+            }}
+            case BEYOND_ENTER->{choose(1);enter(JudgmentAscension.Kind.BEYOND_SOVEREIGN);beyondAttempt=attempt;next(Step.BEYOND_COMBAT);}
+            case BEYOND_COMBAT->{fight();if(!RangedAscensionTrials.active(f.player))next(Step.BEYOND_RETURN);}
+            case BEYOND_RETURN->{if(returned()){
+                beyond=record(beyondAttempt);verifyVictory(beyond,JudgmentAscension.Kind.BEYOND_SOVEREIGN);
+                h.assertTrue(RangedAscensionQualification.earned(f.player).orElse(null)==RangedDevelopmentLimits.TRANSCENDENT,
+                        "Only the real returned three-room result yields Transcendent development");
+                rejectCopiedDivineReceipt();target=null;next(Step.DIVINE_ENTER);
+            }}
+            case DIVINE_ENTER->{choose(.15);enter(JudgmentAscension.Kind.DIVINE);divineAttempt=attempt;next(Step.DIVINE_COMBAT);}
+            case DIVINE_COMBAT->{fight();if(!RangedAscensionTrials.active(f.player))next(Step.DIVINE_RETURN);}
+            case DIVINE_RETURN->{if(returned()){
+                divine=record(divineAttempt);verifyVictory(divine,JudgmentAscension.Kind.DIVINE);verifyFinal();done=true;return true;
+            }}
+            default->throw new AssertionError("Unexpected ordered trial phase");
+        }
+        return false;
+    }
+    private void next(Step next){step=next;stepAt=age;room=-1;lastTrace=-500;}
+    private JudgmentAscension record(UUID id){return Objects.requireNonNull(PowerPolicyServer.authorityLedger(f.player.server).judgmentAscensions().get(id));}
+    private boolean returned(){return !RangedAscensionTrials.active(f.player)&&!PowerPolicyServer.judgmentAscensionReturnPending(f.player.server,f.player.getUUID())
+            &&f.player.serverLevel()==f.player.server.overworld()&&PowerCombat.hasLoadedBlockSupport(f.player.serverLevel(),f.player);}
+    private void enter(JudgmentAscension.Kind kind){
+        String reason=RangedAscensionTrials.enter(f.player,kind);var state=RangedAscensionTrials.observe(f.player).orElse(null);
+        h.assertTrue(state!=null&&state.kind()==kind&&state.step().equals("BUILD"),"Real ordered admission must reserve its own attempt: "+reason);
+        attempt=state.attempt();target=null;room=-1;
+    }
+    private void exitDungeon(){
+        h.assertTrue(age-stepAt<=2400,"The real cleared native dungeon must expose and honor its own exit; "+diagnostic());
+        if(f.player.serverLevel()==f.player.server.overworld()){
+            h.assertTrue(exitRequested,"Only the actual original native portal interaction may return this completed actor");
+            if(!f.ready()||!PowerCombat.hasLoadedBlockSupport(f.player.serverLevel(),f.player))return;
+            next(Step.ABANDON_ENTER);return;
+        }
+        var world=f.player.serverLevel();var fatal=completion.victory().orElseThrow().fatal();
+        h.assertTrue(world.dimension().location().toString().equals(fatal.dimension())
+                        &&f.player.getPersistentData().getString("slr_dungeon_instance").equals(fatal.instance().toString()),
+                "The original same cleared instance retains the actual actor until native exit");
+        var exits=world.getEntitiesOfClass(Portal12Entity.class,f.player.getBoundingBox().inflate(96),
+                portal->portal.getPersistentData().getString("slr_dungeon_instance").equals(fatal.instance().toString()));
+        h.assertTrue(exits.size()<=1,"Only the original scoped native return portal may be used");
+        if(exits.isEmpty())return;var exit=exits.getFirst();
+        if(f.player.distanceToSqr(exit)>2.5*2.5){moveToward(exit.position(),exit);return;}
+        face(exit);
+        if(age%20==0){f.player.connection.handleInteract(ServerboundInteractPacket.createInteractionPacket(exit,false,InteractionHand.MAIN_HAND));exitRequested=true;}
+    }
+    private void watchPayments(){
+        var world=f.player.serverLevel();var session=PowerCombat.castSession(f.player);
+        if(watch!=null&&watchedWorld==world&&session.equals(watchedSession)&&age<watchUntil)return;
+        if(watch!=null)watch.close();watchedWorld=world;watchedSession=session;watchUntil=age+80;
+        watch=NativeCastCommits.observe(f.player,120,()->!closed&&f.player.serverLevel()==world&&PowerCombat.isCurrentSession(f.player,session),receipt->{
+            h.assertTrue(receipt.actorId().equals(f.player.getUUID())&&receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                            &&receipt.paidAmount()>0&&!receipt.borrowed()&&payments.size()<8192,
+                    "Every observed campaign cast belongs to the original positive native player debit");
+            payments.putIfAbsent(receipt.eventId(),receipt);
+        }).orElseThrow();
+    }
+    private boolean cast(String id){
+        if(age-lastCastAt<8||AbilityCooldowns.remainingTicks(f.player,"huntersgates",id)>0)return false;
+        var ability=PowerCatalog.get().abilities().get(id);if(ability==null||!HunterSkills.hasLearned(f.player,ability.name()))return false;
+        var prepared=RangedNativeAdmission.prepare(f.player,ability);if(prepared.prepared().isEmpty())return false;
+        var plan=prepared.prepared().orElseThrow();int price=plan.nativePrice();plan.close();
+        double before=HunterMana.current(f.player);var actual=new ArrayList<NativeCastCommits.Receipt>();
+        try(var observation=NativeCastCommits.observe(f.player,1,()->!closed,actual::add).orElseThrow()){
+            HunterAbilityRegistry.cast(f.player,ability.name());
+        }
+        h.assertTrue(actual.size()==1&&actual.getFirst().ability()==ability&&actual.getFirst().paidAmount()==price&&price>0
+                        &&actual.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!actual.getFirst().borrowed()
+                        &&before-HunterMana.current(f.player)==price,
+                "A planned original input must produce its genuine exact receipt and positive bank debit; "+id+", "+diagnostic());
+        payments.putIfAbsent(actual.getFirst().eventId(),actual.getFirst());casts++;committedMana+=price;lastCastAt=age;return true;
+    }
+    private void fault(){
+        var state=RangedAscensionTrials.observe(f.player).orElse(null);
+        h.assertTrue(state!=null&&age-stepAt<=2400,"The explicit unpaid-fatal negative must reach its original room; "+diagnostic());
+        if(!state.step().equals("COMBAT"))return;
+        capture(state);target=target(state);h.assertTrue(target!=null,"The exact original negative roster remains present");
+        circle(target);if(!focus(target))return;
+        if(RangedKarma.observe(f.player,target).filter(mark->mark.marks()>0).isEmpty()){cast(GASTER);return;}
+        h.assertTrue(target.isAlive()&&target.getHealth()<target.getMaxHealth()&&casts>0&&committedMana>0,
+                "An original paid positive chip precedes the deliberately separate unpaid fatal negative");
+        fault=true;NativeHunterAccess.hurt(f.player,target,10_000);
+        h.assertTrue(!target.isAlive()&&actualDeaths.contains(target.getUUID()),
+                "The negative uses an actual uncanceled native player fatal hit, never a killed flag or forged death event");
+        next(Step.FAULT_RETURN);
+    }
+    private void fight(){
+        var state=RangedAscensionTrials.observe(f.player).orElse(null);if(state==null)return;
+        h.assertTrue(age-stepAt<=36_040,"The actual fixed trial retains its original encounter deadline; "+diagnostic());
+        if(!state.step().equals("COMBAT"))return;
+        var earned=RangedAscensionQualification.earned(f.player).orElse(null);
+        h.assertTrue(state.kind()==JudgmentAscension.Kind.DIVINE?earned==RangedDevelopmentLimits.TRANSCENDENT:earned==null,
+                "Unreturned current-room progress cannot grant its pending later development");
+        capture(state);target=target(state);if(target==null)return;
+        boolean judgment=JudgmentAscension.requiredMechanics(state.kind(),state.room()).contains(JudgmentAscension.Mechanic.JUDGMENT)
+                &&!state.useful().contains(JudgmentAscension.Mechanic.JUDGMENT);
+        boolean evasion=JudgmentAscension.requiresEvasion(state.kind(),state.room())&&!state.evasion();
+        choose(judgment?.15:1);
+        if(evasion)face(target);else circle(target);
+        if(!focus(target))return;
+        if(JudgmentAscension.requiresControl(state.kind(),state.room())&&!state.control()){cast(GRAVITY);return;}
+        // A free test movement cannot supply the required paid evasion. Wait
+        // for the ordinary automatic Shortcut owner and actual ray resolution.
+        if(evasion)return;
+        if(judgment){
+            if(RangedKarma.observe(f.player,target).filter(mark->mark.marks()>0).isEmpty())cast(GASTER);
+            else cast(VERDICT);
+            return;
+        }
+        if(!state.useful().contains(JudgmentAscension.Mechanic.GASTER)){cast(GASTER);return;}
+        if(JudgmentAscension.requiredMechanics(state.kind(),state.room()).contains(JudgmentAscension.Mechanic.BONES)
+                &&!state.useful().contains(JudgmentAscension.Mechanic.BONES)){cast(BONES);return;}
+        if(!cast(age%24<12?GASTER:BONES))cast(age%24<12?BONES:GASTER);
+    }
+    private void capture(RangedAscensionTrials.Observation state){
+        if(room!=state.room()){room=state.room();target=null;lastTrace=-500;}
+        h.assertTrue(state.roster().size()==state.kind().rosterSize(state.room()),"The current room keeps its exact authored original roster");
+        for(var id:state.roster())if(!originals.containsKey(id)){
+            var entity=f.player.serverLevel().getEntity(id);h.assertTrue(entity instanceof Mob,"A roster entry is an actual native Mob body");
+            var body=(Mob)entity;boolean pressure=state.kind()==JudgmentAscension.Kind.BEYOND_SOVEREIGN&&state.room()==0;
+            double health=state.kind()==JudgmentAscension.Kind.DIVINE?1200:state.room()==2?700:160;
+            h.assertTrue(body.isAlive()&&!body.isRemoved()&&!body.isNoAi()&&!body.noPhysics&&!body.isInvulnerable()
+                            &&body.getMaxHealth()==health&&(pressure?body instanceof Husk:body instanceof RangedLastJudgeBossEntity),
+                    "Every supplied trial opponent retains its fixed authored health and genuine vulnerable physical native AI");
+            originals.put(id,body);
+            if(!pressure){
+                var permit=RangedAscensionTrials.enemyPermit(body).orElseThrow();var fixed=RangedLastJudgeRules.opponent(permit.baseline()).orElseThrow();
+                var resource=RangedLastJudgeBoss.observe(permit).orElseThrow();
+                h.assertTrue(permit.boss()==body&&permit.challenger()==f.player&&permit.attempt().equals(state.attempt())&&permit.mayAct()
+                                &&fixed.health()==health&&resource.remaining()+resource.spent()==fixed.capacity(),
+                        "Only the original room creates this exact body capability and finite entity-owned boss reserve");
+                permits.put(id,permit);
+            }else h.assertTrue(RangedAscensionTrials.enemyPermit(body).isEmpty(),"Ordinary pressure Husks receive no private Judge resource owner");
+        }
+    }
+    private Mob target(RangedAscensionTrials.Observation state){
+        if(target!=null&&target.isAlive()&&!target.isRemoved()&&state.roster().contains(target.getUUID()))return target;
+        return state.roster().stream().map(originals::get).filter(Objects::nonNull).filter(b->b.isAlive()&&!b.isRemoved())
+                .min(Comparator.comparingDouble(f.player::distanceToSqr)).orElse(null);
+    }
+    private void choose(double fraction){
+        if(output==fraction)return;
+        var old=RangedPreferencesStore.read(f.player).preferences().orElseThrow();
+        var selected=new RangedPreferences(old.revision(),new RangedPreferences.Gaster(RangedPreferences.Formation.WING,
+                RangedPreferences.Firing.SINGLE,RangedPreferences.BlasterType.STANDARD,1,fraction,RangedPreferences.Targeting.FOCUS,
+                RangedPreferences.Persistence.FOLLOW),new RangedPreferences.Bones(RangedPreferences.BonePattern.BARRAGE,
+                RangedPreferences.RandomStyle.TACTICAL,RangedPreferences.BoneSize.STANDARD,RangedPreferences.BoneColor.WHITE,1,fraction),
+                new RangedPreferences.Gravity(RangedPreferences.GravityAction.REPULSION,1,.5,24),old.utility(),
+                RangedPreferences.Authority.FINAL_VERDICT,RangedPreferences.Spending.CONSERVATIVE,old.reserveMana(),true);
+        h.assertTrue(RangedPreferencesStore.update(f.player,old.revision(),selected).status()==RangedPreferencesStore.Status.SAVED,
+                "The original owner changes ordinary manual choices only; no native progression, resource or damage is installed");
+        output=fraction;
+    }
+    private void face(LivingEntity body){
+        var toward=body.getEyePosition().subtract(f.player.getEyePosition());
+        float yaw=(float)Math.toDegrees(Math.atan2(-toward.x,toward.z));
+        float pitch=(float)-Math.toDegrees(Math.atan2(toward.y,Math.sqrt(toward.x*toward.x+toward.z*toward.z)));
+        f.player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Rot(yaw,pitch,f.player.onGround()));
+    }
+    private boolean focus(LivingEntity body){
+        face(body);var runtime=RangedCombatRuntime.current(f.player).orElseThrow();
+        if(runtime.focus().filter(body.getUUID()::equals).isPresent())return true;
+        boolean clearing=runtime.focus().isPresent();
+        RangedPlayerControls.intent(f.player,new MonarchInputArbiter.Intent(MonarchInputArbiter.Action.FOCUS,MonarchInputArbiter.Kind.PRESS,++gesture));
+        return !clearing&&runtime.focus().filter(body.getUUID()::equals).isPresent();
+    }
+    private void circle(LivingEntity body){
+        var current=f.player.position();double angle=Math.atan2(current.z-.5,current.x-.5)+.08;
+        moveToward(new Vec3(.5+Math.cos(angle)*12,current.y,.5+Math.sin(angle)*12),body);
+    }
+    private void moveToward(Vec3 destination,LivingEntity facing){
+        face(facing);var current=f.player.position();
+        if(!PowerCombat.hasLoadedBlockSupport(f.player.serverLevel(),f.player)||f.player.isChangingDimension())return;
+        var wanted=destination.subtract(current).multiply(1,0,1);if(wanted.lengthSqr()<.01)return;
+        double angle=Math.atan2(wanted.z,wanted.x);var world=f.player.serverLevel();
+        for(double offset:new double[]{0,Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2}){
+            var delta=new Vec3(Math.cos(angle+offset)*.25,0,Math.sin(angle+offset)*.25);var next=current.add(delta);
+            var box=f.player.getBoundingBox().move(delta);var floor=BlockPos.containing(next).below();
+            if(!world.hasChunkAt(floor)||!world.getBlockState(floor).isCollisionShapeFullBlock(world,floor)
+                    ||!PowerCombat.isLoadedAndUnobstructed(world,f.player,f.player.getBoundingBox().expandTowards(delta))
+                    ||!world.getWorldBorder().isWithinBounds(box))continue;
+            f.player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x,next.y,next.z,
+                    f.player.getYRot(),f.player.getXRot(),f.player.onGround()));return;
+        }
+    }
+    private void refuseDivine(){
+        var ledger=PowerPolicyServer.authorityLedger(f.player.server);var session=PowerCombat.castSession(f.player);
+        double mana=HunterMana.current(f.player);float hp=f.player.getHealth();
+        String reason=RangedAscensionTrials.enter(f.player,JudgmentAscension.Kind.DIVINE);
+        h.assertTrue(!RangedAscensionTrials.active(f.player)&&!RangedAscensionTrials.ownsReturn(f.player)
+                        &&PowerPolicyServer.authorityLedger(f.player.server)==ledger&&PowerCombat.isCurrentSession(f.player,session)
+                        &&HunterMana.current(f.player)==mana&&f.player.getHealth()==hp&&RangedAscensionQualification.earned(f.player).isEmpty(),
+                "A genuinely earned Complete actor still cannot skip the real returned Beyond trial: "+reason);
+    }
+    private void rejectCopiedDivineReceipt(){
+        String key="huntersgates:judgment_ascension_returns";var persisted=f.player.getPersistentData().getCompound("PlayerPersisted");
+        var original=persisted.getCompound(key).copy();var changed=original.copy();var copied=new CompoundTag();
+        copied.putUUID("attempt",UUID.randomUUID());copied.putUUID("receipt",UUID.randomUUID());changed.put("divine",copied);
+        var ledger=PowerPolicyServer.authorityLedger(f.player.server);double mana=HunterMana.current(f.player);float hp=f.player.getHealth();
+        try{
+            persisted.put(key,changed);
+            h.assertTrue(PowerPolicyServer.judgmentAscension(f.player.server,f.player.getUUID(),JudgmentAscension.Kind.DIVINE).isEmpty()
+                            &&RangedAscensionQualification.earned(f.player).orElse(null)==RangedDevelopmentLimits.TRANSCENDENT
+                            &&PowerPolicyServer.authorityLedger(f.player.server)==ledger&&HunterMana.current(f.player)==mana&&f.player.getHealth()==hp,
+                    "A copied higher native-player receipt cannot fabricate an original Divine history or erase the earned Beyond parent");
+        }finally{persisted.put(key,original);}
+    }
+    private NativeCastCommits.Receipt paid(UUID cast,int amount,String ability){
+        var receipt=payments.get(cast);
+        h.assertTrue(receipt!=null&&receipt.actorId().equals(f.player.getUUID())&&receipt.paidAmount()==amount&&amount>0
+                        &&receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!receipt.borrowed()
+                        &&receipt.abilityId().equals(ability),
+                "Every recorded useful or fatal result matches an independently observed original positive native invocation");
+        return receipt;
+    }
+    private void verifyVictory(JudgmentAscension result,JudgmentAscension.Kind kind){
+        h.assertTrue(result.kind()==kind&&result.returnedVictory()&&result.rooms().size()==kind.rooms()
+                        &&result.matches(completion,kind==JudgmentAscension.Kind.DIVINE?beyond:null)
+                        &&result.returned().orElseThrow().actor().equals(f.player.getUUID())&&returned(),
+                "Only all real original rooms followed by the matching durable safe native return qualify "+kind);
+        var defeated=new HashSet<UUID>();var hazards=new HashSet<UUID>();
+        for(var victory:result.rooms()){
+            h.assertTrue(victory.roster().size()==kind.rosterSize(victory.room())&&victory.useful().keySet().equals(JudgmentAscension.requiredMechanics(kind,victory.room()))
+                            &&victory.defeated().size()==victory.roster().size(),"No label, copied roster or omitted useful mechanic can replace an authored room");
+            for(var useful:victory.useful().values())paid(useful.cast(),useful.mana(),useful.ability());
+            for(var death:victory.defeated()){
+                var body=originals.get(death.body());var receipt=paid(death.fatal().cast(),death.fatal().mana(),death.fatal().ability());
+                h.assertTrue(body!=null&&!body.isAlive()&&actualDeaths.contains(death.body())&&defeated.add(death.body())
+                                &&death.body().equals(death.fatal().target())&&death.fatal().damage()>0
+                                &&death.confirmedAt()>death.diedAt()&&death.diedAt()==death.fatal().at()
+                                &&receipt.castSession().equals(result.session()),
+                        "Every exact original native body really dies from its own same-call paid fatal and later confirmation");
+                var permit=permits.get(death.body());
+                if(permit!=null){
+                    var closed=RangedLastJudgeBoss.observe(permit).orElseThrow();var fixed=RangedLastJudgeRules.opponent(permit.baseline()).orElseThrow();
+                    h.assertTrue(!permit.current()&&!permit.mayAct()&&closed.closed()&&closed.sources()==0&&closed.blasterPoints()==0&&closed.bonePoints()==0
+                                    &&closed.remaining()+closed.spent()==fixed.capacity(),
+                            "Actual original opponent cleanup retires its body capability, paid sources and capacity without a resource refund");
+                }
+            }
+            h.assertTrue(JudgmentAscension.requiresControl(kind,victory.room())==(victory.control()!=null)
+                            &&JudgmentAscension.requiresEvasion(kind,victory.room())==(victory.evasion()!=null),
+                    "Required useful control and resolved paid evasion are real typed observations, never phase flags");
+            if(victory.control()!=null){var control=victory.control();paid(control.cast(),control.mana(),GRAVITY);
+                h.assertTrue(control.distance()>0&&control.movedAt()>control.appliedAt()&&victory.roster().contains(control.target()),
+                        "Required Gravity produced actual resisted motion of an original current room body");}
+            if(victory.evasion()!=null){var evade=victory.evasion();
+                paid(evade.movementCast(),evade.movementMana(),RangedLegacyRoutes.Destination.AUTOMATIC_EVASION.canonicalRoot);
+                h.assertTrue(evade.distance()>0&&evade.attackMana()>0&&evade.verifiedAt()>evade.attackedAt()
+                                &&evade.attackedAt()>=evade.movedAt()&&hazards.add(evade.hazard())&&victory.roster().contains(evade.attacker()),
+                        "Original paid Shortcut avoids a separately paid original ray at its real resolution and later no-loss verification");
+            }
+        }
+    }
+    private void verifyFinal(){
+        var ledger=PowerPolicyServer.authorityLedger(f.player.server);
+        h.assertTrue(RangedAscensionQualification.earned(f.player).orElse(null)==RangedDevelopmentLimits.DIVINE
+                        &&ledger.judgmentAscensions().get(beyondAttempt)==beyond&&ledger.judgmentAscensions().get(divineAttempt)==divine
+                        &&divine.beyondAttempt().orElseThrow().equals(beyond.attempt())
+                        &&divine.beyondReturn().orElseThrow().equals(beyond.returned().orElseThrow().receipt())
+                        &&ledger.fragments().equals(originalAuthority.fragments())&&ledger.transactions().equals(originalAuthority.transactions())
+                        &&ledger.progress().equals(originalAuthority.progress())&&ledger.attempts().equals(originalAuthority.attempts())
+                        &&originalClaims.equals(VesselClaimSavedData.get(f.player.server.overworld()).save(new CompoundTag(),f.player.server.registryAccess())),
+                "Only the matching returned descendant grants Divine, preserving every original legacy fragment and native unique claim");
+        var ids=Set.of(abandoned,failed,beyondAttempt,divineAttempt);var receipts=new HashSet<UUID>();
+        h.assertTrue(ledger.judgmentAscensions().size()==originalAuthority.judgmentAscensions().size()+4,"Only the four declared actual attempts were created");
+        for(var id:ids){var result=record(id);h.assertTrue(result.returned().isPresent()&&receipts.add(result.returned().orElseThrow().receipt()),
+                "Every actual abandonment, failure and victory has its own one-use durable native return");}
+        try{
+            var root=f.player.server.getWorldPath(LevelResource.ROOT);
+            var disk=read(root.resolve("data").resolve(PowerPolicySavedData.NAME+".dat")).getCompound("data");
+            h.assertTrue(AuthorityLedgerCodec.write(ledger).equals(disk.getCompound(AuthorityLedgerCodec.TAG_KEY)),
+                    "The actual original native world checkpoint contains the exact complete ordered history");
+            var player=read(root.resolve("playerdata").resolve(f.player.getStringUUID()+".dat"));
+            var nativeReturns=player.getCompound("NeoForgeData").getCompound("PlayerPersisted").getCompound("huntersgates:judgment_ascension_returns");
+            h.assertTrue(nativeReturns.getInt("schema")==1&&nativeReturns.hasUUID("owner")&&nativeReturns.getUUID("owner").equals(f.player.getUUID()),
+                    "The independently saved original native-player return owner remains exact");
+            for(var entry:Map.of("beyond",beyond,"divine",divine).entrySet()){
+                var saved=nativeReturns.getCompound(entry.getKey());var result=entry.getValue();
+                h.assertTrue(saved.hasUUID("attempt")&&saved.getUUID("attempt").equals(result.attempt())&&saved.hasUUID("receipt")
+                                &&saved.getUUID("receipt").equals(result.returned().orElseThrow().receipt()),
+                        "Both real original native return receipts survive independently without replacing the earlier parent");
+            }
+        }catch(java.io.IOException failure){throw new IllegalStateException("Actual native ordered world/player checkpoints must be readable",failure);}
+        System.out.println("HG_LAST_JUDGMENT_ASCENSION_RESULT "+new com.google.gson.Gson().toJson(Map.ofEntries(
+                Map.entry("scope","supplied_historical_first_job_then_actual_last_judge_partial_native_complete_verdict_beyond_divine"),
+                Map.entry("earned_first_job_campaign",false),Map.entry("declared_start",f.startingRecord()),Map.entry("owner",f.player.getStringUUID()),
+                Map.entry("last_judgment_attempt",inherited.attempt().toString()),Map.entry("completion",completion.identity().toString()),
+                Map.entry("abandoned_attempt",abandoned.toString()),Map.entry("unpaid_fatal_failed_attempt",failed.toString()),
+                Map.entry("beyond_attempt",beyondAttempt.toString()),Map.entry("divine_attempt",divineAttempt.toString()),
+                Map.entry("original_rooms",4),Map.entry("original_paid_defeats",13),Map.entry("observed_player_receipts",payments.size()),
+                Map.entry("observed_native_mana",payments.values().stream().mapToLong(NativeCastCommits.Receipt::paidAmount).sum()),
+                Map.entry("actual_native_development","DIVINE"),Map.entry("matching_independent_native_checkpoints",true))));
+    }
+    private static CompoundTag read(java.nio.file.Path path)throws java.io.IOException{
+        if(!Files.isRegularFile(path)||Files.size(path)<=0||Files.size(path)>64L*1024*1024)throw new java.io.IOException("Missing or oversized checkpoint");
+        try(var stream=Files.newInputStream(path)){return NbtIo.readCompressed(stream,NbtAccounter.create(64L*1024*1024));}
+    }
+    private void died(LivingDeathEvent event){
+        var body=originals.get(event.getEntity().getUUID());
+        if(!closed&&body==event.getEntity()&&!event.isCanceled()&&event.getSource().getEntity()==f.player)actualDeaths.add(body.getUUID());
+    }
+    private String diagnostic(){return "phase="+step+", age="+age+", casts="+casts+", mana="+HunterMana.current(f.player)
+            +", position="+f.player.position()+", encounter="+RangedAscensionTrials.observe(f.player).orElse(null);}
+    private void trace(){
+        if(age-lastTrace<500)return;lastTrace=age;
+        System.out.println("HG_LAST_JUDGMENT_ASCENSION_TRACE "+new com.google.gson.Gson().toJson(Map.ofEntries(
+                Map.entry("scope","read_only_original_continuation_no_award_proof"),Map.entry("owner",f.player.getStringUUID()),
+                Map.entry("phase",step.name()),Map.entry("age",age),Map.entry("health",Float.toString(f.player.getHealth())),
+                Map.entry("mana",Double.toString(HunterMana.current(f.player))),Map.entry("casts",casts),
+                Map.entry("native_verdict_cooldown",AbilityCooldowns.remainingTicks(f.player,"huntersgates",VERDICT)),
+                Map.entry("position",f.player.position().toString()),Map.entry("observation",RangedAscensionTrials.observe(f.player).map(Object::toString).orElse("absent")))));
+    }
+    @Override public void close(){
+        if(closed)return;closed=true;
+        try{if(watch!=null)watch.close();}finally{NeoForge.EVENT_BUS.unregister(deaths);if(RangedAscensionTrials.active(f.player))RangedAscensionTrials.leave(f.player,true);}
+    }
+}

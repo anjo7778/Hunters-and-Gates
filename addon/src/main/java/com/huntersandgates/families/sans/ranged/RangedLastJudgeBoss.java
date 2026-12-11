@@ -1,11 +1,13 @@
 package com.huntersandgates.families.sans.ranged;
 
+import com.huntersandgates.HuntersGates;
 import com.huntersandgates.entity.PowerEntities;
 import com.huntersandgates.platform.PowerOperations;
 import com.huntersandgates.platform.extensions.NewControlAdmission;
 import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.progression.UncappedStatChannels;
+import com.huntersandgates.policy.JudgmentAscension;
 import java.util.*;
 import java.util.function.BooleanSupplier;
 import net.minecraft.network.chat.Component;
@@ -13,33 +15,40 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.*;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /** Private authored opponent, never a player or Society career. Every source
  * belongs to the exact original trial permit and a positive debit from that
  * real body's finite reserve. These debits are deliberately not native player
  * receipts and cannot qualify progression, Copy or Authority. Native damage,
  * collision, cooldowns, movement and ordinary death remain their owners. */
+@EventBusSubscriber(modid=HuntersGates.ID)
 public final class RangedLastJudgeBoss {
     private static final RangedCapacityLedger.Limits LIMITS=new RangedCapacityLedger.Limits(
             RangedLastJudgeRules.BLASTER_POINTS,RangedLastJudgeRules.BONE_POINTS);
     private static final int WHITE=0xe6f8ff,BLUE=0x55ccff,ORANGE=0xffa33a,PURPLE=0x9977ff;
     private static final Set<RangedLegacyRoutes.Destination> OFFENSE=Set.of(
             RangedLegacyRoutes.Destination.GASTER_DOMINION,RangedLegacyRoutes.Destination.BONE_DOMINION);
+    private static final IdentityHashMap<ServerPlayer,Set<State>> EVASION_WATCHES=new IdentityHashMap<>();
     private RangedLastJudgeBoss(){}
-    public static boolean supportsBaseline(int baseline){return baseline==RangedLastJudgeRules.BASELINE;}
+    public static boolean supportsBaseline(int baseline){return RangedLastJudgeRules.opponent(baseline).isPresent();}
     public static Mob create(ServerLevel level){return level==null||!level.getServer().isSameThread()?null:PowerEntities.LAST_JUDGE.get().create(level);}
-    public static boolean initialize(RangedLastJudgmentTrial.BossPermit permit){
+    public static boolean initialize(RangedJudgmentOpponentPermit permit){
         if(permit==null||!(permit.boss() instanceof RangedLastJudgeBossEntity boss)||boss.engine!=null
                 ||!supportsBaseline(permit.baseline())||!boss.initializeResource(permit))return false;
         boss.engine=new State(permit,boss);return true;
     }
-    public static void tick(RangedLastJudgmentTrial.BossPermit permit){
+    public static void tick(RangedJudgmentOpponentPermit permit){
         var state=state(permit);if(state!=null)state.tick();
     }
-    public static void close(RangedLastJudgmentTrial.BossPermit permit){
+    public static void close(RangedJudgmentOpponentPermit permit){
         var state=state(permit);if(state!=null)state.close();
     }
-    private static State state(RangedLastJudgmentTrial.BossPermit permit){
+    private static State state(RangedJudgmentOpponentPermit permit){
         if(permit==null||!(permit.boss() instanceof RangedLastJudgeBossEntity boss)||boss.engine==null
                 ||boss.engine.permit!=permit||!boss.owns(permit)||boss.getServer()==null||!boss.getServer().isSameThread())return null;
         return boss.engine;
@@ -49,7 +58,7 @@ public final class RangedLastJudgeBoss {
             int sources,int blasterPoints,int bonePoints,int actualHits,double actualDamage,int paidEvades,
             boolean manifested,boolean domain,boolean closed,List<PaidAction> recentPaidActions){}
     /** Read-only original state, including after cleanup. No writer accepts it. */
-    public static Optional<Observation> observe(RangedLastJudgmentTrial.BossPermit permit){
+    public static Optional<Observation> observe(RangedJudgmentOpponentPermit permit){
         var s=state(permit);if(s==null)return Optional.empty();var occupied=s.capacity.occupied();
         return Optional.of(new Observation(s.boss.getUUID(),permit.attempt(),s.phase.name(),s.boss.remainingReserve(),
                 s.boss.spentReserve(),s.boss.paidActions(),s.sources.size(),occupied.blasters(),occupied.bones(),s.hits,s.damage,s.evades,
@@ -62,8 +71,12 @@ public final class RangedLastJudgeBoss {
     public static final class Threat {
         private final Source source;private final int nativeTick;private final Vec3 origin;
         private final List<RangedThreatTrajectory.Segment> segments;private final BooleanSupplier unconsumed;
+        private final Ray originalRay;
         private Threat(Source source,int tick,Vec3 origin,List<RangedThreatTrajectory.Segment> segments,BooleanSupplier unconsumed){
-            this.source=source;nativeTick=tick;this.origin=origin;this.segments=List.copyOf(segments);this.unconsumed=unconsumed;
+            this(source,tick,origin,segments,unconsumed,null);
+        }
+        private Threat(Source source,int tick,Vec3 origin,List<RangedThreatTrajectory.Segment> segments,BooleanSupplier unconsumed,Ray originalRay){
+            this.source=source;nativeTick=tick;this.origin=origin;this.segments=List.copyOf(segments);this.unconsumed=unconsumed;this.originalRay=originalRay;
         }
         public Vec3 origin(){return origin;}
         public List<RangedThreatTrajectory.Segment> segments(){return segments;}
@@ -78,31 +91,135 @@ public final class RangedLastJudgeBoss {
         return List.copyOf(result);
     }
 
+    /** One native movement and one original paid ray, privately joined only
+     * while both owners are current. Diagnostic DTOs and UUIDs are not inputs. */
+    static void paidEvasion(RangedShortcutController.PaidEvasion movement){
+        if(movement==null||!movement.current(movement.owner())||movement.threats().size()>32
+                ||!RangedJudgmentEvasionRules.noLoss(movement.health(),movement.absorption(),movement.owner().getHealth(),movement.owner().getAbsorptionAmount()))return;
+        for(var threat:movement.threats()){
+            var state=threat.source.state;
+            // Baseline1 remains the original Last Judge encounter. Only the
+            // separately owned later-trial permit can consume this history.
+            if(!(state.permit instanceof RangedAscensionTrials.EnemyPermit)||threat.originalRay==null
+                    ||threat.originalRay.evasionCertified||!threat.current(movement.owner())
+                    ||threat.segments.stream().noneMatch(s->s.intersects(movement.before())))continue;
+            state.trackEvasion(movement,threat);
+        }
+    }
+    private static final class PendingEvasion {
+        final State state;final RangedShortcutController.PaidEvasion movement;final Threat threat;
+        int attackedTick=-1;long attackedAt=-1;boolean damaged;
+        PendingEvasion(State state,RangedShortcutController.PaidEvasion movement,Threat threat){this.state=state;this.movement=movement;this.threat=threat;}
+        boolean intact(){return !damaged&&state.live()&&state.permit instanceof RangedAscensionTrials.EnemyPermit
+                &&PowerCombat.isCurrentSession(state.player,movement.session())
+                &&RangedJudgmentEvasionRules.noLoss(movement.health(),movement.absorption(),state.player.getHealth(),state.player.getAbsorptionAmount());}
+    }
+    /** Published only by a still-current original opponent after its paid ray
+     * really fired and a later native tick confirmed the actual miss. Retaining
+     * this readout cannot replay it: currentness exists only in one owner call. */
+    public static final class ResolvedEvasion {
+        private final PendingEvasion original;private final JudgmentAscension.Evasion history;private final int tick;
+        private ResolvedEvasion(PendingEvasion original){
+            this.original=original;var movement=original.movement;var state=original.state;tick=state.now();
+            history=new JudgmentAscension.Evasion(UUID.randomUUID(),original.threat.originalRay.hazard,state.boss.getUUID(),
+                    movement.source(),movement.cast(),movement.mana(),original.threat.source.paid.amount,
+                    movement.at(),original.attackedAt,state.level.getServer().overworld().getGameTime(),movement.distance());
+        }
+        public boolean current(ServerPlayer owner){return owner==original.state.player&&original.state.publishingEvasion==this
+                &&tick==owner.server.getTickCount()&&original.intact();}
+        public Mob attacker(){return original.state.boss;}
+        public JudgmentAscension.Evasion history(){return history;}
+    }
+    /** Damage is observed, never cancelled or modified. A later heal cannot
+     * hide an actual health/absorption loss between the paid step and resolve. */
+    @SubscribeEvent public static void evasionDamage(LivingDamageEvent.Post event){
+        if(!(event.getEntity() instanceof ServerPlayer owner)||!owner.server.isSameThread())return;
+        float damage=event.getNewDamage(),absorbed=event.getReduction(DamageContainer.Reduction.ABSORPTION);
+        if(damage==0&&absorbed==0)return;
+        RangedShortcutController.observedEvasionDamage(owner);
+        var states=EVASION_WATCHES.get(owner);if(states!=null)for(var state:List.copyOf(states))
+            for(var pending:state.evasions)pending.damaged=true;
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){
+        EVASION_WATCHES.keySet().removeIf(owner->owner.server==event.getServer());
+    }
+
     static final class State {
-        final RangedLastJudgmentTrial.BossPermit permit;final RangedLastJudgeBossEntity boss;
+        final RangedJudgmentOpponentPermit permit;final RangedLastJudgeBossEntity boss;
+        final RangedLastJudgeRules.Opponent fixed;
         final ServerPlayer player;final ServerLevel level;final RangedCapacityLedger capacity;
         final Map<UUID,Source> sources=new LinkedHashMap<>();final Deque<PaidAction> recent=new ArrayDeque<>();
+        final List<PendingEvasion> evasions=new ArrayList<>();ResolvedEvasion publishingEvasion;
         final ServerBossEvent bar=new ServerBossEvent(Component.literal("The Last Judge"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
         RangedLastJudgeRules.Phase phase=RangedLastJudgeRules.Phase.JUDGMENT;
         NativeCastCommits.Subscription watch;int watchUntil,lastTick=-1,nextAction,rotation,hits,evades;
         int authorityRetry,persistentRetry,gateRetry,nextUpkeep;boolean closed,evadeRequested;double damage,translation;
         Vec3 previousPosition;
-        State(RangedLastJudgmentTrial.BossPermit permit,RangedLastJudgeBossEntity boss){
+        State(RangedJudgmentOpponentPermit permit,RangedLastJudgeBossEntity boss){
             this.permit=permit;this.boss=boss;player=permit.challenger();level=(ServerLevel)boss.level();
+            fixed=RangedLastJudgeRules.opponent(permit.baseline()).orElseThrow();
             capacity=new RangedCapacityLedger(boss.getUUID(),permit.attempt());previousPosition=player.position();
+            if(permit instanceof RangedAscensionTrials.EnemyPermit later)
+                nextAction=Math.addExact(level.getServer().getTickCount(),RangedLastJudgeRules.openingDelay(later.baseline(),later.originalSlot()));
         }
         boolean live(){return !closed&&boss.engine==this&&boss.canAct(permit)&&player.level()==level
                 &&player.isAlive()&&!player.isRemoved()&&!player.isSpectator()&&!player.getAbilities().instabuild
                 &&level.getEntity(boss.getUUID())==boss&&level.getServer().getPlayerList().getPlayer(player.getUUID())==player;}
         boolean visible(){return live()&&boss.distanceToSqr(player)<=48*48&&PowerCombat.hasLoadedLineOfSight(boss,player);}
         int now(){return level.getServer().getTickCount();}
+        void trackEvasion(RangedShortcutController.PaidEvasion movement,Threat threat){
+            if(!live()||evasions.size()>=32||evasions.stream().anyMatch(e->e.threat.originalRay==threat.originalRay&&e.movement.cast().equals(movement.cast())))return;
+            var watching=EVASION_WATCHES.get(player);
+            if(watching==null){if(EVASION_WATCHES.size()>=64)return;watching=Collections.newSetFromMap(new IdentityHashMap<>());EVASION_WATCHES.put(player,watching);}
+            if(!watching.contains(this)&&watching.size()>=8)return;
+            watching.add(this);evasions.add(new PendingEvasion(this,movement,threat));
+        }
+        void unwatchIfEmpty(){
+            if(!evasions.isEmpty())return;var watching=EVASION_WATCHES.get(player);
+            if(watching!=null){watching.remove(this);if(watching.isEmpty())EVASION_WATCHES.remove(player);}
+        }
+        void resolveRay(Source source,Ray ray,int now){
+            var candidates=evasions.stream().filter(e->e.threat.source==source&&e.threat.originalRay==ray&&e.attackedTick<0).toList();
+            if(candidates.isEmpty()||!ray.fired||ray.evasionCertified||!source.active())return;
+            // Extra evidence geometry is read only and uses the same bounded
+            // native work owner. No trace is performed for baseline1 or when
+            // no genuine paid player movement is awaiting this exact ray.
+            var trace=RangedLoadedBeamTrace.clip(boss,ray.from,ray.to,ray.width).trace().orElse(null);
+            for(var candidate:candidates){
+                if(trace==null||!candidate.intact()||!RangedJudgmentEvasionRules.firingWindow(candidate.movement.tick(),now)
+                        ||candidate.threat.segments.stream().noneMatch(s->candidate.threat.nativeTick+s.afterTicks()==now)
+                        ||!RangedJudgmentEvasionRules.actualMiss(trace.start(),trace.end(),trace.width(),candidate.movement.before(),candidate.movement.after(),player.getBoundingBox())){
+                    evasions.remove(candidate);continue;
+                }
+                candidate.attackedTick=now;candidate.attackedAt=level.getServer().overworld().getGameTime();
+            }
+            unwatchIfEmpty();
+        }
+        void verifyEvasions(int now){
+            for(var candidate:List.copyOf(evasions)){
+                if(!candidate.intact()||candidate.threat.originalRay.evasionCertified){evasions.remove(candidate);continue;}
+                if(candidate.attackedTick<0){
+                    if(!candidate.threat.source.active()||candidate.threat.originalRay.fired
+                            ||!RangedJudgmentEvasionRules.firingWindow(candidate.movement.tick(),now))evasions.remove(candidate);
+                    continue;
+                }
+                if(now==candidate.attackedTick)continue;
+                if(!RangedJudgmentEvasionRules.verificationWindow(candidate.attackedTick,now)
+                        ||level.getServer().overworld().getGameTime()<=candidate.attackedAt){evasions.remove(candidate);continue;}
+                evasions.remove(candidate);candidate.threat.originalRay.evasionCertified=true;
+                var witness=new ResolvedEvasion(candidate);publishingEvasion=witness;
+                try{RangedAscensionTrials.evasionOutcome(player,witness);}finally{publishingEvasion=null;}
+            }
+            unwatchIfEmpty();
+        }
         void tick(){
             if(closed)return;if(!permit.current()){close();return;}if(!permit.mayAct())return;
             if(!live()){close();return;}int now=now();if(now==lastTick)return;if(now<lastTick){close();return;}lastTick=now;
+            verifyEvasions(now);
             capacity.tick(now);translation=player.position().distanceToSqr(previousPosition);previousPosition=player.position();
-            phase=RangedLastJudgeRules.phase(phase,boss.getHealth(),boss.getMaxHealth(),boss.remainingReserve());
+            phase=RangedLastJudgeRules.phase(fixed.baseline(),phase,boss.getHealth(),boss.getMaxHealth(),boss.remainingReserve());
             bar.addPlayer(player);bar.setProgress(Math.max(0,Math.min(1,boss.getHealth()/boss.getMaxHealth())));
-            bar.setName(Component.literal("The Last Judge — "+phase.name().replace('_',' ')));
+            bar.setName(Component.literal(fixed.name()+" — "+phase.name().replace('_',' ')));
             if(phase==RangedLastJudgeRules.Phase.EXHAUSTION)for(var source:new ArrayList<>(sources.values()))
                 if(source instanceof Aura)source.retire();
             upkeep();
@@ -133,18 +250,18 @@ public final class RangedLastJudgeBoss {
         void request(){
             int phaseIndex=phase.ordinal();boolean conserving=phase==RangedLastJudgeRules.Phase.EXHAUSTION;
             if(!conserving&&phaseIndex>=3&&now()>=authorityRetry){authorityRetry=now()+60;
-                if(aura(RangedLastJudgeRules.Action.MANIFESTATION)==null&&boss.remainingReserve()>=RangedLastJudgeRules.capacity()*.35
+                if(aura(RangedLastJudgeRules.Action.MANIFESTATION)==null&&boss.remainingReserve()>=fixed.capacity()*.35
                         &&auraRequest(RangedLastJudgeRules.Action.MANIFESTATION))return;
-                if(aura(RangedLastJudgeRules.Action.DOMAIN)==null&&boss.remainingReserve()>=RangedLastJudgeRules.capacity()*.45
+                if(aura(RangedLastJudgeRules.Action.DOMAIN)==null&&boss.remainingReserve()>=fixed.capacity()*.45
                         &&auraRequest(RangedLastJudgeRules.Action.DOMAIN))return;}
             if(!conserving&&phaseIndex>=4&&now()>=gateRetry){gateRetry=now()+80;
-                if(sources.values().stream().noneMatch(s->s instanceof Gate)&&boss.remainingReserve()>=RangedLastJudgeRules.capacity()*.4&&gate())return;}
+                if(sources.values().stream().noneMatch(s->s instanceof Gate)&&boss.remainingReserve()>=fixed.capacity()*.4&&gate())return;}
             int turn=rotation++%(phaseIndex==0||conserving?2:6);
             if(turn==0||turn==3){beam(!conserving&&phaseIndex>=2&&turn==3,false);return;}
             if(turn==2&&!conserving){gravity();return;}
             if(turn==4&&!conserving&&phaseIndex>=2&&now()>=persistentRetry){persistentRetry=now()+80;
                 if(sources.values().stream().noneMatch(s->s.paid.action==RangedLastJudgeRules.Action.PERSISTENT)
-                        &&boss.remainingReserve()>=RangedLastJudgeRules.capacity()*.3&&beam(false,true))return;}
+                        &&boss.remainingReserve()>=fixed.capacity()*.3&&beam(false,true))return;}
             bones(conserving?2:phaseIndex>=2?4:3,phaseIndex>0&&!conserving);
         }
         RangedLastJudgeBossEntity.Debit pay(UUID id,RangedLastJudgeRules.Action action,int amount){
@@ -179,13 +296,13 @@ public final class RangedLastJudgeBoss {
             var end=from.add(direction.normalize().scale(Math.min(48,direction.length()+4)));double width=titan?4:1.2;
             var trace=RangedLoadedBeamTrace.clip(boss,from,end,width).trace().orElse(null);
             if(trace==null||trace.end().distanceToSqr(from)<.01)return null;
-            return new Ray(from,trace.end(),width,fire,(float)(UncappedStatChannels.legacyMagic(6,RangedLastJudgeRules.RAW_OUTPUT)*(titan?2.5:1)));
+            return new Ray(from,trace.end(),width,fire,(float)(UncappedStatChannels.legacyMagic(6,fixed.output())*(titan?2.5:1)));
         }
         boolean beam(boolean titan,boolean persistent){
             int pulses=persistent?3:1,charge=titan?24:12;var rays=new ArrayList<Ray>();var from=origin(0);var aim=aim();
             for(int i=0;i<pulses;i++){var ray=ray(from,aim,titan,now()+charge+i*32);if(ray==null)return false;rays.add(ray);}
             var action=persistent?RangedLastJudgeRules.Action.PERSISTENT:RangedLastJudgeRules.Action.GASTER;
-            int price=RangedLastJudgeRules.quote(action,pulses*(titan?3:1),RangedLastJudgeRules.RAW_OUTPUT);
+            int price=RangedLastJudgeRules.quote(fixed.baseline(),action,pulses*(titan?3:1),fixed.output());
             return accept(action,price,titan?3:1,0,(paid,lease)->new Beams(this,paid,lease,rays))!=null;
         }
         RangedBoneProgram.Program boneProgram(int count,boolean colored,Vec3 feet,Vec3 eye,int quote){
@@ -193,20 +310,20 @@ public final class RangedLastJudgeBoss {
             var color=colored?(rotation%2==0?RangedBoneProgram.Color.BLUE:RangedBoneProgram.Color.ORANGE):RangedBoneProgram.Color.WHITE;
             return RangedBoneProgram.layout(feet,eye,aim().subtract(eye),RangedPreferences.BonePattern.BARRAGE,
                     Collections.nCopies(count,RangedBoneProgram.Kind.STANDARD),Collections.nCopies(count,color),Collections.nCopies(count,target),
-                    RangedLastJudgeRules.RAW_OUTPUT,quote);
+                    fixed.output(),quote);
         }
         boolean bones(int count,boolean colored){
-            int quote=RangedLastJudgeRules.quote(RangedLastJudgeRules.Action.BONES,count,RangedLastJudgeRules.RAW_OUTPUT);
+            int quote=RangedLastJudgeRules.quote(fixed.baseline(),RangedLastJudgeRules.Action.BONES,count,fixed.output());
             var program=boneProgram(count,colored,boss.position(),origin(1),quote);
             return accept(RangedLastJudgeRules.Action.BONES,quote,0,count,(paid,lease)->new Bones(this,paid,lease,program,now()))!=null;
         }
         boolean gravity(){
-            var center=player.position();int quote=RangedLastJudgeRules.quote(RangedLastJudgeRules.Action.GRAVITY,1,RangedLastJudgeRules.RAW_OUTPUT);
+            var center=player.position();int quote=RangedLastJudgeRules.quote(fixed.baseline(),RangedLastJudgeRules.Action.GRAVITY,1,fixed.output());
             return accept(RangedLastJudgeRules.Action.GRAVITY,quote,0,0,(paid,lease)->new Gravity(this,paid,lease,center,now()+20))!=null;
         }
         Aura aura(RangedLastJudgeRules.Action action){return sources.values().stream().filter(s->s instanceof Aura&&s.paid.action==action&&s.active()).map(s->(Aura)s).findFirst().orElse(null);}
         boolean auraRequest(RangedLastJudgeRules.Action action){
-            int quote=RangedLastJudgeRules.quote(action,1,RangedLastJudgeRules.RAW_OUTPUT);
+            int quote=RangedLastJudgeRules.quote(fixed.baseline(),action,1,fixed.output());
             boolean first=sources.values().stream().noneMatch(s->s instanceof Aura);
             boolean accepted=accept(action,quote,0,0,(paid,lease)->new Aura(this,paid,lease,boss.position()))!=null;
             if(accepted&&first)nextUpkeep=now()+20;return accepted;
@@ -216,11 +333,11 @@ public final class RangedLastJudgeBoss {
             if(active.isEmpty()||now()<nextUpkeep)return;nextUpkeep=now()+40;
             // A single positive native-clock debit funds precisely the actual
             // live aura count. Failure closes both; no resource is restored.
-            int quote=RangedLastJudgeRules.quote(RangedLastJudgeRules.Action.UPKEEP,active.size(),RangedLastJudgeRules.RAW_OUTPUT);
+            int quote=RangedLastJudgeRules.quote(fixed.baseline(),RangedLastJudgeRules.Action.UPKEEP,active.size(),fixed.output());
             if(pay(UUID.randomUUID(),RangedLastJudgeRules.Action.UPKEEP,quote)==null)for(var source:active)source.retire();
         }
         boolean gate(){
-            int quote=RangedLastJudgeRules.quote(RangedLastJudgeRules.Action.GATE,1,RangedLastJudgeRules.RAW_OUTPUT);
+            int quote=RangedLastJudgeRules.quote(fixed.baseline(),RangedLastJudgeRules.Action.GATE,1,fixed.output());
             var rays=new ArrayList<Ray>();var bones=new ArrayList<TimedBones>();var center=boss.position();
             for(int i=0;i<4;i++){
                 double angle=i*Math.PI/2;var origin=center.add(Math.cos(angle)*5,3,Math.sin(angle)*5);int start=now()+i*16;
@@ -236,7 +353,7 @@ public final class RangedLastJudgeBoss {
             var motion=boss.getDeltaMovement().add(side);var destination=boss.position().add(side.scale(3));
             if(!Double.isFinite(motion.lengthSqr())||motion.lengthSqr()>9||!RangedJobTrial.inside(destination)
                     ||RangedLoadedSpace.inspect(boss,boss.getBoundingBox().minmax(boss.getBoundingBox().move(side.scale(3))))!=RangedLoadedSpace.Result.CLEAR)return;
-            int quote=RangedLastJudgeRules.quote(RangedLastJudgeRules.Action.EVASION,1,RangedLastJudgeRules.RAW_OUTPUT);
+            int quote=RangedLastJudgeRules.quote(fixed.baseline(),RangedLastJudgeRules.Action.EVASION,1,fixed.output());
             var paid=pay(UUID.randomUUID(),RangedLastJudgeRules.Action.EVASION,quote);if(paid==null||!boss.funded(permit,paid))return;
             boss.getNavigation().stop();boss.setDeltaMovement(motion);boss.hurtMarked=true;evades++;
         }
@@ -253,6 +370,7 @@ public final class RangedLastJudgeBoss {
         }
         void close(){
             if(closed)return;closed=true;if(watch!=null){watch.close();watch=null;}
+            evasions.clear();publishingEvasion=null;unwatchIfEmpty();
             for(var source:new ArrayList<>(sources.values()))source.retire();capacity.close();bar.removeAllPlayers();boss.closeResource(permit);
         }
     }
@@ -264,11 +382,11 @@ public final class RangedLastJudgeBoss {
         abstract boolean tick(int now);abstract void cues(int now,List<RangedLastJudgeBossEntity.Cue> result);
         void forecast(int now,List<Threat> result){}
         void retire(){if(retired)return;retired=true;state.sources.remove(paid.source,this);state.capacity.release(lease);}
-        void rayTick(Ray ray,int now){if(!ray.fired&&now>=ray.fire){ray.fired=true;state.hit(this,ray.from,ray.to,ray.width,ray.damage);}}
+        void rayTick(Ray ray,int now){if(!ray.fired&&now>=ray.fire){ray.fired=true;state.hit(this,ray.from,ray.to,ray.width,ray.damage);state.resolveRay(this,ray,now);}}
         void rayCue(Ray ray,int now,List<RangedLastJudgeBossEntity.Cue> result){if(now<=ray.fire+8)
             result.add(new RangedLastJudgeBossEntity.Cue(0,ray.from,ray.to,ray.width,WHITE,now>=ray.fire));}
         void rayThreat(Ray ray,int now,List<Threat> result){int after=ray.fire-now;if(!ray.fired&&after>=1&&after<=4)
-            result.add(new Threat(this,now,ray.from,List.of(new RangedThreatTrajectory.Segment(after,ray.from,ray.to,ray.width)),()->!ray.fired));}
+            result.add(new Threat(this,now,ray.from,List.of(new RangedThreatTrajectory.Segment(after,ray.from,ray.to,ray.width)),()->!ray.fired,ray));}
         void boneTick(TimedBones timed,int now){
             int age=now-timed.start;if(age<0)return;
             for(var bone:timed.program.bones())if(!timed.done.get(bone.id())&&age>=bone.fireTick()){
@@ -300,7 +418,7 @@ public final class RangedLastJudgeBoss {
     }
     private static int color(RangedBoneProgram.Color color){return switch(color){case WHITE->WHITE;case BLUE->BLUE;case ORANGE->ORANGE;};}
     private static final class Ray {
-        final Vec3 from,to;final double width;final int fire;final float damage;boolean fired;
+        final Vec3 from,to;final double width;final int fire;final float damage;final UUID hazard=UUID.randomUUID();boolean fired,evasionCertified;
         Ray(Vec3 from,Vec3 to,double width,int fire,float damage){this.from=from;this.to=to;this.width=width;this.fire=fire;this.damage=damage;}
     }
     private static final class TimedBones {

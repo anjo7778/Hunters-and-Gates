@@ -482,6 +482,7 @@ sourceSets {
             java.exclude '**/NativeRangedAuthorityGameTests.java'
             java.exclude '**/NativeRangedManifestationTimingGameTests.java'
             java.exclude '**/NativeRangedManifestationBenefitGameTests.java'
+            java.exclude '**/NativeRangedUtilityGameTests.java'
         }
         if (focusedEconomyTests) {
             java.include '**/Food*GameTests.java', '**/TestHunters.java', '**/PvpBatchFixture.java', '**/monarch/MonarchQualificationFixture.java', '**/HuntersGatesTestMod.java', '**/WorldMoneyWitness.java', '**/SlrAddonRuntimeProof.java', '**/HunterLifeMcaPolicyProof.java'

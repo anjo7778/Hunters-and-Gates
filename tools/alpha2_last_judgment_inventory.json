@@ -49,9 +49,20 @@
       "originalpaidflightusesnativemovementandrenewsbeforerelease",
       "protectingnativemanaretiresonlytheoriginalflightpermission",
       "copiedflightshapeandunfundedbodycannotgrantnativeflight"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionGameTests.java": [
+      "copiedlatertrialreceiptscannotupgradehistoricalnativejobowner",
+      "actualreturnedpartialcannotskiptheoriginalcompleteachievements",
+      "actualnativecompletebeyondanddivinerequirepaidoriginalroomsandreturns"
+    ],
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeRangedUtilityGameTests.java": [
+      "originalpaideyehasfivefinitevisibleobservationwindows",
+      "freemanasenseandeyedismissalpreserveoriginalnativepayment",
+      "copiedutilitynamesandunfundedbodycannotcreateaneffect",
+      "paidbreakfreereleasesonlyitsoriginalresistedcontrol"
     ]
   },
-  "required_case_count": 25,
+  "required_case_count": 32,
   "supporting_sources": [
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAuthorityProbe.java",
@@ -59,7 +70,8 @@
     "addon/build.gradle",
     "tools/run_alpha2_last_judgment.py",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentCompletionProbe.java",
-    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentVerdictProbe.java"
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentVerdictProbe.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAscensionProbe.java"
   ],
   "original_sans_inventory": "docs/alpha2/sans-native-inventory.json",
   "original_sans_inventory_sha256": "daf28bd8d4ce1011c4c3e029e5aa1e8ba19c45c08b49f7d770297b6c9e09fbd6"

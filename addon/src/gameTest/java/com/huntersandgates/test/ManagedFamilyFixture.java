@@ -42,6 +42,12 @@ final class ManagedFamilyFixture implements AutoCloseable {
     private Object access(String name)throws ReflectiveOperationException{var m=nativeFixture.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(nativeFixture);}
     void reset(){
         PowerCombat.clear(hunter);
+        // A newly earned native job certifies its own groups lazily. Resolve
+        // that real owner before the mechanics fixture restores prior research;
+        // otherwise only the ordinary class's archived primary gets restored,
+        // and the first advanced cast later creates a new Master-only group.
+        if(com.huntersandgates.classes.HunterAdvancements.definition(hunter).isPresent())
+            SocietyPowerAccess.portfolio(hunter).orElseThrow();
         var old=NativePowerStorage.state(hunter).orElseThrow();
         var portfolio=old.portfolio();
         if(!portfolio.families().isEmpty()){
@@ -63,6 +69,15 @@ final class ManagedFamilyFixture implements AutoCloseable {
         try{profile.getClass().getField("combatFatigue").setInt(profile,0);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
     }
     void allowNativeDecisions(){nativeTag("TAG_LAST_DECISION",hunter.level().getGameTime()-20);}
+    @SuppressWarnings("unchecked")
+    Map<String,Long> holdNativeSupportUntil(long deadline){
+        try{
+            var method=Class.forName("com.huntersandgates.test.NativeSocietyCombatGameTests")
+                    .getDeclaredMethod("holdNativeSupportForOffensiveFixture",nativeFixture.getClass(),long.class);
+            method.setAccessible(true);
+            return (Map<String,Long>)method.invoke(null,nativeFixture,deadline);
+        }catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot declare the native offensive fixture window",error);}
+    }
     boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability){return prepareForAbility(ability,target);}
     boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability,LivingEntity trialTarget){
         if(!reacquireTrialTarget(trialTarget))return false;

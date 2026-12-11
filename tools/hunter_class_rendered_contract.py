@@ -4,7 +4,7 @@ This does not validate PNGs, useful gameplay, native qualification, performance,
 transport, save/rejoin or publication. The complete original reader owns those.
 """
 from hunter_class_contract import MODEL, inventory, verify_admission, verify_retirement
-from family_evidence import NATIVE_ADMISSION_DENIALS, NPC_ONLY_CAPABILITIES
+from family_evidence import NATIVE_ADMISSION_DENIALS, NPC_ONLY_CAPABILITIES, require_legacy_mode_denials
 
 LEGACY_ACTIVE=frozenset(('bone_barrage','shortcut','gaster_blaster','spirit_arsenal'))
 
@@ -20,6 +20,7 @@ def verify(catalog,result,source,fingerprint):
     if type(denied) is not dict or any(key not in active or key not in NATIVE_ADMISSION_DENIALS
             or type(value) is not dict or value.get('reason')!=NATIVE_ADMISSION_DENIALS[key] for key,value in denied.items()):
         raise ValueError('Only exact original native qualification gates can substitute a denial for gameplay')
+    require_legacy_mode_denials(active,denied)
     required=set(active)-set(NPC_ONLY_CAPABILITIES)-set(denied)
     proofs=result.get('class_admission')
     verify_admission(proofs,required,active)

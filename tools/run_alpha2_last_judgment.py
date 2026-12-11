@@ -40,7 +40,7 @@ def inventory(root: Path=ROOT) -> tuple[list[str],dict[str,str]]:
     discovered={str(p.relative_to(root)) for p in (root/'addon/src/gameTest/java/com/huntersandgates/test').glob('NativeLastJudgment*GameTests.java')}
     discovered.update('addon/src/gameTest/java/com/huntersandgates/test/'+name for name in (
         'NativeRangedAuthorityGameTests.java','NativeRangedManifestationTimingGameTests.java',
-        'NativeRangedManifestationBenefitGameTests.java'))
+        'NativeRangedManifestationBenefitGameTests.java','NativeRangedUtilityGameTests.java'))
     require(set(holders)==discovered,'Every new configured native holder must remain in the inventory')
     hashes={};cases=[]
     for path,selected in sorted(holders.items()):
@@ -142,7 +142,7 @@ def main() -> int:
             'historical_job_starting_records':True,'first_job_qualified':False,'four_trial_campaign_qualified':False,
             'limitations':['Historical native Job/class/claim/certificate and starting statistics are explicitly supplied.',
                            'No Last Judgment history, private permit, paid action, victory or Authority award is supplied.',
-                           'This component process does not qualify first Job combat, all nine Monarch campaigns, rendered gameplay or later divine progression.']}
+                           'Declared historical starts do not qualify first Job combat, naturally earned complete campaigns, equal-development balance or rendered/ordinary Survival play.']}
     try:
         require(not world.is_symlink(),'Native runtime must not be linked')
         if world.exists():require(world.is_dir(),'Existing native runtime must be a directory');world.rename(prior)

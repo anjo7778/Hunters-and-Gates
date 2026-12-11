@@ -52,6 +52,15 @@ KOREAN_PRESSER_DEFINITION = {
     "injectors": {"defaultRequire": 1},
 }
 SLR_COMPAT_MIXIN_DEFINITIONS = {
+    "huntersgates.god_compat.mixins.json": {
+        "required": True, "minVersion": "0.8",
+        "package": "com.huntersandgates.monarch.god.mixin",
+        "compatibilityLevel": "JAVA_21",
+        "mixins": ["NativeGodPaidHitMixin", "NativeGodMonarchHitMixin",
+                   "NativeGodFrostGuardianMixin", "NativeGodMeleeMixin",
+                   "NativeGodHurtMixin", "NativeGodDominionMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
     "huntersgates.mca_revive.mixins.json": {
         "required": True, "minVersion": "0.8",
         "package": "com.huntersandgates.integration.revive.mixin",
@@ -85,6 +94,8 @@ SLR_COMPAT_MIXIN_DEFINITIONS = {
     },
 }
 SLR_COMPAT_MIXIN_DECLARATIONS = {
+    "huntersgates.god_compat.mixins.json": {
+        "config": "huntersgates.god_compat.mixins.json", "requiredMods": ["slrdungeons"]},
     "huntersgates.mca_revive.mixins.json": {
         "config": "huntersgates.mca_revive.mixins.json", "requiredMods": ["mcacrime", "playerrevive"]},
     "huntersgates.mca_population.mixins.json": {
@@ -369,7 +380,8 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     raise ReleaseError("Unexpected Korean presser mixin configuration.")
             for name, expected in SLR_COMPAT_MIXIN_DEFINITIONS.items():
                 declarations = [entry for entry in mixins if entry["config"] == name]
-                classes = [expected["plugin"]] + [expected["package"] + "." + item for item in expected["mixins"]]
+                classes = ([expected["plugin"]] if "plugin" in expected else []) + [
+                    expected["package"] + "." + item for item in expected["mixins"]]
                 paths = [item.replace(".", "/") + ".class" for item in classes]
                 if declarations or name in archive_paths or any(path in archive_paths for path in paths):
                     if (declarations != [SLR_COMPAT_MIXIN_DECLARATIONS[name]]

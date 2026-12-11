@@ -40,6 +40,12 @@ public final class RangedThreatObservation {
             this.runtime=runtime;this.translation=translation;velocity=owner.getDeltaMovement();
         }
         public List<RangedThreatTrajectory> trajectories(){return threats;}
+        Map<UUID,List<Double>> nativeRootTravel(){
+            var result=new LinkedHashMap<UUID,List<Double>>();
+            for(var source:original)if(source instanceof OriginalAnimatedMelee animated)
+                result.put(animated.observation().body.getUUID(),animated.observation().rootMotion.observedReach());
+            return Map.copyOf(result);
+        }
         public List<UUID> stationaryThreatSources(){return threats.stream().filter(t->t.threatensStationary(body)).map(RangedThreatTrajectory::originalSource).distinct().toList();}
         public Vec3 observedTranslation(){return translation;}
         public Vec3 nativeVelocity(){return velocity;}

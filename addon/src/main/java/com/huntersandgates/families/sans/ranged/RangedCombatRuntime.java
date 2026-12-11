@@ -25,6 +25,13 @@ public final class RangedCombatRuntime {
         default List<RangedManaForecast.Demand> manaDemands(){return List.of();}
     }
     private static final IdentityHashMap<ServerPlayer,RangedCombatRuntime> ACTIVE=new IdentityHashMap<>();
+    private record AutomaticObservation(ServerPlayer owner,RangedThreatObservation.Snapshot snapshot){}
+    private static final ThreadLocal<AutomaticObservation> AUTOMATIC_OBSERVATION=new ThreadLocal<>();
+    /** Same synchronous original automatic cast only. This is an opaque
+     * observation, never funding; original native admission revalidates it. */
+    static RangedThreatObservation.Snapshot automaticObservation(ServerPlayer owner){
+        var scoped=AUTOMATIC_OBSERVATION.get();return scoped!=null&&scoped.owner()==owner?scoped.snapshot():null;
+    }
     private final ServerPlayer owner;
     private final RangedPlayerSessions.Ready readiness;
     private final RangedCapacityLedger capacity;
@@ -78,15 +85,18 @@ public final class RangedCombatRuntime {
         public MovementObservation{originalThreatSources=List.copyOf(originalThreatSources);if(originalThreatSources.size()>32||originalThreatSources.stream().anyMatch(java.util.Objects::isNull))throw new IllegalArgumentException("Bounded observed original threats required");}
     }
     private MovementObservation lastMovement;
+    /** Plain diagnostic projection; never serialize Java Optional internals or
+     * expose an executable original native observation in a report. */
+    public record ThreatFrameObservation(int afterTicks,net.minecraft.world.phys.Vec3 from,net.minecraft.world.phys.Vec3 to,double width,net.minecraft.world.phys.AABB nativeVolume){}
     public record ThreatSourceObservation(UUID source,String nativeType,net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 velocity,
-                                          net.minecraft.world.phys.AABB bounds,List<RangedThreatTrajectory.Segment> frames){
-        public ThreatSourceObservation{frames=List.copyOf(frames);}
+                                          net.minecraft.world.phys.AABB bounds,List<ThreatFrameObservation> frames,List<Double> nativeRootTravel){
+        public ThreatSourceObservation{frames=List.copyOf(frames);nativeRootTravel=List.copyOf(nativeRootTravel);}
     }
     private List<ThreatSourceObservation> lastThreats=List.of();private int lastThreatTick=-1;
     public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome,MovementObservation lastMovement,
-                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts){}
+                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen){}
     /** Read-only original owner diagnostics, no plan/source/funding or rights. */
-    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats);}
+    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null);}
     void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved,List<UUID> originalThreatSources){
         if(!live()||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original tracked paid source required for movement observation");
         lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved,originalThreatSources);
@@ -133,14 +143,24 @@ public final class RangedCombatRuntime {
         var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
         if(observed!=null&&observed.currentlyThreatened()){
             // Retain only already-computed original geometry for failed native
-            // proof diagnosis. No second capture, trace, plan or world query.
+            // proof diagnosis. No second capture, trace or collision query.
             var diagnostic=new java.util.ArrayList<ThreatSourceObservation>();
+            var roots=observed.nativeRootTravel();
             for(var trajectory:observed.trajectories()){
                 var body=owner.serverLevel().getEntity(trajectory.originalSource());
-                if(body!=null)diagnostic.add(new ThreatSourceObservation(body.getUUID(),body.getType().toString(),body.position(),body.getDeltaMovement(),body.getBoundingBox(),trajectory.segments()));
+                if(body!=null){
+                    var frames=trajectory.segments().stream().map(frame->new ThreatFrameObservation(frame.afterTicks(),frame.from(),frame.to(),frame.width(),frame.nativeVolume().orElse(null))).toList();
+                    diagnostic.add(new ThreatSourceObservation(body.getUUID(),body.getType().toString(),body.position(),body.getDeltaMovement(),body.getBoundingBox(),frames,roots.getOrDefault(body.getUUID(),List.of())));
+                }
             }
             lastThreats=List.copyOf(diagnostic);lastThreatTick=tick;
-            boolean accepted=net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());
+            // Reuse this exact already-computed current native observation;
+            // repeating its collider/world scan would spend the same shared
+            // work budget twice. Never cache it across casts or native ticks.
+            if(AUTOMATIC_OBSERVATION.get()!=null)return;boolean accepted;
+            AUTOMATIC_OBSERVATION.set(new AutomaticObservation(owner,observed));
+            try{accepted=net.solocraft.api.skill.HunterAbilityRegistry.cast(owner,ability.name());}
+            finally{AUTOMATIC_OBSERVATION.remove();}
             lastEvasionOutcome=accepted?"NATIVE_ACCEPTED":"NATIVE_REJECTED";
             if(!accepted){rejectedEvasionTick=tick;rejectedEvasionWork=RangedWorldWorkBudget.observedOwnerUse(owner);}
         }

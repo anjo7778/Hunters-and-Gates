@@ -200,7 +200,7 @@ public final class NativeSansRangedJourneyServer {
         final Scenario s;final net.minecraft.world.entity.monster.Husk enemy;
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();NativeCastCommits.Subscription watch;
         final Vec3 startingPosition;final float startingHealth;final double startingMana;final int enemyStarted;
-        int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming,motionPacketsAtPaid;long sequence=20000;
+        int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming,motionPacketsAtPaid,observedContactTicks;long sequence=20000;
         Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;
         com.huntersandgates.progression.FamilyProgress ordinaryBefore;float ordinaryTargetHealth;double ordinaryMana,ordinaryKarmaBefore;int ordinaryPaid;
         final List<Map<String,Object>> nativeSamples=new ArrayList<>();
@@ -239,6 +239,15 @@ public final class NativeSansRangedJourneyServer {
                     }
                 }
                 recovery=AbilityCooldowns.remainingTicks(p,"huntersgates",receipt.ability().id());
+                var forecast=RangedCombatRuntime.current(p).orElseThrow().observation();
+                var original=forecast.originalThreatForecasts().stream().filter(source->source.source().equals(enemy.getUUID())).findFirst().orElseThrow();
+                var travel=original.nativeRootTravel();
+                observedContactTicks=travel.size();
+                check(forecast.automaticThreatScopeOpen()&&forecast.threatNativeTick()==paidAt&&travel.size()>=4&&travel.size()<=8&&travel.getLast()>0&&travel.getLast()<=8
+                        &&travel.stream().allMatch(distance->Double.isFinite(distance)&&distance>=0),"Actual original native zombie preparation must include its bounded authored root-motion curve before payment movement");
+                for(int i=1;i<travel.size();i++)check(travel.get(i)>=travel.get(i-1),"Original cumulative root travel cannot erase turning movement");
+                s.report.put("melee_root_motion_native_tick",forecast.threatNativeTick());s.report.put("melee_root_motion_original_body",original.source());
+                s.report.put("melee_root_motion_per_tick",travel);s.report.put("melee_root_motion_original_observation",true);
                 check(actualClock>=0&&actualClock<=4&&enemy.getTarget()==p&&p.position().equals(lastVoluntaryPosition),"Actual running original melee goal/clock and actual last ordinary input position must precede paid correction");
                 check(startingMana-HunterMana.current(p)==receipt.paidAmount(),"Actual native melee evasion debit must precede movement");
             }).orElseThrow();s.report.put("melee_original_enemy",enemy.getUUID().toString());
@@ -291,8 +300,10 @@ public final class NativeSansRangedJourneyServer {
             if(phase==3){ordinaryMastery();return;}
             if(phase==0){
                 check(ticks<180,"Actual native melee approach must expose a perceivable original attack before its bounded deadline");
-                if(receipts.isEmpty()){approachOrdinarily();return;}if(s.server.getTickCount()-paidAt<5)return;
-                check(receipts.size()==1&&recovery>0&&actualClock>=0&&actualClock<=4&&p.getHealth()==startingHealth&&enemy.tickCount-enemyStarted>=5,"One real paid defense must escape actual native melee preparation without suppressing native opponent ticks");
+                if(receipts.isEmpty()){approachOrdinarily();return;}if(s.server.getTickCount()-paidAt<Math.max(5,observedContactTicks))return;
+                check(receipts.size()==1&&recovery>0&&actualClock>=0&&actualClock<=4&&p.getHealth()==startingHealth&&enemy.tickCount-enemyStarted>=observedContactTicks,"One real paid defense must escape the complete observed native contact window without suppressing native opponent ticks");
+                check(!RangedCombatRuntime.current(p).orElseThrow().observation().automaticThreatScopeOpen(),"Original automatic observation scope must retire with its one native cast");
+                s.report.put("melee_full_observed_contact_ticks",observedContactTicks);s.report.put("melee_original_observation_scope_retired",true);
                 var movement=RangedCombatRuntime.current(p).orElseThrow().observation().lastMovement();
                 check(movement!=null&&movement.moved()&&movement.result().equals("CURRENT")&&movement.originalThreatSources().contains(enemy.getUUID())
                         &&p.position().distanceToSqr(paidOrigin)>.25,"Actual original melee source must appear in the genuinely moved paid native escape");
@@ -368,6 +379,7 @@ public final class NativeSansRangedJourneyServer {
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking;int breakingAt;boolean breakStopped;
         final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingPlannedAt;
+        Vec3 ordinaryEntry,corridorForward;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
             s.report.put("native_job_input_phase","ORIGINAL_SERVER_PRE_TICK");
@@ -485,14 +497,16 @@ public final class NativeSansRangedJourneyServer {
             if(!ordinaryControlsStarted){
                 check(ticks-entryAt<200,"Original native dungeon entry must supply its actual supported clear actor before normal controls");
                 if(p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;
-                ordinaryControlsStarted=true;s.report.put("native_job_original_entry_body_ready_tick",s.server.getTickCount());
+                ordinaryControlsStarted=true;ordinaryEntry=p.position();s.report.put("native_job_original_entry_body_ready_tick",s.server.getTickCount());
             }
+            var visibleBoss=mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18&&net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString().equals("sololeveling:blood_red_com_igris"))
+                    .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
             var target=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
                     .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());move(p,target,false);
             if(breaking!=null)return;defend(p,target);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
-            var ranged=mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18
+            var ranged=p.distanceToSqr(target)<16?target:visibleBoss!=null?visibleBoss:mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18
                     &&(m.getMainHandItem().getItem() instanceof BowItem||m.getMainHandItem().getItem() instanceof CrossbowItem))
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(target);
             aim(p,ranged);focusOrdinarily(p,ranged);cast(p,"bone_barrage");persistent(p);
@@ -590,9 +604,10 @@ public final class NativeSansRangedJourneyServer {
                 walkingRoute.clear();walkingTarget=target.getUUID();walkingPlannedAt=ticks;
                 var start=p.blockPosition();var parents=new LinkedHashMap<BlockPos,BlockPos>();
                 var queue=new ArrayDeque<BlockPos>();parents.put(start,start);queue.add(start);BlockPos goal=null;
+                double goalDistance=Math.min(18,Math.max(3,Math.sqrt(p.distanceToSqr(target))-2));
                 while(!queue.isEmpty()&&parents.size()<=1024){
                     var cell=queue.removeFirst();var at=new Vec3(cell.getX()+.5,p.getY(),cell.getZ()+.5);
-                    if(!cell.equals(start)&&at.distanceToSqr(target.position())<=18*18){
+                    if(!cell.equals(start)&&at.distanceToSqr(target.position())<=goalDistance*goalDistance){
                         var eye=at.add(0,p.getEyeHeight(),0);
                         var ray=p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye,target.getEyePosition(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
                         if(ray.getType()==net.minecraft.world.phys.HitResult.Type.MISS){goal=cell;break;}
@@ -624,12 +639,22 @@ public final class NativeSansRangedJourneyServer {
                 // Continue ordinary lateral footwork inside casting distance;
                 // standing on one obstructed cell otherwise stalls the run.
                 var lateral=new Vec3(direction.z,0,-direction.x);
-                direction=direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.35:0).add(lateral).normalize();
+                direction=corridorForward==null?direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.35:0).add(lateral).normalize()
+                        :corridorForward.add(direction.scale(horizontal.lengthSqr()<64?-.7:0)).add(lateral.scale(.35)).normalize();
             }
             if(!approach&&!p.isSprinting()&&p.getFoodData().getFoodLevel()>6)p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING));
             double step=p.isSprinting()?.28:.18;
             var offset=direction.scale(step);var destination=p.position().add(offset);var level=p.serverLevel();var feet=BlockPos.containing(destination);
-            if(breaking!=null&&!level.getBlockState(breaking).is(Blocks.IRON_BARS))breaking=null;
+            if(breaking!=null&&!level.getBlockState(breaking).is(Blocks.IRON_BARS)){
+                if(corridorForward==null&&ordinaryEntry!=null&&breakStopped&&level.getBlockState(breaking).isAir()){
+                    // Navigation preference from this actor's actual original
+                    // gate interaction, never an injected boss coordinate.
+                    var advance=breaking.getCenter().subtract(ordinaryEntry);
+                    corridorForward=Math.abs(advance.x)>Math.abs(advance.z)?new Vec3(Math.signum(advance.x),0,0):new Vec3(0,0,Math.signum(advance.z));
+                    s.report.put("native_job_observed_gate_forward",Map.of("actual_entry",ordinaryEntry,"actual_mined_gate",breaking.toShortString(),"ordinary_forward",corridorForward));
+                }
+                breaking=null;
+            }
             boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);
             if(visibleThreat){
@@ -640,13 +665,15 @@ public final class NativeSansRangedJourneyServer {
                     var nearby=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
                             m->m.isAlive()&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID())))&&p.hasLineOfSight(m));
                     check(nearby.size()<=64,"Current native retreat observation remains bounded");
+                    double currentClearance=nearby.stream().mapToDouble(m->m.position().distanceToSqr(p.position())).min().orElse(horizontal.lengthSqr());
                     double best=-Double.MAX_VALUE;Vec3 selected=null;
                     for(int i=0;i<16;i++){
                         var candidate=direction.yRot((float)(i*Math.PI/8)).scale(step);var at=p.position().add(candidate);var support=BlockPos.containing(at);
                         if(!level.hasChunkAt(support)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(candidate))
                                 ||!level.getBlockState(support.below()).isFaceSturdy(level,support.below(),net.minecraft.core.Direction.UP))continue;
                         double clearance=nearby.stream().mapToDouble(m->m.position().distanceToSqr(at)).min().orElse(horizontal.lengthSqr());
-                        double score=clearance+.01*candidate.dot(direction);
+                        double score=corridorForward==null?clearance+.01*candidate.dot(direction)
+                                :Math.min(clearance,9)+2*candidate.dot(corridorForward)+(clearance+1e-6<Math.min(currentClearance,4)?-1000:0);
                         if(score>best){best=score;selected=candidate;}
                     }
                     if(selected!=null){offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;}
@@ -662,7 +689,7 @@ public final class NativeSansRangedJourneyServer {
                     }
                 }
             }
-            if(blocked&&!visibleThreat&&direction.lengthSqr()>0){
+            if((blocked||!walkingRoute.isEmpty())&&(!visibleThreat||horizontal.lengthSqr()>=9)&&direction.lengthSqr()>0){
                 var waypoint=ordinaryRoute(p,target);
                 if(waypoint!=null){
                     var toward=waypoint.subtract(p.position());var advance=toward.length()>step?toward.normalize().scale(step):toward;
@@ -671,7 +698,7 @@ public final class NativeSansRangedJourneyServer {
                         stopMining(p,"actual_loaded_collision_route");destination=next;feet=BlockPos.containing(next);blocked=false;
                     }else walkingRoute.clear();
                 }
-            }else if(visibleThreat)walkingRoute.clear();
+            }else if(visibleThreat&&horizontal.lengthSqr()<9)walkingRoute.clear();
             if(blocked&&!visibleThreat&&direction.lengthSqr()>0){
                 var moved=p.getBoundingBox().move(offset);BlockPos obstacle=null;
                 for(int y=(int)Math.floor(moved.minY);y<=(int)Math.floor(moved.maxY)&&obstacle==null;y++)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){

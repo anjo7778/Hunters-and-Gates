@@ -160,8 +160,9 @@ public final class RangedNativeAdmission {
             // Authority stages will be supplied by the separate genuinely earned
             // trial owner; legacy Transcendent labels never grant them here.
             if(route.destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION){
-                var observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
-                if(observed==null||!observed.currentlyThreatened())return deny(Denial.OBSERVATION,"No current perceived incoming threat.");
+                var observed=RangedCombatRuntime.automaticObservation(owner);
+                if(observed==null)observed=RangedThreatObservation.capture(owner).snapshot().orElse(null);
+                if(observed==null||!observed.current(owner)||!observed.currentlyThreatened())return deny(Denial.OBSERVATION,"No current perceived incoming threat.");
                 var result=RangedEvasionPlanning.prepare(owner,choices,runtime,development,observed,emergency);
                 if(result.prepared().isEmpty())return deny(Denial.PLAN,"No safe paid evasion: "+result.denial());
                 var prepared=new Prepared(owner,canonical,runtime,choices,development,null,null,null,null,result.prepared().orElseThrow());

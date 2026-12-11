@@ -284,12 +284,14 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
                        melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
                        ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
                        ordinary_karma_before=0,ordinary_karma_after=1.2,ordinary_karma_original_confirmed_damage_only=True,
+                       melee_root_motion_native_tick=100,melee_root_motion_original_body=enemy,melee_root_motion_per_tick=[.1,.2,.3,.4],melee_root_motion_original_observation=True,
+                       melee_full_observed_contact_ticks=4,melee_original_observation_scope_retired=True,
                        melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
                        melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
                        melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
                        melee_ordinary_native_sync_unmodified=True,melee_paid_sync_scope_retired=True,melee_paid_step_no_owner_velocity_packet=True,
                        melee_native_relative_step_packet={'teleport_id':3,'relative_axes':['X','Y','Z'],'wire_delta':{'x':1.25,'y':0,'z':0},'actual_delta':{'x':1.25,'y':0,'z':0},'original_native_acknowledged':True},
-                       melee_actual_paid_movement={'kind':'STEP','origin':{'x':.5,'y':64,'z':.5},'positionAfter':{'x':1.75,'y':64,'z':.5},'moved':True,'result':'CURRENT','originalThreatSources':[enemy]})
+                       melee_actual_paid_movement={'nativeTick':100,'kind':'STEP','origin':{'x':.5,'y':64,'z':.5},'positionAfter':{'x':1.75,'y':64,'z':.5},'moved':True,'result':'CURRENT','originalThreatSources':[enemy]})
         self.base.save()
     def rejected(self):
         self.base.save()
@@ -322,5 +324,12 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_evasion_cannot_fabricate_paid_damage_karma(self):self.rows['adopted']['ordinary_karma_before']=2;self.rejected()
     def test_karma_cannot_exceed_actual_paid_health_lost(self):self.rows['reopened']['ordinary_karma_after']=3;self.rejected()
     def test_native_karma_cannot_be_nonfinite(self):self.rows['reopened']['ordinary_karma_after']=float('inf');self.rejected()
+    def test_melee_root_motion_requires_original_native_observation(self):self.rows['adopted']['melee_root_motion_original_observation']=False;self.rejected()
+    def test_zero_velocity_cannot_stand_in_for_authored_native_movement(self):self.rows['reopened']['melee_root_motion_per_tick']=[0,0,0,0];self.rejected()
+    def test_native_root_motion_cannot_be_copied_from_another_body(self):self.rows['adopted']['melee_root_motion_original_body']=self.base.owner;self.rejected()
+    def test_native_root_motion_must_match_the_actual_paid_native_tick(self):self.rows['reopened']['melee_root_motion_native_tick']=99;self.rejected()
+    def test_first_contact_only_cannot_qualify_the_whole_swing(self):self.rows['adopted']['melee_full_observed_contact_ticks']=3;self.rejected()
+    def test_automatic_observation_cannot_leak_beyond_its_original_cast(self):self.rows['reopened']['melee_original_observation_scope_retired']=False;self.rejected()
+    def test_root_motion_cannot_expand_the_existing_eight_tick_boundary(self):self.rows['adopted']['melee_root_motion_per_tick']=[.1]*9;self.rejected()
 
 if __name__=='__main__':unittest.main()

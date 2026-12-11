@@ -47,8 +47,10 @@ final class RangedAnimatedMeleeThreat {
         final float elapsed,previous,yaw,pitch,bodyYaw,headYaw,speed;final double damage;final Vec3 position,velocity;final AABB bodyBounds;final boolean grounded;
         final List<AttackAnimation.Phase> phases;final List<List<AttackAnimation.JointColliderPair>> pairs;
         final AnimationProperty.PoseModifier modifier;
+        final RangedAnimatedRootMotion rootMotion;
         final List<RangedThreatTrajectory.Segment> frames;
-        Observation(Mob b,ZombiePatch<?> p,AnimationPlayer a,AttackAnimation animation,float speed,List<RangedThreatTrajectory.Segment> frames){
+        Observation(Mob b,ZombiePatch<?> p,AnimationPlayer a,AttackAnimation animation,float speed,List<RangedThreatTrajectory.Segment> frames,RangedAnimatedRootMotion rootMotion){
+            this.rootMotion=rootMotion;
             body=b;patch=p;player=a;this.animation=animation;this.speed=speed;elapsed=a.getElapsedTime();previous=a.getPrevElapsedTime();
             position=b.position();velocity=b.getDeltaMovement();yaw=b.getYRot();pitch=b.getXRot();bodyYaw=b.yBodyRot;headYaw=b.yHeadRot;damage=b.getAttributeValue(Attributes.ATTACK_DAMAGE);bodyBounds=b.getBoundingBox();grounded=b.onGround();this.frames=List.copyOf(frames);
             phases=List.of(animation.phases.clone());pairs=phases.stream().map(phase->List.of(phase.getColliders().clone())).toList();
@@ -62,7 +64,8 @@ final class RangedAnimatedMeleeThreat {
                     &&yaw==body.getYRot()&&pitch==body.getXRot()&&bodyYaw==body.yBodyRot&&headYaw==body.yHeadRot&&bodyBounds.equals(body.getBoundingBox())&&grounded==body.onGround()
                     &&Double.compare(damage,body.getAttributeValue(Attributes.ATTACK_DAMAGE))==0
                     &&phases.equals(Arrays.asList(animation.phases))&&samePairs()
-                    &&auditedPose(animation)&&animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).orElse(null)==modifier;
+                    &&auditedPose(animation)&&animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).orElse(null)==modifier
+                    &&rootMotion.current(owner,body,patch,animation,elapsed,speed);
         }
         private boolean samePairs(){for(int i=0;i<phases.size();i++)if(!pairs.get(i).equals(Arrays.asList(phases.get(i).getColliders())))return false;return true;}
         RangedThreatTrajectory trajectory(){return new RangedThreatTrajectory(body.getUUID(),frames);}
@@ -81,8 +84,14 @@ final class RangedAnimatedMeleeThreat {
         if(!Float.isFinite(elapsed)||!Float.isFinite(previous)||!Float.isFinite(speed)||elapsed<0||previous>elapsed||speed<=0||speed>4
                 ||!Double.isFinite(body.getDeltaMovement().lengthSqr())||body.getDeltaMovement().lengthSqr()>4)return none;
         for(var phase:animation.phases)if(phase==null||phase.getClass()!=AttackAnimation.Phase.class||phase.getColliders()==null||phase.getColliders().length<1||phase.getColliders().length>4)return none;
+        if(Arrays.stream(animation.phases).noneMatch(phase->Float.isFinite(phase.preDelay)&&Float.isFinite(phase.contact)
+                &&phase.preDelay<=elapsed+.2f*speed&&phase.contact>=elapsed))return none;
+        double contact=Arrays.stream(animation.phases).mapToDouble(phase->phase.contact).max().orElseThrow();
+        int horizon=Math.max(1,(int)Math.ceil((contact-elapsed)/(.05*speed)));if(horizon>8)return none;
+        var rootResult=RangedAnimatedRootMotion.capture(owner,body,patch,animation,elapsed,speed,horizon);
+        if(rootResult.workDenied())return new Result(true,Optional.empty());var rootMotion=rootResult.motion().orElse(null);if(rootMotion==null)return none;
         var frames=new ArrayList<RangedThreatTrajectory.Segment>();var drift=body.getDeltaMovement().multiply(1,body.onGround()?0:1,1);
-        for(int after=1;after<=4;after++){
+        for(int after=1;after<=horizon;after++){
             float from=elapsed+(after-1)*.05f*speed,to=elapsed+after*.05f*speed;AABB envelope=null;
             for(var phase:animation.phases){
                 if(phase==null||phase.noStateBind||!Float.isFinite(phase.preDelay)||!Float.isFinite(phase.contact)
@@ -128,7 +137,7 @@ final class RangedAnimatedMeleeThreat {
                         var pivot=new Vec3(-nativePivot.x,nativePivot.y,-nativePivot.z).add(0,drift.y*after,0);
                         for(int corner=0;corner<corners.size();corner++)corners.set(corner,corners.get(corner).add(0,drift.y*after,0));
                         AABB bounds;
-                        try{bounds=RangedThreatTrajectory.Segment.rotatingVolume(after,corners,pivot,origin,drift.horizontalDistance()*after).nativeVolume().orElseThrow();}
+                        try{bounds=RangedThreatTrajectory.Segment.rotatingVolume(after,corners,pivot,origin,drift.horizontalDistance()*after+rootMotion.reach(after)).nativeVolume().orElseThrow();}
                         catch(IllegalArgumentException unsupported){return none;}
                         if(!finite(bounds))return none;
                         envelope=envelope==null?bounds:envelope.minmax(bounds);
@@ -137,7 +146,7 @@ final class RangedAnimatedMeleeThreat {
             }
             if(envelope!=null){if(!finite(envelope))return none;frames.add(RangedThreatTrajectory.Segment.volume(after,envelope));}
         }
-        if(frames.isEmpty())return none;var observed=new Observation(body,patch,player,animation,speed,frames);
+        if(frames.isEmpty())return none;var observed=new Observation(body,patch,player,animation,speed,frames,rootMotion);
         return observed.current(owner)?new Result(false,Optional.of(observed)):none;
     }
 }

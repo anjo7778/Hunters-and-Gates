@@ -207,6 +207,13 @@ def verify_melee_results(output,host):
         historical=row['archive_sha256'];enemy=row['melee_original_enemy'];require(str(uuid.UUID(enemy))==enemy and enemy not in enemies,'Original distinct live native enemy required in each process');enemies.add(enemy)
         require(row['melee_paid_native_mana']==row['melee_paid_native_debit']>0 and row['melee_actual_displacement']>.5 and 0<=row['melee_original_attack_clock']<=4 and row['melee_original_recovery']>0,'Actual native melee readiness, paid original bank and actual movement required')
         move=row['melee_actual_paid_movement'];require(move['moved'] is True and move['result']=='CURRENT' and enemy in move['originalThreatSources'],'Actual original melee source must belong to the paid native movement')
+        root=row['melee_root_motion_per_tick']
+        require(row.get('melee_root_motion_original_observation') is True and row['melee_root_motion_original_body']==enemy
+                and row['melee_root_motion_native_tick']==move['nativeTick'] and isinstance(root,list) and 4<=len(root)<=8
+                and all(type(v) in (int,float) and math.isfinite(v) and 0<=v<=8 for v in root)
+                and root[-1]>0 and root==sorted(root),'Actual same-tick original native body must supply the bounded authored movement curve; velocity-only or unrelated geometry cannot stand in')
+        require(type(row['melee_full_observed_contact_ticks']) is int and len(root)<=row['melee_full_observed_contact_ticks']<=8
+                and row.get('melee_original_observation_scope_retired') is True,'One native paid escape must outlast the complete observed contact window and retire its private one-cast observation scope')
         packet=row['melee_native_relative_step_packet'];wire=packet['wire_delta'];actual=packet['actual_delta']
         require(row.get('melee_ordinary_native_sync_unmodified') is True and row.get('melee_paid_sync_scope_retired') is True and row.get('melee_paid_step_no_owner_velocity_packet') is True and move['kind']=='STEP' and packet['relative_axes']==['X','Y','Z']
                 and type(packet['teleport_id']) is int and 0<=packet['teleport_id']<2147483647 and packet['original_native_acknowledged'] is True,

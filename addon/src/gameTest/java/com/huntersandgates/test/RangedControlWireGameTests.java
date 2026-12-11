@@ -23,6 +23,8 @@ public final class RangedControlWireGameTests {
             MonarchControlPacket.Choice.CODEC.encode(buffer,choice);h.assertTrue(MonarchControlPacket.Choice.CODEC.decode(buffer).equals(choice),"Exact native wheel CAS revision round trip");
             buffer.clear();var state=new MonarchControlStatePacket.State(nonce,owner,"sans",MonarchControlStatePacket.Status.READY,3,RangedPreferences.DEFAULT.encode().toString(),"");
             MonarchControlStatePacket.State.CODEC.encode(buffer,state);h.assertTrue(MonarchControlStatePacket.State.CODEC.decode(buffer).equals(state),"Owner-only native state wire round trip");
+            buffer.clear();var settings=new MonarchSettingsOpenPacket(nonce);MonarchSettingsOpenPacket.CODEC.encode(buffer,settings);
+            h.assertTrue(MonarchSettingsOpenPacket.CODEC.decode(buffer).equals(settings),"Settings screen is bound only to the original nonce");
             buffer.clear();buffer.writeUUID(nonce);buffer.writeVarLong(43);buffer.writeByte(0);buffer.writeByte(0);buffer.writeVarLong(21);
             boolean refused=false;try{MonarchControlPacket.Input.CODEC.decode(buffer);}catch(IllegalArgumentException invalid){refused=true;}
             h.assertTrue(refused,"Native wire position0 cannot alias a valid Monarch action");

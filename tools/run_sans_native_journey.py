@@ -219,6 +219,7 @@ def verify_results(output,host):
                     and row['native_cooldown_at_commit']>0 and row['paid_damage_facts']>0 and row['actual_health_lost']>0
                     and row['earliest_damage_after_native_ticks']>=8,'Missing native custody/payment/charge/damage proof')
             require(row.get('settings_only_native_wheel') is True and row['settings_revision_after']==row['settings_revision_before']+1,'A settings-only native wheel must complete its actual revision check without casting')
+            require(all(row.get(k) is True for k in ('manual_settings_original_lease_without_cast','manual_settings_replay_and_unknown_rejected','manual_settings_exact_choices_restored','manual_settings_native_menu_uses_current_session')),'Actual manual edit/restore, replay rejection and the adopted native menu route are mandatory; no cast or retired menu may substitute')
             nonce=row['controls_session'];require(str(uuid.UUID(nonce))==nonce and nonce not in controls,'Native connection control nonce must rotate across processes');controls.add(nonce)
             require(row.get('gaster_retained_preparation_only') is True and 0<row['gaster_retained_points']<=72
                     and row['gaster_retained_next_volley_price']>0 and row['gaster_retained_maintenance_price']>0,

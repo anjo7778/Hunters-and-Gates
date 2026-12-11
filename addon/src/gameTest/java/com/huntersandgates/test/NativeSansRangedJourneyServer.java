@@ -112,6 +112,7 @@ public final class NativeSansRangedJourneyServer {
     private static final class Player implements AutoCloseable {
         ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;int playerTicksAtJoin;
         MonarchControlStatePacket.State controls;
+        UUID settingsOpened;boolean legacyMenuObserved;
         final ArrayDeque<String> feedback=new ArrayDeque<>();
         Player(MinecraftServer server,UUID id){
             var profile=new GameProfile(id,"HG_Sans_Disk");var initial=CommonListenerCookie.createInitial(profile,false);
@@ -132,6 +133,8 @@ public final class NativeSansRangedJourneyServer {
             while((next=channel.readOutbound())!=null){
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket message){var text=message.content().getString();feedback.addLast(text.substring(0,Math.min(512,text.length())));while(feedback.size()>16)feedback.removeFirst();}
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchControlStatePacket.State s)controls=s;
+                if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchSettingsOpenPacket opened)settingsOpened=opened.session();
+                if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof com.huntersandgates.families.sans.SansMenuNetwork.State)legacyMenuObserved=true;
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keep)p.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keep.getId()));
             }
@@ -1319,11 +1322,34 @@ public final class NativeSansRangedJourneyServer {
             report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();
         }
         void finish()throws Exception{
+            if(!stage.equals("seed")&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
+                    &&!Boolean.getBoolean("huntersgates.sansGasterLifecycle")&&!Boolean.getBoolean("huntersgates.sansGravityJourney"))manualSettings();
             check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
             custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
             report.put("status","passed");report.put("learned",learned);report.put("finished_tick",server.overworld().getGameTime());
             Files.writeString(directory.resolve(stage+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");finished=true;server.halt(false);
+        }
+        void manualSettings(){
+            var p=player.p;var before=RangedPreferencesStore.read(p).preferences().orElseThrow();var nonce=player.controls.session();
+            double mana=HunterMana.current(p);var occupied=RangedCombatRuntime.current(p).orElseThrow().capacity().occupied();int sources=FamilyConstructs.count(p);
+            var one=new MonarchControlPacket.Choice(nonce,10001,2,10000,before.revision(),RangedManualFields.BLASTER_QUANTITY.wireId(),before.gaster().quantity()==1?0:1);
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,10000,2,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),10000)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(one));
+            var edited=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            check(edited.equals(RangedManualFields.BLASTER_QUANTITY.apply(before,one.value()).nextRevision()),"An actual admitted manual settings packet must preserve every unrelated setting and save exactly once");
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(one));
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().equals(edited),"Original manual choice replay must not edit again");
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,10002,2,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),10002)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,10003,2,10002,edited.revision(),RangedManualFields.BLASTER_QUANTITY.wireId(),before.gaster().quantity())));
+            var restored=RangedPreferencesStore.read(p).preferences().orElseThrow();check(restored.equals(before.nextRevision().nextRevision()),"Explicit native restore preserves exact original choices without a cast");
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,10004,2,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),10004)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,10005,2,10004,restored.revision(),63,1)));
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().equals(restored),"Unknown native manual field must close its lease without changing preferences");
+            check(HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().equals(occupied),"Actual manual settings cannot debit mana, spawn effects or reserve capacity");
+            report.put("manual_settings_original_lease_without_cast",true);report.put("manual_settings_replay_and_unknown_rejected",true);report.put("manual_settings_exact_choices_restored",true);
+            check(com.huntersandgates.families.sans.SansMenuNetwork.send(p,true),"Original Sans menu command must use the current adopted controls route");player.acknowledge();
+            check(nonce.equals(player.settingsOpened)&&!player.legacyMenuObserved,"Actual adopted menu sends its original session and never the retired legacy controls");report.put("manual_settings_native_menu_uses_current_session",true);
         }
     }
 }

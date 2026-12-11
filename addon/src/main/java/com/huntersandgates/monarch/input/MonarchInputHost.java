@@ -30,7 +30,14 @@ public final class MonarchInputHost {
         },(p,choice)->{
             var host=ACTIVE.get(p);if(host!=null&&host.connection==p.connection)host.input.receiveChoice(choice.command(),p.server.getTickCount(),host::choice);
         });
-        bus.addListener(MonarchControlPacket::register);bus.addListener(MonarchControlStatePacket::register);
+        bus.addListener(MonarchControlPacket::register);bus.addListener(MonarchControlStatePacket::register);bus.addListener(MonarchSettingsOpenPacket::register);
+    }
+    public static boolean openSettings(ServerPlayer p){
+        if(p==null||!p.server.isSameThread())return false;
+        var host=ACTIVE.get(p);
+        if(host==null||!host.current()||!p.connection.hasChannel(MonarchSettingsOpenPacket.TYPE.id())||!p.connection.hasChannel(MonarchControlStatePacket.State.TYPE.id()))return false;
+        long now=p.server.getTickCount();if(now<host.nextOpen)return false;host.nextOpen=now+4;
+        host.publish(true);PacketDistributor.sendToPlayer(p,new MonarchSettingsOpenPacket(host.nonce));return true;
     }
     private static boolean supported(ServerPlayer p){return p!=null&&p.connection!=null&&p.server.isSameThread()&&p.isAlive()&&!p.isRemoved()
             &&!p.isCreative()&&!p.isSpectator()&&p.server.getPlayerList().getPlayer(p.getUUID())==p
@@ -40,7 +47,7 @@ public final class MonarchInputHost {
         final ServerPlayer owner;final ServerGamePacketListenerImpl connection;final UUID nonce=UUID.randomUUID(),session;
         final MonarchInputSession input;
         RangedPlayerSessions.Ready ready;
-        MonarchControlStatePacket.State last;boolean closed;long nextState;
+        MonarchControlStatePacket.State last;boolean closed;long nextState,nextOpen;
         Host(ServerPlayer p){owner=p;connection=p.connection;session=PowerCombat.castSession(p);
             input=new MonarchInputSession(nonce,this::current,this::intent);}
         boolean current(){return !closed&&supported(owner)&&owner.connection==connection&&PowerCombat.isCurrentSession(owner,session)
@@ -55,13 +62,20 @@ public final class MonarchInputHost {
         }
         boolean choice(MonarchWheelChoiceCommand command){
             if(!current())return false;
-            if(command.field()<0||command.field()>=RangedWheelFields.values().length)return false;
-            var field=RangedWheelFields.values()[command.field()];
-            if(field.action!=command.action()||!RangedPlayerControls.editable(field))return false;
             var before=RangedPreferencesStore.read(owner).preferences().orElse(null);
             if(before==null||before.revision()!=command.expectedRevision())return false;
             try{
-                var result=RangedPreferencesStore.update(owner,command.expectedRevision(),field.apply(before,command.value()));
+                RangedPreferences edited;
+                if(command.field()<RangedWheelFields.values().length){
+                    if(command.field()<0)return false;var field=RangedWheelFields.values()[command.field()];
+                    if(field.action!=command.action()||!RangedPlayerControls.editable(field))return false;
+                    edited=field.apply(before,command.value());
+                }else{
+                    var field=RangedManualFields.fromWire(command.field());
+                    if(field.action!=command.action()||!RangedPlayerControls.editable(RangedWheelFields.forAction(field.action)))return false;
+                    edited=field.apply(before,command.value());
+                }
+                var result=RangedPreferencesStore.update(owner,command.expectedRevision(),edited);
                 publish(true);return result.status()==RangedPreferencesStore.Status.SAVED;
             }catch(IllegalArgumentException invalid){return false;}
         }

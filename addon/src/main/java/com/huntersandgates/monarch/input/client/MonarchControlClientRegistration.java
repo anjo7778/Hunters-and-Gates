@@ -2,6 +2,7 @@ package com.huntersandgates.monarch.input.client;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.monarch.input.MonarchControlStatePacket;
+import com.huntersandgates.monarch.input.MonarchSettingsOpenPacket;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -11,6 +12,6 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 public final class MonarchControlClientRegistration {
     private MonarchControlClientRegistration(){}
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent event){
-        MonarchKeyBindings.register(event);MonarchControlStatePacket.installClient(MonarchInputClient::receive);
+        MonarchKeyBindings.register(event);MonarchControlStatePacket.installClient(MonarchInputClient::receive);MonarchSettingsOpenPacket.installClient(MonarchInputClient::openSettings);
     }
 }

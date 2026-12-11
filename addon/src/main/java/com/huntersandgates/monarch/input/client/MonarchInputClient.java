@@ -44,6 +44,23 @@ public final class MonarchInputClient {
                 &&mc.getConnection()==connection&&mc.player!=null&&mc.player.isAlive()&&mc.player.getUUID().equals(state.owner())
                 &&mc.level!=null&&!mc.player.isSpectator();
     }
+    static void openSettings(UUID session){
+        var mc=Minecraft.getInstance();if(!current()||!state.session().equals(session)||mc.screen!=null&&!(mc.screen instanceof RangedSettingsScreen))return;
+        cancel();mc.setScreen(new RangedSettingsScreen(session));
+    }
+    static Optional<RangedPreferences> settings(UUID session){return current()&&state.session().equals(session)?Optional.of(preferences):Optional.empty();}
+    static boolean edit(UUID session,int field,long value){
+        if(!current()||!state.session().equals(session)||!channel(MonarchControlPacket.Choice.TYPE.id())||!channel(MonarchControlPacket.Input.TYPE.id()))return false;
+        final Action action;
+        try{
+            if(field>=6){var setting=RangedManualFields.fromWire(field);setting.apply(preferences,value);action=setting.action;}
+            else{if(field<0)return false;var setting=RangedWheelFields.values()[field];setting.apply(preferences,value);action=setting.action;}
+        }catch(IllegalArgumentException invalid){return false;}
+        if((state.editableFields()&(1<<RangedWheelFields.forAction(action).ordinal()))==0)return false;
+        var original=preferences;long gesture=nextSequence();
+        PacketDistributor.sendToServer(new MonarchControlPacket.Input(session,gesture,action.position,Kind.OPEN_WHEEL.ordinal(),gesture));
+        PacketDistributor.sendToServer(new MonarchControlPacket.Choice(session,nextSequence(),action.position,gesture,original.revision(),field,value));return true;
+    }
     private static boolean channel(net.minecraft.resources.ResourceLocation id){return connection!=null&&connection.hasChannel(id);}
     private static long nextSequence(){if(sequence==Long.MAX_VALUE)throw new IllegalStateException("Native input sequence exhausted");return ++sequence;}
     private static void send(Intent intent){

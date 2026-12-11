@@ -11,6 +11,17 @@ public record RangedThreatTrajectory(UUID originalSource,List<Segment> segments)
         public Segment {if(afterTicks<1||afterTicks>8||!point(from)||!point(to)||from.distanceToSqr(to)>128*128||!Double.isFinite(width)||width<=0||width>4||nativeVolume==null)throw new IllegalArgumentException("Bounded observed trajectory required");
             if(nativeVolume.isPresent()){var b=nativeVolume.orElseThrow();if(!point(new Vec3(b.minX,b.minY,b.minZ))||!point(new Vec3(b.maxX,b.maxY,b.maxZ))||b.getXsize()<=0||b.getYsize()<=0||b.getZsize()<=0||b.getXsize()>8||b.getYsize()>8||b.getZsize()>8)throw new IllegalArgumentException("Bounded original attack volume required");}}
         public static Segment volume(int afterTicks,AABB body){Objects.requireNonNull(body);return new Segment(afterTicks,body.getCenter(),body.getCenter(),.01,Optional.of(body));}
+        /** Enclose every orientation of the observed native collider about its
+         * actual animated joint pivot, including body yaw about its own axis.
+         * Geometry only; this never grants an attack or defensive movement. */
+        static Segment rotatingVolume(int afterTicks,List<Vec3> corners,Vec3 pivot,Vec3 bodyOrigin,double horizontalDrift){
+            if(corners==null||corners.size()!=8||!point(pivot)||!point(bodyOrigin)||corners.stream().anyMatch(c->!point(c))
+                    ||!Double.isFinite(horizontalDrift)||horizontalDrift<0||horizontalDrift>8)throw new IllegalArgumentException("Eight actual finite native corners required");
+            double radius=corners.stream().mapToDouble(c->c.distanceTo(pivot)).max().orElseThrow();
+            double horizontal=radius+Math.hypot(pivot.x-bodyOrigin.x,pivot.z-bodyOrigin.z)+horizontalDrift;
+            return volume(afterTicks,new AABB(bodyOrigin.x-horizontal,pivot.y-radius,bodyOrigin.z-horizontal,
+                    bodyOrigin.x+horizontal,pivot.y+radius,bodyOrigin.z+horizontal));
+        }
         public boolean intersects(AABB body){return nativeVolume.isPresent()?nativeVolume.orElseThrow().intersects(body):RangedBeamGeometry.intersects(from,to,width,body);}
     }
     public RangedThreatTrajectory {

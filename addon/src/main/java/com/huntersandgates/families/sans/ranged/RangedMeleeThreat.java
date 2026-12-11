@@ -13,7 +13,7 @@ import net.solocraft.entity.ai.LegacyMeleeAttackGoal;
  * cooldown writes, native hit interception or future steering are performed.
  * Unsupported custom goals remain unsupported, never silently approximated. */
 final class RangedMeleeThreat {
-    private static final Set<String> LEGACY_GOALS=Set.of("net.solocraft.entity.DKnight2Entity$1","net.solocraft.entity.DKnight3Entity$1");
+    private static final Set<String> LEGACY_GOALS=Set.of("net.solocraft.entity.DKnight1Entity$1","net.solocraft.entity.DKnight2Entity$1","net.solocraft.entity.DKnight3Entity$1");
     private static boolean audited(MeleeAttackGoal goal){
         var type=goal.getClass();
         return type==MeleeAttackGoal.class||type==ZombieAttackGoal.class||type==LegacyMeleeAttackGoal.class

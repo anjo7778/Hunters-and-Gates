@@ -435,7 +435,22 @@ public final class NativeSansRangedJourneyServer {
             if(breaking!=null)return;defend(p,target);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
-            aim(p,target);cast(p,"bone_barrage");persistent(p);
+            var ranged=mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18
+                    &&(m.getMainHandItem().getItem() instanceof BowItem||m.getMainHandItem().getItem() instanceof CrossbowItem))
+                    .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(target);
+            aim(p,ranged);focusOrdinarily(p,ranged);cast(p,"bone_barrage");persistent(p);
+        }
+        void focusOrdinarily(ServerPlayer p,net.minecraft.world.entity.Mob target){
+            if(ticks%10!=1||!p.hasLineOfSight(target)||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+            var runtime=RangedCombatRuntime.current(p).orElseThrow();if(runtime.focus().filter(target.getUUID()::equals).isPresent())return;
+            double before=HunterMana.current(p);long input=++sequence;
+            // The ordinary focus key may clear an old focus or acquire the
+            // nearest actual legal reticle body. Never write a target UUID.
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(s.player.controls.session(),input,6,MonarchInputArbiter.Kind.TAP.ordinal(),input)));
+            check(HunterMana.current(p)==before,"Actual focus input changes neither resources nor a paid source");
+            s.report.put("native_job_last_actual_focus_input",Map.of("native_tick",s.server.getTickCount(),"visible_requested_body",target.getUUID(),
+                    "actual_native_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_visible_mainhand",target.getMainHandItem().getItem().toString()));
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;

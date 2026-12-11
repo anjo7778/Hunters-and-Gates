@@ -6,6 +6,15 @@ import net.minecraft.world.phys.*;
 import org.junit.jupiter.api.Test;
 
 final class RangedThreatTrajectoryTest {
+    @Test void anEnemyThatCanTurnCannotMakeASidestepInsideItsReachLookSafe(){
+        var fixed=new AABB(-.2,.8,0,.2,1.2,2);var corners=new ArrayList<Vec3>();
+        for(double x:new double[]{-.2,.2})for(double y:new double[]{.8,1.2})for(double z:new double[]{0,2})corners.add(new Vec3(x,y,z));
+        var side=new AABB(1.1,0,-.2,1.7,1.8,.4);
+        assertFalse(RangedThreatTrajectory.Segment.volume(3,fixed).intersects(side));
+        var turned=RangedThreatTrajectory.Segment.rotatingVolume(3,corners,new Vec3(0,1,0),Vec3.ZERO,.2);
+        assertTrue(turned.intersects(side));assertFalse(turned.intersects(side.move(2,0,0)));
+        assertThrows(IllegalArgumentException.class,()->RangedThreatTrajectory.Segment.rotatingVolume(3,corners.subList(0,7),Vec3.ZERO,Vec3.ZERO,0));
+    }
     @Test void nativeMeleeVolumeCannotBecomeATinyCenterLineOrDisappearFromJointEscape(){
         var original=new AABB(-1,0,-1,1,2,1);var segment=RangedThreatTrajectory.Segment.volume(3,original);
         var edge=new AABB(.7,0,.7,1.3,1.8,1.3);assertTrue(segment.intersects(edge));

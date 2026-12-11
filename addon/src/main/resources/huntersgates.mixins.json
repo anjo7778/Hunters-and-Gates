@@ -106,7 +106,8 @@
     "RangedMobAttackBoundsAccess",
     "RangedLegacyMeleeReachAccess",
     "RangedEpicColliderBoundsAccess",
-    "RangedEpicMultiColliderAccess"
+    "RangedEpicMultiColliderAccess",
+    "RangedEpicObbVerticesAccess"
   ],
   "injectors": {
     "defaultRequire": 1

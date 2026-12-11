@@ -12,6 +12,7 @@ import yesman.epicfight.api.animation.types.AttackAnimation;
 import yesman.epicfight.api.animation.property.AnimationProperty;
 import yesman.epicfight.api.collider.*;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
+import yesman.epicfight.model.armature.HumanoidArmature;
 import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.mob.ZombiePatch;
@@ -70,7 +71,8 @@ final class RangedAnimatedMeleeThreat {
         var none=new Result(false,Optional.empty());if(!usable(owner,body))return none;
         double damage=body.getAttributeValue(Attributes.ATTACK_DAMAGE);if(!Double.isFinite(damage)||damage<=0)return none;
         var patch=EpicFightCapabilities.getEntityPatch(body,ZombiePatch.class);
-        if(patch==null||patch.getClass()!=ZombiePatch.class||patch.getOriginal()!=body||patch.getTarget()!=owner)return none;
+        if(patch==null||patch.getClass()!=ZombiePatch.class||patch.getOriginal()!=body||patch.getTarget()!=owner
+                ||!(patch.getArmature() instanceof HumanoidArmature armature))return none;
         var player=patch.getServerAnimator().getPlayerFor(null);
         if(player==null||!(player.getAnimation().get() instanceof AttackAnimation animation)||!audited(animation)
                 ||animation.phases.length<1||animation.phases.length>8
@@ -99,7 +101,7 @@ final class RangedAnimatedMeleeThreat {
                     if(extra<0||extra>16)return none;
                     int sweep=Math.max(samples.size(),Math.round((samples.size()+extra)*speed));
                     if(sweep<1||sweep>32)return none;
-                    if(!RangedWorldWorkBudget.tryUse(owner,body.getBoundingBox().inflate(4),32+(sweep+1)*24))return new Result(true,Optional.empty());
+                    if(!RangedWorldWorkBudget.tryUse(owner,body.getBoundingBox().inflate(4),32+(sweep+1)*48))return new Result(true,Optional.empty());
                     // Include both ends and every configured native sweep sample.
                     for(int sample=0;sample<=sweep;sample++){
                         int index=sweep==1?0:Math.min(samples.size()-1,(int)(Math.min(sample,sweep-1)*(samples.size()-1.0)/(sweep-1)));
@@ -112,9 +114,24 @@ final class RangedAnimatedMeleeThreat {
                         var matrix=patch.getArmature().getBoundTransformFor(pose,pair.getFirst());
                         var origin=body.position();
                         matrix.mulFront(OpenMatrix4f.createTranslation((float)-origin.x,(float)origin.y,(float)-origin.z).mulBack(patch.getModelMatrix(1)));
-                        copy.transform(matrix);var bounds=((RangedEpicColliderBoundsAccess)copy).huntersgates$copiedBounds();
+                        copy.transform(matrix);
+                        var center=((RangedEpicColliderBoundsAccess)copy).huntersgates$copiedWorldCenter();
+                        var vertices=((RangedEpicObbVerticesAccess)copy).huntersgates$copiedVertices();
+                        if(center==null||vertices==null||vertices.length!=4)return none;
+                        var corners=new ArrayList<Vec3>(8);
+                        for(var vertex:vertices){if(vertex==null)return none;for(int sign:new int[]{-1,1}){
+                            var nativePoint=center.add(vertex.scale(sign));corners.add(new Vec3(-nativePoint.x,nativePoint.y,-nativePoint.z));
+                        }}
+                        var chest=armature.getBoundTransformFor(pose,armature.chest);
+                        chest.mulFront(OpenMatrix4f.createTranslation((float)-origin.x,(float)origin.y,(float)-origin.z).mulBack(patch.getModelMatrix(1)));
+                        var nativePivot=OpenMatrix4f.transform(chest,Vec3.ZERO);
+                        var pivot=new Vec3(-nativePivot.x,nativePivot.y,-nativePivot.z).add(0,drift.y*after,0);
+                        for(int corner=0;corner<corners.size();corner++)corners.set(corner,corners.get(corner).add(0,drift.y*after,0));
+                        AABB bounds;
+                        try{bounds=RangedThreatTrajectory.Segment.rotatingVolume(after,corners,pivot,origin,drift.horizontalDistance()*after).nativeVolume().orElseThrow();}
+                        catch(IllegalArgumentException unsupported){return none;}
                         if(!finite(bounds))return none;
-                        bounds=bounds.move(drift.scale(after));envelope=envelope==null?bounds:envelope.minmax(bounds);
+                        envelope=envelope==null?bounds:envelope.minmax(bounds);
                     }
                 }
             }

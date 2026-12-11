@@ -163,6 +163,10 @@ public final class RangedGasterController extends LeasedFamilyController impleme
                 boolean started=nextVolley(paidAge);nextVolleyAttempt=paidAge+20;if(isRemoved())return;if(started)age=0;
             }
         }
+        // Every paid cycle/charge rechecks the actual complete skull hulls.
+        // Committed origins stay fixed when the owner moves. Unknown/blocked
+        // terrain retires this source, without refund, replacement or burst.
+        if(!volley.geometry().loadedMuzzles()){discard();return;}
         var amounts=new IdentityHashMap<LivingEntity,Double>();var shots=program.shots();
         for(int i=0;i<shots.size();i++){
             var shot=shots.get(i);if(age!=shot.fireTick()||!emitted.add(i))continue;

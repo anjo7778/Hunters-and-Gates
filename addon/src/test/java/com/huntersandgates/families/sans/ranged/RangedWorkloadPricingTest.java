@@ -5,6 +5,20 @@ import com.huntersandgates.progression.*;
 import org.junit.jupiter.api.Test;
 
 final class RangedWorkloadPricingTest {
+    @org.junit.jupiter.api.Test void newAutomaticGeometryCountsStayBoundedAndRetainedOrManualCountsStayExact(){
+        for(var type:RangedPreferences.BlasterType.values())for(int count=1;count<=72;count++){
+            int minimum=type==RangedPreferences.BlasterType.MIXED?2:1;if(count<minimum)continue;
+            var auto=RangedGasterPlanning.geometryCounts(count,true,type);
+            assertEquals(count,auto.getFirst());assertEquals(minimum,auto.getLast());assertTrue(auto.size()<=7);
+            for(int i=1;i<auto.size();i++)assertTrue(auto.get(i)<auto.get(i-1)&&auto.get(i)>=minimum);
+            assertEquals(java.util.List.of(count),RangedGasterPlanning.geometryCounts(count,false,type));
+        }
+        assertEquals(java.util.List.of(4,2,1),RangedGasterPlanning.geometryCounts(4,true,RangedPreferences.BlasterType.STANDARD));
+        assertEquals(java.util.List.of(3,2),RangedGasterPlanning.geometryCounts(3,true,RangedPreferences.BlasterType.MIXED));
+        assertThrows(IllegalArgumentException.class,()->RangedGasterPlanning.geometryCounts(1,true,RangedPreferences.BlasterType.MIXED));
+        assertThrows(IllegalArgumentException.class,()->RangedGasterPlanning.geometryCounts(73,true,RangedPreferences.BlasterType.STANDARD));
+    }
+
     @Test void generalizedWorkPreservesExactGasterCompositionOutputAndNativePrice(){
         for(double intelligence:new double[]{0,100,1_000_000,1_000_000_000})for(int standard:new int[]{1,2,12})for(int titan:new int[]{0,1,8}){
             var snapshot=new RangedJudgmentBudget.Snapshot(intelligence,1_000_000_000,20,72,0,5);

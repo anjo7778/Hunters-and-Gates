@@ -392,7 +392,7 @@ public final class NativeSansRangedJourneyServer {
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking,openedGateColumn;int breakingAt;boolean breakStopped;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
-        final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingPlannedAt;
+        final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingPlannedAt;boolean walkingForward;
         Vec3 ordinaryEntry,corridorForward;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
@@ -428,6 +428,11 @@ public final class NativeSansRangedJourneyServer {
                 row.put("on_ground",p.onGround());row.put("no_gravity",p.isNoGravity());row.put("invulnerable",p.isInvulnerable());row.put("no_physics",p.noPhysics);row.put("mining",breaking==null?"":breaking.toShortString());
                 row.put("native_feedback",List.copyOf(s.player.feedback));row.put("native_sprinting",p.isSprinting());
                 row.put("native_ready_current",ready!=null&&ready.current(p));row.put("native_listener_owns_body",p.connection.player==p);
+                // Retain only the latest actual bounded perception/movement
+                // snapshot, with its own native threat/sample ticks intact.
+                // No forecast is relabelled as current or used as input.
+                if(ready!=null)RangedCombatRuntime.current(p).ifPresent(runtime->s.report.put("native_job_last_ranged_observation",
+                        Map.of("runtime",runtime.observation(),"actual_body",p.getBoundingBox(),"actual_velocity",p.getDeltaMovement(),"actual_xxa",p.xxa,"actual_zza",p.zza)));
                 row.put("native_targets",p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->nativeEnemies.contains(m.getUUID())).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(8)
                         .map(m->Map.of("id",m.getUUID().toString(),"type",m.getType().toString(),"hp",m.getHealth(),"position",m.position(),"no_ai",m.isNoAi(),"invulnerable",m.isInvulnerable(),"native_los",p.hasLineOfSight(m),"target_owner",m.getTarget()==p,"native_ticks",m.tickCount,"entity_ticking_chunk",p.serverLevel().isPositionEntityTicking(m.blockPosition()))).toList());trace.add(row);}
             if(s.stage.equals("adopted")){nativeQuest(p,ready);return;}
@@ -643,19 +648,20 @@ public final class NativeSansRangedJourneyServer {
             return level.hasChunkAt(feet)&&PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(at.subtract(p.position())))
                     &&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP);
         }
-        Vec3 ordinaryRoute(ServerPlayer p,net.minecraft.world.entity.Entity target){
+        Vec3 ordinaryRoute(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean exploring){
             // Test-driver navigation only: bounded queries of actual loaded
             // blocks, followed solely by normal native movement packets. A
             // straight line through a wall must not strand the player beside
             // an already-open doorway. No native mob navigation/AI is changed.
-            if(!target.getUUID().equals(walkingTarget)||ticks-walkingPlannedAt>=20){
-                walkingRoute.clear();walkingTarget=target.getUUID();walkingPlannedAt=ticks;
+            if(exploring!=walkingForward||!target.getUUID().equals(walkingTarget)||ticks-walkingPlannedAt>=20){
+                walkingRoute.clear();walkingTarget=target.getUUID();walkingPlannedAt=ticks;walkingForward=exploring;
                 var start=p.blockPosition();var parents=new LinkedHashMap<BlockPos,BlockPos>();
                 var queue=new ArrayDeque<BlockPos>();parents.put(start,start);queue.add(start);BlockPos goal=null;
                 double goalDistance=Math.min(18,Math.max(3,Math.sqrt(p.distanceToSqr(target))-2));
                 while(!queue.isEmpty()&&parents.size()<=1024){
                     var cell=queue.removeFirst();var at=new Vec3(cell.getX()+.5,p.getY(),cell.getZ()+.5);
-                    if(!cell.equals(start)&&at.distanceToSqr(target.position())<=goalDistance*goalDistance){
+                    if(exploring&&!cell.equals(start)&&at.subtract(p.position()).dot(corridorForward)>=3){goal=cell;break;}
+                    if(!exploring&&!cell.equals(start)&&at.distanceToSqr(target.position())<=goalDistance*goalDistance){
                         var eye=at.add(0,p.getEyeHeight(),0);
                         var ray=p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye,target.getEyePosition(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
                         if(ray.getType()==net.minecraft.world.phys.HitResult.Type.MISS){goal=cell;break;}
@@ -674,7 +680,7 @@ public final class NativeSansRangedJourneyServer {
                     if(walkable(p,center))walkingRoute.addFirst(center);else walkingRoute.clear();
                 }
                 s.report.put("native_job_last_collision_route",Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"original_target",target.getUUID(),
-                        "loaded_cells",parents.size(),"waypoints",List.copyOf(walkingRoute),"native_packet_movement_only",true));
+                        "loaded_cells",parents.size(),"waypoints",List.copyOf(walkingRoute),"observed_corridor_only",exploring,"native_packet_movement_only",true));
             }
             while(!walkingRoute.isEmpty()&&walkingRoute.peekFirst().distanceToSqr(p.position())<.01)walkingRoute.removeFirst();
             return walkingRoute.isEmpty()?null:walkingRoute.peekFirst();
@@ -682,6 +688,13 @@ public final class NativeSansRangedJourneyServer {
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
             var horizontal=target.position().subtract(p.position()).multiply(1,0,1);var direction=horizontal.lengthSqr()<1e-6?Vec3.ZERO:horizontal.normalize();
+            boolean observedForward=!approach&&corridorForward!=null&&!p.hasLineOfSight(target);
+            if(observedForward){
+                // An unseen enemy behind the completed gate is not a route
+                // back to another bar column. Explore only the actual loaded
+                // corridor direction learned from this actor's mined gate.
+                direction=corridorForward;yaw=(float)Math.toDegrees(Math.atan2(-direction.x,direction.z));pitch=0;
+            }
             if(!approach&&horizontal.lengthSqr()<=18*18&&p.hasLineOfSight(target)){
                 // A visible body does not establish a clear ranged muzzle.
                 // Continue ordinary lateral footwork inside casting distance;
@@ -774,7 +787,7 @@ public final class NativeSansRangedJourneyServer {
                 }
             }
             if((blocked||!walkingRoute.isEmpty())&&(!visibleThreat||horizontal.lengthSqr()>=9)&&direction.lengthSqr()>0){
-                var waypoint=ordinaryRoute(p,target);
+                var waypoint=ordinaryRoute(p,target,observedForward);
                 if(waypoint!=null){
                     var toward=waypoint.subtract(p.position());var advance=toward.length()>step?toward.normalize().scale(step):toward;
                     var next=p.position().add(advance);

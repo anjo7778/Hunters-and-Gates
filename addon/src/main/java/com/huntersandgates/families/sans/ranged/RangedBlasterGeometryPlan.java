@@ -29,7 +29,7 @@ public final class RangedBlasterGeometryPlan {
         Kind(int points,double width,double radius,int charge){this.points=points;beamWidth=width;skullRadius=radius;chargeTicks=charge;}
     }
     public enum Denial { NONE,BAD_CONTEXT,STALE_OBSERVATION,NO_TARGET,FOCUS_REQUIRED,
-        INVALID_BATCH,OUT_OF_REACH,NO_CLEAR_MUZZLE,NODE_OVERLAP,OBSTRUCTED_TARGET,WORK_BUDGET }
+        INVALID_BATCH,OUT_OF_REACH,NO_CLEAR_MUZZLE,NODE_OVERLAP,OBSTRUCTED_TARGET,WORK_BUDGET,UNAVAILABLE }
     /** Read-only placement intent; every origin still passes the original
      * loaded, collision, reach, muzzle, target and work checks below. */
     record Placement(List<Vec3> fixed,boolean pursue){Placement{if(fixed!=null)fixed=List.copyOf(fixed);}}
@@ -61,6 +61,21 @@ public final class RangedBlasterGeometryPlan {
         public boolean currentObservation(LivingEntity actor){
             return actor==owner&&owner.position().distanceToSqr(ownerPosition)<1e-4&&observation.belongsTo(owner)
                     &&originalBodies.keySet().stream().allMatch(id->sameBody(id).isPresent());
+        }
+        /** Fresh complete logical skull hulls. Never repositions a node,
+         * reassigns its target, resets work or grants paid source authority. */
+        boolean loadedMuzzles(){
+            if(owner.level()!=world||!world.getServer().isSameThread())return false;
+            for(var node:nodes)if(RangedLoadedSpace.terrain(owner,new AABB(node.origin(),node.origin()).inflate(node.kind().skullRadius))!=RangedLoadedSpace.Result.CLEAR)return false;
+            return true;
+        }
+        public boolean currentActivation(LivingEntity actor){
+            if(!currentObservation(actor)||!loadedMuzzles())return false;
+            for(var node:nodes){
+                if(!RangedWorldWorkBudget.tryUse(owner,new AABB(owner.getEyePosition(),node.origin()),8+3*(int)Math.ceil(owner.getEyePosition().distanceTo(node.origin()))))return false;
+                if(PowerCombat.blockedEnd(world,owner,owner.getEyePosition(),node.origin()).distanceToSqr(node.origin())>1e-8)return false;
+            }
+            return true;
         }
         private Optional<LivingEntity> sameBody(UUID id){
             var body=originalBodies.get(id);
@@ -164,10 +179,13 @@ public final class RangedBlasterGeometryPlan {
             if(!RangedWorldWorkBudget.tryUse(owner,new AABB(owner.getEyePosition(),origin),
                     8+3*(int)Math.ceil(owner.getEyePosition().distanceTo(origin))))return denied(Denial.WORK_BUDGET);
             var space=RangedLoadedSpace.inspect(owner,hull);
-            if(space==RangedLoadedSpace.Result.WORK_BUDGET)return denied(Denial.WORK_BUDGET);
-            if(space!=RangedLoadedSpace.Result.CLEAR
-                    ||PowerCombat.blockedEnd(level,owner,owner.getEyePosition(),origin).distanceToSqr(origin)>1e-8)
-                return denied(Denial.NO_CLEAR_MUZZLE);
+            if(space!=RangedLoadedSpace.Result.CLEAR)return denied(switch(space){
+                case WORK_BUDGET,CROWDED->Denial.WORK_BUDGET;
+                case UNAVAILABLE->Denial.UNAVAILABLE;
+                case INVALID->Denial.BAD_CONTEXT;
+                default->Denial.NO_CLEAR_MUZZLE;
+            });
+            if(PowerCombat.blockedEnd(level,owner,owner.getEyePosition(),origin).distanceToSqr(origin)>1e-8)return denied(Denial.NO_CLEAR_MUZZLE);
             // Prediction uses at most four ticks of already observed velocity.
             // No future ability, concealed identity or future input is known.
             double lead=Math.min(4,kind.chargeTicks/4.0);
@@ -176,8 +194,10 @@ public final class RangedBlasterGeometryPlan {
             if(!finite(aim)||origin.distanceToSqr(aim)>nativeReach*nativeReach
                     ||owner.getEyePosition().distanceToSqr(aim)>nativeReach*nativeReach)return denied(Denial.OUT_OF_REACH);
             var clipped=RangedLoadedBeamTrace.clip(owner,origin,aim,kind.beamWidth);
-            if(clipped.trace().isEmpty())return denied(clipped.denial()==RangedLoadedBeamTrace.Denial.WORK_BUDGET
-                    ?Denial.WORK_BUDGET:Denial.NO_CLEAR_MUZZLE);
+            if(clipped.trace().isEmpty())return denied(switch(clipped.denial()){
+                case WORK_BUDGET,CELL_BOUND,SHAPE_BOUND,NESTED_TRACE->Denial.WORK_BUDGET;
+                default->Denial.BAD_CONTEXT;
+            });
             var ray=clipped.trace().orElseThrow();
             var predicted=target.body().move(target.observedVelocity().scale(lead));
             if(!RangedBeamGeometry.intersects(origin,ray.end(),kind.beamWidth,predicted))return denied(Denial.OBSTRUCTED_TARGET);

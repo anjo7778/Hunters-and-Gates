@@ -165,8 +165,49 @@ public final class RangedGasterPlanning {
             if(bestPrice!=null){kinds=new ArrayList<>(kinds.subList(0,best));priced=bestPrice;}
         }
         if(priced.quote().isEmpty())return new Result(Denial.RESOURCE,Optional.empty(),priced.denial(),RangedBlasterGeometryPlan.Denial.NONE);
+        Result first=null;
+        // Only a NEW Auto-count request may reduce its selected batch after
+        // known geometry failure. Manual counts and occupied retained sources
+        // remain exact. Every candidate is rebuilt/repriced before any debit.
+        var variants=new ArrayList<List<RangedBlasterGeometryPlan.Kind>>();variants.add(List.copyOf(kinds));
+        // Type Auto may choose Standard when its optional Titan cannot fit.
+        // Explicit types and retained allocated sources never change here;
+        // manual count/output/formation/firing remain exactly requested.
+        if(retained==null&&g.type()==RangedPreferences.BlasterType.AUTO&&kinds.contains(RangedBlasterGeometryPlan.Kind.TITAN))
+            variants.add(java.util.Collections.nCopies(kinds.size(),RangedBlasterGeometryPlan.Kind.STANDARD));
+        for(var composition:variants)for(int count:geometryCounts(composition.size(),!manualCount&&retained==null,g.type())){
+            if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),16+count*(1+targets.size()/8)))
+                return new Result(Denial.GEOMETRY,Optional.empty(),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.WORK_BUDGET);
+            var selected=List.copyOf(composition.subList(0,count));
+            var candidate=composition==variants.getFirst()&&count==kinds.size()?priced:price(owner,choices,capacity,limits,selected,work,emergencyNativePrice,commitments,previous,retained);
+            if(candidate.quote().isEmpty()){
+                if(retryable(candidate))continue;
+                return new Result(Denial.RESOURCE,Optional.empty(),candidate.denial(),RangedBlasterGeometryPlan.Denial.NONE);
+            }
+            var result=place(owner,choices,observation,capacity,occupied,candidate.quote().orElseThrow(),selected,firing,targets,remaining,nativeReach,placement);
+            if(result.plan().isPresent())return result;
+            if(first==null)first=result;
+            if(result.denial()!=Denial.GEOMETRY||!retryGeometry(result.geometryReason()))return result;
+        }
+        return first==null?denied(Denial.RESOURCE):first;
+    }
+    static List<Integer> geometryCounts(int count,boolean canReduce,RangedPreferences.BlasterType type){
+        int minimum=type==RangedPreferences.BlasterType.MIXED?2:1;
+        if(type==null||count<minimum||count>72)throw new IllegalArgumentException("Complete bounded blaster batch required");
+        if(!canReduce)return List.of(count);
+        var result=new ArrayList<Integer>();
+        for(int next=count;next>=minimum;next=next==minimum?0:Math.max(minimum,next/2))result.add(next);
+        return List.copyOf(result);
+    }
+    private static boolean retryGeometry(RangedBlasterGeometryPlan.Denial reason){
+        return reason==RangedBlasterGeometryPlan.Denial.NO_CLEAR_MUZZLE||reason==RangedBlasterGeometryPlan.Denial.NODE_OVERLAP
+                ||reason==RangedBlasterGeometryPlan.Denial.OBSTRUCTED_TARGET||reason==RangedBlasterGeometryPlan.Denial.OUT_OF_REACH;
+    }
+    private static Result place(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,RangedCapacityLedger capacity,
+            RangedCapacityLedger.Occupied occupied,RangedManaPlanner.Quote resource,List<RangedBlasterGeometryPlan.Kind> kinds,RangedPreferences.Firing firing,
+            List<RangedCombatObservation.Target> targets,Map<UUID,Double> unmet,double nativeReach,RangedBlasterGeometryPlan.Placement placement){
+        var g=choices.gaster();var remaining=new HashMap<>(unmet);
         if(g.firing()==RangedPreferences.Firing.AUTO&&kinds.size()==1)firing=RangedPreferences.Firing.SINGLE;
-        var resource=priced.quote().orElseThrow();
         var assignment=new ArrayList<UUID>(kinds.size());
         for(var kind:kinds){
             // Estimate only observed health plus absorption minus already

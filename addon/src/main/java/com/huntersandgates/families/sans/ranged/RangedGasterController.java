@@ -197,7 +197,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
                 if(shots.get(i).fireTick()<=age)selected=i;
             }
             var shot=shots.get(selected);int first=shots.stream().filter(s->s.node()==node.index()).mapToInt(RangedGasterEmissionProgram.Shot::fireTick).min().orElseThrow();
-            var phase=age<first?RangedBlasterFrame.Phase.CHARGING:
+            var phase=persistent()&&age>=program.expiresAtTick()?RangedBlasterFrame.Phase.IDLE:age<first?RangedBlasterFrame.Phase.CHARGING:
                     age>=shot.fireTick()&&age<shot.fireTick()+shot.readableTicks()&&clipped.containsKey(selected)?RangedBlasterFrame.Phase.FIRING:RangedBlasterFrame.Phase.DISSIPATING;
             nodes.add(new RangedBlasterFrame.Node(node.index(),node.kind(),node.origin(),clipped.getOrDefault(selected,node.terrainEnd()),age,first,phase));
         }

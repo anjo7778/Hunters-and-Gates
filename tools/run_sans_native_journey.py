@@ -105,8 +105,14 @@ def verify_results(output,host):
                     and row['gaster_persistent_continued_native_hits']>=2 and row['gaster_persistent_elapsed_native_ticks']>40 and row['gaster_persistent_min_charge_ticks']>=8
                     and row['gaster_persistent_requested_mode']==('PURSUE' if host.get('development','beginner')=='advanced' else 'STATION')
                     and all(row.get(k) is True for k in ('gaster_persistent_pause_paid_finish_only','gaster_persistent_manual_mode_and_paid_recall',
-                        'gaster_persistent_one_root_receipt','gaster_persistent_shared_capacity_retained','gaster_persistent_exact_cleanup','gaster_persistent_no_free_resurrection','gaster_persistent_shared_upkeep_forecast_only')),
+                        'gaster_persistent_one_root_receipt','gaster_persistent_shared_capacity_retained','gaster_persistent_exact_cleanup','gaster_persistent_no_free_resurrection','gaster_persistent_shared_upkeep_forecast_only','gaster_persistent_paused_native_idle_frame')),
                     'Actual explicit sustained Gaster must pay separate upkeep/firing, charge and hit beyond finite entry, retain shared capacity, honor mode/pause/recall, and dismiss without resurrection')
+            if stage=='adopted':require(row.get('gaster_persistent_actual_dismiss_input') is True,'Actual original input must dismiss a paid persistent source')
+            if stage=='reopened':require(row.get('gaster_persistent_low_mp_retired_without_payment') is True
+                    and row['gaster_persistent_low_mp_fixture_native_debit']>0 and 0<=row['gaster_persistent_low_mp_bank']<row['gaster_persistent_low_mp_protected_reserve'],
+                    'Actual insufficient native bank must retire continued Gaster without another debit, refund, free work or held shared capacity')
+            if host.get('development')=='advanced':require(row['bone_naturally_stationary_ticks_before_cast']>=8 and 0<row['bone_natural_settling_ticks']<60
+                    and row.get('bone_natural_setup_no_motion_or_payment') is True,'Original Advanced body must naturally settle before the stationary Bone proof, without forced movement or free funding')
             require(row.get('bone_preparation_only') is True and row['bone_preparation_native_price']>0 and 0<row['bone_preparation_points']<=384,
                     'Actual native bone preparation must remain bounded and priced; this is not proof of a bone attack')
             require(row['bone_paid_native_mana']>0 and row['bone_paid_native_debit']==row['bone_paid_native_mana']

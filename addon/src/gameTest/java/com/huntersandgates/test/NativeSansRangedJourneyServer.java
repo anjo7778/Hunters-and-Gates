@@ -129,13 +129,15 @@ public final class NativeSansRangedJourneyServer {
         RangedGasterController gasterSource;
         boolean retainedPlanningObserved;
         int persistentQueuedAt,persistentAt,persistentNativeTick,pauseAt,resumeAt,dismissAt;double persistentMana,dismissMana;
-        boolean recallObserved;int pausedPaidVolleys;RangedGasterController persistentSource;RangedCapacityLedger.Occupied persistentOccupied;
+        boolean recallObserved;int lowManaAt,lowManaRetiredAt,lowManaDebitCount;double lowManaBank;int pausedPaidVolleys;RangedGasterController persistentSource;RangedCapacityLedger.Occupied persistentOccupied;
         List<net.minecraft.world.phys.Vec3> originalDeployment;
         final List<NativeCastCommits.Receipt> persistentReceipts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> persistentFacts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
         final List<FamilyExecution.PaidDamage> boneFacts=new ArrayList<>();final List<NativeCastCommits.Receipt> boneReceipts=new ArrayList<>();
+        int boneSettlingAt,boneStableTicks;double boneSetupMana;net.minecraft.world.phys.Vec3 bonePreviousPosition;
+        final List<Map<String,Object>> boneSetupSamples=new ArrayList<>();
         int boneAt,boneNativeTick;double boneBeforeMana;float boneBeforeHealth;boolean boneSourceObserved;
         int gravityAt,gravityNativeTick,firstGravityMotion,gravitySettlingAt,gravityStableTicks;double gravityBeforeMana,settleMana;net.minecraft.world.phys.Vec3 gravityOrigin;
         final List<NativeCastCommits.Receipt> gravityReceipts=new ArrayList<>();boolean gravitySourceObserved,gravityBeforeNoAi,gravityBeforeNoGravity;
@@ -222,6 +224,16 @@ public final class NativeSansRangedJourneyServer {
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
                 if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
             }
+            if(boneSettlingAt>0){
+                check(ticks-boneSettlingAt<60,"Original native Gaster knockback must settle naturally before the stationary Bone proof");
+                check(!target.isNoAi()&&!target.isNoGravity(),"Native stationary Bone setup preserves ordinary AI/physics flags");
+                check(HunterMana.current(player.p)==boneSetupMana&&FamilyConstructs.count(player.p)==0,"Natural Bone setup admits no payment/source or forced target movement");
+                var sample=new LinkedHashMap<String,Object>();sample.put("tick",server.getTickCount());sample.put("position",target.position());sample.put("velocity",target.getDeltaMovement());sample.put("on_ground",target.onGround());sample.put("health",target.getHealth());boneSetupSamples.add(sample);
+                if(target.onGround()&&target.getDeltaMovement().horizontalDistanceSqr()<1e-6&&target.position().distanceToSqr(bonePreviousPosition)<1e-8)boneStableTicks++;else boneStableTicks=0;
+                bonePreviousPosition=target.position();
+                if(boneStableTicks>=8){report.put("bone_naturally_stationary_ticks_before_cast",boneStableTicks);report.put("bone_natural_setup_no_motion_or_payment",true);report.put("bone_natural_settling_ticks",ticks-boneSettlingAt);boneSettlingAt=0;beginBones();}
+                return;
+            }
             if(gravitySettlingAt>0){
                 check(ticks-gravitySettlingAt<60,"Native physics fixture must settle naturally within its bounded setup");
                 check(HunterMana.current(player.p)==settleMana&&FamilyConstructs.count(player.p)==0,"Settling admits no source or native debit");
@@ -295,7 +307,9 @@ public final class NativeSansRangedJourneyServer {
                 report.put("paid_native_mana",receipts.getFirst().paidAmount());report.put("paid_damage_facts",facts.size());report.put("actual_health_lost",originalHealth-target.getHealth());
                 report.put("paid_native_debit",beforeMana-HunterMana.current(player.p));
                 report.put("earliest_damage_after_native_ticks",facts.stream().mapToInt(f->f.nativeServerTick()-castServerTick).min().orElseThrow());
-                castWatch.close();damageWatch.close();beginBones();return;
+                castWatch.close();damageWatch.close();
+                if(advanced){boneSettlingAt=ticks;boneSetupMana=HunterMana.current(player.p);bonePreviousPosition=target.position();report.put("bone_native_setup_samples",boneSetupSamples);}
+                else beginBones();return;
             }
         }
         void beginBones(){
@@ -314,6 +328,7 @@ public final class NativeSansRangedJourneyServer {
                 report.put("bone_actual_damage_pattern","BARRAGE");
             }
             boneAt=ticks;boneBeforeMana=HunterMana.current(p);boneBeforeHealth=target.getHealth();
+            report.put("bone_original_target_before_cast",target.saveWithoutId(new CompoundTag()).toString());report.put("bone_original_health_before_cast",boneBeforeHealth);
             castWatch=NativeCastCommits.observe(p,100,receipt->{
                 check(receipt.ability()==PowerCatalog.get().abilities().get("bone_barrage"),"Actual original learned Bone root must own its receipt");
                 check(AbilityCooldowns.remainingTicks(p,"huntersgates","bone_barrage")>0,"Actual native Bone cooldown required");
@@ -338,6 +353,8 @@ public final class NativeSansRangedJourneyServer {
             if(ticks-boneAt<120)return;
             check(boneReceipts.size()==1&&boneReceipts.getFirst().paidAmount()>0&&boneBeforeMana-HunterMana.current(p)==boneReceipts.getFirst().paidAmount(),
                     "One actual Bone debit/receipt; replay cannot fund another source");
+            report.put("bone_terminal_native_health",target.getHealth());report.put("bone_terminal_native_fact_count",boneFacts.size());
+            report.put("bone_terminal_native_source_count",FamilyConstructs.count(p));
             check(!boneFacts.isEmpty()&&target.getHealth()<boneBeforeHealth,"Actual loaded bone collision must produce native attributable damage");
             check(boneFacts.stream().allMatch(f->f.actor()==p&&f.originalTarget()==target&&f.nativeInvocation().equals(boneReceipts.getFirst().eventId())&&f.entryManaPaid()==boneReceipts.getFirst().paidAmount()),
                     "Every actual Bone damage fact binds its real original native payment/source/body");
@@ -640,6 +657,18 @@ public final class NativeSansRangedJourneyServer {
                 persistentSource=sources.getFirst();persistentOccupied=RangedCombatRuntime.current(p).orElseThrow().capacity().occupied();
                 originalDeployment=persistentSource.frame().orElseThrow().nodes().stream().map(RangedBlasterFrame.Node::origin).toList();
             }
+            if(lowManaAt>0){
+                check(persistentSource.continuingDebits().size()==lowManaDebitCount&&HunterMana.current(p)==lowManaBank,
+                        "An exhausted original source must not take another native payment, refund or authorize free work");
+                if(!persistentSource.isRemoved()){
+                    check(ticks-lowManaAt<=21,"Insufficient native upkeep must retire the original persistent source at its next bounded payment");return;
+                }
+                check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0
+                        &&RangedCombatRuntime.current(p).orElseThrow().manaDemands().isEmpty(),"Low-mana failure releases exact source, shared capacity and future demands");
+                if(lowManaRetiredAt==0)lowManaRetiredAt=ticks;if(ticks-lowManaRetiredAt<3)return;
+                report.put("gaster_persistent_low_mp_retired_without_payment",true);report.put("gaster_persistent_exact_cleanup",true);report.put("gaster_persistent_no_free_resurrection",true);
+                castWatch.close();damageWatch.close();target.discard();persistentAt=0;afterPersistent();return;
+            }
             if(dismissAt>0){
                 check(persistentSource.isRemoved()&&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Dismissal releases the exact real source and shared capacity");
                 check(HunterMana.current(p)==dismissMana&&RangedCombatRuntime.current(p).orElseThrow().manaDemands().isEmpty(),"Dismissed source cannot continue taking upkeep/firing payments or holding another source budget");
@@ -677,6 +706,9 @@ public final class NativeSansRangedJourneyServer {
             if(pauseAt>0&&resumeAt==0){
                 check(debits.stream().filter(FamilyExecution.GasterDebit::damaging).count()==pausedPaidVolleys,"Paused group finishes paid charges without authorizing any new firing cycle");
                 if(ticks-pauseAt<35)return;
+                check(persistentSource.frame().orElseThrow().nodes().stream().allMatch(node->node.phase()==RangedBlasterFrame.Phase.IDLE),
+                        "A paid paused deployment publishes idle heads, not a new charge/beam or permanently fading temporary nodes");
+                report.put("gaster_persistent_paused_native_idle_frame",true);
                 double before=HunterMana.current(p);var frame=persistentSource.frame().orElseThrow();
                 persistentInput(22,5,MonarchInputArbiter.Kind.TAP);
                 check(persistentSource.frame().orElseThrow().equals(frame)&&HunterMana.current(p)==before,"Recall intent cannot freely relocate a previously committed charge");
@@ -695,8 +727,21 @@ public final class NativeSansRangedJourneyServer {
                 report.put("gaster_persistent_continued_native_hits",continued.size());report.put("gaster_persistent_elapsed_native_ticks",elapsed);
                 report.put("gaster_persistent_min_charge_ticks",continued.stream().mapToInt(f->f.nativeServerTick()-f.continuingDebit().orElseThrow().nativeTick()).min().orElseThrow());
                 report.put("gaster_persistent_pause_paid_finish_only",true);report.put("gaster_persistent_manual_mode_and_paid_recall",true);report.put("gaster_persistent_one_root_receipt",true);report.put("gaster_persistent_shared_capacity_retained",true);
-                persistentInput(24,5,MonarchInputArbiter.Kind.DISMISS_ALL);dismissAt=ticks;dismissMana=HunterMana.current(p);
-                persistentInput(24,5,MonarchInputArbiter.Kind.DISMISS_ALL);
+                if(stage.equals("reopened")){
+                    // Negative fixture only: remove real native MP through its
+                    // original spend API. No capability write/refund/top-up,
+                    // recovery reset, new cast or source authority is supplied.
+                    double bank=HunterMana.current(p);int protectedDefense=2*HunterMana.cost(p,AbilityCost.LOW);
+                    int drain=(int)Math.floor(bank)-Math.max(0,protectedDefense-1);
+                    check(drain>0&&HunterMana.spend(p,drain)&&bank-HunterMana.current(p)==drain,
+                            "Controlled negative fixture removes an exact positive amount of actual native mana");
+                    lowManaAt=ticks;lowManaBank=HunterMana.current(p);lowManaDebitCount=debits.size();
+                    check(lowManaBank<protectedDefense,"Actual bank must be below the protected native survival reserve");
+                    report.put("gaster_persistent_low_mp_fixture_native_debit",drain);report.put("gaster_persistent_low_mp_bank",lowManaBank);report.put("gaster_persistent_low_mp_protected_reserve",protectedDefense);
+                }else{
+                    persistentInput(24,5,MonarchInputArbiter.Kind.DISMISS_ALL);dismissAt=ticks;dismissMana=HunterMana.current(p);
+                    persistentInput(24,5,MonarchInputArbiter.Kind.DISMISS_ALL);report.put("gaster_persistent_actual_dismiss_input",true);
+                }
             }
             check(ticks-persistentAt<130,"Persistent payment/pause/resume/recall proof keeps its original bounded native scenario");
         }

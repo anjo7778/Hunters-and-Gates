@@ -13,12 +13,12 @@ import net.minecraft.world.phys.Vec3;
  * no server hit, cast, cooldown or resource rights. The actual funded source
  * must own publication; this staged codec does not register a transport. */
 public record RangedBlasterFrame(long revision,Vec3 anchor,List<Node> nodes) {
-    public enum Phase { CHARGING,FIRING,DISSIPATING }
+    public enum Phase { CHARGING,FIRING,DISSIPATING,IDLE }
     public record Node(int id,RangedBlasterGeometryPlan.Kind kind,Vec3 origin,Vec3 end,int age,int charge,Phase phase){
         public Node {
             if(id<0||kind==null||!point(origin)||!point(end)||origin.distanceToSqr(end)>128.001*128.001
                     ||age<0||age>2400||charge<2||charge>240||phase==null
-                    ||phase==Phase.CHARGING&&age>=charge||phase==Phase.FIRING&&age<charge)
+                    ||phase==Phase.CHARGING&&age>=charge||(phase==Phase.FIRING||phase==Phase.IDLE)&&age<charge)
                 throw new IllegalArgumentException("Invalid bounded presentation node");
         }
         public double beamWidth(){return kind.beamWidth;}
@@ -51,7 +51,7 @@ public record RangedBlasterFrame(long revision,Vec3 anchor,List<Node> nodes) {
             raw[n++]=encode(from.x);raw[n++]=encode(from.y);raw[n++]=encode(from.z);
             raw[n++]=encode(to.x);raw[n++]=encode(to.y);raw[n++]=encode(to.z);
             raw[n++]=node.age();raw[n++]=node.charge();raw[n++]=node.kind()==RangedBlasterGeometryPlan.Kind.STANDARD?0:1;
-            raw[n++]=switch(node.phase()){case CHARGING->0;case FIRING->1;case DISSIPATING->2;};
+            raw[n++]=switch(node.phase()){case CHARGING->0;case FIRING->1;case DISSIPATING->2;case IDLE->3;};
         }
         tag.putIntArray("nodes",raw);return tag;
     }
@@ -67,7 +67,7 @@ public record RangedBlasterFrame(long revision,Vec3 anchor,List<Node> nodes) {
             for(int n=0;n<raw.length;n+=STRIDE){
                 var kind=switch(raw[n+9]){case 0->RangedBlasterGeometryPlan.Kind.STANDARD;case 1->RangedBlasterGeometryPlan.Kind.TITAN;
                     default->throw new IllegalArgumentException("Unknown blaster visual kind");};
-                var phase=switch(raw[n+10]){case 0->Phase.CHARGING;case 1->Phase.FIRING;case 2->Phase.DISSIPATING;
+                var phase=switch(raw[n+10]){case 0->Phase.CHARGING;case 1->Phase.FIRING;case 2->Phase.DISSIPATING;case 3->Phase.IDLE;
                     default->throw new IllegalArgumentException("Unknown blaster visual phase");};
                 nodes.add(new Node(raw[n],kind,position(raw,n+1,anchor),position(raw,n+4,anchor),raw[n+7],raw[n+8],phase));
             }

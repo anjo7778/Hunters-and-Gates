@@ -24,11 +24,13 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'settings_only_native_wheel':True,'settings_revision_before':0,'settings_revision_after':1,
                  'controls_session':str(__import__('uuid').UUID(int=i+1)),
                  'gaster_retained_preparation_only':True,'gaster_retained_points':1,'gaster_retained_next_volley_price':39,'gaster_retained_maintenance_price':20,
+                 'gaster_persistent_paused_native_idle_frame':True,'gaster_persistent_actual_dismiss_input':True,'gaster_persistent_low_mp_retired_without_payment':True,'gaster_persistent_low_mp_fixture_native_debit':200,'gaster_persistent_low_mp_bank':159,'gaster_persistent_low_mp_protected_reserve':160,
                  'gaster_persistent_shared_upkeep_forecast_only':True,'gaster_persistent_forecast_due_second':20,'gaster_persistent_native_recovery_wait_ticks':1,
                  'gaster_persistent_entry_price':39,'gaster_persistent_upkeep_debit':80,'gaster_persistent_firing_debit':78,'gaster_persistent_actual_debit':197,
                  'gaster_persistent_continued_native_hits':2,'gaster_persistent_elapsed_native_ticks':95,'gaster_persistent_min_charge_ticks':8,'gaster_persistent_requested_mode':'STATION',
                  'gaster_persistent_pause_paid_finish_only':True,'gaster_persistent_manual_mode_and_paid_recall':True,'gaster_persistent_one_root_receipt':True,
                  'gaster_persistent_shared_capacity_retained':True,'gaster_persistent_exact_cleanup':True,'gaster_persistent_no_free_resurrection':True,
+                 'bone_naturally_stationary_ticks_before_cast':8,'bone_natural_settling_ticks':8,'bone_natural_setup_no_motion_or_payment':True,
                  'bone_preparation_only':True,'bone_preparation_native_price':10,'bone_preparation_points':4,
                  'bone_paid_native_mana':12,'bone_paid_native_debit':12,'bone_paid_damage_facts':1,'bone_actual_health_lost':6,
                  'bone_earliest_damage_after_native_ticks':18,'bone_source_expired_and_capacity_released':True,'bone_input_replay_rejected':True,
@@ -51,6 +53,9 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         self.save()
     def save(self):
         for stage,row in self.rows.items():gate.write(self.output/(stage+'-result.json'),row)
+    def test_advanced_stationary_bone_fixture_must_naturally_settle(self):self.advanced();self.rows['reopened']['bone_naturally_stationary_ticks_before_cast']=0;self.rejected()
+    def test_low_mp_source_must_retire_without_payment_or_free_work(self):self.rows['reopened']['gaster_persistent_low_mp_retired_without_payment']=False;self.rejected()
+    def test_nominal_low_mp_flag_cannot_substitute_for_actual_low_native_bank(self):self.rows['reopened']['gaster_persistent_low_mp_bank']=160;self.rejected()
     def test_other_workloads_must_protect_actual_source_upkeep(self):self.rows['adopted']['gaster_persistent_shared_upkeep_forecast_only']=False;self.rejected()
     def test_retained_preparation_is_required(self):self.rows['adopted']['gaster_retained_preparation_only']=False;self.rejected()
     def test_entry_debit_cannot_substitute_for_continuing_firing(self):self.rows['adopted']['gaster_persistent_firing_debit']=0;self.rejected()

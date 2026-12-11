@@ -6,6 +6,45 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 final class RangedBoneProgramTest {
+    private static RangedPreferences.Bones choice(RangedPreferences.BonePattern pattern,RangedPreferences.RandomStyle random){
+        return new RangedPreferences.Bones(pattern,random,RangedPreferences.BoneSize.HEAVY,RangedPreferences.BoneColor.BLUE,3,.4);
+    }
+    private static RangedCombatObservation.Target observed(int id,double x){
+        var at=new Vec3(x,1,12);return new RangedCombatObservation.Target(new UUID(0,id),at,at.add(0,1.6,0),
+                new net.minecraft.world.phys.AABB(at,at.add(.6,1.8,.6)),Vec3.ZERO,20,0,false);
+    }
+    @Test void explicitPatternCannotBecomeAnotherShapeEvenWhenLockedOrChaotic(){
+        for(var pattern:RangedPreferences.BonePattern.values())if(pattern!=RangedPreferences.BonePattern.ADAPTIVE){
+            var selected=choice(pattern,RangedPreferences.RandomStyle.CHAOTIC);
+            assertEquals(List.of(pattern),RangedBonePlanning.candidates(selected,RangedDevelopmentLimits.BEGINNER,List.of(observed(1,0)),List.of(pattern),19));
+            assertEquals(3,selected.quantity());assertEquals(.4,selected.outputFraction());
+        }
+    }
+    @Test void adaptiveCandidatesAreDistinctBoundedAndNeverBorrowLockedPatterns(){
+        for(var stage:RangedDevelopmentLimits.values())for(var random:RangedPreferences.RandomStyle.values()){
+            var options=RangedBonePlanning.candidates(choice(RangedPreferences.BonePattern.ADAPTIVE,random),stage,List.of(observed(1,0)),List.of(),71);
+            assertFalse(options.isEmpty());assertTrue(options.size()<=5);assertEquals(options.size(),new HashSet<>(options).size());
+            assertTrue(options.stream().allMatch(p->p!=RangedPreferences.BonePattern.ADAPTIVE&&RangedBonePlanning.unlocked(p,stage)));
+            if(stage==RangedDevelopmentLimits.BEGINNER)assertEquals(List.of(RangedPreferences.BonePattern.BARRAGE),options);
+        }
+    }
+    @Test void tacticalOrderUsesRealClustersAndSuccessfulHistoryWithoutRemovingLegalAlternatives(){
+        var selected=choice(RangedPreferences.BonePattern.ADAPTIVE,RangedPreferences.RandomStyle.TACTICAL);
+        var cluster=List.of(observed(1,0),observed(2,1),observed(3,2));
+        var order=RangedBonePlanning.candidates(selected,RangedDevelopmentLimits.ADVANCED,cluster,List.of(),17);
+        assertTrue(Set.of(RangedPreferences.BonePattern.ERUPTION,RangedPreferences.BonePattern.WAVE).contains(order.getFirst()));
+        var next=RangedBonePlanning.candidates(selected,RangedDevelopmentLimits.ADVANCED,cluster,List.of(order.getFirst()),17);
+        assertNotEquals(order.getFirst(),next.getFirst());assertEquals(new HashSet<>(order),new HashSet<>(next));
+    }
+    @Test void chaoticOrderKeepsAllLegalFallbacksAndSeedVariety(){
+        var selected=choice(RangedPreferences.BonePattern.ADAPTIVE,RangedPreferences.RandomStyle.CHAOTIC);
+        var first=new HashSet<RangedPreferences.BonePattern>();
+        for(long seed=0;seed<20;seed++){
+            var options=RangedBonePlanning.candidates(selected,RangedDevelopmentLimits.ADVANCED,List.of(observed(1,0)),List.of(),seed);
+            assertEquals(5,options.size());assertEquals(5,new HashSet<>(options).size());first.add(options.getFirst());
+        }
+        assertEquals(5,first.size());
+    }
     @Test void prisonsRequireCompleteDistinctTargetGroupsAndFullWeightedCapacity(){
         assertTrue(RangedBoneProgram.prisonCount(384,RangedBoneProgram.Kind.STANDARD,2,9).isEmpty());
         assertTrue(RangedBoneProgram.prisonCount(384,RangedBoneProgram.Kind.STANDARD,1,16).isEmpty());

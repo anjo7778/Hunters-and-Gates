@@ -47,11 +47,13 @@ public final class RangedBonePlanning {
         return switch(pattern){case ADAPTIVE,BARRAGE->true;case ERUPTION,WAVE->development.ordinal()>=RangedDevelopmentLimits.INTERMEDIATE.ordinal();
             case PRISON,ORBIT->development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal();};
     }
-    private static RangedPreferences.BonePattern choose(RangedPreferences.Bones b,RangedDevelopmentLimits stage,List<RangedCombatObservation.Target> targets,List<RangedPreferences.BonePattern> recent,long seed){
-        if(b.pattern()!=RangedPreferences.BonePattern.ADAPTIVE)return b.pattern();
+    static List<RangedPreferences.BonePattern> candidates(RangedPreferences.Bones b,RangedDevelopmentLimits stage,List<RangedCombatObservation.Target> targets,List<RangedPreferences.BonePattern> recent,long seed){
+        if(b.pattern()!=RangedPreferences.BonePattern.ADAPTIVE)return List.of(b.pattern());
         var options=new ArrayList<RangedPreferences.BonePattern>();
         for(var p:RangedPreferences.BonePattern.values())if(p!=RangedPreferences.BonePattern.ADAPTIVE&&unlocked(p,stage))options.add(p);
-        if(b.random()==RangedPreferences.RandomStyle.CHAOTIC)return options.get(Math.floorMod(Long.hashCode(seed),options.size()));
+        if(b.random()==RangedPreferences.RandomStyle.CHAOTIC){
+            Collections.rotate(options,-Math.floorMod(Long.hashCode(seed),options.size()));return List.copyOf(options);
+        }
         boolean cluster=targets.stream().anyMatch(t->targets.stream().filter(other->t.position().distanceToSqr(other.position())<=25).count()>=3);
         // Tactical variety uses actual bodies/motion only. Recent successful
         // native casts reduce priority; rejected plans never update history.
@@ -61,7 +63,7 @@ public final class RangedBonePlanning {
             if(targets.size()==1&&p==RangedPreferences.BonePattern.PRISON)score+=2;
             score-=3*Collections.frequency(recent,p);return score;
         }).reversed().thenComparingInt(p->Math.floorMod(Long.hashCode(seed^p.ordinal()*0x9E3779B97F4A7C15L),1024)));
-        return options.getFirst();
+        return List.copyOf(options);
     }
     public static Result prepare(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observed,RangedCombatRuntime runtime,
             RangedDevelopmentLimits stage,List<RangedManaForecast.Demand> committed,int emergency,List<RangedPreferences.BonePattern> recent){
@@ -70,8 +72,7 @@ public final class RangedBonePlanning {
         var targets=observed.targets();if(targets.stream().anyMatch(RangedCombatObservation.Target::focused))targets=targets.stream().filter(RangedCombatObservation.Target::focused).toList();
         if(targets.isEmpty())return deny(Denial.NO_TARGET);
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),32+targets.size()*targets.size()/16))return deny(Denial.WORK_BUDGET);
-        var b=choices.bones();var pattern=choose(b,stage,targets,recent,owner.server.getTickCount()^owner.getUUID().getLeastSignificantBits());
-        if(!unlocked(pattern,stage))return deny(Denial.LOCKED_PATTERN);
+        var b=choices.bones();
         boolean colored=JudgmentNativeAccess.view(owner).filter(JudgmentNativeAccess.View::soulWarden).isPresent();
         if(!colored&&b.color()!=RangedPreferences.BoneColor.AUTO&&b.color()!=RangedPreferences.BoneColor.WHITE)return deny(Denial.LOCKED_COLOR);
         var kind=switch(b.size()){case AUTO,STANDARD->RangedBoneProgram.Kind.STANDARD;case HEAVY->RangedBoneProgram.Kind.HEAVY;case COLOSSAL->RangedBoneProgram.Kind.COLOSSAL;};
@@ -79,6 +80,25 @@ public final class RangedBonePlanning {
                 ||kind==RangedBoneProgram.Kind.COLOSSAL&&stage.ordinal()<RangedDevelopmentLimits.MASTER.ordinal())return deny(Denial.LOCKED_SIZE);
         runtime.capacity().tick(owner.server.getTickCount());int free=stage.bonePoints-runtime.capacity().occupied().bones();
         int maximum=Math.min(384,free/kind.points);if(maximum<1)return deny(Denial.CAPACITY);
+        Result first=null;
+        // At most five distinct unlocked patterns, in tactical/random order.
+        // These are read-only proposals under ONE existing owner work budget;
+        // native source reservation/payment remains outside preparation.
+        for(var pattern:candidates(b,stage,targets,recent,owner.server.getTickCount()^owner.getUUID().getLeastSignificantBits())){
+            var result=preparePattern(owner,choices,observed,runtime,stage,committed,emergency,targets,kind,colored,free,maximum,pattern);
+            if(result.prepared().isPresent())return result;
+            if(first==null)first=result;
+            // Unknown/stale/work-limit failures never become clear geometry.
+            // Only Auto pattern may try a different shape/its actual workload.
+            if(result.denial()!=Denial.TERRAIN&&result.denial()!=Denial.CAPACITY&&result.denial()!=Denial.RESOURCE)return result;
+        }
+        return first==null?deny(Denial.LOCKED_PATTERN):first;
+    }
+    private static Result preparePattern(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observed,RangedCombatRuntime runtime,
+            RangedDevelopmentLimits stage,List<RangedManaForecast.Demand> committed,int emergency,List<RangedCombatObservation.Target> targets,
+            RangedBoneProgram.Kind kind,boolean colored,int free,int maximum,RangedPreferences.BonePattern pattern){
+        if(!unlocked(pattern,stage))return deny(Denial.LOCKED_PATTERN);
+        var b=choices.bones();
         boolean manual=b.quantity()>0;double full=UncappedStatChannels.legacyMagic(6,TemporaryStatBonusManager.effectiveIntelligence(owner))*kind.damageMultiplier;
         double unmet=0;var pending=runtime.committedDamage();for(var t:targets)unmet+=Math.max(0,(double)t.health()+t.absorption()-pending.getOrDefault(t.id(),0.0));
         if(!manual&&unmet<=0)return deny(Denial.NO_TARGET);
@@ -99,12 +119,21 @@ public final class RangedBonePlanning {
             assigned.add(new RangedBoneProgram.Target(target.id(),target.position(),target.eye(),target.observedVelocity()));
         }
         var program=RangedBoneProgram.layout(owner.position(),owner.getEyePosition(),owner.getLookAngle(),pattern,kinds,colors,assigned,resource.numerical().outputRawIntelligence(),resource.numerical().nativeManaCost());
+        var geometry=geometry(owner,program);if(geometry!=Denial.NONE)return deny(geometry);
+        var result=new Prepared(owner,choices,observed,resource,program);return result.beforePayment(owner,choices)?new Result(Denial.NONE,Optional.of(result)):deny(Denial.STALE);
+    }
+    /** Same loaded native origin check for every proposal. No native payment,
+     * body mutation, source, new target observation or work-budget reset. */
+    private static Denial geometry(ServerPlayer owner,RangedBoneProgram.Program program){
         var checked=new HashSet<Vec3>();
         for(var bone:program.bones())if(checked.add(bone.origin())){
             var ray=RangedLoadedBeamTrace.clip(owner,bone.origin(),bone.origin().add(0,.01,0),bone.kind().radius*2);
-            if(ray.trace().isEmpty())return deny(ray.denial()==RangedLoadedBeamTrace.Denial.WORK_BUDGET?Denial.WORK_BUDGET:Denial.TERRAIN);
-            if(ray.trace().orElseThrow().obstructed())return deny(Denial.TERRAIN);
+            if(ray.trace().isEmpty())return switch(ray.denial()){
+                case WORK_BUDGET,CELL_BOUND,SHAPE_BOUND,NESTED_TRACE->Denial.WORK_BUDGET;
+                default->Denial.BAD_CONTEXT;
+            };
+            if(ray.trace().orElseThrow().obstructed())return Denial.TERRAIN;
         }
-        var result=new Prepared(owner,choices,observed,resource,program);return result.beforePayment(owner,choices)?new Result(Denial.NONE,Optional.of(result)):deny(Denial.STALE);
+        return Denial.NONE;
     }
 }

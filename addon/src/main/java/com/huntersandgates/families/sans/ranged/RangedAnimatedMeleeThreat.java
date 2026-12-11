@@ -32,6 +32,12 @@ final class RangedAnimatedMeleeThreat {
         return animation.getClass()==AttackAnimation.class&&(animation==Animations.ZOMBIE_ATTACK1.get()
                 ||animation==Animations.ZOMBIE_ATTACK2.get()||animation==Animations.ZOMBIE_ATTACK3.get());
     }
+    /** Original combo correction only rotates the newly sampled local chest
+     * pose for an exact ZombiePatch; arbitrary modifier callbacks are denied. */
+    private static boolean auditedPose(AttackAnimation animation){
+        var modifier=animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).orElse(null);
+        return modifier==null||modifier==Animations.ReusableSources.COMBO_ATTACK_DIRECTION_MODIFIER;
+    }
     private static boolean finite(AABB b){return b!=null&&Double.isFinite(b.minX)&&Double.isFinite(b.minY)&&Double.isFinite(b.minZ)
             &&Double.isFinite(b.maxX)&&Double.isFinite(b.maxY)&&Double.isFinite(b.maxZ)
             &&b.getXsize()>0&&b.getYsize()>0&&b.getZsize()>0&&b.getXsize()<=8&&b.getYsize()<=8&&b.getZsize()<=8;}
@@ -39,11 +45,13 @@ final class RangedAnimatedMeleeThreat {
         final Mob body;final ZombiePatch<?> patch;final AnimationPlayer player;final AttackAnimation animation;
         final float elapsed,previous,yaw,pitch,bodyYaw,headYaw,speed;final double damage;final Vec3 position,velocity;final AABB bodyBounds;final boolean grounded;
         final List<AttackAnimation.Phase> phases;final List<List<AttackAnimation.JointColliderPair>> pairs;
+        final AnimationProperty.PoseModifier modifier;
         final List<RangedThreatTrajectory.Segment> frames;
         Observation(Mob b,ZombiePatch<?> p,AnimationPlayer a,AttackAnimation animation,float speed,List<RangedThreatTrajectory.Segment> frames){
             body=b;patch=p;player=a;this.animation=animation;this.speed=speed;elapsed=a.getElapsedTime();previous=a.getPrevElapsedTime();
             position=b.position();velocity=b.getDeltaMovement();yaw=b.getYRot();pitch=b.getXRot();bodyYaw=b.yBodyRot;headYaw=b.yHeadRot;damage=b.getAttributeValue(Attributes.ATTACK_DAMAGE);bodyBounds=b.getBoundingBox();grounded=b.onGround();this.frames=List.copyOf(frames);
             phases=List.of(animation.phases.clone());pairs=phases.stream().map(phase->List.of(phase.getColliders().clone())).toList();
+            modifier=animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).orElse(null);
         }
         boolean current(ServerPlayer owner){
             return usable(owner,body)&&EpicFightCapabilities.getEntityPatch(body,ZombiePatch.class)==patch&&patch.getTarget()==owner
@@ -53,7 +61,7 @@ final class RangedAnimatedMeleeThreat {
                     &&yaw==body.getYRot()&&pitch==body.getXRot()&&bodyYaw==body.yBodyRot&&headYaw==body.yHeadRot&&bodyBounds.equals(body.getBoundingBox())&&grounded==body.onGround()
                     &&Double.compare(damage,body.getAttributeValue(Attributes.ATTACK_DAMAGE))==0
                     &&phases.equals(Arrays.asList(animation.phases))&&samePairs()
-                    &&animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).isEmpty();
+                    &&auditedPose(animation)&&animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).orElse(null)==modifier;
         }
         private boolean samePairs(){for(int i=0;i<phases.size();i++)if(!pairs.get(i).equals(Arrays.asList(phases.get(i).getColliders())))return false;return true;}
         RangedThreatTrajectory trajectory(){return new RangedThreatTrajectory(body.getUUID(),frames);}
@@ -66,7 +74,7 @@ final class RangedAnimatedMeleeThreat {
         var player=patch.getServerAnimator().getPlayerFor(null);
         if(player==null||!(player.getAnimation().get() instanceof AttackAnimation animation)||!audited(animation)
                 ||animation.phases.length<1||animation.phases.length>8
-                ||animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).isPresent())return none;
+                ||!auditedPose(animation))return none;
         float elapsed=player.getElapsedTime(),previous=player.getPrevElapsedTime(),speed=animation.getPlaySpeed(patch,animation);
         if(!Float.isFinite(elapsed)||!Float.isFinite(previous)||!Float.isFinite(speed)||elapsed<0||previous>elapsed||speed<=0||speed>4
                 ||!Double.isFinite(body.getDeltaMovement().lengthSqr())||body.getDeltaMovement().lengthSqr()>4)return none;

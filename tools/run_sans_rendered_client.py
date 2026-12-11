@@ -36,12 +36,16 @@ def verify(directory,source,marker):
     require(result['input']==marker and result['gui_scale']==2 and result['framebuffer']==[1280,720] and result['scaled']==[640,360],'Original input and GUI2 profile changed')
     require(result['first_nonce']!=result['reopened_nonce'],'Actual READY nonce must change after normal disconnect/reopen')
     require(result['input_release_client_tick']-result['input_press_client_tick']>=2,'Physical key must span actual client polls')
-    before,after,reopened=(result[key] for key in ('before_settings','after_settings','reopened'))
-    require(before['owner']==after['owner']==reopened['owner']==marker['owner'] and before['body']==after['body']!=reopened['body'],'Actual original native owner/body epochs required')
-    require(after['revision']==before['revision']+1==reopened['revision'] and after['quantity']==reopened['quantity']==1,'Saved real quantity/revision must survive native reopen')
+    require(result.get('input_press_native_screen')=='none','Actual native gameplay must be unobstructed before physical casting; menus cannot be bypassed')
+    before,after,saved,reopened=(result[key] for key in ('before_settings','after_settings','after_paid_visual_native_save_baseline','reopened'))
+    require(before['owner']==after['owner']==saved['owner']==reopened['owner']==marker['owner'] and before['body']==after['body']==saved['body']!=reopened['body'],'Actual original native owner/body epochs required')
+    require(after['revision']==before['revision']+1==saved['revision']==reopened['revision'] and after['quantity']==saved['quantity']==reopened['quantity']==1,'Saved real quantity/revision must survive native reopen')
     require(before['mana']==before['maximum']==after['mana']==after['maximum'] and before['sources']==after['sources']==0,'Native settings edit cannot grant mana or sources')
     for field in ('level','job','points','learned'):
-        require(before[field]==after[field]==reopened[field],'Settings/reopen changed original progression: '+field)
+        require(before[field]==after[field],'Settings edit changed original progression: '+field)
+        require(saved[field]==reopened[field],'Native save/reopen changed its actual post-combat state: '+field)
+    require(saved['job']==after['job'] and set(filter(None,after['learned'].replace('.',',').split(','))).issubset(set(filter(None,saved['learned'].replace('.',',').split(',')))),
+            'Paid controlled visual casting cannot erase original skills or claim a Job')
     receipts=result['receipts'];require(len(receipts)==1,'One actual physical cast must create exactly one native entry receipt')
     receipt=receipts[0]
     require(receipt['source_ability']=='gaster_blaster' and receipt['actor']==marker['owner'] and receipt['paid']>0
@@ -55,6 +59,7 @@ def verify(directory,source,marker):
             and charge['actual_phase']=='CHARGING' and fire['actual_phase']=='FIRING' and charge['render_frame']<fire['render_frame']
             and charge['camera']==fire['camera']=='THIRD_PERSON_BACK','Same paid original source must actually render both phases')
     for row in (charge,fire):
+        require(row.get('native_screen')=='none' and row.get('original_render_admitted') is True,'Native rendered frame must be admitted and unobstructed by another menu')
         nodes=row['actual_frame']['nodes'];require(len(nodes)==1 and nodes[0]['kind']=='STANDARD' and nodes[0]['phase']==row['actual_phase'],'One actual paid Standard source frame required')
     return {'status':'passed','source':source,'owner':marker['owner'],'actual_client_body_epochs':2,'captures':len(captures),'native_receipts':1,
             'scope':result['scope'],'manual_image_review_required':True}

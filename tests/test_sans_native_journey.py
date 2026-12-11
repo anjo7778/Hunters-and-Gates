@@ -50,12 +50,16 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
                  'manual_evasion_paid_native_mana':20,'manual_evasion_paid_native_debit':20,'manual_evasion_actual_displacement':1.25,
                  'manual_evasion_real_arrow_missed':True,'manual_evasion_automatic_disabled':True,'manual_evasion_source_capacity_released':True,'manual_evasion_input_replay_rejected':True}
             row.update(manual_settings_original_lease_without_cast=True,manual_settings_replay_and_unknown_rejected=True,manual_settings_exact_choices_restored=True,manual_settings_native_menu_uses_current_session=True,replacement_controls_fresh_nonce_before_settings=True)
+            row.update(focus_native_original_reticle_body=True,focus_native_replay_rejected=True,focus_native_clear_without_source_or_debit=True)
             self.rows[stage]=row;self.host['processes'].append({'stage':stage,'pid':i+1,'exit_code':0,'timed_out':False,'native_player_sha256':gate.digest(player)})
         self.save()
     def save(self):
         for stage,row in self.rows.items():gate.write(self.output/(stage+'-result.json'),row)
     def test_source_scene_needs_its_real_enclosed_physical_arena(self):self.rows['reopened']['native_source_arena_real_enclosure']=False;self.rejected()
     def test_manual_settings_need_actual_native_lease_and_no_cast(self):self.rows['adopted']['manual_settings_original_lease_without_cast']=False;self.rejected()
+    def test_focus_requires_the_actual_native_reticle_body(self):self.rows['adopted']['focus_native_original_reticle_body']=False;self.rejected()
+    def test_focus_replay_cannot_toggle_the_actual_selection(self):self.rows['reopened']['focus_native_replay_rejected']=False;self.rejected()
+    def test_focus_clear_cannot_grant_a_paid_source_or_debit(self):self.rows['reopened']['focus_native_clear_without_source_or_debit']=False;self.rejected()
     def test_manual_settings_cannot_drop_unknown_field_or_replay_checks(self):self.rows['reopened']['manual_settings_replay_and_unknown_rejected']=False;self.rejected()
     def test_manual_settings_cannot_silently_reset_other_choices(self):self.rows['adopted']['manual_settings_exact_choices_restored']=False;self.rejected()
     def test_adopted_menu_cannot_use_retired_legacy_controls(self):self.rows['reopened']['manual_settings_native_menu_uses_current_session']=False;self.rejected()
@@ -239,6 +243,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='native-job'
         ids=iter(str(__import__('uuid').UUID(int=n)) for n in range(100,110));enemies={name:[next(ids) for _ in range(count)] for name,count in [('GASTER',2),('BONES',2),('GRAVITY',1),('EVASION',1),('COMBINED',3),('GUARDIAN',1)]}
         for stage,row,process in zip(gate.STAGES,self.rows.values(),self.host['processes']):
+            row['native_job_input_phase']='ORIGINAL_SERVER_PRE_TICK'
             log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-native-job-'+stage).encode());process['log_sha256']=gate.digest(log)
             row.update(native_job_seed_original_level_owner=True,native_job_seed_original_point_investment=113,native_job_seed_real_stat_budget={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},qualification_scenario='native-job',native_job_weaponless=True,native_job_completed_certificate_rejected_during_custody_retirement=True,native_job_actual_claim_after_fresh_custody=True,native_job_observations=[{'points':0}],native_job_original_entry=True,native_job_original_quest_defeated=True,
                        native_job_original_return_portal=True,native_job_no_premature_claim=True,native_job_original_quest_points=30,native_job_original_required_points=30,
@@ -262,6 +267,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_actual_original_native_selection_is_required(self):self.rows['reopened']['native_job_actual_job']=0;self.rejected()
     def test_job_cannot_issue_last_judgment_authority(self):self.rows['reopened']['native_job_no_authority_grant']=False;self.rejected()
     def test_job_path_must_be_weaponless_without_deleting_owned_items(self):self.rows['adopted']['native_job_weaponless']=False;self.rejected()
+    def test_job_inputs_must_use_the_original_native_pre_tick_phase(self):self.rows['adopted']['native_job_input_phase']='MANUAL_BODY_TICK';self.rejected()
     def test_real_certificate_cannot_bypass_retired_original_actor_custody(self):self.rows['reopened']['native_job_completed_certificate_rejected_during_custody_retirement']=False;self.rejected()
     def test_claim_requires_new_actual_native_custody_after_retirement(self):self.rows['reopened']['native_job_actual_claim_after_fresh_custody']=False;self.rejected()
     def test_level_field_without_original_automatic_stats_is_not_a_valid_profile(self):self.rows['seed']['native_job_seed_original_level_owner']=False;self.rejected()

@@ -175,6 +175,7 @@ def verify_native_job_results(output,host):
             require(row.get('native_job_seed_original_level_owner') is True and row['native_job_seed_original_point_investment']==113 and row['native_job_seed_real_stat_budget']=={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},'Controlled level40 fixture must use original native automatic growth and debit its real available stat points')
             continue
         require(row['initial_ready_tick']>0 and row.get('native_job_weaponless') is True and 0<len(row['native_job_observations'])<=256,'Actual original custody, empty native hand and bounded native quest observation required')
+        require(row.get('native_job_input_phase')=='ORIGINAL_SERVER_PRE_TICK','Original Job driver inputs must precede world/passive work without manually ticking a body')
         require(re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Original native job migration archive changed')
         historical=row['archive_sha256']
         if stage=='adopted':
@@ -242,6 +243,7 @@ def verify_results(output,host):
                     and row['earliest_damage_after_native_ticks']>=8,'Missing native custody/payment/charge/damage proof')
             require(row.get('settings_only_native_wheel') is True and row['settings_revision_after']==row['settings_revision_before']+1,'A settings-only native wheel must complete its actual revision check without casting')
             require(all(row.get(k) is True for k in ('manual_settings_original_lease_without_cast','manual_settings_replay_and_unknown_rejected','manual_settings_exact_choices_restored','manual_settings_native_menu_uses_current_session')),'Actual manual edit/restore, replay rejection and the adopted native menu route are mandatory; no cast or retired menu may substitute')
+            require(all(row.get(k) is True for k in ('focus_native_original_reticle_body','focus_native_replay_rejected','focus_native_clear_without_source_or_debit')),'Actual original native focus press, replay rejection and resource-free clear are mandatory')
             nonce=row['controls_session'];require(str(uuid.UUID(nonce))==nonce and nonce not in controls,'Native connection control nonce must rotate across processes');controls.add(nonce)
             require(row.get('gaster_retained_preparation_only') is True and 0<row['gaster_retained_points']<=72
                     and row['gaster_retained_next_volley_price']>0 and row['gaster_retained_maintenance_price']>0,

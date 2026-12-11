@@ -70,7 +70,16 @@ public final class NativeSansRangedJourneyServer {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         if(active==null||active.finished||active.server!=e.getServer())return;
-        try{if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.jobJourney!=null)active.jobJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+        if(active.jobJourney!=null)return;
+        try{if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+    }
+    /** Native tickCount has already advanced at this event. Submit the Job
+     * driver's ordinary user packets before world/controller/passive work,
+     * rather than after that tick's original shared work budget is consumed.
+     * The original connection alone still ticks the actual player body. */
+    @SubscribeEvent public static void jobInputs(ServerTickEvent.Pre e){
+        if(active==null||active.finished||active.server!=e.getServer()||active.jobJourney==null)return;
+        try{active.jobJourney.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
     /** Read-only bounded actual native damage-call trace in this explicitly
      * marked disposable scenario. Never cancels/modifies any native event. */
@@ -329,6 +338,7 @@ public final class NativeSansRangedJourneyServer {
         BlockPos breaking;int breakingAt;boolean breakStopped;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
+            s.report.put("native_job_input_phase","ORIGINAL_SERVER_PRE_TICK");
             this.s=s;ordinaryControlsStarted=!s.stage.equals("adopted");s.report.put("native_job_observations",trace);s.report.put("native_job_original_block_inputs",blockInputs);int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
@@ -458,14 +468,15 @@ public final class NativeSansRangedJourneyServer {
         void focusOrdinarily(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%10!=1||!p.hasLineOfSight(target)||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
             var runtime=RangedCombatRuntime.current(p).orElseThrow();if(runtime.focus().filter(target.getUUID()::equals).isPresent())return;
-            double before=HunterMana.current(p);long input=++sequence;
+            double before=HunterMana.current(p);int workBefore=runtime.observation().currentWorkUnits();long input=++sequence;
             // The ordinary focus key may clear an old focus or acquire the
             // nearest actual legal reticle body. Never write a target UUID.
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                     new MonarchControlPacket.Input(s.player.controls.session(),input,6,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
             check(HunterMana.current(p)==before,"Actual focus input changes neither resources nor a paid source");
             s.report.put("native_job_last_actual_focus_input",Map.of("native_tick",s.server.getTickCount(),"visible_requested_body",target.getUUID(),
-                    "actual_native_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_visible_mainhand",target.getMainHandItem().getItem().toString()));
+                    "actual_native_focus",runtime.focus().map(UUID::toString).orElse("none"),"actual_visible_mainhand",target.getMainHandItem().getItem().toString(),
+                    "work_before",workBefore,"work_after",runtime.observation().currentWorkUnits()));
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;
@@ -1557,8 +1568,40 @@ public final class NativeSansRangedJourneyServer {
             check(RangedPreferencesStore.read(p).preferences().orElseThrow().equals(restored),"Unknown native manual field must close its lease without changing preferences");
             check(HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().equals(occupied),"Actual manual settings cannot debit mana, spawn effects or reserve capacity");
             report.put("manual_settings_original_lease_without_cast",true);report.put("manual_settings_replay_and_unknown_rejected",true);report.put("manual_settings_exact_choices_restored",true);
+            focusControlProof(nonce);
             check(com.huntersandgates.families.sans.SansMenuNetwork.send(p,true),"Original Sans menu command must use the current adopted controls route");player.acknowledge();
             check(nonce.equals(player.settingsOpened)&&!player.legacyMenuObserved,"Actual adopted menu sends its original session and never the retired legacy controls");report.put("manual_settings_native_menu_uses_current_session",true);
+        }
+        void focusControlProof(UUID nonce){
+            var p=player.p;var runtime=RangedCombatRuntime.current(p).orElseThrow();
+            var originalPosition=p.position();float yaw=p.getYRot(),pitch=p.getXRot();
+            double mana=HunterMana.current(p);var capacity=runtime.capacity().occupied();int sources=FamilyConstructs.count(p);
+            var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            check(runtime.focus().isEmpty(),"Native focus proof starts without a preselected body");
+            var direction=new Vec3(p.getLookAngle().x,0,p.getLookAngle().z);if(direction.lengthSqr()<.01)direction=new Vec3(0,0,1);
+            var fixture=new net.minecraft.world.entity.monster.Husk(EntityType.HUSK,p.serverLevel());
+            fixture.setPos(p.position().add(direction.normalize().scale(2)));fixture.setNoAi(true);
+            fixture.getPersistentData().putBoolean("huntersgates_mastery_farm",true);
+            check(p.serverLevel().addFreshEntity(fixture),"A new owned native no-combat reticle fixture must actually join this disposable world");
+            try{
+                var aim=fixture.getBoundingBox().getCenter().subtract(p.getEyePosition());
+                float aimedYaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z)),aimedPitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
+                p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),aimedYaw,aimedPitch,p.onGround()));
+                var press=new MonarchControlPacket.Input(nonce,20000,6,MonarchInputArbiter.Kind.PRESS.ordinal(),20000);
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(press));
+                check(runtime.focus().filter(fixture.getUUID()::equals).isPresent(),"Actual native focus press must select the original legal reticle body");
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(press));
+                check(runtime.focus().filter(fixture.getUUID()::equals).isPresent(),"Replaying the original native focus packet cannot toggle or replace the selection");
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(nonce,20001,6,MonarchInputArbiter.Kind.PRESS.ordinal(),20001)));
+                check(runtime.focus().isEmpty(),"A distinct ordinary native focus press must clear the original selection");
+                check(p.position().equals(originalPosition)&&HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources
+                        &&runtime.capacity().occupied().equals(capacity)&&RangedPreferencesStore.read(p).preferences().orElseThrow().equals(preferences),
+                        "Native focus/replay/clear cannot move, debit, create effects/capacity or change saved settings");
+                report.put("focus_native_original_reticle_body",true);report.put("focus_native_replay_rejected",true);report.put("focus_native_clear_without_source_or_debit",true);
+            }finally{
+                fixture.discard();p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
+            }
         }
     }
 }

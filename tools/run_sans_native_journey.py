@@ -246,6 +246,11 @@ def verify_melee_results(output,host):
                 and type(row['ordinary_karma_after']) in (int,float) and math.isfinite(row['ordinary_karma_after'])
                 and 0<row['ordinary_karma_after']<=min(2,row['ordinary_mastery_actual_health_lost']*.1)+1e-6,
                 'Only actual confirmed original paid damage can create finite native Karma, without optional observers or fabricated evasion marks')
+        require(row.get('hostile_karma_actual_native_hit') is True and row.get('hostile_karma_fabricated_entry_rejected') is True
+                and row.get('hostile_karma_paid_outgoing_after')==0
+                and type(row.get('hostile_karma_after')) in (int,float) and math.isfinite(row['hostile_karma_after'])
+                and 0<row['hostile_karma_after']<=min(2,row['melee_disabled_actual_health_lost']*.1)+1e-6,
+                'Actual original hostile incoming damage must create bounded separately attributed Karma, reject fabricated entry, and never impersonate paid outgoing damage')
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':historical,'scenario':'melee','scope':'Audited native melee perception, actual paid escape/disabled-defense hit, and existing mastery owner receiving real unobserved paid damage. Controlled starting character and vanilla regression target; not earned level/trial history, all attacks, rendered or full Sans acceptance.'}
 
 def verify_results(output,host):

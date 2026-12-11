@@ -70,11 +70,29 @@ public final class RangedCombatRuntime {
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(target.getBoundingBox()),192))return;
         runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
     }
+    public static boolean acceptsHostileKarmaTarget(ServerPlayer owner,net.minecraft.world.entity.LivingEntity attacker){
+        return acceptsPaidKarmaTarget(owner,attacker)&&RangedHostility.allowed(owner,attacker,false);
+    }
+    /** Consumes only the opaque original native incoming-damage proof. These
+     * marks share every target/source rate ceiling with outgoing paid marks,
+     * but are never a paid damage/mastery/quest outcome. */
+    public static void confirmedHostileKarma(RangedHostileDamageObservation.Fact fact){
+        if(fact==null||!fact.consume())return;var owner=fact.owner();var runtime=ACTIVE.get(owner);var attacker=fact.attacker();
+        if(runtime==null||!acceptsHostileKarmaTarget(owner,attacker)
+                ||!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(attacker.getBoundingBox()),192))return;
+        runtime.karma.hostile(attacker,attacker.getUUID(),fact.event(),fact.actualLost(),owner.server.getTickCount());
+    }
     /** Read-only transient observation of this exact original native body.
      * No consumers may turn a copied UUID/value into a gameplay right. */
     public double karmaOn(net.minecraft.world.entity.LivingEntity target){
         if(!live()||target==null||target.level()!=owner.level()||target.isRemoved()||owner.serverLevel().getEntity(target.getUUID())!=target)return 0;
         return karma.amount(target,owner.server.getTickCount());
+    }
+    /** Provenance projection only; hostile action cannot impersonate useful
+     * outgoing paid damage in native evidence or progression checks. */
+    public double paidKarmaOn(net.minecraft.world.entity.LivingEntity target){
+        if(!live()||target==null||target.level()!=owner.level()||target.isRemoved()||owner.serverLevel().getEntity(target.getUUID())!=target)return 0;
+        return karma.paidAmount(target,owner.server.getTickCount());
     }
     private int lastEvasionAttempt=-1;
     private int lastPersonalMovement=-1;

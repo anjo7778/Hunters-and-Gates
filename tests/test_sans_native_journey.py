@@ -291,6 +291,7 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
                        melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
                        ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
                        ordinary_karma_before=0,ordinary_karma_after=1.2,ordinary_karma_original_confirmed_damage_only=True,
+                       hostile_karma_actual_native_hit=True,hostile_karma_after=.3,hostile_karma_paid_outgoing_after=0,hostile_karma_fabricated_entry_rejected=True,
                        melee_root_motion_native_tick=100,melee_root_motion_original_body=enemy,melee_root_motion_per_tick=[.1,.2,.3,.4],melee_root_motion_original_observation=True,
                        melee_full_observed_contact_ticks=4,melee_original_observation_scope_retired=True,
                        melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
@@ -337,6 +338,11 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
     def test_evasion_cannot_fabricate_paid_damage_karma(self):self.rows['adopted']['ordinary_karma_before']=2;self.rejected()
     def test_karma_cannot_exceed_actual_paid_health_lost(self):self.rows['reopened']['ordinary_karma_after']=3;self.rejected()
     def test_native_karma_cannot_be_nonfinite(self):self.rows['reopened']['ordinary_karma_after']=float('inf');self.rejected()
+    def test_hostile_action_requires_original_native_damage(self):self.rows['adopted']['hostile_karma_actual_native_hit']=False;self.rejected()
+    def test_hostile_action_cannot_be_paid_outgoing_damage(self):self.rows['adopted']['hostile_karma_paid_outgoing_after']=1;self.rejected()
+    def test_hostile_action_rejects_caller_created_entry(self):self.rows['adopted']['hostile_karma_fabricated_entry_rejected']=False;self.rejected()
+    def test_hostile_action_cannot_exceed_real_incoming_damage(self):self.rows['reopened']['hostile_karma_after']=2;self.rejected()
+    def test_hostile_action_cannot_be_nonfinite(self):self.rows['reopened']['hostile_karma_after']=float('nan');self.rejected()
     def test_melee_root_motion_requires_original_native_observation(self):self.rows['adopted']['melee_root_motion_original_observation']=False;self.rejected()
     def test_zero_velocity_cannot_stand_in_for_authored_native_movement(self):self.rows['reopened']['melee_root_motion_per_tick']=[0,0,0,0];self.rejected()
     def test_native_root_motion_cannot_be_copied_from_another_body(self):self.rows['adopted']['melee_root_motion_original_body']=self.base.owner;self.rejected()

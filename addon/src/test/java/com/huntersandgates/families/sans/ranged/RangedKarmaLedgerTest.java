@@ -5,6 +5,20 @@ import org.junit.jupiter.api.Test;
 
 final class RangedKarmaLedgerTest {
     private static UUID id(){return UUID.randomUUID();}
+    @Test void hostileActionsNeverFabricatePaidDamageAndShareOneTargetCeiling(){
+        var k=new RangedKarmaLedger();var body=new Object();var attacker=id();var event=id();
+        assertEquals(2,k.hostile(body,attacker,event,100,0));assertEquals(0,k.paidAmount(body,0));
+        assertEquals(0,k.record(body,id(),event,100,0),"One actual event cannot be counted again under a different origin");
+        assertEquals(2,k.record(body,id(),id(),100,0));assertEquals(4,k.amount(body,0));assertEquals(2,k.paidAmount(body,0));
+        assertEquals(0,k.hostile(body,id(),id(),100,0));assertEquals(0,k.record(body,id(),id(),100,0));
+        assertEquals(3,k.amount(body,20),1e-9);assertEquals(1.5,k.paidAmount(body,20),1e-9);
+        assertEquals(0,k.amount(body,100));assertEquals(0,k.paidAmount(body,100));
+    }
+    @Test void hostileAttackerRateAndReplacementBodiesRemainBounded(){
+        var k=new RangedKarmaLedger();var body=new Object();var attacker=id();
+        for(int i=0;i<100;i++)k.hostile(body,attacker,id(),1000,1);
+        assertEquals(2,k.amount(body,1));assertEquals(0,k.amount(new Object(),1));assertEquals(0,k.paidAmount(body,1));
+    }
     @Test void onlyFiniteActualPositiveDamageCanAddArithmeticMarks(){
         var k=new RangedKarmaLedger();var body=new Object();var source=id();
         for(double damage:new double[]{0,-1,Double.NaN,Double.POSITIVE_INFINITY})assertEquals(0,k.record(body,source,id(),damage,10));

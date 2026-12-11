@@ -51,6 +51,7 @@ public final class SansRangedClientProof {
     private Step current;
     private long stepStarted;
     private int ticks,frames,holdStarted;
+    private int menuRequestedAt,menuRequests;
     private boolean finished,inTick;
     private boolean opening;
     private boolean watchGasterFrames;
@@ -116,6 +117,17 @@ public final class SansRangedClientProof {
                 nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity());
     }
     private void menu(){require(mc.getConnection()!=null,"Actual client connection required");mc.getConnection().sendCommand("huntersans menu");}
+    private boolean settingsOpened(){
+        if(mc.screen instanceof RangedSettingsScreen)return true;
+        // An original delayed native welcome can legitimately replace the
+        // first menu or cause its normal client-open guard to refuse it. Let
+        // nativeWelcome physically dismiss that screen, then request the
+        // original command again. Never clear screens or bypass its guard.
+        if(mc.screen==null&&mc.getOverlay()==null&&ticks-menuRequestedAt>=20&&menuRequests<8){
+            menu();menuRequestedAt=ticks;menuRequests++;evidence.put("ordinary_menu_command_requests",menuRequests);
+        }
+        return false;
+    }
     private void open(){opening=true;mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Normal verified-copy world open failed")));}
     private boolean nativeWelcome(){
         if(mc.screen==null||input==null||mc.player==null||!mc.player.getUUID().equals(owner)||confirmedScreens.contains(mc.screen))return false;
@@ -196,8 +208,8 @@ public final class SansRangedClientProof {
         waitFor("actual client original owner and received READY",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&preferences()!=null);
         action("record first actual input nonce",()->{opening=false;firstNonce=state().session();beforeSettings=preferences();evidence.put("first_nonce",firstNonce.toString());});
         server("wait for original natural mana recovery and idle sources",p->{before=sample(p);return before.mana()==before.maximum()&&before.sources()==0;});
-        action("request production settings by normal client command",this::menu);
-        waitFor("production settings visible",()->mc.screen instanceof RangedSettingsScreen);
+        action("request production settings by normal client command",()->{menu();menuRequestedAt=ticks;menuRequests=1;});
+        waitFor("production settings visible",this::settingsOpened);
         action("validate GUI2 production widgets",()->{screen();evidence.put("before_settings",before);evidence.put("framebuffer",List.of(1280,720));evidence.put("scaled",List.of(640,360));evidence.put("gui_scale",2);});
         capture("settings-gaster");
         action("open native Bones tab",()->tab(1));delay("allow Bones native UI event",2);capture("settings-bones");
@@ -274,8 +286,8 @@ public final class SansRangedClientProof {
             require(reopened.quantity()==1&&reopened.revision()==afterCombat.revision()&&reopened.body()!=afterCombat.body()&&reopened.owner().equals(owner)
                     &&reopened.level()==afterCombat.level()&&reopened.job()==afterCombat.job()&&reopened.points()==afterCombat.points()&&reopened.learned().equals(afterCombat.learned()),
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});
-        action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();});
-        waitFor("reopened production settings visible",()->mc.screen instanceof RangedSettingsScreen);capture("settings-reopened");
+        action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();menuRequestedAt=ticks;menuRequests=1;});
+        waitFor("reopened production settings visible",this::settingsOpened);capture("settings-reopened");
         action("finish actual Sans client proof",()->{report("passed",null);finished=true;input.close();mc.stop();});
     }
     private void tick(ClientTickEvent.Post event){

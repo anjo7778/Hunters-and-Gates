@@ -353,8 +353,15 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("melee_disabled_actual_health_lost",negativeHealth-p.getHealth());s.report.put("melee_disabled_original_incoming_events",originalIncoming-negativeIncoming);
             automatic(true);s.report.put("melee_original_automatic_preference_restored",true);s.report.put("melee_disabled_no_payment_or_free_defense",true);s.report.put("melee_original_ai_physics_and_damage_preserved",true);
             noOutcomeObserver();ordinaryBefore=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow().families().get("sans");ordinaryTargetHealth=enemy.getHealth();
-            ordinaryKarmaBefore=RangedCombatRuntime.current(p).orElseThrow().karmaOn(enemy);
+            var karma=RangedCombatRuntime.current(p).orElseThrow();ordinaryKarmaBefore=karma.paidKarmaOn(enemy);
             check(ordinaryKarmaBefore==0,"Paid evasion and native incoming damage must not fabricate useful outgoing Karma evidence");
+            double hostile=karma.karmaOn(enemy);
+            check(hostile>0&&hostile<=Math.min(2,(negativeHealth-p.getHealth())*.1)+1e-6,
+                    "The real original disabled-defense native hit must instead produce bounded hostile-action Karma on its original attacker, without paid outgoing evidence");
+            check(RangedHostileDamageObservation.begin(p,p.damageSources().mobAttack(enemy))==null,
+                    "A caller outside original native LivingEntity.hurt cannot open a hostile-action evidence scope");
+            s.report.put("hostile_karma_actual_native_hit",true);s.report.put("hostile_karma_after",hostile);
+            s.report.put("hostile_karma_paid_outgoing_after",ordinaryKarmaBefore);s.report.put("hostile_karma_fabricated_entry_rejected",true);
             check(ordinaryBefore!=null&&!enemy.getPersistentData().getBoolean("huntersgates_mastery_farm"),"Controlled ordinary mastery regression must use the actual existing native portfolio and a non-trial target");
             watch=NativeCastCommits.observe(p,200,receipt->{if(receipt.ability()==PowerCatalog.get().abilities().get("bone_barrage")){
                 ordinaryPaid+=receipt.paidAmount();check(ordinaryMana-HunterMana.current(p)==receipt.paidAmount(),"Ordinary unobserved attack still pays its original native mana before effects");
@@ -369,7 +376,7 @@ public final class NativeSansRangedJourneyServer {
             var now=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow().families().get("sans");
             if(enemy.getHealth()<ordinaryTargetHealth&&now.lastOutcomeTick()>ordinaryBefore.lastOutcomeTick()&&!now.evidence().equals(ordinaryBefore.evidence())){
                 check(ordinaryPaid>0,"Ordinary useful mastery must follow actual native payment");
-                double marked=RangedCombatRuntime.current(p).orElseThrow().karmaOn(enemy);
+                double marked=RangedCombatRuntime.current(p).orElseThrow().paidKarmaOn(enemy);
                 check(marked>ordinaryKarmaBefore&&marked<=Math.min(2,(ordinaryTargetHealth-enemy.getHealth())*.1)+1e-6,
                         "The same ordinary confirmed paid HP loss must create bounded Karma on its exact original enemy without any optional outcome observer");
                 s.report.put("ordinary_karma_before",ordinaryKarmaBefore);s.report.put("ordinary_karma_after",marked);s.report.put("ordinary_karma_original_confirmed_damage_only",true);

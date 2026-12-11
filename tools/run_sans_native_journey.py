@@ -202,7 +202,20 @@ def verify_melee_results(output,host):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong original melee process identity/source')
         require(row['qualification_scenario']=='melee' and row['development']=='beginner' and row['controlled_mastery_fixture'] is False and process['exit_code']==0 and not process['timed_out'],'No other journey/mastery fixture can stand in for actual native melee')
         require(row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'] and digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Original native melee player/log/world bytes changed')
-        if stage=='seed':continue
+        if stage=='seed':
+            canonical=row['native_seed_skill_canonicalization']
+            expected={'Bone Barrage','Hunter Shortcut','Gaster Blaster','Hunter Emergency Shortcut','Hunter Soul Grip'}
+            resources=canonical['after_resources']
+            require(canonical['original_owner']=='ClassProgressionHelper.reconcileAliases'
+                    and canonical['before_format']=='.'+canonical['after_format'] and canonical['after_format']==row['learned']
+                    and canonical['before_skills']==canonical['after_skills'] and len(canonical['after_skills'])==5
+                    and set(canonical['after_skills'])==expected
+                    and canonical['after_skills']==[name for name in row['learned'].split(',') if name]
+                    and canonical['before_resources']==resources and set(resources)=={'level','points','job','mp','maximum'}
+                    and all(type(value) in (int,float) and math.isfinite(value) for value in resources.values())
+                    and resources['level']==10 and resources['points']==7 and resources['job']==0 and 0<=resources['mp']<=resources['maximum'] and resources['maximum']>0,
+                    'Fresh native melee seed must use its original alias owner to settle only the formatting sentinel; exact later skill bytes and resource/skill custody remain mandatory')
+            continue
         require(row['initial_ready_tick']>0 and re.fullmatch('[0-9a-f]{64}',row['archive_sha256']) and (historical is None or historical==row['archive_sha256']),'Actual original saved actor custody/archive required')
         historical=row['archive_sha256'];enemy=row['melee_original_enemy'];require(str(uuid.UUID(enemy))==enemy and enemy not in enemies,'Original distinct live native enemy required in each process');enemies.add(enemy)
         require(row['melee_paid_native_mana']==row['melee_paid_native_debit']>0 and row['melee_actual_displacement']>.5 and 0<=row['melee_original_attack_clock']<=4 and row['melee_original_recovery']>0,'Actual native melee readiness, paid original bank and actual movement required')

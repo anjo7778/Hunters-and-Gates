@@ -1078,6 +1078,22 @@ public final class NativeSansRangedJourneyServer {
                         check(RangedPreferencesStore.update(p,preferences.revision(),request).status()==RangedPreferencesStore.Status.SAVED,"Controlled original manual Barrage selection");
                     }
                     }
+                    if(meleeRequested){
+                        // Both original native APIs own valid serializations:
+                        // HunterSkills writes a leading '.', class alias
+                        // reconciliation removes it. Settle the FRESH seed
+                        // through that original owner before its snapshot,
+                        // rather than weakening later exact-byte custody.
+                        var skillsBefore=List.copyOf(HunterSkills.learned(p));var formatBefore=s.Plist;
+                        var resourcesBefore=Map.of("level",s.Level,"points",s.SkillPoints,"job",s.JOB,"mp",s.MP,"maximum",HunterMana.maximum(p));
+                        net.solocraft.procedures.ClassProgressionHelper.reconcileAliases(p);
+                        var skillsAfter=List.copyOf(HunterSkills.learned(p));
+                        var resourcesAfter=Map.of("level",s.Level,"points",s.SkillPoints,"job",s.JOB,"mp",s.MP,"maximum",HunterMana.maximum(p));
+                        check(skillsBefore.equals(skillsAfter)&&resourcesBefore.equals(resourcesAfter)&&formatBefore.equals("."+s.Plist),
+                                "Original native seed alias owner may remove ONLY its formatting sentinel, with no skill or resource grant");
+                        report.put("native_seed_skill_canonicalization",Map.of("original_owner","ClassProgressionHelper.reconcileAliases","before_format",formatBefore,"after_format",s.Plist,
+                                "before_skills",skillsBefore,"after_skills",skillsAfter,"before_resources",resourcesBefore,"after_resources",resourcesAfter));
+                    }
                     var item=new ItemStack(Items.IRON_SWORD);item.setDamageValue(37);var marker=new CompoundTag();marker.putUUID("original",owner);item.set(DataComponents.CUSTOM_DATA,CustomData.of(marker));p.getInventory().setItem(0,item);
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");

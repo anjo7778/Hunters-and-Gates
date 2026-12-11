@@ -45,6 +45,12 @@ final class RangedNativeProbe {
     static String space(LivingEntity owner,AABB bounds){
         return ((Enum<?>)call("RangedLoadedSpace","inspect",new Class<?>[]{LivingEntity.class,AABB.class},owner,bounds)).name();
     }
+    @SuppressWarnings("unchecked")
+    static Query boneBatch(LivingEntity owner,List<AABB> footprints,List<LivingEntity> originals){
+        var actual=call("RangedBoneSpatialBatch","collect",new Class<?>[]{LivingEntity.class,List.class,List.class},owner,footprints,originals);
+        return new Query(((Enum<?>)field(actual,"denial")).name(),List.copyOf((List<Entity>)field(actual,"candidates")),
+                (Boolean)field(actual,"complete"),(Integer)field(actual,"rootInspected"),(Integer)field(actual,"partsInspected"));
+    }
     static int workUse(LivingEntity owner){return (Integer)call("RangedWorldWorkBudget","observedOwnerUse",new Class<?>[]{LivingEntity.class},owner);}
     @SuppressWarnings("unchecked")
     static java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation> actionObservation(LivingEntity owner,double range,java.util.UUID focus,java.util.function.Predicate<LivingEntity> boundary,int limit){

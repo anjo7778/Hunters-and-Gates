@@ -29,6 +29,7 @@ public final class RangedBoneController extends LeasedFamilyController implement
     private final IdentityHashMap<LivingEntity,BitSet> attempted=new IdentityHashMap<>();
     private final List<Contact> pending=new ArrayList<>();
     private final Set<Contact> identities=Collections.newSetFromMap(new IdentityHashMap<>());
+    private record Firing(RangedBoneProgram.Bone bone,Vec3 from,Vec3 to,AABB bounds){}
     private final Map<UUID,RangedPrisonCore> cores=new HashMap<>();
     private final Map<Integer,RangedBoneFrame.Node> visible=new HashMap<>();
     private boolean tracked,expiring;private long revision;
@@ -64,7 +65,12 @@ public final class RangedBoneController extends LeasedFamilyController implement
             plan.runtime().track(this,this);tracked=true;
             for(var core:cores.values())if(!e.level().addFreshEntity(core)){discard();return;}
         }
+        var firing=new ArrayList<Firing>(8);int emitter=-1;
         for(var bone:plan.bones().program().bones()){
+            // Flush one actual emitter before preparing later groups, so a
+            // huge request cannot spend every unit tracing then starve all
+            // already paid early contacts. No cross-tick query/cache/backlog.
+            if(bone.emitter()!=emitter){contacts(e,firing,age);firing.clear();emitter=bone.emitter();}
             var core=cores.get(bone.originalTarget());
             if(ended.get(bone.id())||core!=null&&core.isRemoved()){visible.remove(bone.id());continue;}
             if(age<bone.fireTick()){
@@ -84,19 +90,34 @@ public final class RangedBoneController extends LeasedFamilyController implement
             if(ray==null){ended.set(bone.id());visible.remove(bone.id());continue;}
             if(ray.obstructed())ended.set(bone.id());
             visible.put(bone.id(),new RangedBoneFrame.Node(bone.id(),bone.kind(),bone.color(),from,ray.end(),false));
-            var found=RangedNativeEntities.query(e.actor(),new AABB(ray.start(),ray.end()).inflate(bone.kind().radius),128);
-            if(found.denial()!=RangedNativeEntities.Denial.NONE)continue;
-            for(var entity:found.entities())if(entity instanceof LivingEntity body&&legal(body)
-                    &&!attempted.getOrDefault(body,new BitSet()).get(bone.id())
-                    &&RangedBeamGeometry.intersects(from,ray.end(),bone.kind().radius*2,body.getBoundingBox())
-                    &&RangedBoneContacts.watch(this,body)){
-                var contact=new Contact(this,bone,body,from,ray.end(),e.level().getServer().getTickCount());pending.add(contact);identities.add(contact);
-            }
-            if(core!=null&&age==bone.fireTick()&&bone.id()==firstBone(bone.originalTarget())&&legal(core.target()))
-                e.controlNew(core.target(),"root",10);
+            firing.add(new Firing(bone,ray.start(),ray.end(),new AABB(ray.start(),ray.end()).inflate(bone.kind().radius)));
         }
+        contacts(e,firing,age);
         entityData.set(FRAME,new RangedBoneFrame(++revision,position(),visible.values().stream().sorted(Comparator.comparingInt(RangedBoneFrame.Node::id)).toList()).encode());
         expiring=age>=plan.bones().program().expiresAtTick();
+    }
+    private void contacts(FamilyExecution e,List<Firing> firing,int age){
+        if(firing.isEmpty())return;
+        var originals=firing.stream().map(s->plan.bones().originalTarget(s.bone().originalTarget()).orElse(null)).filter(Objects::nonNull).distinct().toList();
+        var found=RangedBoneSpatialBatch.collect(e.actor(),firing.stream().map(Firing::bounds).toList(),originals);
+        if(found.denial()!=RangedNativeEntities.Denial.NONE)return;
+        for(var shot:firing){
+            var bone=shot.bone();var from=shot.from();var to=shot.to();
+            for(var entity:found.candidates()){
+                // Candidate arithmetic is charged too; sharing storage reads
+                // must not turn up to8x128 tests into hidden unbounded work.
+                if(!RangedWorldWorkBudget.tryUse(e.actor(),shot.bounds(),1))break;
+                if(entity instanceof LivingEntity body&&legal(body)
+                    &&!attempted.getOrDefault(body,new BitSet()).get(bone.id())
+                    &&RangedBeamGeometry.intersects(from,to,bone.kind().radius*2,body.getBoundingBox())
+                    &&RangedBoneContacts.watch(this,body)){
+                    var contact=new Contact(this,bone,body,from,to,e.level().getServer().getTickCount());pending.add(contact);identities.add(contact);
+                }
+            }
+            var core=cores.get(bone.originalTarget());
+            if(core!=null&&age==bone.fireTick()&&bone.id()==firstBone(bone.originalTarget())&&legal(core.target()))
+                if(RangedWorldWorkBudget.tryUse(e.actor(),shot.bounds(),8))e.controlNew(core.target(),"root",10);
+        }
     }
     private int firstBone(UUID target){return plan.bones().program().bones().stream().filter(b->b.originalTarget().equals(target)).mapToInt(RangedBoneProgram.Bone::id).min().orElse(-1);}
     private boolean legal(LivingEntity body){

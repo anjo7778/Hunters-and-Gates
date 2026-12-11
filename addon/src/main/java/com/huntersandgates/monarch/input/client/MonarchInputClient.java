@@ -24,7 +24,7 @@ public final class MonarchInputClient {
     private static MonarchControlStatePacket.State state;
     private static RangedPreferences preferences;
     private static ClientPacketListener connection;
-    private static MonarchInputArbiter arbiter=new MonarchInputArbiter(MonarchInputClient::intent);
+    private static MonarchInputArbiter arbiter=new MonarchInputArbiter(MonarchInputClient::intent,MonarchInputClient::nextSequence);
     private static MonarchWheelScreen wheel;
     private static Action wheelAction;
     private static long tick,sequence;
@@ -33,7 +33,7 @@ public final class MonarchInputClient {
         var mc=Minecraft.getInstance();
         if(mc.player==null||mc.getConnection()==null||!mc.player.getUUID().equals(next.owner())||!next.family().equals("sans"))return;
         boolean replaced=state==null||connection!=mc.getConnection()||!state.session().equals(next.session());
-        if(replaced){cancel();connection=mc.getConnection();sequence=0;arbiter=new MonarchInputArbiter(MonarchInputClient::intent);}
+        if(replaced){cancel();connection=mc.getConnection();sequence=0;arbiter=new MonarchInputArbiter(MonarchInputClient::intent,MonarchInputClient::nextSequence);}
         state=next;preferences=null;
         if(next.status()==MonarchControlStatePacket.Status.READY)try{preferences=RangedPreferences.decode(TagParser.parseTag(next.settings())).orElse(null);}
         catch(com.mojang.brigadier.exceptions.CommandSyntaxException invalid){preferences=null;}
@@ -109,7 +109,7 @@ public final class MonarchInputClient {
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         var mc=Minecraft.getInstance();if(tick==Long.MAX_VALUE){cancel();return;}tick++;
         if(connection!=null&&(mc.getConnection()!=connection||mc.player==null||state!=null&&!mc.player.getUUID().equals(state.owner()))){
-            cancel();state=null;preferences=null;connection=null;sequence=0;arbiter=new MonarchInputArbiter(MonarchInputClient::intent);
+            cancel();state=null;preferences=null;connection=null;sequence=0;arbiter=new MonarchInputArbiter(MonarchInputClient::intent,MonarchInputClient::nextSequence);
         }
         boolean allowed=current()&&mc.isWindowActive()&&(mc.screen==null||mc.screen==wheel);
         if(wheel!=null&&allowed&&wheelAction!=null&&!physical(wheelAction))wheel.physicalReleased();

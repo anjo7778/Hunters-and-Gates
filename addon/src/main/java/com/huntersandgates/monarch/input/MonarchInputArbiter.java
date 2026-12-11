@@ -3,6 +3,7 @@ package com.huntersandgates.monarch.input;
 import java.util.EnumMap;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.LongSupplier;
 
 /** Client input intent only. No ability, target, cooldown or payment permission.
  * The ordinary Minecraft bindings supply edges; native server admission owns
@@ -35,10 +36,22 @@ public final class MonarchInputArbiter {
     private final EnumMap<Action,Press> active=new EnumMap<>(Action.class);
     private final java.util.EnumSet<Action> suppressed=java.util.EnumSet.allOf(Action.class);
     private final Consumer<Intent> sink;
+    private final LongSupplier gestureIds;
     private long sequence,lastTick=-1;
     private Action expanded;
 
-    public MonarchInputArbiter(Consumer<Intent> sink){this.sink=Objects.requireNonNull(sink);}
+    public MonarchInputArbiter(Consumer<Intent> sink){this.sink=Objects.requireNonNull(sink);gestureIds=null;}
+    /** The connected client shares its monotonic network sequence with
+     * settings edits. Local intent is still not server admission authority. */
+    public MonarchInputArbiter(Consumer<Intent> sink,LongSupplier gestureIds){this.sink=Objects.requireNonNull(sink);this.gestureIds=Objects.requireNonNull(gestureIds);}
+    private long nextGesture(){
+        try{
+            if(sequence==Long.MAX_VALUE)throw new IllegalStateException("Input gesture space exhausted");
+            long next=gestureIds==null?sequence+1:gestureIds.getAsLong();
+            if(next<=sequence)throw new IllegalStateException("Input gesture IDs must remain positive and monotonic");
+            sequence=next;return next;
+        }catch(RuntimeException invalid){cancel();throw invalid;}
+    }
     private void emit(Action action,Kind kind,Press press){sink.accept(new Intent(action,kind,press.id));}
 
     /** Called once for every mapping in a client tick. allowed includes only
@@ -59,8 +72,7 @@ public final class MonarchInputArbiter {
             return;
         }
         if(press==null){
-            if(sequence==Long.MAX_VALUE){cancel();throw new IllegalStateException("Input gesture space exhausted");}
-            press=new Press(++sequence,tick);active.put(action,press);
+            press=new Press(nextGesture(),tick);active.put(action,press);
             if(action.mode==Mode.IMMEDIATE)emit(action,Kind.PRESS,press);
             if(action.mode==Mode.REPEAT)emit(action,Kind.HOLD_BEGIN,press);
         }

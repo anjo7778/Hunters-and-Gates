@@ -9,6 +9,36 @@ import static com.huntersandgates.monarch.input.MonarchInputArbiter.Action.*;
 import static com.huntersandgates.monarch.input.MonarchInputArbiter.Kind.*;
 
 class MonarchInputArbiterTest {
+    @Test void nativeSessionRejectsReusedSettingsGestureButAcceptsSharedSequencePrimary(){
+        var epoch=java.util.UUID.randomUUID();var wire=new java.util.concurrent.atomic.AtomicLong();
+        var actual=new ArrayList<MonarchInputArbiter.Intent>();var host=new MonarchInputSession(epoch,()->true,actual::add);
+        long edit=wire.incrementAndGet();
+        assertTrue(host.receive(new MonarchInputCommand(epoch,edit,FORMATION.position,OPEN_WHEEL.ordinal(),edit),0));
+        assertTrue(host.receiveChoice(new MonarchWheelChoiceCommand(epoch,wire.incrementAndGet(),FORMATION.position,edit,0,0,1),0,choice->true));
+        assertFalse(host.receive(new MonarchInputCommand(epoch,wire.incrementAndGet(),PRIMARY_CAST.position,HOLD_BEGIN.ordinal(),edit),1),
+                "The original server replay guard correctly rejects the former independent local gesture1 after a settings edit");
+        long[] tick={2};var fresh=new MonarchInputArbiter(intent->{
+            assertTrue(host.receive(new MonarchInputCommand(epoch,wire.incrementAndGet(),intent.action().position,intent.kind().ordinal(),intent.gesture()),tick[0]));
+        },wire::incrementAndGet);
+        fresh.update(PRIMARY_CAST,false,1,true);fresh.update(PRIMARY_CAST,true,2,true);
+        var pressed=actual.getLast();assertEquals(HOLD_BEGIN,pressed.kind());assertTrue(pressed.gesture()>edit);
+        tick[0]=3;fresh.update(PRIMARY_CAST,false,3,true);assertEquals(HOLD_END,actual.getLast().kind());assertEquals(pressed.gesture(),actual.getLast().gesture());
+        tick[0]=4;fresh.update(PRIMARY_CAST,true,4,true);assertEquals(HOLD_BEGIN,actual.getLast().kind());assertTrue(actual.getLast().gesture()>pressed.gesture());
+    }
+    @Test void aDelayedWheelKeepsItsGlobalGestureWhileOtherMessagesAdvance(){
+        var wire=new java.util.concurrent.atomic.AtomicLong(100);var seen=new ArrayList<MonarchInputArbiter.Intent>();
+        var fresh=new MonarchInputArbiter(seen::add,wire::incrementAndGet);
+        fresh.update(FORMATION,false,0,true);fresh.update(FORMATION,true,1,true);wire.addAndGet(20);
+        fresh.update(FORMATION,true,6,true);fresh.update(FORMATION,false,7,true);
+        assertEquals(List.of(OPEN_WHEEL,SAVE_WHEEL),seen.stream().map(MonarchInputArbiter.Intent::kind).toList());
+        assertEquals(101,seen.getFirst().gesture());assertEquals(seen.getFirst().gesture(),seen.getLast().gesture());
+        fresh.update(FORMATION,true,8,true);fresh.update(FORMATION,true,13,true);assertEquals(122,seen.getLast().gesture());
+    }
+    @Test void anExternalGestureClockCannotRepeatOrReverseAnId(){
+        var seen=new ArrayList<MonarchInputArbiter.Intent>();var fresh=new MonarchInputArbiter(seen::add,()->1);
+        fresh.update(FOCUS,false,0,true);fresh.update(FOCUS,true,1,true);fresh.update(FOCUS,false,2,true);
+        assertThrows(IllegalStateException.class,()->fresh.update(FOCUS,true,3,true));assertEquals(1,seen.size());
+    }
     private final List<MonarchInputArbiter.Intent> events=new ArrayList<>();
     private MonarchInputArbiter input;
     @BeforeEach void start(){

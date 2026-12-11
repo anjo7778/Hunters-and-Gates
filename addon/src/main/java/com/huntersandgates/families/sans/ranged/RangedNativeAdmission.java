@@ -207,6 +207,7 @@ public final class RangedNativeAdmission {
                 return deny(Denial.OBSERVATION,"The focused target is outside the current legal visible observation.");
             var plan=RangedGasterPlanning.prepare(owner,choices,observed,runtime.capacity(),development,
                     development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),emergency,reach);
+            runtime.observedGasterPreparation(plan);
             if(plan.plan().isEmpty())return deny(Denial.PLAN,"Gaster cannot honor the current request: "+(plan.denial()==RangedGasterPlanning.Denial.RESOURCE?plan.resourceReason():plan.denial()));
             var prepared=new Prepared(owner,canonical,runtime,choices,development,plan.plan().orElseThrow());
             if(!prepared.beforePayment())return deny(Denial.PLAN,"The native resource or target plan changed; request again.");

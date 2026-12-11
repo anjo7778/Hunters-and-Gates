@@ -111,10 +111,19 @@ public final class RangedCombatRuntime {
         public ThreatSourceObservation{frames=List.copyOf(frames);nativeRootTravel=List.copyOf(nativeRootTravel);}
     }
     private List<ThreatSourceObservation> lastThreats=List.of();private int lastThreatTick=-1;
+    public record GasterPreparationObservation(int nativeTick,String result,String resourceReason,String geometryReason,int workUnits,
+                                                net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 look){}
+    private GasterPreparationObservation lastGasterPreparation;
+    /** Preserve only the last already computed native result. No re-query,
+     * retained plan, payment right or alternate planning algorithm. */
+    void observedGasterPreparation(RangedGasterPlanning.Result result){
+        if(live()&&result!=null)lastGasterPreparation=new GasterPreparationObservation(owner.server.getTickCount(),result.denial().name(),
+                result.resourceReason().name(),result.geometryReason().name(),RangedWorldWorkBudget.observedOwnerUse(owner),owner.position(),owner.getLookAngle());
+    }
     public record Observation(int nativeTick,int currentWorkUnits,int trackedSources,int lastRejectedNativeTick,int lastRejectedWorkUnits,String outcome,MovementObservation lastMovement,
-                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen){}
+                              int threatNativeTick,List<ThreatSourceObservation> originalThreatForecasts,boolean automaticThreatScopeOpen,GasterPreparationObservation lastGasterPreparation){}
     /** Read-only original owner diagnostics, no plan/source/funding or rights. */
-    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null);}
+    public Observation observation(){return new Observation(owner.server.getTickCount(),RangedWorldWorkBudget.observedOwnerUse(owner),sources.size(),rejectedEvasionTick,rejectedEvasionWork,lastEvasionOutcome,lastMovement,lastThreatTick,lastThreats,automaticObservation(owner)!=null,lastGasterPreparation);}
     void recordMovement(LeasedFamilyController source,String kind,String result,int before,net.minecraft.world.phys.Vec3 origin,net.minecraft.world.phys.Vec3 destination,boolean moved,List<UUID> originalThreatSources){
         if(!live()||!sources.containsKey(source)||!source.ownedBy(owner)||!source.fundedActive()||!source.leaseValid())throw new IllegalStateException("Original tracked paid source required for movement observation");
         lastMovement=new MovementObservation(owner.server.getTickCount(),kind,result,before,RangedWorldWorkBudget.observedOwnerUse(owner),origin,destination,owner.position(),moved,originalThreatSources);

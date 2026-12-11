@@ -707,8 +707,13 @@ public final class NativeSansRangedJourneyServer {
                 // Continue ordinary lateral footwork inside casting distance;
                 // standing on one obstructed cell otherwise stalls the run.
                 var lateral=new Vec3(direction.z,0,-direction.x);
-                direction=corridorForward==null?direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.35:0).add(lateral).normalize()
-                        :corridorForward.add(direction.scale(horizontal.lengthSqr()<64?-.7:0)).add(lateral.scale(.35)).normalize();
+                // A remembered corridor direction guides unseen exploration,
+                // not combat against an actually visible body behind us. The
+                // old unconditional forward bias stranded the real actor at
+                //18m for thousands of ticks behind native bars. Approach the
+                // current visible opponent into8-12m, then strafe; close-range
+                // ordinary retreat below still observes actual hostile bodies.
+                direction=direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.7:0).add(lateral.scale(.6)).normalize();
             }
             if(!approach&&!p.isSprinting()&&p.getFoodData().getFoodLevel()>6)p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING));
             double step=p.isSprinting()?.28:.18;
@@ -817,7 +822,8 @@ public final class NativeSansRangedJourneyServer {
             if(blocked||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))destination=p.position();
             var origin=p.position();
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(destination.x,destination.y,destination.z,yaw,pitch,p.onGround()));
-            s.report.put("native_job_last_ordinary_walk",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"requested",destination,"after_packet",p.position(),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()));
+            s.report.put("native_job_last_ordinary_walk",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"requested",destination,"after_packet",p.position(),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext(),
+                    "original_target",target.getUUID(),"actual_visible_target",visibleThreat,"actual_target_distance",p.distanceTo(target)));
         }
         void finish()throws Exception{if(damage!=null){damage.close();damage=null;}s.finish();}
     }

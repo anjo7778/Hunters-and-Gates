@@ -6,6 +6,22 @@ import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
 final class RangedBoneProgramTest {
+    @Test void automaticQuantityHasBoundedDescendingProposalsWhileManualStaysExact(){
+        for(var pattern:RangedPreferences.BonePattern.values())for(int count=1;count<=384;count++){
+            if(pattern==RangedPreferences.BonePattern.PRISON&&count%8!=0)continue;
+            var automatic=RangedBonePlanning.countCandidates(count,false,pattern);
+            assertEquals(count,automatic.getFirst());assertTrue(automatic.size()<=9);
+            assertEquals(pattern==RangedPreferences.BonePattern.PRISON?8:1,automatic.getLast());
+            for(int i=1;i<automatic.size();i++)assertTrue(automatic.get(i)<automatic.get(i-1));
+            int requested=count;
+            assertTrue(automatic.stream().allMatch(n->n>0&&n<=requested&&(pattern!=RangedPreferences.BonePattern.PRISON||n%8==0)));
+            assertEquals(List.of(count),RangedBonePlanning.countCandidates(count,true,pattern));
+        }
+        assertEquals(List.of(4,2,1),RangedBonePlanning.countCandidates(4,false,RangedPreferences.BonePattern.BARRAGE));
+        assertEquals(List.of(24,8),RangedBonePlanning.countCandidates(24,false,RangedPreferences.BonePattern.PRISON));
+        assertThrows(IllegalArgumentException.class,()->RangedBonePlanning.countCandidates(9,false,RangedPreferences.BonePattern.PRISON));
+        assertThrows(IllegalArgumentException.class,()->RangedBonePlanning.countCandidates(385,false,RangedPreferences.BonePattern.BARRAGE));
+    }
     private static RangedPreferences.Bones choice(RangedPreferences.BonePattern pattern,RangedPreferences.RandomStyle random){
         return new RangedPreferences.Bones(pattern,random,RangedPreferences.BoneSize.HEAVY,RangedPreferences.BoneColor.BLUE,3,.4);
     }

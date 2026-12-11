@@ -17,6 +17,42 @@ import net.solocraft.api.hunter.HunterClassRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class RangedBonePlacementGameTests {
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void smallerAutoBarrageMustProveItsWholeRodFitsTheRealOneBlockOpening(GameTestHelper h){
+        for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
+        try(var f=TestHunters.unawakened(h)){
+            h.assertTrue(HunterClassRegistry.assign(f.player,HunterClassRegistry.FIGHTER),"Original native class fixture");
+            PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
+            f.player.setPos(h.absoluteVec(new Vec3(8.5,2,10.5)));f.player.setNoGravity(true);f.player.setYRot(0);f.player.setXRot(0);
+            h.getLevel().addNewPlayer(f.player);
+            var body=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,20));
+            try{
+                for(int x:new int[]{7,9})for(int y=2;y<=5;y++)for(int z=11;z<=13;z++)h.setBlock(new BlockPos(x,y,z),Blocks.STONE);
+                var target=new RangedBoneProgram.Target(body.getUUID(),body.position(),body.getEyePosition(),Vec3.ZERO);
+                double mana=f.state().MP;int before=RangedNativeProbe.workUse(f.player);
+                var pattern=RangedPreferences.BonePattern.BARRAGE;
+                var counts=RangedNativeProbe.boneCounts(4,false,pattern);
+                h.assertTrue(counts.equals(List.of(4,2,1))&&RangedNativeProbe.boneCounts(4,true,pattern).equals(List.of(4)),
+                        "Production Auto proposes smaller complete workloads; manual4 remains exact");
+                for(int count:counts){
+                    var program=RangedBoneProgram.layout(f.player.position(),f.player.getEyePosition(),f.player.getLookAngle(),pattern,
+                            java.util.Collections.nCopies(count,RangedBoneProgram.Kind.STANDARD),java.util.Collections.nCopies(count,RangedBoneProgram.Color.WHITE),
+                            java.util.Collections.nCopies(count,target),100,40);
+                    h.assertTrue(RangedNativeProbe.boneGeometry(f.player,program).equals(count==4?"TERRAIN":"NONE"),
+                            "Actual complete centered native rods must be blocked at4 and clear at"+count);
+                    h.assertTrue(program.weightedPoints()==count&&program.bones().size()==count&&program.selectedRawOutput()==100,
+                            "A smaller proposal contains exactly its real work, retaining selected output");
+                    h.setBlock(new BlockPos(8,3,11),Blocks.STONE);
+                    h.assertTrue(RangedNativeProbe.boneGeometry(f.player,program).equals("TERRAIN"),
+                            "No earlier clear proposal proves a newly obstructed opening safe");
+                    h.setBlock(new BlockPos(8,3,11),Blocks.AIR);
+                }
+                h.assertTrue(f.state().MP==mana&&RangedNativeProbe.workUse(f.player)>before&&RangedNativeProbe.workUse(f.player)<=4096,
+                        "Read-only proposals consume the same original bounded work budget without native payment or source");
+            }finally{body.discard();}
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void repeatedBoneOriginCannotBorrowClearanceFromAnotherAim(GameTestHelper h){
         for(var pos:BlockPos.betweenClosed(new BlockPos(2,2,2),new BlockPos(26,12,26)))h.setBlock(pos,Blocks.AIR);
         try(var f=TestHunters.unawakened(h)){

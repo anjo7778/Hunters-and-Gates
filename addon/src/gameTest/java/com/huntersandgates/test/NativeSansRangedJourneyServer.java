@@ -390,7 +390,8 @@ public final class NativeSansRangedJourneyServer {
         final Set<String> chambers=new LinkedHashSet<>();final Map<String,List<UUID>> chamberEnemies=new LinkedHashMap<>();
         FamilyDamageObservations.Subscription damage;RangedPlayerSessions.Ready watched;
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
-        BlockPos breaking;int breakingAt;boolean breakStopped;
+        BlockPos breaking,openedGateColumn;int breakingAt;boolean breakStopped;
+        net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
         final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingPlannedAt;
         Vec3 ordinaryEntry,corridorForward;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
@@ -593,11 +594,16 @@ public final class NativeSansRangedJourneyServer {
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),input,4,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
         }
         boolean breakNativeBars(ServerPlayer p,BlockPos at){
-            var level=p.serverLevel();if(!level.getBlockState(at).is(Blocks.IRON_BARS)||p.getEyePosition().distanceToSqr(at.getCenter())>16)return false;
+            var level=p.serverLevel();
+            if(!level.hasChunkAt(at)||!level.getBlockState(at).is(Blocks.IRON_BARS)||p.getEyePosition().distanceToSqr(at.getCenter())>16){
+                stopMining(p,"actual_gate_out_of_reach_or_changed");return false;
+            }
             var aim=at.getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z)),pitch=(float)-Math.toDegrees(Math.atan2(aim.y,aim.horizontalDistance()));
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
             var hit=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),at.getCenter(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
-            if(hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK||!hit.getBlockPos().equals(at))return false;
+            if(hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK||!hit.getBlockPos().equals(at)){
+                stopMining(p,"actual_gate_ray_obstructed");return false;
+            }
             if(breaking!=null&&!breaking.equals(at))p.connection.handlePlayerAction(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK,breaking,net.minecraft.core.Direction.UP,++sequence));
             if(!at.equals(breaking)){
                 breaking=at.immutable();breakingAt=ticks;breakStopped=false;
@@ -695,17 +701,31 @@ public final class NativeSansRangedJourneyServer {
                     corridorForward=Math.abs(advance.x)>Math.abs(advance.z)?new Vec3(Math.signum(advance.x),0,0):new Vec3(0,0,Math.signum(advance.z));
                     s.report.put("native_job_observed_gate_forward",Map.of("actual_entry",ordinaryEntry,"actual_mined_gate",breaking.toShortString(),"ordinary_forward",corridorForward));
                 }
+                if(breakStopped&&level.getBlockState(breaking).isAir()){
+                    // Finish the same actual two-block-high passage rather
+                    // than wandering to another head-height gate column.
+                    openedGateColumn=new BlockPos(breaking.getX(),BlockPos.containing(p.position()).getY(),breaking.getZ());openedGateWorld=level.dimension();
+                    s.report.put("native_job_observed_gate_column",Map.of("native_tick",s.server.getTickCount(),"actual_mined_gate",breaking.toShortString(),"actual_foot_column",openedGateColumn.toShortString()));
+                }
                 breaking=null;
             }
             boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);
-            if(!visibleThreat&&!approach){
+            if(!approach&&(!visibleThreat||horizontal.lengthSqr()>=16)){
                 // Observe an actual bar through the ordinary eye ray while
                 // it is already in the SAME four-block interaction reach.
                 // Waiting for a body collision first made the actor mine for
                 //499 native ticks while pressed against the hostile gate.
                 // Start at normal reach and retain that position instead.
                 BlockPos observed=breaking;
+                if(observed==null&&openedGateColumn!=null&&level.dimension().equals(openedGateWorld)){
+                    for(int height=0;height<2; height++){
+                        var remaining=openedGateColumn.above(height);
+                        if(!level.hasChunkAt(remaining)||!level.getBlockState(remaining).is(Blocks.IRON_BARS)||p.getEyePosition().distanceToSqr(remaining.getCenter())>16)continue;
+                        var actual=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),remaining.getCenter(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+                        if(actual.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&actual.getBlockPos().equals(remaining)){observed=remaining;break;}
+                    }
+                }
                 if(observed==null&&direction.lengthSqr()>0){
                     for(var end:List.of(p.getEyePosition().add(direction.scale(4)),p.getEyePosition().add(direction.scale(3.7)).add(0,-1.2,0))){
                         var hit=level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),end,

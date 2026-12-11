@@ -109,9 +109,41 @@ public final class RangedBonePlanning {
             if(prison.isEmpty())return deny(Denial.CAPACITY);count=prison.getAsInt();
         }
         if(count>maximum)return deny(Denial.CAPACITY);
+        Result first=null;
+        // Count Auto can reduce its own workload, including an explicitly
+        // selected pattern. Every smaller layout is rebuilt and repriced;
+        // no source, debit or work-budget reset occurs between proposals.
+        for(int proposed:countCandidates(count,manual,pattern)){
+            var result=prepareCount(owner,choices,observed,runtime,stage,committed,emergency,targets,kind,colored,pattern,proposed);
+            if(result.prepared().isPresent())return result;
+            if(first==null)first=result;
+            if(result.denial()!=Denial.TERRAIN&&result.denial()!=Denial.RESOURCE)return result;
+        }
+        return first==null?deny(Denial.CAPACITY):first;
+    }
+    static List<Integer> countCandidates(int count,boolean manual,RangedPreferences.BonePattern pattern){
+        int unit=pattern==RangedPreferences.BonePattern.PRISON?8:1;
+        if(pattern==null||count<unit||count>384||count%unit!=0)throw new IllegalArgumentException("Complete bounded bone workload required");
+        if(manual)return List.of(count);
+        var result=new ArrayList<Integer>();
+        // At most nine proposals through the actual384-point envelope.
+        // Prisons reduce whole cages, never their eight required rods.
+        for(int groups=count/unit;groups>0;groups=groups==1?0:groups/2)result.add(groups*unit);
+        return List.copyOf(result);
+    }
+    private static Result prepareCount(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observed,RangedCombatRuntime runtime,
+            RangedDevelopmentLimits stage,List<RangedManaForecast.Demand> committed,int emergency,List<RangedCombatObservation.Target> targets,
+            RangedBoneProgram.Kind kind,boolean colored,RangedPreferences.BonePattern pattern,int count){
+        if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),16+count))return deny(Denial.WORK_BUDGET);
+        var b=choices.bones();
         var limits=new RangedCapacityLedger.Limits(stage.blasterPoints,stage.bonePoints);
         var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),limits,RangedManaPlanner.Pool.BONES,count*kind.points,b.outputFraction(),1,emergency,committed,runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
-        if(priced.quote().isEmpty())return deny(priced.denial()==RangedManaPlanner.Denial.WORK_BUDGET?Denial.WORK_BUDGET:Denial.RESOURCE);
+        if(priced.quote().isEmpty())return deny(switch(priced.denial()){
+            case WORK_BUDGET->Denial.WORK_BUDGET;
+            case BAD_CONTEXT->Denial.BAD_CONTEXT;
+            case NO_RECOVERY_WINDOW->Denial.STALE;
+            default->Denial.RESOURCE;
+        });
         var resource=priced.quote().orElseThrow();var kinds=new ArrayList<RangedBoneProgram.Kind>(count);var colors=new ArrayList<RangedBoneProgram.Color>(count);var assigned=new ArrayList<RangedBoneProgram.Target>(count);
         for(int i=0;i<count;i++){
             var target=targets.get((pattern==RangedPreferences.BonePattern.PRISON?i/8:i)%(pattern==RangedPreferences.BonePattern.PRISON?Math.min(16,targets.size()):targets.size()));kinds.add(kind);

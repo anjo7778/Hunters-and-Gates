@@ -60,4 +60,8 @@ final class RangedNativeProbe {
     static String boneGeometry(ServerPlayer owner,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program program){
         return ((Enum<?>)call("RangedBonePlanning","geometry",new Class<?>[]{ServerPlayer.class,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program.class},owner,program)).name();
     }
+    @SuppressWarnings("unchecked")
+    static List<Integer> boneCounts(int count,boolean manual,com.huntersandgates.families.sans.ranged.RangedPreferences.BonePattern pattern){
+        return (List<Integer>)call("RangedBonePlanning","countCandidates",new Class<?>[]{int.class,boolean.class,com.huntersandgates.families.sans.ranged.RangedPreferences.BonePattern.class},count,manual,pattern);
+    }
 }

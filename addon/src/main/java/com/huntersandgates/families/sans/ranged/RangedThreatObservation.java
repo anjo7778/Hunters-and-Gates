@@ -24,7 +24,7 @@ public final class RangedThreatObservation {
                 &&body.controllerAge()==age&&observer.serverLevel().getEntity(body.getUUID())==body&&!body.observedCharges(observer).isEmpty();}
     }
     private record Original(AbstractArrow body,Entity shooter,Vec3 position,Vec3 velocity,AABB bounds,boolean noGravity) implements Source {
-        public boolean current(ServerPlayer observer){return body.level()==observer.level()&&!body.isRemoved()&&body.isAlive()
+        public boolean current(ServerPlayer observer){return body.level()==observer.level()&&RangedNativeArrowFlight.airborne(body)
                 &&observer.serverLevel().getEntity(body.getUUID())==body&&body.getOwner()==shooter&&position.equals(body.position())&&velocity.equals(body.getDeltaMovement())
                 &&bounds.equals(body.getBoundingBox())&&body.isNoGravity()==noGravity&&!body.noPhysics&&!body.isInvisible()&&!body.isInWaterOrBubble()&&dangerousSource(observer,shooter);}
     }
@@ -87,6 +87,7 @@ public final class RangedThreatObservation {
         for(var entity:ordered){
             var projectile=(Projectile)entity;var shooter=projectile.getOwner();var motion=projectile.getDeltaMovement();
             if(projectile.isRemoved()||projectile.isInvisible()||projectile.noPhysics||!dangerousSource(owner,shooter))continue;
+            if(projectile instanceof AbstractArrow arrow&&!RangedNativeArrowFlight.airborne(arrow))continue;
             if(!Double.isFinite(motion.lengthSqr()))return deny(Denial.STALE);
             if(motion.lengthSqr()<1e-6)continue;
             var toward=projectile.position().subtract(owner.getEyePosition());

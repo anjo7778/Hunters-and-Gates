@@ -103,6 +103,7 @@
     "RangedCooldownPrefixAccess",
     "RangedPlayerSaveAccess",
     "RangedMeleeGoalAccess",
+    "RangedArrowFlightAccess",
     "RangedMobAttackBoundsAccess",
     "RangedLegacyMeleeReachAccess",
     "RangedEpicColliderBoundsAccess",

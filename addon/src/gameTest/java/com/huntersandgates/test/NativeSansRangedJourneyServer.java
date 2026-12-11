@@ -58,7 +58,20 @@ public final class NativeSansRangedJourneyServer {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         if(active==null||active.finished||active.server!=e.getServer())return;
-        try{active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+        try{if(active.lifecycle!=null)active.lifecycle.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+    }
+    /** Read-only bounded actual native damage-call trace in this explicitly
+     * marked disposable scenario. Never cancels/modifies any native event. */
+    @SubscribeEvent public static void nativeDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
+        var s=active;if(s==null||s.finished||event.getEntity()!=s.target)return;
+        if(s.damageTraces.size()>=64){s.report.put("native_damage_traces_omitted",++s.omittedDamageTraces);return;}
+        var row=new LinkedHashMap<String,Object>();var damage=event.getSource();
+        row.put("native_tick",s.server.getTickCount());row.put("scenario_tick",s.ticks);row.put("victim",s.target.getUUID().toString());row.put("amount",event.getAmount());row.put("type",damage.getMsgId());
+        row.put("source",damage.getEntity()==null?"none":damage.getEntity().getType().toString()+":"+damage.getEntity().getUUID());
+        row.put("direct",damage.getDirectEntity()==null?"none":damage.getDirectEntity().getType().toString()+":"+damage.getDirectEntity().getUUID());
+        row.put("bone_cast_native_tick",s.boneNativeTick);row.put("bone_observed_paid_facts",s.boneFacts.size());row.put("health_before",s.target.getHealth());
+        row.put("stack",StackWalker.getInstance().walk(frames->frames.limit(36).map(frame->frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber()).toList()));
+        s.damageTraces.add(row);
     }
     private static void fail(MinecraftServer server,Throwable t){
         t.printStackTrace();
@@ -121,12 +134,100 @@ public final class NativeSansRangedJourneyServer {
             super.aiStep();
         }
     }
+    /** Separate ordinary-world actual-source lifecycle qualification. It is
+     * not the combat journey and cannot satisfy its original600tick checks. */
+    private static final class Lifecycle {
+        final Scenario s;final RangedGasterController source;final int nativeEntryTick;
+        final double nativeBefore;final NativeCastCommits.Receipt receipt;final UUID oldControls;
+        final List<FamilyExecution.PaidDamage> facts=new ArrayList<>();
+        final FamilyDamageObservations.Subscription damage;
+        int ticks,retiredAt,debtsAtRetirement;boolean killed;
+        Lifecycle(Scenario s){
+            this.s=s;var p=s.player.p;s.custody();
+            check(RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent()&&FamilyConstructs.count(p)==0,
+                    "Lifecycle starts with actual fresh body readiness and no inherited paid source");
+            check(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")==0,"Lifecycle cannot clear or bypass original native root recovery");
+            for(int x=-8;x<=8;x++)for(int z=-8;z<=24;z++)s.server.overworld().setBlockAndUpdate(new BlockPos(x,-60,z),Blocks.STONE.defaultBlockState());
+            p.teleportTo(.5,-59,.5);p.setYRot(0);p.setXRot(0);s.player.acknowledge();
+            s.target=new PhysicsTarget(s.server.overworld());s.target.setPos(.5,-59,10.5);
+            s.target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);s.target.setHealth(5000);
+            check(!s.target.isNoAi()&&!s.target.isNoGravity()&&s.server.overworld().addFreshEntity(s.target),"Original ordinary-physics lifecycle target required");
+            nativeBefore=HunterMana.current(p);oldControls=s.player.controls.session();
+            var receipts=new ArrayList<NativeCastCommits.Receipt>();int[] tick={-1};
+            var watch=NativeCastCommits.observe(p,40,r->{receipts.add(r);tick[0]=s.server.getTickCount();}).orElseThrow();
+            damage=FamilyDamageObservations.open(p,()->true,target->target==s.target,facts::add).orElseThrow();
+            input(p,oldControls,1,MonarchInputArbiter.Kind.PRESS);
+            check(receipts.size()==1&&receipts.getFirst().ability()==PowerCatalog.get().abilities().get("gaster_blaster"),"Actual key4 must produce exactly one original learned native entry receipt");
+            receipt=receipts.getFirst();nativeEntryTick=tick[0];watch.close();
+            var sources=s.server.overworld().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(8),e->e.ownedBy(p));
+            check(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid()&&sources.getFirst().persistent(),"Lifecycle uses one genuinely paid original persistent controller");
+            source=sources.getFirst();check(receipt.paidAmount()>0&&nativeBefore-HunterMana.current(p)==receipt.paidAmount(),"Lifecycle entry must be exact real native MP loss");
+            input(p,oldControls,2,MonarchInputArbiter.Kind.PRESS);
+            check(source.paused(),"Explicit source-owned pause must admit no new firing while the initial paid charge finishes");
+            s.report.put("gaster_lifecycle_native_entry_price",receipt.paidAmount());s.report.put("gaster_lifecycle_entry_native_debit",nativeBefore-HunterMana.current(p));s.report.put("gaster_lifecycle_native_cooldown_at_entry",AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster"));s.report.put("gaster_lifecycle_entry_native_tick",nativeEntryTick);
+            s.report.put("gaster_lifecycle_source",source.getUUID().toString());s.report.put("gaster_lifecycle_no_source_before_entry",true);
+        }
+        static void input(ServerPlayer p,UUID nonce,int sequence,MonarchInputArbiter.Kind kind){
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,sequence,4,kind.ordinal(),sequence)));
+        }
+        void tick()throws Exception{
+            ticks++;check(ticks<1100,"Separate bounded original-source lifecycle scenario timed out");s.player.acknowledge();
+            int elapsed=s.server.getTickCount()-nativeEntryTick;var p=s.player.p;
+            if(s.stage.equals("adopted")){
+                if(!source.isRemoved()){
+                    check(source.fundedActive()&&source.leaseValid()&&source.paused()&&FamilyConstructs.count(p)==1,"Finite lifetime proof retains one original paid paused source");
+                    check(source.continuingDebits().stream().allMatch(d->!d.damaging()&&d.paidMana()>0&&d.beforeMana()-d.afterMana()==d.paidMana()),
+                            "Each actual upkeep remains positive native debit; paused lifetime cannot gain another damage budget");
+                    if(elapsed>=24)check(!facts.isEmpty()&&source.frame().orElseThrow().nodes().stream().allMatch(n->n.phase()==RangedBlasterFrame.Phase.IDLE),
+                            "Original paid charge must actually damage before an idle paid lifetime, without any fresh firing");
+                    s.report.put("gaster_lifecycle_last_live_elapsed_native_ticks",elapsed);s.report.put("gaster_lifecycle_last_live_source_age",source.controllerAge());
+                    check(elapsed<=1026,"Original finite definition may not become an indefinite persistent source");return;
+                }
+                check(elapsed>=1023&&elapsed<=1029,"Original source must survive its paid finite lifetime and then retire at the native bound");
+                if(retiredAt==0){retiredAt=ticks;debtsAtRetirement=source.continuingDebits().size();
+                    s.report.put("gaster_lifecycle_expired_elapsed_native_ticks",elapsed);s.report.put("gaster_lifecycle_upkeep_payments",debtsAtRetirement);
+                    check(debtsAtRetirement==51,"Full finite lifetime must contain the exact51 original20tick maintenance payments");
+                    s.report.put("gaster_lifecycle_actual_upkeep_mana",source.continuingDebits().stream().mapToInt(FamilyExecution.GasterDebit::paidMana).sum());
+                }
+                check(source.continuingDebits().size()==debtsAtRetirement&&FamilyConstructs.count(p)==0
+                        &&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0&&RangedCombatRuntime.current(p).orElseThrow().manaDemands().isEmpty(),
+                        "Expired source releases exact native ownership/capacity/forecast and cannot renew or resurrect");
+                if(ticks-retiredAt<3)return;
+                s.report.put("gaster_lifecycle_paid_charge_hits",facts.size());s.report.put("gaster_lifecycle_exact_finite_expiry",true);s.report.put("gaster_lifecycle_no_post_expiry_debits",true);
+                damage.close();s.target.discard();s.finish();return;
+            }
+            check(s.stage.equals("reopened"),"Only original adopted/reopened lifecycle stages can execute");
+            if(!killed){
+                check(source.fundedActive()&&source.leaseValid()&&elapsed<8,"Actual native death must interrupt an already paid but unfinished original charge");
+                s.priorBodyReady=s.ready;s.ready=null;var old=p;
+                old.hurt(old.damageSources().genericKill(),Float.MAX_VALUE);check(!old.isAlive(),"Lifecycle must use real native player death");
+                s.player.p=s.server.getPlayerList().respawn(old,false,Entity.RemovalReason.KILLED);s.player.survival();s.player.acknowledge();
+                check(s.player.p!=old&&!s.priorBodyReady.current(s.player.p)&&RangedPlayerSessions.ready(s.player.p).isEmpty()&&!source.leaseValid(),
+                        "Native replacement body cannot inherit original readiness, source lease or paid charge");
+                double before=HunterMana.current(s.player.p);input(s.player.p,oldControls,3,MonarchInputArbiter.Kind.PRESS);
+                check(!HunterAbilityRegistry.cast(s.player.p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&HunterMana.current(s.player.p)==before&&FamilyConstructs.count(s.player.p)==0,
+                        "Old session packet and pre-ready native root cannot recreate paid work on a replacement body");
+                killed=true;s.report.put("gaster_lifecycle_death_elapsed_native_ticks",elapsed);s.report.put("gaster_lifecycle_death_during_paid_charge",true);s.report.put("gaster_lifecycle_old_session_cannot_recast",true);return;
+            }
+            check(facts.isEmpty()&&source.continuingDebits().isEmpty(),"Revoked unfinished charge cannot damage, take upkeep or issue future firing");
+            if(ticks>3)check(source.isRemoved(),"Actual native death must physically retire the original controller");
+            var ready=RangedPlayerSessions.ready(p).orElse(null);if(ready==null)return;
+            check(ready.current(p)&&!s.priorBodyReady.current(p)&&FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().manaDemands().isEmpty(),
+                    "New body must obtain original saved custody proof without any resurrected source or future budget");
+            s.ready=ready;s.custody();s.report.put("replacement_ready_tick",s.server.getTickCount()-s.startedNativeTick);s.report.put("gaster_lifecycle_actual_death_source_cleanup",true);
+            s.report.put("gaster_lifecycle_new_body_fresh_custody",true);s.report.put("gaster_lifecycle_unfinished_charge_revoked",true);
+            damage.close();s.target.discard();s.finish();
+        }
+    }
     private static final class Scenario {
-        final MinecraftServer server;final Path directory,world;final String run,source,stage,development;final boolean advanced;final UUID owner;
+        final MinecraftServer server;final int startedNativeTick;final Path directory,world;final String run,source,stage,development;final boolean advanced;final UUID owner;
         final Map<String,Object> report=new LinkedHashMap<>();
+        final List<Map<String,Object>> damageTraces=new ArrayList<>();int omittedDamageTraces;
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
+        Lifecycle lifecycle;
+        final boolean lifecycleRequested=Boolean.getBoolean("huntersgates.sansGasterLifecycle");
         boolean retainedPlanningObserved;
         int persistentQueuedAt,persistentAt,persistentNativeTick,pauseAt,resumeAt,dismissAt;double persistentMana,dismissMana;
         boolean recallObserved;int lowManaAt,lowManaRetiredAt,lowManaDebitCount;double lowManaBank;int pausedPaidVolleys;RangedGasterController persistentSource;RangedCapacityLedger.Occupied persistentOccupied;
@@ -155,13 +256,16 @@ public final class NativeSansRangedJourneyServer {
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
         Scenario(MinecraftServer server)throws Exception{
-            this.server=server;directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
+            this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             run=System.getProperty("huntersgates.sansRangedJourneyRun","");source=System.getProperty("huntersgates.sansRangedJourneySource","");stage=System.getProperty("huntersgates.sansRangedJourneyStage","");
             development=System.getProperty("huntersgates.sansRangedJourneyDevelopment","beginner");check(List.of("beginner","advanced").contains(development),"Explicit controlled development fixture required");advanced=development.equals("advanced");
             check(UUID.fromString(run).toString().equals(run)&&source.matches("[0-9a-f]{40}")&&List.of("seed","adopted","reopened").contains(stage),"Exact native Sans run/source/stage required");
             check(world.getParent().equals(directory)&&world.getFileName().toString().equals("native-world")&&Files.readString(directory.resolve("sans-ranged-journey.marker")).trim().equals(run),"Only this explicitly marked new disposable world is in scope");
             check(!Boolean.getBoolean("huntersgates.workshopRestart")&&!Boolean.getBoolean("huntersgates.progressionJourney"),"Other native scenarios must remain inactive");
             owner=UUID.nameUUIDFromBytes(("HG-Sans-disk-"+run).getBytes(StandardCharsets.UTF_8));
+            check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
+            report.put("qualification_scenario",lifecycleRequested?"lifecycle":"combat");
+            report.put("original_native_target_damage_traces",damageTraces);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));
@@ -223,6 +327,10 @@ public final class NativeSansRangedJourneyServer {
                 if(archive!=null)check(archive.equals(hash),"Death must reopen the same historical archive");archive=hash;readyAt=ticks;
                 report.put(respawnAt==0?"initial_ready_tick":"replacement_ready_tick",ticks);report.put("archive_sha256",archive);
                 if(respawnAt!=0){check(!priorBodyReady.current(player.p),"Old body readiness cannot transfer through the UUID");finish();return;}
+            }
+            if(lifecycleRequested){
+                if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)lifecycle=new Lifecycle(this);
+                return;
             }
             if(boneSettlingAt>0){
                 check(ticks-boneSettlingAt<60,"Original native Gaster knockback must settle naturally before the stationary Bone proof");

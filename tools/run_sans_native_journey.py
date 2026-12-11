@@ -78,12 +78,43 @@ def native_adopt(kind,world,backup,java,launch,output):
             and all(before[name]==after[name] for name in before if name!=policy),'Offline adoption changed an original player, region or other world file')
     write(output/(kind+'-adoption.json'),{'native_receipt':receipt,'before':before,'after':after})
 
+def verify_lifecycle_results(output,host):
+    rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
+    require(host['status']=='passed' and host['development']=='advanced' and host['scenario']=='lifecycle' and len(host['processes'])==3,'Separate original controlled Advanced lifecycle processes required')
+    require(len({(r['pid'],r['process_started']) for r in rows})==3,'Lifecycle needs three distinct native JVMs')
+    require(len({r['owner'] for r in rows})==len({r['world'] for r in rows})==len({r['learned'] for r in rows})==1,'Lifecycle must retain original physical-world custody and native learned history')
+    archive=None;sources=set()
+    for stage,row,process in zip(STAGES,rows,host['processes']):
+        require(row['schema']==1 and row['status']=='passed' and row['stage']==process['stage']==stage and row['source']==host['source'] and row['run']==host['run'] and row['pid']==process['pid'],'Wrong lifecycle native process/source/run')
+        require(process['exit_code']==0 and not process['timed_out'] and row['world']==str(output/'native-world') and str(uuid.UUID(row['owner']))==row['owner'],'Failed or foreign lifecycle native process/world')
+        require(row['development']=='advanced' and row['controlled_mastery_fixture'] is True and row['qualification_scenario']=='lifecycle','Lifecycle fixture is explicit controlled native work, never earned progress')
+        require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Lifecycle original player/log bytes changed')
+        if stage=='seed':continue
+        require(row['initial_ready_tick']>0 and row['gaster_lifecycle_native_entry_price']==row['gaster_lifecycle_entry_native_debit']>0 and row['gaster_lifecycle_native_cooldown_at_entry']>0 and row.get('gaster_lifecycle_no_source_before_entry') is True,'Actual original custody and paid native lifecycle admission required')
+        controller=row['gaster_lifecycle_source'];require(str(uuid.UUID(controller))==controller and controller not in sources,'Lifecycle cannot resurrect the earlier saved native source');sources.add(controller)
+        if archive is None:archive=row['archive_sha256']
+        require(row['archive_sha256']==archive and re.fullmatch('[0-9a-f]{64}',archive),'Lifecycle historical archive custody changed')
+        if stage=='adopted':
+            require(row['gaster_lifecycle_last_live_elapsed_native_ticks']>=1022 and row['gaster_lifecycle_last_live_source_age']>=1022
+                    and 1023<=row['gaster_lifecycle_expired_elapsed_native_ticks']<=1026 and row['gaster_lifecycle_upkeep_payments']==51 and row['gaster_lifecycle_actual_upkeep_mana']>0
+                    and row['gaster_lifecycle_paid_charge_hits']>0 and row.get('gaster_lifecycle_exact_finite_expiry') is True and row.get('gaster_lifecycle_no_post_expiry_debits') is True,'Original live source must pay all51 maintenance cycles and actually reach/expire at its finite native lifetime')
+        else:
+            require(0<row['gaster_lifecycle_death_elapsed_native_ticks']<8 and row['replacement_ready_tick']>row['initial_ready_tick']
+                    and all(row.get(k) is True for k in ('gaster_lifecycle_death_during_paid_charge','gaster_lifecycle_old_session_cannot_recast','gaster_lifecycle_actual_death_source_cleanup','gaster_lifecycle_new_body_fresh_custody','gaster_lifecycle_unfinished_charge_revoked')),
+                    'Actual native death must revoke the unfinished paid charge and original source/session; replacement must repeat native disk custody without free work')
+    require(digest(output/'native-world/data'/('huntersgates_sans_legacy_'+rows[0]['owner']+'.dat'))==archive,'Lifecycle original archive bytes changed')
+    return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,'scenario':'lifecycle',
+            'scope':'Separate controlled original-native finite Gaster lifetime/paid upkeep/real death and fresh body custody. Does not replace combat journeys or qualify earned Job/trials/rendered/full Sans.'}
+
 def verify_results(output,host):
+    if host.get('scenario')=='lifecycle':return verify_lifecycle_results(output,host)
+    require(host.get('scenario','combat')=='combat','Unknown native Sans qualification scenario')
     rows=[read_json(output/(stage+'-result.json')) for stage in STAGES]
     require(host['status']=='passed' and len(host['processes'])==3,'All three native processes must complete')
     identities=set();controls=set();archive=None;learned=None
     for stage,row,process in zip(STAGES,rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['stage']==stage and row['source']==host['source'] and row['run']==host['run'],'Wrong or failed native process evidence')
+        require(row.get('qualification_scenario','combat')=='combat','Lifecycle cannot replace the original combat journey')
         require(process['stage']==stage and row['pid']==process['pid'] and process['exit_code']==0 and not process['timed_out'],'Host/native process identities or exit outcomes disagree')
         identity=(row['pid'],row['process_started']);require(identity not in identities,'Must use distinct native JVMs');identities.add(identity)
         require(row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'] and str(uuid.UUID(row['owner']))==row['owner'],'Native world and original owner must persist')
@@ -157,9 +188,10 @@ def verify_results(output,host):
             'scope':'Controlled Sans native save/adopt/reopen/death, original custody and paid finite Gaster/Bone sources. No earned trial/Authority, complete combat, rendered or full redesign acceptance.'}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');args=parser.parse_args()
-    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
-    host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development};failure=None
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',required=True);parser.add_argument('--development',choices=['beginner','advanced'],default='beginner');parser.add_argument('--scenario',choices=['combat','lifecycle'],default='combat');args=parser.parse_args()
+    require(args.scenario!='lifecycle' or args.development=='advanced','Lifecycle uses its explicit controlled Advanced native seed')
+    exact_source(args.source);output=ROOT/('addon/build/sans-ranged-journey'+('-lifecycle' if args.scenario=='lifecycle' else '-advanced' if args.development=='advanced' else ''));output.mkdir(parents=True,exist_ok=False)
+    host={'schema':1,'status':'running','source':args.source,'run':str(uuid.uuid4()),'processes':[],'development':args.development,'scenario':args.scenario};failure=None
     try:
         reserve(output)
         gradle=['./gradlew' if os.name!='nt' else 'gradlew.bat','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',':prepareSansRangedJourneyEnvironment']
@@ -181,7 +213,7 @@ def main():
                 native_adopt('ranged',output/'native-world',output/'ranged-backup',java,launch,output)
             command=[str(java),'-Xmx2048m','-Xms256m','-XX:ActiveProcessorCount=4','-XX:MaxDirectMemorySize=256m','@'+str(cp),'@'+launch['vm_file'],*launch['jvm_provider_arguments'],
                      '-Dhuntersgates.workshopRestart=false','-Dhuntersgates.progressionJourney=false','-Dhuntersgates.sansRangedJourney=true',
-                     '-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
+                     '-Dhuntersgates.sansGasterLifecycle='+str(args.scenario=='lifecycle').lower(),'-Dhuntersgates.sansRangedJourneyDevelopment='+args.development,'-Dhuntersgates.sansRangedJourneyStage='+stage,'-Dhuntersgates.sansRangedJourneyRun='+host['run'],'-Dhuntersgates.sansRangedJourneySource='+args.source,
                      launch['main_class'],'@'+launch['program_file']]
             env=os.environ.copy();env['MOD_CLASSES']=launch['mod_classes'];row={'stage':stage,'timed_out':False};host['processes'].append(row)
             began=time.monotonic();print(stage+': native Sans custody/payment process',flush=True)

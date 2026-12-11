@@ -124,4 +124,39 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_changed_original_archive_cannot_pass(self):
         (self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat')).write_bytes(b'changed');self.rejected()
 
+
+
+
+class SansNativeLifecycleEvidenceTests(unittest.TestCase):
+    """Synthetic rejection controls only; never create native lifecycle proof."""
+    def setUp(self):
+        self.base=SansNativeJourneyEvidenceTests('test_complete_synthetic_control_only');self.base.setUp();self.addCleanup(self.base.doCleanups)
+        self.base.advanced();self.output=self.base.output;self.host=self.base.host;self.rows=self.base.rows;self.host['scenario']='lifecycle'
+        for i,(stage,row,process) in enumerate(zip(gate.STAGES,self.rows.values(),self.host['processes'])):
+            log=self.output/(stage+'-console.log');log.write_bytes(('synthetic-lifecycle-'+stage).encode());process['log_sha256']=gate.digest(log)
+            row.update(qualification_scenario='lifecycle',gaster_lifecycle_native_entry_price=116,gaster_lifecycle_entry_native_debit=116,
+                gaster_lifecycle_native_cooldown_at_entry=240,gaster_lifecycle_no_source_before_entry=True,
+                gaster_lifecycle_source=str(__import__('uuid').UUID(int=20+i)),gaster_lifecycle_last_live_elapsed_native_ticks=1023,
+                gaster_lifecycle_last_live_source_age=1023,gaster_lifecycle_expired_elapsed_native_ticks=1024,
+                gaster_lifecycle_upkeep_payments=51,gaster_lifecycle_actual_upkeep_mana=3060,gaster_lifecycle_paid_charge_hits=1,
+                gaster_lifecycle_exact_finite_expiry=True,gaster_lifecycle_no_post_expiry_debits=True,
+                gaster_lifecycle_death_elapsed_native_ticks=1,gaster_lifecycle_death_during_paid_charge=True,
+                gaster_lifecycle_old_session_cannot_recast=True,gaster_lifecycle_actual_death_source_cleanup=True,
+                gaster_lifecycle_new_body_fresh_custody=True,gaster_lifecycle_unfinished_charge_revoked=True)
+        self.base.save()
+    def rejected(self):
+        self.base.save()
+        with self.assertRaises((ValueError,KeyError)):gate.verify_results(self.output,self.host)
+    def test_complete_synthetic_lifecycle_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'lifecycle')
+    def test_lifecycle_cannot_replace_combat_evidence(self):self.host['scenario']='combat';self.rejected()
+    def test_wrong_native_entry_debit_cannot_qualify_a_lifetime(self):self.rows['adopted']['gaster_lifecycle_entry_native_debit']=0;self.rejected()
+    def test_early_source_loss_cannot_qualify_finite_lifetime(self):self.rows['adopted']['gaster_lifecycle_last_live_elapsed_native_ticks']=200;self.rejected()
+    def test_unbounded_lifetime_cannot_qualify_expiry(self):self.rows['adopted']['gaster_lifecycle_expired_elapsed_native_ticks']=1100;self.rejected()
+    def test_upkeep_count_cannot_omit_actual_paid_cycles(self):self.rows['adopted']['gaster_lifecycle_upkeep_payments']=50;self.rejected()
+    def test_an_inert_paid_shell_is_not_a_real_gaster_charge(self):self.rows['adopted']['gaster_lifecycle_paid_charge_hits']=0;self.rejected()
+    def test_saved_source_cannot_resurrect_across_original_world_reopen(self):self.rows['reopened']['gaster_lifecycle_source']=self.rows['adopted']['gaster_lifecycle_source'];self.rejected()
+    def test_death_must_revoke_the_original_unfinished_paid_charge(self):self.rows['reopened']['gaster_lifecycle_unfinished_charge_revoked']=False;self.rejected()
+    def test_death_after_a_completed_charge_is_not_interruption_proof(self):self.rows['reopened']['gaster_lifecycle_death_elapsed_native_ticks']=8;self.rejected()
+    def test_new_body_must_repeat_original_disk_custody(self):self.rows['reopened']['gaster_lifecycle_new_body_fresh_custody']=False;self.rejected()
+
 if __name__=='__main__':unittest.main()

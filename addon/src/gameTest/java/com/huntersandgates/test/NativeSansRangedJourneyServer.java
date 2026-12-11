@@ -336,6 +336,7 @@ public final class NativeSansRangedJourneyServer {
         FamilyDamageObservations.Subscription damage;RangedPlayerSessions.Ready watched;
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
         BlockPos breaking;int breakingAt;boolean breakStopped;
+        final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingPlannedAt;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
             s.report.put("native_job_input_phase","ORIGINAL_SERVER_PRE_TICK");
@@ -527,9 +528,12 @@ public final class NativeSansRangedJourneyServer {
             check(ticks-breakingAt<700,"Ordinary native bare-hand gate interaction must finish or refuse within its bounded observation");return true;
         }
         void stopMining(ServerPlayer p){
+            stopMining(p,"actual_visible_hostile");
+        }
+        void stopMining(ServerPlayer p,String reason){
             if(breaking==null)return;
             p.connection.handlePlayerAction(new net.minecraft.network.protocol.game.ServerboundPlayerActionPacket(net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action.ABORT_DESTROY_BLOCK,breaking,net.minecraft.core.Direction.UP,++sequence));
-            if(blockInputs.size()<16)blockInputs.add(Map.of("native_tick",s.server.getTickCount(),"block",breaking.toShortString(),"action","ABORT_DESTROY_BLOCK","reason","actual_visible_hostile"));breaking=null;
+            if(blockInputs.size()<16)blockInputs.add(Map.of("native_tick",s.server.getTickCount(),"block",breaking.toShortString(),"action","ABORT_DESTROY_BLOCK","reason",reason));breaking=null;
         }
         void cast(ServerPlayer p,String id){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)return;
@@ -540,6 +544,46 @@ public final class NativeSansRangedJourneyServer {
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());
             float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z)),pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
+        }
+        boolean walkable(ServerPlayer p,Vec3 at){
+            var level=p.serverLevel();var feet=BlockPos.containing(at);
+            return level.hasChunkAt(feet)&&PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(at.subtract(p.position())))
+                    &&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP);
+        }
+        Vec3 ordinaryRoute(ServerPlayer p,net.minecraft.world.entity.Entity target){
+            // Test-driver navigation only: bounded queries of actual loaded
+            // blocks, followed solely by normal native movement packets. A
+            // straight line through a wall must not strand the player beside
+            // an already-open doorway. No native mob navigation/AI is changed.
+            if(!target.getUUID().equals(walkingTarget)||ticks-walkingPlannedAt>=20){
+                walkingRoute.clear();walkingTarget=target.getUUID();walkingPlannedAt=ticks;
+                var start=p.blockPosition();var parents=new LinkedHashMap<BlockPos,BlockPos>();
+                var queue=new ArrayDeque<BlockPos>();parents.put(start,start);queue.add(start);BlockPos goal=null;
+                while(!queue.isEmpty()&&parents.size()<=1024){
+                    var cell=queue.removeFirst();var at=new Vec3(cell.getX()+.5,p.getY(),cell.getZ()+.5);
+                    if(!cell.equals(start)&&at.distanceToSqr(target.position())<=18*18){
+                        var eye=at.add(0,p.getEyeHeight(),0);
+                        var ray=p.serverLevel().clip(new net.minecraft.world.level.ClipContext(eye,target.getEyePosition(),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+                        if(ray.getType()==net.minecraft.world.phys.HitResult.Type.MISS){goal=cell;break;}
+                    }
+                    for(var side:new net.minecraft.core.Direction[]{net.minecraft.core.Direction.NORTH,net.minecraft.core.Direction.SOUTH,net.minecraft.core.Direction.WEST,net.minecraft.core.Direction.EAST}){
+                        var next=cell.relative(side);
+                        if(parents.size()>=1024||Math.abs(next.getX()-start.getX())>16||Math.abs(next.getZ()-start.getZ())>16||parents.containsKey(next))continue;
+                        var destination=new Vec3(next.getX()+.5,p.getY(),next.getZ()+.5);
+                        if(!walkable(p,destination)||!walkable(p,at.add(destination).scale(.5)))continue;
+                        parents.put(next,cell);queue.addLast(next);
+                    }
+                }
+                if(goal!=null){
+                    for(var cell=goal;!cell.equals(start);cell=parents.get(cell))walkingRoute.addFirst(new Vec3(cell.getX()+.5,p.getY(),cell.getZ()+.5));
+                    var center=new Vec3(start.getX()+.5,p.getY(),start.getZ()+.5);
+                    if(walkable(p,center))walkingRoute.addFirst(center);else walkingRoute.clear();
+                }
+                s.report.put("native_job_last_collision_route",Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"original_target",target.getUUID(),
+                        "loaded_cells",parents.size(),"waypoints",List.copyOf(walkingRoute),"native_packet_movement_only",true));
+            }
+            while(!walkingRoute.isEmpty()&&walkingRoute.peekFirst().distanceToSqr(p.position())<.01)walkingRoute.removeFirst();
+            return walkingRoute.isEmpty()?null:walkingRoute.peekFirst();
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
@@ -587,6 +631,16 @@ public final class NativeSansRangedJourneyServer {
                     }
                 }
             }
+            if(blocked&&!visibleThreat&&direction.lengthSqr()>0){
+                var waypoint=ordinaryRoute(p,target);
+                if(waypoint!=null){
+                    var toward=waypoint.subtract(p.position());var advance=toward.length()>step?toward.normalize().scale(step):toward;
+                    var next=p.position().add(advance);
+                    if(walkable(p,next)&&walkable(p,p.position().add(advance.scale(.5)))){
+                        stopMining(p,"actual_loaded_collision_route");destination=next;feet=BlockPos.containing(next);blocked=false;
+                    }else walkingRoute.clear();
+                }
+            }else if(visibleThreat)walkingRoute.clear();
             if(blocked&&!visibleThreat&&direction.lengthSqr()>0){
                 var moved=p.getBoundingBox().move(offset);BlockPos obstacle=null;
                 for(int y=(int)Math.floor(moved.minY);y<=(int)Math.floor(moved.maxY)&&obstacle==null;y++)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){

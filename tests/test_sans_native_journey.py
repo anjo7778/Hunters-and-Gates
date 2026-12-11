@@ -321,8 +321,8 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                            'position_before':{'x':4124.5,'y':98,'z':4108.1},'position_after':{'x':4124.5,'y':98,'z':4108.1},
                            'mining_active_after':False,'doorway_active_after':False}],
                        native_job_live_enemy_scan_limit=64,native_job_cumulative_enemy_record_limit=256,native_job_class_shot_spacing=12,
-                       native_job_input_strategy='paid_opening_then_free_native_basic_candidate',
-                       native_job_projectile_budget_controller='original_ready_domain_quote',native_job_retreat_controller='current_supported_continuous_tangent',
+                       native_job_input_strategy='paid_opening_observed_emergency_control_then_free_native_basic',
+                       native_job_projectile_budget_controller='original_ready_effective_domain_quote',native_job_retreat_controller='current_supported_continuous_tangent',
                        native_job_crowd_escape_controller='original_supported_input_increases_observed_clearance',
                        native_job_crowd_escape_inputs=[{'native_tick':105,'input':'ServerboundMovePlayerPacket.PosRot','native_step':.28,
                            'maximum_directions':16,'maximum_supported_steps':8,'origin':{'x':0,'y':64,'z':0},
@@ -337,7 +337,8 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                            'learned_before':['Flame Weaving'],'learned_after':['Flame Weaving'],'slots_before':['']*16,'slots_after':['Flame Weaving']+['']*15,
                            'mana_before':1000,'mana_after':1000,'input_owner':'native_equip_buttons_and_use_skill_message'},
                        native_job_original_basic_inputs=[{'native_tick':100,'skill':'Flame Weaving','native_slot':1,'target':enemies['GASTER'][0],
-                           'target_health':10,'target_current_ray':True,'target_first_observed_body':enemies['GASTER'][0],'target_native_invulnerable_time':0,'mana_before':1000,'mana_after':1000,
+                           'target_health':10,'target_current_ray':True,'target_first_observed_body':enemies['GASTER'][0],'target_native_invulnerable_time':0,
+                           'target_native_fire_immune':False,'mana_before':1000,'mana_after':1000,
                            'native_cooldown_after':9,'native_recovery_before':0,'native_recovery_after':40,'addon_paid_hits_before':1,'addon_paid_hits_after':1,
                            'native_quote':0,'native_mode_before':False,'native_mode_after':False,'native_page_before':1,'native_page_after':1}],
                        native_job_offensive_target_controller='retained_unobstructed_ranged_then_observed_frontline',
@@ -346,9 +347,10 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                            'target_first_observed_body':enemies['GASTER'][0],'previous':'none','previous_eligible':False,'previous_native_ranged':False,
                            'previous_terrain_visible':False,'previous_first_observed_body':'none','visible_ranged_count':1,'terrain_visible_ranged_count':1,
                            'reason':'unobstructed_ranged','movement_threat':enemies['GASTER'][0]}],
-                       native_job_domain_input_controller='original_paid_domains_full_lifetime_nonoverlap',
+                       native_job_domain_input_controller='observed_effective_domains_full_lifetime_nonoverlap',
                        native_job_original_domain_inputs=[{'native_tick':90+i*120,'world_tick':90+i*120,'world':'sololeveling:job_change','ability':ability,
                            'nearby_original_body':enemies['GASTER'][0],'nearby_distance_squared':4,'previous_paid_until':0 if i==0 else 210,'paid_until':210+i*120,
+                           'nearby_native_fire_immune':False,'original_rotation':i%2,'native_cooldown_before':0,
                            'duration_ticks':120,'pulse_ticks':20,'mana_before':1000,'mana_after':560,'native_quote':440,'native_cooldown_after':160,
                            'native_receipt':str(__import__('uuid').UUID(int=501+i)),'receipt_actor':row['owner'],'receipt_paid':440}
                            for i,ability in enumerate(['ice_2','fire_2'])],
@@ -357,9 +359,11 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                            'continued_tangent':bool(i),'native_step':.28,'maximum_directions':16,'maximum_supported_steps':8,'observed_original_bodies':1}for i in range(2)],
                        native_job_original_class_cast_inputs=[{'native_tick':88,'ability':'ice_1','target':enemies['GASTER'][0],
                            'input_reason':'opening_paid_control','native_basic_cooldown_before':0,
+                           'target_distance_squared':4,'target_native_rooted':False,'target_native_slowed':False,'target_native_fire_immune':False,
                            'target_native_invulnerable_time':0,'mana_before':1000,'mana_after':960,'native_cooldown_after':100,
                            'native_quote':40,'native_receipt':str(__import__('uuid').UUID(int=503)),'receipt_actor':row['owner'],'receipt_paid':40,
-                           'domain_budget':{'ability':'ice_2','learned':True,'ready':True,'nativeQuote':440,'nativeCooldown':0,'world':'sololeveling:job_change','worldTick':88,'priorPaidUntil':0,'reserve':440},
+                           'domain_budget':{'ability':'ice_2','learned':True,'ready':True,'nativeQuote':440,'nativeCooldown':0,'world':'sololeveling:job_change','worldTick':88,'priorPaidUntil':0,'reserve':440,
+                               'observedBody':enemies['GASTER'][0],'observedFireImmune':False,'originalRotation':0},
                            'target_native_ranged':True,'target_native_target_owner':True,'target_health':20,'target_current_ray':True,
                            'target_first_observed_body':enemies['GASTER'][0],'movement_threat':enemies['GASTER'][0]}])
             if stage=='adopted':row.pop('initial_ready_tick');row.pop('archive_sha256')
@@ -467,7 +471,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         self.rows['adopted']['native_job_original_class_cast_inputs'][0]['receipt_paid']=0;self.rejected()
     def test_native_paid_projectile_cannot_import_another_actor_receipt(self):
         self.rows['adopted']['native_job_original_class_cast_inputs'][0]['receipt_actor']=str(__import__('uuid').UUID(int=999));self.rejected()
-    def test_both_original_domains_need_actual_paid_inputs(self):
+    def test_effective_domains_still_need_multiple_actual_paid_inputs(self):
         self.rows['adopted']['native_job_original_domain_inputs'].pop();self.rejected()
     def test_short_domain_start_stagger_still_overlaps_world_time_pulses(self):
         domain=self.rows['adopted']['native_job_original_domain_inputs'][1];domain.update(native_tick=102,world_tick=102,paid_until=222);self.rejected()
@@ -490,6 +494,16 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_domain_may_wait_longer_without_shortening_native_work(self):
         domain=self.rows['adopted']['native_job_original_domain_inputs'][1];domain.update(native_tick=220,world_tick=220,paid_until=340)
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_fire_immune_original_requires_ice_and_its_full_native_cooldown(self):
+        domain=self.rows['adopted']['native_job_original_domain_inputs'][1]
+        domain.update(ability='ice_2',nearby_native_fire_immune=True,native_tick=250,world_tick=250,paid_until=370)
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_domain_cannot_buy_fire_against_its_observed_fire_immune_body(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][1]['nearby_native_fire_immune']=True;self.rejected()
+    def test_repeated_effective_ice_cannot_bypass_its_longer_original_cooldown(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][1].update(ability='ice_2',nearby_native_fire_immune=True);self.rejected()
+    def test_domain_cannot_claim_a_paid_input_while_its_native_cooldown_is_active(self):
+        self.rows['adopted']['native_job_original_domain_inputs'][1]['native_cooldown_before']=1;self.rejected()
     def test_native_stone_spear_uses_the_same_actual_paid_cast_guards(self):
         self.rows['adopted']['native_job_original_class_cast_inputs'][0]['ability']='earth_1';self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
     def test_native_basic_selection_cannot_grant_missing_learning(self):self.rows['adopted']['native_job_basic_slot_setup']['learned_before']=[];self.rejected()
@@ -511,11 +525,33 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_native_basic_remains_available_at_zero_mana_without_a_refill(self):
         self.rows['adopted']['native_job_original_basic_inputs'][0].update(mana_before=0,mana_after=0)
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_original_native_weaving_remains_available_against_fire_immune_bodies(self):
+        self.rows['adopted']['native_job_original_basic_inputs'][0]['target_native_fire_immune']=True
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
     def test_paid_fallback_cannot_claim_another_opening_after_the_native_basic(self):
         cast=deepcopy(self.rows['adopted']['native_job_original_class_cast_inputs'][0]);cast.update(native_tick=112,native_receipt=str(__import__('uuid').UUID(int=504)))
         self.rows['adopted']['native_job_original_class_cast_inputs'].append(cast);self.rejected()
     def test_paid_fallback_cannot_starve_a_ready_free_basic(self):
         cast=self.rows['adopted']['native_job_original_class_cast_inputs'][0];cast['input_reason']='native_basic_cooldown';self.rejected()
+    def emergency_control(self):
+        self.intercepted_frontline();row=self.rows['adopted']
+        cast=deepcopy(row['native_job_original_class_cast_inputs'][0])
+        cast.update(native_tick=112,input_reason='observed_close_uncontrolled_melee',ability='wind_1',
+                    native_receipt=str(__import__('uuid').UUID(int=504)))
+        cast['domain_budget'].update(ability='fire_2',originalRotation=1,worldTick=112,priorPaidUntil=210,ready=False,reserve=0)
+        row['native_job_original_class_cast_inputs'].append(cast);return cast
+    def test_real_close_uncontrolled_melee_can_receive_paid_control_before_a_ready_basic(self):
+        cast=self.emergency_control();self.assertEqual(0,cast['native_basic_cooldown_before'])
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_paid_emergency_cannot_target_a_distant_body(self):self.emergency_control()['target_distance_squared']=16;self.rejected()
+    def test_paid_emergency_cannot_target_an_existing_root(self):self.emergency_control()['target_native_rooted']=True;self.rejected()
+    def test_paid_emergency_cannot_target_an_existing_slow(self):self.emergency_control()['target_native_slowed']=True;self.rejected()
+    def test_paid_emergency_requires_the_actual_melee_target_to_be_attacking_owner(self):self.emergency_control()['target_native_target_owner']=False;self.rejected()
+    def test_paid_emergency_cannot_replace_control_with_a_fire_attack(self):self.emergency_control()['ability']='fire_1';self.rejected()
+    def test_paid_emergency_still_shares_the_original_twelve_tick_window(self):self.emergency_control()['native_tick']=111;self.rejected()
+    def test_paid_emergency_fire_immune_domain_reserve_remains_exact(self):
+        cast=self.emergency_control();cast['domain_budget'].update(ability='ice_2',observedFireImmune=True)
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
     def test_native_basic_can_reuse_its_original_existing_slot(self):
         setup=self.rows['adopted']['native_job_basic_slot_setup'];setup['slots_before'][0]='Flame Weaving';setup['already_equipped']=True
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
@@ -525,6 +561,10 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_projectile_budget_cannot_hide_native_domain_readiness(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['ready']=False;self.rejected()
     def test_projectile_reserve_cannot_invent_a_free_native_domain_quote(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['nativeQuote']=0;self.rejected()
     def test_projectile_budget_must_track_the_original_next_domain(self):self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['ability']='fire_2';self.rejected()
+    def test_projectile_budget_cannot_copy_a_different_original_observed_body(self):
+        self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget']['observedBody']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_projectile_fire_cannot_ignore_observed_native_fire_immunity(self):
+        self.rows['adopted']['native_job_original_class_cast_inputs'][0].update(ability='fire_1',target_native_fire_immune=True);self.rejected()
     def test_existing_native_domain_cooldown_can_make_its_input_unready(self):
         self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget'].update(nativeCooldown=1,ready=False,reserve=0)
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])

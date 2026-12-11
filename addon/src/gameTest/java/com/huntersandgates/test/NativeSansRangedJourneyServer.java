@@ -410,12 +410,12 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_offensive_target_controller","retained_unobstructed_ranged_then_observed_frontline");
             s.report.put("native_job_original_focus_inputs",focusInputs);
             s.report.put("native_job_original_basic_inputs",basicInputs);
-            s.report.put("native_job_domain_input_controller","original_paid_domains_full_lifetime_nonoverlap");
+            s.report.put("native_job_domain_input_controller","observed_effective_domains_full_lifetime_nonoverlap");
             s.report.put("native_job_original_domain_inputs",domainInputs);
             s.report.put("native_job_live_enemy_scan_limit",LIVE_ENEMY_LIMIT);s.report.put("native_job_cumulative_enemy_record_limit",ORIGINAL_ENEMY_RECORD_LIMIT);
             s.report.put("native_job_class_shot_spacing",CLASS_SHOT_SPACING);
-            s.report.put("native_job_input_strategy","paid_opening_then_free_native_basic_candidate");
-            s.report.put("native_job_projectile_budget_controller","original_ready_domain_quote");
+            s.report.put("native_job_input_strategy","paid_opening_observed_emergency_control_then_free_native_basic");
+            s.report.put("native_job_projectile_budget_controller","original_ready_effective_domain_quote");
             s.report.put("native_job_retreat_controller","current_supported_continuous_tangent");
             s.report.put("native_job_crowd_escape_controller","original_supported_input_increases_observed_clearance");
             s.report.put("native_job_crowd_escape_inputs",crowdEscapeInputs);
@@ -599,14 +599,14 @@ public final class NativeSansRangedJourneyServer {
             aim(p,target);
             // Actual pre-Job Mage learning, normal registry debits and ordinary
             // physical footwork. No pre-Job Sans family or trial-loan grant.
-            // The failed 695998b run spent 21,120 MP on 48 optional projectiles
-            // while only 27 zero-cost native basics reached their input owner.
-            // Keep one real paid opening control, then give the already learned
-            // native basic first choice of the unchanged 12-tick shot window.
-            // A paid fallback is legal only while that native basic is cooling.
-            if(classCastInputs.isEmpty())classProjectile(p,target,mobs);
+            // The 5aca replay's native basic cools in9 ticks, sooner than our
+            // unchanged12-tick input spacing. A paid fallback after that basic
+            // was unreachable. Give an actually close, unrooted, unslowed
+            // melee attacker one normal paid control opportunity first. Every
+            // other shot remains the original free native basic; refusals
+            // spend nothing and leave that same input window available.
+            classProjectile(p,target,mobs,nearest);
             nativeBasic(p,target,mobs);
-            if(CooldownManager.isOnCooldown(p,NATIVE_BASIC))classProjectile(p,target,mobs);
             if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);
         }
         void equipNativeBasic(ServerPlayer p){
@@ -672,6 +672,10 @@ public final class NativeSansRangedJourneyServer {
             var input=new LinkedHashMap<String,Object>();input.put("native_tick",s.server.getTickCount());input.put("skill",NATIVE_BASIC);input.put("native_slot",nativeBasicSlot);
             input.put("target",target.getUUID());input.put("target_health",targetHealth);input.put("target_current_ray",true);input.put("target_native_invulnerable_time",originalWindow);
             input.put("target_first_observed_body",target.getUUID());
+            // Pinned Flame Weaving uses MageCombatHelper's mage damage. Its
+            // direct hit has no fireImmune gate, unlike addon fire_1/fire_2.
+            // Keep that native distinction; do not disable this free fallback.
+            input.put("target_native_fire_immune",target.fireImmune());
             input.put("mana_before",before);input.put("mana_after",HunterMana.current(p));input.put("native_cooldown_after",cooldown);
             input.put("native_recovery_before",recoveryBefore);input.put("native_recovery_after",recovery);input.put("addon_paid_hits_before",paidBefore);input.put("addon_paid_hits_after",paidHits);
             input.put("native_quote",nativeQuote);input.put("native_mode_before",modeBefore);input.put("native_mode_after",state(p).combatmode);
@@ -724,7 +728,8 @@ public final class NativeSansRangedJourneyServer {
             }
             return selected;
         }
-        void classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
+        void classProjectile(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs,
+                net.minecraft.world.entity.Mob nearby){
             // Pinned native LivingEntity.hurt compares invulnerableTime>10:
             // overlapping equal hits are refused and stronger hits retain
             // only their difference. Observe that original window; never
@@ -732,11 +737,16 @@ public final class NativeSansRangedJourneyServer {
             if(ticks-lastClassShot<CLASS_SHOT_SPACING||target.invulnerableTime>10)return;
             int basicCooldown=CooldownManager.getRemainingTicks(p,NATIVE_BASIC);
             boolean opening=classCastInputs.isEmpty();
-            if(!opening&&basicCooldown<=0)return;
-            var rotation=List.of("ice_1","earth_1","wind_1","fire_1");
+            boolean rooted=PowerOperations.controlled(target,"root"),slowed=target.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+            double distance=p.distanceToSqr(target);
+            boolean emergency=!(target instanceof net.minecraft.world.entity.monster.RangedAttackMob)&&target.getTarget()==p
+                    &&distance<16&&!rooted&&!slowed;
+            if(!opening&&!emergency)return;
+            var rotation=emergency?List.of("ice_1","wind_1","earth_1"):List.of("ice_1","earth_1","wind_1","fire_1");
             for(int n=0;n<rotation.size();n++){
                 int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
                 if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)continue;
+                if(id.equals("fire_1")&&target.fireImmune())continue;
                 var ability=PowerCatalog.get().abilities().get(id);check(HunterSkills.hasLearned(p,ability.name()),"Ordinary class projectile must remain natively learned");
                 double before=HunterMana.current(p);int originalWindow=target.invulnerableTime;float targetHealth=target.getHealth();
                 boolean currentRay=clearObservedClassShot(p,target,mobs),targetOwner=target.getTarget()==p;
@@ -744,7 +754,7 @@ public final class NativeSansRangedJourneyServer {
                 var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();
                 int nativeQuote=HunterMana.cost(p,nativeAbility.cost());
                 check(nativeQuote>0,"The original paid class attack must retain a positive native quote");
-                var domain=domainBudget(p);
+                var domain=domainBudget(p,nearby);
                 // The pinned registry returns true for a recognized input even
                 // when it refuses insufficient mana. Wait for its real bank;
                 // a handled input must never be mistaken for a paid cast.
@@ -772,7 +782,9 @@ public final class NativeSansRangedJourneyServer {
                 input.put("target_first_observed_body",target.getUUID());input.put("native_quote",nativeQuote);input.put("native_receipt",receipts.getFirst().eventId());
                 input.put("receipt_actor",receipts.getFirst().actorId());input.put("receipt_paid",receipts.getFirst().paidAmount());
                 input.put("domain_budget",domain);
-                input.put("input_reason",opening?"opening_paid_control":"native_basic_cooldown");
+                input.put("input_reason",opening?"opening_paid_control":"observed_close_uncontrolled_melee");
+                input.put("target_distance_squared",distance);input.put("target_native_rooted",rooted);input.put("target_native_slowed",slowed);
+                input.put("target_native_fire_immune",target.fireImmune());
                 input.put("native_basic_cooldown_before",basicCooldown);
                 check(after>=domain.reserve(),"An optional ordinary projectile cannot spend the current ready domain's original native quote");
                 classCastInputs.add(input);
@@ -780,10 +792,17 @@ public final class NativeSansRangedJourneyServer {
             }
         }
         record DomainBudget(String ability,boolean learned,boolean ready,int nativeQuote,int nativeCooldown,
-                String world,long worldTick,long priorPaidUntil,int reserve){}
-        DomainBudget domainBudget(ServerPlayer p){
-            String id=List.of("ice_2","fire_2").get(nextDomain);var ability=PowerCatalog.get().abilities().get(id);
-            check(ability!=null,"The next ordinary domain must retain its original registered definition");
+                String world,long worldTick,long priorPaidUntil,int reserve,UUID observedBody,boolean observedFireImmune,int originalRotation){}
+        DomainBudget domainBudget(ServerPlayer p,net.minecraft.world.entity.Mob nearby){
+            check(nearby.level()==p.level()&&p.serverLevel().getEntity(nearby.getUUID())==nearby&&nearby.isAlive()&&!nearby.isRemoved()
+                            &&nativeEnemies.contains(nearby.getUUID()),"Effective domain choice reads one current original native body");
+            // Pinned melee knights2/3 are fire-immune; the 5aca replay paid for
+            // five fire domains against them while losing its actual control.
+            // Observe the current body, preserve both original definitions,
+            // and wait for ice's real cooldown when fire cannot affect it.
+            boolean immune=nearby.fireImmune();String id=immune?"ice_2":List.of("ice_2","fire_2").get(nextDomain);
+            var ability=PowerCatalog.get().abilities().get(id);
+            check(ability!=null,"The effective ordinary domain retains its original registered definition");
             boolean learned=HunterSkills.hasLearned(p,ability.name());
             var nativeAbility=HunterAbilityRegistry.byName(ability.name()).orElseThrow();int quote=HunterMana.cost(p,nativeAbility.cost());
             check(quote>0,"An input-only reserve must use the actual positive registered native domain quote");
@@ -793,13 +812,13 @@ public final class NativeSansRangedJourneyServer {
             // single-target shots consumed11,000MP while the six actual area
             // sources cost2,640MP. Keep one already-ready original domain's
             // real quote; this is a decision to wait, never another MP owner.
-            return new DomainBudget(id,learned,ready,quote,cooldown,p.level().dimension().location().toString(),now,until,ready?quote:0);
+            return new DomainBudget(id,learned,ready,quote,cooldown,p.level().dimension().location().toString(),now,until,ready?quote:0,
+                    nearby.getUUID(),immune,nextDomain);
         }
         void classDomain(ServerPlayer p,net.minecraft.world.entity.Mob nearby){
             var world=p.level().dimension();long now=p.level().getGameTime(),previousUntil=domainDeadlines.getOrDefault(world,0L);
             if(now<previousUntil)return;
-            var rotation=List.of("ice_2","fire_2");String id=rotation.get(nextDomain);
-            if(AbilityCooldowns.remainingTicks(p,"huntersgates",id)>0)return;
+            var choice=domainBudget(p,nearby);if(!choice.ready())return;String id=choice.ability();
             var ability=PowerCatalog.get().abilities().get(id);
             check(ability!=null&&HunterSkills.hasLearned(p,ability.name()),"Area input requires its actually learned original class root");
             var steps=ability.steps().stream().filter(step->step.type()==PowerCatalog.Operator.DOMAIN).toList();
@@ -827,9 +846,11 @@ public final class NativeSansRangedJourneyServer {
             input.put("world",world.location().toString());input.put("ability",id);input.put("nearby_original_body",nearby.getUUID());
             input.put("nearby_distance_squared",p.distanceToSqr(nearby));input.put("previous_paid_until",previousUntil);input.put("paid_until",now+duration);
             input.put("duration_ticks",duration);input.put("pulse_ticks",pulse);input.put("mana_before",before);input.put("mana_after",after);
+            input.put("nearby_native_fire_immune",choice.observedFireImmune());input.put("original_rotation",choice.originalRotation());
+            input.put("native_cooldown_before",choice.nativeCooldown());
             input.put("native_quote",quote);input.put("native_cooldown_after",cooldown);input.put("native_receipt",receipts.getFirst().eventId());
             input.put("receipt_actor",receipts.getFirst().actorId());input.put("receipt_paid",receipts.getFirst().paidAmount());
-            domainInputs.add(input);domainDeadlines.put(world,now+duration);nextDomain=(nextDomain+1)%rotation.size();
+            domainInputs.add(input);domainDeadlines.put(world,now+duration);nextDomain=id.equals("ice_2")?1:0;
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;

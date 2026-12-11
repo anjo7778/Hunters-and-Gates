@@ -291,8 +291,8 @@ def verify_native_job_results(output,host):
         require(row.get('native_job_live_enemy_scan_limit')==64 and row.get('native_job_cumulative_enemy_record_limit')==256,
                 'Keep the original64 live scan while bounding the separate cumulative two-phase native identity record')
         if stage=='adopted':
-            require(row.get('native_job_input_strategy')=='paid_opening_then_free_native_basic_candidate'
-                    and row.get('native_job_projectile_budget_controller')=='original_ready_domain_quote'
+            require(row.get('native_job_input_strategy')=='paid_opening_observed_emergency_control_then_free_native_basic'
+                    and row.get('native_job_projectile_budget_controller')=='original_ready_effective_domain_quote'
                     and row.get('native_job_retreat_controller')=='current_supported_continuous_tangent',
                     'The ordinary-input strategy candidate must retain explicit original resource and movement owners')
             require(all(row.get(k) is True for k in ('native_job_original_entry','native_job_original_quest_defeated','native_job_original_return_portal','native_job_no_premature_claim')),'Actual original quest entry/boss/advancement/return must precede replacement admission')
@@ -407,12 +407,18 @@ def verify_native_job_results(output,host):
                 require(type(cast['native_basic_cooldown_before'])is int and cast['native_basic_cooldown_before']>=0
                         and (cast['input_reason']=='opening_paid_control' and prior_tick is None
                              and not any(b['native_tick']<cast['native_tick'] for b in row['native_job_original_basic_inputs'])
-                             or cast['input_reason']=='native_basic_cooldown' and prior_tick is not None
-                             and cast['native_basic_cooldown_before']>0),
-                        'After one paid opening control, a ready zero-cost native basic cannot be starved by optional paid projectiles')
+                             or cast['input_reason']=='observed_close_uncontrolled_melee' and prior_tick is not None
+                             and cast['target_native_ranged']is False and cast['target_native_target_owner']is True
+                             and 0<=cast['target_distance_squared']<16 and cast['target_native_rooted']is False
+                             and cast['target_native_slowed']is False and cast['ability']in('ice_1','wind_1','earth_1')),
+                        'After one paid opening, only a currently close uncontrolled native melee attacker may take the free basic input window')
                 require(type(cast['native_tick'])is int and cast['native_tick']>0 and (prior_tick is None or cast['native_tick']-prior_tick>=12)
                         and cast['ability']in('ice_1','earth_1','wind_1','fire_1') and cast['target']in enemies
-                        and type(cast['target_native_invulnerable_time'])is int and 0<=cast['target_native_invulnerable_time']<=10,
+                        and type(cast['target_native_invulnerable_time'])is int and 0<=cast['target_native_invulnerable_time']<=10
+                        and type(cast['target_native_fire_immune'])is bool and type(cast['target_native_rooted'])is bool
+                        and type(cast['target_native_slowed'])is bool
+                        and type(cast['target_distance_squared'])in(int,float)and math.isfinite(cast['target_distance_squared'])
+                        and cast['target_distance_squared']>=0 and not(cast['ability']=='fire_1'and cast['target_native_fire_immune']),
                         'One registered original class projectile per observed native hurt window; no copied targets or overlapping fixture casts')
                 require(all(isinstance(cast[k],(int,float))and math.isfinite(cast[k])for k in('mana_before','mana_after'))
                         and type(cast['native_quote'])is int and cast['native_quote']>0
@@ -423,13 +429,17 @@ def verify_native_job_results(output,host):
                         'Staggered input requires its original native receipt, exact positive debit and unchanged paid cooldown owner')
                 native_receipts.add(cast['native_receipt'])
                 budget=cast['domain_budget'];prior_domains=[d for d in row['native_job_original_domain_inputs']if d['native_tick']<cast['native_tick']]
-                require(budget['ability']==('ice_2'if len(prior_domains)%2==0 else'fire_2')
+                rotation=0 if not prior_domains else 1 if prior_domains[-1]['ability']=='ice_2'else 0
+                require(type(budget['originalRotation'])is int and budget['originalRotation']==rotation
+                        and type(budget['observedFireImmune'])is bool
+                        and budget['observedBody']==cast['movement_threat']and budget['observedBody']in enemies
+                        and budget['ability']==('ice_2'if budget['observedFireImmune']else('ice_2','fire_2')[rotation])
                         and type(budget['learned'])is bool and type(budget['ready'])is bool
                         and type(budget['nativeQuote'])is int and budget['nativeQuote']>0
                         and type(budget['nativeCooldown'])is int and budget['nativeCooldown']>=0
                         and isinstance(budget['world'],str)and re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]+',budget['world'])
                         and type(budget['worldTick'])is int and budget['worldTick']>=0,
-                        'A projectile reserve must observe the next actually learned original domain and native quote/cooldown/world clock')
+                        'A projectile reserve must retain the current original body fire immunity, effective domain, quote, cooldown and world clock')
                 same_world=[d for d in prior_domains if d['world']==budget['world']]
                 require(budget['priorPaidUntil']==(same_world[-1]['paid_until']if same_world else 0)
                         and budget['ready']==(budget['learned']and budget['nativeCooldown']==0 and budget['worldTick']>=budget['priorPaidUntil'])
@@ -449,6 +459,7 @@ def verify_native_job_results(output,host):
                 require(basic['skill']=='Flame Weaving' and basic['native_slot']==basic_setup['slot'] and basic['target']in enemies
                         and type(basic['native_tick'])is int and basic['native_tick']>0 and basic['target_current_ray']is True
                         and basic['target_first_observed_body']==basic['target']
+                        and type(basic['target_native_fire_immune'])is bool
                         and type(basic['target_native_invulnerable_time'])is int and 0<=basic['target_native_invulnerable_time']<=10
                         and isinstance(basic['target_health'],(int,float))and math.isfinite(basic['target_health'])and basic['target_health']>0,
                         'Original native basic input still requires its learned slot and actual visible living target/hurt window')
@@ -466,16 +477,19 @@ def verify_native_job_results(output,host):
             require(all(right-left>=12 for left,right in zip(shot_ticks,shot_ticks[1:])),
                     'Native basics and paid projectiles share the same observed stagger; free input cannot overlap a paid shot')
             domains=row['native_job_original_domain_inputs'];deadlines={};prior_domain_tick=None
-            require(row.get('native_job_domain_input_controller')=='original_paid_domains_full_lifetime_nonoverlap'
-                    and 2<=len(domains)<=128 and {d['ability']for d in domains}=={'ice_2','fire_2'},
-                    'Both original paid domains must exercise bounded full-lifetime separation')
+            require(row.get('native_job_domain_input_controller')=='observed_effective_domains_full_lifetime_nonoverlap'
+                    and 2<=len(domains)<=128 and {d['ability']for d in domains}<={'ice_2','fire_2'},
+                    'Effective original paid domains must exercise bounded full-lifetime separation without spending on an immune observed target')
             for index,domain in enumerate(domains):
                 world=domain['world'];now=domain['world_tick']
+                rotation=0 if index==0 else 1 if domains[index-1]['ability']=='ice_2'else 0
                 require(isinstance(world,str)and re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]+',world)
                         and type(now)is int and now>=0 and type(domain['native_tick'])is int and domain['native_tick']>0
                         and(prior_domain_tick is None or domain['native_tick']>prior_domain_tick)
-                        and domain['ability']==('ice_2'if index%2==0 else'fire_2'),
-                        'Domains must alternate through actual original inputs in ordered native worlds/ticks')
+                        and type(domain['original_rotation'])is int and domain['original_rotation']==rotation
+                        and type(domain['nearby_native_fire_immune'])is bool
+                        and domain['ability']==('ice_2'if domain['nearby_native_fire_immune']else('ice_2','fire_2')[rotation]),
+                        'Every actual domain choice must retain observed native fire immunity and its previous real input rotation')
                 require(domain['duration_ticks']==120 and domain['pulse_ticks']==20
                         and domain['previous_paid_until']==deadlines.get(world,0)
                         and now>=domain['previous_paid_until']and domain['paid_until']==now+120,
@@ -486,9 +500,13 @@ def verify_native_job_results(output,host):
                 require(all(isinstance(domain[k],(int,float))and math.isfinite(domain[k])for k in('mana_before','mana_after'))
                         and type(domain['native_quote'])is int and domain['native_quote']>0
                         and domain['mana_before']-domain['mana_after']==domain['native_quote']==domain['receipt_paid']and domain['mana_after']>=0
+                        and type(domain['native_cooldown_before'])is int and domain['native_cooldown_before']==0
                         and domain['native_cooldown_after']==160 and domain['receipt_actor']==row['owner']
                         and str(uuid.UUID(domain['native_receipt']))==domain['native_receipt']and domain['native_receipt']not in native_receipts,
                         'A handled-but-refused input cannot supply a paid domain lifetime, native receipt or cooldown')
+                earlier=[d for d in domains[:index]if d['world']==world and d['ability']==domain['ability']]
+                require(not earlier or now-earlier[-1]['world_tick']>=160,
+                        'Selecting ice again for fire immunity cannot bypass its original longer160-tick cooldown')
                 native_receipts.add(domain['native_receipt']);deadlines[world]=domain['paid_until'];prior_domain_tick=domain['native_tick']
                 require(len(deadlines)<=4,'Native domain evidence cannot expand its bounded world record')
             verify_crowded_native_inputs(row,enemies)

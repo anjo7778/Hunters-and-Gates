@@ -26,6 +26,32 @@ merely because it contains the earlier source.
 
 ### Continued implementation and original native observations
 
+The continued source was uploaded as `2b41c662073b10b8d32fcc8715e95fa2738c58d4`,
+tree `234190aa06e84a6afefb82794f8e49c59260b774`, identical to local
+`fbab9aef86fde44087871bd4ad9bc1a21cfe664d`. Its combined local build passed
+production, client and GameTest compilation and 1,868 JVM tests in 392 classes,
+with zero failures/errors/skips. Hosted foundation build also passed, then
+candidate preparation failed because the common mixin resource was 4,118 bytes,
+above the original 4,096-byte limit. Formatting alone now reduces it to 3,662
+bytes, preserving ordered JSON identity and all original size/content guards.
+
+The first local shared Plague run on that exact tree failed before any native
+case: Frost's compatibility hook required a debug local name absent from the
+production class. Type-based original-body capture replaces that name without
+weakening its mandatory injection or source checks. The following source
+`8b08366bbdacd794d569ab5986d408ca11890038` starts the native server and completes
+the first Job seed stage successfully. Its actual first Job combat still
+**fails**: the actor dies at player tick 2,565 with 4,790 MP, after eight paid
+projectiles, nine domains, 98 basics and 113 useful paid outcomes totaling
+806.246 damage. No Igris victory, ranged chambers or reopened pass is claimed.
+See the [startup record](verification/alpha2-fbab9ae-shared-startup-original.json)
+and [subsequent first Job record](verification/alpha2-first-job-8b08366-original.json).
+
+Independent review also found that the declared level-150 shared component
+does not yet establish native God-gate strength. Earned Divine and ordinary
+native entry readiness remain separate requirements. No seeded upgrade,
+permit or relaxed admission substitutes for that missing progression proof.
+
 The continued source adds the shared earned endgame for Destruction, Frost,
 Evolution, Plague, Iron Body, Creation and Void. Their native jobs, resources,
 research and claims retain their existing owners. The new route observes an

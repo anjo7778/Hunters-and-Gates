@@ -23,7 +23,9 @@ abstract class NativeGodFrostGuardianMixin {
             target="Lcom/huntersandgates/integration/NativeHunterAccess;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;F)Z"),
             require=1,allow=1,remap=false)
     private boolean huntersgates$retainOriginalGuardianHit(Entity owner,Entity target,float amount,Operation<Boolean> original,
-            @Local(name="guardian") FrostConstructEntity guardian) {
+            // Production compilation retains type frames, not debug local
+            // names. The original hurt has one live FrostConstructEntity local.
+            @Local(ordinal=0) FrostConstructEntity guardian) {
         try(var scope=NativeGodCombat.paidFrostGuardian((MonarchFrostState)(Object)this,(LivingEntity)owner,
                 guardian,(LivingEntity)target,lease,amount)) {
             return original.call(owner,target,amount);

@@ -453,9 +453,10 @@ final class Alpha1GateNavigationClientProbe {
             int scale = mc.options.guiScale().get();
             check(scale == 2 || scale == 3, "Only declared ordinary and compact scales are accepted");
             int guiWidth = mc.getWindow().getGuiScaledWidth();
-            int hudX = guiWidth - Math.min(184, guiWidth / 2 - 16) - 8;
+            int hudX = guiWidth - Math.min(184, guiWidth - 254) - 8;
+            int hudY = mc.getWindow().getGuiScaledHeight() / 3 + 8;
             int accent = 0;
-            for (int y = 66 * scale; y < 114 * scale; y++) for (int x = hudX * scale; x < (hudX + 2) * scale; x++) {
+            for (int y = hudY * scale; y < (hudY + 48) * scale; y++) for (int x = hudX * scale; x < (hudX + 2) * scale; x++) {
                 int rgba = image.getPixelRGBA(x, y);
                 if ((rgba & 0xffffff) == 0xe9d977) accent++;
             }

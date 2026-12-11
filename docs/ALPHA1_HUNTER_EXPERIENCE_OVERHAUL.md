@@ -100,16 +100,21 @@ carry NPCs through a disabled provider route or permit escape from an active
 Gate or advancement trial. A later map/nearest-discovered-Waystone shortcut is
 only useful if the existing providers can support it truthfully.
 
-The compass uses the right side of the world HUD, below the status-effect rows
-and above the native bottom combat controls. Its original left-side placement
+The compass uses the right side of the world HUD, below the status-effect and
+boss-bar bands and above the native bottom combat controls. It also keeps an
+eight-pixel gap from the widest pinned native quest panel. Its original left-side placement
 overlapped the native Ranger passive panel in the actual rendered client at
 source `ded74b1413866aa4ebe74c1df9ffc6077391fd14`: only 168 of the expected 384
 accent pixels remained visible at GUI scale 2. The correction moves the panel;
 it retains the independent 90% framebuffer visibility requirement. Viewports
-smaller than 425 by 216 GUI units suppress the compact overlay, while the
+smaller than 390 by 240 GUI units suppress the compact overlay, while the
 assignment screen remains available. The required rendered views remain
 1280 by 720 physical pixels at GUI scales 2 and 3. This diagnosis and code
 correction are not a claim that the corrected source has passed rendering.
+The navigation evidence reader accepts the native unawakened level of zero,
+as recorded in that original fixture and initialized by the pinned native
+player owner. It still rejects negative levels and any before/after change;
+the player state is not raised or rewritten to satisfy the reader.
 
 ## 3. Subsequent interface work
 

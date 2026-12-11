@@ -72,7 +72,8 @@ def _state(value, context):
     require(set(state) == STATE_FIELDS, "Incomplete or unknown native state: " + context)
     integer(state["native_class"], 1, 6, context + " native class")
     integer(state["native_rank"], 1, 6, context + " native rank")
-    number(state["level"], 1, 1_000_000, context + " level")
+    # The pinned native Level field starts at 0; navigation never grants a level.
+    number(state["level"], 0, 1_000_000, context + " level")
     number(state["xp"], 0, 1e18, context + " XP")
     number(state["private_gold"], 0, 1e18, context + " private Gold")
     integer(state["public_credits"], 0, LONG_MAX, context + " public Credits")
@@ -101,7 +102,9 @@ def _pixels(data, width, height, scale):
     """Canonical RGB identity and exact HUD stripe after bounded PNG validation."""
     channels = 3 if data[25] == 2 else 4
     gui_width = (width + scale - 1) // scale
-    hud_x = gui_width - min(184, gui_width // 2 - 16) - 8
+    gui_height = (height + scale - 1) // scale
+    hud_x = gui_width - min(184, gui_width - 254) - 8
+    hud_y = gui_height // 3 + 8
     offset, compressed = 8, bytearray()
     while offset < len(data):
         length = struct.unpack_from(">I", data, offset)[0]
@@ -121,7 +124,7 @@ def _pixels(data, width, height, scale):
                 up, upper_left = previous[index], previous[index - channels] if index >= channels else 0
                 predictor = left if mode == 1 else up if mode == 2 else (left + up) // 2 if mode == 3 else _paeth(left, up, upper_left)
                 row[index] = (row[index] + predictor) & 255
-        if 66 * scale <= y < 114 * scale:
+        if hud_y * scale <= y < (hud_y + 48) * scale:
             accent += sum(row[x * channels:x * channels + 3] == b"\x77\xd9\xe9" for x in range(hud_x * scale, (hud_x + 2) * scale))
         if channels == 3:
             result.update(row)

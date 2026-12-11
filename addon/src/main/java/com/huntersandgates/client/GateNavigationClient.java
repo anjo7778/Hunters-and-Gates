@@ -107,11 +107,11 @@ public final class GateNavigationClient {
                 mc.player.getZ(), mc.player.getYRot());
         var g = event.getGuiGraphics();
         // Native class passives stack below the left-hand vitals at z=210.
-        // Reserve the right side below status effects and above combat controls;
-        // drawing later cannot make an overlapping native panel readable.
-        if (g.guiWidth() < 425 || g.guiHeight() < 216) return;
-        int w = Math.min(184, g.guiWidth() / 2 - 16), h = 48;
-        int x = g.guiWidth() - w - 8, y = 66;
+        // The widest pinned quest panel ends at x=238; keep an eight-pixel gap.
+        // Stay below the boss-bar band and above the bottom combat controls.
+        int w = Math.min(184, g.guiWidth() - 254), h = 48;
+        if (w < 136 || g.guiHeight() < 240) return;
+        int x = g.guiWidth() - w - 8, y = g.guiHeight() / 3 + 8;
         boolean lastKnown = current.status() == GateNavigation.Status.LAST_KNOWN;
         int accent = lastKnown ? 0xffe2b365 : 0xff77d9e9;
         g.fill(x, y, x + w, y + h, 0xc80b1524);

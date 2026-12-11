@@ -20,21 +20,23 @@ def chunk(kind, payload):
 
 
 def framebuffer(index, scale, visible, covered_rows=None):
-    """Produce unique synthetic RGB patterns, with an optional exact HUD stripe."""
+    """Synthetic RGB stripe; covered_rows are relative GUI rows of the panel."""
     width, height = 1280, 720
     gui_width = (width + scale - 1) // scale
-    hud_x = gui_width - min(184, gui_width // 2 - 16) - 8
+    gui_height = (height + scale - 1) // scale
+    hud_x = gui_width - min(184, gui_width - 254) - 8
+    hud_y = gui_height // 3 + 8
     pattern = bytes(channel for x in range(width) for channel in (
         (x * 17 + index * 3) % 256, (x * 5 + index * 11) % 256, (x * 3 + index * 7) % 256))
     colors, rows, accent = set(), [], 0
     for y in range(height):
         shift = (y * 3) % len(pattern)
         row = bytearray(pattern[shift:] + pattern[:shift])
-        if visible and 66 * scale <= y < 114 * scale:
+        if visible and hud_y * scale <= y < (hud_y + 48) * scale:
             row[hud_x * scale * 3:(hud_x + 2) * scale * 3] = b"\x77\xd9\xe9" * (2 * scale)
-            if covered_rows is not None and covered_rows[0] * scale <= y < covered_rows[1] * scale:
+            if covered_rows is not None and (hud_y + covered_rows[0]) * scale <= y < (hud_y + covered_rows[1]) * scale:
                 row[hud_x * scale * 3:(hud_x + 2) * scale * 3] = b"\x0b\x15\x24" * (2 * scale)
-        if 66 * scale <= y < 114 * scale:
+        if hud_y * scale <= y < (hud_y + 48) * scale:
             accent += sum(row[x * 3:x * 3 + 3] == b"\x77\xd9\xe9" for x in range(hud_x * scale, (hud_x + 2) * scale))
         if y % 11 == 0:
             colors.update(bytes(row[x * 3:x * 3 + 3]) for x in range(0, width, 11))
@@ -82,7 +84,7 @@ class Alpha1NavigationRenderedEvidenceTests(unittest.TestCase):
             f"[Render thread/INFO]: {reader.PASS_MARKER}: {len(reader.FRAMES)} frames, controlled component only\n"
             "[Render thread/INFO]: HUNTERS_GATES_ALPHA1_CLIENT_PASSED: 270 checks, 12 frames\n", encoding="utf-8")
         target = {"gate": str(uuid.uuid4()), "dimension": "minecraft:overworld", "position": [108, 65, 106]}
-        state = {"native_class": 3, "native_rank": 1, "level": 1.0, "xp": 0.0,
+        state = {"native_class": 3, "native_rank": 1, "level": 0.0, "xp": 0.0,
                  "private_gold": 0.0, "public_credits": 946, "system": False, "job": 0.0}
         captures = {}
         for index, name in enumerate(reader.FRAMES):
@@ -152,6 +154,18 @@ class Alpha1NavigationRenderedEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing original regular evidence"):
             self.verify()
 
+    def test_native_zero_level_is_valid_but_negative_or_changed_levels_are_not(self):
+        self.assertEqual(0.0, self.report["before"]["level"])
+        self.assertEqual(self.report["before"], self.report["after"])
+        self.assertFalse(self.verify()["qualification"])
+        for before, after in ((-1.0, -1.0), (0.0, -1.0), (0.0, 1.0)):
+            with self.subTest(before=before, after=after):
+                self.report["before"]["level"] = before
+                self.report["after"]["level"] = after
+                self.save()
+                with self.assertRaises(ValueError):
+                    self.verify()
+
     def test_rejects_missing_required_frame(self):
         (self.evidence / "10-reopened-hidden.png").unlink()
         with self.assertRaisesRegex(ValueError, "PNG frames"):
@@ -190,9 +204,9 @@ class Alpha1NavigationRenderedEvidenceTests(unittest.TestCase):
             self.verify()
 
     def test_rejects_partial_native_hud_occlusion_despite_success_receipt(self):
-        # The original Ranger overlap hid GUI rows76..102 and left168/384
-        # stripe pixels. A truthful pixel receipt must still fail visibility.
-        partial = framebuffer(52, 2, True, covered_rows=(76, 103))
+        # Equivalent occlusion of 27 relative GUI rows leaves the observed
+        # 168/384 stripe pixels at the new position; visibility must still fail.
+        partial = framebuffer(52, 2, True, covered_rows=(10, 37))
         self.assertEqual(168, partial[2])
         self.replace_image("06-compass-scale2", partial)
         with self.assertRaisesRegex(ValueError, "compass visibility"):

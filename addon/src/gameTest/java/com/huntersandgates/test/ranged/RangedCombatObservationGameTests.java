@@ -29,12 +29,19 @@ public final class RangedCombatObservationGameTests {
                 var limited=RangedCombatObservation.capture(f.player,24,focus.getUUID(),enemies::contains,2).orElseThrow();
                 int small=RangedNativeProbe.workUse(f.player)-before;before=RangedNativeProbe.workUse(f.player);
                 var full=RangedCombatObservation.capture(f.player,24,focus.getUUID(),enemies::contains).orElseThrow();int large=RangedNativeProbe.workUse(f.player)-before;
+                before=RangedNativeProbe.workUse(f.player);
+                var focused=RangedNativeProbe.actionObservation(f.player,24,focus.getUUID(),enemies::contains,8).orElseThrow();
+                int focusedWork=RangedNativeProbe.workUse(f.player)-before;
+                h.assertTrue(focused.targets().size()==1&&focused.targets().getFirst().focused()&&focused.resolve(focus.getUUID()).orElse(null)==focus
+                        &&focusedWork>0&&focusedWork<small&&focused.inspectedCandidates()==1,
+                        "A focus-only action checks its exact original body without paying for unused crowd targets");
                 h.assertTrue(limited.targets().size()==2&&limited.targets().getFirst().focused()&&limited.targets().getFirst().id().equals(focus.getUUID()),"Exact legal original focus survives the bounded subset");
                 h.assertTrue(full.targets().size()==8&&small>0&&large>small,"Actual native work charges are lower for two usable targets, without increasing the original budget");
                 var unseen=enemies.stream().filter(e->limited.targets().stream().noneMatch(t->t.id().equals(e.getUUID()))).findFirst().orElseThrow();
                 h.assertTrue(limited.resolve(unseen.getUUID()).isEmpty()&&limited.resolve(focus.getUUID()).orElse(null)==focus&&f.state().MP==mana,"Subset is not completeness, unseen-body permission or native mana");
                 h.assertTrue(RangedCombatObservation.capture(f.player,24,null,enemies::contains,0).isEmpty()&&RangedCombatObservation.capture(f.player,24,null,enemies::contains,33).isEmpty(),"Malformed limits cannot expand the original native target ceiling");
-                PowerCombat.clear(f.player);h.assertTrue(!limited.current()&&limited.resolve(focus.getUUID()).isEmpty(),"Original native session retirement still revokes the subset");
+                h.assertTrue(focused.resolve(unseen.getUUID()).isEmpty(),"Focused action cannot grant another actually visible crowd body");
+                PowerCombat.clear(f.player);h.assertTrue(!limited.current()&&limited.resolve(focus.getUUID()).isEmpty()&&!focused.current()&&focused.resolve(focus.getUUID()).isEmpty(),"Original native session retirement still revokes every subset");
             }finally{enemies.forEach(net.minecraft.world.entity.Entity::discard);}
         }
         h.succeed();
@@ -45,6 +52,29 @@ public final class RangedCombatObservationGameTests {
         PowerProfiles.assignForTest(f.player,PowerFamily.SANS);
         var pos=h.absolutePos(new BlockPos(8,2,7));f.player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
         f.player.setNoGravity(true);h.getLevel().addNewPlayer(f.player);return f;
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void focusedActionCannotBorrowVisibilityRangeOrEncounterAdmission(GameTestHelper h){
+        try(var f=owner(h)){
+            var focus=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,12));
+            var other=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(12,2,12));
+            try{
+                double mana=f.state().MP;
+                h.assertTrue(RangedNativeProbe.actionObservation(f.player,24,focus.getUUID(),body->body==focus,8).orElseThrow().resolve(focus.getUUID()).orElse(null)==focus,
+                        "Positive focus-only component resolves the exact original visible hostile");
+                h.assertTrue(RangedNativeProbe.actionObservation(f.player,24,focus.getUUID(),body->body==other,8).isEmpty(),"A rejected encounter boundary cannot become another legal body's observation");
+                h.assertTrue(RangedNativeProbe.actionObservation(f.player,2,focus.getUUID(),body->true,8).isEmpty(),"Original focus range remains bounded");
+                focus.setInvisible(true);
+                h.assertTrue(RangedNativeProbe.actionObservation(f.player,24,focus.getUUID(),body->true,8).isEmpty(),"Invisible focus cannot reveal itself or silently fall back to the other hostile");
+                focus.setInvisible(false);
+                h.setBlock(new BlockPos(8,3,10),net.minecraft.world.level.block.Blocks.STONE);
+                h.assertTrue(RangedNativeProbe.actionObservation(f.player,24,focus.getUUID(),body->true,8).isEmpty(),"Actual native stone still blocks focus line of sight");
+                h.assertTrue(RangedNativeProbe.actionObservation(f.player,24,other.getUUID(),body->true,0).isEmpty()
+                        &&RangedNativeProbe.actionObservation(f.player,24,other.getUUID(),body->true,33).isEmpty()&&f.state().MP==mana,
+                        "Malformed limits cannot expand focused admission or create native mana");
+            }finally{focus.discard();other.discard();}
+        }
+        h.succeed();
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void observedHostilesExcludeRealNativeSecretaryCiviliansAndUnprovokedNeutrals(GameTestHelper h){
@@ -76,6 +106,7 @@ public final class RangedCombatObservationGameTests {
         try{
             var original=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,12));
             var observation=RangedCombatObservation.capture(f.player,24,original.getUUID(),target->true).orElseThrow();
+            var focused=RangedNativeProbe.actionObservation(f.player,24,original.getUUID(),target->true,8).orElseThrow();
             var id=original.getUUID();var position=original.position();
             h.assertTrue(observation.resolve(id).orElse(null)==original,"Original native body was observed");original.discard();
             h.runAfterDelay(1,()->{
@@ -86,7 +117,7 @@ public final class RangedCombatObservationGameTests {
                     try{
                         h.assertTrue(h.getLevel().addFreshEntity(replacement)&&h.getLevel().getEntity(id)==replacement,
                                 "The native entity owner actually resolves the replacement UUID");
-                        h.assertTrue(observation.current()&&observation.resolve(id).isEmpty(),
+                        h.assertTrue(observation.current()&&observation.resolve(id).isEmpty()&&focused.current()&&focused.resolve(id).isEmpty(),
                                 "An otherwise current snapshot cannot retarget a replacement body with the same UUID");
                     }finally{replacement.discard();}
                 }

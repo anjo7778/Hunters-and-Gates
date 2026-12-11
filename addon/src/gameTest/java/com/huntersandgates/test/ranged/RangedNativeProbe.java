@@ -46,6 +46,11 @@ final class RangedNativeProbe {
         return ((Enum<?>)call("RangedLoadedSpace","inspect",new Class<?>[]{LivingEntity.class,AABB.class},owner,bounds)).name();
     }
     static int workUse(LivingEntity owner){return (Integer)call("RangedWorldWorkBudget","observedOwnerUse",new Class<?>[]{LivingEntity.class},owner);}
+    @SuppressWarnings("unchecked")
+    static java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation> actionObservation(LivingEntity owner,double range,java.util.UUID focus,java.util.function.Predicate<LivingEntity> boundary,int limit){
+        return (java.util.Optional<com.huntersandgates.families.sans.ranged.RangedCombatObservation>)call("RangedCombatObservation","captureForAction",
+                new Class<?>[]{LivingEntity.class,double.class,java.util.UUID.class,java.util.function.Predicate.class,int.class},owner,range,focus,boundary,limit);
+    }
     static String boneGeometry(ServerPlayer owner,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program program){
         return ((Enum<?>)call("RangedBonePlanning","geometry",new Class<?>[]{ServerPlayer.class,com.huntersandgates.families.sans.ranged.RangedBoneProgram.Program.class},owner,program)).name();
     }

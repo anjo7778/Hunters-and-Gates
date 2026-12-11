@@ -67,6 +67,22 @@ public final class RangedCombatObservation {
             Predicate<LivingEntity> nativeEncounterBoundary){
         return capture(actor,range,serverFocus,nativeEncounterBoundary,MAX_TARGETS);
     }
+    /** For actions whose existing targeting rule uses ONLY an explicit focus.
+     * There is no area-completeness or other-target claim to prove: avoid
+     * scanning/LOS-testing a crowd that the paid workload cannot use. The
+     * original focused body still pays its full native LOS work and must pass
+     * all original visibility, hostility, range and encounter guards. */
+    static Optional<RangedCombatObservation> captureForAction(LivingEntity actor,double range,UUID serverFocus,
+            Predicate<LivingEntity> nativeEncounterBoundary,int targetLimit){
+        if(serverFocus==null)return capture(actor,range,null,nativeEncounterBoundary,targetLimit);
+        if(!(actor!=null&&actor.level() instanceof ServerLevel level)||nativeEncounterBoundary==null
+                ||targetLimit<1||targetLimit>MAX_TARGETS||!Double.isFinite(range)||range<=0||range>MAX_RANGE||!usable(actor,level))return Optional.empty();
+        UUID session=PowerCombat.castSession(actor);long now=level.getGameTime();
+        if(now<0||!(level.getEntity(serverFocus) instanceof LivingEntity focus)
+                ||!visibleHostile(actor,level,focus,range,nativeEncounterBoundary,true)||!PowerCombat.isCurrentSession(actor,session))return Optional.empty();
+        return Optional.of(new RangedCombatObservation(actor,level,session,now,range,nativeEncounterBoundary,
+                List.of(observe(focus,true)),Map.of(serverFocus,focus),1));
+    }
     /** Observe only the bounded number of original targets the caller can
      * actually use. This is a verified subset, never complete threat coverage.
      * Native storage inspection, focus, hostility and LOS guards stay intact. */

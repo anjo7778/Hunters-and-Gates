@@ -14,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 public final class RangedGravityPlanning {
     public enum Denial { NONE,CONTEXT,STALE,NO_TARGET,COUNT,DURATION,LOCKED,RESOURCE,MASS,WORK_BUDGET }
     public record Result(Denial denial,Optional<Prepared> prepared){}
+    public static int targetLimit(RangedDevelopmentLimits stage){return switch(stage){case BEGINNER->1;case INTERMEDIATE->2;case ADVANCED->4;case MASTER->6;case MONARCH->8;case PARTIAL_AUTHORITY->12;default->16;};}
     public static final class Prepared {
         private final ServerPlayer owner;private final UUID session;private final Vec3 ownerPosition;
         private final RangedCombatObservation observation;private final RangedManaPlanner.WorkQuote resource;
@@ -38,7 +39,7 @@ public final class RangedGravityPlanning {
         if(targets.isEmpty())return deny(Denial.NO_TARGET);
         if(choice.action()==RangedPreferences.GravityAction.CRUSH&&stage.ordinal()<RangedDevelopmentLimits.INTERMEDIATE.ordinal()
                 ||choice.action()==RangedPreferences.GravityAction.GRIP&&stage.ordinal()<RangedDevelopmentLimits.ADVANCED.ordinal())return deny(Denial.LOCKED);
-        int maximum=switch(stage){case BEGINNER->1;case INTERMEDIATE->2;case ADVANCED->4;case MASTER->6;case MONARCH->8;case PARTIAL_AUTHORITY->12;default->16;};
+        int maximum=targetLimit(stage);
         int count=choice.targets()==0?Math.min(maximum,targets.size()):choice.targets();
         if(count<1||count>maximum||count>targets.size())return deny(Denial.COUNT);
         targets=targets.subList(0,count);int duration=choice.durationTicks()==0?switch(choice.action()){case WELL->24;case REPULSION->6;case CRUSH->32;case GRIP->20;}:choice.durationTicks();

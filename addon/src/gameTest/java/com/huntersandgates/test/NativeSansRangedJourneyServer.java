@@ -75,13 +75,13 @@ public final class NativeSansRangedJourneyServer {
     /** Read-only bounded actual native damage-call trace in this explicitly
      * marked disposable scenario. Never cancels/modifies any native event. */
     @SubscribeEvent public static void nativeDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
-        var s=active;if(s==null||s.finished||event.getEntity()!=s.target)return;
-        if(s.damageTraces.size()>=64){s.report.put("native_damage_traces_omitted",++s.omittedDamageTraces);return;}
-        var row=new LinkedHashMap<String,Object>();var damage=event.getSource();
-        row.put("native_tick",s.server.getTickCount());row.put("scenario_tick",s.ticks);row.put("victim",s.target.getUUID().toString());row.put("amount",event.getAmount());row.put("type",damage.getMsgId());
+        var s=active;if(s==null||s.finished||event.getEntity()!=s.target&&!(s.jobJourney!=null&&event.getEntity()==s.player.p))return;
+        if(s.damageTraces.size()>=64){s.report.put("native_damage_traces_omitted",++s.omittedDamageTraces);s.damageTraces.remove(32);}
+        var row=new LinkedHashMap<String,Object>();var damage=event.getSource();var victim=event.getEntity();
+        row.put("native_tick",s.server.getTickCount());row.put("scenario_tick",s.ticks);row.put("victim",victim.getUUID().toString());row.put("amount",event.getAmount());row.put("type",damage.getMsgId());
         row.put("source",damage.getEntity()==null?"none":damage.getEntity().getType().toString()+":"+damage.getEntity().getUUID());
         row.put("direct",damage.getDirectEntity()==null?"none":damage.getDirectEntity().getType().toString()+":"+damage.getDirectEntity().getUUID());
-        row.put("bone_cast_native_tick",s.boneNativeTick);row.put("bone_observed_paid_facts",s.boneFacts.size());row.put("health_before",s.target.getHealth());
+        row.put("bone_cast_native_tick",s.boneNativeTick);row.put("bone_observed_paid_facts",s.boneFacts.size());row.put("health_before",victim.getHealth());row.put("actual_position",victim.position());
         row.put("stack",StackWalker.getInstance().walk(frames->frames.limit(36).map(frame->frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber()).toList()));
         s.damageTraces.add(row);
     }
@@ -183,6 +183,10 @@ public final class NativeSansRangedJourneyServer {
             }
             check(p.getMainHandItem().isEmpty(),"Weaponless native Job Change cannot depend on a held weapon");
             check(p.isAlive()&&!p.isRemoved()&&!p.getAbilities().instabuild&&!p.getAbilities().invulnerable&&!p.noPhysics,"Original native job actor must remain an ordinary living survival body");
+            if(p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()){
+                s.report.put("native_job_embedded_body",Map.of("native_tick",s.server.getTickCount(),"position",p.position(),"bounds",p.getBoundingBox(),"velocity",p.getDeltaMovement()));
+                throw new AssertionError("Original native body became embedded in actual blocks; preserve native movement and damage evidence");
+            }
             if(PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p)&&p.getDeltaMovement().y<=.01)p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot(),true));
             var ready=RangedPlayerSessions.ready(p).orElse(null);
             if(ready!=watched){if(damage!=null)damage.close();damage=null;watched=ready;}
@@ -296,7 +300,9 @@ public final class NativeSansRangedJourneyServer {
             if(p.distanceToSqr(target)<9&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
                 var away=p.position().subtract(target.position()).multiply(1,0,1);if(away.lengthSqr()<1e-5)return;
                 float yaw=(float)Math.toDegrees(Math.atan2(-away.x,away.z));p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,0,p.onGround()));
+                var origin=p.position();double mana=HunterMana.current(p);
                 long gesture=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,9,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));
+                s.report.put("native_job_last_defensive_shortcut",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"after_request",p.position(),"mana_before",mana,"mana_after",HunterMana.current(p),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()));
             }
         }
         void persistent(ServerPlayer p){
@@ -394,7 +400,9 @@ public final class NativeSansRangedJourneyServer {
                 }
             }
             if(blocked||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))destination=p.position();
+            var origin=p.position();
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(destination.x,destination.y,destination.z,yaw,pitch,p.onGround()));
+            s.report.put("native_job_last_ordinary_walk",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"requested",destination,"after_packet",p.position(),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()));
         }
         void finish()throws Exception{if(damage!=null){damage.close();damage=null;}s.finish();}
     }

@@ -65,8 +65,15 @@ public final class RangedCombatObservation {
      * supply actual native reveal evidence; a setting cannot bypass this rule. */
     public static Optional<RangedCombatObservation> capture(LivingEntity actor,double range,UUID serverFocus,
             Predicate<LivingEntity> nativeEncounterBoundary){
+        return capture(actor,range,serverFocus,nativeEncounterBoundary,MAX_TARGETS);
+    }
+    /** Observe only the bounded number of original targets the caller can
+     * actually use. This is a verified subset, never complete threat coverage.
+     * Native storage inspection, focus, hostility and LOS guards stay intact. */
+    public static Optional<RangedCombatObservation> capture(LivingEntity actor,double range,UUID serverFocus,
+            Predicate<LivingEntity> nativeEncounterBoundary,int targetLimit){
         if(!(actor!=null&&actor.level() instanceof ServerLevel level)||nativeEncounterBoundary==null
-                ||!Double.isFinite(range)||range<=0||range>MAX_RANGE||!usable(actor,level))return Optional.empty();
+                ||targetLimit<1||targetLimit>MAX_TARGETS||!Double.isFinite(range)||range<=0||range>MAX_RANGE||!usable(actor,level))return Optional.empty();
         UUID session=PowerCombat.castSession(actor);long now=level.getGameTime();
         if(now<0)return Optional.empty();
         var candidates=new ArrayList<LivingEntity>();
@@ -84,7 +91,7 @@ public final class RangedCombatObservation {
             selected.add(observe(focus,true));originalBodies.put(focus.getUUID(),focus);
         }
         for(var target:candidates){
-            if(selected.size()>=MAX_TARGETS)break;
+            if(selected.size()>=targetLimit)break;
             if(target!=focus&&visibleHostile(actor,level,target,range,nativeEncounterBoundary,false)){
                 selected.add(observe(target,false));originalBodies.put(target.getUUID(),target);
             }

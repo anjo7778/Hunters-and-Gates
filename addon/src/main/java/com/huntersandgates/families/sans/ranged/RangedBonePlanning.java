@@ -25,7 +25,7 @@ public final class RangedBonePlanning {
         private Prepared(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observed,RangedManaPlanner.WorkQuote resource,RangedBoneProgram.Program program){
             this.owner=owner;this.choices=choices;this.observed=observed;this.resource=resource;this.program=program;
             session=PowerCombat.castSession(owner);ownerPosition=owner.position();var original=new HashMap<UUID,net.minecraft.world.entity.LivingEntity>();
-            for(var target:observed.targets())observed.resolve(target.id()).ifPresent(body->original.put(target.id(),body));bodies=Map.copyOf(original);
+            for(var id:program.bones().stream().map(RangedBoneProgram.Bone::originalTarget).distinct().toList())observed.resolve(id).ifPresent(body->original.put(id,body));bodies=Map.copyOf(original);
         }
         public RangedManaPlanner.WorkQuote resource(){return resource;}
         public RangedBoneProgram.Program program(){return program;}

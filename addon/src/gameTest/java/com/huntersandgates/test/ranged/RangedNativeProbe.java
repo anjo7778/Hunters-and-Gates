@@ -45,4 +45,5 @@ final class RangedNativeProbe {
     static String space(LivingEntity owner,AABB bounds){
         return ((Enum<?>)call("RangedLoadedSpace","inspect",new Class<?>[]{LivingEntity.class,AABB.class},owner,bounds)).name();
     }
+    static int workUse(LivingEntity owner){return (Integer)call("RangedWorldWorkBudget","observedOwnerUse",new Class<?>[]{LivingEntity.class},owner);}
 }

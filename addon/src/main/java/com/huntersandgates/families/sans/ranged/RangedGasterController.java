@@ -96,7 +96,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         var retained=plan.retainedCapacity(getUUID()).orElse(null);if(retained==null)return Optional.empty();
         var runtime=plan.runtime();var before=runtime.capacity().occupied();
         var development=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
-        var observed=RangedCombatObservation.capture(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox())).orElse(null);
+        var observed=RangedCombatObservation.capture(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,retained.blasters())).orElse(null);
         if(observed==null)return Optional.empty();int emergency=net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW);
         var next=RangedGasterPlanning.prepareRetained(owner,choices,observed,runtime.capacity(),retained,development,
                 development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),emergency,128).plan().orElse(null);
@@ -130,7 +130,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         var owner=plan.owner();var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);if(choices==null)return false;
         var upkeep=maintenance(choices);var retained=plan.retainedCapacity(getUUID()).orElse(null);if(upkeep==null||retained==null)return false;
         var d=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
-        var runtime=plan.runtime();var observed=RangedCombatObservation.capture(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox())).orElse(null);
+        var runtime=plan.runtime();var observed=RangedCombatObservation.capture(owner,128,runtime.focus().orElse(null),target->owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,retained.blasters())).orElse(null);
         if(observed==null)return false;
         var placement=recalling?null:switch(choices.gaster().persistence()){
             case FOLLOW->null;case STATION->new RangedBlasterGeometryPlan.Placement(stationed,false);case PURSUE->new RangedBlasterGeometryPlan.Placement(null,true);

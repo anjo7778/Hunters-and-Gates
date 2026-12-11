@@ -175,7 +175,7 @@ public final class RangedNativeAdmission {
             }
             if(route.destination()==RangedLegacyRoutes.Destination.SOUL_GRAVITY){
                 var focus=runtime.focus().orElse(null);
-                var observed=RangedCombatObservation.capture(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElse(null);
+                var observed=RangedCombatObservation.capture(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox()),RangedGravityPlanning.targetLimit(development)).orElse(null);
                 if(observed==null||focus!=null&&observed.targets().stream().noneMatch(RangedCombatObservation.Target::focused))return deny(Denial.OBSERVATION,"No current legal gravity target observation.");
                 var result=RangedGravityPlanning.prepare(owner,choices,observed,runtime,development,emergency);
                 if(result.prepared().isEmpty())return deny(Denial.PLAN,"Soul gravity cannot honor the request: "+result.denial());
@@ -183,8 +183,11 @@ public final class RangedNativeAdmission {
                 return prepared.beforePayment()?new Result(Denial.NONE,Optional.of(prepared),""):deny(Denial.PLAN,"The gravity plan changed; request again.");
             }
             if(route.destination()==RangedLegacyRoutes.Destination.BONE_DOMINION){
+                runtime.capacity().tick(owner.server.getTickCount());
+                int free=development.bonePoints-runtime.capacity().occupied().bones();
+                if(free<1)return deny(Denial.PLAN,"Bone Dominion cannot honor the request: CAPACITY");
                 var focus=runtime.focus().orElse(null);
-                var observed=RangedCombatObservation.capture(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElse(null);
+                var observed=RangedCombatObservation.capture(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,free)).orElse(null);
                 if(observed==null||focus!=null&&observed.targets().stream().noneMatch(RangedCombatObservation.Target::focused))return deny(Denial.OBSERVATION,"No current legal bone target observation.");
                 var result=RangedBonePlanning.prepare(owner,choices,observed,runtime,development,runtime.manaDemands(),emergency,runtime.recentBones());
                 if(result.prepared().isEmpty())return deny(Denial.PLAN,"Bone Dominion cannot honor the request: "+result.denial());
@@ -192,9 +195,12 @@ public final class RangedNativeAdmission {
                 return prepared.beforePayment()?new Result(Denial.NONE,Optional.of(prepared),""):deny(Denial.PLAN,"The bone plan changed; request again.");
             }
             double reach=128; // Independent loaded Gaster reach; travel range never sets attack range.
+            runtime.capacity().tick(owner.server.getTickCount());
+            int free=development.blasterPoints-runtime.capacity().occupied().blasters();
+            if(free<1)return deny(Denial.PLAN,"Gaster cannot honor the current request: CAPACITY");
             var focus=runtime.focus().orElse(null);
             var observed=RangedCombatObservation.capture(owner,reach,focus,target->target.level()==owner.level()
-                    &&owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox())).orElse(null);
+                    &&owner.serverLevel().getWorldBorder().isWithinBounds(target.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,free)).orElse(null);
             if(observed==null)return deny(Denial.OBSERVATION,"No complete legal target observation is available.");
             if(focus!=null&&observed.targets().stream().noneMatch(RangedCombatObservation.Target::focused))
                 return deny(Denial.OBSERVATION,"The focused target is outside the current legal visible observation.");

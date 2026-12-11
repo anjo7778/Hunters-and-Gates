@@ -34,15 +34,25 @@ class Alpha2PolicyTest {
         }
     }
 
-    @Test void developmentProfileRetainsOnlyTheNativeShadowAdmissionRoute() {
+    @Test void alpha2AddsOnlyJudgmentScopeAndAlpha1RetainsItsOriginalShadowRestriction() {
         for (String profile : SCOPED) {
             assertTrue(Alpha1Policy.permitsNewAdvancement(profile, "shadow"), profile);
-            for (String id : OTHER_JOBS) assertFalse(Alpha1Policy.permitsNewAdvancement(profile, id), profile + ":" + id);
+            assertEquals(Alpha1Policy.MONARCHS.equals(profile),Alpha1Policy.permitsNewAdvancement(profile,"judgment"));
+            for (String id : OTHER_JOBS) if(!id.equals("judgment"))
+                assertFalse(Alpha1Policy.permitsNewAdvancement(profile, id), profile + ":" + id);
             for (String id : new String[]{"sans", "authority", "god", "sololeveling:ashborn", "unknown", "", "Shadow", "shadow ", null})
                 assertFalse(Alpha1Policy.permitsNewAdvancement(profile, id), profile + ":" + id);
         }
         for (String invalid : new String[]{"unknown", " alpha2-age-of-monarchs-v1", null})
             assertFalse(Alpha1Policy.permitsNewAdvancement(invalid, "shadow"));
+    }
+
+    @Test void judgmentScopeCannotStandInForAnotherIdentityOrALaterEarnedAward() {
+        assertTrue(Alpha1Policy.permitsNewAdvancement(Alpha1Policy.MONARCHS,"judgment"));
+        for(String id:new String[]{"Judgment"," judgment","judgment ","judgment\n","huntersgates:soul_warden",
+                "sans","last_judgment","partial_authority","complete_authority","transcendence","god","divine"})
+            assertFalse(Alpha1Policy.permitsNewAdvancement(Alpha1Policy.MONARCHS,id),id);
+        assertFalse(Alpha1Policy.permitsNewNpcAdvancement(Alpha1Policy.MONARCHS,"judgment"));
     }
 
     @Test void noNewNpcJobIsOpenedByTheDevelopmentProfile() {

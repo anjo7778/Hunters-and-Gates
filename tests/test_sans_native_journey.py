@@ -65,6 +65,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
     def test_adopted_menu_cannot_use_retired_legacy_controls(self):self.rows['reopened']['manual_settings_native_menu_uses_current_session']=False;self.rejected()
     def test_new_body_custody_cannot_replace_fresh_controls_nonce(self):self.rows['reopened']['replacement_controls_fresh_nonce_before_settings']=False;self.rejected()
     def test_advanced_stationary_bone_fixture_must_naturally_settle(self):self.advanced();self.rows['reopened']['bone_naturally_stationary_ticks_before_cast']=0;self.rejected()
+    def test_beginner_stationary_bone_fixture_must_naturally_settle(self):self.rows['adopted']['bone_naturally_stationary_ticks_before_cast']=0;self.rejected()
     def test_low_mp_source_must_retire_without_payment_or_free_work(self):self.rows['reopened']['gaster_persistent_low_mp_retired_without_payment']=False;self.rejected()
     def test_nominal_low_mp_flag_cannot_substitute_for_actual_low_native_bank(self):self.rows['reopened']['gaster_persistent_low_mp_bank']=160;self.rejected()
     def test_other_workloads_must_protect_actual_source_upkeep(self):self.rows['adopted']['gaster_persistent_shared_upkeep_forecast_only']=False;self.rejected()
@@ -258,6 +259,8 @@ class SansPostJobLearningEvidenceTests(unittest.TestCase):
     def test_cannot_erase_existing_class_skill(self):self.rows['adopted']['learning_after']=self.rows['adopted']['learning_after'].replace('Existing Fighter Technique,','');self.rejected()
     def test_cannot_learn_retired_alias(self):self.rows['adopted']['learning_after']+='Hunter Colossus,';self.rejected()
     def test_seed_cannot_pregrant_missing_root(self):self.rows['seed']['learning_after']+='Hunter Soul Grip,';self.rejected()
+    def test_seed_must_record_the_settled_original_learning_cadence(self):self.rows['seed']['seed_original_learning_native_ticks']=1;self.rejected()
+    def test_seed_cannot_report_the_prelogin_list_as_migration_input(self):self.rows['seed']['learning_before']=self.rows['seed']['learning_after']='.Hunter Sans Authority,';self.rejected()
     def test_reopen_must_retain_actual_new_learning(self):self.rows['reopened']['learning_before']=self.rows['seed']['learning_after'];self.rejected()
     def test_native_job_claim_must_remain_authorized(self):self.rows['reopened']['native_job_custody']=False;self.rejected()
     def test_learning_is_not_first_job_acquisition(self):self.rows['adopted']['learning_native_job_retained']=False;self.rejected()
@@ -284,7 +287,9 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_setup='controlled_native_class_level_resources_only',native_job_prejob_class='sololeveling:combat_mage',
                        native_job_prejob_has_no_sans_custody=True,native_job_original_enemy_ids=[enemies['GASTER'][0]],
                        native_job_original_class_paid_outcomes=[{'event':str(__import__('uuid').UUID(int=500)),'target':enemies['GASTER'][0],'ability':'ice_1','actual':10,'native_tick':100}],
-                       native_job_trial_loan_original_class='sololeveling:combat_mage',native_job_completed_native_proof=True,native_job_temporary_loan_revoked=True)
+                       native_job_trial_loan_original_class='sololeveling:combat_mage',native_job_completed_native_proof=True,native_job_temporary_loan_revoked=True,
+                       native_job_seed_recovery_owner='original_native_mana_regen',native_job_seed_artificial_recovery_suppression=False,
+                       native_job_seed_mana_refresh_remaining=0,native_job_input_controller='loaded_local_walk_retained_native_doorway_visible_cast')
             if stage=='adopted':row.pop('initial_ready_tick');row.pop('archive_sha256')
         self.base.save()
     def rejected(self):
@@ -314,6 +319,9 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_original_class_must_survive_temporary_trial_loan(self):self.rows['reopened']['native_job_trial_loan_original_class']='sololeveling:fighter';self.rejected()
     def test_returned_native_claim_requires_released_loan(self):self.rows['reopened']['native_job_temporary_loan_revoked']=False;self.rejected()
     def test_paid_source_counts_require_native_outcomes(self):self.rows['adopted']['native_job_original_class_paid_outcomes']=[];self.rejected()
+    def test_native_job_cannot_disable_original_recovery_for_the_entire_challenge(self):self.rows['seed']['native_job_seed_mana_refresh_remaining']=12000;self.rejected()
+    def test_native_job_cannot_replace_recovery_with_a_fixture_resource_owner(self):self.rows['seed']['native_job_seed_recovery_owner']='fixture_refill';self.rejected()
+    def test_native_job_cannot_hide_created_recovery_suppression(self):self.rows['seed']['native_job_seed_artificial_recovery_suppression']=True;self.rejected()
 
 class SansNativeMeleeEvidenceTests(unittest.TestCase):
     """Synthetic rejection controls only; native attacks are required on CI."""

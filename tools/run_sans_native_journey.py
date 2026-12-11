@@ -186,7 +186,8 @@ def verify_post_job_learning_results(output,host):
                 'Retained original native learning player or log changed')
         before=names(row['learning_before']);after=names(row['learning_after'])
         if stage=='seed':
-            require(row.get('learning_seed_uses_original_owner_only') is True and before==after and core<=after and not (baseline-core)&after,
+            require(row.get('learning_seed_uses_original_owner_only') is True and row.get('seed_original_periodic_learning_settled') is True
+                    and row['seed_original_learning_native_ticks']>=40 and before==after and core<=after and not (baseline-core)&after,
                     'Legacy seed uses the original learning owner and must not pregrant missing consolidated roots')
         else:
             require(row['initial_ready_tick']>0 and 0<=row['learning_elapsed_native_ticks']<100 and before==previous and before<=after and baseline<=after and after-before<=baseline,
@@ -216,8 +217,14 @@ def verify_native_job_results(output,host):
         require(digest(output/'player-files'/stage/(row['owner']+'.dat'))==process['native_player_sha256'] and digest(output/(stage+'-console.log'))==process['log_sha256'],'Original native job player/log bytes changed')
         if stage=='seed':
             require(row.get('native_job_seed_original_level_owner') is True and row['native_job_seed_original_point_investment']==113 and row['native_job_seed_real_stat_budget']=={'level':40,'strength':40,'agility':40,'perception':40,'vitality':93,'intelligence':100,'durability':40,'unspent_points':7},'Controlled level40 fixture must use original native automatic growth and debit its real available stat points')
+            require(row.get('native_job_seed_recovery_owner')=='original_native_mana_regen'
+                    and row.get('native_job_seed_artificial_recovery_suppression') is False
+                    and row.get('native_job_seed_mana_refresh_remaining')==0,
+                    'The native survival quest must retain original recovery, without a fixture-created mana_refresh clock or artificial recovery owner')
             continue
         require(row.get('native_job_weaponless') is True and 0<len(row['native_job_observations'])<=256,'Actual empty native hand and bounded native quest observation required')
+        require(row.get('native_job_input_controller')=='loaded_local_walk_retained_native_doorway_visible_cast',
+                'Original native movement/mining and current visible casting inputs must remain distinct from encounter or progression grants')
         if stage=='adopted':
             require(all(row.get(k) is True for k in ('native_job_original_entry','native_job_original_quest_defeated','native_job_original_return_portal','native_job_no_premature_claim')),'Actual original quest entry/boss/advancement/return must precede replacement admission')
             require(row['native_job_original_quest_points']>=row['native_job_original_required_points']>0 and row['native_job_actual_paid_hits']>0 and row['native_job_actual_paid_damage']>0,'Original native quest must earn real required points and attributable paid damage')
@@ -323,8 +330,8 @@ def verify_results(output,host):
             if stage=='reopened':require(row.get('gaster_persistent_low_mp_retired_without_payment') is True
                     and row['gaster_persistent_low_mp_fixture_native_debit']>0 and 0<=row['gaster_persistent_low_mp_bank']<row['gaster_persistent_low_mp_protected_reserve'],
                     'Actual insufficient native bank must retire continued Gaster without another debit, refund, free work or held shared capacity')
-            if host.get('development')=='advanced':require(row['bone_naturally_stationary_ticks_before_cast']>=8 and 0<row['bone_natural_settling_ticks']<60
-                    and row.get('bone_natural_setup_no_motion_or_payment') is True,'Original Advanced body must naturally settle before the stationary Bone proof, without forced movement or free funding')
+            require(row['bone_naturally_stationary_ticks_before_cast']>=8 and 0<row['bone_natural_settling_ticks']<60
+                    and row.get('bone_natural_setup_no_motion_or_payment') is True,'Original native body must naturally settle before the stationary Bone proof, without forced movement or free funding')
             require(row.get('bone_preparation_only') is True and row['bone_preparation_native_price']>0 and 0<row['bone_preparation_points']<=384,
                     'Actual native bone preparation must remain bounded and priced; this is not proof of a bone attack')
             require(row['bone_paid_native_mana']>0 and row['bone_paid_native_debit']==row['bone_paid_native_mana']

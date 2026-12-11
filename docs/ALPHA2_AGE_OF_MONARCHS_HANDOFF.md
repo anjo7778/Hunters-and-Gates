@@ -36,7 +36,7 @@ candidate identity.
 | Save ownership | The original `huntersgates_release_profile` saved-data owner stores the exact Alpha 2 identifier under schema 1. No parallel world owner is introduced. |
 | World admission | New worlds only; exact same-profile reopen is allowed. Alpha 1, legacy and unknown profiles cannot adopt an Alpha 2 save. Alpha 2 cannot adopt Alpha 1 or existing unmarked worlds. |
 | Raw configuration | Missing selection retains the legacy default. Present unknown identifiers and wrong types are explicitly refused, never silently corrected to legacy. |
-| New advancement | The existing native Shadow route remains available. Other new Monarch routes and new NPC ascension remain closed while their Alpha 2 integration is unfinished. |
+| New advancement | Candidate release scope admits the existing native Shadow route and earned native Judgment. The latter requires actual native quest eligibility, returned six-chamber ranged proof and the original one-use claim; campaign acceptance remains pending. The other seven new Monarch routes and new NPC ascension remain closed. |
 | Earned state | Existing identity reconciliation, native claims, class portfolios and earned state keep their existing owners. Retired family-acquisition entry points remain retired. |
 | Dependencies | The same 24 pinned Alpha 1 dependencies and settings, with an explicit Alpha 2 release config. The build contributes its actual inspected addon bytes as the 25th archive. |
 | Evidence | Candidates remain `prepared-not-accepted`, new-world-only, with publication and activation disabled. A build or server launch does not qualify advanced gameplay. |

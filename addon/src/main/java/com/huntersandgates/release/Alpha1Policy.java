@@ -38,10 +38,14 @@ public final class Alpha1Policy {
         };
     }
     public static boolean permitsNewAdvancement(String profile, String rosterId) {
-        // The Alpha 2 foundation retains only the existing native Shadow route.
-        // A named development profile does not qualify the other campaigns.
-        // Existing earned identities never pass through this new-acquisition policy.
-        return LEGACY.equals(profile) || scopedAcquisitions(profile) && "shadow".equals(rosterId);
+        // This is only release scope, never native Job/claim or later-trial
+        // evidence. Alpha 2's Judgment route retains its original completed
+        // six-chamber/return and one-use native selection guards. Its other
+        // seven Monarch routes remain closed pending their own integration.
+        // Existing earned identities never pass through new-acquisition scope.
+        return LEGACY.equals(profile)
+                || AWAKENING.equals(profile) && "shadow".equals(rosterId)
+                || MONARCHS.equals(profile) && ("shadow".equals(rosterId) || "judgment".equals(rosterId));
     }
     public static boolean permitsNewNpcAdvancement(String profile, String rosterId) {
         // New NPC ascension remains closed until its Alpha 2 integration qualifies.

@@ -8,12 +8,19 @@ based on `release/alpha2-age-of-monarchs` at
 Alpha 1 Hunter experience work at
 `b02eee44e120cb34f8cc6eaa67a7c27297578364`: registered-Gate guidance,
 assignment information, equipment/economy and the existing native class owners.
-The candidate identity remains `0.8.0-alpha.1`. The first integration was uploaded
-as [draft PR #342](https://github.com/anjo7778/Hunters-and-Gates/pull/342), source
+The candidate identity remains `0.8.0-alpha.1`. Work is uploaded as
+[draft PR #342](https://github.com/anjo7778/Hunters-and-Gates/pull/342). Its first source was
 `ddfd49ebe9d5524b31faeb41012c1aedb29861b2`, tree
 `5d5a846a35c91c4384dc8dc1afcc2c3630c3f970`. That tree is identical to local
 `517cbb8b631fe545870f17d2562d99ce442e6851`; original local receipts retain their
 actual commit. The connected GitHub upload changed commit metadata, not content.
+
+The second uploaded source is `0c96e7f54368ba2ded35b2f0187112fac14b9b30`, tree
+`40ed9883ca729b268a426dfc5a3b89a9dd0ac0da`, identical to locally tested
+`4eaa8bf60e391e6c756f1dd49a3fdf6161bf426b`. Original evidence retains that local
+identity. Follow-up fixture corrections are separately checkpointed and require
+their own strict native results; a later commit does not inherit a passed result
+merely because it contains the earlier source.
 
 ## Authoritative design and selected source
 
@@ -41,14 +48,14 @@ including requirements that are not implemented yet.
 
 | Area | Current implementation | Acceptance still required |
 | --- | --- | --- |
-| Alpha 2 world identity | Exact new-world-only profile, same-profile reopen, cross-profile refusal and original saved-data ownership. Fresh authenticated Alpha 2 worlds initialize shared/ranged version 1. Missing metadata in existing worlds cannot silently adopt the redesign. | Installed fresh/reopen/refusal evidence on this assembled source, including actual policy-file versions and unchanged refusal bytes. |
-| Advanced numerical progression | Bounded native level batching, exact raw stat ownership, projected native outputs and checked mana payments. Legacy behavior remains gated separately. | Original 31 native cases and campaign-level resource/balance comparisons. Numerical stress tests alone do not qualify endgame gameplay. |
-| Ranged core | Paid Gaster and Bone controllers, four gravity actions, Shortcut/evasion, shared capacity/work/resource planning, preferences and input transport. Historical roots and current class admission are retained. | All original 40 native component cases, paid save/adopt/reopen journeys, actual melee regression, rendered controls and ordinary play. |
+| Alpha 2 world identity | Exact new-world-only profile, same-profile reopen, cross-profile refusal and original saved-data ownership. Installed production evidence at `0c96e7f5` proves fresh schema 2/shared 1/ranged 1, unchanged policy bytes after restart, and refusal under Alpha 1/legacy/unknown profiles. Missing metadata in existing worlds cannot silently adopt the redesign. | Ordinary campaign and client acceptance; the installed foundation does not prove advanced gameplay. |
+| Advanced numerical progression | Bounded native level batching, exact raw stat ownership, projected native outputs and checked mana payments. Legacy behavior remains gated separately. All 31 native progression cases pass in the controlled component run. | Campaign-level resource/balance comparisons. Numerical stress tests alone do not qualify endgame gameplay. |
+| Ranged core | Paid Gaster and Bone controllers, four gravity actions, Shortcut/evasion, shared capacity/work/resource planning, preferences and input transport. All 46 declared native components pass; advanced combat, gravity and lifecycle journeys also pass on the second uploaded source. Historical roots and current class admission are retained. | Corrected beginner/learning journeys, actual melee regression, rendered controls and ordinary play. |
 | Job Change | Private, body/arena/journal-scoped five-root loan adapts the ranged trial to current native classes. Original skill/slot custody is retained; original selection and one-use claim remain authoritative. | Prove the original Igris prerequisites, all six actual chambers, legitimate final claim and return/restart custody. The strict native-job journey is restored to CI; implementation is not a passed journey. |
-| Authority Fragments | Native exceptional-boss discovery is Alpha 2-only; original finder, physical item, player/NPC Commerce custody, save/readback, replay recovery and privacy-aware public disclosure are integrated. | Eight native custody/profile cases, natural discovery and an earned trial owner. The controlled custody cases explicitly use synthetic starting provenance. |
+| Authority Fragments | Native exceptional-boss discovery is Alpha 2-only; original finder, physical item, player/NPC Commerce custody, save/readback, replay recovery and privacy-aware public disclosure are integrated. All eight controlled custody/profile cases pass. | Natural discovery and an earned trial owner. The controlled custody cases explicitly use synthetic starting provenance. |
 | Authority/God progression | Strict bounded ledger exists; unavailable stages remain refused. | Authored Last Judge, legitimate Complete Authority achievements, Beyond the Sovereign and divine qualification/opponent; no metadata-only advancement. |
 | Manifestation/domain/ultimates | Initial post-native-Job Low Manifestation has one paid source, workload-based upkeep, reserve-aware shutdown and a provisional non-stacking 15% paid ranged-damage bonus. No regeneration is added. | Native positive/cleanup evidence for Low; Medium/Full, anchored Judgment Hall domain, Gate of Judgment and Karma-consuming Final Verdict, plus rendered evidence. |
-| Nine Monarchs | The existing nine identities, core kits, claims and mastery owners are retained. | New campaign admission, combined Authority/endgame integration and equal-development comparisons across all nine. New Alpha 2 acquisition remains Shadow-only until the additional routes qualify. |
+| Nine Monarchs | The existing nine identities, core kits, claims and mastery owners are retained. Candidate release scope adds earned native Judgment alongside Shadow, with adopted new acquisition requiring its returned ranged-trial certificate. | Strict Judgment campaign acceptance, combined Authority/endgame integration and equal-development comparisons across all nine. The other seven new routes and new NPC ascension remain closed. |
 
 ## Evidence boundaries
 
@@ -102,9 +109,80 @@ recovery issues above and a real legacy Last Breath regression: qualification
 incorrectly required `isAlive` inside the actual lethal event. The continuation
 adds a terminal-event-only qualification path that retains policy, native class,
 mastery, suppression, retirement and session checks, then the existing exact
-payment/cooldown guard. Its original native regression remains required. Wind
-NPC movement and monster cue learning also failed in at least one mixed run;
-they remain unresolved observations pending focused and full-source replay.
+payment/cooldown guard. Its original native regression and the original monster
+cue-learning case pass in focused runs at `4eaa`. The wind NPC case fails both
+`4eaa` and the unchanged Alpha 1 `b02eee44` baseline with the same native cast
+window assertion; this focused failure is preexisting. Full-source and rendered
+acceptance remain separate from those focused results.
+
+### Second uploaded source results
+
+The [Sans run at `0c96e7f5`](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48824503262)
+passes all 46 native components, JVM controls, and the advanced combat, gravity
+and lifecycle journeys. The ordinary beginner combat, post-Job learning, melee
+and actual native Job journeys fail. Original failed artifacts are retained;
+passing matrix cells do not make this workflow successful overall.
+
+The [Alpha 2 foundation run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/48824503272)
+passes the current 39 progression/Authority native cases and the candidate
+build/archive inspection. Its installed-world observer also passes fresh
+initialization, restart and cross-profile refusal. The actual production JAR is
+22,390,890 bytes, SHA-256
+`967d7df3a1b756d4c7f4537b9065970fe94645fbb5218c588a84a3263b44aa43`.
+The original artifact is `16544159977`, ZIP SHA-256
+`fda1fdceb647023985d4d7dd5bdb524fd372e1a8a67b6e8bf236dd647f3dfc07`.
+Both actual saved world-policy files report schema 2/shared 1/ranged 1/revision 0,
+with identical 991-byte SHA-256
+`734e9b3757ba4e8942d43b1cf997cfb8f9e68361b2d5534d76052a2ac56a612a`.
+Those same policy bytes and the release marker remain unchanged in all three
+refusal controls. This establishes the production save/profile boundary, not
+earned combat or Windows/client acceptance.
+
+Concrete follow-up corrections preserve existing combat and custody requirements:
+
+- The actual melee fixture initially placed the player behind the Husk's 135°
+  native field of view. Default head direction could therefore keep attack/chase
+  goals inactive until random-look exposed the player. Checkpoint `fe63e14e`
+  initializes the new body's facing once and records native visibility, with no
+  later AI/heading override or relaxed attack/no-hit deadline. The first corrected
+  run failed while serializing the original idle animation's non-finite elapsed
+  diagnostic. After preserving that value as the explicit string `NaN`, the
+  complete three-process melee journey passes at `bcf48ec7`: both adopted and
+  reopened phases spend 40 MP, move 2.5 blocks and lose no HP to the actual
+  `epicfight:zombie/attack1`; disabled defense then takes 2.5 HP damage without a
+  debit. The same original opponent's later paid damage updates existing mastery.
+  This qualifies that actual attack and lifecycle, not every animation or render.
+- The beginner collision fixture used `NoAI`/`NoGravity`: it retained actual
+  knockback velocity while its body stayed stationary. Automatic blue-bone
+  selection therefore could not produce damage under the correct actual-motion
+  condition. Checkpoint `aacffa31` uses the existing normal-physics fixture and
+  the same bounded natural settling check already required for Advanced. The
+  strict beginner journey now passes all three native processes at `aacffa31`,
+  including paid Bone damage, source cleanup, save/reopen and real death/recovery.
+- The learning report captured its list before normal native class learning,
+  although the seed saved the later settled list. `aacffa31` records that actual
+  settled migration input, preserves the pre-periodic list separately, and keeps
+  exact unrelated-skill/reopen and no-pregranted-root checks. Its 152 Python
+  evidence rejection controls pass, followed by the full three-process native
+  learning journey at `bcf48ec7`. Attempting
+  that second journey in the same checkout was correctly refused by the original
+  prepared-source preservation guard; the successful replay uses a separate
+  checkout and preserves that original failed preparation.
+- The first-Job `4eaa` actor remained alive but failed the original 5,000-tick
+  quest challenge with zero earned points. Its fixture-created `mana_refresh`
+  cooldown suppressed native recovery; casts were requested at occluded targets;
+  and independently retargeted mining left mismatched doorway cells. The
+  correction retains original regeneration, uses bounded loaded-cell walking and
+  one original two-high doorway mined through ordinary inputs, and requests Mage
+  casts only with clear current rays. Its 155 Python evidence controls pass;
+  actual native replay remains required. There are no grants of mana, health,
+  quest points, enemy defeat or trial completion.
+- The release allowlist alone did not enforce the new Judgment route:
+  `JudgmentTrialStore` still accepted a legacy certificate in adopted worlds.
+  New adopted acquisition now requires the actual returned ranged journal;
+  unadopted legacy acquisition and already-owned native-holder compatibility stay
+  separate. This production boundary needs its native rejection and earned-route
+  evidence, not only an allowlist unit test.
 
 The shared/Authority native inventory is separate from the full powers suite.
 Its ordinary legacy/unadopted fixture configuration permits the original

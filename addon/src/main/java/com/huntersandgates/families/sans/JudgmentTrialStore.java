@@ -75,9 +75,14 @@ public final class JudgmentTrialStore {
     }
     /** A certificate alone is never an award. Revalidate native eligibility at selection/claim. */
     public static boolean canRequestNativeJob(ServerPlayer player){
-        if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(player)
-                &&com.huntersandgates.families.sans.ranged.RangedJobTrial.pendingReturn(player))return false;
-        return jobReady(player)&&(read(player).filter(s->s.certified(JudgmentTrialProgress.Trial.JOB_CHANGE)).isPresent()
-                ||com.huntersandgates.families.sans.ranged.RangedJobTrial.certified(player));
+        if(!jobReady(player)||!com.huntersandgates.policy.PowerPolicyServer.healthy(player.server))return false;
+        // Unreadable or future-version policy is never an unadopted legacy
+        // world. Only the checked original owner chooses its certificate path.
+        return switch(com.huntersandgates.policy.PowerPolicyServer.sansRangedVersion(player.server)){
+            case 0->read(player).filter(s->s.certified(JudgmentTrialProgress.Trial.JOB_CHANGE)).isPresent();
+            case 1->!com.huntersandgates.families.sans.ranged.RangedJobTrial.pendingReturn(player)
+                    &&com.huntersandgates.families.sans.ranged.RangedJobTrial.certified(player);
+            default->false;
+        };
     }
 }

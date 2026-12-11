@@ -64,6 +64,8 @@ jobs:
             addon/build/sans-ranged-evidence/
             addon/build/sans-ranged-journey*/
             addon/build/sans-ranged-prepared/
+            addon/build/moddev/workshopRestartRunProgramArgs.txt
+            addon/build/moddev/workshopRestartRunVmArgs.txt
             addon/build/resources/main/
             addon/build/resources/gameTest*/
             addon/build/classes/java/main/
@@ -107,6 +109,7 @@ jobs:
           name: sans-ranged-rendered-${{ github.sha }}
           path: |
             addon/build/sans-ranged-client-ci/
+            addon/build/sans-ranged-client-preflight.json
             addon/build/classes/java/clientTest/
             addon/build/resources/clientTest/
           if-no-files-found: warn

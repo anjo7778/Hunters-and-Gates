@@ -62,11 +62,18 @@ def verify(directory,source,marker):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);args=parser.parse_args()
     require(os.environ.get('CI')=='true' and os.name=='posix','Dedicated Linux CI only; never launch on the user desktop')
-    native.exact_source(args.source);build=ROOT/'addon/build';native.reserve(build)
-    available=next(int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
-    require(available>=5*1024**3,'Five GiB available memory required before the isolated Gradle/client launch')
-    for tool in ('Xvfb','xvfb-run','xdotool'):require(shutil.which(tool),'Required real-client input/display tool missing: '+tool)
-    directory=build/'sans-ranged-client-ci';marker=prepare.prepare(args.source,directory);native.reserve(build)
+    native.exact_source(args.source);build=ROOT/'addon/build'
+    preflight=build/'sans-ranged-client-preflight.json';require(not preflight.exists(),'Preserve the earlier client preflight')
+    native.write(preflight,{'source':args.source,'status':'running','scope':'Prelaunch input verification only; no actual client proof.'})
+    try:
+        native.reserve(build)
+        available=next(int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))
+        require(available>=5*1024**3,'Five GiB available memory required before the isolated Gradle/client launch')
+        for tool in ('Xvfb','xvfb-run','xdotool'):require(shutil.which(tool),'Required real-client input/display tool missing: '+tool)
+        directory=build/'sans-ranged-client-ci';marker=prepare.prepare(args.source,directory);native.reserve(build)
+    except BaseException as failure:
+        native.write(preflight,{'source':args.source,'status':'failed','failure':str(failure),'scope':'Stopped before client launch; not rendered acceptance.'});raise
+    native.write(preflight,{'source':args.source,'status':'input_verified_only','input':marker})
     # Preserve every original native input byte across the actual writable copy.
     original=build/'sans-ranged-journey/native-world';before=native.tree_hashes(original)
     receipt={'source':args.source,'status':'running','input':marker,'original_native_world_files':len(before)}

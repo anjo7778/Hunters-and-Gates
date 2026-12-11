@@ -313,6 +313,14 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_utilities_completed_native_job=True,native_job_utilities_original_periodic_owner=True,
                        native_job_seed_recovery_owner='original_native_mana_regen',native_job_seed_artificial_recovery_suppression=False,
                        native_job_seed_mana_refresh_remaining=0,native_job_input_controller='loaded_local_walk_retained_native_doorway_visible_cast',
+                       native_job_walk_start_controller='actual_supported_pose_to_clear_first_center',
+                       native_job_walk_start_plans=[{'native_tick':85,'origin':{'x':4124.548504059881,'y':98,'z':4108.0083321820075},
+                           'start_block':'4124, 98, 4108','current_center_weight':201,'maximum_start_candidates':5,
+                           'maximum_inspected_cells':625,'maximum_axis_distance':12,'maximum_connector_samples':9,
+                           'inspected_cells':20,'route_cells':5,'original_target':enemies['GASTER'][0],
+                           'original_target_current':True,'original_target_is_return_portal':False,'original_selection_pending':False,
+                           'accepted_start_centers':[{'x':4124.5,'y':98,'z':4107.5}],'normal_mining_fallback':False,
+                           'first_waypoint':{'x':4124.5,'y':98,'z':4107.5},'first_connector_verified':True,'goal':'4124, 98, 4109'}],
                        native_job_mining_preemption='current_original_visible_hostile_before_continuation',
                        native_job_original_mining_interruptions=[{'native_tick':86,'elapsed_native_ticks':100,'input':'ABORT_DESTROY_BLOCK',
                            'target':enemies['GASTER'][0],'target_native_visible':True,'original_body_current':True,'target_distance_squared':1.05,
@@ -569,6 +577,27 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         self.rows['adopted']['native_job_original_class_cast_inputs'][0]['domain_budget'].update(nativeCooldown=1,ready=False,reserve=0)
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
     def test_continuous_tangent_cannot_enlarge_original_geometry_search(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['maximum_directions']=32;self.rejected()
+    def walk_start(self):return self.rows['adopted']['native_job_walk_start_plans'][0]
+    def test_start_path_cannot_force_the_blocked_current_cell_center(self):
+        plan=self.walk_start();plan['accepted_start_centers']=[{'x':4124.5,'y':98,'z':4108.5}];plan['first_waypoint']=plan['accepted_start_centers'][0];self.rejected()
+    def test_start_path_requires_the_full_native_connector(self):self.walk_start()['first_connector_verified']=False;self.rejected()
+    def test_start_path_requires_the_actual_current_target(self):self.walk_start()['original_target_current']=False;self.rejected()
+    def test_start_path_cannot_substitute_an_unknown_target(self):self.walk_start()['original_target']=str(__import__('uuid').UUID(int=999));self.rejected()
+    def test_start_path_accepts_the_original_return_portal_after_earned_selection(self):
+        self.walk_start().update(original_target=str(__import__('uuid').UUID(int=999)),original_target_is_return_portal=True,original_selection_pending=True)
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
+    def test_start_path_cannot_invent_a_premature_return_portal(self):
+        self.walk_start().update(original_target=str(__import__('uuid').UUID(int=999)),original_target_is_return_portal=True,original_selection_pending=False);self.rejected()
+    def test_start_path_cannot_invent_a_first_waypoint_outside_its_verified_seeds(self):self.walk_start()['first_waypoint']={'x':4123.5,'y':98,'z':4108.5};self.rejected()
+    def test_start_path_cannot_increase_original_search_budget(self):self.walk_start()['maximum_inspected_cells']=626;self.rejected()
+    def test_start_path_cannot_teleport_to_another_height(self):
+        plan=self.walk_start();plan['accepted_start_centers'][0]['y']+=1;plan['first_waypoint']['y']+=1;self.rejected()
+    def test_start_path_cannot_seed_an_unreachable_distant_center(self):
+        plan=self.walk_start();plan['accepted_start_centers']=[{'x':4126.5,'y':98,'z':4108.5}];plan['first_waypoint']=plan['accepted_start_centers'][0];self.rejected()
+    def test_no_reachable_start_preserves_the_normal_mining_fallback(self):
+        plan=self.walk_start();plan.update(accepted_start_centers=[],route_cells=0,normal_mining_fallback=True,inspected_cells=5)
+        for key in('first_waypoint','first_connector_verified','goal'):plan.pop(key)
+        self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
     def test_continuous_tangent_cannot_enlarge_the_actual_input_step(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['native_step']=1;self.rejected()
     def test_steering_cannot_hide_an_unchecked_hostile_endpoint(self):self.rows['adopted']['native_job_retained_retreat_inputs'][0]['nearest_original_enemy_squared']=3.99;self.rejected()
     def test_continued_tangent_requires_its_actual_prior_direction(self):self.rows['adopted']['native_job_retained_retreat_inputs'][1]['previous_heading']={'x':0,'y':0,'z':0};self.rejected()

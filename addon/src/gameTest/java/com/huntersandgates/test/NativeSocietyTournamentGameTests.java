@@ -23,6 +23,7 @@ import com.huntersandgates.tournament.TournamentState.*;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.nexshey.huntersociety.combat.HunterThreatRules;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -376,6 +377,11 @@ public final class NativeSocietyTournamentGameTests {
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, fixture.aiDamage);
             for (int i = 0; i < 2; i++) {
                 var hunter = fixture.hunter(i);
+                // The shared mechanics fixture freezes gravity. A normal native
+                // bout needs it back: ground navigation rejects airborne path
+                // updates, and a native evade's upward impulse otherwise leaves
+                // the original body floating above its supported arena floor.
+                hunter.setNoGravity(false);
                 hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
                 hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, fixture.level.getGameTime() - 20);
                 hunter.setNoAi(false);
@@ -908,6 +914,8 @@ public final class NativeSocietyTournamentGameTests {
             try {
                 helper.assertTrue(first.isAlive() && second.isAlive(),
                         "Normal native AI keeps both contestants alive while exchanging sanctioned attacks" + diagnostics());
+                helper.assertTrue(!first.isNoGravity()&&!second.isNoGravity()&&!first.noPhysics&&!second.noPhysics,
+                        "The original contestants keep ordinary native gravity and collision throughout the observed bout" + diagnostics());
                 if (observedAiDamage) {
                     // This test never calls hurt, score, resolve or a selected skill.
                     // A positive native Post event proves normal AI produced damage.
@@ -955,6 +963,8 @@ public final class NativeSocietyTournamentGameTests {
                         .append(" anchored=").append(profile.presenceAnchored)
                         .append(" sameLoadedBody=").append(level.getEntity(actor.getUUID()) == actor)
                         .append(" position=").append(actor.position()).append(" health=").append(actor.getHealth())
+                        .append(" noGravity=").append(actor.isNoGravity()).append(" ground=").append(actor.onGround())
+                        .append(" intent=").append(actor.getPersistentData().getString(HunterCombatMovementManager.TAG_INTENT))
                         .append(" license=").append(license == null ? "none" : license.status())
                         .append(" equipment=").append(TournamentSuppression.equipmentIssue(actor, Rank.E));
             }

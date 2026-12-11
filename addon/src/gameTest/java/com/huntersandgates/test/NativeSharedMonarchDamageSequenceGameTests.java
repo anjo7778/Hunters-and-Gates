@@ -38,10 +38,12 @@ public final class NativeSharedMonarchDamageSequenceGameTests {
         return List.of(
                 new TestFunction("alpha2_shared_damage_sequence_different",
                         "huntersgates:alpha2_shared_paid_hit_rejects_reentrant_unpaid_fatal",
-                        "huntersgates:formation_arena",90_000,4,true,h->run(h,false)),
+                        "huntersgates:formation_arena",90_000,4,true,
+                        h->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->run(h,false))),
                 new TestFunction("alpha2_shared_damage_sequence_reused",
                         "huntersgates:alpha2_shared_paid_hit_rejects_reused_source_unpaid_fatal",
-                        "huntersgates:formation_arena",90_000,4,true,h->run(h,true)));
+                        "huntersgates:formation_arena",90_000,4,true,
+                        h->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->run(h,true))));
     }
     private static void run(GameTestHelper h,boolean reuseSource){
         var negative=new Negative(h,reuseSource);
@@ -51,11 +53,11 @@ public final class NativeSharedMonarchDamageSequenceGameTests {
             public void testFailed(GameTestInfo t,GameTestRunner r){negative.close();}
             public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner r){negative.close();}
         });
-        h.onEachTick(()->{
+        h.onEachTick(()->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->{
             if(negative.closed)return;
             try{if(negative.tick()){negative.close();h.succeed();}}
             catch(RuntimeException|Error failure){negative.close();throw failure;}
-        });
+        }));
     }
     private static final class Negative implements AutoCloseable {
         private static final StackWalker STACK=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);

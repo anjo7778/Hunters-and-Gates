@@ -32,7 +32,7 @@ The expedition rank comes from the actual generated native Gate linked to the or
 
 ## Protected donor God scope
 
-After the returned Divine stage, the same actor opens and enters the actual donor GOD Gate. The native dungeon factory must produce the original protected boss. The observer requires the donor protection gamerule, unchanged boss maximum health, no native Shadow identity, no Divine Blade, no open altar exception and a live original boss throughout the observations.
+After the returned Divine stage, the same actor must satisfy native solo admission and enter the actual donor GOD Gate. Earned Divine does not automatically satisfy that gate's ordinary strength requirement; the current declared start is below it and the driver lacks an earned readiness continuation. See the [source-linked God readiness assessment](shared-monarch-god-readiness-development.md). The native dungeon factory must then produce the original protected boss. The observer requires the donor protection gamerule, unchanged boss maximum health, no native Shadow identity, no Divine Blade, no open altar exception and a live original boss throughout the observations.
 
 | Identity | Required independently observed original routes |
 | --- | --- |
@@ -57,6 +57,8 @@ python tools/run_alpha2_shared_monarch.py --source COMMIT_SHA --identity frost
 Replace `COMMIT_SHA` with the full current committed SHA. The runner refuses dirty or changed source, missing or substituted cases, skipped/failed native cases, a nonzero process exit, the wrong configured profile, changed declared starting resources, missing original payments, copied return identifiers, missing or changed native checkpoint files, an unrelated Divine parent or insufficient protected donor route observations. Its four-GiB free-space guard remains active while the native process runs.
 
 Each result directory under `addon/build/alpha2-shared-monarch/IDENTITY/` retains the exact source hashes, command, original console, native XML, actual runtime world, five original player/world return snapshots and protected donor observations. The separate workflow matrix uploads these records even when a component fails. The host rejection tests use synthetic examples only to prove rejection behavior; those examples are never passing native evidence.
+
+On an observed GameTest failure, `journey.failure.original.json` retains only the return checkpoint references and hashes already collected by `verifyReturn`, plus a bounded failure message and progress counters. It performs no new game-state save or return award. This diagnostic has status `failed`; it cannot replace the required passing journey, God observations or XML result. A process killed before a failure callback may leave only the original checkpoints and console. The failure writer has not yet been exercised in a native run.
 
 ## Current verification limits
 

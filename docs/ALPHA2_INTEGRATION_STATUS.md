@@ -26,6 +26,56 @@ merely because it contains the earlier source.
 
 ### Continued implementation and original native observations
 
+The completed local utility replay at
+`aa526bf50822957cb76219101c6f573963300a3f` passes **all five original selected
+cases together**, zero failures/skips, native process exit 0. Eye pays 100 MP,
+observes five windows over 100 native ticks and a real 13.5-damage paid Gaster
+hit; dismissal and free Mana Sense preserve payment/cooldown ownership.
+Break-Free pays both original 200-MP costs while preserving the independently
+replaced 440-MP control. Copied/unfunded input refusal and the actual fresh
+Alpha 2 profile also pass. This is a controlled utility subset, not the full
+32-case inventory or an earned campaign. See the
+[original five-case result](verification/alpha2-utility-aa526bf-original.json).
+
+The eef920d CI full native class regression completed **1,287/1,291 passed**,
+with four failures and zero missing original cases. Twenty of the previous
+22 failures now pass. Three remaining issues have narrow new candidates:
+the 73-root menu roster, preserved research warnings below the active Job
+threshold, and ordinary gravity in the autonomous tournament fixture.
+The Wind family fixture's missing native movement token is being diagnosed;
+its production movement/cast gates are unchanged. These new candidates still
+need their own native replay. The exact 170-case class component and all 22
+configured Monarch selection components pass on eef920d.
+
+Shared Frost CI on eef920d instead crashed on a fixture assertion before XML:
+real native login had restored Creative mode before the negative actor's
+protected selection. Its candidate explicitly restores the declared paying
+Survival actor and preserves original assertions as failed GameTests so a
+failure cannot erase the rest of the native inventory. Production selection,
+claims, starting resources and earned Authority are unchanged.
+
+The startup/packaging correction is uploaded as
+`eef920de6cd64a2dee6a3aa27c4891e1daf0b337`, tree
+`fac82cf96bb543877b91f0d8141241183e24a924`, identical to local
+`d9524f6d71dd5044ab959e1dc98cbd421845658e`. The combined production/client/
+GameTest build and strict inspection of the actual `0.8.0-alpha.1` JAR pass.
+The candidate remains **prepared, not accepted**. The subsequent full Python
+replay at `bc43a1a138cd1716297e16e2e71010153f251c07` passes all **2,051**
+tests in 134.144 seconds; this does not relabel the earlier three-error run.
+
+On eef920d, CI's controlled progression/Authority component passes. Its
+focused rendered class job passes 127 checks and eight frames, including native
+class screens and save/rejoin. The latter ran PR merge source
+`e5915b48a8b88c2c7d10bca3928dab91f97d8f2b`; its tree exactly matches eef920d.
+These narrower results do not certify the pending full regression/campaign.
+
+The third local five-case utility diagnosis at bc43a1a was terminated with
+native Java exit 137 before producing XML or a completed case result. Its
+host fails for missing XML. It is inconclusive about Eye and Break-Free;
+no result from an earlier source substitutes for this missing run. Original
+logs/runtime are retained. A retry uses a smaller explicit local heap after
+removing only clean, recreatable temporary code checkouts.
+
 The continued source was uploaded as `2b41c662073b10b8d32fcc8715e95fa2738c58d4`,
 tree `234190aa06e84a6afefb82794f8e49c59260b774`, identical to local
 `fbab9aef86fde44087871bd4ad9bc1a21cfe664d`. Its combined local build passed
@@ -74,7 +124,7 @@ Intermediate qualification, retained NPC mastery-cap admission, and several
 native fixtures that observed the wrong class, item or preparation state.
 These changes require combined current-source regression results.
 
-The latest completed first Job replay at
+The earlier completed first Job replay at
 `5aca41476f043088dff287cf8260a598c70c78fa` **failed**. The actual seed process
 passed; the adopted Survival actor died before Igris and the six ranged
 chambers. It retained 7,650 MP after 101 native basic inputs, one paid class
@@ -83,7 +133,7 @@ projectile and ten paid domains. Its 106 observed paid useful outcomes caused
 reopened stage ran. Prior seed resources remain an explicit controlled start,
 not earned ordinary-play evidence.
 
-The two separate five-case utility diagnostics each finished **4 passed,
+The two earlier separate five-case utility diagnostics each finished **4 passed,
 1 failed, zero skipped**. At `695998b0`, awakened Eye passed its five real paid
 samples and native Gaster hit, while break-free exposed an incorrectly zeroed
 native mana capacity in its opponent fixture. At `3becb85d`, the corrected
@@ -224,9 +274,10 @@ older exact label suffix and pre-adoption growth record. The correction must
 wait for actual native policy adoption and verify the exact current public
 label, skin and full saved growth; it cannot seed adoption or relax equality.
 
-Beyond the Sovereign and earned Divine now have an unqualified implementation
-candidate. Paid awakened Eye and break-free have a prepared implementation and
-need compilation and native payment/control qualification. Wider nine-Monarch
+Beyond the Sovereign and earned Divine have an unqualified implementation
+candidate. Paid awakened Eye and break-free compile and each has an original
+individual native pass, but their current combined utility inventory still
+requires a completed passing replay. Wider nine-Monarch
 balance and full rendered/ordinary Survival acceptance remain qualification
 work. The current
 presence preference changes only the existing visible mana signal; it neither

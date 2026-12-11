@@ -18,6 +18,7 @@ final class ManagedFamilyFixture implements AutoCloseable {
     private final TestHunters observer;
     private final GameTestHelper helper;
     private String qualifiedMonarch="";
+    private Map<String,Object> movementPreparation=Map.of();
     ManagedFamilyFixture(GameTestHelper helper,PowerFamily family){
         this.helper=helper;
         try{
@@ -95,14 +96,33 @@ final class ManagedFamilyFixture implements AutoCloseable {
             profile.getClass().getField("hunterClass").set(profile,role);profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
             hunter.getEntityData().set(HunterEntity.DATA_HunterClass,role);hunter.setHealth(hunter.getMaxHealth());
             var movement=Class.forName("com.nexshey.huntersociety.combat.HunterCombatMovementManager");
+            var before=movementSnapshot(movement);
             movement.getMethod("begin",HunterEntity.class).invoke(null,hunter);movement.getMethod("tick",HunterEntity.class).invoke(null,hunter);
             // Native tactics can legitimately choose a strafe or evasion even for
             // an aggressive Fighter. Observe a later decision window instead of
             // overwriting its intent or assuming a random seed means CHASE.
-            return "wind_2".equals(ability.id())&&com.huntersandgates.classes.HunterClassAccess.role(hunter)
-                    .filter(r->r==com.huntersandgates.classes.HunterRole.RANGER).isPresent()
-                    ?SocietyPowerAccess.classDashMotion(hunter,ability.id()).isPresent():SocietyPowerAccess.mayAdvance(hunter);
+            boolean ranger="wind_2".equals(ability.id())&&com.huntersandgates.classes.HunterClassAccess.role(hunter)
+                    .filter(r->r==com.huntersandgates.classes.HunterRole.RANGER).isPresent();
+            boolean ready=ranger?SocietyPowerAccess.classDashMotion(hunter,ability.id()).isPresent():SocietyPowerAccess.mayAdvance(hunter);
+            movementPreparation=Map.of("ability",ability.id(),"ranger_slipstream",ranger,"ready",ready,
+                    "before_original_begin",before,"after_original_tick",movementSnapshot(movement));
+            return ready;
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot prepare the native movement fixture",e);}
+    }
+    /** Bounded read-only evidence for the exact original movement owner. A
+     * failed family window previously omitted every intent/destination gate. */
+    private Map<String,Object> movementSnapshot(Class<?> movement)throws ReflectiveOperationException{
+        var result=new java.util.LinkedHashMap<String,Object>();var tag=hunter.getPersistentData();
+        result.put("world_tick",hunter.level().getGameTime());result.put("position",hunter.position());
+        result.put("native_class",profile.getClass().getField("hunterClass").get(profile));
+        result.put("resolved_class",com.huntersandgates.classes.HunterClassAccess.role(hunter).map(Enum::name).orElse("none"));
+        result.put("passenger",hunter.isPassenger());result.put("target",hunter.getTarget()==null?"none":hunter.getTarget().getUUID().toString());
+        for(String field:java.util.List.of("TAG_INTENT","TAG_INTENT_UNTIL","TAG_TARGET_ID","TAG_DEST_X","TAG_DEST_Y","TAG_DEST_Z","TAG_NEXT_THINK","TAG_LAST_MOVE_COMMAND")){
+            String key=(String)movement.getField(field).get(null);var value=tag.get(key);
+            String text=value==null?"missing":value.toString();
+            result.put(field,(value==null?0:value.getId())+":"+(text.length()>160?text.substring(0,160):text));
+        }
+        return java.util.Collections.unmodifiableMap(result);
     }
     /** Ordinary AI may clear its opponent between scheduled native windows,
      * including nonmovement authority casts. Restore only Trial's still-valid
@@ -154,7 +174,8 @@ final class ManagedFamilyFixture implements AutoCloseable {
             +" los="+(hunter.getTarget()!=null&&PowerCombat.hasLoadedLineOfSight(hunter,hunter.getTarget()))
             +" ray_end="+(hunter.getTarget()==null?"none":PowerCombat.blockedEnd((net.minecraft.server.level.ServerLevel)hunter.level(),hunter,hunter.getEyePosition(),hunter.getTarget().getEyePosition()))
             +" eye="+hunter.getEyePosition()+" target_eye="+(hunter.getTarget()==null?"none":hunter.getTarget().getEyePosition())
-            +" target="+hunter.getTarget()+" position="+hunter.position()+" native_state="+NativePowerStorage.state(hunter);}
+            +" target="+hunter.getTarget()+" position="+hunter.position()+" native_state="+NativePowerStorage.state(hunter)
+            +" original_movement_preparation="+movementPreparation;}
     void nativeTag(String field,Object value){
         try{String key=(String)Class.forName("com.nexshey.huntersociety.combat.HunterCombatAIManager").getField(field).get(null);
             if(value instanceof Integer n)hunter.getPersistentData().putInt(key,n);else if(value instanceof Long n)hunter.getPersistentData().putLong(key,n);else hunter.getPersistentData().putString(key,value.toString());

@@ -1,5 +1,6 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.classes.HunterAdvancements;
 import com.huntersandgates.families.sans.*;
 import com.huntersandgates.families.sans.gametest.SansQualificationFixture;
 import com.huntersandgates.platform.*;
@@ -53,8 +54,22 @@ public final class SansProgressionConfigurationGameTests {
             var completed=new HashSet<>(old.completed());completed.add("sans_cert_blaster_colossus");
             var next=portfolio.progress("sans",new FamilyProgress(old.earned(),completed,old.evidence(),old.legacyAbilities(),old.lastOutcomeTick()));
             h.assertTrue(PowerProgression.updatePlayer(p,portfolio.revision(),next),"Restore explicit previously earned Colossus evidence fixture");
+            var stored=p.getData(PowerProfiles.CLASS_ADVANCEMENTS).copy();
+            var proposed=new PowerPortfolio(next.primary(),next.families(),next.fusions(),next.controls(),next.revision()+1);
             cap.set(25,h.getLevel().getServer());f.state().Level=25;f.state().prevLevel=25;
             h.assertTrue(SansQualification.transcendentConfigurationWarnings(p).size()==1,"An already completed high-level goal is never reported as needing to be earned again");
+            h.assertTrue(HunterAdvancements.savedPortfolio(p).orElseThrow().equals(next)
+                            &&HunterAdvancements.definition(p).isEmpty()&&PowerProgression.get(p).isEmpty()
+                            &&!HunterAdvancements.write(p,next)&&!PowerProgression.updatePlayer(p,next.revision(),proposed)
+                            &&p.getData(PowerProfiles.CLASS_ADVANCEMENTS).equals(stored)
+                            &&!PowerEvolution.canUse(p,PowerCatalog.get().abilities().get("sans_gaster_colossus")),
+                    "Reading preserved history below the native job level neither grants casting nor reopens a progression writer");
+            unclaimed.state().Level=25;unclaimed.state().prevLevel=25;
+            unclaimed.player.setData(PowerProfiles.CLASS_ADVANCEMENTS,stored.copy());
+            h.assertTrue(HunterAdvancements.savedPortfolio(unclaimed.player).isEmpty()
+                            &&SansQualification.transcendentConfigurationWarnings(unclaimed.player).size()==2
+                            &&unclaimed.player.getData(PowerProfiles.CLASS_ADVANCEMENTS).equals(stored),
+                    "A copied checkpoint without the actual native Vessel and claim cannot supply completed research");
             var snapshot=PowerPolicyServer.snapshot(p);
             var reply=new PowerPolicyNetwork.Reply(1,"loaded","World settings loaded.",snapshot.revision(),snapshot.policy(),snapshot.canEdit(),
                     snapshot.legacyUniqueBlocked(),snapshot.holders(),snapshot.notice(),PowerPolicyNetwork.catalog(p));

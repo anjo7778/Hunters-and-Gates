@@ -392,6 +392,7 @@ public final class NativeSansRangedJourneyServer {
         final ArrayDeque<BlockPos> walkingRoute=new ArrayDeque<>();UUID walkingTarget;int walkingRouteAt;
         net.minecraft.resources.ResourceKey<Level> walkingWorld;
         final List<Map<String,Object>> doorwayInputs=new ArrayList<>();
+        final List<Map<String,Object>> walkStartPlans=new ArrayList<>();
         final List<Map<String,Object>> miningInterruptions=new ArrayList<>();
         final List<Map<String,Object>> classCastInputs=new ArrayList<>(),retreatInputs=new ArrayList<>(),focusInputs=new ArrayList<>(),basicInputs=new ArrayList<>(),domainInputs=new ArrayList<>();
         final List<Map<String,Object>> crowdEscapeInputs=new ArrayList<>();Vec3 crowdEscapeHeading;int crowdEscapeAt;
@@ -406,6 +407,8 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_mining_preemption","current_original_visible_hostile_before_continuation");
             s.report.put("native_job_original_mining_interruptions",miningInterruptions);
             s.report.put("native_job_input_controller","loaded_local_walk_retained_native_doorway_visible_cast");
+            s.report.put("native_job_walk_start_controller","actual_supported_pose_to_clear_first_center");
+            s.report.put("native_job_walk_start_plans",walkStartPlans);
             s.report.put("native_job_original_class_cast_inputs",classCastInputs);s.report.put("native_job_retained_retreat_inputs",retreatInputs);
             s.report.put("native_job_offensive_target_controller","retained_unobstructed_ranged_then_observed_frontline");
             s.report.put("native_job_original_focus_inputs",focusInputs);
@@ -968,7 +971,6 @@ public final class NativeSansRangedJourneyServer {
                     "head",doorway.above().toShortString(),"original_bar_cells_absent",true,"actual_body_passage_clear",clear));
             breaking=null;doorway=null;walkingRoute.clear();return false;
         }
-        record WalkNode(BlockPos at,double cost){}
         int walkCell(ServerPlayer p,BlockPos at){
             var level=p.serverLevel();if(!level.hasChunkAt(at)||!level.getBlockState(at.below()).isFaceSturdy(level,at.below(),net.minecraft.core.Direction.UP))return -1;
             var offset=new Vec3(at.getX()+.5,p.getY(),at.getZ()+.5).subtract(p.position());
@@ -981,31 +983,41 @@ public final class NativeSansRangedJourneyServer {
             }
             return bars>0?1+100*bars:-1;
         }
+        boolean supportedWalkStart(ServerPlayer p,BlockPos at){
+            var offset=new Vec3(at.getX()+.5,p.getY(),at.getZ()+.5).subtract(p.position());
+            // An endpoint alone can sit beyond a bar or around a solid corner.
+            // Inspect the whole current-body envelope before offering a seed;
+            // every short floor sample also retains the original support check.
+            if(!supportedWalk(p,Vec3.ZERO)||!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox().expandTowards(offset)))return false;
+            int steps=Math.max(1,(int)Math.ceil(offset.length()/.18));
+            if(steps>9)return false;
+            for(int i=1;i<=steps;i++)if(!supportedWalk(p,offset.scale((double)i/steps)))return false;
+            return true;
+        }
         void planWalk(ServerPlayer p,net.minecraft.world.entity.Entity target){
             walkingRoute.clear();walkingTarget=target.getUUID();walkingRouteAt=ticks;
-            var start=p.blockPosition();var cost=new HashMap<BlockPos,Double>();var parent=new HashMap<BlockPos,BlockPos>();
-            var pending=new PriorityQueue<WalkNode>(Comparator.comparingDouble(WalkNode::cost));cost.put(start,0d);pending.add(new WalkNode(start,0));
-            BlockPos best=start;double distance=start.distToCenterSqr(target.position());int inspected=0;
-            // Bounded read-only floor planning. A bar cell is merely a possible
-            // ordinary mining goal: no plan can remove blocks, move a body,
-            // generate a chunk, supply progress or bypass the final collision.
-            while(!pending.isEmpty()&&inspected++<625){
-                var node=pending.remove();if(node.cost()!=cost.get(node.at()))continue;
-                double toTarget=node.at().distToCenterSqr(target.position());
-                if(toTarget<distance){best=node.at();distance=toTarget;}
-                if(distance<1)break;
-                for(var direction:List.of(net.minecraft.core.Direction.NORTH,net.minecraft.core.Direction.SOUTH,net.minecraft.core.Direction.EAST,net.minecraft.core.Direction.WEST)){
-                    var next=node.at().relative(direction);
-                    if(Math.abs(next.getX()-start.getX())>12||Math.abs(next.getZ()-start.getZ())>12)continue;
-                    int weight=walkCell(p,next);if(weight<0)continue;double nextCost=node.cost()+weight;
-                    if(nextCost>=cost.getOrDefault(next,Double.POSITIVE_INFINITY))continue;
-                    cost.put(next,nextCost);parent.put(next,node.at());pending.add(new WalkNode(next,nextCost));
-                }
+            var start=p.blockPosition();var origin=p.position();
+            var plan=NativeJobWalkPlanner.plan(new NativeJobWalkPlanner.Cell(start.getX(),start.getY(),start.getZ()),target.getX(),target.getY(),target.getZ(),new NativeJobWalkPlanner.Floor(){
+                public int weight(NativeJobWalkPlanner.Cell cell){return walkCell(p,new BlockPos(cell.x(),cell.y(),cell.z()));}
+                public boolean connectedFromActualPose(NativeJobWalkPlanner.Cell cell){return supportedWalkStart(p,new BlockPos(cell.x(),cell.y(),cell.z()));}
+            });
+            for(var cell:plan.cells())walkingRoute.addLast(new BlockPos(cell.x(),cell.y(),cell.z()));
+            var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("origin",origin);
+            row.put("start_block",start.toShortString());row.put("current_center_weight",walkCell(p,start));
+            row.put("maximum_start_candidates",NativeJobWalkPlanner.MAX_START_CANDIDATES);row.put("maximum_inspected_cells",NativeJobWalkPlanner.MAX_INSPECTED);
+            row.put("maximum_axis_distance",NativeJobWalkPlanner.MAX_AXIS_DISTANCE);row.put("maximum_connector_samples",9);
+            row.put("inspected_cells",plan.inspected());row.put("route_cells",walkingRoute.size());row.put("original_target",target.getUUID());
+            row.put("original_target_current",p.serverLevel().getEntity(target.getUUID())==target&&target.isAlive());
+            row.put("original_target_is_return_portal",target instanceof net.solocraft.entity.Portal12Entity);
+            row.put("original_selection_pending",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));
+            row.put("accepted_start_centers",plan.starts().stream().map(cell->new Vec3(cell.x()+.5,p.getY(),cell.z()+.5)).toList());
+            row.put("normal_mining_fallback",walkingRoute.isEmpty());
+            if(!walkingRoute.isEmpty()){
+                var first=walkingRoute.getFirst();check(supportedWalkStart(p,first),"A loaded walking plan must begin with an actual clear supported body connector");
+                row.put("first_waypoint",new Vec3(first.getX()+.5,p.getY(),first.getZ()+.5));row.put("first_connector_verified",true);
+                row.put("goal",walkingRoute.getLast().toShortString());
             }
-            for(BlockPos at=best;!at.equals(start);at=parent.get(at))walkingRoute.addFirst(at);
-            if(!walkingRoute.isEmpty())walkingRoute.addFirst(start);
-            s.report.put("native_job_last_loaded_walk_plan",Map.of("native_tick",s.server.getTickCount(),"inspected_cells",Math.min(inspected,625),
-                    "route_cells",walkingRoute.size(),"goal",best.toShortString(),"original_target",target.getUUID()));
+            if(walkStartPlans.size()<128)walkStartPlans.add(row);s.report.put("native_job_last_loaded_walk_plan",row);
         }
         Vec3 routedStep(ServerPlayer p,net.minecraft.world.entity.Entity target,double step){
             if(walkingRoute.isEmpty()||!target.getUUID().equals(walkingTarget)||ticks-walkingRouteAt>=20)planWalk(p,target);
@@ -1014,7 +1026,10 @@ public final class NativeSansRangedJourneyServer {
                 if(delta.lengthSqr()<.01){walkingRoute.removeFirst();continue;}
                 return delta.normalize().scale(Math.min(step,delta.length()));
             }
-            return Vec3.ZERO;
+            // No reachable clear centre is not permission to invent one. Let
+            // the caller retain its original collision-checked direction and
+            // ordinary bar-mining fallback without submitting a larger step.
+            return null;
         }
         boolean supportedWalk(ServerPlayer p,Vec3 offset){
             var level=p.serverLevel();var feet=BlockPos.containing(p.position().add(offset));
@@ -1179,7 +1194,8 @@ public final class NativeSansRangedJourneyServer {
                 }
             }
             if(!visibleThreat&&(blocked||!walkingRoute.isEmpty())){
-                offset=routedStep(p,target,step);destination=p.position().add(offset);feet=BlockPos.containing(destination);
+                var routed=routedStep(p,target,step);if(routed!=null)offset=routed;
+                destination=p.position().add(offset);feet=BlockPos.containing(destination);
                 blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
             }else if(visibleThreat)walkingRoute.clear();
             if(blocked&&!visibleThreat&&offset.lengthSqr()>0){

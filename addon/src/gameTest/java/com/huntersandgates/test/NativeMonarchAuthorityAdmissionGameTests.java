@@ -16,6 +16,7 @@ import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.solocraft.api.HunterMana;
 import net.solocraft.util.VesselClaimSavedData;
@@ -30,7 +31,13 @@ public final class NativeMonarchAuthorityAdmissionGameTests {
         return MonarchAuthorityRules.IDENTITIES.stream().sorted().map(id->new TestFunction(
                 "alpha2_shared_authority_"+id,
                 "huntersgates:alpha2_"+id+"_native_job_cannot_replace_earned_authority",
-                "huntersgates:formation_arena",100,4,true,h->unearned(h,id))).toList();
+                "huntersgates:formation_arena",100,4,true,h->retainAssertions(h,()->unearned(h,id)))).toList();
+    }
+    /** GameTestInfo catches ordinary exceptions, but a fixture AssertionError
+     * must also remain this failed case with its original cause, not crash the
+     * entire native server before XML can retain the other required cases. */
+    static void retainAssertions(GameTestHelper h,Runnable original){
+        try{original.run();}catch(AssertionError failure){h.testInfo.fail(failure);}
     }
     private static void unearned(GameTestHelper h,String identity){
         var server=h.getLevel().getServer();
@@ -38,8 +45,16 @@ public final class NativeMonarchAuthorityAdmissionGameTests {
                         &&PowerPolicyServer.sharedProgressionVersion(server)==1&&PowerPolicyServer.authorityHealthy(server),
                 "Shared Authority component runs in the original configured new Alpha 2 profile");
         try(var f=TestHunters.awakened(h)){
-            f.observeNativePresences();f.qualifyJobIdentity(h,identity);
+            f.observeNativePresences();
             var p=f.player;
+            // Real login installs the GameTest server's Creative default. The
+            // actual Alpha 2 selector correctly rejects Creative/free actors;
+            // explicitly restore this component's declared paying Survival body.
+            p.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(p.getAbilities());p.onUpdateAbilities();
+            h.assertTrue(!p.isCreative()&&!p.isSpectator()&&!p.isInvulnerable()&&!HunterMana.isFree(p)
+                            &&server.getPlayerList().getPlayer(p.getUUID())==p&&p.serverLevel().getEntity(p.getUUID())==p,
+                    "The original logged-in component actor is vulnerable Survival before native Job selection");
+            f.qualifyJobIdentity(h,identity);
             h.assertTrue(HunterAdvancements.definition(p).filter(d->d.id().equals(identity)).isPresent(),
                     "Actual protected native selector commits this explicitly supplied Job prerequisite");
             var authority=PowerPolicyServer.authorityLedger(server);

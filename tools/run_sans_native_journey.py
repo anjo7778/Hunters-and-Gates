@@ -57,6 +57,53 @@ def tree_hashes(world):
 def reserve(directory):
     require(shutil.disk_usage(directory).free>=4*1024**3,'Unchanged 4GiB native disk reserve required')
 
+def verify_walk_start_plans(row,enemies):
+    require(row.get('native_job_walk_start_controller')=='actual_supported_pose_to_clear_first_center',
+            'An original clear pose cannot be replaced by an unverified current block centre')
+    plans=row['native_job_walk_start_plans']
+    require(type(plans)is list and len(plans)<=128,'Actual-pose walking plans must remain bounded observations')
+    def point(value):
+        return type(value)is dict and set(value)=={'x','y','z'} and all(type(v)in(int,float)and math.isfinite(v)and abs(v)<=30_000_000 for v in value.values())
+    def block(value):
+        require(type(value)is str and re.fullmatch(r'-?\d+, -?\d+, -?\d+',value),'An original walking cell must retain exact finite block coordinates')
+        return tuple(int(v)for v in value.split(', '))
+    previous=None
+    for plan in plans:
+        tick=plan['native_tick'];origin=plan['origin'];start=block(plan['start_block'])
+        require(type(tick)is int and tick>0 and(previous is None or tick>previous)and point(origin)
+                and start==tuple(math.floor(origin[k])for k in('x','y','z'))
+                and str(uuid.UUID(plan['original_target']))==plan['original_target']and plan.get('original_target_current')is True
+                and(plan['original_target']in enemies or(plan.get('original_target_is_return_portal')is True and plan.get('original_selection_pending')is True)),
+                'The actual-pose route must retain its current original body, block and target')
+        require(plan['maximum_start_candidates']==5 and plan['maximum_inspected_cells']==625
+                and plan['maximum_axis_distance']==12 and plan['maximum_connector_samples']==9
+                and type(plan['inspected_cells'])is int and 5<=plan['inspected_cells']<=625
+                and type(plan['current_center_weight'])is int and plan['current_center_weight']in(-1,1,101,201),
+                'Starting-pose checks must retain the original bounded geometry search and normal bar-mining costs')
+        seeds=plan['accepted_start_centers'];require(type(seeds)is list and len(seeds)<=5,'At most the current centre and four cardinal neighbours may seed a route')
+        seen=set()
+        for seed in seeds:
+            require(point(seed)and seed['y']==origin['y']and seed['x']%1==.5 and seed['z']%1==.5,
+                    'Starting centres must retain actual feet height and real half-block floor columns')
+            cell=(math.floor(seed['x']),start[1],math.floor(seed['z']))
+            require(cell not in seen and abs(cell[0]-start[0])+abs(cell[2]-start[2])<=1
+                    and(cell!=start or plan['current_center_weight']==1),
+                    'A blocked current centre or distant diagonal cannot become a free starting waypoint')
+            seen.add(cell)
+        count=plan['route_cells']
+        require(type(count)is int and 0<=count<=625 and bool(count)==bool(seeds)
+                and plan['normal_mining_fallback']is(count==0),
+                'No connected clear seed must preserve the normal collision-checked mining fallback')
+        if count:
+            first=plan['first_waypoint'];goal=block(plan['goal'])
+            require(point(first)and first in seeds and plan.get('first_connector_verified')is True
+                    and goal[1]==start[1]and abs(goal[0]-start[0])<=12 and abs(goal[2]-start[2])<=12,
+                    'A route must begin at its actual swept and supported connector, within the unchanged floor search')
+        else:
+            require(not any(k in plan for k in('first_waypoint','first_connector_verified','goal')),
+                    'An empty plan cannot claim an invented first connector or completed route')
+        previous=tick
+
 def verify_crowded_native_inputs(row,enemies):
     require(row.get('native_job_crowd_escape_controller')=='original_supported_input_increases_observed_clearance',
             'Crowded native footwork must remain distinct from a qualified two-block safe retreat')
@@ -301,6 +348,7 @@ def verify_native_job_results(output,host):
             require(row.get('native_job_prejob_has_no_sans_custody') is True and 'initial_ready_tick' not in row and 'archive_sha256' not in row,
                     'Original pre-Job class must not have standalone Sans migration custody or a temporary trial grant')
             enemies=row['native_job_original_enemy_ids'];require(0<len(enemies)<=256 and len(set(enemies))==len(enemies) and all(str(uuid.UUID(v))==v for v in enemies),'Original two-phase native quest bodies must be retained within the finite cumulative recording budget')
+            verify_walk_start_plans(row,enemies)
             interruptions=row['native_job_original_mining_interruptions']
             require(row.get('native_job_mining_preemption')=='current_original_visible_hostile_before_continuation'
                     and type(interruptions)is list and len(interruptions)<=128,

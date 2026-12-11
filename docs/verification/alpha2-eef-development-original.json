@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "original_development_verification_not_release_acceptance",
+  "candidate": {
+    "source_commit": "d9524f6d71dd5044ab959e1dc98cbd421845658e",
+    "source_tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+    "status": "prepared-not-accepted",
+    "publication_allowed": false,
+    "studio_activation_allowed": false,
+    "local_addon": {
+      "path": "local-addon/huntersgates-0.8.0-alpha.1.jar",
+      "sha256": "fadc665b9a02e34eaa554e3a2f07a42804254503f3cee2913c9a7882b54392d5",
+      "size": 22916016
+    },
+    "record": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-candidate-d9524f6/candidate.json",
+      "bytes": 15629,
+      "sha256": "73b33ab1c1722425eb42a98632e67f37fc6f2b7eae5d99666c9c8481496be193"
+    },
+    "build_log": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-candidate-d9524f6-build.original.log",
+      "bytes": 4509,
+      "sha256": "957a125218d25e80798e5ab36b9809196b44c8a7f97531aa0b3666a933e56046"
+    },
+    "inspection_log": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-candidate-d9524f6-inspection.original.log",
+      "bytes": 15629,
+      "sha256": "ae30d435baecb08617a4aa64ed06e550b2e10d81a56e8603c89bcf05d349562c"
+    }
+  },
+  "full_python": {
+    "source_commit": "bc43a1a138cd1716297e16e2e71010153f251c07",
+    "source_tree": "18c08e0ff076b67559ad2ef5ead37344ee68bfe3",
+    "tests": 2051,
+    "seconds": 134.144,
+    "status": "passed",
+    "log": {
+      "path": "/workspace/scratch/ddc033a4d03e/alpha2-python-bc43a1a-full.original.log",
+      "bytes": 372653,
+      "sha256": "f91df9ba9776cec4dc45327fd24f9ae3d6e1f052174ef0882e4eb7e63ab34eef"
+    }
+  },
+  "utility_replay_3": {
+    "source_commit": "bc43a1a138cd1716297e16e2e71010153f251c07",
+    "source_tree": "18c08e0ff076b67559ad2ef5ead37344ee68bfe3",
+    "status": "inconclusive_native_process_terminated",
+    "native_java_exit": 137,
+    "gradle_process_exit": 1,
+    "native_xml_present": false,
+    "completed_native_result": null,
+    "host_failure": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-last-judgment-world/gametest-results.xml'",
+    "result": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-utility-diagnostics/20261211T231107544951Z-6381794a/result.json",
+      "bytes": 7369,
+      "sha256": "51ae9b18caf6ddd7967cec5d4b03738105730900e7f19d65e7c205733c0d0127"
+    },
+    "console": {
+      "path": "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-utility-diagnostics/20261211T231107544951Z-6381794a/console.original.log",
+      "bytes": 119403,
+      "sha256": "917fba69d771ef5b3e9a2d970dea73b87fc3d8322fe0e11f0135c7e22600fd46"
+    },
+    "limitation": "No native pass or assertion failure may be inferred without original completed results."
+  },
+  "latest_ci_observations": {
+    "head": "eef920de6cd64a2dee6a3aa27c4891e1daf0b337",
+    "tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+    "controlled_job": {
+      "run": 48895543550,
+      "job": 150372965462,
+      "status": "success"
+    },
+    "rendered_class_job": {
+      "run": 48895554005,
+      "job": 150373000857,
+      "source_commit": "e5915b48a8b88c2c7d10bca3928dab91f97d8f2b",
+      "tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+      "status": "success",
+      "checks": 127,
+      "frames": 8,
+      "scope": "Focused class UI/save-rejoin component only; full regression and release acceptance remain required",
+      "artifact_id": 16580177493
+    },
+    "class_component": {
+      "run": 48895554005,
+      "job": 150373000229,
+      "source_commit": "e5915b48a8b88c2c7d10bca3928dab91f97d8f2b",
+      "tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+      "exact_cases": 170,
+      "passed": 170,
+      "failures": 0,
+      "xml_sha256": "8992b3be798c486ff1c61b93a57de0a5065b9e9ead6d0fcad8a7438d5bdc66c4"
+    },
+    "full_native_class_regression": {
+      "run": 48895554005,
+      "job": 150373000646,
+      "source_commit": "e5915b48a8b88c2c7d10bca3928dab91f97d8f2b",
+      "tree": "fac82cf96bb543877b91f0d8141241183e24a924",
+      "total": 1291,
+      "passed": 1287,
+      "failures": 4,
+      "previous22_now_passed": 20,
+      "previous22_missing": 0,
+      "artifact_id": 16580188767,
+      "artifact_sha256": "82fd7911730551508805ce63c0a89795ed69cb66d33aa504900d00a108955eef",
+      "xml_sha256": "35d776d264db6d787ee2453f5c33c422953f542068503e6d4c7b28149cfe0e6f",
+      "failed_cases": [
+        "sansmenureadoutpreservesnativestateandmatchesactualprofilepayments",
+        "normalnativeaidealsrealdamagetoitsdrawnopponent",
+        "compressedcapsexposeexactlegacyprerequisiteswithoutchangingearnedstate",
+        "huntersgates:family_npc_wind"
+      ]
+    },
+    "configured_monarch_selection": {
+      "run": 48895543550,
+      "job": 150372966103,
+      "status": "success",
+      "cases": 22
+    },
+    "shared_frost_failure": {
+      "run": 48895543550,
+      "job": 150372966188,
+      "artifact_id": 16580741293,
+      "artifact_sha256": "03f3de7872634fe85c50fdf34e0be9495eb76d62c8f660fa5148c0e9e15c3132",
+      "status": "failed_no_native_xml",
+      "cause": "AssertionError: Actual native selection did not commit the qualified frost fixture",
+      "diagnosis": "Real native login installed the Creative default; production correctly refused the nonpaying actor."
+    }
+  }
+}

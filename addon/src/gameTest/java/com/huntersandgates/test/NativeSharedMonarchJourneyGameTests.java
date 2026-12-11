@@ -58,21 +58,27 @@ public final class NativeSharedMonarchJourneyGameTests {
         if(!Boolean.getBoolean(Alpha2ConfiguredMonarchAdmissionGameTests.PROPERTY))return List.of();
         return MonarchAuthorityRules.IDENTITIES.stream().sorted().map(id->new TestFunction(
                 "alpha2_shared_journey_"+id,"huntersgates:alpha2_"+id+"_original_paid_authority_and_god_journey",
-                "huntersgates:formation_arena",90_000,4,true,h->run(h,id))).toList();
+                "huntersgates:formation_arena",90_000,4,true,
+                h->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->run(h,id)))).toList();
     }
     private static void run(GameTestHelper h,String identity){
         var journey=new Journey(h,identity);
         h.testInfo.addListener(new GameTestListener(){
             public void testStructureLoaded(GameTestInfo t){}
             public void testPassed(GameTestInfo t,GameTestRunner r){journey.close();}
-            public void testFailed(GameTestInfo t,GameTestRunner r){journey.close();}
+            public void testFailed(GameTestInfo t,GameTestRunner r){journey.writeFailure(t.getError());journey.close();}
             public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner r){journey.close();}
         });
-        h.onEachTick(()->{
+        h.onEachTick(()->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->{
             if(journey.closed)return;
             try{if(journey.tick()){journey.writeEvidence();journey.close();h.succeed();}}
-            catch(RuntimeException|Error failure){journey.trace(true);journey.close();throw failure;}
-        });
+            catch(RuntimeException|Error failure){
+                journey.writeFailure(failure);
+                try{journey.trace(true);}catch(RuntimeException|Error diagnostic){failure.addSuppressed(diagnostic);}
+                try{journey.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
+        }));
     }
     static final class Journey implements AutoCloseable {
         private static final NativeOreTrial.Trial GALLERY=NativeOreTrial.trials().stream()
@@ -83,7 +89,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         final List<MonarchAuthorityJourney> returned=new ArrayList<>();final List<Map<String,Object>> snapshots=new ArrayList<>();
         final Set<String> historicalResearch;final long startNanos=System.nanoTime();
         Kind kind=Kind.DISCOVERY;DatapackGateEntity gate;NativeSharedMonarchGodContinuation god;
-        int age,lastCast=-20,lastAttack=-20,traceAt,phase;long paidMana;boolean admitted,closed;
+        int age,lastCast=-20,lastAttack=-20,traceAt,phase;long paidMana;boolean admitted,closed,failureEvidenceAttempted;
 
         Journey(GameTestHelper h,String identity){this(h,identity,true);}
         Journey(GameTestHelper h,String identity,boolean positiveComponent){
@@ -95,7 +101,9 @@ public final class NativeSharedMonarchJourneyGameTests {
                             &&h.getLevel().getSeed()==9L&&h.getLevel().getChunkSource().getGenerator().getClass()
                                 ==net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.class,
                     "Only an actual fresh normal seed9 configured Alpha2 world qualifies this component");
-            initial=PowerPolicyServer.authorityLedger(server);f=TestHunters.awakened(h);p=f.player;f.observeNativePresences();
+            initial=PowerPolicyServer.authorityLedger(server);f=TestHunters.awakened(h);p=f.player;
+            try{
+            f.observeNativePresences();
             p.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(p.getAbilities());p.onUpdateAbilities();
             var state=f.state();state.Player=true;state.Level=state.prevLevel=150;
             state.Strength=state.Speed=state.perception=state.Durability=150;state.Vitality=state.Intelligence=180;
@@ -135,6 +143,12 @@ public final class NativeSharedMonarchJourneyGameTests {
             System.out.println((positiveComponent?"HG_ALPHA2_SHARED_MONARCH_START ":"HG_ALPHA2_SHARED_MONARCH_NEGATIVE_START ")+new com.google.gson.Gson().toJson(Map.of(
                     "identity",identity,"alpha2",true,"fresh",true,"shared",1,"ranged",1,"mode","LIVING_WORLD","seed",9,
                     "start",starting())));
+            }catch(RuntimeException|Error failure){
+                // Construction precedes the result listener. Release only this
+                // original disposable actor/scope if its starting checks fail.
+                try{f.close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
         }
         Map<String,Object> starting(){return Map.ofEntries(Map.entry("scope","historical_job_mastery_research_license_component"),
                 Map.entry("level",150),Map.entry("intelligence",180),Map.entry("vitality",180),Map.entry("initial_mana",19_000),
@@ -340,6 +354,33 @@ public final class NativeSharedMonarchJourneyGameTests {
             row.put("natural_first_job_qualified",false);row.put("rendered_survival_qualified",false);
             try{Files.writeString(Path.of("shared-monarch-evidence",identity,"journey.original.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n",StandardOpenOption.CREATE_NEW);}
             catch(java.io.IOException failure){throw new AssertionError("Cannot retain original shared Monarch evidence",failure);}
+        }
+        /** Diagnostic only: retain previously verified native checkpoints without
+         * saving new game state, fabricating a return or completing the failed case. */
+        void writeFailure(Throwable failure){
+            if(failureEvidenceAttempted)return;failureEvidenceAttempted=true;
+            try{
+                if(snapshots.size()>Kind.values().length)throw new IllegalStateException("Returned checkpoint bound exceeded");
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","failed");
+                row.put("scope","diagnostic_only_original_return_checkpoints");row.put("combined_journey_qualified",false);
+                row.put("identity",identity);row.put("actor",p.getStringUUID());row.put("starting",starting());
+                row.put("native_ticks",age);row.put("phase",phase);row.put("current_kind",kind.name());
+                row.put("god_component_started",god!=null);row.put("completed_return_checkpoints",snapshots.size());
+                row.put("returned_stages",List.copyOf(snapshots));
+                row.put("original_paid_casts",receipts.size());row.put("original_paid_mana",paidMana);
+                row.put("failure_type",failure==null?"unavailable":failure.getClass().getName());
+                String message=failure==null?"GameTest failed without an available exception":String.valueOf(failure.getMessage());
+                row.put("failure_message",message.substring(0,Math.min(message.length(),2048)));
+                var bytes=(new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n")
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(bytes.length>65_536)throw new IllegalStateException("Failure observation exceeds its byte bound");
+                var directory=Path.of("shared-monarch-evidence",identity);Files.createDirectories(directory);
+                var path=directory.resolve("journey.failure.original.json");Files.write(path,bytes,StandardOpenOption.CREATE_NEW);
+                System.out.println("HG_ALPHA2_SHARED_MONARCH_FAILURE identity="+identity+" completed_returns="+snapshots.size()+" file="+path);
+            }catch(java.io.IOException|RuntimeException diagnostic){
+                if(failure!=null&&failure!=diagnostic)failure.addSuppressed(diagnostic);
+                System.err.println("HG_ALPHA2_SHARED_MONARCH_FAILURE_EVIDENCE_UNAVAILABLE identity="+identity+" type="+diagnostic.getClass().getName());
+            }
         }
         static String hash(Path p)throws java.io.IOException{
             try(var in=Files.newInputStream(p)){var d=MessageDigest.getInstance("SHA-256");byte[] b=new byte[65536];int n;while((n=in.read(b))>=0)d.update(b,0,n);return HexFormat.of().formatHex(d.digest());}

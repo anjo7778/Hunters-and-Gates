@@ -69,7 +69,7 @@ public final class SansQualification {
         int cap=SystemAuthorityManager.levelCap(player.serverLevel());
         if(cap<=0)return List.of();
         int reachable=Math.max(cap,NativeHunterAccess.level(player));
-        Set<String> completed=PowerProgression.get(player).map(p->p.families().get("sans"))
+        Set<String> completed=com.huntersandgates.classes.HunterAdvancements.savedPortfolio(player).map(p->p.families().get("sans"))
                 .map(p->p.completed()).orElse(Set.of());
         var warnings=new ArrayList<String>();
         var catalog=PowerCatalog.get().abilities();

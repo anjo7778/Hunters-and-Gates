@@ -1121,7 +1121,7 @@
     {
       "id": "huntersgates/modern/ambulance_siren.ogg",
       "source": "Hunters & Gates original modern transport",
-      "source_path": "Original synthesized 1.6-second mono frequency sweep (780–1040 Hz); generated for this project, encoded to Ogg Vorbis.",
+      "source_path": "Original synthesized 1.6-second mono frequency sweep (780\u20131040 Hz); generated for this project, encoded to Ogg Vorbis.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,

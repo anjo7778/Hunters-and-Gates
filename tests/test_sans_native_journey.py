@@ -17,7 +17,7 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         path=self.output/'native-world/data'/('huntersgates_sans_legacy_'+self.owner+'.dat');path.parent.mkdir(parents=True);path.write_bytes(original)
         for i,stage in enumerate(gate.STAGES):
             player=self.output/'player-files'/stage/(self.owner+'.dat');player.parent.mkdir(parents=True);player.write_bytes(('synthetic-player-'+stage).encode())
-            row={'native_source_arena_real_enclosure':True,'native_source_arena_feet_y':64,'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
+            row={'native_connection_registered':True,'native_connection_current_listener':True,'native_actual_player_ticks':20,'native_source_arena_real_enclosure':True,'native_source_arena_feet_y':64,'schema':1,'status':'passed','stage':stage,'source':self.source,'run':self.host['run'],'owner':self.owner,
                  'pid':i+1,'process_started':f'2026-12-10T20:00:0{i}Z','world':str(self.output/'native-world'),'learned':'original-native-skill',
                  'initial_ready_tick':12,'replacement_ready_tick':90,'archive_sha256':archive,'paid_native_mana':20,'paid_native_debit':20,
                  'native_cooldown_at_commit':40,'paid_damage_facts':1,'actual_health_lost':12,'earliest_damage_after_native_ticks':8,
@@ -221,6 +221,8 @@ class SansNativeLearningEvidenceTests(unittest.TestCase):
     def test_retired_aliases_are_not_new_baseline_skills(self):self.rows['adopted']['learning_after']+='Hunter Colossus,';self.rejected()
     def test_new_learning_must_survive_original_reopen(self):self.rows['reopened']['learning_before']=self.rows['adopted']['learning_before'];self.rejected()
     def test_mastery_fixture_cannot_replace_normal_learning(self):self.rows['adopted']['controlled_mastery_fixture']=True;self.rejected()
+    def test_native_player_list_membership_is_not_an_original_network_tick(self):self.rows['adopted']['native_connection_registered']=False;self.rejected()
+    def test_registered_connection_must_tick_the_actual_native_player(self):self.rows['reopened']['native_actual_player_ticks']=0;self.rejected()
     def test_native_learning_requires_exact_original_player_bytes(self):
         p=self.output/'player-files'/'adopted'/(self.rows['adopted']['owner']+'.dat');p.write_bytes(b'substituted');self.rejected()
 

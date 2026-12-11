@@ -94,6 +94,7 @@ public final class NativeSansRangedJourneyServer {
             if(active!=null&&active.player!=null){
                 try{
                     active.player.acknowledge();report.put("original_native_client_feedback",active.player.feedback);
+                    report.put("original_native_player_tick_count",active.player.p.tickCount);report.put("original_native_server_connection_registered",server.getConnection().getConnections().contains(active.player.transport));report.put("original_native_connection_current_listener",active.player.transport.getPacketListener()==active.player.p.connection);report.put("original_native_learned_list",state(active.player.p).Plist);
                     report.put("original_native_owner_position",active.player.p.position());report.put("original_native_owner_velocity",active.player.p.getDeltaMovement());report.put("original_native_owner_mana",HunterMana.current(active.player.p));
                     if(active.target!=null)report.put("original_native_combat_target",active.target.saveWithoutId(new CompoundTag()).toString());
                     RangedCombatRuntime.current(active.player.p).ifPresent(runtime->report.put("original_native_runtime_observation",runtime.observation()));
@@ -109,7 +110,7 @@ public final class NativeSansRangedJourneyServer {
     }
     private static CompoundTag journal(ServerPlayer p){return p.saveWithoutId(new CompoundTag()).getCompound("neoforge:attachments").getCompound(RangedActorJournal.SERIALIZED_KEY);}
     private static final class Player implements AutoCloseable {
-        ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;
+        ServerPlayer p;final EmbeddedChannel channel;final Connection transport;final CommonListenerCookie cookie;boolean joined;int playerTicksAtJoin;
         MonarchControlStatePacket.State controls;
         final ArrayDeque<String> feedback=new ArrayDeque<>();
         Player(MinecraftServer server,UUID id){
@@ -120,7 +121,12 @@ public final class NativeSansRangedJourneyServer {
             p.connection=new ServerGamePacketListenerImpl(server,transport,p,cookie);survival();p.setPos(.5,ARENA_FEET,.5);
         }
         void survival(){p.setGameMode(GameType.SURVIVAL);p.getAbilities().instabuild=false;p.getAbilities().invulnerable=false;}
-        void join(){p.server.getPlayerList().placeNewPlayer(transport,p,cookie);joined=true;survival();acknowledge();}
+        void join(){
+            p.server.getPlayerList().placeNewPlayer(transport,p,cookie);joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;
+            check(transport.isConnected()&&transport.getPacketListener()==p.connection,"Original placed native listener must own this connected transport");
+            var connections=p.server.getConnection().getConnections();
+            synchronized(connections){check(!connections.contains(transport),"One original server-owned transport registration");connections.add(transport);}
+        }
         void acknowledge(){
             channel.runPendingTasks();channel.checkException();Object next;
             while((next=channel.readOutbound())!=null){
@@ -130,7 +136,7 @@ public final class NativeSansRangedJourneyServer {
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keep)p.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keep.getId()));
             }
         }
-        @Override public void close(){if(joined){p.server.getPlayerList().remove(p);joined=false;}p.discard();channel.finishAndReleaseAll();}
+        @Override public void close(){var connections=p.server.getConnection().getConnections();synchronized(connections){connections.remove(transport);}if(joined){p.server.getPlayerList().remove(p);joined=false;}p.discard();channel.finishAndReleaseAll();}
     }
     /** Isolated native physics fixture: normal NoAI=false Minecraft movement,
      * no voluntary goals, never a registered/available NPC or authored boss. */
@@ -426,13 +432,17 @@ public final class NativeSansRangedJourneyServer {
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
                     if(learningRequested){report.put("learning_before",learned);report.put("learning_after",state(player.p).Plist);report.put("learning_seed_uses_original_owner_only",true);}
-                    check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");finish();return;
+                    check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");return;
                 }
                 check(RangedPlayerSessions.ready(player.p).isEmpty(),"Saved metadata must not immediately grant fresh body readiness");pendingObserved=true;
                 check(!PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"Native Sans admission stays paused during original custody settlement");
                 double before=HunterMana.current(player.p);check(!HunterAbilityRegistry.cast(player.p,PowerCatalog.get().abilities().get("gaster_blaster").name())&&HunterMana.current(player.p)==before,"A pending actor cannot execute or pay for old/new Sans");
             }
             player.acknowledge();
+            if(stage.equals("seed")){
+                if(player.p.tickCount-player.playerTicksAtJoin<2)return;
+                check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"Native periodic ticks cannot adopt legacy metadata");finish();return;
+            }
             if(ready==null){
                 var found=RangedPlayerSessions.ready(player.p);
                 if(found.isEmpty())return;
@@ -1041,6 +1051,8 @@ public final class NativeSansRangedJourneyServer {
             report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();
         }
         void finish()throws Exception{
+            check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
+            report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
             custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
             report.put("status","passed");report.put("learned",learned);report.put("finished_tick",server.overworld().getGameTime());
             Files.writeString(directory.resolve(stage+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");finished=true;server.halt(false);

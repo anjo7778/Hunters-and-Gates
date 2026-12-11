@@ -162,6 +162,9 @@ def verify_learning_results(output,host):
     return {'status':'passed','source':host['source'],'run':host['run'],'distinct_native_processes':3,'archive_sha256':archive,'scenario':'learning','scope':'Actual original periodic native starter learning, preservation/reopen and locked native Job Change only; controlled awakening/level10, not earned level/mastery, six-chamber combat or Authority acceptance.'}
 
 def verify_results(output,host):
+    for stage in STAGES:
+        row=read_json(output/(stage+'-result.json'))
+        require(row.get('native_connection_registered') is True and row.get('native_connection_current_listener') is True and row.get('native_actual_player_ticks',0)>=2,'Original native server connection/current listener must actually tick the physical player body in every process')
     if host.get('scenario')=='learning':return verify_learning_results(output,host)
     if host.get('scenario')=='gravity':return verify_gravity_results(output,host)
     if host.get('scenario')=='lifecycle':return verify_lifecycle_results(output,host)

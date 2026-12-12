@@ -101,6 +101,27 @@ public final class NativeSansRangedJourneyServer {
         if(active==null||active.finished||active.server!=e.getServer()||active.jobJourney==null)return;
         try{active.jobJourney.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
+    /** Observe the actual owned controller call, including native root cooldown.
+     * Does not query the world, invoke a source, alter inputs or compute plans. */
+    public static void originalJobGasterTick(RangedGasterController source,boolean before){
+        var s=active;if(s==null||s.finished||s.jobJourney==null||source==null||!s.server.isSameThread()
+                ||source.getServer()!=s.server||!source.ownedBy(s.player.p))return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(6).anyMatch(frame->
+                frame.getDeclaringClass()==RangedGasterController.class&&frame.getMethodName().equals("serverTick"))))return;
+        if(s.originalGasterTicks.size()>=64){s.report.put("original_job_gaster_tick_observations_omitted",++s.omittedGasterTicks);s.originalGasterTicks.remove(32);}
+        var p=s.player.p;var row=new LinkedHashMap<String,Object>();
+        row.put("native_tick",s.server.getTickCount());row.put("boundary",before?"HEAD":"RETURN");row.put("owner",p.getUUID());row.put("body",System.identityHashCode(p));
+        row.put("original_source",source.getUUID());row.put("original_source_identity",System.identityHashCode(source));row.put("source_age",source.controllerAge());row.put("source_position",source.position());row.put("owner_position",p.position());
+        row.put("source_removed",source.isRemoved());row.put("source_funded",source.fundedActive());row.put("source_lease_valid",source.leaseValid());row.put("persistent",source.persistent());row.put("paused",source.paused());
+        row.put("original_root_cooldown",AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster"));row.put("actual_native_mana",HunterMana.current(p));
+        var debits=source.continuingDebits();row.put("original_continuing_debits",debits.size());
+        if(!debits.isEmpty()){var debit=debits.getLast();row.put("last_actual_debit",Map.of("event",debit.event(),"native_tick",debit.nativeTick(),"paid",debit.paidMana(),"before",debit.beforeMana(),"after",debit.afterMana(),"damaging",debit.damaging()));}
+        source.frame().ifPresent(frame->{row.put("original_frame_revision",frame.revision());row.put("original_frame_nodes",frame.nodes().size());
+            row.put("original_frame_phases",frame.nodes().stream().collect(java.util.stream.Collectors.groupingBy(node->node.phase().name(),java.util.stream.Collectors.counting())));});
+        try{runtimeObservation(p).ifPresent(observation->row.put("actual_existing_ranged_runtime",observation));}
+        catch(ReflectiveOperationException unavailable){row.put("existing_runtime_diagnostic_unavailable",unavailable.toString());}
+        s.originalGasterTicks.add(row);
+    }
     /** Original incoming attempts before the native damage-type conversion.
      * The normal observer below still runs unchanged. This separate bounded
      * trace never cancels, mutates or supplies an input to the Job driver. */
@@ -114,7 +135,8 @@ public final class NativeSansRangedJourneyServer {
         row.put("native_tick",s.server.getTickCount());row.put("player_tick",p.tickCount);row.put("owner",p.getUUID());row.put("body",System.identityHashCode(p));
         row.put("original_damage_type",damage.getMsgId());row.put("original_attempt_amount",event.getAmount());row.put("canceled_at_observation",event.isCanceled());
         row.put("owner_position",p.position());row.put("owner_eye_position",p.getEyePosition());row.put("owner_bounds",p.getBoundingBox());row.put("owner_look",p.getLookAngle());row.put("owner_velocity",p.getDeltaMovement());
-        row.put("projectile",projectile.getUUID());row.put("projectile_type",projectile.getType().toString());row.put("projectile_position",projectile.position());row.put("projectile_bounds",projectile.getBoundingBox());row.put("projectile_velocity",projectile.getDeltaMovement());
+        row.put("projectile",projectile.getUUID());row.put("projectile_type",projectile.getType().toString());row.put("projectile_tick",projectile.tickCount);row.put("projectile_position",projectile.position());row.put("projectile_bounds",projectile.getBoundingBox());row.put("projectile_velocity",projectile.getDeltaMovement());
+        if(projectile instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)row.put("original_arrow_airborne",RangedNativeArrowFlight.airborne(arrow));
         row.put("projectile_silent",projectile.isSilent());row.put("projectile_invisible",projectile.isInvisible());row.put("projectile_no_gravity",projectile.isNoGravity());row.put("projectile_no_physics",projectile.noPhysics);row.put("projectile_in_water",projectile.isInWaterOrBubble());
         var source=projectile.getOwner();row.put("projectile_owner",source==null?"none":source.getUUID().toString());
         if(source!=null){row.put("source_silent",source.isSilent());row.put("source_invisible",source.isInvisible());row.put("source_position",source.position());}
@@ -1600,6 +1622,7 @@ public final class NativeSansRangedJourneyServer {
 
         final List<Map<String,Object>> damageTraces=new ArrayList<>();int omittedDamageTraces;
         final List<Map<String,Object>> originalProjectileIncoming=new ArrayList<>();int omittedProjectileIncoming;
+        final List<Map<String,Object>> originalGasterTicks=new ArrayList<>();int omittedGasterTicks;
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
@@ -1661,6 +1684,7 @@ public final class NativeSansRangedJourneyServer {
             report.put("qualification_scenario",levitationRequested?"levitation":meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("original_job_projectile_incoming_before_conversion",originalProjectileIncoming);
+            report.put("original_job_gaster_controller_tick_observations",originalGasterTicks);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));

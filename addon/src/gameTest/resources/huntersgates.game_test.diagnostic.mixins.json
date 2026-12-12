@@ -18,7 +18,8 @@
     "NpcNativeAbilitySpawnObservationMixin",
     "NativeWeaponFundsMarketObservationMixin",
     "NativeEncounterRollbackSpawnObservationMixin",
-    "NativeSansSkillSerializationObservationMixin"
+    "NativeSansSkillSerializationObservationMixin",
+    "NativeSansGasterTickObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

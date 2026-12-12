@@ -18,6 +18,7 @@ final class ManagedFamilyFixture implements AutoCloseable {
     private final TestHunters observer;
     private final GameTestHelper helper;
     private String qualifiedMonarch="";
+    private String preparedMovementRole="";
     private Map<String,Object> movementPreparation=Map.of();
     ManagedFamilyFixture(GameTestHelper helper,PowerFamily family){
         this.helper=helper;
@@ -43,6 +44,8 @@ final class ManagedFamilyFixture implements AutoCloseable {
     private Object access(String name)throws ReflectiveOperationException{var m=nativeFixture.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(nativeFixture);}
     void reset(){
         PowerCombat.clear(hunter);
+        preparedMovementRole="";
+        movementPreparation=Map.of();
         // A newly earned native job certifies its own groups lazily. Resolve
         // that real owner before the mechanics fixture restores prior research;
         // otherwise only the ordinary class's archived primary gets restored,
@@ -93,11 +96,18 @@ final class ManagedFamilyFixture implements AutoCloseable {
             String role=com.huntersandgates.classes.HunterRole.forSkill(ability.id())
                     .map(r->r==com.huntersandgates.classes.HunterRole.TANKER?"Tanker":r.displayName())
                     .orElse(impact?"Tanker":"Fighter");
-            profile.getClass().getField("hunterClass").set(profile,role);profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
-            hunter.getEntityData().set(HunterEntity.DATA_HunterClass,role);hunter.setHealth(hunter.getMaxHealth());
+            boolean begin=!role.equals(preparedMovementRole);
+            if(begin){
+                profile.getClass().getField("hunterClass").set(profile,role);profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
+                hunter.getEntityData().set(HunterEntity.DATA_HunterClass,role);hunter.setHealth(hunter.getMaxHealth());
+            }
             var movement=Class.forName("com.nexshey.huntersociety.combat.HunterCombatMovementManager");
             var before=movementSnapshot(movement);
-            movement.getMethod("begin",HunterEntity.class).invoke(null,hunter);movement.getMethod("tick",HunterEntity.class).invoke(null,hunter);
+            // begin() clears the donor's intent, think and attack deadlines.
+            // Initialize a declared setup/role once; retries observe the same
+            // native engagement instead of restarting its decision lifecycle.
+            if(begin){movement.getMethod("begin",HunterEntity.class).invoke(null,hunter);preparedMovementRole=role;}
+            movement.getMethod("tick",HunterEntity.class).invoke(null,hunter);
             // Native tactics can legitimately choose a strafe or evasion even for
             // an aggressive Fighter. Observe a later decision window instead of
             // overwriting its intent or assuming a random seed means CHASE.
@@ -105,7 +115,7 @@ final class ManagedFamilyFixture implements AutoCloseable {
                     .filter(r->r==com.huntersandgates.classes.HunterRole.RANGER).isPresent();
             boolean ready=ranger?SocietyPowerAccess.classDashMotion(hunter,ability.id()).isPresent():SocietyPowerAccess.mayAdvance(hunter);
             movementPreparation=Map.of("ability",ability.id(),"ranger_slipstream",ranger,"ready",ready,
-                    "before_original_begin",before,"after_original_tick",movementSnapshot(movement));
+                    "original_begin_applied",begin,"before_original_preparation",before,"after_original_tick",movementSnapshot(movement));
             return ready;
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot prepare the native movement fixture",e);}
     }
@@ -117,7 +127,7 @@ final class ManagedFamilyFixture implements AutoCloseable {
         result.put("native_class",profile.getClass().getField("hunterClass").get(profile));
         result.put("resolved_class",com.huntersandgates.classes.HunterClassAccess.role(hunter).map(Enum::name).orElse("none"));
         result.put("passenger",hunter.isPassenger());result.put("target",hunter.getTarget()==null?"none":hunter.getTarget().getUUID().toString());
-        for(String field:java.util.List.of("TAG_INTENT","TAG_INTENT_UNTIL","TAG_TARGET_ID","TAG_DEST_X","TAG_DEST_Y","TAG_DEST_Z","TAG_NEXT_THINK","TAG_LAST_MOVE_COMMAND")){
+        for(String field:java.util.List.of("TAG_INTENT","TAG_INTENT_UNTIL","TAG_TARGET_ID","TAG_DEST_X","TAG_DEST_Y","TAG_DEST_Z","TAG_NEXT_THINK","TAG_LAST_MOVE_COMMAND","TAG_ATTACK_COMMIT_UNTIL","TAG_NEXT_BACKLINE_ATTACK","TAG_LAST_BACKLINE_ATTACK")){
             String key=(String)movement.getField(field).get(null);var value=tag.get(key);
             String text=value==null?"missing":value.toString();
             result.put(field,(value==null?0:value.getId())+":"+(text.length()>160?text.substring(0,160):text));

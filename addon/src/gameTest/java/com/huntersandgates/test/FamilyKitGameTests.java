@@ -207,27 +207,34 @@ public final class FamilyKitGameTests {
                     preparedField=index;later(110,()->run(index));return;
                 }
                 if(npc&&usesMovementLane(ability)){
+                    boolean rangerSlipstream="wind_2".equals(ability.id());
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
                     boolean dashImpact=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.DASH)
                             &&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.AREA_ATTACK);
                     if(dashImpact)distance=(int)(ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.DASH).mapToDouble(s->s.number("range",7)).sum()
                             +ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.AREA_ATTACK).mapToDouble(s->s.number("radius",5)).min().orElse(5)-1);
-                    h.assertTrue(h.getBounds().contains(h.absoluteVec(new Vec3(.5,1.5,1.5)))
-                                    &&h.getBounds().contains(h.absoluteVec(new Vec3(distance+5.5,5.5,1.5))),
+                    // Fourteen blocks is already the Ranger's native firing
+                    // distance, where HOLD_DISTANCE is legitimate and cannot
+                    // fund Slipstream. A nearby controlled threat instead asks
+                    // the original owner for a real retreat, with floor behind
+                    // the actor and on both native lateral choices.
+                    if(rangerSlipstream)distance=6;
+                    double actorX=rangerSlipstream?12.5:3.5,laneZ=rangerSlipstream?15.5:1.5;
+                    int minX=rangerSlipstream?2:0,maxX=rangerSlipstream?24:distance+5;
+                    int minZ=rangerSlipstream?11:1,maxZ=rangerSlipstream?20:1;
+                    h.assertTrue(h.getBounds().contains(h.absoluteVec(new Vec3(minX+.5,1.5,minZ+.5)))
+                                    &&h.getBounds().contains(h.absoluteVec(new Vec3(maxX+.5,5.5,maxZ+.5))),
                             "The complete native movement lane must fit its allocated GameTest arena: "+ability.id());
                     // Stay inside this test column; a long Z path crosses the
                     // next row's real GameTest block and correctly fails LOS.
-                    for(int x=0;x<=distance+5;x++){
-                        h.setBlock(new BlockPos(x,1,1),Blocks.STONE);
-                        for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,1),Blocks.AIR);
+                    for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+                        h.setBlock(new BlockPos(x,1,z),Blocks.STONE);
+                        for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,z),Blocks.AIR);
                     }
-                    // Large kits normally start at (8.5,8.5). Their movement
-                    // fixture uses the supported z=1 lane, so both participants
-                    // must share that lane: leaving the caster at the large-kit
-                    // origin turns an intended 14-block pursuit into an 11.4-block
-                    // flank decision, which the native advance gate must reject.
-                    place(actor,3.5,1.5);actor.setDeltaMovement(Vec3.ZERO);
-                    place(target,3.5+distance,1.5);
+                    // Place both participants on the same supported lane even
+                    // when a large kit normally starts at (8.5,8.5).
+                    place(actor,actorX,laneZ);actor.setDeltaMovement(Vec3.ZERO);
+                    place(target,actorX+distance,laneZ);
                     h.assertTrue(Math.abs(actor.distanceTo(target)-distance)<.01,
                             "The native movement fixture preserves its authored approach distance");
                     if(preparedTeleport!=index){preparedTeleport=index;later(2,()->run(index));return;}

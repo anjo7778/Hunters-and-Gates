@@ -156,7 +156,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         final Map<String,Object> ordinarySAdmission=new LinkedHashMap<>();
         final Set<String> historicalResearch;final long startNanos=System.nanoTime();
         Kind kind=Kind.DISCOVERY,observedAdmissionCooldownKind;DatapackGateEntity gate;NativeSharedMonarchGodContinuation god;
-        int age,lastCast=-20,lastAttack=-20,traceAt,phase;long paidMana;boolean admitted,closed,failureEvidenceAttempted;
+        int age,lastCast=-20,lastAttack=-20,traceAt,phase;long paidMana;boolean admitted,closed,failureEvidenceAttempted,initialDiscoveryCohortChecked;
         final List<Map<String,Object>> firstCombatObservations=new ArrayList<>();
         final Deque<Map<String,Object>> recentCombatObservations=new ArrayDeque<>();
         List<MonarchAuthorityJourney.Paid> observedLessons=List.of();List<LivingEntity> lastObservedTargets=List.of();
@@ -433,6 +433,21 @@ public final class NativeSharedMonarchJourneyGameTests {
                         "Only original native spawned enemies with unchanged AI, physics and health owner are targets");
                 var previous=observedBodies.putIfAbsent(id,body);h.assertTrue(previous==null||previous==body,"Original enemy identity cannot be replaced");
                 h.assertTrue(observedBodies.size()<=8,"One bounded original roster; no artificial replacement enemies");result.add(body);
+            }
+            if(kind==Kind.DISCOVERY&&!initialDiscoveryCohortChecked){
+                // Native teleport acknowledgement can delay this first input.
+                // Bind the original ARM time to the first current gallery wave,
+                // not to later waves that legitimately activate after combat.
+                long firstScheduled=instance.encounters().stream().filter(e->e.activated()&&!e.completed())
+                        .filter(e->result.stream().anyMatch(body->e.trackedMobs().contains(body.getUUID())))
+                        .mapToLong(DungeonInstanceSavedData.EncounterState::scheduledGameTime).min().orElse(-1);
+                var checkpoint=PowerPolicyServer.authorityLedger(p.server).monarchJourneys().get(observation.attempt());
+                h.assertTrue(firstScheduled>=0&&checkpoint!=null&&checkpoint.state()==MonarchAuthorityJourney.State.ARMED
+                                &&checkpoint.owner().equals(p.getUUID())&&checkpoint.instance().equals(instance.id())
+                                &&checkpoint.armedAt()>=firstScheduled,
+                        "Original Discovery cannot arm before its first actual native gallery cohort: scheduled="+firstScheduled
+                                +" armed="+(checkpoint==null?-1:checkpoint.armedAt()));
+                initialDiscoveryCohortChecked=true;
             }
             result.sort(Comparator.comparingDouble(p::distanceToSqr));return result;
         }

@@ -322,10 +322,15 @@ public final class MonarchAuthorityTrials {
                 if(candidate==null||candidate.completed()||!candidate.dimension().equals(level.dimension())||!candidate.participants().equals(Set.of(owner.getUUID()))
                         ||candidate.rooms().isEmpty()||candidate.rooms().size()>256||candidate.encounters().size()>256||!inside(candidate,owner)
                         ||!MonarchAuthorityGate.ordinaryS(owner,candidate))return false;
+                // Native Gate entry can precede its first encounter activation.
+                // Do not start personal lesson clocks before a current original
+                // cohort exists; later rooms and waves remain ordinary captures.
+                var candidates=captureCandidates(level,candidate,id);
+                if(candidates.isEmpty())return false;
                 // A loaded original may still await entity visibility under an
                 // existing native ticking demand. Distant active rooms outside
                 // that demand keep their ordinary multi-room capture behavior.
-                for(var original:captureCandidates(level,candidate,id)){
+                for(var original:candidates){
                     var body=original.body();
                     if(level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(body.chunkPosition().toLong())
                             &&!level.isPositionEntityTicking(body.blockPosition()))return false;

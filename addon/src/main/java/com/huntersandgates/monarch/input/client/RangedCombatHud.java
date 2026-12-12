@@ -73,7 +73,7 @@ public final class RangedCombatHud {
             lines.add(text("recovered",s.recoveryObserved()?number(s.recovered()):"?"));
             lines.add(text("net",s.netObserved()?number(s.net()):"?"));
             lines.add(s.focused()?text("focus",number(s.karma())):text("no_focus"));
-            lines.add(text("authority_locked"));}
+            lines.add(Component.literal(s.eye()?"Eye active | ":"Eye passive | ").append(text("authority_locked")));}
         g.pose().pushPose();g.pose().translate(x,y,0);g.pose().scale((float)l.scale(),(float)l.scale(),1);
         int alpha=(int)Math.round(255*l.opacity());g.fill(0,0,WIDTH,HEIGHT,(alpha<<24)|0x071421);
         try{for(int i=0;i<lines.size();i++)g.drawString(mc.font,mc.font.plainSubstrByWidth(lines.get(i).getString(),WIDTH-12),6,5+i*10,(alpha<<24)|0xdceeff,false);}

@@ -54,7 +54,10 @@ final class RangedNativeCooldownMigration {
     static int currentGroupRemaining(ServerPlayer owner,String legacyRoot){
         long now=nativeNow(owner);
         var destination=RangedLegacyRoutes.route(legacyRoot).orElseThrow(()->new IllegalArgumentException("Unknown ranged root")).destination();
-        if(!destination.castRequest())throw new IllegalArgumentException("Archived/passive roots cannot request a merged cast");
+        // Karma remains passive under ordinary dispatch. The explicitly paid
+        // awakened Eye uses that SAME learned alias and original native clock;
+        // this read-only clock check cannot authorize either effect.
+        if(!destination.castRequest()&&destination!=RangedLegacyRoutes.Destination.KARMA)throw new IllegalArgumentException("Archived/passive roots cannot request a merged cast");
         long until=read(owner,destination.canonicalRoot,now).expiry;
         for(String root:RangedLegacyRoutes.legacyIds())if(RangedLegacyRoutes.route(root).orElseThrow().destination()==destination)
             until=Math.max(until,read(owner,root,now).expiry);

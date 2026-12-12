@@ -90,6 +90,16 @@ public final class RangedPlayerControls {
             case UTILITY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
+                if(choices.utility()==RangedPreferences.Utility.EYE){
+                    var existing=runtime.awakenedEye();
+                    if(existing!=null){existing.discard();feedback(p,"Awakened Eye ended; passive warnings remain.");return;}
+                    var ability=PowerCatalog.get().abilities().get(RangedLegacyRoutes.Destination.KARMA.canonicalRoot);
+                    if(ability==null||!HunterSkills.hasLearned(p,ability.name())||!PowerEvolution.canUse(p,ability)){
+                        feedback(p,"Passive Eye warnings are available. Learn and qualify for native Karmic Retribution to awaken the paid Eye.");return;
+                    }
+                    if(RangedEyeIntent.invoke(p,()->HunterAbilityRegistry.cast(p,ability.name())))feedback(p,"Awakened Eye active; native mana pays for unobscured surrounding warnings.");
+                    return;
+                }
                 if(choices.utility()!=RangedPreferences.Utility.LEVITATION){feedback(p,"This Judgment utility is not available yet.");return;}
                 var existing=runtime.personalFlight();
                 if(existing!=null){existing.discard();feedback(p,"Personal levitation ended.");return;}

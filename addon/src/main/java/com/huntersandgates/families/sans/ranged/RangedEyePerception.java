@@ -17,6 +17,15 @@ final class RangedEyePerception {
     static boolean projectileWarning(Vec3 toward,Vec3 actualLook,double actualPerception,double visualReach,boolean silent){
         return closeWarning(toward,actualLook,actualPerception,visualReach,silent);
     }
+    static boolean awakenedWarning(Vec3 toward,Vec3 actualLook,double actualPerception,double visualReach,boolean silent,boolean actualPaidEye){
+        if(closeWarning(toward,actualLook,actualPerception,visualReach,silent))return true;
+        // The caller still needs its original native current body, hostility,
+        // invisibility/physics, LOS, preparation and bounded work checks.
+        // Silence counters the additional rear channel. No range extension.
+        return actualPaidEye&&!silent&&toward!=null&&actualLook!=null&&Double.isFinite(toward.lengthSqr())&&Double.isFinite(actualLook.lengthSqr())
+                &&actualLook.lengthSqr()>=.99&&actualLook.lengthSqr()<=1.01&&Double.isFinite(actualPerception)&&actualPerception>=0
+                &&Double.isFinite(visualReach)&&visualReach>=1&&visualReach<=48&&toward.lengthSqr()<=visualReach*visualReach;
+    }
     private static boolean closeWarning(Vec3 toward,Vec3 actualLook,double actualPerception,double visualReach,boolean silent){
         if(toward==null||actualLook==null||!Double.isFinite(toward.lengthSqr())||!Double.isFinite(actualLook.lengthSqr())
                 ||actualLook.lengthSqr()<.99||actualLook.lengthSqr()>1.01||!Double.isFinite(actualPerception)||actualPerception<0

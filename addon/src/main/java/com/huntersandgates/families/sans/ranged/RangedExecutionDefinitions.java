@@ -23,7 +23,15 @@ public final class RangedExecutionDefinitions {
             "handler",new JsonPrimitive("sans:ranged_evasion"),"range",new JsonPrimitive(8),"duration_ticks",new JsonPrimitive(4)));
     public static final PowerCatalog.Step FLIGHT=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
             "handler",new JsonPrimitive("sans:ranged_flight"),"range",new JsonPrimitive(1),"duration_ticks",new JsonPrimitive(1024)));
+    public static final PowerCatalog.Step EYE=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of(
+            "handler",new JsonPrimitive("sans:ranged_eye"),"range",new JsonPrimitive(1),"duration_ticks",new JsonPrimitive(1024)));
     private RangedExecutionDefinitions(){}
+    static PowerCatalog.Ability eye(PowerCatalog.Ability original){
+        if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
+                ||!original.id().equals(RangedLegacyRoutes.Destination.KARMA.canonicalRoot))
+            throw new IllegalArgumentException("Original registered learned Karma alias required for explicitly requested awakened Eye");
+        return new PowerCatalog.Ability(original.id(),original.family(),original.name(),original.summary(),original.detail(),original.color(),original.cost(),original.cooldown(),original.tier(),List.of(EYE),original.requiredMastery());
+    }
     static PowerCatalog.Ability flight(PowerCatalog.Ability original){
         if(original==null||!original.family().equals("sans")||PowerCatalog.get().abilities().get(original.id())!=original
                 ||RangedLegacyRoutes.route(original.id()).orElseThrow().destination()!=RangedLegacyRoutes.Destination.LEVITATION)

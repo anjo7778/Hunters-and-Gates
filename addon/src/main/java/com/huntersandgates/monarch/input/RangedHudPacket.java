@@ -22,13 +22,13 @@ public record RangedHudPacket(UUID session,UUID owner,RangedHudSnapshot snapshot
         public RangedHudPacket decode(RegistryFriendlyByteBuf b){return new RangedHudPacket(b.readUUID(),b.readUUID(),new RangedHudSnapshot(
                 b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),
                 b.readUtf(48),b.readUtf(48),b.readUtf(48),b.readUtf(48),b.readUtf(48),b.readBoolean(),b.readBoolean(),b.readDouble(),
-                b.readBoolean(),b.readDouble(),b.readBoolean(),b.readDouble()));}
+                b.readBoolean(),b.readDouble(),b.readBoolean(),b.readDouble(),b.readBoolean()));}
         public void encode(RegistryFriendlyByteBuf b,RangedHudPacket p){var s=p.snapshot();b.writeUUID(p.session());b.writeUUID(p.owner());
             b.writeVarInt(s.nativeTick());b.writeVarInt(s.blasters());b.writeVarInt(s.blasterLimit());b.writeVarInt(s.bones());b.writeVarInt(s.boneLimit());b.writeVarInt(s.recovery());
             b.writeUtf(s.dodge(),48);b.writeUtf(s.formation(),48);b.writeUtf(s.firing(),48);b.writeUtf(s.type(),48);b.writeUtf(s.pattern(),48);
-            b.writeBoolean(s.activity());b.writeBoolean(s.focused());b.writeDouble(s.karma());b.writeBoolean(s.recoveryObserved());b.writeDouble(s.recovered());b.writeBoolean(s.netObserved());b.writeDouble(s.net());}
+            b.writeBoolean(s.activity());b.writeBoolean(s.focused());b.writeDouble(s.karma());b.writeBoolean(s.recoveryObserved());b.writeDouble(s.recovered());b.writeBoolean(s.netObserved());b.writeDouble(s.net());b.writeBoolean(s.eye());}
     };
     @Override public Type<RangedHudPacket> type(){return TYPE;}
     public static void installClient(Consumer<RangedHudPacket> next){if(installed)throw new IllegalStateException("One Sans HUD receiver required");receiver=Objects.requireNonNull(next);installed=true;}
-    public static void register(RegisterPayloadHandlersEvent e){e.registrar("sans-combat-hud-1").optional().playToClient(TYPE,CODEC,(p,c)->c.enqueueWork(()->receiver.accept(p)));}
+    public static void register(RegisterPayloadHandlersEvent e){e.registrar("sans-combat-hud-2").optional().playToClient(TYPE,CODEC,(p,c)->c.enqueueWork(()->receiver.accept(p)));}
 }

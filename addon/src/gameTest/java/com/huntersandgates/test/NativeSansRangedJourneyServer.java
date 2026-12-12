@@ -61,7 +61,7 @@ public final class NativeSansRangedJourneyServer {
     }
     public static void observeOriginalNativeSkillSerializer(ServerPlayer p,boolean before){
         var scenario=active;
-        if(scenario==null||!(scenario.levitationRequested||scenario.meleeRequested)||scenario.stage.equals("seed")||scenario.finished||scenario.player==null||scenario.player.p!=p
+        if(scenario==null||!(scenario.levitationRequested||scenario.meleeRequested||scenario.eyeRequested)||scenario.stage.equals("seed")||scenario.finished||scenario.player==null||scenario.player.p!=p
                 ||!p.server.isSameThread()||p.server.getPlayerList().getPlayer(p.getUUID())!=p)return;
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(frame->
                 frame.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&frame.getMethodName().equals("syncJobSkills"))))return;
@@ -91,7 +91,7 @@ public final class NativeSansRangedJourneyServer {
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         if(active==null||active.finished||active.server!=e.getServer())return;
         if(active.jobJourney!=null)return;
-        try{if(active.levitationJourney!=null)active.levitationJourney.tick();else if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
+        try{if(active.eyeJourney!=null)active.eyeJourney.tick();else if(active.levitationJourney!=null)active.levitationJourney.tick();else if(active.meleeJourney!=null)active.meleeJourney.tick();else if(active.lifecycle!=null)active.lifecycle.tick();else if(active.gravityJourney!=null)active.gravityJourney.tick();else active.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
     /** Native tickCount has already advanced at this event. Submit the Job
      * driver's ordinary user packets before world/controller/passive work,
@@ -292,7 +292,7 @@ public final class NativeSansRangedJourneyServer {
             survival();acknowledge();
         }
         void join(){
-            var observed=active!=null&&(active.levitationRequested||active.meleeRequested)&&active.player==this?nativeSkillSample(p):null;
+            var observed=active!=null&&(active.levitationRequested||active.meleeRequested||active.eyeRequested)&&active.player==this?nativeSkillSample(p):null;
             p.server.getPlayerList().placeNewPlayer(transport,p,cookie);
             if(observed!=null)active.nativeJoinSerialization=new NativeSkillSerialization("net.minecraft.server.players.PlayerList.placeNewPlayer",observed,nativeSkillSample(p),active.nextNativeSkillCall());
             joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;
@@ -1785,6 +1785,79 @@ public final class NativeSansRangedJourneyServer {
         }
     }
 
+    /** Separate controlled native payment/perception component; not an earned
+     * skill/trial certificate or a physical keyboard/combat-damage proof. */
+    private static final class EyeJourney {
+        final Scenario s;final ServerPlayer owner;final UUID nonce;final String raw;
+        final List<NativeCastCommits.Receipt> roots=new ArrayList<>();NativeCastCommits.Subscription watcher;
+        RangedEyeController source;int ticks,phase,rootAt,sequence=40000;
+        EyeJourney(Scenario s){this.s=s;owner=s.player.p;nonce=s.player.controls.session();raw=state(owner).Plist;
+            check(s.eyeRequested&&s.master&&FamilyConstructs.count(owner)==0&&!RangedCombatRuntime.supportsPaidAwakenedEye(owner),"Separate explicit controlled native Eye fixture starts without any source");
+            s.report.put("eye_initial",sample());s.report.put("controls_session",nonce.toString());}
+        Map<String,Object> sample(){var m=new LinkedHashMap<String,Object>();m.put("owner",owner.getUUID());m.put("body",System.identityHashCode(owner));
+            m.put("native_tick",s.server.getTickCount());m.put("player_tick",owner.tickCount);m.put("position",owner.position());m.put("velocity",owner.getDeltaMovement());
+            m.put("mana",HunterMana.current(owner));m.put("maximum",HunterMana.maximum(owner));m.put("sources",FamilyConstructs.count(owner));
+            m.put("level",state(owner).Level);m.put("job",state(owner).JOB);m.put("points",state(owner).SkillPoints);m.put("learned",state(owner).Plist);
+            m.put("revision",RangedPreferencesStore.read(owner).preferences().orElseThrow().revision());m.put("gravity",owner.getGravity());
+            m.put("no_gravity",owner.isNoGravity());m.put("no_physics",owner.noPhysics);m.put("flying",owner.getAbilities().flying);m.put("may_fly",owner.mayFly());return m;}
+        void input(MonarchControlPacket.Input request){owner.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(request));}
+        MonarchControlPacket.Input tap(){int gesture=++sequence;return new MonarchControlPacket.Input(nonce,sequence,10,MonarchInputArbiter.Kind.TAP.ordinal(),gesture);}
+        net.minecraft.world.entity.projectile.Arrow rearArrow(){
+            var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,owner.serverLevel());var look=owner.getLookAngle();
+            arrow.setPos(owner.getEyePosition().subtract(look.scale(6)));arrow.shoot(look.x,look.y,look.z,1.6f,0);
+            check(!arrow.isNoGravity()&&!arrow.noPhysics&&!arrow.isSilent()&&!arrow.isInvisible()&&owner.serverLevel().addFreshEntity(arrow),"Original ordinary dry airborne rear arrow fixture required");return arrow;
+        }
+        RangedThreatObservation.Snapshot observe(){return RangedThreatObservation.capture(owner).snapshot().orElseThrow(()->new AssertionError("Complete current original native perception snapshot required"));}
+        void tick()throws Exception{
+            ticks++;check(ticks<500,"Separate original native Eye proof must finish within its unchanged native clock budget");s.player.acknowledge();s.custody();
+            check(owner==s.player.p&&s.ready.current(owner)&&nonce.equals(s.player.controls.session())&&owner.connection.player==owner&&owner.isAlive()
+                    &&!owner.isNoGravity()&&!owner.noPhysics&&!owner.getAbilities().flying&&!owner.mayFly()&&!owner.isInvulnerable()
+                    &&state(owner).Level==80&&state(owner).JOB==0&&state(owner).SkillPoints==7&&s.originalRawSkillCustody(raw,state(owner).Plist),"Original current living native Eye owner/progression/raw skill/physics custody required");
+            var ability=PowerCatalog.get().abilities().get("sans_karmic_retribution");
+            check(HunterSkills.hasLearned(owner,ability.name())&&com.huntersandgates.platform.PowerEvolution.canUse(owner,ability),"Actual original learned qualified native Karma alias required; fixture is not earned learning");
+            if(phase==0){
+                if(AbilityCooldowns.remainingTicks(owner,"huntersgates",ability.id())>0)return;
+                check(RangedPreferencesStore.read(owner).preferences().orElseThrow().utility()==RangedPreferences.Utility.EYE,"Original default Eye choice must persist without a direct preference write");
+                owner.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(owner.getX(),owner.getY(),owner.getZ(),0,0,owner.onGround()));
+                var before=sample();check(!HunterAbilityRegistry.cast(owner,ability.name())&&before.equals(sample()),"Ordinary passive Karma cast cannot activate the Eye, spend, move or create a source outside explicit utility intent");
+                s.report.put("eye_original_passive_cast_rejected",true);
+                watcher=NativeCastCommits.observe(owner,100,r->{check(r.ability()==ability&&r.actorId().equals(owner.getUUID())&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!r.borrowed()&&r.paidAmount()>0&&roots.isEmpty(),"One exact original positive native Eye root receipt required");roots.add(r);}).orElseThrow();
+                var arrow=rearArrow();
+                try{
+                    var passive=observe();check(passive.current(owner)&&passive.trajectories().stream().noneMatch(t->t.originalSource().equals(arrow.getUUID())),"A distant rear native arrow is outside the unchanged passive warning angle");
+                    var position=owner.position();var velocity=owner.getDeltaMovement();double bank=HunterMana.current(owner);var request=tap();input(request);
+                    var bodies=owner.serverLevel().getEntitiesOfClass(RangedEyeController.class,owner.getBoundingBox().inflate(2),e->e.ownedBy(owner)&&e.fundedActive()&&e.leaseValid());
+                    check(bodies.size()==1&&FamilyConstructs.count(owner)==1&&roots.size()==1&&bank-HunterMana.current(owner)==roots.getFirst().paidAmount()
+                            &&RangedCombatRuntime.supportsPaidAwakenedEye(owner)&&RangedCombatRuntime.current(owner).orElseThrow().hud().orElseThrow().eye()
+                            &&position.equals(owner.position())&&velocity.equals(owner.getDeltaMovement()),"Explicit original native utility input pays exactly once for one nonmoving original Eye source and actual owner HUD state");source=bodies.getFirst();
+                    var paid=observe();check(paid.current(owner)&&!passive.current(owner)&&paid.trajectories().stream().anyMatch(t->t.originalSource().equals(arrow.getUUID())),"Same actual unobscured native rear arrow becomes observed only with the genuine paid Eye; old passive snapshot is stale");
+                    s.report.put("eye_actual_rear_arrow",Map.of("native_tick",s.server.getTickCount(),"original_arrow",arrow.getUUID(),"position",arrow.position(),"velocity",arrow.getDeltaMovement(),"owner_position",owner.position(),"owner_look",owner.getLookAngle(),"actual_paid_trajectories",paid.trajectories(),"scope","Actual native current observation only; authored probe removed after observation without claiming a hit, damage, defeat or earned progress"));
+                    double paidBank=HunterMana.current(owner);input(request);check(HunterMana.current(owner)==paidBank&&!source.isRemoved()&&FamilyConstructs.count(owner)==1,"Exact utility replay cannot toggle, duplicate, move or charge the paid Eye");
+                    var receipt=roots.getFirst();s.report.put("eye_original_root",Map.of("event",receipt.eventId(),"source_ability",receipt.abilityId(),"actor",receipt.actorId(),"actual_paid_mana",receipt.paidAmount(),"native_tick",s.server.getTickCount(),"bank_before",bank,"bank_after",paidBank));
+                    s.report.put("eye_original_source",source.getUUID());s.report.put("eye_after_root",sample());s.report.put("eye_original_replay_rejected",true);rootAt=s.server.getTickCount();phase=1;
+                    check(RangedCombatRuntime.current(owner).orElseThrow().manaDemands().stream().anyMatch(d->d.channel()==RangedManaForecast.Channel.EYE
+                            &&d.nativePrice()==receipt.paidAmount()&&d.nextInTicks()==20&&d.intervalTicks()==20),"Actual paid Eye enters the shared native spending forecast immediately in its root commit tick");
+                    s.report.put("eye_original_immediate_shared_forecast",true);
+                }finally{arrow.discard();}return;
+            }
+            check(!source.isRemoved()&&source.fundedActive()&&source.leaseValid()&&source.ownedBy(owner)&&RangedCombatRuntime.supportsPaidAwakenedEye(owner)&&FamilyConstructs.count(owner)==1,"Same real original paid Eye remains supported");
+            if(s.server.getTickCount()-rootAt<26)return;
+            var history=source.continuingDebits();check(!history.isEmpty()&&history.stream().allMatch(d->d.paidMana()>0&&d.beforeMana()-d.afterMana()==d.paidMana()),"Actual continuing native Eye debit with exact finite bank change required");
+            var last=history.getLast();var forgery=new RangedEyeController(RangedEyeRegistration.TYPE.get(),owner.level());
+            check(last.supports(source,s.server.getTickCount())&&!last.supports(forgery,s.server.getTickCount())&&!last.supports(source,s.server.getTickCount()+1),"Opaque original Eye interval cannot transfer source or pretend a future native clock");
+            s.report.put("eye_original_upkeep",history.stream().map(d->Map.of("event",d.event(),"source",source.getUUID(),"native_tick",d.nativeTick(),"paid",d.paidMana(),"before",d.beforeMana(),"after",d.afterMana())).toList());
+            s.report.put("eye_original_service_forgery_rejected",true);s.report.put("eye_before_dismiss",sample());var arrow=rearArrow();
+            try{
+                var paid=observe();check(paid.current(owner)&&paid.trajectories().stream().anyMatch(t->t.originalSource().equals(arrow.getUUID())),"Actual paid native rear observation required before genuine source dismissal");
+                var position=owner.position();var velocity=owner.getDeltaMovement();double bank=HunterMana.current(owner);int recovery=AbilityCooldowns.remainingTicks(owner,"huntersgates",ability.id());
+                input(tap());check(source.isRemoved()&&FamilyConstructs.count(owner)==0&&!RangedCombatRuntime.supportsPaidAwakenedEye(owner)&&!RangedCombatRuntime.current(owner).orElseThrow().hud().orElseThrow().eye()&&!paid.current(owner)
+                        &&bank==HunterMana.current(owner)&&recovery==AbilityCooldowns.remainingTicks(owner,"huntersgates",ability.id())&&position.equals(owner.position())&&velocity.equals(owner.getDeltaMovement()),"Ordinary utility tap retires only its paid Eye with no refund, movement or native cooldown reset; old perception snapshot cannot survive");
+                var passive=observe();check(passive.current(owner)&&passive.trajectories().stream().noneMatch(t->t.originalSource().equals(arrow.getUUID())),"Actual source retirement restores unchanged passive rear warning exclusion");
+            }finally{arrow.discard();}
+            s.report.put("eye_after_dismiss",sample());s.report.put("eye_original_cleanup_restores_passive",true);s.report.put("eye_no_earned_or_physical_client_claim",true);watcher.close();s.finish();
+        }
+    }
+
     private static final class Scenario {
         final MinecraftServer server;final int startedNativeTick;final Path directory,world;final String run,source,stage,development;final boolean advanced,master;final UUID owner;
         final Map<String,Object> report=new LinkedHashMap<>();
@@ -1833,6 +1906,7 @@ public final class NativeSansRangedJourneyServer {
         final boolean meleeRequested=Boolean.getBoolean("huntersgates.sansMeleeJourney");MeleeJourney meleeJourney;
         JobJourney jobJourney;
         final boolean levitationRequested=Boolean.getBoolean("huntersgates.sansLevitationJourney");LevitationJourney levitationJourney;
+        final boolean eyeRequested=Boolean.getBoolean("huntersgates.sansAwakenedEyeJourney");EyeJourney eyeJourney;
         Lifecycle lifecycle;
         final boolean lifecycleRequested=Boolean.getBoolean("huntersgates.sansGasterLifecycle");
         boolean retainedPlanningObserved;
@@ -1868,17 +1942,17 @@ public final class NativeSansRangedJourneyServer {
             this.server=server;startedNativeTick=server.getTickCount();directory=FMLPaths.GAMEDIR.get().toAbsolutePath().normalize();world=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
             run=System.getProperty("huntersgates.sansRangedJourneyRun","");source=System.getProperty("huntersgates.sansRangedJourneySource","");stage=System.getProperty("huntersgates.sansRangedJourneyStage","");
             development=System.getProperty("huntersgates.sansRangedJourneyDevelopment","beginner");check(List.of("beginner","advanced","master").contains(development),"Explicit controlled development fixture required");advanced=development.equals("advanced");master=development.equals("master");
-            check(master==levitationRequested,"Controlled Master fixture is exclusive to the personal Sans utility profile");
+            check(master==(levitationRequested||eyeRequested),"Controlled Master fixture is exclusive to separate personal Sans utility profiles");
             check(UUID.fromString(run).toString().equals(run)&&source.matches("[0-9a-f]{40}")&&List.of("seed","adopted","reopened").contains(stage),"Exact native Sans run/source/stage required");
             check(world.getParent().equals(directory)&&world.getFileName().toString().equals("native-world")&&Files.readString(directory.resolve("sans-ranged-journey.marker")).trim().equals(run),"Only this explicitly marked new disposable world is in scope");
             check(!Boolean.getBoolean("huntersgates.workshopRestart")&&!Boolean.getBoolean("huntersgates.progressionJourney"),"Other native scenarios must remain inactive");
             owner=UUID.nameUUIDFromBytes(("HG-Sans-disk-"+run).getBytes(StandardCharsets.UTF_8));
-            check((lifecycleRequested?1:0)+(gravityRequested?1:0)+(learningRequested?1:0)+(jobRequested?1:0)+(levitationRequested?1:0)<=1,"One separate native scenario at a time");
+            check((lifecycleRequested?1:0)+(gravityRequested?1:0)+(learningRequested?1:0)+(jobRequested?1:0)+(levitationRequested?1:0)+(eyeRequested?1:0)<=1,"One separate native scenario at a time");
             check(!learningRequested||!advanced,"Learning journey uses ordinary Beginner mastery only");
             check(!jobRequested||!advanced,"Actual native Job Change uses no seeded earned mastery");
             check(!gravityRequested||advanced,"Separate gravity requires controlled Advanced native seed");
             check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
-            report.put("qualification_scenario",levitationRequested?"levitation":meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
+            report.put("qualification_scenario",eyeRequested?"eye":levitationRequested?"levitation":meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
             report.put("original_job_projectile_incoming_before_conversion",originalProjectileIncoming);
             report.put("original_job_gaster_controller_tick_observations",originalGasterTicks);
@@ -1890,6 +1964,7 @@ public final class NativeSansRangedJourneyServer {
             report.put("development",development);report.put("controlled_mastery_fixture",advanced||master);
             report.put("scope","Controlled native Sans migration, original saved custody and paid source proof. Advanced variant seeds explicit level50/advanced mastery only in its fresh seed process; NOT earned mastery, Job Change, Authority, trials, rendered or full redesign acceptance.");
             if(levitationRequested)report.put("scope","Controlled fresh native level80/Expert personal Sans utility fixture, not earned progression, Job, Authority, trial, real-client input or physical hover proof. Actual native root/opaque upkeep/controller/cleanup only; original server connection ticks the player.");
+            if(eyeRequested)report.put("scope","Separate controlled fresh level80/Expert original learned Karma fixture for paid awakened Eye only. Actual native mana/cooldown/source/replay/upkeep and original rear arrow perception; never earned learning/mastery/Job/Authority, actual hostile damage or real-client Eye acceptance.");
             if(jobRequested)report.put("scope","Controlled fresh native class/XP/resource seed uses original level/automatic stat awards and original point investment. Actual normal learning, original native quest and earned chambers/claim must be proven separately; no earned initial level40/mastery history or later Authority/rendered/full Sans acceptance is claimed.");
             check(PowerPolicyServer.healthy(server)&&PowerPolicyServer.sharedProgressionVersion(server)==(stage.equals("seed")?0:1)&&PowerPolicyServer.sansRangedVersion(server)==(stage.equals("seed")?0:1),"Original world must be adopted only by the offline helper between processes");
             prepareArena(server.overworld());report.put("native_source_arena_real_enclosure",true);report.put("native_source_arena_feet_y",ARENA_FEET);
@@ -1902,7 +1977,7 @@ public final class NativeSansRangedJourneyServer {
             check(item.is(Items.IRON_SWORD)&&item.getDamageValue()==37&&marker!=null&&marker.copyTag().getUUID("original").equals(owner),"Exact original native item custody must survive");
             if(!jobRequested)check(state(p).JOB==0&&state(p).SkillPoints==7&&state(p).HunterRank==0,"No native job, rank or skill points are granted by migration");
             else check(Double.isFinite(state(p).SkillPoints)&&state(p).SkillPoints>=0&&(state(p).JOB==0||net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()),"Only the actual original native quest/selection owners can advance this native Job Change actor");
-            if(levitationRequested||meleeRequested)check(originalRawSkillCustody(learned,state(p).Plist),"Raw custody requires exact original load/join/formatter evidence; never normalize or rewrite native skills");
+            if(levitationRequested||meleeRequested||eyeRequested)check(originalRawSkillCustody(learned,state(p).Plist),"Raw custody requires exact original load/join/formatter evidence; never normalize or rewrite native skills");
             else if(!learningRequested&&!jobRequested)check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
             else {
                 var before=java.util.Arrays.stream(learned.split("[.,]" )).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
@@ -1959,9 +2034,15 @@ public final class NativeSansRangedJourneyServer {
                         var portfolio=com.huntersandgates.progression.PowerProgression.get(p).orElseThrow();
                         var fixture=com.huntersandgates.progression.FamilyProgress.BEGINNER.preserveLegacy(com.huntersandgates.policy.PowerMastery.EXPERT,List.of());
                         check(com.huntersandgates.progression.PowerProgression.updatePlayer(p,portfolio.revision(),portfolio.progress("sans",fixture)),"Explicit fresh controlled Expert fixture; never earned Authority");
-                        HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_soul_levitation").name());
+                        // Freeze the new canonical Expert learning in the
+                        // fresh controlled utility seed BEFORE raw custody is
+                        // recorded. Otherwise its ordinary periodic learning
+                        // would correctly change a later immutable baseline.
+                        // This is not earned learning/mastery qualification.
+                        HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_karmic_retribution").name());
+                        if(levitationRequested)HunterSkills.learn(p,PowerCatalog.get().abilities().get("sans_soul_levitation").name());
                     }
-                    if(meleeRequested||levitationRequested){
+                    if(meleeRequested||levitationRequested||eyeRequested){
                         // Both original native APIs own valid serializations:
                         // HunterSkills writes a leading '.', native job-skill
                         // synchronization removes it every40ticks. Observe
@@ -1982,11 +2063,11 @@ public final class NativeSansRangedJourneyServer {
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
                 learned=state(p).Plist;report.put("raw_loaded_mana",state(p).MP);report.put("raw_loaded_journal",journal(p).toString());
-                if(levitationRequested||meleeRequested)report.put((meleeRequested?"melee":"utility")+"_native_before_join",nativeSkillSample(player.p));
-                custody();player.join();if(!jobRequested&&!meleeRequested&&!levitationRequested)player.p.setNoGravity(true);
+                if(levitationRequested||meleeRequested||eyeRequested)report.put((meleeRequested?"melee":"utility")+"_native_before_join",nativeSkillSample(player.p));
+                custody();player.join();if(!jobRequested&&!meleeRequested&&!levitationRequested&&!eyeRequested)player.p.setNoGravity(true);
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
-                    if(meleeRequested||levitationRequested){seedSkillSerialization.put("post_join_format",learned);seedSkillSerialization.put("post_join_skills",List.copyOf(HunterSkills.learned(player.p)));}
+                    if(meleeRequested||levitationRequested||eyeRequested){seedSkillSerialization.put("post_join_format",learned);seedSkillSerialization.put("post_join_skills",List.copyOf(HunterSkills.learned(player.p)));}
                     if(learningRequested){report.put("learning_before",learned);report.put("learning_after",state(player.p).Plist);report.put("learning_seed_uses_original_owner_only",true);}
                     check(RangedPlayerSessions.ready(player.p).isEmpty()&&PowerCombat.familyAdmissionOpen(player.p,PowerFamily.SANS),"A legacy native actor must not adopt itself");return;
                 }
@@ -2019,6 +2100,7 @@ public final class NativeSansRangedJourneyServer {
                 if(player.controls==null||player.controls.status()!=MonarchControlStatePacket.Status.READY||player.controls.session().toString().equals(report.get("controls_session")))return;
                 report.put("replacement_controls_fresh_nonce_before_settings",true);finish();return;
             }
+            if(eyeRequested){if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)eyeJourney=new EyeJourney(this);return;}
             if(levitationRequested){if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)levitationJourney=new LevitationJourney(this);return;}
             if(meleeRequested){if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)meleeJourney=new MeleeJourney(this);return;}
             if(jobRequested){jobJourney=new JobJourney(this);return;}
@@ -2698,15 +2780,15 @@ public final class NativeSansRangedJourneyServer {
             report.put("learning_elapsed_native_ticks",ticks-readyAt);finish();
         }
         void finish()throws Exception{
-            if(!stage.equals("seed")&&!meleeRequested&&!levitationRequested&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
+            if(!stage.equals("seed")&&!meleeRequested&&!levitationRequested&&!eyeRequested&&!Boolean.getBoolean("huntersgates.sansNativeJobJourney")&&!Boolean.getBoolean("huntersgates.sansLearningJourney")
                     &&!Boolean.getBoolean("huntersgates.sansGasterLifecycle")&&!Boolean.getBoolean("huntersgates.sansGravityJourney"))manualSettings();
             check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
-            if(stage.equals("seed")&&(meleeRequested||levitationRequested))seedSkillSerialization.put("saved_format",state(player.p).Plist);
+            if(stage.equals("seed")&&(meleeRequested||levitationRequested||eyeRequested))seedSkillSerialization.put("saved_format",state(player.p).Plist);
             custody();
-            if(levitationRequested||meleeRequested)report.put((meleeRequested?"melee":"utility")+"_native_before_save",nativeSkillSample(player.p));
+            if(levitationRequested||meleeRequested||eyeRequested)report.put((meleeRequested?"melee":"utility")+"_native_before_save",nativeSkillSample(player.p));
             storage(server).save(player.p);player.close();
-            if(levitationRequested||meleeRequested){
+            if(levitationRequested||meleeRequested||eyeRequested){
                 var actual=nativeSkillSample(player.p);report.put((meleeRequested?"melee":"utility")+"_native_after_save_and_close",actual);
                 check(((NativeSkillSample)report.get((meleeRequested?"melee":"utility")+"_native_before_save")).learned().equals(actual.learned()),"Keep exact raw native skill bytes through actual save/close, without replacing the pre-save snapshot");
             }

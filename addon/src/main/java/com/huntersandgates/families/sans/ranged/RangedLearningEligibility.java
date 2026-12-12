@@ -32,6 +32,11 @@ public final class RangedLearningEligibility {
     public static boolean automaticLearningAllowed(ServerPlayer p,PowerCatalog.Ability original){
         if(original==null)return false;
         if(!original.family().equals("sans")||!adopted(p))return true;
+        // Optional awakened Eye keeps the one original Karma learning alias
+        // and its EXISTING native mastery gate. Do not grant it as a starter,
+        // generate retired aliases or infer any Authority from this skill.
+        if(original.id().equals(RangedLegacyRoutes.Destination.KARMA.canonicalRoot))return RangedPlayerSessions.ready(p).filter(r->r.current(p)).isPresent()
+                &&com.huntersandgates.progression.PowerProgression.earned(p,"sans").ordinal()>=original.requiredMastery().ordinal();
         var route=baseline(original);
         if(route==null||!original.id().equals(route.destination().canonicalRoot)||!available(p,original))return false;
         if(HunterSkills.hasLearned(p,original.name()))return true;

@@ -42,6 +42,7 @@ public final class RangedCombatRuntime {
     private boolean closed;
     private RangedGasterController persistent;
     private RangedFlightController flight;
+    private RangedEyeController eye;
     private final RangedDodgeCadence evasion=new RangedDodgeCadence();
     private final RangedKarmaLedger karma=new RangedKarmaLedger();
     /** Pure pre-damage classification captured by the private native paid
@@ -180,7 +181,7 @@ public final class RangedCombatRuntime {
         boolean active=occupied.sources()>0||lastThreatTick>=0&&tick-lastThreatTick<=60||lastMovement!=null&&tick-lastMovement.nativeTick()<=60;
         return Optional.of(new RangedHudSnapshot(tick,occupied.blasters(),limit.blasterPoints,occupied.bones(),limit.bonePoints,remaining,dodge,
                 choices.gaster().formation().name(),choices.gaster().firing().name(),choices.gaster().type().name(),choices.bones().pattern().name(),active,retained,amount,
-                complete,complete?recovered:0,netObserved,netObserved?net.getAsDouble():0));
+                complete,complete?recovered:0,netObserved,netObserved?net.getAsDouble():0,supportsPaidAwakenedEye(owner)));
     }
     boolean movementAvailable(){return live()&&owner.server.getTickCount()>lastPersonalMovement;}
     boolean evasionAvailable(){return movementAvailable()&&evasion.available(owner.server.getTickCount());}
@@ -312,6 +313,21 @@ public final class RangedCombatRuntime {
         if(!live()||source==null||!source.ownedBy(owner)||!source.pendingFunding()||personalFlight()!=null)return false;
         flight=source;return true;
     }
+    RangedEyeController awakenedEye(){
+        if(!live())return null;var original=eye;if(original==null)return null;
+        if(original.isRemoved()||!original.ownedBy(owner)){eye=null;return null;}
+        if(!original.pendingFunding()&&(!original.fundedActive()||!original.leaseValid()))return null;
+        return original;
+    }
+    boolean stageEye(RangedEyeController source){
+        if(!live()||source==null||!source.ownedBy(owner)||!source.pendingFunding()||eye!=null&&!eye.isRemoved())return false;
+        eye=source;return true;
+    }
+    public static boolean supportsPaidAwakenedEye(ServerPlayer owner){
+        if(owner==null||owner.server==null||!owner.server.isSameThread())return false;
+        var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return false;
+        var source=runtime.awakenedEye();return source!=null&&source.supportsOriginalOwner(owner);
+    }
     RangedGasterController persistentGaster(){
         if(!live())return null;
         if(persistent!=null&&(persistent.isRemoved()||!persistent.ownedBy(owner)||!persistent.pendingFunding()&&(!persistent.fundedActive()||!persistent.leaseValid())))persistent=null;
@@ -329,10 +345,11 @@ public final class RangedCombatRuntime {
      * boundary. No session, native resource, cooldown or recovery reset. */
     void finishTrialSources(){if(live()){
         var personal=personalFlight();if(personal!=null)personal.discard();
+        var perception=eye;if(perception!=null)perception.discard();
         var staged=persistentGaster();if(staged!=null)staged.discard();
         for(var source:List.copyOf(sources.keySet()))source.discard();
     }}
-    public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;if(source==flight)flight=null;}
+    public void removed(LeasedFamilyController source){sources.remove(source);if(source==persistent)persistent=null;if(source==flight)flight=null;if(source==eye)eye=null;}
     /** Original live source estimates only; this never grants resources,
      * continuation, a debit or a future effect. Defense may consume its reserve. */
     public List<RangedManaForecast.Demand> manaDemands(){return manaDemands(null);}
@@ -362,7 +379,10 @@ public final class RangedCombatRuntime {
     private void close(){
         if(closed)return;closed=true;focused.clear();karma.clear();
         var personal=flight;flight=null;if(personal!=null)personal.discard();
+        var perception=eye;eye=null;
         try{
+            if(perception!=null)try{perception.discard();}
+            catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans Eye cleanup remains failed",failure);}
             for(var source:List.copyOf(sources.keySet()))try{source.discard();}
             catch(RuntimeException failure){System.getLogger(RangedCombatRuntime.class.getName()).log(System.Logger.Level.ERROR,"Sans source cleanup remains failed",failure);}
         }finally{sources.clear();capacity.close();}

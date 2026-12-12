@@ -9,7 +9,7 @@ import java.util.Objects;
  * paid native controller before including it. Active ranged source maintenance is
  * integrated; estimates never stand in for an actual native debit. */
 public final class RangedManaForecast {
-    public enum Channel { BLASTER,BONE,GRAVITY,EVASION,FLIGHT,MANIFESTATION,DOMAIN,GATE }
+    public enum Channel { BLASTER,BONE,GRAVITY,EVASION,FLIGHT,MANIFESTATION,DOMAIN,GATE,EYE }
     public record Demand(Channel channel,int nativePrice,int nextInTicks,int intervalTicks,int remainingPayments){
         public Demand {
             Objects.requireNonNull(channel);

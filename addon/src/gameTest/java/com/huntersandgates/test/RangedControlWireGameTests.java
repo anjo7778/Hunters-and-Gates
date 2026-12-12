@@ -25,6 +25,11 @@ public final class RangedControlWireGameTests {
             MonarchControlStatePacket.State.CODEC.encode(buffer,state);h.assertTrue(MonarchControlStatePacket.State.CODEC.decode(buffer).equals(state),"Owner-only native state wire round trip");
             buffer.clear();var settings=new MonarchSettingsOpenPacket(nonce);MonarchSettingsOpenPacket.CODEC.encode(buffer,settings);
             h.assertTrue(MonarchSettingsOpenPacket.CODEC.decode(buffer).equals(settings),"Settings screen is bound only to the original nonce");
+            for(boolean paidEye:new boolean[]{false,true}){
+                buffer.clear();var hud=new com.huntersandgates.families.sans.ranged.RangedHudSnapshot(17,0,4,0,32,0,"READY","AUTO","AUTO","AUTO","BARRAGE",paidEye,false,0,false,0,false,0,paidEye);
+                var packet=new RangedHudPacket(nonce,owner,hud);RangedHudPacket.CODEC.encode(buffer,packet);
+                h.assertTrue(RangedHudPacket.CODEC.decode(buffer).equals(packet)&&!buffer.isReadable(),"Native owner HUD wire preserves exact paid/passive Eye observation with no unread tail");
+            }
             buffer.clear();buffer.writeUUID(nonce);buffer.writeVarLong(43);buffer.writeByte(0);buffer.writeByte(0);buffer.writeVarLong(21);
             boolean refused=false;try{MonarchControlPacket.Input.CODEC.decode(buffer);}catch(IllegalArgumentException invalid){refused=true;}
             h.assertTrue(refused,"Native wire position0 cannot alias a valid Monarch action");

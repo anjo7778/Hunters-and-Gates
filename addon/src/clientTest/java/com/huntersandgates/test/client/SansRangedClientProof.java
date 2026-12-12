@@ -360,6 +360,7 @@ public final class SansRangedClientProof {
         waitFor("new actual client body receives new READY nonce",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&state()!=null&&!state().session().equals(firstNonce)&&preferences()!=null);
         action("finish normal verified-copy reopen",()->opening=false);
         server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
+            evidence.put("reopened_actual_before_assertion",reopened);evidence.put("reopened_expected_before_save",afterAerial);
             require(reopened.quantity()==1&&reopened.revision()==afterAerial.revision()&&reopened.body()!=afterAerial.body()&&reopened.owner().equals(owner)
                     &&reopened.level()==afterAerial.level()&&reopened.job()==afterAerial.job()&&reopened.points()==afterAerial.points()&&reopened.learned().equals(afterAerial.learned()),
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});

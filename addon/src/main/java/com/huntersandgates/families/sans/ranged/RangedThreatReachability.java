@@ -3,7 +3,7 @@ package com.huntersandgates.families.sans.ranged;
 import java.util.*;
 import net.minecraft.world.phys.*;
 
-/** Analytic broad phase only. An arrow can be omitted from expensive world
+/** Analytic broad phase only. A supported attack can be omitted from expensive world
  * traces ONLY if its entire original unclipped forecast misses a superset of
  * EVERY current legal evasion envelope. No destination, visibility, movement,
  * funding or immunity is granted; uncertain inputs retain the original work. */
@@ -32,5 +32,17 @@ final class RangedThreatReachability {
             }
             return false;
         }catch(IllegalArgumentException invalid){return true;}
+    }
+    /** Only the original four-tick native melee volumes are supported here.
+     * Test every attack tick against the corresponding superset of ALL escape
+     * bodies, not just the current body or a selected destination. Unknown or
+     * longer animated forecasts keep their original world checks. */
+    static boolean couldReachMelee(List<AABB> bodies,RangedThreatTrajectory attack){
+        if(bodies==null||bodies.size()!=4||bodies.stream().anyMatch(b->!finite(b))||attack==null)return true;
+        for(var segment:attack.segments()){
+            if(segment.afterTicks()>4||segment.nativeVolume().isEmpty())return true;
+            if(segment.intersects(bodies.get(segment.afterTicks()-1)))return true;
+        }
+        return false;
     }
 }

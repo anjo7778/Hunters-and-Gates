@@ -453,8 +453,10 @@ public final class NativeSansRangedJourneyServer {
                 // Retain only the latest actual bounded perception/movement
                 // snapshot, with its own native threat/sample ticks intact.
                 // No forecast is relabelled as current or used as input.
-                if(ready!=null)RangedCombatRuntime.current(p).ifPresent(runtime->s.report.put("native_job_last_ranged_observation",
-                        Map.of("runtime",runtime.observation(),"actual_body",p.getBoundingBox(),"actual_velocity",p.getDeltaMovement(),"actual_xxa",p.xxa,"actual_zza",p.zza)));
+                if(ready!=null)RangedCombatRuntime.current(p).ifPresent(runtime->{
+                    var actual=runtime.observation();row.put("actual_last_automatic_evasion",actual.lastAutomaticEvasion());
+                    s.report.put("native_job_last_ranged_observation",Map.of("runtime",actual,"actual_body",p.getBoundingBox(),"actual_velocity",p.getDeltaMovement(),"actual_xxa",p.xxa,"actual_zza",p.zza));
+                });
                 row.put("native_targets",p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->nativeEnemies.contains(m.getUUID())).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(8)
                         .map(m->Map.of("id",m.getUUID().toString(),"type",m.getType().toString(),"hp",m.getHealth(),"position",m.position(),"no_ai",m.isNoAi(),"invulnerable",m.isInvulnerable(),"native_los",p.hasLineOfSight(m),"target_owner",m.getTarget()==p,"native_ticks",m.tickCount,"entity_ticking_chunk",p.serverLevel().isPositionEntityTicking(m.blockPosition()))).toList());trace.add(row);}
             if(s.stage.equals("adopted")){nativeQuest(p,ready);return;}

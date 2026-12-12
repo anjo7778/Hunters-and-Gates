@@ -34,14 +34,15 @@ public final class RangedThreatObservation {
         private final RangedPlayerSessions.Ready readiness;
         private final List<Source> original;private final List<RangedThreatTrajectory> threats;
         private final RangedCombatRuntime runtime;private final Vec3 velocity,translation;
-        private final boolean grounded;private final double gravity;private final int excludedArrows;
-        private Snapshot(ServerPlayer owner,RangedPlayerSessions.Ready ready,List<Source> original,List<RangedThreatTrajectory> threats,RangedCombatRuntime runtime,Vec3 translation,int excludedArrows){
+        private final boolean grounded;private final double gravity;private final int excludedArrows,excludedMelee;
+        private Snapshot(ServerPlayer owner,RangedPlayerSessions.Ready ready,List<Source> original,List<RangedThreatTrajectory> threats,RangedCombatRuntime runtime,Vec3 translation,int excludedArrows,int excludedMelee){
             this.owner=owner;world=owner.serverLevel();session=PowerCombat.castSession(owner);tick=owner.server.getTickCount();position=owner.position();look=owner.getLookAngle();body=owner.getBoundingBox();
-            readiness=ready;this.original=List.copyOf(original);this.threats=List.copyOf(threats);this.excludedArrows=excludedArrows;
+            readiness=ready;this.original=List.copyOf(original);this.threats=List.copyOf(threats);this.excludedArrows=excludedArrows;this.excludedMelee=excludedMelee;
             this.runtime=runtime;this.translation=translation;velocity=owner.getDeltaMovement();grounded=owner.onGround();gravity=owner.getGravity();
         }
         public List<RangedThreatTrajectory> trajectories(){return threats;}
         public int analyticallyExcludedArrows(){return excludedArrows;}
+        public int analyticallyExcludedMelee(){return excludedMelee;}
         Map<UUID,List<Double>> nativeRootTravel(){
             var result=new LinkedHashMap<UUID,List<Double>>();
             for(var source:original)if(source instanceof OriginalAnimatedMelee animated)
@@ -90,7 +91,7 @@ public final class RangedThreatObservation {
         double escapeReach=Math.min(8,RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans")).quickShortcutRange);
         var possibleBodies=owner.onGround()||RangedAirborneEvasion.metadata(owner,owner.getGravity())
                 ?RangedThreatReachability.possibleBodies(owner.getBoundingBox(),owner.getDeltaMovement(),translation,owner.onGround(),owner.getGravity(),escapeReach):List.<AABB>of();
-        int excludedArrows=0;
+        int excludedArrows=0,excludedMelee=0;
         var ordered=query.entities().stream().filter(e->e instanceof Projectile).sorted(Comparator.comparingDouble(owner::distanceToSqr)).toList();
         for(var entity:ordered){
             var projectile=(Projectile)entity;var shooter=projectile.getOwner();var motion=projectile.getDeltaMovement();
@@ -147,12 +148,21 @@ public final class RangedThreatObservation {
             var animated=melee==null&&net.neoforged.fml.ModList.get().isLoaded("epicfight")?RangedAnimatedMeleeThreat.capture(owner,mob):null;
             if(animated!=null&&animated.workDenied())return deny(Denial.WORK_BUDGET);
             if(melee==null&&(animated==null||animated.observation().isEmpty()))continue;
+            if(melee!=null){
+                if(!RangedWorldWorkBudget.tryUse(owner,mob.getBoundingBox(),8))return deny(Denial.WORK_BUDGET);
+                if(!RangedThreatReachability.couldReachMelee(possibleBodies,melee.trajectory())){
+                    // The original running goal, clock, reach, body, velocity,
+                    // grounding and hostility remain snapshot dependencies.
+                    // No visibility or safety is inferred for another attack.
+                    originals.add(new OriginalMelee(melee));excludedMelee++;continue;
+                }
+            }
             var sight=RangedLoadedBeamTrace.clip(owner,owner.getEyePosition(),mob.getEyePosition(),.02);
             if(sight.trace().isEmpty())return deny(Denial.WORK_BUDGET);if(sight.trace().orElseThrow().obstructed())continue;
             if(threats.size()>=32)return deny(Denial.TOO_MANY);
             if(melee!=null){originals.add(new OriginalMelee(melee));threats.add(melee.trajectory());}
             else{var original=animated.observation().orElseThrow();originals.add(new OriginalAnimatedMelee(original));threats.add(original.trajectory());}
         }
-        var snapshot=new Snapshot(owner,ready,originals,threats,runtime,translation,excludedArrows);return snapshot.current(owner)?new Result(Denial.NONE,Optional.of(snapshot)):deny(Denial.STALE);
+        var snapshot=new Snapshot(owner,ready,originals,threats,runtime,translation,excludedArrows,excludedMelee);return snapshot.current(owner)?new Result(Denial.NONE,Optional.of(snapshot)):deny(Denial.STALE);
     }
 }

@@ -96,4 +96,33 @@ final class RangedThreatTrajectoryTest {
         assertTrue(RangedThreatReachability.possibleBodies(body,new Vec3(9,0,0),Vec3.ZERO,true,.08,3).isEmpty());
         assertTrue(RangedThreatReachability.possibleBodies(body,Vec3.ZERO,Vec3.ZERO,false,Double.NaN,3).isEmpty());
     }
+    private RangedThreatTrajectory meleeAt(AABB volume,int tick){return new RangedThreatTrajectory(UUID.randomUUID(),List.of(RangedThreatTrajectory.Segment.volume(tick,volume)));}
+    @Test void distantNativeMeleeCanBeExcludedButEveryEscapeDestinationRemainsProtected(){
+        var possible=RangedThreatReachability.possibleBodies(body,Vec3.ZERO,Vec3.ZERO,true,.08,3);
+        assertFalse(RangedThreatReachability.couldReachMelee(possible,meleeAt(new AABB(8,0,-1,10,2,1),4)));
+        var candidateOnly=meleeAt(new AABB(2.8,0,-1,4.8,2,1),4);
+        assertFalse(candidateOnly.threatensStationary(body));
+        assertTrue(RangedThreatReachability.couldReachMelee(possible,candidateOnly));
+        assertTrue(RangedThreatReachability.couldReachMelee(possible,meleeAt(new AABB(-1,0,-1,1,2,1),1)));
+    }
+    @Test void actualOwnerDriftAndAirborneIntervalsCanRetainDistantMelee(){
+        var fixed=RangedThreatReachability.possibleBodies(body,Vec3.ZERO,Vec3.ZERO,true,.08,3);
+        var drifting=RangedThreatReachability.possibleBodies(body,Vec3.ZERO,new Vec3(2,0,0),true,.08,3);
+        var distant=meleeAt(new AABB(8,0,-1,10,2,1),4);
+        assertFalse(RangedThreatReachability.couldReachMelee(fixed,distant));
+        assertTrue(RangedThreatReachability.couldReachMelee(drifting,distant));
+        var jump=RangedThreatReachability.possibleBodies(body,new Vec3(0,.36,0),Vec3.ZERO,false,.08,3);
+        var elevated=meleeAt(new AABB(-1,2.1,-1,1,3,1),2);
+        assertFalse(RangedThreatReachability.couldReachMelee(fixed,elevated));
+        assertTrue(RangedThreatReachability.couldReachMelee(jump,elevated));
+    }
+    @Test void unsupportedMeleeForecastsOrIncompleteOwnerEnvelopesNeverSkipWorldChecks(){
+        var possible=RangedThreatReachability.possibleBodies(body,Vec3.ZERO,Vec3.ZERO,true,.08,3);
+        var distant=new AABB(8,0,-1,10,2,1);
+        assertTrue(RangedThreatReachability.couldReachMelee(List.of(),meleeAt(distant,4)));
+        assertTrue(RangedThreatReachability.couldReachMelee(List.of(body),meleeAt(distant,4)));
+        assertTrue(RangedThreatReachability.couldReachMelee(possible,meleeAt(distant,5)));
+        assertTrue(RangedThreatReachability.couldReachMelee(possible,crossing(12,4)));
+        assertTrue(RangedThreatReachability.couldReachMelee(possible,null));
+    }
 }

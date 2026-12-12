@@ -189,7 +189,7 @@ public final class NativeSansRangedJourneyServer {
         final Scenario s;final net.minecraft.world.entity.monster.Husk enemy;
         final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();NativeCastCommits.Subscription watch;
         final Vec3 startingPosition;final float startingHealth;final double startingMana;final int enemyStarted;
-        int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming;long sequence=20000;
+        int ticks,paidAt,phase,phaseAt,originalIncoming,negativeIncoming,enemyAtPayment;long sequence=20000;
         Vec3 paidOrigin,lastVoluntaryPosition;int actualClock=-1,recovery,approachInputs;float negativeHealth;double negativeMana;
         com.huntersandgates.progression.FamilyProgress ordinaryBefore;float ordinaryTargetHealth;double ordinaryMana;int ordinaryPaid;
         final List<Map<String,Object>> nativeSamples=new ArrayList<>();
@@ -219,7 +219,7 @@ public final class NativeSansRangedJourneyServer {
             startingPosition=p.position();lastVoluntaryPosition=startingPosition;startingHealth=p.getHealth();startingMana=HunterMana.current(p);
             watch=NativeCastCommits.observe(p,200,receipt->{
                 check(RangedLegacyRoutes.route(receipt.ability().id()).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION,"Only the original learned paid native evasion may fund a melee escape");
-                receipts.add(receipt);paidAt=s.server.getTickCount();paidOrigin=p.position();
+                receipts.add(receipt);paidAt=s.server.getTickCount();enemyAtPayment=enemy.tickCount;paidOrigin=p.position();
                 actualClock=enemy.goalSelector.getAvailableGoals().stream().filter(g->g.isRunning()&&(g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.MeleeAttackGoal.class||g.getGoal().getClass()==net.minecraft.world.entity.ai.goal.ZombieAttackGoal.class))
                         .mapToInt(g->((com.huntersandgates.mixin.RangedMeleeGoalAccess)g.getGoal()).huntersgates$meleeRemaining()).min().orElse(-1);
                 if(actualClock<0&&net.neoforged.fml.ModList.get().isLoaded("epicfight")){
@@ -308,7 +308,14 @@ public final class NativeSansRangedJourneyServer {
             if(phase==3){ordinaryMastery();return;}
             if(phase==0){
                 check(ticks<180,"Actual native melee approach must expose a perceivable original attack before its bounded deadline");
-                if(receipts.isEmpty()){approachOrdinarily();return;}if(s.server.getTickCount()-paidAt<5)return;
+                if(receipts.isEmpty()){approachOrdinarily();return;}
+                // The initial wind-up is bounded by four ticks, but the last
+                // authored contact can fall as late as the eighth frame.
+                check(p.getHealth()==startingHealth&&originalIncoming==0,"No original melee hit through the full native contact window");
+                if(s.server.getTickCount()-paidAt<8||enemy.tickCount-enemyAtPayment<8)return;
+                s.report.put("melee_enemy_ticks_after_payment",enemy.tickCount-enemyAtPayment);
+                s.report.put("melee_server_ticks_after_payment",s.server.getTickCount()-paidAt);
+                s.report.put("melee_positive_incoming",originalIncoming);
                 check(receipts.size()==1&&recovery>0&&actualClock>=0&&actualClock<=4&&p.getHealth()==startingHealth&&enemy.tickCount-enemyStarted>=5,"One real paid defense must escape actual native melee preparation without suppressing native opponent ticks");
                 var movement=RangedCombatRuntime.current(p).orElseThrow().observation().lastMovement();
                 check(movement!=null&&movement.moved()&&movement.result().equals("CURRENT")&&movement.originalThreatSources().contains(enemy.getUUID())
@@ -1200,7 +1207,7 @@ public final class NativeSansRangedJourneyServer {
                 }
             }
             retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;var previous=retreatHeading;boolean continued=false;
-            var basis=previous==null?lateral:previous;
+            var basis=previous==null?lateral:previous;var hostiles=crowdPoints(nearby);
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
                 int inspected=0;String stop="eight_step_prefix_complete";
@@ -1212,18 +1219,16 @@ public final class NativeSansRangedJourneyServer {
                 }
                 observeWalkCandidate(i,heading,inspected,travel,stop);
                 if(travel==0)continue;
-                var goal=p.position().add(heading.scale(travel));double clearance=observedClearance(nearby,goal);
-                // Immediate-distance maximization trapped the previous actual
-                // run in one corner for680 ticks. Prefer a real supported
-                // stretch of lateral floor, and retain it for several ordinary
-                // steps; every subsequent packet still rechecks actual space.
-                double score=4*travel+.1*Math.min(clearance,64)+heading.dot(lateral)+(previous==null?0:heading.dot(previous));
-                if(score>best){best=score;selected=heading.scale(step);retreatGoal=goal;if(walkCandidates!=null)walkSelectedTravel=travel;}
-                // Completing a waypoint is not a reason to reverse a safe
-                // tangent. Reuse its next full supported stretch, but retain
-                // all current original-body/loaded-floor checks on every step.
-                // Same16 directions/eight cells; no larger geometry search.
-                if(previous!=null&&i==0&&travel>=8*step-1e-7){continued=true;break;}
+                var goal=p.position().add(heading.scale(travel));
+                // A fully supported continuation can still lead back into
+                // a pack. Compare all sixteen existing candidate prefixes.
+                double score=NativeJobWalkPlanner.retreatScore(crowdPoint(goal),hostiles,travel,
+                        heading.dot(lateral),previous==null?0:heading.dot(previous));
+                if(score>best){
+                    best=score;selected=heading.scale(step);retreatGoal=goal;
+                    continued=previous!=null&&i==0&&travel>=8*step-1e-7;
+                    if(walkCandidates!=null)walkSelectedTravel=travel;
+                }
             }
             if(selected!=null){
                 retreatAt=ticks;retreatHeading=selected.normalize();

@@ -792,6 +792,11 @@ def verify_melee_results(output,host):
         historical=row['archive_sha256'];enemy=row['melee_original_enemy'];require(str(uuid.UUID(enemy))==enemy and enemy not in enemies,'Original distinct live native enemy required in each process');enemies.add(enemy)
         require(row['melee_paid_native_mana']==row['melee_paid_native_debit']>0 and row['melee_actual_displacement']>.5 and 0<=row['melee_original_attack_clock']<=4 and row['melee_original_recovery']>0,'Actual native melee readiness, paid original bank and actual movement required')
         move=row['melee_actual_paid_movement'];require(move['moved'] is True and move['result']=='CURRENT' and enemy in move['originalThreatSources'],'Actual original melee source must belong to the paid native movement')
+        require(type(row.get('melee_enemy_ticks_after_payment')) is int and type(row.get('melee_server_ticks_after_payment')) is int
+                and 8<=row['melee_enemy_ticks_after_payment']<=row['melee_server_ticks_after_payment']<=180
+                and row['melee_enemy_ticks_after_payment']<=row['melee_actual_native_enemy_ticks']
+                and type(row.get('melee_positive_incoming')) is int and row['melee_positive_incoming']==0,
+                'Both the actual hostile body and the server must complete the eight-tick contact window without a hit')
         require(row['melee_actual_native_enemy_ticks']>=5 and row['melee_positive_no_native_health_loss'] is True and row['melee_disabled_actual_health_lost']>0 and row['melee_disabled_original_incoming_events']>0,'Real native opponent ticks/escape and real damage with defense disabled required')
         require(row['melee_original_ai_physics_and_damage_preserved'] is True and row['melee_original_automatic_preference_restored'] is True and row['melee_disabled_no_payment_or_free_defense'] is True,'No AI/physics/damage bypass, new debit/immunity or silent saved preference reset in negative control')
         require(row.get('melee_default_runtime_present_before_payment') is True,'Automatic native defense must be armed without a prior ranged cast or diagnostic runtime creation')

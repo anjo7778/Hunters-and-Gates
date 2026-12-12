@@ -38,6 +38,21 @@ final class NativeJobWalkPlanner {
         Point add(Point heading,double amount){return new Point(x+heading.x*amount,y+heading.y*amount,z+heading.z*amount);}
         double distanceSquared(Point b){double dx=x-b.x,dy=y-b.y,dz=z-b.z;return dx*dx+dy*dy+dz*dz;}
     }
+    /** Rank only endpoints of already checked, supported walking prefixes.
+     * Only currently visible opponents participate. A compact group threatens
+     * multiple directions even if the nearest enemy stays the same distance. */
+    static double retreatScore(Point goal,List<Point> bodies,double travel,double lateral,double previous) {
+        if (bodies.size()>64 || !Double.isFinite(travel) || travel<=0 || travel>8*.28+1e-7
+                || !Double.isFinite(lateral) || !Double.isFinite(previous)) return Double.NEGATIVE_INFINITY;
+        double nearest=64, pressure=0;
+        for(Point body:bodies){
+            double squared=goal.distanceSquared(body);
+            if(squared<4)return Double.NEGATIVE_INFINITY;
+            nearest=Math.min(nearest,squared);
+            pressure+=Math.max(0,1-squared/36);
+        }
+        return 4*travel+Math.sqrt(nearest)+lateral+previous-.65*pressure;
+    }
     interface CrowdFloor {
         /** The native caller checks the complete current swept body, loaded
          * chunks and supporting floor. Endpoints alone cannot authorize it. */

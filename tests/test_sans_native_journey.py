@@ -819,6 +819,7 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
             row.update(qualification_scenario='melee',melee_original_enemy=enemy,melee_paid_native_mana=20,melee_paid_native_debit=20,melee_actual_displacement=1.25,
                        melee_default_runtime_present_before_payment=True,ordinary_mastery_no_optional_observer=True,ordinary_mastery_actual_health_lost=12,ordinary_mastery_paid_native_mana=20,
                        ordinary_mastery_before_tick=-1,ordinary_mastery_after_tick=100,ordinary_mastery_original_evidence_changed=True,
+                       melee_enemy_ticks_after_payment=8,melee_server_ticks_after_payment=8,melee_positive_incoming=0,
                        melee_original_attack_clock=3,melee_original_recovery=20,melee_actual_native_enemy_ticks=10,melee_positive_no_native_health_loss=True,
                        melee_disabled_actual_health_lost=3,melee_disabled_original_incoming_events=1,melee_original_automatic_preference_restored=True,
                        melee_disabled_no_payment_or_free_defense=True,melee_original_ai_physics_and_damage_preserved=True,
@@ -835,6 +836,9 @@ class SansNativeMeleeEvidenceTests(unittest.TestCase):
         self.base.save()
         with self.assertRaises(ValueError):gate.verify_results(self.output,self.host)
     def test_complete_synthetic_melee_is_only_a_verifier_control(self):self.assertEqual(gate.verify_results(self.output,self.host)['scenario'],'melee')
+    def test_late_contact_needs_eight_enemy_ticks(self):self.rows['adopted']['melee_enemy_ticks_after_payment']=7;self.rejected()
+    def test_elapsed_server_ticks_cannot_replace_hostile_motion(self):self.rows['reopened']['melee_server_ticks_after_payment']=7;self.rejected()
+    def test_recovered_health_cannot_hide_prior_contact(self):self.rows['adopted']['melee_positive_incoming']=1;self.rejected()
     def test_old_arrow_scene_cannot_replace_actual_melee(self):self.rows['adopted']['qualification_scenario']='combat';self.rejected()
     def test_future_clock_outside_the_observed_window_cannot_qualify(self):self.rows['adopted']['melee_original_attack_clock']=20;self.rejected()
     def test_observation_without_real_native_debit_cannot_qualify(self):self.rows['adopted']['melee_paid_native_debit']=0;self.rejected()

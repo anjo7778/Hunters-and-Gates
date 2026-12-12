@@ -198,9 +198,27 @@ public final class NativeJobWalkPlannerProbe {
         try{new CrowdRoute(origin,east,.28,8,100,.5,0,.5+.28);throw new AssertionError("Forged route lowered its fixed floor");}
         catch(IllegalArgumentException expected){}
     }
+    static void compareSupportedHeadings(){
+        // Synthetic control for the crowd reversal seen at tick 1583.
+        var origin=new NativeJobWalkPlanner.Point(0,98,0);
+        var north=new NativeJobWalkPlanner.Point(0,98,-2.24);
+        var south=new NativeJobWalkPlanner.Point(0,98,2.24);
+        var bodies=new ArrayList<NativeJobWalkPlanner.Point>();
+        bodies.add(new NativeJobWalkPlanner.Point(3,98,0));
+        double open=NativeJobWalkPlanner.retreatScore(north,bodies,2.24,0,-1);
+        need(NativeJobWalkPlanner.retreatScore(south,bodies,2.24,0,1)>open,"Equal space retains prior heading");
+        for(int i=-2;i<=2;i++)bodies.add(new NativeJobWalkPlanner.Point(i,98,5));
+        need(NativeJobWalkPlanner.retreatScore(south,bodies,2.24,0,1)<NativeJobWalkPlanner.retreatScore(north,bodies,2.24,0,-1),
+                "A legal continuation must compete with clearer space away from a pack");
+        bodies.add(origin);
+        need(NativeJobWalkPlanner.retreatScore(origin,bodies,2.24,1,1)==Double.NEGATIVE_INFINITY,"Unsafe endpoint cannot win");
+        need(NativeJobWalkPlanner.retreatScore(north,Collections.nCopies(65,origin),2.24,1,1)==Double.NEGATIVE_INFINITY,"Body limit");
+        need(NativeJobWalkPlanner.retreatScore(north,bodies,2.25,1,1)==Double.NEGATIVE_INFINITY,"Step limit");
+    }
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
+            case "retained_pressure"->compareSupportedHeadings();
             case "recorded_blocked_center"->recordedBlockedCenter();
             case "blocked_connector"->blockedConnector();
             case "body_blocks_connector"->bodyBlocksOnlyReachableConnector();
@@ -251,7 +269,7 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
             'scope': 'Actual pure-JDK helper controls; no native replay or historical enemy reconstruction.',
             'helper_sha256': hashlib.sha256(HELPER.read_bytes()).hexdigest(),
             'probe_sha256': hashlib.sha256(JAVA_PROBE.encode('utf-8')).hexdigest(),
-            'declared_probe_cases': 13,
+            'declared_probe_cases': 14,
             'crowd_fixture_sha256': hashlib.sha256(CROWD_FIXTURE.read_bytes()).hexdigest(),
         }, sort_keys=True))
 
@@ -296,6 +314,9 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
 
     def test_expiry_pose_drift_and_existing_work_budget_are_fail_closed(self):
         self.run_probe('passage_expiry_drift_budget')
+
+    def test_compare_admitted_prefixes_before_continuing_into_pack(self):
+        self.run_probe('retained_pressure')
 
     def test_fixed_distance_floor_and_original_input_bounds(self):
         self.run_probe('passage_floor_bounds')

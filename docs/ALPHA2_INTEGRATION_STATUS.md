@@ -1,4 +1,4 @@
-# Alpha 2 integration — 2026-12-11
+# Alpha 2 integration — 2026-12-12
 
 **Development integration; not a completed or accepted Alpha 2 release.**
 
@@ -22,9 +22,92 @@ identity. Follow-up fixture corrections are separately checkpointed and require
 their own strict native results; a later commit does not inherit a passed result
 merely because it contains the earlier source.
 
-## Current source and remaining gates
+## Current development checkpoint — 2026-12-12 continuation
 
-### Current native replay and uploaded source
+This continuation includes the recovered paid-defeat/native-return corrections,
+the exact 73-root Sans menu inventory, and the native Wind movement correction.
+The existing draft PR and release scope remain in effect. The evidence below
+retains each actual tested commit; later source does not inherit native acceptance.
+
+### Newly verified implementation
+
+The production build at local `03a421269887f867739497026ff20b427e044fcf`
+passed **1,874 freshly executed JVM tests**, with zero failures, errors or skips.
+It also compiled the native and rendered-client test sources and linked all
+**321 GameTest holders**. That source includes the native-demand readiness fix,
+Rare Dodge safety correction, current rendered-report readers, the strict
+policy-aware NPC training fixture, and the bounded chamber timeout diagnostic.
+
+Follow-up source `bd0fed8d699f84209781550eec1159092711fb2a` changes only two
+native fixture files: next-stage cooldown scheduling and the failed-ascension
+input diagnostic. Both compile and the 321-holder link passes; this compilation
+does **not** count as another JVM test execution. Eleven existing shared-Monarch
+and Last Judgment host controls pass on that exact combined source. See the
+[source-bound continuation record](verification/alpha2-continuation-20261212.json).
+
+### Actual native and rendered outcomes
+
+| Original source | Verified outcome | Remaining qualification |
+| --- | --- | --- |
+| `6838960` | All seven selected original Wind/movement controls pass. | The focused selection does not substitute for the complete native suite. |
+| `6838960` | Plague's complete four-case inventory is **3/4**: both unpaid-fatal controls and the native-Job eligibility guard pass. Its positive journey physically returns from Discovery and Attunement. | Positive PARTIAL still expires at 1/2 objectives; Complete and God are unqualified. |
+| `fb1b08e` | The original full Last Judgment inventory is **31/32**, with no errors/skips and all 25 prepared source hashes verified. Both Complete continuations use their exact native gallery returns and then pay for a real Verdict hit. | The ordered positive Beyond attempt fails after ARM with zero completed rooms; Divine is not reached. |
+| Hosted head `97ad5e4` | Foundation, native acquisition and controlled progression/Authority jobs pass. All three Native Hunter Class jobs pass. | The original shared positive journeys and actual first Job still fail. |
+| Rendered merge `880dcc9` | The real server packet has exactly 73 Sans roots, with no missing, unexpected or duplicate roots. Four production management-menu PNGs match their recorded hashes. | The full rendered run fails at the later NPC training fixture; component images do not qualify that full run. |
+
+The separate diagnostic at `3d218d2` reaches positive Beyond COMBAT and records
+a useful paid Gaster hit, then fails the unchanged Bone Barrage receipt/debit
+assertion. That is a different observed failure from the earlier full inventory.
+Its failure-only input observer now records the planned price, actual receipts,
+immediate debit, native return/feedback and raw cooldown deadlines. No payment
+predicate, input cadence or trial deadline is relaxed.
+
+### Corrections and their limits
+
+- **Native readiness:** Discovery admission waits for otherwise eligible original
+  bodies when the native engine already demands entity ticking but has not yet
+  made it available. It requests no extra chunks or tickets, retains the exact
+  bounded original-body selector, and does not wait for distant rooms outside
+  native simulation demand. The original Plague diagnostic proves this condition
+  for one stalled infected body; it does not establish every earlier failure's cause.
+- **Rare Dodge:** the pinned native handler was observed teleporting the original
+  first-Job actor exactly one block into a wall after a clear ordinary movement
+  packet. Both native teleport call families now reject a blocked or unavailable
+  chosen destination through the existing loaded-terrain collision owner. The
+  chance, chosen direction, damage cancellation, resources and airborne admission
+  remain native. Two supplied component controls compile; actual execution and
+  the unchanged first-Job replay remain required.
+- **Trial scheduling:** Destruction, Frost and Evolution entered Complete while
+  required sources were still on their genuine native cooldowns, then died before
+  those sources became ready. Later combat admission now waits at the actual
+  returned home for the authored lesson roots and the existing manifestation
+  cleanup source. The original whole-journey clock keeps advancing. This supplies
+  no health, mana, food, cast or award and does not establish survivability.
+- **Chamber readiness:** Iron Body, Creation and Void time out before PARTIAL ARM.
+  Their saved chambers are fully constructed, which does not prove the live
+  readiness predicates passed. One bounded timeout record now retains the actual
+  original checks and four existing chunk-holder states before cleanup; construction,
+  tickets, native calls and the 1,200-tick bound remain unchanged.
+- **Rendered fixtures:** readers accept the current full native-class schema
+  without accepting malformed, focused or downgraded reports. The NPC fixture now
+  prepares its declared zero-counter baseline under the already active world
+  policy before the real native training award. It requires native XP 21, unchanged
+  level, exactly one counter/sequence advance, and exact ranks, ceilings and growth
+  metadata. Ordinary bounded training must not award legacy raw-rank progress.
+
+### Release gates still open
+
+All seven complete shared Authority/God journeys, the original earned first Job,
+the ordered Beyond/Divine continuation, and the complete rendered baseline still
+need successful native results on the corrected source. Ordinary Survival
+playthrough and human visual acceptance also remain open. Existing city-lane
+failures retain their own evidence and scope. This draft does not authorize a
+release merge, publication, activation, installed-pack replacement or conversion
+of an existing world.
+
+## Prior checkpoints and original evidence
+
+### Earlier 998a690 native replay and uploaded source
 
 Uploaded `998a69030aa12ffe91f436edb3c8a781174d6f5f` has tree
 `cb08aab6b82250e0b1a818f2f4d42dcdf290f73c`, identical to local

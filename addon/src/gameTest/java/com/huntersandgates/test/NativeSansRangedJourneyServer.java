@@ -386,6 +386,8 @@ public final class NativeSansRangedJourneyServer {
                 net.minecraft.server.level.ServerLevel level,int firstObservedTick){}
         final Map<UUID,OriginalJobBody> originalJobBodies=new HashMap<>();
         final Set<UUID> rangedSupplementTargets=new HashSet<>();
+        final Set<UUID> supplementDiagnosticBodies=new HashSet<>();
+        final List<Map<String,Object>> supplementDiagnostics=new ArrayList<>();
         final Set<String> chambers=new LinkedHashSet<>();final Map<String,List<UUID>> chamberEnemies=new LinkedHashMap<>();
         NativeJobDamageProbe damage;
         net.minecraft.server.level.ServerLevel watchedWorld;UUID watchedSession;
@@ -431,6 +433,7 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_ranged_supplement_controller","one_paid_input_per_original_attacking_ranged_body");
             s.report.put("native_job_ranged_supplement_limit_per_body",1);
             s.report.put("native_job_ranged_supplement_maximum_distance",18);
+            s.report.put("native_job_ranged_supplement_refusals",supplementDiagnostics);
             s.report.put("native_job_projectile_budget_controller","original_ready_effective_domain_quote");
             s.report.put("native_job_retreat_controller","current_supported_continuous_tangent");
             s.report.put("native_job_crowd_escape_controller","original_supported_input_increases_observed_clearance");
@@ -765,21 +768,36 @@ public final class NativeSansRangedJourneyServer {
             // overlapping equal hits are refused and stronger hits retain
             // only their difference. Observe that original window; never
             // reset it, force damage, refund a shot or skip a native cooldown.
-            if(ticks-lastClassShot<CLASS_SHOT_SPACING||target.invulnerableTime>10)return;
+            int spacing=ticks-lastClassShot;if(spacing<CLASS_SHOT_SPACING)return;
+            int observedHurtWindow=target.invulnerableTime;if(observedHurtWindow>10)return;
             int basicCooldown=CooldownManager.getRemainingTicks(p,NATIVE_BASIC);
             boolean opening=classCastInputs.isEmpty();
             boolean rooted=PowerOperations.controlled(target,"root"),slowed=target.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
             double distance=p.distanceToSqr(target);
-            boolean emergency=!(target instanceof net.minecraft.world.entity.monster.RangedAttackMob)&&target.getTarget()==p
+            boolean targetRanged=target instanceof net.minecraft.world.entity.monster.RangedAttackMob;
+            boolean emergency=!targetRanged&&target.getTarget()==p
                     &&distance<16&&!rooted&&!slowed;
-            var original=originalJobBodies.get(target.getUUID());
-            boolean rangedSupplement=!opening&&target instanceof net.minecraft.world.entity.monster.RangedAttackMob
-                    &&target.getTarget()==p&&distance<=18*18&&!rangedSupplementTargets.contains(target.getUUID())
-                    &&original!=null&&original.body()==target&&original.actor()==p&&original.level()==p.serverLevel()
-                    &&target.level()==original.level()&&original.level().getEntity(target.getUUID())==target
-                    &&target.isAlive()&&!target.isRemoved()&&mobs.stream().anyMatch(body->body==target)
-                    &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,target);
-            if(!opening&&!emergency&&!rangedSupplement)return;
+            var targetId=target.getUUID();var original=originalJobBodies.get(targetId);
+            Map<String,Object> diagnostic=!opening&&targetRanged&&supplementDiagnostics.size()<16&&!supplementDiagnosticBodies.contains(targetId)
+                    ?supplementDiagnostic(targetId,spacing,observedHurtWindow,basicCooldown,distance):null;
+            // Cache only facts the original conjunction actually evaluates, in
+            // its original order. Later predicates remain explicitly unevaluated.
+            boolean rangedSupplement=supplementPredicate(diagnostic,"non_opening",!opening)
+                    &&supplementPredicate(diagnostic,"ranged_body",targetRanged)
+                    &&supplementPredicate(diagnostic,"native_target_owner",target.getTarget()==p)
+                    &&supplementPredicate(diagnostic,"within_original_distance",distance<=18*18)
+                    &&supplementPredicate(diagnostic,"not_already_supplemented",!rangedSupplementTargets.contains(targetId))
+                    &&supplementPredicate(diagnostic,"original_record_present",original!=null)
+                    &&supplementPredicate(diagnostic,"same_original_body",original.body()==target)
+                    &&supplementPredicate(diagnostic,"same_original_actor",original.actor()==p)
+                    &&supplementPredicate(diagnostic,"same_actor_world",original.level()==p.serverLevel())
+                    &&supplementPredicate(diagnostic,"same_body_world",target.level()==original.level())
+                    &&supplementPredicate(diagnostic,"current_loaded_original_body",original.level().getEntity(target.getUUID())==target)
+                    &&supplementPredicate(diagnostic,"original_body_alive",target.isAlive())
+                    &&supplementPredicate(diagnostic,"original_body_not_removed",!target.isRemoved())
+                    &&supplementPredicate(diagnostic,"in_current_original_scan",mobs.stream().anyMatch(body->body==target))
+                    &&supplementPredicate(diagnostic,"native_active_attempt",net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,target));
+            if(!opening&&!emergency&&!rangedSupplement){keepSupplementDiagnostic(targetId,diagnostic,"supplement_predicate_refusal");return;}
             var rotation=emergency||rangedSupplement?List.of("ice_1","wind_1","earth_1"):List.of("ice_1","earth_1","wind_1","fire_1");
             for(int n=0;n<rotation.size();n++){
                 int index=(nextClassShot+n)%rotation.size();String id=rotation.get(index);
@@ -804,14 +822,21 @@ public final class NativeSansRangedJourneyServer {
                     continue;
                 }
                 var receipts=new ArrayList<NativeCastCommits.Receipt>();
+                TestHunters.NativeCastFeedback feedback=null;
                 try(var watch=NativeCastCommits.observe(p,1,receipts::add).orElseThrow()){
-                    HunterAbilityRegistry.cast(p,ability.name());
+                    if(diagnostic!=null)feedback=TestHunters.observeNativeCastFeedback(s.player.channel,()->HunterAbilityRegistry.cast(p,ability.name()));
+                    else HunterAbilityRegistry.cast(p,ability.name());
                 }
                 double after=HunterMana.current(p);int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",id);
-                if(receipts.isEmpty()&&before==after&&cooldown==0)continue;
-                check(receipts.size()==1&&receipts.getFirst().ability()==ability&&receipts.getFirst().actorId().equals(p.getUUID())
+                if(receipts.isEmpty()&&before==after&&cooldown==0){
+                    observeSupplementCastRefusal(targetId,diagnostic,id,originalCooldown,nativeQuote,before,after,cooldown,receipts,domain,feedback);
+                    diagnostic=null;continue;
+                }
+                boolean exactPayment=receipts.size()==1&&receipts.getFirst().ability()==ability&&receipts.getFirst().actorId().equals(p.getUUID())
                                 &&receipts.getFirst().paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!receipts.getFirst().borrowed()
-                                &&receipts.getFirst().paidAmount()==nativeQuote&&before-after==nativeQuote&&cooldown>0,
+                                &&receipts.getFirst().paidAmount()==nativeQuote&&before-after==nativeQuote&&cooldown>0;
+                if(!exactPayment)observeSupplementCastRefusal(targetId,diagnostic,id,originalCooldown,nativeQuote,before,after,cooldown,receipts,domain,feedback);
+                check(exactPayment,
                         "An actual original projectile receipt must match its positive native debit and cooldown; handled input is not payment");
                 check(classCastInputs.size()<512,"Actual ordinary projectile input timing stays bounded");
                 var input=new LinkedHashMap<String,Object>();input.put("native_tick",s.server.getTickCount());input.put("ability",id);input.put("target",target.getUUID());
@@ -837,6 +862,40 @@ public final class NativeSansRangedJourneyServer {
                 classCastInputs.add(input);
                 lastClassShot=ticks;nextClassShot=(index+1)%rotation.size();return;
             }
+        }
+        Map<String,Object> supplementDiagnostic(UUID target,int spacing,int hurtWindow,int basicCooldown,double distance){
+            var row=new LinkedHashMap<String,Object>();row.put("scope","diagnostic_only_first_original_ranged_refusal");
+            row.put("native_tick",s.server.getTickCount());row.put("owner",s.report.get("owner"));row.put("target",target);
+            row.put("input_spacing",spacing);row.put("target_native_invulnerable_time",hurtWindow);
+            row.put("native_basic_cooldown_before",basicCooldown);row.put("target_distance_squared",distance);
+            for(String key:List.of("non_opening","ranged_body","native_target_owner","within_original_distance","not_already_supplemented",
+                    "original_record_present","same_original_body","same_original_actor","same_actor_world","same_body_world",
+                    "current_loaded_original_body","original_body_alive","original_body_not_removed","in_current_original_scan","native_active_attempt"))
+                row.put(key,"unevaluated");
+            return row;
+        }
+        boolean supplementPredicate(Map<String,Object> row,String key,boolean value){
+            if(row!=null){row.put(key,value);if(!value)row.putIfAbsent("first_failed_predicate",key);}return value;
+        }
+        void keepSupplementDiagnostic(UUID target,Map<String,Object> row,String reason){
+            if(row==null||supplementDiagnostics.size()>=16||!supplementDiagnosticBodies.add(target))return;
+            row.put("reason",reason);row.put("limits",Map.of("rows",16,"rows_per_original_body",1,"messages",4,"message_chars",256,"outbound_packets",128));
+            supplementDiagnostics.add(Map.copyOf(row));
+        }
+        void observeSupplementCastRefusal(UUID target,Map<String,Object> row,String ability,int beforeClock,int quote,double before,double after,
+                int afterClock,List<NativeCastCommits.Receipt> receipts,DomainBudget domain,TestHunters.NativeCastFeedback feedback){
+            if(row==null)return;
+            row.put("ability",ability);row.put("native_cooldown_before",beforeClock);row.put("native_cooldown_after",afterClock);
+            row.put("native_quote",quote);row.put("mana_before",before);row.put("mana_after",after);row.put("domain_budget",domain);
+            row.put("receipt_count",receipts.size());row.put("receipts",receipts.stream().limit(1).map(r->Map.of(
+                    "event",r.eventId(),"ability",r.ability().id(),"actor",r.actorId(),"paid",r.paidAmount(),"kind",r.paymentKind().toString(),"borrowed",r.borrowed())).toList());
+            if(feedback!=null){
+                row.put("native_returned",feedback.nativeReturned());
+                row.put("original_native_feedback",feedback.messages().stream().limit(4).map(t->t.substring(0,Math.min(256,t.length()))).toList());
+                row.put("feedback_truncated",feedback.truncated()||feedback.messages().size()>4||feedback.messages().stream().anyMatch(t->t.length()>256));
+                row.put("bounded_outbound_before",feedback.beforePackets());row.put("bounded_outbound_after",feedback.afterPackets());
+            }
+            keepSupplementDiagnostic(target,row,"original_native_cast_refused_or_invalid_payment");
         }
         record DomainBudget(String ability,boolean learned,boolean ready,int nativeQuote,int nativeCooldown,
                 String world,long worldTick,long priorPaidUntil,int reserve,UUID observedBody,boolean observedFireImmune,int originalRotation){}

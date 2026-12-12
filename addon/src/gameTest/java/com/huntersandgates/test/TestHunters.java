@@ -274,11 +274,14 @@ public final class TestHunters implements AutoCloseable {
      * input. Do not drain, flush, acknowledge, replay or substitute that input. */
     record NativeCastFeedback(boolean nativeReturned,List<String> messages,boolean truncated,int beforePackets,int afterPackets){}
     NativeCastFeedback observeNativeCastFeedback(java.util.function.BooleanSupplier input){
-        var earlier=outboundSnapshot();
+        return observeNativeCastFeedback(channel,input);
+    }
+    static NativeCastFeedback observeNativeCastFeedback(EmbeddedChannel channel,java.util.function.BooleanSupplier input){
+        var earlier=outboundSnapshot(channel);
         var identities=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Object,Boolean>());
         identities.addAll(earlier.packets());
         boolean returned=input.getAsBoolean();
-        var later=outboundSnapshot();var messages=new ArrayList<String>();boolean truncated=earlier.truncated()||later.truncated();
+        var later=outboundSnapshot(channel);var messages=new ArrayList<String>();boolean truncated=earlier.truncated()||later.truncated();
         for(var packet:later.packets())if(!identities.contains(packet)
                 &&packet instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket chat){
             if(messages.size()>=16){truncated=true;break;}
@@ -289,7 +292,7 @@ public final class TestHunters implements AutoCloseable {
         return new NativeCastFeedback(returned,List.copyOf(messages),truncated,earlier.packets().size(),later.packets().size());
     }
     private record OutboundSnapshot(List<Object> packets,boolean truncated){}
-    private OutboundSnapshot outboundSnapshot(){
+    private static OutboundSnapshot outboundSnapshot(EmbeddedChannel channel){
         var packets=new ArrayList<Object>();var pending=channel.outboundMessages().iterator();
         while(pending.hasNext()&&packets.size()<128)packets.add(pending.next());
         return new OutboundSnapshot(List.copyOf(packets),pending.hasNext());

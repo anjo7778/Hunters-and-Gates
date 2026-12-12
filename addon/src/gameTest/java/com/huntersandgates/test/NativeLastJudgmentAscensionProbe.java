@@ -51,6 +51,7 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     private Step step=Step.ABANDON_ENTER;private int age,stepAt,lastCastAt=-20,watchUntil,lastTrace=-500,room=-1,casts;
     private UUID attempt,abandoned,failed,beyondAttempt,divineAttempt,preSession;
     private Mob target;private JudgmentAscension beyond,divine;private double output=-1,committedMana;
+    private RangedAscensionTrials.Observation lastNativeObservation;private int lastNativeObservationAt=-1;
     private long gesture;private boolean closed,done,fault;
 
     NativeLastJudgmentAscensionProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture,NativeLastJudgmentVerdictProbe verdict){
@@ -77,6 +78,11 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
                         &&PowerPolicyServer.judgmentCompletion(f.player.server,f.player.getUUID()).orElse(null)==completion
                         &&PowerPolicyServer.lastJudgmentInheritance(f.player.server,f.player.getUUID()).orElse(null)==inherited,
                 "No later trial can replace either original earned parent");
+        // Retain one bounded passive snapshot even while original fixture
+        // custody waits. A short native RETURN can otherwise retire between
+        // the existing periodic traces; this observation never drives inputs.
+        var observation=RangedAscensionTrials.observe(f.player).orElse(null);
+        if(observation!=null){lastNativeObservation=observation;lastNativeObservationAt=age;}
         if(!f.ready())return false;watchPayments();trace();
         switch(step){
             case ABANDON_ENTER->{
@@ -298,7 +304,9 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
         h.assertTrue(result.kind()==kind&&result.returnedVictory()&&result.rooms().size()==kind.rooms()
                         &&result.matches(completion,kind==JudgmentAscension.Kind.DIVINE?beyond:null)
                         &&result.returned().orElseThrow().actor().equals(f.player.getUUID())&&returned(),
-                "Only all real original rooms followed by the matching durable safe native return qualify "+kind);
+                "Only all real original rooms followed by the matching durable safe native return qualify "+kind
+                        +"; result="+result.state()+", completed_rooms="+result.rooms().size()
+                        +", last_native_observation_age="+lastNativeObservationAt+", last_native_observation="+lastNativeObservation);
         var defeated=new HashSet<UUID>();var hazards=new HashSet<UUID>();
         for(var victory:result.rooms()){
             h.assertTrue(victory.roster().size()==kind.rosterSize(victory.room())&&victory.useful().keySet().equals(JudgmentAscension.requiredMechanics(kind,victory.room()))

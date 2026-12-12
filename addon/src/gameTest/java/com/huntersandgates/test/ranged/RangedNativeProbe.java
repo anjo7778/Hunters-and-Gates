@@ -10,6 +10,11 @@ import net.minecraft.world.phys.AABB;
 /** Test-module-only access to actual package-private components. No replacement
  * algorithm, production diagnostic API, grants or synthetic outcome flags. */
 final class RangedNativeProbe {
+    static boolean closeMeleeWarning(ServerPlayer owner,net.minecraft.world.entity.Mob body){
+        double actual=com.huntersandgates.integration.NativeHunterAccess.perception(owner);
+        return (Boolean)call("RangedEyePerception","meleeWarning",new Class<?>[]{net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,double.class,double.class,boolean.class},
+                body.getEyePosition().subtract(owner.getEyePosition()),owner.getLookAngle(),actual,Math.min(48,8+Math.sqrt(actual)),body.isSilent());
+    }
     private static final String ROOT="com.huntersandgates.families.sans.ranged.";
     private RangedNativeProbe(){}
     private static Object invoke(Object body,Class<?> type,String name,Class<?>[] signature,Object... args){

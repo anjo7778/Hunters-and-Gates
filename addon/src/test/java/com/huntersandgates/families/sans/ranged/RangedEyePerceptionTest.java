@@ -1,0 +1,32 @@
+package com.huntersandgates.families.sans.ranged;
+import static org.junit.jupiter.api.Assertions.*;
+import net.minecraft.world.phys.Vec3;
+import org.junit.jupiter.api.Test;
+
+final class RangedEyePerceptionTest {
+    private static final Vec3 LOOK=new Vec3(0,0,1);
+    @Test void closeRearPreparationHasLimitedBaselineWarningWithoutChangingVisualReach(){
+        assertTrue(RangedEyePerception.meleeWarning(new Vec3(0,0,-2.9),LOOK,0,8,false));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-3.1),LOOK,0,8,false));
+        assertTrue(RangedEyePerception.meleeWarning(new Vec3(0,0,7),LOOK,0,8,true));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,8.1),LOOK,0,8,false));
+    }
+    @Test void actualPerceptionGrowsTheCloseChannelButCannotBecomeDistantRearOmniscience(){
+        assertTrue(RangedEyePerception.closeRange(40)>RangedEyePerception.closeRange(0));
+        assertTrue(RangedEyePerception.meleeWarning(new Vec3(0,0,-3.5),LOOK,40,15,false));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-4.01),LOOK,1_000_000,48,false));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),LOOK,40,1.5,false));
+    }
+    @Test void silenceAndFullThreeDimensionalDistanceRetainCounterplay(){
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),LOOK,40,15,true));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,4,-2),LOOK,40,15,false));
+        assertTrue(RangedEyePerception.meleeWarning(new Vec3(0,0,2),LOOK,40,15,true));
+    }
+    @Test void malformedNativeGeometryOrStatsCannotProduceAWarning(){
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(Double.NaN,0,0),LOOK,40,15,false));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),Vec3.ZERO,40,15,false));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),LOOK,Double.POSITIVE_INFINITY,15,false));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),LOOK,-1,15,false));
+        assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),LOOK,40,49,false));
+    }
+}

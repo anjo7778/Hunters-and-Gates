@@ -21,12 +21,17 @@ import net.minecraft.world.phys.Vec3;
 public final class RangedBlasterGeometryPlan {
     public enum Kind {
         STANDARD(RangedDevelopmentLimits.STANDARD_BLASTER_WEIGHT,RangedDevelopmentLimits.STANDARD_BEAM_WIDTH,
-                .35,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS),
+                .35,.09f,RangedDevelopmentLimits.STANDARD_CHARGE_TICKS),
         TITAN(RangedDevelopmentLimits.TITAN_BLASTER_WEIGHT,RangedDevelopmentLimits.TITAN_BEAM_WIDTH,
-                .35*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,RangedDevelopmentLimits.TITAN_CHARGE_TICKS);
+                .35*RangedDevelopmentLimits.TITAN_VISUAL_SCALE,.225f,RangedDevelopmentLimits.TITAN_CHARGE_TICKS);
         public final int points,chargeTicks;
         public final double beamWidth,skullRadius;
-        Kind(int points,double width,double radius,int charge){this.points=points;beamWidth=width;skullRadius=radius;chargeTicks=charge;}
+        /** Pinned licensed mesh, all bone rotations/linear animation keyframes,
+         * inflated cubes, original muzzle offset and Gecko .01 translation fit
+         * inside the SAME server terrain envelope. Titan remains2.5x Standard.
+         * The asset envelope regression must pass before changing these. */
+        public final float modelScale;
+        Kind(int points,double width,double radius,float modelScale,int charge){this.points=points;beamWidth=width;skullRadius=radius;this.modelScale=modelScale;chargeTicks=charge;}
     }
     public enum Denial { NONE,BAD_CONTEXT,STALE_OBSERVATION,NO_TARGET,FOCUS_REQUIRED,
         INVALID_BATCH,OUT_OF_REACH,NO_CLEAR_MUZZLE,NODE_OVERLAP,OBSTRUCTED_TARGET,WORK_BUDGET,UNAVAILABLE }

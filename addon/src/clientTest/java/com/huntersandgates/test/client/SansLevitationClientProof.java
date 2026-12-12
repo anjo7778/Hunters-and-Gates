@@ -65,7 +65,7 @@ public final class SansLevitationClientProof {
     private record Body(UUID owner,int body,int nativeTick,int playerTick,String world,Vec3 position,Vec3 velocity,
             double gravity,boolean noGravity,boolean noPhysics,boolean flying,boolean mayFly,boolean invulnerable,
             boolean onGround,boolean passenger,boolean crouching,float health,double mana,double maximum,
-            double level,double job,double points,String learned,long revision,String utility,int sources,
+            double level,double job,double points,String learned,Long revision,String utility,String preferenceStatus,int sources,
             UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted,RangedCombatRuntime.FlightRetirement retirement,long observation,Map<String,Object> nativeMotionContext){}
     private record Serialization(String originalOwner,Body before,Body after){}
     private record Upkeep(UUID event,UUID owner,UUID source,int nativeTick,int paid,double before,double after){}
@@ -106,14 +106,22 @@ public final class SansLevitationClientProof {
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Original controls observation API changed",failure);}
     }
     private Body sample(ServerPlayer p){
+        return sample(p,false);
+    }
+    /** Early original native serializers may run before Sans is eligible.
+     * Observe the actual unavailable status/null projection; never substitute
+     * defaults, grant readiness or skip the later strict native custody gate. */
+    private Body serializerSample(ServerPlayer p){return sample(p,true);}
+    private Body sample(ServerPlayer p,boolean originalSerializer){
         require(p.server.isSameThread()&&p.server.getPlayerList().getPlayer(owner)==p&&p.getUUID().equals(owner),"Original native thread/body/owner only");
         var state=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
-        var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
+        var read=RangedPreferencesStore.read(p);var preferences=read.preferences().orElse(null);
+        require(originalSerializer||preferences!=null,"Actual ready native utility settings required");
         var actual=p.serverLevel().getEntitiesOfClass(RangedFlightController.class,p.getBoundingBox().inflate(8),e->!e.isRemoved());
         require(actual.size()<=1,"One original paid personal source required");var paid=actual.isEmpty()?null:actual.getFirst();
         return new Body(p.getUUID(),System.identityHashCode(p),p.server.getTickCount(),p.tickCount,p.level().dimension().location().toString(),p.position(),p.getDeltaMovement(),
                 p.getGravity(),p.isNoGravity(),p.noPhysics,p.getAbilities().flying,p.mayFly(),p.isInvulnerable(),p.onGround(),p.isPassenger(),p.isShiftKeyDown(),p.getHealth(),
-                HunterMana.current(p),HunterMana.maximum(p),state.Level,state.JOB,state.SkillPoints,state.Plist,preferences.revision(),preferences.utility().name(),FamilyConstructs.count(p),
+                HunterMana.current(p),HunterMana.maximum(p),state.Level,state.JOB,state.SkillPoints,state.Plist,preferences==null?null:preferences.revision(),preferences==null?null:preferences.utility().name(),read.status().name(),FamilyConstructs.count(p),
                 paid==null?null:paid.getUUID(),paid==null?null:paid.lastMotion().orElse(null),paid==null?null:paid.currentAcceptedInput().orElse(null),
                 RangedCombatRuntime.lastPersonalFlightRetirement(p).orElse(null),observationSequence=Math.incrementExact(observationSequence),nativeMotionContext(p));
     }
@@ -158,8 +166,8 @@ public final class SansLevitationClientProof {
         for(var tx:serializations){var a=tx.before();var b=tx.after();
             require(tx.originalOwner().equals("net.solocraft.util.JobSkillManager.syncJobSkills")&&a.playerTick()==b.playerTick()&&a.playerTick()%40==0
                     &&a.nativeTick()==b.nativeTick()&&a.owner().equals(b.owner())&&a.body()==b.body()&&a.world().equals(b.world())
-                    &&a.mana()==b.mana()&&a.maximum()==b.maximum()&&a.sources()==b.sources()&&a.level()==b.level()&&a.job()==b.job()&&a.points()==b.points()&&a.revision()==b.revision()
-                    &&a.utility().equals(b.utility())&&(a.learned().equals(b.learned())||(!b.learned().startsWith(".")&&a.learned().equals("."+b.learned()))),"Only unchanged-custody naturally invoked original raw serializer allowed");
+                    &&a.mana()==b.mana()&&a.maximum()==b.maximum()&&a.sources()==b.sources()&&a.level()==b.level()&&a.job()==b.job()&&a.points()==b.points()&&Objects.equals(a.revision(),b.revision())
+                    &&Objects.equals(a.utility(),b.utility())&&a.preferenceStatus().equals(b.preferenceStatus())&&(a.learned().equals(b.learned())||(!b.learned().startsWith(".")&&a.learned().equals("."+b.learned()))),"Only unchanged-custody naturally invoked original raw serializer allowed");
             if(a.body()!=first.body())continue;
             require(a.playerTick()>previous,"No replayed native formatter observations");previous=a.playerTick();
             if(a.playerTick()>first.playerTick()&&a.playerTick()<=last.playerTick())observedRemoval|=a.learned().equals(first.learned())&&b.learned().equals(last.learned())
@@ -170,14 +178,14 @@ public final class SansLevitationClientProof {
     private static boolean sameClassCustody(Body a,Body b){
         return a.owner().equals(b.owner())&&a.body()==b.body()&&a.nativeTick()==b.nativeTick()&&a.playerTick()==b.playerTick()&&a.world().equals(b.world())
                 &&a.mana()==b.mana()&&a.maximum()==b.maximum()&&a.sources()==b.sources()&&a.level()==b.level()&&a.job()==b.job()&&a.points()==b.points()
-                &&a.revision()==b.revision()&&a.utility().equals(b.utility());
+                &&Objects.equals(a.revision(),b.revision())&&Objects.equals(a.utility(),b.utility())&&a.preferenceStatus().equals(b.preferenceStatus());
     }
     public static void observeOriginalClassSerializer(ServerPlayer p,boolean before,String method){
         var proof=observer;if(proof==null||proof.finished||(!proof.observeSerialization&&proof.classCalls.isEmpty())||!p.server.isSameThread()
                 ||!p.getUUID().equals(proof.owner)||p.server.getPlayerList().getPlayer(proof.owner)!=p||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")||method.equals("removeInvalidMageSkills")))return;
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(5).anyMatch(f->f.getDeclaringClass()==(method.equals("removeInvalidMageSkills")?net.solocraft.util.MageSpellProgression.class:net.solocraft.procedures.ClassProgressionHelper.class)&&f.getMethodName().equals(method))))return;
-        if(before){require(proof.classCalls.size()<4,"Bounded original utility class nesting required");proof.classCalls.push(new ClassCall(method,p,proof.sample(p)));return;}
-        if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.sample(p);require(call.body()==p&&call.method().equals(method),"Original utility class HEAD/RETURN must match");
+        if(before){require(proof.classCalls.size()<4,"Bounded original utility class nesting required");proof.classCalls.push(new ClassCall(method,p,proof.serializerSample(p)));return;}
+        if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.serializerSample(p);require(call.body()==p&&call.method().equals(method),"Original utility class HEAD/RETURN must match");
         if(!sameClassCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
             var rows=proof.initial!=null&&call.before().body()!=proof.initial.body()?proof.reopenedClassSerializations:proof.classSerializations;
             require(rows.size()<64,"Bounded original changed utility class calls per actual body required");
@@ -198,10 +206,10 @@ public final class SansLevitationClientProof {
         var proof=observer;if(proof==null||proof.finished||(before&&!proof.observeSerialization)||(!before&&proof.serializationBefore==null)
                 ||!p.server.isSameThread()||!p.getUUID().equals(proof.owner)||p.server.getPlayerList().getPlayer(proof.owner)!=p)return;
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(f->f.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&f.getMethodName().equals("syncJobSkills"))))return;
-        if(before){require(proof.serializationBefore==null,"No nested original utility serializer");proof.serializationBefore=proof.sample(p);proof.serializationBody=p;return;}
+        if(before){require(proof.serializationBefore==null,"No nested original utility serializer");proof.serializationBefore=proof.serializerSample(p);proof.serializationBody=p;return;}
         var prior=proof.serializationBefore;proof.serializationBefore=null;var body=proof.serializationBody;proof.serializationBody=null;
         if(prior!=null){var rows=proof.initial!=null&&prior.body()!=proof.initial.body()?proof.reopenedSerializations:proof.serializations;
-            require(body==p&&rows.size()<64,"Bounded original HEAD/RETURN observations per actual body required");rows.add(new Serialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(p)));}
+            require(body==p&&rows.size()<64,"Bounded original HEAD/RETURN observations per actual body required");rows.add(new Serialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.serializerSample(p)));}
     }
     private static SansLevitationClientProof nativeProof(ServerPlayer p){
         var proof=observer;return proof!=null&&!proof.finished&&p!=null&&p.server.isSameThread()&&p.getUUID().equals(proof.owner)
@@ -344,7 +352,7 @@ public final class SansLevitationClientProof {
         action("release actual native crouch",()->input.up("Shift_L"));tap("dismiss");
         server("original utility source retired and native gravity naturally lands",p->{var b=sample(p);if(b.sources()!=0||b.paidSource()!=null||!b.onGround())return false;
             require(Math.abs(b.position().y-groundY)<.001&&b.health()==initial.health()&&roots.size()==1&&!RangedCombatRuntime.supportsPaidPersonalFlight(p),"Real normal-gravity unharmed landing with no remaining source/support required");physics(b);
-            require(initial.level()==b.level()&&initial.job()==b.job()&&initial.points()==b.points()&&initial.revision()==b.revision()&&rawCustody(initial,b),"Utility cannot change original skills/progression/settings");
+            require(initial.level()==b.level()&&initial.job()==b.job()&&initial.points()==b.points()&&Objects.equals(initial.revision(),b.revision())&&rawCustody(initial,b),"Utility cannot change original skills/progression/settings");
             watching=false;landed=b;evidence.put("landed",b);return true;});
         tap("reactivate_for_logout");
         server("second original root is active before real logout",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
@@ -360,7 +368,7 @@ public final class SansLevitationClientProof {
             boolean sourceClean=b.body()!=initial.body()&&b.sources()==0&&b.paidSource()==null;
             if(sourceClean){boolean support=RangedCombatRuntime.supportsPaidPersonalFlight(p);evidence.put("reopened_original_paid_support",support);sourceClean=!support;}
             require(sourceClean
-                    &&b.owner().equals(owner)&&b.level()==initial.level()&&b.job()==initial.job()&&b.points()==initial.points()&&b.revision()==initial.revision()
+                    &&b.owner().equals(owner)&&b.level()==initial.level()&&b.job()==initial.job()&&b.points()==initial.points()&&Objects.equals(b.revision(),initial.revision())
                     &&b.utility().equals(initial.utility())&&b.learned().equals(beforeSave.learned()),"Actual reopened native owner cannot inherit old source or change raw skills/progression/settings");physics(b);reopened=b;evidence.put("reopened",b);return true;});
         action("verify new original controls epoch and finish",()->{require(!controls().session().equals(firstNonce),"Native reconnect must rotate original controls nonce");evidence.put("reopened_nonce",controls().session());opening=false;input.close();report("passed",null);finished=true;mc.stop();});
     }

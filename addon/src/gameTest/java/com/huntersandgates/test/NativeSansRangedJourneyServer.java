@@ -565,6 +565,8 @@ public final class NativeSansRangedJourneyServer {
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
         final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;BlockPos walkingGate;int walkingPlannedAt;boolean walkingForward;
         Vec3 ordinaryEntry,corridorForward;
+        BlockPos firstOpening;int openedAt;
+        boolean guardCover;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
             s.report.put("native_job_input_phase","ORIGINAL_SERVER_PRE_TICK");
@@ -849,8 +851,19 @@ public final class NativeSansRangedJourneyServer {
                 s.report.putIfAbsent("native_job_first_close_combat_mining_priority",actual);
                 s.report.put("native_job_last_close_combat_mining_priority",actual);
             }
-            if(precisionPassageInput(p,mobs,visibleBoss==null))return;
-            move(p,target,false,visibleBoss==null);
+            // Fight the visible front rank from the first real opening.
+            // Previous runs abandoned it while fresh guards were still
+            // pouring through. Do not read any hidden body or future route.
+            guardCover=visibleBoss==null&&firstOpening!=null&&firstOpening.equals(openedGateColumn)
+                    &&p.level().dimension().equals(openedGateWorld)&&ticks-openedAt<750
+                    &&HunterMana.current(p)>6500&&p.hasLineOfSight(target)
+                    &&p.position().subtract(firstOpening.getCenter()).dot(corridorForward)<8
+                    &&mobs.stream().filter(m->p.distanceToSqr(m)<=16*16&&p.hasLineOfSight(m)).limit(3).count()==3;
+            if(guardCover)s.report.put("native_job_last_opening_defense",Map.of("native_tick",s.server.getTickCount(),
+                    "observed_opening",firstOpening.toShortString(),"position",p.position(),"mana",HunterMana.current(p),
+                    "hp",p.getHealth(),"elapsed",ticks-openedAt,"paid_damage",paidDamage));
+            if(precisionPassageInput(p,mobs,visibleBoss==null&&!guardCover))return;
+            move(p,target,false,visibleBoss==null&&!guardCover);
             if(breaking!=null){
                 // Ordinary scripted player choice: keep the real mining
                 // interaction while requesting legal paid defensive gravity.
@@ -858,7 +871,7 @@ public final class NativeSansRangedJourneyServer {
                 // automatic native paid defense and all damage keep running.
                 defend(p,target,visibleBoss==null,false);return;
             }
-            defend(p,target,visibleBoss==null);
+            defend(p,target,visibleBoss==null&&!guardCover);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
             // Keep the actual body selected by the native focus key while it
@@ -1463,6 +1476,14 @@ public final class NativeSansRangedJourneyServer {
                 direction=direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.7:0).add(lateral.scale(.6)).normalize();
                 if(corridorCombatProgress&&horizontal.lengthSqr()>=64)
                     direction=direction.add(passage.scale(1.25)).normalize();
+                if(guardCover&&s.stage.equals("adopted")&&horizontal.lengthSqr()>=64){
+                    // Only choose a normal footstep. Keep every later
+                    // collision, floor and native movement check intact.
+                    var cover=firstOpening.getCenter().subtract(corridorForward.scale(4));
+                    var back=cover.subtract(p.position()).multiply(1,0,1);
+                    if(back.lengthSqr()>1)direction=back.normalize();
+                    else if(horizontal.lengthSqr()<=14*14)return;
+                }
             }
             if(!approach&&!p.isSprinting()&&p.getFoodData().getFoodLevel()>6)p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING));
             double step=p.isSprinting()?.28:.18;
@@ -1479,6 +1500,11 @@ public final class NativeSansRangedJourneyServer {
                     // Finish the same actual two-block-high passage rather
                     // than wandering to another head-height gate column.
                     openedGateColumn=new BlockPos(breaking.getX(),BlockPos.containing(p.position()).getY(),breaking.getZ());openedGateWorld=level.dimension();
+                    if(firstOpening==null&&corridorForward!=null
+                            &&!nativeMiningObstacle(level.getBlockState(openedGateColumn))
+                            &&!nativeMiningObstacle(level.getBlockState(openedGateColumn.above()))){
+                        firstOpening=openedGateColumn;openedAt=ticks;
+                    }
                     s.report.put("native_job_observed_gate_column",Map.of("native_tick",s.server.getTickCount(),"actual_mined_gate",breaking.toShortString(),"actual_foot_column",openedGateColumn.toShortString()));
                 }
                 breaking=null;

@@ -53,7 +53,9 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     private UUID attempt,abandoned,failed,beyondAttempt,divineAttempt,preSession;
     private Mob target;private JudgmentAscension beyond,divine;private double output=-1,committedMana;
     private RangedAscensionTrials.Observation lastNativeObservation;private int lastNativeObservationAt=-1;
-    private long gesture;private boolean closed,done,fault,castFailureObserved;
+    private Map<String,Object> lastJoinReadiness=Map.of();private UUID joinObservedAttempt;
+    private int joinObservedRoom=-1,joinFirstNativeTick;private long joinFirstNanos;
+    private long gesture;private boolean closed,done,fault,castFailureObserved,joinFailureObserved;
 
     NativeLastJudgmentAscensionProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture,NativeLastJudgmentVerdictProbe verdict){
         h=helper;f=fixture;var server=f.player.server;
@@ -83,7 +85,7 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
         // custody waits. A short native RETURN can otherwise retire between
         // the existing periodic traces; this observation never drives inputs.
         var observation=RangedAscensionTrials.observe(f.player).orElse(null);
-        if(observation!=null){lastNativeObservation=observation;lastNativeObservationAt=age;}
+        if(observation!=null){lastNativeObservation=observation;lastNativeObservationAt=age;observeJoinReadiness(observation);}
         if(!f.ready())return false;watchPayments();trace();
         switch(step){
             case ABANDON_ENTER->{
@@ -218,6 +220,7 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
     }
     private void fault(){
         var state=RangedAscensionTrials.observe(f.player).orElse(null);
+        if(state==null||age-stepAt>2400)observeJoinFailure();
         h.assertTrue(state!=null&&age-stepAt<=2400,"The explicit unpaid-fatal negative must reach its original room; "+diagnostic());
         if(!state.step().equals("COMBAT"))return;
         capture(state);target=target(state);h.assertTrue(target!=null,"The exact original negative roster remains present");
@@ -448,6 +451,76 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
         var body=originals.get(event.getEntity().getUUID());
         if(!closed&&body==event.getEntity()&&!event.isCanceled()&&event.getSource().getEntity()==f.player)actualDeaths.add(body.getUUID());
     }
+    /** Last-only diagnostics of the cached actual JOIN roster. Never loads a
+     * body/chunk, joins a future, requests custody or changes an input guard. */
+    private void observeJoinReadiness(RangedAscensionTrials.Observation observation){
+        if(!observation.step().equals("JOIN"))return;
+        try{
+            int tick=f.player.server.getTickCount();long nanos=System.nanoTime();
+            if(!observation.attempt().equals(joinObservedAttempt)||observation.room()!=joinObservedRoom){
+                joinObservedAttempt=observation.attempt();joinObservedRoom=observation.room();
+                joinFirstNativeTick=tick;joinFirstNanos=nanos;
+            }
+            var row=new LinkedHashMap<String,Object>();row.put("age",age);row.put("native_tick",tick);
+            row.put("attempt",observation.attempt().toString());row.put("room",observation.room());
+            row.put("first_observed_native_tick",joinFirstNativeTick);row.put("native_ticks_since_first_observed",tick-joinFirstNativeTick);
+            row.put("monotonic_elapsed_ms",Math.max(0L,nanos-joinFirstNanos)/1_000_000L);
+            row.put("owner_dimension",f.player.level().dimension().location().toString());row.put("owner_position",f.player.position().toString());
+            var level=f.player.server.getLevel(RangedJobTrial.DIMENSION);row.put("arena_level_present",level!=null);
+            row.put("expected_roster_count",observation.roster().size());row.put("roster_truncated",observation.roster().size()>8);
+            var bodies=new ArrayList<Map<String,Object>>();
+            for(var id:observation.roster().stream().limit(8).toList()){
+                var body=new LinkedHashMap<String,Object>();body.put("original_roster_uuid",id.toString());
+                var found=level==null?null:level.getEntity(id);body.put("current_loaded_lookup_present",found!=null);
+                if(found!=null){
+                    body.put("same_uuid",id.equals(found.getUUID()));body.put("entity_id",found.getId());body.put("type",found.getType().toString());
+                    body.put("ticks",found.tickCount);body.put("alive",found.isAlive());body.put("removed",found.isRemoved());
+                    body.put("position",found.position().toString());body.put("same_level",found.level()==level);
+                    body.put("native_position_entity_ticking",level.isPositionEntityTicking(found.blockPosition()));
+                    if(found instanceof Mob mob){body.put("health",mob.getHealth());body.put("no_ai",mob.isNoAi());}
+                }
+                bodies.add(body);
+            }
+            row.put("roster_loaded_lookups",bodies);row.put("lookup_is_not_private_original_reference_proof",true);
+            var columns=new ArrayList<Map<String,Object>>();
+            // Every fixed original room spawn alternative lies within these
+            // four columns; absent UUIDs are not assigned fabricated positions.
+            if(level!=null)for(int x=-1;x<=0;x++)for(int z=-1;z<=0;z++){
+                var at=new net.minecraft.world.level.ChunkPos(x,z);var source=level.getChunkSource();
+                var holder=source.chunkMap.getVisibleChunkIfPresent(at.toLong());var column=new LinkedHashMap<String,Object>();
+                column.put("x",x);column.put("z",z);column.put("loaded_full_column",source.getChunkNow(x,z)!=null);
+                column.put("visible_holder",holder!=null);
+                if(holder!=null){
+                    column.put("ticket_level",holder.getTicketLevel());var stages=new LinkedHashMap<String,Object>();
+                    for(var entry:Map.of("full",holder.getFullChunkFuture(),"block",holder.getTickingChunkFuture(),"entity",holder.getEntityTickingChunkFuture()).entrySet()){
+                        var future=entry.getValue();var status=new LinkedHashMap<String,Object>();
+                        status.put("done",future.isDone());status.put("exceptional",future.isCompletedExceptionally());
+                        if(future.isDone()&&!future.isCompletedExceptionally()){
+                            var result=future.getNow(null);status.put("succeeded",result!=null&&result.isSuccess());
+                        }
+                        stages.put(entry.getKey(),status);
+                    }
+                    column.put("native_holder_futures",stages);
+                }
+                columns.add(column);
+            }
+            row.put("authored_room_origin_columns",columns);row.put("limits",Map.of("retained_rows",1,"original_bodies",8,"columns",4));
+            lastJoinReadiness=row;
+        }catch(RuntimeException|LinkageError unavailable){
+            lastJoinReadiness=Map.of("age",age,"observed",false,"failure",unavailable.getClass().getSimpleName());
+        }
+    }
+    private void observeJoinFailure(){
+        if(joinFailureObserved||lastJoinReadiness.isEmpty())return;joinFailureObserved=true;
+        try{
+            var row=new LinkedHashMap<String,Object>();row.put("scope","last_actual_join_observation_no_admission_or_award_proof");
+            row.put("owner",f.player.getStringUUID());row.put("phase",step.name());row.put("failure_age",age);
+            row.put("last_native_observation_age",lastNativeObservationAt);
+            String original=String.valueOf(lastNativeObservation);row.put("last_native_observation",original.substring(0,Math.min(original.length(),2048)));
+            row.put("last_native_observation_truncated",original.length()>2048);row.put("last_join",lastJoinReadiness);
+            System.out.println("HG_LAST_JUDGMENT_ASCENSION_JOIN_FAILURE "+new com.google.gson.Gson().toJson(row));
+        }catch(RuntimeException unavailable){System.out.println("HG_LAST_JUDGMENT_ASCENSION_JOIN_FAILURE_UNAVAILABLE "+unavailable.getClass().getSimpleName());}
+    }
     private String diagnostic(){return "phase="+step+", age="+age+", casts="+casts+", mana="+HunterMana.current(f.player)
             +", position="+f.player.position()+", encounter="+RangedAscensionTrials.observe(f.player).orElse(null);}
     private void trace(){
@@ -460,7 +533,7 @@ final class NativeLastJudgmentAscensionProbe implements NativeLastJudgmentGameTe
                 Map.entry("position",f.player.position().toString()),Map.entry("observation",RangedAscensionTrials.observe(f.player).map(Object::toString).orElse("absent")))));
     }
     @Override public void close(){
-        if(closed)return;closed=true;
+        if(closed)return;if(!done)observeJoinFailure();closed=true;
         try{if(watch!=null)watch.close();}finally{NeoForge.EVENT_BUS.unregister(deaths);if(RangedAscensionTrials.active(f.player))RangedAscensionTrials.leave(f.player,true);}
     }
 }

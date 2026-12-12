@@ -45,9 +45,15 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
     private int age,step,gateAt;
     private double domainEntry,gateEntry,manifestationEntry;
     private boolean closed,completed,sitePrepared;
+    private final long observationStartedNanos=System.nanoTime();
+    private final int observationStartedNativeTick;
+    private int gateObservedAge=-1,gateObservedNativeTick=-1,lastPresentGateAge=-1,lastPresentGateNativeTick=-1;
+    private RangedAuthorityController.Observation lastPresentGate;
+    private boolean failureObserved;
 
     NativeLastJudgmentAuthorityProbe(GameTestHelper helper,NativeLastJudgmentFixtures fixture){
         this.helper=helper;this.fixture=fixture;
+        observationStartedNativeTick=fixture.player.server.getTickCount();
         helper.assertTrue(fixture.returned()&&RangedLastJudgmentQualification.earnedStage(fixture.player)
                         .filter(stage->stage==AuthorityLedger.Stage.PARTIAL).isPresent(),
                 "Only the original paid native victory and durable returned Partial actor may enter the positive Authority component");
@@ -60,6 +66,13 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
     }
 
     boolean tick(){
+        try{return tickControls();}
+        catch(RuntimeException|Error failure){
+            try{observeStep3Failure();}catch(RuntimeException|Error unavailable){failure.addSuppressed(unavailable);}
+            throw failure;
+        }
+    }
+    private boolean tickControls(){
         if(completed)return true;
         helper.assertTrue(!closed&&++age<=600&&fixture.player.isAlive(),
                 "Actual returned player must remain alive and finish bounded native Authority controls; step="+step);
@@ -119,6 +132,8 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
         }
         if(step==3){
             gate=RangedAuthorityController.observe(player,RangedAuthorityRules.Mode.GATE).orElse(null);
+            gateObservedAge=age;gateObservedNativeTick=player.server.getTickCount();
+            if(gate!=null){lastPresentGate=gate;lastPresentGateAge=age;lastPresentGateNativeTick=gateObservedNativeTick;}
             if(gate!=null&&gateSource==null)gateSource=gate.source();
             if(gate!=null)helper.assertTrue(gate.source().equals(gateSource)&&gate.anchor().equals(gateAnchor)&&gate.radius()==32&&gate.entryMana()==gateEntry
                             &&gate.paidWaves()<=10,"The finite actual Gate keeps its bounded anchor and original entry debit");
@@ -161,6 +176,43 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
             completed=true;close();return true;
         }
         return false;
+    }
+    /** One failure-only snapshot before cleanup. Existing Gate queries are
+     * cached with their observation times; they are never replayed as proof. */
+    private void observeStep3Failure(){
+        if(step!=3||failureObserved)return;failureObserved=true;
+        var player=fixture.player;var level=player.serverLevel();
+        int nativeTick=player.server.getTickCount();
+        var row=new LinkedHashMap<String,Object>();
+        row.put("scope","original_post_return_authority_step3_before_cleanup");
+        row.put("owner",player.getStringUUID());row.put("age",age);row.put("step",step);row.put("gate_started_age",gateAt);
+        row.put("native_tick",nativeTick);row.put("elapsed_native_ticks",nativeTick-observationStartedNativeTick);
+        row.put("elapsed_monotonic_nanos",System.nanoTime()-observationStartedNanos);
+        row.put("dimension",level.dimension().location().toString());row.put("actor_health",player.getHealth());
+        row.put("actor_position",player.position());row.put("gate_source",gateSource);row.put("manifestation_source",manifestationSource);
+        row.put("gate_observed_age",gateObservedAge);row.put("gate_observed_native_tick",gateObservedNativeTick);
+        row.put("gate_present_at_last_query",gate!=null);row.put("gate_at_last_query",gate);
+        row.put("last_present_gate_age",lastPresentGateAge);row.put("last_present_gate_native_tick",lastPresentGateNativeTick);
+        row.put("last_present_gate",lastPresentGate);row.put("child_receipts",children.size());row.put("paid_damage_facts",damage.size());
+        row.put("child_invocations",children.stream().limit(10).map(NativeCastCommits.Receipt::eventId).toList());
+        row.put("damage_invocations",damage.stream().limit(10).map(FamilyExecution.PaidDamage::nativeInvocation).toList());
+        row.put("gaster_clock",TestHunters.observeNativeAbilityClock(player,"gaster_blaster"));
+        row.put("bone_clock",TestHunters.observeNativeAbilityClock(player,"bone_barrage"));
+        var bodies=new ArrayList<Map<String,Object>>();
+        for(var body:targets.stream().limit(2).toList()){
+            var facts=new LinkedHashMap<String,Object>();var reason=body.getRemovalReason();var bodyLevel=body.level();
+            facts.put("id",body.getStringUUID());facts.put("native_entity_id",body.getId());facts.put("native_ticks",body.tickCount);
+            facts.put("position",body.position());facts.put("health",body.getHealth());facts.put("maximum_health",body.getMaxHealth());
+            facts.put("alive",body.isAlive());facts.put("removed",body.isRemoved());facts.put("removal_reason",reason==null?"none":reason.name());
+            facts.put("dimension",bodyLevel.dimension().location().toString());facts.put("same_world_as_actor",bodyLevel==level);
+            if(bodyLevel instanceof net.minecraft.server.level.ServerLevel bodyWorld){
+                facts.put("loaded_uuid_lookup_same_body",bodyWorld.getEntity(body.getUUID())==body);
+                facts.put("position_entity_ticking",bodyWorld.isPositionEntityTicking(body.blockPosition()));
+            }else facts.put("native_world_observation","unavailable_non_server_world");
+            bodies.add(facts);
+        }
+        row.put("original_targets",bodies);row.put("limits",Map.of("rows",1,"targets",2,"child_invocations",10,"damage_invocations",10));
+        System.out.println("HG_LAST_JUDGMENT_AUTHORITY_FAILURE "+new com.google.gson.Gson().toJson(row));
     }
     /** This is an explicitly arranged post-return component, after the real
      * fight/return assertions. The ordinary seed can place a GameTest home at

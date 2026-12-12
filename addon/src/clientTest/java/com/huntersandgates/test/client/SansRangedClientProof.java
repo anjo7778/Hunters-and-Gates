@@ -5,6 +5,7 @@ import com.huntersandgates.families.sans.ranged.*;
 import com.huntersandgates.monarch.input.*;
 import com.huntersandgates.monarch.input.client.*;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEvolution;
 import com.huntersandgates.platform.extensions.FamilyConstructs;
 import com.huntersandgates.power.*;
 import java.nio.file.*;
@@ -80,6 +81,7 @@ public final class SansRangedClientProof {
     private Sample titanTypeBefore;
     private Sample dodgeSettingBefore;
     private int dodgeSettingClicks;
+    private String aerialLearnedRoot;
     private NativeCastCommits.Subscription subscription;
     private record Step(String name,BooleanSupplier action){}
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
@@ -360,9 +362,16 @@ public final class SansRangedClientProof {
                     &&HunterSkills.learned(p).containsAll(originalSkills),"Paid visual casting cannot erase original skills, edit settings or claim a Job");
             evidence.put("after_paid_visual_native_save_baseline",afterCombat);return true;});
         server("arm original paid airborne dodge without granting anything",p->{
-            require(HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get("sans_emergency_shortcut").name())
-                    &&RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),"Original already learned Emergency root and saved automatic dodge must authorize aerial proof");
-            if(!p.onGround()||FamilyConstructs.count(p)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")!=0
+            // Match this variant's ORIGINAL native seed, not a granted or
+            // substituted canonical root. The production dispatcher already
+            // accepts these two learned aliases through one shared admission.
+            aerialLearnedRoot=titan?"sans_instinctive_dodge":"sans_emergency_shortcut";
+            var originalAbility=PowerCatalog.get().abilities().get(aerialLearnedRoot);
+            require(RangedLegacyRoutes.route(aerialLearnedRoot).orElseThrow().destination()==RangedLegacyRoutes.Destination.AUTOMATIC_EVASION
+                    &&HunterSkills.hasLearned(p,originalAbility.name())&&PowerEvolution.canUse(p,originalAbility)
+                    &&RangedPreferencesStore.read(p).preferences().orElseThrow().automaticDodge(),"Original variant's already learned available evasion root and saved automatic dodge must authorize aerial proof");
+            evidence.put("aerial_original_learned_root",Map.of("id",aerialLearnedRoot,"native_name",originalAbility.name(),"actual_learned",true,"actual_native_available",true));
+            if(!p.onGround()||FamilyConstructs.count(p)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates",aerialLearnedRoot)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")!=0
                     ||HunterMana.current(p)!=HunterMana.maximum(p))return false;
             require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&!p.isCreative()&&!p.isSpectator()&&p.invulnerableTime==0,"Ordinary original native player physics/damage required");
             beforeAerial=sample(p);aerialHealth=p.getHealth();aerialGroundY=p.getY();evidence.put("before_aerial",beforeAerial);evidence.put("aerial_ground_y",aerialGroundY);evidence.put("aerial_health_before",aerialHealth);
@@ -372,7 +381,7 @@ public final class SansRangedClientProof {
             require(beforeAerial.learned().equals(afterCombat.learned())||beforeAerial.learned().equals("."+afterCombat.learned()),
                     "Only the observed original native post-cast leading sentinel restoration may differ before the next action; no raw skill rewrite/grant");
             subscription=NativeCastCommits.observe(p,120,r->{
-                require(r.abilityId().equals("sans_emergency_shortcut")&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,
+                require(r.abilityId().equals(aerialLearnedRoot)&&r.ability()==originalAbility&&r.actorId().equals(owner)&&r.paidAmount()>0&&r.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA,
                         "One actual already learned original player-mana Emergency receipt required");
                 require(!p.onGround()&&p.getY()>aerialGroundY+.05&&!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&p.invulnerableTime==0&&p.getHealth()==aerialHealth,
                         "Actual native airborne body must remain ordinary and unharmed at payment");

@@ -102,8 +102,9 @@ class OriginalAerialObservationControls(unittest.TestCase):
         arrow='00000000-0000-0000-0000-000000000002'
         motion=dict(velocity=vec(y=.3332),grounded=False,gravity=.08,noGravity=False,noPhysics=False,invulnerable=False)
         moved=dict(nativeTick=102,kind='AERIAL_STEP',result='CURRENT',workBefore=200,workAfter=400,origin=vec(y=81),destination=vec(1.25,81),positionAfter=vec(1.25,81),moved=True,originalThreatSources=[arrow],motionBefore=copy.deepcopy(motion),motionAfter=copy.deepcopy(motion))
-        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Emergency,',revision=13,quantity=1,blasterType='AUTO');prior=copy.deepcopy(baseline);prior['learned']='Emergency,'
-        return dict(aerial_original_arrow=dict(uuid=arrow,position=vec(0,82,5),velocity=vec(0,0,-1.25),gravity=.05,no_gravity=False,native_tick=100),
+        baseline=dict(owner=self.owner,body=42,level=10,job=0,points=7,learned='.Hunter Emergency Shortcut,',revision=13,quantity=1,blasterType='AUTO');prior=copy.deepcopy(baseline);prior['learned']='Hunter Emergency Shortcut,'
+        return dict(visual_variant='standard',aerial_original_learned_root=dict(id='sans_emergency_shortcut',native_name='Hunter Emergency Shortcut',actual_learned=True,actual_native_available=True),
+                    aerial_original_arrow=dict(uuid=arrow,position=vec(0,82,5),velocity=vec(0,0,-1.25),gravity=.05,no_gravity=False,native_tick=100),
                     aerial_movement=moved,captures={'aerial-dodge':dict(actual_movement=copy.deepcopy(moved),original_arrow_uuid=arrow,client_tick=120,actual_client_position=vec(1.25,81.4),actual_client_velocity=vec(y=.1),actual_client_on_ground=False,actual_client_gravity=.08,actual_client_no_gravity=False,actual_client_no_physics=False,actual_client_flying=False,actual_client_invulnerable=False,camera='THIRD_PERSON_BACK',native_screen='none')},
                     aerial_receipts=[dict(event='00000000-0000-0000-0000-000000000003',source_ability='sans_emergency_shortcut',actor=self.owner,paid=20,bank_before=100,bank_after=80,native_tick=1102,native_server_tick=102,native_world_tick_at_commit=1102,native_position_at_payment=vec(y=81),native_velocity_at_payment=vec(y=.3332))],
                     aerial_actual_glfw_jump=True,aerial_jump_press_client_tick=110,aerial_jump_release_client_tick=112,aerial_ground_y=80,aerial_health_before=20,
@@ -151,6 +152,19 @@ class OriginalAerialObservationControls(unittest.TestCase):
     def test_changed_saved_native_progression_is_rejected(self):self.check_rejected(lambda d:d['after_aerial_native_save_baseline'].update(job=1))
     def test_changed_blaster_type_between_actions_is_rejected(self):self.check_rejected(lambda d:d['before_aerial'].update(blasterType='TITAN'))
     def test_changed_blaster_type_during_aerial_is_rejected(self):self.check_rejected(lambda d:d['after_aerial_native_save_baseline'].update(blasterType='TITAN'))
+    def test_titan_uses_its_original_learned_instinctive_alias(self):
+        data=self.fixture();data['visual_variant']='titan';data['aerial_original_learned_root']=dict(id='sans_instinctive_dodge',native_name='Hunter Instinctive Dodge',actual_learned=True,actual_native_available=True)
+        data['aerial_receipts'][0]['source_ability']='sans_instinctive_dodge'
+        for key in ('after_paid_visual_native_save_baseline','before_aerial','after_aerial_native_save_baseline','aerial_custody_actual_before','aerial_custody_actual_after'):
+            data[key]['learned']=data[key]['learned'].replace('Hunter Emergency Shortcut','Hunter Instinctive Dodge')
+        self.assertTrue(rendered.verify_aerial(data,self.owner)['actual_paid_aerial_movement'])
+    def test_titan_cannot_borrow_beginner_root(self):self.check_rejected(lambda d:d.update(visual_variant='titan'))
+    def test_missing_original_learned_root_observation_is_rejected(self):self.check_rejected(lambda d:d.pop('aerial_original_learned_root'))
+    def test_unavailable_original_root_is_rejected(self):self.check_rejected(lambda d:d['aerial_original_learned_root'].update(actual_native_available=False))
+    def test_unlearned_original_root_is_rejected(self):self.check_rejected(lambda d:d['aerial_original_learned_root'].update(actual_learned=False))
+    def test_wrong_original_native_name_is_rejected(self):self.check_rejected(lambda d:d['aerial_original_learned_root'].update(native_name='Other'))
+    def test_forged_learned_observation_cannot_replace_raw_native_list(self):
+        self.check_rejected(lambda d:d['before_aerial'].update(learned='.Other,'))
 
 
 

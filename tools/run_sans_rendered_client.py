@@ -37,6 +37,11 @@ def verify_aerial(result,owner):
         require(isinstance(value,dict) and set(value)=={'x','y','z'} and all(number(v) and abs(v)<30_000_000 for v in value.values()),'Finite original native motion vector required')
         return value
     def distance(a,b):return sum((a[k]-b[k])**2 for k in ('x','y','z'))
+    variant=result.get('visual_variant','standard');require(variant in ('standard','titan'),'Original declared visual variant required')
+    root,name=('sans_instinctive_dodge','Hunter Instinctive Dodge') if variant=='titan' else ('sans_emergency_shortcut','Hunter Emergency Shortcut')
+    learned=result['aerial_original_learned_root']
+    require(learned==dict(id=root,native_name=name,actual_learned=True,actual_native_available=True),'Exact original variant learned and available native evasion root required')
+    require(name in set(filter(None,result['before_aerial']['learned'].replace('.',',').split(','))),'Original raw learned list must actually contain this same native root; no granted canonical replacement')
     arrow=result['aerial_original_arrow'];uuid.UUID(arrow['uuid'])
     require(arrow['no_gravity'] is False and number(arrow['gravity']) and 0<arrow['gravity']<=1,'Original native arrow must retain ordinary gravity')
     vector(arrow['position']);vector(arrow['velocity'])
@@ -57,7 +62,7 @@ def verify_aerial(result,owner):
     require(all(type(receipt[k]) is int and 0<=receipt[k]<2**63 for k in ('native_tick','native_server_tick','native_world_tick_at_commit'))
             and receipt['native_tick']==receipt['native_world_tick_at_commit'] and receipt['native_server_tick']==moved['nativeTick'],
             'Original receipt world-time must match its actual world clock; movement must match its SAME actual server tick, never compare unlike restart clocks')
-    require(receipt['source_ability']=='sans_emergency_shortcut' and receipt['actor']==owner
+    require(receipt['source_ability']==root and receipt['actor']==owner
             and all(number(receipt[k]) for k in ('paid','bank_before','bank_after')) and receipt['paid']>0 and receipt['bank_after']>=0
             and receipt['bank_before']-receipt['bank_after']==receipt['paid'],'Actual same-tick original learned player-mana Emergency debit required')
     require(vector(receipt['native_position_at_payment'])==origin and vector(receipt['native_velocity_at_payment'])==initial['velocity'],'Original native payment must precede this exact unchanged-motion displacement')

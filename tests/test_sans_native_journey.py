@@ -118,8 +118,24 @@ class SansNativeJourneyEvidenceTests(unittest.TestCase):
         self.host['development']='advanced'
         for row in self.rows.values():row['gaster_persistent_requested_mode']='PURSUE'
         for row in self.rows.values():row.update(development='advanced',controlled_mastery_fixture=True,evasion_original_learned_root='sans_instinctive_dodge')
+        for row in self.rows.values():
+            row.update(earliest_damage_after_native_ticks=24,titan_actual_both_bodies=['62a11f7e-553f-4017-bd1a-1e68c208c83f','0c82b25c-873d-4a72-9a81-6cf98333c0c8'],
+                titan_actual_off_axis_body='0c82b25c-873d-4a72-9a81-6cf98333c0c8',titan_actual_native_frame={'nodes':[dict(kind='TITAN',charge=24,phase='FIRING',age=24,origin=dict(x=0,y=65,z=0),end=dict(x=0,y=65,z=10))]},
+                titan_actual_off_axis_bounds=dict(minX=1.2,maxX=1.8,minY=64,maxY=65.8,minZ=9,maxZ=9.6),titan_native_width=4,titan_native_weighted_points=3,
+                titan_collateral_paid_native_facts=1,titan_collateral_actual_health_lost=40,titan_original_native_event='222b9255-697c-4589-b6af-0cf7c1f94a24',
+                titan_actual_wide_hit_not_standard=True,titan_no_early_native_damage=True,titan_explicit_choices_restored_after_cleanup=True)
+
     def test_advanced_synthetic_control_does_not_claim_earned_mastery(self):
         self.advanced();self.save();self.assertEqual(gate.verify_results(self.output,self.host)['distinct_native_processes'],3)
+    def test_titan_cannot_be_multiple_standard_heads(self):self.advanced();self.rows['adopted']['titan_actual_native_frame']['nodes'][0]['kind']='STANDARD';self.rejected()
+    def test_titan_must_finish_all_native_charge_ticks(self):self.advanced();self.rows['adopted']['earliest_damage_after_native_ticks']=8;self.rejected()
+    def test_titan_must_pay_full_shared_weight(self):self.advanced();self.rows['reopened']['titan_native_weighted_points']=1;self.rejected()
+    def test_titan_needs_actual_distinct_native_bodies(self):self.advanced();self.rows['adopted']['titan_actual_both_bodies']*=0;self.rejected()
+    def test_titan_wide_visual_alone_cannot_prove_native_damage(self):self.advanced();self.rows['adopted']['titan_collateral_actual_health_lost']=0;self.rejected()
+    def test_titan_must_preserve_real_native_paid_facts(self):self.advanced();self.rows['adopted']['titan_collateral_paid_native_facts']=0;self.rejected()
+    def test_titan_body_already_inside_standard_width_is_rejected(self):self.advanced();self.rows['adopted']['titan_actual_off_axis_bounds'].update(minX=-.3,maxX=.3);self.rejected()
+    def test_titan_cannot_claim_a_body_outside_its_own_width(self):self.advanced();self.rows['adopted']['titan_actual_off_axis_bounds'].update(minX=4.2,maxX=4.8);self.rejected()
+    def test_titan_must_restore_only_its_explicit_type_count_choices(self):self.advanced();self.rows['reopened']['titan_explicit_choices_restored_after_cleanup']=False;self.rejected()
     def test_gravity_velocity_without_actual_native_displacement_cannot_pass(self):self.advanced();self.rows['adopted']['gravity_actual_body_displacement']=0;self.rejected()
     def test_gravity_payment_must_match_actual_native_debit(self):self.advanced();self.rows['adopted']['gravity_paid_native_debit']=19;self.rejected()
     def test_gravity_cannot_change_original_ai_or_native_gravity_flags(self):self.advanced();self.rows['reopened']['gravity_original_ai_and_flags_preserved']=False;self.rejected()

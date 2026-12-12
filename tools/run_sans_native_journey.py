@@ -11,6 +11,33 @@ STAGES=('seed','adopted','reopened')
 def require(value,reason):
     if not value:raise ValueError(reason)
 
+def verify_titan(row):
+    """Independent conservative geometry checks plus original native facts."""
+    def number(x):return type(x) in (int,float) and math.isfinite(x)
+    def vector(v):
+        require(isinstance(v,dict) and set(v)=={'x','y','z'} and all(number(x) for x in v.values()),'Finite original Titan beam points required')
+        return tuple(v[k] for k in ('x','y','z'))
+    def distance(point,start,end):
+        delta=tuple(b-a for a,b in zip(start,end));den=sum(x*x for x in delta);require(den>0,'A real Titan beam cannot be a zero-length marker')
+        t=max(0,min(1,sum((p-a)*v for p,a,v in zip(point,start,delta))/den));return math.dist(point,tuple(a+t*v for a,v in zip(start,delta)))
+    bodies=row['titan_actual_both_bodies'];require(len(bodies)==2 and len(set(bodies))==2 and all(str(uuid.UUID(x))==x for x in bodies)
+        and row['titan_actual_off_axis_body'] in bodies,'Two distinct original native Titan bodies, including the actual off-axis body, required')
+    frame=row['titan_actual_native_frame'];require(len(frame['nodes'])==1,'One actual Titan cannot be replaced by several Standards')
+    node=frame['nodes'][0];require(node['kind']=='TITAN' and node['charge']==24 and node['phase']=='FIRING' and 24<=node['age']<28,'Actual full24tick native Titan charge and original firing phase required')
+    start,end=vector(node['origin']),vector(node['end']);box=row['titan_actual_off_axis_bounds'];keys={'minX','minY','minZ','maxX','maxY','maxZ'}
+    require(set(box)==keys and all(number(x) for x in box.values()) and all(0<box['max'+k]-box['min'+k]<=8 for k in 'XYZ'),'Actual finite original off-axis native body bounds required')
+    center=tuple((box['min'+k]+box['max'+k])/2 for k in 'XYZ');radius=math.hypot((box['maxX']-box['minX'])/2,(box['maxZ']-box['minZ'])/2)
+    require(distance((center[0],center[2]),(start[0],start[2]),(end[0],end[2]))-radius>.5 and distance(center,start,end)<=2,
+            'Actual off-axis body must be conservatively outside Standard radius and its center inside Titan radius')
+    require(row['titan_native_width']==4 and row['titan_native_weighted_points']==3 and row['earliest_damage_after_native_ticks']>=24,
+            'Original native Titan width, weighted capacity and real damage timing required')
+    require(type(row['titan_collateral_paid_native_facts']) is int and row['titan_collateral_paid_native_facts']>0 and number(row['titan_collateral_actual_health_lost']) and row['titan_collateral_actual_health_lost']>0,
+            'A cosmetic wide frame cannot substitute for actual collateral HP decrease and original paid damage facts')
+    require(str(uuid.UUID(row['titan_original_native_event']))==row['titan_original_native_event']
+            and all(row[k] is True for k in ('titan_actual_wide_hit_not_standard','titan_no_early_native_damage','titan_explicit_choices_restored_after_cleanup')),
+            'Original Titan event, no early native damage and exact explicit type/count cleanup required')
+    return True
+
 def verify_precision(row):
     """Strict retained-byte check of the separate actual held native action."""
     def number(value):return type(value) in (int,float) and math.isfinite(value)
@@ -324,6 +351,7 @@ def verify_results(output,host):
             if stage=='reopened':require(row.get('gaster_persistent_low_mp_retired_without_payment') is True
                     and row['gaster_persistent_low_mp_fixture_native_debit']>0 and 0<=row['gaster_persistent_low_mp_bank']<row['gaster_persistent_low_mp_protected_reserve'],
                     'Actual insufficient native bank must retire continued Gaster without another debit, refund, free work or held shared capacity')
+            if host.get('development')=='advanced':verify_titan(row)
             if host.get('development')=='advanced':require(row['bone_naturally_stationary_ticks_before_cast']>=8 and 0<row['bone_natural_settling_ticks']<60
                     and row.get('bone_natural_setup_no_motion_or_payment') is True,'Original Advanced body must naturally settle before the stationary Bone proof, without forced movement or free funding')
             require(row.get('bone_preparation_only') is True and row['bone_preparation_native_price']>0 and 0<row['bone_preparation_points']<=384,

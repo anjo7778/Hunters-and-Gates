@@ -1059,10 +1059,10 @@ public final class NativeSansRangedJourneyServer {
      * lease. Controlled saved combat fixture only, never earned flight/trial
      * qualification. No native clock/resource reset or direct cast/move. */
     private static final class PrecisionShortcutProof {
-        final Scenario s;final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
+        final Scenario s;final int started;final List<NativeCastCommits.Receipt> receipts=new ArrayList<>();
         int phase,heldAt,paidAt;double bank,heldBank;Vec3 origin,aim;float yaw,pitch;
         String raw;long revision;NativeCastCommits.Subscription watcher;
-        PrecisionShortcutProof(Scenario s){this.s=s;}
+        PrecisionShortcutProof(Scenario s){this.s=s;started=s.ticks;}
         void input(int sequence,MonarchInputArbiter.Kind kind,long gesture){
             var p=s.player.p;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                     new MonarchControlPacket.Input(s.player.controls.session(),sequence,9,kind.ordinal(),gesture)));
@@ -1073,25 +1073,25 @@ public final class NativeSansRangedJourneyServer {
                     "Opening/cancelling/unopened precision release cannot move, pay or create a native source");
         }
         boolean tick(){
-            var p=s.player.p;check(s.ticks-s.persistentQueuedAt<300,"Precision keeps the original bounded pre-deployment recovery window");
+            var p=s.player.p;check(s.ticks-started<40,"Separate initial precision proof keeps its bounded native input window and original overall600tick deadline");
             if(phase==0){
                 if(AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")>0)return false;
                 var pos=p.position();double mana=HunterMana.current(p);
-                input(10,MonarchInputArbiter.Kind.COMMIT_PRECISION,10);unchanged(pos,mana);
-                input(11,MonarchInputArbiter.Kind.BEGIN_PRECISION,11);unchanged(pos,mana);
-                input(12,MonarchInputArbiter.Kind.CANCEL,11);unchanged(pos,mana);
-                input(13,MonarchInputArbiter.Kind.COMMIT_PRECISION,11);unchanged(pos,mana);
+                input(5,MonarchInputArbiter.Kind.COMMIT_PRECISION,3);unchanged(pos,mana);
+                input(6,MonarchInputArbiter.Kind.BEGIN_PRECISION,4);unchanged(pos,mana);
+                input(7,MonarchInputArbiter.Kind.CANCEL,4);unchanged(pos,mana);
+                input(8,MonarchInputArbiter.Kind.COMMIT_PRECISION,4);unchanged(pos,mana);
                 s.report.put("precision_unopened_cancelled_release_without_effect",true);
                 yaw=p.getYRot();pitch=p.getXRot();aim=new Vec3(p.getX(),ARENA_FEET,p.getZ()+5);
                 var delta=aim.subtract(p.getEyePosition());float aimedYaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
                 float aimedPitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
                 p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),aimedYaw,aimedPitch,p.onGround()));
                 s.player.acknowledge();pos=p.position();mana=HunterMana.current(p);
-                input(14,MonarchInputArbiter.Kind.BEGIN_PRECISION,12);unchanged(pos,mana);
+                input(9,MonarchInputArbiter.Kind.BEGIN_PRECISION,5);unchanged(pos,mana);
                 heldAt=s.ticks;heldBank=HunterMana.current(p);phase=1;return false;
             }
             if(phase==1){
-                if(s.ticks-heldAt==5)input(15,MonarchInputArbiter.Kind.HOLD_HEARTBEAT,12);
+                if(s.ticks-heldAt==5)input(10,MonarchInputArbiter.Kind.HOLD_HEARTBEAT,5);
                 check(receipts.isEmpty()&&HunterMana.current(p)==heldBank&&FamilyConstructs.count(p)==0,"Held precision cannot pay or admit a source before actual release");
                 if(s.ticks-heldAt<6)return false;
                 origin=p.position();bank=HunterMana.current(p);raw=state(p).Plist;revision=RangedPreferencesStore.read(p).preferences().orElseThrow().revision();
@@ -1102,7 +1102,7 @@ public final class NativeSansRangedJourneyServer {
                     check(bank-HunterMana.current(p)==r.paidAmount()&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")>0,
                             "One actual native precision debit and original recovery required");receipts.add(r);
                 }).orElseThrow();
-                paidAt=s.ticks;input(16,MonarchInputArbiter.Kind.COMMIT_PRECISION,12);phase=2;return false;
+                paidAt=s.ticks;input(11,MonarchInputArbiter.Kind.COMMIT_PRECISION,5);phase=2;return false;
             }
             if(receipts.isEmpty()){check(s.ticks-paidAt<10,"Actual held native precision release must commit promptly");return false;}
             if(s.ticks-paidAt<5)return false;
@@ -1119,7 +1119,7 @@ public final class NativeSansRangedJourneyServer {
             check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0
                     &&state(p).Plist.equals(raw)&&RangedPreferencesStore.read(p).preferences().orElseThrow().revision()==revision,
                     "Actual precision cleanup preserves exact raw native skills/settings and releases utility capacity");
-            input(16,MonarchInputArbiter.Kind.COMMIT_PRECISION,12);input(17,MonarchInputArbiter.Kind.COMMIT_PRECISION,12);
+            input(11,MonarchInputArbiter.Kind.COMMIT_PRECISION,5);input(12,MonarchInputArbiter.Kind.COMMIT_PRECISION,5);
             check(receipts.size()==1&&bank-HunterMana.current(p)==receipts.getFirst().paidAmount()&&p.position().equals(destination),
                     "Both original sequence replay and fresh-sequence completed-gesture replay cannot fund or move again");
             s.report.put("precision_paid_native_mana",receipts.getFirst().paidAmount());s.report.put("precision_paid_native_debit",bank-HunterMana.current(p));
@@ -1138,6 +1138,9 @@ public final class NativeSansRangedJourneyServer {
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
+        Zombie titanCollateral;float titanCollateralHealth;boolean titanWideObserved;
+        RangedPreferences.Gaster beforeTitanChoice;
+        final List<FamilyExecution.PaidDamage> titanCollateralFacts=new ArrayList<>();
         GravityJourney gravityJourney;
         final boolean gravityRequested=Boolean.getBoolean("huntersgates.sansGravityJourney");
         final boolean learningRequested=Boolean.getBoolean("huntersgates.sansLearningJourney");
@@ -1170,7 +1173,7 @@ public final class NativeSansRangedJourneyServer {
         final List<NativeCastCommits.Receipt> evasionReceipts=new ArrayList<>();
         int manualEvasionAt,waitClockAt;boolean waitingManual,manualObserved;double manualBeforeMana;float manualBeforeHealth;
         net.minecraft.world.phys.Vec3 manualOrigin,manualEye;final List<NativeCastCommits.Receipt> manualReceipts=new ArrayList<>();
-        int shortcutAt;double shortcutBeforeMana;net.minecraft.world.phys.Vec3 shortcutOrigin;net.minecraft.server.level.ServerLevel shortcutWorld;
+        int shortcutAt,shortcutQueuedAt;double shortcutBeforeMana;net.minecraft.world.phys.Vec3 shortcutOrigin;net.minecraft.server.level.ServerLevel shortcutWorld;
         final List<NativeCastCommits.Receipt> shortcutReceipts=new ArrayList<>();boolean shortcutReplaySent,shortcutObservedBeforeMove;
         Zombie target;int ticks,readyAt,castAt,respawnAt,castServerTick,requestedAt,settingsAt;float originalHealth;double beforeMana;long wheelRevision;
         String learned,archive;boolean pendingObserved,finished;
@@ -1327,6 +1330,9 @@ public final class NativeSansRangedJourneyServer {
                 if(player.controls!=null&&player.controls.status()==MonarchControlStatePacket.Status.READY)lifecycle=new Lifecycle(this);
                 return;
             }
+            if(precisionShortcut!=null){
+                if(precisionShortcut.tick()){precisionShortcut=null;afterInitialGaster();}return;
+            }
             if(boneSettlingAt>0){
                 check(ticks-boneSettlingAt<60,"Original native Gaster knockback must settle naturally before the stationary Bone proof");
                 check(!target.isNoAi()&&!target.isNoGravity(),"Native stationary Bone setup preserves ordinary AI/physics flags");
@@ -1348,7 +1354,6 @@ public final class NativeSansRangedJourneyServer {
                 return;
             }
             if(persistentQueuedAt>0){
-                if(precisionShortcut!=null){if(!precisionShortcut.tick())return;precisionShortcut=null;}
                 check(ticks-persistentQueuedAt<300,"Original Gaster cooldown must expire within its native bound before a new deployment");
                 if(AbilityCooldowns.remainingTicks(player.p,"huntersgates","gaster_blaster")>0)return;
                 report.put("gaster_persistent_native_recovery_wait_ticks",ticks-persistentQueuedAt);persistentQueuedAt=0;beginPersistent();return;
@@ -1356,6 +1361,11 @@ public final class NativeSansRangedJourneyServer {
             if(persistentAt>0){tickPersistent();return;}
             if(evasionQueuedAt>0){if(ticks>evasionQueuedAt){evasionQueuedAt=0;beginEvasion();}return;}
             if(evasionAt>0){tickEvasion();return;}
+            if(shortcutQueuedAt>0){
+                check(ticks-shortcutQueuedAt<120,"The original100tick Shortcut recovery must expire normally inside the unchanged600tick scenario");
+                if(AbilityCooldowns.remainingTicks(player.p,"huntersgates","shortcut")>0)return;
+                shortcutQueuedAt=0;beginShortcut();return;
+            }
             if(shortcutAt>0){tickShortcut();return;}
             if(prisonAt>0){tickPrison();return;}
             if(gravityAt>0){tickGravity();return;}
@@ -1389,10 +1399,28 @@ public final class NativeSansRangedJourneyServer {
                 player.p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                         new MonarchControlPacket.Input(player.controls.session(),3,1,MonarchInputArbiter.Kind.HOLD_BEGIN.ordinal(),2)));
             }
-            if(castAt>0&&server.getTickCount()-castServerTick<8){
+            if(castAt>0&&server.getTickCount()-castServerTick<(advanced?24:8)){
                 report.put("gaster_precharge_elapsed_native_ticks",server.getTickCount()-castServerTick);report.put("gaster_precharge_source_age",gasterSource.controllerAge());
                 report.put("gaster_precharge_actual_health",target.getHealth());report.put("gaster_precharge_actual_maximum_health",target.getMaxHealth());report.put("gaster_precharge_paid_damage_facts",facts.size());
-                check(target.getHealth()==originalHealth,"A paid skull must finish its charge before hitting");
+                check(target.getHealth()==originalHealth&&(!advanced||titanCollateral.getHealth()==titanCollateralHealth),"Every actual paid target must remain unharmed through its complete8/24tick native charge");
+            }
+            if(advanced&&castAt>0&&!titanWideObserved){
+                var frame=gasterSource.frame().orElse(null);
+                if(frame!=null&&frame.nodes().stream().anyMatch(n->n.phase()==RangedBlasterFrame.Phase.FIRING)){
+                    check(frame.nodes().size()==1&&frame.nodes().getFirst().kind()==RangedBlasterGeometryPlan.Kind.TITAN&&frame.nodes().getFirst().charge()==24,
+                            "An explicit actually paid Titan must publish one genuine24tick Titan beam, not three Standard heads");
+                    var node=frame.nodes().getFirst();var a=target.getBoundingBox();var b=titanCollateral.getBoundingBox();
+                    check(target.getHealth()<originalHealth&&titanCollateral.getHealth()<titanCollateralHealth&&!facts.isEmpty()&&!titanCollateralFacts.isEmpty(),
+                            "The SAME actual paid native Titan beam must damage both original distinct bodies");
+                    boolean firstOff=!RangedBeamGeometry.intersects(node.origin(),node.end(),1,a)&&RangedBeamGeometry.intersects(node.origin(),node.end(),4,a);
+                    boolean secondOff=!RangedBeamGeometry.intersects(node.origin(),node.end(),1,b)&&RangedBeamGeometry.intersects(node.origin(),node.end(),4,b);
+                    check(firstOff||secondOff,"One actual damaged original body must lie outside the native Standard width and inside the native Titan width");
+                    check(RangedCombatRuntime.current(player.p).orElseThrow().capacity().occupied().blasters()==3,"Actual one-Titan deployment occupies all three Advanced shared blaster points");
+                    titanWideObserved=true;report.put("titan_actual_native_frame",frame);report.put("titan_native_width",4);report.put("titan_native_weighted_points",3);
+                    report.put("titan_actual_off_axis_body",(firstOff?target:titanCollateral).getUUID().toString());report.put("titan_actual_off_axis_bounds",firstOff?a:b);
+                    report.put("titan_actual_both_bodies",List.of(target.getUUID().toString(),titanCollateral.getUUID().toString()));
+                    report.put("titan_actual_wide_hit_not_standard",true);report.put("titan_no_early_native_damage",true);
+                }
             }
             if(castAt>0&&!retainedPlanningObserved&&server.getTickCount()-castServerTick>=3){
                 var p=player.p;var runtime=RangedCombatRuntime.current(p).orElseThrow();var before=runtime.capacity().occupied();double mana=HunterMana.current(p);float hp=target.getHealth();int sources=FamilyConstructs.count(p);
@@ -1411,10 +1439,21 @@ public final class NativeSansRangedJourneyServer {
                 report.put("paid_native_mana",receipts.getFirst().paidAmount());report.put("paid_damage_facts",facts.size());report.put("actual_health_lost",originalHealth-target.getHealth());
                 report.put("paid_native_debit",beforeMana-HunterMana.current(player.p));
                 report.put("earliest_damage_after_native_ticks",facts.stream().mapToInt(f->f.nativeServerTick()-castServerTick).min().orElseThrow());
+                if(advanced){
+                    check(titanWideObserved&&titanCollateralFacts.stream().allMatch(f->f.actor()==player.p&&f.originalTarget()==titanCollateral
+                            &&f.nativeInvocation().equals(receipts.getFirst().eventId())&&f.entryManaPaid()==receipts.getFirst().paidAmount())
+                            &&titanCollateralFacts.stream().allMatch(f->f.nativeServerTick()-castServerTick>=24),"Every collateral native HP fact must bind the same original Titan receipt after its full24tick charge");
+                    report.put("titan_collateral_paid_native_facts",titanCollateralFacts.size());report.put("titan_collateral_actual_health_lost",titanCollateralHealth-titanCollateral.getHealth());
+                    report.put("titan_original_native_event",receipts.getFirst().eventId().toString());
+                    titanCollateral.discard();selectInitialTitan(false);report.put("titan_explicit_choices_restored_after_cleanup",true);
+                }
                 castWatch.close();damageWatch.close();
-                if(advanced){boneSettlingAt=ticks;boneSetupMana=HunterMana.current(player.p);bonePreviousPosition=target.position();report.put("bone_native_setup_samples",boneSetupSamples);}
-                else beginBones();return;
+                precisionShortcut=new PrecisionShortcutProof(this);return;
             }
+        }
+        void afterInitialGaster(){
+            if(advanced){boneSettlingAt=ticks;boneSetupMana=HunterMana.current(player.p);bonePreviousPosition=target.position();report.put("bone_native_setup_samples",boneSetupSamples);}
+            else beginBones();
         }
         void beginBones(){
             var p=player.p;
@@ -1440,7 +1479,7 @@ public final class NativeSansRangedJourneyServer {
             }).orElseThrow();
             damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,boneFacts::add).orElseThrow();
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                    new MonarchControlPacket.Input(player.controls.session(),5,7,MonarchInputArbiter.Kind.TAP.ordinal(),3)));
+                    new MonarchControlPacket.Input(player.controls.session(),13,7,MonarchInputArbiter.Kind.TAP.ordinal(),6)));
         }
         void tickBones()throws Exception{
             var p=player.p;
@@ -1451,7 +1490,7 @@ public final class NativeSansRangedJourneyServer {
                 check(target.getHealth()==boneBeforeHealth&&HunterMana.current(p)<boneBeforeMana,"Actual Bone payment precedes its charge/damage");
                 boneSourceObserved=true;
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                        new MonarchControlPacket.Input(player.controls.session(),5,7,MonarchInputArbiter.Kind.TAP.ordinal(),3)));
+                        new MonarchControlPacket.Input(player.controls.session(),13,7,MonarchInputArbiter.Kind.TAP.ordinal(),6)));
             }
             if(server.getTickCount()-boneNativeTick<8)check(target.getHealth()==boneBeforeHealth,"Actual bones must complete their native readable charge");
             if(ticks-boneAt<120)return;
@@ -1490,7 +1529,7 @@ public final class NativeSansRangedJourneyServer {
                 gravityReceipts.add(receipt);gravityNativeTick=server.getTickCount();
             }).orElseThrow();
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                    new MonarchControlPacket.Input(player.controls.session(),6,8,MonarchInputArbiter.Kind.TAP.ordinal(),4)));
+                    new MonarchControlPacket.Input(player.controls.session(),14,8,MonarchInputArbiter.Kind.TAP.ordinal(),7)));
         }
         void tickGravity()throws Exception{
             var p=player.p;
@@ -1502,7 +1541,7 @@ public final class NativeSansRangedJourneyServer {
                 var occupied=RangedCombatRuntime.current(p).orElseThrow().capacity().occupied();
                 check(occupied.blasters()==0&&occupied.bones()==0&&occupied.sources()==1,"Utility uses the same bounded source envelope without fabricated construct points");
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                        new MonarchControlPacket.Input(player.controls.session(),6,8,MonarchInputArbiter.Kind.TAP.ordinal(),4)));
+                        new MonarchControlPacket.Input(player.controls.session(),14,8,MonarchInputArbiter.Kind.TAP.ordinal(),7)));
             }
             if((ticks-gravityAt)%4==0&&gravitySamples.size()<16){
                 var sample=new LinkedHashMap<String,Object>();sample.put("after_request",ticks-gravityAt);sample.put("native_age",gravitySource.controllerAge());
@@ -1552,7 +1591,7 @@ public final class NativeSansRangedJourneyServer {
                 // budget after the intentionally rejected read-only test.
                 prisonRequestedAt=ticks;
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                        new MonarchControlPacket.Input(player.controls.session(),7,7,MonarchInputArbiter.Kind.TAP.ordinal(),5)));return;
+                        new MonarchControlPacket.Input(player.controls.session(),15,7,MonarchInputArbiter.Kind.TAP.ordinal(),8)));return;
             }
             if(prisonReceipts.isEmpty()){check(ticks-prisonRequestedAt<10,"Actual prison input must commit promptly");return;}
             if(prisonSource==null){
@@ -1564,7 +1603,7 @@ public final class NativeSansRangedJourneyServer {
                 check(RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().bones()==8&&PowerCombat.activeConstructs(p)==2,
                         "Every prison bar and its native core/root remain accounted in the original shared budgets");
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                        new MonarchControlPacket.Input(player.controls.session(),7,7,MonarchInputArbiter.Kind.TAP.ordinal(),5)));
+                        new MonarchControlPacket.Input(player.controls.session(),15,7,MonarchInputArbiter.Kind.TAP.ordinal(),8)));
             }
             report.put("prison_native_source_age",prisonSource.controllerAge());report.put("prison_native_core_health",prisonCore.integrity());report.put("prison_actual_root_active",PowerOperations.controlled(target,"root"));
             check(ticks-prisonAt<30,"Native prison counterplay must complete before its finite expiry");
@@ -1590,8 +1629,9 @@ public final class NativeSansRangedJourneyServer {
             report.put("prison_native_counter_hit",true);report.put("prison_source_control_capacity_released",true);report.put("prison_living_death_events",deaths[0]);report.put("prison_core_native_health_before",before);
             castWatch.close();prisonAt=0;finishCombat();
         }
-        void finishCombat()throws Exception{
-            target.discard();var p=player.p;shortcutAt=ticks;shortcutBeforeMana=HunterMana.current(p);shortcutOrigin=p.position();shortcutWorld=p.serverLevel();
+        void finishCombat()throws Exception{target.discard();shortcutQueuedAt=ticks;}
+        void beginShortcut(){
+            var p=player.p;shortcutAt=ticks;shortcutBeforeMana=HunterMana.current(p);shortcutOrigin=p.position();shortcutWorld=p.serverLevel();
             castWatch=NativeCastCommits.observe(p,40,receipt->{
                 check(receipt.ability()==PowerCatalog.get().abilities().get("shortcut")&&receipt.paidAmount()>0,"Only the actual learned native personal Shortcut may own its receipt");
                 check(p.position().equals(shortcutOrigin),"Original native debit/commit observers must run before personal displacement");
@@ -1599,7 +1639,7 @@ public final class NativeSansRangedJourneyServer {
                 shortcutObservedBeforeMove=true;shortcutReceipts.add(receipt);
             }).orElseThrow();
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                    new MonarchControlPacket.Input(player.controls.session(),advanced?8:6,9,MonarchInputArbiter.Kind.TAP.ordinal(),advanced?6:4)));
+                    new MonarchControlPacket.Input(player.controls.session(),advanced?16:14,9,MonarchInputArbiter.Kind.TAP.ordinal(),advanced?9:7)));
         }
         void tickShortcut()throws Exception{
             var p=player.p;
@@ -1607,7 +1647,7 @@ public final class NativeSansRangedJourneyServer {
             check(p.serverLevel()==shortcutWorld&&p.position().distanceToSqr(shortcutOrigin)>1,"Genuine paid personal Shortcut must move the original body in its original native world");
             if(!shortcutReplaySent){
                 shortcutReplaySent=true;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                        new MonarchControlPacket.Input(player.controls.session(),advanced?8:6,9,MonarchInputArbiter.Kind.TAP.ordinal(),advanced?6:4)));
+                        new MonarchControlPacket.Input(player.controls.session(),advanced?16:14,9,MonarchInputArbiter.Kind.TAP.ordinal(),advanced?9:7)));
             }
             if(ticks-shortcutAt<5)return;
             check(shortcutObservedBeforeMove&&shortcutReceipts.size()==1&&shortcutBeforeMana-HunterMana.current(p)==shortcutReceipts.getFirst().paidAmount(),
@@ -1720,7 +1760,7 @@ public final class NativeSansRangedJourneyServer {
             check(p.getHealth()<unprotectedHealth,"The same actual native arrow must damage the original body when no evasion is authorized; no blanket hurt cancellation");
             report.put("evasion_disabled_real_arrow_health_lost",unprotectedHealth-p.getHealth());report.put("evasion_disabled_no_free_defense_or_payment",true);
             evasionArrow.discard();automaticDodge(true);evasionAt=0;
-            persistentQueuedAt=ticks;precisionShortcut=new PrecisionShortcutProof(this);
+            persistentQueuedAt=ticks;
         }
         void afterPersistent()throws Exception{
             if(stage.equals("adopted")){finish();return;}
@@ -1862,7 +1902,7 @@ public final class NativeSansRangedJourneyServer {
                 manualObserved=true;manualReceipts.add(receipt);
             }).orElseThrow();evasionArrow=incomingArrow();
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                    new MonarchControlPacket.Input(player.controls.session(),advanced?9:7,12,MonarchInputArbiter.Kind.PRESS.ordinal(),advanced?7:5)));
+                    new MonarchControlPacket.Input(player.controls.session(),advanced?17:15,12,MonarchInputArbiter.Kind.PRESS.ordinal(),advanced?10:8)));
         }
         void tickManualEvasion(){
             var p=player.p;
@@ -1872,11 +1912,21 @@ public final class NativeSansRangedJourneyServer {
             check(p.position().distanceToSqr(manualOrigin)>.25&&p.getHealth()==manualBeforeHealth&&!evasionArrow.isRemoved()&&evasionArrow.position().subtract(manualEye).dot(evasionLook)<-1,"Explicit native emergency key must really move the original body and let the original arrow pass its old body");
             check(FamilyConstructs.count(p)==0&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().sources()==0,"Manual emergency source/shared capacity must retire exactly");
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
-                    new MonarchControlPacket.Input(player.controls.session(),advanced?9:7,12,MonarchInputArbiter.Kind.PRESS.ordinal(),advanced?7:5)));
+                    new MonarchControlPacket.Input(player.controls.session(),advanced?17:15,12,MonarchInputArbiter.Kind.PRESS.ordinal(),advanced?10:8)));
             check(manualReceipts.size()==1&&manualBeforeMana-HunterMana.current(p)==manualReceipts.getFirst().paidAmount(),"Replayed original emergency packet cannot fund another maneuver");
             report.put("manual_evasion_paid_native_mana",manualReceipts.getFirst().paidAmount());report.put("manual_evasion_paid_native_debit",manualBeforeMana-HunterMana.current(p));report.put("manual_evasion_actual_displacement",p.position().distanceTo(manualOrigin));
             report.put("manual_evasion_real_arrow_missed",true);report.put("manual_evasion_automatic_disabled",true);report.put("manual_evasion_source_capacity_released",true);report.put("manual_evasion_input_replay_rejected",true);
             castWatch.close();evasionArrow.discard();manualEvasionAt=0;waitingUnprotected=true;waitClockAt=ticks;
+        }
+        void selectInitialTitan(boolean enable){
+            var p=player.p;var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();var g=preferences.gaster();
+            if(enable){check(beforeTitanChoice==null,"One explicit initial Titan choice only");beforeTitanChoice=g;}
+            check(beforeTitanChoice!=null&&FamilyConstructs.count(p)==0,"Native Titan choice changes only before/after the actual finite source");
+            var request=new RangedPreferences(preferences.revision(),new RangedPreferences.Gaster(g.formation(),g.firing(),enable?RangedPreferences.BlasterType.TITAN:beforeTitanChoice.type(),
+                    enable?1:beforeTitanChoice.quantity(),g.outputFraction(),g.targeting(),g.persistence()),preferences.bones(),preferences.gravity(),preferences.utility(),preferences.authority(),preferences.spending(),preferences.reserveMana(),preferences.automaticDodge());
+            double mana=HunterMana.current(p);
+            check(RangedPreferencesStore.update(p,preferences.revision(),request).status()==RangedPreferencesStore.Status.SAVED&&HunterMana.current(p)==mana,
+                    "Explicit controlled Titan type/count selection uses original revision checks without any native cast/debit/grant");
         }
         void cast(){
             var p=player.p;custody();
@@ -1884,6 +1934,13 @@ public final class NativeSansRangedJourneyServer {
             p.teleportTo(.5,ARENA_FEET,.5);p.setYRot(0);p.setXRot(0);player.acknowledge();
             target=advanced?new PhysicsTarget(server.overworld()):new Zombie(EntityType.ZOMBIE,server.overworld());target.setPos(.5,ARENA_FEET,10.5);target.setNoAi(!advanced);target.setNoGravity(!advanced);
             target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);target.setHealth(5000);check(server.overworld().addFreshEntity(target),"Actual native target joins world");originalHealth=target.getHealth();
+            if(advanced){
+                titanCollateral=new PhysicsTarget(server.overworld());titanCollateral.setPos(2,ARENA_FEET,10.5);
+                titanCollateral.getAttribute(Attributes.MAX_HEALTH).setBaseValue(5000);titanCollateral.setHealth(5000);
+                check(server.overworld().addFreshEntity(titanCollateral),"Distinct original controlled native collateral body actually joins the same world");
+                titanCollateralHealth=titanCollateral.getHealth();selectInitialTitan(true);
+                report.put("titan_controlled_fixture_scope","Explicit controlled Advanced native mastery and physics targets only; not earned Titan mastery, native Job/boss/trial or rendered Titan qualification.");
+            }
             var runtime=RangedCombatRuntime.current(p).orElseThrow();var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
             double beforeQuote=HunterMana.current(p);var occupied=runtime.capacity().occupied();
             var observed=RangedCombatObservation.capture(p,32,null,t->t.level()==p.level()&&p.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox())).orElseThrow();
@@ -1896,7 +1953,8 @@ public final class NativeSansRangedJourneyServer {
             report.put("bone_preparation_only",true);report.put("bone_preparation_native_price",boneQuote.program().nativeEntryPrice());report.put("bone_preparation_points",boneQuote.program().weightedPoints());
             castWatch=NativeCastCommits.observe(p,100,receipt->{receipts.add(receipt);castServerTick=server.getTickCount();
                 int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster");check(cooldown>0,"Actual native root cooldown must commit");report.put("native_cooldown_at_commit",cooldown);
-            }).orElseThrow();damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target,facts::add).orElseThrow();
+            }).orElseThrow();damageWatch=FamilyDamageObservations.open(p,()->true,t->t==target||advanced&&t==titanCollateral,
+                    fact->{if(fact.originalTarget()==target)facts.add(fact);else titanCollateralFacts.add(fact);}).orElseThrow();
             beforeMana=HunterMana.current(p);
             check(player.controls!=null&&player.controls.owner().equals(p.getUUID()),"Actual server-issued owner controls snapshot required");
             report.put("controls_session",player.controls.session().toString());

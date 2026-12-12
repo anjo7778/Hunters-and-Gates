@@ -34,6 +34,7 @@ public final class MonarchWheelScreen extends Screen {
     private final int saved;
     private final BooleanSupplier currentSession,modifiersHeld;
     private final Consumer<Outcome> finished;
+    private Component choiceHint=Component.empty();
     private boolean held=true,closed;
     private int hovered=-1;
 
@@ -47,6 +48,8 @@ public final class MonarchWheelScreen extends Screen {
             throw new IllegalArgumentException("One bounded set of unique wheel choices required");
     }
     @Override public boolean isPauseScreen(){return false;}
+    /** Optional profile guidance; it has no effect on selection or admission. */
+    void choiceHint(Component hint){choiceHint=Objects.requireNonNull(hint);}
     /** Screen-owned physical release edges, independent of KeyMapping.releaseAll.
      * The client host keeps the initiating arbiter gesture held while this is
      * true and separately suppresses it until real release after cancellation. */
@@ -119,6 +122,7 @@ public final class MonarchWheelScreen extends Screen {
             graphics.drawCenteredString(font,choice.label(),centerX,centerY,0xFFFFFFFF);
             if(!choice.enabled())graphics.drawCenteredString(font,choice.lockedReason(),centerX,centerY+15,0xFFFFC080);
         }
+        if(!choiceHint.getString().isEmpty())graphics.drawCenteredString(font,choiceHint,centerX,centerY+30,0xFFB8C8DD);
         graphics.drawCenteredString(font,Component.translatable("gui.huntersgates.monarch.wheel.release"),centerX,height-18,0xFFE0EAF2);
         super.render(graphics,mouseX,mouseY,partialTick);
     }

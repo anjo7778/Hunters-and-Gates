@@ -40,6 +40,12 @@ public final class MonarchInputArbiter {
 
     public MonarchInputArbiter(Consumer<Intent> sink){this.sink=Objects.requireNonNull(sink);}
     private void emit(Action action,Kind kind,Press press){sink.accept(new Intent(action,kind,press.id));}
+    /** Native settings and physical keys share one gesture namespace. Packet
+     * sequence is separate: heartbeats must never consume future gesture IDs. */
+    public long newGesture(){
+        if(sequence==Long.MAX_VALUE){cancel();throw new IllegalStateException("Input gesture space exhausted");}
+        return ++sequence;
+    }
 
     /** Called once for every mapping in a client tick. allowed includes only
      * normal gameplay or this exact owned wheel; ordinary menus, lost focus,
@@ -59,8 +65,7 @@ public final class MonarchInputArbiter {
             return;
         }
         if(press==null){
-            if(sequence==Long.MAX_VALUE){cancel();throw new IllegalStateException("Input gesture space exhausted");}
-            press=new Press(++sequence,tick);active.put(action,press);
+            press=new Press(newGesture(),tick);active.put(action,press);
             if(action.mode==Mode.IMMEDIATE)emit(action,Kind.PRESS,press);
             if(action.mode==Mode.REPEAT)emit(action,Kind.HOLD_BEGIN,press);
         }

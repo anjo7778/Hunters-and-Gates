@@ -49,6 +49,8 @@ PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
 PHASE6_LANGUAGE_KEYS_SHA256 = "e4ad271b551a521802715e12530667608f84086df5425f7c22063ffe4eeb1ff2"
 SANS_RANGED_LANGUAGE_KEYS = "asset-library/sans-ranged-localization-keys.json"
 SANS_RANGED_LANGUAGE_KEYS_SHA256 = "96c959544a1962591673324a597e70500fbd900d37b01004ef22ff541b9272cc"
+SANS_PRESENTATION_LANGUAGE_KEYS = "asset-library/sans-presentation-localization-keys.json"
+SANS_PRESENTATION_LANGUAGE_KEYS_SHA256 = "4354c5b2a13dbb2f8e9e89909d609da5c8298cc466c3b045f632cca54967e984"
 AUTHORITY_LANGUAGE_KEYS = "asset-library/authority-localization-keys.json"
 AUTHORITY_LANGUAGE_KEYS_SHA256 = "1ff9edaf6923ad9c86d03a35fa3b0516cfbc6cbbbb1331c1091d4be9e57999f1"
 FOOD_LANGUAGE_KEYS = "asset-library/food-localization-keys.json"
@@ -95,6 +97,18 @@ def verify_osteoforge_language(root):
         declared = art_bytes(root, AUTHORITY_LANGUAGE_KEYS)
         checked_hash(declared, AUTHORITY_LANGUAGE_KEYS_SHA256,
                      "Authority localization key catalog integrity mismatch")
+        expected.update(json.loads(declared)["keys"])
+    presentation_path = root / SANS_PRESENTATION_LANGUAGE_KEYS
+    presentation_hosts = [root / "addon/src/main/java/com/huntersandgates/families/sans/client/ranged" / name
+                          for name in ("RangedHudClient.java", "RangedPresentationSettingsScreen.java")]
+    # Either operational UI owner requires the exact authored catalog. Removing
+    # it and its translations cannot silently downgrade a still-present HUD/UI.
+    has_presentation = (presentation_path.exists() or presentation_path.is_symlink()
+                        or any(host.exists() or host.is_symlink() for host in presentation_hosts))
+    if has_presentation:
+        declared = art_bytes(root, SANS_PRESENTATION_LANGUAGE_KEYS)
+        checked_hash(declared, SANS_PRESENTATION_LANGUAGE_KEYS_SHA256,
+                     "Sans presentation localization key catalog integrity mismatch")
         expected.update(json.loads(declared)["keys"])
     if len(data) > (65536 if has_phase6 else 4096 if has_food else 2048):
         raise ValueError("Oversized Osteoforge localization")

@@ -385,6 +385,7 @@ public final class NativeSansRangedJourneyServer {
         record OriginalJobBody(net.minecraft.world.entity.Mob body,ServerPlayer actor,
                 net.minecraft.server.level.ServerLevel level,int firstObservedTick){}
         final Map<UUID,OriginalJobBody> originalJobBodies=new HashMap<>();
+        final List<Map<String,Object>> originalBodyCaptures=new ArrayList<>();
         final Set<UUID> rangedSupplementTargets=new HashSet<>();
         final Set<UUID> supplementDiagnosticBodies=new HashSet<>();
         final List<Map<String,Object>> supplementDiagnostics=new ArrayList<>();
@@ -434,6 +435,8 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_ranged_supplement_limit_per_body",1);
             s.report.put("native_job_ranged_supplement_maximum_distance",18);
             s.report.put("native_job_ranged_supplement_refusals",supplementDiagnostics);
+            s.report.put("native_job_original_body_capture_controller","first_current_native_ticking_body_never_rebind");
+            s.report.put("native_job_original_body_captures",originalBodyCaptures);
             s.report.put("native_job_projectile_budget_controller","original_ready_effective_domain_quote");
             s.report.put("native_job_retreat_controller","current_supported_continuous_tangent");
             s.report.put("native_job_crowd_escape_controller","original_supported_input_increases_observed_clearance");
@@ -603,10 +606,25 @@ public final class NativeSansRangedJourneyServer {
             check(mobs.size()<=LIVE_ENEMY_LIMIT,"Original native quest observation remains bounded");
             for(var mob:mobs){
                 nativeEnemies.add(mob.getUUID());
-                // Retain the actual body, actor and world from the original
-                // native active-attempt scan. A copied UUID/tag or replacement
-                // body cannot replace this first physical observation.
-                originalJobBodies.computeIfAbsent(mob.getUUID(),ignored->new OriginalJobBody(mob,p,p.serverLevel(),s.server.getTickCount()));
+                // Native entry can expose unticked template bodies before its
+                // chunk unload/reload settles. Bind the first current ticking
+                // physical body, retaining the raw UUID history above. Once
+                // bound, a copied UUID/tag or later replacement never rebinds it.
+                if(mob.tickCount>0&&!mob.isRemoved()&&mob.level()==p.serverLevel()
+                        &&p.serverLevel().getEntity(mob.getUUID())==mob
+                        &&p.serverLevel().isPositionEntityTicking(mob.blockPosition()))
+                    originalJobBodies.computeIfAbsent(mob.getUUID(),ignored->{
+                        check(originalBodyCaptures.size()<ORIGINAL_ENEMY_RECORD_LIMIT,"Original physical body capture remains bounded");
+                        var original=new OriginalJobBody(mob,p,p.serverLevel(),s.server.getTickCount());
+                        originalBodyCaptures.add(Map.ofEntries(
+                                Map.entry("target",mob.getUUID()),Map.entry("actor",p.getUUID()),
+                                Map.entry("world",p.serverLevel().dimension().location().toString()),
+                                Map.entry("native_tick",original.firstObservedTick()),Map.entry("body_native_ticks",mob.tickCount),
+                                Map.entry("native_entity_id",mob.getId()),Map.entry("current_loaded_original_body",true),
+                                Map.entry("entity_ticking_chunk",true),Map.entry("native_active_attempt",true),
+                                Map.entry("alive",mob.isAlive()),Map.entry("removed",mob.isRemoved())));
+                        return original;
+                    });
             }
             // The pinned original template owns55 knights+Igris before the
             // separate50-kill advancement phase. Keep the original64 live
@@ -858,6 +876,7 @@ public final class NativeSansRangedJourneyServer {
                     check(rangedSupplementTargets.add(target.getUUID()),"An original ranged body cannot receive a second supplemental paid input");
                     var proof=new LinkedHashMap<String,Object>();proof.put("original_target",target.getUUID());proof.put("original_actor",original.actor().getUUID());
                     proof.put("original_world",original.level().dimension().location().toString());proof.put("first_observed_tick",original.firstObservedTick());
+                    proof.put("original_native_entity_id",original.body().getId());proof.put("current_native_entity_id",target.getId());
                     proof.put("same_original_body_actor_world",true);proof.put("current_loaded_original_body",true);proof.put("native_active_attempt",true);
                     proof.put("previous_supplements",0);proof.put("supplements_after",1);proof.put("maximum_per_original_body",1);proof.put("maximum_distance",18);
                     proof.put("native_projectile_cooldown_before",originalCooldown);input.put("ranged_supplement",proof);
@@ -1463,6 +1482,10 @@ public final class NativeSansRangedJourneyServer {
                             crowded=crowdedEscape(p,direction,step,nearby);selected=crowded==null?null:crowded.offset();
                             if(crowded==null){passage=beginCrowdPassage(p,step,nearby);selected=passage==null?null:passage.offset();}
                         }
+                        // Both bounded crowd planners can refuse every input.
+                        // That refusal consumes this decision: the generic lateral
+                        // fallback otherwise undoes the last safe step into melee.
+                        if(selected==null)selected=Vec3.ZERO;
                     }else{if(crowdPassageState!=null)crowdPassageState.closed=true;selected=retainedRetreat(p,direction,step,nearby);}
                     if(selected!=null){offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;}
                 }

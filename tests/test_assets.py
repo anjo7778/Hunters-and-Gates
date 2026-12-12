@@ -195,6 +195,7 @@ class AssetTests(unittest.TestCase):
             shutil.copyfile(ROOT / assets.FOOD_LANGUAGE_KEYS, root / assets.FOOD_LANGUAGE_KEYS)
             shutil.copyfile(ROOT / assets.SANS_RANGED_LANGUAGE_KEYS, root / assets.SANS_RANGED_LANGUAGE_KEYS)
             shutil.copyfile(ROOT / assets.AUTHORITY_LANGUAGE_KEYS, root / assets.AUTHORITY_LANGUAGE_KEYS)
+            shutil.copyfile(ROOT / assets.SANS_PRESENTATION_LANGUAGE_KEYS, root / assets.SANS_PRESENTATION_LANGUAGE_KEYS)
             source = ROOT / assets.OSTEOFORGE_LANG
             target = root / assets.OSTEOFORGE_LANG
             target.parent.mkdir(parents=True)
@@ -269,6 +270,7 @@ class AssetTests(unittest.TestCase):
             shutil.copyfile(ROOT / assets.FOOD_LANGUAGE_KEYS, root / assets.FOOD_LANGUAGE_KEYS)
             shutil.copyfile(ROOT / assets.SANS_RANGED_LANGUAGE_KEYS, root / assets.SANS_RANGED_LANGUAGE_KEYS)
             shutil.copyfile(ROOT / assets.AUTHORITY_LANGUAGE_KEYS, root / assets.AUTHORITY_LANGUAGE_KEYS)
+            shutil.copyfile(ROOT / assets.SANS_PRESENTATION_LANGUAGE_KEYS, root / assets.SANS_PRESENTATION_LANGUAGE_KEYS)
             target.write_bytes(original)
             self.assertEqual(assets.verify_osteoforge_language(root), original)
             phase6_key = next(key for key in json.loads(catalog.read_text())["keys"]
@@ -308,8 +310,13 @@ class AssetTests(unittest.TestCase):
         authority_keys = set(json.loads((ROOT / assets.AUTHORITY_LANGUAGE_KEYS).read_bytes())["keys"])
         self.assertEqual(authority_keys, {"item.huntersgates.authority_fragment"})
         self.assertTrue(authority_keys.isdisjoint(assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]) | ranged_keys))
-        self.assertEqual(set(values), assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]) | ranged_keys | authority_keys)
-        self.assertEqual(len(values), 696)
+        original_keys = assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]) | ranged_keys | authority_keys
+        self.assertEqual(len(original_keys), 696)
+        presentation_keys = set(json.loads((ROOT / assets.SANS_PRESENTATION_LANGUAGE_KEYS).read_bytes())["keys"])
+        self.assertEqual(len(presentation_keys), 102)
+        self.assertTrue(presentation_keys.isdisjoint(original_keys))
+        self.assertEqual(set(values), original_keys | presentation_keys)
+        self.assertEqual(len(values), 798)
         self.assertTrue(food_keys.isdisjoint(assets.OSTEOFORGE_KEYS))
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

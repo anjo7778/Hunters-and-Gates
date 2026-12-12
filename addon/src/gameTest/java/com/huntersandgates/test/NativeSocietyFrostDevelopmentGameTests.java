@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.entity.FrostConstructEntity;
 import com.huntersandgates.monarch.MonarchFrostDevelopment;
+import com.huntersandgates.monarch.MonarchResearch;
 import com.huntersandgates.monarch.MonarchRules;
 import com.huntersandgates.monarch.MonarchTechniques;
 import com.huntersandgates.platform.PowerCatalog;
@@ -24,18 +25,30 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /** Actual paid Society outcomes and saves, with separately labeled earned-state setup for the guardian benefit. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
@@ -46,16 +59,25 @@ public final class NativeSocietyFrostDevelopmentGameTests {
     }
 
     private static final class Scene implements AutoCloseable {
+        private static final int MAX_OBSERVATIONS = 18;
+        private static final ResourceKey<DamageType> NATIVE_MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE,
+                ResourceLocation.fromNamespaceAndPath("sololeveling", "mage"));
         final GameTestHelper helper;
         final PowerPolicy original;
         final Set<ChunkPos> forced = new HashSet<>();
         final List<NativeCastCommits.Receipt> payments = new ArrayList<>();
+        final List<Map<String,Object>> observations = new ArrayList<>();
+        final Consumer<LivingIncomingDamageEvent> incomingObservation = this::incoming;
+        final Consumer<LivingDamageEvent.Post> damageObservation = this::damage;
         ManagedFamilyFixture fixture;
         NativeCastCommits.Subscription subscription;
         PvpBatchFixture.Registration registration;
         FrostConstructEntity guardian;
         long start, formAt;
         boolean preparedForm, observedReadinessDenial, form, closed;
+        boolean observationListening;
+        int incomingCount, damageCount, casterMagicHits, observationOverflow;
+        String firstIncoming = "", latestIncoming = "", firstDamage = "", latestDamage = "", observationError = "";
         Scene(GameTestHelper helper) { this.helper = helper; original = PowerPolicyServer.policy(helper.getLevel().getServer()); }
 
         void start() {
@@ -84,14 +106,22 @@ public final class NativeSocietyFrostDevelopmentGameTests {
                                 && !progress().evidence().containsKey(MonarchFrostDevelopment.GUARDIANS),
                         "The newly qualified native Sovereign begins without construction certificates or evidence");
                 subscription = NativeCastCommits.observe(fixture.hunter, 200, payments::add).orElseThrow();
+                observationListening = true;
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, incomingObservation);
+                NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDamageEvent.Post.class, damageObservation);
+                observeState("before_original_winter_cast");
                 cast(MonarchTechniques.FROST_DOMAIN);
                 start = helper.getLevel().getGameTime();
+                observeState("after_original_winter_cast");
                 helper.onEachTick(() -> { if (!closed) guard(this::observe); });
             });
         }
 
         void observe() {
             long now = helper.getLevel().getGameTime();
+            // Read the existing scene at bounded native opportunities. These
+            // observations never wait, retry, move bodies or admit an effect.
+            if (now % 20 == 0) observeState("helper_tick_before_post_owner");
             if (!preparedForm) {
                 var evidence = progress().evidence().get(MonarchFrostDevelopment.GUARDIANS);
                 if (now - start < 35 || evidence == null) {
@@ -215,6 +245,76 @@ public final class NativeSocietyFrostDevelopmentGameTests {
                             .equals(((NativeGrowthCarrier) fixture.profile).hg$getPowers().portfolio()),
                     "The original native profile save codec retains real Frost evidence and learned records exactly");
         }
+        void observeState(String phase) {
+            if (fixture == null) return;
+            if (observations.size() >= MAX_OBSERVATIONS) { observationOverflow++; return; }
+            try {
+                var facts = new LinkedHashMap<String,Object>();
+                long now = helper.getLevel().getGameTime();
+                facts.put("phase", phase); facts.put("native_tick", now); facts.put("world_pulse_phase", now % 20);
+                facts.put("age", start == 0 ? -1 : now - start); facts.put("form", form);
+                bodyFacts(facts,"caster",fixture.hunter); bodyFacts(facts,"target",fixture.target);
+                facts.put("distance_squared", fixture.hunter.distanceToSqr(fixture.target));
+                facts.put("loaded_line_of_sight", PowerCombat.hasLoadedLineOfSight(fixture.hunter,fixture.target));
+                facts.put("valid_target", SocietyPowerAccess.validTarget(fixture.hunter,fixture.target));
+                facts.put("research_allowed", MonarchResearch.mayEarn(fixture.hunter,"frost"));
+                facts.put("paid_winter", PowerRuntime.hasPaidMonarchOutcomeSource(fixture.hunter,MonarchTechniques.FROST_DOMAIN));
+                facts.put("paid_form", PowerRuntime.hasPaidMonarchOutcomeSource(fixture.hunter,MonarchTechniques.FROST_MANIFESTATION));
+                facts.put("native_payments", payments.size()); facts.put("native_fatigue", fixture.fatigue());
+                var profile = (SocietyHunterProfile)fixture.profile;
+                facts.put("profile_lifecycle", "status="+profile.status+" operational="+profile.operationalState
+                        +" retired="+profile.retirementRequested+" injured="+profile.injuryDaysRemaining+" skills="+profile.combatSkillsUsed);
+                var progress = ((NativeGrowthCarrier)fixture.profile).hg$getPowers().portfolio().families().get("ice");
+                facts.put("saved_guardian_research", progress == null ? "missing ice" : bounded(String.valueOf(progress.evidence().get(MonarchFrostDevelopment.GUARDIANS))));
+                facts.put("saved_bastion_research", progress == null ? "missing ice" : bounded(String.valueOf(progress.evidence().get(MonarchFrostDevelopment.BASTION))));
+                facts.put("incoming_count", incomingCount); facts.put("damage_count", damageCount); facts.put("caster_magic_hits", casterMagicHits);
+                facts.put("latest_incoming", latestIncoming); facts.put("latest_damage", latestDamage);
+                observations.add(Map.copyOf(facts));
+            } catch (RuntimeException failure) { observationError = "snapshot:"+failure.getClass().getSimpleName(); }
+        }
+        void bodyFacts(Map<String,Object> facts,String name,LivingEntity body) {
+            var level=helper.getLevel();var current=level.getEntity(body.getUUID());
+            facts.put(name+"_body", "uuid="+body.getUUID()+" id="+body.getId()+" tick_count="+body.tickCount
+                    +" same_current="+(current==body)+" current_id="+(current==null?"none":current.getId())
+                    +" removed="+body.isRemoved()+" removal="+body.getRemovalReason()+" alive="+body.isAlive());
+            facts.put(name+"_world", "position="+body.position()+" movement="+body.getDeltaMovement()
+                    +" entities_loaded="+level.areEntitiesLoaded(new ChunkPos(body.blockPosition()).toLong())
+                    +" entity_ticking="+level.isPositionEntityTicking(body.blockPosition()));
+            facts.put(name+"_damage_state", "health="+body.getHealth()+" absorption="+body.getAbsorptionAmount()
+                    +" iFrames="+body.invulnerableTime+" on_fire="+body.isOnFire());
+        }
+        void incoming(LivingIncomingDamageEvent event) {
+            if (closed || fixture==null || event.getEntity()!=fixture.target) return;
+            try {
+                String value=damageFacts(event.getSource(),event.getAmount(),event.isCanceled());
+                if(incomingCount++==0)firstIncoming=value;latestIncoming=value;
+            } catch(RuntimeException failure){observationError="incoming:"+failure.getClass().getSimpleName();}
+        }
+        void damage(LivingDamageEvent.Post event) {
+            if (closed || fixture==null || event.getEntity()!=fixture.target) return;
+            try {
+                String value=damageFacts(event.getSource(),event.getNewDamage(),false);
+                if(damageCount++==0)firstDamage=value;latestDamage=value;
+                if(event.getNewDamage()>0&&event.getSource().getEntity()==fixture.hunter&&event.getSource().is(NATIVE_MAGIC))casterMagicHits++;
+            } catch(RuntimeException failure){observationError="damage:"+failure.getClass().getSimpleName();}
+        }
+        String damageFacts(DamageSource source,float amount,boolean canceled) {
+            return bounded("tick="+helper.getLevel().getGameTime()+" kind="+source.getMsgId()+" amount="+amount+" canceled="+canceled
+                    +" caster="+(source.getEntity()==fixture.hunter)+" native_magic="+source.is(NATIVE_MAGIC)
+                    +" attacker="+(source.getEntity()==null?"none":source.getEntity().getUUID())
+                    +" iFrames="+fixture.target.invulnerableTime+" health="+fixture.target.getHealth());
+        }
+        static String bounded(String value){return value.substring(0,Math.min(432,value.length()));}
+        void emitObservations() {
+            new NativeFailureObservation("frost_research/summary",line->com.mojang.logging.LogUtils.getLogger().info(line)).capture(()->Map.of(
+                    "snapshot_limit",MAX_OBSERVATIONS,"snapshot_count",observations.size(),"snapshot_overflow",observationOverflow,
+                    "first_incoming",firstIncoming,"last_incoming",latestIncoming,"first_damage",firstDamage,"last_damage",latestDamage,
+                    "incoming_count",incomingCount,"damage_count",damageCount,"read_error",observationError));
+            for(int index=0;index<observations.size();index++){
+                var facts=observations.get(index);
+                new NativeFailureObservation("frost_research/frame/"+index,line->com.mojang.logging.LogUtils.getLogger().info(line)).capture(()->facts);
+            }
+        }
         void policy(PowerPolicy policy) {
             var server = helper.getLevel().getServer(); PowerPolicyServer.update(server, PowerPolicyServer.revision(server), policy);
             helper.assertTrue(PowerPolicyServer.policy(server).equals(policy), "The native fixture's explicit world policy commits through its actual owner");
@@ -222,6 +322,13 @@ public final class NativeSocietyFrostDevelopmentGameTests {
         void guard(Runnable action) { try { action.run(); } catch (RuntimeException | Error failure) { close(); throw failure; } }
         @Override public void close() {
             if (closed) return; closed = true;
+            observeState("before_original_cleanup");
+            if(observationListening){
+                for(Object listener:List.of(incomingObservation,damageObservation))try{NeoForge.EVENT_BUS.unregister(listener);}
+                catch(RuntimeException failure){observationError="unregister:"+failure.getClass().getSimpleName();}
+                observationListening=false;
+            }
+            try{emitObservations();}catch(RuntimeException ignored){/* Observations never replace the original assertion. */}
             try {
                 if (subscription != null) subscription.close();
                 if (fixture != null) { PowerRuntime.clear(fixture.hunter); fixture.close(); }

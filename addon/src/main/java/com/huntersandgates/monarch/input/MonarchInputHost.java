@@ -1,6 +1,7 @@
 package com.huntersandgates.monarch.input;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.classes.HunterAdvancements;
 import com.huntersandgates.families.sans.ranged.*;
 import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.*;
@@ -39,30 +40,48 @@ public final class MonarchInputHost {
         long now=p.server.getTickCount();if(now<host.nextOpen)return false;host.nextOpen=now+4;
         host.publish(true);PacketDistributor.sendToPlayer(p,new MonarchSettingsOpenPacket(host.nonce));return true;
     }
-    private static boolean supported(ServerPlayer p){return p!=null&&p.connection!=null&&p.connection.player==p&&p.server.isSameThread()&&p.isAlive()&&!p.isRemoved()
-            &&!p.isCreative()&&!p.isSpectator()&&p.server.getPlayerList().getPlayer(p.getUUID())==p
-            &&PowerPolicyServer.healthy(p.server)&&PowerPolicyServer.sansRangedVersion(p.server)==1
-            &&(PowerProgression.owns(p,"sans")&&PowerProfiles.family(p).orElse(null)==PowerFamily.SANS||!RangedJobTrial.trialSkills(p).isEmpty());}
+    private static Optional<MonarchControlProfile> profile(ServerPlayer p){
+        if(p==null||p.connection==null||p.connection.player!=p||!p.server.isSameThread()||!p.isAlive()||p.isRemoved()
+                ||p.isCreative()||p.isSpectator()||p.server.getPlayerList().getPlayer(p.getUUID())!=p||!PowerPolicyServer.healthy(p.server))return Optional.empty();
+        var earned=HunterAdvancements.definition(p).flatMap(d->MonarchControlProfile.byId(d.id()).filter(v->v.vessel().equals(d.nativeVesselId()))).orElse(null);
+        if(earned!=null&&!earned.ranged())return Optional.of(earned);
+        // Retain the original ranged adoption/trial admission exactly. An
+        // authenticated different job cannot borrow a historical Sans family.
+        return PowerPolicyServer.sansRangedVersion(p.server)==1
+                &&(PowerProgression.owns(p,"sans")&&PowerProfiles.family(p).orElse(null)==PowerFamily.SANS||!RangedJobTrial.trialSkills(p).isEmpty())
+                ?Optional.of(MonarchControlProfile.JUDGMENT):Optional.empty();
+    }
     private static final class Host {
         final ServerPlayer owner;final ServerGamePacketListenerImpl connection;final UUID nonce=UUID.randomUUID(),session;
-        final MonarchInputSession input;
+        final MonarchInputSession input;final MonarchControlProfile profile;
         RangedPlayerSessions.Ready ready;
         MonarchControlStatePacket.State last;boolean closed;long nextState,nextOpen;
-        Host(ServerPlayer p){owner=p;connection=p.connection;session=PowerCombat.castSession(p);
+        Host(ServerPlayer p,MonarchControlProfile profile){owner=p;connection=p.connection;session=PowerCombat.castSession(p);this.profile=profile;
             input=new MonarchInputSession(nonce,this::current,this::intent);}
-        boolean epochCurrent(){return !closed&&supported(owner)&&owner.connection==connection&&PowerCombat.isCurrentSession(owner,session);}
+        boolean epochCurrent(){return !closed&&MonarchInputHost.profile(owner).orElse(null)==profile&&owner.connection==connection&&PowerCombat.isCurrentSession(owner,session);}
         boolean current(){return epochCurrent()
-                &&ready!=null&&ready.current(owner)&&owner.containerMenu==owner.inventoryMenu;}
+                &&(profile.ranged()?ready!=null&&ready.current(owner):MonarchControlPreferencesStore.read(owner,profile).preferences().isPresent())
+                &&owner.containerMenu==owner.inventoryMenu;}
         void intent(MonarchInputArbiter.Intent intent){
             switch(intent.kind()){
                 case HOLD_END,CANCEL,HOLD_HEARTBEAT,OPEN_WHEEL,SAVE_WHEEL,BEGIN_PRECISION->{} // Input/UI lifecycle only.
-                default->{if(current())try{RangedPlayerControls.intent(owner,intent);}
+                default->{if(current())try{if(profile.ranged())RangedPlayerControls.intent(owner,intent);else MonarchPlayerControls.intent(owner,profile,intent);}
                     catch(RuntimeException failure){input.cancel();System.getLogger(MonarchInputHost.class.getName()).log(System.Logger.Level.ERROR,"Native Monarch input failed; input lease canceled without resource retry/refund",failure);
-                        RangedPlayerControls.feedback(owner,"Original native state is unavailable; the input was stopped.");}}
+                        RangedPlayerControls.feedback(owner,"Controls are unavailable. Release the key and try again.");}}
             }
         }
         boolean choice(MonarchWheelChoiceCommand command){
             if(!current())return false;
+            if(!profile.ranged()){
+                var before=MonarchControlPreferencesStore.read(owner,profile).preferences().orElse(null);
+                if(before==null||before.revision()!=command.expectedRevision())return false;
+                try{
+                    var field=MonarchControlProfile.Field.fromWire(command.field());
+                    if(field.action!=command.action())return false;
+                    var result=MonarchControlPreferencesStore.update(owner,profile,command.expectedRevision(),before.apply(field,command.value()));
+                    publish(true);return result.status()==MonarchControlPreferencesStore.Status.SAVED;
+                }catch(IllegalArgumentException invalid){return false;}
+            }
             var before=RangedPreferencesStore.read(owner).preferences().orElse(null);
             if(before==null||before.revision()!=command.expectedRevision())return false;
             try{
@@ -82,19 +101,21 @@ public final class MonarchInputHost {
         }
         void tick(){
             if(!epochCurrent()){close();return;}
-            ready=RangedPlayerSessions.ready(owner).orElse(null);
+            ready=profile.ranged()?RangedPlayerSessions.ready(owner).orElse(null):null;
             if(!epochCurrent()){close();return;}
             input.tick(owner.server.getTickCount());if(!epochCurrent()){close();return;}publish(false);
         }
         void publish(boolean force){
             long now=owner.server.getTickCount();if(!force&&now<nextState)return;nextState=now+10;
-            boolean readyNow=ready!=null&&epochCurrent()&&ready.current(owner),menu=owner.containerMenu==owner.inventoryMenu;
-            var settings=readyNow?RangedPreferencesStore.read(owner).preferences().orElse(null):null;
+            boolean readyNow=epochCurrent()&&(!profile.ranged()||ready!=null&&ready.current(owner)),menu=owner.containerMenu==owner.inventoryMenu;
+            String settings=null;
+            if(readyNow)settings=profile.ranged()?RangedPreferencesStore.read(owner).preferences().map(p->p.encode().toString()).orElse(null)
+                    :MonarchControlPreferencesStore.read(owner,profile).preferences().map(p->p.encode().toString()).orElse(null);
             var status=closed?MonarchControlStatePacket.Status.UNAVAILABLE:!readyNow?MonarchControlStatePacket.Status.PENDING:settings==null||!menu?MonarchControlStatePacket.Status.UNAVAILABLE:MonarchControlStatePacket.Status.READY;
-            String reason=closed?"Native controls session ended.":!readyNow?"Current native controls are revalidating saved actor custody.":settings==null?"Saved Sans settings require custody review.":!menu?"Close the native container to use these controls.":"";
+            String reason=closed?"Controls are unavailable.":!readyNow?"Loading your controls.":settings==null?"Saved controls could not be loaded.":!menu?"Close the container to use these controls.":"";
             if(reason.length()>256)reason=reason.substring(0,256);
-            int mask=0;for(var field:RangedWheelFields.values())if(RangedPlayerControls.editable(field))mask|=1<<field.ordinal();
-            var state=new MonarchControlStatePacket.State(nonce,owner.getUUID(),"sans",status,mask,settings==null?"":settings.encode().toString(),reason);
+            int mask=profile.ranged()?0:63;for(var field:RangedWheelFields.values())if(profile.ranged()&&RangedPlayerControls.editable(field))mask|=1<<field.ordinal();
+            var state=new MonarchControlStatePacket.State(nonce,owner.getUUID(),profile.family(),status,mask,settings==null?"":settings,reason);
             if(!state.equals(last)&&connection.hasChannel(MonarchControlStatePacket.State.TYPE.id())){PacketDistributor.sendToPlayer(owner,state);last=state;}
         }
         void close(){if(closed)return;closed=true;input.retire();if(owner.connection==connection)publish(true);}
@@ -103,8 +124,9 @@ public final class MonarchInputHost {
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()){
             var host=entry.getValue();host.tick();if(host.closed)ACTIVE.remove(entry.getKey(),host);
         }
-        for(var p:event.getServer().getPlayerList().getPlayers())if(ACTIVE.size()<64&&!ACTIVE.containsKey(p)&&supported(p)){
-            var host=new Host(p);ACTIVE.put(p,host);host.tick();
+        for(var p:event.getServer().getPlayerList().getPlayers())if(ACTIVE.size()<64&&!ACTIVE.containsKey(p)){
+            var profile=profile(p).orElse(null);if(profile==null)continue;
+            var host=new Host(p,profile);ACTIVE.put(p,host);host.tick();
         }
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){

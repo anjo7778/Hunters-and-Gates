@@ -32,7 +32,9 @@ public final class RangedSettingsScreen extends Screen {
             case GASTER->{wheel(RangedWheelFields.FORMATION);wheel(RangedWheelFields.FIRING);manual(RangedManualFields.BLASTER_TYPE);manual(RangedManualFields.BLASTER_QUANTITY);manual(RangedManualFields.BLASTER_OUTPUT);manual(RangedManualFields.TARGETING);manual(RangedManualFields.PERSISTENCE);}
             case BONES->{wheel(RangedWheelFields.BONES);manual(RangedManualFields.BONE_VARIETY);manual(RangedManualFields.BONE_SIZE);manual(RangedManualFields.BONE_COLOR);manual(RangedManualFields.BONE_QUANTITY);manual(RangedManualFields.BONE_OUTPUT);}
             case GRAVITY->{wheel(RangedWheelFields.GRAVITY);manual(RangedManualFields.GRAVITY_TARGETS);manual(RangedManualFields.GRAVITY_INTENSITY);manual(RangedManualFields.GRAVITY_DURATION);}
-            case GENERAL->{manual(RangedManualFields.SPENDING);manual(RangedManualFields.RESERVE);manual(RangedManualFields.AUTOMATIC_DODGE);}
+            case GENERAL->{manual(RangedManualFields.SPENDING);manual(RangedManualFields.RESERVE);manual(RangedManualFields.AUTOMATIC_DODGE);
+                int y=row(text("presentation"));button(text("open_presentation"),left+panel/2,y,panel/2-8,
+                        ()->minecraft.setScreen(new com.huntersandgates.families.sans.client.ranged.RangedPresentationSettingsScreen(this)));}
         }
         button(Component.translatable("gui.done"),left+panel-92,top+258,84,this::onClose);
     }

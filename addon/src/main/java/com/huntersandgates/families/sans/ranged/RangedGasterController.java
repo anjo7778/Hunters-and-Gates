@@ -77,6 +77,17 @@ public final class RangedGasterController extends LeasedFamilyController impleme
             &&committedPlayerMana()==plan.nativePrice()&&plan.capacityActive(getUUID());}
     public boolean persistent(){return plan!=null&&plan.persistent();}
     public boolean paused(){return paused;}
+    public record SelectionObservation(String formation,String firing,String type,int quantity,boolean paused){}
+    /** Existing original paid volley only. No pricing, target observation,
+     * new work, source identity or prediction is exposed to presentation. */
+    Optional<SelectionObservation> observedSelection(net.minecraft.server.level.ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread()||plan==null||plan.owner()!=owner||volley==null||program==null
+                ||isRemoved()||!fundedActive()||!leaseValid()||!plan.capacityActive(getUUID())
+                ||committedPlayerMana()!=plan.nativePrice())return Optional.empty();
+        var nodes=volley.geometry().nodes();if(nodes.isEmpty())return Optional.empty();
+        var first=nodes.getFirst().kind();String type=nodes.stream().allMatch(node->node.kind()==first)?first.name():"MIXED";
+        return Optional.of(new SelectionObservation(volley.geometry().actualFormation().name(),volley.firing().name(),type,nodes.size(),paused));
+    }
     boolean recall(){if(!continuationReady())return false;recalling=true;return true;}
     boolean togglePause(){if(!continuationReady())return false;paused=!paused;return true;}
 

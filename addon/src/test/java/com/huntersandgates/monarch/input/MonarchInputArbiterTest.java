@@ -16,6 +16,24 @@ class MonarchInputArbiterTest {
         for(var action:MonarchInputArbiter.Action.values())input.update(action,false,0,true);
     }
     private List<MonarchInputArbiter.Kind> kinds(){return events.stream().map(MonarchInputArbiter.Intent::kind).toList();}
+    @Test void settingsAndPhysicalEdgesShareOneGestureNamespaceAcrossTheReplayWindow(){
+        var epoch=java.util.UUID.randomUUID();long[] packet={0};long[] clock={0};
+        var accepted=new ArrayList<MonarchInputArbiter.Intent>();
+        var server=new MonarchInputSession(epoch,()->true,accepted::add);
+        var client=new MonarchInputArbiter(intent->assertTrue(server.receive(new MonarchInputCommand(epoch,++packet[0],
+                intent.action().position,intent.kind().ordinal(),intent.gesture()),clock[0])));
+        for(var action:MonarchInputArbiter.Action.values())client.update(action,false,clock[0],true);
+        client.update(PRIMARY_CAST,true,++clock[0],true);client.update(PRIMARY_CAST,false,++clock[0],true);
+        long first=accepted.getFirst().gesture();
+        for(int edit=0;edit<300;edit++){
+            long gesture=client.newGesture();clock[0]++;
+            assertTrue(server.receive(new MonarchInputCommand(epoch,++packet[0],FORMATION.position,OPEN_WHEEL.ordinal(),gesture),clock[0]));
+            assertTrue(server.receiveChoice(new MonarchWheelChoiceCommand(epoch,++packet[0],FORMATION.position,gesture,edit,0,0),clock[0],choice->true));
+        }
+        client.update(PRIMARY_CAST,true,++clock[0],true);client.update(PRIMARY_CAST,false,++clock[0],true);
+        assertEquals(first+301,accepted.getLast().gesture());
+        assertEquals(2,accepted.stream().filter(e->e.kind()==HOLD_BEGIN).count());
+    }
     @Test void primaryAuthorizesOneHeldSourceAndEndsWithoutAnotherTap(){
         input.update(PRIMARY_CAST,true,1,true);
         input.update(PRIMARY_CAST,true,6,true);

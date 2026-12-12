@@ -437,6 +437,23 @@ def verify_native_job_results(output,host):
             require(row.get('native_job_prejob_has_no_sans_custody') is True and 'initial_ready_tick' not in row and 'archive_sha256' not in row,
                     'Original pre-Job class must not have standalone Sans migration custody or a temporary trial grant')
             enemies=row['native_job_original_enemy_ids'];require(0<len(enemies)<=256 and len(set(enemies))==len(enemies) and all(str(uuid.UUID(v))==v for v in enemies),'Original two-phase native quest bodies must be retained within the finite cumulative recording budget')
+            captures=row['native_job_original_body_captures']
+            require(row.get('native_job_original_body_capture_controller')=='first_current_native_ticking_body_never_rebind'
+                    and type(captures)is list and 0<len(captures)<=256,
+                    'Original physical identity must bind once to a current native ticking body within the unchanged record budget')
+            captured_bodies={};previous_capture_tick=0
+            for capture in captures:
+                require(type(capture)is dict and set(capture)=={'target','actor','world','native_tick','body_native_ticks',
+                        'native_entity_id','current_loaded_original_body','entity_ticking_chunk','native_active_attempt','alive','removed'}
+                        and capture['target']in enemies and capture['target']not in captured_bodies and capture['actor']==row['owner']
+                        and isinstance(capture['world'],str)and re.fullmatch(r'[a-z0-9_.-]+:[a-z0-9_./-]+',capture['world'])
+                        and type(capture['native_tick'])is int and capture['native_tick']>=previous_capture_tick and capture['native_tick']>0
+                        and type(capture['body_native_ticks'])is int and capture['body_native_ticks']>0
+                        and type(capture['native_entity_id'])is int and capture['native_entity_id']>=0
+                        and all(capture[k]is True for k in('current_loaded_original_body','entity_ticking_chunk','native_active_attempt','alive'))
+                        and capture['removed']is False,
+                        'An unticked, foreign, unloaded or retired body cannot bind original identity; a later matching UUID cannot rebind it')
+                captured_bodies[capture['target']]=capture;previous_capture_tick=capture['native_tick']
             verify_walk_start_plans(row,enemies)
             interruptions=row['native_job_original_mining_interruptions']
             require(row.get('native_job_mining_preemption')=='current_original_visible_hostile_before_continuation'
@@ -596,13 +613,19 @@ def verify_native_job_results(output,host):
                 if cast['input_reason']=='observed_attacking_ranged_once':
                     proof=cast.get('ranged_supplement')
                     require(type(proof)is dict and set(proof)=={'original_target','original_actor','original_world','first_observed_tick',
+                            'original_native_entity_id','current_native_entity_id',
                             'same_original_body_actor_world','current_loaded_original_body','native_active_attempt','previous_supplements',
                             'supplements_after','maximum_per_original_body','maximum_distance','native_projectile_cooldown_before'},
                             'A supplemental ranged input needs its bounded original physical-body and native-attempt observation')
                     first_focus=min(choice['native_tick']for choice in focus if choice['target']==cast['target'])
+                    capture=captured_bodies.get(cast['target'])
                     require(proof['original_target']==cast['target']and proof['original_actor']==row['owner']
                             and proof['original_world']==budget['world']and type(proof['first_observed_tick'])is int
                             and 0<proof['first_observed_tick']<=first_focus<=cast['native_tick']
+                            and capture is not None and proof['first_observed_tick']==capture['native_tick']
+                            and proof['original_actor']==capture['actor']and proof['original_world']==capture['world']
+                            and type(proof['original_native_entity_id'])is int and type(proof['current_native_entity_id'])is int
+                            and proof['original_native_entity_id']==proof['current_native_entity_id']==capture['native_entity_id']
                             and all(proof[k]is True for k in('same_original_body_actor_world','current_loaded_original_body','native_active_attempt')),
                             'UUID/tag agreement alone cannot replace the same original live body, actor, world and current native attempt')
                     require(all(type(proof[k])is int for k in('previous_supplements','supplements_after','maximum_per_original_body',

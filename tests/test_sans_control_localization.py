@@ -8,7 +8,7 @@ class SansControlLocalizationTests(unittest.TestCase):
     def setUp(self):
         work=Path.cwd()/'work';work.mkdir(exist_ok=True);self.temp=tempfile.TemporaryDirectory(dir=work);self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name).resolve()
         assert self.root.is_relative_to(work.resolve())
-        for name in (assets.OSTEOFORGE_LANG,assets.PHASE6_LANGUAGE_KEYS,assets.FOOD_LANGUAGE_KEYS,assets.SANS_RANGED_LANGUAGE_KEYS,assets.AUTHORITY_LANGUAGE_KEYS):
+        for name in (assets.OSTEOFORGE_LANG,assets.PHASE6_LANGUAGE_KEYS,assets.FOOD_LANGUAGE_KEYS,assets.SANS_RANGED_LANGUAGE_KEYS,assets.AUTHORITY_LANGUAGE_KEYS,assets.SANS_PRESENTATION_LANGUAGE_KEYS):
             target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((ROOT/name).read_bytes())
         self.host=self.root/'addon/src/main/java/com/huntersandgates/monarch/input/MonarchInputHost.java';self.host.parent.mkdir(parents=True,exist_ok=True);self.host.write_text('// Synthetic operational-source presence only.\n')
     def test_exact_native_control_table_is_accepted(self):self.assertEqual(assets.verify_osteoforge_language(self.root),(ROOT/assets.OSTEOFORGE_LANG).read_bytes())

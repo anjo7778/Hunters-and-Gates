@@ -10,9 +10,9 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
-/** Generic normally rebindable Minecraft mappings, shared by future Monarch
+/** Generic normally rebindable Minecraft mappings, shared by all nine Monarch
  * profiles. The server's actual current profile supplies their behavior.
- * Register on the native client mod bus only after ranged adoption integration.
+ * Register on the native client mod bus; each actual identity owns admission.
  * No hardware macro, Epic Fight R mapping or gameplay permission is created. */
 public final class MonarchKeyBindings {
     private static final String CATEGORY="key.categories.huntersgates.monarch";

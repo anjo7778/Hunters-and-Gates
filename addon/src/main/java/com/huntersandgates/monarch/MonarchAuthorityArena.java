@@ -95,6 +95,10 @@ final class MonarchAuthorityArena implements AutoCloseable {
         row.put("first_missing_core_chunk",preparationMissingChunk==null?List.of():List.of(preparationMissingChunk.x,preparationMissingChunk.z));
         row.put("holder_observation_tick",owner.server.getTickCount());
         row.put("pending_main_thread_tasks",level.getChunkSource().getPendingTasksCount());
+        // Worker-owned values are samples, not one atomic native state. All
+        // reads below are passive and bounded; none request or complete work.
+        row.put("snapshot_reads_are_not_atomic",true);
+        row.put("native_async_work",observeAsyncWork());
         var holders=new ArrayList<Map<String,Object>>();
         for(var at:chunks){
             if(holders.size()>=4)break;
@@ -122,11 +126,58 @@ final class MonarchAuthorityArena implements AutoCloseable {
             if(holder!=null){
                 detail.put("ticket_level",holder.getTicketLevel());
                 detail.put("full_generation_future",observeFullGeneration(holder));
+                detail.put("generation",observeGeneration(holder));
             }
             neighbors.add(detail);
         }
         row.put("required_entity_full_neighbor_radius",2);row.put("required_entity_full_neighbors",neighbors);
         return row;
+    }
+    private Map<String,Object> observeAsyncWork(){
+        var source=level.getChunkSource();var light=source.getLightEngine();var map=source.chunkMap;
+        var row=new LinkedHashMap<String,Object>();
+        row.put("pending_generation_dispatch_count",readObservation(()->((Collection<?>)readField(ChunkMap.class,map,"pendingGenerationTasks")).size()));
+        row.put("generation_sorter_has_work",readObservation(()->((ChunkTaskPriorityQueueSorter)readField(ChunkMap.class,map,"queueSorter")).hasWork()));
+        row.put("light_engine_has_work",readObservation(light::hasLightWork));
+        row.put("light_update_scheduled",readObservation(()->((java.util.concurrent.atomic.AtomicBoolean)readField(ThreadedLevelLightEngine.class,light,"scheduled")).get()));
+        row.put("light_task_count",readObservation(()->((Collection<?>)readField(ThreadedLevelLightEngine.class,light,"lightTasks")).size()));
+        row.put("light_mailbox_pending_count",readObservation(()->((net.minecraft.util.thread.ProcessorMailbox<?>)readField(ThreadedLevelLightEngine.class,light,"taskMailbox")).size()));
+        row.put("light_mailbox_has_work",readObservation(()->((net.minecraft.util.thread.ProcessorMailbox<?>)readField(ThreadedLevelLightEngine.class,light,"taskMailbox")).hasWork()));
+        return row;
+    }
+    private static Map<String,Object> observeGeneration(ChunkHolder holder){
+        var row=new LinkedHashMap<String,Object>();
+        row.put("queue_level",holder.getQueueLevel());row.put("reference_count",holder.getGenerationRefCount());
+        row.put("highest_allowed_status",readObservation(()->statusName(readField(GenerationChunkHolder.class,holder,"highestAllowedStatus"))));
+        row.put("started_work_status",readObservation(()->statusName(((java.util.concurrent.atomic.AtomicReference<?>)readField(GenerationChunkHolder.class,holder,"startedWork")).get())));
+        row.put("latest_completed_status",readObservation(()->statusName(holder.getLatestStatus())));
+        row.put("persisted_status",readObservation(()->statusName(holder.getPersistedStatus())));
+        var statuses=new LinkedHashMap<String,Object>();var futures=holder.getAllFutures();
+        // The pinned native status list is finite. A changed runtime cannot
+        // produce an unbounded failure record through an unexpected list.
+        for(int i=0;i<Math.min(16,futures.size());i++){var entry=futures.get(i);statuses.put(statusName(entry.getFirst()),observeFuture(entry.getSecond()));}
+        row.put("existing_status_futures",statuses);row.put("status_futures_truncated",futures.size()>16);
+        row.put("task",readObservation(()->{
+            var task=((java.util.concurrent.atomic.AtomicReference<?>)readField(GenerationChunkHolder.class,holder,"task")).get();
+            if(task==null)return "absent";
+            if(!(task instanceof ChunkGenerationTask currentTask))return "unexpected_type";
+            var state=new LinkedHashMap<String,Object>();state.put("target_status",statusName(currentTask.targetStatus));
+            state.put("scheduled_layer",readObservation(()->statusName(readField(ChunkGenerationTask.class,currentTask,"scheduledStatus"))));
+            state.put("marked_for_cancellation",readObservation(()->readField(ChunkGenerationTask.class,currentTask,"markedForCancellation")));
+            state.put("scheduled_layer_future_count",readObservation(()->((Collection<?>)readField(ChunkGenerationTask.class,currentTask,"scheduledLayer")).size()));
+            return state;
+        }));
+        return row;
+    }
+    @FunctionalInterface private interface ObservationRead{Object read() throws ReflectiveOperationException;}
+    private static Object readObservation(ObservationRead read){
+        try{return read.read();}catch(Exception failure){return "read_error:"+failure.getClass().getSimpleName();}
+    }
+    private static Object readField(Class<?> owner,Object value,String name) throws ReflectiveOperationException{
+        var field=owner.getDeclaredField(name);field.setAccessible(true);return field.get(value);
+    }
+    private static String statusName(Object status){
+        if(status==null)return "absent";String value=status.toString();return value.length()>96?value.substring(0,96):value;
     }
     private static String observeFullGeneration(ChunkHolder holder){
         for(var entry:holder.getAllFutures())if(entry.getFirst()==ChunkStatus.FULL)
@@ -135,11 +186,12 @@ final class MonarchAuthorityArena implements AutoCloseable {
     }
     private static Object observed(Boolean value){return value==null?"not_evaluated":value;}
     private static String observeFuture(java.util.concurrent.CompletableFuture<? extends net.minecraft.server.level.ChunkResult<?>> future){
+        if(future==null)return "not_requested";
         if(!future.isDone())return "pending";
         if(future.isCancelled())return "cancelled";
         if(future.isCompletedExceptionally())return "exceptional";
-        var result=future.getNow(null);
-        return result==null?"no_result":result.isSuccess()?"success":"unloaded";
+        try{var result=future.getNow(null);return result==null?"no_result":result.isSuccess()?"success":"unloaded";}
+        catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException changed){return "exceptional_during_read";}
     }
     boolean inside(ServerPlayer p){return p.serverLevel()==level&&p.getX()>1&&p.getX()<31&&p.getZ()>1&&p.getZ()<31&&p.getY()>=80.8&&p.getY()<91;}
     List<Mob> spawn(Kind kind){

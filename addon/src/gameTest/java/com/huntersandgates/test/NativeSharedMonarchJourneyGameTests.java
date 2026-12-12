@@ -164,7 +164,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         int combatObservationAt=-20,lastCombatObservationAge=-1,combatObservationCount,meleeVisits,meleeInputs,meleeHealthChanges;
         String combatObservationError="",lastMeleeDecision="not_visited",lastManifestation="";
         boolean lastManifestationActive,combatEvidenceWritten;int lastManifestationAt=-1,lastMeleeAt=-1;
-        Map<String,Object> lastMeleeInput=Map.of();
+        Map<String,Object> lastMeleeInput=Map.of(),lastRetreatInput=Map.of();
         final Map<UUID,LivingEntity> broodCandidates=new LinkedHashMap<>();
         final List<Map<String,Object>> firstBroodEvents=new ArrayList<>();
         final Deque<Map<String,Object>> recentBroodEvents=new ArrayDeque<>();
@@ -471,11 +471,16 @@ public final class NativeSharedMonarchJourneyGameTests {
                 boolean active=transformed(manifest);
                 // These paid forms end before their native cooldowns. Ordinary
                 // movement avoids standing in melee contact during that gap.
-                // Frost keeps its existing paid Domain/guardian routes; Iron
-                // still attacks only through its active paid manifestation.
-                if((identity.equals("iron_body")||identity.equals("frost"))&&!active)retreat(selected,5);
+                // Existing paid Domain/guardian routes remain active; melee
+                // still requires the actor's active paid manifestation.
+                if((identity.equals("iron_body")||identity.equals("frost")
+                        ||identity.equals("creation")||identity.equals("plague")||identity.equals("evolution")||identity.equals("destruction"))&&!active)retreat(selected,5,targets);
                 else approach(selected,active?2.4:5);return;
             }
+            // A later lesson can require renewal of a source whose original
+            // native cooldown still runs. Back away until a distinct paid cast
+            // actually exists; approaching cannot make that cast ready sooner.
+            if(waitingForRecast(goal,prior)){retreat(targets.getFirst(),5.2,targets);return;}
             if(goal.mechanic()==MonarchAuthorityRules.Mechanic.BEAM&&targets.size()>1){
                 var center=targets.get(0).getEyePosition().add(targets.get(1).getEyePosition()).scale(.5);face(center);
             }
@@ -498,6 +503,23 @@ public final class NativeSharedMonarchJourneyGameTests {
                 }
                 case TELEPORT,HIT->{}
             }
+        }
+        boolean waitingForRecast(MonarchAuthorityRules.Goal goal,List<MonarchAuthorityJourney.Paid> prior){
+            if(AbilityCooldowns.remainingTicks(p,"huntersgates",goal.ability())<=0)return false;
+            // Teleport has an immediate outcome; an unfulfilled lesson has no
+            // pending timed source that requires standing beside an attacker.
+            if(goal.mechanic()==MonarchAuthorityRules.Mechanic.TELEPORT)return true;
+            if(goal.castReference()<0||goal.sameCast())return false;
+            var original=receipts.get(prior.get(goal.castReference()).cast());
+            h.assertTrue(original!=null&&original.actorId().equals(p.getUUID())
+                            &&original.level()==p.serverLevel()&&original.abilityId().equals(goal.ability()),
+                    "A renewed source keeps its original actor, world and exact paid reference");
+            // Observing a later real receipt only resumes controller movement.
+            // The production owner still requires its own useful paid outcome.
+            return receipts.values().stream().noneMatch(receipt->receipt.actorId().equals(p.getUUID())
+                    &&receipt.level()==p.serverLevel()&&receipt.abilityId().equals(goal.ability())
+                    &&receipt.tick()>original.tick()&&receipt.paidAmount()>0&&!receipt.borrowed()
+                    &&receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA);
         }
         String manifestation(){return switch(identity){
             case "destruction"->MonarchTechniques.DESTRUCTION_MANIFESTATION;case "frost"->MonarchTechniques.FROST_MANIFESTATION;
@@ -547,18 +569,48 @@ public final class NativeSharedMonarchJourneyGameTests {
             var delta=target.position().subtract(p.position()).multiply(1,0,1);if(delta.lengthSqr()<range*range)return;
             moveToward(target.position());
         }
-        void retreat(LivingEntity target,double range){
-            var away=p.position().subtract(target.position()).multiply(1,0,1);
+        void retreat(LivingEntity target,double range,List<LivingEntity> originals){
+            // Reuse only this tick's bounded original roster. A stale, removed
+            // or replaced body cannot provide a movement clearance claim.
+            var level=p.serverLevel();
+            if(originals.isEmpty()||originals.size()>8||originals.stream().noneMatch(body->body==target)
+                    ||originals.stream().anyMatch(body->!body.isAlive()||body.isRemoved()||body.level()!=level
+                            ||level.getEntity(body.getUUID())!=body||observedBodies.get(body.getUUID())!=body))return;
+            var origin=p.position();var away=origin.subtract(target.position()).multiply(1,0,1);
             if(away.lengthSqr()<.04||away.lengthSqr()>=range*range)return;
-            moveToward(p.position().add(away));
+            if(moveToward(origin.add(away))){observeRetreatInput("straight",0,origin,originals);return;}
+            // The original Iron replay reached z=1.30053 and then requested
+            // the same blocked outward step until death. Try only the two
+            // tangents after that physical refusal, without another scene scan.
+            var heading=away.normalize();double clearance=nearestOriginalDistanceSquared(origin,originals);
+            var tangents=List.of(new Vec3(-heading.z,0,heading.x),new Vec3(heading.z,0,-heading.x));
+            for(int index=0;index<tangents.size();index++){
+                var next=origin.add(tangents.get(index).scale(.24));
+                if(nearestOriginalDistanceSquared(next,originals)<=clearance+1e-7)continue;
+                if(moveToward(next)){observeRetreatInput(index==0?"left_tangent":"right_tangent",index+1,origin,originals);return;}
+            }
+            observeRetreatInput("no_supported_tangent",2,origin,originals);
         }
-        void moveToward(Vec3 destination){
-            var d=destination.subtract(p.position()).multiply(1,0,1);if(d.lengthSqr()<.04||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return;
+        double nearestOriginalDistanceSquared(Vec3 point,List<LivingEntity> originals){
+            return originals.stream().mapToDouble(body->point.subtract(body.position()).multiply(1,0,1).lengthSqr()).min().orElse(0);
+        }
+        void observeRetreatInput(String choice,int tangents,Vec3 origin,List<LivingEntity> originals){
+            var actual=p.position();
+            lastRetreatInput=Map.of("age",age,"choice",choice,"tangents_inspected",tangents,"maximum_tangents",2,
+                    "native_step",.24,"origin",List.of(origin.x,origin.y,origin.z),"actual",List.of(actual.x,actual.y,actual.z),
+                    "clearance_squared_before",nearestOriginalDistanceSquared(origin,originals),
+                    "clearance_squared_after",nearestOriginalDistanceSquared(actual,originals));
+        }
+        boolean moveToward(Vec3 destination){
+            var d=destination.subtract(p.position()).multiply(1,0,1);if(d.lengthSqr()<.04||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return false;
             var delta=d.normalize().scale(.24);var next=p.position().add(delta);var box=p.getBoundingBox().move(delta);
-            if(!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,box)||p.serverLevel().containsAnyLiquid(box))return;
+            if(!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,box)||p.serverLevel().containsAnyLiquid(box))return false;
             var feet=BlockPos.containing(next).below();if(!p.serverLevel().hasChunkAt(feet)
-                    ||!p.serverLevel().getBlockState(feet).isFaceSturdy(p.serverLevel(),feet,net.minecraft.core.Direction.UP))return;
+                    ||!p.serverLevel().getBlockState(feet).isFaceSturdy(p.serverLevel(),feet,net.minecraft.core.Direction.UP))return false;
             p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x,next.y,next.z,p.getYRot(),p.getXRot(),p.onGround()));
+            // A submitted input consumes this tick even if the native listener
+            // refuses it. Never issue a second packet or amplify the gait.
+            return true;
         }
         void useOriginalExit(MonarchAuthorityTrials.Observation observation){
             var level=p.serverLevel();var instance=DungeonInstanceSavedData.get(level).getInstance(observation.instance()).orElseThrow();
@@ -631,6 +683,7 @@ public final class NativeSharedMonarchJourneyGameTests {
                 row.put("melee_visits",meleeVisits);row.put("melee_inputs",meleeInputs);row.put("melee_health_decreases",meleeHealthChanges);
                 row.put("last_melee_decision",lastMeleeDecision);row.put("last_melee_age",lastMeleeAt);row.put("last_melee_input",lastMeleeInput);
                 row.put("last_original_manifestation_query",Map.of("age",lastManifestationAt,"root",lastManifestation,"active",lastManifestationActive));
+                row.put("last_retreat_input",lastRetreatInput);
                 // The loaded lookup is bounded independently of matching tags.
                 // No targeting, LOS, permission/lease getter or chunk load runs.
                 // Tags identify candidates only; they never prove a paid source.

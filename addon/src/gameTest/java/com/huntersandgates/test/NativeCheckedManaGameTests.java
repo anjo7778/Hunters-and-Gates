@@ -235,8 +235,12 @@ public final class NativeCheckedManaGameTests {
     }
 
     private static void checkedRegenReady(GameTestHelper h,Runnable operation) {
+        long preparationStarted=System.nanoTime();
+        var origin=h.absolutePos(net.minecraft.core.BlockPos.ZERO);
+        var chunks=java.util.List.of(new net.minecraft.world.level.ChunkPos(origin).toLong());
         NativeFixtureReadiness.run(h,"malformed-native-regeneration",()->NativeFixtureReadiness.generationQuiet(h.getLevel()),
-                100,operation,()->{},()->"native generation must be quiet before an immediate fixture exit");
+                100,operation,()->{},()->"native generation must be quiet before an immediate fixture exit/"
+                        +NativeFixtureReadiness.describe(h.getLevel(),chunks,origin.getY(),preparationStarted));
     }
 
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+100)

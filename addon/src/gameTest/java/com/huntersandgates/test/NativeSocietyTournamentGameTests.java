@@ -968,6 +968,17 @@ public final class NativeSocietyTournamentGameTests {
             }
             row.put("actors", actors);
             LOGGER.info("TOURNAMENT_NATIVE_AI_OBSERVATION {}", new com.google.gson.Gson().toJson(row));
+            // Keep the same already-read facts in the existing bounded passive
+            // transcript. The full JSON line is neither an allowlisted prefix
+            // nor guaranteed to fit its unchanged 1,024-byte line bound.
+            var summary = new java.util.LinkedHashMap<String, Object>(row);
+            summary.remove("actors");
+            String observation = "tournament_native_ai/" + aiObservations;
+            new NativeFailureObservation(observation + "/summary", LOGGER::info).capture(() -> summary);
+            for (int index = 0; index < actors.size(); index++) {
+                var detail = actors.get(index);
+                new NativeFailureObservation(observation + "/actor/" + index, LOGGER::info).capture(() -> detail);
+            }
         }
 
         void hit(LivingEntity attacker, LivingEntity target, float amount) {

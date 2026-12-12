@@ -62,8 +62,23 @@ public final class RangedCombatRuntime {
         if(old==null){if(ACTIVE.size()>=64)return Optional.empty();old=new RangedCombatRuntime(p,ready);ACTIVE.put(p,old);}
         return Optional.of(old);
     }
+    /** Presentation may inspect an existing owner only. It must never begin
+     * migration, create a coordinator, retire a source or change a resource. */
+    public static Optional<RangedCombatRuntime> observed(ServerPlayer p){
+        if(p==null||p.server==null||!p.server.isSameThread())return Optional.empty();
+        var runtime=ACTIVE.get(p);
+        return runtime!=null&&runtime.live()?Optional.of(runtime):Optional.empty();
+    }
     public boolean live(){return !closed&&readiness.current(owner)&&capacity.matches(owner.getUUID(),PowerCombat.castSession(owner));}
     public RangedCapacityLedger capacity(){return capacity;}
+    /** At most the already bounded tracked sources; reading does not prune,
+     * create a plan, inspect targets, reprice or activate a retained volley. */
+    List<RangedGasterController.SelectionObservation> observedGasters(){
+        if(!live())return List.of();var result=new java.util.ArrayList<RangedGasterController.SelectionObservation>();
+        for(var source:sources.keySet())if(source instanceof RangedGasterController gaster)
+            gaster.observedSelection(owner).ifPresent(result::add);
+        return List.copyOf(result);
+    }
     boolean movementAvailable(){return live()&&owner.server.getTickCount()>lastPersonalMovement;}
     boolean evasionAvailable(){return movementAvailable()&&evasion.available(owner.server.getTickCount());}
     int evasionWeight(){return evasion.weightMultiplier(owner.server.getTickCount());}
@@ -102,6 +117,13 @@ public final class RangedCombatRuntime {
         var target=focused.get();
         if(!live()||target==null||!target.isAlive()||target.isRemoved()||target.level()!=owner.level()||owner.serverLevel().getEntity(target.getUUID())!=target){focused.clear();return Optional.empty();}
         return Optional.of(target.getUUID());
+    }
+    /** Display-only focus read; even a stale weak reference is left for the
+     * original combat owner to retire in its normal lifecycle. */
+    Optional<UUID> observedFocus(){
+        var target=focused.get();
+        return live()&&target!=null&&target.isAlive()&&!target.isRemoved()&&target.level()==owner.level()
+                &&owner.serverLevel().getEntity(target.getUUID())==target?Optional.of(target.getUUID()):Optional.empty();
     }
     void focus(net.minecraft.world.entity.LivingEntity target){
         if(target!=null&&(!live()||target.level()!=owner.level()||owner.serverLevel().getEntity(target.getUUID())!=target||!RangedHostility.allowed(owner,target,true)))

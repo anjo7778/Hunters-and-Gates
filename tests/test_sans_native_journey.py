@@ -305,6 +305,10 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
             row.update(controlled_mastery_fixture=False,controlled_native_job_fixture=False,qualification_path='native_class_first_job',
                        native_job_setup='controlled_native_class_level_resources_only',native_job_prejob_class='sololeveling:combat_mage',
                        native_job_prejob_has_no_sans_custody=True,native_job_original_enemy_ids=[enemies['GASTER'][0]],
+                       native_job_original_body_capture_controller='first_current_native_ticking_body_never_rebind',
+                       native_job_original_body_captures=[{'target':enemies['GASTER'][0],'actor':row['owner'],'world':'sololeveling:job_change',
+                           'native_tick':86,'body_native_ticks':1,'native_entity_id':67,'current_loaded_original_body':True,
+                           'entity_ticking_chunk':True,'native_active_attempt':True,'alive':True,'removed':False}],
                        native_job_original_class_paid_outcomes=[{'event':str(__import__('uuid').UUID(int=500)),'target':enemies['GASTER'][0],'ability':'ice_1','actual':10,'native_tick':100}],
                        native_job_trial_loan_original_class='sololeveling:combat_mage',native_job_completed_native_proof=True,native_job_temporary_loan_revoked=True,
                        native_job_preclaim_learned=['Flame Weaving'],native_job_postclaim_learned=['Flame Weaving','Soul Levitation','Awakened Eye of Judgment','Sovereign Break-Free'],
@@ -571,6 +575,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         cast['domain_budget'].update(ability='fire_2',originalRotation=1,worldTick=112,priorPaidUntil=210,ready=False,reserve=0)
         cast['ranged_supplement']={'original_target':cast['target'],'original_actor':row['owner'],
                 'original_world':cast['domain_budget']['world'],'first_observed_tick':86,
+                'original_native_entity_id':67,'current_native_entity_id':67,
                 'same_original_body_actor_world':True,'current_loaded_original_body':True,'native_active_attempt':True,
                 'previous_supplements':0,'supplements_after':1,'maximum_per_original_body':1,'maximum_distance':18,
                 'native_projectile_cooldown_before':0}
@@ -587,6 +592,21 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         self.ranged_supplement()['target_first_observed_body']=str(__import__('uuid').UUID(int=999));self.rejected()
     def test_matching_uuid_cannot_replace_the_original_body_reference(self):
         self.ranged_supplement()['ranged_supplement']['same_original_body_actor_world']=False;self.rejected()
+    def test_native_template_body_cannot_bind_before_its_first_native_tick(self):
+        self.rows['adopted']['native_job_original_body_captures'][0]['body_native_ticks']=0;self.rejected()
+    def test_first_body_capture_requires_the_current_ticking_native_attempt(self):
+        capture=self.rows['adopted']['native_job_original_body_captures'][0]
+        for key in('current_loaded_original_body','entity_ticking_chunk','native_active_attempt','alive'):
+            with self.subTest(key=key):
+                capture[key]=False;self.rejected();capture[key]=True
+    def test_later_same_uuid_body_cannot_rebind_a_retained_capture(self):
+        row=self.rows['adopted'];replacement=deepcopy(row['native_job_original_body_captures'][0])
+        replacement.update(native_tick=100,native_entity_id=68)
+        row['native_job_original_body_captures'].append(replacement);self.rejected()
+    def test_supplement_cannot_copy_uuid_onto_a_replacement_native_entity(self):
+        self.ranged_supplement()['ranged_supplement']['current_native_entity_id']=68;self.rejected()
+    def test_supplement_cannot_relabel_both_ids_to_a_replacement_native_entity(self):
+        self.ranged_supplement()['ranged_supplement'].update(original_native_entity_id=68,current_native_entity_id=68);self.rejected()
     def test_ranged_supplement_requires_the_original_loaded_body(self):
         self.ranged_supplement()['ranged_supplement']['current_loaded_original_body']=False;self.rejected()
     def test_ranged_supplement_requires_the_current_native_attempt(self):
@@ -623,6 +643,9 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                 native_receipt=str(__import__('uuid').UUID(int=505)))
         second['domain_budget'].update(ability='ice_2',originalRotation=0,worldTick=224,priorPaidUntil=330,nativeCooldown=26)
         second['ranged_supplement'].update(original_target=other,first_observed_tick=199)
+        capture=deepcopy(row['native_job_original_body_captures'][0]);capture.update(target=other,native_tick=199,native_entity_id=68)
+        row['native_job_original_body_captures'].append(capture)
+        second['ranged_supplement'].update(original_native_entity_id=68,current_native_entity_id=68)
         row['native_job_original_class_cast_inputs'].append(second)
         self.base.save();self.assertEqual('passed',gate.verify_results(self.output,self.host)['status'])
     def test_ranged_supplement_cannot_change_its_one_body_limit(self):

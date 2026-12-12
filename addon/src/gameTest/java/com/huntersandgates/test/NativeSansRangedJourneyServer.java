@@ -606,7 +606,7 @@ public final class NativeSansRangedJourneyServer {
                 s.report.putIfAbsent("native_job_first_close_combat_mining_priority",actual);
                 s.report.put("native_job_last_close_combat_mining_priority",actual);
             }
-            move(p,target,false);
+            move(p,target,false,visibleBoss==null);
             if(breaking!=null)return;defend(p,target);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
@@ -883,6 +883,9 @@ public final class NativeSansRangedJourneyServer {
                     &&p.distanceToSqr(body)<=16&&p.hasLineOfSight(body);
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
+            move(p,target,approach,false);
+        }
+        void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach,boolean exploreDuringCombat){
             var delta=target.getBoundingBox().getCenter().subtract(p.getEyePosition());float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
             var horizontal=target.position().subtract(p.position()).multiply(1,0,1);var direction=horizontal.lengthSqr()<1e-6?Vec3.ZERO:horizontal.normalize();
             boolean observedForward=!approach&&corridorForward!=null&&!p.hasLineOfSight(target);
@@ -892,6 +895,15 @@ public final class NativeSansRangedJourneyServer {
                 // corridor direction learned from this actor's mined gate.
                 direction=corridorForward;yaw=(float)Math.toDegrees(Math.atan2(-direction.x,direction.z));pitch=0;
             }
+            // The original native boss is beyond the guard corridor. A
+            // nearest-guard ranged orbit alone is not an exploration objective.
+            // Only reuse this actor's genuinely opened gate direction; never
+            // the offline saved boss position or an unseen target coordinate.
+            boolean corridorCombatProgress=exploreDuringCombat&&!approach&&s.stage.equals("adopted")&&corridorForward!=null
+                    &&openedGateColumn!=null&&p.level().dimension().equals(openedGateWorld)
+                    &&p.serverLevel().hasChunkAt(openedGateColumn)
+                    &&!p.serverLevel().getBlockState(openedGateColumn).is(Blocks.IRON_BARS)
+                    &&!p.serverLevel().getBlockState(openedGateColumn.above()).is(Blocks.IRON_BARS);
             if(!approach&&horizontal.lengthSqr()<=18*18&&p.hasLineOfSight(target)){
                 // A visible body does not establish a clear ranged muzzle.
                 // Continue ordinary lateral footwork inside casting distance;
@@ -904,6 +916,8 @@ public final class NativeSansRangedJourneyServer {
                 // current visible opponent into8-12m, then strafe; close-range
                 // ordinary retreat below still observes actual hostile bodies.
                 direction=direction.scale(horizontal.lengthSqr()<64?-.7:horizontal.lengthSqr()>144?.7:0).add(lateral.scale(.6)).normalize();
+                if(corridorCombatProgress&&horizontal.lengthSqr()>=64)
+                    direction=direction.add(corridorForward.scale(1.25)).normalize();
             }
             if(!approach&&!p.isSprinting()&&p.getFoodData().getFoodLevel()>6)p.connection.handlePlayerCommand(new net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket(p,net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket.Action.START_SPRINTING));
             double step=p.isSprinting()?.28:.18;
@@ -1014,13 +1028,28 @@ public final class NativeSansRangedJourneyServer {
                         if(walkable(p,p.position().add(heading.scale(1.5)))){
                             clearAhead=1;if(walkable(p,p.position().add(heading.scale(3))))clearAhead=2;
                         }
-                        double score=100*clearAhead+clearance+.01*candidate.dot(direction);
+                        // With four actual blocks of current visible-body
+                        // clearance, prefer advancing through the known open
+                        // corridor instead of endlessly orbiting its guards.
+                        // Close unsafe space retains the original retreat
+                        // score; no unseen route, extra probe or free motion.
+                        boolean progressSafe=corridorCombatProgress&&clearance>=16&&clearAhead>0;
+                        double progress=progressSafe?50+10*heading.dot(corridorForward):0;
+                        double score=100*clearAhead+progress+(progressSafe?Math.min(16,clearance):clearance)+.01*candidate.dot(direction);
                         if(score>best){best=score;selected=candidate;selectedClearance=clearance;selectedClearAhead=clearAhead;}
                     }
                     if(selected!=null){
                         s.report.put("native_job_last_actual_retreat_choice",Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"normal_step",selected,
                                 "current_nearest_visible_distance_squared",currentClearance,"selected_nearest_visible_distance_squared",selectedClearance,"original_visible_bodies",nearby.size(),
                                 "actual_clear_body_floor_waypoints_ahead",selectedClearAhead,"maximum_current_lookahead_probes",32));
+                        if(corridorCombatProgress){
+                            var actual=Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"ordinary_step",selected,
+                                    "observed_opened_gate",openedGateColumn.toShortString(),"observed_gate_direction",corridorForward,
+                                    "current_visible_clearance_squared",currentClearance,"selected_visible_clearance_squared",selectedClearance,
+                                    "original_visible_bodies",nearby.size(),"actual_clear_waypoints_ahead",selectedClearAhead);
+                            s.report.putIfAbsent("native_job_first_observed_corridor_combat_progress",actual);
+                            s.report.put("native_job_last_observed_corridor_combat_progress",actual);
+                        }
                         offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;
                     }
                 }

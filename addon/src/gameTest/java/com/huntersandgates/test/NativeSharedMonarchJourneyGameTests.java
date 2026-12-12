@@ -471,12 +471,14 @@ public final class NativeSharedMonarchJourneyGameTests {
                 if(identity.equals("plague"))cast(MonarchTechniques.PLAGUE_DOMAIN);
                 if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
                 boolean active=transformed(manifest);
-                // Once every required lesson is confirmed, a live Iron form
-                // is no reason to stand still surrounded during swing recovery.
-                // The named guard has its own learned, charged native cast.
-                if(identity.equals("iron_body")&&(kind==Kind.COMPLETE||kind==Kind.DIVINE)){
+                // Once the authored lessons are confirmed, the actor still
+                // needs a funded defeat. Use the original spacing controller
+                // during native swing recovery and inactive form intervals.
+                boolean iron=identity.equals("iron_body");
+                if(iron&&(kind==Kind.COMPLETE||kind==Kind.DIVINE)
+                        ||(identity.equals("void")||identity.equals("evolution"))&&MonarchAuthorityRules.combat(kind)){
                     if(!selected.isAlive()||selected.isRemoved())return;
-                    if(p.distanceToSqr(selected)<=25)cast(MonarchTechniques.IRON_REBUKE);
+                    if(iron&&p.distanceToSqr(selected)<=25)cast(MonarchTechniques.IRON_REBUKE);
                     if(!active)retreat(selected,5,targets);
                     else if(ChamberRetreat.breakContact(age-lastAttack,p.distanceToSqr(selected)))
                         retreat(selected,4.5,targets);
@@ -552,7 +554,14 @@ public final class NativeSharedMonarchJourneyGameTests {
                 case GUARD->approach(selected,2.2);
                 case CONTROL->{cast(manifest);if(transformed(manifest))melee(selected);approach(selected,2.2);}
                 case REPAIR->approach(selected,2.2);
-                case DOMAIN,INFECTION,INFECTION_SPREAD,SUMMON_ASSIST->approach(selected,5.2);
+                case DOMAIN,INFECTION,INFECTION_SPREAD,SUMMON_ASSIST->{
+                    // A live area or pack may work from outside melee. Keep
+                    // the lesson's selected target and original cast reference.
+                    var nearest=targets.getFirst();
+                    if((identity.equals("void")||identity.equals("evolution"))&&MonarchAuthorityRules.combat(kind)
+                            &&p.distanceToSqr(nearest)<16)retreat(nearest,4.5,targets);
+                    else approach(selected,5.2);
+                }
                 case BEAM->{
                     // Breath fixes its direction but follows the actor. Withhold approach inputs
                     // through its two same-cast cone lessons; the next lesson resumes normal movement.

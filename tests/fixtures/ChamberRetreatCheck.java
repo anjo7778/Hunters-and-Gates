@@ -29,6 +29,17 @@ public final class ChamberRetreatCheck {
         require(submitted.size()==4&&submitted.get(2).equals(submitted.get(3)));
         require(!approach.step(6,original,caster,caster,true,submitted::add));
         require(!approach.step(7,original,caster,new Point(Double.NaN,1),false,submitted::add));
+        // Void 16643029307, age 6039. The last swing was eight ticks ago.
+        var voidActor=new Point(13.220737835943218,26.767232671121178);
+        var mobPack=List.of(new Point(13.494639269442027,25.448492483098413),
+                new Point(12.32662654421166,25.26330505825484),
+                new Point(15.251993942548536,26.55669243308411),
+                new Point(20.58233539105552,22.42907904859477),
+                new Point(24.65802273527439,22.385702204790025),
+                new Point(26.58789918027124,18.325332428807194));
+        require(ChamberRetreat.breakContact(8,voidActor.nearestSquared(mobPack)));
+        var sidestep=ChamberRetreat.steer(voidActor,mobPack);
+        require(sidestep!=null&&voidActor.along(sidestep,.24).nearestSquared(mobPack)>voidActor.nearestSquared(mobPack));
         var opening = new ChamberRetreat.BreathOpening();
         Object first = new Object(), second = new Object();
         // Horizontal displacements from original Destruction run 6dc65362.

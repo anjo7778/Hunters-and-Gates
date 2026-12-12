@@ -150,7 +150,8 @@ public final class MonarchInputClient {
         allowed=current()&&mc.isWindowActive()&&(mc.screen==null||mc.screen==wheel);
         for(var action:Action.values()){
             var mapping=MonarchKeyBindings.mapping(action);while(mapping.consumeClick()){} // The physical edge, not repeat clicks, owns the gesture.
-            arbiter.update(action,mc.isWindowActive()&&physical(action),tick,allowed);
+            boolean focused=mc.isWindowActive();
+            arbiter.update(action,focused&&physical(action),tick,allowed,focused);
         }
     }
 }

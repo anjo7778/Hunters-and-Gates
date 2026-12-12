@@ -16,6 +16,49 @@ class MonarchInputArbiterTest {
         for(var action:MonarchInputArbiter.Action.values())input.update(action,false,0,true);
     }
     private List<MonarchInputArbiter.Kind> kinds(){return events.stream().map(MonarchInputArbiter.Intent::kind).toList();}
+    private void frame(long tick,boolean focused,boolean allowed,MonarchInputArbiter.Action... physicallyDown){
+        var keys=List.of(physicallyDown);
+        for(var action:MonarchInputArbiter.Action.values())input.update(action,focused&&keys.contains(action),tick,allowed,focused);
+    }
+    @Test void repeatedUnfocusedTicksCannotResumeAPreviouslyHeldImmediateInput(){
+        frame(1,true,true,EMERGENCY);
+        frame(2,false,false,EMERGENCY);frame(3,false,false,EMERGENCY);
+        frame(4,true,true,EMERGENCY);frame(9,true,true,EMERGENCY);
+        assertEquals(List.of(PRESS,CANCEL),kinds());
+        frame(10,true,true);frame(11,true,true,EMERGENCY);
+        assertEquals(List.of(PRESS,CANCEL,PRESS),kinds());
+        assertEquals(events.getFirst().gesture()+1,events.getLast().gesture());
+    }
+    @Test void keysFirstPressedWhileUnfocusedRequireAnObservedFocusedRelease(){
+        frame(1,false,false);
+        frame(2,false,false,MonarchInputArbiter.Action.values());frame(3,false,false,MonarchInputArbiter.Action.values());
+        frame(4,true,true,MonarchInputArbiter.Action.values());frame(10,true,true,MonarchInputArbiter.Action.values());
+        assertTrue(events.isEmpty());
+        frame(11,true,true);assertTrue(events.isEmpty());
+        frame(12,true,true,EMERGENCY);
+        assertEquals(List.of(PRESS),kinds());assertEquals(1,events.getFirst().gesture());
+    }
+    @Test void unavailableFocusOverridesCachedGameplayAdmissionWithoutARelease(){
+        frame(1,true,true,PRIMARY_CAST);
+        frame(2,false,true,PRIMARY_CAST);frame(3,false,true);
+        frame(4,true,true,PRIMARY_CAST);frame(10,true,true,PRIMARY_CAST);
+        assertEquals(List.of(HOLD_BEGIN,CANCEL),kinds());
+        frame(11,true,true);frame(12,true,true,PRIMARY_CAST);
+        assertEquals(List.of(HOLD_BEGIN,CANCEL,HOLD_BEGIN),kinds());
+    }
+    @Test void focusedMenuReleaseStillClearsSuppressionBeforeTheNextGameplayPress(){
+        frame(1,true,true,EMERGENCY);frame(2,false,false,EMERGENCY);frame(3,false,false,EMERGENCY);
+        frame(4,true,false);frame(5,true,true,EMERGENCY);
+        assertEquals(List.of(PRESS,CANCEL,PRESS),kinds());
+    }
+    @Test void focusLossCancelsAnExpandedWheelWithoutSavingOrTappingOnReturn(){
+        frame(1,true,true,SECONDARY_CAST);frame(6,true,true,SECONDARY_CAST);
+        frame(7,false,false,SECONDARY_CAST);frame(8,false,false,SECONDARY_CAST);
+        frame(9,true,true,SECONDARY_CAST);frame(10,true,true);
+        assertEquals(List.of(OPEN_WHEEL,CANCEL),kinds());
+        frame(11,true,true,SECONDARY_CAST);frame(12,true,true);
+        assertEquals(List.of(OPEN_WHEEL,CANCEL,TAP),kinds());
+    }
     @Test void settingsAndPhysicalEdgesShareOneGestureNamespaceAcrossTheReplayWindow(){
         var epoch=java.util.UUID.randomUUID();long[] packet={0};long[] clock={0};
         var accepted=new ArrayList<MonarchInputArbiter.Intent>();

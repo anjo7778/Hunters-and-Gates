@@ -206,20 +206,18 @@ public final class RangedGasterPlanning {
     private static Result place(ServerPlayer owner,RangedPreferences choices,RangedCombatObservation observation,RangedCapacityLedger capacity,
             RangedCapacityLedger.Occupied occupied,RangedManaPlanner.Quote resource,List<RangedBlasterGeometryPlan.Kind> kinds,RangedPreferences.Firing firing,
             List<RangedCombatObservation.Target> targets,Map<UUID,Double> unmet,double nativeReach,RangedBlasterGeometryPlan.Placement placement){
-        var g=choices.gaster();var remaining=new HashMap<>(unmet);
+        var g=choices.gaster();var remaining=new double[targets.size()];
+        for(int i=0;i<targets.size();i++)remaining[i]=unmet.get(targets.get(i).id());
         if(g.firing()==RangedPreferences.Firing.AUTO&&kinds.size()==1)firing=RangedPreferences.Firing.SINGLE;
         var assignment=new ArrayList<UUID>(kinds.size());
         for(var kind:kinds){
             // Estimate only observed health plus absorption minus already
             // committed output. Unknown resistance is never treated as a hit.
-            // Stable order breaks ties; focus stays within its sole allowed body.
-            var selected=targets.getFirst();
-            for(var candidate:targets)if(remaining.get(candidate.id())>remaining.get(selected.id()))selected=candidate;
-            assignment.add(selected.id());
             // The private paid path applies this selected-output curve once.
             // This remains only a forecast; actual native events prove hits.
             double damage=RangedJudgmentBudget.beamDamage(resource.numerical(),12,kind==RangedBlasterGeometryPlan.Kind.TITAN);
-            remaining.compute(selected.id(),(id,value)->Math.max(0,value-damage));
+            int selected=usefulTarget(remaining,damage);assignment.add(targets.get(selected).id());
+            remaining[selected]=Math.max(0,remaining[selected]-damage);
         }
         if(g.firing()==RangedPreferences.Firing.AUTO&&new java.util.HashSet<>(assignment).size()<assignment.size())
             firing=RangedPreferences.Firing.VOLLEY;
@@ -235,6 +233,26 @@ public final class RangedGasterPlanning {
         }
         var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges);
         return prepared.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.NONE):denied(Denial.STALE);
+    }
+    /** Forecast-only priority over the SAME already observed allowed bodies.
+     * Finish the largest useful killable remainder; otherwise concentrate on
+     * the most wounded uncovered body. Stable observation order breaks ties.
+     * Already committed damage is subtracted before this policy. Unknown
+     * resistance remains unknown: no predicted kill is an actual outcome.
+     * Explicit focus is already a one-body list. If exact manual/retained
+     * counts cover everything, retain that original first body rather than
+     * silently changing the paid count, type, output or target entitlement. */
+    static int usefulTarget(double[] unmet,double forecast){
+        if(unmet==null||unmet.length<1||unmet.length>RangedCombatObservation.MAX_TARGETS||!Double.isFinite(forecast)||forecast<=0)
+            throw new IllegalArgumentException("Bounded finite observed unmet health and original shot forecast required");
+        int finish=-1,wounded=-1;
+        for(int i=0;i<unmet.length;i++){
+            double value=unmet[i];if(!Double.isFinite(value)||value<0)throw new IllegalArgumentException("Invalid observed remaining health");
+            if(value==0)continue;
+            if(value<=forecast&&(finish<0||value>unmet[finish]))finish=i;
+            if(wounded<0||value<unmet[wounded])wounded=i;
+        }
+        return finish>=0?finish:wounded>=0?wounded:0;
     }
     private static int targetsNearby(RangedCombatObservation.Target center,RangedCombatObservation observation){
         int count=0;for(var other:observation.targets())if(center.position().distanceToSqr(other.position())<=16)count++;return count;

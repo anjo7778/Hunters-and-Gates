@@ -67,7 +67,8 @@ public final class SansRangedClientProof {
     private UUID firstNonce;
     private RangedPreferences beforeSettings;
     private Sample before,after,afterCombat;
-    private Sample beforeAerial,afterAerial;
+    private Sample beforeAerial,afterAerial,actualBeforeSave;
+    private final List<Sample> nativeIdleSaveSamples=new ArrayList<>();
     private float aerialHealth;
     private double aerialGroundY;
     private UUID aerialArrow;
@@ -146,6 +147,11 @@ public final class SansRangedClientProof {
         var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
         return new Sample(p.getUUID(),System.identityHashCode(p),p.tickCount,HunterMana.current(p),HunterMana.maximum(p),FamilyConstructs.count(p),
                 nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity(),preferences.gaster().type().name(),preferences.automaticDodge());
+    }
+    // The two pinned original native serializers differ only in one leading
+    // sentinel. Preserve raw observations; never rewrite the native capability.
+    private static boolean sameNativeSkillFormatting(String a,String b){
+        return a.equals(b)||a.equals("."+b)||b.equals("."+a);
     }
     private void menu(){require(mc.getConnection()!=null,"Actual client connection required");mc.getConnection().sendCommand("huntersans menu");}
     private boolean settingsOpened(){
@@ -312,7 +318,7 @@ public final class SansRangedClientProof {
             evidence.put("hud_native_custody_before",hudCustodyBefore);evidence.put("hud_native_custody_after",actual);
             require(actual.owner().equals(hudCustodyBefore.owner())&&actual.body()==hudCustodyBefore.body()&&actual.mana()==hudCustodyBefore.mana()&&actual.maximum()==hudCustodyBefore.maximum()
                     &&actual.sources()==hudCustodyBefore.sources()&&actual.level()==hudCustodyBefore.level()&&actual.job()==hudCustodyBefore.job()&&actual.points()==hudCustodyBefore.points()
-                    &&actual.learned().equals(hudCustodyBefore.learned())&&actual.revision()==hudCustodyBefore.revision()&&actual.quantity()==hudCustodyBefore.quantity()
+                    &&sameNativeSkillFormatting(actual.learned(),hudCustodyBefore.learned())&&actual.revision()==hudCustodyBefore.revision()&&actual.quantity()==hudCustodyBefore.quantity()
                     &&actual.blasterType().equals(hudCustodyBefore.blasterType())&&actual.automaticDodge()==hudCustodyBefore.automaticDodge(),"Optional local HUD edits cannot grant or change native gameplay state");return true;});
         if(titan){
             server("observe original custody before native Titan type edit",p->{titanTypeBefore=sample(p);return true;});
@@ -489,6 +495,20 @@ public final class SansRangedClientProof {
                     &&afterAerial.points()==beforeAerial.points()&&afterAerial.learned().equals(beforeAerial.learned())&&afterAerial.blasterType().equals(beforeAerial.blasterType()),"Aerial evasion cannot claim progression or rewrite native saved choices/skills");
             evidence.put("after_aerial_native_save_baseline",afterAerial);return true;
         });
+        server("observe native idle serializer before actual save",p->{
+            var current=sample(p);require(nativeIdleSaveSamples.size()<64,"Bounded actual native idle observations required");
+            nativeIdleSaveSamples.add(current);evidence.put("native_idle_before_save_samples",List.copyOf(nativeIdleSaveSamples));
+            require(current.owner().equals(afterAerial.owner())&&current.body()==afterAerial.body()
+                    &&current.mana()==afterAerial.mana()&&current.maximum()==afterAerial.maximum()&&current.sources()==afterAerial.sources()
+                    &&current.level()==afterAerial.level()&&current.job()==afterAerial.job()&&current.points()==afterAerial.points()
+                    &&sameNativeSkillFormatting(current.learned(),afterAerial.learned())&&current.revision()==afterAerial.revision()
+                    &&current.quantity()==afterAerial.quantity()&&current.blasterType().equals(afterAerial.blasterType())&&current.automaticDodge()==afterAerial.automaticDodge(),
+                    "Native idle may change only its observed formatting sentinel, without any skill, resource or preference change");
+            // Let the ORIGINAL40tick handler run naturally, without invoking it,
+            // setting Plist, manually ticking, or changing the action-time sample.
+            if(current.tick()<afterAerial.tick()+40||current.learned().startsWith("."))return false;
+            actualBeforeSave=current;evidence.put("actual_native_before_save",current);return true;
+        });
         action("normal disconnect and save",()->{input.close();mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("actual integrated server stopped",()->mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
         action("disconnected HUD retains no current presentation",()->require(RangedCombatHud.receivedObservation().isEmpty()&&RangedCombatHud.observation().isEmpty(),"Original disconnected body cannot retain a visible or accepted HUD epoch"));
@@ -505,9 +525,10 @@ public final class SansRangedClientProof {
             evidence.put("hud_reopened_layout",RangedHudLayout.load(hudFile()));evidence.put("hud_reopened_sha256",hudSavedSha);
         }catch(Exception failure){throw new IllegalStateException(failure);}});
         server("original preferences survive actual native save reopen",p->{var reopened=sample(p);
-            evidence.put("reopened_actual_before_assertion",reopened);evidence.put("reopened_expected_before_save",afterAerial);
-            require(reopened.quantity()==1&&reopened.revision()==afterAerial.revision()&&reopened.body()!=afterAerial.body()&&reopened.owner().equals(owner)
-                    &&reopened.level()==afterAerial.level()&&reopened.job()==afterAerial.job()&&reopened.points()==afterAerial.points()&&reopened.learned().equals(afterAerial.learned())&&reopened.blasterType().equals(afterAerial.blasterType()),
+            if(reopened.tick()<80||reopened.learned().startsWith("."))return false;
+            evidence.put("reopened_actual_before_assertion",reopened);evidence.put("reopened_expected_before_save",actualBeforeSave);
+            require(reopened.quantity()==1&&reopened.revision()==actualBeforeSave.revision()&&reopened.body()!=actualBeforeSave.body()&&reopened.owner().equals(owner)
+                    &&reopened.level()==actualBeforeSave.level()&&reopened.job()==actualBeforeSave.job()&&reopened.points()==actualBeforeSave.points()&&reopened.learned().equals(actualBeforeSave.learned())&&reopened.blasterType().equals(actualBeforeSave.blasterType()),
                     "New original native body must retain the actual native state from immediately before its save");evidence.put("reopened",reopened);return true;});
         action("request fresh native menu with new nonce",()->{evidence.put("reopened_nonce",state().session().toString());menu();menuRequestedAt=ticks;menuRequests=1;});
         waitFor("reopened production settings visible",this::settingsOpened);capture("settings-reopened");

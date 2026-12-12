@@ -301,10 +301,10 @@ class AssetTests(unittest.TestCase):
         food_keys = set(food["keys"])
         ranged = json.loads((ROOT / assets.SANS_RANGED_LANGUAGE_KEYS).read_bytes())
         ranged_keys = set(ranged["keys"])
-        self.assertEqual(len(ranged_keys), 49)
+        self.assertEqual(len(ranged_keys), 76)  # Original49 +6 help +21 HUD labels.
         self.assertTrue(ranged_keys.isdisjoint(assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"])))
         self.assertEqual(set(values), assets.OSTEOFORGE_KEYS | food_keys | set(phase6["keys"]) | ranged_keys)
-        self.assertEqual(len(values), 695)
+        self.assertEqual(len(values), 722)  # Original695 +27 reviewed Sans labels.
         self.assertTrue(food_keys.isdisjoint(assets.OSTEOFORGE_KEYS))
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

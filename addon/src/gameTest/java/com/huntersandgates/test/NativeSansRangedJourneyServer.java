@@ -892,7 +892,22 @@ public final class NativeSansRangedJourneyServer {
                         }
                     }
                 }
-                if(observed!=null&&breakNativeBars(p,observed)){
+                // Do not restart a long mining action on the neighboring
+                // column of THIS actor's already completed passage during
+                // visible combat. Initial/unfinished/different gates retain
+                // the same native interaction and progressive mining path.
+                boolean existingPassage=visibleThreat&&observed!=null&&openedGateColumn!=null&&level.dimension().equals(openedGateWorld)
+                        &&observed.getY()>=openedGateColumn.getY()&&observed.getY()<=openedGateColumn.getY()+1
+                        &&Math.abs(observed.getX()-openedGateColumn.getX())+Math.abs(observed.getZ()-openedGateColumn.getZ())<=1
+                        &&level.hasChunkAt(openedGateColumn)&&!level.getBlockState(openedGateColumn).is(Blocks.IRON_BARS)
+                        &&!level.getBlockState(openedGateColumn.above()).is(Blocks.IRON_BARS)
+                        &&walkable(p,new Vec3(openedGateColumn.getX()+.5,openedGateColumn.getY(),openedGateColumn.getZ()+.5));
+                if(existingPassage){
+                    stopMining(p,"actual_completed_neighbor_passage_available");
+                    s.report.put("native_job_last_existing_passage_preferred",Map.of("native_tick",s.server.getTickCount(),"actual_completed_column",openedGateColumn.toShortString(),
+                            "actual_unneeded_neighbor_bar",observed.toShortString(),"actual_visible_hostile",target.getUUID(),"actual_origin",p.position(),"native_walk_collision_still_required",true));
+                }
+                if(observed!=null&&!existingPassage&&breakNativeBars(p,observed)){
                     s.report.put("native_job_last_ordinary_gate_interaction",Map.of("native_tick",s.server.getTickCount(),"actual_visible_block",observed.toShortString(),
                             "actual_eye_distance",p.getEyePosition().distanceTo(observed.getCenter()),"position",p.position(),"original_native_progress_only",true));
                     return;

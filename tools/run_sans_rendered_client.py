@@ -122,6 +122,28 @@ def verify_dodge_setting(result):
         require(baseline[field]==after[field],'The actual pre-type/quantity baseline changed after the acknowledged dodge choice: '+field)
     return True
 
+def native_skill_format_only(a,b):
+    return a==b or a=='.'+b or b=='.'+a
+
+def verify_native_save_boundary(result):
+    action,saved,reopened=(result[k] for k in ('after_aerial_native_save_baseline','actual_native_before_save','reopened'))
+    samples=result['native_idle_before_save_samples']
+    require(1<=len(samples)<=64 and samples[-1]==saved,'Retain bounded actual idle samples and exact real save-time baseline')
+    previous=action['tick']
+    for sample in samples:
+        require(type(sample['tick']) is int and sample['tick']>=previous,'Actual idle observations must advance in their original body')
+        previous=sample['tick']
+        for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
+            require(sample[key]==action[key],'Native idle changed custody before save: '+key)
+        require(native_skill_format_only(sample['learned'],action['learned']),'Native idle cannot grant, remove or reorder learned skills')
+    require(saved['tick']>=action['tick']+40 and not saved['learned'].startswith('.') and reopened['tick']>=80,
+            'Original native40tick formatter must run naturally before each exact raw save comparison')
+    require(result['reopened_expected_before_save']==saved and result['reopened_actual_before_assertion']==reopened,'Keep exact real assertion/save samples')
+    for key in ('owner','level','job','points','learned','revision','quantity','blasterType','automaticDodge'):
+        require(saved[key]==reopened[key],'Exact raw actual native save/reopen custody changed: '+key)
+    require(saved['body']!=reopened['body'],'Save/reopen must create a different real original body')
+    return True
+
 def verify_hud(result,owner):
     edit=result['hud_layout_edit'];before,after=edit['before'],edit['after']
     for layout in (before,after):
@@ -133,8 +155,9 @@ def verify_hud(result,owner):
     require(re.fullmatch('[a-f0-9]{64}',edit['saved_sha256']) is not None and result['hud_reopened_layout']==after
             and result['hud_reopened_sha256']==edit['saved_sha256'],'Exact original local display file must survive real save/reopen')
     first,last=result['hud_native_custody_before'],result['hud_native_custody_after']
-    for key in ('owner','body','mana','maximum','sources','level','job','points','learned','revision','quantity','blasterType','automaticDodge'):
+    for key in ('owner','body','mana','maximum','sources','level','job','points','revision','quantity','blasterType','automaticDodge'):
         require(first[key]==last[key],'Local display changed native custody: '+key)
+    require(native_skill_format_only(first['learned'],last['learned']),'Local display cannot change native learned skills beyond the original formatting sentinel')
     idle,reopened=result['hud_idle_original_packet'],result['hud_reopened_original_packet']
     require(result['hud_idle_auto_hidden'] is True and idle['owner']==reopened['owner']==owner
             and idle['session']==result['first_nonce'] and reopened['session']==result['reopened_nonce']!=idle['session']
@@ -159,6 +182,7 @@ def verify(directory,source,marker):
     require(result['input']==marker and result['gui_scale']==2 and result['framebuffer']==[1280,720] and result['scaled']==[640,360],'Original input and GUI2 profile changed')
     verify_dodge_setting(result)
     verify_hud(result,marker['owner'])
+    verify_native_save_boundary(result)
     require(result['first_nonce']!=result['reopened_nonce'],'Actual READY nonce must change after normal disconnect/reopen')
     require(result['input_release_client_tick']-result['input_press_client_tick']>=2,'Physical key must span actual client polls')
     require(result.get('input_press_native_screen')=='none','Actual native gameplay must be unobstructed before physical casting; menus cannot be bypassed')
@@ -167,7 +191,7 @@ def verify(directory,source,marker):
     require(layout['source']==source and layout['status']=='configured_only' and layout['visual_variant']==marker['visual_variant'],'Original disposable native X layout receipt must match its exact visual variant')
     import prepare_sans_x11_keys as xkeys
     require(layout['verified']==xkeys.verify(layout['after']),'Original native F13-F24 mapping must verify from the retained actual X server table')
-    before,after,saved,reopened=(result[key] for key in ('before_settings','after_settings','after_aerial_native_save_baseline','reopened'))
+    before,after,saved,reopened=(result[key] for key in ('before_settings','after_settings','actual_native_before_save','reopened'))
     require(before['owner']==after['owner']==saved['owner']==reopened['owner']==marker['owner'] and before['body']==after['body']==saved['body']!=reopened['body'],'Actual original native owner/body epochs required')
     require(after['revision']==before['revision']+1==saved['revision']==reopened['revision'] and after['quantity']==saved['quantity']==reopened['quantity']==1,'Saved real quantity/revision must survive native reopen')
     require(before['mana']==before['maximum']==after['mana']==after['maximum'] and before['sources']==after['sources']==0,'Native settings edit cannot grant mana or sources')

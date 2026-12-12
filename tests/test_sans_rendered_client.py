@@ -296,6 +296,12 @@ class OriginalHudObservationControls(unittest.TestCase):
     def test_layout_cannot_grant_native_mana(self):self.reject(lambda d:d['hud_native_custody_after'].update(mana=12000))
     def test_layout_cannot_grant_native_points(self):self.reject(lambda d:d['hud_native_custody_after'].update(points=99))
     def test_layout_cannot_change_native_settings_revision(self):self.reject(lambda d:d['hud_native_custody_after'].update(revision=14))
+    def test_original_idle_formatter_may_remove_only_one_leading_sentinel(self):
+        data=self.fixture();data['hud_native_custody_after']['learned']='Original,'
+        self.assertTrue(rendered.verify_hud(data,self.owner))
+    def test_local_display_cannot_add_a_skill(self):self.reject(lambda d:d['hud_native_custody_after'].update(learned='.Original,Unearned,'))
+    def test_local_display_cannot_remove_a_skill(self):self.reject(lambda d:d['hud_native_custody_after'].update(learned=''))
+    def test_local_display_cannot_add_multiple_sentinels(self):self.reject(lambda d:d['hud_native_custody_after'].update(learned='...Original,'))
     def test_changed_saved_layout_is_rejected(self):self.reject(lambda d:d['hud_reopened_layout'].update(x=.6))
     def test_changed_saved_file_is_rejected(self):self.reject(lambda d:d.update(hud_reopened_sha256='1'*64))
     def test_borrowed_owner_display_is_rejected(self):self.reject(lambda d:self.draw(d).update(owner='other'))
@@ -308,5 +314,34 @@ class OriginalHudObservationControls(unittest.TestCase):
     def test_other_paid_source_cannot_impersonate_the_display_source(self):self.reject(lambda d:d['captures']['hud-combat'].update(actual_paid_source='other'))
     def test_wrong_actual_frame_type_is_rejected(self):self.reject(lambda d:d['captures']['hud-combat']['actual_original_frame']['nodes'][0].update(kind='TITAN'))
     def test_missing_editor_image_cannot_be_replaced_by_saved_data(self):self.reject(lambda d:d['captures'].pop('hud-editor'))
+
+class ActualNativeSaveBoundaryControls(unittest.TestCase):
+    """Synthetic custody parser controls only; no native save/reopen proof."""
+    def fixture(self):
+        action=dict(owner='same',body=1,tick=288,mana=11000,maximum=11000,sources=0,level=50,job=0,points=7,learned='.Original,Other,',revision=24,quantity=1,blasterType='TITAN',automaticDodge=True)
+        saved=dict(action,tick=330,learned='Original,Other,');reopened=dict(saved,body=2,tick=81)
+        return dict(after_aerial_native_save_baseline=action,actual_native_before_save=saved,reopened=reopened,
+                    reopened_expected_before_save=copy.deepcopy(saved),reopened_actual_before_assertion=copy.deepcopy(reopened),
+                    native_idle_before_save_samples=[dict(action,tick=300),saved])
+    def reject(self,change):
+        data=self.fixture();change(data)
+        with self.assertRaises((ValueError,KeyError,TypeError)):rendered.verify_native_save_boundary(data)
+    def test_explicit_original_idle_formatter_and_exact_raw_reopen(self):self.assertTrue(rendered.verify_native_save_boundary(self.fixture()))
+    def test_action_time_sample_cannot_be_relabelled_as_save_time(self):self.reject(lambda d:d.update(actual_native_before_save=d['after_aerial_native_save_baseline']))
+    def test_idle_cannot_grant_resources(self):self.reject(lambda d:d['native_idle_before_save_samples'][0].update(mana=12000))
+    def test_idle_cannot_grant_skills(self):self.reject(lambda d:d['native_idle_before_save_samples'][0].update(learned='.Original,Other,Grant,'))
+    def test_idle_cannot_reorder_skills(self):self.reject(lambda d:d['native_idle_before_save_samples'][0].update(learned='.Other,Original,'))
+    def test_missing_original_idle_samples(self):self.reject(lambda d:d.update(native_idle_before_save_samples=[]))
+    def test_reopen_raw_format_must_be_exact(self):
+        def change(d):d['reopened']['learned']='.Original,Other,';d['reopened_actual_before_assertion']=copy.deepcopy(d['reopened'])
+        self.reject(change)
+    def test_late_actual_sample_cannot_replace_assertion_sample(self):self.reject(lambda d:d['reopened_actual_before_assertion'].update(tick=180))
+    def test_same_body_is_not_a_native_reopen(self):
+        def change(d):d['reopened']['body']=1;d['reopened_actual_before_assertion']=copy.deepcopy(d['reopened'])
+        self.reject(change)
+    def test_insufficient_original_formatter_interval(self):
+        def change(d):d['actual_native_before_save']['tick']=300;d['reopened_expected_before_save']=copy.deepcopy(d['actual_native_before_save'])
+        self.reject(change)
+    def test_unbounded_observation_series(self):self.reject(lambda d:d.update(native_idle_before_save_samples=d['native_idle_before_save_samples']*33))
 
 if __name__=='__main__':unittest.main()

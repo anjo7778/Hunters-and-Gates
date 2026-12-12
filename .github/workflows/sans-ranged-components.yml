@@ -56,6 +56,7 @@ jobs:
               python -m unittest discover -s tests -p test_sans_control_localization.py -v > addon/build/sans-ranged-evidence/localization-controls.log 2>&1
               python -m unittest discover -s tests -p test_sans_rendered_client.py -v > addon/build/sans-ranged-evidence/rendered-evidence-controls.log 2>&1
               python -m unittest discover -s tests -p test_sans_personal_levitation.py -v > addon/build/sans-ranged-evidence/personal-levitation-evidence-controls.log 2>&1
+              python -m unittest discover -s tests -p test_sans_levitation_client.py -v > addon/build/sans-ranged-evidence/personal-levitation-client-controls.log 2>&1
               python -m unittest discover -s tests -p 'test_asset*.py' -v > addon/build/sans-ranged-evidence/asset-provenance-regressions.log 2>&1
             fi
           fi
@@ -115,6 +116,15 @@ jobs:
       - name: Render a separate verified native paid Titan and preserve all original checks
         if: ${{ always() }}
         run: timeout --signal=TERM --kill-after=30s 25m python tools/run_sans_rendered_client.py --source '${{ github.sha }}' --variant titan
+      - name: Download this source's original separately qualified personal Sans utility world
+        if: ${{ always() }}
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v7
+        with:
+          name: sans-ranged-journey-lifecycle-${{ github.sha }}
+          path: addon/build
+      - name: Actual unmounted Sans utility keys hover and native cleanup on a separate copy
+        if: ${{ always() }}
+        run: timeout --signal=TERM --kill-after=30s 25m python tools/run_sans_levitation_client.py --source '${{ github.sha }}'
       - name: Retain original Sans client and every failure
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -125,6 +135,8 @@ jobs:
             addon/build/sans-ranged-client-preflight.json
             addon/build/sans-ranged-client-titan-ci/
             addon/build/sans-ranged-client-titan-preflight.json
+            addon/build/sans-ranged-client-levitation-ci/
+            addon/build/sans-ranged-client-levitation-preflight.json
             addon/build/classes/java/clientTest/
             addon/build/resources/clientTest/
           if-no-files-found: warn

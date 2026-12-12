@@ -16,7 +16,10 @@ public final class ClientTestEntrypoint {
         boolean food = Boolean.getBoolean("huntersgates.foodSmoke");
         if ((sans ? 1 : 0) + (powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (food ? 1 : 0) + (locomotion ? 1 : 0) != 1)
             throw new IllegalStateException("Select exactly one isolated client test profile.");
-        if (sans) new SansRangedClientProof();
+        if (sans) {
+            if ("levitation".equals(System.getProperty("huntersgates.sansRangedClientVariant"))) new SansLevitationClientProof();
+            else new SansRangedClientProof();
+        }
         else if (modern) new RenderedModernWorldSmoke();
         else if (locomotion) new RenderedNpcLocomotionSmoke();
         else if (food) new FoodClientSmoke();

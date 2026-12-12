@@ -790,8 +790,8 @@ neoForge {
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
             def sansVariant = providers.gradleProperty('sansRangedClientVariant').getOrElse('standard')
-            if (!(sansVariant in ['standard', 'titan'])) throw new GradleException('Unknown Sans visual qualification variant')
-            gameDirectory = layout.buildDirectory.dir(sansVariant == 'titan' ? 'sans-ranged-client-titan-ci' : 'sans-ranged-client-ci').get().asFile
+            if (!(sansVariant in ['standard', 'titan', 'levitation'])) throw new GradleException('Unknown Sans visual qualification variant')
+            gameDirectory = layout.buildDirectory.dir(sansVariant == 'standard' ? 'sans-ranged-client-ci' : 'sans-ranged-client-' + sansVariant + '-ci').get().asFile
             jvmArgument '-Xms512m'
             jvmArgument '-Xmx3072m'
             systemProperty 'huntersgates.sansRangedClient', 'true'

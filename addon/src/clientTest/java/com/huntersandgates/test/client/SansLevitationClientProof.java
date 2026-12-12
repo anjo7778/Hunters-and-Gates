@@ -1,0 +1,261 @@
+package com.huntersandgates.test.client;
+
+import com.google.gson.*;
+import com.huntersandgates.families.sans.ranged.*;
+import com.huntersandgates.monarch.input.*;
+import com.huntersandgates.monarch.input.client.MonarchInputClient;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.extensions.FamilyConstructs;
+import com.huntersandgates.power.NativeCastCommits;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.solocraft.api.*;
+import net.solocraft.api.skill.HunterSkills;
+import net.solocraft.network.SololevelingModVariables;
+import org.lwjgl.glfw.GLFW;
+
+/** Separate controlled Master client fixture. Every input crosses real X11/
+ * GLFW and the original production controls. This fixture only observes the
+ * actual PlayerList body and source; it cannot cast, grant, set motion, move,
+ * change physics/resources, manufacture ticks or replace either visual test. */
+public final class SansLevitationClientProof {
+    private static final Gson JSON=new GsonBuilder().setPrettyPrinting().create();
+    private final Minecraft mc=Minecraft.getInstance();
+    private final UUID owner;private final String source;private final Path output;
+    private final Map<String,Object> evidence=new LinkedHashMap<>();
+    private final Queue<Step> steps=new ArrayDeque<>();private final List<String> checks=new ArrayList<>();
+    private final Queue<Body> nativeBodies=new ConcurrentLinkedQueue<>();
+    private final Queue<Map<String,Object>> roots=new ConcurrentLinkedQueue<>();
+    private final List<Map<String,Object>> clientBodies=new ArrayList<>();
+    private final Set<Object> confirmations=Collections.newSetFromMap(new IdentityHashMap<>());
+    private SansNativeClientInput input;private NativeCastCommits.Subscription subscription;
+    private Step current;private long stepStarted;private final long started=System.nanoTime();
+    private int ticks,frames,pressAt;private boolean finished,inTick,opening;
+    private volatile boolean watching,observeSerialization;private volatile int hoverStart=-1;
+    private volatile Body initial,hoverFirst,hoverLast,descentFirst,descentLast,landed,logoutActive,beforeSave,reopened;
+    private UUID firstNonce,flightSource;private double groundY;
+    private double rootBank;
+    private final Set<UUID> debitEvents=new HashSet<>();
+    private final Queue<Upkeep> upkeep=new ConcurrentLinkedQueue<>();
+    private static volatile SansLevitationClientProof observer;
+    private Body serializationBefore;private ServerPlayer serializationBody;
+    private final Queue<Serialization> serializations=new ConcurrentLinkedQueue<>();
+    private record Step(String name,BooleanSupplier run){}
+    private record Body(UUID owner,int body,int nativeTick,int playerTick,String world,Vec3 position,Vec3 velocity,
+            double gravity,boolean noGravity,boolean noPhysics,boolean flying,boolean mayFly,boolean invulnerable,
+            boolean onGround,boolean passenger,boolean crouching,float health,double mana,double maximum,
+            double level,double job,double points,String learned,long revision,String utility,int sources,
+            UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted){}
+    private record Serialization(String originalOwner,Body before,Body after){}
+    private record Upkeep(UUID event,UUID owner,UUID source,int nativeTick,int paid,double before,double after){}
+
+    public SansLevitationClientProof(){
+        try{
+            require("true".equals(System.getenv("CI"))&&Boolean.getBoolean("huntersgates.sansRangedClient")
+                    &&"levitation".equals(System.getProperty("huntersgates.sansRangedClientVariant")),"Explicit isolated CI utility client required");
+            var marker=JsonParser.parseString(Files.readString(mc.gameDirectory.toPath().resolve("sans-ranged-client.marker.json"))).getAsJsonObject();
+            source=marker.get("source").getAsString();owner=UUID.fromString(marker.get("owner").getAsString());
+            require(source.matches("[0-9a-f]{40}")&&source.equals(System.getProperty("huntersgates.sansRangedClientSource"))
+                    &&marker.get("visual_variant").getAsString().equals("levitation")&&marker.get("native_development").getAsString().equals("master"),"Exact original controlled utility input marker required");
+            output=mc.gameDirectory.toPath().resolve("sans-ranged-client-evidence");Files.createDirectory(output);
+            evidence.put("source",source);evidence.put("owner",owner);evidence.put("input",marker);
+            evidence.put("pid",ProcessHandle.current().pid());evidence.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
+            evidence.put("scope","Separate actual client controlled native Master personal Sans utility proof only. Physical F22/W/Space/Shift, ordinary gravity/collision, paid root/upkeep,100native-tick hover, descent/toggle/natural landing/active logout/reopen. No earned progression, native Job, Authority/trial, low-mana/death/dimension/high-airborne chaining or full integration acceptance. Original Standard/Titan tests remain mandatory.");
+            observer=this;NeoForge.EVENT_BUS.addListener(this::tick);NeoForge.EVENT_BUS.addListener(this::nativeTick);NeoForge.EVENT_BUS.addListener(this::render);
+            schedule();report("running",null);
+        }catch(Exception failure){throw new IllegalStateException("Cannot initialize separate actual Sans utility client",failure);}
+    }
+    private static void require(boolean value,String reason){if(!value)throw new IllegalStateException(reason);}
+    private void waitFor(String name,BooleanSupplier run){steps.add(new Step(name,run));}
+    private void action(String name,Runnable run){waitFor(name,()->{run.run();return true;});}
+    private void server(String name,Function<ServerPlayer,Boolean> run){
+        class Poll implements BooleanSupplier {
+            CompletableFuture<Boolean> pending;
+            public boolean getAsBoolean(){
+                if(pending==null){var server=mc.getSingleplayerServer();require(server!=null,"Original integrated server required");
+                    pending=server.submit(()->{var p=server.getPlayerList().getPlayer(owner);require(p!=null&&p.isAlive()&&p.connection.player==p,"Same original living PlayerList owner required");return run.apply(p);});return false;}
+                if(!pending.isDone())return false;boolean result=pending.join();pending=null;return result;
+            }
+        }
+        waitFor(name,new Poll());
+    }
+    private MonarchControlStatePacket.State controls(){
+        try{var field=MonarchInputClient.class.getDeclaredField("state");field.setAccessible(true);var s=(MonarchControlStatePacket.State)field.get(null);
+            return s!=null&&s.owner().equals(owner)&&s.status()==MonarchControlStatePacket.Status.READY?s:null;
+        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Original controls observation API changed",failure);}
+    }
+    private Body sample(ServerPlayer p){
+        require(p.server.isSameThread()&&p.server.getPlayerList().getPlayer(owner)==p&&p.getUUID().equals(owner),"Original native thread/body/owner only");
+        var state=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
+        var actual=p.serverLevel().getEntitiesOfClass(RangedFlightController.class,p.getBoundingBox().inflate(8),e->!e.isRemoved());
+        require(actual.size()<=1,"One original paid personal source required");var paid=actual.isEmpty()?null:actual.getFirst();
+        return new Body(p.getUUID(),System.identityHashCode(p),p.server.getTickCount(),p.tickCount,p.level().dimension().location().toString(),p.position(),p.getDeltaMovement(),
+                p.getGravity(),p.isNoGravity(),p.noPhysics,p.getAbilities().flying,p.mayFly(),p.isInvulnerable(),p.onGround(),p.isPassenger(),p.isShiftKeyDown(),p.getHealth(),
+                HunterMana.current(p),HunterMana.maximum(p),state.Level,state.JOB,state.SkillPoints,state.Plist,preferences.revision(),preferences.utility().name(),FamilyConstructs.count(p),
+                paid==null?null:paid.getUUID(),paid==null?null:paid.lastMotion().orElse(null),paid==null?null:paid.currentAcceptedInput().orElse(null));
+    }
+    private static void physics(Body b){require(b.gravity()>0&&b.gravity()<=1&&!b.noGravity()&&!b.noPhysics()&&!b.flying()&&!b.mayFly()&&!b.invulnerable()&&!b.passenger(),"Ordinary original gravity/collision/flight/damage and unmounted body required");}
+    private void arm(ServerPlayer p){
+        if(subscription!=null)subscription.close();rootBank=HunterMana.current(p);
+        subscription=NativeCastCommits.observe(p,200,receipt->{if(!receipt.abilityId().equals("sans_soul_levitation"))return;
+            double bank=HunterMana.current(p);
+            require(roots.size()<2&&receipt.actorId().equals(owner)&&receipt.paidAmount()>0&&receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA
+                    &&rootBank-bank==receipt.paidAmount(),"Original root callback must match the exact actually sampled native bank");
+            roots.add(Map.of("event",receipt.eventId(),"owner",receipt.actorId(),"ability",receipt.abilityId(),"paid",receipt.paidAmount(),"bank_before",rootBank,"bank_after",bank,"native_tick",p.server.getTickCount(),"position",p.position()));
+        }).orElseThrow();
+    }
+    private boolean rawCustody(Body first,Body last){
+        String raw=first.learned();int previous=-1;
+        for(var tx:serializations){var a=tx.before();var b=tx.after();
+            require(tx.originalOwner().equals("net.solocraft.util.JobSkillManager.syncJobSkills")&&a.playerTick()==b.playerTick()&&a.playerTick()%40==0
+                    &&a.nativeTick()==b.nativeTick()&&a.owner().equals(b.owner())&&a.body()==b.body()&&a.world().equals(b.world())
+                    &&a.mana()==b.mana()&&a.maximum()==b.maximum()&&a.sources()==b.sources()&&a.level()==b.level()&&a.job()==b.job()&&a.points()==b.points()&&a.revision()==b.revision()
+                    &&a.utility().equals(b.utility())&&(a.learned().equals(b.learned())||(!b.learned().startsWith(".")&&a.learned().equals("."+b.learned()))),"Only unchanged-custody naturally invoked original raw serializer allowed");
+            if(a.body()!=first.body())continue;
+            require(a.playerTick()>previous,"No replayed native formatter observations");previous=a.playerTick();
+            if(a.playerTick()>first.playerTick()&&a.playerTick()<=last.playerTick()){require(a.learned().equals(raw),"Continuous actual native raw custody required");raw=b.learned();}
+        }
+        return raw.equals(last.learned());
+    }
+    public static void observeOriginalSkillSerializer(ServerPlayer p,boolean before){
+        var proof=observer;if(proof==null||proof.finished||(before&&!proof.observeSerialization)||(!before&&proof.serializationBefore==null)
+                ||!p.server.isSameThread()||!p.getUUID().equals(proof.owner)||p.server.getPlayerList().getPlayer(proof.owner)!=p)return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(f->f.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&f.getMethodName().equals("syncJobSkills"))))return;
+        if(before){require(proof.serializationBefore==null,"No nested original utility serializer");proof.serializationBefore=proof.sample(p);proof.serializationBody=p;return;}
+        var prior=proof.serializationBefore;proof.serializationBefore=null;var body=proof.serializationBody;proof.serializationBody=null;
+        if(prior!=null){require(body==p&&proof.serializations.size()<64,"Bounded original HEAD/RETURN body observations required");proof.serializations.add(new Serialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(p)));}
+    }
+    private void open(){opening=true;mc.createWorldOpenFlows().openWorld("world",()->fail(new IllegalStateException("Original verified utility world open failed")));}
+    private boolean nativeMenu(){
+        if(input==null||mc.screen==null)return false;
+        String key=null;
+        if(opening&&mc.screen instanceof BackupConfirmScreen)key="selectWorld.backupJoinSkipButton";
+        else if(opening&&mc.screen instanceof ConfirmScreen&&(mc.screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||mc.screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title"))))key="gui.yes";
+        if(key!=null&&!confirmations.contains(mc.screen)){
+            require(confirmations.size()<8,"Bounded verified world confirmations required");var label=Component.translatable(key).getString();
+            var button=mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.active&&b.visible&&b.getMessage().getString().equals(label)).findFirst().orElseThrow();
+            confirmations.add(mc.screen);input.click(button.getX()+button.getWidth()/2.0,button.getY()+button.getHeight()/2.0);return true;
+        }
+        String type=mc.screen.getClass().getName();boolean sls=type.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");
+        if(mc.player!=null&&mc.player.getUUID().equals(owner)&&!confirmations.contains(mc.screen)
+                &&(sls||type.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen"))){
+            require(confirmations.size()<8,"Bounded original native welcome confirmations required");
+            int panel=Math.min(sls?590:560,mc.screen.width-36),height=Math.min(sls?318:300,mc.screen.height-36);
+            int left=(mc.screen.width-panel)/2,top=(mc.screen.height-height)/2,button=(panel-44-16)/3;
+            require(button>=60&&height>=200,"Original welcome layout must fit");confirmations.add(mc.screen);input.close();
+            input.click(left+14+button+8+button/2.0,top+height-42+13);return true;
+        }
+        return false;
+    }
+    private void tap(String label){
+        action(label+" physical default F22 press",()->{require(mc.screen==null&&mc.isWindowActive(),"Unobstructed physical gameplay required");pressAt=ticks;input.down("F22");});
+        waitFor(label+" original GLFW utility intent and release",()->{
+            require(ticks-pressAt<5,"A physical utility tap cannot become a wheel hold");
+            try{var field=MonarchInputClient.class.getDeclaredField("arbiter");field.setAccessible(true);var arbiter=field.get(null);var active=MonarchInputArbiter.class.getDeclaredField("active");active.setAccessible(true);
+                if(GLFW.glfwGetKey(mc.getWindow().getWindow(),GLFW.GLFW_KEY_F22)!=GLFW.GLFW_PRESS||!((Map<?,?>)active.get(arbiter)).containsKey(MonarchInputArbiter.Action.UTILITY))return false;
+                evidence.put(label+"_actual_glfw_intent",Map.of("client_tick",ticks,"press_client_tick",pressAt,"action","UTILITY","key","F22"));input.up("F22");return true;
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+        });
+        waitFor(label+" original physical key released",()->GLFW.glfwGetKey(mc.getWindow().getWindow(),GLFW.GLFW_KEY_F22)==GLFW.GLFW_RELEASE);
+    }
+    private void schedule(){
+        waitFor("normal title screen",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
+        action("open original verified utility copy",()->{input=new SansNativeClientInput(mc);input.focus();open();});
+        waitFor("actual original client owner and ready nonce",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&controls()!=null&&mc.screen==null);
+        action("retain actual first controls nonce",()->{opening=false;firstNonce=controls().session();evidence.put("first_nonce",firstNonce);});
+        server("original ground resources and learned utility",p->{
+            var b=sample(p);if(!p.onGround()||p.tickCount<80||b.mana()!=b.maximum()||b.sources()!=0)return false;physics(b);
+            var ability=PowerCatalog.get().abilities().get("sans_soul_levitation");
+            require(b.utility().equals("LEVITATION")&&HunterSkills.hasLearned(p,ability.name())&&com.huntersandgates.platform.PowerEvolution.canUse(p,ability),"Original saved learned available utility required; no fixture grant");
+            initial=b;groundY=p.getY();observeSerialization=true;evidence.put("initial",b);evidence.put("ground_y",groundY);
+            arm(p);return true;
+        });
+        tap("activate");
+        server("original physical tap actually paid and funded",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
+            require(roots.size()==1&&b.sources()==1&&b.mana()<initial.mana(),"Exactly one paid root/source after actual key tap required");physics(b);flightSource=b.paidSource();watching=true;evidence.put("after_root",b);return true;});
+        action("actual native forward and ascend keys",()->{input.down("w");input.down("space");});
+        server("same original source moves actual unmounted body forward and up",p->{var b=sample(p);if(b.position().y<groundY+2||b.position().subtract(initial.position()).horizontalDistanceSqr()<1)return false;
+            require(flightSource.equals(b.paidSource())&&b.accepted()!=null&&b.accepted().forward()>0&&b.accepted().jumping(),"Actual keyboard direction must reach the same current source");physics(b);evidence.put("ascent",b);return true;});
+        action("release actual forward and ascend keys",()->{input.up("w");input.up("space");});
+        server("neutral native motion settles before hover observation",p->{var b=sample(p);if(b.accepted()==null||b.accepted().jumping()||b.accepted().forward()!=0||b.accepted().strafe()!=0||Math.abs(b.velocity().y)>.12)return false;
+            if(hoverStart<0){hoverStart=b.nativeTick()+8;return false;}if(b.nativeTick()<hoverStart)return false;
+            require(b.position().y>groundY+1&&flightSource.equals(b.paidSource()),"Actually airborne original source required for hover");hoverFirst=b;hoverStart=b.nativeTick();evidence.put("hover_first",b);return true;});
+        server("one hundred consecutive actual native airborne hover ticks",p->{var b=sample(p);if(b.nativeTick()-hoverStart<100)return false;
+            var trace=nativeBodies.stream().filter(v->v.nativeTick()>=hoverStart&&v.nativeTick()<=b.nativeTick()).toList();
+            require(trace.size()>=100,"At least100actual native observed hover body ticks required");int previous=-1;double low=Double.POSITIVE_INFINITY,high=Double.NEGATIVE_INFINITY;
+            for(var v:trace){physics(v);require(previous<0||v.nativeTick()==previous+1,"No synthetic/skipped native hover ticks");previous=v.nativeTick();
+                require(v.body()==initial.body()&&v.owner().equals(owner)&&flightSource.equals(v.paidSource())&&v.sources()==1&&!v.onGround()&&v.position().y>groundY+.5
+                        &&v.accepted()!=null&&!v.accepted().jumping()&&!v.accepted().descending()&&v.accepted().strafe()==0&&v.accepted().forward()==0,"Same real neutral unmounted airborne body/source every hover tick");
+                low=Math.min(low,v.position().y);high=Math.max(high,v.position().y);
+            }
+            require(high-low<=.5&&Math.abs(b.position().y-hoverFirst.position().y)<=.25&&b.mana()<hoverFirst.mana(),"Sustained physical hover must stay bounded and actually spend native upkeep");
+            hoverLast=b;descentFirst=b;evidence.put("hover_last",b);evidence.put("hover_native_ticks",trace.size());evidence.put("hover_vertical_range",high-low);return true;});
+        action("press actual native crouch to descend",()->input.down("Shift_L"));
+        server("actual original crouch descends without changing gravity",p->{var b=sample(p);if(b.position().y>groundY+.6)return false;
+            require(descentFirst.position().y-b.position().y>.5&&flightSource.equals(b.paidSource())&&b.crouching()&&b.accepted()!=null&&b.accepted().descending(),"Actual native crouch and same source must cause real descent");physics(b);descentLast=b;evidence.put("descent",b);return true;});
+        action("release actual native crouch",()->input.up("Shift_L"));tap("dismiss");
+        server("original utility source retired and native gravity naturally lands",p->{var b=sample(p);if(b.sources()!=0||b.paidSource()!=null||!b.onGround())return false;
+            require(Math.abs(b.position().y-groundY)<.001&&b.health()==initial.health()&&roots.size()==1&&!RangedCombatRuntime.supportsPaidPersonalFlight(p),"Real normal-gravity unharmed landing with no remaining source/support required");physics(b);
+            require(initial.level()==b.level()&&initial.job()==b.job()&&initial.points()==b.points()&&initial.revision()==b.revision()&&rawCustody(initial,b),"Utility cannot change original skills/progression/settings");
+            watching=false;landed=b;evidence.put("landed",b);arm(p);return true;});
+        tap("reactivate_for_logout");
+        server("second original root is active before real logout",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
+            require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource),"New separately paid original source required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);return true;});
+        action("normal native disconnect and save with utility active",()->{input.close();subscription.close();observeSerialization=false;mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("actual utility native save closed and title restored",()->mc.getSingleplayerServer()==null&&mc.level==null&&mc.screen instanceof TitleScreen);
+        action("reopen same original utility saved owner",()->{confirmations.clear();open();});
+        waitFor("original utility new body nonce actually ready",()->mc.player!=null&&mc.level!=null&&mc.player.getUUID().equals(owner)&&controls()!=null&&mc.screen==null);
+        server("new actual native body has no inherited source or paid force",p->{var b=sample(p);if(b.playerTick()<80)return false;
+            require(b.body()!=initial.body()&&b.sources()==0&&b.paidSource()==null&&!RangedCombatRuntime.supportsPaidPersonalFlight(p)
+                    &&b.owner().equals(owner)&&b.level()==initial.level()&&b.job()==initial.job()&&b.points()==initial.points()&&b.revision()==initial.revision()
+                    &&b.utility().equals(initial.utility())&&b.learned().equals(beforeSave.learned()),"Actual reopened native owner cannot inherit old source or change raw skills/progression/settings");physics(b);reopened=b;evidence.put("reopened",b);return true;});
+        action("verify new original controls epoch and finish",()->{require(!controls().session().equals(firstNonce),"Native reconnect must rotate original controls nonce");evidence.put("reopened_nonce",controls().session());opening=false;input.close();report("passed",null);finished=true;mc.stop();});
+    }
+    private void nativeTick(ServerTickEvent.Post event){
+        if(finished||!watching)return;var p=event.getServer().getPlayerList().getPlayer(owner);if(p==null)return;
+        try{require(nativeBodies.size()<512,"Bounded actual native utility observations required");nativeBodies.add(sample(p));
+            for(var paid:p.serverLevel().getEntitiesOfClass(RangedFlightController.class,p.getBoundingBox().inflate(8),e->!e.isRemoved()))
+                for(var debit:paid.continuingDebits())if(debitEvents.add(debit.event())){
+                    require(upkeep.size()<64&&debit.paidMana()>0&&debit.beforeMana()-debit.afterMana()==debit.paidMana(),"Bounded opaque actual positive native upkeep receipts required");
+                    upkeep.add(new Upkeep(debit.event(),owner,paid.getUUID(),debit.nativeTick(),debit.paidMana(),debit.beforeMana(),debit.afterMana()));
+                }
+        }catch(Throwable failure){mc.execute(()->fail(failure));}
+    }
+    private void render(RenderFrameEvent.Post event){
+        if(finished)return;frames++;
+        if(watching&&mc.player!=null&&mc.level!=null&&clientBodies.size()<512){var p=mc.player;var row=new LinkedHashMap<String,Object>();
+            row.put("frame",frames);row.put("client_tick",ticks);row.put("position",p.position());row.put("velocity",p.getDeltaMovement());row.put("on_ground",p.onGround());
+            row.put("observed_native_tick",mc.getSingleplayerServer().getTickCount());
+            row.put("no_gravity",p.isNoGravity());row.put("no_physics",p.noPhysics);row.put("flying",p.getAbilities().flying);row.put("passenger",p.isPassenger());row.put("gravity",p.getGravity());
+            row.put("forward",p.input.forwardImpulse);row.put("strafe",p.input.leftImpulse);row.put("jumping",p.input.jumping);row.put("descending",p.input.shiftKeyDown);row.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());clientBodies.add(row);
+        }
+    }
+    private void tick(ClientTickEvent.Post event){
+        if(finished||inTick)return;inTick=true;ticks++;
+        try{require(System.nanoTime()-started<300_000_000_000L,"Original five-minute client fixture guard required");if(nativeMenu())return;
+            if(current==null){current=steps.poll();if(current==null)return;stepStarted=System.nanoTime();report("running",null);}
+            require(System.nanoTime()-stepStarted<90_000_000_000L,"Original ninety-second client step guard: "+current.name());
+            if(current.run().getAsBoolean()){checks.add(current.name());current=null;}
+        }catch(Throwable failure){fail(failure);}finally{inTick=false;}
+    }
+    private void report(String status,Throwable failure){
+        try{var r=new LinkedHashMap<String,Object>(evidence);r.put("status",status);r.put("checks",List.copyOf(checks));r.put("current_step",current==null?"":current.name());
+            r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
+            r.put("native_serializations",List.copyOf(serializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null)r.put("failure",failure.toString());
+            Files.writeString(output.resolve("result.json"),JSON.toJson(r)+"\n");
+        }catch(Exception failureToReport){throw new IllegalStateException(failureToReport);}
+    }
+    private void fail(Throwable failure){if(finished)return;try{report("failed",failure);}finally{finished=true;if(subscription!=null)subscription.close();if(input!=null)input.close();mc.stop();}}
+}

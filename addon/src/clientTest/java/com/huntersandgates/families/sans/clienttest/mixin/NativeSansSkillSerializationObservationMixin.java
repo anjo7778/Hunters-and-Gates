@@ -12,12 +12,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class NativeSansSkillSerializationObservationMixin {
     @Inject(method="syncJobSkills(Lnet/minecraft/world/entity/Entity;)V",at=@At("HEAD"),remap=false,require=1)
     private static void huntersgatesTest$before(Entity entity,CallbackInfo callback){
-        if(Boolean.getBoolean("huntersgates.sansRangedClient")&&entity instanceof ServerPlayer player)
+        if(Boolean.getBoolean("huntersgates.sansRangedClient")&&entity instanceof ServerPlayer player){
             com.huntersandgates.test.client.SansRangedClientProof.observeOriginalSkillSerializer(player,true);
+            com.huntersandgates.test.client.SansLevitationClientProof.observeOriginalSkillSerializer(player,true);
+        }
     }
     @Inject(method="syncJobSkills(Lnet/minecraft/world/entity/Entity;)V",at=@At("RETURN"),remap=false,require=1)
     private static void huntersgatesTest$after(Entity entity,CallbackInfo callback){
-        if(Boolean.getBoolean("huntersgates.sansRangedClient")&&entity instanceof ServerPlayer player)
+        if(Boolean.getBoolean("huntersgates.sansRangedClient")&&entity instanceof ServerPlayer player){
             com.huntersandgates.test.client.SansRangedClientProof.observeOriginalSkillSerializer(player,false);
+            com.huntersandgates.test.client.SansLevitationClientProof.observeOriginalSkillSerializer(player,false);
+        }
     }
 }

@@ -101,6 +101,28 @@ public final class NativeSansRangedJourneyServer {
         if(active==null||active.finished||active.server!=e.getServer()||active.jobJourney==null)return;
         try{active.jobJourney.tick();}catch(Throwable t){fail(e.getServer(),t);}
     }
+    /** Original incoming attempts before the native damage-type conversion.
+     * The normal observer below still runs unchanged. This separate bounded
+     * trace never cancels, mutates or supplies an input to the Job driver. */
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST,receiveCanceled=true)
+    public static void originalJobIncoming(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
+        var s=active;if(s==null||s.finished||s.jobJourney==null||event.getEntity()!=s.player.p||!s.server.isSameThread())return;
+        var damage=event.getSource();var direct=damage.getDirectEntity();
+        if(!(direct instanceof net.minecraft.world.entity.projectile.Projectile projectile))return;
+        if(s.originalProjectileIncoming.size()>=64){s.report.put("original_job_projectile_incoming_omitted",++s.omittedProjectileIncoming);s.originalProjectileIncoming.remove(32);}
+        var p=s.player.p;var row=new LinkedHashMap<String,Object>();
+        row.put("native_tick",s.server.getTickCount());row.put("player_tick",p.tickCount);row.put("owner",p.getUUID());row.put("body",System.identityHashCode(p));
+        row.put("original_damage_type",damage.getMsgId());row.put("original_attempt_amount",event.getAmount());row.put("canceled_at_observation",event.isCanceled());
+        row.put("owner_position",p.position());row.put("owner_eye_position",p.getEyePosition());row.put("owner_bounds",p.getBoundingBox());row.put("owner_look",p.getLookAngle());row.put("owner_velocity",p.getDeltaMovement());
+        row.put("projectile",projectile.getUUID());row.put("projectile_type",projectile.getType().toString());row.put("projectile_position",projectile.position());row.put("projectile_bounds",projectile.getBoundingBox());row.put("projectile_velocity",projectile.getDeltaMovement());
+        row.put("projectile_silent",projectile.isSilent());row.put("projectile_invisible",projectile.isInvisible());row.put("projectile_no_gravity",projectile.isNoGravity());row.put("projectile_no_physics",projectile.noPhysics);row.put("projectile_in_water",projectile.isInWaterOrBubble());
+        var source=projectile.getOwner();row.put("projectile_owner",source==null?"none":source.getUUID().toString());
+        if(source!=null){row.put("source_silent",source.isSilent());row.put("source_invisible",source.isInvisible());row.put("source_position",source.position());}
+        try{runtimeObservation(p).ifPresent(observation->row.put("actual_existing_ranged_runtime_at_incoming",observation));}
+        catch(ReflectiveOperationException unavailable){row.put("existing_runtime_diagnostic_unavailable",unavailable.toString());}
+        row.put("stack",StackWalker.getInstance().walk(frames->frames.limit(24).map(frame->frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber()).toList()));
+        s.originalProjectileIncoming.add(row);
+    }
     /** Read-only bounded actual native damage-call trace in this explicitly
      * marked disposable scenario. Never cancels/modifies any native event. */
     @SubscribeEvent public static void nativeDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
@@ -1565,6 +1587,7 @@ public final class NativeSansRangedJourneyServer {
         }
 
         final List<Map<String,Object>> damageTraces=new ArrayList<>();int omittedDamageTraces;
+        final List<Map<String,Object>> originalProjectileIncoming=new ArrayList<>();int omittedProjectileIncoming;
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
         RangedGasterController gasterSource;
@@ -1625,6 +1648,7 @@ public final class NativeSansRangedJourneyServer {
             check(!lifecycleRequested||advanced,"Separate lifecycle fixture requires its original controlled Advanced native seed");
             report.put("qualification_scenario",levitationRequested?"levitation":meleeRequested?"melee":jobRequested?"native-job":learningRequested?"learning":gravityRequested?"gravity":lifecycleRequested?"lifecycle":"combat");
             report.put("original_native_target_damage_traces",damageTraces);
+            report.put("original_job_projectile_incoming_before_conversion",originalProjectileIncoming);
             report.put("schema",1);report.put("run",run);report.put("source",source);report.put("stage",stage);report.put("owner",owner.toString());
             report.put("pid",ProcessHandle.current().pid());report.put("process_started",ProcessHandle.current().info().startInstant().orElseThrow().toString());
             report.put("world",world.toString());report.put("boot_time",server.overworld().getGameTime());report.put("os",System.getProperty("os.name"));

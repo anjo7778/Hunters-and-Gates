@@ -22,7 +22,85 @@ identity. Follow-up fixture corrections are separately checkpointed and require
 their own strict native results; a later commit does not inherit a passed result
 merely because it contains the earlier source.
 
-## Current development checkpoint — native cohort and controller corrections
+## Current checkpoint — verified baseline and Last Judgment; full journeys remain open
+
+The latest combined implementation is locally compiled **`3faee90160a1dbef3042712c0805aa00c6ebb616`**,
+tree **`51e5122190fb055b48f95e3dd3dfd0cc463b6732`**. Its production, native-test and
+client-test compilation tasks passed in **21.625 seconds**, with all **321 GameTest
+holders** linked and source unchanged. This compile did not rerun JVM unit tests.
+The results below belong to the exact earlier published source **`7571a0a`**;
+they are not inherited native acceptance for the new implementation. The
+[current source-bound progress record](verification/alpha2-native-progress-20261212.json)
+retains the original source identities, audit digests and remaining limits.
+
+### Authenticated original results on `7571a0a`
+
+| Work | Verified outcome | Qualification boundary |
+| --- | --- | --- |
+| Alpha 1 native inventory | **78/78 passed**, zero failures, errors or skips. All 65 terrain columns prepared in 252.963 seconds within the original 360-second bound. | Actual normal-server component inventory; no natural campaign or human acceptance claim. |
+| Alpha 1 rendered baseline and navigation | **Both validators passed.** Baseline: 12 frames and 16 attestations; navigation: 11 frames and 23 attestations. Four native purchases, two Waystone interactions and saved-world reopening are retained. | Automated development client; human visual acceptance remains pending. All six Alpha 1 workflow jobs succeeded. |
+| Legacy classes and explicit optional-Society absence | **170/170** and **10/10** passed respectively, with the real absent runtime checked before and after the latter inventory. | Separate original inventories; absence is not proof of NPC behavior with Society installed. |
+| Last Judgment | **32/32 passed**, native exit 0. Both Complete paths retain actual territorial movement and paid follow-up damage; the long continuation retains original Beyond and Divine defeats and returns. | Historical starting Job/class/stat fixtures. The naturally earned first Job and complete campaign remain unqualified. |
+| JVM and broad native regression with Society | **1,874 JVM tests** and **1,294 native cases** passed. | These remain the exact `7571a0a` inventories, not a total formed by combining different sources. |
+| Broader regression without Society | **800/801 passed.** The NPC-only class fixture referenced the missing Society class before its assertions. | The separately authenticated 10-case optional-dependency proof passed. The new presence guard needs native replay. |
+| All seven shared Monarch journeys | Every original positive retained Discovery and Attunement returns, then failed PARTIAL construction. Plague also retained a separate negative that died before its intended unpaid-fatal input. | No complete shared Authority/God journey passed on this source. |
+| Original first Job | Failed by actual player death. Ten ranged-supplement refusals reached a genuine retained/live Java-body reference mismatch; six stopped earlier at native ownership. | Reference comparison and compiled capture logic are correct. The replacement/removal lifecycle was not recorded, so no behavioral fix is claimed. |
+| Full rendered regression | Passed the corrected native level-100 training assertions, then failed the Sans NPC eligibility guard. | The original player-exclusive default remained active. NPC combat and reconnect were not completed. |
+
+The city-only and city-plus-transport inventories separately failed the same
+tournament damage assertion: **1,334/1,335** and **1,411/1,412** passed. Those
+failures remain in the deferred city lane; this batch makes no city changes.
+
+### Follow-up changes awaiting their original native results
+
+- **Shared journey scheduling:** the test-only shared runner now calls the real
+  `MinecraftServer.waitUntilNextTick` for its entire process. Other profiles keep
+  their default behavior. Original chamber, campaign and process numerical bounds
+  remain 1,200 ticks, 89,000 ticks/35 minutes and 2,400 seconds. At nominal 20 TPS,
+  the unchanged wall bound becomes effective before the large tick ceiling.
+  Calling the base method also restores its existing native shutdown drain hook;
+  a changed save outcome cannot be attributed solely to pacing.
+- **Frost cooldown movement:** a separate original local replay of the scheduling
+  candidate `45b16ac` returned Discovery, Attunement and PARTIAL, prepared Complete,
+  then died at age 4,436 after **4/4 mechanics and 0/5 defeats**. Its last records
+  show an inactive manifestation, no new melee input and roughly one-block contact
+  with original enemies while health declined. Frost now uses the existing
+  supported, collision-checked retreat during that post-objective cooldown gap.
+  Active-form melee and the existing paid Domain/guardian routes are unchanged.
+  A retreat may still be obstructed; this correction is not a journey pass.
+- **First Job lifecycle observation:** the existing bounded mismatch row now
+  records the retained and current body's IDs, ticks, removal state, worlds and
+  native lookup identity. The original capture, reference guard, ownership checks,
+  resources and input decisions remain unchanged.
+- **Rendered NPC policy:** the two explicit Sans NPC scenes temporarily opt in
+  through the public world-policy owner immediately before their original
+  qualification calls. Existing preparation and training assertions are unchanged.
+  They retain the policy through the paid native cast and restore the captured
+  original after their own profile/claim cleanup. Foreign policy changes are
+  refused before writing. Existing failure cleanup and orderly pre-save stopping
+  provide restoration paths; this is not a universal crash guarantee. Production
+  player-exclusive defaults and the qualification guard are unchanged.
+- **Optional-Society fixture:** the NPC-only test now applies the same presence
+  guard as its neighbor before resolving optional classes. Its entire Society-
+  present body and all six-role assertions are unchanged. Its absent-mod branch
+  is inapplicable NPC coverage, not a replacement for the explicit absence proof.
+
+The first local `45b16ac` startup was stopped by the unchanged 4 GiB disk reserve
+before any case began. Its fresh retry is separate evidence. At this checkpoint,
+the retry's failed XML and three saved returns are retained, while final process
+and save closure remain pending; no completed-save claim is made. The older
+`9c32a5a` Iron run finalized with a native player death and an interrupted save
+at its original host deadline, not a successful shutdown.
+
+### Acceptance still open
+
+All seven complete shared Authority/God journeys, the naturally earned first Job,
+the corrected full rendered regression and their combined original-source CI
+still need passing results. Ordinary Survival playthrough and human visual
+acceptance remain open. This remains a draft integration: no release merge,
+publication, activation, installed-pack replacement or existing-world conversion.
+
+## Previous development checkpoint — native cohort and controller corrections
 
 This is still a development integration. The latest combined implementation is
 locally compiled source `bcf113db321ff1c8d315a95d402e5e96d29fcd9c`, tree

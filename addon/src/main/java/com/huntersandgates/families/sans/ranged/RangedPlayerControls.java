@@ -97,7 +97,9 @@ public final class RangedPlayerControls {
                     if(ability==null||!HunterSkills.hasLearned(p,ability.name())||!PowerEvolution.canUse(p,ability)){
                         feedback(p,"Passive Eye warnings are available. Learn and qualify for native Karmic Retribution to awaken the paid Eye.");return;
                     }
-                    if(RangedEyeIntent.invoke(p,()->HunterAbilityRegistry.cast(p,ability.name())))feedback(p,"Awakened Eye active; native mana pays for unobscured surrounding warnings.");
+                    if(RangedEyeIntent.invoke(p,()->HunterAbilityRegistry.cast(p,ability.name()))&&RangedCombatRuntime.supportsPaidAwakenedEye(p))
+                        feedback(p,"Awakened Eye active; surrounding warnings consume mana.");
+                    else feedback(p,"Awakened Eye could not activate.");
                     return;
                 }
                 if(choices.utility()!=RangedPreferences.Utility.LEVITATION){feedback(p,"This Judgment utility is not available yet.");return;}

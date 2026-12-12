@@ -760,7 +760,14 @@ public final class NativeSansRangedJourneyServer {
                 s.report.put("native_job_last_close_combat_mining_priority",actual);
             }
             move(p,target,false,visibleBoss==null);
-            if(breaking!=null)return;defend(p,target,visibleBoss==null);
+            if(breaking!=null){
+                // Ordinary scripted player choice: keep the real mining
+                // interaction while requesting legal paid defensive gravity.
+                // Do not request another manual walking/Shortcut escape here;
+                // automatic native paid defense and all damage keep running.
+                defend(p,target,visibleBoss==null,false);return;
+            }
+            defend(p,target,visibleBoss==null);
             // A real defensive Shortcut changes the camera deliberately.
             // Restore ordinary aiming before requesting offensive controls.
             // Keep the actual body selected by the native focus key while it
@@ -821,6 +828,9 @@ public final class NativeSansRangedJourneyServer {
                     "work_before",workBefore,"work_after",runtime.observation().currentWorkUnits()));
         }
         void defend(ServerPlayer p,net.minecraft.world.entity.Mob target,boolean exploreDuringCombat){
+            defend(p,target,exploreDuringCombat,true);
+        }
+        void defend(ServerPlayer p,net.minecraft.world.entity.Mob target,boolean exploreDuringCombat,boolean manualShortcut){
             if(ticks%10!=0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY||!p.hasLineOfSight(target))return;
             var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
             if(preferences.gravity().action()!=RangedPreferences.GravityAction.REPULSION){
@@ -846,7 +856,7 @@ public final class NativeSansRangedJourneyServer {
                         "actual_close_distance",p.distanceTo(target),"original_offensive_focus",originalFocus.map(UUID::toString).orElse("none"),
                         "actual_focus_at_request",runtime.focus().map(UUID::toString).orElse("none"),"actual_native_mana_before",before,"actual_native_mana_after",HunterMana.current(p)));
             }
-            if(settlingPaidEvasion(p)!=null)return;
+            if(!manualShortcut||settlingPaidEvasion(p)!=null)return;
             if(p.distanceToSqr(target)<9&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
                 var away=p.position().subtract(target.position()).multiply(1,0,1);if(away.lengthSqr()<1e-5)return;
                 // Choose a currently visible, loaded landing direction before
@@ -1114,7 +1124,13 @@ public final class NativeSansRangedJourneyServer {
             var body=closeMiningThreat;
             return body!=null&&body.isAlive()&&!body.isRemoved()&&body.level()==p.level()&&p.serverLevel().getEntity(body.getUUID())==body
                     &&body.getTarget()==p&&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,body)
-                    &&p.distanceToSqr(body)<=16&&p.hasLineOfSight(body);
+                    // Deliberately finish the ordinary gate under nearby
+                    // pressure rather than aborting every time a visible
+                    // attacker approaches within4m. This2m threshold is ONLY
+                    // this scripted player's risk choice, not a claim about
+                    // native attack reach, immunity or safety. Actual native
+                    // ranged/special attacks and paid evasion are unchanged.
+                    &&p.distanceToSqr(body)<=4&&p.hasLineOfSight(body);
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
             move(p,target,approach,false);
@@ -1827,6 +1843,8 @@ public final class NativeSansRangedJourneyServer {
                     var passive=observe();check(passive.current(owner)&&passive.trajectories().stream().noneMatch(t->t.originalSource().equals(arrow.getUUID())),"A distant rear native arrow is outside the unchanged passive warning angle");
                     var position=owner.position();var velocity=owner.getDeltaMovement();double bank=HunterMana.current(owner);var request=tap();input(request);
                     var bodies=owner.serverLevel().getEntitiesOfClass(RangedEyeController.class,owner.getBoundingBox().inflate(2),e->e.ownedBy(owner)&&e.fundedActive()&&e.leaseValid());
+                    s.report.put("eye_actual_original_admission",Map.of("native_tick",s.server.getTickCount(),"native_root_receipts",roots.size(),"actual_owned_bodies",bodies.size(),
+                            "actual_family_sources",FamilyConstructs.count(owner),"native_bank_before",bank,"native_bank_after",HunterMana.current(owner),"actual_position",owner.position(),"actual_velocity",owner.getDeltaMovement()));
                     check(bodies.size()==1&&FamilyConstructs.count(owner)==1&&roots.size()==1&&bank-HunterMana.current(owner)==roots.getFirst().paidAmount()
                             &&RangedCombatRuntime.supportsPaidAwakenedEye(owner)&&RangedCombatRuntime.current(owner).orElseThrow().hud().orElseThrow().eye()
                             &&position.equals(owner.position())&&velocity.equals(owner.getDeltaMovement()),"Explicit original native utility input pays exactly once for one nonmoving original Eye source and actual owner HUD state");source=bodies.getFirst();

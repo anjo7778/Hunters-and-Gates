@@ -400,14 +400,14 @@ public final class NativeCastCommits {
     /** Stage only during the same real native execution; no work runs until its original useful action is paid and committed. */
     public static boolean afterCommit(LivingEntity actor,PowerEngine.StepLease lease,Consumer<Receipt> action){
         var frame=current();
-        // Only an exact prepared personal Shortcut/evasion/levitation plan
-        // may register during its original pending movement lease. This is
+        // Only an exact prepared personal Shortcut/evasion/levitation/Eye plan
+        // may register during its original pending private source lease. This is
         // callback registration, never funding or early effect delivery.
         // Delivery still requires that SAME original lease to become genuinely
         // funded/valid after the real native MP and cooldown commit.
-        boolean pendingShortcut=frame!=null&&frame.ranged!=null&&(frame.ranged.movementAction()||frame.ranged.flightAction())&&frame.funding!=null&&frame.funding.pending()
+        boolean pendingPersonal=frame!=null&&frame.ranged!=null&&(frame.ranged.movementAction()||frame.ranged.flightAction()||frame.ranged.eyeAction())&&frame.funding!=null&&frame.funding.pending()
                 &&lease!=null&&lease.planningValid(actor)&&frame.eventId.equals(lease.nativeCastIdentity());
-        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)&&!pendingShortcut
+        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)&&!pendingPersonal
                 ||!frame.ability.id().equals(PowerEngine.currentAbility(actor))
                 ||!frame.ability.id().equals(lease.abilityId())||frame.definition.steps().stream().noneMatch(s->s==lease.step())
                 ||frame.deferred.size()>=MAX_DEFERRED||frame.payment==PaymentKind.PLAYER_MANA&&!frame.executing)return false;

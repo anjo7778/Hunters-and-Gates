@@ -236,6 +236,12 @@ public final class SansLevitationClientProof {
         row.put("boundary",boundary);row.put("owner",p.getUUID());row.put("body",System.identityHashCode(p));row.put("native_tick",p.server.getTickCount());row.put("player_tick",p.tickCount);
         row.put("world",p.level().dimension().location().toString());row.put("actual_current_player_list_body",p.server.getPlayerList().getPlayer(proof.owner)==p);
         row.put("observation",proof.observationSequence=Math.incrementExact(proof.observationSequence));row.put("actual_tag_bytes",size);row.put("original_native_tag_snbt",snbt);
+        var nativeFields=tag.getCompound("neoforge:attachments").getCompound("sololeveling:player_variables");
+        if(tag.hasUUID("UUID")&&nativeFields.contains("Plist",net.minecraft.nbt.Tag.TAG_STRING)
+                &&List.of("Level","JOB","SkillPoints","MP").stream().allMatch(key->nativeFields.contains(key,net.minecraft.nbt.Tag.TAG_DOUBLE)&&Double.isFinite(nativeFields.getDouble(key)))){
+            var fields=new LinkedHashMap<String,Object>();fields.put("owner",tag.getUUID("UUID").toString());fields.put("learned",nativeFields.getString("Plist"));
+            for(var key:List.of("Level","JOB","SkillPoints","MP"))fields.put(key,nativeFields.getDouble(key));row.put("original_tag_fields",Collections.unmodifiableMap(fields));
+        }
         var state=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElse(null);
         row.put("original_native_state_available",state!=null);
         if(state!=null){row.put("actual_raw_learned",state.Plist);row.put("actual_level",state.Level);row.put("actual_job",state.JOB);row.put("actual_points",state.SkillPoints);}
@@ -393,9 +399,17 @@ public final class SansLevitationClientProof {
             // short-circuit position, while retaining its actual result.
             boolean sourceClean=b.body()!=initial.body()&&b.sources()==0&&b.paidSource()==null;
             if(sourceClean){boolean support=RangedCombatRuntime.supportsPaidPersonalFlight(p);evidence.put("reopened_original_paid_support",support);sourceClean=!support;}
-            require(sourceClean
+            boolean unchanged=sourceClean
                     &&b.owner().equals(owner)&&b.level()==initial.level()&&b.job()==initial.job()&&b.points()==initial.points()&&Objects.equals(b.revision(),initial.revision())
-                    &&b.utility().equals(initial.utility())&&b.learned().equals(beforeSave.learned()),"Actual reopened native owner cannot inherit old source or change raw skills/progression/settings");physics(b);reopened=b;evidence.put("reopened",b);return true;});
+                    &&b.utility().equals(initial.utility());
+            if(unchanged){
+                var gson=new Gson();var old=gson.toJsonTree(beforeSave).getAsJsonObject();var current=gson.toJsonTree(b).getAsJsonObject();
+                var saved=gson.toJsonTree(originalSaveLoad).getAsJsonArray();var oldFormats=gson.toJsonTree(serializations).getAsJsonArray();var newFormats=gson.toJsonTree(reopenedSerializations).getAsJsonArray();
+                var witness=OriginalReopenSkillCustody.explain(old,current,saved,oldFormats,newFormats);evidence.put("reopened_original_raw_custody",witness);
+                if(witness.get("mode").getAsString().equals("original_saved_load_tag_and_owned_formatter"))
+                    evidence.put("reopened_original_raw_negative_controls",OriginalReopenSkillCustodyControls.verify(old,current,saved,oldFormats,newFormats));
+            }
+            require(unchanged,"Actual reopened native owner cannot inherit old source or change raw skills/progression/settings");physics(b);reopened=b;evidence.put("reopened",b);return true;});
         action("verify new original controls epoch and finish",()->{require(!controls().session().equals(firstNonce),"Native reconnect must rotate original controls nonce");evidence.put("reopened_nonce",controls().session());opening=false;input.close();report("passed",null);finished=true;mc.stop();});
     }
     private void nativeTick(ServerTickEvent.Post event){

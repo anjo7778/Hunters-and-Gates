@@ -4,6 +4,7 @@ import argparse,hashlib,json,math,os,signal,subprocess,sys,time,uuid
 import prepare_sans_rendered_client as prepare
 import run_sans_native_journey as native
 import verify_sans_class_skill_format as class_format
+import verify_sans_reopen_skill_custody as reopen_custody
 
 ROOT=Path(__file__).resolve().parents[1]
 def require(value,reason):native.require(value,reason)
@@ -100,7 +101,8 @@ def verify_proof(result,marker):
     logout=result['logout_active'];uuid.UUID(logout['paidSource']);require(logout['paidSource']!=paid and logout['sources']==1,'Real logout must start with its own separately paid new source')
     reopened=result['reopened'];body(reopened,owner,reopened['body'],initial)
     require(reopened['body']!=identity and reopened['playerTick']>=80 and reopened['sources']==0 and reopened.get('paidSource') is None
-            and reopened['learned']==logout['learned'] and result['first_nonce']!=result['reopened_nonce'],'Actual new native body/epoch cannot inherit source or change exact raw custody')
+            and result['first_nonce']!=result['reopened_nonce'],'Actual new native body/epoch cannot inherit source or change exact raw custody')
+    require(reopen_custody.verify(result,logout,reopened),'Original exact raw custody or complete native saved/load/formatter bridge required')
     uuid.UUID(result['first_nonce']);uuid.UUID(result['reopened_nonce']);verify_raw(result,initial,landed);verify_raw(result,initial,logout)
     return dict(status='passed',scope='Controlled original real-client Sans utility physical component only; original Job/trials/earned progression/visual/integration/remaining cleanup checks still mandatory.',hover_native_ticks=len(trace),actual_client_hover_frames=len(hover),actual_native_roots=2,actual_native_upkeep=len(upkeep))
 

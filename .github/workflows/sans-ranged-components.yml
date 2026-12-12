@@ -59,6 +59,7 @@ jobs:
               python -m unittest discover -s tests -p test_sans_personal_levitation.py -v > addon/build/sans-ranged-evidence/personal-levitation-evidence-controls.log 2>&1
               python -m unittest discover -s tests -p test_sans_levitation_client.py -v > addon/build/sans-ranged-evidence/personal-levitation-client-controls.log 2>&1
               python -m unittest discover -s tests -p test_sans_awakened_eye.py -v > addon/build/sans-ranged-evidence/awakened-eye-evidence-controls.log 2>&1
+              python -m unittest discover -s tests -p test_sans_reopen_skill_custody.py -v > addon/build/sans-ranged-evidence/original-reopen-custody-controls.log 2>&1
               python -m unittest discover -s tests -p 'test_asset*.py' -v > addon/build/sans-ranged-evidence/asset-provenance-regressions.log 2>&1
             fi
           fi

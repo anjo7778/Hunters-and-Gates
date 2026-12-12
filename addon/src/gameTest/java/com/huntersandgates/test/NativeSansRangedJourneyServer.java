@@ -665,7 +665,7 @@ public final class NativeSansRangedJourneyServer {
             // The original free basic remains available after that one input;
             // refusals spend nothing and leave the same window available.
             classProjectile(p,target,mobs,nearest);
-            nativeBasic(p,target,mobs);
+            if(!paceBasic(p,target,mobs))nativeBasic(p,target,mobs);
             if(p.distanceToSqr(nearest)<25&&PowerCombat.hasLoadedLineOfSight(p,nearest))classDomain(p,nearest);
         }
         void equipNativeBasic(ServerPlayer p){
@@ -698,6 +698,28 @@ public final class NativeSansRangedJourneyServer {
             setup.put("already_equipped",alreadyEquipped);setup.put("learned_before",learned);setup.put("learned_after",List.copyOf(HunterSkills.learned(p)));
             setup.put("slots_before",originalSlots);setup.put("slots_after",actualSlots);setup.put("mana_before",before);setup.put("mana_after",HunterMana.current(p));
             setup.put("input_owner","native_equip_buttons_and_use_skill_message");s.report.put("native_job_basic_slot_setup",setup);
+        }
+        // 6abbc442 used 234 basics. 232 restarted mana_refresh before it
+        // expired. While a paid area spell covers the opening, occasionally
+        // leave space for the ordinary native tick. Do not pause movement,
+        // emergency control, actual mana/cooldown clocks or finishing shots.
+        int heldBasicTicks;
+        boolean paceBasic(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
+            if(domainInputs.isEmpty()||basicInputs.isEmpty()||ticks-lastClassShot<CLASS_SHOT_SPACING
+                    ||target.invulnerableTime>10||target.getHealth()<=5||CooldownManager.isOnCooldown(p,NATIVE_BASIC))return false;
+            var world=p.level().dimension();long now=p.level().getGameTime();
+            long left=domainDeadlines.getOrDefault(world,0L)-now;
+            if(left<=30||left>120)return false;
+            var last=domainInputs.getLast();
+            if(!world.location().toString().equals(last.get("world")))return false;
+            int quote=(int)last.get("native_quote");double mana=HunterMana.current(p);
+            if(mana>=6L*quote)return false;
+            for(var body:mobs)if(body.isAlive()&&body.getTarget()==p&&body.distanceToSqr(p)<16
+                    &&!PowerOperations.controlled(body,"root")&&!body.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN))return false;
+            s.report.put("native_job_last_basic_rest",Map.of("native_tick",s.server.getTickCount(),"world_tick",now,
+                    "paid_domain_tick",last.get("native_tick"),"duration_remaining",left,"mana",mana,"quote",quote,
+                    "native_refresh_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh"),"eligible_ticks_held",++heldBasicTicks));
+            return true;
         }
         void nativeBasic(ServerPlayer p,net.minecraft.world.entity.Mob target,List<net.minecraft.world.entity.Mob> mobs){
             if(ticks-lastClassShot<CLASS_SHOT_SPACING||target.invulnerableTime>10||CooldownManager.isOnCooldown(p,NATIVE_BASIC))return;

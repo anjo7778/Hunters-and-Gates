@@ -21,6 +21,7 @@
 "NativeEncounterRollbackMixin",
 "NativePendingDungeonMobRemovalMixin",
 "NativePaidBroodPurityMixin",
+"NativeSenseDodgeSafetyMixin",
 "NativeEntitySectionsAccessor",
 "NativeEntitySectionStorageAccessor",
 "SanctuaryBlockMixin",

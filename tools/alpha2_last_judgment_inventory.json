@@ -64,6 +64,8 @@
   },
   "required_case_count": 32,
   "supporting_sources": [
+    "addon/src/main/java/com/huntersandgates/mixin/NativeSenseDodgeSafetyMixin.java",
+    "addon/src/main/resources/huntersgates.mixins.json",
     "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAuthorityProbe.java",

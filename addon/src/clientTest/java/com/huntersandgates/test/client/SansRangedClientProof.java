@@ -74,15 +74,17 @@ public final class SansRangedClientProof {
     private Sample before,after,afterCombat;
     private Sample beforeAerial,afterAerial,actualBeforeSave;
     private static volatile SansRangedClientProof serializerObserver;
-    private volatile boolean observeNativeIdle,observeBetweenActions,observeSettings;
+    private volatile boolean observeNativeIdle,observeBetweenActions,observeSettings,observeAerialCustody;
     private boolean nativeSerializerSettings;
     private final Queue<NativeSerialization> nativeSettingsSamples=new ConcurrentLinkedQueue<>();
     private ServerPlayer nativeSerializerBody;
     private boolean nativeSerializerBetweenActions;
+    private boolean nativeSerializerAerial;
+    private final Queue<NativeSerialization> nativeAerialSamples=new ConcurrentLinkedQueue<>();
     private final Queue<NativeSerialization> nativeBetweenActionSamples=new ConcurrentLinkedQueue<>();
     private Sample nativeSerializerBefore;
     private long observationSequence;
-    private record ClassCall(String method,ServerPlayer body,Sample before){}
+    private record ClassCall(String method,ServerPlayer body,Sample before,boolean aerial){}
     private final Deque<ClassCall> classCalls=new ArrayDeque<>();
     private final Queue<NativeSerialization> classSerializations=new ConcurrentLinkedQueue<>();
     private final Queue<NativeSerialization> nativeIdleSaveSamples=new ConcurrentLinkedQueue<>();
@@ -112,7 +114,7 @@ public final class SansRangedClientProof {
 
     public static void observeOriginalSkillSerializer(ServerPlayer player,boolean before){
         var proof=serializerObserver;
-        if(proof==null||(!proof.observeNativeIdle&&!proof.observeBetweenActions&&!proof.observeSettings)||!player.server.isSameThread()
+        if(proof==null||(!proof.observeNativeIdle&&!proof.observeBetweenActions&&!proof.observeSettings&&!proof.observeAerialCustody)||!player.server.isSameThread()
                 ||!player.getUUID().equals(proof.owner)||player.server.getPlayerList().getPlayer(proof.owner)!=player)return;
         // Only the original injected invocation may publish observations. This
         // never calls, reschedules or edits the native skill serializer.
@@ -121,26 +123,34 @@ public final class SansRangedClientProof {
         if(before){
             require(proof.nativeSerializerBefore==null,"No nested/replayed native serialization observation");
             proof.nativeSerializerBody=player;proof.nativeSerializerBetweenActions=proof.observeBetweenActions;proof.nativeSerializerSettings=proof.observeSettings;
+            proof.nativeSerializerAerial=proof.observeAerialCustody;
             proof.nativeSerializerBefore=proof.sample(player);return;
         }
         var prior=proof.nativeSerializerBefore;proof.nativeSerializerBefore=null;
         var body=proof.nativeSerializerBody;proof.nativeSerializerBody=null;if(prior==null)return;
         require(body==player,"Original serializer HEAD/RETURN must observe the same actual player body");
-        var samples=proof.nativeSerializerSettings?proof.nativeSettingsSamples:proof.nativeSerializerBetweenActions?proof.nativeBetweenActionSamples:proof.nativeIdleSaveSamples;
+        var samples=proof.nativeSerializerAerial?proof.nativeAerialSamples:proof.nativeSerializerSettings?proof.nativeSettingsSamples:proof.nativeSerializerBetweenActions?proof.nativeBetweenActionSamples:proof.nativeIdleSaveSamples;
         require(samples.size()<64,"Bounded actual original native formatter observations required");
         samples.add(new NativeSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(player)));
     }
     public static void observeOriginalClassSerializer(ServerPlayer player,boolean before,String method){
         var proof=serializerObserver;
-        if(proof==null||(!proof.observeSettings&&proof.classCalls.isEmpty())||!player.server.isSameThread()
+        if(proof==null||(!proof.observeSettings&&!proof.observeAerialCustody&&proof.classCalls.isEmpty())||!player.server.isSameThread()
                 ||!player.getUUID().equals(proof.owner)||player.server.getPlayerList().getPlayer(proof.owner)!=player
                 ||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")||method.equals("removeInvalidMageSkills")))return;
         if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(5).anyMatch(f->
                 f.getDeclaringClass()==(method.equals("removeInvalidMageSkills")?net.solocraft.util.MageSpellProgression.class:net.solocraft.procedures.ClassProgressionHelper.class)&&f.getMethodName().equals(method))))return;
-        if(before){require(proof.classCalls.size()<4,"Bounded original nested class observations required");proof.classCalls.push(new ClassCall(method,player,proof.sample(player)));return;}
+        // During the separate aerial interval only the actual leaf Mage
+        // writer is needed. Do not sample enclosing helper calls as duplicate
+        // independent writes or invoke any native formatter ourselves.
+        if(!proof.observeSettings&&!method.equals("removeInvalidMageSkills"))return;
+        if(before){require(proof.classCalls.size()<4,"Bounded original nested class observations required");proof.classCalls.push(new ClassCall(method,player,proof.sample(player),proof.observeAerialCustody));return;}
         if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.sample(player);
         require(call.body()==player&&call.method().equals(method),"Original class HEAD/RETURN must match exact body and method");
-        if(!sameSerializerCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
+        if(call.aerial()){
+            require(proof.nativeAerialSamples.size()<64,"Bounded original aerial native writer observations required");
+            proof.nativeAerialSamples.add(new NativeSerialization("net.solocraft.util.MageSpellProgression."+method,call.before(),after));
+        }else if(!sameSerializerCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
             require(proof.classSerializations.size()<64,"Bounded original changed class observations required");
             proof.classSerializations.add(new NativeSerialization((method.equals("removeInvalidMageSkills")?"net.solocraft.util.MageSpellProgression.":"net.solocraft.procedures.ClassProgressionHelper.")+method,call.before(),after));
         }
@@ -567,6 +577,7 @@ public final class SansRangedClientProof {
             if(!p.onGround()||FamilyConstructs.count(p)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates",aerialLearnedRoot)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")!=0
                     ||HunterMana.current(p)!=HunterMana.maximum(p))return false;
             require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&!p.isCreative()&&!p.isSpectator()&&p.invulnerableTime==0,"Ordinary original native player physics/damage required");
+            nativeAerialSamples.clear();observeAerialCustody=true;
             beforeAerial=sample(p);aerialHealth=p.getHealth();aerialGroundY=p.getY();evidence.put("before_aerial",beforeAerial);evidence.put("aerial_ground_y",aerialGroundY);evidence.put("aerial_health_before",aerialHealth);
             require(beforeAerial.owner().equals(afterCombat.owner())&&beforeAerial.body()==afterCombat.body()&&beforeAerial.level()==afterCombat.level()
                     &&beforeAerial.job()==afterCombat.job()&&beforeAerial.points()==afterCombat.points()&&beforeAerial.revision()==afterCombat.revision()&&beforeAerial.quantity()==afterCombat.quantity()&&beforeAerial.blasterType().equals(afterCombat.blasterType()),
@@ -618,6 +629,7 @@ public final class SansRangedClientProof {
                     "Actual native normal gravity must naturally land the same unharmed player without hover/lift/physics grants");
             require(aerialReceipts.size()==1,"Exactly one original aerial receipt must survive natural landing");subscription.close();afterAerial=sample(p);
             evidence.put("aerial_custody_actual_before",beforeAerial);evidence.put("aerial_custody_actual_after",afterAerial);
+            observeAerialCustody=false;evidence.put("native_aerial_serializer_samples",List.copyOf(nativeAerialSamples));
             evidence.put("aerial_natural_landing",Map.of("position",p.position(),"velocity",p.getDeltaMovement(),"on_ground",p.onGround(),"gravity",p.getGravity(),"no_gravity",p.isNoGravity(),"no_physics",p.noPhysics,"flying",p.getAbilities().flying,"health",p.getHealth(),"native_tick",p.server.getTickCount(),"invulnerable",p.isInvulnerable()));
             require(afterAerial.owner().equals(beforeAerial.owner())&&afterAerial.body()==beforeAerial.body()&&afterAerial.job()==beforeAerial.job()
                     &&afterAerial.revision()==beforeAerial.revision()&&afterAerial.quantity()==1&&afterAerial.level()==beforeAerial.level()
@@ -787,6 +799,7 @@ public final class SansRangedClientProof {
     }
     private void report(String status,Throwable failure){
         evidence.put("original_input_boundary_trace",SansOriginalInputTrace.snapshot());
+        evidence.put("native_aerial_serializer_samples",List.copyOf(nativeAerialSamples));
         try{
             var result=new LinkedHashMap<String,Object>(evidence);if(input!=null)result.put("actual_native_input_command_timings",input.commandTimings());result.put("status",status);result.put("checks",List.copyOf(checks));result.put("captures",captures);
             result.put("client_ticks",ticks);result.put("render_frames",frames);result.put("pending_original_pngs",List.copyOf(pendingCaptures));result.put("current_step",current==null?"":current.name());

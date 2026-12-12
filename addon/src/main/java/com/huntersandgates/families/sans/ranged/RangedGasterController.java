@@ -178,7 +178,13 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         // frame. Preserve only the finite paid source: its real clock/upkeep
         // continue, and missed shot ticks are never replayed.
         var muzzle=volley.geometry().muzzleStatus();
-        if(muzzle==RangedLoadedSpace.Result.WORK_BUDGET){entityData.set(FRAME,new CompoundTag());return;}
+        if(muzzle==RangedLoadedSpace.Result.WORK_BUDGET){
+            entityData.set(FRAME,new CompoundTag());
+            // Refusing an unverifiable frame cannot extend a temporary
+            // program's original expiry or occupied capacity.
+            if(!persistent()&&age>=program.expiresAtTick())discard();
+            return;
+        }
         if(muzzle!=RangedLoadedSpace.Result.CLEAR){discard();return;}
         var amounts=new IdentityHashMap<LivingEntity,Double>();var shots=program.shots();
         for(int i=0;i<shots.size();i++){

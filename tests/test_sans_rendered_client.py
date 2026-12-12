@@ -53,6 +53,47 @@ class OriginalXFunctionKeyControls(unittest.TestCase):
     def test_error_output_cannot_be_a_keymap(self):
         with self.assertRaises(ValueError):xkeys.keymap('xmodmap: unable to open display')
 
+class OriginalXClientCommandControls(unittest.TestCase):
+    """Closed argv schema only; never executes Gradle, X11 or Minecraft."""
+    source='0'*40
+    owner='00000000-0000-0000-0000-000000000001'
+    def fixture(self,variant='standard'):
+        marker=dict(source=self.source,owner=self.owner,visual_variant=variant,native_development='advanced' if variant=='titan' else 'beginner')
+        command=['./gradlew','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',
+                 '-PsansRangedClientOwner='+self.owner,'-PsansRangedClientVariant='+variant,':runSansRangedClient']
+        return command,marker
+    def reject(self,change,variant='standard'):
+        command,marker=self.fixture(variant);change(command,marker)
+        with self.assertRaises((ValueError,KeyError,TypeError)):xkeys.client_command(command,marker,self.source,variant)
+    def test_exact_standard_command_is_only_a_parser_control(self):
+        command,marker=self.fixture();self.assertEqual(xkeys.client_command(command,marker,self.source,'standard'),command)
+    def test_exact_titan_command_is_only_a_parser_control(self):
+        command,marker=self.fixture('titan');self.assertEqual(xkeys.client_command(command,marker,self.source,'titan'),command)
+    def test_old_command_without_explicit_variant_is_rejected(self):self.reject(lambda c,m:c.pop(7))
+    def test_extra_arbitrary_task_is_rejected(self):self.reject(lambda c,m:c.append(':runClient'))
+    def test_other_client_task_is_rejected(self):self.reject(lambda c,m:c.__setitem__(8,':runClient'))
+    def test_other_executable_is_rejected(self):self.reject(lambda c,m:c.__setitem__(0,'python'))
+    def test_other_gradle_path_is_rejected(self):self.reject(lambda c,m:c.__setitem__(0,'../gradlew'))
+    def test_changed_heap_guard_is_rejected(self):self.reject(lambda c,m:c.__setitem__(3,'-Dorg.gradle.jvmargs=-Xmx16g'))
+    def test_extra_jvm_argument_is_rejected(self):self.reject(lambda c,m:c.append('-Dsome.override=true'))
+    def test_parallel_override_is_rejected(self):self.reject(lambda c,m:c.__setitem__(4,'-Dorg.gradle.parallel=true'))
+    def test_changed_worker_guard_is_rejected(self):self.reject(lambda c,m:c.__setitem__(2,'--max-workers=8'))
+    def test_daemon_cannot_replace_the_owned_launch(self):self.reject(lambda c,m:c.__setitem__(1,'--daemon'))
+    def test_changed_pack_profile_is_rejected(self):self.reject(lambda c,m:c.__setitem__(5,'-PfullPackRuntime=false'))
+    def test_another_owner_cannot_borrow_the_marker(self):self.reject(lambda c,m:c.__setitem__(6,'-PsansRangedClientOwner=00000000-0000-0000-0000-000000000002'))
+    def test_another_variant_cannot_borrow_the_marker(self):self.reject(lambda c,m:c.__setitem__(7,'-PsansRangedClientVariant=titan'))
+    def test_wrong_marker_variant_is_rejected(self):self.reject(lambda c,m:m.update(visual_variant='titan'))
+    def test_wrong_marker_development_is_rejected(self):self.reject(lambda c,m:m.update(native_development='advanced'))
+    def test_titan_requires_advanced_original_input(self):self.reject(lambda c,m:m.update(native_development='beginner'),'titan')
+    def test_foreign_source_marker_is_rejected(self):self.reject(lambda c,m:m.update(source='1'*40))
+    def test_noncanonical_owner_is_rejected(self):self.reject(lambda c,m:m.update(owner='00000000000000000000000000000001'))
+    def test_unknown_variant_is_rejected(self):
+        command,marker=self.fixture()
+        with self.assertRaises(ValueError):xkeys.client_command(command,marker,self.source,'other')
+    def test_invalid_source_is_rejected(self):
+        command,marker=self.fixture()
+        with self.assertRaises(ValueError):xkeys.client_command(command,marker,'not-a-source','standard')
+
 class OriginalAerialObservationControls(unittest.TestCase):
     """Synthetic schema/negative controls ONLY, never actual payment/physics evidence."""
     owner='00000000-0000-0000-0000-000000000001'

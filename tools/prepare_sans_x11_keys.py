@@ -27,18 +27,27 @@ def command(*args):
     native.require(result.returncode==0 and len(result.stdout)+len(result.stderr)<=65536,'Bounded native X keymap command failed')
     return result.stdout
 
+def client_command(original,marker,source,variant):
+    """Closed argv/marker validation only; no display, input or process action."""
+    native.require(variant in ('standard','titan') and re.fullmatch('[0-9a-f]{40}',source),'Known exact-source visual profile required')
+    native.require(marker['source']==source and str(uuid.UUID(marker['owner']))==marker['owner']
+            and marker['visual_variant']==variant and marker['native_development']==('advanced' if variant=='titan' else 'beginner'),
+            'The declared visual profile must use its exact verified original native marker')
+    expected=['./gradlew','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',
+              '-PsansRangedClientOwner='+marker['owner'],'-PsansRangedClientVariant='+variant,':runSansRangedClient']
+    native.require(original==expected,'Only the exact verified Standard/Titan dedicated client command is allowed')
+    return expected
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('command',nargs=argparse.REMAINDER);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--source',required=True);parser.add_argument('--variant',choices=('standard','titan'),default='standard');parser.add_argument('command',nargs=argparse.REMAINDER);args=parser.parse_args()
     native.require(os.environ.get('CI')=='true' and os.name=='posix' and re.fullmatch(r':\d+(?:\.\d+)?',os.environ.get('DISPLAY','')),'Dedicated local disposable Linux CI display required')
     native.require(Path.cwd().resolve()==ROOT/'addon' and re.fullmatch('[0-9a-f]{40}',args.source),'Exact dedicated checkout/source required')
     native.exact_source(args.source)
-    directory=ROOT/'addon/build/sans-ranged-client-ci';marker=json.loads((directory/'sans-ranged-client.marker.json').read_text())
-    native.require(marker['source']==args.source and str(uuid.UUID(marker['owner']))==marker['owner'],'Verified original native input marker required')
-    expected=['./gradlew','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true','-PsansRangedClientOwner='+marker['owner'],':runSansRangedClient']
+    directory=ROOT/'addon/build'/('sans-ranged-client-titan-ci' if args.variant=='titan' else 'sans-ranged-client-ci');marker=json.loads((directory/'sans-ranged-client.marker.json').read_text())
     original=args.command[1:] if args.command[:1]==['--'] else args.command
-    native.require(original==expected,'Only the unchanged original dedicated Sans client command is allowed')
+    expected=client_command(original,marker,args.source,args.variant)
     path=directory/'x11-function-key-layout.json';native.require(not path.exists(),'Preserve original X layout receipt')
-    receipt={'source':args.source,'display':os.environ['DISPLAY'],'status':'running','scope':'Disposable CI keyboard setup before GLFW initialization only; never Windows settings, a Minecraft binding, key press, packet, native cast or rendered acceptance.'}
+    receipt={'source':args.source,'visual_variant':args.variant,'display':os.environ['DISPLAY'],'status':'running','scope':'Disposable CI keyboard setup before GLFW initialization only; never Windows settings, a Minecraft binding, key press, packet, native cast or rendered acceptance.'}
     native.write(path,receipt)
     try:
         receipt['before']=command('-pke');keymap(receipt['before'])

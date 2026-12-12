@@ -510,6 +510,20 @@ public final class NativeSansRangedJourneyServer {
         void nativeQuest(ServerPlayer p,RangedPlayerSessions.Ready ready)throws Exception{
             if(!entered){
                 if(ready==null||!baselineLearned(p))return;
+                var choices=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                if(choices.gaster().persistence()!=RangedPreferences.Persistence.FOLLOW){
+                    if(s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+                    double mana=HunterMana.current(p);long gesture=++sequence;
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Input(s.player.controls.session(),gesture,2,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,2,gesture,choices.revision(),RangedManualFields.PERSISTENCE.wireId(),RangedPreferences.Persistence.FOLLOW.ordinal())));
+                    var saved=RangedPreferencesStore.read(p).preferences().orElseThrow();
+                    check(saved.gaster().persistence()==RangedPreferences.Persistence.FOLLOW&&saved.revision()==choices.revision()+1&&HunterMana.current(p)==mana,
+                            "Ordinary native Follow selection changes only its saved choice before original Job admission");
+                    s.report.put("native_job_follow_selected_by_original_wheel",Map.of("native_tick",s.server.getTickCount(),"actual_revision",saved.revision(),"actual_native_mana",mana));
+                    return;
+                }
                 check(state(p).JOB==0&&!RangedJobTrial.certified(p),"Normal learning is not earned Job Change");
                 int level=p.serverLevel().getGameRules().getInt(net.solocraft.init.SololevelingModGameRules.SOLO_LEVELING_JOB_CHANGE_LEVEL);
                 // The same public native eligibility owner used by normal
@@ -648,7 +662,13 @@ public final class NativeSansRangedJourneyServer {
         }
         void persistent(ServerPlayer p){
             if(AbilityCooldowns.remainingTicks(p,"huntersgates","gaster_blaster")>0||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
-            if(!p.serverLevel().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(128),g->g.ownedBy(p)&&g.fundedActive()&&g.leaseValid()).isEmpty())return;
+            var existing=p.serverLevel().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(128),g->g.ownedBy(p)&&g.fundedActive()&&g.leaseValid()).stream().findFirst().orElse(null);
+            if(existing!=null){
+                existing.frame().ifPresent(frame->s.report.put("native_job_last_actual_gaster_source",Map.of("native_tick",s.server.getTickCount(),"actual_source",existing.getUUID(),
+                        "actual_source_position",existing.position(),"actual_owner_position",p.position(),"actual_saved_mode",RangedPreferencesStore.read(p).preferences().orElseThrow().gaster().persistence().name(),
+                        "actual_persistent",existing.persistent(),"actual_paused",existing.paused(),"actual_source_age",existing.controllerAge(),"actual_frame",frame)));
+                return;
+            }
             if(ticks%20!=0)return;long input=++sequence;
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),input,4,MonarchInputArbiter.Kind.PRESS.ordinal(),input)));
         }

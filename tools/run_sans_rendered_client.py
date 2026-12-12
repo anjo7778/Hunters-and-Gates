@@ -100,7 +100,7 @@ def verify(directory,source,marker):
     require(result.get('input_press_native_screen')=='none','Actual native gameplay must be unobstructed before physical casting; menus cannot be bypassed')
     require(result.get('actual_glfw_primary_press_observed') is True and result.get('actual_native_primary_intent_observed') is True,'Real GLFW polling and original production arbiter must observe the physical primary key')
     layout=native.read_json(directory/'x11-function-key-layout.json')
-    require(layout['source']==source and layout['status']=='configured_only','Original disposable native X layout receipt required')
+    require(layout['source']==source and layout['status']=='configured_only' and layout['visual_variant']==marker['visual_variant'],'Original disposable native X layout receipt must match its exact visual variant')
     import prepare_sans_x11_keys as xkeys
     require(layout['verified']==xkeys.verify(layout['after']),'Original native F13-F24 mapping must verify from the retained actual X server table')
     before,after,saved,reopened=(result[key] for key in ('before_settings','after_settings','after_aerial_native_save_baseline','reopened'))
@@ -175,7 +175,7 @@ def main():
     original=build/('sans-ranged-journey-advanced' if args.variant=='titan' else 'sans-ranged-journey')/'native-world';before=native.tree_hashes(original)
     receipt={'source':args.source,'status':'running','input':marker,'original_native_world_files':len(before)}
     native.write(directory/'launch-result.json',receipt)
-    command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24 -noreset',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--','./gradlew','--no-daemon','--max-workers=2',
+    command=['xvfb-run','--auto-servernum','--server-args=-screen 0 1280x720x24 -noreset',sys.executable,str(ROOT/'tools/prepare_sans_x11_keys.py'),'--source',args.source,'--variant',args.variant,'--','./gradlew','--no-daemon','--max-workers=2',
              '-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false','-PfullPackRuntime=true',
              '-PsansRangedClientOwner='+marker['owner'],'-PsansRangedClientVariant='+args.variant,':runSansRangedClient']
     env=os.environ.copy();env.update(LIBGL_ALWAYS_SOFTWARE='1',ALSOFT_DRIVERS='null')

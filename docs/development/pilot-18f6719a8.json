@@ -193,6 +193,13 @@
       "digest": "sha256:a2fe0c17d69c6ea3c6e4fe00fb5bf386756348f5ba8eae2bb47e87592fbd0f16"
     },
     {
+      "id": 16639773096,
+      "run": 49024349144,
+      "name": "alpha1-native-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 39403983,
+      "digest": "sha256:1b6b08d3295b15017bf4abc7fd3a9072cfb5139ca44846a0b67ba0a712f1e25a"
+    },
+    {
       "id": 16639885390,
       "run": 49024349184,
       "name": "alpha2-shared-plague-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
@@ -200,11 +207,25 @@
       "digest": "sha256:61f14d9f0792fc4aae175eb91f39a5fe5b3c5035dee3941918c40bce32482f1e"
     },
     {
+      "id": 16639959266,
+      "run": 49024349144,
+      "name": "alpha1-rendered-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
+      "bytes": 5464703,
+      "digest": "sha256:e0d0f4e9d3f83ddf969476a074e367d11b89070412ec4039ee04e2de42d05cc5"
+    },
+    {
       "id": 16640072463,
       "run": 49024349184,
       "name": "alpha2-native-last-judgment-18f6719a828b8542914b21c8e69ebc6209aa7313-1",
       "bytes": 91258143,
       "digest": "sha256:5639323f7dc391c287ea66e29d4c09a01b220849fdd7504b2c64ded5464124dd"
+    },
+    {
+      "id": 16640922246,
+      "run": 49024349167,
+      "name": "huntersgates-modern-journeys-18f6719a828b8542914b21c8e69ebc6209aa7313",
+      "bytes": 18059685,
+      "digest": "sha256:a5268a92bceb61404b2c520eb3661d1c2262c41e047dc7a5a45c7e40c43d11ba"
     }
   ]
 }

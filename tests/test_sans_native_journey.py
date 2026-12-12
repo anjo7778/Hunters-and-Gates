@@ -747,8 +747,8 @@ class NativeJobPassageEvidenceTests(unittest.TestCase):
             values.append(math.sqrt(sum((target[k]-a[k]-t*v)**2 for k,v in zip(('x','y','z'),vector))))
         return min(values)
     def refresh(self,move):
-        at=lambda n:{k:move['route_origin'][k]+n*.28*move['heading'][k]for k in('x','y','z')}
-        points=[move['origin']]+[at(n)for n in range(move['completed_inputs']+1,9)];bodies=move['bodies']
+        at=lambda n:{k:move['route_origin'][k]+n*move['native_step']*move['heading'][k]for k in('x','y','z')}
+        points=[move['origin']]+[at(n)for n in range(move['completed_inputs']+1,move['route_steps']+1)];bodies=move['bodies']
         move.update(current_suffix_minimum_distance=min(self.segment(a,b,bodies)for a,b in zip(points,points[1:])),
                     current_endpoint_distance=self.distance(move['endpoint'],bodies),actual_distance=self.distance(move['actual'],bodies),
                     actual_segment_minimum_distance=self.segment(move['origin'],move['actual'],bodies),actual_travel=math.sqrt(self.d2(move['origin'],move['actual'])))
@@ -808,6 +808,126 @@ class NativeJobPassageEvidenceTests(unittest.TestCase):
                 if change=='body':move['bodies'].pop();self.refresh(move)
                 else:move[change+'_after']+=1
                 with self.assertRaises(ValueError):self.verify()
+
+class NativeJobSingleStepPassageEvidenceTests(unittest.TestCase):
+    """Declared four-body model and counterfeit receipts; no native acceptance."""
+    d2=staticmethod(NativeJobPassageEvidenceTests.d2)
+    distance=NativeJobPassageEvidenceTests.distance
+    segment=NativeJobPassageEvidenceTests.segment
+    refresh=NativeJobPassageEvidenceTests.refresh
+    verify=NativeJobPassageEvidenceTests.verify
+    def setUp(self):
+        origin={'x':.12,'y':64,'z':.12};step=.28
+        self.bodies=[dict(id=str(__import__('uuid').UUID(int=8100+i)),position={'x':x,'y':64,'z':z},visible=True,current=True,alive=True)
+                     for i,(x,z)in enumerate(((.7,0),(0,.7),(-.7,0),(0,-.7)))]
+        self.enemies={b['id']for b in self.bodies};initial=self.distance(origin,self.bodies);directions=[];spent=0
+        headings=[{'x':math.cos(i*math.pi/8),'y':0,'z':-math.sin(i*math.pi/8)}for i in range(16)]
+        for i,heading in enumerate(headings):
+            clearance=initial*initial;accepted=0;evaluated=[]
+            for n in range(1,9):
+                at={k:origin[k]+n*step*heading[k]for k in heading};next_clearance=min(self.d2(at,b['position'])for b in self.bodies)
+                rejected=next_clearance<=clearance+1e-7
+                evaluated.append(dict(step=n,supported=True,clearance_squared=next_clearance,previous_clearance_squared=clearance,clearance_guard_rejected=rejected))
+                spent+=1
+                if rejected:break
+                accepted=n;clearance=next_clearance
+            directions.append(dict(direction=i,heading=heading,inspected_steps=len(evaluated),accepted_prefix_travel=accepted*step,
+                                   stopped_by='no_clearance_gain',evaluated_steps=evaluated,
+                                   score=4*accepted*step+min(clearance-initial*initial,16)if accepted else 'unevaluated'))
+        selected=max((c for c in directions if c['score']!='unevaluated'),key=lambda c:c['score'])['direction']
+        self.assertEqual((spent,selected),(17,6));self.assertEqual(max(c['accepted_prefix_travel']for c in directions),step)
+        retained={k:origin[k]+step*headings[selected][k]for k in origin};inspected=spent;chosen=None
+        for heading in headings:
+            previous=origin;minimum=initial
+            for n in range(1,9):
+                inspected+=1;at={k:origin[k]+n*step*heading[k]for k in origin};minimum=min(minimum,self.segment(previous,at,self.bodies))
+                if minimum+1e-7<max(0,initial-step):break
+                if n>=2 and self.distance(at,self.bodies)>=initial+step and self.distance(at,self.bodies)>self.distance(retained,self.bodies)+1e-7:
+                    chosen=(heading,n);break
+                previous=at
+            if chosen:break
+        self.assertIsNotNone(chosen);heading,count=chosen;self.assertLessEqual(inspected,128)
+        at=lambda n:{k:origin[k]+n*step*heading[k]for k in origin};moves=[]
+        proof=dict(selected_direction=selected,previous_heading={'x':0,'y':0,'z':0},candidate_directions=directions)
+        for i in range(count):
+            move=dict(native_tick=100+i,input='ServerboundMovePlayerPacket.PosRot',route_id=1,admitted=i==0,
+                      admission_reason='single_step_dead_end',single_step_greedy=deepcopy(proof)if i==0 else {},
+                      started_at=100,expires_at=108,route_origin=deepcopy(origin),heading=deepcopy(heading),native_step=step,
+                      route_steps=count,completed_inputs=i,initial_distance=initial,minimum_distance=max(0,initial-step),required_distance=initial+step,
+                      origin=at(i),requested=at(i+1),actual=at(i+1),endpoint=at(count),greedy_inspected=spent if i==0 else 0,
+                      segment_inspections=inspected if i==0 else count-i,maximum_segment_inspections=128,full_remaining_native_geometry_verified=True,
+                      health_before=10,health_after=10,mana_before=20,mana_after=20,bodies=deepcopy(self.bodies),null_greedy_candidates=[],
+                      exact_requested_step=True,loaded_supported_actual=True,actual_block_collision=False,route_continues=i+1<count)
+            self.refresh(move);moves.append(move)
+        self.row={'native_job_crowd_passage_controller':'null_or_single_step_fixed_floor_eight_tick_native_prefix',
+                  'native_job_crowd_escape_inputs':[],'native_job_crowd_passage_inputs':moves}
+    def first(self):return self.row['native_job_crowd_passage_inputs'][0]
+    def proof(self):return self.first()['single_step_greedy']
+    def rejected(self):
+        with self.assertRaises(ValueError):self.verify()
+    def test_declared_complete_one_step_model_keeps_original_suffix_contract(self):self.verify()
+    def test_new_policy_keeps_legacy_null_greedy_receipts_valid(self):
+        old=NativeJobPassageEvidenceTests();old.setUp()
+        old.row['native_job_crowd_passage_controller']=self.row['native_job_crowd_passage_controller']
+        for move in old.row['native_job_crowd_passage_inputs']:move.update(admission_reason='null_greedy',single_step_greedy={})
+        old.verify()
+    def test_single_step_admission_cannot_use_legacy_null_policy(self):
+        self.row['native_job_crowd_passage_controller']='null_greedy_fixed_floor_eight_tick_native_prefix';self.rejected()
+    def test_single_step_admission_must_declare_exact_reason(self):self.first().pop('admission_reason');self.rejected()
+    def test_single_step_admission_cannot_fabricate_null_candidates(self):
+        self.first()['null_greedy_candidates']=[dict(heading=c['heading'],native_supported_first_step=True)for c in self.proof()['candidate_directions']];self.rejected()
+    def test_incomplete_or_duplicate_heading_proof_is_rejected(self):
+        original=deepcopy(self.row)
+        for duplicate in(False,True):
+            with self.subTest(duplicate=duplicate):
+                self.row=deepcopy(original);rays=self.proof()['candidate_directions']
+                if duplicate:rays[0]['heading']=deepcopy(rays[1]['heading'])
+                else:rays.pop()
+                self.rejected()
+    def test_actual_spent_count_cannot_reset_or_exceed_shared_budget(self):
+        original=deepcopy(self.row)
+        for key,value in(('greedy_inspected',16),('segment_inspections',129),('segment_inspections',self.first()['route_steps']+16)):
+            with self.subTest(key=key,value=value):self.row=deepcopy(original);self.first()[key]=value;self.rejected()
+    def test_supported_endpoint_cannot_excuse_unverified_swept_suffix(self):self.first()['full_remaining_native_geometry_verified']=False;self.rejected()
+    def test_support_refusal_preserves_unevaluated_clearance_guard(self):
+        ray=self.proof()['candidate_directions'][0];ray['evaluated_steps'][0].update(supported=False,clearance_guard_rejected='unevaluated');ray['stopped_by']='loaded_support_or_collision'
+        self.verify();ray['evaluated_steps'][0]['clearance_guard_rejected']=True;self.rejected()
+    def test_a_continuing_greedy_prefix_cannot_be_hidden(self):
+        ray=self.proof()['candidate_directions'][6];ray['accepted_prefix_travel']=.56;self.rejected()
+    def test_stale_or_fabricated_body_geometry_cannot_qualify_prefix(self):
+        self.proof()['candidate_directions'][6]['evaluated_steps'][0]['clearance_squared']+=.01;self.rejected()
+    def test_original_score_and_strict_winner_cannot_be_replaced(self):
+        original=deepcopy(self.row)
+        for change in('score','selected','previous'):
+            with self.subTest(change=change):
+                self.row=deepcopy(original)
+                if change=='score':self.proof()['candidate_directions'][6]['score']+=.01
+                elif change=='selected':self.proof()['selected_direction']=0
+                else:self.proof()['previous_heading']={'x':1,'y':0,'z':0}
+                self.rejected()
+    def test_one_step_passage_cannot_replace_one_step_greedy(self):
+        move=self.first();self.row['native_job_crowd_passage_inputs']=[move]
+        move.update(route_steps=1,endpoint=deepcopy(move['requested']),route_continues=False);self.refresh(move);self.rejected()
+    def test_continuation_cannot_change_reason_or_repeat_admission_proof(self):
+        original=deepcopy(self.row)
+        for change in('reason','proof'):
+            with self.subTest(change=change):
+                self.row=deepcopy(original);move=self.row['native_job_crowd_passage_inputs'][1]
+                if change=='reason':move['admission_reason']='null_greedy'
+                else:move['single_step_greedy']=deepcopy(self.proof())
+                self.rejected()
+    def test_one_actual_input_cannot_be_owned_by_both_observers(self):
+        self.row['native_job_crowd_escape_inputs']=[{'native_tick':self.first()['native_tick']}];self.rejected()
+    def test_new_admission_preserves_expiry_floor_current_bodies_and_resources(self):
+        original=deepcopy(self.row)
+        for change in('expiry','floor','body','health','mana'):
+            with self.subTest(change=change):
+                self.row=deepcopy(original);move=self.row['native_job_crowd_passage_inputs'][1]
+                if change=='expiry':move['expires_at']+=1
+                elif change=='floor':move['minimum_distance']=0
+                elif change=='body':move['bodies'][0]['current']=False
+                else:move[change+'_after']+=1
+                self.rejected()
 
 class SansNativeMeleeEvidenceTests(unittest.TestCase):
     """Synthetic rejection controls only; native attacks are required on CI."""

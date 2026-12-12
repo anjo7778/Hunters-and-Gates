@@ -198,6 +198,82 @@ public final class NativeJobWalkPlannerProbe {
         try{new CrowdRoute(origin,east,.28,8,100,.5,0,.5+.28);throw new AssertionError("Forged route lowered its fixed floor");}
         catch(IllegalArgumentException expected){}
     }
+    static final NativeJobWalkPlanner.Point SINGLE_ORIGIN=new NativeJobWalkPlanner.Point(.12,64,.12);
+    static final List<NativeJobWalkPlanner.Point> SINGLE_BODIES=List.of(new NativeJobWalkPlanner.Point(.7,64,0),
+            new NativeJobWalkPlanner.Point(0,64,.7),new NativeJobWalkPlanner.Point(-.7,64,0),new NativeJobWalkPlanner.Point(0,64,-.7));
+    static List<NativeJobWalkPlanner.Point> headings(){
+        var result=new ArrayList<NativeJobWalkPlanner.Point>();
+        for(int i=0;i<16;i++)result.add(new NativeJobWalkPlanner.Point(Math.cos(i*Math.PI/8),0,-Math.sin(i*Math.PI/8)));
+        return result;
+    }
+    static List<NativeJobWalkPlanner.GreedyRay> greedyScan(NativeJobWalkPlanner.Point origin,List<NativeJobWalkPlanner.Point> bodies){
+        var result=new ArrayList<NativeJobWalkPlanner.GreedyRay>();
+        for(var heading:headings()){
+            double clearance=Math.pow(NativeJobWalkPlanner.crowdDistance(bodies,origin),2);int inspected=0,accepted=0;
+            for(int n=1;n<=8;n++){
+                inspected=n;double next=Math.pow(NativeJobWalkPlanner.crowdDistance(bodies,origin.add(heading,.28*n)),2);
+                if(next<=clearance+1e-7)break;accepted=n;clearance=next;
+            }
+            result.add(new NativeJobWalkPlanner.GreedyRay(heading,inspected,accepted,true));
+        }
+        return result;
+    }
+    static int spent(List<NativeJobWalkPlanner.GreedyRay> rays){return rays.stream().mapToInt(NativeJobWalkPlanner.GreedyRay::inspected).sum();}
+    static NativeJobWalkPlanner.CrowdSearch singlePlan(List<NativeJobWalkPlanner.GreedyRay> rays,int work,NativeJobWalkPlanner.CrowdFloor floor){
+        return NativeJobWalkPlanner.crowdRouteAfterSingleStep(SINGLE_ORIGIN,rays,.28,SINGLE_BODIES,work,6,100,floor);
+    }
+    static void completeSingleStepComparison(){
+        var rays=greedyScan(SINGLE_ORIGIN,SINGLE_BODIES);
+        need(spent(rays)==17&&rays.get(6).acceptedSteps()==1&&rays.stream().mapToInt(NativeJobWalkPlanner.GreedyRay::acceptedSteps).max().orElseThrow()==1,
+                "Declared four-body model must have one improving step and no continuing greedy heading");
+        int[] calls={0};var result=singlePlan(rays,spent(rays),(a,b)->{calls[0]++;return true;});var route=result.route();
+        double retained=NativeJobWalkPlanner.crowdDistance(SINGLE_BODIES,SINGLE_ORIGIN.add(rays.get(6).heading(),.28));
+        need(route!=null&&route.steps()>=2&&result.endpointDistance()>retained+1e-7&&result.inspected()>17&&result.inspected()<=128&&calls[0]>0,
+                "A complete one-step scan may select only a genuinely longer fully checked passage inside its remaining work");
+        need(route.minimumDistance()==Math.max(0,route.initialDistance()-.28)&&route.requiredDistance()==route.initialDistance()+.28&&route.expiresAt()==108,
+                "Single-step comparison cannot enlarge the fixed approach allowance, endpoint or expiry");
+        need(NativeJobWalkPlanner.crowdContinuation(route,0,SINGLE_ORIGIN,100,SINGLE_BODIES,(a,b)->true).valid(),"The same suffix verifier must own the new admission");
+    }
+    static void continuingGreedyPreventsComparison(){
+        var bodies=List.of(new NativeJobWalkPlanner.Point(.7,64,0));var rays=greedyScan(SINGLE_ORIGIN,bodies);int[] calls={0};
+        need(rays.stream().anyMatch(r->r.acceptedSteps()>=2),"Control must contain a genuinely continuing greedy ray");
+        var result=NativeJobWalkPlanner.crowdRouteAfterSingleStep(SINGLE_ORIGIN,rays,.28,bodies,spent(rays),6,100,(a,b)->{calls[0]++;return true;});
+        need(result.route()==null&&result.inspected()==spent(rays)&&calls[0]==0,"Another continuing greedy direction prevents every comparison floor query");
+    }
+    static void singleStepRequiresCompleteHonestScan(){
+        var rays=greedyScan(SINGLE_ORIGIN,SINGLE_BODIES);
+        for(int mode=0;mode<3;mode++){
+            var altered=new ArrayList<>(rays);int work=spent(rays);
+            if(mode==0)altered.removeLast();else if(mode==1)work=16;else altered.set(0,altered.get(1));
+            try{singlePlan(altered,work,(a,b)->{throw new AssertionError("Invalid scan queried native geometry");});throw new AssertionError("Incomplete, duplicated or reset-budget proof accepted");}
+            catch(IllegalArgumentException expected){}
+        }
+        int[] calls={0};var unavailable=NativeJobWalkPlanner.crowdRouteAfterSingleStep(SINGLE_ORIGIN,rays,.28,SINGLE_BODIES,17,0,100,(a,b)->{calls[0]++;return true;});
+        need(unavailable.route()==null&&calls[0]==0,"A refused heading cannot be relabeled as the retained one-step winner");
+    }
+    static void singleStepEndpointSupportIsNotSweptSupport(){
+        var rays=greedyScan(SINGLE_ORIGIN,SINGLE_BODIES);int[] calls={0};
+        var blocked=singlePlan(rays,17,(a,b)->{calls[0]++;return false;});
+        need(blocked.route()==null&&calls[0]>0&&blocked.inspected()<=128,"All cached endpoints can be clear while actual swept geometry refuses every route");
+        var pruned=new ArrayList<NativeJobWalkPlanner.GreedyRay>();
+        for(int i=0;i<16;i++)pruned.add(i==6?rays.get(i):new NativeJobWalkPlanner.GreedyRay(rays.get(i).heading(),1,0,false));
+        calls[0]=0;var heading=rays.get(6).heading();
+        singlePlan(pruned,spent(pruned),(a,b)->{
+            calls[0]++;double cross=(b.x()-SINGLE_ORIGIN.x())*heading.z()-(b.z()-SINGLE_ORIGIN.z())*heading.x();
+            need(Math.abs(cross)<1e-9,"Cached false endpoints may prune only their own impossible swept ray");return true;
+        });
+        need(calls[0]>0,"A retained supported endpoint still needs actual swept checks");
+    }
+    static void singleStepUsesOnlyRemainingOriginalBudget(){
+        var origin=new NativeJobWalkPlanner.Point(0,64,0);var bodies=new ArrayList<NativeJobWalkPlanner.Point>();
+        bodies.add(new NativeJobWalkPlanner.Point(.1,64,0));var directions=headings();
+        for(int i=0;i<16;i++)for(int n=1;n<=4;n++)if(i!=15||n!=4)bodies.add(origin.add(directions.get(i),.56*n));
+        var rays=greedyScan(origin,bodies);int work=spent(rays),calls[]={0};
+        need(bodies.size()==64&&work==32&&rays.stream().allMatch(r->r.acceptedSteps()==1),"Dense synthetic ring retains every original body and actual two-inspection prefix");
+        var result=NativeJobWalkPlanner.crowdRouteAfterSingleStep(origin,rays,.28,bodies,work,0,100,(a,b)->{calls[0]++;return true;});
+        need(result.route()==null&&result.inspected()==128&&calls[0]==128-work,
+                "An exhausted comparison must keep its original greedy fallback without resetting or enlarging the shared128 inspections");
+    }
     public static void main(String[] args){
         need(args.length==1,"One explicit control required");
         switch(args[0]){
@@ -214,6 +290,11 @@ public final class NativeJobWalkPlannerProbe {
             case "live_passage_revalidation"->livePassageRevalidation();
             case "passage_expiry_drift_budget"->passageExpiryDriftAndBudget();
             case "passage_floor_bounds"->passageFloorAndBounds();
+            case "complete_single_step_comparison"->completeSingleStepComparison();
+            case "continuing_greedy_prevents_comparison"->continuingGreedyPreventsComparison();
+            case "single_step_complete_scan"->singleStepRequiresCompleteHonestScan();
+            case "single_step_swept_support"->singleStepEndpointSupportIsNotSweptSupport();
+            case "single_step_remaining_budget"->singleStepUsesOnlyRemainingOriginalBudget();
             default->throw new AssertionError("Unknown control");
         }
         System.out.println("PASS "+args[0]);
@@ -251,7 +332,7 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
             'scope': 'Actual pure-JDK helper controls; no native replay or historical enemy reconstruction.',
             'helper_sha256': hashlib.sha256(HELPER.read_bytes()).hexdigest(),
             'probe_sha256': hashlib.sha256(JAVA_PROBE.encode('utf-8')).hexdigest(),
-            'declared_probe_cases': 13,
+            'declared_probe_cases': 18,
             'crowd_fixture_sha256': hashlib.sha256(CROWD_FIXTURE.read_bytes()).hexdigest(),
         }, sort_keys=True))
 
@@ -299,6 +380,21 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
 
     def test_fixed_distance_floor_and_original_input_bounds(self):
         self.run_probe('passage_floor_bounds')
+
+    def test_complete_one_step_scan_compares_a_genuinely_longer_passage(self):
+        self.run_probe('complete_single_step_comparison')
+
+    def test_any_continuing_greedy_ray_prevents_comparison_queries(self):
+        self.run_probe('continuing_greedy_prevents_comparison')
+
+    def test_complete_distinct_scan_and_actual_spent_count_are_required(self):
+        self.run_probe('single_step_complete_scan')
+
+    def test_cached_endpoints_cannot_substitute_for_swept_support(self):
+        self.run_probe('single_step_swept_support')
+
+    def test_one_step_comparison_exhausts_only_remaining_original_budget(self):
+        self.run_probe('single_step_remaining_budget')
 
 
 if __name__ == '__main__':

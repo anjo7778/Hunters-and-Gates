@@ -156,7 +156,9 @@ def verify_crowded_native_inputs(row,enemies):
         previous_tick=tick
 
 def verify_crowd_passage_inputs(row,enemies):
-    require(row.get('native_job_crowd_passage_controller')=='null_greedy_fixed_floor_eight_tick_native_prefix',
+    policy=row.get('native_job_crowd_passage_controller')
+    current_policy='null_or_single_step_fixed_floor_eight_tick_native_prefix'
+    require(policy in('null_greedy_fixed_floor_eight_tick_native_prefix',current_policy),
             'A finite crowded passage must remain distinct from greedy improvement and safe retreat')
     moves=row['native_job_crowd_passage_inputs']
     require(type(moves)is list and len(moves)<=128,'Finite passage observations remain bounded')
@@ -171,6 +173,62 @@ def verify_crowd_passage_inputs(row,enemies):
             best=min(best,d2(body['position'],{k:a[k]+t*delta[k]for k in delta}))
         return math.sqrt(best)
     def route_point(move,n):return {k:move['route_origin'][k]+n*move['native_step']*move['heading'][k]for k in('x','y','z')}
+    def single_step_proof(move,bodies,current):
+        proof=move['single_step_greedy'];step=move['native_step']
+        require(type(proof)is dict and set(proof)=={'selected_direction','previous_heading','candidate_directions'},
+                'A single-step admission retains its complete actual greedy decision')
+        candidates=proof['candidate_directions'];previous_heading=proof['previous_heading']
+        require(type(candidates)is list and len(candidates)==16 and point(previous_heading)
+                and abs(previous_heading['y'])<1e-7
+                and(min(abs(sum(v*v for v in previous_heading.values())-n)for n in(0,1))<=1e-6),
+                'The original sixteen rays and optional retained heading bound the comparison')
+        spent=0;scores=[];headings=[]
+        for i,candidate in enumerate(candidates):
+            require(type(candidate)is dict and set(candidate)=={'direction','heading','inspected_steps','accepted_prefix_travel','stopped_by','evaluated_steps','score'}
+                    and type(candidate['direction'])is int and candidate['direction']==i,
+                    'Every original direction keeps its actual ordered evaluation')
+            heading=candidate['heading'];evaluated=candidate['evaluated_steps'];inspected=candidate['inspected_steps']
+            require(point(heading)and abs(sum(v*v for v in heading.values())-1)<=1e-6 and abs(heading['y'])<1e-7
+                    and type(inspected)is int and 1<=inspected<=2 and type(evaluated)is list and len(evaluated)==inspected,
+                    'A complete one-step scan retains the refusal immediately after each accepted prefix')
+            accepted=0;clearance=current*current;stop=None
+            for n,fact in enumerate(evaluated,1):
+                require(type(fact)is dict and set(fact)=={'step','supported','clearance_squared','previous_clearance_squared','clearance_guard_rejected'}
+                        and type(fact['step'])is int and fact['step']==n and type(fact['supported'])is bool
+                        and finite(fact['clearance_squared'])and finite(fact['previous_clearance_squared'])and stop is None,
+                        'Greedy proof cannot add evaluations after its original first refusal')
+                at={k:move['origin'][k]+step*n*heading[k]for k in heading}
+                require(abs(fact['clearance_squared']-min(d2(at,b['position'])for b in bodies))<=1e-7
+                        and abs(fact['previous_clearance_squared']-clearance)<=1e-7,
+                        'The greedy prefix uses the same current original body positions')
+                if not fact['supported']:
+                    require(fact['clearance_guard_rejected']=='unevaluated','Refused native support must preserve the original clearance short circuit')
+                    stop='loaded_support_or_collision'
+                else:
+                    rejected=fact['clearance_squared']<=fact['previous_clearance_squared']+1e-7
+                    require(type(fact['clearance_guard_rejected'])is bool and fact['clearance_guard_rejected']is rejected,
+                            'The evaluated clearance guard must retain its actual result')
+                    if rejected:stop='no_clearance_gain'
+                    else:accepted=n;clearance=fact['clearance_squared']
+            require(accepted in(0,1)and inspected==accepted+1 and candidate['stopped_by']==stop and stop is not None
+                    and finite(candidate['accepted_prefix_travel'])and abs(candidate['accepted_prefix_travel']-accepted*step)<=1e-7,
+                    'No direction may hide a continuing two-step greedy prefix')
+            if accepted:
+                score=4*step+min(clearance-current*current,16)+2*sum(heading[k]*previous_heading[k]for k in heading)
+                require(finite(candidate['score'])and abs(candidate['score']-score)<=1e-7,'The unchanged greedy score and heading preference choose the retained fallback')
+                scores.append((i,candidate['score']))
+            else:require(candidate['score']=='unevaluated','A refused first step cannot acquire a fabricated score')
+            spent+=inspected;headings.append(tuple(heading[k]for k in('x','y','z')))
+        require(len(set(headings))==16 and scores and type(proof['selected_direction'])is int
+                and proof['selected_direction']==max(scores,key=lambda item:item[1])[0]
+                and type(move['greedy_inspected'])is int and move['greedy_inspected']==spent
+                and move['segment_inspections']>=spent+move['route_steps'],
+                'The complete actual scan, strict score winner and spent budget must survive admission')
+        retained=candidates[proof['selected_direction']]['heading']
+        at={k:move['origin'][k]+step*retained[k]for k in retained}
+        require(move['route_steps']>=2 and tuple(move['heading'][k]for k in('x','y','z'))in headings
+                and distance(bodies,move['endpoint'])>distance(bodies,at)+1e-7,
+                'Only a genuinely longer verified passage with a better endpoint can replace the one-step greedy choice')
     fixed=('route_id','route_origin','heading','native_step','route_steps','started_at','expires_at','initial_distance','minimum_distance','required_distance','endpoint')
     previous=None;greedy_ticks={m['native_tick']for m in row['native_job_crowd_escape_inputs']}
     for move in moves:
@@ -202,24 +260,35 @@ def verify_crowd_passage_inputs(row,enemies):
                 and count-completed<=move['segment_inspections']<=128,
                 'Greedy admission and the fallback share the original128-segment work limit')
         candidates=move['null_greedy_candidates']
+        reason=move.get('admission_reason','null_greedy')
+        require(reason in('null_greedy','single_step_dead_end')
+                and(policy==current_policy and 'admission_reason'in move and type(move.get('single_step_greedy'))is dict
+                    or policy!=current_policy and reason=='null_greedy'),
+                'Current passage evidence declares its exact admission policy without relabeling a non-null greedy choice')
         if move['admitted']:
-            require(completed==0 and tick==move['started_at']and move['greedy_inspected']==16
-                    and move['segment_inspections']>=16+count and abs(current-move['initial_distance'])<=1e-7
-                    and type(candidates)is list and len(candidates)==16
+            require(completed==0 and tick==move['started_at']and abs(current-move['initial_distance'])<=1e-7
                     and(previous is None or move['route_id']>previous['route_id']and current+1e-7>=previous['required_distance']),
-                    'Only a null greedy decision admits a new route; unfinished approach budgets cannot ratchet')
-            for candidate in candidates:
-                heading=candidate['heading'];clear=candidate['native_supported_first_step']
-                require(point(heading)and abs(sum(v*v for v in heading.values())-1)<=1e-6 and abs(heading['y'])<1e-7 and type(clear)is bool,
-                        'The null result retains each actual native first-step decision')
-                requested={k:move['origin'][k]+step*heading[k]for k in heading}
-                require(not clear or min(d2(requested,b['position'])for b in bodies)<=current*current+1e-7,
-                        'An available supported greedy improvement cannot be replaced by a passage')
-            require(len({tuple(c['heading'][k]for k in('x','y','z'))for c in candidates})==16,'All sixteen original directions must be distinct')
+                    'A new route starts at its actual origin; unfinished approach budgets cannot ratchet')
+            if reason=='null_greedy':
+                require(move['greedy_inspected']==16 and move['segment_inspections']>=16+count
+                        and type(candidates)is list and len(candidates)==16 and move.get('single_step_greedy',{})=={},
+                        'The original null-greedy admission retains all sixteen first refusals')
+                for candidate in candidates:
+                    heading=candidate['heading'];clear=candidate['native_supported_first_step']
+                    require(point(heading)and abs(sum(v*v for v in heading.values())-1)<=1e-6 and abs(heading['y'])<1e-7 and type(clear)is bool,
+                            'The null result retains each actual native first-step decision')
+                    requested={k:move['origin'][k]+step*heading[k]for k in heading}
+                    require(not clear or min(d2(requested,b['position'])for b in bodies)<=current*current+1e-7,
+                            'An available supported greedy improvement cannot be replaced by a passage')
+                require(len({tuple(c['heading'][k]for k in('x','y','z'))for c in candidates})==16,'All sixteen original directions must be distinct')
+            else:
+                require(candidates==[],'Single-step admission cannot manufacture a null-greedy candidate set')
+                single_step_proof(move,bodies,current)
         else:
             require(previous is not None and previous['route_continues']is True and all(move[k]==previous[k]for k in fixed)
                     and completed==previous['completed_inputs']+1 and ids=={b['id']for b in previous['bodies']}
-                    and move['greedy_inspected']==0 and move['segment_inspections']==count-completed and candidates==[],
+                    and move['greedy_inspected']==0 and move['segment_inspections']==count-completed and candidates==[]
+                    and reason==previous.get('admission_reason','null_greedy')and move.get('single_step_greedy',{})=={},
                     'Continuation retains the original route, body set, fixed floor and endpoint after its actual prior input')
         points=[move['origin']]+[route_point(move,n)for n in range(completed+1,count+1)]
         minimum=min(segment_distance(bodies,a,b)for a,b in zip(points,points[1:]));endpoint=distance(bodies,move['endpoint'])

@@ -419,6 +419,7 @@ public final class NativeSansRangedJourneyServer {
         final Map<net.minecraft.resources.ResourceKey<Level>,Long> domainDeadlines=new HashMap<>();
         UUID offensiveFocus,movementThreat;
         int nativeBasicSlot,nextDomain;
+        final NativeJobWalkPlanner.Footwork footwork=new NativeJobWalkPlanner.Footwork();
         Vec3 retreatGoal,retreatHeading;int retreatAt,lastClassShot=-CLASS_SHOT_SPACING,nextClassShot;
         final List<Map<String,Object>> blockInputs=new ArrayList<>();
         JobJourney(Scenario s){
@@ -1256,7 +1257,8 @@ public final class NativeSansRangedJourneyServer {
                 // a pack. Compare all sixteen existing candidate prefixes.
                 double score=NativeJobWalkPlanner.retreatScore(crowdPoint(goal),hostiles,travel,
                         heading.dot(lateral),previous==null?0:heading.dot(previous));
-                if(nearby.size()>=2)score+=NativeJobWalkPlanner.turningRoom(measured,i,step);
+                if(nearby.size()>=2)score+=NativeJobWalkPlanner.turningRoom(measured,i,step)
+                        -footwork.revisit(crowdPoint(goal),ticks);
                 if(score>best){
                     best=score;selected=heading.scale(step);retreatGoal=goal;
                     continued=previous!=null&&i==0&&travel>=8*step-1e-7;
@@ -1265,6 +1267,7 @@ public final class NativeSansRangedJourneyServer {
             }
             if(selected!=null){
                 retreatAt=ticks;retreatHeading=selected.normalize();
+                footwork.record(crowdPoint(p.position()),ticks);
                 var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("origin",p.position());row.put("supported_goal",retreatGoal);
                 row.put("travel",p.position().distanceTo(retreatGoal));row.put("nearest_original_enemy_squared",observedClearance(nearby,retreatGoal));
                 row.put("heading",retreatHeading);row.put("previous_heading",previous==null?Vec3.ZERO:previous);row.put("continued_tangent",continued);
@@ -1470,7 +1473,7 @@ public final class NativeSansRangedJourneyServer {
         }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach,List<net.minecraft.world.entity.Mob> observedBodies){
             if(!p.level().dimension().equals(walkingWorld)){
-                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;retreatHeading=null;crowdEscapeHeading=null;crowdPassageState=null;walkingWorld=p.level().dimension();
+                stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;retreatHeading=null;footwork.clear();crowdEscapeHeading=null;crowdPassageState=null;walkingWorld=p.level().dimension();
             }
             if(!approach)interruptDoorwayForVisibleHostile(p,target);
             if(continueDoorway(p))return;

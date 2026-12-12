@@ -215,6 +215,28 @@ public final class NativeJobWalkPlannerProbe {
         need(NativeJobWalkPlanner.retreatScore(north,Collections.nCopies(65,origin),2.24,1,1)==Double.NEGATIVE_INFINITY,"Body limit");
         need(NativeJobWalkPlanner.retreatScore(north,bodies,2.25,1,1)==Double.NEGATIVE_INFINITY,"Step limit");
     }
+    static void footwork(){
+        // 16642782854: this pair of supported goals was revisited at
+        // ticks 1414, 1422, 1430 and 1438, just before the wall trap.
+        var a=new NativeJobWalkPlanner.Point(4117.6,98,4103.6);
+        var b=new NativeJobWalkPlanner.Point(4118.1,98,4105.8);
+        var fresh=new NativeJobWalkPlanner.Point(4120.3,98,4105.8);
+        var history=new NativeJobWalkPlanner.Footwork();
+        need(history.revisit(a,1414)==0,"No history before actual travel");
+        history.record(a,1414);
+        need(history.revisit(a,1422)>0&&history.revisit(a,1422)<=2,"Reversal receives bounded cost");
+        need(history.revisit(fresh,1422)==0,"Clear lateral alternatives remain available");
+        history.record(b,1422);
+        need(history.revisit(a,1430)>0&&history.revisit(a,1430)<history.revisit(b,1430),"Recent origins decay");
+        history.record(a,1430);history.record(b,1438);
+        need(history.revisit(a,1446)==1,"Repeated visits do not stack");
+        need(history.revisit(b,1470)==0,"Old positions expire");
+        history.record(fresh,1500);
+        for(int i=1;i<=4;i++)history.record(a,1500+i);
+        need(history.revisit(fresh,1505)==0,"Only four positions survive");
+        history.clear();
+        need(history.revisit(a,1505)==0,"World change forgets positions");
+    }
     static void escapeFan(){
         for(double step:new double[]{.18,.28})for(int i=0;i<16;i++){
             double[] measured=new double[16];
@@ -234,6 +256,7 @@ public final class NativeJobWalkPlannerProbe {
         need(args.length==1,"One explicit control required");
         switch(args[0]){
             case "retained_pressure"->compareSupportedHeadings();
+            case "footwork"->footwork();
             case "turning_room"->escapeFan();
             case "recorded_blocked_center"->recordedBlockedCenter();
             case "blocked_connector"->blockedConnector();
@@ -330,6 +353,9 @@ class NativeJobWalkPlannerJdkTests(unittest.TestCase):
 
     def test_expiry_pose_drift_and_existing_work_budget_are_fail_closed(self):
         self.run_probe('passage_expiry_drift_budget')
+
+    def test_retreat_revisits_decay_without_erasing_legal_routes(self):
+        self.run_probe('footwork')
 
     def test_retreat_turning_room_uses_contiguous_admitted_headings(self):
         self.run_probe('turning_room')

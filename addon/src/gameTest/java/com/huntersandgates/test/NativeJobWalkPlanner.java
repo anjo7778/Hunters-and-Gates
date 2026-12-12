@@ -38,6 +38,31 @@ final class NativeJobWalkPlanner {
         Point add(Point heading,double amount){return new Point(x+heading.x*amount,y+heading.y*amount,z+heading.z*amount);}
         double distanceSquared(Point b){double dx=x-b.x,dy=y-b.y,dz=z-b.z;return dx*dx+dy*dy+dz*dz;}
     }
+    /** The test player remembers its own recent decisions, never hidden
+     * enemies. Rank endpoints already admitted by the current supported fan.
+     * A dead end can still require a U-turn, so this is never a veto. */
+    static final class Footwork {
+        private record Visit(Point origin,int at){}
+        private final Deque<Visit> recent = new ArrayDeque<>(4);
+        void clear(){recent.clear();}
+        void record(Point origin,int tick){
+            if(!recent.isEmpty()&&tick<=recent.getLast().at())clear();
+            if(recent.size()==4)recent.removeFirst();
+            recent.addLast(new Visit(origin,tick));
+        }
+        double revisit(Point goal,int tick){
+            double cost=0;
+            for(var visit:recent){
+                long age=(long)tick-visit.at();
+                if(age<=0||age>=32)continue;
+                double distance=goal.distanceSquared(visit.origin());
+                // Max two score units, the same as half a block of travel.
+                cost=Math.max(cost,2*(1-age/32.0)*Math.max(0,1-distance/2.25));
+            }
+            return cost;
+        }
+    }
+
     /** Rank only endpoints of already checked, supported walking prefixes.
      * Only currently visible opponents participate. A compact group threatens
      * multiple directions even if the nearest enemy stays the same distance. */

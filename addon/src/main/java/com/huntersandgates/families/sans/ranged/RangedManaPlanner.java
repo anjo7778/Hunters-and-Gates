@@ -61,6 +61,12 @@ public final class RangedManaPlanner {
     public enum Pool { BLASTERS,BONES,UTILITY }
     public record WorkResult(Denial denial,Optional<WorkQuote> quote){}
     public static final class WorkQuote {
+        private final RangedManifestController discountSource;
+        private final int discountTier;
+        boolean discountCurrent(ServerPlayer actor){
+            return discountSource==null||actor==owner&&RangedCombatRuntime.paidManifest(actor)==discountSource
+                    &&discountSource.paidIntensity(actor)==discountTier;
+        }
         private final ServerPlayer owner;
         private final RangedNativeRecovery.Snapshot resource;
         private final RangedPreferences choices;
@@ -70,10 +76,12 @@ public final class RangedManaPlanner {
         private final RetainedObservation retained;
         private WorkQuote(ServerPlayer owner,RangedNativeRecovery.Snapshot resource,RangedPreferences choices,
                 RangedJudgmentBudget.WorkPlan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double net){
-            this(owner,resource,choices,numerical,spending,intelligence,reserve,net,null);
+            this(owner,resource,choices,numerical,spending,intelligence,reserve,net,null,null,0);
         }
         private WorkQuote(ServerPlayer owner,RangedNativeRecovery.Snapshot resource,RangedPreferences choices,
-                RangedJudgmentBudget.WorkPlan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double net,RetainedObservation retained){
+                RangedJudgmentBudget.WorkPlan numerical,RangedJudgmentBudget.Spending spending,double intelligence,double reserve,double net,RetainedObservation retained,
+                RangedManifestController discountSource,int discountTier){
+            this.discountSource=discountSource;this.discountTier=discountTier;
             this.retained=retained;
             this.owner=owner;this.resource=resource;this.choices=choices;this.numerical=numerical;this.spending=spending;
             this.intelligence=intelligence;this.reserve=reserve;projectedNetSecond=net;
@@ -83,7 +91,7 @@ public final class RangedManaPlanner {
         public double reserveMana(){return reserve;}
         public double projectedNetSecond(){return projectedNetSecond;}
         public long preferencesRevision(){return choices.revision();}
-        boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){return actor==owner&&resource.contextCurrent(actor)&&choices.equals(liveChoices)
+        boolean selectionCurrent(ServerPlayer actor,RangedPreferences liveChoices){return actor==owner&&discountCurrent(actor)&&resource.contextCurrent(actor)&&choices.equals(liveChoices)
                 &&Double.compare(TemporaryStatBonusManager.effectiveIntelligence(actor),intelligence)==0&&(retained==null||retained.current(actor));}
         public boolean current(ServerPlayer actor,RangedPreferences liveChoices){return selectionCurrent(actor,liveChoices)&&resource.current(actor);}
     }
@@ -178,12 +186,27 @@ public final class RangedManaPlanner {
         double horizonAllowance=Math.max(0,(resource.nativeMana()-reserve+5*recovered-forecast.dueFiveSeconds())/5);
         double automaticAllowance=Math.min(discretionary,Math.max(0,Math.min(discretionary*rateShare,horizonAllowance)));
         boolean manual=outputFraction>0;Optional<RangedJudgmentBudget.WorkPlan> plan;
-        if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
+        var source=defensive?RangedCombatRuntime.paidManifest(owner):null;
+        int tier=source==null?0:source.paidIntensity(owner);
+        if(tier>0){
+            // Only emergencyMotion enters this branch. Keep the full route and
+            // heat weight. Apply the discount before checking the actual bank.
+            if(pool!=Pool.UTILITY||!fixedMotion||!manual||firingLoad!=1||band!=UncappedProgressionRules.Band.NOMINAL)
+                return workDenied(Denial.BAD_CONTEXT);
+            var base=UncappedProgressionRules.quote(band,
+                    com.huntersandgates.progression.UncappedStatChannels.linearChannel(intelligence),0,weight);
+            if(base.isEmpty())return workDenied(Denial.BAD_CONTEXT);
+            int price=RangedManifestIntensity.dodgePrice(base.getAsInt(),tier);
+            double bank=snapshot.availableMana(),remaining=bank-price;
+            if(remaining<snapshot.dodgeReserve()||!(remaining<bank)||Math.abs((bank-remaining)-price)>1e-6)
+                return workDenied(Denial.MANUAL_UNAFFORDABLE);
+            plan=Optional.of(new RangedJudgmentBudget.WorkPlan(weight,0,price));
+        }else if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
         else plan=RangedAutomaticOutput.quote(snapshot,weight,firingLoad,band,automaticAllowance,
                 choices.spending()==RangedPreferences.Spending.AUTO&&resource.completeRecoveryWindow()&&recovered==0);
         if(plan.isEmpty())return workDenied(manual?Denial.MANUAL_UNAFFORDABLE:Denial.NO_PAYABLE_OUTPUT);
         if(!resource.current(owner))return workDenied(Denial.BAD_CONTEXT);
-        return new WorkResult(Denial.NONE,Optional.of(new WorkQuote(owner,resource,choices,plan.orElseThrow(),spending,intelligence,protectedNow,recovered-forecast.continuingPerSecond(),retained==null?null:new RetainedObservation(retained,limits))));
+        return new WorkResult(Denial.NONE,Optional.of(new WorkQuote(owner,resource,choices,plan.orElseThrow(),spending,intelligence,protectedNow,recovered-forecast.continuingPerSecond(),retained==null?null:new RetainedObservation(retained,limits),source,tier)));
     }
     /** Source-owned upkeep pricing only. A native original paid source must
      * still separately issue the exact real positive debit before continuing. */

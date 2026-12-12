@@ -72,6 +72,21 @@ public final class ClientEyeCues {
             if(SansEyePulse.preferred(sample(previous),cue)==cue)next.put(owner,e);
         }
         sources=Map.copyOf(next);
+        var mc=Minecraft.getInstance();
+        if(mc.player==null||mc.isPaused()||mc.options.getCameraType().isFirstPerson()||mc.options.particles().get()==net.minecraft.client.ParticleStatus.MINIMAL)return;
+        int tier=com.huntersandgates.monarch.input.client.ManifestSceneClient.intensity(mc.player);
+        var visual=settings.get(mc.player);
+        if(tier==0||visual==null||!visual.state().pulses())return;
+        // Owner-local orbit. Native particles remain briefly behind a moving
+        // body. Never modify the skin, world lighting or other players' views.
+        int tint=visual.state().argb();
+        var color=new org.joml.Vector3f(((tint>>16)&255)/255f,((tint>>8)&255)/255f,(tint&255)/255f);
+        var dust=new net.minecraft.core.particles.DustParticleOptions(color,.55f+.08f*tier);
+        for(int i=0;i<tier;i++){
+            double angle=(mc.player.tickCount%120)*Math.PI/15+i*2*Math.PI/tier;
+            double height=mc.player.getBbHeight()*(.45+.35*Math.sin(angle*.75));
+            level.addParticle(dust,mc.player.getX()+.52*Math.cos(angle),mc.player.getY()+height,mc.player.getZ()+.52*Math.sin(angle),0,.015,0);
+        }
     }
 
     public static SansEyePulse.Cue current(AbstractClientPlayer player){
@@ -82,9 +97,10 @@ public final class ClientEyeCues {
         if(snapshot==null)return cue!=null&&cue.valid()?cue:null; // legacy cast-only clients/servers
         var state=snapshot.state();
         if(!state.pulses())return null;
-        boolean steady=state.steady()&&receiptClock.fresh(snapshot.received(),45);
+        int tier=com.huntersandgates.monarch.input.client.ManifestSceneClient.intensity(player);
+        boolean steady=(state.steady()||tier>0)&&receiptClock.fresh(snapshot.received(),45);
         // Stable head-local shimmer, not a spawned construct or a world light source.
-        int phase=(int)Math.floorMod(level.getGameTime(),120L);
+        int phase=(int)Math.floorMod(level.getGameTime(),120L)*(1+tier)%120;
         return SansEyePulse.selectForSettings(cue,steady,state.argb(),snapshot.visual().side(),phase,player.getId());
     }
 

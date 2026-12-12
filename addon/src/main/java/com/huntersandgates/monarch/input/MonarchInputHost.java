@@ -31,6 +31,7 @@ public final class MonarchInputHost {
             var host=ACTIVE.get(p);if(host!=null&&host.connection==p.connection)host.input.receiveChoice(choice.command(),p.server.getTickCount(),host::choice);
         });
         bus.addListener(MonarchControlPacket::register);bus.addListener(MonarchControlStatePacket::register);bus.addListener(MonarchSettingsOpenPacket::register);bus.addListener(RangedHudPacket::register);bus.addListener(RangedFlightInputPacket::register);
+        bus.addListener(ManifestScenePacket::register);
     }
     /** Existing original controls epoch only; input cannot create a host,
      * runtime, migration, native readiness or an entitlement. */
@@ -55,6 +56,18 @@ public final class MonarchInputHost {
         final MonarchInputSession input;
         RangedPlayerSessions.Ready ready;
         MonarchControlStatePacket.State last;boolean closed;long nextState,nextOpen;
+        RangedCombatRuntime.ManifestScene lastScene;
+        long nextScene;
+        void publishScene(){
+            if(!connection.hasChannel(ManifestScenePacket.TYPE.id())||owner.connection!=connection)return;
+            var scene=!closed&&ready!=null&&ready.current(owner)?RangedCombatRuntime.manifestScene(owner).orElse(null):null;
+            int tick=owner.server.getTickCount();
+            if(java.util.Objects.equals(lastScene,scene)&&(scene==null||tick<nextScene))return;
+            var source=scene==null?lastScene.source():scene.source();
+            PacketDistributor.sendToPlayer(owner,new ManifestScenePacket(nonce,owner.getUUID(),owner.level().dimension().location(),
+                    source,tick,scene==null?0:scene.intensity()));
+            lastScene=scene;nextScene=(long)tick+10;
+        }
         Host(ServerPlayer p){owner=p;connection=p.connection;session=PowerCombat.castSession(p);
             input=new MonarchInputSession(nonce,this::current,this::intent);}
         boolean epochCurrent(){return !closed&&supported(owner)&&owner.connection==connection&&PowerCombat.isCurrentSession(owner,session);}
@@ -91,7 +104,7 @@ public final class MonarchInputHost {
             if(!epochCurrent()){close();return;}
             ready=RangedPlayerSessions.ready(owner).orElse(null);
             if(!epochCurrent()){close();return;}
-            input.tick(owner.server.getTickCount());if(!epochCurrent()){close();return;}publish(false);
+            input.tick(owner.server.getTickCount());if(!epochCurrent()){close();return;}publish(false);publishScene();
         }
         void publish(boolean force){
             long now=owner.server.getTickCount();if(!force&&now<nextState)return;nextState=now+10;
@@ -106,7 +119,7 @@ public final class MonarchInputHost {
             if(status==MonarchControlStatePacket.Status.READY&&connection.hasChannel(RangedHudPacket.TYPE.id()))
                 RangedCombatRuntime.current(owner).flatMap(RangedCombatRuntime::hud).ifPresent(snapshot->PacketDistributor.sendToPlayer(owner,new RangedHudPacket(nonce,owner.getUUID(),snapshot)));
         }
-        void close(){if(closed)return;closed=true;input.retire();if(owner.connection==connection)publish(true);}
+        void close(){if(closed)return;closed=true;input.retire();if(owner.connection==connection){publish(true);publishScene();}}
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         for(var entry:List.copyOf(ACTIVE.entrySet()))if(entry.getKey().server==event.getServer()){

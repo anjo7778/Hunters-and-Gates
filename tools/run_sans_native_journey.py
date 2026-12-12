@@ -238,6 +238,17 @@ def verify_native_job_results(output,host):
             require(row['native_job_observations'][0]['points']==0,'Native quest points cannot be preseeded')
         else:
             require(row.get('native_job_basic_resistance_after_claim') is True,'Basic resistance requires an actual completed native claim')
+            require(row.get('native_job_durable_after_claim_no_replay') is True,'Claimed native job must retain the durable checkpoint and reject replay')
+            root,upkeep=row['manifest_root'],row['manifest_upkeep']
+            for payment in (root,upkeep):
+                require(type(payment) is dict and all(type(payment[k]) is str and str(uuid.UUID(payment[k]))==payment[k] for k in ('event','source')),'Original source and payment UUIDs required')
+                require(type(payment['tick']) is int and payment['tick']>0 and all(type(payment[k]) in (float,int) and math.isfinite(payment[k]) and payment[k]>=0 for k in ('before','after','paid'))
+                        and payment['paid']>0 and payment['paid']==int(payment['paid']) and payment['before']-payment['after']==payment['paid'],'Original positive integral Manifestation debit required')
+            require(root['source']==upkeep['source'] and root['event']!=upkeep['event'] and upkeep['tick']==root['tick']+20
+                    and row.get('manifest_dismissed_without_refund') is True,'Same source, distinct maintenance debit and no refund required')
+            receipts=[r for r in row['native_job_actual_root_mana_receipts'] if r['source_ability']=='sans_authority']
+            require(len(receipts)==1 and receipts[0]['actor']==row['owner'] and receipts[0]['event']==root['event']
+                    and receipts[0]['observed_native_server_tick']==root['tick'] and receipts[0]['actual_paid_mana']==root['paid'],'Original player root receipt must match Manifestation')
             require(all(row.get(k) is True for k in ('native_job_original_eligibility_reopened','native_job_six_real_chambers','native_job_original_selection_and_finish','native_job_no_authority_grant','native_job_completed_certificate_rejected_during_custody_retirement','native_job_actual_claim_after_fresh_custody')),'Persisted real prerequisites, all six chambers, original selection/finish and no unearned Authority required')
             require(row['native_job_actual_identity']=='huntersgates:soul_warden' and row['native_job_actual_job']>0,'Actual original stable native Vessel assignment required')
             required={'GASTER':2,'BONES':2,'GRAVITY':1,'EVASION':1,'COMBINED':3,'GUARDIAN':1}

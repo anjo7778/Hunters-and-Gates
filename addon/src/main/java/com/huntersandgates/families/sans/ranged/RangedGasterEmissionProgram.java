@@ -51,11 +51,15 @@ public final class RangedGasterEmissionProgram {
                 ||resource.nativeManaCost()<1||!Double.isFinite(resource.outputRawIntelligence())||resource.outputRawIntelligence()<0
                 ||prepared.charges().size()!=nodes.size())throw new IllegalArgumentException("Exact native-priced Gaster batch required");
         var kinds=nodes.stream().map(RangedBlasterGeometryPlan.Node::kind).toList();
-        var shots=schedule(prepared.firing(),kinds,prepared.charges());
+        var shots=schedule(prepared.firing(),kinds,prepared.charges(),prepared.chargeTier());
         return new Program(shots,kinds,resource.outputRawIntelligence(),resource.nativeManaCost());
     }
     /** Shared arithmetic only; no emission here can authorize a native hit. */
     static List<Shot> schedule(RangedPreferences.Firing mode,List<RangedBlasterGeometryPlan.Kind> kinds,List<RangedGasterPlanning.Charge> charges){
+        return schedule(mode,kinds,charges,0);
+    }
+    private static List<Shot> schedule(RangedPreferences.Firing mode,List<RangedBlasterGeometryPlan.Kind> kinds,
+            List<RangedGasterPlanning.Charge> charges,int tier){
         if(mode==null||mode==RangedPreferences.Firing.AUTO||kinds==null||charges==null||kinds.isEmpty()||kinds.size()>72||charges.size()!=kinds.size())
             throw new IllegalArgumentException("Resolved bounded firing program required");
         if(mode==RangedPreferences.Firing.SINGLE&&kinds.size()!=1)
@@ -63,7 +67,7 @@ public final class RangedGasterEmissionProgram {
         var shots=new ArrayList<Shot>();boolean[] seen=new boolean[kinds.size()];
         for(var charge:charges){
             int node=charge.node();
-            if(node<0||node>=kinds.size()||seen[node]||kinds.get(node)==null||charge.firstFireInTicks()<kinds.get(node).chargeTicks)
+            if(node<0||node>=kinds.size()||seen[node]||kinds.get(node)==null||charge.firstFireInTicks()<RangedManifestIntensity.chargeTicks(kinds.get(node).chargeTicks,tier))
                 throw new IllegalArgumentException("Every real node must finish its paid charge");
             seen[node]=true;int first=charge.firstFireInTicks();
             switch(mode){

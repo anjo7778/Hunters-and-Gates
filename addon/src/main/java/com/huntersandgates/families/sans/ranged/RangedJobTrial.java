@@ -104,6 +104,17 @@ public final class RangedJobTrial {
     public static boolean certified(ServerPlayer p){
         if(!nativeReady(p)||!p.level().dimension().equals(Level.OVERWORLD)
                 ||RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isEmpty())return false;
+        return durableCompletion(p);
+    }
+    /** After native selection the slot is occupied. Check the original
+     * checkpoint without ever making the occupied job eligible for a claim. */
+    public static boolean completedAfterClaim(ServerPlayer p){
+        return physical(p)&&adopted(p)&&p.level().dimension().equals(Level.OVERWORLD)
+                &&RangedPlayerSessions.alreadyReady(p)
+                &&JudgmentNativeAccess.view(p).filter(v->v.ownsSans()&&v.soulWarden()&&v.nativeFinished()
+                        &&!v.vacant()&&!v.selectionPending()).isPresent()&&durableCompletion(p);
+    }
+    private static boolean durableCompletion(ServerPlayer p){
         var journal=RangedJobJournal.get(p.server);var saved=journal.read(p.getUUID());
         if(saved==null||saved.pendingReturn()||saved.completed()!=6||!journal.durable())return false;
         // A saved-data load proves original durable custody. In-process writes

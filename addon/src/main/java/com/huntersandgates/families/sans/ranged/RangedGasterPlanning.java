@@ -34,9 +34,17 @@ public final class RangedGasterPlanning {
         private final RangedBlasterGeometryPlan.Plan geometry;
         private final RangedPreferences.Firing firing;
         private final List<Charge> charges;
+        private final RangedManifestController accelerator;
+        private final int tier;
+        int chargeTier(){return tier;}
+        boolean chargeCurrent(ServerPlayer player){
+            return owner==player&&(accelerator==null||RangedCombatRuntime.paidManifest(player)==accelerator
+                    &&accelerator.paidIntensity(player)==tier);
+        }
         private Prepared(ServerPlayer owner,RangedPreferences choices,RangedCapacityLedger capacity,
                 RangedCapacityLedger.Occupied occupied,RangedManaPlanner.Quote resource,
-                RangedBlasterGeometryPlan.Plan geometry,RangedPreferences.Firing firing,List<Charge> charges){
+                RangedBlasterGeometryPlan.Plan geometry,RangedPreferences.Firing firing,List<Charge> charges,RangedManifestController accelerator,int tier){
+            this.accelerator=accelerator;this.tier=tier;
             this.owner=owner;session=PowerCombat.castSession(owner);this.choices=choices;this.capacity=capacity;
             this.occupied=occupied;this.resource=resource;this.geometry=geometry;this.firing=firing;this.charges=List.copyOf(charges);
         }
@@ -48,7 +56,7 @@ public final class RangedGasterPlanning {
          * native invocation must own the exact prepared object and its output;
          * a matching record, UUID or successful decoder cannot fund effects. */
         public boolean current(ServerPlayer actor,RangedPreferences liveChoices){
-            return actor==owner&&PowerCombat.isCurrentSession(owner,session)&&resource.current(owner,liveChoices)
+            return chargeCurrent(actor)&&PowerCombat.isCurrentSession(owner,session)&&resource.current(owner,liveChoices)
                     &&choices.equals(liveChoices)&&capacity.matches(owner.getUUID(),session)
                     &&capacity.occupied().equals(occupied)&&geometry.currentObservation(owner);
         }
@@ -224,14 +232,16 @@ public final class RangedGasterPlanning {
         var placed=RangedBlasterGeometryPlan.prepare(owner,observation,g,kinds,nativeReach,assignment,placement);
         if(placed.plan().isEmpty())return new Result(Denial.GEOMETRY,Optional.empty(),RangedManaPlanner.Denial.NONE,placed.denial());
         var charges=new ArrayList<Charge>(kinds.size());
-        int sharedCharge=kinds.stream().mapToInt(kind->kind.chargeTicks).max().orElseThrow();
+        var accelerator=RangedCombatRuntime.paidManifest(owner);
+        int tier=accelerator==null?0:accelerator.paidIntensity(owner);
+        int sharedCharge=kinds.stream().mapToInt(kind->RangedManifestIntensity.chargeTicks(kind.chargeTicks,tier)).max().orElseThrow();
         for(int i=0;i<kinds.size();i++){
-            int ready=kinds.get(i).chargeTicks;
+            int ready=RangedManifestIntensity.chargeTicks(kinds.get(i).chargeTicks,tier);
             int delay=switch(firing){case VOLLEY->sharedCharge-ready;case SEQUENTIAL->i*3;case RAPID->i;
                 case CHARGED->8;case DELAYED->20;case SWEEPING->i*2;default->0;};
             charges.add(new Charge(i,ready+delay));
         }
-        var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges);
+        var prepared=new Prepared(owner,choices,capacity,occupied,resource,placed.plan().orElseThrow(),firing,charges,accelerator,tier);
         return prepared.current(owner,choices)?new Result(Denial.NONE,Optional.of(prepared),RangedManaPlanner.Denial.NONE,RangedBlasterGeometryPlan.Denial.NONE):denied(Denial.STALE);
     }
     /** Forecast-only priority over the SAME already observed allowed bodies.

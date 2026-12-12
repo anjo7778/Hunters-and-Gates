@@ -347,10 +347,27 @@ public final class RangedCombatRuntime {
         if(!live()||source==null||!source.ownedBy(owner)||!source.pendingFunding()||manifest!=null&&!manifest.isRemoved())return false;
         manifest=source;return true;
     }
+    public record ManifestScene(UUID source,int intensity){}
+    public static Optional<ManifestScene> manifestScene(ServerPlayer owner){
+        var source=paidManifest(owner);
+        if(source==null)return Optional.empty();
+        int tier=source.paidIntensity(owner);
+        return tier>0?Optional.of(new ManifestScene(source.getUUID(),tier)):Optional.empty();
+    }
+    static RangedManifestController paidManifest(ServerPlayer owner){
+        if(owner==null||!owner.server.isSameThread())return null;
+        var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return null;
+        var source=runtime.manifestation();return source!=null&&source.supportsOriginalOwner(owner)?source:null;
+    }
+    /** Read-only multiplier for a delivered paid exposure. No extra hit,
+     * cast admission, Karma event or stored bonus for a later volley. */
+    public static double deliveredOutputFactor(ServerPlayer owner,com.huntersandgates.platform.PowerCatalog.Step step){
+        if(step!=RangedExecutionDefinitions.GASTER&&step!=RangedExecutionDefinitions.BONES
+                &&step!=RangedExecutionDefinitions.GRAVITY)return 1;
+        return RangedManifestIntensity.outputFactor(paidManifestIntensity(owner));
+    }
     static int paidManifestIntensity(ServerPlayer owner){
-        if(owner==null||!owner.server.isSameThread())return 0;
-        var runtime=ACTIVE.get(owner);if(runtime==null||!runtime.live())return 0;
-        var source=runtime.manifestation();return source==null?0:source.paidIntensity(owner);
+        var source=paidManifest(owner);return source==null?0:source.paidIntensity(owner);
     }
     RangedGasterController persistentGaster(){
         if(!live())return null;

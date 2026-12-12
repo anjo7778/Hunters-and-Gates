@@ -21,7 +21,8 @@ import net.solocraft.network.SololevelingModVariables;
 /** Non-spendable observations at the actual native regeneration callback.
  * Native base and existing stage gains are separate. Login, refunds, death,
  * reservoir refresh and arbitrary tick-to-tick MP changes are never samples.
- * No resources, permissions, saved data, cooldowns or abilities are written.
+ * Only a paid Manifestation interval can add a separate bounded increment
+ * after the native stage. That increment never enters either recovery rate.
  * Staged only; real callback ordering and native profiles remain unqualified. */
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class RangedNativeRecovery {
@@ -116,7 +117,7 @@ public final class RangedNativeRecovery {
         private final UUID session;
         private final double before;
         private double afterBase,afterStage;
-        private boolean baseFinished,stageFinished,closed,invalid;
+        private boolean baseFinished,stageFinished,closed,invalid,manifestChecked;
         private Scope(ServerPlayer owner,SololevelingModVariables.PlayerVariables cap){
             this.owner=owner;this.cap=cap;world=owner.serverLevel();tick=owner.server.getTickCount();before=cap.MP;
             session=PowerCombat.castSession(owner);
@@ -134,11 +135,51 @@ public final class RangedNativeRecovery {
             if(!baseFinished||stageFinished){invalid=true;return;}
             if(current()){afterStage=cap.MP;stageFinished=true;}
         }
+        public void manifestation(net.neoforged.bus.api.Event event){
+            if(manifestChecked||!stageFinished||!baseFinished||!(event instanceof net.neoforged.neoforge.event.tick.PlayerTickEvent.Post post)
+                    ||post.getEntity()!=owner||!finite(afterBase)||!finite(afterStage)||afterBase<=before||afterStage<afterBase
+                    ||!current()||cap.MP!=afterStage||!nativeBoundary())return;
+            manifestChecked=true;
+            var source=RangedCombatRuntime.paidManifest(owner);
+            if(source==null||!playerTickBoundary()||HunterMana.isFree(owner))return;
+            double maximum=HunterMana.maximum(owner);
+            if(!finite(maximum)||maximum<=afterStage||HunterMana.current(owner)!=afterStage)return;
+            try(var permit=source.recovery(owner,tick,afterBase-before,maximum-afterStage)){
+                if(permit==null)return;
+                double next=permit.playerBankAfter(afterStage,maximum);
+                if(next<=afterStage||!current()||RangedCombatRuntime.paidManifest(owner)!=source
+                        ||HunterMana.maximum(owner)!=maximum||cap.MP!=afterStage)return;
+                permit.committed(next-afterStage);
+                cap.MP=next;
+                cap.syncPlayerVariables(owner);
+            }
+        }
+        private static boolean playerTickBoundary(){
+            // The public execute(Entity) overload and independently posted
+            // events cannot supply a natural player tick. Inspect only the
+            // original short path from the native subscriber to Player.tick.
+            return WALKER.walk(frames->{
+                var it=frames.limit(32).iterator();boolean subscriber=false;
+                while(it.hasNext()){
+                    var frame=it.next();var type=frame.getDeclaringClass();
+                    if(type==net.solocraft.procedures.ManaRegenProcedure.class&&frame.getMethodName().equals("onPlayerTick")){
+                        if(subscriber)return false;
+                        subscriber=true;
+                    }
+                    if(type==net.neoforged.neoforge.event.EventHooks.class&&frame.getMethodName().equals("firePlayerTickPost")){
+                        if(!subscriber||!it.hasNext())return false;
+                        var parent=it.next();
+                        return parent.getDeclaringClass()==net.minecraft.world.entity.player.Player.class&&parent.getMethodName().equals("tick");
+                    }
+                }
+                return false;
+            });
+        }
         @Override public void close(){
             if(closed)return;
             boolean commit=nativeBoundary()&&current()&&baseFinished&&stageFinished&&finite(afterBase)&&finite(afterStage);
             closed=true;OPEN.remove(owner,this);
-            if(commit)observe(owner,session,tick,Math.max(0,afterBase-before),Math.max(0,afterStage-afterBase),afterStage);
+            if(commit&&finite(cap.MP))observe(owner,session,tick,Math.max(0,afterBase-before),Math.max(0,afterStage-afterBase),cap.MP);
         }
     }
     private static void prune(History history,int tick){

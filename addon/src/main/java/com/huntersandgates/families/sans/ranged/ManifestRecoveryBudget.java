@@ -61,6 +61,15 @@ public final class ManifestRecoveryBudget {
         private boolean closed;
         private Permit(ManifestRecoveryBudget owner,double maximum){this.owner=owner;this.maximum=maximum;}
         public double maximumAdditional(){return maximum;}
+        /** Round the actual representable bank down when addition rounds up.
+         * Decline the increment if even one ulp would exceed this permit. */
+        public double playerBankAfter(double bank,double limit){
+            if(owner.resource!=Resource.PLAYER_MANA||!permits(0)||!Double.isFinite(bank)||bank<0
+                    ||!Double.isFinite(limit)||limit<bank)throw new IllegalArgumentException("Current player permit and finite bank required");
+            double result=Math.min(limit,bank+maximum);
+            if(result>bank&&!permits(result-bank))result=Math.nextDown(result);
+            return result>bank&&permits(result-bank)?result:bank;
+        }
         /** Check the actual representable native before/after delta BEFORE
          * applying it. Large double banks may permit no positive safe gain. */
         public boolean permits(double actual){

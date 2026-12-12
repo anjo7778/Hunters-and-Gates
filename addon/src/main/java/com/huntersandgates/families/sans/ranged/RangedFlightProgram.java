@@ -39,8 +39,14 @@ final class RangedFlightProgram {
         // client gravity steps can arrive between server support updates.
         // Arresting velocity alone leaves each small height loss permanent.
         // Recover gradually through the SAME speed/force/work/terrain gates.
-        if(strafe==0&&forward==0&&!ascend&&!descend&&Math.abs(originalNeutralHeightError)>.005)
-            vertical=Math.clamp(originalNeutralHeightError*.25,-speed*.75,speed*.75);
+        if(strafe==0&&forward==0&&!ascend&&!descend&&Math.abs(originalNeutralHeightError)>.005){
+            // LivingEntity zeroes components below .003 before travel.
+            // A smaller nonzero request never closes the error and also
+            // prevents the exact-zero paid support packet. Leave two wire
+            // units for truncation, still below the .005 stop tolerance.
+            double correction=Math.max(26.0/8000,Math.abs(originalNeutralHeightError)*.25);
+            vertical=Math.copySign(Math.min(correction,speed*.75),originalNeutralHeightError);
+        }
         var desired=horizontal.add(0,vertical,0);
         // Bounded force toward requested native-input motion. A large
         // external knockback is refused above, never erased or clamped away.

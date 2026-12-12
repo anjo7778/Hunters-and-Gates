@@ -63,6 +63,22 @@ final class RangedFlightProgramTest {
         }
         assertTrue(Math.abs(error)<=.005);
     }
+    @Test void smallCorrectionsSurviveWireQuantizationAndNativeTravelThreshold(){
+        for(double initial:new double[]{.00500001,.006,.0088,.0092,.0119,.012,.08,.31203200756836225})for(int sign:new int[]{-1,1}){
+            double error=sign*initial;var velocity=new Vec3(0,-.0784000015258789,0);
+            for(int tick=0;tick<40;tick++){
+                var motion=RangedFlightProgram.propose(velocity,.08,0,0,0,false,false,false,RangedDevelopmentLimits.MASTER,error).orElseThrow();
+                double wire=(int)(motion.next().y*8000)/8000.0;
+                assertTrue(motion.next().subtract(velocity).length()<=.160000001);
+                if(Math.abs(error)<=.005){
+                    assertEquals(Vec3.ZERO,motion.desired());assertEquals(Vec3.ZERO,motion.next());break;
+                }
+                assertTrue(Math.abs(wire)>=.003&&Math.abs(wire)<Math.abs(error)&&wire*error>0);
+                error-=wire;velocity=new Vec3(0,(wire-.08)*(double).98f,0);
+            }
+            assertTrue(Math.abs(error)<=.005);
+        }
+    }
     @Test void neutralHeightCorrectionCannotOverrideDirectionOrAmplifyKnockbackForce(){
         var moving=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,1,true,false,false,RangedDevelopmentLimits.MASTER,1).orElseThrow();
         var original=RangedFlightProgram.propose(Vec3.ZERO,.08,0,0,1,true,false,false,RangedDevelopmentLimits.MASTER).orElseThrow();

@@ -28,7 +28,14 @@ public final class PrivateJudgmentMusic {
     private Scene scene,retiringScene;
     private int ticks,startedAt,starts,gainChanges;
     private float gain=-1;
-    public PrivateJudgmentMusic(Minecraft mc){this.mc=Objects.requireNonNull(mc);}
+    private final boolean loopManifestation,resumeFade;
+    private final int fadeIn,fadeOut;
+    public PrivateJudgmentMusic(Minecraft mc){this(mc,true,true,20,10);}
+    public PrivateJudgmentMusic(Minecraft mc,boolean loopManifestation,boolean resumeFade,int fadeIn,int fadeOut){
+        this.mc=Objects.requireNonNull(mc);
+        if(fadeIn<1||fadeIn>200||fadeOut<1||fadeOut>200)throw new IllegalArgumentException("Music fades must be 1 to 200 ticks");
+        this.loopManifestation=loopManifestation;this.resumeFade=resumeFade;this.fadeIn=fadeIn;this.fadeOut=fadeOut;
+    }
     private void thread(){if(!mc.isSameThread())throw new IllegalStateException("Native client thread required");}
     private void stopOwned(JudgmentScoreSound sound){
         if(sound==null)return;
@@ -65,7 +72,7 @@ public final class PrivateJudgmentMusic {
         }
         Scene next=localFileAvailable?observed.orElse(null):null;
         if(next==null){fadeCurrent();scene=null;return;}
-        if(current==null&&retiring!=null&&retiringScene!=null&&!retiring.isStopped()
+        if(resumeFade&&current==null&&retiring!=null&&retiringScene!=null&&!retiring.isStopped()
                 &&retiringScene.owner().equals(next.owner())&&retiringScene.world().equals(next.world())
                 &&retiringScene.lifecycle().equals(next.lifecycle())&&retiringScene.origin()==next.origin()){
             // Reversing a brief fade retains the existing stream and position.
@@ -83,17 +90,18 @@ public final class PrivateJudgmentMusic {
                     ||mc.options.getSoundSourceVolume(SoundSource.MUSIC)<=0||userVolume*next.intensity()<=0)return;
             // Keep at most the outgoing fade and this one new stream.
             float level=userVolume*next.intensity();
-            current=new JudgmentScoreSound(next.origin()==Origin.MANIFESTATION,level,20);
+            current=new JudgmentScoreSound(loopManifestation&&next.origin()==Origin.MANIFESTATION,level,fadeIn);
             startedAt=ticks;gain=level;starts++;remember(next.lifecycle());
             mc.getMusicManager().stopPlaying();mc.getSoundManager().play(current);
         }
+        scene=next;
         float level=userVolume*next.intensity();
         if(Float.compare(gain,level)!=0){gain=level;gainChanges++;current.setTarget(level,10);}
     }
     private void fadeCurrent(){
         if(current==null)return;
         if(retiring!=null)stopOwned(retiring);
-        current.fadeOut(10);retiring=current;retiringScene=scene;current=null;
+        current.fadeOut(fadeOut);retiring=current;retiringScene=scene;current=null;
     }
     /** Used by a narrowly scoped MusicManager tick hook. It pauses only native
      * background-song scheduling while this private stream/fade is active;

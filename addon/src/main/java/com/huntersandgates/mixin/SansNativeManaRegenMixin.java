@@ -9,7 +9,7 @@ import net.solocraft.api.HunterMana;
 import net.solocraft.procedures.ManaRegenProcedure;
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Staged callback observation; no additional regeneration or resource owner. */
+/** Preserve original and stage recovery before checking paid Manifestation. */
 @Mixin(value=ManaRegenProcedure.class,remap=false)
 public abstract class SansNativeManaRegenMixin {
     @WrapMethod(method="execute(Lnet/neoforged/bus/api/Event;Lnet/minecraft/world/entity/Entity;)V")
@@ -19,7 +19,10 @@ public abstract class SansNativeManaRegenMixin {
             original.call(event,actor);
             if(observation!=null)observation.baseFinished();
             SansNativePassives.afterManaRegen(actor,before);
-            if(observation!=null)observation.stageFinished();
+            if(observation!=null){
+                observation.stageFinished();
+                observation.manifestation(event);
+            }
         }
     }
 }

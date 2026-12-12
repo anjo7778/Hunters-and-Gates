@@ -26,14 +26,14 @@ public final class RangedEvasionPlanning {
         public boolean airborne(){return airborne;}
         public RangedManaPlanner.WorkQuote resource(){return resource;}
         public RangedThreatObservation.Snapshot observation(){return observed;}
-        public boolean currentObservation(ServerPlayer p){return p==owner&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.observationCurrent()&&route.boundaryCurrent()
+        public boolean currentObservation(ServerPlayer p){return p==owner&&resource.discountCurrent(p)&&RangedShortcutPlanning.motionReady(p)&&observed.current(p)&&route.observationCurrent()&&route.boundaryCurrent()
                 &&(!airborne||RangedAirborneEvasion.metadata(p,gravity));}
         /** Full current-world forecast at the original final pre-debit boundary
          * and again after native commit observers, immediately before motion.
          * Bookkeeping retains original identity, action and boundary vetoes;
          * the complete current first-leg geometry is inside this forecast. */
         public Activation activationStatus(ServerPlayer p){
-            if(p!=owner||!RangedShortcutPlanning.motionReady(p)||!observed.current(p)||airborne&&!RangedAirborneEvasion.metadata(p,gravity))return Activation.OBSERVATION;
+            if(p!=owner||!resource.discountCurrent(p)||!RangedShortcutPlanning.motionReady(p)||!observed.current(p)||airborne&&!RangedAirborneEvasion.metadata(p,gravity))return Activation.OBSERVATION;
             if(!route.observationCurrent()||!route.boundaryCurrent())return Activation.ROUTE;
             return observed.terrainCurrent(p)&&futureClear(p,envelopes,airborne,gravity,route.destination())?Activation.CURRENT:Activation.FORECAST;
         }

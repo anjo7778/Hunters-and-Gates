@@ -69,7 +69,13 @@ public final class JudgmentProgressCommands {
         }
         if(com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(owner)){
             tell(source,com.huntersandgates.families.sans.ranged.RangedJobTrial.status(owner));
-            tell(source,"Hold the bone or gravity control to open its wheel. Release to save your choice, then tap to cast.");
+            tell(source,"In Key Binds under Monarch controls, use Primary cast for Gaster, Secondary cast for bones and Control for gravity.");
+            tell(source,"Hold Secondary cast or Control to open its wheel. Release to save your choice, then tap to cast.");
+            if(com.huntersandgates.families.sans.ranged.RangedSovereignResistance.active(owner)){
+                var scene=com.huntersandgates.families.sans.ranged.RangedCombatRuntime.manifestScene(owner);
+                tell(source,scene.isPresent()?"Judgment Incarnate is active at tier "+scene.get().intensity()+" of 3. Tap Authority with Manifestation selected to end it."
+                        :"Hold Authority and select Manifestation. Release, then tap Authority to activate Judgment Incarnate. It costs mana to start and maintain.");
+            }
             tell(source,"Use /hunterjudgment leave or /hunterjudgment abandon to exit. Completed chambers are preserved.");
             return 1;
         }

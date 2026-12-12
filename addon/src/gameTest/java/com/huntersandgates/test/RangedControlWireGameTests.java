@@ -30,6 +30,20 @@ public final class RangedControlWireGameTests {
                 var packet=new RangedHudPacket(nonce,owner,hud);RangedHudPacket.CODEC.encode(buffer,packet);
                 h.assertTrue(RangedHudPacket.CODEC.decode(buffer).equals(packet)&&!buffer.isReadable(),"Native owner HUD wire preserves exact paid/passive Eye observation with no unread tail");
             }
+            var lifecycle=UUID.randomUUID();
+            for(int tier:new int[]{1,2,3,0}){
+                buffer.clear();
+                var packet=new ManifestScenePacket(nonce,owner,h.getLevel().dimension().location(),lifecycle,42,tier);
+                ManifestScenePacket.CODEC.encode(buffer,packet);
+                h.assertTrue(ManifestScenePacket.CODEC.decode(buffer).equals(packet)&&!buffer.isReadable(),"Exact owner, session, world and paid form lifecycle only");
+            }
+            for(int invalid:new int[]{4,255}){
+                buffer.clear();buffer.writeUUID(nonce);buffer.writeUUID(owner);buffer.writeResourceLocation(h.getLevel().dimension().location());
+                buffer.writeUUID(lifecycle);buffer.writeVarInt(42);buffer.writeByte(invalid);
+                boolean rejected=false;
+                try{ManifestScenePacket.CODEC.decode(buffer);}catch(IllegalArgumentException expected){rejected=true;}
+                h.assertTrue(rejected,"Invalid Manifestation intensity cannot alias a paid scene");
+            }
             buffer.clear();buffer.writeUUID(nonce);buffer.writeVarLong(43);buffer.writeByte(0);buffer.writeByte(0);buffer.writeVarLong(21);
             boolean refused=false;try{MonarchControlPacket.Input.CODEC.decode(buffer);}catch(IllegalArgumentException invalid){refused=true;}
             h.assertTrue(refused,"Native wire position0 cannot alias a valid Monarch action");

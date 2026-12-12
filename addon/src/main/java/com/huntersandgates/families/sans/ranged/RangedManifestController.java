@@ -38,6 +38,15 @@ public final class RangedManifestController extends LeasedFamilyController imple
     private RangedNativeAdmission.Prepared plan;private FamilyExecution execution;private Continuation pending;
     private FamilyExecution.ManifestDebit continuing;private boolean rootPaid,tracked;private int intensity;private int rootTick=-1,lastDebitTick=-1,lastPrice;
     private final List<FamilyExecution.ManifestDebit> debits=new ArrayList<>();
+    private final ManifestRecoveryBudget budget=new ManifestRecoveryBudget(ManifestRecoveryBudget.Resource.PLAYER_MANA);
+    private int lastRecovery=-1;
+    private static final StackWalker CALLER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    ManifestRecoveryBudget.Permit recovery(net.minecraft.server.level.ServerPlayer owner,int tick,double base,double room){
+        if(CALLER.getCallerClass()!=RangedNativeRecovery.Scope.class||tick<=lastRecovery||continuing==null
+                ||!supportsOriginalOwner(owner)||!continuing.supports(this,tick))return null;
+        lastRecovery=tick;
+        return budget.naturalRecovery((long)tick+1,base,room);
+    }
     public RangedManifestController(EntityType<? extends RangedManifestController> type,Level level){super(type,level);}
     @Override protected void defineFamilyData(SynchedEntityData.Builder b){}
     @Override protected boolean followsOwner(){return true;}
@@ -65,7 +74,8 @@ public final class RangedManifestController extends LeasedFamilyController imple
         var prepared=RangedManifestPlanning.prepare(plan.owner(),choices,plan.runtime(),development,HunterMana.cost(plan.owner(),AbilityCost.LOW),this).orElse(null);
         if(prepared==null){discard();return;}
         pending=new Continuation(this,choices,prepared);var paid=execution.spendManifest(pending);pending=null;
-        if(paid==null){discard();return;}intensity=prepared.intensity();continuing=paid;lastPrice=paid.paidMana();debits.add(paid);plan.runtime().spending(prepared.resource().spending());
+        if(paid==null||!paid.supports(this,now)||!budget.upkeepPaid((long)now+1,paid.paidMana())){discard();return;}
+        intensity=prepared.intensity();continuing=paid;lastPrice=paid.paidMana();debits.add(paid);plan.runtime().spending(prepared.resource().spending());
     }
     int paidIntensity(net.minecraft.server.level.ServerPlayer player){
         return supportsOriginalOwner(player)?intensity:0;
@@ -78,5 +88,5 @@ public final class RangedManifestController extends LeasedFamilyController imple
         return List.of(new RangedManaForecast.Demand(RangedManaForecast.Channel.MANIFESTATION,lastPrice,Math.max(0,paid+RangedManifestPlanning.INTERVAL-now),RangedManifestPlanning.INTERVAL,
                 Math.max(1,(RangedManifestPlanning.LIFETIME-age+RangedManifestPlanning.INTERVAL-1)/RangedManifestPlanning.INTERVAL)));
     }
-    @Override protected void cleanup(FamilyExecution e){pending=null;if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}}
+    @Override protected void cleanup(FamilyExecution e){pending=null;budget.end();if(plan!=null)try{plan.runtime().removed(this);}finally{plan.close();}}
 }

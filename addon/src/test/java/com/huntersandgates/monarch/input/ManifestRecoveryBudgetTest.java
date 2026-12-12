@@ -5,6 +5,47 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ManifestRecoveryBudgetTest {
+    @Test void representableNativeBalanceNeverRoundsAboveThePaidAllowance(){
+        for(double bank:new double[]{0,.1,1000,1e9,Math.scalb(1.0,50),Math.scalb(1.0,53)}){
+            var budget=new ManifestRecoveryBudget(ManifestRecoveryBudget.Resource.PLAYER_MANA);
+            assertTrue(budget.upkeepPaid(1,1));
+            try(var permit=budget.naturalRecovery(1,.2,10)){
+                double after=permit.playerBankAfter(bank,bank+10);
+                assertTrue(after>=bank&&after-bank<=.1);
+                if(Math.ulp(bank)>.1)assertEquals(bank,after);
+                permit.committed(after-bank);
+                assertTrue(budget.withinPaidBound());
+            }
+        }
+    }
+    @Test void noBonusFromActivationAndNoOverflowOrOverfill(){
+        var budget=new ManifestRecoveryBudget(ManifestRecoveryBudget.Resource.PLAYER_MANA);
+        try(var permit=budget.naturalRecovery(1,100,100)){assertEquals(10,permit.playerBankAfter(10,110));}
+        assertTrue(budget.upkeepPaid(1,4));
+        try(var permit=budget.naturalRecovery(2,100,100)){
+            assertEquals(11,permit.playerBankAfter(10,11));
+            assertEquals(Double.MAX_VALUE,permit.playerBankAfter(Double.MAX_VALUE,Double.MAX_VALUE));
+            permit.committed(1);
+        }
+        try(var permit=budget.naturalRecovery(3,100,100)){
+            assertEquals(12,permit.playerBankAfter(11,100));
+            permit.committed(1);
+        }
+        try(var permit=budget.naturalRecovery(4,100,100)){assertEquals(12,permit.playerBankAfter(12,100));}
+    }
+    @Test void closedForeignAndInvalidPermitsCannotCalculateNewPlayerMana(){
+        var budget=new ManifestRecoveryBudget(ManifestRecoveryBudget.Resource.PLAYER_MANA);
+        var permit=budget.naturalRecovery(1,10,10);
+        assertThrows(IllegalArgumentException.class,()->permit.playerBankAfter(Double.NaN,1));
+        assertThrows(IllegalArgumentException.class,()->permit.playerBankAfter(3,2));
+        assertThrows(IllegalArgumentException.class,()->permit.playerBankAfter(0,Double.POSITIVE_INFINITY));
+        budget.end();
+        assertThrows(IllegalArgumentException.class,()->permit.playerBankAfter(1,2));
+        var other=new ManifestRecoveryBudget(ManifestRecoveryBudget.Resource.NATIVE_NPC_FATIGUE);
+        try(var foreign=other.naturalRecovery(1,10,10)){
+            assertThrows(IllegalArgumentException.class,()->foreign.playerBankAfter(1,2));
+        }
+    }
     @Test void activationOrBaseRecoveryAloneCannotSelfFundManifestation(){
         var budget=new ManifestRecoveryBudget(ManifestRecoveryBudget.Resource.PLAYER_MANA);
         try(var permit=budget.naturalRecovery(1,1000,1000)){assertEquals(0,permit.maximumAdditional());permit.committed(0);}

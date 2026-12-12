@@ -66,7 +66,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
                     ||source.getServer().getTickCount()!=tick)return false;
             var live=RangedPreferencesStore.read(source.plan.owner()).preferences().orElse(null);
             return choices.equals(live)&&maintenance.selectionCurrent(source.plan.owner(),live)
-                    &&(volley==null||volley.resource().selectionCurrent(source.plan.owner(),live)&&volley.geometry().currentObservation(source.plan.owner()));
+                    &&(volley==null||volley.chargeCurrent(source.plan.owner())&&volley.resource().selectionCurrent(source.plan.owner(),live)&&volley.geometry().currentObservation(source.plan.owner()));
         }
     }
     /** Read-only actual debit receipts; no request or new effect authority. */

@@ -68,7 +68,7 @@ public final class RangedVerdictController extends LeasedFamilyController implem
                 discard();return;
             }
             if(amount>0&&amount<=exposure.nativeBudget())execution.hitExposure(exposure,target,
-                    RangedSovereignResistance.receivedFraction(target)*amount/exposure.nativeBudget());
+                    RangedSovereignResistance.soulReceived(target)*amount/exposure.nativeBudget());
         }
         discard();
     }

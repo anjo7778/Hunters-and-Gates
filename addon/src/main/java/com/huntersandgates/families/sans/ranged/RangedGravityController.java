@@ -39,6 +39,9 @@ public final class RangedGravityController extends LeasedFamilyController implem
         if(plan==null||!plan.capacityActive(getUUID())||committedPlayerMana()!=plan.nativePrice()){discard();return;}
         age=elapsedNativePaidTicks();if(age<0){discard();return;}
         var program=plan.gravity().program();
+        // Sample once per delivered tick. Never boost existing body momentum.
+        double strength=e.actor() instanceof net.minecraft.server.level.ServerPlayer caster
+                ?RangedManifestIntensity.outputFactor(RangedCombatRuntime.paidManifestIntensity(caster)):1;
         if(!tracked){
             plan.runtime().track(this,this);tracked=true;
             if(program.action()==RangedPreferences.GravityAction.CRUSH){exposure=e.claimExposure("entry");if(exposure==null){discard();return;}}
@@ -74,7 +77,7 @@ public final class RangedGravityController extends LeasedFamilyController implem
             }
             if((age-program.chargeTicks())%2!=0)continue;
             if(program.action()==RangedPreferences.GravityAction.REPULSION&&control.impulses>0)continue;
-            var delta=program.impulse(control.original,body.position(),age).scale(RangedSovereignResistance.receivedFraction(body));if(delta.lengthSqr()<1e-8)continue;
+            var delta=program.impulse(control.original,body.position(),age).scale(strength*RangedSovereignResistance.receivedFraction(body));if(delta.lengthSqr()<1e-8)continue;
             var previous=body.getDeltaMovement();var motion=previous.add(delta);
             // Never erase an external high velocity or silently cap ordinary
             // player movement. Deny this additional force if not representable.

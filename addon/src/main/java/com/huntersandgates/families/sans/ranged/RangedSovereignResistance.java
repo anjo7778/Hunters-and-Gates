@@ -18,6 +18,10 @@ public final class RangedSovereignResistance {
     }
     // Provisional basic resistance. Apply once to the additional paid effect,
     // never to existing velocity, fall damage or the original mana receipt.
+    static double soulReceived(LivingEntity body){
+        if(!(body instanceof ServerPlayer player)||!active(player))return 1;
+        return RangedManifestIntensity.soulReceived(RangedCombatRuntime.paidManifestIntensity(player));
+    }
     static double receivedFraction(LivingEntity body){
         if(!(body instanceof ServerPlayer player)||!active(player))return 1;
         // One combined reduction, never a second multiplicative modifier.

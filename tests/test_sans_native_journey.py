@@ -301,8 +301,14 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
                        native_job_original_return_portal=True,native_job_no_premature_claim=True,native_job_original_quest_points=30,native_job_original_required_points=30,
                        native_job_actual_paid_hits=20,native_job_actual_paid_damage=1000,native_job_original_eligibility_reopened=True,native_job_six_real_chambers=True,
                        native_job_basic_resistance_after_claim=True,
+                       native_job_durable_after_claim_no_replay=True,
                        native_job_original_selection_and_finish=True,native_job_no_authority_grant=True,native_job_actual_identity='huntersgates:soul_warden',native_job_actual_job=2,
                        native_job_actual_chambers=list(enemies),native_job_original_chamber_enemies=deepcopy(enemies))
+        row=self.rows['reopened']
+        root,upkeep,source=(str(__import__('uuid').UUID(int=n)) for n in (400,401,402))
+        row.update(manifest_root=dict(event=root,source=source,tick=120,before=300,after=200,paid=100),
+                   manifest_upkeep=dict(event=upkeep,source=source,tick=140,before=200,after=100,paid=100),
+                   manifest_dismissed_without_refund=True,native_job_actual_root_mana_receipts=[dict(source_ability='sans_authority',actor=row['owner'],event=root,observed_native_server_tick=120,actual_paid_mana=100)])
         self.base.save()
     def rejected(self):
         self.base.save()
@@ -319,6 +325,13 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         self.rows['reopened']['native_job_original_chamber_enemies']['GUARDIAN'][0]=self.rows['reopened']['native_job_original_chamber_enemies']['GRAVITY'][0];self.rejected()
     def test_actual_original_native_selection_is_required(self):self.rows['reopened']['native_job_actual_job']=0;self.rejected()
     def test_job_requires_basic_resistance(self):del self.rows['reopened']['native_job_basic_resistance_after_claim'];self.rejected()
+    def test_job_requires_checkpoint_and_no_second_claim(self):self.rows['reopened']['native_job_durable_after_claim_no_replay']=False;self.rejected()
+    def test_manifest_replay(self):self.rows['reopened']['manifest_upkeep']['event']=self.rows['reopened']['manifest_root']['event'];self.rejected()
+    def test_manifest_replacement(self):self.rows['reopened']['manifest_upkeep']['source']=self.rows['reopened']['owner'];self.rejected()
+    def test_manifest_late_payment(self):self.rows['reopened']['manifest_upkeep']['tick']+=1;self.rejected()
+    def test_manifest_refund(self):self.rows['reopened']['manifest_dismissed_without_refund']=False;self.rejected()
+    def test_manifest_unpaid(self):self.rows['reopened']['manifest_upkeep']['after']=200;self.rejected()
+    def test_manifest_foreign_actor(self):self.rows['reopened']['native_job_actual_root_mana_receipts'][0]['actor']='other';self.rejected()
     def test_job_cannot_issue_last_judgment_authority(self):self.rows['reopened']['native_job_no_authority_grant']=False;self.rejected()
     def test_job_path_must_be_weaponless_without_deleting_owned_items(self):self.rows['adopted']['native_job_weaponless']=False;self.rejected()
     def test_job_inputs_must_use_the_original_native_pre_tick_phase(self):self.rows['adopted']['native_job_input_phase']='MANUAL_BODY_TICK';self.rejected()

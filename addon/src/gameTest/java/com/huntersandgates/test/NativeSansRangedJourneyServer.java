@@ -560,6 +560,7 @@ public final class NativeSansRangedJourneyServer {
         final List<Map<String,Object>> idleGasterDismissals=new ArrayList<>();
         final List<Map<String,Object>> settledEvasionInputs=new ArrayList<>();int settledEvasionInputsOmitted;
         boolean claimCustodyRetired;RangedPlayerSessions.Ready claimCustodyBefore;
+        RangedManifestController manifest;int manifestTick;UUID manifestRoot;
         BlockPos breaking,openedGateColumn;int breakingAt;boolean breakStopped;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> openedGateWorld;
         final Deque<Vec3> walkingRoute=new ArrayDeque<>();UUID walkingTarget;BlockPos walkingGate;int walkingPlannedAt;boolean walkingForward;
@@ -658,7 +659,14 @@ public final class NativeSansRangedJourneyServer {
                 if((trial.chamber().equals("GASTER")||trial.chamber().equals("COMBINED"))&&!trial.gaster()){cast(p,"gaster_blaster");return;}
                 cast(p,"bone_barrage");if(trial.chamber().equals("GUARDIAN"))cast(p,"gaster_blaster");return;
             }
-            check(p.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)&&RangedJobTrial.certified(p),"All six actual chambers and durable return must precede original native claim");
+            check(p.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD),"Original native claim requires the Overworld");
+            if(claimAt==0)check(RangedJobTrial.certified(p),"All six actual chambers and durable return must precede original native claim");
+            else{
+                check(RangedJobTrial.completedAfterClaim(p)&&!RangedJobTrial.certified(p)
+                        &&!com.huntersandgates.families.sans.JudgmentVesselClaim.ready(p),
+                        "The durable six-chamber record must survive selection without allowing a second claim");
+                s.report.put("native_job_durable_after_claim_no_replay",true);
+            }
             if(!claimCustodyRetired){
                 claimCustodyBefore=ready;
                 try(var held=PowerCombat.retireFamilySession(p,PowerFamily.SANS).orElseThrow()){
@@ -682,7 +690,47 @@ public final class NativeSansRangedJourneyServer {
             check(chambers.equals(Set.of("GASTER","BONES","GRAVITY","EVASION","COMBINED","GUARDIAN")),"Every actual original replacement chamber must be observed, not inferred from a copied certificate");
             s.report.put("native_job_six_real_chambers",true);s.report.put("native_job_original_selection_and_finish",true);s.report.put("native_job_no_authority_grant",true);
             s.report.put("native_job_actual_chambers",chambers);s.report.put("native_job_original_chamber_enemies",chamberEnemies);
-            s.report.put("native_job_actual_identity",state(p).vesselIdentity);s.report.put("native_job_actual_job",state(p).JOB);finish();
+            s.report.put("native_job_actual_identity",state(p).vesselIdentity);s.report.put("native_job_actual_job",state(p).JOB);
+            if(postClaimManifest(p))finish();
+        }
+        void tapManifest(ServerPlayer p){
+            long gesture=++sequence;
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                    new MonarchControlPacket.Input(s.player.controls.session(),gesture,11,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));
+        }
+        boolean postClaimManifest(ServerPlayer p){
+            String root=RangedLegacyRoutes.Destination.MANIFESTATION.canonicalRoot;
+            var ability=PowerCatalog.get().abilities().get(root);
+            if(!HunterSkills.hasLearned(p,ability.name())||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return false;
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().authority()==RangedPreferences.Authority.MANIFESTATION,
+                    "Original native Job player's saved default Authority must select Manifestation");
+            int now=s.server.getTickCount();
+            if(manifest==null){
+                check(FamilyConstructs.count(p)==0&&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==0,"Clean original post-claim player required");
+                double before=HunterMana.current(p);int receipts=nativeManaReceipts.size();
+                tapManifest(p);
+                var sources=p.serverLevel().getEntitiesOfClass(RangedManifestController.class,p.getBoundingBox().inflate(2),m->m.ownedBy(p)&&m.fundedActive()&&m.leaseValid());
+                check(sources.size()==1&&FamilyConstructs.count(p)==1&&nativeManaReceipts.size()==receipts+1,"One real Manifestation source and one original debit required");
+                var receipt=nativeManaReceipts.getLast();double paid=((Number)receipt.get("actual_paid_mana")).doubleValue();
+                check(root.equals(receipt.get("source_ability"))&&paid>0&&before-HunterMana.current(p)==paid&&AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0,
+                        "Original native Manifestation learning, root price and cooldown must remain in force");
+                manifestRoot=(UUID)receipt.get("event");manifest=sources.getFirst();manifestTick=now;
+                s.report.put("manifest_root",Map.of("event",manifestRoot,"source",manifest.getUUID(),"tick",now,"before",before,"after",HunterMana.current(p),"paid",paid));
+                return false;
+            }
+            check(!manifest.isRemoved()&&manifest.ownedBy(p)&&manifest.fundedActive()&&manifest.leaseValid()&&p.serverLevel().getEntity(manifest.getUUID())==manifest,
+                    "Original Manifestation source must survive until its first real upkeep");
+            var debits=manifest.continuingDebits();if(debits.isEmpty()){check(now-manifestTick<=20,"Initial service may not extend past its paid interval");return false;}
+            var debit=debits.getFirst();
+            check(debits.size()==1&&!manifestRoot.equals(debit.event())&&debit.nativeTick()==manifestTick+20&&debit.supports(manifest,now)
+                    &&debit.paidMana()>0&&debit.beforeMana()-debit.afterMana()==debit.paidMana(),"Same paid Manifestation needs its own positive original upkeep receipt");
+            double bank=HunterMana.current(p);int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",root);
+            tapManifest(p);
+            check(manifest.isRemoved()&&FamilyConstructs.count(p)==0&&HunterMana.current(p)==bank
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==cooldown&&RangedSovereignResistance.active(p),
+                    "Ending the paid form retains only basic resistance, original bank and cooldown");
+            s.report.put("manifest_upkeep",Map.of("event",debit.event(),"source",manifest.getUUID(),"tick",debit.nativeTick(),"before",debit.beforeMana(),"after",debit.afterMana(),"paid",debit.paidMana()));
+            s.report.put("manifest_dismissed_without_refund",true);return true;
         }
         boolean baselineLearned(ServerPlayer p){return List.of("gaster_blaster","bone_barrage","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name()));}
         void nativeQuest(ServerPlayer p,RangedPlayerSessions.Ready ready)throws Exception{
@@ -802,13 +850,29 @@ public final class NativeSansRangedJourneyServer {
                     &&Float.isFinite(m.getHealth())&&Float.isFinite(m.getMaxHealth())&&m.getHealth()>0&&m.getMaxHealth()>0
                     &&m.getHealth()<=m.getMaxHealth()*.25f)
                     .min(Comparator.<net.minecraft.world.entity.Mob>comparingDouble(m->m.getHealth()).thenComparingDouble(p::distanceToSqr)).orElse(null):null;
+            // Keep a visible bow user under pressure in a crowd. In the
+            // previous real attempt arrows accounted for 31 of 35 incoming
+            // events. Do not infer an attacker from a hidden entity or UUID.
+            var shooter=visibleBoss==null&&wounded==null?mobs.stream()
+                    .filter(m->p.distanceToSqr(m)<=18*18&&p.hasLineOfSight(m)
+                            &&(m.getMainHandItem().getItem() instanceof BowItem||m.getMainHandItem().getItem() instanceof CrossbowItem))
+                    .min(Comparator.<net.minecraft.world.entity.Mob>comparingInt(m->m==retainedFocus?0:1)
+                            .thenComparingDouble(m->m.getHealth()).thenComparingDouble(p::distanceToSqr)).orElse(null):null;
             if(wounded!=null)ranged=wounded;
+            else if(shooter!=null)ranged=shooter;
             aim(p,ranged);
             // Away from this bounded finish opportunity, retain the original
             // automatic crowd input. Each cast still uses original native
             // observation, capacity, geometry, cooldown and actual payment.
-            boolean crowd=wounded==null&&visibleBoss==null&&mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18).limit(3).count()>=3;
+            boolean crowd=wounded==null&&shooter==null&&visibleBoss==null&&mobs.stream().filter(p::hasLineOfSight).filter(m->p.distanceToSqr(m)<=18*18).limit(3).count()>=3;
             if(crowd)clearFocusOrdinarily(p);else focusOrdinarily(p,ranged);
+            if(shooter!=null){
+                var choice=Map.of("native_tick",s.server.getTickCount(),"original_visible_shooter",shooter.getUUID(),
+                        "distance_squared",p.distanceToSqr(shooter),"health",shooter.getHealth(),
+                        "actual_focus",RangedCombatRuntime.current(p).orElseThrow().focus().map(UUID::toString).orElse("none"));
+                s.report.putIfAbsent("native_job_first_visible_bow_priority",choice);
+                s.report.put("native_job_last_visible_bow_priority",choice);
+            }
             if(wounded!=null){
                 var decision=Map.of("native_tick",s.server.getTickCount(),"actual_visible_body",wounded.getUUID(),"actual_health",wounded.getHealth(),
                         "actual_maximum_health",wounded.getMaxHealth(),"actual_distance_squared",p.distanceToSqr(wounded),"actual_owner_position",p.position(),
@@ -1306,7 +1370,18 @@ public final class NativeSansRangedJourneyServer {
             }
             boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);
-            if(!approach&&(!visibleThreat||horizontal.lengthSqr()>=16)){
+            // After the actual gate is open, incidental stairs farther down
+            // the corridor must not interrupt ordinary casts and footwork
+            // while the nearest visible opponent is in our combat envelope.
+            // The initial two-bar interaction and all reach checks stay intact.
+            boolean fightInPassage=corridorCombatProgress&&visibleThreat&&horizontal.lengthSqr()<=12*12;
+            if(fightInPassage&&breaking!=null){
+                s.report.put("native_job_last_corridor_mining_interruption",Map.of(
+                        "native_tick",s.server.getTickCount(),"visible_target",target.getUUID(),
+                        "actual_distance",p.distanceTo(target),"block",breaking.toShortString()));
+                stopMining(p,"visible_corridor_combat");
+            }
+            if(!approach&&!fightInPassage&&(!visibleThreat||horizontal.lengthSqr()>=16)){
                 // Observe an actual bar through the ordinary eye ray while
                 // it is already in the SAME four-block interaction reach.
                 // Waiting for a body collision first made the actor mine for
@@ -2068,7 +2143,11 @@ public final class NativeSansRangedJourneyServer {
                 var before=java.util.Arrays.stream(learned.split("[.,]" )).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
                 var after=new java.util.HashSet<>(HunterSkills.learned(p));
                 check(after.containsAll(before),"Ordinary learning must preserve every original native learned skill");
-                check(after.stream().allMatch(n->jobRequested&&before.contains(n)||List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)),"Normal learning preserves original native skills and adds only consolidated Sans baseline roots, never retired aliases/Authority");
+                boolean claimed=jobRequested&&stage.equals("reopened")&&RangedJobTrial.completedAfterClaim(p)&&RangedSovereignResistance.active(p);
+                check(after.stream().allMatch(n->jobRequested&&before.contains(n)
+                        ||claimed&&PowerCatalog.get().abilities().get(RangedLegacyRoutes.Destination.MANIFESTATION.canonicalRoot).name().equals(n)
+                        ||List.of("bone_barrage","gaster_blaster","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().map(id->PowerCatalog.get().abilities().get(id).name()).anyMatch(n::equals)),
+                        "Preserve every original skill and allow only the five baseline roots plus canonical Manifestation after the verified native claim");
             }
         }
         void tick()throws Exception{

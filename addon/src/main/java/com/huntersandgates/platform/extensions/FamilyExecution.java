@@ -408,6 +408,10 @@ public final class FamilyExecution {
         exposure.allocated.put(target.getUUID(),previous+share);
         try(var observation=FamilyDamageObservations.capture(this,target)){
             double amount=exposure.nativeBudget*share;
+            // Allocate the original share first. Only a live paid source at
+            // delivery modifies this one hit, including continuing volleys.
+            if(ranged&&actor instanceof net.minecraft.server.level.ServerPlayer caster)
+                amount*=com.huntersandgates.families.sans.ranged.RangedCombatRuntime.deliveredOutputFactor(caster,step());
             if(!Double.isFinite(amount)||amount<=0||!lease.permits(actor,step()))return false;
             boolean karmaHostile=ranged&&actor instanceof net.minecraft.server.level.ServerPlayer player
                     &&com.huntersandgates.families.sans.ranged.RangedCombatRuntime.acceptsPaidKarmaTarget(player,target);

@@ -27,7 +27,10 @@
     "NativeSocietyTutorialFontMixin",
     "NativeSocietyWelcomeFontMixin",
     "NativeEquippedLabelMixin",
-    "NativeSlsStatusFitMixin"
+    "NativeSlsStatusFitMixin",
+    "PrivateScoreChannelMixin",
+    "PrivateScoreSoundEngineMixin",
+    "JudgmentBackgroundMixin"
   ],
   "injectors": {
     "defaultRequire": 1

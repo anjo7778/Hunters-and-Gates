@@ -46,4 +46,18 @@ final class RangedNativeProbe {
         return ((Enum<?>)call("RangedLoadedSpace","inspect",new Class<?>[]{LivingEntity.class,AABB.class},owner,bounds)).name();
     }
     static int workUse(LivingEntity owner){return (Integer)call("RangedWorldWorkBudget","observedOwnerUse",new Class<?>[]{LivingEntity.class},owner);}
+    static boolean forecastBatch(LivingEntity owner,List<AABB> boxes){return (Boolean)call("RangedMobilityRoute","supportedForecasts",new Class<?>[]{LivingEntity.class,List.class},owner,boxes);}
+    static boolean airborneCurrent(ServerPlayer owner,double gravity,net.minecraft.world.phys.Vec3 destination){return (Boolean)call("RangedAirborneEvasion","current",new Class<?>[]{ServerPlayer.class,double.class,net.minecraft.world.phys.Vec3.class},owner,gravity,destination);}
+    @SuppressWarnings("unchecked")
+    static List<AABB> airborneForecast(AABB body,net.minecraft.world.phys.Vec3 delta,net.minecraft.world.phys.Vec3 velocity,net.minecraft.world.phys.Vec3 translation,int ticks,double gravity){
+        return (List<AABB>)call("RangedEvasionEnvelope","airborne",new Class<?>[]{AABB.class,net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,int.class,double.class},body,delta,velocity,translation,ticks,gravity);
+    }
+    @SuppressWarnings("unchecked")
+    static List<AABB> evasionForecast(AABB body,net.minecraft.world.phys.Vec3 delta,net.minecraft.world.phys.Vec3 velocity,net.minecraft.world.phys.Vec3 translation,int ticks,boolean physical){
+        return (List<AABB>)call("RangedEvasionEnvelope","forecast",new Class<?>[]{AABB.class,net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,net.minecraft.world.phys.Vec3.class,int.class,boolean.class},body,delta,velocity,translation,ticks,physical);
+    }
+    @SuppressWarnings("unchecked")
+    static List<net.minecraft.world.phys.Vec3> evasionDirections(net.minecraft.world.phys.Vec3 incoming){
+        return (List<net.minecraft.world.phys.Vec3>)call("RangedEvasionPlanning","escapeDirections",new Class<?>[]{net.minecraft.world.phys.Vec3.class},incoming);
+    }
 }

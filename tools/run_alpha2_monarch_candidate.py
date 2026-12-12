@@ -19,7 +19,7 @@ import time
 import uuid
 
 import run_alpha2_monarch_acquisition as closed
-from run_alpha2_native_components import validate_report
+from run_alpha2_native_components import gradle_launcher, validate_report
 
 ROOT=closed.ROOT
 INVENTORY=Path('tools/alpha2_monarch_candidate_inventory.json')
@@ -49,7 +49,7 @@ def inventory(root: Path=ROOT) -> tuple[dict[str,list[str]],dict[str,str]]:
             and value['player_native_admission_candidate_open'] is True and value['new_npc_advancement_open'] is False
             and value['earned_campaign_qualified'] is False and value['later_authority_or_god_qualified'] is False,
             'Component candidate cannot claim an earned campaign or later awards')
-    require(value['legacy_inventory']==str(closed.INVENTORY)
+    require(value['legacy_inventory']==closed.INVENTORY.as_posix()
             and digest(root/closed.INVENTORY)==value['legacy_inventory_sha256'],'Original 13/4 inventory was modified')
     original,hashes=closed.inventory(root)
     require(hashes[closed.CONFIGURED]==value['preserved_configured_source_sha256'],'Original configured lifecycle/Shadow source changed')
@@ -117,7 +117,7 @@ def main() -> int:
             prior=directory/'prior-runtime';owns=False
             expression='^(?:'+'|'.join(re.escape(name) for name in cases[phase])+')$'
             require(len(expression)<=4096,'Fixed native selection exceeds the original filter bound')
-            command=[args.gradle,'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false']
+            command=[*gradle_launcher(args.gradle),'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false']
             command+=['-PfullPackRuntime=true'] if phase==PHASES[0] else ['-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true']
             command+=['-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
             item={'phase':phase,'status':'failed','required_cases':cases[phase],'command':command,'native_process_exit':None}

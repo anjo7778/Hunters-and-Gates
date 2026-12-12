@@ -20,7 +20,7 @@ import time
 import uuid
 
 import run_alpha2_monarch_acquisition as original
-from run_alpha2_native_components import validate_report
+from run_alpha2_native_components import gradle_launcher, validate_report
 
 ROOT=original.ROOT
 IDENTITIES=('destruction','frost','evolution','plague','iron_body','creation','void')
@@ -40,6 +40,7 @@ SUPPORTING=(
     'addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeMonarchAuthorityAdmissionGameTests.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java',
+    'addon/src/gameTest/java/com/huntersandgates/test/ChamberRetreat.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java',
     'addon/src/gameTest/java/com/huntersandgates/monarch/god/gametest/NativeGodCompatibilityProbe.java',
@@ -69,6 +70,8 @@ SUPPORTING=(
     'addon/src/main/resources/huntersgates.god_compat.mixins.json',
     'addon/src/main/resources/data/huntersgates/dimension/monarch_trials.json',
     'tools/run_alpha2_shared_monarch.py',
+    'tools/run_alpha2_native_components.py',
+    'addon/gradle/wrapper/gradle-wrapper.jar',
     'tools/alpha2_last_judgment_inventory.json',
     'docs/alpha2/sans-native-inventory.json',
     original.PROFILE_FILE,
@@ -331,7 +334,7 @@ def main() -> int:
     with lock.open('x',encoding='utf-8') as stream:stream.write(run+'\n')
     world=build/'alpha2-last-judgment-world';prior=output/'prior-runtime';owns=False;process=None
     expression='^(?:'+'|'.join(re.escape(n) for n in selected)+')$'
-    command=[args.gradle,'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false',
+    command=[*gradle_launcher(args.gradle),'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false',
              '-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true','-Palpha2LastJudgmentTests=true',
              '-Palpha2SharedMonarchNativeClock=true',
              '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']

@@ -1,0 +1,65 @@
+package com.huntersandgates.test;
+
+import java.util.List;
+
+/** Test player only. Rank directions in the known 32x32 trial room.
+ * The native movement and collision checks still own every submitted step. */
+final class ChamberRetreat {
+    record Point(double x, double z) {
+        Point along(Point direction, double distance) {
+            return new Point(x + direction.x * distance, z + direction.z * distance);
+        }
+        double clearance() {
+            return Math.min(Math.min(x, 32 - x), Math.min(z, 32 - z)) - 1.3;
+        }
+        double nearestSquared(List<Point> bodies) {
+            double nearest = Double.POSITIVE_INFINITY;
+            for (Point body : bodies) {
+                double dx = x - body.x, dz = z - body.z;
+                nearest = Math.min(nearest, dx * dx + dz * dz);
+            }
+            return nearest;
+        }
+    }
+
+    static final double STEP = .24;
+    private static final double LOOKAHEAD = 4;
+    private static final Point[] HEADINGS = new Point[16];
+    static {
+        for (int i = 0; i < HEADINGS.length; i++) {
+            double angle = i * Math.PI * 2 / HEADINGS.length;
+            HEADINGS[i] = new Point(Math.cos(angle), Math.sin(angle));
+        }
+    }
+
+    /** Open space after a swing, then let the original native reach
+     * and sight decisions determine whether another approach is needed. */
+    static boolean breakContact(int ticksSinceAttack, double distanceSquared) {
+        if (ticksSinceAttack < 0 || !Double.isFinite(distanceSquared) || distanceSquared < 0) return false;
+        double radius = ticksSinceAttack < 15 ? 4.5 : 2.8;
+        return distanceSquared < radius * radius;
+    }
+
+    static Point steer(Point origin, List<Point> originals) {
+        if (originals.isEmpty() || originals.size() > 8 || origin.clearance() < 0
+                || origin.clearance() > LOOKAHEAD * 2) return null;
+        double current = origin.nearestSquared(originals);
+        double best = Double.NEGATIVE_INFINITY;
+        Point chosen = null;
+        for (Point direction : HEADINGS) {
+            Point step = origin.along(direction, STEP);
+            double closest = step.nearestSquared(originals);
+            if (step.clearance() < 0 || !(closest > current + 1e-7)) continue;
+            // A straight retreat can be legal this tick and still lead into a
+            // corner. Prefer room to turn while that option is still open.
+            Point projected = origin.along(direction, LOOKAHEAD);
+            double score = Math.sqrt(projected.nearestSquared(originals))
+                    + Math.min(LOOKAHEAD, projected.clearance()) * 1.4;
+            if (score > best) {
+                best = score;
+                chosen = direction;
+            }
+        }
+        return chosen;
+    }
+}

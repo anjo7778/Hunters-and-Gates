@@ -18,11 +18,19 @@ public final class SansEpicFightClient {
         Loaded.stop(entity,gesture);
     }
 
+    static void playRanged(LivingEntity entity,SansCastGesture gesture){
+        if(gesture.ranged()&&isPatchedRendering(entity))Loaded.playRanged(entity,gesture);
+    }
     private static final class Loaded {
+        static void playRanged(LivingEntity entity,SansCastGesture gesture){
+            var clip=SansEpicFightAnimations.Loaded.accessor(gesture);
+            var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getEntityPatch(entity,yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch.class);
+            if(clip!=null&&patch!=null&&patch.getClientAnimator()!=null)patch.getClientAnimator().playAnimation(clip,0f);
+        }
         private static boolean installed;
         static void install(){
             if(installed)return;
-            if(!Boolean.getBoolean("huntersgates.clientSmoke")){installed=true;return;}
+            if(!Boolean.getBoolean("huntersgates.clientSmoke")&&!Boolean.getBoolean("huntersgates.sansRangedClient")){installed=true;return;}
             yesman.epicfight.api.client.event.EpicFightClientEventHooks.Render.PREPARE_MODEL_TO_RENDER.registerEvent(
                     Loaded::observe,"huntersgates:sans_caster_pose");installed=true;
         }

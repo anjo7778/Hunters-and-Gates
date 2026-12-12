@@ -20,7 +20,7 @@ import time
 import tomllib
 import uuid
 
-from run_alpha2_native_components import validate_report
+from run_alpha2_native_components import gradle_launcher, validate_report
 from verify_native_parking_commission import read_nbt, tag
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -207,7 +207,7 @@ def main() -> int:
             prior=directory/'prior-runtime';owns=False
             expression='^(?:'+'|'.join(re.escape(name) for name in cases[phase])+')$'
             require(len(expression)<=4096,'Fixed native selection exceeds the original filter bound')
-            command=[args.gradle,'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false']
+            command=[*gradle_launcher(args.gradle),'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false']
             command+=['-PfullPackRuntime=true'] if phase==PHASES[0] else ['-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true']
             command+=['-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
             item={'phase':phase,'status':'failed','required_cases':cases[phase],'command':command,'native_process_exit':None}

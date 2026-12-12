@@ -469,6 +469,19 @@ public final class NativeSharedMonarchJourneyGameTests {
                 if(identity.equals("plague"))cast(MonarchTechniques.PLAGUE_DOMAIN);
                 if(identity.equals("creation"))cast(MonarchTechniques.CREATION_CONSTRUCT);
                 boolean active=transformed(manifest);
+                // Once every required lesson is confirmed, a live Iron form
+                // is no reason to stand still surrounded during swing recovery.
+                // The named guard has its own learned, charged native cast.
+                if(identity.equals("iron_body")&&(kind==Kind.COMPLETE||kind==Kind.DIVINE)){
+                    if(!selected.isAlive()||selected.isRemoved())return;
+                    if(p.distanceToSqr(selected)<=25)cast(MonarchTechniques.IRON_REBUKE);
+                    if(!active)retreat(selected,5,targets);
+                    else if(ChamberRetreat.breakContact(age-lastAttack,p.distanceToSqr(selected)))
+                        retreat(selected,4.5,targets);
+                    else if("native_reach".equals(lastMeleeDecision)||"native_sight".equals(lastMeleeDecision))
+                        approach(selected,2.4);
+                    return;
+                }
                 // These paid forms end before their native cooldowns. Ordinary
                 // movement avoids standing in melee contact during that gap.
                 // Existing paid Domain/guardian routes remain active; melee
@@ -578,6 +591,13 @@ public final class NativeSharedMonarchJourneyGameTests {
                             ||level.getEntity(body.getUUID())!=body||observedBodies.get(body.getUUID())!=body))return;
             var origin=p.position();var away=origin.subtract(target.position()).multiply(1,0,1);
             if(away.lengthSqr()<.04||away.lengthSqr()>=range*range)return;
+            if(kind==Kind.COMPLETE||kind==Kind.DIVINE){
+                var direction=ChamberRetreat.steer(new ChamberRetreat.Point(origin.x,origin.z),
+                        originals.stream().map(body->new ChamberRetreat.Point(body.getX(),body.getZ())).toList());
+                if(direction!=null&&moveToward(origin.add(direction.x(),0,direction.z()))){
+                    observeRetreatInput("chamber_turn",0,origin,originals);return;
+                }
+            }
             if(moveToward(origin.add(away))){observeRetreatInput("straight",0,origin,originals);return;}
             // The original Iron replay reached z=1.30053 and then requested
             // the same blocked outward step until death. Try only the two
@@ -603,7 +623,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         }
         boolean moveToward(Vec3 destination){
             var d=destination.subtract(p.position()).multiply(1,0,1);if(d.lengthSqr()<.04||!PowerCombat.hasLoadedBlockSupport(p.serverLevel(),p))return false;
-            var delta=d.normalize().scale(.24);var next=p.position().add(delta);var box=p.getBoundingBox().move(delta);
+            var delta=d.normalize().scale(ChamberRetreat.STEP);var next=p.position().add(delta);var box=p.getBoundingBox().move(delta);
             if(!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,box)||p.serverLevel().containsAnyLiquid(box))return false;
             var feet=BlockPos.containing(next).below();if(!p.serverLevel().hasChunkAt(feet)
                     ||!p.serverLevel().getBlockState(feet).isFaceSturdy(p.serverLevel(),feet,net.minecraft.core.Direction.UP))return false;

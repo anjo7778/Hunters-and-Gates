@@ -19,7 +19,7 @@ import time
 import uuid
 
 import run_alpha2_monarch_acquisition as original
-from run_alpha2_native_components import validate_report
+from run_alpha2_native_components import gradle_launcher, validate_report
 
 ROOT=original.ROOT
 INVENTORY=Path('tools/alpha2_last_judgment_inventory.json')
@@ -37,7 +37,7 @@ def inventory(root: Path=ROOT) -> tuple[list[str],dict[str,str]]:
             and value['first_job_qualified'] is False and value['four_trial_campaign_qualified'] is False,
             'Native components cannot claim an earned first Job or whole campaign')
     holders=value['native_holders']
-    discovered={str(p.relative_to(root)) for p in (root/'addon/src/gameTest/java/com/huntersandgates/test').glob('NativeLastJudgment*GameTests.java')}
+    discovered={p.relative_to(root).as_posix() for p in (root/'addon/src/gameTest/java/com/huntersandgates/test').glob('NativeLastJudgment*GameTests.java')}
     discovered.update('addon/src/gameTest/java/com/huntersandgates/test/'+name for name in (
         'NativeRangedAuthorityGameTests.java','NativeRangedManifestationTimingGameTests.java',
         'NativeRangedManifestationBenefitGameTests.java','NativeRangedUtilityGameTests.java'))
@@ -58,7 +58,7 @@ def inventory(root: Path=ROOT) -> tuple[list[str],dict[str,str]]:
     require(value['original_sans_inventory']=='docs/alpha2/sans-native-inventory.json'
             and digest(root/value['original_sans_inventory'])==value['original_sans_inventory_sha256'],
             'The existing 46-case Sans inventory cannot be weakened by these additional components')
-    hashes[str(INVENTORY)]=digest(root/INVENTORY)
+    hashes[INVENTORY.as_posix()]=digest(root/INVENTORY)
     hashes[original.PROFILE_FILE]=digest(root/original.PROFILE_FILE)
     return sorted(cases),hashes
 
@@ -134,7 +134,7 @@ def main() -> int:
     world=build/'alpha2-last-judgment-world';prior=output/'prior-runtime';owns=False;process=None
     expression='^(?:'+'|'.join(re.escape(name) for name in cases)+')$'
     require(len(expression)<=4096,'Fixed native selection exceeds the original filter budget')
-    command=[args.gradle,'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false',
+    command=[*gradle_launcher(args.gradle),'--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-Dorg.gradle.parallel=false',
              '-Palpha1Runtime=true','-Palpha2MonarchAdmissionTests=true','-Palpha2LastJudgmentTests=true',
              '-PgameTestFilter='+expression,':verifyPinnedDependencies',':verifyGameTestRuntimeIsolation',':runGameTestServer']
     record={'schema':1,'source_commit':source,'source_tree':original.git('rev-parse','HEAD^{tree}'),'run':run,'status':'failed',

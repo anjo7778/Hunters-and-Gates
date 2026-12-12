@@ -112,7 +112,9 @@
 "RangedMobAttackBoundsAccess",
 "RangedLegacyMeleeReachAccess",
 "RangedEpicColliderBoundsAccess",
+    "RangedEpicObbVerticesAccess",
 "RangedEpicMultiColliderAccess",
+    "RangedPaidEvasionSyncMixin",
 "AuthorityLevelStorageAccess",
 "AuthorityPlayerSaveAccess"
 ],

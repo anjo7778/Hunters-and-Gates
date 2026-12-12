@@ -1,0 +1,51 @@
+package com.huntersandgates.test;
+
+import java.util.List;
+import com.huntersandgates.test.ChamberRetreat.Point;
+
+public final class ChamberRetreatCheck {
+    static void require(boolean condition) {
+        if (!condition) throw new AssertionError("retreat invariant");
+    }
+    public static void main(String[] args) {
+        // Failure 301e6c63, age 5489. All six original mobs were alive.
+        var surrounded = new Point(23.490299184307, 20.9663430390143);
+        var pack = List.of(new Point(24.9773541188543,20.0966127608956),
+                new Point(25.4188541925331,19.411955266243), new Point(25.7294141107658,22.416754581556),
+                new Point(26.6171719252409,20.1405069020936), new Point(27.278610666381,22.2108586367875),
+                new Point(27.2998796475263,29.0655128571643));
+        require(ChamberRetreat.breakContact(5, surrounded.nearestSquared(pack)));
+        Point escape = ChamberRetreat.steer(surrounded, pack);
+        require(escape != null && surrounded.along(escape,.24).nearestSquared(pack) > surrounded.nearestSquared(pack));
+        require(ChamberRetreat.breakContact(14, 16));
+        require(!ChamberRetreat.breakContact(15, 16));
+        require(!ChamberRetreat.breakContact(20, 9));
+        require(!ChamberRetreat.breakContact(0, 20.25));
+        require(!ChamberRetreat.breakContact(-1, 1));
+        require(!ChamberRetreat.breakContact(1, Double.NaN));
+        // Iron Body, original 34ed03dc5 combat observation at age 4873.
+        Point actor = new Point(29.939072534645387, 1.4239470510710504);
+        var enemies = List.of(new Point(25.805551171295356, 2.6300490129623073),
+                new Point(27.732436239489445, 5.320185860758797),
+                new Point(24.55496890395243, 2.7107724143127987),
+                new Point(26.678016740156753, 6.269838415880986),
+                new Point(23.665082261305354, 3.403528695586505),
+                new Point(20.489194750814633, 25.169746312847202));
+        Point direction = ChamberRetreat.steer(actor, enemies);
+        require(direction != null);
+        require(Math.abs(Math.hypot(direction.x(), direction.z()) - 1) < 1e-9);
+        require(actor.along(direction, .24).nearestSquared(enemies) > actor.nearestSquared(enemies));
+        require(actor.along(direction, .24).clearance() >= 0);
+        // Start turning before being pinned to the wall.
+        Point early = new Point(25.583411553566222, 3.1674834220941372);
+        var near = List.of(new Point(24.477050456138077, 7.919907030322722),
+                new Point(20.850847381084243, 4.364090936828526));
+        Point turn = ChamberRetreat.steer(early, near);
+        require(turn != null && early.along(turn,4).clearance() > 0);
+        require(ChamberRetreat.steer(new Point(16,16), near) == null);
+        require(ChamberRetreat.steer(actor, List.of()) == null);
+        require(ChamberRetreat.steer(actor, java.util.Collections.nCopies(9, early)) == null);
+        require(ChamberRetreat.steer(new Point(Double.NaN,3), near) == null);
+        require(ChamberRetreat.steer(new Point(1.31,1.31), List.of(new Point(2,2))) == null);
+    }
+}

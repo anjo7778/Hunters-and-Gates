@@ -23,6 +23,7 @@ public final class RangedLoadedBeamTrace {
     private static final class Scratch {
         final LongOpenHashSet visited=new LongOpenHashSet(MAX_VISITED);
         final RangedBeamGeometry.Workspace geometry=new RangedBeamGeometry.Workspace();
+        final RangedTraceWindow window=new RangedTraceWindow();
         boolean busy,contact;
         int examined,cells,boxes,cellBoxes;
         double fraction;
@@ -61,12 +62,16 @@ public final class RangedLoadedBeamTrace {
             double stepY=sy==0?Double.POSITIVE_INFINITY:Math.abs(1/dy);
             double stepZ=sz==0?Double.POSITIVE_INFINITY:Math.abs(1/dz);
             boolean reached=false;
+            int previousX=x,previousY=y,previousZ=z;
             for(int step=0;step<MAX_STEPS;step++){
-                for(int ox=-margin;ox<=margin;ox++)for(int oy=-margin;oy<=margin;oy++)for(int oz=-margin;oz<=margin;oz++){
+                var window=scratch.window;
+                window.start(margin,x-previousX,y-previousY,z-previousZ,step==0);
+                previousX=x;previousY=y;previousZ=z;
+                while(window.next()){
                     // Arithmetic broad-phase work is bounded and charged too;
                     // native shape reads/boxes below are charged individually.
                     if((++scratch.examined&31)==0&&!RangedWorldWorkBudget.tryUse(owner,bounds,1))throw BUDGET;
-                    int bx=x+ox,by=y+oy,bz=z+oz;
+                    int bx=x+window.x(),by=y+window.y(),bz=z+window.z();
                     long key=BlockPos.asLong(bx,by,bz);
                     if(scratch.visited.contains(key))continue;
                     if(scratch.visited.size()>=MAX_VISITED)throw CELLS;

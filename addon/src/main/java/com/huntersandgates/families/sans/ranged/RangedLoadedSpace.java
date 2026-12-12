@@ -14,6 +14,16 @@ final class RangedLoadedSpace {
     enum Result { CLEAR,INVALID,UNAVAILABLE,BLOCKED,CROWDED,WORK_BUDGET }
     private RangedLoadedSpace(){}
     static Result inspect(LivingEntity owner,AABB bounds){
+        var terrain=terrain(owner,bounds);if(terrain!=Result.CLEAR)return terrain;
+        var entities=RangedNativeEntities.query(owner,bounds.inflate(1e-7),128);
+        if(entities.denial()!=RangedNativeEntities.Denial.NONE)return Result.WORK_BUDGET;
+        if(!entities.complete())return Result.CROWDED;
+        for(var other:entities.entities())if(EntitySelector.NO_SPECTATORS.test(other)&&owner.canCollideWith(other))return Result.BLOCKED;
+        return Result.CLEAR;
+    }
+    /** Fresh loaded terrain only, for an already paid logical muzzle. It
+     * cannot admit a new spawn or replace the initial entity-space check. */
+    static Result terrain(LivingEntity owner,AABB bounds){
         if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||bounds==null||!Double.isFinite(bounds.minX)||!Double.isFinite(bounds.minY)||!Double.isFinite(bounds.minZ)
                 ||!Double.isFinite(bounds.maxX)||!Double.isFinite(bounds.maxY)||!Double.isFinite(bounds.maxZ)
@@ -30,10 +40,6 @@ final class RangedLoadedSpace {
             if(level.getChunkSource().getChunkNow(x,z)==null)return Result.UNAVAILABLE;
         var terrain=PowerCombat.loadedTerrainView(level);
         if(terrain.getBlockCollisions(owner,bounds).iterator().hasNext())return Result.BLOCKED;
-        var entities=RangedNativeEntities.query(owner,bounds.inflate(1e-7),128);
-        if(entities.denial()!=RangedNativeEntities.Denial.NONE)return Result.WORK_BUDGET;
-        if(!entities.complete())return Result.CROWDED;
-        for(var other:entities.entities())if(EntitySelector.NO_SPECTATORS.test(other)&&owner.canCollideWith(other))return Result.BLOCKED;
         return Result.CLEAR;
     }
 }

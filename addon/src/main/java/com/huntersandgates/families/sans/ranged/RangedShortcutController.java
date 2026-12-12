@@ -78,7 +78,7 @@ public final class RangedShortcutController extends LeasedFamilyController imple
                         }
                     }finally{if(observing)IN_MOTION.remove();}
                 }
-                plan.runtime().recordMovement(this,escape.kind().name(),status==RangedEvasionPlanning.Activation.CURRENT&&!moved?"NATIVE_MOVEMENT_VETO":status.name(),before,origin,escape.destination(),moved,escape.observation().stationaryThreatSources());
+                plan.runtime().recordMovement(this,escape.airborne()?"AERIAL_STEP":escape.kind().name(),status==RangedEvasionPlanning.Activation.CURRENT&&!moved?"NATIVE_MOVEMENT_VETO":status.name(),before,origin,escape.destination(),moved,escape.observation().stationaryThreatSources());
             }else if(plan.runtime().movementAvailable()&&plan.shortcut().currentObservation(plan.owner())){var origin=e.actor().position();if(e.teleport(plan.shortcut().destination())){setPos(e.actor().position());plan.runtime().personallyMoved(this,origin);}}
         });
     }

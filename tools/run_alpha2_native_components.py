@@ -31,6 +31,17 @@ METHOD = re.compile(r'@GameTest\([^)]*\)\s+public\s+static\s+void\s+(\w+)\s*\(')
 PROFILE = re.compile(r'HG_AUTHORITY_PROFILE_OBSERVED alpha2=(true|false) fresh_alpha2=(true|false) shared=(\d+) ranged=(\d+) revision=(\d+)')
 
 
+def gradle_launcher(launcher: str, *, platform: str = os.name) -> list[str]:
+    """Avoid passing anchored filters containing ^ and | through Windows cmd."""
+    if platform != 'nt' or launcher not in ('gradlew.bat', str(ROOT / 'addon' / 'gradlew.bat')):
+        return [launcher]
+    home = os.environ.get('JAVA_HOME')
+    java = str(Path(home.strip('"')) / 'bin' / 'java.exe') if home else 'java.exe'
+    # Same repository wrapper JAR and JVM defaults as addon/gradlew.bat.
+    return [java, '-Xmx64m', '-Xms64m', '-Dorg.gradle.appname=gradlew',
+            '-jar', str(ROOT / 'addon' / 'gradle' / 'wrapper' / 'gradle-wrapper.jar')]
+
+
 def require(ok: bool, message: str) -> None:
     if not ok:
         raise ValueError(message)
@@ -126,7 +137,7 @@ def main() -> int:
     lock = build / '.alpha2-native-components.lock'
     with lock.open('x', encoding='utf-8') as handle:
         handle.write(run_id + '\n')
-    command = [args.gradle, '--no-daemon', '--max-workers=2', '-Dorg.gradle.jvmargs=-Xmx1536m',
+    command = [*gradle_launcher(args.gradle), '--no-daemon', '--max-workers=2', '-Dorg.gradle.jvmargs=-Xmx1536m',
                '-Dorg.gradle.parallel=false', '-PfullPackRuntime=true', '-PgameTestFilter=' + expression,
                ':verifyGameTestRuntimeIsolation', ':runGameTestServer']
     record = {'schema': 1, 'source_commit': source, 'source_tree': git('rev-parse', 'HEAD^{tree}'),

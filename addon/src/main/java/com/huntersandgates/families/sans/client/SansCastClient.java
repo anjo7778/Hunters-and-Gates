@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.*;
 /** Preserves the actor's native skin/renderer. Every cue is short, server-authored and source-owned. */
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class SansCastClient {
-    private static final boolean AUDIT=Boolean.getBoolean("huntersgates.clientSmoke");
+    private static final boolean AUDIT=Boolean.getBoolean("huntersgates.clientSmoke")||Boolean.getBoolean("huntersgates.sansRangedClient");
     private record Active(long generation,String source,SansCastGesture gesture,long began){}
     private record Prepared(long generation,long frame,float x,float y,float z,boolean otherPartsUntouched,float finalX,float finalY,float finalZ){}
     public record Draw(long generation,String source,SansCastGesture gesture,String renderer,long frame,float elapsed,
@@ -45,7 +45,9 @@ public final class SansCastClient {
         if(previous!=null&&hint.generation()<=previous.generation()||SansCastMotions.busy(actor))return;
         if(previous!=null)clear(actor,previous);
         if(ACTIVE.size()>=256)return;
-        ACTIVE.put(actor,new Active(hint.generation(),hint.source(),SansCastGesture.values()[hint.gesture()],mc.level.getGameTime()));
+        var gesture=SansCastGesture.values()[hint.gesture()];
+        ACTIVE.put(actor,new Active(hint.generation(),hint.source(),gesture,mc.level.getGameTime()));
+        if(gesture.ranged()&&SansEpicFightClient.isPatchedRendering(actor))SansEpicFightClient.playRanged(actor,gesture);
     }
     private static void resetWorld(net.minecraft.client.multiplayer.ClientLevel current){
         for(var entry:List.copyOf(ACTIVE.entrySet()))clear(entry.getKey(),entry.getValue());

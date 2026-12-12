@@ -1,6 +1,8 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.monarch.input.*;
+import com.huntersandgates.families.sans.SansCastGesture;
+import com.huntersandgates.families.sans.SansCastNetwork;
 import com.huntersandgates.families.sans.ranged.RangedPreferences;
 import io.netty.buffer.Unpooled;
 import java.util.UUID;
@@ -25,6 +27,25 @@ public final class RangedControlWireGameTests {
             MonarchControlStatePacket.State.CODEC.encode(buffer,state);h.assertTrue(MonarchControlStatePacket.State.CODEC.decode(buffer).equals(state),"Owner-only native state wire round trip");
             buffer.clear();var settings=new MonarchSettingsOpenPacket(nonce);MonarchSettingsOpenPacket.CODEC.encode(buffer,settings);
             h.assertTrue(MonarchSettingsOpenPacket.CODEC.decode(buffer).equals(settings),"Settings screen is bound only to the original nonce");
+            for(var gesture:SansCastGesture.values()){
+                var hint=new SansCastNetwork.Hint(7,owner,gesture.ordinal(),13,"bone_barrage");
+                buffer.clear();
+                if(gesture.ranged()||gesture==SansCastGesture.NONE){
+                    var pose=new SansCastNetwork.RangedHint(hint);
+                    SansCastNetwork.RangedHint.CODEC.encode(buffer,pose);
+                    h.assertTrue(SansCastNetwork.RangedHint.CODEC.decode(buffer).equals(pose)&&!buffer.isReadable(),
+                            "Ranged pose and stop retain actor and generation");
+                }
+                buffer.clear();
+                if(gesture.ranged()){
+                    boolean refused=false;
+                    try{SansCastNetwork.Hint.CODEC.encode(buffer,hint);}catch(IllegalArgumentException expected){refused=true;}
+                    h.assertTrue(refused&&!buffer.isReadable(),"No ranged enum value may enter the original channel");
+                }else{
+                    SansCastNetwork.Hint.CODEC.encode(buffer,hint);
+                    h.assertTrue(SansCastNetwork.Hint.CODEC.decode(buffer).equals(hint)&&!buffer.isReadable(),"Original pose IDs still round trip");
+                }
+            }
             buffer.clear();buffer.writeUUID(nonce);buffer.writeVarLong(43);buffer.writeByte(0);buffer.writeByte(0);buffer.writeVarLong(21);
             boolean refused=false;try{MonarchControlPacket.Input.CODEC.decode(buffer);}catch(IllegalArgumentException invalid){refused=true;}
             h.assertTrue(refused,"Native wire position0 cannot alias a valid Monarch action");

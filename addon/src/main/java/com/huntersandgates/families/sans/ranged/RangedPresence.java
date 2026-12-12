@@ -2,6 +2,7 @@ package com.huntersandgates.families.sans.ranged;
 
 import com.huntersandgates.immersion.ManaPerceptionPolicy;
 import java.util.Optional;
+import com.huntersandgates.power.PowerCombat;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,5 +46,21 @@ public final class RangedPresence {
      * Malformed ranged settings preserve privacy without rewriting the save. */
     public static Optional<ManaPerceptionPolicy.Signal> forVisibleWitness(ServerPlayer owner){
         if(!eligible(owner))return Optional.empty();return Optional.of(signal(read(owner).orElse(null),actualCombat(owner)));
+    }
+    /** Cosmetic pose witnesses share the existing Alpha 2 Job and saved presence policy. */
+    public static boolean visible(ServerPlayer owner,ServerPlayer viewer){
+        if(owner==null||!owner.server.isSameThread())return false;
+        if(owner==viewer)return true;
+        if(viewer==null||viewer.level()!=owner.level()||!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()
+                ||viewer.isSleeping()||owner.isInvisibleTo(viewer)||owner.isInvisible()||owner.isSleeping()
+                ||!owner.broadcastToPlayer(viewer)||com.huntersandgates.platform.PowerOperations.suppressed(owner)
+                ||com.huntersandgates.tournament.TournamentSuppression.limited(owner))return false;
+        var mode=read(owner).orElse(null);
+        if(mode==null||mode==Mode.CONCEALED||mode==Mode.NATURAL&&!actualCombat(owner))return false;
+        var toward=owner.getEyePosition().subtract(viewer.getEyePosition());
+        double squared=toward.lengthSqr();
+        if(!Double.isFinite(squared)||squared>32*32||squared<1e-6||viewer.getLookAngle().dot(toward.normalize())<.5)return false;
+        return RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(viewer.getBoundingBox()),128)
+                &&PowerCombat.hasLoadedLineOfSight(viewer,owner);
     }
 }

@@ -1,0 +1,9 @@
+# Version 1.0 — Stable distribution
+
+Start from qualified Beta. Resolve outstanding defects, document supported environments and freeze the exact runtime. Physical transportation, detailed freight, advanced industrial simulation and full municipal utilities remain optional future expansions unless safely integrated and proven. Preserve dormant data, owner boundaries and historical branches.
+
+1. Rebuild on a clean machine from recorded source, JDK, loader, dependency locks and exact installation instructions. Compare artifact digests and account for any differing bytes before qualification. Verify redistribution and notices for each asset and dependency. Keep local music, accounts, private worlds and machine-specific paths out of distribution.
+2. Rehearse clean install and update on disposable copies. Verify safe failure on missing or malformed dependencies, incompatible saves, interrupted download and insufficient space. Restore the old build and confirm its original world, controls and inventory. Never use a real installation as a migration fixture.
+3. Apply [common gates](development/qualification.md) with the complete regression matrix. Repeat ordinary play, multiplayer and singleplayer, physical controls, save/restart, long sessions, memory and frame/tick testing against the actual deliverable. Record original failures and dispositions.
+4. Provide a player guide, administrator guide, release notes, accessibility and graphics settings, backup/restore and troubleshooting instructions, exact compatibility and upgrade matrix, dependency and asset manifest, artifact hashes and outstanding-risk report. Verify the instructions from a new profile.
+5. Keep candidate and approved distribution separate. Record acceptance and obtain explicit authorization for each promotion action. No implicit permission for a main merge, publication, activation, managed replacement or world conversion.

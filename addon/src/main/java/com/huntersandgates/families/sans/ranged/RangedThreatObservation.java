@@ -35,10 +35,11 @@ public final class RangedThreatObservation {
         private final RangedPlayerSessions.Ready readiness;
         private final List<Source> original;private final List<RangedThreatTrajectory> threats;
         private final RangedCombatRuntime runtime;private final Vec3 velocity,translation;
+        private final boolean grounded;private final double gravity;
         private Snapshot(ServerPlayer owner,RangedPlayerSessions.Ready ready,List<Source> original,List<RangedThreatTrajectory> threats,RangedCombatRuntime runtime,Vec3 translation){
             this.owner=owner;world=owner.serverLevel();session=PowerCombat.castSession(owner);tick=owner.server.getTickCount();position=owner.position();look=owner.getLookAngle();body=owner.getBoundingBox();
             readiness=ready;this.original=List.copyOf(original);this.threats=List.copyOf(threats);
-            this.runtime=runtime;this.translation=translation;velocity=owner.getDeltaMovement();
+            this.runtime=runtime;this.translation=translation;velocity=owner.getDeltaMovement();grounded=owner.onGround();gravity=owner.getGravity();
         }
         public List<RangedThreatTrajectory> trajectories(){return threats;}
         /** Exact opaque trial primitives retained by this original perceived
@@ -47,12 +48,25 @@ public final class RangedThreatObservation {
         List<RangedLastJudgeBoss.Threat> originalTrialThreats(){return original.stream()
                 .filter(OriginalTrialBoss.class::isInstance).map(OriginalTrialBoss.class::cast)
                 .map(OriginalTrialBoss::threat).toList();}
+        Map<UUID,List<Double>> nativeRootTravel(){
+            var result=new LinkedHashMap<UUID,List<Double>>();
+            for(var source:original)if(source instanceof OriginalAnimatedMelee animated)
+                result.put(animated.observation().body.getUUID(),animated.observation().rootMotion.observedReach());
+            return Map.copyOf(result);
+        }
+        boolean terrainCurrent(ServerPlayer player){
+            if(player!=owner||player.level()!=world||tick!=player.server.getTickCount())return false;
+            for(var source:original)if(source instanceof OriginalAnimatedMelee animated&&!animated.observation().rootMotion.terrainCurrent(player))return false;
+            return true;
+        }
         public List<UUID> stationaryThreatSources(){return threats.stream().filter(t->t.threatensStationary(body)).map(RangedThreatTrajectory::originalSource).distinct().toList();}
         public Vec3 observedTranslation(){return translation;}
         public Vec3 nativeVelocity(){return velocity;}
+        boolean grounded(){return grounded;}double gravity(){return gravity;}
         public boolean currentlyThreatened(){return threats.stream().anyMatch(t->t.threatensStationary(body));}
         public boolean current(ServerPlayer player){return owner==player&&world==player.level()&&tick==player.server.getTickCount()&&readiness.current(player)
                 &&PowerCombat.isCurrentSession(player,session)&&position.equals(player.position())&&look.equals(player.getLookAngle())&&body.equals(player.getBoundingBox())
+                &&grounded==player.onGround()&&Double.compare(gravity,player.getGravity())==0
                 &&runtime.live()&&velocity.equals(player.getDeltaMovement())&&runtime.observedTranslation().filter(translation::equals).isPresent()
                 &&original.stream().allMatch(p->p.current(player));}
     }

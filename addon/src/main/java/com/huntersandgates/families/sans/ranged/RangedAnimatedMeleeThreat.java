@@ -15,6 +15,7 @@ import yesman.epicfight.api.animation.types.ActionAnimation;
 import yesman.epicfight.api.collider.*;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
 import yesman.epicfight.gameasset.Animations;
+import yesman.epicfight.model.armature.HumanoidArmature;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.mob.ZombiePatch;
 
@@ -82,8 +83,9 @@ final class RangedAnimatedMeleeThreat {
         final AnimationProperty.PoseModifier modifier;
         final List<RangedMeleeMotionEnvelope.RootFrame> roots;final List<Float> rootMatrix;
         final List<RangedThreatTrajectory.Segment> frames;
-        Observation(Mob b,ZombiePatch<?> p,AnimationPlayer a,AttackAnimation animation,float speed,List<RangedThreatTrajectory.Segment> frames){
-            body=b;patch=p;player=a;this.animation=animation;this.speed=speed;elapsed=a.getElapsedTime();previous=a.getPrevElapsedTime();
+        final RangedAnimatedRootMotion rootMotion;
+        Observation(Mob b,ZombiePatch<?> p,AnimationPlayer a,AttackAnimation animation,float speed,List<RangedThreatTrajectory.Segment> frames,RangedAnimatedRootMotion rootMotion){
+            this.rootMotion=rootMotion;body=b;patch=p;player=a;this.animation=animation;this.speed=speed;elapsed=a.getElapsedTime();previous=a.getPrevElapsedTime();
             position=b.position();velocity=b.getDeltaMovement();yaw=b.getYRot();pitch=b.getXRot();bodyYaw=b.yBodyRot;headYaw=b.yHeadRot;damage=b.getAttributeValue(Attributes.ATTACK_DAMAGE);bodyBounds=b.getBoundingBox();grounded=b.onGround();this.frames=List.copyOf(frames);
             phases=List.of(animation.phases.clone());pairs=phases.stream().map(phase->List.of(phase.getColliders().clone())).toList();
             modifier=animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).orElse(null);
@@ -97,6 +99,7 @@ final class RangedAnimatedMeleeThreat {
                     &&yaw==body.getYRot()&&pitch==body.getXRot()&&bodyYaw==body.yBodyRot&&headYaw==body.yHeadRot&&bodyBounds.equals(body.getBoundingBox())&&grounded==body.onGround()
                     &&Double.compare(damage,body.getAttributeValue(Attributes.ATTACK_DAMAGE))==0
                     &&phases.equals(Arrays.asList(animation.phases))&&samePairs()
+                    &&rootMotion.current(owner,body,patch,animation,elapsed,speed)
                     &&auditedMotion(animation,patch)&&roots.equals(rootFrames(animation))
                     &&rootMatrix.equals(patch.getArmature().rootJoint.getLocalTransform().toList())
                     &&auditedPose(animation)&&animation.getProperty(AnimationProperty.StaticAnimationProperty.POSE_MODIFIER).orElse(null)==modifier;
@@ -108,7 +111,8 @@ final class RangedAnimatedMeleeThreat {
         var none=new Result(false,Optional.empty());if(!usable(owner,body))return none;
         double damage=body.getAttributeValue(Attributes.ATTACK_DAMAGE);if(!Double.isFinite(damage)||damage<=0)return none;
         var patch=EpicFightCapabilities.getEntityPatch(body,ZombiePatch.class);
-        if(patch==null||patch.getClass()!=ZombiePatch.class||patch.getOriginal()!=body||patch.getTarget()!=owner)return none;
+        if(patch==null||patch.getClass()!=ZombiePatch.class||patch.getOriginal()!=body||patch.getTarget()!=owner
+                ||!(patch.getArmature() instanceof HumanoidArmature armature))return none;
         var player=patch.getServerAnimator().getPlayerFor(null);
         if(player==null||!(player.getAnimation().get() instanceof AttackAnimation animation)||!audited(animation)
                 ||animation.phases.length<1||animation.phases.length>8
@@ -120,8 +124,14 @@ final class RangedAnimatedMeleeThreat {
         var roots=rootFrames(animation);double stretch=rootStretch(patch.getArmature().rootJoint.getLocalTransform());
         if(roots.isEmpty()||!Double.isFinite(stretch)||stretch<=0||stretch>4)return none;
         if(!RangedWorldWorkBudget.tryUse(owner,body.getBoundingBox().inflate(4),32+roots.size()*4))return new Result(true,Optional.empty());
+        if(Arrays.stream(animation.phases).noneMatch(phase->Float.isFinite(phase.preDelay)&&Float.isFinite(phase.contact)
+                &&phase.preDelay<=elapsed+.2f*speed&&phase.contact>=elapsed))return none;
+        double contact=Arrays.stream(animation.phases).mapToDouble(phase->phase.contact).max().orElseThrow();
+        int horizon=Math.max(1,(int)Math.ceil((contact-elapsed)/(.05*speed)));if(horizon>8)return none;
+        var rootResult=RangedAnimatedRootMotion.capture(owner,body,patch,animation,elapsed,speed,horizon);
+        if(rootResult.workDenied())return new Result(true,Optional.empty());var rootMotion=rootResult.motion().orElse(null);if(rootMotion==null)return none;
         var frames=new ArrayList<RangedThreatTrajectory.Segment>();var drift=body.getDeltaMovement().multiply(1,body.onGround()?0:1,1);
-        for(int after=1;after<=4;after++){
+        for(int after=1;after<=horizon;after++){
             float from=elapsed+(after-1)*.05f*speed,to=elapsed+after*.05f*speed;AABB envelope=null;
             double rootDistance;
             try{rootDistance=RangedMeleeMotionEnvelope.rootPath(roots,elapsed,to)*stretch;}
@@ -160,13 +170,30 @@ final class RangedAnimatedMeleeThreat {
                         if(!finite(bounds))return none;
                         try{bounds=RangedMeleeMotionEnvelope.cover(bounds,origin,drift,rootDistance,after);}
                         catch(IllegalArgumentException unsupported){return none;}
+                        var center=((RangedEpicColliderBoundsAccess)copy).huntersgates$copiedWorldCenter();
+                        var vertices=((RangedEpicObbVerticesAccess)copy).huntersgates$copiedVertices();
+                        if(center==null||vertices==null||vertices.length!=4)return none;
+                        var corners=new ArrayList<Vec3>(8);
+                        for(var vertex:vertices){if(vertex==null)return none;for(int sign:new int[]{-1,1}){
+                            var nativePoint=center.add(vertex.scale(sign));corners.add(new Vec3(-nativePoint.x,nativePoint.y,-nativePoint.z));
+                        }}
+                        var chest=armature.getBoundTransformFor(pose,armature.chest);
+                        chest.mulFront(OpenMatrix4f.createTranslation((float)-origin.x,(float)origin.y,(float)-origin.z).mulBack(patch.getModelMatrix(1)));
+                        var nativePivot=OpenMatrix4f.transform(chest,Vec3.ZERO);
+                        var pivot=new Vec3(-nativePivot.x,nativePivot.y,-nativePivot.z).add(0,drift.y*after,0);
+                        for(int corner=0;corner<corners.size();corner++)corners.set(corner,corners.get(corner).add(0,drift.y*after,0));
+                        // Retain the Alpha 2 path bound between native sheet samples as well.
+                        AABB rotating;
+                        try{rotating=RangedThreatTrajectory.Segment.rotatingVolume(after,corners,pivot,origin,drift.horizontalDistance()*after+rootMotion.reach(after)).nativeVolume().orElseThrow();}
+                        catch(IllegalArgumentException unsupported){return none;}
+                        bounds=bounds.minmax(rotating);if(!finite(bounds))return none;
                         envelope=envelope==null?bounds:envelope.minmax(bounds);
                     }
                 }
             }
             if(envelope!=null){if(!finite(envelope))return none;frames.add(RangedThreatTrajectory.Segment.volume(after,envelope));}
         }
-        if(frames.isEmpty())return none;var observed=new Observation(body,patch,player,animation,speed,frames);
+        if(frames.isEmpty())return none;var observed=new Observation(body,patch,player,animation,speed,frames,rootMotion);
         return observed.current(owner)?new Result(false,Optional.of(observed)):none;
     }
 }

@@ -1,5 +1,22 @@
 # Hunters & Gates development scope
 
+## Master release plan — 2026-12-12
+
+This plan supersedes earlier scheduling and scope where they conflict. The complete dated roadmap follows for historical implementation and verification records. Numbered phases are reusable work, not release approvals.
+
+| Milestone | Responsibility and exit |
+| --- | --- |
+| [Alpha 1 — Awakening](ALPHA1_AWAKENING_HANDOFF.md) | Preserve six native classes, awakening, Gates, Association, guilds, progression, equipment, economy, combat, movement, settlements and Waystones. Finish natural Survival, physical controls, client restart and Windows performance separately. |
+| [Alpha 2 — Age of Monarchs](ALPHA2_AGE_OF_MONARCHS_HANDOFF.md) | **Active integration.** Start at [draft #342](https://github.com/anjo7778/Hunters-and-Gates/pull/342). Qualify all nine earned campaigns, uncapped player progression, six-stage mastery, Authority Fragments, attunement, trials, earned God qualification before applicable ascension, native NPC progression, summon controls, Power Wheel and balance. Retain Alpha 1 regressions and save isolation. |
+| [Alpha 3 — Hunter Civilization](ALPHA3_HUNTER_CIVILIZATION_HANDOFF.md) | Parallel preparation only. Hybrid geography and functional cities, Society, guilds, professions, public smartphone, Gates, dungeons and monster intelligence. Waystones primary. |
+| [Alpha 4 — War of Sovereigns](ALPHA4_WAR_OF_SOVEREIGNS_HANDOFF.md) | Emergent eras and history, supernatural factions, crises, consequences, reconstruction, dimensions and endgame. |
+| [Beta — Complete Experience](BETA_COMPLETE_EXPERIENCE_HANDOFF.md) | Integrated gameplay, balance, accessibility, presentation, performance, migrations and long human sessions. Freeze mandatory gameplay scope. |
+| [Version 1.0](VERSION_1_0_HANDOFF.md) | Stable, reproducible distribution, documented limitations and approved promotion. |
+
+Shadow, Destruction, Judgment (Sans), Frost, Evolution, Plague, Iron Body, Creation and Void are the nine identities. The latest local **Implement progression and Sans redesign** work governs Judgment. Reconcile its staged changes and committed source with the [ranged contract](SANS_RANGED_REDESIGN_SPEC.md) before qualification. Preserve player-authorized ranged combat, bones, Gaster Blasters, souls, Karma, Judgment, HUD, controls, visuals, sound and optional local music. Do not substitute legacy code or install standalone Sans. Keep cities, detailed transport and civilization outside Alpha 2.
+
+Use the [worker registry](development/workers.json), [source audit](development/source-audit.md) and [common qualification contract](development/qualification.md). Future components stay on isolated branches until the preceding release qualifies. Physical vehicles, detailed freight, advanced industry and full municipal utilities remain optional. The lead owns shared APIs, integration, evidence and promotion requests.
+
 ## Approved playable release roadmap - 2026-12-10
 
 This is the current release prioritization approved by the project owner. It

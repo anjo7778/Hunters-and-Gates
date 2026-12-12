@@ -22,7 +22,14 @@ public final class RangedLearningEligibility {
         var route=RangedLegacyRoutes.route(original.id()).orElse(null);return route!=null&&BASELINE.contains(route.destination())?route:null;
     }
     public static boolean available(ServerPlayer p,PowerCatalog.Ability original){
-        if(!adopted(p))return false;var route=baseline(original);
+        if(!adopted(p))return false;
+        if(original!=null&&original.family().equals("sans")&&PowerCatalog.get().abilities().get(original.id())==original){
+            var authority=RangedLegacyRoutes.route(original.id()).orElse(null);
+            if(authority!=null&&authority.destination()==RangedLegacyRoutes.Destination.FINAL_VERDICT)
+                return RangedVerdictPlanning.qualified(p)&&(original.id().equals(authority.destination().canonicalRoot)||HunterSkills.hasLearned(p,original.name()))
+                        &&RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent();
+        }
+        var route=baseline(original);
         return route!=null&&(original.id().equals(route.destination().canonicalRoot)||HunterSkills.hasLearned(p,original.name()))
                 &&RangedPlayerSessions.ready(p).filter(ready->ready.current(p)).isPresent();
     }
@@ -37,6 +44,12 @@ public final class RangedLearningEligibility {
         // generate retired aliases or infer any Authority from this skill.
         if(original.id().equals(RangedLegacyRoutes.Destination.KARMA.canonicalRoot))return RangedPlayerSessions.ready(p).filter(r->r.current(p)).isPresent()
                 &&com.huntersandgates.progression.PowerProgression.earned(p,"sans").ordinal()>=original.requiredMastery().ordinal();
+        if(original.id().equals(RangedLegacyRoutes.Destination.FINAL_VERDICT.canonicalRoot)){
+            if(!available(p,original))return false;
+            if(HunterSkills.hasLearned(p,original.name()))return true;
+            return RangedLegacyRoutes.legacyIds().stream().filter(id->RangedLegacyRoutes.route(id).orElseThrow().destination()==RangedLegacyRoutes.Destination.FINAL_VERDICT)
+                    .map(id->PowerCatalog.get().abilities().get(id)).filter(java.util.Objects::nonNull).noneMatch(a->HunterSkills.hasLearned(p,a.name()));
+        }
         var route=baseline(original);
         if(route==null||!original.id().equals(route.destination().canonicalRoot)||!available(p,original))return false;
         if(HunterSkills.hasLearned(p,original.name()))return true;

@@ -25,6 +25,7 @@ public final class RangedBoneRenderer extends EntityRenderer<RangedBoneControlle
         event.registerEntityRenderer(RangedShortcutRegistration.TYPE.get(),ShortcutAnchor::new);
         event.registerEntityRenderer(RangedFlightRegistration.TYPE.get(),net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(RangedEyeRegistration.TYPE.get(),net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(RangedVerdictRegistration.TYPE.get(),net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
     @Override public void render(RangedBoneController source,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!source.renderAdmitted())return;

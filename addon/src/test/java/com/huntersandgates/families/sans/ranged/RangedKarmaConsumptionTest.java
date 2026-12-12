@@ -71,4 +71,18 @@ final class RangedKarmaConsumptionTest {
         assertEquals(0,k.amount(b,1));assertEquals(0,k.record(new Object(),id(),id(),100,1));
         assertEquals(1.99,k.record(b,source,id(),100,1),1e-9);
     }
+    @Test void AFixedPaidPortionCannotBurnOrDuplicateLaterAdditionalMarks(){
+        var k=new RangedKarmaLedger();var b=new Object();k.record(b,id(),id(),100,0);k.hostile(b,id(),id(),100,0);var q=k.quote(b,0);
+        var spent=k.consume(q,b,0,1);assertEquals(1,spent.amount());assertEquals(.5,spent.paidAmount());assertEquals(3,k.amount(b,0));assertEquals(1.5,k.paidAmount(b,0));
+        assertNull(k.consume(q,b,0,1));assertEquals(3,k.consume(k.quote(b,0),b,0).amount());
+    }
+    @Test void AQuotedPortionCannotSpendMoreThanTheActualCurrentMark(){
+        var k=new RangedKarmaLedger();var b=new Object();k.record(b,id(),id(),10,0);var q=k.quote(b,0);
+        assertEquals(1,k.consume(q,b,0,32).amount());assertEquals(0,k.amount(b,0));
+    }
+    @Test void MalformedPortionsCannotConsumeOrChangeTheOriginalQuote(){
+        var k=new RangedKarmaLedger();var b=new Object();k.record(b,id(),id(),10,0);var q=k.quote(b,0);
+        for(double invalid:new double[]{0,-1,33,Double.NaN,Double.POSITIVE_INFINITY})assertNull(k.consume(q,b,0,invalid));
+        assertEquals(1,k.amount(b,0));assertNotNull(k.consume(q,b,0));
+    }
 }

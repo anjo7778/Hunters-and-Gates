@@ -19,7 +19,7 @@ public final class RangedPlayerControls {
     private record Notice(int tick,String reason){}
     private static final WeakHashMap<ServerPlayer,Notice> NOTICES=new WeakHashMap<>();
     private RangedPlayerControls(){}
-    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY||field==RangedWheelFields.UTILITY;}
+    public static boolean editable(RangedWheelFields field){return field==RangedWheelFields.FORMATION||field==RangedWheelFields.FIRING||field==RangedWheelFields.BONES||field==RangedWheelFields.GRAVITY||field==RangedWheelFields.UTILITY||field==RangedWheelFields.AUTHORITY;}
     public static void feedback(ServerPlayer p,String reason){
         if(p==null||!p.server.isSameThread()||reason==null||reason.isBlank())return;
         int tick=p.server.getTickCount();var old=NOTICES.get(p);
@@ -109,6 +109,19 @@ public final class RangedPlayerControls {
                 if(ability==null||!HunterSkills.hasLearned(p,ability.name())||!PowerEvolution.canUse(p,ability)){
                     feedback(p,"Learn an available native Soul Levitation skill before taking flight.");return;
                 }
+                HunterAbilityRegistry.cast(p,ability.name());
+            }
+            case AUTHORITY->{
+                if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
+                var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
+                if(choices.authority()!=RangedPreferences.Authority.FINAL_VERDICT){feedback(p,"This selected Judgment Authority is not available yet.");return;}
+                if(!RangedVerdictPlanning.qualified(p)){feedback(p,"Final Verdict is not available yet. Its earned Complete Authority path is not ready; legacy skills do not grant it.");return;}
+                var destination=RangedLegacyRoutes.Destination.FINAL_VERDICT;String root=destination.canonicalRoot;
+                if(RangedNativeCooldownMigration.currentGroupRemaining(p,root)>0)return;
+                var roots=new java.util.ArrayList<String>();roots.add(root);
+                RangedLegacyRoutes.legacyIds().stream().filter(id->!id.equals(root)&&RangedLegacyRoutes.route(id).orElseThrow().destination()==destination).sorted().forEach(roots::add);
+                var ability=roots.stream().map(id->PowerCatalog.get().abilities().get(id)).filter(a->a!=null&&HunterSkills.hasLearned(p,a.name())&&PowerEvolution.canUse(p,a)).findFirst().orElse(null);
+                if(ability==null){feedback(p,"Learn an available native Final Verdict skill before requesting Judgment.");return;}
                 HunterAbilityRegistry.cast(p,ability.name());
             }
             case EMERGENCY->{

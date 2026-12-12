@@ -27,7 +27,7 @@ final class RangedKarmaLedger {
     }
     static final class Consumed {
         private final double amount,paid;
-        private Consumed(Quote quote){amount=quote.amount;paid=quote.paid;}
+        private Consumed(double amount,double paid){this.amount=amount;this.paid=paid;}
         double amount(){return amount;}double paidAmount(){return paid;}
     }
     private final IdentityHashMap<Object,Mark> marks=new IdentityHashMap<>();
@@ -82,11 +82,19 @@ final class RangedKarmaLedger {
      * per-target/per-source windows and seen events: consumption cannot farm
      * another same-window gain or turn hostile evidence into paid provenance. */
     Consumed consume(Quote quote,Object originalBody,int tick){
+        return consume(quote,originalBody,tick,TARGET_MAX);
+    }
+    /** A finite paid Verdict budget may spend only its originally priced
+     * portion. Later new marks remain in this SAME ledger with their original
+     * windows; no delayed quote or saved credit is adopted. */
+    Consumed consume(Quote quote,Object originalBody,int tick,double maximum){
+        if(!Double.isFinite(maximum)||maximum<=0||maximum>TARGET_MAX)return null;
         if(quote==null||quote.ledger!=this||quote.body!=originalBody||quote.consumed)return null;
         advance(tick);var mark=marks.get(originalBody);
         if(tick!=quote.tick||clock!=quote.clock||mark!=quote.mark||mark.revision!=quote.revision
                 ||Double.compare(decay(mark),quote.amount)!=0||Double.compare(mark.paid,quote.paid)!=0)return null;
-        quote.consumed=true;mark.amount=mark.paid=0;mark.revision++;return new Consumed(quote);
+        double amount=Math.min(maximum,mark.amount),paid=mark.paid*(amount/mark.amount);
+        quote.consumed=true;mark.amount-=amount;mark.paid=Math.max(0,mark.paid-paid);mark.revision++;return new Consumed(amount,paid);
     }
     int targets(){return marks.size();}
     void clear(){marks.clear();events.clear();}

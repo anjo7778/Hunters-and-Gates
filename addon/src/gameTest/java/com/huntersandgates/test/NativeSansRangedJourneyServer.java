@@ -742,6 +742,7 @@ public final class NativeSansRangedJourneyServer {
             }
             if(ready==null)return;
             conserveIdleGasterOrdinarily(p);
+            chooseEarnedAdaptiveBones(p);
             var mobs=p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(96),m->m.isAlive()
                     &&net.solocraft.util.JobChangeQuestManager.matchesActiveAttempt(p,m)&&!(m instanceof net.solocraft.entity.Portal12Entity)
                     &&!(m instanceof net.solocraft.entity.PortalJobChangeEntity)&&!(m instanceof net.solocraft.entity.IgrisDeadBodyEntity));
@@ -812,6 +813,28 @@ public final class NativeSansRangedJourneyServer {
                 s.report.putIfAbsent("native_job_first_visible_wounded_focus_input",decision);s.report.put("native_job_last_visible_wounded_focus_input",decision);
             }
             cast(p,"bone_barrage");persistent(p);
+        }
+        boolean adaptiveBonesSelected;
+        void chooseEarnedAdaptiveBones(ServerPlayer p){
+            var actual=com.huntersandgates.progression.PowerProgression.earned(p,"sans");
+            if(adaptiveBonesSelected||actual.ordinal()<com.huntersandgates.policy.PowerMastery.INTERMEDIATE.ordinal()
+                    ||s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
+            var before=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            if(before.bones().pattern()==RangedPreferences.BonePattern.ADAPTIVE){adaptiveBonesSelected=true;return;}
+            double mana=HunterMana.current(p),level=state(p).Level,job=state(p).JOB,points=state(p).SkillPoints;String raw=state(p).Plist;
+            int sources=FamilyConstructs.count(p);var capacity=RangedCombatRuntime.current(p).orElseThrow().capacity().occupied();long gesture=++sequence;
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),gesture,7,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),gesture)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(s.player.controls.session(),++sequence,7,gesture,before.revision(),RangedWheelFields.BONES.ordinal(),RangedPreferences.BonePattern.ADAPTIVE.ordinal())));
+            var saved=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            check(saved.equals(RangedWheelFields.BONES.apply(before,RangedPreferences.BonePattern.ADAPTIVE.ordinal()).nextRevision())
+                    &&HunterMana.current(p)==mana&&state(p).Level==level&&state(p).JOB==job&&state(p).SkillPoints==points&&state(p).Plist.equals(raw)
+                    &&FamilyConstructs.count(p)==sources&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().equals(capacity)
+                    &&com.huntersandgates.progression.PowerProgression.earned(p,"sans")==actual,
+                    "Actual earned Intermediate mastery permits an ordinary Adaptive pattern choice, never a free cast, resource or stage");
+            adaptiveBonesSelected=true;s.report.put("native_job_earned_adaptive_bones_original_wheel",Map.of("native_tick",s.server.getTickCount(),"actual_earned_mastery",actual.name(),
+                    "actual_completed_challenges",com.huntersandgates.progression.PowerProgression.get(p).orElseThrow().families().get("sans").completed(),
+                    "original_pattern",before.bones().pattern().name(),"selected_pattern",saved.bones().pattern().name(),"before_revision",before.revision(),"after_revision",saved.revision(),
+                    "actual_native_mana",mana,"scope","Ordinary player pattern choice after real earned native mastery; all original count/color/terrain/work/payment/quest/survival guards unchanged"));
         }
         void clearFocusOrdinarily(ServerPlayer p){
             if(s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
@@ -2843,8 +2866,30 @@ public final class NativeSansRangedJourneyServer {
             check(HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources&&RangedCombatRuntime.current(p).orElseThrow().capacity().occupied().equals(occupied),"Actual manual settings cannot debit mana, spawn effects or reserve capacity");
             report.put("manual_settings_original_lease_without_cast",true);report.put("manual_settings_replay_and_unknown_rejected",true);report.put("manual_settings_exact_choices_restored",true);
             focusControlProof(nonce);
+            verdictSelectionProof(nonce);
             check(com.huntersandgates.families.sans.SansMenuNetwork.send(p,true),"Original Sans menu command must use the current adopted controls route");player.acknowledge();
             check(nonce.equals(player.settingsOpened)&&!player.legacyMenuObserved,"Actual adopted menu sends its original session and never the retired legacy controls");report.put("manual_settings_native_menu_uses_current_session",true);
+        }
+        void verdictSelectionProof(UUID nonce){
+            var p=player.p;var runtime=RangedCombatRuntime.current(p).orElseThrow();var original=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            double mana=HunterMana.current(p);var capacity=runtime.capacity().occupied();int sources=FamilyConstructs.count(p);String raw=state(p).Plist;
+            double level=state(p).Level,job=state(p).JOB,points=state(p).SkillPoints;var position=p.position();var velocity=p.getDeltaMovement();
+            check(!com.huntersandgates.families.sans.SansQualification.trueAuthority(p),"This original baseline native journey has no genuinely earned Complete Authority");
+            int recovery=AbilityCooldowns.remainingTicks(p,"huntersgates",RangedLegacyRoutes.Destination.FINAL_VERDICT.canonicalRoot);
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,30000,11,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),30000)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,30001,11,30000,original.revision(),RangedWheelFields.AUTHORITY.ordinal(),RangedPreferences.Authority.FINAL_VERDICT.ordinal())));
+            var selected=RangedPreferencesStore.read(p).preferences().orElseThrow();
+            check(selected.equals(RangedWheelFields.AUTHORITY.apply(original,RangedPreferences.Authority.FINAL_VERDICT.ordinal()).nextRevision()),"Actual Authority wheel saves ONLY its original selected choice/revision, never an entitlement");
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,30002,11,MonarchInputArbiter.Kind.TAP.ordinal(),30002)));
+            check(HunterMana.current(p)==mana&&FamilyConstructs.count(p)==sources&&runtime.capacity().occupied().equals(capacity)
+                    &&state(p).Plist.equals(raw)&&state(p).Level==level&&state(p).JOB==job&&state(p).SkillPoints==points
+                    &&p.position().equals(position)&&p.getDeltaMovement().equals(velocity)&&RangedPreferencesStore.read(p).preferences().orElseThrow().equals(selected)
+                    &&AbilityCooldowns.remainingTicks(p,"huntersgates",RangedLegacyRoutes.Destination.FINAL_VERDICT.canonicalRoot)==recovery,
+                    "An actual Final Verdict tap without earned Authority cannot debit, spawn, move, reset cooldown, learn or advance the original native owner");
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(nonce,30003,11,MonarchInputArbiter.Kind.OPEN_WHEEL.ordinal(),30003)));
+            p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Choice(nonce,30004,11,30003,selected.revision(),RangedWheelFields.AUTHORITY.ordinal(),original.authority().ordinal())));
+            check(RangedPreferencesStore.read(p).preferences().orElseThrow().equals(original.nextRevision().nextRevision()),"An actual ordinary wheel restores the exact original Authority choice and every unrelated setting");
+            report.put("verdict_original_wheel_choice_without_entitlement",true);report.put("verdict_original_unearned_tap_rejected_without_effect",true);report.put("verdict_original_authority_choice_restored",true);
         }
         void focusControlProof(UUID nonce){
             var p=player.p;var runtime=RangedCombatRuntime.current(p).orElseThrow();

@@ -97,6 +97,14 @@ public final class RangedCombatRuntime {
         if(!live()||target==null||target.level()!=owner.level()||target.isRemoved()||owner.serverLevel().getEntity(target.getUUID())!=target)return 0;
         return karma.paidAmount(target,owner.server.getTickCount());
     }
+    /** Original finite funded Verdict source only. A copied mark amount,
+     * target UUID, quote or DTO cannot authorize this consumption or damage. */
+    RangedKarmaLedger.Consumed consumeVerdict(RangedVerdictController source,net.minecraft.world.entity.LivingEntity target,double maximum){
+        if(!live()||source==null||target==null||!source.markConsumptionAllowed(this,target)
+                ||!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(target.getBoundingBox()),16))return null;
+        int tick=owner.server.getTickCount();var quote=karma.quote(target,tick);
+        return quote==null?null:karma.consume(quote,target,tick,maximum);
+    }
     private int lastEvasionAttempt=-1;
     private int lastPersonalMovement=-1;
     private final RangedOwnerMotion motion=new RangedOwnerMotion();

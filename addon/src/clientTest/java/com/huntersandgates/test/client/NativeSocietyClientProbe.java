@@ -89,16 +89,40 @@ public final class NativeSocietyClientProbe {
             NativeGrowthCarrier carrier = carrier(profile);
             NativeGrowthState initial = carrier.hg$getGrowth();
             require(initial != null, "Native society fixture was not enrolled after initialization");
-            carrier.hg$setGrowth(new NativeGrowthState(initial.hunterId(),
+            var preparedGrowth = new NativeGrowthState(initial.hunterId(),
                     NpcGrowthProfile.awaken(E, D, X), initial.curve(), initial.baseAwakeningPower(),
                     initial.basePowerCeiling(), rare?100:initial.nativeMasteryPotential(), initial.trainingSessions(),
-                    initial.raids(), initial.wins(), initial.lastEvaluationCycle(), initial.sequence()));
+                    initial.raids(), initial.wins(), initial.lastEvaluationCycle(), initial.sequence());
+            boolean boundedWorld = com.huntersandgates.monarch.MonarchWorldSettings.active(server);
+            // This explicitly supplied baseline must use the world's existing
+            // policy before the real award. Adoption consumes old counters; it
+            // must not consume this new training event as historical activity.
+            if (boundedWorld) preparedGrowth = preparedGrowth.adoptBounded(
+                    profile.trainingSessions, profile.raids, profile.wins);
+            require(profile.trainingSessions == 0 && profile.raids == 0 && profile.wins == 0
+                            && profile.xp == 0 && preparedGrowth.sequence() == 0,
+                    "Native training fixture must begin with no prior activity or XP");
+            carrier.hg$setGrowth(preparedGrowth);
+            int nativeLevelBefore = profile.level;
             profile.trainingSessions++;
             HunterProgressionRules.awardXp(profile, 20);
             NativeGrowthState trained = carrier.hg$getGrowth();
-            require(trained.growth().trainingProgress() == 4 && trained.trainingSessions() == 1
-                            && profile.trainingSessions == 1 && profile.xp == 21,
+            require(trained != null && carrier.hg$getQuarantinedGrowth() == null
+                            && trained.hunterId().equals(id) && trained.trainingSessions() == 1
+                            && trained.sequence() == preparedGrowth.sequence() + 1
+                            && trained.raids() == 0 && trained.wins() == 0
+                            && profile.trainingSessions == 1 && profile.raids == 0 && profile.wins == 0
+                            && profile.xp == 21 && profile.level == nativeLevelBefore,
                     "Native society reconnect fixture did not receive exactly one real training award");
+            require(trained.curve().equals(preparedGrowth.curve())
+                            && trained.baseAwakeningPower() == preparedGrowth.baseAwakeningPower()
+                            && trained.basePowerCeiling() == preparedGrowth.basePowerCeiling()
+                            && trained.nativeMasteryPotential() == preparedGrowth.nativeMasteryPotential()
+                            && trained.lastEvaluationCycle() == preparedGrowth.lastEvaluationCycle()
+                            && trained.bounded() == boundedWorld
+                            && trained.growth().equals(new NpcGrowthProfile(E, E, D, X, E, boundedWorld ? 0 : 4))
+                            && java.util.Objects.equals(trained.boundedProgress(), preparedGrowth.boundedProgress()),
+                    "Ordinary native training must retain bounded raw rank and ceilings, or the exact legacy four-unit award");
 
             fixtureId = id;
             expectedGrowth = trained;

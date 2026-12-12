@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,hashlib,json,math,os,re,shutil,signal,struct,subprocess,sys,time,uuid,zlib
 import prepare_sans_rendered_client as prepare
 import run_sans_native_journey as native
+import verify_sans_class_skill_format as class_format
 
 ROOT=Path(__file__).resolve().parents[1]
 CAPTURES={'settings-gaster','settings-bones','settings-gravity','settings-resources','settings-saved','gaster-charging','gaster-firing','aerial-dodge','settings-reopened','hud-editor','hud-combat'}
@@ -47,7 +48,8 @@ def verify_settings_native_format(result,prior,after):
         require(first['learned']==last['learned'] or (not last['learned'].startswith('.') and first['learned']=='.'+last['learned']), 'Native serializer may only remove its one leading sentinel')
         if prior['tick']<first['tick']<=after['tick']:
             observed|=first['learned']==prior['learned'] and last['learned']==after['learned'] and not last['learned'].startswith('.') and first['learned']=='.'+last['learned']
-    require(prior['learned']==after['learned'] or observed,'Different raw endpoints require the matching original removal; unchanged bytes need no inferred intermediate rewrite')
+    restored=class_format.verify_restoration(result.get('native_settings_class_serializer_samples',[]),prior,after,'tick')
+    require(prior['learned']==after['learned'] or observed or restored,'Different raw endpoints require the matching original removal/restoration; unchanged bytes need no inferred intermediate rewrite')
     return True
 
 def verify_inter_action_native_format(result,prior,before):

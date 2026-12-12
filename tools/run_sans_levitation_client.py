@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,hashlib,json,math,os,signal,subprocess,sys,time,uuid
 import prepare_sans_rendered_client as prepare
 import run_sans_native_journey as native
+import verify_sans_class_skill_format as class_format
 
 ROOT=Path(__file__).resolve().parents[1]
 def require(value,reason):native.require(value,reason)
@@ -33,7 +34,11 @@ def verify_raw(result,first,last):
         require(a['learned']==b['learned'] or (not b['learned'].startswith('.') and a['learned']=='.'+b['learned']),'Native formatter can only remove its one leading sentinel')
         if first['playerTick']<a['playerTick']<=last['playerTick']:
             observed|=a['learned']==first['learned'] and b['learned']==last['learned'] and not b['learned'].startswith('.') and a['learned']=='.'+b['learned']
-    require(first['learned']==last['learned'] or observed,'Different utility raw endpoints require the exact original removal; unchanged bytes are not a skill rewrite')
+    class_rows=result.get('native_class_serializations',[])
+    for tx in class_rows:
+        body(tx['before'],first['owner'],first['body'],first);body(tx['after'],first['owner'],first['body'],first)
+    restored=class_format.verify_restoration(class_rows,first,last,'playerTick')
+    require(first['learned']==last['learned'] or observed or restored,'Different utility raw endpoints require the exact original removal/restoration; unchanged bytes are not a skill rewrite')
 
 def verify_proof(result,marker):
     require(result['source']==marker['source'] and result['owner']==marker['owner'] and result['status']=='passed','Original exact-source utility client must actually pass')

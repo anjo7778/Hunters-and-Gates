@@ -78,6 +78,10 @@ public final class SansRangedClientProof {
     private boolean nativeSerializerBetweenActions;
     private final Queue<NativeSerialization> nativeBetweenActionSamples=new ConcurrentLinkedQueue<>();
     private Sample nativeSerializerBefore;
+    private long observationSequence;
+    private record ClassCall(String method,ServerPlayer body,Sample before){}
+    private final Deque<ClassCall> classCalls=new ArrayDeque<>();
+    private final Queue<NativeSerialization> classSerializations=new ConcurrentLinkedQueue<>();
     private final Queue<NativeSerialization> nativeIdleSaveSamples=new ConcurrentLinkedQueue<>();
     private record NativeSerialization(String originalOwner,Sample before,Sample after){}
     private float aerialHealth;
@@ -101,7 +105,7 @@ public final class SansRangedClientProof {
     private NativeCastCommits.Subscription subscription;
     private record Step(String name,BooleanSupplier action){}
     private record Sample(UUID owner,int body,int tick,double mana,double maximum,int sources,
-                          double level,double job,double points,String learned,long revision,int quantity,String blasterType,boolean automaticDodge){}
+                          double level,double job,double points,String learned,long revision,int quantity,String blasterType,boolean automaticDodge,long observation){}
 
     public static void observeOriginalSkillSerializer(ServerPlayer player,boolean before){
         var proof=serializerObserver;
@@ -122,6 +126,34 @@ public final class SansRangedClientProof {
         var samples=proof.nativeSerializerSettings?proof.nativeSettingsSamples:proof.nativeSerializerBetweenActions?proof.nativeBetweenActionSamples:proof.nativeIdleSaveSamples;
         require(samples.size()<64,"Bounded actual original native formatter observations required");
         samples.add(new NativeSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,proof.sample(player)));
+    }
+    public static void observeOriginalClassSerializer(ServerPlayer player,boolean before,String method){
+        var proof=serializerObserver;
+        if(proof==null||(!proof.observeSettings&&proof.classCalls.isEmpty())||!player.server.isSameThread()
+                ||!player.getUUID().equals(proof.owner)||player.server.getPlayerList().getPlayer(proof.owner)!=player
+                ||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")))return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(5).anyMatch(f->
+                f.getDeclaringClass()==net.solocraft.procedures.ClassProgressionHelper.class&&f.getMethodName().equals(method))))return;
+        if(before){require(proof.classCalls.size()<4,"Bounded original nested class observations required");proof.classCalls.push(new ClassCall(method,player,proof.sample(player)));return;}
+        if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.sample(player);
+        require(call.body()==player&&call.method().equals(method),"Original class HEAD/RETURN must match exact body and method");
+        if(!sameSerializerCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
+            require(proof.classSerializations.size()<64,"Bounded original changed class observations required");
+            proof.classSerializations.add(new NativeSerialization("net.solocraft.procedures.ClassProgressionHelper."+method,call.before(),after));
+        }
+    }
+    private boolean observedClassRestoration(Sample first,Sample last){
+        var rows=List.copyOf(classSerializations);evidence.put("native_settings_class_serializer_samples",rows);long previous=-1;boolean observed=false;
+        for(var tx:rows){var a=tx.before();var b=tx.after();
+            require((tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileAliases")||tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileRankEntitlements"))
+                    &&sameSerializerCustody(a,b)&&a.owner().equals(first.owner())&&a.body()==first.body()&&a.level()==first.level()&&a.job()==first.job()&&a.points()==first.points()
+                    &&a.observation()<b.observation()&&b.observation()>previous
+                    &&(a.learned().equals(b.learned())||(!a.learned().startsWith(".")&&b.learned().equals("."+a.learned()))),"Only original unchanged-custody class reconciliation may restore exactly one sentinel");
+            previous=b.observation();
+            observed|=a.tick()>=first.tick()&&b.tick()<=last.tick()&&a.observation()>first.observation()&&b.observation()<=last.observation()&&a.learned().equals(first.learned())&&b.learned().equals(last.learned())
+                    &&!a.learned().startsWith(".")&&b.learned().equals("."+a.learned());
+        }
+        return observed;
     }
     private static boolean sameSerializerCustody(Sample first,Sample last){
         return first.tick()==last.tick()&&first.body()==last.body()&&first.owner().equals(last.owner())
@@ -147,7 +179,8 @@ public final class SansRangedClientProof {
                         &&!tail.learned().startsWith(".")&&head.learned().equals("."+tail.learned());
             }
         }
-        return first.learned().equals(last.learned())||observedRemoval;
+        boolean restored=observedClassRestoration(first,last);
+        return first.learned().equals(last.learned())||observedRemoval||restored;
     }
     private boolean observedBetweenActionFormat(){
         var transactions=List.copyOf(nativeBetweenActionSamples);
@@ -226,7 +259,7 @@ public final class SansRangedClientProof {
         var nativeState=p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();
         return new Sample(p.getUUID(),System.identityHashCode(p),p.tickCount,HunterMana.current(p),HunterMana.maximum(p),FamilyConstructs.count(p),
-                nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity(),preferences.gaster().type().name(),preferences.automaticDodge());
+                nativeState.Level,nativeState.JOB,nativeState.SkillPoints,nativeState.Plist,preferences.revision(),preferences.gaster().quantity(),preferences.gaster().type().name(),preferences.automaticDodge(),observationSequence=Math.incrementExact(observationSequence));
     }
     // The two pinned original native serializers differ only in one leading
     // sentinel. Preserve raw observations; never rewrite the native capability.

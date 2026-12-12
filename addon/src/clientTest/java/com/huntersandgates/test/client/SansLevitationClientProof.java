@@ -49,6 +49,10 @@ public final class SansLevitationClientProof {
     private final Set<UUID> debitEvents=new HashSet<>();
     private final Queue<Upkeep> upkeep=new ConcurrentLinkedQueue<>();
     private static volatile SansLevitationClientProof observer;
+    private long observationSequence;
+    private record ClassCall(String method,ServerPlayer body,Body before){}
+    private final Deque<ClassCall> classCalls=new ArrayDeque<>();
+    private final Queue<Serialization> classSerializations=new ConcurrentLinkedQueue<>();
     private Body serializationBefore;private ServerPlayer serializationBody;
     private final Queue<Serialization> serializations=new ConcurrentLinkedQueue<>();
     private record Step(String name,BooleanSupplier run){}
@@ -56,7 +60,7 @@ public final class SansLevitationClientProof {
             double gravity,boolean noGravity,boolean noPhysics,boolean flying,boolean mayFly,boolean invulnerable,
             boolean onGround,boolean passenger,boolean crouching,float health,double mana,double maximum,
             double level,double job,double points,String learned,long revision,String utility,int sources,
-            UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted,RangedCombatRuntime.FlightRetirement retirement){}
+            UUID paidSource,RangedFlightController.MotionObservation force,RangedFlightInput.Sample accepted,RangedCombatRuntime.FlightRetirement retirement,long observation){}
     private record Serialization(String originalOwner,Body before,Body after){}
     private record Upkeep(UUID event,UUID owner,UUID source,int nativeTick,int paid,double before,double after){}
 
@@ -105,7 +109,7 @@ public final class SansLevitationClientProof {
                 p.getGravity(),p.isNoGravity(),p.noPhysics,p.getAbilities().flying,p.mayFly(),p.isInvulnerable(),p.onGround(),p.isPassenger(),p.isShiftKeyDown(),p.getHealth(),
                 HunterMana.current(p),HunterMana.maximum(p),state.Level,state.JOB,state.SkillPoints,state.Plist,preferences.revision(),preferences.utility().name(),FamilyConstructs.count(p),
                 paid==null?null:paid.getUUID(),paid==null?null:paid.lastMotion().orElse(null),paid==null?null:paid.currentAcceptedInput().orElse(null),
-                RangedCombatRuntime.lastPersonalFlightRetirement(p).orElse(null));
+                RangedCombatRuntime.lastPersonalFlightRetirement(p).orElse(null),observationSequence=Math.incrementExact(observationSequence));
     }
     private static void physics(Body b){require(b.gravity()>0&&b.gravity()<=1&&!b.noGravity()&&!b.noPhysics()&&!b.flying()&&!b.mayFly()&&!b.invulnerable()&&!b.passenger(),"Ordinary original gravity/collision/flight/damage and unmounted body required");}
     private void arm(ServerPlayer p){
@@ -129,7 +133,33 @@ public final class SansLevitationClientProof {
             if(a.playerTick()>first.playerTick()&&a.playerTick()<=last.playerTick())observedRemoval|=a.learned().equals(first.learned())&&b.learned().equals(last.learned())
                     &&!b.learned().startsWith(".")&&a.learned().equals("."+b.learned());
         }
-        return first.learned().equals(last.learned())||observedRemoval;
+        boolean restored=observedClassRestoration(first,last);return first.learned().equals(last.learned())||observedRemoval||restored;
+    }
+    private static boolean sameClassCustody(Body a,Body b){
+        return a.owner().equals(b.owner())&&a.body()==b.body()&&a.nativeTick()==b.nativeTick()&&a.playerTick()==b.playerTick()&&a.world().equals(b.world())
+                &&a.mana()==b.mana()&&a.maximum()==b.maximum()&&a.sources()==b.sources()&&a.level()==b.level()&&a.job()==b.job()&&a.points()==b.points()
+                &&a.revision()==b.revision()&&a.utility().equals(b.utility());
+    }
+    public static void observeOriginalClassSerializer(ServerPlayer p,boolean before,String method){
+        var proof=observer;if(proof==null||proof.finished||(!proof.observeSerialization&&proof.classCalls.isEmpty())||!p.server.isSameThread()
+                ||!p.getUUID().equals(proof.owner)||p.server.getPlayerList().getPlayer(proof.owner)!=p||!(method.equals("reconcileAliases")||method.equals("reconcileRankEntitlements")))return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(5).anyMatch(f->f.getDeclaringClass()==net.solocraft.procedures.ClassProgressionHelper.class&&f.getMethodName().equals(method))))return;
+        if(before){require(proof.classCalls.size()<4,"Bounded original utility class nesting required");proof.classCalls.push(new ClassCall(method,p,proof.sample(p)));return;}
+        if(proof.classCalls.isEmpty())return;var call=proof.classCalls.pop();var after=proof.sample(p);require(call.body()==p&&call.method().equals(method),"Original utility class HEAD/RETURN must match");
+        if(!sameClassCustody(call.before(),after)||!call.before().learned().equals(after.learned())){
+            require(proof.classSerializations.size()<64,"Bounded original changed utility class calls required");
+            proof.classSerializations.add(new Serialization("net.solocraft.procedures.ClassProgressionHelper."+method,call.before(),after));
+        }
+    }
+    private boolean observedClassRestoration(Body first,Body last){
+        boolean observed=false;long previous=-1;
+        for(var tx:classSerializations){var a=tx.before();var b=tx.after();
+            require((tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileAliases")||tx.originalOwner().equals("net.solocraft.procedures.ClassProgressionHelper.reconcileRankEntitlements"))
+                    &&sameClassCustody(a,b)&&a.owner().equals(first.owner())&&a.body()==first.body()&&a.level()==first.level()&&a.job()==first.job()&&a.points()==first.points()
+                    &&a.observation()<b.observation()&&b.observation()>previous&&(a.learned().equals(b.learned())||(!a.learned().startsWith(".")&&b.learned().equals("."+a.learned()))),"Only original unchanged-custody utility class reconciliation may restore one sentinel");
+            previous=b.observation();observed|=a.playerTick()>=first.playerTick()&&b.playerTick()<=last.playerTick()&&a.observation()>first.observation()&&b.observation()<=last.observation()&&a.learned().equals(first.learned())&&b.learned().equals(last.learned())&&!a.learned().startsWith(".")&&b.learned().equals("."+a.learned());
+        }
+        return observed;
     }
     public static void observeOriginalSkillSerializer(ServerPlayer p,boolean before){
         var proof=observer;if(proof==null||proof.finished||(before&&!proof.observeSerialization)||(!before&&proof.serializationBefore==null)
@@ -162,6 +192,20 @@ public final class SansLevitationClientProof {
         return false;
     }
     private void tap(String label){
+        action(label+" focus actual native window",()->input.focus());
+        waitFor(label+" original focused unobstructed utility input ready",()->{
+            if(mc.screen!=null||mc.getOverlay()!=null||mc.player==null||!mc.isWindowActive()||controls()==null
+                    ||GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(),GLFW.GLFW_FOCUSED)!=GLFW.GLFW_TRUE
+                    ||!MonarchInputClient.motionSession(controls().session(),owner))return false;
+            try{var field=MonarchInputClient.class.getDeclaredField("arbiter");field.setAccessible(true);var arbiter=field.get(null);
+                var held=MonarchInputArbiter.class.getDeclaredField("suppressed");held.setAccessible(true);
+                return !((Set<?>)held.get(arbiter)).contains(MonarchInputArbiter.Action.UTILITY);
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+        });
+        if(!label.equals("dismiss"))server(label+" sample exact native bank and arm original root observer",p->{
+            var b=sample(p);require(b.sources()==0&&b.paidSource()==null,"No inherited paid source before actual activation");
+            evidence.put(label+"_actual_before_root",b);arm(p);return true;
+        });
         action(label+" physical default F22 press",()->{require(mc.screen==null&&mc.isWindowActive(),"Unobstructed physical gameplay required");pressAt=ticks;input.down("F22");});
         waitFor(label+" original GLFW utility intent and release",()->{
             require(ticks-pressAt<5,"A physical utility tap cannot become a wheel hold");
@@ -182,7 +226,7 @@ public final class SansLevitationClientProof {
             var ability=PowerCatalog.get().abilities().get("sans_soul_levitation");
             require(b.utility().equals("LEVITATION")&&HunterSkills.hasLearned(p,ability.name())&&com.huntersandgates.platform.PowerEvolution.canUse(p,ability),"Original saved learned available utility required; no fixture grant");
             initial=b;groundY=p.getY();observeSerialization=true;evidence.put("initial",b);evidence.put("ground_y",groundY);
-            arm(p);return true;
+            return true;
         });
         tap("activate");
         server("original physical tap actually paid and funded",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
@@ -213,7 +257,7 @@ public final class SansLevitationClientProof {
         server("original utility source retired and native gravity naturally lands",p->{var b=sample(p);if(b.sources()!=0||b.paidSource()!=null||!b.onGround())return false;
             require(Math.abs(b.position().y-groundY)<.001&&b.health()==initial.health()&&roots.size()==1&&!RangedCombatRuntime.supportsPaidPersonalFlight(p),"Real normal-gravity unharmed landing with no remaining source/support required");physics(b);
             require(initial.level()==b.level()&&initial.job()==b.job()&&initial.points()==b.points()&&initial.revision()==b.revision()&&rawCustody(initial,b),"Utility cannot change original skills/progression/settings");
-            watching=false;landed=b;evidence.put("landed",b);arm(p);return true;});
+            watching=false;landed=b;evidence.put("landed",b);return true;});
         tap("reactivate_for_logout");
         server("second original root is active before real logout",p->{var b=sample(p);if(b.paidSource()==null||b.force()==null)return false;
             require(roots.size()==2&&b.sources()==1&&!b.paidSource().equals(flightSource)&&rawCustody(initial,b),"New separately paid original source and unchanged raw custody required before actual logout");physics(b);logoutActive=b;beforeSave=b;evidence.put("logout_active",b);subscription.close();subscription=null;return true;});
@@ -257,7 +301,7 @@ public final class SansLevitationClientProof {
     private void report(String status,Throwable failure){
         try{var r=new LinkedHashMap<String,Object>(evidence);r.put("status",status);r.put("checks",List.copyOf(checks));r.put("current_step",current==null?"":current.name());
             r.put("client_ticks",ticks);r.put("render_frames",frames);r.put("native_bodies",List.copyOf(nativeBodies));r.put("client_bodies",List.copyOf(clientBodies));r.put("roots",List.copyOf(roots));
-            r.put("native_serializations",List.copyOf(serializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null)r.put("failure",failure.toString());
+            r.put("native_serializations",List.copyOf(serializations));r.put("native_class_serializations",List.copyOf(classSerializations));r.put("upkeep",List.copyOf(upkeep));if(input!=null)r.put("actual_native_input_command_timings",input.commandTimings());if(failure!=null)r.put("failure",failure.toString());
             Files.writeString(output.resolve("result.json"),JSON.toJson(r)+"\n");
         }catch(Exception failureToReport){throw new IllegalStateException(failureToReport);}
     }

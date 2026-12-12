@@ -932,6 +932,7 @@ public final class NativeSansRangedJourneyServer {
             // gravity live. Save persistent fire for the visible native boss.
             // This is input selection only, never an MP reservation or grant.
             if(visibleBoss!=null){
+                engagedIgris=true;
                 s.report.putIfAbsent("native_job_first_visible_boss_engagement",Map.of(
                         "native_tick",s.server.getTickCount(),"body",visibleBoss.getUUID(),
                         "hp",visibleBoss.getHealth(),"mana",HunterMana.current(p),"distance",p.distanceTo(visibleBoss)));
@@ -1204,14 +1205,33 @@ public final class NativeSansRangedJourneyServer {
         /** Scripted player housekeeping, including while mining. Read the
          * actual existing runtime pointer rather than adding a world query.
          * Cleanup is ordinary input, never free upkeep or a cooldown reset. */
+        UUID savingGroup;
+        boolean engagedIgris;
         void conserveIdleGasterOrdinarily(ServerPlayer p)throws ReflectiveOperationException{
             if(s.player.controls==null||s.player.controls.status()!=MonarchControlStatePacket.Status.READY)return;
             var runtime=RangedCombatRuntime.current(p).orElse(null);if(runtime==null)return;
             var field=RangedCombatRuntime.class.getDeclaredField("persistent");field.setAccessible(true);
             var source=(RangedGasterController)field.get(runtime);
             if(source==null||source.isRemoved()||source.level()!=p.level()||!source.ownedBy(p)
-                    ||!source.persistent()||source.paused()||!source.fundedActive()||!source.leaseValid())return;
+                    ||!source.persistent()||!source.fundedActive()||!source.leaseValid())return;
             observePersistentMana(source);
+            // A deployment already on the field will keep buying volleys
+            // without another press. Pause via the native toggle, then let
+            // the ordinary three-maintenance idle check below decide when
+            // it is safe to dismiss. Never destroy a paid charging source.
+            if(!engagedIgris&&!source.paused()&&HunterMana.current(p)<=6500&&ticks%10==0&&passageGesture==0){
+                long key=++sequence;double bank=HunterMana.current(p);
+                p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                        new MonarchControlPacket.Input(s.player.controls.session(),key,4,MonarchInputArbiter.Kind.PRESS.ordinal(),key)));
+                if(source.paused()){
+                    savingGroup=source.getUUID();
+                    check(HunterMana.current(p)==bank&&source.fundedActive()&&source.leaseValid(),
+                            "Pausing an existing deployment cannot refund, replace or grant a paid source");
+                    s.report.put("native_job_paused_guard_source",Map.of("native_tick",s.server.getTickCount(),
+                            "source",savingGroup,"actual_mana",bank,"observed_debits",source.continuingDebits().size()));
+                }
+            }
+            if(source.paused()&&!source.getUUID().equals(savingGroup))return;
             var history=source.continuingDebits();if(history.size()<3)return;
             var tail=history.subList(history.size()-3,history.size());
             if(tail.stream().anyMatch(FamilyExecution.GasterDebit::damaging))return;
@@ -1249,6 +1269,12 @@ public final class NativeSansRangedJourneyServer {
             var existing=p.serverLevel().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(128),g->g.ownedBy(p)&&g.fundedActive()&&g.leaseValid()).stream().findFirst().orElse(null);
             if(existing!=null){
                 observePersistentMana(existing);
+                if(engagedIgris&&existing.paused()&&existing.getUUID().equals(savingGroup)&&ticks%10==0){
+                    long key=++sequence;
+                    p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Input(s.player.controls.session(),key,4,MonarchInputArbiter.Kind.PRESS.ordinal(),key)));
+                    return;
+                }
                 existing.frame().ifPresent(frame->s.report.put("native_job_last_actual_gaster_source",Map.of("native_tick",s.server.getTickCount(),"actual_source",existing.getUUID(),
                         "actual_source_position",existing.position(),"actual_owner_position",p.position(),"actual_saved_mode",RangedPreferencesStore.read(p).preferences().orElseThrow().gaster().persistence().name(),
                         "actual_persistent",existing.persistent(),"actual_paused",existing.paused(),"actual_source_age",existing.controllerAge(),"actual_frame",frame)));

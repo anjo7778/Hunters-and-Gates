@@ -22,7 +22,48 @@ identity. Follow-up fixture corrections are separately checkpointed and require
 their own strict native results; a later commit does not inherit a passed result
 merely because it contains the earlier source.
 
-## Current checkpoint — fixture fixes compiled; full campaigns remain open
+## Current checkpoint — held-key focus correction; native campaigns remain open
+
+The focus correction is recorded at local source
+**`a65b86da4cc35945a472ac1d4b3fe7236a705e63`**, tree
+**`214d5ee03a78de50e63ae22b0b36184056e8b0f1`**, directly after the published
+**`62ec841f3337ba9839328b4a6e4ad86f202ebcf8`** checkpoint. The connected upload
+may assign different commit metadata; the exact tested source tree and original
+receipts remain authoritative.
+
+The production client previously supplied a synthetic key-up reading while its
+window was unfocused. Repeated updates could clear suppression without an
+observed focused release, allowing a held key to emit another press when focus
+returned. The input arbiter now receives the explicit focus state, cancels active
+gestures while unfocused, and keeps every action suppressed until a focused
+release is observed. The existing focused input path, wheel/session cleanup,
+server admission owners and bindings remain intact.
+
+Two semantic reproductions using the original arbiter failed on `62ec841`: one
+key was held before focus loss, and another was first held while unfocused.
+Both pass with the correction. The original 13 arbiter tests are retained, with
+five added cases. A real Gradle build on clean `a65b86da` passed **18 arbiter and
+16 session JUnit tests**, with no failures, errors or skips, and compiled the
+production, native-test and client-test code with **321 GameTest holders** linked.
+It completed in 82.523 seconds with unchanged source. The separately invoked
+18-test inventory is the same inventory and is not added to that total.
+
+These controls model the logical client update sequence. They do not establish
+physical Alt-Tab/GLFW behavior or human visual acceptance. No native campaign
+pass is attributed to this correction. The original tests, build XML, logs and
+independent review are bound in
+[`alpha2-focus-continuation-20261212.json`](verification/alpha2-focus-continuation-20261212.json).
+
+The separate hosted `62ec841` build passed its 2,178-test source gate. Its Alpha 1
+native log reports 78/78 original cases and strict verifier success; that is
+log-level evidence pending an archive audit. The full rendered log progresses
+through the corrected squad preparation, healing, attributed beam kill and loot
+capture, then times out while checking tournament limiter removal. The individual
+failed condition is not established by that log. First Job, shared Monarch
+campaigns, Last Judgment and full rendered acceptance remain open. All older
+original failures below retain their own source identities.
+
+## Prior fixture checkpoint — source-equivalent to published `62ec841`
 
 The published predecessor is **`34ed03dc5a947b761a82644190fac7677c1678fa`**,
 tree **`a8d5c3e25cb8ccccb31b36122725232cbf01a775`**. It retains the concurrent

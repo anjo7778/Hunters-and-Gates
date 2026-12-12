@@ -1,0 +1,157 @@
+{
+  "schema": "alpha2_focus_continuation_v1",
+  "recorded_utc": "2026-12-12T21:29:35.662019+00:00",
+  "status": "development_integration_not_accepted",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/alpha2-monarch-integration-20261211",
+  "pull_request": 342,
+  "published_parent": "62ec841f3337ba9839328b4a6e4ad86f202ebcf8",
+  "tested_source_commit": "a65b86da4cc35945a472ac1d4b3fe7236a705e63",
+  "tested_source_tree": "214d5ee03a78de50e63ae22b0b36184056e8b0f1",
+  "change": "Retain held-key suppression across unavailable window-focus readings; only an observed focused release can rearm the action.",
+  "baseline": {
+    "source": "62ec841f3337ba9839328b4a6e4ad86f202ebcf8",
+    "arbiter_original_tests": 13,
+    "preheld_model": "failed: PRESS,CANCEL,PRESS without focused release",
+    "newly_held_model": "failed: PRESS without focused release",
+    "receipt": {
+      "path": "ci-audit/focus-62ec841/baseline/result.json",
+      "bytes": 14338,
+      "sha256": "2510c3a9f100ed3d78a23267c8d63f43eb62c229b5ed3dc0c39845f421fcca1d"
+    }
+  },
+  "candidate": {
+    "arbiter_original_tests_retained": 13,
+    "arbiter_added_tests": 5,
+    "arbiter_total_tests": 18,
+    "logical_host_probes": {
+      "preheld": "passed",
+      "newly_held": "passed"
+    },
+    "receipt": {
+      "path": "ci-audit/focus-62ec841/candidate/result.json",
+      "bytes": 13883,
+      "sha256": "30fac93423c786386e7a70d068d4112f279be682738dac7b9545d6660b30642e"
+    }
+  },
+  "gradle": {
+    "source_commit": "a65b86da4cc35945a472ac1d4b3fe7236a705e63",
+    "source_tree": "214d5ee03a78de50e63ae22b0b36184056e8b0f1",
+    "command": [
+      "./gradlew",
+      "--no-daemon",
+      "--no-parallel",
+      "--max-workers=1",
+      "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2",
+      "-Palpha1Runtime=true",
+      "-Palpha2MonarchAdmissionTests=true",
+      "-Palpha2LastJudgmentTests=true",
+      "-Pmod_version=0.8.0-alpha.1",
+      ":test",
+      "--tests",
+      "com.huntersandgates.monarch.input.MonarchInputArbiterTest",
+      "--tests",
+      "com.huntersandgates.monarch.input.MonarchInputSessionTest",
+      ":compileGameTestJava",
+      ":compileClientTestJava",
+      ":verifyGameTestRuntimeIsolation"
+    ],
+    "started_utc": "2026-12-12T21:17:17.496929+00:00",
+    "scope": "Actual focused arbiter/session JUnit inventories and production/native/client compilation; no game process or hardware focus acceptance.",
+    "exit_code": 0,
+    "duration_seconds": 82.523,
+    "source_unchanged": true,
+    "console_sha256": "d100815ba9d8db5e01e3b87683c7946b50a8e2bf2172e63b143edf64cf5bb6eb",
+    "xml": [
+      {
+        "class": "com.huntersandgates.monarch.input.MonarchInputArbiterTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "5d088d9917a550574fe1a5fe537322897fff48b8e91ac477df68cb506ad73d01"
+      },
+      {
+        "class": "com.huntersandgates.monarch.input.MonarchInputSessionTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "85f0003dc99cca76eaa2d5c609ba9333c4d30b22c0629df059ee87e8b6cf8110"
+      }
+    ]
+  },
+  "gradle_receipt": {
+    "path": "build-a65b86d-focus-controls/result.json",
+    "bytes": 1589,
+    "sha256": "50f6682f4d8d4bfddd47034ce6f636b79b92dd8180a97dd51a7463fa0fa0bfef"
+  },
+  "reviews": [
+    {
+      "path": "review-notes/alpha2-monarch-focus-62ec841-review.json",
+      "bytes": 5281,
+      "sha256": "fba023cca982c1090d92dbbe4c9a59879474c429dffe6b1ef498c1cd8ecc5df4"
+    },
+    {
+      "path": "review-notes/alpha2-focus-boundary-62ec841-independent-review.json",
+      "bytes": 7693,
+      "sha256": "05cf189dd3171e5d91fe454192abb0ee4d33572ea73b5d6d782cf3abe487d380"
+    }
+  ],
+  "original_archive": {
+    "archive": "HuntersGates-Alpha2-Focus-a65b86d-Evidence-20261212.tar.gz",
+    "bytes": 65812,
+    "sha256": "e613112121f1b39c906188d661ac7a8d1b7ece83e06fc49a5bff59331f40d646",
+    "verified_original_members": 49,
+    "source": "a65b86da4cc35945a472ac1d4b3fe7236a705e63",
+    "tree": "214d5ee03a78de50e63ae22b0b36184056e8b0f1",
+    "scope": "Original failing baseline logical focus probes, passing actual JUnit controls and host probes, real Gradle Arbiter18/Session16 XML, complete fixture compilation and independent reviews. No hardware or native-window focus acceptance.",
+    "source_scope": "Repository source copies are excluded; exact original Git identities and SHA-256 manifests bind them. Only the standalone non-repository probe/launcher sources and original compiled evidence are included.",
+    "library_file_id": "libfile_fde3_f-0342e04ca3248191b951d85fd93b4497_3c48ec1653ac8191ac8799fb660ce026",
+    "verification_library_file_id": "libfile_fde3_f-c95291a5f1c48191b2013f7f6eff88b6_3c48ec1653ac8191ac8799fb660ce026",
+    "verification_sha256": "a486baa48c8483fad17e2f8d41db2f26daa99ad264875a1a0423faf43b1d36bd"
+  },
+  "separate_published_parent_ci": {
+    "source": "62ec841f3337ba9839328b4a6e4ad86f202ebcf8",
+    "alpha1_run": 49025097241,
+    "source_job": 150795662920,
+    "source_tests": 2178,
+    "native_job": 150798832049,
+    "native_cases_reported_in_original_log": 78,
+    "native_strict_verifier_status_in_log": "passed",
+    "native_archive_audit_complete": false,
+    "powers_run": 49025097390,
+    "renderer_job": 150795664088,
+    "renderer_first_failure": "native tournament limiter clear reaches the real client",
+    "renderer_failed_conjunct_known": false,
+    "rendered_original_log_audit": {
+      "path": "ci-audit/github-62ec841/rendered-client-first-failure-log-audit.json",
+      "bytes": 14249,
+      "sha256": "5693a4e7dd880dd849b47594fff2f4c97410cfbd7edbeaaa245dc47d2f7cfef6"
+    },
+    "parent_ci_validates_focus_change": false
+  },
+  "limitations": [
+    "Actual JUnit code and semantic client-loop reproductions; no Minecraft/GLFW/OS focus replay.",
+    "Production/native/client source compilation is not a native campaign pass.",
+    "The repeated 18-case arbiter inventory is not counted twice.",
+    "The 2178 source tests and 78-case native log belong to the published parent, not the new focus source.",
+    "First Job, shared Monarch campaigns, Last Judgment, full rendered acceptance and ordinary Survival acceptance remain open.",
+    "No merge, release, installed-pack replacement, Test Studio activation or existing-world conversion."
+  ],
+  "changed_source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/input/MonarchInputArbiter.java",
+      "sha256": "975809cd30b3d71ff9c316e57a36da98e84c6fed6a8e944c9655eb47960ff308"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/monarch/input/client/MonarchInputClient.java",
+      "sha256": "0c6cd3b365bb01579db691c3b8d277dbad7fb9fb20858e083636f560be375875"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/monarch/input/MonarchInputArbiterTest.java",
+      "sha256": "afb8827d497f3760cf4bfc00fbecd5e981151b314b91a8ccabca5762354b98d8"
+    }
+  ],
+  "compiled_game_test_holders": 321
+}

@@ -35,6 +35,19 @@ public final class RangedEyePerceptionGameTests {
                 body.setPos(original.add(0,0,-2.5));f.player.setYRot(180);
                 h.assertTrue(RangedNativeProbe.closeMeleeWarning(f.player,body),
                         "Original native facing, not a cached earlier rear classification, supplies ordinary vision");
+                f.player.setYRot(0);body.setSilent(false);
+                var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,h.getLevel());
+                arrow.setOwner(body);arrow.setPos(f.player.getEyePosition().add(0,0,-2.5));
+                h.assertTrue(h.getLevel().addFreshEntity(arrow)&&!arrow.isInvisible()&&!arrow.noPhysics,"Original visible native projectile body required");
+                try{
+                    h.assertTrue(RangedNativeProbe.closeProjectileWarning(f.player,arrow),"Actual close rear arrow enters finite passive warning geometry");
+                    arrow.setSilent(true);h.assertTrue(!RangedNativeProbe.closeProjectileWarning(f.player,arrow),"Quiet original arrow counters rear warning");
+                    arrow.setSilent(false);body.setSilent(true);h.assertTrue(!RangedNativeProbe.closeProjectileWarning(f.player,arrow),"Quiet original shooter also counters rear warning");
+                    body.setSilent(false);arrow.setPos(f.player.getEyePosition().add(0,0,-4.1));
+                    h.assertTrue(!RangedNativeProbe.closeProjectileWarning(f.player,arrow),"Real distant rear arrow remains outside bounded passive geometry");
+                    body.setSilent(true);arrow.setPos(f.player.getEyePosition().add(0,0,7));
+                    h.assertTrue(RangedNativeProbe.closeProjectileWarning(f.player,arrow),"Real frontal arrow keeps original visual geometry despite source silence");
+                }finally{arrow.discard();}
                 h.assertTrue(f.player.position().equals(original)&&f.player.getDeltaMovement().equals(velocity)
                                 &&f.player.getHealth()==health&&net.solocraft.api.HunterMana.current(f.player)==mana&&f.player.isNoGravity()==gravity,
                         "Geometry cannot move, damage, debit, refill or change original gravity; no attack or paid dodge is asserted here");

@@ -29,4 +29,18 @@ final class RangedEyePerceptionTest {
         assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),LOOK,-1,15,false));
         assertFalse(RangedEyePerception.meleeWarning(new Vec3(0,0,-2),LOOK,40,49,false));
     }
+    @Test void closeProjectileWarningKeepsFinitePerceptionSilenceAndVisualCounterplay(){
+        assertTrue(RangedEyePerception.projectileWarning(new Vec3(0,0,-1.95),LOOK,40,14,false));
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(0,0,-1.95),LOOK,40,14,true));
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(0,0,-4.01),LOOK,1_000_000,48,false));
+        assertTrue(RangedEyePerception.projectileWarning(new Vec3(0,0,13),LOOK,40,14,true));
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(0,0,15),LOOK,40,14,false));
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(0,4,-2),LOOK,40,14,false));
+    }
+    @Test void closeProjectileWarningCannotInventGeometryOrPerception(){
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(Double.NaN,0,0),LOOK,40,14,false));
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(0,0,-2),Vec3.ZERO,40,14,false));
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(0,0,-2),LOOK,Double.POSITIVE_INFINITY,14,false));
+        assertFalse(RangedEyePerception.projectileWarning(new Vec3(0,0,-2),LOOK,-1,14,false));
+    }
 }

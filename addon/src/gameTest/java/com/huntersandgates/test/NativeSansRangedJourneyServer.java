@@ -192,6 +192,7 @@ public final class NativeSansRangedJourneyServer {
         UUID settingsOpened;boolean legacyMenuObserved;
         net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket lastPositionPacket;
         int ownMotionPackets;
+        net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket lastOwnMotionPacket;
         final ArrayDeque<String> feedback=new ArrayDeque<>();
         Player(MinecraftServer server,UUID id){
             var profile=new GameProfile(id,"HG_Sans_Disk");var initial=CommonListenerCookie.createInitial(profile,false);
@@ -226,7 +227,7 @@ public final class NativeSansRangedJourneyServer {
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof MonarchSettingsOpenPacket opened)settingsOpened=opened.session();
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload&&payload.payload() instanceof com.huntersandgates.families.sans.SansMenuNetwork.State)legacyMenuObserved=true;
                 if(next instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move){lastPositionPacket=move;p.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));}
-                if(next instanceof net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket motion&&motion.getId()==p.getId())ownMotionPackets++;
+                if(next instanceof net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket motion&&motion.getId()==p.getId()){ownMotionPackets++;lastOwnMotionPacket=motion;}
                 if(next instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keep)p.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keep.getId()));
             }
         }
@@ -1519,7 +1520,18 @@ public final class NativeSansRangedJourneyServer {
                     observedMotionExpiry=true;s.report.putIfAbsent("levitation_actual_controlled_motion_expiry",motion);
                 }
 
-                if(motion.nativeTick()!=lastMotionTick){check(motions.size()<128,"Bounded original native force samples required");motions.add(Map.of("motion",motion,"owner",sample()));lastMotionTick=motion.nativeTick();}
+                if(motion.nativeTick()!=lastMotionTick){
+                    check(motions.size()<128,"Bounded original native force samples required");
+                    var wire=s.player.lastOwnMotionPacket;var sync=motion.ownerSync();
+                    check(wire!=null&&wire.getId()==p.getId()&&sync.entityId()==p.getId()
+                            &&sync.nativeHurtMarkedBefore()==sync.nativeHurtMarkedAfter()
+                            &&Math.abs(sync.wireVelocity().x-motion.actualAfter().x)<=1.0/8000
+                            &&Math.abs(sync.wireVelocity().y-motion.actualAfter().y)<=1.0/8000
+                            &&Math.abs(sync.wireVelocity().z-motion.actualAfter().z)<=1.0/8000
+                            &&new Vec3(wire.getXa(),wire.getYa(),wire.getZa()).equals(sync.wireVelocity()),
+                            "Original owner must receive the exact current paid pre-travel native velocity packet without changing hurt synchronization");
+                    motions.add(Map.of("motion",motion,"owner",sample(),"actual_owner_wire_velocity",new Vec3(wire.getXa(),wire.getYa(),wire.getZa()),"actual_owner_wire_entity_id",wire.getId()));lastMotionTick=motion.nativeTick();
+                }
                 check(motion.work()>0&&motion.work()<=40&&!motion.noGravity()&&!motion.flying()&&!motion.noPhysics()
                         &&RangedCombatRuntime.supportsPaidPersonalFlight(p),"Original current paid workload alone may support the same recent real body");
                 for(var debit:source.continuingDebits())if(debitEvents.add(debit.event())){

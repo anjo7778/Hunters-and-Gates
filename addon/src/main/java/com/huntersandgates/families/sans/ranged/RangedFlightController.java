@@ -14,9 +14,10 @@ import net.solocraft.api.HunterMana;
  * damage, teleport, flight permission or gravity/physics flag is created. */
 public final class RangedFlightController extends LeasedFamilyController implements RangedCombatRuntime.PendingWork {
     public record ContinuationTerms(int nativeMana,double protectedMana,int work){}
+    public record OwnerMotionSync(int entityId,net.minecraft.world.phys.Vec3 wireVelocity,boolean nativeHurtMarkedBefore,boolean nativeHurtMarkedAfter){}
     public record MotionObservation(UUID owner,int body,int nativeTick,net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 before,
             net.minecraft.world.phys.Vec3 desired,net.minecraft.world.phys.Vec3 actualAfter,int work,double gravity,
-            boolean noGravity,boolean flying,boolean noPhysics,RangedFlightInput.Sample input){}
+            boolean noGravity,boolean flying,boolean noPhysics,RangedFlightInput.Sample input,OwnerMotionSync ownerSync){}
     private MotionObservation lastMotion;
     private UUID motionSession;private RangedFlightInput.Channel motionInput;private int nextMotionState;
     private void announceMotion(boolean active){
@@ -156,9 +157,17 @@ public final class RangedFlightController extends LeasedFamilyController impleme
         }
         if(!continuationReady()||!serviced(motion.work(),tick)||!input.equals(RangedFlightPlanning.input(owner,plan.runtime()))||!motion.before().equals(owner.getDeltaMovement())
                 ||!RangedFlightPlanning.clear(owner,motion))return;
-        owner.setDeltaMovement(motion.next());owner.hurtMarked=true;
+        boolean nativeHurtMarked=owner.hurtMarked;
+        owner.setDeltaMovement(motion.next());
+        // Synchronize the actual funded pre-travel velocity immediately.
+        // Deferred hurt synchronization samples a later post-travel velocity;
+        // using it for hover sends native gravity's downward step instead.
+        // Do not set/clear the native hurt flag or replace real knockback.
+        var packet=new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(owner);
+        owner.connection.send(packet);
+        var sync=new OwnerMotionSync(packet.getId(),new net.minecraft.world.phys.Vec3(packet.getXa(),packet.getYa(),packet.getZa()),nativeHurtMarked,owner.hurtMarked);
         lastMotion=new MotionObservation(owner.getUUID(),System.identityHashCode(owner),tick,owner.position(),motion.before(),motion.desired(),owner.getDeltaMovement(),motion.work(),
-                owner.getGravity(),owner.isNoGravity(),owner.getAbilities().flying,owner.noPhysics,input);
+                owner.getGravity(),owner.isNoGravity(),owner.getAbilities().flying,owner.noPhysics,input,sync);
     }
     @Override public Map<UUID,Double> committedDamage(){return Map.of();}
     @Override public List<RangedManaForecast.Demand> manaDemands(){

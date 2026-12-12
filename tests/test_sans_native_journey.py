@@ -571,7 +571,7 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
         row=self.rows['adopted'];cast=deepcopy(row['native_job_original_class_cast_inputs'][0])
         cast.update(native_tick=112,input_reason='observed_attacking_ranged_once',ability='wind_1',
                     target_distance_squared=121,native_receipt=str(__import__('uuid').UUID(int=504)),
-                    mana_before=1000,mana_after=560,native_quote=440,receipt_paid=440)
+                    mana_before=2200,mana_after=1760,native_quote=440,receipt_paid=440)
         cast['domain_budget'].update(ability='fire_2',originalRotation=1,worldTick=112,priorPaidUntil=210,ready=False,reserve=0)
         cast['ranged_supplement']={'original_target':cast['target'],'original_actor':row['owner'],
                 'original_world':cast['domain_budget']['world'],'first_observed_tick':86,
@@ -624,6 +624,12 @@ class SansOriginalNativeJobEvidenceTests(unittest.TestCase):
     def test_ranged_supplement_keeps_the_original_shared_input_spacing(self):self.ranged_supplement()['native_tick']=111;self.rejected()
     def test_ranged_supplement_cannot_invent_a_free_paid_receipt(self):
         self.ranged_supplement().update(native_quote=0,receipt_paid=0,mana_after=1000);self.rejected()
+    def test_supplement_during_active_field_must_leave_two_more_pairs_of_casts(self):
+        cast=self.ranged_supplement();cast.update(mana_before=2199,mana_after=1759)
+        self.rejected()
+    def test_close_control_cannot_consume_last_area_quote_during_cooldown(self):
+        cast=self.emergency_control();cast.update(mana_before=479,mana_after=439)
+        self.rejected()
     def test_ranged_supplement_cannot_spend_the_ready_original_domain_quote(self):
         cast=self.ranged_supplement();cast.update(native_tick=330,mana_before=500,mana_after=60)
         cast['domain_budget'].update(ability='ice_2',originalRotation=0,worldTick=330,priorPaidUntil=330,ready=True,reserve=440)

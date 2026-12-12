@@ -843,10 +843,15 @@ public final class NativeSansRangedJourneyServer {
                 // The pinned registry returns true for a recognized input even
                 // when it refuses insufficient mana. Wait for its real bank;
                 // a handled input must never be mistaken for a paid cast.
-                if(!HunterMana.canAfford(p,nativeQuote)||before-nativeQuote<domain.reserve()){
+                // In ab8a427f ten discretionary ranged inputs spent 4,400 MP.
+                // Keep two pairs of area casts in hand for later groups. A
+                // close-control shot only needs to leave one. This changes
+                // the test player's choice, never the bank or the free basic.
+                long tacticalFloor=domain.learned()?(rangedSupplement?4L:1L)*domain.nativeQuote():0;
+                if(!HunterMana.canAfford(p,nativeQuote)||before-nativeQuote<Math.max(domain.reserve(),tacticalFloor)){
                     var pause=new LinkedHashMap<String,Object>();pause.put("native_tick",s.server.getTickCount());pause.put("ability",id);
                     pause.put("mana",before);pause.put("native_quote",nativeQuote);pause.put("native_recovery_remaining",CooldownManager.getRemainingTicks(p,"mana_refresh"));
-                    pause.put("domain_budget",domain);s.report.put("native_job_last_paid_input_recovery_pause",pause);
+                    pause.put("tactical_floor",tacticalFloor);pause.put("domain_budget",domain);s.report.put("native_job_last_paid_input_recovery_pause",pause);
                     continue;
                 }
                 var receipts=new ArrayList<NativeCastCommits.Receipt>();

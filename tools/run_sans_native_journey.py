@@ -623,6 +623,10 @@ def verify_native_job_results(output,host):
                         and type(budget['reserve'])is int and budget['reserve']==(budget['nativeQuote']if budget['ready']else 0)
                         and cast['mana_after']>=budget['reserve'],
                         'An optional paid projectile cannot consume a ready domain quote or hide an existing full paid lifetime')
+                if budget['learned']:
+                    area_quotes=4 if cast['input_reason']=='observed_attacking_ranged_once' else 1
+                    require(cast['mana_after']>=area_quotes*budget['nativeQuote'],
+                            'Optional projectile spent the tactical area budget during native cooldown or active field')
                 preceding=[choice for choice in focus if choice['native_tick']<=cast['native_tick']]
                 require(preceding and preceding[-1]['target']==cast['target'] and cast['movement_threat']in enemies and cast['target_current_ray']is True
                         and cast['target_first_observed_body']==cast['target']

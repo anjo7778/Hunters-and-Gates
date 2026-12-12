@@ -66,6 +66,9 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
     private DungeonInstanceSavedData.Instance instance;
     private Vec3 anchor;
     private UUID domainSource,gateSource,manifestationSource;
+    private RangedGravityController gravitySource;
+    private LivingEntity gravityTarget;
+    private int gravityNativeTick;
     private int age,step,stepAt,gravityAt=-1,lastCastAt=-20,casts;
     private int failedCastObservations,nextCastObservation;
     private long gesture,paidMana;
@@ -137,8 +140,9 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
             h.assertTrue(!instance.completed()||record!=null&&record.portfolioReady(),
                     "Native clear cannot substitute for the original paid portfolio; "+diagnostic());return false;
         }
-        var target=chooseTarget(targets);face(target);
-        if(f.player.position().distanceToSqr(anchor)>1&&age-stepAt<24)moveToward(anchor,target);
+        var target=step==3&&gravityTarget!=null&&targets.stream().anyMatch(body->body==gravityTarget)
+                ?gravityTarget:chooseTarget(targets);face(target);
+        if(step!=3&&f.player.position().distanceToSqr(anchor)>1&&age-stepAt<24)moveToward(anchor,target);
         if(!PowerCombat.hasLoadedLineOfSight(f.player,target)){moveToward(target.position(),target);return false;}
         focus(target);
         // Gate coordination needs two different original hostiles. Perform it
@@ -157,8 +161,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
             h.assertTrue(domain.source().equals(domainSource)&&domain.active(),"One original paid anchored Domain assists the work");
             if(domain.upkeepPayments()<1)return false;
             h.assertTrue(domain.upkeepMana()>0,"The Domain actually pays native continuation before assisting gravity");
-            if(gravityAt<0||age-gravityAt>90){if(cast(GRAVITY))gravityAt=age;return false;}
-            if(age-gravityAt>=6)cast(GASTER);
+            territorialFollowUp(target);
         }else if(step==2){
             if(has(record,JudgmentCompletion.Mechanic.GATE_COORDINATION)){
                 RangedAuthorityController.dismiss(f.player,RangedAuthorityRules.Mode.GATE);next();return false;
@@ -273,6 +276,53 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
         var delta=offset.normalize().scale(.24);var next=f.player.position().add(delta);
         if(!dungeon.noCollision(f.player,f.player.getBoundingBox().move(delta)))return;
         face(target);f.player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x,next.y,next.z,f.player.getYRot(),f.player.getXRot(),true));
+    }
+
+    private void territorialFollowUp(LivingEntity target){
+        separateForWell(target);
+        if(gravityAt<0||age-gravityAt>90){
+            // One focused WELL offsets its center only beyond two blocks.
+            // Make room through ordinary movement before paying; the native
+            // charge, resistance, AI and collision still decide actual motion.
+            if(target.position().subtract(f.player.position()).horizontalDistanceSqr()<16)return;
+            if(cast(GRAVITY)){
+                gravityAt=age;gravityNativeTick=f.player.server.getTickCount();
+                gravityTarget=target;gravitySource=null;
+            }
+            return;
+        }
+        if(target!=gravityTarget||!target.getUUID().equals(originalBodies.get(target)))return;
+        if(gravitySource==null){
+            var sources=dungeon.getEntitiesOfClass(RangedGravityController.class,f.player.getBoundingBox().inflate(4),
+                    source->source.ownedBy(f.player)&&source.sourceAbility().equals(GRAVITY));
+            h.assertTrue(sources.size()==1&&sources.getFirst().fundedActive()&&sources.getFirst().leaseValid(),
+                    "The original paid WELL must retain its one actual source before observing control");
+            gravitySource=sources.getFirst();
+        }
+        // The public source observation guides this next input only. The
+        // production owner still independently requires its private same-body
+        // Domain/motion witness and the later positive paid hit. Charge time
+        // alone cannot authorize another damaging practice attempt.
+        boolean moved=gravitySource.observations().stream().anyMatch(control->control.id().equals(target.getUUID())
+                &&control.actualDirectionalMotionObserved());
+        int elapsed=f.player.server.getTickCount()-gravityNativeTick;
+        if(moved&&age-gravityAt>=6&&elapsed>=6&&elapsed<=JudgmentCompletion.CONTROL_FOLLOWUP_TICKS)cast(GASTER);
+    }
+
+    private void separateForWell(LivingEntity target){
+        var current=f.player.position();var away=current.subtract(target.position()).multiply(1,0,1);
+        if(away.lengthSqr()>=16||!PowerCombat.hasLoadedBlockSupport(dungeon,f.player))return;
+        if(away.lengthSqr()<1.0e-4)away=f.player.getLookAngle().multiply(-1,0,-1);
+        double angle=Math.atan2(away.z,away.x);
+        for(double offset:new double[]{0,Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2}){
+            var delta=new Vec3(Math.cos(angle+offset)*.24,0,Math.sin(angle+offset)*.24);var next=current.add(delta);
+            var floor=BlockPos.containing(next).below();
+            if(dungeon.getChunkSource().getChunkNow(floor.getX()>>4,floor.getZ()>>4)==null
+                    ||!dungeon.getBlockState(floor).isCollisionShapeFullBlock(dungeon,floor)
+                    ||!PowerCombat.isLoadedAndUnobstructed(dungeon,f.player,f.player.getBoundingBox().expandTowards(delta)))continue;
+            face(target);f.player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.PosRot(next.x,next.y,next.z,
+                    f.player.getYRot(),f.player.getXRot(),true));return;
+        }
     }
 
     private boolean cast(String root){

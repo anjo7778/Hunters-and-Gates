@@ -604,11 +604,12 @@ public final class NativeSharedMonarchJourneyGameTests {
                             ||level.getEntity(body.getUUID())!=body||observedBodies.get(body.getUUID())!=body))return;
             var origin=p.position();var away=origin.subtract(target.position()).multiply(1,0,1);
             if(away.lengthSqr()<.04||away.lengthSqr()>=range*range)return;
-            if(moveToward(origin.add(away))){observeRetreatInput("straight",0,origin,originals);return;}
+            var heading=away.normalize();double clearance=nearestOriginalDistanceSquared(origin,originals);
+            if(nearestOriginalDistanceSquared(origin.add(heading.scale(.24)),originals)>clearance+1e-7
+                    &&moveToward(origin.add(away))){observeRetreatInput("straight",0,origin,originals);return;}
             // The original Iron replay reached z=1.30053 and then requested
             // the same blocked outward step until death. Try only the two
-            // tangents after that physical refusal, without another scene scan.
-            var heading=away.normalize();double clearance=nearestOriginalDistanceSquared(origin,originals);
+            // tangents after a refused direct step, without another scene scan.
             var tangents=List.of(new Vec3(-heading.z,0,heading.x),new Vec3(heading.z,0,-heading.x));
             for(int index=0;index<tangents.size();index++){
                 var next=origin.add(tangents.get(index).scale(.24));

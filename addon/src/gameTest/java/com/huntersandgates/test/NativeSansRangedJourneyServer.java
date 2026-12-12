@@ -443,6 +443,10 @@ public final class NativeSansRangedJourneyServer {
                 row.put("maximum_hp",p.getMaxHealth());row.put("native_vitality",state(p).Vitality);row.put("native_agility",state(p).Speed);row.put("native_perception",state(p).perception);row.put("native_durability",state(p).Durability);
                 row.put("selection",net.solocraft.util.JobChangeQuestManager.isSelectionPending(p));row.put("paid_hits",paidHits);row.put("paid_damage",paidDamage);row.put("trial",RangedJobTrial.observe(p).orElse(null));
                 row.put("retired_native_unpaid_chance_dodge_calls",RangedLegacyChanceDodge.observedNativeRetirements(p));
+                com.huntersandgates.progression.PowerProgression.get(p).map(portfolio->portfolio.families().get("sans")).ifPresent(progress->{
+                    row.put("actual_earned_mastery",progress.earned().name());row.put("actual_completed_mastery_challenges",progress.completed());
+                    row.put("actual_pending_mastery_challenges",progress.evidence().keySet());row.put("actual_mastery_last_outcome",progress.lastOutcomeTick());
+                });
                 row.put("on_ground",p.onGround());row.put("no_gravity",p.isNoGravity());row.put("invulnerable",p.isInvulnerable());row.put("no_physics",p.noPhysics);row.put("mining",breaking==null?"":breaking.toShortString());
                 row.put("native_feedback",List.copyOf(s.player.feedback));row.put("native_sprinting",p.isSprinting());
                 row.put("native_ready_current",ready!=null&&ready.current(p));row.put("native_listener_owns_body",p.connection.player==p);
@@ -579,7 +583,21 @@ public final class NativeSansRangedJourneyServer {
                 check(HunterMana.current(p)==before,"Actual native gravity wheel changes only its saved preference, never grants a source or debit");return;
             }
             if(p.distanceToSqr(target)<36&&AbilityCooldowns.remainingTicks(p,"huntersgates","sans_soul_grip")==0){
+                var runtime=RangedCombatRuntime.current(p).orElseThrow();var originalFocus=runtime.focus();double before=HunterMana.current(p);
+                // The player driver aims at the close visible attacker, but
+                // gravity deliberately honors an existing manual focus. Clear
+                // a DIFFERENT old offensive focus through the real focus key,
+                // so this defensive request uses its actual aimed/nearest
+                // observation rather than repelling a remote archer instead.
+                if(originalFocus.isPresent()&&!originalFocus.get().equals(target.getUUID())){
+                    long clear=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
+                            new MonarchControlPacket.Input(s.player.controls.session(),clear,6,MonarchInputArbiter.Kind.PRESS.ordinal(),clear)));
+                    check(runtime.focus().isEmpty()&&HunterMana.current(p)==before,"An actual focus clear must retire only the old targeting choice without native payment or target injection");
+                }
                 long gesture=++sequence;p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(new MonarchControlPacket.Input(s.player.controls.session(),sequence,8,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));
+                s.report.put("native_job_last_defensive_gravity_request",Map.of("native_tick",s.server.getTickCount(),"actual_visible_close_body",target.getUUID().toString(),
+                        "actual_close_distance",p.distanceTo(target),"original_offensive_focus",originalFocus.map(UUID::toString).orElse("none"),
+                        "actual_focus_at_request",runtime.focus().map(UUID::toString).orElse("none"),"actual_native_mana_before",before,"actual_native_mana_after",HunterMana.current(p)));
             }
             if(p.distanceToSqr(target)<9&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
                 var away=p.position().subtract(target.position()).multiply(1,0,1);if(away.lengthSqr()<1e-5)return;
@@ -825,7 +843,7 @@ public final class NativeSansRangedJourneyServer {
                             m->m.isAlive()&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID())))&&p.hasLineOfSight(m));
                     check(nearby.size()<=64,"Current native retreat observation remains bounded");
                     double currentClearance=nearby.stream().mapToDouble(m->m.position().distanceToSqr(p.position())).min().orElse(horizontal.lengthSqr());
-                    double best=-Double.MAX_VALUE,selectedClearance=-1;Vec3 selected=null;
+                    double best=-Double.MAX_VALUE,selectedClearance=-1;int selectedClearAhead=-1;Vec3 selected=null;
                     for(int i=0;i<16;i++){
                         var candidate=direction.yRot((float)(i*Math.PI/8)).scale(step);var at=p.position().add(candidate);var support=BlockPos.containing(at);
                         if(!level.hasChunkAt(support)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(candidate))
@@ -835,12 +853,23 @@ public final class NativeSansRangedJourneyServer {
                         // visible group. Capping it at3m and preferring the
                         // old mined-corridor direction steered this ranged
                         // actor into the horde instead of maintaining range.
-                        double score=clearance+.01*candidate.dot(direction);
-                        if(score>best){best=score;selected=candidate;selectedClearance=clearance;}
+                        // One clear footstep can still steer this ordinary
+                        // ranged driver into the observed corridor corner.
+                        // At most two additional bounded current-world body/
+                        // floor probes prefer room for subsequent footwork.
+                        // They grant NO future movement: every later actual
+                        // packet repeats its original native collision check.
+                        var heading=candidate.normalize();int clearAhead=0;
+                        if(walkable(p,p.position().add(heading.scale(1.5)))){
+                            clearAhead=1;if(walkable(p,p.position().add(heading.scale(3))))clearAhead=2;
+                        }
+                        double score=100*clearAhead+clearance+.01*candidate.dot(direction);
+                        if(score>best){best=score;selected=candidate;selectedClearance=clearance;selectedClearAhead=clearAhead;}
                     }
                     if(selected!=null){
                         s.report.put("native_job_last_actual_retreat_choice",Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"normal_step",selected,
-                                "current_nearest_visible_distance_squared",currentClearance,"selected_nearest_visible_distance_squared",selectedClearance,"original_visible_bodies",nearby.size()));
+                                "current_nearest_visible_distance_squared",currentClearance,"selected_nearest_visible_distance_squared",selectedClearance,"original_visible_bodies",nearby.size(),
+                                "actual_clear_body_floor_waypoints_ahead",selectedClearAhead,"maximum_current_lookahead_probes",32));
                         offset=selected;destination=p.position().add(offset);feet=BlockPos.containing(destination);blocked=false;
                     }
                 }

@@ -14,6 +14,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.Vec3;
 import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
 import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
@@ -93,6 +94,7 @@ final class MonarchAuthorityArena implements AutoCloseable {
         row.put("required_entity_ticking_position",List.of(16,81,25));
         row.put("first_missing_core_chunk",preparationMissingChunk==null?List.of():List.of(preparationMissingChunk.x,preparationMissingChunk.z));
         row.put("holder_observation_tick",owner.server.getTickCount());
+        row.put("pending_main_thread_tasks",level.getChunkSource().getPendingTasksCount());
         var holders=new ArrayList<Map<String,Object>>();
         for(var at:chunks){
             if(holders.size()>=4)break;
@@ -108,7 +110,28 @@ final class MonarchAuthorityArena implements AutoCloseable {
             holders.add(detail);
         }
         row.put("core_chunk_count",chunks.size());row.put("holders",holders);row.put("holders_truncated",chunks.size()>4);
+        // Native prepareEntityTickingChunk requires FULL at radius two around
+        // this exact readiness position. Observe its fixed 25 dependencies;
+        // getAllFutures reads existing future references without scheduling.
+        var required=new ChunkPos(new BlockPos(16,81,25));
+        var neighbors=new ArrayList<Map<String,Object>>();
+        for(int x=required.x-2;x<=required.x+2;x++)for(int z=required.z-2;z<=required.z+2;z++){
+            var detail=new LinkedHashMap<String,Object>();detail.put("chunk",List.of(x,z));
+            var holder=level.getChunkSource().chunkMap.getVisibleChunkIfPresent(ChunkPos.asLong(x,z));
+            detail.put("present",holder!=null);
+            if(holder!=null){
+                detail.put("ticket_level",holder.getTicketLevel());
+                detail.put("full_generation_future",observeFullGeneration(holder));
+            }
+            neighbors.add(detail);
+        }
+        row.put("required_entity_full_neighbor_radius",2);row.put("required_entity_full_neighbors",neighbors);
         return row;
+    }
+    private static String observeFullGeneration(ChunkHolder holder){
+        for(var entry:holder.getAllFutures())if(entry.getFirst()==ChunkStatus.FULL)
+            return entry.getSecond()==null?"not_requested":observeFuture(entry.getSecond());
+        return "status_unavailable";
     }
     private static Object observed(Boolean value){return value==null?"not_evaluated":value;}
     private static String observeFuture(java.util.concurrent.CompletableFuture<? extends net.minecraft.server.level.ChunkResult<?>> future){

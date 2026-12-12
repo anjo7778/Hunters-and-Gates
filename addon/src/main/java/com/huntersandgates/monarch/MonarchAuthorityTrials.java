@@ -204,7 +204,7 @@ public final class MonarchAuthorityTrials {
         final List<Paid> useful=new ArrayList<>();final Map<UUID,Damage> damage=new HashMap<>();
         final Map<UUID,Death> deaths=new HashMap<>();final Map<UUID,Paid> fatals=new HashMap<>();final Map<UUID,Defeat> defeats=new HashMap<>();
         NativeChange pendingChange;MonarchAuthorityNativeCheckpoint.ReturnProof returnProof;
-        int started;boolean closed;
+        int started;boolean closed;final long buildStartedNanos;
         int buildHomeObservationTick=-1;Boolean buildHomeReady;boolean buildTimeoutObserved;
         Session(ServerPlayer p,String monarch,String claim,Kind kind,MonarchAuthorityJourney original){
             owner=p;server=p.server;this.monarch=monarch;this.claim=claim;this.kind=kind;checkpoint=original;
@@ -212,6 +212,7 @@ public final class MonarchAuthorityTrials {
             actorSession=original==null?PowerCombat.castSession(p):original.session();
             home=original==null?p.position():new Vec3(original.homeX(),original.homeY(),original.homeZ());
             yaw=original==null?p.getYRot():original.homeYaw();pitch=original==null?p.getXRot():original.homePitch();started=server.getTickCount();
+            buildStartedNanos=System.nanoTime();
             if(original!=null){fragment=original.fragment();transaction=original.transaction();issueReceipt=original.issueReceipt();parent=original.parent().orElse(null);
                 parentReceipt=original.parentReceipt().orElse(null);dimension=original.dimension();}
         }
@@ -470,6 +471,7 @@ public final class MonarchAuthorityTrials {
                 var row=new LinkedHashMap<String,Object>();row.put("scope","diagnostic_only_original_build_timeout");
                 row.put("owner",owner.getStringUUID());row.put("monarch",monarch);row.put("kind",kind.name());row.put("attempt",attempt.toString());
                 row.put("started_tick",started);row.put("native_tick",server.getTickCount());row.put("elapsed_ticks",server.getTickCount()-started);
+                row.put("elapsed_monotonic_nanos",System.nanoTime()-buildStartedNanos);
                 row.put("last_home_check_tick",buildHomeObservationTick);row.put("home_ready",buildHomeReady==null?"not_evaluated":buildHomeReady);
                 row.put("home_custody_present",homeCustody!=null);
                 if(homeCustody!=null){row.put("home_reason",homeCustody.reason());row.put("held_home_chunks",homeCustody.heldChunks());}

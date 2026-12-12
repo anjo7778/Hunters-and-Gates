@@ -155,7 +155,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         final List<MonarchAuthorityJourney> returned=new ArrayList<>();final List<Map<String,Object>> snapshots=new ArrayList<>();
         final Map<String,Object> ordinarySAdmission=new LinkedHashMap<>();
         final Set<String> historicalResearch;final long startNanos=System.nanoTime();
-        Kind kind=Kind.DISCOVERY;DatapackGateEntity gate;NativeSharedMonarchGodContinuation god;
+        Kind kind=Kind.DISCOVERY,observedAdmissionCooldownKind;DatapackGateEntity gate;NativeSharedMonarchGodContinuation god;
         int age,lastCast=-20,lastAttack=-20,traceAt,phase;long paidMana;boolean admitted,closed,failureEvidenceAttempted;
         final List<Map<String,Object>> firstCombatObservations=new ArrayList<>();
         final Deque<Map<String,Object>> recentCombatObservations=new ArrayDeque<>();
@@ -277,6 +277,7 @@ public final class NativeSharedMonarchJourneyGameTests {
             if(phase==2){h.assertTrue(god!=null,"A real separate donor God continuation is mandatory");return god.tick();}
             if(!admitted){
                 h.assertTrue(p.serverLevel()==p.server.overworld()&&!p.isChangingDimension(),"Every later trial begins after a physical native home return");
+                if(MonarchAuthorityRules.combat(kind)&&!originalStageInputsReady())return false;
                 var reason=MonarchAuthorityTrials.begin(p,kind);
                 h.assertTrue(MonarchAuthorityTrials.observe(p).filter(o->o.kind().equals(kind.name())).isPresent(),
                         "Production owner must accept the exact earned predecessor: "+kind+"; "+reason);
@@ -295,6 +296,26 @@ public final class NativeSharedMonarchJourneyGameTests {
             }
             if(!observation.step().equals("COMBAT")||p.isChangingDimension())return false;
             combat(observation);return false;
+        }
+        /** Plan only the next original combat controller's inputs at the real
+         * returned home. Its lessons and paid manifestation cleanup must not
+         * begin with a source still cooling from the preceding chamber. This
+         * wait consumes the unchanged overall journey clock; no native trial
+         * has been admitted and no cast, payment or movement input is made. */
+        boolean originalStageInputsReady(){
+            var roots=new LinkedHashSet<String>();
+            for(var goal:MonarchAuthorityRules.goals(identity,kind))roots.add(goal.ability());
+            roots.add(manifestation());
+            int remaining=roots.stream().mapToInt(root->AbilityCooldowns.remainingTicks(p,"huntersgates",root)).max().orElse(0);
+            if(observedAdmissionCooldownKind!=kind){
+                observedAdmissionCooldownKind=kind;
+                System.out.println("HG_ALPHA2_SHARED_MONARCH_ADMISSION_COOLDOWN "+new com.google.gson.Gson().toJson(Map.of(
+                        "scope","original_controller_cooldowns_before_native_admission","original_case",caseName,
+                        "actor",p.getStringUUID(),"identity",identity,"kind",kind.name(),"journey_age",age,
+                        "world_tick",p.serverLevel().getGameTime(),"maximum_remaining_native_cooldown_ticks",remaining,
+                        "controller_ability_roots",List.copyOf(roots))));
+            }
+            return remaining<=0;
         }
         void openGallery(){
             h.assertTrue(NativeOreTrial.definitionMatches(GALLERY),"The unchanged shipped ordinary S gallery is the genuine expedition");

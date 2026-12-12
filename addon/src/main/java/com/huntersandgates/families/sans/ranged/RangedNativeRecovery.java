@@ -33,7 +33,7 @@ public final class RangedNativeRecovery {
     // must invalidate its outer observation: otherwise its actual gain would
     // also appear in that outer delta and could be counted twice.
     private static final WeakHashMap<ServerPlayer,Scope> OPEN=new WeakHashMap<>();
-    private record Gain(int tick,double base,double stage){}
+    private record Gain(int tick,double base,double stage,double bonus){}
     private record Bank(int tick,double actual){}
     private static final class History {
         final ServerLevel world;
@@ -54,14 +54,14 @@ public final class RangedNativeRecovery {
         private final UUID session;
         private final History history;
         private final long revision;
-        private final double bank,maximum,base,stage;
+        private final double bank,maximum,base,stage,bonus;
         private final boolean complete;
         private final OptionalDouble net;
-        private Snapshot(ServerPlayer body,History history,int tick,double bank,double maximum,double base,double stage,
+        private Snapshot(ServerPlayer body,History history,int tick,double bank,double maximum,double base,double stage,double bonus,
                          boolean complete,OptionalDouble net){
             this.body=body;world=body.serverLevel();this.tick=tick;
             this.history=history;revision=history.revision;session=history.session;
-            this.bank=bank;this.maximum=maximum;this.base=base;this.stage=stage;
+            this.bank=bank;this.maximum=maximum;this.base=base;this.stage=stage;this.bonus=bonus;
             this.complete=complete;
             this.net=net;
         }
@@ -69,6 +69,8 @@ public final class RangedNativeRecovery {
         public double nativeMaximum(){return maximum;}
         public double baseRecoveredLastSecond(){return base;}
         public double stageRecoveredLastSecond(){return stage;}
+        /** Display only. A paid bonus never finances the next forecast. */
+        double displayedRecovery(){return base+stage+bonus;}
         public boolean completeRecoveryWindow(){return complete;}
         /** Actual current native MP minus the original body/session's sampled
          * bank20native ticks ago. This is a bank change, not an inference of
@@ -116,7 +118,7 @@ public final class RangedNativeRecovery {
         private final int tick;
         private final UUID session;
         private final double before;
-        private double afterBase,afterStage;
+        private double afterBase,afterStage,paidBonus;
         private boolean baseFinished,stageFinished,closed,invalid,manifestChecked;
         private Scope(ServerPlayer owner,SololevelingModVariables.PlayerVariables cap){
             this.owner=owner;this.cap=cap;world=owner.serverLevel();tick=owner.server.getTickCount();before=cap.MP;
@@ -150,7 +152,7 @@ public final class RangedNativeRecovery {
                 if(next<=afterStage||!current()||RangedCombatRuntime.paidManifest(owner)!=source
                         ||HunterMana.maximum(owner)!=maximum||cap.MP!=afterStage)return;
                 permit.committed(next-afterStage);
-                cap.MP=next;
+                cap.MP=next;paidBonus=next-afterStage;
                 cap.syncPlayerVariables(owner);
             }
         }
@@ -179,15 +181,15 @@ public final class RangedNativeRecovery {
             if(closed)return;
             boolean commit=nativeBoundary()&&current()&&baseFinished&&stageFinished&&finite(afterBase)&&finite(afterStage);
             closed=true;OPEN.remove(owner,this);
-            if(commit&&finite(cap.MP))observe(owner,session,tick,Math.max(0,afterBase-before),Math.max(0,afterStage-afterBase),cap.MP);
+            if(commit&&finite(cap.MP))observe(owner,session,tick,Math.max(0,afterBase-before),Math.max(0,afterStage-afterBase),paidBonus,cap.MP);
         }
     }
     private static void prune(History history,int tick){
         while(!history.gains.isEmpty()&&tick-history.gains.getFirst().tick()>=WINDOW)history.gains.removeFirst();
         while(!history.banks.isEmpty()&&tick-history.banks.getFirst().tick()>WINDOW)history.banks.removeFirst();
     }
-    private static void observe(ServerPlayer owner,UUID session,int tick,double base,double stage,double bank){
-        if(!finite(base)||!finite(stage))return;
+    private static void observe(ServerPlayer owner,UUID session,int tick,double base,double stage,double bonus,double bank){
+        if(!finite(base)||!finite(stage)||!finite(bonus))return;
         var history=HISTORY.get(owner);
         if(history==null||history.world!=owner.serverLevel()||!history.session.equals(session)||tick<history.last
                 ||history.revision==Long.MAX_VALUE){
@@ -200,7 +202,7 @@ public final class RangedNativeRecovery {
         if(history.gains.size()>=MAX_EVENTS){
             history.gains.clear();history.unavailableUntil=tick+WINDOW;return;
         }
-        history.gains.addLast(new Gain(tick,base,stage));
+        history.gains.addLast(new Gain(tick,base,stage,bonus));
     }
     public static Optional<Snapshot> snapshot(ServerPlayer owner){
         if(!valid(owner))return Optional.empty();
@@ -214,14 +216,14 @@ public final class RangedNativeRecovery {
         // wait for a full second of estimation. Use zero projected recovery
         // until the observed window is complete and recent.
         boolean complete=tick-history.started>=WINDOW&&tick>=history.unavailableUntil&&tick-history.last<=WINDOW;
-        prune(history,tick);double base=0,stage=0;
-        if(complete)for(var sample:history.gains){base+=sample.base();stage+=sample.stage();}
+        prune(history,tick);double base=0,stage=0,bonus=0;
+        if(complete)for(var sample:history.gains){base+=sample.base();stage+=sample.stage();bonus+=sample.bonus();}
         double bank=HunterMana.current(owner),maximum=HunterMana.maximum(owner);
-        if(!finite(bank)||!finite(maximum)||maximum==0||!finite(base)||!finite(stage))return Optional.empty();
+        if(!finite(bank)||!finite(maximum)||maximum==0||!finite(base)||!finite(stage)||!finite(bonus))return Optional.empty();
         OptionalDouble net=OptionalDouble.empty();
         if(!history.banks.isEmpty()&&history.banks.getFirst().tick()==tick-WINDOW)
             net=OptionalDouble.of(bank-history.banks.getFirst().actual());
-        return Optional.of(new Snapshot(owner,history,tick,bank,maximum,base,stage,complete,net));
+        return Optional.of(new Snapshot(owner,history,tick,bank,maximum,base,stage,bonus,complete,net));
     }
     private static void forget(ServerPlayer owner){
         HISTORY.remove(owner);var open=OPEN.remove(owner);if(open!=null)open.invalid=true;

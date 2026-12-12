@@ -116,7 +116,7 @@ public final class RangedNativeAdmission {
         public int nativeCooldown(){if(evasion!=null)return development.dodgeRecoveryTicks;return PowerCatalog.get().abilities().get(RangedLegacyRoutes.route(original.id()).orElseThrow().destination().canonicalRoot).cooldown();}
         private boolean observationCurrent(){return verdict!=null?verdict.currentObservation(owner):manifest!=null?manifest.currentObservation(owner):eye!=null?eye.currentObservation(owner):flight!=null?flight.currentObservation(owner):evasion!=null?runtime.evasionAvailable()&&evasion.currentObservation(owner):shortcut!=null?runtime.movementAvailable()&&shortcut.currentObservation(owner):gravity!=null?gravity.currentObservation(owner):bones==null?plan.chargeCurrent(owner)&&plan.geometry().currentObservation(owner):bones.currentObservation(owner);}
         private boolean resourcesCurrent(){return verdict!=null?verdict.resource().current(owner,choices):manifest!=null?manifest.resource().current(owner,choices):eye!=null?eye.resource().current(owner,choices):flight!=null?flight.resource().current(owner,choices):evasion!=null?evasion.resource().current(owner,choices):shortcut!=null?shortcut.resource().current(owner,choices):gravity!=null?gravity.resource().current(owner,choices):bones==null?plan.resource().current(owner,choices):bones.resource().current(owner,choices);}
-        private RangedCapacityLedger.Limits limits(){return new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints);}
+        private RangedCapacityLedger.Limits limits(){return RangedCombatRuntime.liveLimits(owner,development);}
         public boolean retained(){
             return !closed&&runtime.live()&&(verdict==null||RangedVerdictPlanning.qualified(owner))&&RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans")).ordinal()>=development.ordinal();
         }
@@ -147,7 +147,7 @@ public final class RangedNativeAdmission {
         Optional<RangedCapacityLedger.Retained> retainedCapacity(UUID actualSource){
             if(!capacityActive(actualSource))return Optional.empty();
             var current=RangedBaselineDevelopment.fromMastery(PowerProgression.earned(owner,"sans"));
-            return runtime.capacity().retained(lease,new RangedCapacityLedger.Limits(current.blasterPoints,current.bonePoints),owner.server.getTickCount());
+            return runtime.capacity().retained(lease,RangedCombatRuntime.liveLimits(owner,current),owner.server.getTickCount());
         }
         public boolean validatePending(UUID actualSource){
             if(source==null||!source.equals(actualSource)||!retained())return false;
@@ -251,7 +251,7 @@ public final class RangedNativeAdmission {
             }
             if(route.destination()==RangedLegacyRoutes.Destination.BONE_DOMINION){
                 runtime.capacity().tick(owner.server.getTickCount());
-                int free=development.bonePoints-runtime.capacity().occupied().bones();
+                int free=RangedCombatRuntime.liveLimits(owner,development).bones()-runtime.capacity().occupied().bones();
                 if(free<1)return deny(Denial.PLAN,"Bone Dominion cannot honor the request: CAPACITY");
                 var focus=runtime.focus().orElse(null);
                 var observed=RangedCombatObservation.captureForAction(owner,64,focus,t->t.level()==owner.level()&&owner.serverLevel().getWorldBorder().isWithinBounds(t.getBoundingBox()),Math.min(RangedCombatObservation.MAX_TARGETS,free)).orElse(null);
@@ -263,7 +263,7 @@ public final class RangedNativeAdmission {
             }
             double reach=128; // Independent loaded Gaster reach; travel range never sets attack range.
             runtime.capacity().tick(owner.server.getTickCount());
-            int free=development.blasterPoints-runtime.capacity().occupied().blasters();
+            int free=RangedCombatRuntime.liveLimits(owner,development).blasters()-runtime.capacity().occupied().blasters();
             if(free<1)return deny(Denial.PLAN,"Gaster cannot honor the current request: CAPACITY");
             var focus=runtime.focus().orElse(null);
             var observed=RangedCombatObservation.captureForAction(owner,reach,focus,target->target.level()==owner.level()

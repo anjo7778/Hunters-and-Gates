@@ -577,6 +577,14 @@ public final class SansRangedClientProof {
             if(!p.onGround()||FamilyConstructs.count(p)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates",aerialLearnedRoot)!=0||AbilityCooldowns.remainingTicks(p,"huntersgates","sans_emergency_shortcut")!=0
                     ||HunterMana.current(p)!=HunterMana.maximum(p))return false;
             require(!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.isInvulnerable()&&!p.isCreative()&&!p.isSpectator()&&p.invulnerableTime==0,"Ordinary original native player physics/damage required");
+            // Native JobSkillManager.syncJobSkills can strip a leading
+            // sentinel every 40 ticks. Observe it in the existing strictly
+            // audited inter-action window, never normalize the action samples.
+            // Start only once. Keep the same deadline, raw comparison and
+            // observer live across the entire physical jump and landing.
+            int phase=Math.floorMod(p.server.getTickCount(),40);
+            if(phase<1||phase>8)return false;
+            evidence.put("aerial_start_phase",phase);
             nativeAerialSamples.clear();observeAerialCustody=true;
             beforeAerial=sample(p);aerialHealth=p.getHealth();aerialGroundY=p.getY();evidence.put("before_aerial",beforeAerial);evidence.put("aerial_ground_y",aerialGroundY);evidence.put("aerial_health_before",aerialHealth);
             require(beforeAerial.owner().equals(afterCombat.owner())&&beforeAerial.body()==afterCombat.body()&&beforeAerial.level()==afterCombat.level()

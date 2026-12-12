@@ -72,6 +72,7 @@ public final class RangedCombatRuntime {
         // Includes the bounded worst-case128-target expiry sweep and16 live
         // source windows. The original common work ceilings are unchanged.
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().minmax(target.getBoundingBox()),192))return;
+        runtime.lastPaidContact=owner.server.getTickCount();
         runtime.karma.record(target,fact.nativeInvocation(),fact.event(),fact.actualHealthAndAbsorptionLost(),owner.server.getTickCount());
     }
     public static boolean acceptsHostileKarmaTarget(ServerPlayer owner,net.minecraft.world.entity.LivingEntity attacker){
@@ -125,6 +126,13 @@ public final class RangedCombatRuntime {
                                           net.minecraft.world.phys.AABB bounds,List<ThreatFrameObservation> frames,List<Double> nativeRootTravel){
         public ThreatSourceObservation{frames=List.copyOf(frames);nativeRootTravel=List.copyOf(nativeRootTravel);}
     }
+    private int lastPaidContact=-1;
+    static boolean recentCombat(ServerPlayer owner){
+        var runtime=ACTIVE.get(owner);
+        if(runtime==null||!runtime.live())return false;
+        int last=Math.max(runtime.lastThreatTick,runtime.lastPaidContact),now=owner.server.getTickCount();
+        return last>=0&&now>=last&&now-last<=60;
+    }
     private List<ThreatSourceObservation> lastThreats=List.of();private int lastThreatTick=-1;
     public record GasterPreparationObservation(int nativeTick,String result,String resourceReason,String geometryReason,int workUnits,
                                                 net.minecraft.world.phys.Vec3 position,net.minecraft.world.phys.Vec3 look){}
@@ -174,7 +182,7 @@ public final class RangedCombatRuntime {
         if(!live())return Optional.empty();
         var choices=RangedPreferencesStore.read(owner).preferences().orElse(null);if(choices==null)return Optional.empty();
         int tick=owner.server.getTickCount();var occupied=capacity.occupied();
-        var limit=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans"));
+        var limit=liveLimits(owner,RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(owner,"sans")));
         int remaining=RangedNativeCooldownMigration.currentGroupRemaining(owner,"sans_emergency_shortcut");
         String dodge=!choices.automaticDodge()?"OFF":RangedPlayerControls.learnedEvasion(owner)==null?"LOCKED":remaining>0?"RECOVERING":!RangedShortcutPlanning.motionReady(owner)?"ACTION_LOCK":"READY";
         // Display only this owner's already recorded marks on its retained
@@ -184,11 +192,11 @@ public final class RangedCombatRuntime {
                 &&owner.serverLevel().getEntity(target.getUUID())==target&&RangedHostility.allowed(owner,target,true);
         double amount=retained?karma.amount(target,tick):0;
         var resource=RangedNativeRecovery.snapshot(owner).orElse(null);
-        double recovered=resource==null?0:resource.baseRecoveredLastSecond()+resource.stageRecoveredLastSecond();
+        double recovered=resource==null?0:resource.displayedRecovery();
         boolean complete=resource!=null&&resource.completeRecoveryWindow()&&Double.isFinite(recovered);
         var net=resource==null?java.util.OptionalDouble.empty():resource.observedManaChangeLastSecond();boolean netObserved=net.isPresent()&&Double.isFinite(net.getAsDouble());
         boolean active=occupied.sources()>0||lastThreatTick>=0&&tick-lastThreatTick<=60||lastMovement!=null&&tick-lastMovement.nativeTick()<=60;
-        return Optional.of(new RangedHudSnapshot(tick,occupied.blasters(),limit.blasterPoints,occupied.bones(),limit.bonePoints,remaining,dodge,
+        return Optional.of(new RangedHudSnapshot(tick,occupied.blasters(),limit.blasters(),occupied.bones(),limit.bones(),remaining,dodge,
                 choices.gaster().formation().name(),choices.gaster().firing().name(),choices.gaster().type().name(),choices.bones().pattern().name(),active,retained,amount,
                 complete,complete?recovered:0,netObserved,netObserved?net.getAsDouble():0,supportsPaidAwakenedEye(owner)));
     }
@@ -365,6 +373,12 @@ public final class RangedCombatRuntime {
         if(step!=RangedExecutionDefinitions.GASTER&&step!=RangedExecutionDefinitions.BONES
                 &&step!=RangedExecutionDefinitions.GRAVITY)return 1;
         return RangedManifestIntensity.outputFactor(paidManifestIntensity(owner));
+    }
+    static RangedCapacityLedger.Limits liveLimits(ServerPlayer owner,RangedDevelopmentLimits earned){
+        int tier=paidManifestIntensity(owner);
+        return new RangedCapacityLedger.Limits(
+                Math.min(48,RangedManifestIntensity.capacity(earned.blasterPoints,tier)),
+                RangedManifestIntensity.capacity(earned.bonePoints,tier));
     }
     static int paidManifestIntensity(ServerPlayer owner){
         var source=paidManifest(owner);return source==null?0:source.paidIntensity(owner);

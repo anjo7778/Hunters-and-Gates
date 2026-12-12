@@ -36,6 +36,14 @@ final class RangedManifestIntensityTest {
         assertThrows(IllegalArgumentException.class,()->RangedManifestIntensity.chargeTicks(8,4));
         assertThrows(IllegalArgumentException.class,()->RangedManifestIntensity.chargeTicks(0,3));
     }
+    @Test void capacityUsesWholeEarnedPointsAndOnePaidTier(){
+        for(int base:new int[]{1,2,3,4,8,12,16,32,48,64,96,128,256}){
+            for(int tier=0;tier<=3;tier++)assertEquals((6+tier)*base/6,RangedManifestIntensity.capacity(base,tier));
+        }
+        assertEquals(384,RangedManifestIntensity.capacity(256,3));
+        assertThrows(IllegalArgumentException.class,()->RangedManifestIntensity.capacity(8,4));
+        assertThrows(IllegalArgumentException.class,()->RangedManifestIntensity.capacity(0,3));
+    }
     @Test void strongerIntervalsNeverGrantImmunity(){
         double previous=1;
         for(int tier=0;tier<=3;tier++){

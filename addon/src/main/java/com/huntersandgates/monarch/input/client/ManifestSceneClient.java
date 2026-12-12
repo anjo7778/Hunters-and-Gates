@@ -42,7 +42,11 @@ public final class ManifestSceneClient {
         }catch(NumberFormatException|SecurityException invalid){return 0;}
     }
     public static int intensity(net.minecraft.client.player.AbstractClientPlayer player){
-        return latest!=null&&player!=null&&player==body&&player.isAlive()&&!player.isInvisible()&&!player.isSpectator()
+        return player!=null&&player==body&&!player.isInvisible()?ownerTier():0;
+    }
+    static int ownerTier(){
+        var player=Minecraft.getInstance().player;
+        return latest!=null&&player!=null&&player==body&&player.isAlive()&&!player.isSpectator()
                 &&world==Minecraft.getInstance().level&&player.level()==world&&clock-received<=30
                 &&MonarchInputClient.motionEpoch(latest.session(),latest.owner())?latest.intensity():0;
     }

@@ -698,6 +698,19 @@ public final class NativeSansRangedJourneyServer {
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                     new MonarchControlPacket.Input(s.player.controls.session(),gesture,11,MonarchInputArbiter.Kind.TAP.ordinal(),gesture)));
         }
+        void verifyFormHud(ServerPlayer p,String phase,boolean powered){
+            var scene=RangedCombatRuntime.manifestScene(p).orElse(null);
+            var earned=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(p,"sans"));
+            var hud=RangedCombatRuntime.current(p).orElseThrow().hud().orElseThrow();
+            int tier=scene==null?0:scene.intensity();
+            check(powered?scene!=null&&scene.source().equals(manifest.getUUID())&&tier>=1&&tier<=3:scene==null,
+                    "Only the same paid native Manifestation may publish its tier");
+            check(hud.blasterLimit()==Math.min(48,earned.blasterPoints*(6+tier)/6)
+                    &&hud.boneLimit()==earned.bonePoints*(6+tier)/6,
+                    "Original HUD must expose the current earned limits with a single paid tier");
+            s.report.put("manifest_hud_"+phase,Map.of("native_tick",p.server.getTickCount(),"earned",earned.name(),
+                    "tier",tier,"blaster_limit",hud.blasterLimit(),"bone_limit",hud.boneLimit()));
+        }
         boolean postClaimManifest(ServerPlayer p){
             String root=RangedLegacyRoutes.Destination.MANIFESTATION.canonicalRoot;
             var ability=PowerCatalog.get().abilities().get(root);
@@ -715,6 +728,7 @@ public final class NativeSansRangedJourneyServer {
                 check(root.equals(receipt.get("source_ability"))&&paid>0&&before-HunterMana.current(p)==paid&&AbilityCooldowns.remainingTicks(p,"huntersgates",root)>0,
                         "Original native Manifestation learning, root price and cooldown must remain in force");
                 manifestRoot=(UUID)receipt.get("event");manifest=sources.getFirst();manifestTick=now;
+                verifyFormHud(p,"activation",true);
                 s.report.put("manifest_root",Map.of("event",manifestRoot,"source",manifest.getUUID(),"tick",now,"before",before,"after",HunterMana.current(p),"paid",paid));
                 return false;
             }
@@ -724,12 +738,14 @@ public final class NativeSansRangedJourneyServer {
             var debit=debits.getFirst();
             check(debits.size()==1&&!manifestRoot.equals(debit.event())&&debit.nativeTick()==manifestTick+20&&debit.supports(manifest,now)
                     &&debit.paidMana()>0&&debit.beforeMana()-debit.afterMana()==debit.paidMana(),"Same paid Manifestation needs its own positive original upkeep receipt");
+            verifyFormHud(p,"upkeep",true);
             double bank=HunterMana.current(p);int cooldown=AbilityCooldowns.remainingTicks(p,"huntersgates",root);
             tapManifest(p);
             check(manifest.isRemoved()&&FamilyConstructs.count(p)==0&&HunterMana.current(p)==bank
                     &&AbilityCooldowns.remainingTicks(p,"huntersgates",root)==cooldown&&RangedSovereignResistance.active(p),
                     "Ending the paid form retains only basic resistance, original bank and cooldown");
             s.report.put("manifest_upkeep",Map.of("event",debit.event(),"source",manifest.getUUID(),"tick",debit.nativeTick(),"before",debit.beforeMana(),"after",debit.afterMana(),"paid",debit.paidMana()));
+            verifyFormHud(p,"dismissal",false);
             s.report.put("manifest_dismissed_without_refund",true);return true;
         }
         boolean baselineLearned(ServerPlayer p){return List.of("gaster_blaster","bone_barrage","shortcut","sans_soul_grip","sans_emergency_shortcut").stream().allMatch(id->HunterSkills.hasLearned(p,PowerCatalog.get().abilities().get(id).name()));}
@@ -853,12 +869,16 @@ public final class NativeSansRangedJourneyServer {
             // Keep a visible bow user under pressure in a crowd. In the
             // previous real attempt arrows accounted for 31 of 35 incoming
             // events. Do not infer an attacker from a hidden entity or UUID.
-            var shooter=visibleBoss==null&&wounded==null?mobs.stream()
+            boolean closeGuard=p.distanceToSqr(target)<=25&&p.hasLineOfSight(target)
+                    &&!(target.getMainHandItem().getItem() instanceof BowItem)
+                    &&!(target.getMainHandItem().getItem() instanceof CrossbowItem);
+            var shooter=visibleBoss==null&&wounded==null&&!closeGuard?mobs.stream()
                     .filter(m->p.distanceToSqr(m)<=18*18&&p.hasLineOfSight(m)
                             &&(m.getMainHandItem().getItem() instanceof BowItem||m.getMainHandItem().getItem() instanceof CrossbowItem))
                     .min(Comparator.<net.minecraft.world.entity.Mob>comparingInt(m->m==retainedFocus?0:1)
                             .thenComparingDouble(m->m.getHealth()).thenComparingDouble(p::distanceToSqr)).orElse(null):null;
             if(wounded!=null)ranged=wounded;
+            else if(closeGuard)ranged=target;
             else if(shooter!=null)ranged=shooter;
             aim(p,ranged);
             // Away from this bounded finish opportunity, retain the original
@@ -981,7 +1001,15 @@ public final class NativeSansRangedJourneyServer {
                         "actual_focus_at_request",runtime.focus().map(UUID::toString).orElse("none"),"actual_native_mana_before",before,"actual_native_mana_after",HunterMana.current(p)));
             }
             if(!manualShortcut||settlingPaidEvasion(p)!=null)return;
-            if(p.distanceToSqr(target)<9&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
+            // Request the same paid movement earlier against an approaching
+            // melee guard. A preemptive hop must improve current separation
+            // from the entire observed group, not trade one guard for another.
+            double currentDistance=p.distanceToSqr(target);
+            boolean approaching=exploreDuringCombat&&s.stage.equals("adopted")&&currentDistance>=9&&currentDistance<=25
+                    &&target.getTarget()==p&&target.getDeltaMovement().multiply(1,0,1).dot(p.position().subtract(target.position()))>0
+                    &&!(target.getMainHandItem().getItem() instanceof BowItem)
+                    &&!(target.getMainHandItem().getItem() instanceof CrossbowItem);
+            if((currentDistance<9||approaching)&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0){
                 var away=p.position().subtract(target.position()).multiply(1,0,1);if(away.lengthSqr()<1e-5)return;
                 // Choose a currently visible, loaded landing direction before
                 // sending ONE ordinary quick-Shortcut request. Repeatedly
@@ -1013,11 +1041,15 @@ public final class NativeSansRangedJourneyServer {
                     // Keep the SAME16current visible-body/floor/ray probes.
                     // Prefer forward only with at least4m actual clearance;
                     // otherwise the original maximum-clearance escape wins.
+                    if(approaching&&clearance<=currentDistance)continue;
                     boolean progressSafe=forwardEscape&&clearance>=16&&direction.dot(corridorForward)>=.25;
                     double score=clearance+.01*direction.dot(originalAway)+(progressSafe?100+20*direction.dot(preferred):0);
                     if(score>best){best=score;chosen=direction;chosenClearance=clearance;choseForward=progressSafe;}
                 }
                 if(chosen==null)return;away=chosen;
+                if(approaching)s.report.put("native_job_last_approaching_melee_escape_input",Map.of(
+                        "native_tick",s.server.getTickCount(),"actual_visible_target",target.getUUID(),
+                        "current_distance_squared",currentDistance,"landing_clearance_squared",chosenClearance));
                 if(forwardEscape){
                     var actual=Map.of("native_tick",s.server.getTickCount(),"actual_origin",p.position(),"actual_visible_bodies",threats.size(),
                             "observed_opened_gate",openedGateColumn.toShortString(),"observed_gate_direction",corridorForward,

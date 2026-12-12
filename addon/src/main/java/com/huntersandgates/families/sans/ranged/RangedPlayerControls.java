@@ -90,6 +90,14 @@ public final class RangedPlayerControls {
             case UTILITY->{
                 if(intent.kind()!=MonarchInputArbiter.Kind.TAP)return;
                 var choices=RangedPreferencesStore.read(p).preferences().orElse(null);if(choices==null)return;
+                if(choices.utility()==RangedPreferences.Utility.PRESENCE){
+                    feedback(p,RangedPresence.cycle(p));return;
+                }
+                if(choices.utility()==RangedPreferences.Utility.RESISTANCE){
+                    feedback(p,RangedSovereignResistance.active(p)
+                            ?"Passive resistance reduces incoming Judgment gravity and Verdict. Paid Manifestation strengthens it."
+                            :"Sovereign Resistance unlocks after Soul Warden Job Change.");return;
+                }
                 if(choices.utility()==RangedPreferences.Utility.EYE){
                     var existing=runtime.awakenedEye();
                     if(existing!=null){existing.discard();feedback(p,"Awakened Eye ended; passive warnings remain.");return;}

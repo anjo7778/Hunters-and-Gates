@@ -79,7 +79,7 @@ public final class RangedBonePlanning {
         var kind=switch(b.size()){case AUTO,STANDARD->RangedBoneProgram.Kind.STANDARD;case HEAVY->RangedBoneProgram.Kind.HEAVY;case COLOSSAL->RangedBoneProgram.Kind.COLOSSAL;};
         if(kind==RangedBoneProgram.Kind.HEAVY&&stage.ordinal()<RangedDevelopmentLimits.ADVANCED.ordinal()
                 ||kind==RangedBoneProgram.Kind.COLOSSAL&&stage.ordinal()<RangedDevelopmentLimits.MASTER.ordinal())return deny(Denial.LOCKED_SIZE);
-        runtime.capacity().tick(owner.server.getTickCount());int free=stage.bonePoints-runtime.capacity().occupied().bones();
+        runtime.capacity().tick(owner.server.getTickCount());int free=RangedCombatRuntime.liveLimits(owner,stage).bones()-runtime.capacity().occupied().bones();
         int maximum=Math.min(384,free/kind.points);if(maximum<1)return deny(Denial.CAPACITY);
         Result first=null;
         // At most five distinct unlocked patterns, in tactical/random order.
@@ -158,7 +158,7 @@ public final class RangedBonePlanning {
             RangedBoneProgram.Kind kind,boolean colored,RangedPreferences.BonePattern pattern,int count,Map<UUID,Double> pending){
         if(!RangedWorldWorkBudget.tryUse(owner,owner.getBoundingBox().inflate(64),16+count))return deny(Denial.WORK_BUDGET);
         var b=choices.bones();
-        var limits=new RangedCapacityLedger.Limits(stage.blasterPoints,stage.bonePoints);
+        var limits=RangedCombatRuntime.liveLimits(owner,stage);
         var priced=RangedManaPlanner.work(owner,choices,runtime.capacity(),limits,RangedManaPlanner.Pool.BONES,count*kind.points,b.outputFraction(),1,emergency,committed,runtime.spending(),UncappedProgressionRules.Band.NOMINAL);
         if(priced.quote().isEmpty())return deny(switch(priced.denial()){
             case WORK_BUDGET->Denial.WORK_BUDGET;

@@ -26,6 +26,7 @@ public final class SansEyeStateNetwork {
     private static Consumer<State> receiver=state->{};
     private static Consumer<StateV2> extendedReceiver=state->{};
     private static final WeakHashMap<ServerPlayer,Boolean> PREVIOUS=new WeakHashMap<>();
+    private static final WeakHashMap<ServerPlayer,WeakHashMap<ServerPlayer,Boolean>> WITNESSES=new WeakHashMap<>();
     private SansEyeStateNetwork(){}
     public record State(int entityId,UUID owner,boolean pulses,boolean steady,int argb,SansEyeSettings.Side side)
             implements CustomPacketPayload {
@@ -94,10 +95,28 @@ public final class SansEyeStateNetwork {
         // Same optional-channel/range boundary used by the existing Sans cast hints.
         // The receiving client additionally requires the actual tracked player UUID and id.
         var extended=new StateV2(state,eye.encode());
+        boolean ranged=!com.huntersandgates.policy.PowerPolicyServer.healthy(actor.server)
+                ||com.huntersandgates.families.sans.ranged.RangedJobTrial.adopted(actor);
+        var known=WITNESSES.computeIfAbsent(actor,key->new WeakHashMap<>());
         for(var viewer:level.players())if(viewer.connection!=null&&viewer.distanceToSqr(actor)<=128*128){
-            if(viewer.connection.hasChannel(StateV2.TYPE.id()))PacketDistributor.sendToPlayer(viewer,extended);
-            else if(viewer.connection.hasChannel(State.TYPE.id()))PacketDistributor.sendToPlayer(viewer,state);
+            boolean modern=viewer.connection.hasChannel(StateV2.TYPE.id());
+            if(!modern&&!viewer.connection.hasChannel(State.TYPE.id()))continue;
+            if(ranged&&viewer!=actor){
+                if(!PREVIOUS.containsKey(actor)||!state.pulses()&&!state.steady()
+                        ||!com.huntersandgates.families.sans.ranged.RangedPresence.visible(actor,viewer)){
+                    // A revocation may only go to an actual prior recipient.
+                    if(known.remove(viewer)!=null){
+                        var off=new State(actor.getId(),actor.getUUID(),false,false,0,SansEyeSettings.Side.LEFT);
+                        if(modern)PacketDistributor.sendToPlayer(viewer,new StateV2(off,SansEyeSettings.DEFAULT.withMode(SansEyeSettings.Mode.OFF).encode()));
+                        else PacketDistributor.sendToPlayer(viewer,off);
+                    }
+                    continue;
+                }
+                known.put(viewer,true);
+            }
+            if(modern)PacketDistributor.sendToPlayer(viewer,extended);
+            else PacketDistributor.sendToPlayer(viewer,state);
         }
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){PREVIOUS.clear();}
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){PREVIOUS.clear();WITNESSES.clear();}
 }

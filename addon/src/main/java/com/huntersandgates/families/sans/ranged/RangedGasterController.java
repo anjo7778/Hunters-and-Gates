@@ -108,7 +108,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
         if(observed==null)return Optional.empty();int emergency=net.solocraft.api.HunterMana.cost(owner,net.solocraft.api.AbilityCost.LOW);
         var next=RangedGasterPlanning.prepareRetained(owner,choices,observed,runtime.capacity(),retained,development,
                 development.ordinal()>=RangedDevelopmentLimits.ADVANCED.ordinal(),runtime.manaDemands(),runtime.committedDamage(),runtime.spending(),emergency,128).plan().orElse(null);
-        var maintenance=RangedManaPlanner.retainedMaintenance(owner,choices,runtime.capacity(),new RangedCapacityLedger.Limits(development.blasterPoints,development.bonePoints),retained,emergency,runtime.spending(),runtime.manaDemands(this)).quote().orElse(null);
+        var maintenance=RangedManaPlanner.retainedMaintenance(owner,choices,runtime.capacity(),RangedCombatRuntime.liveLimits(owner,development),retained,emergency,runtime.spending(),runtime.manaDemands(this)).quote().orElse(null);
         if(next==null||maintenance==null||!next.current(owner,choices)||!maintenance.current(owner,choices))return Optional.empty();
         return Optional.of(new RetainedPlanningObservation(retained.blasters(),next.resource().numerical().nativeManaCost(),maintenance.numerical().nativeManaCost(),before.equals(runtime.capacity().occupied())));
     }
@@ -124,7 +124,7 @@ public final class RangedGasterController extends LeasedFamilyController impleme
     private RangedManaPlanner.WorkQuote maintenance(RangedPreferences choices){
         var retained=plan.retainedCapacity(getUUID()).orElse(null);if(retained==null)return null;
         var d=RangedBaselineDevelopment.fromMastery(com.huntersandgates.progression.PowerProgression.earned(plan.owner(),"sans"));
-        return RangedManaPlanner.retainedMaintenance(plan.owner(),choices,plan.runtime().capacity(),new RangedCapacityLedger.Limits(d.blasterPoints,d.bonePoints),retained,
+        return RangedManaPlanner.retainedMaintenance(plan.owner(),choices,plan.runtime().capacity(),RangedCombatRuntime.liveLimits(plan.owner(),d),retained,
                 net.solocraft.api.HunterMana.cost(plan.owner(),net.solocraft.api.AbilityCost.LOW),plan.runtime().spending(),plan.runtime().manaDemands(this)).quote().orElse(null);
     }
     private boolean payMaintenance(int paidAge){

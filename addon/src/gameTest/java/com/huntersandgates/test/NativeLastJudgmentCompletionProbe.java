@@ -67,6 +67,7 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
     private Vec3 anchor;
     private UUID domainSource,gateSource,manifestationSource;
     private int age,step,stepAt,gravityAt=-1,lastCastAt=-20,casts;
+    private int failedCastObservations,nextCastObservation;
     private long gesture,paidMana;
     private boolean closed,completed,fullOutput;
 
@@ -114,6 +115,15 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
                 h.assertTrue(paid.size()<256&&fact.current()&&fact.actor()==f.player
                                 &&fact.entryManaPaid()>0&&fact.actualHealthAndAbsorptionLost()>0,
                         "Bounded original paid positive native hit observer");paid.add(fact);
+                // Retain the actual bounded positive sequence if native clear
+                // precedes the portfolio. These facts observe the original
+                // callback; no planner, attack, recovery or writer is invoked.
+                System.out.println("HG_LAST_JUDGMENT_COMPLETE_HIT "+new com.google.gson.Gson().toJson(Map.ofEntries(
+                        Map.entry("owner",f.player.getStringUUID()),Map.entry("phase",step),Map.entry("age",age),
+                        Map.entry("event",fact.event().toString()),Map.entry("cast",fact.nativeInvocation().toString()),
+                        Map.entry("root",fact.abilityId()),Map.entry("target",fact.originalTarget().getStringUUID()),
+                        Map.entry("damage",fact.actualHealthAndAbsorptionLost()),Map.entry("health_after",fact.originalTarget().getHealth()),
+                        Map.entry("mana_paid",fact.entryManaPaid()),Map.entry("manifestation",fact.manifestation().isPresent()))));
             }).orElseThrow();next();return false;
         }
         h.assertTrue(f.player.serverLevel()==dungeon&&DungeonInstanceSavedData.get(dungeon).getInstance(instance.id()).orElse(null)==instance,
@@ -148,7 +158,17 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
                 RangedAuthorityController.dismiss(f.player,RangedAuthorityRules.Mode.GATE);next();return false;
             }
             var source=RangedAuthorityController.observe(f.player,RangedAuthorityRules.Mode.GATE).orElse(null);
-            if(source==null){gateSource=null;cast(GATE);return false;}
+            if(source==null){
+                gateSource=null;
+                // The preceding territorial Gaster retains its actual
+                // 240-tick native clock. A Gate lasts only 200 ticks and its
+                // children share those original clocks. Wait for both learned
+                // canonical roots before paying for this finite deployment;
+                // repeated Bone-only Gates can kill its required opponents.
+                if(net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",GASTER)>0
+                        ||net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",BONES)>0)return false;
+                cast(GATE);return false;
+            }
             if(gateSource==null)gateSource=source.source();
             h.assertTrue(source.source().equals(gateSource)&&source.paidWaves()<=10,
                     "One finite original Gate owns each bounded attempt and its actual native children");
@@ -250,11 +270,23 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
     }
 
     private boolean cast(String root){
-        if(age-lastCastAt<8||net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",root)>0)return false;
+        if(age-lastCastAt<8)return false;
+        int beforeClock=net.solocraft.api.AbilityCooldowns.remainingTicks(f.player,"huntersgates",root);
+        if(beforeClock>0)return false;
         var ability=PowerCatalog.get().abilities().get(root);if(ability==null||!HunterSkills.hasLearned(f.player,ability.name()))return false;
         var receipts=new ArrayList<NativeCastCommits.Receipt>();double before=HunterMana.current(f.player);
         var watch=NativeCastCommits.observe(f.player,1,()->!closed,receipts::add).orElseThrow();
-        try{HunterAbilityRegistry.cast(f.player,ability.name());}finally{watch.close();}lastCastAt=age;
+        boolean observe=step==5&&failedCastObservations<8&&age>=nextCastObservation;
+        TestHunters.NativeCastFeedback feedback=null;
+        if(observe)nextCastObservation=age+200;
+        try{
+            if(observe)feedback=f.observeOriginalCastFeedback(()->HunterAbilityRegistry.cast(f.player,ability.name()));
+            else HunterAbilityRegistry.cast(f.player,ability.name());
+        }finally{watch.close();}lastCastAt=age;
+        if(feedback!=null){
+            double after=HunterMana.current(f.player);
+            if(receipts.isEmpty()||!(after<before))observeFailedCast(root,before,after,beforeClock,receipts.size(),feedback);
+        }
         if(receipts.isEmpty()){
             h.assertTrue(before==HunterMana.current(f.player),"Native admission refusal cannot silently debit or supply a source");
             return false; // Only ordinary native regeneration/cooldowns continue. Never refill or replay.
@@ -264,6 +296,26 @@ final class NativeLastJudgmentCompletionProbe implements NativeLastJudgmentGameT
                         &&receipts.getFirst().paidAmount()>0&&before-HunterMana.current(f.player)==receipts.getFirst().paidAmount(),
                 "Successful original input spends one exact native payment on the learned root: "+root);
         casts++;paidMana+=receipts.getFirst().paidAmount();return true;
+    }
+    /** Read only the feedback from the one input above. Native recognition is
+     * not a payment receipt; this observation never supplies another input. */
+    private void observeFailedCast(String root,double before,double after,int beforeClock,int receipts,TestHunters.NativeCastFeedback feedback){
+        failedCastObservations++;
+        var messages=feedback.messages().stream().limit(4).map(text->text.length()>256?text.substring(0,256):text).toList();
+        var row=new LinkedHashMap<String,Object>();row.put("scope","single_original_phase5_input_no_added_retry");
+        row.put("owner",f.player.getStringUUID());row.put("root",root);row.put("phase",step);row.put("ticks",age);
+        row.put("native_tick",f.player.server.getTickCount());row.put("successful_casts",casts);row.put("receipts",receipts);
+        row.put("position",f.player.position().toString());row.put("look",f.player.getLookAngle().toString());
+        row.put("mana_before",before);row.put("mana_after",after);row.put("clock_before",beforeClock);
+        // The native getter expires a marker; observe its saved deadline without it.
+        var clock=TestHunters.observeNativeAbilityClock(f.player,root);
+        row.put("clock_after",clock.remainingTicks());row.put("clock_deadline_key",clock.deadlineKey());
+        row.put("clock_deadline_after",clock.deadline());row.put("native_game_time",clock.gameTime());
+        row.put("native_returned",feedback.nativeReturned());row.put("original_native_feedback",messages);
+        row.put("feedback_truncated",feedback.truncated()||feedback.messages().size()>4||feedback.messages().stream().anyMatch(text->text.length()>256));
+        row.put("bounded_outbound_before",feedback.beforePackets());row.put("bounded_outbound_after",feedback.afterPackets());
+        row.put("observation",failedCastObservations);row.put("limits",Map.of("rows",8,"spacing_ticks",200,"messages_per_row",4,"message_chars",256,"outbound_packets",128));
+        System.out.println("HG_LAST_JUDGMENT_COMPLETE_CAST_REFUSAL "+new com.google.gson.Gson().toJson(row));
     }
     private void chooseOutput(double output){
         var old=RangedPreferencesStore.read(f.player).preferences().orElseThrow();

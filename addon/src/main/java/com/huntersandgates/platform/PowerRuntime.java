@@ -327,10 +327,20 @@ public final class PowerRuntime {
         if(effect!=null)effect.follow().mode(spec.text("mode",""));
         var state=new Active(actor,id,spec,actor.level().getGameTime()+duration,(ServerLevel)actor.level(),summons,effect,lease,debuffs);
         states.add(state);
-        if(Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
-                MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION).contains(lease.abilityId())){
+        boolean originalPaidOwner=Set.of(MonarchTechniques.FROST_DOMAIN,MonarchTechniques.FROST_MANIFESTATION,
+                MonarchTechniques.IRON_REBUKE,MonarchTechniques.IRON_MANIFESTATION).contains(lease.abilityId());
+        boolean sharedPlayerManifestation=actor instanceof ServerPlayer&&spec.type()==PowerCatalog.Operator.TRANSFORMATION
+                &&Set.of(MonarchTechniques.DESTRUCTION_MANIFESTATION,MonarchTechniques.FROST_MANIFESTATION,
+                    MonarchTechniques.EVOLUTION_MANIFESTATION,MonarchTechniques.PLAGUE_MANIFESTATION,
+                    MonarchTechniques.IRON_MANIFESTATION,MonarchTechniques.CREATION_MANIFESTATION,
+                    MonarchTechniques.VOID_MANIFESTATION).contains(lease.abilityId());
+        if(originalPaidOwner||sharedPlayerManifestation){
             NativeCastCommits.afterCommit(actor,lease,receipt->{
-                if(paid(actor,lease,receipt)&&ACTIVE.get(actor)==states&&states.contains(state)
+                // Preserve the existing Frost/Iron native owners. The added
+                // shared Player melee sources require this original positive
+                // mana receipt, never merely an active transformation flag.
+                if(paid(actor,lease,receipt)&&(originalPaidOwner||receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA)
+                        &&ACTIVE.get(actor)==states&&states.contains(state)
                         &&valid(actor,state,actor.level().getGameTime())){
                     state.nativePaid=true;
                     if(!state.protectiveIndexed&&(state.ironDefense!=null

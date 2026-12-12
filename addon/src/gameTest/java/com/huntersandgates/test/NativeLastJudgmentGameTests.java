@@ -11,6 +11,7 @@ import java.util.function.Consumer;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -66,6 +67,32 @@ public final class NativeLastJudgmentGameTests {
     }
 
     private enum Mode { VICTORY, UNPAID_FATAL, CANCELED_FATAL, RETIRED_ACTOR }
+
+    /** Ordinary pilot steering from the original published charge corridors.
+     * It selects one small input; neither this forecast nor a cue grants a
+     * dodge, damage cancellation, movement allowance or future hit result. */
+    static Vec3 walkFromCues(AABB body,Vec3 preferred,Vec3 reverse,List<RangedLastJudgeBossEntity.Cue> cues,
+            java.util.function.Predicate<Vec3> loadedSweep) {
+        var charges=cues.stream().filter(c->c.kind()==0&&!c.active()&&c.width()<=4).toList();
+        var candidates=new ArrayList<Vec3>(19);candidates.add(preferred);candidates.add(reverse);candidates.add(Vec3.ZERO);
+        if(!charges.isEmpty())for(int i=0;i<16;i++){
+            double angle=i*Math.PI/8;candidates.add(new Vec3(Math.cos(angle)*.25,0,Math.sin(angle)*.25));
+        }
+        Vec3 best=null;double bestRisk=Double.POSITIVE_INFINITY;
+        for(var delta:candidates){
+            if(!loadedSweep.test(delta))continue;
+            if(charges.isEmpty())return delta;
+            double risk=delta.distanceToSqr(preferred)*.0001;
+            for(var cue:charges)for(int after=1;after<=8;after++){
+                var translated=body.move(delta.scale(after));
+                if(RangedBeamGeometry.intersects(cue.from(),cue.to(),cue.width(),translated))risk+=64;
+                risk+=Math.max(0,cue.width()*cue.width()*.25+.36
+                        -RangedBeamGeometry.distanceSquared(cue.from(),cue.to(),translated));
+            }
+            if(risk<bestRisk){bestRisk=risk;best=delta;}
+        }
+        return best;
+    }
     private static final String RECEIPT = "huntersgates:last_judgment_return";
     private static final String SCOPE = "Prepared historical native Job holder; actual Last Judge admission/combat/return mechanisms only. No earned first-Job or four-trial campaign claim.";
 
@@ -321,11 +348,16 @@ public final class NativeLastJudgmentGameTests {
             var tangent=new Vec3(-radial.z,0,radial.x);
             double correct=Math.clamp((12-radius)*.04,-.09,.09);
             var step=tangent.scale(.25).add(radial.scale(correct));
-            for (var candidate:List.of(from.add(step),from.add(tangent.scale(-.25)).add(radial.scale(correct)),from)) {
-                if (Math.abs(candidate.x-.5)>15||Math.abs(candidate.z-.5)>15) continue;
-                if (!PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox().move(candidate.subtract(from)))) continue;
-                f.move(candidate); return;
-            }
+            var reverse=tangent.scale(-.25).add(radial.scale(correct));var body=p.getBoundingBox();
+            var selected=walkFromCues(body,step,reverse,boss.visualCues(),delta->{
+                // Inspect the entire short predicted sweep, then submit only
+                // its first ordinary movement packet. No chunk is loaded and
+                // every later tick must observe/support its own actual input.
+                var end=from.add(delta.scale(8));
+                return Math.abs(end.x-.5)<=15&&Math.abs(end.z-.5)<=15
+                        &&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,body.minmax(body.move(delta.scale(8))));
+            });
+            if(selected!=null)f.move(from.add(selected));
         }
         void victory(LastJudgmentInheritance original,RangedLastJudgeBoss.Observation retired) {
             var stage=RangedLastJudgmentQualification.earnedStage(f.player).orElse(null);

@@ -33,7 +33,7 @@ public final class TestHunters implements AutoCloseable {
     private final Connection transport;
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
-    private boolean observing;
+    private boolean observing,tickingConnection;
     private boolean closed;
     private com.huntersandgates.test.monarch.MonarchQualificationFixture.Scope job;
     private boolean archivedResearchScenario;
@@ -220,6 +220,31 @@ public final class TestHunters implements AutoCloseable {
         if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
         observing=true;
     }
+    /** Login and mock payload negotiation do not register the server listener
+     * whose ordinary tick owns Player.doTick(). Opt in only for live journeys. */
+    void enableNativeConnectionTicking(){
+        if(closed||!observing||!player.server.isSameThread()||!transport.isConnected()
+                ||transport.getPacketListener()!=player.connection)
+            throw new IllegalStateException("Original connected player listener required before native tick registration");
+        var connections=player.server.getConnection().getConnections();
+        synchronized(connections){
+            if(tickingConnection){
+                if(!connections.contains(transport))throw new IllegalStateException("Original owned native connection disappeared");
+                return;
+            }
+            if(connections.contains(transport))throw new IllegalStateException("Native connection already has another registration owner");
+            connections.add(transport);tickingConnection=true;
+        }
+    }
+    boolean ownsNativeConnectionTicking(){
+        return tickingConnection&&transport.isConnected()&&transport.getPacketListener()==player.connection
+                &&player.server.getConnection().getConnections().contains(transport);
+    }
+    private void releaseNativeConnectionTicking(){
+        if(!tickingConnection)return;
+        var connections=player.server.getConnection().getConnections();
+        synchronized(connections){connections.remove(transport);tickingConnection=false;}
+    }
     /** Observe packets actually sent by the native listener through its mock transport. */
     List<Packet<?>> drainOutboundPackets(){
         channel.runPendingTasks();
@@ -231,6 +256,43 @@ public final class TestHunters implements AutoCloseable {
             sent.add(packet);
         }
         return List.copyOf(sent);
+    }
+
+    record NativeAbilityClock(String deadlineKey,long deadline,long gameTime,int remainingTicks){}
+    /** Read the pinned server deadline without calling its native getter,
+     * which removes expired full-duration metadata even for Survival players.
+     * These test inputs already use canonical roots in the fixed namespace. */
+    static NativeAbilityClock observeNativeAbilityClock(ServerPlayer owner,String canonicalRoot){
+        if(canonicalRoot==null||canonicalRoot.length()>96||!canonicalRoot.matches("[a-z0-9_./-]+"))
+            throw new IllegalArgumentException("Native clock observation requires an existing canonical root");
+        String key="cd_huntersgates:"+canonicalRoot;
+        long deadline=owner.getPersistentData().getLong(key),now=owner.level().getGameTime();
+        return new NativeAbilityClock(key,deadline,now,(int)Math.max(0L,deadline-now));
+    }
+
+    /** Observe only packets already emitted by one original synchronous native
+     * input. Do not drain, flush, acknowledge, replay or substitute that input. */
+    record NativeCastFeedback(boolean nativeReturned,List<String> messages,boolean truncated,int beforePackets,int afterPackets){}
+    NativeCastFeedback observeNativeCastFeedback(java.util.function.BooleanSupplier input){
+        var earlier=outboundSnapshot();
+        var identities=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Object,Boolean>());
+        identities.addAll(earlier.packets());
+        boolean returned=input.getAsBoolean();
+        var later=outboundSnapshot();var messages=new ArrayList<String>();boolean truncated=earlier.truncated()||later.truncated();
+        for(var packet:later.packets())if(!identities.contains(packet)
+                &&packet instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket chat){
+            if(messages.size()>=16){truncated=true;break;}
+            String text=chat.content().getString();
+            if(text.length()>512){text=text.substring(0,512);truncated=true;}
+            messages.add((chat.overlay()?"overlay: ":"chat: ")+text);
+        }
+        return new NativeCastFeedback(returned,List.copyOf(messages),truncated,earlier.packets().size(),later.packets().size());
+    }
+    private record OutboundSnapshot(List<Object> packets,boolean truncated){}
+    private OutboundSnapshot outboundSnapshot(){
+        var packets=new ArrayList<Object>();var pending=channel.outboundMessages().iterator();
+        while(pending.hasNext()&&packets.size()<128)packets.add(pending.next());
+        return new OutboundSnapshot(List.copyOf(packets),pending.hasNext());
     }
 
     /** Complete only teleports actually sent by the original server listener.
@@ -259,7 +321,7 @@ public final class TestHunters implements AutoCloseable {
     @Override
     public void close() {
         if(closed)return;closed=true;
-        PvpBatchFixture.cleanupAll(this::releaseJob,
+        PvpBatchFixture.cleanupAll(this::releaseNativeConnectionTicking,this::releaseJob,
                 ()->{if(observing){player.server.getPlayerList().remove(player);observing=false;}},
                 player::discard,channel::finishAndReleaseAll);
     }

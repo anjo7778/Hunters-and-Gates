@@ -396,6 +396,10 @@ public final class NativeSansRangedJourneyServer {
         final List<Map<String,Object>> miningInterruptions=new ArrayList<>();
         final List<Map<String,Object>> classCastInputs=new ArrayList<>(),retreatInputs=new ArrayList<>(),focusInputs=new ArrayList<>(),basicInputs=new ArrayList<>(),domainInputs=new ArrayList<>();
         final List<Map<String,Object>> crowdEscapeInputs=new ArrayList<>();Vec3 crowdEscapeHeading;int crowdEscapeAt;
+        final List<Map<String,Object>> walkDecisions=new ArrayList<>();
+        List<Map<String,Object>> walkCandidates;String walkPlanner="none";
+        double walkSelectedTravel;boolean walkReusedGoal;
+        int nextWalkObservation,walkObservationBytes,walkDecisionCount;
         final Map<net.minecraft.resources.ResourceKey<Level>,Long> domainDeadlines=new HashMap<>();
         UUID offensiveFocus,movementThreat;
         int nativeBasicSlot,nextDomain;
@@ -422,6 +426,9 @@ public final class NativeSansRangedJourneyServer {
             s.report.put("native_job_retreat_controller","current_supported_continuous_tangent");
             s.report.put("native_job_crowd_escape_controller","original_supported_input_increases_observed_clearance");
             s.report.put("native_job_crowd_escape_inputs",crowdEscapeInputs);
+            s.report.put("native_job_walk_decision_observations",walkDecisions);
+            s.report.put("native_job_walk_decision_limits",Map.of("rows",12,"bodies_per_row",LIVE_ENEMY_LIMIT,
+                    "candidate_directions",16,"route_prefix_cells",32,"serialized_bytes",196_608,"sample_spacing_ticks",20,"retention","latest_sampled_decisions"));
             s.report.put("native_job_original_class_paid_outcomes",classOutcomes);int empty=-1;
             for(int slot=0;slot<9;slot++)if(s.player.p.getInventory().getItem(slot).isEmpty()){empty=slot;break;}
             check(empty>=0,"Original native inventory must offer an actually empty hand for weaponless qualification");
@@ -596,7 +603,7 @@ public final class NativeSansRangedJourneyServer {
             }
             var nearest=mobs.stream().filter(p::hasLineOfSight).min(Comparator.comparingDouble(p::distanceToSqr))
                     .orElseGet(()->mobs.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElseThrow());
-            movementThreat=nearest.getUUID();move(p,nearest,false);
+            movementThreat=nearest.getUUID();move(p,nearest,false,mobs);
             var target=offensiveTarget(p,mobs);
             if(breaking!=null||target==null||!clearObservedClassShot(p,target,mobs))return;
             aim(p,target);
@@ -1040,22 +1047,29 @@ public final class NativeSansRangedJourneyServer {
             return nearby.stream().mapToDouble(m->m.position().distanceToSqr(point)).min().orElse(64);
         }
         Vec3 retainedRetreat(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
+            if(walkCandidates!=null)walkPlanner="retained_retreat";
             if(retreatGoal!=null&&ticks-retreatAt<12){
                 var to=retreatGoal.subtract(p.position()).multiply(1,0,1);
                 if(to.lengthSqr()>.01){
                     var candidate=to.normalize().scale(Math.min(step,to.length()));
-                    if(supportedWalk(p,candidate)&&observedClearance(nearby,p.position().add(candidate))>=4)return candidate;
+                    if(supportedWalk(p,candidate)&&observedClearance(nearby,p.position().add(candidate))>=4){
+                        if(walkCandidates!=null){walkReusedGoal=true;walkSelectedTravel=to.length();}
+                        return candidate;
+                    }
                 }
             }
             retreatGoal=null;double best=-Double.MAX_VALUE;Vec3 selected=null;var previous=retreatHeading;boolean continued=false;
             var basis=previous==null?lateral:previous;
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0;
+                int inspected=0;String stop="eight_step_prefix_complete";
                 for(int n=1;n<=8;n++){
-                    var offset=heading.scale(step*n);
-                    if(!supportedWalk(p,offset)||observedClearance(nearby,p.position().add(offset))<4)break;
+                    var offset=heading.scale(step*n);inspected=n;
+                    if(!supportedWalk(p,offset)){stop="loaded_support_or_collision";break;}
+                    if(observedClearance(nearby,p.position().add(offset))<4){stop="danger_radius";break;}
                     travel=step*n;
                 }
+                observeWalkCandidate(i,heading,inspected,travel,stop);
                 if(travel==0)continue;
                 var goal=p.position().add(heading.scale(travel));double clearance=observedClearance(nearby,goal);
                 // Immediate-distance maximization trapped the previous actual
@@ -1063,7 +1077,7 @@ public final class NativeSansRangedJourneyServer {
                 // stretch of lateral floor, and retain it for several ordinary
                 // steps; every subsequent packet still rechecks actual space.
                 double score=4*travel+.1*Math.min(clearance,64)+heading.dot(lateral)+(previous==null?0:heading.dot(previous));
-                if(score>best){best=score;selected=heading.scale(step);retreatGoal=goal;}
+                if(score>best){best=score;selected=heading.scale(step);retreatGoal=goal;if(walkCandidates!=null)walkSelectedTravel=travel;}
                 // Completing a waypoint is not a reason to reverse a safe
                 // tangent. Reuse its next full supported stretch, but retain
                 // all current original-body/loaded-floor checks on every step.
@@ -1082,6 +1096,7 @@ public final class NativeSansRangedJourneyServer {
         }
         record CrowdEscape(Vec3 offset,List<net.minecraft.world.entity.Mob> bodies,Map<String,Object> observation){}
         CrowdEscape crowdedEscape(ServerPlayer p,Vec3 lateral,double step,List<net.minecraft.world.entity.Mob> nearby){
+            if(walkCandidates!=null)walkPlanner="crowded_escape";
             double before=observedClearance(nearby,p.position());
             if(nearby.isEmpty()||before>=4)return null;
             // The original aed34723 actor became surrounded. Every safe
@@ -1096,14 +1111,17 @@ public final class NativeSansRangedJourneyServer {
             Vec3 selected=null;double best=-Double.MAX_VALUE,selectedTravel=0,selectedClearance=before;
             for(int i=0;i<16;i++){
                 var heading=basis.yRot((float)(i*Math.PI/8)).normalize();double travel=0,clearance=before;
+                int inspected=0;String stop="eight_step_prefix_complete";
                 for(int n=1;n<=8;n++){
-                    var offset=heading.scale(step*n);double next=observedClearance(nearby,p.position().add(offset));
-                    if(!supportedWalk(p,offset)||next<=clearance+1e-7)break;
+                    var offset=heading.scale(step*n);double next=observedClearance(nearby,p.position().add(offset));inspected=n;
+                    if(!supportedWalk(p,offset)){stop="loaded_support_or_collision";break;}
+                    if(next<=clearance+1e-7){stop="no_clearance_gain";break;}
                     travel=step*n;clearance=next;
                 }
+                observeWalkCandidate(i,heading,inspected,travel,stop);
                 if(travel==0)continue;
                 double score=4*travel+Math.min(clearance-before,16)+(previous==null?0:2*heading.dot(previous));
-                if(score>best){best=score;selected=heading.scale(step);selectedTravel=travel;selectedClearance=clearance;}
+                if(score>best){best=score;selected=heading.scale(step);selectedTravel=travel;selectedClearance=clearance;if(walkCandidates!=null)walkSelectedTravel=travel;}
                 if(previous!=null&&i==0&&travel>=8*step-1e-7)break;
             }
             if(selected==null)return null;
@@ -1144,7 +1162,44 @@ public final class NativeSansRangedJourneyServer {
             float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z)),pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(p.getX(),p.getY(),p.getZ(),yaw,pitch,p.onGround()));
         }
+        // Diagnostic observations reuse decisions already made by the ordinary
+        // pilot. They never request another route, collision/LOS query or input.
+        void observeWalkCandidate(int direction,Vec3 heading,int inspected,double travel,String stop){
+            if(walkCandidates!=null)walkCandidates.add(Map.of("direction",direction,"heading",heading,
+                    "inspected_steps",inspected,"accepted_prefix_travel",travel,"stopped_by",stop));
+        }
+        Map<String,Object> walkDecision(ServerPlayer p,net.minecraft.world.entity.Entity target,List<net.minecraft.world.entity.Mob> bodies,
+                List<UUID> steeringBodies,int routeLength,List<BlockPos> routePrefix,double step){
+            var row=new LinkedHashMap<String,Object>();row.put("native_tick",s.server.getTickCount());row.put("player_ticks",p.tickCount);
+            row.put("reason",routeLength>0?"visible_threat_cleared_route":"selected_prefix_at_most_two_steps");
+            row.put("origin",p.position());row.put("actor_bounds",p.getBoundingBox());row.put("original_target",target.getUUID());
+            row.put("route_length_before_clear",routeLength);row.put("route_prefix_before_clear",routePrefix);
+            row.put("route_target",walkingTarget);row.put("route_age_ticks",ticks-walkingRouteAt);
+            row.put("planner",walkPlanner);row.put("native_step",step);row.put("selected_travel",walkSelectedTravel);
+            row.put("reused_retreat_goal",walkReusedGoal);row.put("candidate_directions",List.copyOf(walkCandidates));
+            row.put("steering_body_ids",steeringBodies);row.put("already_observed_bodies",bodies.size());
+            row.put("bodies",bodies.stream().limit(LIVE_ENEMY_LIMIT).map(m->Map.of("id",m.getUUID(),"type",EntityType.getKey(m.getType()).toString(),
+                    "position",m.position(),"bounds",m.getBoundingBox(),"health",m.getHealth())).toList());
+            return row;
+        }
+        void keepWalkDecision(Map<String,Object> row){
+            walkDecisionCount++;walkDecisions.add(row);
+            while(walkDecisions.size()>12)walkDecisions.removeFirst();
+            var json=new GsonBuilder().setPrettyPrinting().create();
+            while(true){
+                String value=json.toJson(walkDecisions);
+                // Include the enclosing report's extra indentation and key.
+                walkObservationBytes=value.getBytes(StandardCharsets.UTF_8).length+(int)value.lines().count()*2+128;
+                if(walkObservationBytes<=196_608)break;
+                walkDecisions.removeFirst();
+            }
+            s.report.put("native_job_walk_decision_observed_count",walkDecisionCount);
+            s.report.put("native_job_walk_decision_retained_byte_bound",walkObservationBytes);
+        }
         void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach){
+            move(p,target,approach,List.of());
+        }
+        void move(ServerPlayer p,net.minecraft.world.entity.Entity target,boolean approach,List<net.minecraft.world.entity.Mob> observedBodies){
             if(!p.level().dimension().equals(walkingWorld)){
                 stopMining(p,"original_world_changed");doorway=null;walkingRoute.clear();retreatGoal=null;retreatHeading=null;crowdEscapeHeading=null;walkingWorld=p.level().dimension();
             }
@@ -1165,6 +1220,10 @@ public final class NativeSansRangedJourneyServer {
             if(breaking!=null&&!level.getBlockState(breaking).is(Blocks.IRON_BARS))breaking=null;
             boolean blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
             boolean visibleThreat=!approach&&p.hasLineOfSight(target);
+            boolean observeWalk=visibleThreat&&!observedBodies.isEmpty()&&ticks>=nextWalkObservation;
+            walkCandidates=observeWalk?new ArrayList<>():null;walkPlanner="none";walkSelectedTravel=0;walkReusedGoal=false;
+            if(observeWalk)nextWalkObservation=ticks+20;
+            List<UUID> steeringBodies=List.of();List<BlockPos> cancelledPrefix=List.of();int cancelledLength=0;
             CrowdEscape crowded=null;
             if(visibleThreat){
                 stopMining(p);
@@ -1174,6 +1233,7 @@ public final class NativeSansRangedJourneyServer {
                     var nearby=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(12),
                             m->m.isAlive()&&(nativeEnemies.contains(m.getUUID())||chamberEnemies.values().stream().anyMatch(ids->ids.contains(m.getUUID())))&&p.hasLineOfSight(m));
                     check(nearby.size()<=64,"Current native retreat observation remains bounded");
+                    if(observeWalk)steeringBodies=nearby.stream().map(net.minecraft.world.entity.Entity::getUUID).toList();
                     // Choose one bounded planner, never both searches in the
                     // same tick. Existing safe retreats retain their>=2block
                     // assertion; an already crowded body has separate evidence.
@@ -1197,7 +1257,10 @@ public final class NativeSansRangedJourneyServer {
                 var routed=routedStep(p,target,step);if(routed!=null)offset=routed;
                 destination=p.position().add(offset);feet=BlockPos.containing(destination);
                 blocked=!level.hasChunkAt(feet)||!PowerCombat.isLoadedAndUnobstructed(level,p,p.getBoundingBox().move(offset));
-            }else if(visibleThreat)walkingRoute.clear();
+            }else if(visibleThreat){
+                if(observeWalk){cancelledLength=walkingRoute.size();cancelledPrefix=walkingRoute.stream().limit(32).toList();}
+                walkingRoute.clear();
+            }
             if(blocked&&!visibleThreat&&offset.lengthSqr()>0){
                 var moved=p.getBoundingBox().move(offset);BlockPos obstacle=null;
                 for(int y=(int)Math.floor(moved.minY);y<=(int)Math.floor(moved.maxY)&&obstacle==null;y++)for(int x=(int)Math.floor(moved.minX);x<=(int)Math.floor(moved.maxX)&&obstacle==null;x++)for(int z=(int)Math.floor(moved.minZ);z<=(int)Math.floor(moved.maxZ)&&obstacle==null;z++){
@@ -1210,10 +1273,14 @@ public final class NativeSansRangedJourneyServer {
                 }
             }
             if(blocked||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))destination=p.position();
+            Map<String,Object> decision=observeWalk&&(cancelledLength>0||(!walkPlanner.equals("none")&&walkSelectedTravel<=2*step+1e-7))
+                    ?walkDecision(p,target,observedBodies,steeringBodies,cancelledLength,cancelledPrefix,step):null;
             var origin=p.position();
             p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(destination.x,destination.y,destination.z,yaw,pitch,p.onGround()));
             if(crowded!=null)observeCrowdedInput(p,crowded,origin,step);
             s.report.put("native_job_last_ordinary_walk",Map.of("native_tick",s.server.getTickCount(),"origin",origin,"requested",destination,"after_packet",p.position(),"actual_block_collision",p.serverLevel().getBlockCollisions(p,p.getBoundingBox().deflate(1e-7)).iterator().hasNext()));
+            if(decision!=null){decision.put("ordinary_input",s.report.get("native_job_last_ordinary_walk"));keepWalkDecision(decision);}
+            walkCandidates=null;
         }
         void finish()throws Exception{if(damage!=null){damage.close();damage=null;}s.finish();}
     }

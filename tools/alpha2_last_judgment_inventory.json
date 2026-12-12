@@ -64,6 +64,7 @@
   },
   "required_case_count": 32,
   "supporting_sources": [
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentFixtures.java",
     "addon/src/gameTest/java/com/huntersandgates/test/NativeLastJudgmentAuthorityProbe.java",
     "addon/src/gameTest/java/com/huntersandgates/test/mixin/Alpha2MonarchAdmissionWorldMixin.java",

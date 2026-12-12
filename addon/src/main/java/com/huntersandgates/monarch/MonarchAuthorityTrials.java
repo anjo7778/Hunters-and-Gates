@@ -248,6 +248,58 @@ public final class MonarchAuthorityTrials {
         }
         boolean combatCurrent(){return live()&&step==Step.COMBAT&&eligible()&&encounterCurrent()&&checkpoint!=null&&checkpoint.state()==State.ARMED
                 &&PowerPolicyServer.authorityLedger(server).monarchJourneys().get(attempt)==checkpoint&&PowerCombat.isCurrentSession(owner,actorSession);}
+        /** Only after the original COMBAT guard has refused. These observations
+         * cannot create a cast session, load a chunk or refresh a saved owner.
+         * The tick's existing physical/eligibility/ledger checks already passed;
+         * no admission predicate or SavedData factory is queried a second time. */
+        void traceCombatCustodyRefusal(){
+            try{
+                var currentWorld=owner.serverLevel();var feet=owner.blockPosition();
+                var tag=owner.getPersistentData().getString("slr_dungeon_instance");
+                var row=new LinkedHashMap<String,Object>();row.put("schema",1);
+                row.put("scope","read_only_after_original_combat_refusal");
+                row.put("monarch",monarch);row.put("kind",kind.name());row.put("step",step.name());
+                row.put("actor",owner.getStringUUID());row.put("attempt",attempt.toString());
+                row.put("native_tick",server.getTickCount());row.put("world_tick",server.overworld().getGameTime());
+                row.put("tick_entry_physical_eligible_ledger_checks_passed",true);
+                row.put("active_session_owner",ACTIVE.get(owner)==this);row.put("closed",closed);
+                row.put("captured_cast_session",actorSession==null?"":actorSession.toString());
+                row.put("captured_cast_session_current",PowerCombat.isCurrentSession(owner,actorSession));
+                row.put("checkpoint_state",checkpoint==null?"":checkpoint.state().name());
+                row.put("checkpoint_session",checkpoint==null?"":checkpoint.session().toString());
+                row.put("checkpoint_instance",checkpoint==null?"":checkpoint.instance().toString());
+                row.put("armed_at",checkpoint==null?-1:checkpoint.armedAt());
+                row.put("actual_dimension",custodyText(currentWorld.dimension().location().toString()));
+                row.put("captured_dimension",world==null?"":custodyText(world.dimension().location().toString()));
+                row.put("same_world_reference",currentWorld==world);
+                row.put("saved_owner_present",saved!=null);
+                row.put("instance",instanceId==null?"":instanceId.toString());
+                row.put("same_saved_instance_reference",saved!=null&&instance!=null&&saved.getInstance(instanceId).orElse(null)==instance);
+                row.put("instance_dimension_matches",instance!=null&&world!=null&&instance.dimension().equals(world.dimension()));
+                row.put("participant_count",instance==null?-1:instance.participants().size());
+                row.put("owner_is_participant",instance!=null&&instance.participants().contains(owner.getUUID()));
+                row.put("native_instance_tag",custodyText(tag));row.put("native_instance_tag_truncated",tag.length()>128);
+                row.put("native_instance_tag_matches",instance!=null&&instance.id().toString().equals(tag));
+                row.put("position",List.of(owner.getX(),owner.getY(),owner.getZ()));
+                row.put("feet",List.of(feet.getX(),feet.getY(),feet.getZ()));
+                row.put("current_chunk_present",currentWorld.getChunkSource().getChunkNow(feet.getX()>>4,feet.getZ()>>4)!=null);
+                int rooms=instance==null?0:instance.rooms().size(),sampled=Math.min(256,rooms);boolean roomMember=false;
+                for(int i=0;i<sampled;i++)if(instance.rooms().get(i).bounds().contains(feet))roomMember=true;
+                row.put("original_room_member",roomMember);row.put("rooms_sampled",sampled);row.put("rooms_truncated",rooms>sampled);
+                row.put("changing_dimension",owner.isChangingDimension());
+                row.put("connected_original_actor",server.getPlayerList().getPlayer(owner.getUUID())==owner);
+                row.put("tracked_original_actor",currentWorld.getEntity(owner.getUUID())==owner);
+                if(kind!=Kind.DISCOVERY){
+                    row.put("arena_current",arena!=null&&arena.current());row.put("inside_arena",arena!=null&&arena.inside(owner));
+                    row.put("captured_world_player_count",world==null?-1:world.players().size());
+                    row.put("captured_world_has_only_owner",world!=null&&world.players().size()==1&&world.players().getFirst()==owner);
+                }
+                LOG.log(System.Logger.Level.WARNING,"HG_MONARCH_AUTHORITY_CUSTODY_REFUSAL "+new com.google.gson.Gson().toJson(row));
+            }catch(RuntimeException diagnostic){
+                LOG.log(System.Logger.Level.WARNING,"HG_MONARCH_AUTHORITY_CUSTODY_REFUSAL_UNAVAILABLE "+diagnostic.getClass().getSimpleName());
+            }
+        }
+        private static String custodyText(String value){return value.length()>128?value.substring(0,128):value;}
         boolean joinedOriginals(){
             if(!MonarchAuthorityRules.combat(kind)||!encounterCurrent()||roster.size()!=MonarchAuthorityRules.opponents(kind)
                     ||!PowerCombat.isCurrentSession(owner,actorSession)||owner.isChangingDimension())return false;
@@ -258,7 +310,13 @@ public final class MonarchAuthorityTrials {
         }
         boolean captureGate(){
             var tag=owner.getPersistentData().getString("slr_dungeon_instance");if(tag.isBlank()||owner.serverLevel()==server.overworld())return false;
-            try{var id=UUID.fromString(tag);var level=owner.serverLevel();var data=DungeonInstanceSavedData.get(level);var candidate=data.getInstance(id).orElse(null);
+            try{var id=UUID.fromString(tag);var level=owner.serverLevel();
+                // Native entry can expose a cached/loading FULL chunk before
+                // its distance tickets and entity visibility have settled.
+                // Wait before the first session capture/ARM; an already armed
+                // encounter keeps every original custody/refusal requirement.
+                if(owner.isChangingDimension()||!level.isPositionEntityTicking(owner.blockPosition()))return false;
+                var data=DungeonInstanceSavedData.get(level);var candidate=data.getInstance(id).orElse(null);
                 if(candidate==null||candidate.completed()||!candidate.dimension().equals(level.dimension())||!candidate.participants().equals(Set.of(owner.getUUID()))
                         ||candidate.rooms().isEmpty()||candidate.rooms().size()>256||candidate.encounters().size()>256||!inside(candidate,owner)
                         ||!MonarchAuthorityGate.ordinaryS(owner,candidate))return false;
@@ -381,7 +439,7 @@ public final class MonarchAuthorityTrials {
                     step=Step.RETURN;
                 }
                 case COMBAT->{
-                    if(!combatCurrent()){returning("Original encounter, participant or paid session custody changed.");return;}
+                    if(!combatCurrent()){traceCombatCustodyRefusal();returning("Original encounter, participant or paid session custody changed.");return;}
                     captureBodies();if(step!=Step.COMBAT)return;confirmDeaths();
                     if(victory()){if(publish(Change.DEFEAT)){step=Step.RETURN;reason="Original victory confirmed. Safe physical return and native saves must settle before the award.";tell(owner,reason);}return;}
                     long now=server.overworld().getGameTime();

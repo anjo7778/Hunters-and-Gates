@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "run": "20261212T003222063519Z-03b9123f",
+  "status": "passed_diagnostic_subset",
+  "diagnostic_only": true,
+  "full_suite_qualified": false,
+  "alpha2_profile_qualified": false,
+  "release_qualified": false,
+  "source_commit": "736de51d29865e52fe6de5b12b0d30b536f4c598",
+  "source_tree": "e1823595d84e64b5378f99aba7b290dff4d77af0",
+  "host_sha256": "c289c5f47ab6f8e7e8eefcb2a100225cbc1876f26666df5d578d82b6259b5e2f",
+  "original_artifact_sha256": "30b8cf6827a17e8997b350ca04cb56177f9f86c70e3f21210d565ea32878d4a3",
+  "original_xml_sha256": "910128a111b0e53b06a8821d8d14d1e8d442095c6947cd1a6c3ba8a2b414dcd4",
+  "original_source_tree": "80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d",
+  "original_merge_source": "4f76d01a61d0a142ad77ca391a4c929d7379a80e",
+  "original_merge_response_sha256": "4d85d4ba269d292f43e4069c4c56758441ed27614ba82d12b0473cf6a80a39c1",
+  "original_branch_head": "61e9fb3e4ac7fc2b885c8ca689019c01987d5a70",
+  "original_local_source": "011c998037258a9abdfec9386b41f839f15cb948",
+  "native_heap_argument": "-Xmx3G",
+  "heap_init_sha256": "553a7b6e37adf217d01e5f058459d7cdfd6c5ccba9221d28642af6f333b5e35d",
+  "original_ci_command": "./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer",
+  "runtime_flags": [
+    "-PfullPackRuntime=true"
+  ],
+  "fixed_required_cases": {
+    "earnedfrostascensionfundswinterandretainspoweracrossworldmodes": "huntersgates:formation_arena",
+    "normalnativeaidealsrealdamagetoitsdrawnopponent": "huntersgates:empty"
+  },
+  "original_failed_cases": [
+    "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+    "normalnativeaidealsrealdamagetoitsdrawnopponent"
+  ],
+  "original_full_case_count": 1291,
+  "selected_original_case_bindings": {
+    "earnedfrostascensionfundswinterandretainspoweracrossworldmodes": {
+      "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMonarchCombatGameTests.java",
+      "outer_timeout_ticks": 340,
+      "original_deadline_expression": "if (now - firstPaidCast >= 120)",
+      "paid_outcome_deadline_ticks": 120,
+      "annotation": "template = \"formation_arena\", batch = \"huntersgates_monarch_frost_native\", timeoutTicks = 340",
+      "original_source_sha256": "42944efdd3cb1f93c77c282997671b95b6ef01f8c3b4adb7ab0da6d5d3b29fac"
+    },
+    "normalnativeaidealsrealdamagetoitsdrawnopponent": {
+      "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTournamentGameTests.java",
+      "outer_timeout_ticks": 12000,
+      "original_deadline_expression": "fixture.observeNativeAttack(160);",
+      "native_damage_observation_ticks": 160,
+      "annotation": "template = \"empty\", batch = \"huntersgates_tournament_native_ai\", timeoutTicks = 12_000",
+      "original_source_sha256": "8f23944fa27eed921f8a4e41aa9c9a69699d70ac93a6cdde4ebd61c3554efd69"
+    }
+  },
+  "command": [
+    "./gradlew",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx1536m",
+    "-Dorg.gradle.parallel=false",
+    "--init-script",
+    "/workspace/scratch/ddc033a4d03e/Hunters-and-Gates-alpha2/addon/build/alpha2-frost-tournament-diagnostics/20261212T003222063519Z-03b9123f/native-heap.init.gradle",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=^(?:earnedfrostascensionfundswinterandretainspoweracrossworldmodes|normalnativeaidealsrealdamagetoitsdrawnopponent)$",
+    ":verifyPinnedDependencies",
+    ":verifyGameTestRuntimeIsolation",
+    ":runGameTestServer"
+  ],
+  "timeout_seconds": 1800,
+  "minimum_free_bytes": 4294967296,
+  "initial_free_bytes": 4502233088,
+  "native_process_exit": 0,
+  "limitations": [
+    "Exactly two original regression cases; this cannot qualify the full 1,291-case suite.",
+    "Original full-pack regression runtime; not configured Alpha 2 profile or campaign acceptance.",
+    "The host changes only selection and process-resource controls; native case assertions and deadlines are untouched."
+  ],
+  "prepared_at_ns": 1797035542068206247,
+  "native_vm_args_sha256": "41dd23d44dd34697ef6d6ad7057dcef2ccd5f2b32c7697fb4969c842cf11fc15",
+  "native": {
+    "complete_exact_two_case_inventory": true,
+    "cases": [
+      {
+        "name": "earnedfrostascensionfundswinterandretainspoweracrossworldmodes",
+        "classname": "huntersgates:formation_arena",
+        "time": 2.905,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "name": "normalnativeaidealsrealdamagetoitsdrawnopponent",
+        "classname": "huntersgates:empty",
+        "time": 1.303,
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "passed": 2,
+    "failed_or_skipped": 0,
+    "xml_sha256": "69d88c3fa90ee41117107cc5da897de2b5cede9b22f945127b501a49f84bc4b0"
+  },
+  "native_registry_selections": [
+    {
+      "selected": 2,
+      "registered": 1291
+    }
+  ],
+  "source_and_original_evidence_unchanged": true,
+  "console_sha256": "c05511fed979fd858265131a6f8acfeffeb7862b265bdde274b07c648b280212",
+  "final_free_bytes": 4475629568,
+  "source_input_hashes_count": 3725,
+  "source_visible_original_case_count": 1291,
+  "original_files": [
+    {
+      "path": "addon/build/alpha2-frost-tournament-diagnostics/20261212T003222063519Z-03b9123f/prepared.json",
+      "bytes": 1014628,
+      "sha256": "679b13747cba73070d3bfd48ca311b596d8f6ec2068fcc9d994c0e9251f7b46f"
+    },
+    {
+      "path": "addon/build/alpha2-frost-tournament-diagnostics/20261212T003222063519Z-03b9123f/result.json",
+      "bytes": 1015654,
+      "sha256": "0d30ca05da351b208ddccecf692b80eac07ef46748e87e12908a957b5dcedbb1"
+    },
+    {
+      "path": "addon/build/alpha2-frost-tournament-diagnostics/20261212T003222063519Z-03b9123f/console.original.log",
+      "bytes": 80976,
+      "sha256": "c05511fed979fd858265131a6f8acfeffeb7862b265bdde274b07c648b280212"
+    },
+    {
+      "path": "addon/build/alpha2-frost-tournament-diagnostics/20261212T003222063519Z-03b9123f/runtime/gametest-results.xml",
+      "bytes": 402,
+      "sha256": "69d88c3fa90ee41117107cc5da897de2b5cede9b22f945127b501a49f84bc4b0"
+    },
+    {
+      "path": "addon/build/alpha2-frost-tournament-diagnostics/20261212T003222063519Z-03b9123f/native-heap.init.gradle",
+      "bytes": 1577,
+      "sha256": "553a7b6e37adf217d01e5f058459d7cdfd6c5ccba9221d28642af6f333b5e35d"
+    },
+    {
+      "path": "addon/build/alpha2-frost-tournament-diagnostics/20261212T003222063519Z-03b9123f/native-vm-args.original.txt",
+      "bytes": 2813,
+      "sha256": "41dd23d44dd34697ef6d6ad7057dcef2ccd5f2b32c7697fb4969c842cf11fc15"
+    }
+  ]
+}

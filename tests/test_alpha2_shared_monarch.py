@@ -41,6 +41,25 @@ def donor(row):
                             'mana_before':1000-i*10,'mana_after':990-i*10} for i,a in enumerate(abilities)]}
 
 
+def s_admission(actor,identity='frost'):
+    # Synthetic verifier input, never native qualification. The expected power
+    # steps are fixed from the pinned S/150 formula rather than this verifier.
+    powers=(40910,41067,41223,41378,41532,41686,41838,41989,42140)
+    initial={'points':390,'stats':{'strength':150,'vitality':180,'intelligence':180,'speed':150,'perception':150,'durability':150},
+             'resources':{'health':20,'max_health':20,'absorption':0,'level':150,'previous_level':150,'xp':0,
+                          'mana_capacity':19000,'mana_balance':19000,'native_mana':19000,'gold':0,'food':20,'saturation':5},
+             'power':40910,'solo_allowed':False,'target_power':21000,'gate_rank':6,'hunter_rank_score':6,
+             'native_power_requirement':True,'national_level':False}
+    final=deepcopy(initial);final.update({'points':310,'power':42140,'solo_allowed':True});final['stats']['strength']=230
+    gate=str(uuid.uuid4())
+    inputs=[{'sequence':i,'native_tick':100,'button':0,'amount':10,'loaded_position':[100,80,100],
+             'points_before':390-10*i,'points_after':380-10*i,'strength_before':150+10*i,'strength_after':160+10*i,
+             'power_before':powers[i],'power_after':powers[i+1],'solo_before':False,'solo_after':i==7,
+             'other_native_state_and_owners_unchanged':True} for i in range(8)]
+    return {'schema':1,'scope':'original_native_available_points_for_ordinary_s_entry','identity':identity,'actor':actor,
+            'gate':gate,'maximum_inputs':39,'initial':initial,'inputs':inputs,'final':final,'active_gate_after_native_entry':gate}
+
+
 class SharedMonarchEvidenceChecks(unittest.TestCase):
     def test_every_identity_requires_both_negative_guard_and_actual_positive_journey(self):
         self.assertEqual({'destruction','frost','evolution','plague','iron_body','creation','void'},set(runner.IDENTITIES))
@@ -73,6 +92,44 @@ class SharedMonarchEvidenceChecks(unittest.TestCase):
                 bad=deepcopy(row);bad['start'][key]=value
                 with self.assertRaises(ValueError):runner.profile(runner.PREFIX+json.dumps(bad),identity)
 
+    def test_native_s_entry_conserves_initial_bank_and_stops_at_first_real_qualification(self):
+        actor=str(uuid.uuid4());row=s_admission(actor,'plague')
+        self.assertEqual(row,runner.validate_s_admission(row,'plague',actor))
+        self.assertEqual((310,230,42140),(row['final']['points'],row['final']['stats']['strength'],row['final']['power']))
+        mutations=[lambda r:r.update({'scope':'fixture_stat_refill'}),lambda r:r.update({'actor':str(uuid.uuid4())}),
+                   lambda r:r.update({'gate':actor}),lambda r:r.update({'active_gate_after_native_entry':str(uuid.uuid4())}),
+                   lambda r:r.update({'maximum_inputs':40}),lambda r:r.update({'inputs':[]}),
+                   lambda r:r['initial'].update({'points':400}),lambda r:r['initial']['stats'].update({'strength':230}),
+                   lambda r:r['initial'].update({'native_power_requirement':False}),lambda r:r['initial'].update({'national_level':True}),
+                   lambda r:r['initial'].update({'target_power':20000}),lambda r:r['final']['resources'].update({'mana_balance':19001}),
+                   lambda r:r['final']['resources'].update({'health':21,'max_health':21}),
+                   lambda r:r['final']['resources'].update({'xp':1}),lambda r:r['final']['stats'].update({'vitality':181}),
+                   lambda r:r['inputs'][0].update({'points_after':390}),lambda r:r['inputs'][0].update({'strength_after':170}),
+                   lambda r:r['inputs'][1].update({'sequence':0}),lambda r:r['inputs'][1].update({'native_tick':99}),
+                   lambda r:r['inputs'][0].update({'button':4}),lambda r:r['inputs'][0].update({'amount':80}),
+                   lambda r:r['inputs'][0].update({'other_native_state_and_owners_unchanged':False}),
+                   lambda r:r['inputs'][0].update({'solo_after':True}),lambda r:r['inputs'][0].update({'power_after':42000}),
+                   lambda r:r['inputs'][1].update({'loaded_position':[101,80,100]}),
+                   lambda r:r['inputs'][1].update({'points_before':390}),lambda r:r['inputs'][0].update({'points_after':float('nan')}),
+                   lambda r:r['final'].update({'points':390}),lambda r:r['final'].update({'solo_allowed':False})]
+        for mutate in mutations:
+            bad=deepcopy(row);mutate(bad)
+            with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+        # A ninth genuine-sized transaction is still invalid once input eight
+        # already made native solo entry available. More spending is not proof.
+        bad=deepcopy(row);extra=deepcopy(bad['inputs'][-1]);extra.update({'sequence':8,'points_before':310,'points_after':300,
+                'strength_before':230,'strength_after':240,'power_before':42140,'power_after':42289,'solo_before':True})
+        bad['inputs'].append(extra)
+        with self.assertRaises(ValueError):runner.validate_s_admission(bad,'plague',actor)
+
+    def test_positive_native_s_input_log_must_match_and_cannot_borrow_negative_input_evidence(self):
+        row=s_admission(str(uuid.uuid4()),'plague');line=runner.ADMISSION_PREFIX+json.dumps(row)
+        self.assertEqual(row,runner.admission_console(line,row))
+        negative='HG_ALPHA2_SHARED_MONARCH_NEGATIVE_S_ADMISSION '+json.dumps(row)
+        for console in ('',negative,line+'\n'+line,line.replace('42140','42141')):
+            with self.assertRaises(ValueError):runner.admission_console(console,row)
+        self.assertEqual(row,runner.admission_console(negative+'\n'+line,row))
+
     def test_earned_journey_requires_every_distinct_return_exact_native_files_and_same_actor_god_observation(self):
         # Example bytes exercise host rejection only. They cannot be used as
         # native passing evidence because an actual source-bound process/XML,
@@ -89,6 +146,7 @@ class SharedMonarchEvidenceChecks(unittest.TestCase):
             row={'schema':1,'identity':identity,'status':'passed','starting':starting()['start'],'actor':str(uuid.uuid4()),
                  'original_paid_casts':10,'original_paid_mana':100,'native_ticks':2000,'returned_stages':stages,
                  'real_donor_god_continuation':True,'natural_first_job_qualified':False,'rendered_survival_qualified':False}
+            row['ordinary_s_admission']=s_admission(row['actor'],identity)
             path=directory/'journey.original.json';god=directory/'god.original.json'
             native_god=donor(row);god.write_text(json.dumps(native_god))
             def check(value):
@@ -104,6 +162,7 @@ class SharedMonarchEvidenceChecks(unittest.TestCase):
                        lambda r:r['returned_stages'][0].update({'world_sha256':'0'*64}),
                        lambda r:r.update({'original_paid_mana':0}),lambda r:r.update({'original_paid_casts':0}),
                        lambda r:r.update({'original_paid_casts':True}),lambda r:r.update({'actor':str(uuid.UUID(int=0))}),
+                       lambda r:r.pop('ordinary_s_admission'),lambda r:r['ordinary_s_admission']['final'].update({'points':390}),
                        lambda r:r.update({'real_donor_god_continuation':False}),lambda r:r.update({'natural_first_job_qualified':True})]
             for mutate in mutations:
                 bad=deepcopy(row);mutate(bad)

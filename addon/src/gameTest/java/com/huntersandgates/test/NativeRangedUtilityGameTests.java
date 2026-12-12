@@ -176,7 +176,7 @@ public final class NativeRangedUtilityGameTests {
                     var target=targets.getFirst();damage=FamilyDamageObservations.open(p,()->!closed&&RangedJobTrial.completedNativeJob(p),body->body==target,outcome->{
                         if(outcome.current()&&outcome.abilityId().equals("gaster_blaster")&&outcome.entryManaPaid()>0&&outcome.actualHealthAndAbsorptionLost()>0)hits++;
                     }).orElseThrow();
-                    paid(h,p,"gaster_blaster",()->HunterAbilityRegistry.cast(p,original("gaster_blaster").name()),null);
+                    paid(h,p,"gaster_blaster",this::castOriginalEmpiricalGaster,null);
                     var bodies=p.serverLevel().getEntitiesOfClass(RangedGasterController.class,p.getBoundingBox().inflate(64),body->body.ownedBy(p));
                     h.assertTrue(bodies.size()==1,"One actual paid Gaster source supplies the empirical observation");attack=bodies.getFirst();
                 }
@@ -205,6 +205,49 @@ public final class NativeRangedUtilityGameTests {
                     "Five bounded windows observe a real paid impact/Karma and expire while the original native clock still runs");
             finished(h,f,"paid_eye_finite_visible_observation",Map.of("entry_mana",receipt.paidAmount(),"actual_paid_hits",hits,
                     "native_elapsed",elapsed,"observed_useful_impact",usefulObservation,"final_observation",eye.observation()));success();
+        }
+        void castOriginalEmpiricalGaster(){
+            var p=f.player;
+            double before=HunterMana.current(p);var beforeNativeClock=TestHunters.observeNativeAbilityClock(p,"gaster_blaster");
+            int beforeClock=beforeNativeClock.remainingTicks();
+            var feedback=f.observeOriginalCastFeedback(()->HunterAbilityRegistry.cast(p,original("gaster_blaster").name()));
+            double after=HunterMana.current(p);var afterNativeClock=TestHunters.observeNativeAbilityClock(p,"gaster_blaster");
+            int afterClock=afterNativeClock.remainingTicks();
+            var row=new LinkedHashMap<String,Object>();row.put("scope","single_original_native_input");
+            row.put("root","gaster_blaster");row.put("owner",p.getStringUUID());row.put("native_tick",p.server.getTickCount());
+            row.put("native_returned",feedback.nativeReturned());row.put("original_native_feedback",feedback.messages());
+            row.put("feedback_truncated",feedback.truncated());row.put("position",p.position().toString());
+            row.put("bounded_outbound_before",feedback.beforePackets());row.put("bounded_outbound_after",feedback.afterPackets());
+            row.put("mana_before",before);row.put("mana_after",after);row.put("clock_before",beforeClock);row.put("clock_after",afterClock);
+            row.put("clock_deadline_key",beforeNativeClock.deadlineKey());
+            row.put("clock_deadline_before",beforeNativeClock.deadline());row.put("clock_deadline_after",afterNativeClock.deadline());
+            row.put("clock_world_tick_before",beforeNativeClock.gameTime());row.put("clock_world_tick_after",afterNativeClock.gameTime());
+            row.put("look",p.getLookAngle().toString());
+            // The pinned registry also returns true for recognized but refused
+            // inputs. Its boolean is not evidence of a paid native outcome.
+            if(!feedback.nativeReturned()||!(after<before&&afterClock>0)){
+                // Read the exact native Gaster query box after its original
+                // refusal. This does not call another planner, target predicate,
+                // LOS trace or work-budget owner, and never loads a chunk.
+                int[] roots={0};var kinds=new LinkedHashMap<String,Integer>();var originals=new ArrayList<String>();
+                p.serverLevel().getEntities().get(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.Entity.class),
+                        p.getBoundingBox().inflate(128),body->{
+                            roots[0]++;
+                            if(roots[0]<=128){
+                                String kind=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).toString();
+                                kinds.merge(kind,1,Integer::sum);
+                                if(targets.contains(body))originals.add(body.getStringUUID());
+                            }
+                            return roots[0]>=129?net.minecraft.util.AbortableIterationConsumer.Continuation.ABORT
+                                    :net.minecraft.util.AbortableIterationConsumer.Continuation.CONTINUE;
+                        });
+                row.put("scene_phase","after_original_unpaid_or_refused_input");row.put("root_probe_limit",129);row.put("root_probe_count",roots[0]);
+                row.put("root_probe_complete",roots[0]<129);row.put("first_128_root_types",kinds);
+                row.put("original_targets_in_first_128",originals);
+                row.put("original_targets",targets.stream().map(body->Map.of("id",body.getStringUUID(),"position",body.position().toString(),
+                        "alive",body.isAlive(),"removed",body.isRemoved(),"invisible",body.isInvisible())).toList());
+            }
+            System.out.println("HG_RANGED_EYE_GASTER_INPUT "+new com.google.gson.Gson().toJson(row));
         }
         void prepareTargets(){
             var p=f.player;var level=p.serverLevel();var center=BlockPos.containing(site);

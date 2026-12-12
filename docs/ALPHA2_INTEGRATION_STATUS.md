@@ -24,6 +24,144 @@ merely because it contains the earlier source.
 
 ## Current source and remaining gates
 
+### Latest local verification
+
+Local `505cf8d6c3d8acc85c62c65bacb5a1a48c5a1ef2`, tree
+`8738a9b9004118513e66cb0a62561d82a5532344`, passed the combined production,
+client and configured GameTest build with 320 linked holders. Its JVM test
+task actually ran: 392 XML suites contain **1,868 passed tests**, with zero
+failures, errors or skips. The complete earlier Python run on `736de51`
+passed **2,094 checks**; that result retains its earlier source identity.
+See the [505 build summary](verification/alpha2-build-505cf8d-summary.json)
+and [736 build and host record](verification/alpha2-build-host-736de51-original.json).
+
+The complete original Plague replay on that `505cf8d` source is **one pass and
+three failures**, with all four cases present. All three expedition actors
+now have observed native connection ticking, full attack recharge after the
+original warmup, and eight actual conserved S-entry inputs. No custody-refusal
+diagnostic appears. The positive instead fails Discovery's same-target
+**brood assistance** objective at driver age 662: 1/2 goals, three paid casts
+and 5,130 MP spent. Infection spread belongs to a later sequence and is not
+the failed Discovery objective. Both fatal-source negatives reach 2/2 goals,
+then expire at the original 18,000-tick encounter bound before their intended
+fault injection. The native-job admission negative passes. There is no
+returned Discovery, earned Authority or God continuation. The original Java
+process exits 3; the Gradle launcher exits 1. All 33 recorded source files
+match the unchanged clean source and committed blobs. See the
+[complete 505 original record](verification/alpha2-plague-505cf8d-original.json).
+
+The focused original Frost/tournament replay on local `736de51` passed **2/2**,
+with zero failed, erroneous or skipped cases and unchanged source and original
+evidence. This verifies the stationary Frost fixture correction in the selected
+run. Tournament damage has passed in isolation before and still failed in a
+full run, so the full 1,291-case regression remains unqualified. See the
+[original two-case record](verification/alpha2-frost-tournament-736de51-original.json).
+
+The earlier complete original Plague replay on `c4bba877` is **one pass and three
+failures**, with all four cases present. The native Java process exits 3;
+the Gradle launcher exits 1. Its original source files remained unchanged.
+The distinct gallery sites resolve the prior overlap. The positive performs
+the eight actual S-entry Strength inputs, completes 2/2 personal mechanics,
+then times out at the unchanged encounter bound with an ordinary guard alive,
+11 paid casts, 18,810 MP spent and 190 MP remaining. It earns no returned
+Discovery or God progress. The reused-source negative loses its currently
+loaded chunk three ticks after ARM while the other recorded custody facts
+still match. The distinct-source negative instead receives legitimate native
+National recognition during setup and fails the original pre-recognition
+S-entry assertion. Neither reaches its intended adversarial fatal input.
+The native-job admission negative passes. See the
+[complete original Plague record](verification/alpha2-plague-c4bba87-original.json).
+
+The earlier `736de51` replay remains a stopped run: one completed failed case
+and three unqualified cases. Its positive failed before combat with an
+unresolved custody predicate; a subsequent negative had overlapping original
+destination geometry. The later observed chunk failure does not retroactively
+prove the earlier positive's cause. See the
+[original stopped record](verification/alpha2-plague-736de51-stopped-original.json).
+
+The uploaded `61e9fb3` foundation also passes its actual installed build,
+two separate native JVMs saving/reopening the same new world, and all three
+mismatched-profile refusal controls. Its original 392 JVM XML files contain
+1,868 tests with zero failures, errors or skips. This does not qualify natural
+Survival, rendered play or the advanced campaign. See the
+[original installed foundation record](verification/alpha2-foundation-61e9fb3-original.json).
+
+### Latest original replays and continued candidates
+
+The uploaded checkpoint `61e9fb3e4ac7fc2b885c8ca689019c01987d5a70` has tree
+`80e4ee81bb058da5fabaa1c9be68cc6b80c0dd8d`, identical to local
+`011c998037258a9abdfec9386b41f839f15cb948`. CI's actual PR merge
+`4f76d01a61d0a142ad77ca391a4c929d7379a80e` has that same tree. Its complete
+original native regression is **1,289/1,291 passed, two failed**, no errors or
+skips. The Sans menu, preserved research warnings and Wind case pass in this
+full run. Autonomous tournament damage and earned Frost progression fail;
+neither is hidden by the separate seven-case diagnostic pass. See the
+[original full regression](verification/alpha2-class-61e9fb3-original.json) and
+[seven-case original subset](verification/alpha2-regression-diagnostic-20261211.json).
+
+The complete `61e9fb3` Last Judgment inventory is **28/32 passed, four failed**,
+with zero errors or skips. The actual paid Last Judge defeat and durable
+return granting Partial pass again. Eye, exposed charge, the earlier unpaid
+fatal control and absent-player Home now pass in this full run. Both long
+completion cases still stop in phase 5 before the qualifying dungeon clear;
+the relogin Home setup times out, and the Partial-prerequisite negative fails
+before combat. No Complete/Beyond/Divine campaign is qualified. See the
+[latest original 32-case record](verification/alpha2-last-judgment-61e9fb3-original.json).
+The earlier [25/32 record](verification/alpha2-last-judgment-eef920d-original.json)
+remains historical evidence and is not replaced with isolated subset passes.
+
+The next candidates prepare the Home fixture's already-declared FULL terrain,
+wait for both original child cooldowns before deploying a finite Judgment Gate,
+and steer the test pilot around actually published charge corridors. Original
+Eye refusal packets and bounded tournament decision state are retained for
+diagnosis. These candidates do not establish new native passes.
+
+The continued shared-Monarch source also binds the five previously unsupported
+player Manifestations to their own actual paid mana receipts, preserving the
+existing Frost/Iron owners. The original shared test actor now opts into the
+server's native connection loop so ordinary player ticks and attack recharge
+can run. The combat pilot is unchanged. Entry waits for native entity-ticking
+readiness before its first ARM, and a bounded delay before actor construction
+isolates the original ordinary-S entry check from legitimate periodic National
+recognition. The `505cf8d` replay above observes the actual native player loop
+and ordinary-S admission, but still fails the journey and both fatal controls.
+No correction supplies a completed journey or changes the original enemies,
+resources, combat guards or deadlines. Bounded Last Judgment refusal observations use a
+pure saved-deadline read rather than an observational native getter that also
+removes expired metadata.
+
+The following Last Judgment fixture correction also enrolls its connected
+original body and distinct Home relogin body in the native connection loop,
+while retaining deliberate absent-player intervals and original cleanup. It
+does not establish the cause or resolution of the prior phase-5, Home or JOIN
+failures and requires its own original native inventory replay.
+
+The later GOD power assessment is conditional: actual native National
+recognition requires 139,500 power, versus 189,000 without that recognition.
+The original continuation permits legitimate National recognition. The earlier
+unconditional 189,000 assessment was incorrect. Neither the eventual surviving
+Divine actor's power nor successful GOD entry has been observed. See the
+[corrected source-bound development assessment](alpha2/shared-monarch-god-readiness-development.md).
+
+The first Job replay at local 011c998 **still fails**. Its native seed passes;
+the adopted actor dies at player tick 2,775 with 1,640 MP and 27 original enemies
+alive. It performs 116 native basic inputs, 13 paid projectiles, nine paid domains
+and 152 useful paid outcomes totaling 1,137.795996 damage. The corrected planner
+produces a collision-checked first connector from its actual position, but that
+is not a quest victory, six-chamber completion or reopened pass. See the
+[original failed replay](verification/alpha2-first-job-011c998-original.json).
+
+The Plague replay on that same source completes all four original cases:
+**one passed, three failed**. The admission negative passes; the three S-route
+cases stop at the original S solo requirement, with power 40,910 against 42,000
+and the declared 390 points unspent. No fight or returned Authority is completed.
+The bounded failure checkpoint is preserved in the
+[original Plague record](verification/alpha2-plague-011c998-original.json).
+The next controller spends only that existing bank through normal native
+Strength-button inputs, stopping at the first actual qualifying snapshot.
+The later 736de51 replay above verifies those actual inputs but still fails
+the expedition; the much larger later God-readiness gap remains.
+
 ### Continued implementation and original native observations
 
 The completed local utility replay at

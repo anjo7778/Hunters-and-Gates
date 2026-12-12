@@ -32,6 +32,7 @@ PAID_ATTACKS={'destruction':'monarch_destruction_breath','frost':'monarch_frost_
               'iron_body':'monarch_iron_manifestation','creation':'monarch_creation_construct',
               'void':'monarch_void_domain'}
 SUPPORTING=(
+    'addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeMonarchAuthorityAdmissionGameTests.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchJourneyGameTests.java',
     'addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchDamageSequenceGameTests.java',
@@ -51,8 +52,12 @@ SUPPORTING=(
     'addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java',
     'addon/src/main/java/com/huntersandgates/progression/PowerMasteryEvents.java',
     'addon/src/main/java/com/huntersandgates/platform/PowerTargets.java',
+    'addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java',
     'addon/src/main/java/com/huntersandgates/monarch/MonarchFrostState.java',
     'addon/src/main/java/com/huntersandgates/mixin/MonarchAuthorityMeleeMixin.java',
+    'addon/src/main/java/com/huntersandgates/mixin/NativeWideStatInvestmentMixin.java',
+    'addon/src/main/java/com/huntersandgates/progression/NativeStatProjectionConfig.java',
+    'addon/src/main/java/com/huntersandgates/progression/UncappedStatChannels.java',
     'addon/src/main/resources/huntersgates.mixins.json',
     'addon/src/main/resources/huntersgates.god_compat.mixins.json',
     'addon/src/main/resources/data/huntersgates/dimension/monarch_trials.json',
@@ -62,6 +67,7 @@ SUPPORTING=(
     original.PROFILE_FILE,
 )
 PREFIX='HG_ALPHA2_SHARED_MONARCH_START '
+ADMISSION_PREFIX='HG_ALPHA2_SHARED_MONARCH_S_ADMISSION '
 require=original.require
 digest=original.digest
 
@@ -113,6 +119,83 @@ def profile(console: str,identity: str) -> dict:
     return row
 
 
+def ordinary_s_power(stats: dict) -> int:
+    # Exact pinned native S-rank/level-150 leaderboard formula. Durability is
+    # not one of its five input attributes; a reported power cannot replace
+    # the real conserved point/attribute observations below.
+    total=sum(stats[k] for k in ('strength','vitality','intelligence','speed','perception'))
+    return math.floor(4400*(.85+.015*150+.9*1.5**1.35)*(1+.55*math.log1p(total/250)+total/4000)+.5)
+
+
+def validate_s_admission(row: object,identity: str,actor: str) -> dict:
+    require(isinstance(row,dict) and row.get('schema')==1
+            and row.get('scope')=='original_native_available_points_for_ordinary_s_entry'
+            and row.get('identity')==identity and row.get('actor')==actor and row.get('maximum_inputs')==39,
+            'Original same-actor S readiness must retain its bounded native input scope')
+    gate=original_uuid(row.get('gate'),'Original S Gate')
+    require(gate!=actor and row.get('active_gate_after_native_entry')==gate,
+            'The original native solo entry must own this exact distinct S Gate')
+    initial=row.get('initial',{});final=row.get('final',{});inputs=row.get('inputs')
+    stats={'strength':150,'vitality':180,'intelligence':180,'speed':150,'perception':150,'durability':150}
+    resource_keys={'health','max_health','absorption','level','previous_level','xp','mana_capacity',
+                   'mana_balance','native_mana','gold','food','saturation'}
+    for state in (initial,final):
+        require(isinstance(state,dict) and isinstance(state.get('stats'),dict) and set(state['stats'])==set(stats)
+                and all(finite(v) and v>=0 for v in state['stats'].values()) and finite(state.get('points'))
+                and state['points']>=0 and isinstance(state.get('resources'),dict)
+                and set(state['resources'])==resource_keys and all(finite(v) and v>=0 for v in state['resources'].values()),
+                'Native S input observations must retain every bounded stat, bank and resource')
+        require(state.get('gate_rank')==6 and state.get('hunter_rank_score')==6
+                and state.get('native_power_requirement') is True and state.get('national_level') is False
+                and state.get('target_power')==21000 and type(state.get('power')) is int
+                and state['power']==ordinary_s_power(state['stats'])
+                and state.get('solo_allowed') is (state['power']>=42000),
+                'Unchanged original ordinary S power assessment is mandatory')
+    require(initial['points']==390 and initial['stats']==stats and initial['solo_allowed'] is False
+            and final['solo_allowed'] is True and initial['resources']==final['resources'],
+            'Readiness spends the original bank only and preserves every other observed resource')
+    resources=initial['resources']
+    require(resources['level']==resources['previous_level']==150 and resources['gold']==0
+            and resources['mana_capacity']==resources['mana_balance']==resources['native_mana']==19000
+            and 0<resources['health']<=resources['max_health'],
+            'Original S investment cannot inflate the declared actor level, health or mana')
+    require(isinstance(inputs,list) and 0<len(inputs)<=39,'Finite actual native Strength button inputs are required')
+    points=390;strength=150;power=initial['power'];previous_tick=-1;position=None
+    for sequence,item in enumerate(inputs):
+        require(isinstance(item,dict) and type(item.get('sequence')) is int and item['sequence']==sequence
+                and type(item.get('native_tick')) is int and item['native_tick']>=previous_tick
+                and item.get('button')==0 and type(item['button']) is int
+                and item.get('amount')==10 and type(item['amount']) is int
+                and item.get('other_native_state_and_owners_unchanged') is True,
+                'Every original S input must be one ordered native Strength button with unchanged other owners')
+        where=item.get('loaded_position')
+        require(isinstance(where,list) and len(where)==3 and all(type(v) is int for v in where)
+                and abs(where[0])<=30000000 and -2048<=where[1]<=4096 and abs(where[2])<=30000000
+                and (position is None or where==position),'Original S inputs require the same bounded loaded actor position')
+        for field in ('points_before','points_after','strength_before','strength_after'):
+            require(finite(item.get(field)),'Native point and Strength observations must be finite')
+        require(item['points_before']==points and item['points_after']==points-10>=0
+                and item['strength_before']==strength and item['strength_after']==strength+10
+                and type(item.get('power_before')) is int and item['power_before']==power and power<42000
+                and item.get('solo_before') is False,'Original points cannot be refilled, reused or spent after native entry becomes available')
+        points-=10;strength+=10;stats['strength']=strength;power=ordinary_s_power(stats)
+        require(type(item.get('power_after')) is int and item['power_after']==power
+                and item.get('solo_after') is (power>=42000)
+                and (sequence==len(inputs)-1 or item['solo_after'] is False),
+                'The original loop stops at its first actual qualifying native S snapshot')
+        previous_tick=item['native_tick'];position=where
+    require(final['points']==points and final['stats']==stats and final['power']==power,
+            'Final S readiness must conserve exactly its original input chain')
+    return row
+
+
+def admission_console(console: str,expected: dict) -> dict:
+    lines=[line.split(ADMISSION_PREFIX,1)[1] for line in console.splitlines() if ADMISSION_PREFIX in line]
+    require(len(lines)==1 and json.loads(lines[0])==expected,
+            'One original positive S-admission console observation must match the same journey inputs')
+    return expected
+
+
 def evidence(runtime: Path,identity: str,starting: dict) -> dict:
     directory=runtime/'shared-monarch-evidence'/identity
     path=directory/'journey.original.json'
@@ -127,6 +210,7 @@ def evidence(runtime: Path,identity: str,starting: dict) -> dict:
             and type(row.get('native_ticks')) is int and 0<row['native_ticks']<=89000,
             'Actual bounded paid work and native elapsed ticks are required')
     original_uuid(row['actor'],'Original actor')
+    validate_s_admission(row.get('ordinary_s_admission'),identity,row['actor'])
     stages=row.get('returned_stages',[])
     require([s.get('kind') for s in stages]==list(KINDS),'Every exact original returned stage is required in order')
     require(len({s['attempt'] for s in stages})==5 and len({s['return'] for s in stages})==5,
@@ -242,8 +326,10 @@ def main() -> int:
         xml=world/'gametest-results.xml';require(xml.stat().st_size<=4*1024*1024,'Native XML exceeds its bound')
         record['native']=validate_report(xml.read_bytes(),selected,process.returncode)
         console=output/'console.original.log';require(console.stat().st_size<=64*1024*1024,'Native console exceeds its bound')
-        record['original_profile']=profile(console.read_text(encoding='utf-8',errors='replace'),args.identity)
+        original_console=console.read_text(encoding='utf-8',errors='replace')
+        record['original_profile']=profile(original_console,args.identity)
         record['original_journey']=evidence(world,args.identity,record['original_profile'])
+        record['original_s_admission']=admission_console(original_console,record['original_journey']['journey']['ordinary_s_admission'])
         record['saved_policy']=original.observe_saved(world,original.PHASES[1])
         require(original.git('rev-parse','HEAD')==source and not original.git('status','--porcelain','--untracked-files=all')
                 and {p:digest(ROOT/p) for p in SUPPORTING}==hashes,'Original source changed during native qualification')

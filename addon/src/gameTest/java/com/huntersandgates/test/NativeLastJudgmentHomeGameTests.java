@@ -12,6 +12,7 @@ import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.ChunkEvent;
@@ -38,7 +39,7 @@ public final class NativeLastJudgmentHomeGameTests {
         final ServerLevel world;final UUID setup=UUID.randomUUID();final ChunkPos center;
         final Vec3 home;final BlockPos floor;final Consumer<ChunkEvent.Load> loads=this::loaded;
         List<ChunkPos> homeChunks=List.of();TestHunters reopened;UUID attempt;
-        int phase,ticks,blockedAt,originalLoads,newLoads;boolean setupHeld,closed,originalRemoved,tracking,departurePositionSent;
+        int phase,ticks,setupColumns,blockedAt,originalLoads,newLoads;boolean setupHeld,closed,originalRemoved,tracking,departurePositionSent;
         Boolean lastSetupActorReady;
         Home(GameTestHelper h,boolean recovery) {
             this.h=h;this.recovery=recovery;f=NativeLastJudgmentFixtures.open(h);world=f.player.server.overworld();
@@ -55,9 +56,15 @@ public final class NativeLastJudgmentHomeGameTests {
         }
         void start() {h.onEachTick(()->{if(!closed)try{tick();}catch(RuntimeException|Error failure){close();throw failure;}});}
         ServerPlayer actor() {return reopened==null?f.player:reopened.player;}
+        boolean originalConnectionAbsent() {
+            var connections=world.getServer().getConnection().getConnections();
+            synchronized(connections){return connections.stream().noneMatch(connection->connection.getPacketListener()==f.player.connection);}
+        }
         void controls() {
             if(!originalRemoved)f.tick();
+            else h.assertTrue(originalConnectionAbsent(),"The deliberately logged-out original body has no remaining registered listener");
             if(reopened!=null) {
+                h.assertTrue(reopened.ownsNativeConnectionTicking(),"The reopened native body owns its distinct current registered listener");
                 reopened.acknowledgeNativeKeepAlives();reopened.acknowledgeNativeTeleports();
                 HunterClassAccess.ensurePlayer(reopened.player);RangedPlayerSessions.ready(reopened.player);
             }
@@ -66,6 +73,21 @@ public final class NativeLastJudgmentHomeGameTests {
             for(int x=center.x-2;x<=center.x+2;x++)for(int z=center.z-2;z<=center.z+2;z++)
                 if(world.getChunkSource().getChunkNow(x,z)==null)return false;
             return true;
+        }
+        boolean prepareSetupColumn() {
+            h.assertTrue(phase==0&&setupHeld&&attempt==null&&!RangedLastJudgmentTrial.active(f.player),
+                    "Explicit native terrain preparation belongs only to the declared pre-admission fixture");
+            if(setupColumns<25) {
+                int x=center.x-2+setupColumns/5,z=center.z-2+setupColumns%5;
+                // A region ticket retains the requested area, but polling
+                // getChunkNow does not finish its native FULL generation.
+                // Complete at most one already-declared setup column per
+                // fixture tick through the ordinary native chunk request.
+                h.assertTrue(world.getChunkSource().getChunk(x,z,ChunkStatus.FULL,true)!=null,
+                        "The original native FULL request must complete this one setup column");
+                setupColumns++;
+            }
+            return setupColumns==25&&loadedSetup();
         }
         boolean homesLoaded() {return !homeChunks.isEmpty()&&homeChunks.stream().allMatch(c->world.getChunkSource().getChunkNow(c.x,c.z)!=null);}
         boolean homesUnloaded() {return !homeChunks.isEmpty()&&homeChunks.stream().allMatch(c->world.getChunkSource().getChunkNow(c.x,c.z)==null);}
@@ -93,7 +115,7 @@ public final class NativeLastJudgmentHomeGameTests {
             if(!originalRemoved||reopened!=null)h.assertTrue(actor().isAlive(),"Native return custody cannot waive actual actor death");
             switch(phase) {
                 case 0 -> {
-                    if(!loadedSetup())return;
+                    if(!prepareSetupColumn())return;
                     lastSetupActorReady=f.ready();if(!lastSetupActorReady)return;
                     prepareHome();f.player.teleportTo(world,home.x,home.y,home.z,0,0);phase=1;
                 }
@@ -124,7 +146,7 @@ public final class NativeLastJudgmentHomeGameTests {
                         // private Session/return record is manufactured.
                         f.disconnectNativeBody();originalRemoved=true;
                         h.assertTrue(world.getServer().getPlayerList().getPlayer(f.player.getUUID())==null
-                                        &&!RangedLastJudgmentTrial.active(f.player)&&homeTickets()==0
+                                        &&originalConnectionAbsent()&&!RangedLastJudgmentTrial.active(f.player)&&homeTickets()==0
                                         &&PowerPolicyServer.lastJudgmentReturnPending(world.getServer(),f.player.getUUID()),
                                 "Actual logout releases the native arena/home leases while preserving the original pending journal");
                         phase=4;
@@ -137,6 +159,7 @@ public final class NativeLastJudgmentHomeGameTests {
                                     &&reopened.player.level().dimension().equals(RangedJobTrial.DIMENSION)
                                     &&!reopened.player.isCreative()&&!reopened.player.isSpectator(),
                             "Actual native login reads the same saved Survival owner into a distinct body at its original interrupted arena");
+                    reopened.enableNativeConnectionTicking();
                     phase=6;
                 }
                 case 6 -> {
@@ -216,6 +239,7 @@ public final class NativeLastJudgmentHomeGameTests {
             }catch(ReflectiveOperationException unavailable){nativeSetupTickets=-1;}
             var out=new LinkedHashMap<String,Object>();out.put("scope","Read-only disposable home setup diagnostics; no admission or return proof.");
             out.put("phase",phase);out.put("ticks",ticks);out.put("recovery",recovery);out.put("setup_held",setupHeld);
+            out.put("explicit_full_setup_columns",setupColumns);
             out.put("native_setup_tickets",nativeSetupTickets);out.put("setup_center",center.toLong());out.put("missing_full_chunks",missing);
             out.put("last_setup_actor_ready",lastSetupActorReady);out.put("actor_custody",RangedPlayerSessions.pendingReason(actor()));
             out.put("departure_position_sent",departurePositionSent);out.put("native_player_section",actor().getLastSectionPos().toString());

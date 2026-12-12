@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "scope": "source_and_saved_evidence_reaudit_of_original_GOD_solo_power_threshold",
+  "status": "factual_correction_only_no_native_GOD_qualification",
+  "original_source": {
+    "commit": "c4bba8773ea2e308433a66e86d8fd22b5f244d85",
+    "tree": "d2dc7d2c6109818d54fd4d7ed7afa917d8eae0a2"
+  },
+  "correction": {
+    "prior_inference": "The surviving shared actor would necessarily remain non-National, so 189000 was an unconditional later GOD-entry blocker.",
+    "finding": "Incorrect. Legitimate periodic native recognition is an input to the actual GOD solo assessment. The GOD continuation permits that native recognition state. With solo power requirements enabled, National requires 139,500 and non-National requires 189,000.",
+    "remaining_uncertainty": "No surviving returned Divine actor power snapshot or successful native GOD admission has been observed in this assessment. The early 40,910/42,140 measurements are below both thresholds but do not establish the later actor power."
+  },
+  "native_sources": {
+    "SLHS-1.0.11.jar": {
+      "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "class_sha256": {
+        "com/nexshey/huntersociety/gate/GateEntryManager.class": "4d779a45042a0045208658b4b6acf3fb54609da6aab9acce20ee88766523aae6",
+        "com/nexshey/huntersociety/hunter/HunterProgressionRules.class": "17bd0bec21426ed65a43d6139440f58c50ba66d09a6e14d5abde912a67f35002",
+        "com/nexshey/huntersociety/ranking/HunterWorldLeaderboard.class": "a24fbc2fb2e825aa65b319358fc62ac2b910d1a7e73b614ad93c37bf86b07b4b",
+        "com/nexshey/huntersociety/ranking/PlayerNationalRecognition.class": "fec6bbf65270d7f35abaad38ad6f5e4b8ed62fbd96432fbd139feaf1eb1fa2cf"
+      }
+    },
+    "SLR1.3.3.jar": {
+      "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "class_sha256": {
+        "net/solocraft/procedures/LevelUpProcedure.class": "1eadd0bb0724c87afc8590712453a14c454e07ac7e553a5d9ff204d8609ace78",
+        "net/solocraft/util/LevelRewardRules.class": "5376d1eb83a527c2669150fd156fc2a2a27fe8afc2a97d3de28fedb88315a5b9"
+      }
+    }
+  },
+  "native_admission": {
+    "method": "com.nexshey.huntersociety.gate.GateEntryManager.assessSolo(int,int,long,int,boolean,boolean)",
+    "parameter_meanings": [
+      "hunter_rank_score",
+      "hunter_level",
+      "hunter_power",
+      "gate_rank",
+      "native_national_level",
+      "solo_power_requirement"
+    ],
+    "actual_callers": [
+      "GateEntryManager.buildSnapshot",
+      "GateEntryManager.handleAction, solo branch"
+    ],
+    "gate_rank": 9,
+    "gate_team_power": 90000,
+    "team_power_owner": "HunterProgressionRules.GATE_TEAM_POWER[9], returned by gateTeamPower(9)",
+    "rank_prerequisite": "hunter rank score at least 6 or native National recognition",
+    "national_multiplier": 1.55,
+    "national_required_power": 139500,
+    "non_national_multiplier": 2.1,
+    "non_national_required_power": 189000,
+    "calculation": "max(1, Math.round(gateTeamPower(9) * (national ? 1.55 : 2.1)))",
+    "power_requirement_enabled": true,
+    "native_recognition_reader": "GateEntryManager.isNationalLevel reads SocietyPlayerProfile.nationalLevel for the actual player UUID."
+  },
+  "continuation": {
+    "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSharedMonarchGodContinuation.java",
+    "sha256": "d710e11e0ecb146e6e60491d1492701ff90311882e60eeb248ccf75109a38647",
+    "method": "open",
+    "retained_assertions": [
+      "actual snapshot soloAllowed",
+      "gateRank equals 9",
+      "hunterRankScore equals 6",
+      "public handleAction solo",
+      "original hs_active_gate identity"
+    ],
+    "does_not_require_non_national": true,
+    "contains_no_fixed_189000_power_guard": true,
+    "permit_or_power_bypass_added": false
+  },
+  "recognition_evidence": {
+    "run_directory": "addon/build/alpha2-shared-monarch/plague/20261212T004220453505Z-ed589380",
+    "console_sha256": "cff0aaa0ceaebb6747a5e4f81323c7382054cc6240d23bfd571747c3e4e550c4",
+    "saved_hunter_society_sha256": "a9b4b4fb5c62cd31045be8e1ee9e83db2ec0b4fe677273bc86c718edfd742cfb",
+    "positive_actor": {
+      "uuid": "9b94789d-b4b2-4492-a8d2-fa9333ce57cb",
+      "saved_native_national": true,
+      "saved_last_world_power": 42140,
+      "saved_national_recognition_world_rank": 6,
+      "saved_national_recognized_cycle": 1
+    },
+    "distinct_source_negative_actor": {
+      "uuid": "a77aeec0-2a2f-4c9d-9efa-6b0a3626c681",
+      "admission_snapshot_native_national": true,
+      "saved_native_national": true,
+      "saved_last_world_power": 40910,
+      "saved_national_recognition_world_rank": 6,
+      "saved_national_recognized_cycle": 1
+    },
+    "owner": "PlayerNationalRecognition.tick, called by HunterSocietyEvents ServerTickEvent.Post",
+    "native_interval_ticks": 200,
+    "requirements": {
+      "hunter_rank": "S",
+      "minimum_level": 100,
+      "minimum_power": 8500,
+      "world_rank_minimum": 1,
+      "world_rank_maximum": 10
+    },
+    "scope": "The positive saved profile is a later saved observation, not a GOD-entry snapshot. The negative initial S snapshot itself observed National before any stat input. Recognition was legitimate and was not supplied or cleared by this documentation correction."
+  },
+  "arithmetic_projections": {
+    "status": "conditional_planning_models_not_required_or_granted_inputs",
+    "native_power_owner": "HunterWorldLeaderboard.calculatePlayerPower(int,int,double), S-rank branch",
+    "power_formula": "round(4400*(0.85+0.015*L+0.9*(L/100)^1.35)*(1+0.55*log1p(S/250)+S/4000))",
+    "counted_stats": [
+      "Strength",
+      "Vitality",
+      "Intelligence",
+      "Speed",
+      "perception"
+    ],
+    "durability_counted": false,
+    "declared_initial_level": 150,
+    "declared_initial_counted_stat_sum": 810,
+    "declared_original_unspent_points": 390,
+    "automatic_counted_stat_gain_per_earned_level": 5,
+    "native_skill_points_per_earned_level": 3,
+    "native_points_per_invested_stat": 1,
+    "xp_formula": "8*(target_level^2-150^2)",
+    "xp_curve_source": "addon/src/main/java/com/huntersandgates/progression/UncappedProgressionRules.java",
+    "xp_curve_source_sha256": "651adfdb2837821daa2b511d1c3072d785a34917e05721f4f1fb852422d3da91",
+    "models": [
+      {
+        "model": "all_original_and_earned_points_invested",
+        "counted_stat_sum_formula": "1200 + 8*(L-150)",
+        "thresholds": [
+          {
+            "native_national": true,
+            "threshold": 139500,
+            "first_projected_level": 336,
+            "power": 140013,
+            "previous_level_power": 139405,
+            "counted_stat_sum": 2688,
+            "native_xp_from_level_150": 723168
+          },
+          {
+            "native_national": false,
+            "threshold": 189000,
+            "first_projected_level": 412,
+            "power": 189448,
+            "previous_level_power": 188757,
+            "counted_stat_sum": 3296,
+            "native_xp_from_level_150": 1177952
+          }
+        ]
+      },
+      {
+        "model": "actual_80_s_entry_points_then_no_further_investment",
+        "counted_stat_sum_formula": "890 + 5*(L-150)",
+        "thresholds": [
+          {
+            "native_national": true,
+            "threshold": 139500,
+            "first_projected_level": 372,
+            "power": 139819,
+            "previous_level_power": 139283,
+            "counted_stat_sum": 2000,
+            "native_xp_from_level_150": 927072
+          },
+          {
+            "native_national": false,
+            "threshold": 189000,
+            "first_projected_level": 459,
+            "power": 189492,
+            "previous_level_power": 188886,
+            "counted_stat_sum": 2435,
+            "native_xp_from_level_150": 1505448
+          }
+        ]
+      },
+      {
+        "model": "no_investment_from_historical_start",
+        "counted_stat_sum_formula": "810 + 5*(L-150)",
+        "thresholds": [
+          {
+            "native_national": true,
+            "threshold": 139500,
+            "first_projected_level": 376,
+            "power": 139893,
+            "previous_level_power": 139358,
+            "counted_stat_sum": 1940,
+            "native_xp_from_level_150": 951008
+          },
+          {
+            "native_national": false,
+            "threshold": 189000,
+            "first_projected_level": 463,
+            "power": 189525,
+            "previous_level_power": 188920,
+            "counted_stat_sum": 2375,
+            "native_xp_from_level_150": 1534952
+          }
+        ]
+      }
+    ],
+    "fully_invested_reward_count_comparisons": {
+      "gallery_at_most378_xp_per_clear": {
+        "national_at_least": 1914,
+        "non_national_at_least": 3117
+      },
+      "hypothetical_citadel_21909_to65726_xp_per_clear": {
+        "national_approximate_clear_range": [
+          12,
+          34
+        ],
+        "non_national_approximate_clear_range": [
+          18,
+          54
+        ]
+      }
+    },
+    "limitations": [
+      "No levels, XP, points, recognition, resources or route were supplied or modified.",
+      "Every projected level, automatic award and investment must be earned through the original native owners.",
+      "The no-investment historical model is comparative; the current ordinary-S route actually spends 80 points.",
+      "Existing XP bank, separate quests and other actually earned rewards are excluded.",
+      "Hypothetical raid roster and clear timing remain unobserved; the arithmetic does not establish feasibility within the original campaign bounds."
+    ]
+  },
+  "validation": {
+    "pinned_archive_and_class_hashes_recorded": true,
+    "native_method_bytecode_inspected": true,
+    "threshold_and_level_arithmetic_recomputed": true,
+    "gradle_launched": false,
+    "native_server_launched": false,
+    "implementation_changed": false,
+    "guards_or_routes_changed": false,
+    "native_qualification_claimed": false,
+    "independent_review": "judge_review independently confirmed the pinned National multiplier branch, unchanged continuation conditions and all three 139,500-threshold projection boundaries and XP calculations; no blocking issue."
+  }
+}

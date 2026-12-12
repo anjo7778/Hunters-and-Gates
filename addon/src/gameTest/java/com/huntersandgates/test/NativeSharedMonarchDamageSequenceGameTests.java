@@ -46,14 +46,17 @@ public final class NativeSharedMonarchDamageSequenceGameTests {
                         h->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->run(h,true))));
     }
     private static void run(GameTestHelper h,boolean reuseSource){
-        var negative=new Negative(h,reuseSource);
+        var start=new NativeSharedMonarchJourneyGameTests.OrdinarySStart(h);var original=new Negative[1];
         h.testInfo.addListener(new GameTestListener(){
             public void testStructureLoaded(GameTestInfo t){}
-            public void testPassed(GameTestInfo t,GameTestRunner r){negative.close();}
-            public void testFailed(GameTestInfo t,GameTestRunner r){negative.close();}
-            public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner r){negative.close();}
+            public void testPassed(GameTestInfo t,GameTestRunner r){if(original[0]!=null)original[0].close();}
+            public void testFailed(GameTestInfo t,GameTestRunner r){if(original[0]!=null)original[0].close();}
+            public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner r){if(original[0]!=null)original[0].close();}
         });
         h.onEachTick(()->NativeMonarchAuthorityAdmissionGameTests.retainAssertions(h,()->{
+            if(h.testInfo.isDone()||!start.ready())return;
+            if(original[0]==null)original[0]=new Negative(h,reuseSource);
+            var negative=original[0];
             if(negative.closed)return;
             try{if(negative.tick()){negative.close();h.succeed();}}
             catch(RuntimeException|Error failure){negative.close();throw failure;}

@@ -60,6 +60,10 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
         original=TestHunters.unawakened(helper);player=original.player;
         try{
             original.observeNativePresences();player.setGameMode(GameType.SURVIVAL);GameType.SURVIVAL.updatePlayerAbilities(player.getAbilities());player.onUpdateAbilities();
+            // PlayerList login alone does not register this mock transport for
+            // the ordinary listener tick which owns ServerPlayer.doTick().
+            // TestHunters retires only this owned registration on native close.
+            original.enableNativeConnectionTicking();
             helper.assertTrue(HunterClassRegistry.assign(player,HunterClassRegistry.FIGHTER),"Original class owner provides the declared historical Fighter");
             boolean endgame=start!=Start.PILOT40;
             var state=original.state();state.Player=true;state.Level=endgame?150:40;state.prevLevel=state.Level;
@@ -124,7 +128,9 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
             Map.entry("historical_native_license",start==Start.ENDGAME_C_LICENSE_COMPONENT?"C":"E"),Map.entry("initial_gold",0),
             Map.entry("armor",endgame?"native_unenchanted_diamond_before_admission":"none"));}
     public void tick(){
-        if(closed)return;ticks++;original.acknowledgeNativeKeepAlives();original.acknowledgeNativeTeleports();
+        if(closed)return;ticks++;
+        helper.assertTrue(original.ownsNativeConnectionTicking(),"The live Last Judgment actor retains its original registered native listener");
+        original.acknowledgeNativeKeepAlives();original.acknowledgeNativeTeleports();
         helper.assertTrue(PowerPolicyServer.sharedProgressionVersion(player.server)==1&&PowerPolicyServer.sansRangedVersion(player.server)==1
                         &&Alpha1Profile.monarchsDevelopment(),"The actual adopted release identity remains unchanged");
         if(player.isAlive()&&!player.isRemoved()){
@@ -148,8 +154,34 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
         row.put("native_tick",player.server.getTickCount());row.put("dimension",player.level().dimension().location().toString());
         row.put("position",player.position().toString());row.put("health",Float.toString(player.getHealth()));
         row.put("mana",Double.toString(net.solocraft.api.HunterMana.current(player)));
+        row.put("native_connection_ticking",original.ownsNativeConnectionTicking());
+        row.put("native_attack_strength",player.getAttackStrengthScale(.5f));
         row.put("changing_dimension",player.isChangingDimension());row.put("actor_custody",RangedPlayerSessions.pendingReason(player));
         row.put("encounter",state);row.put("original_return_pending",PowerPolicyServer.lastJudgmentReturnPending(player.server,player.getUUID()));
+        row.put("native_player_section",player.getLastSectionPos().toString());
+        if(state!=null&&state.step().equals("JOIN")){
+            // The authored original spawn is fixed until native tracking
+            // joins it. Observe that one existing holder without requesting a
+            // chunk, pumping a future, installing a ticket or changing entity
+            // visibility. A loaded column alone does not prove accessibility.
+            var level=player.serverLevel();var spawn=new BlockPos(0,64,8);
+            var source=level.getChunkSource();var at=new net.minecraft.world.level.ChunkPos(spawn);
+            var holder=source.chunkMap.getVisibleChunkIfPresent(at.toLong());
+            var join=new java.util.LinkedHashMap<String,Object>();
+            join.put("chunk",at.toString());join.put("loaded_full_column",source.getChunkNow(at.x,at.z)!=null);
+            join.put("native_entity_ticking",level.isPositionEntityTicking(spawn));join.put("visible_holder",holder!=null);
+            if(holder!=null){
+                var full=holder.getFullChunkFuture();var ticking=holder.getEntityTickingChunkFuture();
+                join.put("ticket_level",holder.getTicketLevel());join.put("accessible_full_done",full.isDone());
+                join.put("accessible_full_exceptional",full.isCompletedExceptionally());
+                if(full.isDone()&&!full.isCompletedExceptionally()){
+                    var actual=full.getNow(null);join.put("accessible_full_succeeded",actual!=null&&actual.isSuccess());
+                }
+                join.put("entity_ticking_future_done",ticking.isDone());
+                join.put("entity_ticking_future_exceptional",ticking.isCompletedExceptionally());
+            }
+            row.put("original_join_chunk",join);
+        }
         if(issued!=null){
             var body=issued.boss();row.put("boss_health",Float.toString(body.getHealth()));
             row.put("boss_position",body.position().toString());row.put("boss_alive",body.isAlive());row.put("boss_removed",body.isRemoved());
@@ -158,8 +190,11 @@ public final class NativeLastJudgmentFixtures implements AutoCloseable {
         }
         System.out.println("HG_LAST_JUDGMENT_NATIVE_TRACE "+new com.google.gson.Gson().toJson(row));
     }
-    public boolean ready(){return !closed&&healthPrepared&&RangedJobTrial.completedNativeJob(player)
+    public boolean ready(){return !closed&&healthPrepared&&original.ownsNativeConnectionTicking()&&RangedJobTrial.completedNativeJob(player)
             &&RangedPlayerSessions.ready(player).filter(r->r.current(player)).isPresent();}
+    TestHunters.NativeCastFeedback observeOriginalCastFeedback(java.util.function.BooleanSupplier input){
+        return original.observeNativeCastFeedback(input);
+    }
     /** Original persisted choice for a component; no manual UI acceptance or
      * cast is inferred from using the server's guarded preference owner. */
     public void automaticDodge(boolean enabled){

@@ -17,6 +17,11 @@ class OriginalPersonalUtilityControls(unittest.TestCase):
         for tick in range(101,127):
             motion=dict(owner=self.owner,body=42,nativeTick=tick,position=vec(),before=vec(),desired=vec(),actualAfter=vec(y=.08),work=2,gravity=.08,noGravity=False,noPhysics=False,flying=False)
             result['levitation_native_motions'].append(dict(motion=motion,owner=sample(tick,980 if tick<120 else 940,1)))
+        def native(value):
+            return dict(owner=value['owner'],body=value['body'],world='minecraft:overworld',nativeTick=value['native_tick'],playerTick=value['player_tick'],learned=value['learned'],level=value['level'],job=value['job'],points=value['points'],mana=value['mana'],maximum=value['maximum'],sources=value['sources'],revision=value['revision'])
+        joined=native(result['levitation_initial']);joined.update(nativeTick=1,playerTick=0)
+        loaded=copy.deepcopy(joined);loaded['learned']=joined['learned'][1:]
+        result.update(utility_original_skill_serializations=[],utility_original_join_serialization=dict(originalOwner='net.minecraft.server.players.PlayerList.placeNewPlayer',before=loaded,after=joined),utility_native_before_join=copy.deepcopy(loaded),utility_native_before_save=native(result['levitation_after_cleanup']),utility_native_after_save_and_close=native(result['levitation_after_cleanup']))
         return result
     def reject(self,change):
         data=self.fixture();change(data)
@@ -26,6 +31,26 @@ class OriginalPersonalUtilityControls(unittest.TestCase):
     def test_later_real_owner_poll_may_advance_after_force_time(self):
         data=self.fixture();data['levitation_native_motions'][0]['owner']['position']['z']=.1
         self.assertTrue(proof.verify_action(data))
+    def removed_dot(self):
+        data=self.fixture();first=copy.deepcopy(data['utility_native_before_save']);first.update(nativeTick=120,playerTick=100,mana=980,sources=1)
+        last=copy.deepcopy(first);last['learned']=first['learned'][1:]
+        data['utility_original_skill_serializations']=[dict(originalOwner='net.solocraft.util.JobSkillManager.syncJobSkills',before=first,after=last)]
+        for key in ('levitation_before_dismiss','levitation_immediate_after_dismiss','levitation_after_cleanup','utility_native_before_save','utility_native_after_save_and_close'):data[key]['learned']=last['learned']
+        for entry in data['levitation_native_motions']:
+            if entry['owner']['native_tick']>=120:entry['owner']['learned']=last['learned']
+        return data
+    def test_actual_formatter_relation_is_parser_only_not_a_raw_rewrite(self):self.assertTrue(proof.verify_action(self.removed_dot()))
+    def test_removed_dot_without_original_callback_evidence_is_rejected(self):
+        data=self.removed_dot();data['utility_original_skill_serializations']=[]
+        with self.assertRaises(ValueError):proof.verify_action(data)
+    def test_original_formatter_cannot_change_native_mana(self):
+        data=self.removed_dot();data['utility_original_skill_serializations'][0]['after']['mana']+=1
+        with self.assertRaises(ValueError):proof.verify_action(data)
+    def test_foreign_formatter_owner_is_rejected(self):
+        data=self.removed_dot();data['utility_original_skill_serializations'][0]['originalOwner']='addon.fake'
+        with self.assertRaises(ValueError):proof.verify_action(data)
+    def test_native_join_cannot_grant_another_skill(self):self.reject(lambda d:d['utility_original_join_serialization']['after'].update(learned='.Soul Levitation,Granted,'))
+    def test_native_save_cannot_silently_normalize_raw_skills(self):self.reject(lambda d:d['utility_native_after_save_and_close'].update(learned='Soul Levitation,'))
     def test_missing_original_root_is_rejected(self):self.reject(lambda d:d.update(levitation_native_roots=[]))
     def test_duplicate_root_is_rejected(self):self.reject(lambda d:d['levitation_native_roots'].append(copy.deepcopy(d['levitation_native_roots'][0])))
     def test_unpaid_root_is_rejected(self):self.reject(lambda d:d['levitation_native_roots'][0].update(actual_paid_mana=0))

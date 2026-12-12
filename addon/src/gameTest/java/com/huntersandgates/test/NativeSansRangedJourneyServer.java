@@ -51,6 +51,26 @@ import net.solocraft.util.CooldownManager;
 @EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
 public final class NativeSansRangedJourneyServer {
     private static final int ARENA_FEET=64;
+    private record NativeSkillSample(UUID owner,int body,String world,int nativeTick,int playerTick,String learned,
+            double level,double job,double points,double mana,double maximum,int sources,long revision){}
+    private record NativeSkillSerialization(String originalOwner,NativeSkillSample before,NativeSkillSample after){}
+    private static NativeSkillSample nativeSkillSample(ServerPlayer p){
+        var preferences=RangedPreferencesStore.read(p).preferences().orElse(null);var state=state(p);
+        return new NativeSkillSample(p.getUUID(),System.identityHashCode(p),p.level().dimension().location().toString(),p.server.getTickCount(),p.tickCount,
+                state.Plist,state.Level,state.JOB,state.SkillPoints,HunterMana.current(p),HunterMana.maximum(p),FamilyConstructs.count(p),preferences==null?-1:preferences.revision());
+    }
+    public static void observeOriginalNativeSkillSerializer(ServerPlayer p,boolean before){
+        var scenario=active;
+        if(scenario==null||!scenario.levitationRequested||scenario.stage.equals("seed")||scenario.finished||scenario.player==null||scenario.player.p!=p
+                ||!p.server.isSameThread()||p.server.getPlayerList().getPlayer(p.getUUID())!=p)return;
+        if(!StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(frames->frames.limit(4).anyMatch(frame->
+                frame.getDeclaringClass()==net.solocraft.util.JobSkillManager.class&&frame.getMethodName().equals("syncJobSkills"))))return;
+        if(before){scenario.nativeSerializerBefore=nativeSkillSample(p);return;}
+        var prior=scenario.nativeSerializerBefore;scenario.nativeSerializerBefore=null;if(prior==null)return;
+        if(scenario.nativeSkillSerializations.size()>=64){scenario.nativeSerializationOverflow++;return;}
+        scenario.nativeSkillSerializations.add(new NativeSkillSerialization("net.solocraft.util.JobSkillManager.syncJobSkills",prior,nativeSkillSample(p)));
+    }
+
     private static Scenario active;
     /** Real blocks in this marker-validated disposable world isolate source
      * physics from ambient combat. No external entity/AI/damage is modified. */
@@ -168,7 +188,10 @@ public final class NativeSansRangedJourneyServer {
             survival();acknowledge();
         }
         void join(){
-            p.server.getPlayerList().placeNewPlayer(transport,p,cookie);joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;
+            var observed=active!=null&&active.levitationRequested&&active.player==this?nativeSkillSample(p):null;
+            p.server.getPlayerList().placeNewPlayer(transport,p,cookie);
+            if(observed!=null)active.nativeJoinSerialization=new NativeSkillSerialization("net.minecraft.server.players.PlayerList.placeNewPlayer",observed,nativeSkillSample(p));
+            joined=true;survival();acknowledge();playerTicksAtJoin=p.tickCount;
             check(transport.isConnected()&&transport.getPacketListener()==p.connection,"Original placed native listener must own this connected transport");
             var connections=p.server.getConnection().getConnections();
             synchronized(connections){check(!connections.contains(transport),"One original server-owned transport registration");connections.add(transport);}
@@ -1380,7 +1403,8 @@ public final class NativeSansRangedJourneyServer {
             check(p==original&&s.ready.current(p)&&p.connection.player==p&&nonce.equals(s.player.controls.session()),"Same real current PlayerList body/connection/controls required");
             check(p.isAlive()&&!p.isNoGravity()&&!p.noPhysics&&!p.getAbilities().flying&&!p.mayFly()&&!p.isInvulnerable()
                     &&p.getGravity()>0&&p.getGravity()<=1,"Personal paid force must never grant free flight, altered gravity, collision or immunity flags");
-            check(state(p).Level==80&&state(p).JOB==0&&state(p).SkillPoints==7&&state(p).Plist.equals(raw),"Native utility cannot rewrite progression or raw original learned skills");
+            s.report.put("utility_actual_custody_before_assertion",sample());
+            check(state(p).Level==80&&state(p).JOB==0&&state(p).SkillPoints==7&&s.originalRawSkillCustody(raw,state(p).Plist),"Native utility cannot rewrite progression or raw original learned skills");
             if(phase==0){
                 var preferences=RangedPreferencesStore.read(p).preferences().orElseThrow();double bank=HunterMana.current(p);
                 if(preferences.utility()!=RangedPreferences.Utility.LEVITATION){
@@ -1441,6 +1465,31 @@ public final class NativeSansRangedJourneyServer {
     private static final class Scenario {
         final MinecraftServer server;final int startedNativeTick;final Path directory,world;final String run,source,stage,development;final boolean advanced,master;final UUID owner;
         final Map<String,Object> report=new LinkedHashMap<>();
+        final List<NativeSkillSerialization> nativeSkillSerializations=new ArrayList<>();
+        NativeSkillSerialization nativeJoinSerialization;NativeSkillSample nativeSerializerBefore;int nativeSerializationOverflow;
+        boolean originalRawSkillCustody(String baseline,String actual){
+            check(nativeSerializationOverflow==0,"Original native serializer observations must remain bounded");
+            report.put("utility_original_skill_serializations",List.copyOf(nativeSkillSerializations));
+            report.put("utility_original_join_serialization",nativeJoinSerialization);
+            var p=player.p;
+            for(var tx:nativeSkillSerializations){
+                var a=tx.before();var b=tx.after();
+                check(tx.originalOwner().equals("net.solocraft.util.JobSkillManager.syncJobSkills")&&a.owner().equals(p.getUUID())&&a.body()==System.identityHashCode(p)
+                        &&a.owner().equals(b.owner())&&a.body()==b.body()&&a.world().equals(b.world())&&a.nativeTick()==b.nativeTick()&&a.playerTick()==b.playerTick()
+                        &&a.level()==b.level()&&a.job()==b.job()&&a.points()==b.points()&&a.mana()==b.mana()&&a.maximum()==b.maximum()&&a.sources()==b.sources()&&a.revision()==b.revision()
+                        &&(a.learned().equals(b.learned())||!b.learned().startsWith(".")&&a.learned().equals("."+b.learned())),
+                        "Only an actual original same-body unchanged-custody native formatter may remove its leading sentinel");
+            }
+            if(actual.equals(baseline))return true;
+            var join=nativeJoinSerialization;
+            if(join!=null&&join.originalOwner().equals("net.minecraft.server.players.PlayerList.placeNewPlayer")
+                    &&join.before().owner().equals(p.getUUID())&&join.before().body()==System.identityHashCode(p)&&join.after().owner().equals(join.before().owner())&&join.after().body()==join.before().body()
+                    &&join.before().world().equals(join.after().world())&&join.before().level()==join.after().level()&&join.before().job()==join.after().job()&&join.before().points()==join.after().points()
+                    &&join.before().learned().equals(baseline)&&join.after().learned().equals(actual)&&!baseline.startsWith(".")&&actual.equals("."+baseline))return true;
+            return !actual.startsWith(".")&&baseline.equals("."+actual)&&nativeSkillSerializations.stream().anyMatch(tx->
+                    tx.before().learned().equals(baseline)&&tx.after().learned().equals(actual)&&tx.after().nativeTick()<=server.getTickCount());
+        }
+
         final List<Map<String,Object>> damageTraces=new ArrayList<>();int omittedDamageTraces;
         Player player;RangedPlayerSessions.Ready ready,priorBodyReady;NativeCastCommits.Subscription castWatch;
         FamilyDamageObservations.Subscription damageWatch;
@@ -1520,7 +1569,8 @@ public final class NativeSansRangedJourneyServer {
             check(item.is(Items.IRON_SWORD)&&item.getDamageValue()==37&&marker!=null&&marker.copyTag().getUUID("original").equals(owner),"Exact original native item custody must survive");
             if(!jobRequested)check(state(p).JOB==0&&state(p).SkillPoints==7&&state(p).HunterRank==0,"No native job, rank or skill points are granted by migration");
             else check(Double.isFinite(state(p).SkillPoints)&&state(p).SkillPoints>=0&&(state(p).JOB==0||net.solocraft.api.vessel.VesselRegistry.of(p).orElse(null)==com.huntersandgates.families.sans.JudgmentNativeAccess.definition()),"Only the actual original native quest/selection owners can advance this native Job Change actor");
-            if(!learningRequested&&!jobRequested)check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
+            if(levitationRequested)check(originalRawSkillCustody(learned,state(p).Plist),"Utility raw custody requires exact original load/join/formatter evidence; never normalize or rewrite native skills");
+            else if(!learningRequested&&!jobRequested)check(learned.equals(state(p).Plist),"Migration/reopen/death must preserve the exact original native learned list");
             else {
                 var before=java.util.Arrays.stream(learned.split("[.,]" )).filter(n->!n.isBlank()).collect(java.util.stream.Collectors.toSet());
                 var after=new java.util.HashSet<>(HunterSkills.learned(p));
@@ -1599,6 +1649,7 @@ public final class NativeSansRangedJourneyServer {
                     CooldownManager.set(p,"mana_refresh",12000);storage(server).save(p);
                 }else check(Files.isRegularFile(file)&&server.getPlayerList().load(p).isPresent(),"Original native playerdata must load");
                 learned=state(p).Plist;report.put("raw_loaded_mana",state(p).MP);report.put("raw_loaded_journal",journal(p).toString());
+                if(levitationRequested)report.put("utility_native_before_join",nativeSkillSample(player.p));
                 custody();player.join();if(!jobRequested&&!meleeRequested&&!levitationRequested)player.p.setNoGravity(true);
                 if(stage.equals("seed"))learned=state(player.p).Plist;
                 if(stage.equals("seed")){
@@ -2319,7 +2370,14 @@ public final class NativeSansRangedJourneyServer {
             check(server.getConnection().getConnections().contains(player.transport)&&player.transport.getPacketListener()==player.p.connection&&player.p.tickCount-player.playerTicksAtJoin>=2,"Actual original server connection must tick the real current native player body");
             report.put("native_connection_registered",true);report.put("native_connection_current_listener",true);report.put("native_actual_player_ticks",player.p.tickCount-player.playerTicksAtJoin);
             if(stage.equals("seed")&&(meleeRequested||levitationRequested))seedSkillSerialization.put("saved_format",state(player.p).Plist);
-            custody();storage(server).save(player.p);player.close();server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
+            custody();
+            if(levitationRequested)report.put("utility_native_before_save",nativeSkillSample(player.p));
+            storage(server).save(player.p);player.close();
+            if(levitationRequested){
+                var actual=nativeSkillSample(player.p);report.put("utility_native_after_save_and_close",actual);
+                check(((NativeSkillSample)report.get("utility_native_before_save")).learned().equals(actual.learned()),"Keep exact raw native skill bytes through actual save/close, without replacing the pre-save snapshot");
+            }
+            server.saveEverything(true,true,true);IOUtilities.waitUntilIOWorkerComplete();
             report.put("status","passed");report.put("learned",learned);report.put("finished_tick",server.overworld().getGameTime());
             Files.writeString(directory.resolve(stage+"-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");finished=true;server.halt(false);
         }

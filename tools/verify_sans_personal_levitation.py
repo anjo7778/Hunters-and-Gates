@@ -17,15 +17,52 @@ def body(sample,owner,identity):
     require(type(sample['native_tick']) is int and type(sample['player_tick']) is int and sample['native_tick']>=0 and sample['player_tick']>=0,'Original player/server clocks required')
     vector(sample['position']);vector(sample['velocity'])
 
+def native_skill_observations(row,owner,identity):
+    """Original unmodified native raw snapshots; no normalized replacement."""
+    def sample(value):
+        require(value['owner']==owner and value['body']==identity and value['level']==80 and value['job']==0 and value['points']==7,
+                'Original native skill sample body/progression required')
+        require(all(type(value[k]) is int for k in ('body','nativeTick','playerTick','sources','revision'))
+                and value['nativeTick']>=0 and value['playerTick']>=0 and value['sources']>=0 and isinstance(value['learned'],str),
+                'Exact bounded original native skill snapshot required')
+        require(number(value['mana']) and number(value['maximum']) and 0<=value['mana']<=value['maximum'],'Original native skill snapshot resource context required')
+    join=row['utility_original_join_serialization'];require(join['originalOwner']=='net.minecraft.server.players.PlayerList.placeNewPlayer','Only the actual original native join boundary may explain join formatting')
+    first,last=join['before'],join['after'];sample(first);sample(last)
+    for field in ('owner','body','world','nativeTick','playerTick','level','job','points'):
+        require(first[field]==last[field],'Original native join changed skill identity/progression: '+field)
+    require(first==row['utility_native_before_join'],'Retain the exact original pre-join/load sample')
+    require(first['learned']==last['learned'] or not first['learned'].startswith('.') and last['learned']=='.'+first['learned'],
+            'Original native join can restore only its one leading sentinel; no learned grant/removal/reordering')
+    transactions=row['utility_original_skill_serializations'];require(isinstance(transactions,list) and len(transactions)<=64,'Bounded actual original native serializer observations required')
+    previous=last['nativeTick'];removals=[]
+    for tx in transactions:
+        require(tx['originalOwner']=='net.solocraft.util.JobSkillManager.syncJobSkills','Only pinned original native serializer calls may explain sentinel removal')
+        a,b=tx['before'],tx['after'];sample(a);sample(b)
+        require(a['nativeTick']>=previous,'Original native serializer observations cannot replay an earlier clock');previous=a['nativeTick']
+        for field in ('owner','body','world','nativeTick','playerTick','level','job','points','mana','maximum','sources','revision'):
+            require(a[field]==b[field],'Actual original formatter changed custody: '+field)
+        require(a['learned']==b['learned'] or not b['learned'].startswith('.') and a['learned']=='.'+b['learned'],
+                'Actual original native formatter may remove only one leading sentinel')
+        removals.append((a['learned'],b['learned'],b['nativeTick']))
+    def raw(original,actual,tick):
+        if original==actual:return True
+        if original==first['learned'] and actual==last['learned'] and last['nativeTick']<=tick:return True
+        return not actual.startswith('.') and original=='.'+actual and any(a==original and b==actual and at<=tick for a,b,at in removals)
+    before,saved=row['utility_native_before_save'],row['utility_native_after_save_and_close'];sample(before);sample(saved)
+    require(saved['learned']==before['learned'],'Exact original raw skills must survive actual native save/close')
+    require(raw(last['learned'],before['learned'],before['nativeTick']),'Saved native raw skills require the actual original formatting chain')
+    return raw
+
 def verify_action(row):
     """Synthetic controls can exercise this schema, never qualify native play."""
     owner=row['owner'];require(str(uuid.UUID(owner))==owner,'Canonical original owner required')
     samples=[row[k] for k in ('levitation_initial','levitation_actual_before_root','levitation_after_root','levitation_before_dismiss','levitation_immediate_after_dismiss','levitation_after_cleanup')]
     first,before,paid,dismiss,immediate,clean=samples;identity=first['body']
+    raw=native_skill_observations(row,owner,identity)
     previous=0
     for sample in samples:
         body(sample,owner,identity)
-        require(sample['native_tick']>=previous and sample['learned']==first['learned'],'Exact original chronology and raw learned custody required')
+        require(sample['native_tick']>=previous and raw(first['learned'],sample['learned'],sample['native_tick']),'Exact original chronology and witnessed native raw learned custody required')
         previous=sample['native_tick']
     edits=row['levitation_actual_utility_edits'];require(type(edits) is int and edits in (0,1),'Only an actual required native utility wheel edit is allowed')
     require(first['revision']+edits==before['revision'] and all(s['revision']==before['revision'] for s in samples[2:]),'Original acknowledged saved choice only; no action-time setting edit')
@@ -43,6 +80,7 @@ def verify_action(row):
     previous=root['native_tick']
     for entry in motions:
         motion,actual=entry['motion'],entry['owner'];body(actual,owner,identity)
+        require(raw(first['learned'],actual['learned'],actual['native_tick']),'Original force-time body cannot rewrite raw learned skills')
         require(type(motion['nativeTick']) is int and previous<motion['nativeTick']<=dismiss['native_tick'] and 0<=actual['native_tick']-motion['nativeTick']<=1,'Actual current/recent original force samples must advance, not replay')
         previous=motion['nativeTick']
         require(type(motion['work']) is int and 1<=motion['work']<=40 and motion['gravity']==first['gravity'] and all(motion[k] is False for k in ('noGravity','noPhysics','flying')),'Actual force stays within original paid workload and native gravity/physics')
@@ -63,11 +101,16 @@ def verify_action(row):
 def verify(output,host):
     output=Path(output);require(host['status']=='passed' and host['scenario']=='levitation' and host['development']=='master' and len(host['processes'])==3,'Separate original three-process controlled Master utility profile required')
     rows=[json.loads((output/(s+'-result.json')).read_text(encoding='utf8')) for s in ('seed','adopted','reopened')]
-    identities=set();controls=set();archive=None
+    identities=set();controls=set();archive=None;saved_raw=None
     for stage,row,process in zip(('seed','adopted','reopened'),rows,host['processes']):
         require(row['schema']==1 and row['status']=='passed' and row['qualification_scenario']=='levitation' and row['source']==host['source'] and row['run']==host['run'] and row['stage']==stage,'Exact original source/process/stage success required')
         require(row['development']=='master' and row['controlled_mastery_fixture'] is True,'Do not present controlled Expert seed as earned mastery/Authority')
-        require(row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'] and row['learned']==rows[0]['learned'],'Original world/owner/exact raw learned custody across adoption/reopen required')
+        require(row['world']==str(output/'native-world') and row['owner']==rows[0]['owner'],'Original native world/owner custody required')
+        join=row['utility_original_join_serialization'];native_skill_observations(row,row['owner'],join['before']['body'])
+        loaded=row['utility_native_before_join']['learned']
+        if saved_raw is not None:require(loaded==saved_raw,'Next actual native process must load EXACT raw skills saved by its predecessor; no normalization')
+        require(row['learned']==(join['after']['learned'] if stage=='seed' else loaded),'Retain the exact original baseline rather than substituting a later raw snapshot')
+        saved_raw=row['utility_native_after_save_and_close']['learned']
         require(row['native_source_arena_real_enclosure'] is True and row['native_source_arena_feet_y']==64,'Original bounded disposable source arena required')
         require(row['native_connection_registered'] is True and row['native_connection_current_listener'] is True and row['native_actual_player_ticks']>=2,'Original registered server connection alone must tick its real PlayerList body')
         identity=(row['pid'],row['process_started']);require(identity not in identities,'Three distinct actual native JVMs required');identities.add(identity)

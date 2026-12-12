@@ -559,10 +559,10 @@ public final class NativeSharedMonarchJourneyGameTests {
                 +" current="+MonarchAuthorityTrials.observe(p).orElse(null);}
         void trace(boolean terminal){if(!terminal&&age-traceAt<200)return;traceAt=age;System.out.println("HG_ALPHA2_SHARED_MONARCH_TRACE "+status());}
         /** Retain the original controller's observations before its paid sources
-         * and temporary bodies retire. These records never admit an outcome. */
+         * and temporary bodies retire. The same bounded window follows every
+         * combat stage; these records never admit an outcome. */
         void observeCombat(MonarchAuthorityTrials.Observation observation,List<MonarchAuthorityJourney.Paid> prior,
                 List<LivingEntity> targets,LivingEntity selected){
-            if(kind!=Kind.DISCOVERY)return;
             lastCombatObservation=observation;lastCombatObservationAge=age;observedLessons=prior;lastObservedTargets=List.copyOf(targets);lastObservedTarget=selected;
             if(age-combatObservationAt<20)return;
             combatObservationAt=age;retainCombatObservation("before_original_controller_input");
@@ -671,7 +671,7 @@ public final class NativeSharedMonarchJourneyGameTests {
             broodCandidates.put(body.getUUID(),living);return true;
         }
         void observeBroodEvent(String notification,Object event,LivingEntity body,DamageSource source,Double amount,Boolean canceled){
-            if(!broodEventsRegistered||closed||kind!=Kind.DISCOVERY||body.level().isClientSide)return;
+            if(!broodEventsRegistered||closed||body.level().isClientSide)return;
             try{
                 boolean candidate=broodCandidate(body);
                 boolean originalTarget=observedBodies.get(body.getUUID())==body;
@@ -758,7 +758,7 @@ public final class NativeSharedMonarchJourneyGameTests {
         }
         void writeCombatObservations(){
             if(combatEvidenceWritten||lastCombatObservation==null)return;combatEvidenceWritten=true;
-            if(kind==Kind.DISCOVERY)retainCombatObservation("before_original_fixture_cleanup");
+            retainCombatObservation("before_original_fixture_cleanup");
             try{
                 var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("scope","bounded_original_combat_observations_only");
                 row.put("combined_journey_qualified",false);row.put("original_case",caseName);row.put("actor",p.getStringUUID());

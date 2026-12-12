@@ -74,6 +74,7 @@ import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
@@ -96,10 +97,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.solocraft.network.SololevelingModVariables;
 import net.solocraft.init.SololevelingModItems;
 import net.solocraft.util.HunterEvaluationRules;
@@ -157,6 +161,15 @@ public final class RenderedAlpha1SettlementSmoke {
     private volatile Map<String,Integer> onboardingInventory=Map.of();
     private volatile UUID evaluationId;
     private final EnumSet<Phase> evaluationPhases=EnumSet.noneOf(Phase.class);
+    private volatile ServerPlayer evaluationActor;
+    private volatile RuntimeException evaluationObservationFailure;
+    private boolean evaluationObservationActive;
+    private long evaluationObservationArmedAt;
+    private final Map<Phase,Map<String,Object>> evaluationPhaseFacts=new LinkedHashMap<>();
+    private final Consumer<PlayerTickEvent.Post> evaluationTickObserver=this::observeEvaluationTick;
+    private final Consumer<ServerStoppingEvent> evaluationStopObserver=event->{
+        var actor=evaluationActor;if(actor!=null&&event.getServer()==actor.server)stopEvaluationObservation();
+    };
     private volatile int evaluatedClass,evaluatedRank;
     private volatile int relocations,chunkRequests;
     private volatile String travelWaitKey;
@@ -262,12 +275,13 @@ public final class RenderedAlpha1SettlementSmoke {
         waitFor("native startup announcements expired",this::initialAnnouncementsExpired);
         capture("02-first-spawn",false);
         walkTo("walk through the real Association doorway",()->hubs.getFirst().entrance().relative(hubs.getFirst().facing().getOpposite(),2));
+        serverAction("arm native evaluation phase observation",this::armEvaluationObservation);
         action("interact with genuine evaluator",()->interact(AwakeningSettlementPolicy.evaluatorPosition(hubs.getFirst())));
         waitFor("native evaluator screen opened",()->mc.screen!=null&&mc.screen.getClass().getName().equals(EVALUATOR_SCREEN));
         serverAction("observe native evaluation session without grants",p->{
             var session=evaluation(p).getCompound("Session");
             check(session.hasUUID("Id"),"Native evaluator did not create its authoritative session");
-            evaluationId=session.getUUID("Id");evaluationPhase(p);
+            evaluationPhase(p);
             attest("native_evaluator_opened");
         });
         serverAwait("native evaluation contact phase ready",p->evaluationPhase(p)==Phase.CONTACT);
@@ -500,11 +514,54 @@ public final class RenderedAlpha1SettlementSmoke {
     private static net.minecraft.nbt.CompoundTag evaluation(ServerPlayer player) {
         return player.getPersistentData().getCompound("PlayerPersisted").getCompound("slr_evaluation");
     }
-    private Phase evaluationPhase(ServerPlayer player) {
+    /** Observe after the native NORMAL-priority owner, independently of rendered
+     * client polling. The first real session is bound once; no phase or timer is
+     * supplied, advanced or inferred by this observer. */
+    private synchronized void armEvaluationObservation(ServerPlayer player) {
+        check(player.server.isSameThread()&&player.getUUID().equals(playerId)&&evaluationActor==null
+                &&evaluationId==null&&evaluationPhases.isEmpty()&&!evaluation(player).contains("Session"),
+                "The original evaluator observer must be armed before its native session exists");
+        evaluationActor=player;evaluationObservationArmedAt=player.serverLevel().getGameTime();evaluationObservationActive=true;
+        try {
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,PlayerTickEvent.Post.class,evaluationTickObserver);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,ServerStoppingEvent.class,evaluationStopObserver);
+        } catch(RuntimeException failure) {stopEvaluationObservation();throw failure;}
+    }
+    private synchronized void observeEvaluationTick(PlayerTickEvent.Post event) {
+        if(!evaluationObservationActive||event.getEntity()!=evaluationActor)return;
+        if(!watchdog.active()){stopEvaluationObservation();return;}
+        try {
+            if(evaluationId==null&&!evaluation(evaluationActor).contains("Session"))return;
+            evaluationPhase(evaluationActor);
+        } catch(RuntimeException failure) {evaluationObservationFailure=failure;stopEvaluationObservation();}
+    }
+    private synchronized void stopEvaluationObservation() {
+        if(!evaluationObservationActive)return;evaluationObservationActive=false;
+        NeoForge.EVENT_BUS.unregister(evaluationTickObserver);NeoForge.EVENT_BUS.unregister(evaluationStopObserver);
+    }
+    private synchronized Phase evaluationPhase(ServerPlayer player) {
+        if(evaluationObservationFailure!=null)throw evaluationObservationFailure;
+        check(player==evaluationActor&&player.server.isSameThread()&&evaluation(player).contains("Session",Tag.TAG_COMPOUND),
+                "Only the original server player owns the observed native evaluator session");
         var session=evaluation(player).getCompound("Session");
+        check(session.hasUUID("Id")&&session.contains("Mode",Tag.TAG_INT)
+                &&session.getInt("Mode")==HunterEvaluationRules.Mode.INITIAL.ordinal()
+                &&session.contains("Phase",Tag.TAG_INT)&&session.getInt("Phase")>=0&&session.getInt("Phase")<Phase.values().length
+                &&session.contains("PhaseStarted",Tag.TAG_LONG)&&session.contains("PhaseDuration",Tag.TAG_INT)&&session.contains("Deadline",Tag.TAG_LONG),
+                "Original initial evaluator phase and timer fields are required");
+        if(evaluationId==null){check(evaluationObservationActive,"The original evaluator observer is not armed");evaluationId=session.getUUID("Id");}
         check(session.hasUUID("Id")&&session.getUUID("Id").equals(evaluationId)
                 &&session.getInt("Mode")==HunterEvaluationRules.Mode.INITIAL.ordinal(),"Original initial evaluator session changed");
-        var phase=Phase.fromId(session.getInt("Phase"));evaluationPhases.add(phase);return phase;
+        var phase=Phase.fromId(session.getInt("Phase"));
+        if(evaluationObservationActive&&evaluationPhases.add(phase)){
+            evaluationPhaseFacts.put(phase,Map.of("phase",phase.name(),"world_tick",player.serverLevel().getGameTime(),
+                    "player_ticks",player.tickCount,"phase_started",session.getLong("PhaseStarted"),
+                    "phase_duration",session.getInt("PhaseDuration"),"deadline",session.getLong("Deadline")));
+            observed.put("evaluation_phase_observation",Map.of("scope","original_native_phase_observations_only",
+                    "actor",player.getStringUUID(),"session",evaluationId.toString(),"mode",HunterEvaluationRules.Mode.INITIAL.name(),
+                    "armed_at",evaluationObservationArmedAt,"first_observed_phases",List.copyOf(evaluationPhaseFacts.values())));
+        }
+        if(phase==Phase.COMPLETE)stopEvaluationObservation();return phase;
     }
     private double[] evaluationContactPoint() {
         check(mc.screen!=null&&mc.screen.getClass().getName().equals(EVALUATOR_SCREEN),"Original evaluator screen required for contact");
@@ -942,6 +999,7 @@ public final class RenderedAlpha1SettlementSmoke {
         if(finished||!watchdog.active()||inTick)return;inTick=true;
         try{
             ticks++;
+            if(evaluationObservationFailure!=null)throw evaluationObservationFailure;
             if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||s.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))){
                 click(Component.translatable("gui.yes").getString());return;
             }
@@ -965,6 +1023,7 @@ public final class RenderedAlpha1SettlementSmoke {
         passed.add("postponed known native tutorial "+type);return true;
     }
     private void fail(Throwable error){
+        stopEvaluationObservation();
         if(finished||!watchdog.finish())return;finished=true;mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         diagnosticFrame("failure",error);
         LOG.error("HUNTERS_GATES_ALPHA1_CLIENT_FAILED at {}",current==null?"startup":current.name(),error);report("failed",error.toString());mc.stop();

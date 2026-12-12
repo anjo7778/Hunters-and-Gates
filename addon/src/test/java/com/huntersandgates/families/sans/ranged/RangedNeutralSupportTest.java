@@ -36,6 +36,24 @@ final class RangedNeutralSupportTest {
         assertFalse(w.accept(1,-1,2,.08));assertFalse(w.accept(-1,10,2,.08));assertFalse(w.accept(1,10,2,Double.NaN));
         assertFalse(w.accept(1,10,2,0));assertFalse(w.accept(1,10,2,1.01));assertFalse(w.permit(11,.08,FALL,true,true));
     }
+    @Test void correctionPreservesNativeRiseAndOnlySupportsItsExactDrag(){
+        var w=new RangedNeutralSupport.Window();assertTrue(w.accept(100,10,2,.08,26));
+        assertFalse(w.permit(11,.08,new Vec3(0,.00325,0),true,true));
+        assertTrue(w.permit(12,.08,new Vec3(0,(.00325-.08)*.98,0),true,true));
+        assertFalse(w.permit(13,.08,FALL,true,true));
+    }
+    @Test void unrelatedFallOrSecondCorrectionCannotReusePaidRise(){
+        var w=new RangedNeutralSupport.Window();assertTrue(w.accept(100,10,2,.08,26));
+        assertFalse(w.permit(11,.08,FALL,true,true));assertFalse(w.snapshot().active());
+        var drag=new Vec3(0,(.00325-.08)*.98,0);
+        assertTrue(w.accept(101,12,2,.08,26));assertTrue(w.permit(13,.08,drag,true,true));
+        assertFalse(w.permit(14,.08,drag,true,true));
+    }
+    @Test void invalidRiseCannotExpandWindow(){
+        var w=new RangedNeutralSupport.Window();
+        for(int rise:new int[]{-1,1,23,321,Integer.MAX_VALUE})assertFalse(w.accept(100,10,2,.08,rise));
+        assertFalse(w.accept(100,10,2,.01,80));assertFalse(w.snapshot().active());
+    }
     @Test void oneRemainingPaidTickCannotBecomeTwo(){
         var w=new RangedNeutralSupport.Window();assertTrue(w.accept(100,10,1,.08));assertTrue(w.permit(11,.08,FALL,true,true));assertFalse(w.permit(12,.08,FALL,true,true));
     }

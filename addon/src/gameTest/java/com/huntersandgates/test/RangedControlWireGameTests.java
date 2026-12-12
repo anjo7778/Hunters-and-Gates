@@ -4,6 +4,7 @@ import com.huntersandgates.monarch.input.*;
 import com.huntersandgates.families.sans.SansCastGesture;
 import com.huntersandgates.families.sans.SansCastNetwork;
 import com.huntersandgates.families.sans.ranged.RangedPreferences;
+import com.huntersandgates.families.sans.ranged.RangedFlightInputPacket.Support;
 import io.netty.buffer.Unpooled;
 import java.util.UUID;
 import net.minecraft.gametest.framework.*;
@@ -27,6 +28,12 @@ public final class RangedControlWireGameTests {
             MonarchControlStatePacket.State.CODEC.encode(buffer,state);h.assertTrue(MonarchControlStatePacket.State.CODEC.decode(buffer).equals(state),"Owner-only native state wire round trip");
             buffer.clear();var settings=new MonarchSettingsOpenPacket(nonce);MonarchSettingsOpenPacket.CODEC.encode(buffer,settings);
             h.assertTrue(MonarchSettingsOpenPacket.CODEC.decode(buffer).equals(settings),"Settings screen is bound only to the original nonce");
+            for(int rise:new int[]{0,24,26,320}){
+                buffer.clear();
+                var service=new Support(nonce,owner,UUID.randomUUID(),h.getLevel().dimension().location(),201,2,.08,rise);
+                Support.CODEC.encode(buffer,service);
+                h.assertTrue(Support.CODEC.decode(buffer).equals(service)&&!buffer.isReadable(),"Exactly preserve native Sans neutral support with no unread correction bytes");
+            }
             for(boolean paidEye:new boolean[]{false,true}){
                 buffer.clear();var hud=new com.huntersandgates.families.sans.ranged.RangedHudSnapshot(17,0,4,0,32,0,"READY","AUTO","AUTO","AUTO","BARRAGE",paidEye,false,0,false,0,false,0,paidEye);
                 var packet=new RangedHudPacket(nonce,owner,hud);RangedHudPacket.CODEC.encode(buffer,packet);

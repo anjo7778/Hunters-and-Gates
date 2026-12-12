@@ -77,7 +77,12 @@ public final class RangedGravityController extends LeasedFamilyController implem
             }
             if((age-program.chargeTicks())%2!=0)continue;
             if(program.action()==RangedPreferences.GravityAction.REPULSION&&control.impulses>0)continue;
-            var delta=program.impulse(control.original,body.position(),age).scale(strength*RangedSovereignResistance.receivedFraction(body));if(delta.lengthSqr()<1e-8)continue;
+            // Resolve the original paid interval at delivery. A stale body,
+            // an exited opponent or a resisting Sovereign gets no Hall bonus.
+            var hall=RangedCombatRuntime.existingHall(e.actor());
+            double applied=hall==null||body.isInvisible()?strength:hall.controlFactor(body,body.getX(),body.getY(),body.getZ(),
+                    RangedSovereignResistance.active(body),strength);
+            var delta=program.impulse(control.original,body.position(),age).scale(applied*RangedSovereignResistance.receivedFraction(body));if(delta.lengthSqr()<1e-8)continue;
             var previous=body.getDeltaMovement();var motion=previous.add(delta);
             // Never erase an external high velocity or silently cap ordinary
             // player movement. Deny this additional force if not representable.

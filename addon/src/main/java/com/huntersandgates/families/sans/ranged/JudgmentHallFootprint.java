@@ -46,4 +46,10 @@ final class JudgmentHallFootprint<T> {
     // A contested target receives no extra mark gain. This is applied
     // before all existing event, source and body caps, never to damage.
     double markRate(boolean contested){return contested?.1:.1+.01*tier;}
+    // Choose the stronger funded amplifier once. This applies to a new legal
+    // impulse only. Neither existing momentum nor damage uses this factor.
+    double controlFactor(T original,double x,double y,double z,boolean contested,double manifest){
+        if(!Double.isFinite(manifest)||manifest<1||manifest>1.5)throw new IllegalArgumentException("Invalid original control factor");
+        return contested||!covers(original,x,y,z)?manifest:Math.max(manifest,1+.05*tier);
+    }
 }

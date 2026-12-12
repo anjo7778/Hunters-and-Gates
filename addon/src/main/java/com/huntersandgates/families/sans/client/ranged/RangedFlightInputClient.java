@@ -51,7 +51,7 @@ public final class RangedFlightInputClient {
     }
     public static void receiveSupport(RangedFlightInputPacket.Support packet){
         if(!ownsJumpInput()||!state.session().equals(packet.session())||!state.source().equals(packet.source())||!state.owner().equals(packet.owner())||!state.world().equals(packet.world()))return;
-        support.accept(packet.nativeTick(),body.tickCount,packet.paidTicks(),packet.gravity());
+        support.accept(packet.nativeTick(),body.tickCount,packet.paidTicks(),packet.gravity(),packet.wireRise());
     }
     public static RangedNeutralSupport.Snapshot neutralSupportObservation(){return support.snapshot();}
     private static final class NativeActions {

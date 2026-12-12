@@ -15,6 +15,15 @@ class JudgmentHallFootprintTest {
         assertFalse(hall.covers(new String("same"),-8,65,4));
         assertFalse(hall.covers(null,-8,65,4));
     }
+    @Test void controlCannotStackOrBypassContestOrExit(){
+        var full=new JudgmentHallFootprint<>(origin,16,3,List.of(body),1);
+        assertEquals(1.15,full.controlFactor(body,-8,65,4,false,1),1e-9);
+        assertEquals(1.5,full.controlFactor(body,-8,65,4,false,1.5));
+        assertEquals(1,full.controlFactor(body,-8,65,4,true,1));
+        assertEquals(1,full.controlFactor(body,-8,82,4,false,1));
+        assertEquals(1,full.controlFactor(null,-8,65,4,false,1));
+        assertThrows(IllegalArgumentException.class,()->full.controlFactor(body,-8,65,4,false,Double.NaN));
+    }
     @Test void fixedThreeDimensionalBoundary(){
         assertTrue(hall.covers(body,-8,81,4));
         assertFalse(hall.covers(body,-8,81.00001,4));

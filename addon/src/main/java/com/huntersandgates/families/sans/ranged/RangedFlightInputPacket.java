@@ -37,18 +37,21 @@ public final class RangedFlightInputPacket {
         };
         @Override public Type<State> type(){return TYPE;}
     }
-    /** Server-issued, short neutral-service prediction only. No position,
-     * velocity, input, entitlement or arbitrary client workload supplied. */
-    public record Support(UUID session,UUID owner,UUID source,ResourceLocation world,int nativeTick,int paidTicks,double gravity) implements CustomPacketPayload {
+    /** Verify one native motion packet's quantized upward correction. This
+     * value only matches actual client drag. It never sets upward motion. */
+    public record Support(UUID session,UUID owner,UUID source,ResourceLocation world,int nativeTick,int paidTicks,double gravity,int wireRise) implements CustomPacketPayload {
+        public Support(UUID session,UUID owner,UUID source,ResourceLocation world,int nativeTick,int paidTicks,double gravity){
+            this(session,owner,source,world,nativeTick,paidTicks,gravity,0);
+        }
         public Support {
             new State(session,owner,source,world,true);
-            if(nativeTick<0||paidTicks<1||paidTicks>2||!Double.isFinite(gravity)||gravity<=0||gravity>1)
+            if(nativeTick<0||paidTicks<1||paidTicks>2||!Double.isFinite(gravity)||gravity<=0||gravity>1||wireRise!=0&&(wireRise<24||wireRise>320||wireRise/8000.0>=gravity))
                 throw new IllegalArgumentException("Actual short paid neutral support required");
         }
-        public static final Type<Support> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_levitation_neutral_support"));
+        public static final Type<Support> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"sans_levitation_neutral_support_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,Support> CODEC=new StreamCodec<>(){
-            public Support decode(RegistryFriendlyByteBuf b){return new Support(b.readUUID(),b.readUUID(),b.readUUID(),ResourceLocation.parse(b.readUtf(256)),b.readVarInt(),b.readVarInt(),b.readDouble());}
-            public void encode(RegistryFriendlyByteBuf b,Support p){b.writeUUID(p.session());b.writeUUID(p.owner());b.writeUUID(p.source());b.writeUtf(p.world().toString(),256);b.writeVarInt(p.nativeTick());b.writeVarInt(p.paidTicks());b.writeDouble(p.gravity());}
+            public Support decode(RegistryFriendlyByteBuf b){return new Support(b.readUUID(),b.readUUID(),b.readUUID(),ResourceLocation.parse(b.readUtf(256)),b.readVarInt(),b.readVarInt(),b.readDouble(),b.readVarInt());}
+            public void encode(RegistryFriendlyByteBuf b,Support p){b.writeUUID(p.session());b.writeUUID(p.owner());b.writeUUID(p.source());b.writeUtf(p.world().toString(),256);b.writeVarInt(p.nativeTick());b.writeVarInt(p.paidTicks());b.writeDouble(p.gravity());b.writeVarInt(p.wireRise());}
         };
         @Override public Type<Support> type(){return TYPE;}
     }
@@ -59,6 +62,6 @@ public final class RangedFlightInputPacket {
             if(context.player() instanceof ServerPlayer player&&player.server.isSameThread())RangedCombatRuntime.receiveFlightInput(player,packet.command());
         }));
         event.registrar("sans-levitation-motion-1").optional().playToClient(State.TYPE,State.CODEC,(packet,context)->context.enqueueWork(()->client.accept(packet)));
-        event.registrar("sans-levitation-motion-1").optional().playToClient(Support.TYPE,Support.CODEC,(packet,context)->context.enqueueWork(()->supportClient.accept(packet)));
+        event.registrar("sans-levitation-support-2").optional().playToClient(Support.TYPE,Support.CODEC,(packet,context)->context.enqueueWork(()->supportClient.accept(packet)));
     }
 }

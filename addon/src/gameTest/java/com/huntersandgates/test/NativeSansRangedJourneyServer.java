@@ -925,6 +925,14 @@ public final class NativeSansRangedJourneyServer {
                 cast(p,"bone_barrage");persistent(p);
             }else if(HunterMana.current(p)>3000&&p.hasLineOfSight(ranged)){
                 cast(p,"bone_barrage");
+                // Keep the boss bank, but don't die holding most of it when
+                // several visible guards close at once. Reuse the ordinary
+                // persistent key, its capacity and its actual continuation.
+                if(HunterMana.current(p)>6500&&mobs.stream().filter(m->p.distanceToSqr(m)<=64&&p.hasLineOfSight(m)).limit(3).count()==3){
+                    s.report.putIfAbsent("native_job_first_crowded_guard_pressure",Map.of(
+                            "native_tick",s.server.getTickCount(),"position",p.position(),"mana",HunterMana.current(p)));
+                    persistent(p);
+                }
             }
         }
         boolean adaptiveBonesSelected;
@@ -1001,17 +1009,22 @@ public final class NativeSansRangedJourneyServer {
             // Never read a hidden boss coordinate or move the player directly.
             var controls=s.player.controls;
             boolean connected=controls!=null&&controls.status()==MonarchControlStatePacket.Status.READY;
-            boolean ready=connected&&exploring&&breaking==null&&corridorForward!=null&&openedGateColumn!=null
+            boolean corridor=connected&&exploring&&breaking==null&&corridorForward!=null&&openedGateColumn!=null
                     &&p.level().dimension().equals(openedGateWorld)&&p.serverLevel().hasChunkAt(openedGateColumn)
                     &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn))
-                    &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn.above()))
-                    &&p.onGround()&&settlingPaidEvasion(p)==null&&AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut")==0;
+                    &&!nativeMiningObstacle(p.serverLevel().getBlockState(openedGateColumn.above()));
+            // Finger-down time may overlap walking, landing and the tail of
+            // native recovery. Never tap the same key during a hold. The actual
+            // release still needs a settled player, cleared clock and safe ray.
+            var recovery=AbilityCooldowns.remainingTicks(p,"huntersgates","shortcut");
+            boolean ready=corridor&&p.onGround()&&settlingPaidEvasion(p)==null&&recovery==0;
             if(passageGesture==0){
-                if(!ready||ticks<nextPrecisionLook){precisionHeldFrom=-1;return false;}
+                if(!corridor||recovery>5||ticks<nextPrecisionLook){precisionHeldFrom=-1;return false;}
                 if(precisionHeldFrom<0)precisionHeldFrom=ticks;
                 if(ticks-precisionHeldFrom<5)return false;
                 precisionHeldFrom=-1;
                 passageGesture=++sequence;
+                s.report.merge("native_job_precision_begins",1,(a,b)->((Number)a).intValue()+1);
                 p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                         new MonarchControlPacket.Input(controls.session(),sequence,9,MonarchInputArbiter.Kind.BEGIN_PRECISION.ordinal(),passageGesture)));
                 return true;
@@ -1052,7 +1065,12 @@ public final class NativeSansRangedJourneyServer {
             var before=p.position();double mana=HunterMana.current(p);
             p.connection.handleCustomPayload(new net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket(
                     new MonarchControlPacket.Input(controls.session(),++sequence,9,kind.ordinal(),held)));
-            if(chosen==null)return false;
+            if(chosen==null){
+                s.report.put("native_job_last_precision_cancel",Map.of("native_tick",s.server.getTickCount(),
+                        "corridor",corridor,"grounded",p.onGround(),"settled",settlingPaidEvasion(p)==null,
+                        "cooldown",recovery,"searched",ready,"position",p.position()));
+                return false;
+            }
             var actual=Map.of("native_tick",s.server.getTickCount(),"observed_gate",openedGateColumn.toShortString(),
                     "heading",chosen,"visible_clearance_squared",clearance,"earned_range",range,
                     "before",before,"after",p.position(),"mana_before",mana,"mana_after",HunterMana.current(p));
@@ -1093,7 +1111,7 @@ public final class NativeSansRangedJourneyServer {
                         "actual_close_distance",p.distanceTo(target),"original_offensive_focus",originalFocus.map(UUID::toString).orElse("none"),
                         "actual_focus_at_request",runtime.focus().map(UUID::toString).orElse("none"),"actual_native_mana_before",before,"actual_native_mana_after",HunterMana.current(p)));
             }
-            if(!manualShortcut||settlingPaidEvasion(p)!=null)return;
+            if(!manualShortcut||precisionHeldFrom>=0||passageGesture!=0||settlingPaidEvasion(p)!=null)return;
             // Request the same paid movement earlier against an approaching
             // melee guard. A preemptive hop must improve current separation
             // from the entire observed group, not trade one guard for another.

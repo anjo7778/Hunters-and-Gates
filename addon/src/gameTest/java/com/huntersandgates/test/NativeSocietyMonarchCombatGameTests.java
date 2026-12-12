@@ -801,9 +801,23 @@ public final class NativeSocietyMonarchCombatGameTests {
                 bystander.setNoGravity(true);
                 bystanderInitialHealth = bystander.getHealth();
                 boolean placed = false;
+                var origin = main.hunter().position();
+                // Keep the eight original offsets first. A caster near a wall
+                // can have every one blocked or outside the arena (16639043254).
+                // Examine at most the surrounding 11x11 cell centers, nearest
+                // first. This is initial placement only, before the sheep joins.
+                var candidates = new ArrayList<Vec3>();
                 for (var offset : List.of(new Vec3(2, 0, 0), new Vec3(-2, 0, 0), new Vec3(0, 0, 2), new Vec3(0, 0, -2),
-                        new Vec3(2, 0, 2), new Vec3(-2, 0, 2), new Vec3(2, 0, -2), new Vec3(-2, 0, -2))) {
-                    bystander.setPos(main.hunter().position().add(offset));
+                        new Vec3(2, 0, 2), new Vec3(-2, 0, 2), new Vec3(2, 0, -2), new Vec3(-2, 0, -2)))
+                    candidates.add(origin.add(offset));
+                for (int x=-5;x<=5;x++) for (int z=-5;z<=5;z++) {
+                    var at = new Vec3(Math.floor(origin.x)+x+.5,origin.y,Math.floor(origin.z)+z+.5);
+                    double distance = at.distanceToSqr(origin);
+                    if (distance>=4 && distance<=36) candidates.add(at);
+                }
+                candidates.subList(8,candidates.size()).sort(java.util.Comparator.comparingDouble(at -> at.distanceToSqr(origin)));
+                for (var candidate : candidates) {
+                    bystander.setPos(candidate);
                     if (insideArena(bystander.getBoundingBox()) && main.hunter().distanceToSqr(bystander) <= 49
                             && PowerCombat.isLoadedAndUnobstructed(helper.getLevel(), bystander, bystander.getBoundingBox())
                             && PowerCombat.hasLoadedLineOfSight(main.hunter(), bystander)) {

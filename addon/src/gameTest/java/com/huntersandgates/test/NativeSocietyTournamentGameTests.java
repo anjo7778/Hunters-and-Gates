@@ -60,6 +60,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.solocraft.entity.HunterEntity;
 
@@ -368,6 +369,21 @@ public final class NativeSocietyTournamentGameTests {
         var fixture = new Fixture(helper, 2);
         fixture.open(Kind.TRAINING, false);
         fixture.whenStarted(() -> {
+            // Separate a missed attack from defense/cancellation or a zero
+            // post-mitigation result. Only the original positive Post event
+            // below can qualify this encounter.
+            fixture.aiIncoming = event -> {
+                if (event.getEntity()!=fixture.first && event.getEntity()!=fixture.second) return;
+                var attacker = TournamentService.damageOwner(event.getSource().getEntity());
+                if (attacker==null) attacker=TournamentService.damageOwner(event.getSource().getDirectEntity());
+                if (attacker!=(event.getEntity()==fixture.first ? fixture.second : fixture.first)) return;
+                fixture.aiContacts++;
+                if(event.isCanceled()) fixture.aiCanceled++;
+                fixture.lastAiContact=fixture.server.getTickCount();
+                fixture.lastAiAmount=event.getAmount();
+            };
+            NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true,
+                    LivingIncomingDamageEvent.class, fixture.aiIncoming);
             fixture.aiDamage = event -> {
                 var source = TournamentService.damageOwner(event.getSource().getEntity());
                 if (source == null) source = TournamentService.damageOwner(event.getSource().getDirectEntity());
@@ -681,6 +697,9 @@ public final class NativeSocietyTournamentGameTests {
         boolean queuedPlayerBout, populated, closed;
         boolean dependenciesPrepared;
         int dependencyChunks;
+        Consumer<LivingIncomingDamageEvent> aiIncoming;
+        int aiContacts, aiCanceled, lastAiContact = -1;
+        float lastAiAmount;
         Consumer<LivingDamageEvent.Post> aiDamage;
         boolean observedAiDamage;
         int aiObservations;
@@ -941,6 +960,10 @@ public final class NativeSocietyTournamentGameTests {
             row.put("event", eventId.toString()); row.put("native_tick", server.getTickCount());
             row.put("world_tick", level.getGameTime()); row.put("ticks_remaining", ticksLeft);
             row.put("original_damage_observed", observedAiDamage);
+            row.put("opponent_contacts",aiContacts);
+            row.put("canceled_contacts",aiCanceled);
+            row.put("last_contact_tick",lastAiContact);
+            row.put("last_contact_amount",lastAiAmount);
             var actors = new ArrayList<java.util.Map<String, Object>>();
             for (var fixture : hunters) {
                 var actor = fixture.hunter(); var profile = fixture.profile();
@@ -951,6 +974,9 @@ public final class NativeSocietyTournamentGameTests {
                 detail.put("position", actor.position().toString()); detail.put("health", actor.getHealth());
                 detail.put("ground", actor.onGround()); detail.put("no_ai", actor.isNoAi());
                 detail.put("native_body_ticks", actor.tickCount);
+                detail.put("absorption",actor.getAbsorptionAmount());
+                detail.put("hurt_window",actor.invulnerableTime);
+                detail.put("defense_cd",tag.getInt("slr_hunter_defense_cd"));
                 detail.put("target", target == null ? "none" : target.getStringUUID());
                 detail.put("target_distance_squared", target == null ? -1 : actor.distanceToSqr(target));
                 detail.put("initialized", tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED));
@@ -1035,6 +1061,7 @@ public final class NativeSocietyTournamentGameTests {
 
         @Override public void close() {
             if (closed) return; closed = true;
+            if (aiIncoming != null) NeoForge.EVENT_BUS.unregister(aiIncoming);
             if (aiDamage != null) NeoForge.EVENT_BUS.unregister(aiDamage);
             TournamentService.stopped(server);
             for (var hunter : hunters) hunter.close();

@@ -104,6 +104,43 @@ public final class RangedRecoveryObservationGameTests {
         h.succeed();
     }
 
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void completeActualZeroRecoveryPricesAutoConservativelyAndPreservesManualChoices(GameTestHelper h){
+        var f=owner(h);f.state().Mana=10_000;f.state().MP=10_000;
+        try{
+            // Full controlled bank: the ORIGINAL native procedure actually
+            // recovers nothing. No synthetic gain or recovery callback.
+            for(int tick=1;tick<=21;tick++)h.runAfterDelay(tick,()->ManaRegenProcedure.execute(f.player));
+            h.runAfterDelay(22,()->{
+                try(f){
+                    var sampled=RangedNativeRecovery.snapshot(f.player).orElseThrow();
+                    h.assertTrue(sampled.completeRecoveryWindow()&&sampled.baseRecoveredLastSecond()==0
+                                    &&sampled.stageRecoveredLastSecond()==0,
+                            "A complete real original native callback window measured zero recovery");
+                    var original=RangedPreferences.DEFAULT;var g=original.gaster();
+                    var capacity=new RangedCapacityLedger(f.player.getUUID(),PowerCombat.castSession(f.player));
+                    var limits=new RangedCapacityLedger.Limits(1,4);
+                    var automatic=RangedManaPlanner.blasters(f.player,original,capacity,limits,1,0,1,10,List.of(),null,UncappedProgressionRules.Band.NOMINAL).quote().orElseThrow();
+                    h.assertTrue(automatic.current(f.player,original)&&automatic.numerical().nativeManaCost()==20
+                                    &&automatic.numerical().outputRawIntelligence()>0&&automatic.numerical().outputRawIntelligence()<100,
+                            "Auto selects useful real output on the exact unchanged minimum-price plateau");
+                    var manual=new RangedPreferences(original.revision(),new RangedPreferences.Gaster(g.formation(),g.firing(),g.type(),g.quantity(),1,g.targeting(),g.persistence()),
+                            original.bones(),original.gravity(),original.utility(),original.authority(),original.spending(),original.reserveMana(),original.automaticDodge());
+                    var full=RangedManaPlanner.blasters(f.player,manual,capacity,limits,1,0,1,10,List.of(),null,UncappedProgressionRules.Band.NOMINAL).quote().orElseThrow();
+                    h.assertTrue(full.current(f.player,manual)&&full.numerical().outputRawIntelligence()==100&&full.numerical().nativeManaCost()>20,
+                            "Explicit manual full output remains exact despite the actual zero-recovery window");
+                    var overwhelming=new RangedPreferences(original.revision(),original.gaster(),original.bones(),original.gravity(),original.utility(),original.authority(),
+                            RangedPreferences.Spending.OVERWHELMING,original.reserveMana(),original.automaticDodge());
+                    var explicit=RangedManaPlanner.blasters(f.player,overwhelming,capacity,limits,1,0,1,10,List.of(),null,UncappedProgressionRules.Band.NOMINAL).quote().orElseThrow();
+                    h.assertTrue(explicit.current(f.player,overwhelming)&&explicit.numerical().outputRawIntelligence()==100
+                                    &&HunterMana.current(f.player)==10_000&&capacity.occupied().sources()==0&&sampled.current(f.player),
+                            "Explicit spending remains authoritative; read-only planning cannot debit, refill or reserve capacity");
+                    h.succeed();
+                }
+            });
+        }catch(RuntimeException|Error failure){f.close();throw failure;}
+    }
+
     private static TestHunters owner(GameTestHelper h){
         var f=TestHunters.unawakened(h);f.observeNativePresences();
         f.player.setGameMode(GameType.SURVIVAL);

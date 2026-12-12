@@ -179,17 +179,8 @@ public final class RangedManaPlanner {
         double automaticAllowance=Math.min(discretionary,Math.max(0,Math.min(discretionary*rateShare,horizonAllowance)));
         boolean manual=outputFraction>0;Optional<RangedJudgmentBudget.WorkPlan> plan;
         if(manual)plan=RangedJudgmentBudget.quoteWorkload(snapshot,weight,fixedMotion?0:intelligence*outputFraction,firingLoad,band);
-        else{
-            var automatic=new RangedJudgmentBudget.Snapshot(intelligence,resource.nativeMana(),resource.nativeMana()-automaticAllowance,capacity,used,recovered);
-            plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,intelligence,firingLoad,band);
-            if(plan.isEmpty()){
-                double low=0,high=intelligence;plan=RangedJudgmentBudget.quoteWorkload(automatic,weight,0,firingLoad,band);
-                if(plan.isPresent())for(int n=0;n<56;n++){
-                    double mid=low+(high-low)*.5;var candidate=RangedJudgmentBudget.quoteWorkload(automatic,weight,mid,firingLoad,band);
-                    if(candidate.isPresent()){low=mid;plan=candidate;}else high=mid;
-                }
-            }
-        }
+        else plan=RangedAutomaticOutput.quote(snapshot,weight,firingLoad,band,automaticAllowance,
+                choices.spending()==RangedPreferences.Spending.AUTO&&resource.completeRecoveryWindow()&&recovered==0);
         if(plan.isEmpty())return workDenied(manual?Denial.MANUAL_UNAFFORDABLE:Denial.NO_PAYABLE_OUTPUT);
         if(!resource.current(owner))return workDenied(Denial.BAD_CONTEXT);
         return new WorkResult(Denial.NONE,Optional.of(new WorkQuote(owner,resource,choices,plan.orElseThrow(),spending,intelligence,protectedNow,recovered-forecast.continuingPerSecond(),retained==null?null:new RetainedObservation(retained,limits))));

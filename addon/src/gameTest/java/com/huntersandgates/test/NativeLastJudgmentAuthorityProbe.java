@@ -108,7 +108,7 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
             var target=targets.stream().filter(t->RangedAuthorityController.gravityMultiplier(player,t)>1).findFirst().orElse(null);
             helper.assertTrue(target!=null&&RangedAuthorityController.gravityMultiplier(player,target)<=1.5,
                     "A real paid perceived hostile receives one bounded additive gravity contribution");
-            faceTargets();gateAnchor=player.position();gateEntry=cast(RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot);
+            faceTargets();gateAnchor=player.position();rejectDepartedGateTargets();gateEntry=cast(RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot);
             childWatch=NativeCastCommits.observe(player,200,()->!closed&&RangedAuthorityController.observe(player,RangedAuthorityRules.Mode.GATE)
                     .filter(source->source.active()&&(gateSource==null||source.source().equals(gateSource))).isPresent(),receipt->{
                 var route=RangedLegacyRoutes.route(receipt.ability().id()).orElse(null);
@@ -231,6 +231,40 @@ final class NativeLastJudgmentAuthorityProbe implements AutoCloseable {
         float pitch=(float)-Math.toDegrees(Math.atan2(direction.y,Math.sqrt(direction.x*direction.x+direction.z*direction.z)));
         player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Rot(yaw,pitch,player.onGround()));
     }
+    /** Controlled stale-plan test only. Move the two original fixture hostiles out of
+     * the vertical footprint during admission, then restore them before ordinary combat. */
+    private void rejectDepartedGateTargets(){
+        var player=fixture.player;
+        var root=RangedLegacyRoutes.Destination.GATE_OF_JUDGMENT.canonicalRoot;
+        var ability=PowerCatalog.get().abilities().get(root);
+        var original=targets.stream().map(Zombie::position).toList();
+        double before=HunterMana.current(player);
+        var joined=new ArrayList<RangedAuthorityController>();
+        var receipts=new ArrayList<NativeCastCommits.Receipt>();
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> move=event->{
+            if(event.getEntity() instanceof RangedAuthorityController gate&&gate.ownedBy(player)&&root.equals(gate.sourceAbility())){
+                joined.add(gate);
+                for(var body:targets)body.setPos(body.getX(),gateAnchor.y+15,body.getZ());
+            }
+        };
+        var watch=NativeCastCommits.observe(player,1,()->!closed,receipts::add).orElseThrow();
+        var bus=net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,move);
+        try{HunterAbilityRegistry.cast(player,ability.name());}
+        finally{
+            bus.unregister(move);watch.close();
+            for(int i=0;i<targets.size();i++)targets.get(i).setPos(original.get(i));
+        }
+        int cooldown=net.solocraft.api.AbilityCooldowns.remainingTicks(player,"huntersgates",root);
+        helper.assertTrue(joined.size()==1&&joined.getFirst().isRemoved()&&receipts.isEmpty()
+                        &&HunterMana.current(player)==before&&cooldown==0
+                        &&RangedAuthorityController.observe(player,RangedAuthorityRules.Mode.GATE).isEmpty()
+                        &&RangedAuthorityController.observe(player,RangedAuthorityRules.Mode.DOMAIN)
+                            .filter(current->current.active()&&current.source().equals(domain.source())).isPresent(),
+                "Departed Gate targets must veto payment without disturbing the paid Hall. Joins="+joined.size()
+                        +" receipts="+receipts.size()+" debit="+(before-HunterMana.current(player))+" cooldown="+cooldown);
+    }
+
     private int cast(String root){
         var player=fixture.player;var ability=PowerCatalog.get().abilities().get(root);
         helper.assertTrue(ability!=null&&HunterSkills.hasLearned(player,ability.name()),"Only the original owner-learned root can be invoked: "+root);

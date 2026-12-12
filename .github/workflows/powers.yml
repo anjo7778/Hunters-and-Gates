@@ -201,6 +201,7 @@ jobs:
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer
       - name: Earn the authentic God discovery in a separate always-fresh native world
+        if: steps.build.outcome == 'success' && !cancelled()
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true :runGodAcquisitionGameTest
       - name: Require exactly one genuine God acquisition and original saved receipts
@@ -355,6 +356,7 @@ jobs:
               'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
           }, indent=2) + '\n', encoding='utf-8')
       - name: Verify player powers with optional Hunter Society absent
+        if: steps.build.outcome == 'success' && !cancelled()
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Collect scrubbed test evidence

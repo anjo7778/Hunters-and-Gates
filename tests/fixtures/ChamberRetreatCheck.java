@@ -38,6 +38,39 @@ public final class ChamberRetreatCheck {
             require(heading != null && start.along(heading, .24).nearestSquared(live) > start.nearestSquared(live));
             require(start.along(heading, 9).clearance() >= 0);
         }
+        // 193a8ff7. Two long unobstructed lanes were available, but
+        // continuing the diagonal into two converging walls was fatal.
+        for (int reflection = 0; reflection < 4; reflection++) {
+            final int mask = reflection;
+            java.util.function.UnaryOperator<Point> mirror = p -> new Point(
+                    (mask & 1) == 0 ? p.x() : 32 - p.x(), (mask & 2) == 0 ? p.z() : 32 - p.z());
+            { // Tick 5095
+                Point start = mirror.apply(new Point(24.629,6.78));
+                var live = List.of(new Point(20.999,8.973),
+                        new Point(19.457,7.42),
+                        new Point(22.0206,11.32),
+                        new Point(18.35,8.34),
+                        new Point(18.33,10.449),
+                        new Point(24.5,25.5)).stream().map(mirror).toList();
+                Point heading = ChamberRetreat.steer(start,live);
+                require(heading!=null && start.along(heading,.24).nearestSquared(live)>start.nearestSquared(live));
+                Point towards = mirror.apply(start.along(heading,.24));
+                require(towards.z()>6.78 || towards.x()<24.629);
+            }
+            { // Tick 5115
+                Point start = mirror.apply(new Point(28.023,3.726));
+                var live = List.of(new Point(24.847,5.448),
+                        new Point(23.067,5.101),
+                        new Point(25.79,8.754),
+                        new Point(22.36,5.356),
+                        new Point(21.47,6.534),
+                        new Point(24.98,23.28)).stream().map(mirror).toList();
+                Point heading = ChamberRetreat.steer(start,live);
+                require(heading!=null && start.along(heading,.24).nearestSquared(live)>start.nearestSquared(live));
+                Point towards = mirror.apply(start.along(heading,.24));
+                require(towards.z()>3.726 || towards.x()<28.023);
+            }
+        }
         // Iron Body, original 34ed03dc5 combat observation at age 4873.
         Point actor = new Point(29.939072534645387, 1.4239470510710504);
         var enemies = List.of(new Point(25.805551171295356, 2.6300490129623073),

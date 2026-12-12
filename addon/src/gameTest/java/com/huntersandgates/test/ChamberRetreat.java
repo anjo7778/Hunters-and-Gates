@@ -21,6 +21,9 @@ final class ChamberRetreat {
             if (Math.abs(direction) < 1e-9) return Double.POSITIVE_INFINITY;
             return (direction > 0 ? 30.7 - position : position - 1.3) / Math.abs(direction);
         }
+        double cornerDistance() {
+            return Math.hypot(Math.min(x,32-x),Math.min(z,32-z));
+        }
         double nearestSquared(List<Point> bodies) {
             double nearest = Double.POSITIVE_INFINITY;
             for (Point body : bodies) {
@@ -64,7 +67,10 @@ final class ChamberRetreat {
             Point projected = origin.along(direction, LOOKAHEAD);
             double score = Math.sqrt(projected.nearestSquared(originals))
                     + Math.min(LOOKAHEAD, projected.clearance()) * 1.4
-                    + origin.runway(direction) * 1.6;
+                    + origin.runway(direction) * 1.6
+                    // Two long lanes can be equally safe now, yet only
+                    // one of them leaves space to turn past a second wall.
+                    + Math.min(12,projected.cornerDistance());
             if (score > best) {
                 best = score;
                 chosen = direction;
